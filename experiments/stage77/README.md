@@ -20,3 +20,13 @@ python3 -m experiments.stage77 "$work/one" --replica "$work/two"
 ### 全新目录的标准库检查
 
 冻结的 rc.1 包中 START.md 末段可选的 Python 命令默认读取开发树的 `target/release/xdl`。使用未构建的干净源码时，在仓库根运行 `python3 -m xdl_tools catalog check --std --compiler "$work/one/dist/kit/xdl"`。quick 现在显式传入包内程序，避免误用开发树程序。纯 XDL 的快速上手不依赖这个工具。
+## 复核 1.0.0-rc.1
+
+先用上述 build 命令在 `"$work/preview"` 生成 `508d14f1`。然后以 `ef9672ee` 为 `rev` 执行本页两次候选构建、quick、systems 和 device。用当前验收脚本对照早期交付，保留目录下的 tree、dist、default 和 jit。建议等待其他负载退出后再跑容量和硬件复测。下方脚本另建配置矩阵，串行执行各层，可根据本机的物理核指定 MAP_CPU、REPLAY_CPUS 与 EDIT_CPU。性能试验和日常反馈不要与全仓并行构建混测。
+
+```sh
+sh experiments/stage77/check-candidate.sh "$work/preview" "$work/one" "$work/two" "$work/matrix"
+python3 -m experiments.stage77.rc "$work/one" "$work/two" "$work/preview" "$work/matrix/results.json"
+```
+
+每条命令都要求前序成功。单独复测见 [编辑](../../docs/stage-73.md)、[性能](../../docs/stage-74.md)、[库](../../docs/stage-75.md)、[迁移](../../docs/stage-76.md)和[构建矩阵](../stage77matrix/README.md)。汇总按 program、commit、锁和摘要交叉核对实际运行的记录。故障首差、性能异常的复查和单项是否兼容仍需查阅相应报告。补充测试不会覆盖第一次失败。
