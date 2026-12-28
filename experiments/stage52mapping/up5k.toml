@@ -1,12 +1,1 @@
-version = 1
-target = "ice40-up5k-sg48"
-synth = "synth_ice40"
-options = ["-device", "u"]
-
-[capabilities.product]
-options = ["-dsp"]
-cell = "SB_MAC16"
-output = "O"
-modes = ["umul", "smul"]
-shapes = [[8, 8]]
-sign_parameters = ["A_SIGNED", "B_SIGNED"]
+../../extensions/ice40/product/up5k.toml

@@ -1,0 +1,23 @@
+format = "product-placement-v1"
+period_ps = 20000
+top = "Product"
+clock = "clk"
+reset = "rst"
+operands = ["a", "b"]
+result = "result"
+
+# Explicit BELs in operand order, least-significant bit first.
+[placement]
+dsp = "X0/Y5/mac16_0"
+inputs = [
+  "X1/Y5/lc0", "X2/Y5/lc0", "X1/Y5/lc2", "X2/Y5/lc2",
+  "X1/Y5/lc4", "X2/Y5/lc4", "X1/Y5/lc6", "X2/Y5/lc6",
+  "X1/Y6/lc0", "X2/Y6/lc0", "X1/Y6/lc2", "X2/Y6/lc2",
+  "X1/Y6/lc4", "X2/Y6/lc4", "X1/Y6/lc6", "X2/Y6/lc6",
+]
+outputs = [
+  "X1/Y7/lc0", "X2/Y7/lc0", "X1/Y7/lc2", "X2/Y7/lc2",
+  "X1/Y7/lc4", "X2/Y7/lc4", "X1/Y7/lc6", "X2/Y7/lc6",
+  "X1/Y8/lc0", "X2/Y8/lc0", "X1/Y8/lc2", "X2/Y8/lc2",
+  "X1/Y8/lc4", "X2/Y8/lc4", "X1/Y8/lc6", "X2/Y8/lc6",
+]
