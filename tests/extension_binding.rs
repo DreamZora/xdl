@@ -1,0 +1,232 @@
+//! Direct CLI tests. Only the XDL process is needed here. The separate
+//! stage55eda experiment checks the actual HDL implementation and synthesis.
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+struct Bank(PathBuf);
+
+impl Bank {
+    fn new(label: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("xdl bind {label} {}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
+        fs::copy(source.join("Bank.xdl"), dir.join("Bank.xdl")).unwrap();
+        fs::create_dir(dir.join("package")).unwrap();
+        for item in fs::read_dir(source.join("local")).unwrap() {
+            let item = item.unwrap();
+            fs::copy(item.path(), dir.join("package").join(item.file_name())).unwrap();
+        }
+        Self(dir)
+    }
+
+    fn cmd(&self) -> Command {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        cmd.current_dir(&self.0)
+            .env_clear()
+            .env("PATH", "/nonexistent")
+            .args(["Bank.xdl", "--extension", "package"]);
+        cmd
+    }
+
+    fn run(&self, args: &[&str]) -> String {
+        let result = self.cmd().args(args).output().unwrap();
+        assert!(
+            result.status.success(),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        String::from_utf8(result.stdout).unwrap()
+    }
+
+    fn manifest(&self) -> PathBuf {
+        self.0.join("package/package.toml")
+    }
+
+    fn reject(&self, args: &[&str], code: &str) -> String {
+        let Output {
+            status,
+            stdout,
+            stderr,
+        } = self.cmd().args(args).output().unwrap();
+        let text = String::from_utf8(stderr).unwrap();
+        assert!(
+            !status.success()
+                && stdout.is_empty()
+                && text.contains(code)
+                && !text.contains("panicked"),
+            "{args:?}: {text}"
+        );
+        text
+    }
+}
+
+impl Drop for Bank {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+#[test]
+fn opt_in_physical_views_match_report_and_share_the_logical_state_machine() {
+    let bank = Bank::new("views");
+    let ordinary = bank.run(&["--emit", "v"]);
+    assert!(!ordinary.contains("LabReg"));
+    let report: Value =
+        serde_json::from_str(&bank.run(&["--device", "lab", "--emit", "binding"])).unwrap();
+    assert_eq!(report["physical_verification"], "not_run");
+    let sites = &report["instances"];
+    assert_eq!(sites.as_object().unwrap().len(), 3);
+    let left = &sites["Bank.left.stage"];
+    let right = &sites["Bank.right.stage"];
+    assert_eq!(left["definition"], right["definition"]);
+    assert_ne!(left["physical"], right["physical"]);
+    assert_eq!(left["clock"]["root_port"], "clk");
+    for (lang, field) in [("sv", "sv_line"), ("v", "rtl_line")] {
+        let rtl = bank.run(&["--device", "lab", "--emit", lang]);
+        let line = left[field].as_u64().unwrap() as usize;
+        let physical = rtl.lines().nth(line - 1).unwrap();
+        assert!(physical.contains("LabReg physical(") && physical.contains("// xdl:"));
+        let hash = Sha256::digest(&rtl)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>();
+        assert_eq!(report["sha256"][format!("bound.{lang}")], hash);
+        let bare = bank.run(&["--device", "lab", "--emit", lang, "--no-source-comments"]);
+        assert!(bare.contains("LabReg physical(") && !bare.contains("xdl:"));
+        assert_eq!(
+            rtl,
+            bank.run(&[
+                "--device",
+                "lab",
+                "--select",
+                "local.cells.reg",
+                "--emit",
+                lang
+            ])
+        );
+    }
+    assert_eq!(ordinary, bank.run(&["--emit", "v"]));
+}
+
+#[test]
+fn ambiguity_requires_an_explicit_applicable_choice() {
+    let bank = Bank::new("choices");
+    let path = bank.manifest();
+    let mut text = fs::read_to_string(&path).unwrap();
+    let duplicate = text
+        [text.find("[bindings.reg]").unwrap()..text.find("[bindings.gate]").unwrap()]
+        .replace("bindings.reg", "bindings.alt")
+        .replace("LabReg", "AltReg");
+    text.push_str(&format!("\n{duplicate}"));
+    fs::write(path, text).unwrap();
+    let message = bank.reject(&["--device", "lab"], "E_SELECT");
+    for token in [
+        "local.cells.alt",
+        "local.cells.reg",
+        "Bank.left.stage",
+        "Bank.right.stage",
+    ] {
+        assert!(message.contains(token), "{message}");
+    }
+    bank.reject(
+        &[
+            "--device",
+            "lab",
+            "--select",
+            "local.cells.alt",
+            "--select",
+            "local.cells.reg",
+        ],
+        "E_SELECT",
+    );
+    assert!(bank
+        .run(&["--device", "lab", "--select", "local.cells.alt"])
+        .contains("AltReg physical("));
+    bank.reject(
+        &[
+            "--device",
+            "lab",
+            "--select",
+            "local.cells.reg",
+            "--select",
+            "other.impl",
+        ],
+        "E_SELECT",
+    );
+    bank.reject(
+        &[
+            "--device",
+            "lab",
+            "--select",
+            "local.cells.reg",
+            "--select",
+            "local.cells.reg",
+        ],
+        "E_SELECT",
+    );
+    bank.reject(&["--device", "wrong"], "E_SELECT");
+}
+
+#[test]
+fn declarations_cannot_override_elaborated_behavior_or_silently_emit_generic_gates() {
+    let bank = Bank::new("behavior");
+    let path = bank.manifest();
+    let text = fs::read_to_string(&path).unwrap();
+    for (before, after, code) in [
+        ("latency = 1", "latency = 2", "E_CONTRACT"),
+        ("state_bits = 1", "state_bits = 2", "E_CONTRACT"),
+        ("rising", "falling", "E_CONTRACT"),
+        ("reset_value = 0", "reset_value = 1", "E_CONTRACT"),
+        ("polarity = \"high\"", "polarity = \"low\"", "E_CONTRACT"),
+        ("y = [\"flags\"]", "y = []", "E_CONTRACT"),
+        ("W = 2", "W = 3", "E_SELECT"),
+        ("D = \"data\"", "D = \"enable\"", "E_PIN"),
+        ("cell = \"LabReg\"", "cell = \"Bank\"", "E_PIN"),
+    ] {
+        assert!(text.contains(before));
+        fs::write(&path, text.replacen(before, after, 1)).unwrap();
+        bank.reject(&["--device", "lab", "--sim", "-"], code);
+        bank.reject(&["--device", "lab", "--emit", "sv"], code);
+    }
+    fs::write(&path, text).unwrap();
+    for kind in [
+        "map",
+        "netmap",
+        "gates",
+        "rtlil",
+        "ir",
+        "timing",
+        "sources",
+        "source-graph",
+        "extension-lock",
+    ] {
+        bank.reject(&["--device", "lab", "--emit", kind], "E_SELECT");
+    }
+    bank.reject(&["--emit", "binding"], "E_SELECT");
+    bank.reject(&["--select", "local.cells.reg"], "E_SELECT");
+    bank.reject(&["--device", "lab", "--sim-rtl"], "E_SELECT");
+}
+
+#[test]
+fn dormant_inputs_and_lock_are_never_writable_outputs() {
+    let bank = Bank::new("lock");
+    let model = bank.0.join("package/LabReg.v");
+    let text = fs::read(&model).unwrap();
+    bank.run(&["--emit", "extension-lock", "-o", "lock.json"]);
+    let args = ["--extension-lock", "lock.json", "--emit", "v"];
+    let first = bank.run(&args);
+    bank.reject(
+        &["--extension-lock", "lock.json", "-o", "lock.json"],
+        "E_LOCK",
+    );
+    bank.reject(&["-o", "package/package.toml"], "E_EXTENSION");
+    bank.reject(&["-o", "package/LabReg.v"], "E_EXTENSION");
+    assert_eq!(fs::read(&model).unwrap(), text);
+    fs::write(&model, b"changed").unwrap();
+    bank.reject(&args, "E_LOCK");
+    fs::write(&model, text).unwrap();
+    assert_eq!(first, bank.run(&args));
+}
