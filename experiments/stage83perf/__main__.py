@@ -155,6 +155,7 @@ def identity(a, b):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--n4b-only", action="store_true")
     for key in ("base", "trial", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
     args = cli.parse_args()
@@ -175,12 +176,13 @@ def main():
             with (args.out/file).open("xb") as f:
                 f.write(gzip.compress(json.dumps(record, sort_keys=True).encode(), mtime=0))
 
+        tasks = {"n4b": data["n4b"]} if args.n4b_only else data
         for i in (0, 1):
             print("window", i+1, flush=True)
-            save(f"{i+1}.json.gz", timed(data, binaries, audit, i))
+            save(f"{i+1}.json.gz", timed(tasks, binaries, audit, i))
         print("peak KiB", flush=True)
         os.sched_setaffinity(0, {12})
-        save("rss.json.gz", dict(cpu=12, runs=rounds(data, binaries, None)))
+        save("rss.json.gz", dict(cpu=12, runs=rounds(tasks, binaries, None)))
 
 
 if __name__ == "__main__":

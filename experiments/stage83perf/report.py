@@ -59,8 +59,8 @@ def verify_rows(runs, name, orders):
             yield from phases.values()
 
 
-def window(row, index):
-    require(row["runs"].keys() == PHASES.keys(), "missing workload")
+def window(row, index, *, workloads=PHASES):
+    require(row["runs"].keys() == workloads.keys(), "missing workload")
     results = {}
     elapsed = 0
     waits = []
@@ -81,7 +81,8 @@ def window(row, index):
     return dict(**environment(row, index, elapsed, max(waits)), results=results)
 
 
-def summarize(pair, memory):
+def summarize(pair, memory, *, n4b_only=False):
+    workloads = {"n4b": PHASES["n4b"]} if n4b_only else PHASES
     expected = reference()
     identity = {k: pair[0][k] for k in ("binaries", "source", "rust")}
     a, b = identity["binaries"]
@@ -91,8 +92,8 @@ def summarize(pair, memory):
         require(all(row[k] == v for k, v in {**expected, **identity}.items()), "changed inputs or programs")
     require(len(pair) == 2 and pair[0]["policy"] == pair[1]["policy"]
             and pair[0]["preflight"] != pair[1]["preflight"], "mixed windows")
-    windows = [window(row, i) for i, row in enumerate(pair)]
-    require(memory["cpu"] == 12 and memory["runs"].keys() == PHASES.keys(), "wrong peak series")
+    windows = [window(row, i, workloads=workloads) for i, row in enumerate(pair)]
+    require(memory["cpu"] == 12 and memory["runs"].keys() == workloads.keys(), "wrong peak series")
     decisions, stop = {}, []
     for name, runs in memory["runs"].items():
         for v in verify_rows(runs, name, RSS_ORDERS):
@@ -121,11 +122,13 @@ def summarize(pair, memory):
                 quiet=all(w["quiet"] for w in windows))
 
 
-def collect(folder):
-    return summarize([read(folder/f"{i}.json.gz") for i in (1, 2)], read(folder/"rss.json.gz"))
+def collect(folder, *, n4b_only=False):
+    return summarize([read(folder/f"{i}.json.gz") for i in (1, 2)], read(folder/"rss.json.gz"), n4b_only=n4b_only)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory", type=Path)
-    print(json.dumps(collect(cli.parse_args().directory), sort_keys=True, indent=2))
+    cli.add_argument("--n4b-only", action="store_true")
+    args = cli.parse_args()
+    print(json.dumps(collect(args.directory, n4b_only=args.n4b_only), sort_keys=True, indent=2))

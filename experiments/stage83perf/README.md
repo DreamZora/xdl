@@ -27,3 +27,9 @@ python3 -m experiments.stage83perf --base "$old" --trial "$new" --out target/p83
 python3 -m experiments.stage83perf.report target/p83/perf
 python3 -m unittest discover -s experiments/stage83perf -t .
 ```
+
+## 定向复查 N4b 的抢占
+
+首测第二窗 N4b 单项累计调度等待达到 30.92%，墙钟同版噪声最高为 1.35，原组保留停止推荐。预先限定只补一次 N4b。首测任一窗均不得替代补测。保持原组 CPU 10、12 对调、命令和 12 组三元次序。两版输入、身份、预检、响应与独立峰值重新核验。以 `--n4b-only` 指定测量与复算，另选空目录。
+
+若两次实验均未出现重复的尾部或峰值风险，R6c 满足原双窗判据，N4b 首测 CPU 方向通过且专测两个整窗的墙钟和 CPU 均通过原判据，才采纳改动。否则保持原默认。所有窗口继续单列环境条件，不把共享主机观测当作独占核测速。
