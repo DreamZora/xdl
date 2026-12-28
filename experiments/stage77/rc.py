@@ -31,6 +31,11 @@ def join(work, replica, baseline, matrix_path):
     require(meta["channel"] == "release-candidate" and old["channel"] == "engineering-preview",
             "release channels")
     require(work.resolve() != replica.resolve() and package(replica) == meta, "replica")
+    return reconcile(work, meta, old, matrix_path)
+
+
+def reconcile(work, meta, old, matrix_path):
+    """Verify the reports separately from verification of the installed binaries."""
     result = collect(work, meta)
     hashes = result["reports"]
     sha, ref = meta["compiler"], old["compiler"]

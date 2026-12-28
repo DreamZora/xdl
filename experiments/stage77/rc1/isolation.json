@@ -1,0 +1,514 @@
+{
+  "intentional_errors": 8,
+  "packages": 2,
+  "per_install": 35,
+  "transcript": [
+    {
+      "args": [
+        "--version"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "259c5ab2382258a29e32d755be97d748f2f39711ae9c455ccd61ca5fcf1c2f43"
+    },
+    {
+      "args": [
+        "examples/blink/next.xdl",
+        "-P",
+        "CLK_HZ=6",
+        "--sim",
+        "examples/blink/short.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "14679461c5e1fd7967225bbe1ea976ee6f6569e453f8f4a31b2fcd46781d6952"
+    },
+    {
+      "args": [
+        "examples/blink/next.xdl",
+        "--sim",
+        "examples/blink/short.jsonl"
+      ],
+      "diagnostic": "d74cbfbb06c7e77810b90551ff3d9637a10ba9f75f96feb6f334a3a9643809fa",
+      "exit": 1,
+      "expected": "E_MISMATCH: sample 4 phase=after signal=led",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "2aafa6ca945770f5c8f5cc83e837ea75e37bc1c51b0033724bcf7b3a118ad351"
+    },
+    {
+      "args": [
+        "examples/blink/next.xdl",
+        "-P",
+        "CLK_HZ=6",
+        "--sim",
+        "examples/blink/short.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "14679461c5e1fd7967225bbe1ea976ee6f6569e453f8f4a31b2fcd46781d6952"
+    },
+    {
+      "args": [
+        "--session-v1"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "0f8847e2862a66c0ff15a669a40dbb0c167bf4361d4a3e2bb823963f87225e22",
+      "output": "267cca505a60176a4d625479caed750071fc57e6c294670614e565c183c3e56a"
+    },
+    {
+      "args": [
+        "examples/stage61/EventMeter.xdl",
+        "--lib",
+        "examples/stage61/Toggle.xdl",
+        "--timing",
+        "examples/stage63/budgets.xdlt",
+        "--emit",
+        "timing"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "94cebd49ac683b08b164a5d3317466819f98ca4d2a59b11f1f88d77a610252ed"
+    },
+    {
+      "args": [
+        "examples/native/BlockFold.xdl",
+        "--sim",
+        "examples/native/short.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "631cbb4b70e9b442fe43c935f26b9a377ffdbf202914932e8de7479cd5fe2831"
+    },
+    {
+      "args": [
+        "examples/std/MaskedPick.xdl",
+        "--library-root",
+        "stdlib",
+        "--sim",
+        "examples/std/MaskedPick.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "7c7ad08d9ab625552033594b53efb61d7fb21568e753cac41bf0bd72fbd8576a"
+    },
+    {
+      "args": [
+        "Probe.xdl"
+      ],
+      "diagnostic": "75de588b451ab63dd2351c23ed850bc0633ee133f50b4ced8192f6231c7c7b03",
+      "exit": 1,
+      "expected": "Probe.xdl:2:15: E_NAME",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "Probe.xdl",
+        "--emit",
+        "sv"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "17b171ae92d9d5834c15817ceaa6b8da4f2de29dfcf68be0a806eb5de80cbf2e"
+    },
+    {
+      "args": [
+        "Probe.xdl",
+        "--emit",
+        "v"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "17b171ae92d9d5834c15817ceaa6b8da4f2de29dfcf68be0a806eb5de80cbf2e"
+    },
+    {
+      "args": [
+        "Probe.xdl",
+        "--emit",
+        "rtlil"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "66aa478915d69a0378c22349a1f0890b8121bb7db96fd0a131cb8e26a9a17f84"
+    },
+    {
+      "args": [
+        "Probe.xdl",
+        "--emit",
+        "gates"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "66aa478915d69a0378c22349a1f0890b8121bb7db96fd0a131cb8e26a9a17f84"
+    },
+    {
+      "args": [
+        "Use.xdl"
+      ],
+      "diagnostic": "b75084b8d4bd297175c42ce27989db69124baee1fa7cdef7a8784bc43f2f9613",
+      "exit": 1,
+      "expected": "E_IMPORT",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "libs",
+        "--library-root",
+        "stdlib",
+        "--sim",
+        "Use.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "19c7e0541c448c036cc9846b13de0b0992c01e88f1f9b1474c963d1a3fb61cf6"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "libs",
+        "--library-root",
+        "stdlib",
+        "--emit",
+        "v"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "b116070292caafda32ef62bea30779479007780609403e3a9c1928a84817a00e"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--emit",
+        "v"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "b116070292caafda32ef62bea30779479007780609403e3a9c1928a84817a00e"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "libs",
+        "--library-root",
+        "stdlib",
+        "--emit",
+        "sv"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "b116070292caafda32ef62bea30779479007780609403e3a9c1928a84817a00e"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--emit",
+        "sv"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "b116070292caafda32ef62bea30779479007780609403e3a9c1928a84817a00e"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "libs",
+        "--library-root",
+        "stdlib",
+        "--emit",
+        "rtlil"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "47c7a60cdf3b66ab2134d3da47ceeb37eebc30a8d5205491a00c0bd52d1f55f8"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--emit",
+        "rtlil"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "47c7a60cdf3b66ab2134d3da47ceeb37eebc30a8d5205491a00c0bd52d1f55f8"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "libs",
+        "--library-root",
+        "stdlib",
+        "--emit",
+        "gates"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "47c7a60cdf3b66ab2134d3da47ceeb37eebc30a8d5205491a00c0bd52d1f55f8"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--emit",
+        "gates"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "47c7a60cdf3b66ab2134d3da47ceeb37eebc30a8d5205491a00c0bd52d1f55f8"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--sim",
+        "Use.jsonl"
+      ],
+      "diagnostic": "2a57414b403f10b33d63cf4185b2c98b5ed48bae98f141628bf140b16fc5412a",
+      "exit": 1,
+      "expected": "E_MISMATCH",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "Use.xdl",
+        "--library-root",
+        "stdlib",
+        "--library-root",
+        "libs",
+        "--sim",
+        "Use.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "19c7e0541c448c036cc9846b13de0b0992c01e88f1f9b1474c963d1a3fb61cf6"
+    },
+    {
+      "args": [
+        "--extension",
+        "examples/stage54bind/local",
+        "--emit",
+        "extension-lock"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "d1bcb111ffc7dd82c81733a397c4e0743275fed9c53ee766e0acbb4a42a6d4c5"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl"
+      ],
+      "diagnostic": "df4b8ee83d6af692b2f08f7b370e0791edba77156a217f692b2ac7fb05cdb608",
+      "exit": 1,
+      "expected": "E_IMPORT",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--sim",
+        "examples/stage54bind/short.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "93b3e70a2d215563f45c1c96c8312a0d3bda8636faeec0f67f9ba9217c78bc2e"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--device",
+        "lab",
+        "--emit",
+        "binding"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "9409d8eec79d708ef376927ad4d81b63e9f9100bde55b362cb5216ed6f635614"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--device",
+        "lab",
+        "--emit",
+        "sv"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "9d762a581fd042283ea0cf24912e9b852e328c271b9c6efdf61829868c9d17bf"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--device",
+        "lab",
+        "--emit",
+        "v"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "0d4563f15a16122987a6cb0983eebd746e28c8e3ddcd8ef17a68c2a2ec069841"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--device",
+        "lab",
+        "--emit",
+        "gates"
+      ],
+      "diagnostic": "c4f698b92ef763f36d8d14bb0df2067d5e212751ca957a1c92b44a2ba755e785",
+      "exit": 1,
+      "expected": "E_SELECT",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--device",
+        "lab",
+        "--emit",
+        "sv"
+      ],
+      "diagnostic": "8dfbfc9d43fd23880cf1a0e88901ecd0f9425bd85c46527dfe793eb8c22fa2bd",
+      "exit": 1,
+      "expected": "E_LOCK",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--sim",
+        "examples/stage54bind/short.jsonl"
+      ],
+      "diagnostic": "8dfbfc9d43fd23880cf1a0e88901ecd0f9425bd85c46527dfe793eb8c22fa2bd",
+      "exit": 1,
+      "expected": "E_LOCK",
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "examples/stage54bind/Bank.xdl",
+        "--extension",
+        "examples/stage54bind/local",
+        "--extension-lock",
+        "bank.lock",
+        "--sim",
+        "examples/stage54bind/short.jsonl"
+      ],
+      "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "expected": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "93b3e70a2d215563f45c1c96c8312a0d3bda8636faeec0f67f9ba9217c78bc2e"
+    }
+  ]
+}

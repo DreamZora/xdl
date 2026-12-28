@@ -1,5 +1,7 @@
 # 从固定修订运行分层验收
 
+只复核已提交的 [1.0.0-rc.1 联合记录](rc1/unified.json)时，在仓库根运行 `python3 -m unittest discover -s experiments/stage77 -t .`。这一步从各阶段归档还原 18 份报告，检查程序身份、必测分组、编辑样本与物料摘要，并验证残缺长测或换错样本会被拒绝。它无需构建目录，也不会重建程序或执行硬件仿真。
+
 从仓库根运行。使用包含完整历史的克隆，安装 Rust 1.99、Python 3.14、bubblewrap、readelf、LLVM 21、Icarus、Yosys、OpenSTA、SG13G2 三角及两种 FPGA 的配套工具。按 [71](../../docs/stage-71.md) 准备 XDL_UPDATED_YOSYS，按 [69](../../docs/stage-69.md) 设置 XDL_LIBERTY，按 [72 FPGA](../../docs/stage-72fpga.md) 设置 XDL_ECP_ROOT，显式传入 LLVM_CONFIG。需要可信项目、工具链和包。外部工具缺失时该层失败。
 
 ```sh
@@ -20,6 +22,7 @@ python3 -m experiments.stage77 "$work/one" --replica "$work/two"
 ### 全新目录的标准库检查
 
 冻结的 rc.1 包中 START.md 末段可选的 Python 命令默认读取开发树的 `target/release/xdl`。使用未构建的干净源码时，在仓库根运行 `python3 -m xdl_tools catalog check --std --compiler "$work/one/dist/kit/xdl"`。quick 现在显式传入包内程序，避免误用开发树程序。纯 XDL 的快速上手不依赖这个工具。
+
 ## 复核 1.0.0-rc.1
 
 先用上述 build 命令在 `"$work/preview"` 生成 `508d14f1`。然后以 `ef9672ee` 为 `rev` 执行本页两次候选构建、quick、systems 和 device。用当前验收脚本对照早期交付，保留目录下的 tree、dist、default 和 jit。建议等待其他负载退出后再跑容量和硬件复测。下方脚本另建配置矩阵，串行执行各层，可根据本机的物理核指定 MAP_CPU、REPLAY_CPUS 与 EDIT_CPU。性能试验和日常反馈不要与全仓并行构建混测。

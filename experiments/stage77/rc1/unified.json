@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "channel": "engineering-preview",
+    "commands": 35,
+    "commit": "508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937",
+    "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "files": 122,
+    "isolation": "1f0284f20e82cbc568b7dba6e0457a4546ef3869cb49c0c2602f539c9c7f3be9",
+    "rejected": 8,
+    "sha256": "9ac621d53679a5b001895cfde014990b5823346fcbf04bfcc8071e16a6d562f1",
+    "trial": "8d016dbab93230a6c9dd7434d501f01558ef6a69ca78277eb34adb2f24fe165a",
+    "version": "0.6.0"
+  },
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "files": 124,
+    "isolation": "9f8f2608cad60cb8490d70bfdcba61aca68308c91e656c9d4bb851a209a406f5",
+    "rejected": 8,
+    "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "1.0.0-rc.1"
+  },
+  "reports": {
+    "banked": "ba57883a01b6d28f2ae96c258c31f33719309156fff20cabb2f25b5416252214",
+    "edit_trials": "c13b5748c068dd4e1af25b92975ca264a4b59584a75be9a0bb0b130e62f83ef3",
+    "f45": "f1e421c2a7347371e54f17cdbb36725800770fdba98ec4c35a987b23ef34ec1f",
+    "forward": "75cc1aae22790d1ac486eee96d5c05c454fc6c59d7d3d8452e9f28f6df135290",
+    "fpga": "fa6e366ec59714dc2fa0575205b87db8538699ade89c730d96fd271a30f026a6",
+    "language": "0e3aff3653d9a29464aac77e738ecaa113a3181c1ebe136ecbb6b4ce92a08663",
+    "matrix": "c5866bebc7bffc4af7987820a5e0ade463d1444025d0da0bfc78b1b61181f69f",
+    "mcu": "54987ee3a0536048df6c32feacf428e3cc2361622df8114b78e8e8af98cdff2b",
+    "npu": "96a2733aa90c6ff5e0e1cda17c11f5f941db1f9d11fbf27406ef36d141d4703c",
+    "performance": "83b230a253910ee25a82162901debb64e2dc3f91b1b36c545fa52a30154b7f67",
+    "scale": "485a9bbfc540625af9b6a23ff7958f070bc47c5cfd0fcfd1ae914ec480ae3300",
+    "stdlib": "41e9b5b59cb0b554eb8039ec7e2c9de14da2b484c83aea29d2010aa11dd285e7",
+    "support": "38f0f2849d70b47964887356deb69f407a4df60a9459f8a9fb5d00fb67f5eaae",
+    "timing/stage69": "a08ed2d9da947d6019a5d72bbcc85d19cf060a0bd0b895d73a02c5dd149162fa",
+    "timing/stage69multi": "779085b0f5ed356ea5717154852f639c00658ab42b9c9c9d6a0c9b4107fa497b",
+    "upgrade": "d5cea598aaba810467193c3184584b7550f847adc7aa9f7f2ea621688091fd60",
+    "v1": "1bd5b3e9ede9e15732c3b6dfc268dbc16c8d216be817917b8d4fd412907006e2",
+    "v1-repeat": "a255be3f0fe3fd7afec2ad9f8834d415481a19e3d6294c3cdfc8bf23cf6b004a"
+  }
+}
