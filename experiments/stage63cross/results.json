@@ -1,0 +1,624 @@
+{
+  "compilers": {
+    "candidate": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
+    "input": "7e1f7cf78a9af4bcb7254f1783577454eaf1175a578755da330817b9a1a0bcc5",
+    "scene": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3"
+  },
+  "edits": {
+    "moved_input": {
+      "clock": "clk",
+      "direction": "input",
+      "edge": "rising",
+      "max_ns": "1/5",
+      "min_ns": "1/10",
+      "port": "rst",
+      "sources": [
+        {
+          "column": 5,
+          "end_column": 10,
+          "file": "reset.xdlt",
+          "kind": "file",
+          "line": 2
+        }
+      ],
+      "width": 1
+    },
+    "old_input": {
+      "code": "E_TIMING_TARGET",
+      "event": null,
+      "instance": "Mac2",
+      "message": "expected a data input port, got Mac2.rst",
+      "params": {},
+      "primary": {
+        "column": 11,
+        "end_column": 14,
+        "file": "reset.xdlt",
+        "line": 2
+      },
+      "secondary": null
+    },
+    "steps": {
+      "candidate": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": true,
+        "rebuilt": [
+          "Mul8",
+          "Mac1",
+          "Mac2"
+        ],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "conflict": {
+        "code": "E_TIMING_CONFLICT",
+        "event": null,
+        "instance": "Mac2",
+        "message": "Mac2.rst: rising(clk) min 1/10ns max 1/5ns (direct) at Mac2.xdl:8:12 conflicts with rising(clk) min 1/10ns max 201/1000ns (direct) at reset.xdlt:2:5",
+        "params": {},
+        "primary": {
+          "column": 5,
+          "end_column": 10,
+          "file": "reset.xdlt",
+          "line": 2
+        },
+        "secondary": {
+          "column": 12,
+          "end_column": 17,
+          "file": "Mac2.xdl",
+          "line": 8
+        }
+      },
+      "data": {
+        "code": "E_TIMING_TARGET",
+        "event": null,
+        "instance": "Mac2",
+        "message": "expected a data input port, got Mac2.rst",
+        "params": {},
+        "primary": {
+          "column": 11,
+          "end_column": 14,
+          "file": "reset.xdlt",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "duplicate": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": true,
+        "rebuilt": [],
+        "sources": [
+          "Mac2.xdl",
+          "reset.xdlt"
+        ]
+      },
+      "empty": {
+        "code": "E_TIMING_TARGET",
+        "event": null,
+        "instance": "Mac2",
+        "message": "Mac2.rst: no state or clocked memory consumes this reset",
+        "params": {},
+        "primary": {
+          "column": 5,
+          "end_column": 10,
+          "file": "reset.xdlt",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "hold": {
+        "max_ns": "1/5",
+        "min_ns": "-10",
+        "rebound": true,
+        "rebuilt": [],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "inline": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": true,
+        "rebuilt": [
+          "Mac2"
+        ],
+        "sources": [
+          "Mac2.xdl"
+        ]
+      },
+      "moved": {
+        "code": "E_TIMING_TARGET",
+        "event": null,
+        "instance": "Mac2",
+        "message": "expected a synchronous reset input, got Mac2.rst",
+        "params": {},
+        "primary": {
+          "column": 11,
+          "end_column": 14,
+          "file": "reset.xdlt",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "recovered": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": false,
+        "rebuilt": [],
+        "sources": [
+          "Mac2.xdl",
+          "reset.xdlt"
+        ]
+      },
+      "restore": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": true,
+        "rebuilt": [
+          "Mac2"
+        ],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "rollback": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": false,
+        "rebuilt": [],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "same": {
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "rebound": false,
+        "rebuilt": [],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "setup": {
+        "max_ns": "21",
+        "min_ns": "1/10",
+        "rebound": true,
+        "rebuilt": [],
+        "sources": [
+          "reset.xdlt"
+        ]
+      },
+      "wrong_edge": {
+        "code": "E_TIMING_TARGET",
+        "event": null,
+        "instance": "Mac2",
+        "message": "rst: expected reset budget relative to rising(clk)",
+        "params": {},
+        "primary": {
+          "column": 32,
+          "end_column": 35,
+          "file": "reset.xdlt",
+          "line": 2
+        },
+        "secondary": {
+          "column": 10,
+          "end_column": 16,
+          "file": "Mac2.xdl",
+          "line": 8
+        }
+      }
+    },
+    "uncovered": [
+      "clear"
+    ]
+  },
+  "inputs": {
+    "examples/mac/Mac1.xdl": "802194b3035f79dc016dccc2651897cfad5ac10c2ed549864eee8098ce385395",
+    "examples/mac/Mac2.xdl": "bae6f6b50a522a7649b4c4b4708101acdffd09531b43bbb1d6229ee7c34e4187",
+    "examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+    "experiments/mac/oracle.py": "4b08ef0c3ab6461a5614fa6ac717940cf4ba376e2761a6199b53b901e4d252cb",
+    "experiments/stage63cross/board.xdlt": "9828dc3f01abf10f57e9c29d28a44d4feaf2e3e1b52306508431046dcaab0a22",
+    "experiments/stage63cross/reset.xdlt": "a895d6e712f29aa2aca7b4f75cb7d732666d3afb937c6d86ccabe0ac14a47609",
+    "experiments/stage63cross/scene.toml": "4b61540a71f4a364652befaebe5c3c0ddd4638fb12c4debdc77c6e907aee896e"
+  },
+  "logic": {
+    "candidate": {
+      "cycles": 4096,
+      "faults": {
+        "bypass": "sample 2 phase=after signal=act1 expected=0 actual=3",
+        "clear": "sample 1 phase=after signal=weight0 expected=0 actual=1"
+      },
+      "outputs": {
+        "gates": "940a8adb540eb2009ba8e193029a9649cff24cd99f3f9f848c39b05a98763cc4",
+        "rtlil": "b3ac47979bc64192c50cc322a3157e38e8e786c8dd9d97e3b591503bd8e230f0",
+        "sv": "99dfdf89da71a5779754db85a05d4341ba137f609725bb9a737dc40c31a9bd54",
+        "v": "773c7719b0f441962c81e9a78776bd003fd60bbff553e934e093d2a3379d87a7"
+      },
+      "resets": 17,
+      "stimulus": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d",
+      "trace": "d8d25aed20d27404f23d6d08f6dd7798f75622380350295644bd6e6f9dcc4f80"
+    },
+    "input": {
+      "cycles": 4096,
+      "faults": {
+        "bypass": "sample 2 phase=after signal=act1 expected=0 actual=3",
+        "clear": "sample 1 phase=after signal=weight0 expected=0 actual=1"
+      },
+      "outputs": {
+        "gates": "940a8adb540eb2009ba8e193029a9649cff24cd99f3f9f848c39b05a98763cc4",
+        "rtlil": "b3ac47979bc64192c50cc322a3157e38e8e786c8dd9d97e3b591503bd8e230f0",
+        "sv": "99dfdf89da71a5779754db85a05d4341ba137f609725bb9a737dc40c31a9bd54",
+        "v": "773c7719b0f441962c81e9a78776bd003fd60bbff553e934e093d2a3379d87a7"
+      },
+      "resets": 17,
+      "stimulus": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d",
+      "trace": "d8d25aed20d27404f23d6d08f6dd7798f75622380350295644bd6e6f9dcc4f80"
+    },
+    "scene": {
+      "cycles": 4096,
+      "faults": {
+        "bypass": "sample 2 phase=after signal=act1 expected=0 actual=3",
+        "clear": "sample 1 phase=after signal=weight0 expected=0 actual=1"
+      },
+      "outputs": {
+        "gates": "940a8adb540eb2009ba8e193029a9649cff24cd99f3f9f848c39b05a98763cc4",
+        "rtlil": "b3ac47979bc64192c50cc322a3157e38e8e786c8dd9d97e3b591503bd8e230f0",
+        "sv": "99dfdf89da71a5779754db85a05d4341ba137f609725bb9a737dc40c31a9bd54",
+        "v": "773c7719b0f441962c81e9a78776bd003fd60bbff553e934e093d2a3379d87a7"
+      },
+      "resets": 17,
+      "stimulus": "148eeb3f9ee5868289b1ba442e47bcb8dfc29b4f49aa4414912ba65fe0baee1d",
+      "trace": "d8d25aed20d27404f23d6d08f6dd7798f75622380350295644bd6e6f9dcc4f80"
+    }
+  },
+  "models": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+  },
+  "sta": {
+    "candidate": {
+      "cut": "E_COVERAGE: typ_1p20V_25C: rst -> g2448/D min waived=False",
+      "mapping": {
+        "cells": {
+          "sg13g2_a21o_1": 27,
+          "sg13g2_a21oi_1": 124,
+          "sg13g2_a221oi_1": 5,
+          "sg13g2_a22oi_1": 24,
+          "sg13g2_and2_1": 52,
+          "sg13g2_and3_1": 21,
+          "sg13g2_and4_1": 11,
+          "sg13g2_dfrbpq_1": 96,
+          "sg13g2_inv_1": 37,
+          "sg13g2_mux2_1": 1,
+          "sg13g2_nand2_1": 167,
+          "sg13g2_nand2b_1": 74,
+          "sg13g2_nand3_1": 37,
+          "sg13g2_nand3b_1": 3,
+          "sg13g2_nand4_1": 14,
+          "sg13g2_nor2_1": 84,
+          "sg13g2_nor2b_1": 81,
+          "sg13g2_nor3_1": 28,
+          "sg13g2_nor4_1": 2,
+          "sg13g2_o21ai_1": 126,
+          "sg13g2_or2_1": 30,
+          "sg13g2_or3_1": 25,
+          "sg13g2_xnor2_1": 157,
+          "sg13g2_xor2_1": 94
+        },
+        "mapped": "d4534f648553dcf18cda768d2e3130c07d97a55cca668f038fc91a9f87b26389",
+        "observed_pairs": 96,
+        "origins": "4cdb4814e9797822f8de4c0363c6b40427604828798c25f099977b699e53c507",
+        "total_pairs": 2224
+      },
+      "sdc": "15b97b2eef5bf83d1d5690918c8b9d6ad060060573e41896243ebf8c5216fc91",
+      "views": {
+        "fast_1p32V_m40C": {
+          "checks": 192,
+          "points": "9f9ed8cf2f62e6a849fd0e4ccabc136b9bea5801faeb38981237cc626a0fca99",
+          "slack_ns": {
+            "max": "19.141138",
+            "min": "0.163416"
+          },
+          "violations": {}
+        },
+        "slow_1p08V_125C": {
+          "checks": 192,
+          "points": "a9680aaaf76453eff00fe3f8e76aa9f8c46d2231017cb6c6894bbed4749e6ccc",
+          "slack_ns": {
+            "max": "18.310143",
+            "min": "0.234326"
+          },
+          "violations": {}
+        },
+        "typ_1p20V_25C": {
+          "checks": 192,
+          "points": "6c1818d6bbde581f95437c19ee027acc3082bdcbea655c4969005c884803d24d",
+          "slack_ns": {
+            "max": "18.832331",
+            "min": "0.192943"
+          },
+          "violations": {}
+        }
+      }
+    },
+    "hold": {
+      "mapping": {
+        "cells": {
+          "sg13g2_a21o_1": 27,
+          "sg13g2_a21oi_1": 124,
+          "sg13g2_a221oi_1": 5,
+          "sg13g2_a22oi_1": 24,
+          "sg13g2_and2_1": 52,
+          "sg13g2_and3_1": 21,
+          "sg13g2_and4_1": 11,
+          "sg13g2_dfrbpq_1": 96,
+          "sg13g2_inv_1": 37,
+          "sg13g2_mux2_1": 1,
+          "sg13g2_nand2_1": 167,
+          "sg13g2_nand2b_1": 74,
+          "sg13g2_nand3_1": 37,
+          "sg13g2_nand3b_1": 3,
+          "sg13g2_nand4_1": 14,
+          "sg13g2_nor2_1": 84,
+          "sg13g2_nor2b_1": 81,
+          "sg13g2_nor3_1": 28,
+          "sg13g2_nor4_1": 2,
+          "sg13g2_o21ai_1": 126,
+          "sg13g2_or2_1": 30,
+          "sg13g2_or3_1": 25,
+          "sg13g2_xnor2_1": 157,
+          "sg13g2_xor2_1": 94
+        },
+        "mapped": "d4534f648553dcf18cda768d2e3130c07d97a55cca668f038fc91a9f87b26389",
+        "observed_pairs": 96,
+        "origins": "4cdb4814e9797822f8de4c0363c6b40427604828798c25f099977b699e53c507",
+        "total_pairs": 2224
+      },
+      "sdc": "5742bf55d6d54862c480475ca457239911d0192a966d4003771629f075cd0ad0",
+      "views": {
+        "fast_1p32V_m40C": {
+          "checks": 192,
+          "points": "5e317dcc1fd0cd49577a273f951aedfa92c942f5ae9e85a68b7c2fb1a0d6cd80",
+          "slack_ns": {
+            "max": "19.141138",
+            "min": "-9.936584"
+          },
+          "violations": {
+            "min": 96
+          }
+        },
+        "slow_1p08V_125C": {
+          "checks": 192,
+          "points": "2704ae19dc236ca6c84c444a671554b540eebe39809107bd37c1f1821dc09698",
+          "slack_ns": {
+            "max": "18.310143",
+            "min": "-9.865674"
+          },
+          "violations": {
+            "min": 96
+          }
+        },
+        "typ_1p20V_25C": {
+          "checks": 192,
+          "points": "5d43f3aa7be5469416501f19690bd8538f8432a7d79bdccbf5fa05a3f311797b",
+          "slack_ns": {
+            "max": "18.832331",
+            "min": "-9.907057"
+          },
+          "violations": {
+            "min": 96
+          }
+        }
+      }
+    },
+    "input": {
+      "mapping": {
+        "cells": {
+          "sg13g2_a21o_1": 27,
+          "sg13g2_a21oi_1": 124,
+          "sg13g2_a221oi_1": 5,
+          "sg13g2_a22oi_1": 24,
+          "sg13g2_and2_1": 52,
+          "sg13g2_and3_1": 21,
+          "sg13g2_and4_1": 11,
+          "sg13g2_dfrbpq_1": 96,
+          "sg13g2_inv_1": 37,
+          "sg13g2_mux2_1": 1,
+          "sg13g2_nand2_1": 167,
+          "sg13g2_nand2b_1": 74,
+          "sg13g2_nand3_1": 37,
+          "sg13g2_nand3b_1": 3,
+          "sg13g2_nand4_1": 14,
+          "sg13g2_nor2_1": 84,
+          "sg13g2_nor2b_1": 81,
+          "sg13g2_nor3_1": 28,
+          "sg13g2_nor4_1": 2,
+          "sg13g2_o21ai_1": 126,
+          "sg13g2_or2_1": 30,
+          "sg13g2_or3_1": 25,
+          "sg13g2_xnor2_1": 157,
+          "sg13g2_xor2_1": 94
+        },
+        "mapped": "d4534f648553dcf18cda768d2e3130c07d97a55cca668f038fc91a9f87b26389",
+        "observed_pairs": 96,
+        "origins": "4cdb4814e9797822f8de4c0363c6b40427604828798c25f099977b699e53c507",
+        "total_pairs": 2224
+      },
+      "sdc": "15b97b2eef5bf83d1d5690918c8b9d6ad060060573e41896243ebf8c5216fc91",
+      "views": {
+        "fast_1p32V_m40C": {
+          "checks": 192,
+          "points": "9f9ed8cf2f62e6a849fd0e4ccabc136b9bea5801faeb38981237cc626a0fca99",
+          "slack_ns": {
+            "max": "19.141138",
+            "min": "0.163416"
+          },
+          "violations": {}
+        },
+        "slow_1p08V_125C": {
+          "checks": 192,
+          "points": "a9680aaaf76453eff00fe3f8e76aa9f8c46d2231017cb6c6894bbed4749e6ccc",
+          "slack_ns": {
+            "max": "18.310143",
+            "min": "0.234326"
+          },
+          "violations": {}
+        },
+        "typ_1p20V_25C": {
+          "checks": 192,
+          "points": "6c1818d6bbde581f95437c19ee027acc3082bdcbea655c4969005c884803d24d",
+          "slack_ns": {
+            "max": "18.832331",
+            "min": "0.192943"
+          },
+          "violations": {}
+        }
+      }
+    },
+    "scene": {
+      "mapping": {
+        "cells": {
+          "sg13g2_a21o_1": 27,
+          "sg13g2_a21oi_1": 124,
+          "sg13g2_a221oi_1": 5,
+          "sg13g2_a22oi_1": 24,
+          "sg13g2_and2_1": 52,
+          "sg13g2_and3_1": 21,
+          "sg13g2_and4_1": 11,
+          "sg13g2_dfrbpq_1": 96,
+          "sg13g2_inv_1": 37,
+          "sg13g2_mux2_1": 1,
+          "sg13g2_nand2_1": 167,
+          "sg13g2_nand2b_1": 74,
+          "sg13g2_nand3_1": 37,
+          "sg13g2_nand3b_1": 3,
+          "sg13g2_nand4_1": 14,
+          "sg13g2_nor2_1": 84,
+          "sg13g2_nor2b_1": 81,
+          "sg13g2_nor3_1": 28,
+          "sg13g2_nor4_1": 2,
+          "sg13g2_o21ai_1": 126,
+          "sg13g2_or2_1": 30,
+          "sg13g2_or3_1": 25,
+          "sg13g2_xnor2_1": 157,
+          "sg13g2_xor2_1": 94
+        },
+        "mapped": "d4534f648553dcf18cda768d2e3130c07d97a55cca668f038fc91a9f87b26389",
+        "observed_pairs": 96,
+        "origins": "4cdb4814e9797822f8de4c0363c6b40427604828798c25f099977b699e53c507",
+        "total_pairs": 2224
+      },
+      "sdc": "15b97b2eef5bf83d1d5690918c8b9d6ad060060573e41896243ebf8c5216fc91",
+      "views": {
+        "fast_1p32V_m40C": {
+          "checks": 192,
+          "points": "9f9ed8cf2f62e6a849fd0e4ccabc136b9bea5801faeb38981237cc626a0fca99",
+          "slack_ns": {
+            "max": "19.141138",
+            "min": "0.163416"
+          },
+          "violations": {}
+        },
+        "slow_1p08V_125C": {
+          "checks": 192,
+          "points": "a9680aaaf76453eff00fe3f8e76aa9f8c46d2231017cb6c6894bbed4749e6ccc",
+          "slack_ns": {
+            "max": "18.310143",
+            "min": "0.234326"
+          },
+          "violations": {}
+        },
+        "typ_1p20V_25C": {
+          "checks": 192,
+          "points": "6c1818d6bbde581f95437c19ee027acc3082bdcbea655c4969005c884803d24d",
+          "slack_ns": {
+            "max": "18.832331",
+            "min": "0.192943"
+          },
+          "violations": {}
+        }
+      }
+    },
+    "setup": {
+      "mapping": {
+        "cells": {
+          "sg13g2_a21o_1": 27,
+          "sg13g2_a21oi_1": 124,
+          "sg13g2_a221oi_1": 5,
+          "sg13g2_a22oi_1": 24,
+          "sg13g2_and2_1": 52,
+          "sg13g2_and3_1": 21,
+          "sg13g2_and4_1": 11,
+          "sg13g2_dfrbpq_1": 96,
+          "sg13g2_inv_1": 37,
+          "sg13g2_mux2_1": 1,
+          "sg13g2_nand2_1": 167,
+          "sg13g2_nand2b_1": 74,
+          "sg13g2_nand3_1": 37,
+          "sg13g2_nand3b_1": 3,
+          "sg13g2_nand4_1": 14,
+          "sg13g2_nor2_1": 84,
+          "sg13g2_nor2b_1": 81,
+          "sg13g2_nor3_1": 28,
+          "sg13g2_nor4_1": 2,
+          "sg13g2_o21ai_1": 126,
+          "sg13g2_or2_1": 30,
+          "sg13g2_or3_1": 25,
+          "sg13g2_xnor2_1": 157,
+          "sg13g2_xor2_1": 94
+        },
+        "mapped": "d4534f648553dcf18cda768d2e3130c07d97a55cca668f038fc91a9f87b26389",
+        "observed_pairs": 96,
+        "origins": "4cdb4814e9797822f8de4c0363c6b40427604828798c25f099977b699e53c507",
+        "total_pairs": 2224
+      },
+      "sdc": "99e606a293770fe6b045aa84f526a3e779c7472d60d81a4f383cbb4e72a847cf",
+      "views": {
+        "fast_1p32V_m40C": {
+          "checks": 192,
+          "points": "65fcfdefeff958c80d55d1df19c712455143e8f0cd64e42e2ef0ca802727cac7",
+          "slack_ns": {
+            "max": "-1.658865",
+            "min": "0.163416"
+          },
+          "violations": {
+            "max": 96
+          }
+        },
+        "slow_1p08V_125C": {
+          "checks": 192,
+          "points": "ea645fdc6104973e5b1ed518d51042dc377a19fffdee195b7780f2464bbd10f5",
+          "slack_ns": {
+            "max": "-2.489861",
+            "min": "0.234326"
+          },
+          "violations": {
+            "max": 96
+          }
+        },
+        "typ_1p20V_25C": {
+          "checks": 192,
+          "points": "6008228b1204e5559136d36393b3e0c70e3b143a52dabb5d7429063fc9220f1f",
+          "slack_ns": {
+            "max": "-1.967671",
+            "min": "0.192943"
+          },
+          "violations": {
+            "max": 96
+          }
+        }
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "sg13g2_lock": "15e2ee7d25b52477dbc740e5f9da36cca2ee859c8bca126b5894c8cab6360311",
+    "sta": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
