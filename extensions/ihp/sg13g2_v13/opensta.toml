@@ -1,0 +1,10 @@
+schema = 1
+kind = "toolchain"
+name = "opensta"
+version = "1.0.0"
+
+[config]
+sta_version = "2.0.17"
+source_edges = ["rising"]
+input_transition_ns = "0.1"
+output_load_pf = "0.05"
