@@ -147,7 +147,7 @@ def run(work, top, arm, compiler, orc):
         result.update(logic(flat))
         return result
 
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(4) as pool:
         costs = dict(zip(TARGETS, pool.map(build, TARGETS), strict=True))
     print(top, arm, len(case.rows), flush=True)
     return dict(sources=files, vectors=digest(work/"vectors.jsonl"), samples=len(case.rows),

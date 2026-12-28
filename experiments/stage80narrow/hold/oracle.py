@@ -15,7 +15,7 @@ def packet(delta):
     return [(-p if delta < 0 else p) % 256 for p in parts]
 
 
-def trace():
+def trace(*, width=8, extra=()):
     pending, rows, counts = [], [], Counter()
 
     def pins():
@@ -44,8 +44,9 @@ def trace():
     step(0, 0, 0, 1)
     step(0, 0, 0, 0)
     step(0, 0, 0, 1, 1)
-    for delta in range(-255, 256):
-        offset = (delta % 256) % (256-abs(delta)) if delta else 255
+    span = 1 << width
+    for delta in (*range(-255, 256), *extra):
+        offset = (delta % span) % (span-abs(delta)) if delta else span-1
         returned = offset + max(0, delta)
         used = offset + max(0, -delta)
         while pending:
@@ -53,5 +54,5 @@ def trace():
         step(returned, used, 1, 1)
     while pending:
         step(0, 0, 0, 1)
-    return (Case("CreditDelta", {}, dict(clk=1, rst=1, returned=8, used=8, valid_in=1, ready_out=1),
-                 dict(ready_in=1, valid_out=1, data_out=8, more=1), rows, state_bits=10), dict(counts))
+    return (Case("CreditDelta", {}, dict(clk=1, rst=1, returned=width, used=width, valid_in=1, ready_out=1),
+                 dict(ready_in=1, valid_out=1, data_out=8, more=1), rows, state_bits=width+2), dict(counts))
