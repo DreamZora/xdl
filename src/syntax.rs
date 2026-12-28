@@ -36,14 +36,14 @@ pub struct Member {
     pub public: bool,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Expr {
     /// Location of the literal, identifier, operator, function name or '?'.
     pub at: Span,
     pub kind: ExprKind,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum ExprKind {
     Number(String), // decimal, separators removed
     Ref(String),
@@ -53,7 +53,7 @@ pub enum ExprKind {
     Mux(Box<Expr>, Box<Expr>, Box<Expr>),
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Type {
     #[cfg(feature = "experimental-data")]
     Named(Name),
@@ -63,7 +63,7 @@ pub enum Type {
     Reset,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Port {
     pub name: Name,
     pub input: bool,
@@ -71,28 +71,28 @@ pub struct Port {
     pub domain: Option<Name>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Reg {
     pub name: Name,
     pub ty: Type,
     pub init: Option<Expr>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Reset {
     pub signal: Name,
     pub active_high: bool,
     pub mode: ResetMode,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Latch {
     pub gate: Name,
     pub high: bool,
     pub at: Span,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Domain {
     pub name: Name,
     pub edge: Name, // rising, falling, both
@@ -100,7 +100,7 @@ pub struct Domain {
     pub reset: Option<Reset>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Instance {
     pub name: Name,
     pub module: Name,
@@ -108,7 +108,7 @@ pub struct Instance {
     pub inputs: Vec<(Name, Expr)>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Memory {
     pub name: Name,
     pub read_only: bool,
@@ -117,7 +117,7 @@ pub struct Memory {
     pub image: Option<Name>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ReadPort {
     pub name: Name,
     pub memory: Name,
@@ -127,7 +127,7 @@ pub struct ReadPort {
     pub enable: Option<Expr>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct WritePort {
     pub memory: Name,
     pub address: Expr,
@@ -137,22 +137,37 @@ pub struct WritePort {
 }
 
 /// Preserve source order so a later binding can read an earlier instance output.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Binding {
     Let(Name, Expr),
     #[cfg(feature = "local-types")]
     TypedLet(Name, Type, Expr),
     Instance(Instance),
     Read(ReadPort),
+    #[cfg(feature = "experimental-generate")]
+    Generate(Box<Generate>),
 }
 
-#[derive(Debug)]
+/// A static control structure, resolved for each parameter specialization.
+/// Indexed declarations remain distinct from plain source identifiers.
+#[cfg(feature = "experimental-generate")]
+#[derive(Debug, Clone)]
+pub enum Generate {
+    For(Name, Expr, Vec<Binding>),
+    If(Expr, Vec<Binding>, Vec<Binding>),
+    Indexed(Vec<Expr>, Binding),
+}
+
+#[cfg(feature = "experimental-generate")]
+pub(crate) const INDEXED: &str = "$indexed";
+
+#[derive(Debug, Clone)]
 pub enum Protocol {
     EventBridge,
     AsyncFifo { width: Expr, depth: Expr },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Channel {
     pub name: Name,
     pub protocol: Protocol,
@@ -160,7 +175,7 @@ pub struct Channel {
     pub destination: Name,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Endpoint {
     pub channel: Name,
     pub sending: bool,
@@ -168,7 +183,7 @@ pub struct Endpoint {
     pub payload: Option<Expr>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Block {
     pub domain: Option<Name>,
     pub regs: Vec<Reg>,
@@ -183,14 +198,14 @@ pub struct Block {
 }
 
 /// A decimal literal with an explicit unit. Exact conversion happens at binding.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Quantity {
     pub at: Span,
     pub value: String,
     pub unit: String,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum ClockSpec {
     Period {
         value: Quantity,
@@ -200,7 +215,7 @@ pub enum ClockSpec {
     Hertz(Name),
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct IoSpec {
     pub at: Span,
     pub input: bool,
@@ -212,7 +227,7 @@ pub struct IoSpec {
 
 // Timing::Io already boxes the entire declaration. Keep its quantities
 // together so the detailed form also needs only one allocation for the AST node.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[allow(clippy::large_enum_variant)]
 pub enum IoDelay {
     Direct {
@@ -229,7 +244,7 @@ pub enum IoDelay {
     },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Timing {
     Io(Box<IoSpec>),
     Clock {
@@ -246,14 +261,14 @@ pub enum Timing {
 }
 
 #[cfg(feature = "experimental-data")]
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct DataDecl {
     pub name: Name,
     /// Enum labels have no payload. Struct fields have a fixed data type.
     pub fields: Vec<(Name, Option<Type>)>,
 }
 #[cfg(feature = "experimental-functions")]
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Function {
     pub name: Name,
     pub inputs: Vec<(Name, Type)>,
@@ -262,7 +277,7 @@ pub struct Function {
     pub result: Expr,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Module {
     #[cfg(feature = "experimental-data")]
     pub data: Vec<DataDecl>,

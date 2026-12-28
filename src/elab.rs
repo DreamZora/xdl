@@ -6,6 +6,8 @@ mod data;
 mod expr;
 #[cfg(feature = "experimental-functions")]
 mod functions;
+#[cfg(feature = "experimental-generate")]
+pub(crate) mod generate;
 mod instances;
 mod memory;
 #[cfg(feature = "word-ops")]
@@ -25,6 +27,10 @@ pub fn build(
 ) -> Result<(Design, BTreeMap<String, BigUint>)> {
     let mut b = Builder::start(source, module, overrides)?;
     b.prepare(module)?;
+    #[cfg(feature = "experimental-generate")]
+    let expanded = b.expand(module, &module.name.text, &mut generate::Budget::default())?;
+    #[cfg(feature = "experimental-generate")]
+    let module = expanded.as_ref().map_or(module, |e| &e.module);
     b.finish(module, &module.name.text, &BTreeMap::new())
 }
 
@@ -291,6 +297,8 @@ impl Builder {
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
+                            #[cfg(feature = "experimental-generate")]
+                            Binding::Generate(_) => continue,
                         };
                         self.let_domains
                             .insert(name.text.clone(), domain.text.clone());
@@ -319,6 +327,14 @@ impl Builder {
                         self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
+                    #[cfg(feature = "experimental-generate")]
+                    Binding::Generate(_) => {
+                        return Err(Error::new(
+                            m.name.at,
+                            "E_SYNTAX",
+                            "unexpanded static binding",
+                        ))
+                    }
                     Binding::Instance(call) => {
                         let &(symbol, child) = children.get(&call.name.text).ok_or_else(|| {
                             let name = &call.module.text;

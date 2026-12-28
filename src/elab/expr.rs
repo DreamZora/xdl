@@ -78,6 +78,8 @@ impl Builder {
                 }
                 #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
+                #[cfg(feature = "experimental-generate")]
+                (syntax::INDEXED, _) => Err(nonconstant()),
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
@@ -244,6 +246,8 @@ impl Builder {
                 let op = if name == "smul" { Bin::SMul } else { Bin::UMul };
                 self.node(at, widen(aw, bw, at)?, Op::Binary(op, a, b))
             }
+            #[cfg(feature = "experimental-generate")]
+            (syntax::INDEXED, args) => return self.indexed_ref(at, args),
             ("slice", [v, hi, _]) | ("bit_at", [v, hi]) => {
                 let id = self.expr(v, None)?.node(at)?;
                 let width = self.design.nodes[id].ty.width();

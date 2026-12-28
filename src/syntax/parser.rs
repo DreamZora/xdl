@@ -3,6 +3,8 @@ mod channels;
 mod data;
 #[cfg(feature = "experimental-functions")]
 mod functions;
+#[cfg(feature = "experimental-generate")]
+mod generate;
 mod header;
 mod memory;
 mod timing;
@@ -429,6 +431,8 @@ impl<'a> Parser<'a> {
             "sync_level" if named => Some(first_after_levels),
             "ram" | "rom" => Some(first_binding),
             "let" | "inst" | "port" => Some(first_statement),
+            #[cfg(feature = "experimental-generate")]
+            "if" | "for" => Some(first_statement),
             "write" => Some(first_after_writes),
             "send" | "accept" if named => Some(first_after_endpoints),
             "next" if !drives.is_empty() => Some(first_drive),
@@ -461,52 +465,87 @@ impl<'a> Parser<'a> {
     }
 
     fn bindings(&mut self, clocked: bool) -> Result<Vec<Binding>> {
+        self.binding_list(clocked, 0)
+    }
+
+    fn binding_list(&mut self, clocked: bool, _depth: usize) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
-        while matches!(self.here().text, "let" | "inst" | "port") {
-            let keyword = self.take();
-            let name = self.binding_name(false)?;
-            #[cfg(feature = "local-types")]
-            if keyword.text == "let" && self.eat(":") {
-                let ty = self.ty(false)?;
-                self.need("=")?;
-                bindings.push(Binding::TypedLet(name, ty, self.expr()?));
+        loop {
+            #[cfg(feature = "experimental-generate")]
+            if matches!(self.here().text, "for" | "if") {
+                bindings.push(self.generate(_depth)?);
                 continue;
             }
-            self.need("=")?;
-            if keyword.text == "let" {
-                bindings.push(Binding::Let(name, self.expr()?));
-            } else if keyword.text == "port" {
-                // Diagnose malformed declarations (including a local type
-                // annotation on a port) before checking the enclosing scope.
-                if !clocked {
+            if !matches!(self.here().text, "let" | "inst" | "port") {
+                break;
+            }
+            let keyword = self.take();
+            let name = self.binding_name(false)?;
+            #[cfg(feature = "experimental-generate")]
+            let indices = if keyword.text == "port" {
+                if _depth != 0 {
                     return Err(Error::new(
                         keyword.at,
-                        "E_RAM",
-                        "expected a sync block for memory access, got port",
+                        "E_SYNTAX",
+                        "generate accepts only let, inst, for and if",
                     ));
                 }
-                bindings.push(Binding::Read(self.read_port(name)?));
+                vec![]
             } else {
-                let mut module = self.name()?;
-                if self.eat(".") {
-                    module.append_segment(&self.name()?);
-                }
-                let params = if self.eat("[") {
-                    self.arguments("]")?
-                } else {
-                    vec![]
-                };
-                self.need("(")?;
-                let inputs = self.arguments(")")?;
-                bindings.push(Binding::Instance(Instance {
-                    name,
-                    module,
-                    params,
-                    inputs,
-                }));
-            }
+                self.indices(0)?.0
+            };
+            let item = self.binding(clocked, keyword, name)?;
+            #[cfg(feature = "experimental-generate")]
+            let item = if indices.is_empty() {
+                item
+            } else {
+                Binding::Generate(Box::new(super::Generate::Indexed(indices, item)))
+            };
+            bindings.push(item);
         }
         Ok(bindings)
+    }
+
+    fn binding(&mut self, clocked: bool, keyword: Token<'_>, name: Name) -> Result<Binding> {
+        #[cfg(feature = "local-types")]
+        if keyword.text == "let" && self.eat(":") {
+            let ty = self.ty(false)?;
+            self.need("=")?;
+            return Ok(Binding::TypedLet(name, ty, self.expr()?));
+        }
+        self.need("=")?;
+        if keyword.text == "let" {
+            Ok(Binding::Let(name, self.expr()?))
+        } else if keyword.text == "port" {
+            // Diagnose malformed declarations (including a local type
+            // annotation on a port) before checking the enclosing scope.
+            if !clocked {
+                return Err(Error::new(
+                    keyword.at,
+                    "E_RAM",
+                    "expected a sync block for memory access, got port",
+                ));
+            }
+            Ok(Binding::Read(self.read_port(name)?))
+        } else {
+            let mut module = self.name()?;
+            if self.eat(".") {
+                module.append_segment(&self.name()?);
+            }
+            let params = if self.eat("[") {
+                self.arguments("]")?
+            } else {
+                vec![]
+            };
+            self.need("(")?;
+            let inputs = self.arguments(")")?;
+            Ok(Binding::Instance(Instance {
+                name,
+                module,
+                params,
+                inputs,
+            }))
+        }
     }
 
     fn arguments(&mut self, close: &str) -> Result<Vec<(Name, Expr)>> {
@@ -613,6 +652,10 @@ impl<'a> Parser<'a> {
             #[cfg(feature = "experimental-data")]
             if self.here().text == "(" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
                 return self.constructor(token, depth);
+            }
+            #[cfg(feature = "experimental-generate")]
+            if self.here().text == "[" {
+                return self.indexed_ref(token, depth);
             }
             if self.eat("(") {
                 let mut args = vec![];

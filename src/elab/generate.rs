@@ -1,0 +1,330 @@
+//! Specialize the parsed template before resolving any generated child.
+//! Each selected binding retains its source spans. Static coordinates are
+//! encoded in the name so instance paths survive all downstream passes.
+use super::*;
+use crate::syntax::{ExprKind, Generate, INDEXED};
+use std::fmt::Write;
+
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct Budget {
+    iterations: usize,
+    bindings: usize,
+    expressions: usize,
+    bytes: usize,
+}
+
+impl Budget {
+    pub(crate) fn charge(&mut self, used: Self, at: Span) -> Result<()> {
+        fn add(total: &mut usize, n: usize, limit: usize, at: Span, unit: &str) -> Result<()> {
+            if n > limit - *total {
+                return Err(Error::new(
+                    at,
+                    "E_LIMIT",
+                    format!("static generation exceeds {limit} {unit}"),
+                ));
+            }
+            *total += n;
+            Ok(())
+        }
+        add(
+            &mut self.iterations,
+            used.iterations,
+            65536,
+            at,
+            "iterations",
+        )?;
+        add(&mut self.bindings, used.bindings, 65536, at, "bindings")?;
+        add(
+            &mut self.expressions,
+            used.expressions,
+            1 << 20,
+            at,
+            "expression nodes",
+        )?;
+        add(
+            &mut self.bytes,
+            used.bytes,
+            1 << 24,
+            at,
+            "identifier and literal bytes",
+        )
+    }
+}
+
+#[derive(Debug)]
+pub(crate) struct Expanded {
+    pub module: Box<Module>,
+    pub used: Budget,
+}
+
+struct Expansion<'a> {
+    builder: &'a Builder,
+    active: BTreeMap<String, usize>,
+    used: Budget,
+}
+
+impl Builder {
+    pub(crate) fn expand(
+        &self,
+        module: &Module,
+        path: &str,
+        budget: &mut Budget,
+    ) -> Result<Option<Expanded>> {
+        if !module
+            .blocks
+            .iter()
+            .flat_map(|b| &b.bindings)
+            .any(|b| matches!(b, Binding::Generate(_)))
+        {
+            return Ok(None);
+        }
+        let mut generated = Expansion {
+            builder: self,
+            active: BTreeMap::new(),
+            used: Budget::default(),
+        };
+        let mut expanded = Box::new(module.clone());
+        for block in &mut expanded.blocks {
+            let original = std::mem::take(&mut block.bindings);
+            generated
+                .bindings(&original, &mut block.bindings, false)
+                .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+        }
+        budget
+            .charge(generated.used, module.name.at)
+            .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+        Ok(Some(Expanded {
+            module: expanded,
+            used: generated.used,
+        }))
+    }
+
+    fn indexed_name(&self, base: &str, args: &[Expr]) -> Result<String> {
+        let (stem, field) = base
+            .split_once('.')
+            .map_or((base, None), |(a, b)| (a, Some(b)));
+        let mut name = format!("{stem}$gen");
+        for arg in args {
+            let value = self.natural(arg)?.to_usize().ok_or_else(|| {
+                Error::new(
+                    arg.at,
+                    "E_RANGE",
+                    "static index does not fit the host index width",
+                )
+            })?;
+            write!(&mut name, "${value}").unwrap();
+        }
+        if let Some(field) = field {
+            write!(&mut name, ".{field}").unwrap();
+        }
+        Ok(name)
+    }
+
+    pub(super) fn indexed_ref(&mut self, at: Span, args: &[Expr]) -> Result<expr::Value> {
+        let [Expr {
+            kind: ExprKind::Ref(name),
+            ..
+        }, indices @ ..] = args
+        else {
+            return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
+        };
+        let name = self.indexed_name(name, indices)?;
+        #[cfg(feature = "experimental-data")]
+        if let Some(value) = self.data_reference(&name, at)? {
+            return Ok(value);
+        }
+        self.reference(&name, at).map(expr::Value::Hardware)
+    }
+}
+
+impl Expansion<'_> {
+    fn substitute(&mut self, expr: &mut Expr) -> Result<()> {
+        let mut bytes = 0;
+        match &mut expr.kind {
+            ExprKind::Number(s) => bytes = s.len(),
+            ExprKind::Ref(name) => {
+                if let Some(index) = self.active.get(name) {
+                    let n = index.to_string();
+                    bytes = n.len();
+                    expr.kind = ExprKind::Number(n);
+                } else {
+                    bytes = name.len();
+                }
+            }
+            ExprKind::Call(name, args) => {
+                bytes = name.len();
+                let start = usize::from(name == INDEXED);
+                if start == 1 {
+                    if let ExprKind::Ref(s) = &args[0].kind {
+                        bytes += s.len();
+                    }
+                }
+                for arg in &mut args[start..] {
+                    self.substitute(arg)?;
+                }
+            }
+            ExprKind::Not(child) => self.substitute(child)?,
+            ExprKind::Binary(_, a, b) => {
+                self.substitute(a)?;
+                self.substitute(b)?;
+            }
+            ExprKind::Mux(c, a, b) => {
+                self.substitute(c)?;
+                self.substitute(a)?;
+                self.substitute(b)?;
+            }
+        }
+        self.used.charge(
+            Budget {
+                expressions: 1,
+                bytes,
+                ..Budget::default()
+            },
+            expr.at,
+        )
+    }
+
+    fn substituted(&mut self, expr: &Expr) -> Result<Expr> {
+        let mut next = expr.clone();
+        self.substitute(&mut next)?;
+        Ok(next)
+    }
+
+    fn bindings(
+        &mut self,
+        items: &[Binding],
+        result: &mut Vec<Binding>,
+        generated: bool,
+    ) -> Result<()> {
+        for item in items {
+            if let Binding::Generate(control) = item {
+                match &**control {
+                    Generate::For(index, bound, body) => {
+                        if self.builder.names.contains_key(&index.text)
+                            || self.active.contains_key(&index.text)
+                        {
+                            return Err(Error::new(
+                                index.at,
+                                "E_DUP",
+                                format!("shadowed loop index {}", index.text),
+                            ));
+                        }
+                        let bound = self.substituted(bound)?;
+                        let count = self
+                            .builder
+                            .natural(&bound)?
+                            .to_usize()
+                            .unwrap_or(usize::MAX);
+                        self.used.charge(
+                            Budget {
+                                iterations: count,
+                                ..Budget::default()
+                            },
+                            bound.at,
+                        )?;
+                        for i in 0..count {
+                            self.active.insert(index.text.clone(), i);
+                            self.bindings(body, result, true).map_err(|mut e| {
+                                e.message.push_str(&format!(" at {}={i}", index.text));
+                                e
+                            })?;
+                        }
+                        self.active.remove(&index.text);
+                    }
+                    Generate::If(guard, yes, no) => {
+                        let guard = self.substituted(guard)?;
+                        let ExprKind::Binary(op, l, r) = &guard.kind else {
+                            return Err(Error::new(
+                                guard.at,
+                                "E_CONST",
+                                "expected a static comparison",
+                            ));
+                        };
+                        let left = self.builder.natural(l)?;
+                        let right = self.builder.natural(r)?;
+                        let selected = match op.as_str() {
+                            "==" => left == right,
+                            "!=" => left != right,
+                            "<" => left < right,
+                            "<=" => left <= right,
+                            ">" => left > right,
+                            ">=" => left >= right,
+                            _ => {
+                                return Err(Error::new(
+                                    guard.at,
+                                    "E_CONST",
+                                    "invalid static comparison",
+                                ))
+                            }
+                        };
+                        self.bindings(if selected { yes } else { no }, result, true)?;
+                    }
+                    Generate::Indexed(indices, binding) => {
+                        result.push(self.binding(binding, indices)?)
+                    }
+                }
+            } else if generated {
+                result.push(self.binding(item, &[])?);
+            } else {
+                result.push(item.clone());
+            }
+        }
+        Ok(())
+    }
+
+    fn binding(&mut self, item: &Binding, indices: &[Expr]) -> Result<Binding> {
+        let mut item = item.clone();
+        let mut bytes = 0;
+        let name = match &mut item {
+            Binding::Let(name, e) => {
+                self.substitute(e)?;
+                name
+            }
+            Binding::TypedLet(name, ty, e) => {
+                if let syntax::Type::Uint(width) = ty {
+                    self.substitute(width)?;
+                }
+                self.substitute(e)?;
+                name
+            }
+            Binding::Instance(call) => {
+                bytes += call.module.text.len();
+                for (pin, arg) in call.params.iter_mut().chain(&mut call.inputs) {
+                    bytes += pin.text.len();
+                    self.substitute(arg)?;
+                }
+                &mut call.name
+            }
+            _ => {
+                return Err(Error::new(
+                    self.builder.design.at,
+                    "E_SYNTAX",
+                    "only let and inst can be generated",
+                ))
+            }
+        };
+        if self.active.contains_key(&name.text) {
+            return Err(Error::new(
+                name.at,
+                "E_DUP",
+                format!("binding shadows loop index {}", name.text),
+            ));
+        }
+        if !indices.is_empty() {
+            let indices = indices
+                .iter()
+                .map(|e| self.substituted(e))
+                .collect::<Result<Vec<_>>>()?;
+            name.text = self.builder.indexed_name(&name.text, &indices)?;
+        }
+        self.used.charge(
+            Budget {
+                bindings: 1,
+                bytes: bytes + name.text.len(),
+                ..Budget::default()
+            },
+            name.at,
+        )?;
+        Ok(item)
+    }
+}

@@ -2,6 +2,8 @@
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
 mod connections;
 mod imports;
+#[cfg(feature = "experimental-generate")]
+use crate::elab::generate::{Budget, Expanded};
 use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
@@ -53,6 +55,8 @@ pub struct Project {
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
+    #[cfg(feature = "experimental-generate")]
+    expanded: Option<Expanded>,
     pub design: crate::ir::Design,
     pub(crate) constants: Params,
     pub(crate) forward: bool,
@@ -125,6 +129,10 @@ impl Build {
     }
 
     pub(crate) fn module(&self, symbol: &str) -> &Module {
+        #[cfg(feature = "experimental-generate")]
+        if let Some(expanded) = &self.definitions[symbol].expanded {
+            return &expanded.module;
+        }
         self.sources[&self.definitions[symbol].design.module]
             .parse()
             .expect("checked source")
@@ -416,6 +424,8 @@ impl Project {
         next.index(sources.files, top_path, old, sources.libraries)?;
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
+            #[cfg(feature = "experimental-generate")]
+            budget: Budget::default(),
             next,
             old,
             clean,
@@ -476,6 +486,8 @@ struct Request {
 }
 
 struct Frame {
+    #[cfg(feature = "experimental-generate")]
+    expanded: Option<Expanded>,
     builder: Builder,
     symbol: String,
     path: String,
@@ -486,6 +498,8 @@ struct Frame {
 }
 
 struct Walk<'a> {
+    #[cfg(feature = "experimental-generate")]
+    budget: Budget,
     next: Build,
     old: Option<&'a Build>,
     clean: BTreeSet<String>,
@@ -604,12 +618,32 @@ impl Walk<'_> {
             if self.clean.contains(previous)
                 && old.definitions[previous].design.parameters == builder.design.parameters
             {
+                #[cfg(feature = "experimental-generate")]
+                let start = self.next.order.len();
                 self.next.import(old, previous, &symbol);
+                // Charge each imported specialization exactly once, including
+                // the children reused transitively through this definition.
+                #[cfg(feature = "experimental-generate")]
+                for key in &self.next.order[start..] {
+                    let def = &self.next.definitions[key];
+                    if let Some(expanded) = &def.expanded {
+                        self.budget
+                            .charge(expanded.used, def.design.at)
+                            .map_err(|e| {
+                                locate(e, &def.design.source)
+                                    .in_instance(&path, &def.design.parameters)
+                            })?;
+                    }
+                }
                 return Ok(symbol);
             }
         }
         builder.images = Arc::clone(&self.next.images);
         builder.prepare(m)?;
+        #[cfg(feature = "experimental-generate")]
+        let expanded = builder.expand(m, &path, &mut self.budget)?;
+        #[cfg(feature = "experimental-generate")]
+        let m = expanded.as_ref().map_or(m, |e| &e.module);
         let mut requests = Vec::new();
         let mut names = BTreeMap::new();
         for binding in m.blocks.iter().flat_map(|b| &b.bindings) {
@@ -642,6 +676,8 @@ impl Walk<'_> {
         }
         self.active.insert(m.name.text.clone());
         self.stack.push(Frame {
+            #[cfg(feature = "experimental-generate")]
+            expanded,
             builder,
             symbol: symbol.clone(),
             path,
@@ -655,6 +691,8 @@ impl Walk<'_> {
 
     fn finish(&mut self, frame: Frame) -> Result<()> {
         let m = frame.source.parse()?;
+        #[cfg(feature = "experimental-generate")]
+        let m = frame.expanded.as_ref().map_or(m, |e| &e.module);
         let children = frame
             .children
             .iter()
@@ -680,6 +718,8 @@ impl Walk<'_> {
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
+                #[cfg(feature = "experimental-generate")]
+                expanded: frame.expanded,
                 design,
                 constants,
                 forward,

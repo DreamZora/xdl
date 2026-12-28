@@ -13,6 +13,7 @@ profile-replay = []
 llvm-orc = []
 # Compatibility with the isolated pre-adoption builds.
 experimental-local-types = ["local-types"]
+experimental-generate = ["local-types"]
 experimental-word-ops = ["word-ops"]
 experimental-product = ["full-product"]
 experimental-data = ["local-types"]
