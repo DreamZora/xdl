@@ -1,0 +1,4 @@
+kind = "related"
+source = "tx_clk"
+target = "rx_clk"
+reason = "The fixture aligns the rising edges at time zero and uses two ideal primary clocks."
