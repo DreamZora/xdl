@@ -1,0 +1,1187 @@
+{
+  "channels": {
+    "async_fifo": {
+      "ambiguous": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "AsyncFifo",
+        "message": "expected an identifier, got send (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "async_fifo.xdl",
+          "line": 8
+        },
+        "secondary": null
+      },
+      "ir": "5d5819323371977fed5fbd58a4751fe017397d37f0072cf5d5bffa87e783e4cc",
+      "mixed": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "AsyncFifo",
+        "message": "expected an identifier, got send (reserved word). Try 'send_data'",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "async_fifo.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "outputs": {
+        "gates": {
+          "lines": 1914,
+          "sha256": "b125761d629863d4be22c1aaef4ccc53c8cbdfc13e6126afa83d9fcaa54c2185"
+        },
+        "rtlil": {
+          "lines": 579,
+          "sha256": "020b87d05c43d5327aa261e8add2497f58936678c0541f83aae0c297a398d4df"
+        },
+        "sv": {
+          "lines": 90,
+          "sha256": "f7a3c3e30df9a12386d867a4057eff4f4c62b97d18e130663a745a5727e2a3c0"
+        },
+        "v": {
+          "lines": 99,
+          "sha256": "1cb5550ee025832126b9b59f33d45b9d3f99132289ddf68c24ecb1ed7852535b"
+        }
+      },
+      "references": [
+        {
+          "column": 19,
+          "end_column": 28,
+          "line": 12
+        }
+      ]
+    },
+    "event": {
+      "ambiguous": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "EventBridge",
+        "message": "expected an identifier, got send (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "event.xdl",
+          "line": 8
+        },
+        "secondary": null
+      },
+      "ir": "c4d54c47f2f88d031fbd3970e3088664d70b3843eae56b432deb96210bb90847",
+      "mixed": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "EventBridge",
+        "message": "expected an identifier, got send (reserved word). Try 'send_data'",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "event.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "outputs": {
+        "gates": {
+          "lines": 318,
+          "sha256": "a2194de72c46445d3c6460db52140c38fc1626d1ef17d693d42b05df863d97c7"
+        },
+        "rtlil": {
+          "lines": 357,
+          "sha256": "457b1f130818c20554a8fff19c02a0deabf37b7d49a644eec2820e8823fd2448"
+        },
+        "sv": {
+          "lines": 68,
+          "sha256": "f605d47b4d153b51cb2c4ea702e701532babed94e12db84bb89f9fe606fb2d4f"
+        },
+        "v": {
+          "lines": 70,
+          "sha256": "ab59ce2c5bd891813f900a01dbd8c5afd9fb16e6359e00f0d93e85006b4d9f2f"
+        }
+      },
+      "references": [
+        {
+          "column": 19,
+          "end_column": 28,
+          "line": 12
+        }
+      ]
+    }
+  },
+  "declarations": {
+    "conv/Quant": {
+      "context": "parsed",
+      "first": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Quant",
+        "message": "expected an identifier, got channel (reserved word). Try 'channel_data' and check callers of this port",
+        "params": {},
+        "primary": {
+          "column": 37,
+          "end_column": 44,
+          "file": "Quant.xdl",
+          "line": 3
+        },
+        "secondary": null
+      },
+      "hardware": {
+        "cells": {},
+        "graph": "62bfff6fbeb9c81f8224b2d6f01c441571625827c6523856df7fb75bcd792009",
+        "nodes": {
+          "!": 1,
+          "!=": 1,
+          "&": 4,
+          "+%": 4,
+          "-%": 2,
+          "<": 1,
+          "==": 4,
+          ">": 1,
+          "bit_at": 4,
+          "cat": 2,
+          "const": 15,
+          "mux": 7,
+          "ref": 34,
+          "slice": 3,
+          "|": 1
+        },
+        "outputs": {
+          "channel_data": {
+            "gates": "ab7964fc2be094c4965e864c786dde95f7b204938b0142707e1ab2ceab9278dc",
+            "rtlil": "ae8ee02bdb47b3df56cae0a096ca4768ced9b4fabe5bed828c2e2cdc35ac6406",
+            "sv": "46eb60b4f9ffc573bfff6de6e3e9030b133f40ec8a207838e08227e3ba83adf6",
+            "v": "3eb03c6e44c47b635b5f83a62a783c5967885fb37c1c3f42cbc28b6d97f8f6fb"
+          },
+          "lane": {
+            "gates": "fa40e241b807ac94a03dde927a1559aee8fc6639305c5a669ba2545e27e18469",
+            "rtlil": "aae9eb1e69ea5d3f092a28bd8694fa6d76256d3a85b927cad3a6df724c7686ab",
+            "sv": "c1c87dfea7564c03802171b26e7ccaa9c96699067a61582c14c34b7e1b16c7e4",
+            "v": "31942a4fafd568475c8dd20896ea2e12d817665dbdbd30ced93dabc56fd3c304"
+          }
+        },
+        "trace": null
+      },
+      "reduced": "parsed",
+      "sites": 5
+    },
+    "dsp/Cordic": {
+      "context": "parsed",
+      "first": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Cordic",
+        "message": "expected an identifier, got accept (reserved word). Try 'accept_data'",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 19,
+          "file": "Cordic.xdl",
+          "line": 17
+        },
+        "secondary": null
+      },
+      "hardware": {
+        "cells": {},
+        "graph": "a996469a4ca18dd5fac3a0f202784ca99fae679aabb5cedd2827e50bd3567b48",
+        "nodes": {
+          "&": 3,
+          "+%": 4,
+          "-%": 4,
+          "==": 21,
+          "bit_at": 6,
+          "cat": 9,
+          "const": 51,
+          "mux": 36,
+          "ref": 119,
+          "slice": 13,
+          "|": 5
+        },
+        "outputs": {
+          "accept_data": {
+            "gates": "c7c8212f8e04be41274eb2fca118ec7d08b058ad89023993771e6ac74b1a024d",
+            "rtlil": "ebce7e87ccab7e5bc4343dea318269f1f0111f0c252a8c405d229726ca396aef",
+            "sv": "e8bb6a6f5f42778894400fcb9b8a00f55ebd4e015a030dc0ec53f59ab0e75f16",
+            "v": "e47a6e273537c80c5207449f2b30b77d3f4b6be2a1cc268765b2bb75a1175f5b"
+          },
+          "launch": {
+            "gates": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016",
+            "rtlil": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1",
+            "sv": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b",
+            "v": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e"
+          }
+        },
+        "trace": null
+      },
+      "reduced": "parsed",
+      "sites": 5
+    },
+    "rle/Rle": {
+      "context": "parsed",
+      "first": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Rle",
+        "message": "expected an identifier, got send (reserved word). Try 'send_data'",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "Rle.xdl",
+          "line": 19
+        },
+        "secondary": null
+      },
+      "hardware": {
+        "cells": {},
+        "graph": "e85831081afcc46ad6975ea2392f1805bdd880e23a94d14733f0f00172263ad1",
+        "nodes": {
+          "!": 6,
+          "!=": 3,
+          "&": 11,
+          "+%": 2,
+          "==": 4,
+          "const": 17,
+          "mux": 13,
+          "ref": 64,
+          "|": 5
+        },
+        "outputs": {
+          "pop": {
+            "gates": "bba3feb798ea2e25329f8bc741ebe19ab0faaf97476f6a9707f457e47c533753",
+            "rtlil": "1b261f456632d33c2c390743ec67c877d0d63e395413c790026862decc17d1b3",
+            "sv": "c291966756561b64c0db483ba8fe0e722dbdbe0be059879100a89997f30f4d36",
+            "v": "0a54006a8eb774a2ee617fbe94084357b31948fae028377ae138f05ff432609f"
+          },
+          "send_data": {
+            "gates": "8e9502486c30bea82a44306ed134532494c10e33cc0e6392585eb17e7e64ee09",
+            "rtlil": "3a451dffa92f6ea11a610e98609ed22e131e3605a3f325080a548b584931c0c3",
+            "sv": "458f0438dce1dc63bc8afe79e0b19b84ca4d88847efccf58cfbd00cf8ed4163a",
+            "v": "81037afc2aa2ff777079a2c31569468d8bc4f02d04434c4e2c8339078d6a41fc"
+          }
+        },
+        "trace": null
+      },
+      "reduced": "parsed",
+      "sites": 5
+    },
+    "window/Window": {
+      "context": "E_NAME",
+      "first": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Window",
+        "message": "expected an identifier, got from (reserved word). Try 'from_data'",
+        "params": {},
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "Window.xdl",
+          "line": 24
+        },
+        "secondary": null
+      },
+      "hardware": {
+        "cells": {},
+        "graph": "8089e7d0e6866ae51109c20c21e8a0f250b75dc7df5a42153badaa2fb7d79395",
+        "nodes": {
+          "!": 1,
+          "&": 7,
+          "+%": 2,
+          "-%": 2,
+          "==": 2,
+          ">=": 5,
+          "cat": 5,
+          "const": 28,
+          "mux": 17,
+          "ref": 73,
+          "slice": 3,
+          "|": 1
+        },
+        "outputs": {
+          "from_data": {
+            "gates": "8fb0b6b37f9b8682833cfc58dc788286e299a4d4f4f13c8faeaf40b3a4e61a08",
+            "rtlil": "d485310b0215b885f97f9698471996f294b00bb29d855d13cb4f6dab70196b55",
+            "sv": "0da493a2e82b8a7b46372fd70410103ffc6ac6067309e38d9dc0dcddb9b2deb6",
+            "v": "1b29bd8bf37dbfe494c5b644287024adc9edba12c85f1d8d361f062b348e0a4d"
+          },
+          "take": {
+            "gates": "04986bf2f123e42ab5e015bf138978143630c27844868052c0bb3c22fb5d6f18",
+            "rtlil": "d2b5718389448a54f69abaa8dba73afcff4a1275ea0ca852a075ffa8757510f8",
+            "sv": "ec4818eae9eccef55a9a7eef29fb43cbb138739fbae725c5da47fe2ce61a23f6",
+            "v": "1827cfb4977cf2af001cab1a829ee2d11f0689021513fdefcbe90a9b92349480"
+          }
+        },
+        "trace": null
+      },
+      "reduced": "parsed",
+      "sites": 9
+    }
+  },
+  "holdout": {
+    "cells": {
+      "offer": {
+        "$_AND_": 52,
+        "$_MUX_": 47,
+        "$_NOT_": 19,
+        "$_OR_": 39,
+        "$_SDFFE_PP0N_": 2,
+        "$_SDFFE_PP0P_": 57,
+        "$_SDFFE_PP1P_": 3,
+        "$_SDFF_PP0_": 8,
+        "$_XOR_": 4
+      },
+      "send_data": {
+        "$_AND_": 52,
+        "$_MUX_": 47,
+        "$_NOT_": 19,
+        "$_OR_": 39,
+        "$_SDFFE_PP0N_": 2,
+        "$_SDFFE_PP0P_": 57,
+        "$_SDFFE_PP1P_": 3,
+        "$_SDFF_PP0_": 8,
+        "$_XOR_": 4
+      },
+      "valid_out": {
+        "$_AND_": 52,
+        "$_MUX_": 47,
+        "$_NOT_": 19,
+        "$_OR_": 39,
+        "$_SDFFE_PP0N_": 2,
+        "$_SDFFE_PP0P_": 57,
+        "$_SDFFE_PP1P_": 3,
+        "$_SDFF_PP0_": 8,
+        "$_XOR_": 4
+      }
+    },
+    "graph": "12abdb3d832a7cad5d519260efcd2b8033db916961936f1f9a26621dab498132",
+    "nodes": {
+      "!": 7,
+      "&": 13,
+      "+%": 2,
+      "<": 1,
+      "==": 3,
+      "bit_at": 2,
+      "cat": 1,
+      "const": 21,
+      "mux": 16,
+      "ref": 105,
+      "slice": 1,
+      "|": 9
+    },
+    "outputs": {
+      "offer": {
+        "gates": "582fd935c4cf01f7bfeb0b796239686cad08fcdf144ded6c0163c3b0d466bf01",
+        "rtlil": "36f76bf5462ee6cd7d5dfc692102242e28bb241f89c8b1ce0d713473455ec8de",
+        "sv": "b92467446799368205401dbbe3f3239340c5fc104f0d452426b6cafa724f2633",
+        "v": "cf55f99ace557171641e010c76d7d9315b806d4019cb365823cdb60e2b5f04b5"
+      },
+      "send_data": {
+        "gates": "7ac98aec4e66ecf91ec27d2026afc3555712e9da6cc477cfe8186f14ff3e7ee4",
+        "rtlil": "14e21fe06b6db3a03cbf1f7f6a9731314043e6dcd89d7bce5a4b0ad0299c2141",
+        "sv": "223e63997e0985591a0e085532611bfaf41664321012c3bcec6fafccb7c488a6",
+        "v": "f283b7f95920954fbfae2408e14b27a0740da5cf247b2db1c9d7bd12d7a70b7a"
+      },
+      "valid_out": {
+        "gates": "83ca12323f06ca15a133555a26a8ffe5d857c9f1c3f850c220b339d18af5879b",
+        "rtlil": "0ff1d755bb762a2884569aa523d0e953c2946430c188360218022a66505cbb9f",
+        "sv": "7cf7f85e6536f2a6a3a83a8aabbfc8776faea275884a85a67f26156c9e37b4cc",
+        "v": "60ae91a3e386cce14b2028071bbeb6c525cab822c3e703f98541513e8b109fa5"
+      }
+    },
+    "trace": {
+      "samples": 4104,
+      "score": {
+        "accepted": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          [
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198
+          ]
+        ],
+        "alternations": 128,
+        "completed": [
+          [
+            0,
+            1,
+            2,
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          [
+            128,
+            129,
+            130,
+            131,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198
+          ]
+        ],
+        "dropped": [
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            132,
+            133,
+            134
+          ]
+        ],
+        "longest_stall": 29,
+        "simultaneous": 132
+      },
+      "trace": "e4033dad0d3432c7cd2bdc9337b07f8f9d88cf991aca84eca00d58d3eacad685"
+    }
+  },
+  "logical": "52c3cea3416ea7514dfdd1eb931e483c013cbf060ecbed4b189df8af912ed862",
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "patch": {
+    "first": {
+      "checked": false,
+      "first": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "PatchTop",
+        "message": "expected an identifier, got accept (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 49,
+          "end_column": 55,
+          "file": "PatchTop.xdl",
+          "line": 16
+        },
+        "secondary": null
+      },
+      "next": {
+        "code": "E_RESET",
+        "event": null,
+        "instance": "PatchTop.flow",
+        "message": "reset used as data in PatchFlow {} in instance PatchTop.flow called from PatchTop.xdl:9:14",
+        "params": {},
+        "primary": {
+          "column": 22,
+          "end_column": 25,
+          "file": "PatchFlow.xdl",
+          "line": 12
+        },
+        "secondary": {
+          "column": 14,
+          "end_column": 18,
+          "file": "PatchTop.xdl",
+          "line": 9
+        }
+      },
+      "snapshot": {
+        "PatchBank.xdl": "fc193a3784a381e90622bd4c394870d14d8b0bf4cabb35111c58b9b734d3dbd7",
+        "PatchFlow.xdl": "e1c5f8c95d4d63dd989e7285eaaa96211277970194db1280fc166c8ab64bd61b",
+        "PatchTop.xdl": "e6e7899125d10e95221d348763c17e57b296333d0fb9235ff1a8911fa147486c"
+      },
+      "unverified": {
+        "callers": [
+          {
+            "instance": "flow",
+            "site": {
+              "column": 49,
+              "end_column": 55,
+              "file": "PatchTop.xdl",
+              "line": 16
+            }
+          }
+        ],
+        "declaration": {
+          "column": 28,
+          "end_column": 34,
+          "file": "PatchFlow.xdl",
+          "line": 4
+        },
+        "drive": {
+          "column": 15,
+          "end_column": 21,
+          "file": "PatchFlow.xdl",
+          "line": 21
+        },
+        "original": "accept",
+        "proposed": "accept_data"
+      }
+    },
+    "history": {
+      "first": "75931dd75d441c44789eebe7b3fd6dbfbb5aaade1592c72ee6d332d8465aea99",
+      "initial": "d777b9eef5cc4d562ee515475534eb44d8acc3cbd120f65e3185dccd92fa9bc8",
+      "modified": "832d8618ec7d08a54aa5ab5ed6faf2cd3240899dd28bcb7e0d48a6dd0e3bad7c",
+      "renamed": "5b050c298a8b5dad2965f53c9e93cca7f190c143534898d06a7bd4ad19e09a9e"
+    },
+    "initial": {
+      "hardware": {
+        "cells": {
+          "accept_data": {
+            "$_AND_": 35,
+            "$_DFFE_PP_": 88,
+            "$_MUX_": 144,
+            "$_NOT_": 8,
+            "$_OR_": 14,
+            "$_SDFFE_PP0P_": 1
+          },
+          "rd_fire": {
+            "$_AND_": 35,
+            "$_DFFE_PP_": 88,
+            "$_MUX_": 144,
+            "$_NOT_": 8,
+            "$_OR_": 14,
+            "$_SDFFE_PP0P_": 1
+          }
+        },
+        "graph": "9f8d6fb851226c64eec1f8aed4afcbc7e1a532ba74fcf955c21f55cabaff1744",
+        "nodes": {
+          "!": 5,
+          "&": 5,
+          ">=": 1,
+          "const": 4,
+          "mux": 6,
+          "ref": 50,
+          "|": 1
+        },
+        "outputs": {
+          "accept_data": {
+            "gates": "47dbe06fee648c1e64cea2b72d54602b5407f41b10580576ffc8b9d7c2bc26b1",
+            "rtlil": "9714b8ce1fae151ad8ba2520a6a806e4703426731a8622c5bbc1d88fa97946e3",
+            "sv": "ea69c40af24f2578380c470c9d0482b571f990843331e1f70b5a957b493bf547",
+            "v": "5832b33f35c8dc7d0aaf62f55cc11d4f31133b03db1a5c29c2188cbe17d5a2a1"
+          },
+          "rd_fire": {
+            "gates": "ae1f514f5fc659a6b662918b2846f03f213e13e59fd98539edda0f8083ec131f",
+            "rtlil": "772ac8661dd8e5c30620f8f098ef24a31d7398aa797fafac53f61e664cea18d5",
+            "sv": "1920331f06b7cebdcf200a19f5fb366d229b404bca62f0eadd4d6314c4669120",
+            "v": "2fc1ea83b4d9c065346c727b4253f57bc28ff58b3be571746f82183fc99d05e6"
+          }
+        },
+        "trace": {
+          "events": 2103,
+          "trace": "ec0640368c1379ae1ec406e6e811c3c65910655a97edaa1f76913e9053d6b8a9"
+        }
+      },
+      "result": {
+        "checked": true,
+        "first": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "PatchTop",
+          "message": "expected an identifier, got accept (reserved word)",
+          "params": {},
+          "primary": {
+            "column": 49,
+            "end_column": 55,
+            "file": "PatchTop.xdl",
+            "line": 18
+          },
+          "secondary": null
+        },
+        "review": {
+          "callers": [
+            {
+              "instance": "flow",
+              "site": {
+                "column": 49,
+                "end_column": 55,
+                "file": "PatchTop.xdl",
+                "line": 18
+              }
+            }
+          ],
+          "declaration": {
+            "column": 34,
+            "end_column": 40,
+            "file": "PatchFlow.xdl",
+            "line": 4
+          },
+          "drive": {
+            "column": 15,
+            "end_column": 21,
+            "file": "PatchFlow.xdl",
+            "line": 22
+          },
+          "original": "accept",
+          "proposed": "accept_data"
+        },
+        "snapshot": {
+          "PatchBank.xdl": "893aada9be8b06752a8c394f1aff55ae75b48bc126c49a333c047a419c008952",
+          "PatchFlow.xdl": "49b31f31d09de03503231fe71cc0610940e82f0310478c3ce12f261cc873aea7",
+          "PatchTop.xdl": "dd22d3bb8bf7d9b17e38b08da61d7f05b85db8247b1946439a716cdfed072dab"
+        }
+      }
+    },
+    "modified": {
+      "hardware": {
+        "cells": {
+          "accept_data": {
+            "$_AND_": 64,
+            "$_DFFE_PP_": 89,
+            "$_MUX_": 156,
+            "$_NOT_": 21,
+            "$_OR_": 39,
+            "$_SDFFE_PP0P_": 1,
+            "$_XOR_": 3
+          },
+          "rd_fire": {
+            "$_AND_": 64,
+            "$_DFFE_PP_": 89,
+            "$_MUX_": 156,
+            "$_NOT_": 21,
+            "$_OR_": 39,
+            "$_SDFFE_PP0P_": 1,
+            "$_XOR_": 3
+          }
+        },
+        "graph": "f7b163f55ebabf702cf76b09bb58c57da6693dd5f71e772a31879d355ba15b34",
+        "nodes": {
+          "!": 6,
+          "!=": 1,
+          "&": 12,
+          "==": 1,
+          ">=": 1,
+          "^": 1,
+          "const": 6,
+          "mux": 9,
+          "ref": 75,
+          "|": 2
+        },
+        "outputs": {
+          "accept_data": {
+            "gates": "4790ed341e44ddfe80313f367bbe9d378886575895f4ece3cb5ed2f761923e0f",
+            "rtlil": "7950894d6804017fd00cf4a13c0a1eaf12ff7bb1706568e7113434450084b070",
+            "sv": "11754c1b7cac95c4da6be6d9418ae5714d3d40cd6c43a7da8d0f704674cffda3",
+            "v": "5ee30e0bb97718a16cf688aa360915b854d33f07191d81d5ea4f2dd065520afc"
+          },
+          "rd_fire": {
+            "gates": "24eb3b44976dd276b44df32b32304b202d959365cba18718d7a294d93397ef58",
+            "rtlil": "f69b61ab287c3ee7fde2662d773b94a47b5e5b8f7922f35a080cea18df1c784c",
+            "sv": "45039beb5987d25bcf515346712996038a1ba43910df591cc6e8c030d15e73c6",
+            "v": "5a6b22d0ca8120b39e3da0f3ccc74d37d03d40ef3ff9d50aea16cf50b31329b2"
+          }
+        },
+        "trace": {
+          "events": 2103,
+          "trace": "f974c3837be04121a2f0ace547a527d98bfd9def4bcc5ee2d14f00a41d5e4474"
+        }
+      },
+      "result": {
+        "checked": true,
+        "first": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "PatchTop",
+          "message": "expected an identifier, got accept (reserved word)",
+          "params": {},
+          "primary": {
+            "column": 49,
+            "end_column": 55,
+            "file": "PatchTop.xdl",
+            "line": 24
+          },
+          "secondary": null
+        },
+        "review": {
+          "callers": [
+            {
+              "instance": "flow",
+              "site": {
+                "column": 49,
+                "end_column": 55,
+                "file": "PatchTop.xdl",
+                "line": 24
+              }
+            }
+          ],
+          "declaration": {
+            "column": 34,
+            "end_column": 40,
+            "file": "PatchFlow.xdl",
+            "line": 5
+          },
+          "drive": {
+            "column": 15,
+            "end_column": 21,
+            "file": "PatchFlow.xdl",
+            "line": 26
+          },
+          "original": "accept",
+          "proposed": "accept_data"
+        },
+        "snapshot": {
+          "PatchBank.xdl": "720ea272744849a46fe043b38641b27fe0085bed272cb06bc98b8dae6964e3af",
+          "PatchFlow.xdl": "57dcf52267575271a5305cdc523594b59daa61a68ff5c9628980ba822e9f348a",
+          "PatchTop.xdl": "f608fe2cd776f50d8bf714593e6f1e620057b8dceea2544b21a17bfb7bbccf36"
+        }
+      }
+    }
+  },
+  "pins": {
+    "accept": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got accept (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 69,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "78f0165198ca19e2de2ab43064b8f8d0be34ec04f866a3e6106d809dbb6c4795",
+        "rtlil": "fc7d63d824d90d7ed7184c2adf7a76077cc3c571743938cd6586044875611224",
+        "sv": "e4c257774b515867425cf0d46abe83b0e90e0b51c6d4d90ba248fd157edf1272",
+        "v": "e4c257774b515867425cf0d46abe83b0e90e0b51c6d4d90ba248fd157edf1272"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'accept')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'accept')"
+      }
+    },
+    "async_fifo": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got async_fifo (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 73,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "4a5638135d72a69f5f431d0276141e8fc625f5bc0b956cae53e15e2db0afb6d0",
+        "rtlil": "2ebbc83ef8c53f852e0c3913bc52ad7ba6401006b742a2114fc2343f261ec066",
+        "sv": "da4804dc2237d6c405afd9b80997361c7de82a1f8ead486e1702f125f0fe239c",
+        "v": "da4804dc2237d6c405afd9b80997361c7de82a1f8ead486e1702f125f0fe239c"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'async_fifo')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'async_fifo')"
+      }
+    },
+    "channel": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got channel (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 70,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "c212b59e1e8fa5296683818d75b62ddf881354e7dcecb5570ebec8d110a1c10c",
+        "rtlil": "47aae86e281b3a1d6988023401b9411a0a7779c07b93adbc4ef7667c7e6c7e8f",
+        "sv": "ec3df79580cd289d69a011be7a85603c8335f0e16d930d5656ff3c85a6fa8848",
+        "v": "ec3df79580cd289d69a011be7a85603c8335f0e16d930d5656ff3c85a6fa8848"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'channel')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'channel')"
+      }
+    },
+    "event_bridge": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got event_bridge (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 75,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "7678576c3609de6cca4d774b70543d66970c0003b45a28bce1693e7a88cb95cf",
+        "rtlil": "377226c851aca10c1decd49e0c81e4598d9d965cfaf8bde1f54380a64e65e318",
+        "sv": "c31241ea9d745ecaf8409ac4105eda6aa1a01698ea5e169c6ddf5a116ffe3da0",
+        "v": "c31241ea9d745ecaf8409ac4105eda6aa1a01698ea5e169c6ddf5a116ffe3da0"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'event_bridge')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'event_bridge')"
+      }
+    },
+    "from": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got from (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 67,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "6553bb4aa18588e708faf89c11569b4a2f059ffac6d620ae32035bd9e656a278",
+        "rtlil": "a03de2c61966b9324c43099b8d54e7796a7f95730fc687b18f5b3d64ce86db5c",
+        "sv": "e1536a2affffbff1325c1a974101e7bbf18c80623945b30671f510f8008d2500",
+        "v": "e1536a2affffbff1325c1a974101e7bbf18c80623945b30671f510f8008d2500"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'from')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'from')"
+      }
+    },
+    "send": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got send (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 67,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "d4cdcc1cf59695a027abc10ba0943e5a60e396d88a374622be13ae2b98735ef1",
+        "rtlil": "d57ede70829af14e6760a57ee739a20b14dc4ff30ee99401da853a5aab64b5f3",
+        "sv": "c10a66d4f59d70877e1f68f9a4db4ad85b148e710b9035d6f6c5facccff99ef4",
+        "v": "c10a66d4f59d70877e1f68f9a4db4ad85b148e710b9035d6f6c5facccff99ef4"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'send')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'send')"
+      }
+    },
+    "to": {
+      "current": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Parent",
+        "message": "expected an identifier, got to (reserved word)",
+        "params": {},
+        "primary": {
+          "column": 63,
+          "end_column": 65,
+          "file": "Parent.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reduced": {
+        "gates": "6384a907f464eb485e294a0099f0cf234afa67d5aad5460b3113bc6fc83d6f88",
+        "rtlil": "45343ecdfe0c3894621fc3c500ff5df4d3143b06bbbe44c34ee646fbc98e1c97",
+        "sv": "bc9d4bbf6a3be362189f0b40bd4eb50b861462f32f7c0f227fb861941a357330",
+        "v": "bc9d4bbf6a3be362189f0b40bd4eb50b861462f32f7c0f227fb861941a357330"
+      },
+      "restricted": {
+        "declaration": "1:27: E_NAME: expected an identifier (at 'to')",
+        "selection": "1:63: E_NAME: expected an identifier (at 'to')"
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
