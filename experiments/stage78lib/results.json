@@ -1,0 +1,1189 @@
+{
+  "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+  "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "files": 623,
+  "generated": {
+    "AxiBridge.fork": {
+      "AxiBridge.tx": "std$queues$$XFork2$W$36"
+    },
+    "AxiDevice.both": {
+      "AxiDevice.ack": "std$queues$$XDelay$W$2$N$1",
+      "AxiDevice.address": "std$queues$$XSkid$W$32",
+      "AxiDevice.payload": "std$queues$$XSkid$W$36",
+      "AxiDevice.result": "std$queues$$XDelay$W$34$N$1"
+    },
+    "EdgeMask.all": {
+      "EdgeMask.display": "std$queues$$XFork2$W$16",
+      "EdgeMask.filter.stage": "std$queues$$XDelay$W$15$N$1",
+      "EdgeMask.limits": "std$queues$$XSkid$W$8",
+      "EdgeMask.match": "std$queues$$XJoin2$A$15$B$8"
+    },
+    "Fabric.join": {
+      "Fabric.box0.pair_slot": "std$queues$$XJoin2$A$35$B$36",
+      "Fabric.box1.pair_slot": "std$queues$$XJoin2$A$35$B$36"
+    },
+    "VideoEdge.delay": {
+      "VideoEdge.stage": "std$queues$$XDelay$W$15$N$1"
+    }
+  },
+  "inputs": {
+    "experiments/narrow_fix/current17.json": "4e586f761de3e4a992b9fb7e77df144df19f6607bd8072b1d78a9ad67d7ca87b",
+    "experiments/stage46g/results.json": "61fda8968cdc5776bfb3e77bed6444844d381fa7e05d66c37bd6c49daee6ddc3",
+    "experiments/stage75/contracts.md": "37156cd122e69b75671a5d1400447c64eb4fe7a0a1c71928a03d448581dc16ba"
+  },
+  "projects": {
+    "17/BufferedRle": {
+      "direct": {
+        "XFifo$W$17$D$3": 1
+      },
+      "netmap": "47d6a2552e8258687e0d1be92476ff71cb7cd9ff13b0958c02aa2297986977b7"
+    },
+    "17/Conv": {
+      "direct": {
+        "XExtend$W$32$E$2": 1,
+        "XNarrow$W$26$N$8": 1
+      },
+      "netmap": "a49889ff733af360bc2e61427ebf3f5fcdb8eeeb3ed02c30869eb370c4a9799d"
+    },
+    "17/Fabric": {
+      "direct": {
+        "XStored$W$12": 4
+      },
+      "netmap": "03923692221ba3d60ca57fd092043b0587f0c73d13a77be1cd9a6be1697ff3ab"
+    },
+    "17/Fft4": {
+      "direct": {
+        "XExtend$W$8$E$1": 16,
+        "XNarrow$W$9$N$8": 16
+      },
+      "netmap": "73d32125edf6e6ebcd368e18f95b7bb9fe8766e04b1786114d1d28e553db5b3d"
+    },
+    "17/RoundRobinTx": {
+      "direct": {
+        "XRoundRobin$W$8": 1
+      },
+      "netmap": "b71604abc5d866fb2f7c0154da698e2f5c9a2530ee7f84888be665f4565b46cb"
+    },
+    "26/Fir5": {
+      "direct": {
+        "std$numeric$$XExtend$W$16$E$3": 5,
+        "std$numeric$$XNarrow$W$13$N$8": 1,
+        "std$numeric$$XRoundEven$W$19$F$7": 1
+      },
+      "netmap": "5d71ad33d24cd7edcfcb3f4636b56b550f8dee7450a0298e7c86a344089a9864"
+    },
+    "26/VideoEdge": {
+      "direct": {
+        "std$numeric$$XExtend$W$8$E$3": 8
+      },
+      "netmap": "908357d4508ef2555f8e7ad9a87ae77f8edff4ca3fa86c6ef07f9bdee9c9516a"
+    },
+    "46b/Cordic": {
+      "direct": {
+        "std$coding$$XMux$N$4$W$24": 5,
+        "std$coding$$XOneHotDecode$N$4": 1
+      },
+      "netmap": "7d15f5871d762719a4749d79c0ca0b6ae2579573c0e2c0d0529b0446150b2838"
+    },
+    "46b/Lane32": {
+      "direct": {
+        "std$coding$$XMux$N$2$W$16": 1,
+        "std$coding$$XMux$N$4$W$8": 1,
+        "std$coding$$XOneHotDecode$N$4": 1
+      },
+      "netmap": "b42052a56f0586823edd5b40d03264b87d6cc48dd865070fe7344af8e8e00333"
+    },
+    "46d/Alu32": {
+      "direct": {
+        "std$math$$XAddCarry$W$32": 1,
+        "std$math$$XShift$W$32": 1,
+        "std$math$$XSignedOrder$W$32": 1,
+        "std$math$$XSubBorrow$W$32": 1
+      },
+      "netmap": "967764ccd6951591be911eee9347e33e51754edd66c3dfdcc65c860128cc971d"
+    },
+    "46d/Fft4": {
+      "direct": {
+        "std$math$$XAddCarry$W$8": 8,
+        "std$math$$XSubBorrow$W$8": 8,
+        "std$numeric$$XNarrow$W$9$N$8": 8,
+        "std$numeric$$XRoundEven$W$9$F$1": 16
+      },
+      "netmap": "e9145d475596c22e269b71e67a94a4c4fc81da11440e1e054cf2ba3318c6542d"
+    },
+    "46dwide/Fft4": {
+      "direct": {
+        "std$math$$XAddCarry$W$9": 8,
+        "std$math$$XSubBorrow$W$9": 8,
+        "std$numeric$$XExtend$W$8$E$1": 16,
+        "std$numeric$$XNarrow$W$9$N$8": 16,
+        "std$numeric$$XRoundEven$W$9$F$1": 16
+      },
+      "netmap": "0341fd8b0cdfa481f188c4ff6c5b2aeccd6befbe378facb23b39cd856e6160c8"
+    },
+    "46h/Fir5": {
+      "direct": {
+        "std$product$$XSignedProduct$A$8$B$8": 5
+      },
+      "netmap": "72a2a883998a7a9f9d2643237464fdf9128e1c49234d472850e8706464d81383"
+    },
+    "46h/Mac2": {
+      "direct": {
+        "std$product$$XSignedProduct$A$8$B$8": 2
+      },
+      "netmap": "802a79c06f493d422ac4dce74ea5b8609b94796cca63ccaeff7a9536f6c78817"
+    }
+  },
+  "sites": {
+    "std.arb.XRoundRobin": [
+      [
+        "examples/std/GrantPair.xdl",
+        11,
+        "example",
+        "arb"
+      ],
+      [
+        "experiments/stage17/trial/RoundRobinTx.xdl",
+        12,
+        "project",
+        null
+      ]
+    ],
+    "std.bits.XFirstOne": [
+      [
+        "examples/std/MaskedPick.xdl",
+        8,
+        "example",
+        "B"
+      ],
+      [
+        "experiments/stage30c/Probe.xdl",
+        11,
+        "trial",
+        null
+      ]
+    ],
+    "std.bits.XMaskMerge": [
+      [
+        "examples/imports/alerts/Channel.xdl",
+        9,
+        "example",
+        "Trial"
+      ],
+      [
+        "examples/std/MaskedPick.xdl",
+        7,
+        "example",
+        "B"
+      ]
+    ],
+    "std.cdc.XLevelSync": [
+      [
+        "examples/std/LevelMonitor.xdl",
+        11,
+        "example",
+        "cdc"
+      ]
+    ],
+    "std.coding.XBinaryToGray": [
+      [
+        "examples/stage47f/codec/Encoder.xdl",
+        3,
+        "trial",
+        "Gray"
+      ],
+      [
+        "experiments/stage46b/Encoder.xdl",
+        4,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Word.xdl",
+        11,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XGrayToBinary": [
+      [
+        "experiments/stage46b/Word.xdl",
+        12,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XMux": [
+      [
+        "experiments/stage46b/Cordic.xdl",
+        36,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Cordic.xdl",
+        37,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Cordic.xdl",
+        38,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Cordic.xdl",
+        39,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Cordic.xdl",
+        40,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Lane32.xdl",
+        13,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Lane32.xdl",
+        14,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Select.xdl",
+        7,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XOneHotDecode": [
+      [
+        "experiments/stage46b/Cordic.xdl",
+        24,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Lane32.xdl",
+        15,
+        "project",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Word.xdl",
+        13,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XOneHotEncode": [
+      [
+        "experiments/stage46b/Word.xdl",
+        14,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XPopCount": [
+      [
+        "examples/native/CountTop.xdl",
+        6,
+        "example",
+        "C"
+      ],
+      [
+        "experiments/stage46b/Word.xdl",
+        15,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage52public/library/CountTop.xdl",
+        6,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XReduce": [
+      [
+        "experiments/stage46b/Word.xdl",
+        17,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.coding.XZeroCount": [
+      [
+        "experiments/stage46b/Word.xdl",
+        16,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage46b/ref/XOneHotEncode.xdl",
+        6,
+        "trial",
+        null
+      ]
+    ],
+    "std.control.XBoundedCounter": [
+      [
+        "experiments/stage46c/BurstMonitor.xdl",
+        19,
+        "trial",
+        "control"
+      ],
+      [
+        "experiments/stage46c/SampleMeter.xdl",
+        17,
+        "trial",
+        "control"
+      ]
+    ],
+    "std.control.XEdges": [
+      [
+        "experiments/stage46c/BurstMonitor.xdl",
+        15,
+        "trial",
+        "control"
+      ],
+      [
+        "experiments/stage46c/SampleMeter.xdl",
+        14,
+        "trial",
+        "control"
+      ]
+    ],
+    "std.control.XModulo": [
+      [
+        "experiments/stage46c/BurstMonitor.xdl",
+        13,
+        "trial",
+        "control"
+      ],
+      [
+        "experiments/stage46c/SampleMeter.xdl",
+        13,
+        "trial",
+        "control"
+      ]
+    ],
+    "std.control.XPulseStretch": [
+      [
+        "experiments/stage46c/BurstMonitor.xdl",
+        17,
+        "trial",
+        "control"
+      ],
+      [
+        "experiments/stage46c/SampleMeter.xdl",
+        15,
+        "trial",
+        "control"
+      ]
+    ],
+    "std.control.XStickyBits": [
+      [
+        "experiments/stage46c/BurstMonitor.xdl",
+        21,
+        "trial",
+        "control"
+      ],
+      [
+        "experiments/stage46c/SampleMeter.xdl",
+        19,
+        "trial",
+        "control"
+      ]
+    ],
+    "std.crossing.XAsyncFifo": [
+      [
+        "experiments/stage46e/LampBank.xdl",
+        17,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage46e/SensorHub.xdl",
+        17,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.crossing.XEventBridge": [
+      [
+        "experiments/stage46e/LampBank.xdl",
+        28,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage46e/SensorHub.xdl",
+        20,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.crossing.XResetReady": [
+      [
+        "experiments/stage46e/LampBank.xdl",
+        27,
+        "trial",
+        "C"
+      ],
+      [
+        "experiments/stage46e/SensorHub.xdl",
+        16,
+        "trial",
+        "C"
+      ]
+    ],
+    "std.flow.XCutReady": [
+      [
+        "examples/std/GrantPair.xdl",
+        14,
+        "example",
+        "F"
+      ]
+    ],
+    "std.flow.XStored": [
+      [
+        "examples/imports/samples/Channel.xdl",
+        9,
+        "example",
+        "Trial"
+      ],
+      [
+        "examples/std/StoredFifo.xdl",
+        11,
+        "example",
+        "flow"
+      ],
+      [
+        "experiments/stage17/trial/Fabric.xdl",
+        18,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Fabric.xdl",
+        21,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Fabric.xdl",
+        23,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Fabric.xdl",
+        25,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage75/Slot.xdl",
+        8,
+        "trial",
+        "flow"
+      ],
+      [
+        "experiments/stage76/project/Slot.xdl",
+        10,
+        "trial",
+        "flow"
+      ],
+      [
+        "stdlib/examples/LimitStage.xdl",
+        9,
+        "example",
+        null
+      ]
+    ],
+    "std.math.XAddCarry": [
+      [
+        "experiments/stage46d/Alu32.xdl",
+        9,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Arithmetic.xdl",
+        12,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Butterfly8.xdl",
+        10,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Saturate.xdl",
+        8,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage46d/wide/Butterfly8.xdl",
+        11,
+        "project",
+        "M"
+      ],
+      [
+        "stdlib/std/XSubBorrow.xdl",
+        9,
+        "internal",
+        null
+      ]
+    ],
+    "std.math.XMagnitude": [
+      [
+        "experiments/stage46d/Arithmetic.xdl",
+        15,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.math.XShift": [
+      [
+        "experiments/stage46d/Alu32.xdl",
+        8,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Shifts.xdl",
+        9,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage48hw/library/Distance.xdl",
+        7,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage48hw/library/Distance.xdl",
+        8,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.math.XShiftBy": [
+      [
+        "experiments/stage46d/Shifts.xdl",
+        8,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.math.XSignedOrder": [
+      [
+        "experiments/stage46d/Alu32.xdl",
+        7,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Arithmetic.xdl",
+        14,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.math.XSubBorrow": [
+      [
+        "experiments/stage46d/Alu32.xdl",
+        10,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Arithmetic.xdl",
+        13,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Butterfly8.xdl",
+        11,
+        "project",
+        "M"
+      ],
+      [
+        "experiments/stage46d/Saturate.xdl",
+        9,
+        "trial",
+        "M"
+      ],
+      [
+        "experiments/stage46d/wide/Butterfly8.xdl",
+        12,
+        "project",
+        "M"
+      ]
+    ],
+    "std.memory.XBankSplit": [
+      [
+        "examples/stage46i/LineTap.xdl",
+        13,
+        "trial",
+        "M"
+      ],
+      [
+        "examples/stage46i/RouteLookup.xdl",
+        13,
+        "trial",
+        "M"
+      ],
+      [
+        "examples/stage46i/RouteLookup.xdl",
+        14,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.memory.XMaskedReadNew": [
+      [
+        "examples/stage46i/RouteLookup.xdl",
+        15,
+        "trial",
+        "M"
+      ],
+      [
+        "examples/stage46i/RouteLookup.xdl",
+        18,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.memory.XMaskedReadOld": [
+      [
+        "examples/stage46i/LineTap.xdl",
+        14,
+        "trial",
+        "M"
+      ],
+      [
+        "examples/stage46i/LineTap.xdl",
+        17,
+        "trial",
+        "M"
+      ]
+    ],
+    "std.numeric.XExtend": [
+      [
+        "examples/imports/Widen.xdl",
+        4,
+        "example",
+        "Trial"
+      ],
+      [
+        "examples/std/Quantize.xdl",
+        11,
+        "example",
+        "Q"
+      ],
+      [
+        "experiments/stage17/trial/Butterfly8.xdl",
+        6,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Butterfly8.xdl",
+        7,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Quant.xdl",
+        5,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        25,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        26,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        27,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        28,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        29,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        18,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        19,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        20,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        21,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        22,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        23,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        24,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage26dsp/video/VideoEdge.xdl",
+        25,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage46d/ref/Saturate.xdl",
+        9,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/ref/Saturate.xdl",
+        10,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/wide/Butterfly8.xdl",
+        9,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/wide/Butterfly8.xdl",
+        10,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage75/LimitStage.xdl",
+        10,
+        "trial",
+        null
+      ],
+      [
+        "stdlib/examples/LimitStage.xdl",
+        11,
+        "example",
+        null
+      ]
+    ],
+    "std.numeric.XNarrow": [
+      [
+        "examples/imports/samples/detail/Clip.xdl",
+        6,
+        "example",
+        "Trial"
+      ],
+      [
+        "examples/std/Quantize.xdl",
+        10,
+        "example",
+        "Q"
+      ],
+      [
+        "experiments/narrow_fix/Probe.xdl",
+        10,
+        "trial",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Narrow8.xdl",
+        10,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage17/trial/Quant.xdl",
+        20,
+        "project",
+        null
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        34,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage46d/Butterfly8.xdl",
+        18,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/ref/Saturate.xdl",
+        11,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/ref/Saturate.xdl",
+        12,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/wide/Narrow8.xdl",
+        8,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage75/LimitStage.xdl",
+        9,
+        "trial",
+        null
+      ],
+      [
+        "stdlib/examples/LimitStage.xdl",
+        8,
+        "example",
+        null
+      ]
+    ],
+    "std.numeric.XRoundEven": [
+      [
+        "examples/std/Quantize.xdl",
+        9,
+        "example",
+        "Q"
+      ],
+      [
+        "experiments/stage26dsp/fir/Fir5.xdl",
+        33,
+        "project",
+        "Num"
+      ],
+      [
+        "experiments/stage46d/Butterfly8.xdl",
+        16,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/Butterfly8.xdl",
+        17,
+        "project",
+        "Q"
+      ],
+      [
+        "experiments/stage46d/wide/Narrow8.xdl",
+        7,
+        "project",
+        "Q"
+      ]
+    ],
+    "std.product.XSignedProduct": [
+      [
+        "examples/stage46h/Fir5.xdl",
+        17,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Fir5.xdl",
+        18,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Fir5.xdl",
+        19,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Fir5.xdl",
+        20,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Fir5.xdl",
+        21,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Mac1.xdl",
+        13,
+        "project",
+        "P"
+      ],
+      [
+        "examples/stage46h/Products.xdl",
+        8,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50ai/Difference.xdl",
+        19,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50ai/answers/b-library/first/Difference.xdl",
+        23,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50hold/ordinary/Ledger.xdl",
+        21,
+        "trial",
+        "P"
+      ]
+    ],
+    "std.product.XUnsignedProduct": [
+      [
+        "examples/stage46h/Products.xdl",
+        7,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50ai/Address.xdl",
+        10,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50ai/answers/a-library/first/Address.xdl",
+        12,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50ai/answers/a-library/first/Address.xdl",
+        13,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50hold/ordinary/Ledger.xdl",
+        20,
+        "trial",
+        "P"
+      ],
+      [
+        "experiments/stage50hw/library/BlockAddress.xdl",
+        15,
+        "trial",
+        "P"
+      ],
+      [
+        "stdlib/std/XSignedProduct.xdl",
+        6,
+        "internal",
+        null
+      ]
+    ],
+    "std.queues.XDelay": [
+      [
+        "examples/stage47f/codec/Delay.xdl",
+        7,
+        "trial",
+        "Storage"
+      ],
+      [
+        "examples/stage62flow/generated/FrameTags.xdl",
+        20,
+        "trial",
+        "Q"
+      ],
+      [
+        "examples/stage62flow/packed/FrameTags.xdl",
+        12,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage46a/SampleTap.xdl",
+        25,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage47a/Deskew.xdl",
+        8,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage47a/Deskew.xdl",
+        12,
+        "trial",
+        "Q"
+      ],
+      [
+        "experiments/stage52public/library/DelayTop.xdl",
+        8,
+        "trial",
+        "Q"
+      ]
+    ],
+    "std.queues.XFork2": [
+      [
+        "experiments/stage46a/SampleTap.xdl",
+        21,
+        "trial",
+        "Q"
+      ]
+    ],
+    "std.queues.XJoin2": [
+      [
+        "experiments/stage46a/SampleTap.xdl",
+        15,
+        "trial",
+        "Q"
+      ]
+    ],
+    "std.queues.XSkid": [
+      [
+        "experiments/stage46a/SampleTap.xdl",
+        13,
+        "trial",
+        "Q"
+      ]
+    ],
+    "std.queues.XSyncFifo": [
+      [
+        "experiments/stage46a/SampleTap.xdl",
+        18,
+        "trial",
+        "Q"
+      ]
+    ],
+    "std.storage.XFifo": [
+      [
+        "examples/std/StoredFifo.xdl",
+        13,
+        "example",
+        "storage"
+      ],
+      [
+        "experiments/stage17/trial/BufferedRle.xdl",
+        14,
+        "project",
+        null
+      ]
+    ],
+    "std.words.XRotate": [
+      [
+        "experiments/stage48e/CircularMeter.xdl",
+        8,
+        "trial",
+        "Words"
+      ],
+      [
+        "experiments/stage48e/CircularMeter.xdl",
+        13,
+        "trial",
+        "Words"
+      ],
+      [
+        "experiments/stage48e/DispatchRing.xdl",
+        17,
+        "trial",
+        "Words"
+      ]
+    ],
+    "std.words.XWideShift": [
+      [
+        "experiments/stage48e/CircularMeter.xdl",
+        11,
+        "trial",
+        "Words"
+      ],
+      [
+        "experiments/stage48e/DispatchRing.xdl",
+        16,
+        "trial",
+        "Words"
+      ]
+    ],
+    "std.words.XWindow": [
+      [
+        "examples/word_view/ProductView.xdl",
+        12,
+        "example",
+        "Words"
+      ],
+      [
+        "experiments/stage48e/CircularMeter.xdl",
+        9,
+        "trial",
+        "Words"
+      ],
+      [
+        "experiments/stage48e/DispatchRing.xdl",
+        14,
+        "trial",
+        "Words"
+      ]
+    ]
+  }
+}
