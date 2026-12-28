@@ -1,0 +1,12 @@
+schema = 1
+name = "ice40.ram"
+version = "1.0.0"
+
+[files]
+adapter = "adapter.py"
+profile = "hx1k.toml"
+audit = "audit.py"
+
+[tools]
+map = "adapter"
+inspect = "audit"
