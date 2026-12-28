@@ -32,8 +32,22 @@ def validate_sources(selection, inventory, directory=None, *, expose=True):
     owners = {path: package for package in selection.closure.values()
               for path in package.files.values()}
     public = selection.libraries if expose else {}
+    identities = None
     for name, row in files.items():
         package = owners.get(paths[name])
+        if package is None:
+            # Copying a snapshot breaks hard links. Check before copying,
+            # including registered inputs the compiler did not need to read.
+            meta = paths[name].stat()
+            if meta.st_nlink > 1:
+                if identities is None:
+                    identities = {}
+                    for path in owners:
+                        item = path.stat()
+                        identities[item.st_dev, item.st_ino] = path
+                original = identities.get((meta.st_dev, meta.st_ino))
+                if original:
+                    raise ProjectError("E_EXTENSION", f"{name}: undeclared alias of {original}")
         if package and package.hashes[paths[name]] != row["sha256"]:
             raise ProjectError("E_CHANGED", f"{name}: extension changed during source discovery")
         if row["kind"] == "module":

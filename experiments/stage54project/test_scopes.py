@@ -100,6 +100,32 @@ class Scopes(unittest.TestCase):
         build(self.manifest, EXE, extensions=[self.a], write_lock=True)
         self.assertIn(PACKAGES[0] + "/internal.xdl", json.loads(self.lock.read_text())["imports"])
 
+    def test_unlisted_hard_links_cannot_publish_private_sources(self):
+        alias = self.work / "linked"
+        alias.mkdir()
+        for name in ("ops.xdl", "Multiply.xdl"):
+            (alias / name).hardlink_to(self.b / name)
+        # There is no other import of this private package. The compiler
+        # thus sees just one path to each input, never the declared spelling.
+        self.top.write_text('import Cells from "linked/ops.xdl"\n'
+                            'module Product(in x:uint[8], in y:uint[8], out value:uint[16]) {\n'
+                            '    inst op = Cells.Multiply(x=x, y=y)\n    drive value = op.value\n}\n')
+        self.manifest.write_text(self.common.split("[tests]")[0])
+        self.check_denied([self.a], "linked/")
+        self.assertFalse(self.lock.exists())
+
+    def test_indirect_package_is_not_a_direct_dependency(self):
+        middle = self.work / "middle"
+        middle.mkdir()
+        (middle / "package.toml").write_text(
+            'schema=1\nname="middle"\nversion="1.0.0"\n[dependencies]\n'
+            f'"bench.base"="../{PACKAGES[1]}"\n')
+        self.package.write_text(self.package.read_text().split("[dependencies]")[0]
+                                + '[dependencies]\nmiddle="../../../middle"\n')
+        self.check_denied([self.a], "bench.base.ops")
+        self.relative()
+        self.check_denied([self.a], "Calculate.xdl:1:")
+
     def test_rename_is_public_only_and_conflicts_fail_closed(self):
         self.manifest.write_text(f'extensions={{local="{PACKAGES[0]}"}}\n' + self.common)
         self.check_denied([], "bench.exec.ops")
