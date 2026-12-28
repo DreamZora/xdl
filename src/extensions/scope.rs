@@ -44,17 +44,27 @@ struct Source<'a> {
     exported: bool,
 }
 
-fn physical(path: &str) -> Result<PathBuf, String> {
-    // V1 may contain ordinary sources that have not been saved to disk yet.
-    // Keep their lexical identity, but never treat other I/O errors as absence.
+fn physical(path: &str, base: &Path, owners: &BTreeMap<&Path, &str>) -> Result<PathBuf, String> {
     let file = Path::new(path);
-    let resolved = match file.canonicalize() {
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            std::path::absolute(file).map(|p| crate::source_key(&p))
-        }
-        result => result,
+    let normalized;
+    let declared = if file.is_absolute() {
+        file
+    } else {
+        normalized = crate::source_key(&base.join(file));
+        &normalized
     };
-    resolved.map_err(|e| format!("{path}: E_EXTENSION: source path: {e}"))
+    // An index and its members can move behind the same directory symlink
+    // between registration and discovery. Checking the resolved path alone
+    // would classify the entire package as ordinary, unverified sources.
+    match file.canonicalize() {
+        Ok(path) if path == declared || !owners.contains_key(declared) => Ok(path),
+        Ok(_) => Err(format!("{path}: E_CHANGED: registered source redirected")),
+        // V1 accepts new ordinary editor buffers without a physical file.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && !owners.contains_key(declared) => {
+            Ok(declared.to_owned())
+        }
+        Err(e) => Err(format!("{path}: E_EXTENSION: source path: {e}")),
+    }
 }
 
 // Hard links can give a private member a second, unregistered spelling.
@@ -62,7 +72,7 @@ fn physical(path: &str) -> Result<PathBuf, String> {
 #[cfg(unix)]
 fn reject_alias<'a>(
     path: &Path,
-    registered: impl Iterator<Item = &'a PathBuf>,
+    registered: impl Iterator<Item = &'a Path>,
     ids: &mut Option<BTreeMap<(u64, u64), &'a Path>>,
 ) -> Result<(), String> {
     use std::os::unix::fs::MetadataExt;
@@ -78,7 +88,7 @@ fn reject_alias<'a>(
         for original in registered {
             let id = crate::file_id(original)
                 .map_err(|e| format!("{}: E_CHANGED: {e}", original.display()))?;
-            aliases.insert(id, original.as_path());
+            aliases.insert(id, original);
         }
         *ids = Some(aliases);
     }
@@ -108,7 +118,7 @@ pub(super) fn validate(
     let mut exports = BTreeMap::new();
     for (name, package) in &registry.packages {
         for path in package.files.values() {
-            owners.insert(path, name.as_str());
+            owners.insert(path.as_path(), name.as_str());
         }
         for (short, path) in &package.libraries {
             exports
@@ -118,12 +128,14 @@ pub(super) fn validate(
         }
     }
 
+    let base =
+        std::env::current_dir().map_err(|e| format!("E_EXTENSION: working directory: {e}"))?;
     let mut files = BTreeMap::new();
     #[cfg(unix)]
     let mut hard_links = None;
     for file in graph.files {
-        let path = physical(file.path)?;
-        let package = owners.get(&path).copied();
+        let path = physical(file.path, &base, &owners)?;
+        let package = owners.get(path.as_path()).copied();
         if let Some(name) = package {
             if registry.packages[name]
                 .hashes
@@ -267,5 +279,66 @@ mod tests {
         let (registry, graph) = probe("import local.cells.logic as L", true);
         let error = validate(&registry, &graph).unwrap_err();
         assert!(error.contains("SampleReg.xdl: E_CHANGED"), "{error}");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_package_replaced_by_a_directory_link_cannot_become_an_ordinary_library() {
+        use std::fs;
+        use std::os::unix::fs::symlink;
+
+        let root = std::env::temp_dir().join(format!("xdl-scope-changed-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let package = root.join("models");
+        fs::create_dir(&package).unwrap();
+        fs::write(
+            package.join("package.toml"),
+            r#"schema=1
+name="sample"
+version="1.0.0"
+[files]
+model="Cell.xdl"
+index="Ops.xdl"
+[libraries]
+ops="index"
+"#,
+        )
+        .unwrap();
+        fs::write(
+            package.join("Ops.xdl"),
+            r#"library Ops { export Cell from "Cell.xdl" }"#,
+        )
+        .unwrap();
+        fs::write(
+            package.join("Cell.xdl"),
+            "module Cell(in d:bit,out y:bit) { drive y=d }",
+        )
+        .unwrap();
+        let mut bindings = BTreeMap::new();
+        let registry = super::super::load(&[package.to_str().unwrap().into()], &mut bindings)
+            .unwrap()
+            .unwrap();
+        let moved = root.join("moved");
+        fs::rename(&package, &moved).unwrap();
+        fs::write(
+            moved.join("Cell.xdl"),
+            "module Cell(in d:bit,out y:bit) { drive y=!d }",
+        )
+        .unwrap();
+        symlink(&moved, &package).unwrap();
+        let mut sources = BTreeMap::from([(
+            "Buffer.xdl".to_owned(),
+            "import sample.ops as M
+module Buffer(in d: bit, out y: bit) { drive y=d }"
+                .to_owned(),
+        )]);
+        load_mapped_imports_at(&mut sources, &bindings, |path, _, _| {
+            fs::read_to_string(path)
+        })
+        .unwrap();
+        let graph = source_graph_with_libraries(&sources, &bindings).unwrap();
+        let result = validate(&registry, &graph);
+        fs::remove_dir_all(root).unwrap();
+        assert!(result.unwrap_err().contains("E_CHANGED"));
     }
 }
