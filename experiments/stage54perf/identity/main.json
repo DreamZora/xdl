@@ -1,0 +1,111 @@
+{
+  "compilers": {
+    "new": "d513583644baff91fc0e738eae3c933f3a32c03f5c304f0d129264063d4bd8e1"
+  },
+  "host": {
+    "cpu": 8,
+    "end": "2026-12-28T05:47:51.010108+00:00",
+    "kernel": "7.0.0-48-generic",
+    "load_end": [
+      11.22119140625,
+      7.8857421875,
+      8.8828125
+    ],
+    "load_start": [
+      11.22119140625,
+      7.8857421875,
+      8.8828125
+    ],
+    "model": "AMD Ryzen 9 7945HX with Radeon Graphics",
+    "python": "3.14.4",
+    "rust": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "start": "2026-12-28T05:47:50.851759+00:00"
+  },
+  "inputs": {
+    "exact/Product.xdl": "966a9d69c1a2844306b21bc8b3f7d8d13a4aa9f18b3588556faaac062e0d3683",
+    "exact/base.jsonl": "ebb5ff9aedd771b8ef8d6c95d5a647afa3f149da2499efd1153cc88312ebcef3",
+    "exact/changed.jsonl": "d2fd450fdc15c7c82faeade274a05c0a654651bcc71faa2491eb744ff61e3664",
+    "exact/first root/bench/exec/Calculate.xdl": "060566f7930d9d2f29f4c2038214c1b27035ceaecf9721228c55b0d96fc42867",
+    "exact/first root/bench/exec/ops.xdl": "e14bc2b96cd525453c0c1242ce93697178b5612d933f9f54fde032414844b7f1",
+    "exact/first root/bench/exec/package.toml": "11f6142737684eca331b8f1c7321db3f22684afb5d3b2d344425b7ac2ba4e562",
+    "exact/long.jsonl": "0878c75c01625bf3c28222c6432b437ea3f9c0a7fa68565871483ecd405b298f",
+    "exact/second root/bench/base/Multiply.xdl": "d10e2dc8308e2d6fae909600a02ff34d9fa15f67e49a1b8439fbb0956431ed39",
+    "exact/second root/bench/base/ops.xdl": "13499aa9471d21231b2c3907311ab3be879841373828de1da63d3604fdc41870",
+    "exact/second root/bench/base/package.toml": "5942f99efb4fe3ab2906274e94c445d74c534d1a4cd8733344d2e1066ff4b9c2",
+    "extension/Product.xdl": "966a9d69c1a2844306b21bc8b3f7d8d13a4aa9f18b3588556faaac062e0d3683",
+    "extension/base.jsonl": "ebb5ff9aedd771b8ef8d6c95d5a647afa3f149da2499efd1153cc88312ebcef3",
+    "extension/changed.jsonl": "d2fd450fdc15c7c82faeade274a05c0a654651bcc71faa2491eb744ff61e3664",
+    "extension/first root/bench/exec/Calculate.xdl": "060566f7930d9d2f29f4c2038214c1b27035ceaecf9721228c55b0d96fc42867",
+    "extension/first root/bench/exec/ops.xdl": "e14bc2b96cd525453c0c1242ce93697178b5612d933f9f54fde032414844b7f1",
+    "extension/first root/bench/exec/package.toml": "11f6142737684eca331b8f1c7321db3f22684afb5d3b2d344425b7ac2ba4e562",
+    "extension/long.jsonl": "0878c75c01625bf3c28222c6432b437ea3f9c0a7fa68565871483ecd405b298f",
+    "extension/second root/bench/base/Multiply.xdl": "d10e2dc8308e2d6fae909600a02ff34d9fa15f67e49a1b8439fbb0956431ed39",
+    "extension/second root/bench/base/ops.xdl": "13499aa9471d21231b2c3907311ab3be879841373828de1da63d3604fdc41870",
+    "extension/second root/bench/base/package.toml": "5942f99efb4fe3ab2906274e94c445d74c534d1a4cd8733344d2e1066ff4b9c2",
+    "extension/xdl.lock": "6299e14cf5df1071e56b8005320f925fcdaf95d9eec3e71006f8fefd4142a5bd",
+    "extension/xdl.toml": "c9459750d1acfeba60af1da6cdfb891dae1f6ced6c12ae7612a8535eacbbb55a",
+    "pinned/Product.xdl": "966a9d69c1a2844306b21bc8b3f7d8d13a4aa9f18b3588556faaac062e0d3683",
+    "pinned/base.jsonl": "ebb5ff9aedd771b8ef8d6c95d5a647afa3f149da2499efd1153cc88312ebcef3",
+    "pinned/changed.jsonl": "d2fd450fdc15c7c82faeade274a05c0a654651bcc71faa2491eb744ff61e3664",
+    "pinned/first root/bench/exec/Calculate.xdl": "060566f7930d9d2f29f4c2038214c1b27035ceaecf9721228c55b0d96fc42867",
+    "pinned/first root/bench/exec/ops.xdl": "e14bc2b96cd525453c0c1242ce93697178b5612d933f9f54fde032414844b7f1",
+    "pinned/first root/bench/exec/package.toml": "11f6142737684eca331b8f1c7321db3f22684afb5d3b2d344425b7ac2ba4e562",
+    "pinned/long.jsonl": "0878c75c01625bf3c28222c6432b437ea3f9c0a7fa68565871483ecd405b298f",
+    "pinned/second root/bench/base/Multiply.xdl": "d10e2dc8308e2d6fae909600a02ff34d9fa15f67e49a1b8439fbb0956431ed39",
+    "pinned/second root/bench/base/ops.xdl": "13499aa9471d21231b2c3907311ab3be879841373828de1da63d3604fdc41870",
+    "pinned/second root/bench/base/package.toml": "5942f99efb4fe3ab2906274e94c445d74c534d1a4cd8733344d2e1066ff4b9c2",
+    "pinned/xdl.lock": "01ae6a50f9a0e44f48f940b5d42c9ace0457a9366b4b32b315cd0af77250e95d",
+    "pinned/xdl.toml": "d815808044a6e6165b03cf2ff21b7dcf053a464d90df170fcce3156ec3fa65b2",
+    "plain/Product.xdl": "ed2aa4ae3d18124678695bf72f220e1c4ab3b755f81dabc92fecfab9758590d2",
+    "plain/base.jsonl": "ebb5ff9aedd771b8ef8d6c95d5a647afa3f149da2499efd1153cc88312ebcef3",
+    "plain/changed.jsonl": "d2fd450fdc15c7c82faeade274a05c0a654651bcc71faa2491eb744ff61e3664",
+    "plain/long.jsonl": "0878c75c01625bf3c28222c6432b437ea3f9c0a7fa68565871483ecd405b298f"
+  },
+  "proof": {
+    "lock": {
+      "lock_inputs": "34fa07815dab08c3961566dbd2e41fc05e08f33c215ec0c8e0432892ebf2461d"
+    }
+  },
+  "summary": {
+    "lock": {
+      "lock": {
+        "a": 2982.08,
+        "b": 3680.63,
+        "inspect": true,
+        "mad": 0.0127,
+        "ratio": 1.237,
+        "slower": 12
+      },
+      "resolve": {
+        "a": 2746.66,
+        "b": 3321.43,
+        "inspect": true,
+        "mad": 0.0118,
+        "ratio": 1.2119,
+        "slower": 12
+      },
+      "verify": {
+        "a": 237.1,
+        "b": 345.51,
+        "inspect": true,
+        "mad": 0.0493,
+        "ratio": 1.4859,
+        "slower": 12
+      }
+    }
+  },
+  "rows": [
+    {"a":{"lock":2979932,"resolve":2749559,"verify":230373},"b":{"lock":3696155,"resolve":3331932,"verify":364223},"group":"lock","order":"ab","round":0},
+    {"a":{"lock":2946649,"resolve":2714313,"verify":232336},"b":{"lock":3703078,"resolve":3359043,"verify":344035},"group":"lock","order":"ba","round":1},
+    {"a":{"lock":3001522,"resolve":2758766,"verify":242756},"b":{"lock":3649598,"resolve":3310712,"verify":338886},"group":"lock","order":"ab","round":2},
+    {"a":{"lock":3005710,"resolve":2767132,"verify":238578},"b":{"lock":3621445,"resolve":3285825,"verify":335620},"group":"lock","order":"ba","round":3},
+    {"a":{"lock":2981815,"resolve":2757975,"verify":223840},"b":{"lock":3942989,"resolve":3609233,"verify":333756},"group":"lock","order":"ab","round":4},
+    {"a":{"lock":2962579,"resolve":2731195,"verify":231384},"b":{"lock":3665107,"resolve":3308738,"verify":356369},"group":"lock","order":"ba","round":5},
+    {"a":{"lock":2961016,"resolve":2732016,"verify":229000},"b":{"lock":3649348,"resolve":3310923,"verify":338425},"group":"lock","order":"ab","round":6},
+    {"a":{"lock":2961947,"resolve":2726065,"verify":235882},"b":{"lock":3645240,"resolve":3305212,"verify":340028},"group":"lock","order":"ba","round":7},
+    {"a":{"lock":2984099,"resolve":2737476,"verify":246623},"b":{"lock":3639870,"resolve":3292879,"verify":346991},"group":"lock","order":"ab","round":8},
+    {"a":{"lock":3120455,"resolve":2873021,"verify":247434},"b":{"lock":3859442,"resolve":3383689,"verify":475753},"group":"lock","order":"ba","round":9},
+    {"a":{"lock":3009407,"resolve":2771080,"verify":238327},"b":{"lock":3747121,"resolve":3390703,"verify":356418},"group":"lock","order":"ab","round":10},
+    {"a":{"lock":2982337,"resolve":2743759,"verify":238578},"b":{"lock":3743725,"resolve":3381224,"verify":362501},"group":"lock","order":"ba","round":11}
+  ]
+}

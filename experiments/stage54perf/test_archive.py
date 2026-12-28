@@ -30,6 +30,32 @@ class Archive(unittest.TestCase):
         self.assertEqual(initial["compilers"]["old"], scoped["compilers"]["old"])
         self.assertNotEqual(initial["compilers"]["new"], scoped["compilers"]["new"])
 
+    def test_identity_rerun(self):
+        root = Path(__file__).resolve().parent
+        initial = json.loads((root / "scopes/main.json").read_text())
+        audit = json.loads((root / "identity/audit.json").read_text())
+        previous = json.loads((root / "scopes/audit.json").read_text())
+        for key in ("compiler", "python", "scopes"):
+            self.assertEqual(audit[key], previous[key])
+        self.assertEqual(audit["identity"], dict(private="bench.base", normalized=True,
+                                                 hardlink="E_EXTENSION", restored=True))
+        for name in ("main", "recheck"):
+            run = json.loads((root / f"identity/{name}.json").read_text())
+            self.assertEqual(run["inputs"], initial["inputs"])
+            self.assertEqual(run["proof"], {"lock": initial["proof"]["lock"]})
+            self.assertEqual(run["compilers"], {"new": initial["compilers"]["new"]})
+            self.assertEqual(run["host"]["cpu"], initial["host"]["cpu"])
+            self.assertEqual(run["summary"], summarize(run["rows"]))
+            self.assertEqual(len(run["rows"]), ROUNDS)
+            for n, row in enumerate(run["rows"]):
+                self.assertEqual(row["group"], "lock")
+                self.assertEqual(row["round"], n)
+                self.assertEqual(row["order"], dict(schedule(n))["lock"])
+                for side in ("a", "b"):
+                    vals = row[side]
+                    self.assertTrue(all(type(v) is int and v > 0 for v in vals.values()))
+                    self.assertEqual(vals["lock"], vals["resolve"]+vals["verify"])
+
     def validate(self, folder):
         record, repeat, audit = [json.loads((folder / f"{name}.json").read_text())
                                  for name in ("main", "recheck", "audit")]
