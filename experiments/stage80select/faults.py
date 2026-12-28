@@ -10,9 +10,9 @@ from .checked import roots, source
 SOURCES = {"Select": HERE.parent/"stage46b/Select.xdl", "Decode": HERE/"Decode.xdl"}
 
 
-def negatives(work: Path, compiler, checked=None):
+def negatives(work: Path, compiler, checked=None, coding="std.coding"):
     for src in SOURCES.values():
-        (work/src.name).write_text(source(src, checked))
+        (work/src.name).write_text(source(src, checked, coding))
     cases = (("Select", "N=0"), ("Select", "W=0"), ("Select", "N=17"),
              ("Decode", "N=0"), ("Decode", "N=65"))
     errors = {}
@@ -30,9 +30,9 @@ def negatives(work: Path, compiler, checked=None):
     return errors
 
 
-def mutate(work, compiler, orc, case, reverse, checked=None):
+def mutate(work, compiler, orc, case, reverse, checked=None, coding="std.coding"):
     path = work/SOURCES[case.name].name
-    canonical = source(SOURCES[case.name], checked)
+    canonical = source(SOURCES[case.name], checked, coding)
     args = [path.name, *roots(compiler, checked)]
     for key, value in case.params.items():
         args += ["-P", f"{key}={value}"]
