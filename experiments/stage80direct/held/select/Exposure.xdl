@@ -1,0 +1,41 @@
+import std.coding as C
+
+module Exposure(
+    in clk: clock, in rst: bit, in load: bit,
+    in lamp_page: bit, in band_page: bit,
+    in lamp_slot: bit, in band_slot: bit, in fire: bit,
+    in currents: uint[32], in durations: uint[24],
+    out preview_ma: uint[8], out preview_us: uint[8],
+    out lamp_lines: uint[4], out band_lines: uint[3], out reject: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg lp: bit = 0
+        reg bp: bit = 0
+        let lamp = cat(lp, lamp_slot)
+        let band = cat(bp, band_slot)
+        let ok = band != 3
+        let pulse = fire & ok
+        let amps = currents
+        let times = durations
+
+        // select begin
+        inst current = C.XMux[N = 4, W = 8](words = amps, index = lamp)
+        inst duration = C.XMux[N = 3, W = 8](words = times, index = band)
+        let ma = current.data_out
+        let us = duration.data_out
+        // select end
+
+        // decode begin
+        let lamps = cat(cat(lamp == 3, lamp == 2), cat(lamp == 1, lamp == 0))
+        let bands = cat(band == 2, cat(band == 1, band == 0))
+        // decode end
+
+        next lp = load ? lamp_page : lp
+        next bp = load ? band_page : bp
+        drive preview_ma = ma
+        drive preview_us = us
+        drive lamp_lines = pulse ? lamps : 0
+        drive band_lines = pulse ? bands : 0
+        drive reject = fire & !ok
+    }
+}
