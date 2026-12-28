@@ -15,6 +15,7 @@ from ..stage76.protocol import replay
 from ..stage76.recovery import edit
 from ..stage81editor import TOP, prepare
 from . import HERE, MASK, MEMBER, ROOT, history, old_and_new, read
+from .library import legacy_slot
 
 
 def normalize(out, phase, record):
@@ -86,6 +87,34 @@ def stale(work, exe, data, cache):
                 raise ValueError("accepted a stale XMaskMerge")
 
 
+def unused_dependency(old, new, out):
+    """The old index locks the unused mask file. A narrow std.flow binding does not."""
+    out.mkdir()
+    shutil.copytree(old.parent / "stdlib", out / "stdlib")
+    (out / "Slot.xdl").write_text(legacy_slot())
+    manifest = out / "xdl.toml"
+    manifest.write_text('version=1\ntop="Slot"\nsource="Slot.xdl"\n'
+                        '[libraries]\n"old.trial"="stdlib/trial.xdl"\n')
+    lock = out / "xdl.lock"
+    cache = out.parent / "legacy-cache"
+    before = build(manifest, old, write_lock=True, cache=cache)
+    saved = lock.read_bytes()
+    original = read(lock)
+    first, second = old_and_new()
+    require(original["imports"][MASK]["sha256"] == first, "missing unused export")
+    stale(out, new, (new.parent / MASK).read_bytes(), cache)
+    with edit(out / MASK, (new.parent / MASK).read_bytes()), edit(lock, saved):
+        current = build(manifest, new, write_lock=True, cache=cache)
+        change = digest(lock)
+        original["imports"][MASK]["sha256"] = second
+        require(read(lock) == original and current.artifacts == build(manifest, new, locked=True).artifacts,
+                "unexpected dependency or stale cache")
+        require(all(before.artifacts[fmt] == current.artifacts[fmt] for fmt in ("sv", "v", "signature")),
+                "inactive mask changed generated hardware")
+    require(before.artifacts == build(manifest, old, locked=True, cache=cache).artifacts, "legacy restore")
+    return dict(old=digest(lock), new=change, rtl=fingerprint([before.artifacts[k] for k in ("sv", "v")]))
+
+
 def mask_upgrade(old, new, out):
     out.mkdir()
     cache = out / "cache"
@@ -135,6 +164,7 @@ def mask_upgrade(old, new, out):
     require(result["old"] == result["compiler"] == result["rollback"]
             and result["migrate"] == result["fresh"] and result["old"]["lock"] != result["fresh"]["lock"]
             and result["old"]["artifacts"] != result["fresh"]["artifacts"], "mask migration drift")
+    result["unused"] = unused_dependency(old, new, out / "legacy")
     return result
 
 

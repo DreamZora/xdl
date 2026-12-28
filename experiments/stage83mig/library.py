@@ -1,5 +1,7 @@
 """Full 75 and 80 checks, with the F47 observations for 13 and 22."""
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from hashlib import sha256
 import json
 import subprocess
 import sys
@@ -30,6 +32,26 @@ def replay(suite, out, programs, stamps, jobs):
     return dict(reference=digest(reference), rows=len(expected["cases"]))
 
 
+def legacy_slot():
+    return stored.SLOT.replace("import std.flow", "import old.trial as Old").replace("flow.", "Old.")
+
+
+def stored_reference(prior):
+    """The old Trial index includes XMaskMerge even when only XStored is instantiated."""
+    root = ROOT / "stdlib"
+    sources = {str(p.relative_to(root)): digest(p) for p in (root / "trial").glob("*.xdl")}
+    sources["trial.xdl"] = digest(root / "trial.xdl")
+    sources["Slot.xdl"] = sha256(legacy_slot().encode()).hexdigest()
+    before, after = old_and_new()
+    result = deepcopy(prior["stored"])
+    legacy = result["minimum"]["legacy"]
+    key = "trial/XMaskMerge.xdl"
+    require(sources[key] == after and legacy["sources"] == fingerprint(sources | {key: before}),
+            "changed legacy XStored reference")
+    legacy["sources"] = fingerprint(sources)
+    return result
+
+
 def full(programs, out, jobs):
     out.mkdir()
     stamps = tools(programs)
@@ -55,7 +77,7 @@ def full(programs, out, jobs):
         for name, call in calls.items():
             cases[name] = call.result()
     suites = {name: cases.pop(name) for name in recheck.ALL}
-    require(fingerprint(cases) == fingerprint(prior["stored"]), "changed XStored evidence")
+    require(fingerprint(cases) == fingerprint(stored_reference(prior)), "changed XStored evidence")
     fft = recheck.fft(compiler, out)
     require(fft == prior["fft"] and stamps == tools(programs), "FFT cost or programs changed")
     result = dict(stored=cases, fft=fft, public=public, suites=suites, programs=stamps)

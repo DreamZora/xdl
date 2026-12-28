@@ -5,12 +5,26 @@ import unittest
 from unittest.mock import patch
 
 from xdl_tools.project import ProjectError, digest
-from . import MASK, ROOT, library_delta, old_and_new
-from .library import rows
+from . import HERE, MASK, ROOT, library_delta, old_and_new, read
+from .audit import cross
+from .library import rows, stored_reference
 from .migration import stale
 
 
 class Migration(unittest.TestCase):
+    def test_changed_index_preserves_other_sources(self):
+        report = read(HERE.parent / "stage75/results.json")
+        prior = report["stored"]["minimum"]["legacy"]["sources"]
+        current = stored_reference(report)["minimum"]["legacy"]["sources"]
+        self.assertNotEqual(prior, current)
+        report["stored"]["minimum"]["legacy"]["sources"] = current
+        with self.assertRaisesRegex(ValueError, "legacy XStored"):
+            stored_reference(report)
+
+    def test_original_cross_checks(self):
+        report = read(HERE.parent / "stage78/summary.json")
+        self.assertEqual(cross(report), report)
+
     def test_only_masked_merge(self):
         key = MASK.removeprefix("stdlib/")
         a, b = old_and_new()
