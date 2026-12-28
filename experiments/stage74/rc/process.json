@@ -1,0 +1,625 @@
+{
+  "cases": {
+    "r6c": {
+      "identity": {
+        "gates": "4ab6611ac94f6c7e474cddb931f656c1a63141298fa87b0cd2ea351697bd9401",
+        "netmap": "18663a61215e9e45de419629683adc61a22d627ea350f52cb577037afecef5a4",
+        "rtlil": "b7902f04710f465aad83c7f29d6408b5d852791be5eac8d5a0ed587c06757cb2",
+        "sv": "fd8a9ce2c2dfa24d1e9d34a43711e9918f11b3db95f13c27f0035f3d9e4c729c",
+        "v": "319ea060c8ba73b3697a54959ec363155faa85b0e46382fa2d45895030eb1fdd"
+      },
+      "runs": [
+        {
+          "label": "base",
+          "round": 1,
+          "values": {
+            "system_ns": 460196000,
+            "user_ns": 1859590000,
+            "wall_ns": 2416346057
+          }
+        },
+        {
+          "label": "test",
+          "round": 1,
+          "values": {
+            "system_ns": 377543000,
+            "user_ns": 1695454000,
+            "wall_ns": 2242098265
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 1,
+          "values": {
+            "system_ns": 392391000,
+            "user_ns": 1761798000,
+            "wall_ns": 2296849786
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 2,
+          "values": {
+            "system_ns": 396916000,
+            "user_ns": 1881123000,
+            "wall_ns": 2504763636
+          }
+        },
+        {
+          "label": "test",
+          "round": 2,
+          "values": {
+            "system_ns": 485934000,
+            "user_ns": 2195014000,
+            "wall_ns": 2887545242
+          }
+        },
+        {
+          "label": "base",
+          "round": 2,
+          "values": {
+            "system_ns": 561978000,
+            "user_ns": 2470713000,
+            "wall_ns": 3293751350
+          }
+        },
+        {
+          "label": "base",
+          "round": 3,
+          "values": {
+            "system_ns": 521295000,
+            "user_ns": 2412093000,
+            "wall_ns": 3942054319
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 3,
+          "values": {
+            "system_ns": 657207000,
+            "user_ns": 2810335000,
+            "wall_ns": 4013423665
+          }
+        },
+        {
+          "label": "test",
+          "round": 3,
+          "values": {
+            "system_ns": 610879000,
+            "user_ns": 2697464000,
+            "wall_ns": 3955340279
+          }
+        },
+        {
+          "label": "test",
+          "round": 4,
+          "values": {
+            "system_ns": 651718000,
+            "user_ns": 2977867000,
+            "wall_ns": 4303450640
+          }
+        },
+        {
+          "label": "base",
+          "round": 4,
+          "values": {
+            "system_ns": 373354000,
+            "user_ns": 1697703000,
+            "wall_ns": 2735123623
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 4,
+          "values": {
+            "system_ns": 387668000,
+            "user_ns": 1795568000,
+            "wall_ns": 2441907180
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 5,
+          "values": {
+            "system_ns": 355240000,
+            "user_ns": 1801857000,
+            "wall_ns": 2335907245
+          }
+        },
+        {
+          "label": "base",
+          "round": 5,
+          "values": {
+            "system_ns": 381289000,
+            "user_ns": 1680640000,
+            "wall_ns": 2306762724
+          }
+        },
+        {
+          "label": "test",
+          "round": 5,
+          "values": {
+            "system_ns": 380284000,
+            "user_ns": 1781539000,
+            "wall_ns": 2448195114
+          }
+        },
+        {
+          "label": "test",
+          "round": 6,
+          "values": {
+            "system_ns": 408368000,
+            "user_ns": 1772235000,
+            "wall_ns": 2633129617
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 6,
+          "values": {
+            "system_ns": 469087000,
+            "user_ns": 2192027000,
+            "wall_ns": 3315930476
+          }
+        },
+        {
+          "label": "base",
+          "round": 6,
+          "values": {
+            "system_ns": 517858000,
+            "user_ns": 2550745000,
+            "wall_ns": 3427861195
+          }
+        },
+        {
+          "label": "base",
+          "round": 7,
+          "values": {
+            "system_ns": 751292000,
+            "user_ns": 3106322000,
+            "wall_ns": 4365698182
+          }
+        },
+        {
+          "label": "test",
+          "round": 7,
+          "values": {
+            "system_ns": 815966000,
+            "user_ns": 3830505000,
+            "wall_ns": 5307917186
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 7,
+          "values": {
+            "system_ns": 760967000,
+            "user_ns": 4043686000,
+            "wall_ns": 5045353977
+          }
+        }
+      ],
+      "sha256": "a2bcd1f20c435ab02e580412b1b2424463f7a6e5981002cc95e13049aae21e0f"
+    },
+    "r8": {
+      "identity": {
+        "checked": "1653f63e924a194c0a1b3000cc16a5ef4fd29b81a4eb2ad4b794ef1f8c4071c8"
+      },
+      "runs": [
+        {
+          "label": "base",
+          "round": 1,
+          "values": {
+            "kernel_ns": 90109806,
+            "probe_system_ns": 5836000,
+            "probe_user_ns": 114776000,
+            "probe_wall_ns": 126587784,
+            "system_ns": 2014000,
+            "user_ns": 127932000,
+            "wall_ns": 136590490
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 1,
+          "values": {
+            "kernel_ns": 97674987,
+            "probe_system_ns": 11767000,
+            "probe_user_ns": 113756000,
+            "probe_wall_ns": 132163089,
+            "system_ns": 4942000,
+            "user_ns": 104754000,
+            "wall_ns": 114828048
+          }
+        },
+        {
+          "label": "test",
+          "round": 1,
+          "values": {
+            "kernel_ns": 91129149,
+            "probe_system_ns": 10898000,
+            "probe_user_ns": 107998000,
+            "probe_wall_ns": 129661163,
+            "system_ns": 4924000,
+            "user_ns": 77788000,
+            "wall_ns": 89249591
+          }
+        },
+        {
+          "label": "test",
+          "round": 2,
+          "values": {
+            "kernel_ns": 75797278,
+            "probe_system_ns": 8733000,
+            "probe_user_ns": 93156000,
+            "probe_wall_ns": 107272043,
+            "system_ns": 5973000,
+            "user_ns": 86603000,
+            "wall_ns": 112612679
+          }
+        },
+        {
+          "label": "base",
+          "round": 2,
+          "values": {
+            "kernel_ns": 94659888,
+            "probe_system_ns": 9931000,
+            "probe_user_ns": 119172000,
+            "probe_wall_ns": 151182463,
+            "system_ns": 1943000,
+            "user_ns": 100043000,
+            "wall_ns": 108166904
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 2,
+          "values": {
+            "kernel_ns": 111315063,
+            "probe_system_ns": 10860000,
+            "probe_user_ns": 101692000,
+            "probe_wall_ns": 147577286,
+            "system_ns": 3900000,
+            "user_ns": 97492000,
+            "wall_ns": 131474396
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 3,
+          "values": {
+            "kernel_ns": 89655574,
+            "probe_system_ns": 8861000,
+            "probe_user_ns": 108301000,
+            "probe_wall_ns": 123840055,
+            "system_ns": 4915000,
+            "user_ns": 90433000,
+            "wall_ns": 99262919
+          }
+        },
+        {
+          "label": "base",
+          "round": 3,
+          "values": {
+            "kernel_ns": 77512758,
+            "probe_system_ns": 10801000,
+            "probe_user_ns": 97208000,
+            "probe_wall_ns": 111958741,
+            "system_ns": 3910000,
+            "user_ns": 91887000,
+            "wall_ns": 99597657
+          }
+        },
+        {
+          "label": "test",
+          "round": 3,
+          "values": {
+            "kernel_ns": 101078657,
+            "probe_system_ns": 6965000,
+            "probe_user_ns": 116413000,
+            "probe_wall_ns": 154425891,
+            "system_ns": 3968000,
+            "user_ns": 91262000,
+            "wall_ns": 99002610
+          }
+        },
+        {
+          "label": "test",
+          "round": 4,
+          "values": {
+            "kernel_ns": 88750133,
+            "probe_system_ns": 9952000,
+            "probe_user_ns": 111457000,
+            "probe_wall_ns": 134673572,
+            "system_ns": 5803000,
+            "user_ns": 96727000,
+            "wall_ns": 124427949
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 4,
+          "values": {
+            "kernel_ns": 112512301,
+            "probe_system_ns": 10878000,
+            "probe_user_ns": 135477000,
+            "probe_wall_ns": 152267320,
+            "system_ns": 3894000,
+            "user_ns": 116822000,
+            "wall_ns": 135477090
+          }
+        },
+        {
+          "label": "base",
+          "round": 4,
+          "values": {
+            "kernel_ns": 116778810,
+            "probe_system_ns": 19094000,
+            "probe_user_ns": 129635000,
+            "probe_wall_ns": 163645469,
+            "system_ns": 5930000,
+            "user_ns": 108730000,
+            "wall_ns": 126008916
+          }
+        },
+        {
+          "label": "base",
+          "round": 5,
+          "values": {
+            "kernel_ns": 142750855,
+            "probe_system_ns": 16843000,
+            "probe_user_ns": 152578000,
+            "probe_wall_ns": 211527604,
+            "system_ns": 8008000,
+            "user_ns": 140146000,
+            "wall_ns": 163576369
+          }
+        },
+        {
+          "label": "test",
+          "round": 5,
+          "values": {
+            "kernel_ns": 104470745,
+            "probe_system_ns": 14608000,
+            "probe_user_ns": 111015000,
+            "probe_wall_ns": 145548697,
+            "system_ns": 8877000,
+            "user_ns": 99622000,
+            "wall_ns": 113511967
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 5,
+          "values": {
+            "kernel_ns": 111282281,
+            "probe_system_ns": 11782000,
+            "probe_user_ns": 109967000,
+            "probe_wall_ns": 147355229,
+            "system_ns": 10938000,
+            "user_ns": 89492000,
+            "wall_ns": 104591772
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 6,
+          "values": {
+            "kernel_ns": 183030359,
+            "probe_system_ns": 26575000,
+            "probe_user_ns": 162298000,
+            "probe_wall_ns": 237943302,
+            "system_ns": 5934000,
+            "user_ns": 100888000,
+            "wall_ns": 116370032
+          }
+        },
+        {
+          "label": "test",
+          "round": 6,
+          "values": {
+            "kernel_ns": 108252304,
+            "probe_system_ns": 10686000,
+            "probe_user_ns": 134065000,
+            "probe_wall_ns": 152483986,
+            "system_ns": 8011000,
+            "user_ns": 138179000,
+            "wall_ns": 216893718
+          }
+        },
+        {
+          "label": "base",
+          "round": 6,
+          "values": {
+            "kernel_ns": 101236483,
+            "probe_system_ns": 10929000,
+            "probe_user_ns": 114254000,
+            "probe_wall_ns": 142508510,
+            "system_ns": 3898000,
+            "user_ns": 93545000,
+            "wall_ns": 105636493
+          }
+        },
+        {
+          "label": "base",
+          "round": 7,
+          "values": {
+            "kernel_ns": 118036791,
+            "probe_system_ns": 13566000,
+            "probe_user_ns": 138565000,
+            "probe_wall_ns": 160786482,
+            "system_ns": 9834000,
+            "user_ns": 96378000,
+            "wall_ns": 126841269
+          }
+        },
+        {
+          "label": "repeat",
+          "round": 7,
+          "values": {
+            "kernel_ns": 110479585,
+            "probe_system_ns": 10882000,
+            "probe_user_ns": 111785000,
+            "probe_wall_ns": 149900577,
+            "system_ns": 9795000,
+            "user_ns": 98932000,
+            "wall_ns": 121109520
+          }
+        },
+        {
+          "label": "test",
+          "round": 7,
+          "values": {
+            "kernel_ns": 149627153,
+            "probe_system_ns": 12741000,
+            "probe_user_ns": 122510000,
+            "probe_wall_ns": 201559702,
+            "system_ns": 7957000,
+            "user_ns": 103445000,
+            "wall_ns": 151482416
+          }
+        }
+      ],
+      "sha256": "8eafe6812c6f4ee856d86f777fcc35169f2e3046fd3ce1b755e156f463d6214d"
+    }
+  },
+  "cpu": 5,
+  "end_load": [
+    44.4638671875,
+    49.91552734375,
+    38.671875
+  ],
+  "start_load": [
+    50.00537109375,
+    52.13525390625,
+    38.30419921875
+  ],
+  "summary": {
+    "r6c": {
+      "cpu_ns": {
+        "base": [
+          2933388000,
+          3857614000
+        ],
+        "delta_pct": 4.845,
+        "noise_pct": 13.279,
+        "repeat": [
+          2278039000,
+          4804653000
+        ],
+        "test": [
+          2680948000,
+          4646471000
+        ]
+      },
+      "wall_ns": {
+        "base": [
+          3293751350,
+          4365698182
+        ],
+        "delta_pct": 0.337,
+        "noise_pct": 4.945,
+        "repeat": [
+          2504763636,
+          5045353977
+        ],
+        "test": [
+          2887545242,
+          5307917186
+        ]
+      }
+    },
+    "r8": {
+      "cpu_ns": {
+        "base": [
+          106212000,
+          148154000
+        ],
+        "delta_pct": -9.227,
+        "noise_pct": 5.282,
+        "repeat": [
+          106822000,
+          120716000
+        ],
+        "test": [
+          102530000,
+          146190000
+        ]
+      },
+      "probe_cpu_ns": {
+        "base": [
+          129103000,
+          169421000
+        ],
+        "delta_pct": -11.096,
+        "noise_pct": 12.82,
+        "repeat": [
+          122667000,
+          188873000
+        ],
+        "test": [
+          123378000,
+          144751000
+        ]
+      },
+      "probe_kernel_ns": {
+        "base": [
+          101236483,
+          142750855
+        ],
+        "delta_pct": 1.131,
+        "noise_pct": 15.666,
+        "repeat": [
+          111282281,
+          183030359
+        ],
+        "test": [
+          101078657,
+          149627153
+        ]
+      },
+      "probe_wall_ns": {
+        "base": [
+          151182463,
+          211527604
+        ],
+        "delta_pct": 2.428,
+        "noise_pct": 6.953,
+        "repeat": [
+          147577286,
+          237943302
+        ],
+        "test": [
+          145548697,
+          201559702
+        ]
+      },
+      "wall_ns": {
+        "base": [
+          126008916,
+          163576369
+        ],
+        "delta_pct": -0.597,
+        "noise_pct": 10.161,
+        "repeat": [
+          116370032,
+          135477090
+        ],
+        "test": [
+          113511967,
+          216893718
+        ]
+      }
+    }
+  },
+  "tools": {
+    "base": {
+      "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+      "probe": "76112a77ea1e8ccadac0915cd58b9de3bfd6700749d9ead4953aa5b80c0d287c"
+    },
+    "test": {
+      "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+      "probe": "faefe5994d84ac7005385b58bcd690e2706ffa8b5eb4058ca4f9012fe57185b4"
+    }
+  }
+}
