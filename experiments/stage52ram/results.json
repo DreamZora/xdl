@@ -7,6 +7,10 @@
         "expected": "2668984988cfa9f7884002fd8e59bc61735eb5ed89993fb3c11f724b7dec962b",
         "inputs": "ef3d5112b2154393df5cbf622b45a04a1dcc6bc4d660ef0e627c46ff2372ef4c",
         "interpreter": "44a77634df91c8bd8737121e20cc8eaea31e3320d197322dd3ea053475d190df",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$6a602e6675b586c8d1f7483e26daef59a9cfc39f\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.0' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 33943,
         "original_masks": {
           "cycles": 73,
@@ -104,6 +108,10 @@
         "expected": "2668984988cfa9f7884002fd8e59bc61735eb5ed89993fb3c11f724b7dec962b",
         "inputs": "ef3d5112b2154393df5cbf622b45a04a1dcc6bc4d660ef0e627c46ff2372ef4c",
         "interpreter": "44a77634df91c8bd8737121e20cc8eaea31e3320d197322dd3ea053475d190df",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$6a602e6675b586c8d1f7483e26daef59a9cfc39f\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.0' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 33943,
         "original_masks": {
           "cycles": 73,
@@ -201,6 +209,10 @@
         "expected": "2668984988cfa9f7884002fd8e59bc61735eb5ed89993fb3c11f724b7dec962b",
         "inputs": "ef3d5112b2154393df5cbf622b45a04a1dcc6bc4d660ef0e627c46ff2372ef4c",
         "interpreter": "44a77634df91c8bd8737121e20cc8eaea31e3320d197322dd3ea053475d190df",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$6a602e6675b586c8d1f7483e26daef59a9cfc39f\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.0' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 33943,
         "original_masks": {
           "cycles": 73,
@@ -298,6 +310,10 @@
         "expected": "ce2619afbe4b1212e1740f14afa77c68b9557bb2b488a7efce9fc24e160fab84",
         "inputs": "9d9fb50032ff4e705433cfbcbbd1f85f1a0ada986f436e8b748e3e2eb837d082",
         "interpreter": "6985deae1c791f20b4a3409c4a2df4bb7315130acabe05463b26315efe23ea7b",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$99b22f1cc10f324b4355e5c1082914c0d23a0adc\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.1' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 67735,
         "original_masks": {
           "cycles": 73,
@@ -416,6 +432,10 @@
         "expected": "ce2619afbe4b1212e1740f14afa77c68b9557bb2b488a7efce9fc24e160fab84",
         "inputs": "9d9fb50032ff4e705433cfbcbbd1f85f1a0ada986f436e8b748e3e2eb837d082",
         "interpreter": "6985deae1c791f20b4a3409c4a2df4bb7315130acabe05463b26315efe23ea7b",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$99b22f1cc10f324b4355e5c1082914c0d23a0adc\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.1' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 67735,
         "original_masks": {
           "cycles": 73,
@@ -534,6 +554,10 @@
         "expected": "ce2619afbe4b1212e1740f14afa77c68b9557bb2b488a7efce9fc24e160fab84",
         "inputs": "9d9fb50032ff4e705433cfbcbbd1f85f1a0ada986f436e8b748e3e2eb837d082",
         "interpreter": "6985deae1c791f20b4a3409c4a2df4bb7315130acabe05463b26315efe23ea7b",
+        "model": {
+          "disabled": "ERROR: Module `$paramod$99b22f1cc10f324b4355e5c1082914c0d23a0adc\\SB_RAM40_4K' referenced in module `\\Ram' in cell `\\cells.0.1' is a blackbox/whitebox module.",
+          "status": "no_blackbox"
+        },
         "observations": 67735,
         "original_masks": {
           "cycles": 73,

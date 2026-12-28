@@ -50,6 +50,9 @@ class Evidence(unittest.TestCase):
                 if d != depth:
                     continue
                 run = self.data["cases"][k]["extra"]
+                self.assertEqual(run["model"]["status"], "no_blackbox")
+                self.assertIn("\\SB_RAM40_4K'", run["model"]["disabled"])
+                self.assertTrue(run["model"]["disabled"].endswith("is a blackbox/whitebox module."))
                 logs.add(run["interpreter"])
                 self.assertEqual(run["original_masks"], self.ecp[k]["distributed_extra"])
                 self.assertEqual(run["inputs"], hash_text(inputs))

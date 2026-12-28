@@ -18,6 +18,22 @@ def compare(trace, expected, label):
     raise ValueError(f"{label}: trailing bytes")
 
 
+def guard(sub, model):
+    # Match stage42ecp's simulation eligibility test and challenge it with
+    # the library's own model-disable switch on the very same netlist.
+    copyfile(model, sub/"cells_sim.v")
+    for disabled in (0, 1):
+        define = "-DBLACKBOX " if disabled else ""
+        script = (f"read_verilog -defer {define}-DNO_ICE40_DEFAULT_ASSIGNMENTS "
+                  "cells_sim.v mapped.v; hierarchy -simcheck -top Ram")
+        name = "blackbox.log" if disabled else "simcheck.log"
+        run(sub, "yosys", "-qp", script, log=name, status=disabled)
+    errors = [line for line in (sub/"blackbox.log").read_text().splitlines() if line.startswith("ERROR:")]
+    require(len(errors) == 1 and "\\SB_RAM40_4K'" in errors[0] and
+            errors[0].endswith("is a blackbox/whitebox module."), "unrelated model failure")
+    return dict(status="no_blackbox", disabled=errors[0])
+
+
 def warm_restart(sub, model, active, expected):
     # Exercise all output drivers by reading just two untouched words. Check
     # their final capture before replaying the entire trace from a new reset.
@@ -55,6 +71,7 @@ def execute(work, sub, depth, variant, compiler, model, row):
     require(digest(sub/source) == row["sha256"][source], "source mismatch")
     cells = json.loads((work / "mapped.json").read_bytes())["modules"]["Ram"]["cells"]
     require(coverage(cells, model.read_text()) == row["mapped"], "unexpected model coverage")
+    eligibility = guard(sub, model)
     inputs, expected, checks = vectors(depth)
     (sub/"stimulus.txt").write_text(inputs)
     (sub/"checks.jsonl").write_text(checks)
@@ -80,6 +97,7 @@ def execute(work, sub, depth, variant, compiler, model, row):
     records["warm_io"] = warm_restart(sub, model, active, expected)
     probe, response = targeted()
     return dict(cycles=n, observations=2*n-1, inputs=hash_text(inputs), expected=hash_text(expected),
+                model=eligibility,
                 trace=records, interpreter=hash_text(log), raw_io=initial, bits=16*depth,
                 original_masks=dict(inputs=hash_text(probe), output=hash_text(response),
                                     cycles=73, observations=145))

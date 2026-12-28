@@ -6,6 +6,8 @@
 
 [Lattice 的 iCE40 存储器指南第 21～22 页](https://www.latticesemi.com/-/media/LatticeSemi/Documents/ApplicationNotes/MP2/FPGA-TN-02002-1-7-Memory-Usage-Guide-for-iCE40-Devices.ashx?document_id=47775#page=21)列出 4,096 位块的读写模式、独立端口、初始化和写掩码。Yosys 0.52 的 [`SB_RAM40_4K` 模型](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ice40/cells_sim.v#L1487-L1660)有可执行存储数组、初始化、时钟使能、掩码写和寄存读。Icarus 12.0 实际展开并运行每个使用的块，逐路核对实例数。[nextpnr](https://github.com/YosysHQ/nextpnr) 可生成物理网表和 SDF，[IceStorm](https://github.com/YosysHQ/icestorm) 能将配置打包、解包并从位流恢复带 RAM 的电路。沿用 [39b](stage-39b.md) 的小器件还能复现容量边界。
 
+对六份映射网表分别执行与 42a 同口径的 `hierarchy -simcheck -top Ram`，模型开启时全部通过。Yosys 解析器会报告对库内三态逻辑支持有限。再次以库自身的 `BLACKBOX` 宏禁用行为，六份均明确拒绝 `SB_RAM40_4K` 实例。归档保留实际错误及单元名。结构检查和逐拍执行分别验收。
+
 ## 等价输入与真实成本
 
 以 `26dc4db8419d` 的三个编译器构建重跑 39b 的 15 组。11 份位流逐字节往返，4 组放置失败。除编译器摘要更新，整个报告与原始归档一致。将 256、512 两档三种写法的 SV 或字级 RTLIL 摘要逐份对上 42a。原轨迹也与 ECP5 分布式实现一致。按每个设计计一次输入，六份共 13,848 拍、27,690 个观察点，覆盖关读期间写、异址并发及复位后的完整回读。
