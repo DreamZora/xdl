@@ -71,4 +71,4 @@ python3 -m experiments.stage74.pair --compiler "$base" --candidate "$rc" \
     --cpu 10 --out "$work/pair.json"
 ```
 
-N4b 每个进程用子进程资源记账，再逐轮合计四步时间。R8 取 Linux `clock_getcpuclockid` 返回的子进程时钟，起止包围长请求及回复的完整性检查。经过时间只计到读完回复，未向子进程发送其他请求。该试验不创建供应商绑定，不测外部 STA 或仿真器。
+N4b 每个进程用子进程资源记账，再逐轮合计四步时间。R8 取 Linux `clock_getcpuclockid` 返回的子进程时钟，起止包围长请求及回复的完整性检查。经过时间只计到读完回复，未向子进程发送其他请求。该试验不创建厂商绑定，不测外部 STA 或仿真器。
