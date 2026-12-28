@@ -1,0 +1,141 @@
+{
+  "additional": "41d9e6eeca4bf68b5dc44957234a0fa3fdcf420dbf7a8a0140920b3b870c7793",
+  "baseline": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "files": 124,
+    "isolation": "9f8f2608cad60cb8490d70bfdcba61aca68308c91e656c9d4bb851a209a406f5",
+    "rejected": 8,
+    "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "1.0.0-rc.1"
+  },
+  "development": {
+    "binaries": [
+      "45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c",
+      "cd712d7c8ca1d2cf8811e571ccda8437e8180917e6ae8dee5b2a8c47b7d3e9f0"
+    ],
+    "initial_stop": [
+      [
+        "n4b",
+        "delivery",
+        "wall"
+      ],
+      [
+        "n4b",
+        "emit",
+        "wall"
+      ],
+      [
+        "n4b",
+        "verify",
+        "wall"
+      ],
+      [
+        "n4b",
+        "reordered",
+        "wall"
+      ],
+      [
+        "n4b",
+        "stale",
+        "wall"
+      ]
+    ],
+    "quiet": false
+  },
+  "feedback": "c3244474fbdad45149dd25eeda7acdbf40986b6f74cbcc30ec23ef4a51fd3c35",
+  "followup": [
+    "counter.session"
+  ],
+  "measurements": {
+    "delivery.n4b": "faster",
+    "delivery.r6c": "uncertain",
+    "duplicate.n4b": "faster",
+    "duplicate.r6c": "uncertain",
+    "edit.budget.fresh": "uncertain",
+    "edit.budget.hot": "uncertain",
+    "edit.budget_back.fresh": "uncertain",
+    "edit.budget_back.hot": "uncertain",
+    "edit.error.fresh": "uncertain",
+    "edit.error.hot": "uncertain",
+    "edit.first.fresh": "uncertain",
+    "edit.image.fresh": "uncertain",
+    "edit.image.hot": "uncertain",
+    "edit.image_back.fresh": "uncertain",
+    "edit.image_back.hot": "uncertain",
+    "edit.leaf.fresh": "uncertain",
+    "edit.leaf.hot": "uncertain",
+    "edit.leaf_back.fresh": "uncertain",
+    "edit.leaf_back.hot": "uncertain",
+    "edit.repair.fresh": "uncertain",
+    "edit.repair.hot": "uncertain",
+    "edit.width.fresh": "uncertain",
+    "edit.width.hot": "uncertain",
+    "edit.width_back.fresh": "uncertain",
+    "edit.width_back.hot": "uncertain",
+    "kernel.capture": "uncertain",
+    "kernel.full": "uncertain",
+    "kernel.pipeline": "uncertain",
+    "kernel.short": "uncertain",
+    "session": "uncertain"
+  },
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "programs": {
+    "default": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+    "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "static": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+  },
+  "quiet": false,
+  "reports": {
+    "build": "44be7714d75970fc2aff862ad1c025e423e804c3cab301c94e29ad1f4c8e0588",
+    "legacy": "4d09947ef57ba54b7c3a4584bb23897397fc2eeaa0743bb85fce6168d86bf26f",
+    "mig": "f78fe1eabbb8d434e68657c4e2f74aeccceefdc395ff83a171c4e7f4ff435ca7",
+    "projects": "1b1970c66719603880b58896723b84074cceeb5046d164e7ef0a656920e7e5f1",
+    "rcperf": "75862e3856760e47d40d10129dd816a3389bde5a31513fb7e67d81c33feecada",
+    "systems": "fae12b653c2c06a9489a1cc00e228d764d26b57e2249869f4fd725a34c305de5"
+  },
+  "systems": {
+    "banked": "98b094c69aad85d53d4e0facbb62cf73a8584b0591e6e9871d893142d6f80809",
+    "edits": "1fb2b676f31616e9c17ca61d408556192d6c7e525e846b9eb3365b0b160ebabc",
+    "f45": "9c4455f07c3391a3f1533c7e78ed55a01adc904e9e2b0fcc9353ee51f229e8da",
+    "forward": "ab086157bb14462a6918b0855b6f8d4c1cedd1ff2b18638108f783f2b60c08d5",
+    "fpga": "e6ce15ebe0ecb1a00e195deafdc8a5b4ccc936d7f7ebc2caed1a3f36a9f644d4",
+    "fpga_raw": "378546f14ca3b3b2249be13ef2e39d18fb0cf399a924e1fc6916f48c1277f059",
+    "identities": "eaa99ce3f0c6ddd2510ad6209942f275117f774562f2e17e1cfc1c3901b2aec7",
+    "language": "e010145d3281385dc71cca8610cfd530faa4bc83478b7ca74bb15b99c4d11e1f",
+    "matrix": "d943b8eb6f701dd30f8a24c3a1a26320540905145331236a1ae224b9a038b53a",
+    "mcu": "c26d0e3e811a0e31fa55d64843ecc14a0462fc38aaa7bcd7f1c34f33868e7078",
+    "mcu_raw": "be111a9dba8dc68ff3e2a01ad8b6b2fab0bba23beee91dd07c5bde3dee1f35cb",
+    "npu": "eaed7e9e2d4527b47c9a90a1ef725e328bd44977ecbc8242afcfb0b2baf66db9",
+    "npu_raw": "3535958daed49648c3cb3486b2e159c7a67e9ae8619a8149c9c0130300c68320",
+    "prior": "05d4bbb27e72e6c2ded7441e90a559b3df0a7260de2b5d341864e4227e17533e",
+    "scale": "f54086894c3ecde20323f92b4003d97c7825b1a4db88aa821502debedda64c57",
+    "timing/stage69": "f065028761d95d658bb901e04dea3045383196ff95d2240f68fcb7eb6cc1a07e",
+    "timing/stage69multi": "7132db092990393b460c35d56253fc673215e4622411920e9a43fc3024423dab"
+  },
+  "tails": {
+    "paired": [
+      "first.fresh"
+    ],
+    "repeat": []
+  },
+  "timing": {
+    "t1": "b39458f7562349d93bb98eb32a7a625bf9f6412257793f49029b772ceefe8bc0",
+    "t2": "c910e86c557c7b051d0aa1b4108440f37f87ad9813c1fb3afba5ceb06ca7d052",
+    "t3": "9af14625a11cd0a9d8390e18f6fa030f9948c374261b608244f64e5b166a8b47"
+  }
+}
