@@ -1,0 +1,286 @@
+{
+  "cases": {
+    "explicit": {
+      "engines": {
+        "interpreter": {
+          "checked": 1918
+        },
+        "orc": {
+          "checked": 1918
+        }
+      },
+      "paths": {
+        "CreditDelta": "CreditDelta"
+      },
+      "products": {
+        "gates": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 100,
+            "depth": 14,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "7a3ce3f246c6b15cfa04a5844223d2d95cead6f86ffb9b4ceb9940cfc558ec1b"
+        },
+        "rtlil": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "8a4fa40143ed4d219a679263890bac6df1b55b72a63031fa9d38a87a890e6c0b"
+        },
+        "sv": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "13fb21271a91da14e40ef834374ac9a4fac3bf48e1f966428ea640bd43332964"
+        },
+        "v": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "2ec561845981cc8021c7ad1357c41b1e16f31c7a47eaab27a0d54008c34e33c0"
+        }
+      },
+      "sources": {
+        "CreditDelta.xdl": "aad184a638389dbd7f1d88a81b32d0c0d088eaab84acd530346373d6d5662414"
+      }
+    },
+    "fault": {
+      "engines": {
+        "interpreter": {
+          "at": [
+            22,
+            33
+          ],
+          "first": [
+            2,
+            "after",
+            "data_out",
+            127,
+            255
+          ]
+        },
+        "orc": {
+          "at": [
+            22,
+            33
+          ],
+          "first": [
+            2,
+            "after",
+            "data_out",
+            127,
+            255
+          ]
+        }
+      },
+      "paths": {
+        "CreditDelta": "CreditDelta",
+        "CreditDelta.part": "std$numeric$$XNarrow$W$9$N$8"
+      },
+      "products": {
+        "gates": {
+          "checked": "first",
+          "cost": {
+            "combinational": 91,
+            "depth": 12,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "5c91b0623036fc0fa85ce2caa198860d30f70609fe01ab1afd8dd2383a392493"
+        },
+        "rtlil": {
+          "checked": "first",
+          "cost": {
+            "combinational": 121,
+            "depth": 13,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "c570d5c0867b9129c3ab5c966eec12335fb86d1cb14ff0a8611fd669a8d56eb2"
+        },
+        "sv": {
+          "checked": "first",
+          "cost": {
+            "combinational": 121,
+            "depth": 13,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "614a95262d8d7b55f34981762ab0bc5ca28db5bb4a2be569fe607e5129074be5"
+        },
+        "v": {
+          "checked": "first",
+          "cost": {
+            "combinational": 121,
+            "depth": 13,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "0a11bc927e8aa878340fa49e99c43a17ffe526927f05ac95a44084ebbddefba0"
+        }
+      },
+      "sources": {
+        "CreditDelta.xdl": "48bdcfee7234ecb17bcd5ef8cf6fde9ded1ce19e05c53140df33b9a460f55caa",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      }
+    },
+    "narrow": {
+      "engines": {
+        "interpreter": {
+          "checked": 1918
+        },
+        "orc": {
+          "checked": 1918
+        }
+      },
+      "paths": {
+        "CreditDelta": "CreditDelta",
+        "CreditDelta.part": "std$numeric$$XNarrow$W$9$N$8"
+      },
+      "products": {
+        "gates": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 100,
+            "depth": 14,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "44f757b9775346dfd01603c72fd53ce91db81de560fc5336d2ace0be37a88f83"
+        },
+        "rtlil": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "b3debea0e3903cdcf9778e9a11d01ec00969ff573f7c8c9c68e891dfe5f24860"
+        },
+        "sv": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "6de6dd0882322a36b02df124c19b4adf4018b582782e7c6b87eaf4b15cabbf4e"
+        },
+        "v": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "f9f169adccfedc7f1b428cf3cfd84e10ea588417cf09555591e33b08d15dc8b4"
+        }
+      },
+      "sources": {
+        "CreditDelta.xdl": "543946b6591dd25f521c4463f6a29cc0b81de7e70ee370cb00ea5812a97a4af0",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      }
+    },
+    "paired": {
+      "engines": {
+        "interpreter": {
+          "checked": 1918
+        },
+        "orc": {
+          "checked": 1918
+        }
+      },
+      "paths": {
+        "CreditDelta": "CreditDelta",
+        "CreditDelta.part": "std$numeric$$XNarrow$W$9$N$8",
+        "CreditDelta.restore": "std$numeric$$XExtend$W$8$E$1"
+      },
+      "products": {
+        "gates": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 100,
+            "depth": 14,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "473e0ea5aaa89594438786b07b3693f4e338c786bb0129542e56e2f45e052e02"
+        },
+        "rtlil": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "d5d69701b61344f91c3ccbf047df441133d7fcad0c7f296fa1fb5acea1fe97af"
+        },
+        "sv": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "353fe9af051072142c8558eb4a809775e2a4c73b96a734e2e5f216ddedcecf9f"
+        },
+        "v": {
+          "checked": 1918,
+          "cost": {
+            "combinational": 154,
+            "depth": 15,
+            "flops": 10,
+            "ready_depth": null
+          },
+          "sha256": "a0791c7e31744d07d88f51b45e8ed8226d699aaf42b6251da1a6ec4c4b337284"
+        }
+      },
+      "sources": {
+        "CreditDelta.xdl": "33ff6bfd2a551093e50967214e30b3877d51b9acd534b19e4bbb2b97b72d6c15",
+        "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+      }
+    }
+  },
+  "counts": {
+    "accepted": 512,
+    "cancelled_words": 2,
+    "delivered": 768,
+    "stalled": 636
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "programs": {
+    "interpreter": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+    "orc": "9893c6b16bd4281cdacf012f94e5dd36cb6077e883aac6245ad67d4fc9f63405"
+  },
+  "samples": 1918,
+  "vectors": "904214eb696b12c63527404ebb1774a50aabb1d696afa1d0a75aca03b3f0f6be",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
