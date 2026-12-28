@@ -1,10 +1,17 @@
 schema = 1
 name = "ihp.sg13g2"
-version = "1.0.0"
+version = "1.1.0"
 
 [files]
 single = "run_timing.py"
 crossing = "run_clockpaths.py"
+project = "run_dual.py"
+dual = "engine/dual/__init__.py"
+dual_driver = "engine/dual/driver.py"
+dual_intent = "engine/dual/intent.py"
+dual_inventory = "engine/dual/inventory.py"
+dual_report = "engine/dual/report.py"
+dual_queries = "engine/dual/check.tcl"
 engine = "engine/__init__.py"
 timing = "engine/timing/__init__.py"
 driver = "engine/timing/__main__.py"
@@ -27,3 +34,4 @@ opensta = "opensta.toml"
 [tools]
 timing = "single"
 clockpaths = "crossing"
+dual = "project"

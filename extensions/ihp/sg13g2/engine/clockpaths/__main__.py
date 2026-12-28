@@ -26,7 +26,7 @@ def run(*args, cwd=None):
     return result.stdout
 
 
-def export(args, work):
+def snapshot(args, work):
     compiler = args.compiler.resolve(strict=True)
     command = [compiler, args.source]
     for flag, items in (("--library", args.library), ("--lib", args.lib)):
@@ -49,10 +49,6 @@ def export(args, work):
             and timing == meta["timing"] and files == meta["sources"]
             and all(digest(Path(path)) == value for path, value in files.items()),
             "E_STALE", "different source, timing, map or hardware snapshot")
-    relation = args.relation.read_bytes()
-    spec = tomllib.loads(relation.decode())
-    clocks = model.clocks(meta, spec)
-    chains = model.chains(meta, graph, clocks, spec)
     tools = dict(xdl=dict(sha256=digest(compiler), version=run(compiler, "--version").strip()))
     for name, flag in (("yosys", "-V"), ("yosys-abc", None), ("sta", "-version")):
         path = shutil.which(name)
@@ -61,6 +57,16 @@ def export(args, work):
         if flag:
             tools[name]["version"] = run(name, flag).strip()
     require(tools["sta"]["version"] == "2.0.17", "E_TOOL", "expected OpenSTA 2.0.17")
+    return meta, graph, sources, tools
+
+
+def export(args, work):
+    meta, graph, sources, tools = snapshot(args, work)
+    timing = meta["timing"]
+    relation = args.relation.read_bytes()
+    spec = tomllib.loads(relation.decode())
+    clocks = model.clocks(meta, spec)
+    chains = model.chains(meta, graph, clocks, spec)
     return dict(format="xdl-clockpaths-v1", scope="two-stage synchronizers", top=meta["top"],
                 parameters=timing["parameters"], sources=sources, timing_files=meta["timing_files"],
                 unconstrained_io=timing["unconstrained_io"], relation=spec, relation_sha256=sha256(relation).hexdigest(),

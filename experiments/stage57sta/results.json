@@ -220,10 +220,16 @@
           "device.toml": "f85a5c83a9bd729c4d5b78ec7a5452bfbdaa19afe3463ca4dede64164f6516fb",
           "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "engine/clockpaths/__init__.py": "2dbdbf79e8632dcca15db40d0addb188cf49f9a61a2c5a644e80adc95e3b488d",
-          "engine/clockpaths/__main__.py": "82f5933c7edf4abf6626c1b284751b4c415f8724767dc87a2f7c38ecc0a4e4e7",
+          "engine/clockpaths/__main__.py": "7907d0ebf9ec5f68b0a1a1412c283d671a2f6c87318f83928636be033c511a36",
           "engine/clockpaths/check.tcl": "bc6e959a3b796589a4e61f6213f11cde94f78cdb808878efb62768701a9d7cbe",
           "engine/clockpaths/model.py": "b2891f5ed839403ac8c4c2b97b71f660a5ff2377e9b08ed2060884175c5cfb64",
           "engine/clockpaths/sta.py": "2f476b2d06c1e15a7006274b06d0f88b044f5c520a99115ceb9a4e1a4ecdfe00",
+          "engine/dual/__init__.py": "48fdb9ac410d10eb1f6178a114653928e7edaca09401398fb4393ee66362e6b6",
+          "engine/dual/check.tcl": "178cbdd4b7885ea95aead1bc6aff4e2dc214de0a4dda9a248c088d7d64f8e002",
+          "engine/dual/driver.py": "aaa907aa00a596935a170ee8b8f1fa5249f10ed102dfaa9e079bd428cefe7af7",
+          "engine/dual/intent.py": "dbe33626ee2124dc89665afe6bc35318f7e36012fea8c50f019ce05318d379bb",
+          "engine/dual/inventory.py": "f3948d9c0f6e7e2f6041fe74ef89aaeffa407d1fc043ea6a49dbfdd9400afc89",
+          "engine/dual/report.py": "a3128280c18f04b0f92ac2efb12f8487774650e56f3b3e1f6aaa2f436157424f",
           "engine/timing/__init__.py": "fa81ce05c927742eed0fc00008af7153c6b23bb51373d80a20be7a83bc3e8fb5",
           "engine/timing/__main__.py": "d65e5ef0b3b97e032f808ba62df5bf008fa363021d2c75ead9ac396e55f43703",
           "engine/timing/check.tcl": "a2de1a26b061be5d1865dc7af39f60ea4accd939bc8e3be81b1d07e4ed790cad",
@@ -233,14 +239,15 @@
           "engine/timing/opensta.py": "a6cad0dd6a686018fb1aa1776e389fdd6561e964c2fa9b8bdc5f7bdc5696bbff",
           "engine/timing/sg13g2.py": "6144757aa16a51e37a16f788a27381f4b5979f74ba1f69ceb89cc76ae4c44c3c",
           "opensta.toml": "dce90fc737a978540959021203c0d52adb31d887c41303636c2af1072a35902c",
-          "package.toml": "9adf3893496d7c2b61ebdcdf5b7eb26d7e1e15e8d61321dc8cf09a5985ee6890",
+          "package.toml": "837551443eb848b4038ae880ef9b44f2f6dd7a56cd277862345ebe3ff284338a",
           "register.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
           "run_clockpaths.py": "ebf19cbf2c4484197d8b102a4a310506293a587d92182946ebbfd693640e36aa",
+          "run_dual.py": "28b0c0033cf6596dceee39f9773e3222029acf36d70c67fb133d1d7b72e29104",
           "run_timing.py": "a91766fd749baae917e7ecd49d28070485e5908f56e47d0e4ecab5eb0217c445",
           "target.toml": "119be50cc6af1a49ae0aa4ea7d6886ed6341f3fa74633c03cced3426ccb5a96e"
         },
         "path": "external package",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     },
     "roots": {
@@ -271,7 +278,7 @@
       "version": "2.0.17"
     },
     "xdl": {
-      "sha256": "43e80bcb01b0f3fef2eeeb0ff5424a90a468d15a92728c8a66624f93b161c86b",
+      "sha256": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
       "version": "xdl 0.6.0"
     },
     "yosys": {
