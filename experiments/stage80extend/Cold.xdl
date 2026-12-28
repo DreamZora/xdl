@@ -1,0 +1,13 @@
+import std.numeric as N
+module Cold[W: pos = 8, E: pos = 3](
+    in clk: clock, in rst: bit, in payload: uint[W], in mask: uint[W],
+    out zero_ext: uint[W+E], out sign_ext: uint[W+E]
+) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[W] = 0
+        inst unit = N.XExtend[W = W, E = E](data_in = (cold & mask) | payload)
+        next cold = cold
+        drive zero_ext = unit.zero_ext
+        drive sign_ext = unit.sign_ext
+    }
+}
