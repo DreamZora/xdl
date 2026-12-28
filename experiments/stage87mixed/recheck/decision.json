@@ -1,0 +1,379 @@
+{
+  "environment": {
+    "10": {
+      "load1": {
+        "maximum": 3.09814453125,
+        "p50": 2.90380859375,
+        "p95": 3.09814453125
+      },
+      "wait_pct": {
+        "maximum": 53.499066042928256,
+        "p50": 1.576387128228594,
+        "p95": 2.2922466282813065
+      }
+    },
+    "12": {
+      "load1": {
+        "maximum": 3.15625,
+        "p50": 3.09375,
+        "p95": 3.15625
+      },
+      "wait_pct": {
+        "maximum": 5.665025417732264,
+        "p50": 1.5492132390571909,
+        "p95": 2.2584026543120514
+      }
+    }
+  },
+  "first": {
+    "long_not_confirmed": [
+      [
+        "10",
+        "pipe",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "pipe",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "pipe",
+        "again",
+        "cpu"
+      ],
+      [
+        "10",
+        "alu",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "event",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "event",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "held",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "held",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "mixed",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "mixed",
+        "again",
+        "wall"
+      ],
+      [
+        "12",
+        "mixed",
+        "again",
+        "wall"
+      ]
+    ],
+    "risks": [
+      [
+        "10",
+        "pipe",
+        "source",
+        "tail"
+      ],
+      [
+        "10",
+        "pipe",
+        "cold",
+        "tail"
+      ],
+      [
+        "10",
+        "alu",
+        "repair",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "source",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "reuse",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "repair",
+        "tail"
+      ],
+      [
+        "10",
+        "held",
+        "cold",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "cold",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "reuse",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "repair",
+        "tail"
+      ],
+      [
+        "12",
+        "event",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "held",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "held",
+        "reuse",
+        "tail"
+      ],
+      [
+        "12",
+        "mixed",
+        "source",
+        "tail"
+      ]
+    ],
+    "trial_pass": false
+  },
+  "first_sha256": "b3a8b997877434c44fb7f96f5a283ac8ff2720e7adea8ea9e37bdaf88a1701c8",
+  "long_not_confirmed": {
+    "both_new_windows": [],
+    "first_only": [
+      [
+        "10",
+        "alu",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "event",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "event",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "held",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "held",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "mixed",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "mixed",
+        "long",
+        "wall"
+      ],
+      [
+        "10",
+        "pipe",
+        "again",
+        "cpu"
+      ],
+      [
+        "10",
+        "pipe",
+        "again",
+        "wall"
+      ],
+      [
+        "10",
+        "pipe",
+        "long",
+        "wall"
+      ],
+      [
+        "12",
+        "mixed",
+        "again",
+        "wall"
+      ]
+    ],
+    "other_cpu": [],
+    "repeated": [],
+    "second_only": []
+  },
+  "risks": {
+    "both_new_windows": [],
+    "first_only": [
+      [
+        "10",
+        "alu",
+        "repair",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "repair",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "reuse",
+        "tail"
+      ],
+      [
+        "10",
+        "event",
+        "source",
+        "tail"
+      ],
+      [
+        "10",
+        "held",
+        "cold",
+        "tail"
+      ],
+      [
+        "10",
+        "pipe",
+        "cold",
+        "tail"
+      ],
+      [
+        "10",
+        "pipe",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "event",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "held",
+        "reuse",
+        "tail"
+      ],
+      [
+        "12",
+        "held",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "mixed",
+        "source",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "repair",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "reuse",
+        "tail"
+      ]
+    ],
+    "other_cpu": [],
+    "repeated": [
+      [
+        "12",
+        "pipe",
+        "cold",
+        "tail"
+      ]
+    ],
+    "second_only": [
+      [
+        "10",
+        "mixed",
+        "cold",
+        "tail"
+      ]
+    ]
+  },
+  "second": {
+    "long_not_confirmed": [],
+    "risks": [
+      [
+        "10",
+        "mixed",
+        "cold",
+        "tail"
+      ],
+      [
+        "12",
+        "pipe",
+        "cold",
+        "tail"
+      ]
+    ],
+    "trial_pass": false
+  },
+  "second_sha256": "f55ffbbbcad4be92c5ef5400344bdf4d58be65dca51bb33d928ebb8ee4115f38"
+}
