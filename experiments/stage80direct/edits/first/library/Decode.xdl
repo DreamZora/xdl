@@ -1,0 +1,12 @@
+import std.coding as C
+
+module Decode(
+    in index: uint[3],
+    out one_hot: uint[6], out valid: bit,
+    in tag: uint[3], out echo: uint[3]
+) {
+    inst pick = C.XOneHotDecode[N = 6](index = index)
+    drive one_hot = pick.one_hot
+    drive valid = pick.valid
+    drive echo = tag
+}
