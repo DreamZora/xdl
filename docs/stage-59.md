@@ -54,3 +54,11 @@ python3 -m experiments.stage59external --compiler target/release/xdl \
     --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```
+
+## 第 57～59 阶段联合回归
+
+修订 `f54dbf16` 的[干净 Git 副本](../experiments/stage59external/python.json)运行 `python3 -m experiments.stage34 --jobs 6`，565 个模块共 2,348 项通过，无跳过。使用 Linux x86-64、本次默认 release、三个 SG13G2 工艺角与固定 iCE40 模型。独立工具重建、反例和物理结果按前述各项报告单列。
+
+- 默认与 LLVM 21 ORC 构建分别通过 473、492 项常规 Rust 测试，另各执行 10 项默认忽略的测试。两版均通过 Clippy，`cargo fmt --check` 通过。程序 SHA-256 前缀分别为 `83e5c88a` 与 `92918245`。
+- [阶段 5](stage-5.md)的 52 项全过，额外 Verilog 和 SystemVerilog 各核对 36 个配置、3,746 组向量、190 组嵌套及 38 个位宽样本。[原生扩展隔离与互操作](stage-55.md#55d-验收与复测)通过。
+- [时序包](stage-57.md)、[多路流水](stage-58.md)、[内部覆盖与等拍对照](stage-59dsp.md)、[普通源码](stage-59source.md)与本页的显式任务均以候选程序重建复核。测试通过表示预期的正常和故障结果均可复现，仍保留工具故障和未覆盖时序。
