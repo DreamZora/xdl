@@ -7,7 +7,7 @@ read_sdc design.sdc
 check_setup -verbose
 set sta_report_default_digits 6
 report_clock_properties
-write_sdc -no_timestamp effective.sdc
+write_sdc -digits 6 -no_timestamp effective.sdc
 foreach c [all_registers -cells] {puts "REG [get_full_name $c]"}
 foreach c [get_clocks *] {
     set name [get_name $c]

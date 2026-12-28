@@ -20,9 +20,9 @@ def program(report, corner, artifacts):
 
 
 def effective_lines(report):
-    """Independent canonical write_sdc form. Its four digits supplement full path checks."""
+    """Independent canonical write_sdc form. Its six digits supplement full path checks."""
     def fmt(value):
-        return format(Decimal(ns(value)), ".4f")
+        return format(Decimal(ns(value)), ".6f")
 
     yield "current_design " + report["top"]
     for key, c in report["clocks"].items():
