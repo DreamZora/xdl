@@ -16,7 +16,9 @@ def script(op, strategy):
     signed = op == "smul"
     prepare = ""
     options = ""
-    if strategy == "builtin":
+    if strategy == "abc":
+        options = " -noabc9"
+    elif strategy == "builtin":
         prepare = "booth; "
         options = " -abc2"
     elif strategy == "mapped":
