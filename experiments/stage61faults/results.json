@@ -99,6 +99,24 @@
           "set_input_transition 0.100000 [get_ports {take}]"
         ]
       },
+      "sub_load": {
+        "added": [
+          "set_load -pin_load 0.050000101328 [get_ports {ready}]"
+        ],
+        "diagnostic": "E_SDC",
+        "removed": [
+          "set_load -pin_load 0.050000000745 [get_ports {ready}]"
+        ]
+      },
+      "sub_slew": {
+        "added": [
+          "set_input_transition 0.100000098348 [get_ports {take}]"
+        ],
+        "diagnostic": "E_SDC",
+        "removed": [
+          "set_input_transition 0.099999994040 [get_ports {take}]"
+        ]
+      },
       "unit_load": {
         "added": [
           "set_load -pin_load 0.050001 [get_ports {ready}]"
@@ -122,10 +140,6 @@
     "sdc": "ae2a4dc3c241241ad455f6e6a32f1adc356ce789891bc451edf4829746ca772b",
     "views": {
       "fast_1p32V_m40C": {
-        "below_resolution": {
-          "load": 17,
-          "slew": 17
-        },
         "control": {
           "measured": 124,
           "missing": [],
@@ -195,6 +209,18 @@
             "missing": [],
             "violations": 0
           },
+          "sub_load": {
+            "changed_paths": 17,
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
+          "sub_slew": {
+            "changed_paths": 17,
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
           "unit_load": {
             "changed_paths": 24,
             "measured": 124,
@@ -207,13 +233,13 @@
             "missing": [],
             "violations": 0
           }
+        },
+        "same_effective_value": {
+          "load": "set_load 0.050000000001 [get_ports ready]",
+          "slew": "set_input_transition 0.100000000001 [get_ports take]"
         }
       },
       "slow_1p08V_125C": {
-        "below_resolution": {
-          "load": 23,
-          "slew": 12
-        },
         "control": {
           "measured": 124,
           "missing": [],
@@ -283,6 +309,18 @@
             "missing": [],
             "violations": 0
           },
+          "sub_load": {
+            "changed_paths": 23,
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
+          "sub_slew": {
+            "changed_paths": 12,
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
           "unit_load": {
             "changed_paths": 25,
             "measured": 124,
@@ -295,13 +333,13 @@
             "missing": [],
             "violations": 0
           }
+        },
+        "same_effective_value": {
+          "load": "set_load 0.050000000001 [get_ports ready]",
+          "slew": "set_input_transition 0.100000000001 [get_ports take]"
         }
       },
       "typ_1p20V_25C": {
-        "below_resolution": {
-          "load": 24,
-          "slew": 12
-        },
         "control": {
           "measured": 124,
           "missing": [],
@@ -367,6 +405,18 @@
             "violations": 0
           },
           "slew": {
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
+          "sub_load": {
+            "changed_paths": 24,
+            "measured": 124,
+            "missing": [],
+            "violations": 0
+          },
+          "sub_slew": {
+            "changed_paths": 12,
             "measured": 124,
             "missing": [],
             "violations": 0
@@ -383,6 +433,10 @@
             "missing": [],
             "violations": 0
           }
+        },
+        "same_effective_value": {
+          "load": "set_load 0.050000000001 [get_ports ready]",
+          "slew": "set_input_transition 0.100000000001 [get_ports take]"
         }
       }
     }

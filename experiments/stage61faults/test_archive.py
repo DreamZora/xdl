@@ -49,12 +49,17 @@ class PhysicalFaults(unittest.TestCase):
     def test_effective_constraints(self):
         edits = self.related["changes"]
         self.assertEqual(Counter(x["diagnostic"] for x in edits.values()),
-                         dict(E_COVERAGE=2, E_CLOCK=1, E_DELAY=3, E_SDC=7))
+                         dict(E_COVERAGE=2, E_CLOCK=1, E_DELAY=3, E_SDC=9))
+        self.assertIn("0.099999994040", edits["sub_slew"]["removed"][0])
+        self.assertIn("0.050000000745", edits["sub_load"]["removed"][0])
         for view in self.related["views"].values():
-            self.assertEqual(set(view["below_resolution"]), {"load", "slew"})
-            self.assertGreater(view["below_resolution"]["load"], 0)
+            self.assertEqual(view["same_effective_value"], {
+                "load": "set_load 0.050000000001 [get_ports ready]",
+                "slew": "set_input_transition 0.100000000001 [get_ports take]",
+            })
         for name, value in (("fine_slew", "0.100010"), ("fine_load", "0.050010"),
-                            ("unit_slew", "0.100001"), ("unit_load", "0.050001")):
+                            ("unit_slew", "0.100001"), ("unit_load", "0.050001"),
+                            ("sub_slew", "0.100000098348"), ("sub_load", "0.050000101328")):
             self.assertEqual(edits[name]["diagnostic"], "E_SDC")
             self.assertIn(value, edits[name]["added"][0])
             for view in self.related["views"].values():
