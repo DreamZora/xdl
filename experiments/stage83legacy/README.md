@@ -19,3 +19,7 @@ python3 -m experiments.stage83legacy.check "$archive" "$rc2/dist/report.json"
 - 此处为旧方法的全项复核。短耗时和主机干扰会影响测量。原始高水位带启动器影响，[双窗口与独立峰值](../stage83rcperf/README.md)另测。不能由单轮结果宣称加速。
 
 若旧库仅在 Products_A65_B65/group 的 `vvp` 回放达到 150 秒且其余 13 套报告完整，保留原目录，在负载下降后执行 `sh "$run/retry.sh" "$preview" "$rc1" "$work"`。仅允许这个已知错误触发补跑。脚本核对原报告、程序和源码，在新目录按原 4 个任务、原时限复跑 46h 的 42 组，再重测单槽和 FFT，重建并校验全部 14 套回执。复核归档保留第一次的末行、完整日志摘要和 42 组名称，原始含本地绝对路径的日志留在工作目录。
+
+## 首轮后另列的两项诊断
+
+主测和 6 项复测后，counter 常驻请求两次变慢，编辑首条新进程回复的 P95 一次超线。追加一组独立诊断，不改第 74 阶段判据。依次固定 CPU 10 和 12，沿用同一输入、完整字节与同版参照。每窗重复 12 组三方 counter 常驻请求，另测 101 轮完整编辑和同版 101 轮。仍按原配对变化与波动比较 counter，首条回复沿用原 P95 与 MAD 复查线。保留两个窗口的所有样本。复测命令为 `python3 -m experiments.stage83legacy.extra "$new" "$rc1/dist/kit/xdl" "$rc2/dist/kit/xdl"`。
