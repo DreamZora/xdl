@@ -42,3 +42,13 @@ class Reuse(unittest.TestCase):
         data["systems"]["n4b"]["B"]["port"]["markers"].clear()
         with self.assertRaisesRegex(ValueError, "wrong reuse"):
             verify(data)
+
+    def test_dense_graph_memory_and_diagnostic(self):
+        import gzip
+        from .fanout import verify as check
+
+        data = json.loads(gzip.decompress((HERE/"fanout.json.gz").read_bytes()))
+        self.assertEqual([n for n, row in check(data).items() if row["risk"]], [64, 128, 256, 512])
+        data["cases"]["512"]["replies"]["loop"] = data["cases"]["256"]["replies"]["loop"]
+        with self.assertRaisesRegex(ValueError, "incomplete cycle"):
+            check(data)
