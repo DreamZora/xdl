@@ -106,6 +106,15 @@ def check(out, compiler=None, candidate=None):
             require(meta == data["cases"][name]["input"], f"{name} inputs changed")
     from .support import check as check_support
     check_support(out)
+    if (out / "process.json").exists():
+        from .process import summarize as cpu_summary
+        cpu = json.loads((out / "process.json").read_bytes())
+        ids = {k: {role: info[role] for role in ("compiler", "probe")}
+               for k, info in data["tools"].items()}
+        require(cpu["tools"] == ids and cpu_summary(cpu) == cpu["summary"], "wrong CPU replay")
+        r8 = cpu["cases"]["r8"]
+        require(r8["identity"]["checked"] == data["cases"]["r8"]["input"]["checked"]
+                and r8["sha256"] == data["cases"]["r8"]["input"]["trace"], "R8 input changed")
     for label, path in (("base", compiler), ("test", candidate)):
         if path is not None:
             require(digest(path) == data["tools"][label]["compiler"], f"wrong {label} binary")

@@ -43,3 +43,10 @@ python3 -m experiments.stage74 --check "$work/results/runs"
 - R8 测完整 2,048 事件的 CLI 和预解码探针，核对所有引脚、汇总行与探针 12 项。CPU 时间覆盖整个进程，不能用它代替探针内部的 `kernel_ns`。
 - R6c 测两版各自生成且逐字节相同的已保存四份输出与映射，重跑最耗时的四文件核对。单步不能代表全部交付。
 - 两项均只用来判断首轮现象是否可重复。按配对中位数、额外同版重复与 P95 对照。时间差还包含进程启动、传输、阻塞、CPU 频率变化和同机任务影响，不能据此断定单一原因。原全套数据不替换。
+
+在完成主测的同一工作区另执行以下命令。`probe` 和 `other` 是用上述探针命令构建的两个二进制路径。运行结束后将 `process.json` 与此次 `runs.json.gz` 放在同一归档目录，`--check` 会验证两组程序摘要和分位数。
+
+```sh
+python3 -m experiments.stage74.process --compiler "$base" --probe "$probe" \
+  --candidate "$rc" --candidate-probe "$other" --cpu 5 --out "$work/process.json"
+```
