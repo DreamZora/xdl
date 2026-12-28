@@ -36,6 +36,8 @@ struct Request {
     library_roots: Vec<String>,
     #[serde(default)]
     extensions: Vec<String>,
+    #[serde(default, deserialize_with = "path")]
+    extension_lock: Option<String>,
     #[serde(default, deserialize_with = "overlays")]
     overlays: Option<BTreeMap<PathBuf, String>>,
     #[serde(default)]
@@ -110,6 +112,9 @@ impl Request {
         if req.capture && !req.extensions.is_empty() {
             return Err("capture cannot freeze extension packages".into());
         }
+        if req.extension_lock.is_some() && req.extensions.is_empty() {
+            return Err("extension_lock requires extensions".into());
+        }
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
         }
@@ -130,6 +135,7 @@ impl Request {
             .sources()
             .chain(&req.timing)
             .chain(req.stimulus())
+            .chain(&req.extension_lock)
             .chain(req.images.values())
         {
             if input.is_empty() || input == "-" || !inputs.insert(input) {
@@ -184,6 +190,7 @@ impl Request {
                     .timing
                     .iter()
                     .chain(self.stimulus())
+                    .chain(&self.extension_lock)
                     .chain(self.images.values())
                     .map(String::as_str)
                     .collect();
@@ -468,6 +475,19 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             .map_err(|e| failure("E_REQUEST", &e))?;
         let registry = extensions::load(&req.extensions, &mut req.libraries)
             .map_err(|e| failure("E_EXTENSION", &e))?;
+        if let Some(registry) = &registry {
+            if let Some(lock) = &req.extension_lock {
+                registry.check_lock(lock).map_err(|e| {
+                    let mut reply = failure("E_LOCK", &e);
+                    reply["diagnostic"]["primary"] =
+                        json!({"file":lock,"line":1,"column":1,"end_column":1});
+                    reply
+                })?;
+            }
+            registry
+                .check_sources(req.sources())
+                .map_err(|e| failure("E_EXTENSION", &e))?;
+        }
         let mut check_import = req.import_check();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(

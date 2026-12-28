@@ -254,3 +254,57 @@ fn no_implicit_package_loading_or_partial_capture() {
     assert_eq!(live.send(&request())["ok"], true);
     live.finish();
 }
+
+#[test]
+fn locked_requests_recheck_unused_tools_before_reusing_hardware() {
+    let files = Files::new("lock");
+    let mut live = files.start();
+    let first = live.send(&request());
+    let mut locked = request();
+    locked["extension_lock"] = json!("closure.json");
+    let lock_path = files.0.join("closure.json");
+    let error = live.reject(&locked, "E_LOCK");
+    assert_eq!(error["primary"]["file"], "closure.json");
+    fs::write(&lock_path, first["artifacts"]["extension-lock"].to_string()).unwrap();
+    let second = live.send(&locked);
+    assert_eq!(second["artifacts"], first["artifacts"]);
+    let tool = files.0.join("own package/task.py");
+    fs::write(&tool, format!("{TOOLS}\n")).unwrap();
+    live.reject(&locked, "E_LOCK");
+    fs::write(tool, TOOLS).unwrap();
+    let restored = live.send(&locked);
+    assert_eq!(restored["artifacts"], first["artifacts"]);
+    assert_eq!(restored["plan_reused"], true);
+    fs::write(lock_path, "{}").unwrap();
+    live.reject(&locked, "E_LOCK");
+    locked["extensions"] = json!([]);
+    locked["emit"] = json!([]);
+    live.reject(&locked, "E_REQUEST");
+    for value in [json!(""), json!("-"), json!(42), Value::Null] {
+        let mut invalid = request();
+        invalid["extension_lock"] = value;
+        live.reject(&invalid, "E_REQUEST");
+    }
+    live.finish();
+}
+
+#[test]
+fn explicit_top_and_libs_cannot_launder_package_sources() {
+    let files = Files::new("explicit");
+    let mut live = files.start();
+    let mut req = request();
+    req["top"] = json!("dep/Leaf.xdl");
+    live.reject(&req, "E_EXTENSION");
+    let mut req = request();
+    req["libs"] = json!(["dep/Leaf.xdl"]);
+    live.reject(&req, "E_EXTENSION");
+    #[cfg(unix)]
+    {
+        let alias = files.0.join("Alias.xdl");
+        fs::hard_link(files.0.join("dep/Leaf.xdl"), &alias).unwrap();
+        req["libs"] = json!([alias]);
+        live.reject(&req, "E_EXTENSION");
+    }
+    assert_eq!(live.send(&request())["ok"], true);
+    live.finish();
+}
