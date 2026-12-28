@@ -1,0 +1,574 @@
+{
+  "native-both": {
+    "1": {
+      "hardware": {
+        "gates": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "479a43c4707d0b3cd936e67afc9d8fbe0b27db09cbb4ec6db01eaa1277a364f1",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "rtlil": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "99e6cde2a864d0767cfbdc99544557ed3962865932723c602d264a36a7d60e45",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "sv": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "1540910ccccae7799a6b4d5415fea05760227330dc313d5fa03a7f95dca26a7c",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "v": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "20d12917ca00e120298aa7a2ed40718c2d73d1f957f369a34a615c81807f7a00",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "5dd0968815fda25e238157215738279708b8b51cd6dc439ac2f621c12e68d956"
+    },
+    "17": {
+      "hardware": {
+        "gates": {
+          "combinational": 44,
+          "ff": 20,
+          "source": "fcde4bf7f4e00857203e84c3b0dba64e549935f3bb693a4f529ac9fc8bcd5f1c",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "rtlil": {
+          "combinational": 55,
+          "ff": 20,
+          "source": "ae5a89fba10e1302772caefe671fb66a196cb63c1d1fed38572dfbd7613ac0be",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "sv": {
+          "combinational": 55,
+          "ff": 20,
+          "source": "e0199f60e6b172270372058c3804eaae5e92eeed12efd8ceb8639e6fbed63c29",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "v": {
+          "combinational": 55,
+          "ff": 20,
+          "source": "adf593b5e61ea984003e4642dc8e4f7c2ed18d5f9f6eb1b564a1118f1ab6af4b",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "3aef236d6582a4501f8d120b61137e89b1614a27bb0d3c7b010ac051c3de5d2a"
+    },
+    "2": {
+      "hardware": {
+        "gates": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "504abf54e579bcd26500bd72e855da55622d7ac24d57ec2e5d007242b53fa843",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "rtlil": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "cab17bc860fe5a609b5383a669d447dda09f7a4ed5aae94d7044195fbda75257",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "sv": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "039c2e143faac56077f774df69e608b44cdcfbfda9f3d4e0b6102345a02fd8a3",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "v": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "9603120597f74e1e369b5c08e0dc4b1c9e4d6adf70ecb92832b774552ef3084a",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "071157e2a0a5ba55fc31443652eccbc01f1f912d18c37ea29cad7123a0b93ec2"
+    },
+    "31": {
+      "hardware": {
+        "gates": {
+          "combinational": 72,
+          "ff": 34,
+          "source": "1306ca94a03e61c3315f1ceef92847ea1508e0a4ffde64558dfdf25c8921b532",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "rtlil": {
+          "combinational": 94,
+          "ff": 34,
+          "source": "a239c85e42f559496374545059b3442819ac661b5105a9af5541bc271bc3cfa0",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "sv": {
+          "combinational": 94,
+          "ff": 34,
+          "source": "82a5ae9371e890b0e35a9655015a76372c883d6d9f9f05721fa7ad75d44e16ce",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "v": {
+          "combinational": 94,
+          "ff": 34,
+          "source": "5062e4c6bf2c9319b89402bcff6beab79b02b14e7fa133dc29b60aa2f624de04",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "bc4cabf8962aad67ce81c766d58551064ce005e21983c55ed15f55576628b254"
+    },
+    "5": {
+      "hardware": {
+        "gates": {
+          "combinational": 20,
+          "ff": 8,
+          "source": "0a1e2ac2d6a365696d71399ac2f3d27002871198bdc2b82a91d95a1ae64d757c",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "rtlil": {
+          "combinational": 21,
+          "ff": 8,
+          "source": "90a1f9b4d947f2475a0573f8e83e35571a3ee7f555fa65b08ab51fab865ec4b9",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "sv": {
+          "combinational": 21,
+          "ff": 8,
+          "source": "c50e20bef7033af6b27b17620aa90580d21c0145ba39059683e00ea48f5f632c",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "v": {
+          "combinational": 21,
+          "ff": 8,
+          "source": "1fdc38ec323387d0c5784ea1942fe4385a0fbe3cd71ecb38dc282ab5c837ab54",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "88046d8cd3e6e1fc88e83711cf1c2ad284e9bb8fb232103e75eee38408286743"
+    },
+    "8": {
+      "hardware": {
+        "gates": {
+          "combinational": 26,
+          "ff": 11,
+          "source": "0386b5e1bc65755918056286a3d00274b41e3dce834a05dc19343affed4e26e4",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "rtlil": {
+          "combinational": 28,
+          "ff": 11,
+          "source": "ba7a13a029db69e8b4cb3774fff3aa15b2a1dbf7cec0b759cd4214c5418a7a14",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "sv": {
+          "combinational": 28,
+          "ff": 11,
+          "source": "8e27c022c56c392579a5c5809e485ff4a75350b8a615b699a0fd08c08210bf27",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "v": {
+          "combinational": 28,
+          "ff": 11,
+          "source": "faf786d1e5a67c9e4b5f4bd5382f6c2870266696e49cef325d2958729900a351",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        }
+      },
+      "source": "907d743d751063a63d07c4d18cfa8f593ff56f82feb138227f7e9028d42d2fec",
+      "trace": "88fe4166a69d919f65d39aeb309260960e386b5a5f0ecf272d8c5f61555c04c8"
+    }
+  },
+  "native-score": {
+    "1": {
+      "hardware": {
+        "gates": {
+          "combinational": 11,
+          "ff": 4,
+          "source": "99ffdacbe9a49a64d27b1a0c08980d890fda2276d4c20a1baa16b6419c90e755",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "rtlil": {
+          "combinational": 11,
+          "ff": 4,
+          "source": "7531a7981a70e7cda10f66ea731296f39677825dfec3e4ff4d91e18b37d59f5c",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "sv": {
+          "combinational": 16,
+          "ff": 4,
+          "source": "60f3c155c481d1a48b165701b1e1922c427eac392f7fab7758f3daf03ca2a395",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "v": {
+          "combinational": 16,
+          "ff": 4,
+          "source": "ae39970fb2fd39adfc1a73684636aa44b26ba20b15dfc45601fab121c4975c26",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "5dd0968815fda25e238157215738279708b8b51cd6dc439ac2f621c12e68d956"
+    },
+    "17": {
+      "hardware": {
+        "gates": {
+          "combinational": 43,
+          "ff": 20,
+          "source": "4c13b14a4439a2a961522537290a90b6a8133f939d0354b2abba767eaa2c8b02",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "rtlil": {
+          "combinational": 54,
+          "ff": 20,
+          "source": "27f570178e26782ba18f61af57064dfd170cdabeee8818d861bed656b2db231f",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "sv": {
+          "combinational": 59,
+          "ff": 20,
+          "source": "8e47e41961bf953cc4154988042b482a6a231879038c3a1bd9a94b904697132a",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "v": {
+          "combinational": 59,
+          "ff": 20,
+          "source": "d92f6bf769300dec4b835e630c15b7bcd7d5b6ee2d5da69dd0591daee926371f",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "3aef236d6582a4501f8d120b61137e89b1614a27bb0d3c7b010ac051c3de5d2a"
+    },
+    "2": {
+      "hardware": {
+        "gates": {
+          "combinational": 13,
+          "ff": 5,
+          "source": "c4cbc2778b0178761135a5999770a43af33acc1546fcb3c97b9a0c51d592efe3",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "rtlil": {
+          "combinational": 13,
+          "ff": 5,
+          "source": "08e354aca3e8e19156b6c7083d1fd6ed1fda6b00c4c739642b8d2a39ede73ec9",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "sv": {
+          "combinational": 18,
+          "ff": 5,
+          "source": "2e491f268c7e1d5984beafd6245505cb88d18f4eae69411d02ff3020f8fed849",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "v": {
+          "combinational": 18,
+          "ff": 5,
+          "source": "1080083b8f3df3723d3411efa5c93ee987d2ae3df87d64324c9c7b6f704608fb",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "071157e2a0a5ba55fc31443652eccbc01f1f912d18c37ea29cad7123a0b93ec2"
+    },
+    "31": {
+      "hardware": {
+        "gates": {
+          "combinational": 71,
+          "ff": 34,
+          "source": "5793f2911b25af5d97475d2012e6cd5c6003b5ca039d70f9e784860d538ab2b8",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "rtlil": {
+          "combinational": 93,
+          "ff": 34,
+          "source": "551ec4c597c881fe6e2d459e1cde061ece88cf2bf98cbab56413065c84d559af",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "sv": {
+          "combinational": 98,
+          "ff": 34,
+          "source": "12290528b163ab16d32be9eb0b94dd3a587c082d5c5d222e612a44ac52825cb0",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "v": {
+          "combinational": 98,
+          "ff": 34,
+          "source": "bffcb0e21f61ccb89364af8843649999361c772cece40ce3e1874f703c2ba0c5",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "bc4cabf8962aad67ce81c766d58551064ce005e21983c55ed15f55576628b254"
+    },
+    "5": {
+      "hardware": {
+        "gates": {
+          "combinational": 19,
+          "ff": 8,
+          "source": "e3895d94110b2a81cf36b557b48560cb70406165c26bf30c8b8bdfbd24f6bb1b",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "rtlil": {
+          "combinational": 20,
+          "ff": 8,
+          "source": "e80a3e09e35608d1748f2c93000a6d39a1498d4bec95d34cee893c3633676c79",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "sv": {
+          "combinational": 25,
+          "ff": 8,
+          "source": "1363a87153b89bfb14db49f01fb882138b96677f497332ea0a392fbb0b62477f",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "v": {
+          "combinational": 25,
+          "ff": 8,
+          "source": "91cd9b20adbcdc190351bee7a1a77edabb3dad2c6233da68b104a85a09ceb2e0",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "88046d8cd3e6e1fc88e83711cf1c2ad284e9bb8fb232103e75eee38408286743"
+    },
+    "8": {
+      "hardware": {
+        "gates": {
+          "combinational": 25,
+          "ff": 11,
+          "source": "1506137bb84a99d48f1ca71cc0d0a69cb0616bf5362642b097f1fed8d592e34b",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "rtlil": {
+          "combinational": 27,
+          "ff": 11,
+          "source": "df2e831c79c577628a39620d67b8113963eb7e6afe7275cc8d7750684bad94cb",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "sv": {
+          "combinational": 32,
+          "ff": 11,
+          "source": "7111075e5c9e7c4a85a87a8e0aa0196457f53500d8e8134bdff62fffcd9d6b46",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "v": {
+          "combinational": 32,
+          "ff": 11,
+          "source": "f5df3c20e3108df85e91e489f4087c80aadbeeb7cd327cd3794cec461c2e744d",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        }
+      },
+      "source": "b64f51f714d20b86c2016339a881c08fcf8eb8c1cc775a5256e96254d093d80f",
+      "trace": "88fe4166a69d919f65d39aeb309260960e386b5a5f0ecf272d8c5f61555c04c8"
+    }
+  },
+  "native-untyped": {
+    "1": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 1} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    },
+    "17": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 17} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    },
+    "2": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 2} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    },
+    "31": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 31} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    },
+    "5": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 5} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    },
+    "8": {
+      "rejection": "Detect.xdl:7:64: E_TYPE: cannot infer width of two untyped operands of '?'. Use a typed branch or assign the selection to a typed destination in Detect {\"W\": 8} (end column 65)",
+      "source": "440667e0e7bd2c277bc72eb53a1b25c81553b5e312c6d73857f02aa8eab3f7ae"
+    }
+  },
+  "plain-both": {
+    "1": {
+      "hardware": {
+        "gates": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "e295f5e675b8af76a1bc67a36fc77b54e9936f9a6b121f3eac8125221b62d5fa",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "rtlil": {
+          "combinational": 12,
+          "ff": 4,
+          "source": "7092d7b09abe4f83d8d85481088c33e59d6f1f9c5909215d8d004d88af739b7d",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "sv": {
+          "combinational": 17,
+          "ff": 4,
+          "source": "c4d5d149963ae89adffa984ec92efda5016817743dab66aeb1b03a9d375fc932",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        },
+        "v": {
+          "combinational": 17,
+          "ff": 4,
+          "source": "f1bce746fb3bc55c3dee15a50805c2d54e24479185982596c45a4e729db3d86a",
+          "trace": "07961f33c96b27ae1636c3bab3c0cef74c1179db1f177d3b7e838b96bc036b77"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "5dd0968815fda25e238157215738279708b8b51cd6dc439ac2f621c12e68d956"
+    },
+    "17": {
+      "hardware": {
+        "gates": {
+          "combinational": 59,
+          "ff": 20,
+          "source": "8dfe0ed8a55e1c292e7b8411f9f38988ea22af8be82a93541a95dcd973fd606b",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "rtlil": {
+          "combinational": 70,
+          "ff": 20,
+          "source": "493cbd87a88ee14faf7cb5cc0da20baf85e939bc5b20ff31e3704b4e50b372da",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "sv": {
+          "combinational": 75,
+          "ff": 20,
+          "source": "a9895b3f145359c88a108e959e1eb33b1ca7fb4ba117ca641518d76814e7f343",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        },
+        "v": {
+          "combinational": 75,
+          "ff": 20,
+          "source": "dea5da69c02c396982f6e736326378fa86a2c041bb184232057b3f1cf1ecb497",
+          "trace": "0acfa07486369fdf2969c3d5b5ebbb742ed15c8e78780c109f788fb01ec49045"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "3aef236d6582a4501f8d120b61137e89b1614a27bb0d3c7b010ac051c3de5d2a"
+    },
+    "2": {
+      "hardware": {
+        "gates": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "3bf2484d577cc363c6251ac4161e82bc96932e785255999065c64ebec186b1dd",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "rtlil": {
+          "combinational": 14,
+          "ff": 5,
+          "source": "bfad7b3717452c5f559fa0a4c8774613bd344ee97ee88e4c6afe54c3f2f9eb40",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "sv": {
+          "combinational": 19,
+          "ff": 5,
+          "source": "d8ea7d3c83051f5440675441a78f5b589bad7e8a859adb5a993d25da4ee16488",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        },
+        "v": {
+          "combinational": 19,
+          "ff": 5,
+          "source": "35ab0a17c3686a5782ed7649add813a32004a80c004516ae8f1a0b7580c6a0d7",
+          "trace": "aaec1873639549bc6621330a72a92a008b8459ec9f2031b9dc958214558dcf9f"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "071157e2a0a5ba55fc31443652eccbc01f1f912d18c37ea29cad7123a0b93ec2"
+    },
+    "31": {
+      "hardware": {
+        "gates": {
+          "combinational": 101,
+          "ff": 34,
+          "source": "523e063c5f84283185b06f609637f4f9439292e162a609a8e03b0876596a9208",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "rtlil": {
+          "combinational": 123,
+          "ff": 34,
+          "source": "72029e2e80162f5bb9c9587d2372a28300eb7482327b1d260802dfaea3d51322",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "sv": {
+          "combinational": 128,
+          "ff": 34,
+          "source": "ef89755fa3eb5e5d3bd66c8771bed953b2f2ea2daf0da96c6878084e7ddbcfbf",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        },
+        "v": {
+          "combinational": 128,
+          "ff": 34,
+          "source": "2b296960ffe4a2350d840e362f2f90c5b24073ac3c13b50521b06ef33c8b3db9",
+          "trace": "456d3a0358c791947ca941164d73aa95a8e55d715f750cb00db066cbfb2e65bf"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "bc4cabf8962aad67ce81c766d58551064ce005e21983c55ed15f55576628b254"
+    },
+    "5": {
+      "hardware": {
+        "gates": {
+          "combinational": 23,
+          "ff": 8,
+          "source": "8d2eae2cc7b5fd2ce921fadb5b9b2efda01b75bd5008a82eeb55a8bb8c6ba7f9",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "rtlil": {
+          "combinational": 24,
+          "ff": 8,
+          "source": "ee6b64b73e91536f509e5d870ce7a734cf88413936e6ceaefea69fd9bbe795fd",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "sv": {
+          "combinational": 29,
+          "ff": 8,
+          "source": "eba1b1f302d4a82584f7987b51ea095ea2f1c81e73a118d4679926186934e16f",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        },
+        "v": {
+          "combinational": 29,
+          "ff": 8,
+          "source": "8546db382cab2740efc88ad24e7640714db06a84a0ae83d8d96b8aa8a4ac7699",
+          "trace": "05fb7cd21dc39b4cf967e4adf9693802d139539739269ea07cad1d8da14a2240"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "88046d8cd3e6e1fc88e83711cf1c2ad284e9bb8fb232103e75eee38408286743"
+    },
+    "8": {
+      "hardware": {
+        "gates": {
+          "combinational": 32,
+          "ff": 11,
+          "source": "135622fad3aba61e5a463e20792bda084eb884e468998f66aae7ca27c510c923",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "rtlil": {
+          "combinational": 34,
+          "ff": 11,
+          "source": "b447e95d6f4c3865df1a6e6052604a7480d6df1688a51a80cc1e1f9e5fde6b5a",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "sv": {
+          "combinational": 39,
+          "ff": 11,
+          "source": "faf8fd786255f1f301a74d05034d7a21591d43dce045134740860195e3496420",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        },
+        "v": {
+          "combinational": 39,
+          "ff": 11,
+          "source": "2ea805a37b30d0c15468e330b2c04a7d10e7f8acacda0d0767f4aaff26937038",
+          "trace": "0ba0530f4e700a2006a8f6edeef44ff756052f8aa7d99f9b9ae0dbf2454d5eb4"
+        }
+      },
+      "source": "c2617957f412520a5cb5e63530018967b738b35d7d214c310a761eba4f3ceacb",
+      "trace": "88fe4166a69d919f65d39aeb309260960e386b5a5f0ecf272d8c5f61555c04c8"
+    }
+  }
+}
