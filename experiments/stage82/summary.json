@@ -1,0 +1,12 @@
+{
+  "compiler": "b7e186a652ee4002004917c8d8eb829903ea0ea6d9e7f346271e2410cb405c92",
+  "observations": {
+    "editor": "e9e6899f9980dbd3a32dc4936dd7dfbad8866e0bada34d725e1319a8ce8ecbb1",
+    "initial": "fa98fd0880d9351570520a4ddc1f9ca188847e45daa61c63ef4a9e187e00382d",
+    "modified": "d267712fb5b5ede0f6716e8ac3f356296e6420c012f006c6f7da4b59a0b0c0cc",
+    "patch": "80abed4f9057c93e536e2ec781fa4b9d278008787c23bcd023d8a0e2c0891e66",
+    "project": "813936848b8f9bbe12c383f89d59c7cbfbd5b6cae9da52db63bf34826c3ea2c6",
+    "systems": "896d73966425f6d8ad1944abf57aaee73a8bc72d8f1abe4d97558d044b36e548"
+  },
+  "orc": "a9244e8b0b4c1a43a30b35a80f3a1d1e5ddd0bb5eeca3d612388ee8cd645c50b"
+}
