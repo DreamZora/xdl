@@ -1,5 +1,10 @@
 """Independently verify the local release candidate, distinct from the mapping experiment."""
+import json
 import unittest
+from unittest.mock import patch
+
+from . import quiet
+from .quiet import occupied
 
 from .. import HERE, VERSIONS
 from ..report import check
@@ -11,7 +16,7 @@ class ReleaseCandidateTests(unittest.TestCase):
         second = self.compare(HERE/"rc-repeat/recheck", HERE/"rc/recheck", "error.fresh")
         self.assertLess(first["host"]["end"], second["host"]["start"])
 
-    def compare(self, control_dir, release_dir, flagged):
+    def compare(self, control_dir, release_dir, flagged, cpu=9):
         baseline = "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616"
         candidate = "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a"
         control = check(control_dir)
@@ -22,7 +27,7 @@ class ReleaseCandidateTests(unittest.TestCase):
         self.assertLess(control["host"]["start"], release["host"]["start"])
         self.assertNotEqual(control["samples_sha256"], previous["samples_sha256"])
         for run in (control, release):
-            self.assertEqual(run["host"]["cpu"], 9)
+            self.assertEqual(run["host"]["cpu"], cpu)
             self.assertEqual(run["feedback"], previous["feedback"])
             self.assertTrue(run["complete"])
             self.assertEqual(run["measurements"], 4244)
@@ -30,6 +35,8 @@ class ReleaseCandidateTests(unittest.TestCase):
             for version in VERSIONS:
                 final = run["checkpoints"][version][-1]
                 self.assertEqual((final["edit"], final["rebuilt"], final["recovered"]), (1010, 1215, 101))
+        if flagged is None:
+            return release
         for metric in ("response_ns", "checked_ns"):
             self.assertEqual([k for k, result in release["cases"].items() if result[metric]["review"]],
                              [flagged])
@@ -37,3 +44,21 @@ class ReleaseCandidateTests(unittest.TestCase):
                 self.assertLess(abs(result[metric]["paired_median_ratio"]-1),
                                 control["cases"][key][metric]["paired_median_abs_change"])
         return release
+
+    @patch.object(quiet, "sleep")
+    @patch.object(quiet.os, "getloadavg", return_value=(4., 6., 8.))
+    @patch.object(quiet, "ticks")
+    def test_exclude_busy_sibling(self, ticks, load, sleep):
+        ticks.side_effect = [{i: (0, 0) for i in range(4)},
+                             {0: (100, 100), 1: (25, 100), 2: (93, 100), 3: (91, 100)}]
+        self.assertEqual(quiet.select([[0, 1], [2, 3]], 22, 5)["cpu"], 2)
+
+    @patch.object(quiet, "sleep")
+    @patch.object(quiet.os, "getloadavg", return_value=(35., 30., 28.))
+    @patch.object(quiet, "ticks")
+    def test_relative_selection_is_not_quiet(self, ticks, load, sleep):
+        ticks.side_effect = [{i: (0, 0) for i in range(4)},
+                             {0: (95, 100), 1: (12, 100), 2: (40, 100), 3: (61, 100)}]
+        pick = quiet.select([[0, 1], [2, 3]], 22, 0, allow_busy=True)
+        self.assertFalse(pick["quiet"])
+        self.assertEqual(pick["cpu"], 2)

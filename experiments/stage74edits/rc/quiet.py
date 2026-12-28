@@ -39,21 +39,24 @@ def groups(excluded):
     return [cores for cores in physical.values() if set(cores) <= available and set(cores).isdisjoint(excluded)]
 
 
-def select(physical, limit, timeout):
+def select(physical, limit, timeout, *, allow_busy=False):
     require(physical, "no eligible cores")
     start = monotonic()
     prior = ticks()
-    while monotonic()-start < timeout:
+    while True:
         sleep(5)
         current = ticks()
         load1 = os.getloadavg()[0]
-        if load1 < limit:
-            records = [load(prior, current, group) for group in physical]
-            best = min(records, key=lambda r: max(map(occupied, r.values())))
-            if max(map(occupied, best.values())) < .1:
-                return dict(pre=best, cpu=int(next(iter(best))), limit=limit, load1=load1)
+        records = [load(prior, current, group) for group in physical]
+        best = min(records, key=lambda r: max(map(occupied, r.values())))
+        quiet = load1 < limit and max(map(occupied, best.values())) < .1
+        deadline = monotonic()-start >= timeout
+        if quiet or (deadline and allow_busy):
+            return dict(pre=best, cpu=int(next(iter(best))), limit=limit, load1=load1,
+                        quiet=quiet, cores=records)
+        if deadline:
+            raise TimeoutError("no sufficiently idle physical core")
         prior = current
-    raise TimeoutError("no sufficiently idle physical core")
 
 
 def main():
@@ -63,12 +66,14 @@ def main():
     parser.add_argument("--exclude", type=int, nargs="*", default=[])
     parser.add_argument("--max-load", type=float, required=True)
     parser.add_argument("--timeout", type=int, default=1200)
+    parser.add_argument("--allow-busy", action="store_true",
+                        help="on timeout, retain the least busy core as a separate diagnostic run")
     args = parser.parse_args()
     control = args.out.with_name(args.out.name+"-repeat")
     baseline = args.compiler.resolve(strict=True)
     candidate = args.candidate.resolve(strict=True)
     require(not args.out.exists() and not control.exists(), "output exists")
-    meta = select(groups(args.exclude), args.max_load, args.timeout)
+    meta = select(groups(args.exclude), args.max_load, args.timeout, allow_busy=args.allow_busy)
     print(meta, flush=True)
     siblings = list(map(int, meta["pre"]))
     for name, destination, program in (("control", control, baseline), ("release", args.out, candidate)):
