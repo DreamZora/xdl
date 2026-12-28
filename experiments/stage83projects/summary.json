@@ -1,0 +1,30 @@
+{
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "evidence": "4df911de52b4873f09a755cd35fd720ff2b8c3a762e5e655e5a7e0051edc5226",
+  "observations": {
+    "editor": "e9e6899f9980dbd3a32dc4936dd7dfbad8866e0bada34d725e1319a8ce8ecbb1",
+    "initial": "fa98fd0880d9351570520a4ddc1f9ca188847e45daa61c63ef4a9e187e00382d",
+    "modified": "d267712fb5b5ede0f6716e8ac3f356296e6420c012f006c6f7da4b59a0b0c0cc",
+    "patch": "80abed4f9057c93e536e2ec781fa4b9d278008787c23bcd023d8a0e2c0891e66",
+    "project": "813936848b8f9bbe12c383f89d59c7cbfbd5b6cae9da52db63bf34826c3ea2c6",
+    "systems": "896d73966425f6d8ad1944abf57aaee73a8bc72d8f1abe4d97558d044b36e548"
+  },
+  "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+  "package": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "files": 124,
+    "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+    "rejected": 8,
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+    "version": "1.0.0-rc.2"
+  },
+  "physical": {
+    "t1": "b39458f7562349d93bb98eb32a7a625bf9f6412257793f49029b772ceefe8bc0",
+    "t2": "c910e86c557c7b051d0aa1b4108440f37f87ad9813c1fb3afba5ceb06ca7d052",
+    "t3": "9af14625a11cd0a9d8390e18f6fa030f9948c374261b608244f64e5b166a8b47"
+  }
+}
