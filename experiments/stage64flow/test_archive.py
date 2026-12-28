@@ -57,3 +57,20 @@ class Archive(unittest.TestCase):
             want = pack(self.events[n-1][1], DUT.outputs, True)
             self.assertEqual(cases[name]["first"], dict(event=n, actual=actual, expected=want))
             self.assertEqual(cases[name]["errors"], errors)
+
+    def test_unsupported_one_sided_reset(self):
+        from .reset import stimulus
+
+        probe = json.loads((HERE / "reset.json").read_bytes())
+        self.assertEqual(probe["sources"], self.report["cases"]["original"]["sources"])
+        self.assertEqual(len(probe["trials"]), 6)
+        for n in (1, 2):
+            for side in ("both", "tx", "rx"):
+                rows = list(stimulus(n, side))
+                raw = "".join(json.dumps(dict(inputs=i)) + "\n" for i in rows)
+                fault = side != "both" and n == 1
+                edge = 35 if n == 1 else 65
+                self.assertFalse(any(row["offer"] for row in rows[edge-2:]))
+                self.assertEqual(probe["trials"][f"{side}-{n}.jsonl"], dict(
+                    events=len(rows), reset=edge, sha256=sha256(raw.encode()).hexdigest(),
+                    phantom_pending=41 if fault else None, phantom_delivery=44 if fault else None))
