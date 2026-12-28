@@ -112,6 +112,55 @@ fn opt_in_physical_views_match_report_and_share_the_logical_state_machine() {
 }
 
 #[test]
+fn logical_and_bound_connections_locate_each_port_in_each_rendering() {
+    fn points_to(rtl: &str, span: &Value, name: &str) -> bool {
+        let offset = |key: &str| span[key].as_u64().unwrap() as usize - 1;
+        rtl.lines()
+            .nth(offset("line"))
+            .and_then(|s| s.get(offset("column")..offset("end_column")))
+            == Some(name)
+    }
+    let bank = Bank::new("locate");
+    for options in [&[][..], &["--no-source-comments"][..]] {
+        let output = |kind, device| {
+            let mut args = vec!["--emit", kind];
+            if device {
+                args.extend(["--device", "lab"]);
+            }
+            args.extend(options);
+            bank.run(&args)
+        };
+        let report: Value = serde_json::from_str(&output("binding", true)).unwrap();
+        for lang in ["v", "sv"] {
+            let model = output(lang, false);
+            let bound = output(lang, true);
+            for site in report["instances"].as_object().unwrap().values() {
+                let original = site["connections"].as_object().unwrap();
+                let emitted = site["bound_connections"].as_object().unwrap();
+                assert_eq!(original.len(), emitted.len());
+                for (name, span) in original {
+                    let token = span[lang]["name"].as_str().unwrap();
+                    assert!(points_to(&model, &span[lang], token));
+                    assert_eq!(emitted[name][lang]["name"], token);
+                    assert!(points_to(&bound, &emitted[name][lang], token));
+                }
+            }
+            // Reusing the model row after replacing the leaf would miss this pin.
+            let site = &report["instances"]["Bank.right.stage"];
+            assert!(!points_to(
+                &bound,
+                &site["connections"]["data"][lang],
+                "data"
+            ));
+            assert_eq!(
+                site["bound_connections"],
+                report["instances"]["Bank.left.stage"]["bound_connections"]
+            );
+        }
+    }
+}
+
+#[test]
 fn ambiguity_requires_an_explicit_applicable_choice() {
     let bank = Bank::new("choices");
     let path = bank.manifest();
