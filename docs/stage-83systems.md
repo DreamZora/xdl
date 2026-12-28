@@ -32,3 +32,15 @@ python3 -m experiments.stage83systems audit "$work/evidence"
 [运行器](../experiments/stage83systems/check.sh)在工作目录保留四个指向原构建的符号链接。每层重读交付物并核对程序，所有系统均使用固定修订的独立克隆。矩阵另开两个干净副本，允许设置 `XDL_MATRIX_JOBS=3` 和 `RUST_TEST_THREADS=4`。另设 `XDL_SYSTEMS_PARALLEL=1` 可[同时启动](../experiments/stage83systems/matrix.sh)矩阵和静态程序的全仓 Python 回归，并在空缓存提前编译别名。预编译不计入测试，仍需由原入口逐项执行。各层可独立并行运行，避免和版本性能对照同时执行。遇时限失败时保留首次记录，换空输出目录按原时限复测。汇总前需逐项确认退出值及工具错误。
 
 离线检查仍需包含候选修订的完整 Git 历史，用于核对源码清单和 Cargo 特性。它重读联合摘要、系统原始记录、各项判据和两次配对编辑结果，不运行硬件工具。库迁移、工程补验、交付性能以及对外发布决定分别判定。
+
+## 4332b874 实测
+
+[联合记录](../experiments/stage83systems/rc2/joint.json) `a2c0791a` 汇合 17 项证据。十层全部在指定修订的干净副本完成。交付静态程序 SHA-256 为 `d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168`。系统、语言和交付 Python 使用第一份静态程序，第二份单独跑安装短测。三程序及内包摘要与独立矩阵一致。双构建的 R7 短测最初因验收器沿用旧程序的报告摘要而被拒绝，复验使用[当前程序身份和原行为判据](../experiments/stage83build/README.md)。
+
+- [六配置](../experiments/stage83systems/rc2/matrix/results.json)使用上述并行选项。默认、关闭默认、RAM 前递、RTLIL 前递、联合配置及 ORC 常规通过数分别为 488、448、488、488、507、507，合计 2,926 次。长测 60 次、兼容别名 53 次、严格 Clippy 六份均通过。动态默认与解包静态程序各自完成 697 个 Python 模块、2,844 项测试，未跳过。不同配置会重复执行相同的测试。
+- [十一组语言](../experiments/stage83systems/rc2/language/results.json)与原判据一致，保留外部工具的未知使能差异和恒零反例。预览版分别与 [RC1](../experiments/stage83systems/rc2/prior/results.json)、[RC2](../experiments/stage83systems/rc2/edits/results.json) 重放四题，13 个配置的 12,630 个首稿样本一致，四项故障仍能检出。
+- [MCU](../experiments/stage83systems/rc2/mcu/results.json)九组和[计算阵列](../experiments/stage83systems/rc2/npu/results.json)四组均通过。N4b 的 SV 共 37,329 拍，恢复 20,735 拍，N5 只重核 14 项归档测试。[容量](../experiments/stage83systems/rc2/scale.json)七组与 RC1 同判，99 套 N4b 轮询在 180 秒预算内完成 8,059 拍，实耗 92.070 秒，100 套按预期拒绝。该次并行测量不作为提速证据。
+- [R8](../experiments/stage83systems/rc2/fpga/results.json)三组固件和四种硬件输出综合前后均通过，netmap 与 RC1 一致。ECP5 整机适配回放 43,538 组，系统钟 25 MHz 和外设钟 12.5 MHz 的同域最差裕量为 7,409 ps、74,721 ps。原模型缺少 DCCA 和 TRELLIS_RAMW。HX1K 外设回读 5,522 组，错脚首差为第 17 步 S 相 94 脚，分频首差为第 252 步 I 相 91 脚。原始冷启动 88 脚第 0 步为 x，重导出第 7 步为 z。两种差异均保留，未扩大保持、跨域和 I/O 时序承诺。
+- SG13G2 [恢复工程](../experiments/stage83systems/rc2/timing/stage69/results.json)与[多文件工程](../experiments/stage83systems/rc2/timing/stage69multi/results.json)共 30 份角视图、5,676 项动态观测及 60 项审阅豁免。两次旧包拒绝、14 项故障和两次混锁拒绝均按预期。[写入前递](../experiments/stage83systems/rc2/forward/results.json)正常轨迹差异为零，重复写和相同值错写均能检出。[分组存储](../experiments/stage83systems/rc2/banked/results.json)两个正常设计分别核对 741、8,594 次写入。
+
+执行 `python3 -m experiments.stage83systems audit experiments/stage83systems/rc2` 复核冻结记录。执行 `python3 -m unittest discover -s experiments/stage83systems -t .` 检查档案摘要、漏跑长测、事务响应提前、重复安装、首差丢失及器件缺项。
