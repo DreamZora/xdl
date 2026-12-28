@@ -61,3 +61,7 @@ python3 -m experiments.stage74.process --compiler "$base" --probe "$probe" \
 python3 -m experiments.stage74.focus --compiler "$base" --probe "$probe" \
     --candidate "$rc" --candidate-probe "$other" --cpu 10 --out "$work/focus.json.gz"
 ```
+
+### N4b 双 RTL 与 R8 V1 的 CPU 对照
+
+首轮及定向复查均越过同版波动的四项里，R6c 四份核对与 R8 执行已单独量过进程 CPU 时间。另两项沿用相同顺序与输入，单颗逻辑 CPU 七轮交错。N4b 分量分别为两份 RTL 输出、生成来源映射和核对，核查两版全部文件。R8 先跑一行建立计划，再发 2,048 个事件，用 Linux 进程 CPU 时钟对齐长请求，核查完整结果与计划命中。比较进程 CPU 时间和经过时间的配对变化与同版波动，保留所有已见异常。
