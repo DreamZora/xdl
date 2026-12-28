@@ -157,13 +157,14 @@ def main(*, target: Path | None = None, required: str | None = None, adapter=Non
     cli.add_argument("--library", action="append", default=[])
     cli.add_argument("--image", action="append", default=[])
     cli.add_argument("-P", dest="params", action="append", default=[])
+    # Preserve the old unambiguous --require prefixes now shared with --replay and --receipt.
     if target is None:
         mode = cli.add_mutually_exclusive_group(required=True)
-        mode.add_argument("--require", action="append", choices=("product", "ram"),
+        mode.add_argument("--require", "--r", "--re", action="append", choices=("product", "ram"),
                           help="require one hard block per selected operation")
     else:
         mode = cli
-        cli.add_argument("--require", help=argparse.SUPPRESS)
+        cli.add_argument("--require", "--r", "--re", help=argparse.SUPPRESS)
     mode.add_argument("--logic", action="store_true", help="use ordinary direct gates")
     cli.add_argument("--replay", type=Path, metavar="CONTRACT", help="require independent mapped replay")
     cli.add_argument("--vectors", type=Path, help="complete replay events (JSONL)")

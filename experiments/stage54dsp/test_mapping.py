@@ -29,7 +29,7 @@ class Mapping(TestCase):
 
     def test_cannot_change_profile_or_requirement(self):
         for args in (["--target", "other"], ["--t=other"], ["--require", "product"],
-                     ["--logic", "--r=ram"]):
+                     ["--re=ram"], ["--logic", "--r=ram"]):
             with self.subTest(args=args), redirect_stderr(StringIO()) as errors:
                 with self.assertRaises(SystemExit) as exc:
                     self.invoke(*args, target=Path("fixed.toml"), required="product")
