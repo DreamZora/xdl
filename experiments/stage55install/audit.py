@@ -32,7 +32,7 @@ def inspect(compiler, work, native):
         stats = Counter()
         for item in trace.read_text().splitlines():
             op = item.partition("(")[0]
-            if op in ("statx", "newfstatat", "readlink", "readlinkat"):
+            if op in ("statx", "newfstatat", "readlink", "readlinkat", "openat2"):
                 stats[op] += 1
             if op == "openat" and "O_RDONLY" in item:
                 if ".xdl\"" in item:
