@@ -1,0 +1,141 @@
+{
+  "rust_revision": "fe626777543ea7cf2be156f60dff4b47d335bd09899e81b4df059a377c0d53fe",
+  "release": {
+    "default": {
+      "sha256": "9078f48ce924d5e114022fc49b3306da47f8672c94588b3d9a9b95bd9ecd2d92",
+      "tests": {
+        "passed": 420,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    },
+    "orc": {
+      "sha256": "49cb4b576d994166f2ddc0c066d62e6f4389d641aeea6686418b863618016f37",
+      "tests": {
+        "passed": 439,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    },
+    "legacy": {
+      "sha256": "9bd0fe23ada14994ad97d0853ba3edb3fe55974f660f66ae5115dedb56d119e4",
+      "tests": {
+        "passed": 386,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    },
+    "sv-forwarding": {
+      "sha256": "87039a384cbeda40f90ed21914763d631f126435ea75eb110a04c0b0874c3edc",
+      "tests": {
+        "passed": 420,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    },
+    "rtlil-forwarding": {
+      "sha256": "2d3f5c5e353d623612bd25c16c930e2bc36ca9452157b0e8365c973ecc47508f",
+      "tests": {
+        "passed": 420,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    },
+    "combined": {
+      "sha256": "f64677a6c8d94181a861fe67714fb9bc8f53a7530e62ac87ca10455553cc8277",
+      "tests": {
+        "passed": 439,
+        "ignored": 10
+      },
+      "extra": {
+        "passed": 10,
+        "ignored": 0
+      }
+    }
+  },
+  "debug": {
+    "passed": 420,
+    "ignored": 10
+  },
+  "aliases": {
+    "passed": 46,
+    "ignored": 0
+  },
+  "python_revision": "1cfb3d396e4cdbbbbca013f28a329b05b95f6dcc41d5158751d11c9d387d301c",
+  "python": {
+    "compiler": "9078f48ce924d5e114022fc49b3306da47f8672c94588b3d9a9b95bd9ecd2d92",
+    "modules": 528,
+    "tests": 2211,
+    "complete": true,
+    "groups": [
+      {
+        "log": "0.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 368,
+        "complete": true
+      },
+      {
+        "log": "1.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 375,
+        "complete": true
+      },
+      {
+        "log": "2.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 365,
+        "complete": true
+      },
+      {
+        "log": "3.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 388,
+        "complete": true
+      },
+      {
+        "log": "4.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 329,
+        "complete": true
+      },
+      {
+        "log": "5.log",
+        "modules": 88,
+        "exit": 0,
+        "tests": 386,
+        "complete": true
+      }
+    ]
+  },
+  "kit": {
+    "revision": "2d4fcd4fa310d32dae1c8f29584bce8a3301eeef1be24b0d04b2676c129f9836",
+    "features": [
+      "local-types",
+      "word-ops",
+      "full-product",
+      "native"
+    ],
+    "sha256": "18a0e6bad2a73748a862db07ed6a295cadfd0c65c4224cbb9b0e18622c4a92d5",
+    "compiler": "f699525a3397357d68188982e303499da209cadf7a73c1e7a3bc182e36c7a597"
+  }
+}

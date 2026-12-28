@@ -38,3 +38,37 @@
 [冷启动复现](stage-52cold.md)定位到原始 SB_IO 输出组合过程在初始零值下未执行。原模型先读已知内容、再复位的轨迹通过，原冷启动保留为失败。独立模型副本只改变组合过程在零时刻的执行方式，基础与扩展合计 166,368 拍均通过，未把 X 替换为 0。这个对照仅用于定位，不替换原模型或位流验收。
 
 **[UP5K](stage-52pipe.md)**　四种按行压缩的 8×8 逻辑乘法各穷举 65,536 对输入，50 MHz 约束下报告 62.767～65.954 MHz，最小内部建立裕量 4.068 ns。上升沿 n 采样，n+3 沿后交付，可连续每拍接收。固定种子、无背压。原一拍方案的四项时序失败与首版三拍的三项失败均保留。所有器件结论仅限本次模型、配置和数字验证。
+
+## 合并复测
+
+[程序摘要和测试组](../experiments/stage52/results.json)分开记录编译器、脚本和试用包修订。Linux x86-64，Rust 1.99.0、LLVM 21、Python 3.14.4、Icarus 12.0、Yosys 0.52。六种 release 构建均通过严格 Clippy。每种构建常规运行时忽略的 10 项另行串行执行，使用实际导出的 MCU 与存储输入。
+
+| 构建 | 常规通过 | 单列通过 |
+| --- | ---: | ---: |
+| 默认 | 420 | 10 |
+| 不带默认功能 | 386 | 10 |
+| 双 RTL 转发、字级转发分别构建 | 各 420 | 各 10 |
+| ORC、ORC 加两种转发分别构建 | 各 439 | 各 10 |
+
+默认 debug 另过 420 项。八个旧特性名的独立构建共通过 46 项定向测试。不同构建的重叠用例不相加。默认程序完整通过第五阶段 52 项检查、扩展位宽、14 组库签名和 528 个实验测试模块的 2,211 项检查。使用默认程序和 ORC 复核手册中的两个完整新例和两种计数库，分别覆盖 64、1,024、256、256 个输入。
+
+默认、ORC 与静态版对照 65,536 组全积和位段数据，四种输出综合前后均通过。新例 BlockFold 的签名、IR、网表映射和四种输出在三个程序中逐字节一致。静态试用包从 `2d4fcd4` 生成，后续只改验收与文档，打包输入无变化。包内编译器不依赖外部 LLVM 或 Python，ORC 另建。未发布稳定版本。
+
+### 从仓库根复测
+
+短测可直接用默认程序。双引擎完整复查需要 LLVM、Icarus、Yosys 与旧编译器。下面以独立目录从历史修订构建旧程序。既有答卷只作回归，不产生新的独立样本。
+
+```bash
+cargo build --locked --release --bin xdl
+cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system
+python3 -m experiments.stage52.examples
+python3 -m xdl_tools catalog check --std
+work=$(mktemp -d)
+mkdir "$work/old"
+git archive 26dc4db Cargo.toml Cargo.lock build.rs src 'examples/*.rs' | tar -x -C "$work/old"
+cargo build --locked --release --bin xdl --manifest-path "$work/old/Cargo.toml" --target-dir "$work/base"
+cargo build --locked --release --bin xdl --features llvm-orc --target-dir "$work/jit"
+sh experiments/stage52/recheck.sh "$work/base/release/xdl" target/release/xdl "$work/jit/release/xdl"
+```
+
+[六种构建与静态包](../experiments/stage51/rebuild.sh)从没有现成二进制的干净副本执行。四轮复查外，按 [HX1K 重建](../experiments/stage52ram/README.md#从仓库根复现)的顺序先生成 39b 布线，再用同一目录核对 [52R](stage-52ram.md) 和[冷启动](stage-52cold.md)。[目标映射](../experiments/stage52mapping/README.md)、[模型覆盖](stage-52coverage.md#从仓库根复测)与[流水](stage-52pipe.md#从仓库根复测)均需独立复测。换用本次默认构建及两种转发构建后，公开工程、保留工程、编辑器、首稿及补充对照、目标与器件复查结果均匹配各自归档。已知超容、时序违例、模型漏项与冷启动错误仍按原判据检出。
