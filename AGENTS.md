@@ -32,6 +32,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+改[接收侧恢复策略](docs/stage-67.md)要按外部实际副作用判断，保留结果未决的操作。改[单端口写入对照](docs/stage-68.md)要同时核对接受、实际有效沿与落地，不凭最终读回认定无重复。运行 `sh experiments/stage67/recheck.sh target/release/xdl`，见[依赖](docs/stage-68.md#从仓库根复测)。核对[常量输出](docs/stage-67area.md)时单列首次复位前的未知值、未用输入及动态缺失。
+
 改[单侧热重启](docs/stage-65.md)时分清本地业务、队列与在途确认的保留范围，分别核对交付和恢复。改[物理 RAM 时序或回放](docs/stage-66.md)时逐脚区分原始工具值、器件表与估计，分开检查写入接受和物理落地。从根运行 `sh experiments/stage65/recheck.sh target/release/xdl`，依赖和返回码见[联合复测](docs/stage-66.md#从仓库根复测)。
 
 改[同步复位预算](docs/stage-63.md)先跑 `cargo test --locked --test reset_budget --test io_budget --test timing_hierarchy`。按控制接线检查使用域和沿，分清逻辑负载、物理路径和异步恢复移除。改[双时钟缓冲与重启](docs/stage-64.md)另查停钟、同时沿、排空后的奇偶相位和取消归属。按[复测入口](docs/stage-64.md#从仓库根复测)运行 `sh experiments/stage63/recheck.sh target/release/xdl`，分别核对数字模型、未建模项和时序结论。
