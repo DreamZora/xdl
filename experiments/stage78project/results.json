@@ -1,0 +1,874 @@
+{
+  "changed": [
+    "directory",
+    "intermediate_link",
+    "missing_above_root",
+    "missing_root",
+    "parent_alias"
+  ],
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "inputs": {
+    "Panel.xdl": "66dead616d060cbd8e83e17d2bd0e3d9f4039b6ec10bc0822897d6e0e65736af",
+    "tb.v": "71df4d2fd613b2b9cfd403377c49ac00e26e56cbef32a421383c08276456a412",
+    "test.jsonl": "3f6f4ca271b6799dee16619d92814d837de35588e8aa8dbadfc110c0706c129a",
+    "\u672c\u5730\u6269\u5c55/Filter.xdl": "4090a29d657b77478bb1bb81035534b108afe3a2d09f7cd1e08c8576c6802e8d",
+    "\u672c\u5730\u6269\u5c55/Pick.xdl": "3bffdcdb755755ea73b0937693e7d4e1cddc6e01d4973b5f619898662e4f7475",
+    "\u672c\u5730\u6269\u5c55/PickCell.v": "d05ec6ae0dfc5c4e8608ca8a8c84c386c8656d3ccd54ea4ef6f5c4773c672c5d",
+    "\u672c\u5730\u6269\u5c55/entry.xdl": "7ad300833bf5f534a8ad94cd93f6c2c2b544380a128136b5e168369bcb76979f",
+    "\u672c\u5730\u6269\u5c55/package.toml": "5dd2dbf12c948f0dae566ebf52eab0503e1914d07b3e6e02140f5d1a69f42cfc",
+    "\u7528\u6237 A/scope/Adapter.xdl": "7ce46ef5324b26d16904cd3e631397809d774265c24b66bc8caae4617e5b51ac",
+    "\u7528\u6237 A/scope/io.xdl": "c0b7ab259c6680cf040681f2023ed7fcde94678b731def1d3b54557a4e550f42",
+    "\u7528\u6237 B/scope/Adapter.xdl": "7440732c33e26ccf5568b42cc563553015cd7e95661447188a15228abbf13f95",
+    "\u7528\u6237 B/scope/io.xdl": "c0b7ab259c6680cf040681f2023ed7fcde94678b731def1d3b54557a4e550f42",
+    "\u90e8\u4ef6/Buffer.xdl": "b529a18da93781615ce0edeaf7a5f9d527225aa439ff751e6522c2ca9e75da19",
+    "\u90e8\u4ef6/entry.xdl": "c4ed23bba0cd97216b7dcfc3d6c932a9b6c7acc7951a2a3da3cf9eba7c2d9383",
+    "\u90e8\u4ef6/package.toml": "5e8b26167715d46a43c77558cd7207ba14b50e88b25563f7a3e930e4bdeb19e3"
+  },
+  "outputs": {
+    "fixed": {
+      "candidate": [
+        {
+          "changed": false,
+          "error": "output would create library candidate generated/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would create library candidate generated/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "directory": [
+        {
+          "changed": false,
+          "error": "output generated/scope would block library candidate generated/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output generated/scope would block library candidate generated/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "exact": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        }
+      ],
+      "index": [
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "intermediate_link": [
+        {
+          "changed": false,
+          "error": "output real would block library candidate redirect/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output real would block library candidate redirect/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "lock": [
+        {
+          "changed": false,
+          "error": "E_LOCK: output would overwrite input project.lock",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "E_LOCK: output would overwrite input project.lock",
+          "status": 1
+        }
+      ],
+      "member": [
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/Adapter.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/Adapter.xdl",
+          "status": 1
+        }
+      ],
+      "missing_above_root": [
+        {
+          "changed": false,
+          "error": "output other would block library candidate other/empty/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output other would block library candidate other/empty/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "missing_root": [
+        {
+          "changed": false,
+          "error": "output missing would block library candidate missing/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output missing would block library candidate missing/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "model": [
+        {
+          "changed": false,
+          "error": "E_EXTENSION: output would overwrite input \u672c\u5730\u6269\u5c55/PickCell.v",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "E_EXTENSION: output would overwrite input \u672c\u5730\u6269\u5c55/PickCell.v",
+          "status": 1
+        }
+      ],
+      "parent_alias": [
+        {
+          "changed": false,
+          "error": "output linked/scope would block library candidate generated/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output linked/scope would block library candidate generated/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "similar": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        }
+      ]
+    },
+    "rc1": {
+      "candidate": [
+        {
+          "changed": false,
+          "error": "output would create library candidate generated/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would create library candidate generated/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "directory": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "Panel.xdl:1:8: E_IO: generated/scope/io.xdl: Not a directory (os error 20)",
+          "status": 1
+        }
+      ],
+      "exact": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        }
+      ],
+      "index": [
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/io.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/io.xdl",
+          "status": 1
+        }
+      ],
+      "intermediate_link": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "Panel.xdl:1:8: E_IO: redirect/scope/io.xdl: Not a directory (os error 20)",
+          "status": 1
+        }
+      ],
+      "lock": [
+        {
+          "changed": false,
+          "error": "E_LOCK: output would overwrite input project.lock",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "E_LOCK: output would overwrite input project.lock",
+          "status": 1
+        }
+      ],
+      "member": [
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/Adapter.xdl",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "output would overwrite input \u7528\u6237 A/scope/Adapter.xdl",
+          "status": 1
+        }
+      ],
+      "missing_above_root": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "Panel.xdl:1:8: E_IO: other/empty/scope/io.xdl: Not a directory (os error 20)",
+          "status": 1
+        }
+      ],
+      "missing_root": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "Panel.xdl:1:8: E_IO: missing/scope/io.xdl: Not a directory (os error 20)",
+          "status": 1
+        }
+      ],
+      "model": [
+        {
+          "changed": false,
+          "error": "E_EXTENSION: output would overwrite input \u672c\u5730\u6269\u5c55/PickCell.v",
+          "status": 1
+        },
+        {
+          "changed": false,
+          "error": "E_EXTENSION: output would overwrite input \u672c\u5730\u6269\u5c55/PickCell.v",
+          "status": 1
+        }
+      ],
+      "parent_alias": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "Panel.xdl:1:8: E_IO: generated/scope/io.xdl: Not a directory (os error 20)",
+          "status": 1
+        }
+      ],
+      "similar": [
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        },
+        {
+          "changed": true,
+          "error": "",
+          "status": 0
+        }
+      ]
+    }
+  },
+  "rc1": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "shared": {
+    "hardware": {
+      "alternate": {
+        "lock": "ca1f22b44d4ffb30d715f0c5629888be49e371766e28c9381c604ed839f8a627",
+        "pins": {
+          "D": "{flags[1], flags[0]}",
+          "Y": "y"
+        },
+        "sv": {
+          "physical": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "sha256": "15b15b498be70c28cf15b191a939c9cc7d114a06896119ab9f6ea45b89d8fa9a",
+          "wrong": []
+        },
+        "v": {
+          "physical": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "sha256": "15b15b498be70c28cf15b191a939c9cc7d114a06896119ab9f6ea45b89d8fa9a",
+          "wrong": []
+        },
+        "xdl": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "crossed": {
+        "lock": "df3c7e063ab98f0c962d8013b3832c4045cc87948173eb9528eba6cd080968f0",
+        "pins": {
+          "D": "{flags[0], flags[1]}",
+          "Y": "y"
+        },
+        "sv": {
+          "physical": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "sha256": "e85e95eab8b3b2f318ccf575dc4e482df8179d5303e2ec44a89315a4bd8b80f6",
+          "wrong": [
+            2,
+            3
+          ]
+        },
+        "v": {
+          "physical": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "sha256": "e85e95eab8b3b2f318ccf575dc4e482df8179d5303e2ec44a89315a4bd8b80f6",
+          "wrong": [
+            2,
+            3
+          ]
+        },
+        "xdl": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "normal": {
+        "lock": "ca1f22b44d4ffb30d715f0c5629888be49e371766e28c9381c604ed839f8a627",
+        "pins": {
+          "D": "{flags[1], flags[0]}",
+          "Y": "y"
+        },
+        "sv": {
+          "physical": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "sha256": "5c49687e192f07d3232320b864d8cad47b923b399938166013eff89b1e4df84d",
+          "wrong": []
+        },
+        "v": {
+          "physical": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "sha256": "5c49687e192f07d3232320b864d8cad47b923b399938166013eff89b1e4df84d",
+          "wrong": []
+        },
+        "xdl": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "sessions": {
+      "add_capture": {
+        "error": "E_REQUEST",
+        "location": null
+      },
+      "alias": {
+        "error": "E_REQUEST",
+        "location": null
+      },
+      "ambiguous_0": {
+        "error": "E_LIBRARY",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "ambiguous_1": {
+        "error": "E_LIBRARY",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "changed_dep": {
+        "error": "E_CHANGED",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "\u90e8\u4ef6/Buffer.xdl",
+          "line": 1
+        }
+      },
+      "clear": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "dangling": {
+        "error": "E_IO",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "default": {
+        "error": "E_IMPORT",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "demoted": {
+        "error": "E_EXTENSION",
+        "location": {
+          "column": 8,
+          "end_column": 8,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "duplicate": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "escaped": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "exact_0": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "exact_1": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "final": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "first": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "link_removed": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "logic_back": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "logic_locked": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "logic_stale": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "logic_unlocked": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "metadata_back": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "metadata_locked": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "metadata_stale": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "metadata_unlocked": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "missing_leaf": {
+        "error": "E_IO",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "\u7528\u6237 A/scope/Missing.xdl",
+          "line": 1
+        }
+      },
+      "no_lock_file": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "no_package": {
+        "error": "E_IMPORT",
+        "location": {
+          "column": 8,
+          "end_column": 18,
+          "file": "\u7528\u6237 A/scope/Adapter.xdl",
+          "line": 1
+        }
+      },
+      "no_root": {
+        "error": "E_IMPORT",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "overlay": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "override_export": {
+        "error": "E_EXTENSION",
+        "location": null
+      },
+      "promoted": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "promoted_old_lock": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "repeated_key": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "restored": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "root_b": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 B",
+        "y": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "same_mtime": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "same_text": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 B",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "scope_back": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "source_back": {
+        "plan_reused": false,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "transitive": {
+        "error": "E_EXTENSION",
+        "location": {
+          "column": 8,
+          "end_column": 8,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "unused_model_back": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "unused_model_locked": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "unused_model_stale": {
+        "error": "E_LOCK",
+        "location": {
+          "column": 1,
+          "end_column": 1,
+          "file": "project.lock",
+          "line": 1
+        }
+      },
+      "unused_model_unlocked": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "virtual": {
+        "plan_reused": false,
+        "root": "generated",
+        "y": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "virtual_collision": {
+        "error": "E_LIBRARY",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "virtual_removed": {
+        "error": "E_IMPORT",
+        "location": {
+          "column": 8,
+          "end_column": 16,
+          "file": "Panel.xdl",
+          "line": 1
+        }
+      },
+      "warm": {
+        "plan_reused": true,
+        "root": "\u7528\u6237 A",
+        "y": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  }
+}
