@@ -1,10 +1,11 @@
 """Inventory checks use Git and the archived data. The compiler is a separate replay."""
 
+import json
 from unittest import TestCase
 from unittest.mock import patch
 
 from . import CONTRACT, GENERATED, HERE, MIGRATIONS, RC, REV, ROOT
-from . import digest, frozen, generated, inspect, json, metrics, scan
+from . import digest, frozen, generated, inspect, metrics, scan
 
 
 class Audit(TestCase):
@@ -51,3 +52,12 @@ inst user = N.Unrelated()
         self.assertEqual(entries["std.numeric.XExtend"], [18, 46, 3, 3, 0])
         self.assertEqual(entries["std.queues.XDelay"], [0, 0, 0, 7, 0])
         self.assertEqual(entries["std.bits.XMaskMerge"], [0, 0, 2, 0, 0])
+
+    def test_published_table(self):
+        expected = [(key, " / ".join(map(str, counts))) for key, *counts in metrics(self.data)]
+        rows = []
+        for line in (ROOT / "docs/stage-78lib.md").read_text().splitlines():
+            if line.startswith("| `std."):
+                name, counts, *_ = line.strip("| ").split(" | ")
+                rows.append((name.strip("`"), counts))
+        self.assertEqual(rows, expected)
