@@ -11,6 +11,7 @@ from ..r6c import board as cpu_board, generate as cpu
 from ..r6c.edits import scale as matrix
 from ..r8 import generate
 from ..r8.hardware import pins
+from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7d.long_session import encode
 from ..stage8b.system import IMAGES
@@ -109,4 +110,7 @@ def original(work, name):
             raise ValueError(name)
         case = Case(work, project(work, top))
         case.vectors.write_text(vectors_text(SimpleNamespace(vectors=rows)))
+    before = "drive gpio_o = machine.pad_data" if name == "r8" else "drive retire = cpu.retire"
+    source = (work / case.msg["top"]).read_text()
+    case.fault = edit(source, before, before.replace(" = ", " = !"))
     return case

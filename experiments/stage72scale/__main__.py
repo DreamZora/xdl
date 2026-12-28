@@ -26,7 +26,10 @@ def main():
                   native={}, scale={})
     for name in ("r6c", "r8", "n4b"):
         with TemporaryDirectory() as tmp:
-            report = cold(compiler, original(Path(tmp)/name, name))
+            case = original(Path(tmp)/name, name)
+            report = cold(compiler, case)
+            fault = (1, "after", "gpio_o" if name == "r8" else "retire")
+            report["edits"] = edits(Path(tmp)/"session", compiler, case, None, fault)
             result["native"][name] = report
             print(name, report["shape"]["children"], report["checked"]["samples"], flush=True)
     for name, (n, limit, over, mismatch) in LIMITS.items():

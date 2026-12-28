@@ -70,16 +70,17 @@ def edits(work, compiler, low, high, mismatch):
     valid = low.files()
     one = valid | {low.vectors.name: prefix(low, 1)}
     exercise = valid | {low.vectors.name: prefix(low, mismatch[0])}
-    over = high.files() | {high.vectors.name: prefix(high, 1)}
+    steps = [
+        ("initial", exercise, None),
+        ("fault", exercise | {top: low.fault}, "E_MISMATCH"),
+        ("repair", one, None),
+    ]
+    if high:
+        over = high.files() | {high.vectors.name: prefix(high, 1)}
+        steps.extend([("overflow", over, "E_TARGET"), ("restore", one, None)])
     results = {}
     with session(work, compiler, errors=True) as warm:
-        for label, files, code in [
-            ("initial", exercise, None),
-            ("exchange", exercise | {top: low.fault}, "E_MISMATCH"),
-            ("repair", one, None),
-            ("overflow", over, "E_TARGET"),
-            ("restore", one, None),
-        ]:
+        for label, files, code in steps:
             case = high if label == "overflow" else low
             msg = case.msg | dict(emit=["sv"])
             start = perf_counter_ns()
@@ -113,6 +114,12 @@ def edits(work, compiler, low, high, mismatch):
                 if (not answer["ok"] or not clean["ok"] or clean["artifacts"] != answer["artifacts"]
                         or encode(answer["trace"]) != encode(clean["trace"])):
                     raise ValueError(f"cold/warm divergence on {label}")
+                expected = {"DmaMatrix": {"GrantTail", "DmaMatrix"},
+                            "Fabric": {"Bank3", "Fabric"}}
+                root = answer["top"]
+                changed = expected.get(root, {root}) if label == "restore" else {root}
+                if answer["plan_reused"] or (label != "initial" and set(answer["rebuilt"]) != changed):
+                    raise ValueError(f"{label} stale or unrelated rebuild in {root}")
                 compare(iter(answer["trace"]), files[case.vectors.name].splitlines(), case.mode)
                 cost.update(rebuilt=answer["rebuilt"], plan_reused=answer["plan_reused"],
                             reused=answer["reused"],
