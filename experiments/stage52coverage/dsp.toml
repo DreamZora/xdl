@@ -1,0 +1,29 @@
+format = "xdl-coverage-v1"
+top = "Product"
+
+[cells]
+SB_DFFSR = 32
+SB_MAC16 = 1
+
+[model]
+sources = ["cells_sim.v"]
+defines = ["NO_ICE40_DEFAULT_ASSIGNMENTS"]
+
+[model.files]
+"cells_sim.v" = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+
+[timing]
+settings = { "arch.type" = "up5k", "arch.package" = "sg48" }
+clock = "clk$SB_IO_IN_$glb_clk"
+edge = "posedge"
+frequency_hz = 50000000
+port = "result"
+width = 16
+through = [{ type = "SB_IO", output = "PACKAGE_PIN", input = "D_OUT_0" }]
+
+[timing.capture]
+type = "ICESTORM_LC"
+output = "O"
+clock = "CLK"
+data = ["I0", "I1", "I2", "I3"]
+parameters = { DFF_ENABLE = "1", NEG_CLK = "0" }

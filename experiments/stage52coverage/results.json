@@ -1,0 +1,345 @@
+{
+  "cases": {
+    "blackbox": {
+      "coverage": {
+        "binding": "checked",
+        "cells": {
+          "DP16KD": 4,
+          "L6MUX21": 3,
+          "LUT4": 106,
+          "PFUMX": 24,
+          "TRELLIS_FF": 120
+        },
+        "format": "xdl-coverage-v1",
+        "functional_replay": "not_run",
+        "inputs": {
+          "contract": "215615729c3219df66b4ee1ffed14ac627d26a20da2d696fd23494fecd81b49d",
+          "netlist": "acd4b10302ce04fe81ad255915136f41be09ddcdb6672e3cf6ff9df49f806917",
+          "report": "ece942c4d437e7a9b709614ebdd681ce37d274c0d000e0c0898bdb477997f3f1",
+          "routed": "cb62733623f8ac499a947be594202651eca3fa5ffdd7c4b10694499c4293be3e"
+        },
+        "model": {
+          "blackboxes": [
+            "DP16KD"
+          ],
+          "files": {
+            "cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+            "cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+            "cells_sim.v": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54"
+          },
+          "status": "blackbox"
+        },
+        "selected_checks_passed": false,
+        "timing": {
+          "achieved_mhz": 113.739769,
+          "critical_end": "sink_TRELLIS_FF_Q_4",
+          "critical_ps": 8792,
+          "critical_start": "cells.0.2",
+          "event": "posedge clk",
+          "frequency_hz": 25000000,
+          "measured_pins": 16,
+          "missing": [],
+          "registers": 16,
+          "registers_with_paths": 16,
+          "required_pins": 16,
+          "slack_ps": 31208.0,
+          "status": "met"
+        },
+        "top": "Ram"
+      },
+      "mapped_replay": {
+        "status": "not_run"
+      }
+    },
+    "dsp": {
+      "coverage": {
+        "binding": "checked",
+        "cells": {
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "format": "xdl-coverage-v1",
+        "functional_replay": "not_run",
+        "inputs": {
+          "contract": "f5160fa5609b60a61e911450fed5e7ab7d84b79fefa1a653e4fbca2a443f7248",
+          "netlist": "6c31b31bc7fba6147aec1c6f72b4725ac20414cc45398d49dcabe144dd603300",
+          "report": "d6c385edec7dc0cdaa88fe3a71a8505998afc9b7e5c81b8377cc9a47dccdbc6f",
+          "routed": "bb1d8a3a2263a67a9813217cce49e9aadd8e8ccfe5360557d726e86c92d625c4"
+        },
+        "model": {
+          "blackboxes": [],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "status": "elaborated"
+        },
+        "selected_checks_passed": false,
+        "timing": {
+          "event": "posedge clk$SB_IO_IN_$glb_clk",
+          "frequency_hz": 50000000,
+          "measured_pins": 0,
+          "missing": [
+            {
+              "cell": "p_SB_DFFSR_Q_10_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_11_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_12_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_13_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_14_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_15_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_1_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_2_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_3_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_4_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_5_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_6_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_7_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_8_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_9_DFFLC",
+              "port": "I0"
+            },
+            {
+              "cell": "p_SB_DFFSR_Q_DFFLC",
+              "port": "I0"
+            }
+          ],
+          "registers": 16,
+          "registers_with_paths": 0,
+          "required_pins": 16,
+          "status": "uncovered"
+        },
+        "top": "Product"
+      },
+      "mapped_replay": {
+        "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+        "expected": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+        "pairs": 65536,
+        "source": "ed2aa4ae3d18124678695bf72f220e1c4ab3b755f81dabc92fecfab9758590d2"
+      }
+    },
+    "ram": {
+      "coverage": {
+        "binding": "checked",
+        "cells": {
+          "SB_DFF": 40,
+          "SB_DFFE": 32,
+          "SB_DFFESR": 33,
+          "SB_DFFSR": 16,
+          "SB_LUT4": 132,
+          "SB_RAM40_4K": 1
+        },
+        "format": "xdl-coverage-v1",
+        "functional_replay": "not_run",
+        "inputs": {
+          "contract": "ae39e868513bdffeec558e59847250cf4f3e7f3cf8fadf31151921d22db62a2e",
+          "netlist": "99936f26bc13de716ebd5db9b76572ca1bd837f477032bb1a22ce6b06d9cfe97",
+          "report": "57652ccca61907e0d058565fff32b75bf731a5709a2078b2a49d32e4e8168052",
+          "routed": "15c1163db3cba23bbdcca1e1d3271d32bac6439390d885fc74481a34d9711ad1"
+        },
+        "model": {
+          "blackboxes": [],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "status": "elaborated"
+        },
+        "selected_checks_passed": true,
+        "timing": {
+          "achieved_mhz": 206.313171,
+          "critical_end": "sink_SB_DFFSR_Q_10_DFFLC",
+          "critical_ps": 4847,
+          "critical_start": "cells.0.0_RAM",
+          "event": "posedge clk$SB_IO_IN_$glb_clk",
+          "frequency_hz": 25000000,
+          "measured_pins": 16,
+          "missing": [],
+          "registers": 16,
+          "registers_with_paths": 16,
+          "required_pins": 16,
+          "slack_ps": 35153.0,
+          "status": "met"
+        },
+        "top": "Ram"
+      },
+      "mapped_replay": {
+        "bench": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+        "cycles": 1540,
+        "image": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702",
+        "source": "5512c8cf81471e96085ed410467a829a89a2954de50ee9e185b4e0bb676d0648",
+        "stimulus": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+      }
+    },
+    "soft": {
+      "coverage": {
+        "binding": "checked",
+        "cells": {
+          "SB_CARRY": 10,
+          "SB_DFFSR": 32,
+          "SB_LUT4": 143
+        },
+        "format": "xdl-coverage-v1",
+        "functional_replay": "not_run",
+        "inputs": {
+          "contract": "ce2a029108a0656d95bba7527d99a46a9761c72e89962ce4334367772fb76614",
+          "netlist": "ddd61840f648af306b9b5506356141f9505d1edfaa2533b110acc32824401e54",
+          "report": "40ae2d87d3c2aa3decf92fcc9d7db6bc0572803fc749778955b49396596714ed",
+          "routed": "65b93f19572b334bff5f3f40b45d5f5b7579e625392ee683659ce1e88e02827a"
+        },
+        "model": {
+          "blackboxes": [],
+          "files": {
+            "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+          },
+          "status": "elaborated"
+        },
+        "selected_checks_passed": false,
+        "timing": {
+          "achieved_mhz": 42.310131,
+          "critical_end": "p_SB_DFFSR_Q_11_D_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_9_LC",
+          "critical_ps": 23635,
+          "critical_start": "y_SB_DFFSR_Q_3_DFFLC",
+          "event": "posedge clk$SB_IO_IN_$glb_clk",
+          "frequency_hz": 50000000,
+          "measured_pins": 48,
+          "missing": [],
+          "registers": 16,
+          "registers_with_paths": 16,
+          "required_pins": 48,
+          "slack_ps": -3635.0,
+          "status": "violated"
+        },
+        "top": "Product"
+      },
+      "mapped_replay": {
+        "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+        "expected": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0",
+        "pairs": 65536,
+        "source": "ed2aa4ae3d18124678695bf72f220e1c4ab3b755f81dabc92fecfab9758590d2"
+      }
+    }
+  },
+  "faults": {
+    "drop": {
+      "measured": 15,
+      "status": "incomplete"
+    },
+    "frequency": "wrong_frequency",
+    "missing": "missing_model",
+    "modified": "model_mismatch",
+    "not_executed": "files_checked",
+    "swapped": "receipt_mismatch",
+    "unbound": false
+  },
+  "tools": {
+    "ecp5": {
+      "chipdb": "0338131ac3694ce1a91d5ba52d1aac86a94c46c9e32a3525c20b0e8e2d6a36d4",
+      "command": [
+        "nextpnr-ecp5",
+        "--85k",
+        "--package",
+        "CABGA381",
+        "--speed",
+        "6",
+        "--seed",
+        "41",
+        "--router",
+        "router1",
+        "--placer",
+        "heap",
+        "--out-of-context",
+        "--detailed-timing-report",
+        "--freq",
+        "25"
+      ],
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "model": "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54",
+      "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+      "programs": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "nextpnr-ecp5": "e04cb2d706765056c177e624f3acf4ca55d987faef6e3b81ce00c0eb302b5aed",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+        "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+      },
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "hx1k": {
+      "chipdb": "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1",
+      "command": [
+        "nextpnr-ice40",
+        "--hx1k",
+        "--package",
+        "tq144",
+        "--seed",
+        "41",
+        "--placer",
+        "heap",
+        "--router",
+        "router1",
+        "--freq",
+        "25"
+      ],
+      "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "sha256": {
+        "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+        "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+        "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+        "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+      },
+      "versions": {
+        "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+        "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+        "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+      }
+    },
+    "up5k_chipdb": "ef3d16940fad12cb3eb5104adf2fde4d2a3e43039b954e300689dfad9c2146f2",
+    "xdl": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb"
+  }
+}

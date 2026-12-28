@@ -1,0 +1,34 @@
+format = "xdl-coverage-v1"
+top = "Ram"
+
+[cells]
+DP16KD = 4
+L6MUX21 = 3
+LUT4 = 106
+PFUMX = 24
+TRELLIS_FF = 120
+
+[model]
+sources = ["cells_sim.v"]
+defines = []
+
+[model.files]
+"cells_sim.v" = "23c1d1d35b5bd9ba5a07e17cf7d5c07fe7b6840e1deb6c2f746c3f430b4cec54"
+"cells_ff.vh" = "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4"
+"cells_io.vh" = "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b"
+
+[timing]
+settings = { "arch.type" = "lfe5u_85f", "arch.package" = "CABGA381", "arch.speed" = "6" }
+clock = "clk"
+edge = "posedge"
+frequency_hz = 25000000
+port = "delayed"
+width = 16
+through = []
+
+[timing.capture]
+type = "TRELLIS_FF"
+output = "Q"
+clock = "CLK"
+data = ["DI", "M"]
+parameters = { CLKMUX = "CLK" }
