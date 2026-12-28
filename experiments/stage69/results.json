@@ -1,0 +1,1693 @@
+{
+  "cold": {
+    "abandoned": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "uncertain": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "compiler": {
+    "sha256": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+    "version": "xdl 0.6.0"
+  },
+  "faults": {
+    "abandoned": "E_PORT",
+    "early_constant": "E_STALE",
+    "effect": "E_PORT",
+    "extra_warning": "E_STA",
+    "missing_check": "E_COVERAGE",
+    "missing_warning": "E_COVERAGE",
+    "next": "E_STATE",
+    "offer": "E_PATH",
+    "old_report": "E_STALE",
+    "repeated": "E_COVERAGE",
+    "reset_value": "E_STATE",
+    "same_count": "E_COVERAGE",
+    "uncertain": "E_PORT",
+    "wrong_count": "E_COVERAGE"
+  },
+  "historical": {
+    "1": "E_PORT: uncertain",
+    "2": "E_PORT: abandoned",
+    "3": "met"
+  },
+  "locks": {
+    "current.lock": "ad6b32368376249f68d669ad67b3d9e60a619620c375a181bbfb2e21cb4cdc15",
+    "legacy.lock": "71c355947c832305e1ad0ae449bbd09e9a8e704e45e9dbc09247ca15d8b76f02"
+  },
+  "trials": {
+    "m1-related": {
+      "inventory": {
+        "counts": {
+          "constant": 2,
+          "missing": 0,
+          "timed": 15,
+          "unused": 1
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  87,
+                  0
+                ],
+                [
+                  55,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 0
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 10,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  86,
+                  0
+                ]
+              ],
+              "register": "Recovery.unknown_result[0]",
+              "valid_from": "after_reset",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        },
+        "removed_registers": {
+          "Recovery.unknown_result[0]": {
+            "active_high": true,
+            "bit": 0,
+            "clock": "rx_clk",
+            "initial": "unknown",
+            "proof": {
+              "next": {
+                "nodes": [
+                  [
+                    67,
+                    0
+                  ],
+                  [
+                    61,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              },
+              "reset_value": {
+                "nodes": [
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              }
+            },
+            "reset": "rx_rst",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        }
+      },
+      "mapped": {
+        "cells.json": "2b15652be1e251080c5073f5232133339ce0d2c0686afba737e4f79bc85ea6e8",
+        "design.rtlil": "b3f9fbebfb269ef2e9b5fb42eba06d03bd253ec6679c3cf4ea9a496ae51b98e7",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "94e4e6ad0b4640629c1376ee59032906c6125128ae97f3bf0e397b28527889fb"
+      },
+      "pairs": 98,
+      "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 196,
+          "points": "31e13615ef2fcd9be479cb0090fbd347ebce141a814ce5a49877b1ea3b06a102",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 0
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 196,
+          "points": "724191ac31a5aff96bda409d9ff546a21fddcdc4ce75f1ae7a31e269c479082d",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 0
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 196,
+          "points": "c319d1e2e7b982d065761b5963d8c16c1b0135a04292d05e624fddd998f587cf",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 0
+        }
+      }
+    },
+    "m1-reviewed": {
+      "inventory": {
+        "counts": {
+          "constant": 2,
+          "missing": 0,
+          "timed": 15,
+          "unused": 1
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  87,
+                  0
+                ],
+                [
+                  55,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 0
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 10,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  86,
+                  0
+                ]
+              ],
+              "register": "Recovery.unknown_result[0]",
+              "valid_from": "after_reset",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        },
+        "removed_registers": {
+          "Recovery.unknown_result[0]": {
+            "active_high": true,
+            "bit": 0,
+            "clock": "rx_clk",
+            "initial": "unknown",
+            "proof": {
+              "next": {
+                "nodes": [
+                  [
+                    67,
+                    0
+                  ],
+                  [
+                    61,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              },
+              "reset_value": {
+                "nodes": [
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "valid_from": "always",
+                "value": 0
+              }
+            },
+            "reset": "rx_rst",
+            "valid_from": "after_reset",
+            "value": 0
+          }
+        }
+      },
+      "mapped": {
+        "cells.json": "2b15652be1e251080c5073f5232133339ce0d2c0686afba737e4f79bc85ea6e8",
+        "design.rtlil": "b3f9fbebfb269ef2e9b5fb42eba06d03bd253ec6679c3cf4ea9a496ae51b98e7",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "94e4e6ad0b4640629c1376ee59032906c6125128ae97f3bf0e397b28527889fb"
+      },
+      "pairs": 98,
+      "sdc": "d8e06d10c5d44336242edb03b137fc3987c857b1cb71ce3076b791bbbec26a0a",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 192,
+          "points": "7394d9ee34f778ba05d1d55d37e79e118ee213eeb31228e75b51671965c47a5d",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 4
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 192,
+          "points": "3b6e8a7a17cc7c319c66e7358aa51780aef829ed15245dd17539f22374807cd9",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 4
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "Warning: There are 2 unconstrained endpoints.\n  abandoned\n  uncertain\n",
+          "missing": 0,
+          "observed": 192,
+          "points": "3f9b9c61096e4c180b8d5225a0af364c8138215f95c128f717bda88fc0864f6b",
+          "unconstrained": [
+            "abandoned",
+            "uncertain"
+          ],
+          "waived": 4
+        }
+      }
+    },
+    "m2-related": {
+      "inventory": {
+        "counts": {
+          "constant": 1,
+          "missing": 0,
+          "timed": 16,
+          "unused": 1
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  97,
+                  0
+                ],
+                [
+                  55,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 0
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 10,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 20
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {}
+      },
+      "mapped": {
+        "cells.json": "0c6f7f5fd31c7832f5ce7660af8d7fa19e6ed0c4b95ef39a3a1ddf5e7d6f6d35",
+        "design.rtlil": "031f351cce85d20cbb998d5b390ce5ae4435e38dc2e48542ca32ff9574e152a6",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "449bce65b629da46b69568bdd723918a5e9383c164a44eb92ce32ae2fcf0a41d"
+      },
+      "pairs": 110,
+      "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 220,
+          "points": "dbbf62d9b8f54f5a3376615c727b502a8898403d24f659258c748f1933d2e537",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 0
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 220,
+          "points": "368e4ae7fd4a1a6659920e4a337ed271d91c9d1543bbc4912f63c878ffbaef50",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 0
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 220,
+          "points": "ae8aef9100aa16cc49e897605d702ebfd8f1609ddd0cd6019f917dba4cd1883d",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 0
+        }
+      }
+    },
+    "m2-reviewed": {
+      "inventory": {
+        "counts": {
+          "constant": 1,
+          "missing": 0,
+          "timed": 16,
+          "unused": 1
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": "0",
+              "nodes": [
+                [
+                  97,
+                  0
+                ],
+                [
+                  55,
+                  0
+                ]
+              ],
+              "valid_from": "always",
+              "value": 0
+            },
+            "status": "constant",
+            "valid_from": "always",
+            "value": 0
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "ir_live_uses": 0,
+              "net": 10,
+              "physical_connections": 0
+            },
+            "status": "unused",
+            "valid_from": "not_connected",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 20
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {}
+      },
+      "mapped": {
+        "cells.json": "0c6f7f5fd31c7832f5ce7660af8d7fa19e6ed0c4b95ef39a3a1ddf5e7d6f6d35",
+        "design.rtlil": "031f351cce85d20cbb998d5b390ce5ae4435e38dc2e48542ca32ff9574e152a6",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "449bce65b629da46b69568bdd723918a5e9383c164a44eb92ce32ae2fcf0a41d"
+      },
+      "pairs": 110,
+      "sdc": "2daf353b3ce797769100de32b872fc2c1a4c231dde7da6a56319e8e340a5d763",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 216,
+          "points": "b084397ed7fcbbf3fd68af676732fffe71c01244b53e8c78da1056d105f22201",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 4
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 216,
+          "points": "ef10ab89d4c6fe86aaa1639cbec31ba04b23338206a9c71bb98964bdf8fc6aa3",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 4
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "Warning: There is 1 unconstrained endpoint.\n  abandoned\n",
+          "missing": 0,
+          "observed": 216,
+          "points": "81f7ef8d847fb3358ba52fa5c28930f17106d510dc19a41c893155c886289229",
+          "unconstrained": [
+            "abandoned"
+          ],
+          "waived": 4
+        }
+      }
+    },
+    "m3-related": {
+      "inventory": {
+        "counts": {
+          "constant": 0,
+          "missing": 0,
+          "timed": 18,
+          "unused": 0
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 21
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 10
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 20
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {}
+      },
+      "mapped": {
+        "cells.json": "397e3f667eb00409fe67057e30b9941e27aa27a3fea08dcbea717f717db544af",
+        "design.rtlil": "0c770b5f39e6ba7868a7528afcae40fd4cf86aff089de270ec5fa2f94cdd9be2",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "cbb89c749acbfb55c3bbdf9d5492f35b5798cf131c248e04d0945e4e94dfa243"
+      },
+      "pairs": 116,
+      "sdc": "648080a2dc55a1319ce4c1001273aba98218937d9b528485e477988ccd008061",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 232,
+          "points": "d6661eb39a7a8f47b194825832e157d8cd55e3a247f78bedd6fde5939dda62cc",
+          "unconstrained": [],
+          "waived": 0
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 232,
+          "points": "f6b391ac28e55cc83d5e7dedb94eccf8333b19443b53f0f98ea29a1d9364ec97",
+          "unconstrained": [],
+          "waived": 0
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 232,
+          "points": "3ba0fc75b71bdf1d8e138c458937379a8109cde8426fce93983dccef9084cd53",
+          "unconstrained": [],
+          "waived": 0
+        }
+      }
+    },
+    "m3-reviewed": {
+      "inventory": {
+        "counts": {
+          "constant": 0,
+          "missing": 0,
+          "timed": 18,
+          "unused": 0
+        },
+        "ports": {
+          "abandoned": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 21
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "effect": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 16
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "freeze": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 7
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "give_up": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 10
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "lost": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 9
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "offer": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 6
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "ready": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 11
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "rx_rst": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 5
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "safe": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 12
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[0]": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 13
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[1]": {
+            "bit": 1,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 14
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "serial[2]": {
+            "bit": 2,
+            "clock": "tx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 15
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "take": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 8
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[0]": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 17
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[1]": {
+            "bit": 1,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 18
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "total[2]": {
+            "bit": 2,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 19
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "tx_rst": {
+            "bit": 0,
+            "clock": "tx_clk",
+            "direction": "input",
+            "proof": {
+              "net": 4
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          },
+          "uncertain": {
+            "bit": 0,
+            "clock": "rx_clk",
+            "direction": "output",
+            "proof": {
+              "net": 20
+            },
+            "status": "timed",
+            "valid_from": "always",
+            "value": null
+          }
+        },
+        "removed_registers": {}
+      },
+      "mapped": {
+        "cells.json": "397e3f667eb00409fe67057e30b9941e27aa27a3fea08dcbea717f717db544af",
+        "design.rtlil": "0c770b5f39e6ba7868a7528afcae40fd4cf86aff089de270ec5fa2f94cdd9be2",
+        "map.ys": "4b3673d28ede7f64493d33809fa8998307e85783cc5cacd6598089bbf9feef4c",
+        "mapped.v": "cbb89c749acbfb55c3bbdf9d5492f35b5798cf131c248e04d0945e4e94dfa243"
+      },
+      "pairs": 116,
+      "sdc": "d60d45b3cd504971cbdf48d50ebf0779447fa40d20e0e32e88d9aa74c2fdaacb",
+      "views": {
+        "fast_1p32V_m40C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 228,
+          "points": "c47662a7e15dd83af09e69e68548a2704716f02df8eefe0803dbb2757b761e6e",
+          "unconstrained": [],
+          "waived": 4
+        },
+        "slow_1p08V_125C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 228,
+          "points": "529950c8fbddf4853650026101c6291906c92be87c3915e59b28287f49810d78",
+          "unconstrained": [],
+          "waived": 4
+        },
+        "typ_1p20V_25C": {
+          "diagnostic": "",
+          "missing": 0,
+          "observed": 228,
+          "points": "a7e94cc537dbc49669bb827676694e2315eb4b8cedc7df7865213e3bec223e25",
+          "unconstrained": [],
+          "waived": 4
+        }
+      }
+    }
+  }
+}
