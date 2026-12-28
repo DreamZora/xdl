@@ -140,7 +140,7 @@ def summarize(pair, rss, token):
             and pair[0]["policy"] == pair[1]["policy"], "mixed windows")
     require(all(row["controls"] == token for row in [*pair, rss]), "workload mismatch")
     windows = [window(v, i) for i, v in enumerate(pair)]
-    require(rss["cpu"] == 12, "peak CPU")
+    require(rss["cpu"] == 2, "peak CPU")
     for v in commands(rss["runs"], RSS_ORDERS):
         require(type(v) is int and v > 0, "bad peak")
     decisions = {}

@@ -91,7 +91,7 @@ def timed(root, data, audit, index):
     return row
 
 
-def collect(root):
+def collect(root, mode):
     require(os.geteuid() != 0, "use ordinary account")
     controls = root / "controls.json.gz"
     report = read(controls)
@@ -107,20 +107,26 @@ def collect(root):
     guard()
     audit = private_group()
     result = root / "series"
-    result.mkdir()
+    result.mkdir(exist_ok=True)
+    if mode == "peaks":
+        require(not (result / "rss.json.gz").exists(), "peak samples already exist")
+        os.sched_setaffinity(0, {2})
+        print("independent peaks", flush=True)
+        rss = rounds(root, data, None)
+        guard()
+        save(result / "rss.json.gz", dict(controls=token, cpu=2, runs=rss))
+        return
+    require(not any((result / f"{i}.json.gz").exists() for i in (1, 2)), "windows already exist")
     for i in (0, 1):
         print("window", i + 1, flush=True)
         row = timed(root, data, audit, i)
         guard()
         save(result / f"{i+1}.json.gz", dict(controls=token, **row))
-    print("independent peaks", flush=True)
-    os.sched_setaffinity(0, {12})
-    rss = rounds(root, data, None)
-    guard()
-    save(result / "rss.json.gz", dict(controls=token, cpu=12, runs=rss))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    collect(cli.parse_args().root.resolve())
+    cli.add_argument("mode", choices=("peaks", "windows"))
+    opts = cli.parse_args()
+    collect(opts.root.resolve(), opts.mode)

@@ -20,6 +20,10 @@
 - 每窗墙钟和 CPU 各算六组 B/√(AR) 的中位比与 [79a](../stage79a/) 同版噪声。噪声超过 1.10 或中位比超过 max(1.05, 噪声) 即停。按上表，加速还须中位比小于 1/max(1.05, 噪声)，至少五组快于两个基线，对各基线的配对比中位数均小于 1。等效要求六个配对比的第 2 至第 5 小值全部在 (0.95, 1.05) 内。双窗及两种时间均须达到相应判据。单独实体生成仅保留原始值，纳入整套交付。
 - P95 取各组六次的最大值。B 超过较高基线的 max(1.10, 噪声) 倍要保留，双窗重复即停。独立峰值高于较高基线的 110% 即停，三工程 netmap 原图、重排、仅旧表还须较较低基线下降至少 20%。任一风险或未达目标都停止推荐，不用另一工程的收益抵消。即使全部满足，六组只能作为探索，仍需更长的独立复测。
 
+## 独立峰值启动前补充
+
+为避开其他阶段的计时核，将独立 GNU time 采集单列为 `peaks`，先固定在逻辑核 2 上运行。初版采集器把峰值接在第二窗后沿用核 12，未实跑。预登记的三种采样顺序、两窗计时核、判据和工作量保持不变。只用峰值进程的 KiB，不用其时间。两窗单独启动，保留逐秒环境观测。
+
 ## 从仓库根复测
 
 准备上述环境、完整 Git 历史、离线 Cargo 依赖、GNU time、patch、readelf、Python 3.14、[74 的镜像生成工具](../stage74/README.md)与 [82 的主机拓扑](../stage82cpu/README.md)。以普通账号使用新目录，传入已独立核对的 RC2 解包程序。静态程序按[发行标志](build.py)在两棵源码树内构建。准备阶段保留独立工作目录，离线归档只收摘要、覆盖和回执，不复制大映射。
@@ -29,7 +33,8 @@ set -eu
 work=target/p88c-fresh
 python3 -m experiments.stage88release.build "$work" "$installed"
 python3 -m experiments.stage88release.prepare "$work"
-python3 -m experiments.stage88release "$work"
+taskset -c 2 python3 -m experiments.stage88release "$work" peaks
+python3 -m experiments.stage88release "$work" windows
 python3 -m experiments.stage88release.review "$work" --save
 ```
 
