@@ -1,0 +1,19 @@
+// Explicit single register stage. Only the stream storage changes between arms.
+module LimitStage(
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[10], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[10], out clipped: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg result: uint[9] = 0
+        inst limit = XNarrow[W = 10, N = 8](data_in = data_in)
+        inst widen = XExtend[W = 8, E = 2](data_in = slice(result, 7, 0))
+        let room = !full | ready_out
+        next full = room ? valid_in : full
+        next result = (room & valid_in) ? cat(limit.clipped, limit.saturated) : result
+        drive ready_in = room
+        drive valid_out = full
+        drive data_out = full ? widen.sign_ext : 0
+        drive clipped = full & bit_at(result, 8)
+    }
+}
