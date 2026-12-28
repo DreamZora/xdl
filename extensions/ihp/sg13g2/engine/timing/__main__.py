@@ -10,6 +10,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from xdl_tools.extensions import resolve as resolve_extensions
 from xdl_tools.project import check_boundaries, digest, encoded, resolve
 from xdl_tools.project.manifest import library_flags, library_options
 from xdl_tools.project.sources import images_match, source_graph
@@ -60,6 +61,9 @@ def export(args, work):
                 command.extend([flag, value])
     command.extend(library_flags(libraries))
     lock = project.target if project else None
+    # Only the explicit package task may supply its own default target.
+    if args.package and not lock and not args.target:
+        args.target = args.package / "target.toml"
     if args.target:
         require(not lock, "E_TARGET", "project already selects [target]")
         target = resolve_target(args.target)
@@ -98,6 +102,8 @@ def export(args, work):
                   sources=meta["sources"], timing_files=meta["timing_files"],
                   clock=constraints.clock, waveform_ns=constraints.waveform,
                   status="not_run", vivado="not_run")
+    if args.package:
+        report["extension"] = resolve_extensions([args.package], base=args.package).lock()
     if project and images:
         report.update(image_files=project.image_paths(), images=images)
     if libraries:
@@ -184,7 +190,7 @@ def execute(args, work):
     return report
 
 
-def main():
+def main(*, package=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="XDL file or v1 project manifest")
     parser.add_argument("--target", type=Path, help="manifest with a [target] table")
@@ -202,6 +208,7 @@ def main():
     output.add_argument("--out", type=Path, help="new or empty output directory")
     output.add_argument("--verify-report", type=Path, help="rebuild and compare report.json and artifacts")
     args = parser.parse_args()
+    args.package = package
     if args.export_only and args.corner:
         parser.error("--corner requires --liberty")
     try:

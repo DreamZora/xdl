@@ -4,8 +4,8 @@ from math import gcd
 from pathlib import Path
 import re
 
-from xdl_tools.timing.common import fs, identity, require
-from xdl_tools.timing.sg13g2 import LIBRARY_PREFIX
+from ..timing.common import fs, identity, require
+from ..timing.sg13g2 import LIBRARY_PREFIX
 
 
 def sdc(clocks, chains):

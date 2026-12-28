@@ -1,0 +1,11 @@
+schema = 1
+kind = "device"
+name = "ihp-sg13g2"
+version = "1.0.0"
+
+[config]
+revision = "e73adb4045731ddec21634146d536380057f6a26"
+corners = ["fast_1p32V_m40C", "typ_1p20V_25C", "slow_1p08V_125C"]
+map_corner = "typ_1p20V_25C"
+time_unit = "ns"
+capacitance_unit = "pF"

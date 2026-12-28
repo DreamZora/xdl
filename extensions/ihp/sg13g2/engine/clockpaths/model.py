@@ -1,7 +1,7 @@
 """Resolve top-level clock intent and locate named XDL stages through real Q pins."""
 
-from xdl_tools.timing.common import fs, identifier, ns, require
-from xdl_tools.timing.sg13g2 import GATES, INVERTER, REGISTER
+from ..timing.common import fs, identifier, ns, require
+from ..timing.sg13g2 import GATES, INVERTER, REGISTER
 
 DFF = REGISTER["cell"]
 

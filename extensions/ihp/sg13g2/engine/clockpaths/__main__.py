@@ -11,10 +11,11 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
+from xdl_tools.extensions import resolve as resolve_extensions
 from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, TYPICAL, require
-from xdl_tools.timing.mapping import script
-from xdl_tools.timing.sg13g2 import LIBRARY_PREFIX
+from ..timing import LIBRARIES, TYPICAL, require
+from ..timing.mapping import script
+from ..timing.sg13g2 import LIBRARY_PREFIX
 from . import model, sta
 
 
@@ -85,6 +86,8 @@ def prepare(work, report, typical):
 
 def analyze(args, work):
     report = export(args, work)
+    if args.package:
+        report["extension"] = resolve_extensions([args.package], base=args.package).lock()
     corners = args.corner or [TYPICAL]
     require(len(corners) == len(set(corners)), "E_MODEL", "duplicate corner")
     models = {}
@@ -137,7 +140,7 @@ def analyze(args, work):
     return report
 
 
-def main():
+def main(*, package=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
@@ -152,6 +155,7 @@ def main():
     output.add_argument("--out", type=Path, help="new or empty output directory")
     output.add_argument("--verify-report", type=Path, help="rebuild and verify a saved report and artifacts")
     args = parser.parse_args()
+    args.package = package
     try:
         with TemporaryDirectory() as tmp:
             report = analyze(args, Path(tmp).resolve())
