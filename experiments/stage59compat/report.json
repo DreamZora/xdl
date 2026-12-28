@@ -1,0 +1,477 @@
+{
+  "bench": "6993d0c303021fae8e637d0d3447d81b002dc3e25b982bbf54d6951b11abcf70",
+  "cases": {
+    "1-2-rtlil": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "64e8709368f3f82e6311811471723fea51feb040a6df8995354288f08dd34d8e",
+      "updated": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 0,
+          "BOTADDSUB_UPPERINPUT": 0,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 0,
+          "TOPADDSUB_LOWERINPUT": 0,
+          "TOPADDSUB_UPPERINPUT": 0,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    "1-2-sv": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "54352c896dcfb867ff046e6f1144a620f057a2f0e8442b25fc5a415a3baf2059",
+      "updated": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 0,
+          "BOTADDSUB_UPPERINPUT": 0,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 0,
+          "TOPADDSUB_LOWERINPUT": 0,
+          "TOPADDSUB_UPPERINPUT": 0,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    "1-2-v": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "e75ef104d95db5ad68fb4362a0d2bc2e7fa9dc19a807756892a1ae8f274a608a",
+      "updated": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 0,
+          "BOTADDSUB_UPPERINPUT": 0,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 0,
+          "TOPADDSUB_LOWERINPUT": 0,
+          "TOPADDSUB_UPPERINPUT": 0,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    "1-3-rtlil": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "e7ce98c20edccc80015a17183f3695d5d1ae30e953430ab18c845e3ab6a983b0",
+      "updated": {
+        "cells": {
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 0,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 1,
+          "BOT_8x8_MULT_REG": 1,
+          "B_REG": 0,
+          "B_SIGNED": 0,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 1,
+          "PIPELINE_16x16_MULT_REG2": 1,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 1,
+          "TOP_8x8_MULT_REG": 1
+        }
+      },
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    "2-2-rtlil": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 1,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 1,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "0514a8b45589147a42c9782050c67a53b553ad2ea02559260e60023f328dadfa",
+      "updated": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 1,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 0,
+          "BOTADDSUB_UPPERINPUT": 0,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 1,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 0,
+          "TOPADDSUB_LOWERINPUT": 0,
+          "TOPADDSUB_UPPERINPUT": 0,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    "2-3-rtlil": {
+      "failed": {
+        "last_pass": "ICE40_DSP",
+        "signal": "SIGSEGV"
+      },
+      "keep": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 1,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 3,
+          "BOT_8x8_MULT_REG": 0,
+          "B_REG": 0,
+          "B_SIGNED": 1,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 0,
+          "PIPELINE_16x16_MULT_REG2": 0,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 3,
+          "TOP_8x8_MULT_REG": 0
+        }
+      },
+      "source": "c83c6193c16a8114ec0491aba4e707e01e2e28fe4d95908fdaeb61e31ee1d1d9",
+      "updated": {
+        "cells": {
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "parameters": {
+          "A_REG": 0,
+          "A_SIGNED": 1,
+          "BOTADDSUB_CARRYSELECT": 0,
+          "BOTADDSUB_LOWERINPUT": 2,
+          "BOTADDSUB_UPPERINPUT": 1,
+          "BOTOUTPUT_SELECT": 1,
+          "BOT_8x8_MULT_REG": 1,
+          "B_REG": 0,
+          "B_SIGNED": 1,
+          "C_REG": 0,
+          "D_REG": 0,
+          "MODE_8x8": 0,
+          "NEG_TRIGGER": 0,
+          "PIPELINE_16x16_MULT_REG1": 1,
+          "PIPELINE_16x16_MULT_REG2": 1,
+          "TOPADDSUB_CARRYSELECT": 3,
+          "TOPADDSUB_LOWERINPUT": 2,
+          "TOPADDSUB_UPPERINPUT": 1,
+          "TOPOUTPUT_SELECT": 1,
+          "TOP_8x8_MULT_REG": 1
+        }
+      },
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    }
+  },
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "ordinary": {
+    "one": {
+      "cells": {
+        "SB_MAC16": 1
+      },
+      "parameters": {
+        "A_REG": 0,
+        "A_SIGNED": 0,
+        "BOTADDSUB_CARRYSELECT": 0,
+        "BOTADDSUB_LOWERINPUT": 2,
+        "BOTADDSUB_UPPERINPUT": 1,
+        "BOTOUTPUT_SELECT": 3,
+        "BOT_8x8_MULT_REG": 1,
+        "B_REG": 0,
+        "B_SIGNED": 0,
+        "C_REG": 0,
+        "D_REG": 0,
+        "MODE_8x8": 0,
+        "NEG_TRIGGER": 0,
+        "PIPELINE_16x16_MULT_REG1": 1,
+        "PIPELINE_16x16_MULT_REG2": 0,
+        "TOPADDSUB_CARRYSELECT": 3,
+        "TOPADDSUB_LOWERINPUT": 2,
+        "TOPADDSUB_UPPERINPUT": 1,
+        "TOPOUTPUT_SELECT": 3,
+        "TOP_8x8_MULT_REG": 1
+      }
+    },
+    "two": {
+      "last_pass": "ICE40_DSP",
+      "signal": "SIGSEGV"
+    },
+    "updated": {
+      "cells": {
+        "SB_MAC16": 1
+      },
+      "parameters": {
+        "A_REG": 0,
+        "A_SIGNED": 0,
+        "BOTADDSUB_CARRYSELECT": 0,
+        "BOTADDSUB_LOWERINPUT": 2,
+        "BOTADDSUB_UPPERINPUT": 1,
+        "BOTOUTPUT_SELECT": 3,
+        "BOT_8x8_MULT_REG": 1,
+        "B_REG": 0,
+        "B_SIGNED": 0,
+        "C_REG": 0,
+        "D_REG": 0,
+        "MODE_8x8": 0,
+        "NEG_TRIGGER": 0,
+        "PIPELINE_16x16_MULT_REG1": 1,
+        "PIPELINE_16x16_MULT_REG2": 1,
+        "TOPADDSUB_CARRYSELECT": 3,
+        "TOPADDSUB_LOWERINPUT": 2,
+        "TOPADDSUB_UPPERINPUT": 1,
+        "TOPOUTPUT_SELECT": 3,
+        "TOP_8x8_MULT_REG": 1
+      }
+    }
+  },
+  "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d",
+  "stock": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "two": "415647a512e5b965370c9c600108410ff81ba0a601bcf059549f4044e3365783",
+  "updated": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)"
+}
