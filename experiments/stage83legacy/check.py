@@ -82,19 +82,36 @@ def audit(root, candidate):
     replies = read(ROOT/"stage74edits/rc/samples.json.gz")["replies"]
     tails = {key: edit_report(read(root/key/"samples.json.gz"), old, compiler, replies)
              for key, compiler in (("paired", candidate["compiler"]), ("repeat", old))}
+    retry = root/"retry.json"
+    if retry.exists():
+        result = read(retry)
+        require(result["first"] == "RuntimeError: Products_A65_B65/group: Command '('vvp', 'sim')' "
+                "timed out after 150 seconds" and report.sha(result["log"])
+                and set(result["cases"]) == set(read(ROOT/"stage46h/results.json")["cases"])
+                and len(result["cases"]) == 42 and result["jobs"] == 4, "incomplete 46h retry")
     return dict(package=candidate, reports={k: digest(root/k) for k in FILES},
+                retry=digest(retry) if retry.exists() else None,
                 selected=focus.select(table), repeated=risks, tails=tails)
 
 
 def save(root, archive, candidate):
+    folder = root/"stdlib"
+    if (root/"retry").exists():
+        first = folder/"stage46h.log"
+        folder = root/"retry"
+        cases = [s.split()[0] for s in (folder/"stage46h.log").read_text().splitlines()]
+        record = dict(first=first.read_text().splitlines()[-1], log=digest(first), cases=cases, jobs=4)
+        (root/"retry.json").write_bytes(encode(record))
     require(read(root/"identity.json") == read(root/"before.json") == read(root/"end.json")
             and read(root/"previous.json") == read(root/"after.json")
-            and read(root/"library.json")["report"] == digest(root/"stdlib/results.json"), "input drift")
+            and read(root/"library.json")["report"] == digest(folder/"results.json"), "input drift")
     expected = audit(root, candidate)
     archive.mkdir()
     for name in FILES:
         (archive/name).parent.mkdir(exist_ok=True)
         shutil.copyfile(root/name, archive/name)
+    if expected["retry"]:
+        shutil.copyfile(root/"retry.json", archive/"retry.json")
     (archive/"summary.json").write_bytes(encode(expected))
 
 
