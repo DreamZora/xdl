@@ -98,8 +98,10 @@ def instance(path, definition, mapping, binding):
     current = names[0]
     parent = mapping["definitions"][mapping["paths"][current]]
     rtl = [parent["v"]["name"]]
+    chain = []
     for name in names[1:]:
         call = parent["instances"][name]
+        chain.append((parent, call))
         rtl.append(call["v"]["name"])
         current += "." + name
         check(call["definition"] == mapping["paths"][current], f"{current}: inconsistent instance")
@@ -107,13 +109,30 @@ def instance(path, definition, mapping, binding):
         parent = mapping["definitions"][call["definition"]]
     clocks = [c for c in mapping["timing"]["clock_bindings"] if c["instance"] == path]
     clock = binding["behavior"].get("clock")
-    check([c["port"] for c in clocks] == ([clock] if clock else []) and
-          all(c["definition"] == definition and c["root_port"] for c in clocks), f"{path}: clock mismatch")
+    check(not clocks or [c["port"] for c in clocks] == [clock], f"{path}: clock mismatch")
+    trace = None
+    if clock:
+        # L0 records clock_bindings only for constrained roots. Always follow
+        # the actual input pins independently of any timing declaration.
+        root = clock
+        for ancestor, link in reversed(chain):
+            refs = link["pins"][root]["references"]
+            check(len(refs) == 1 and ancestor["signals"][refs[0]]["usage"] == "clock",
+                  f"{path}: expected a direct clock connection")
+            root = refs[0]
+        if clocks:
+            trace = clocks[0]
+            check(trace["definition"] == definition and trace["root_port"] == root,
+                  f"{path}: timing and actual clock disagree")
+        else:
+            check(root in mapping["timing"]["unconstrained_clocks"], f"{path}: missing clock status")
+            trace = dict(instance=path, definition=definition, port=clock, root_port=root,
+                         status="unconstrained", sources=[])
     for direction in ("input", "output"):
         check({k for k, pin in call["pins"].items() if pin["direction"] == direction}
               == binding[direction+"s"].keys(), f"{path}: missing {direction} connections")
     return {
         "definition": definition, "physical": ".".join([*rtl, "physical"]),
         "source": caller, "call": call["source"], "connections": call["pins"],
-        "clock": clocks[0] if clock else None,
+        "clock": trace,
     }
