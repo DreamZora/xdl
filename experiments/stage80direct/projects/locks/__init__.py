@@ -9,7 +9,7 @@ from xdl_tools.project import ProjectError, build, digest, encoded
 from ....stage6a.oracle import vectors_text
 from ....stage7a.runner import check_hierarchy
 from ....stage46b.runner import SHIFT
-from ....stage76 import fingerprint, inventory
+from ....stage76 import inventory
 from ....stage76.recovery import edit
 from ....stage80second import HERE as SECOND, ROOT, hierarchy, source
 
