@@ -1,0 +1,76 @@
+{
+  "cases": {
+    "adder65": {
+      "rejected": 1,
+      "rows": 12802,
+      "sha256": "940f05ab3f1f1516ba5ca4b11f78dd42d60814d1eaed49204e4a914c8916cc87"
+    },
+    "alu32": {
+      "rejected": 1,
+      "rows": 4160,
+      "sha256": "aa2e752c10667e3b3fdde46e6f545b5fbb5e78917521281b0be0b0816324cdff"
+    },
+    "counter": {
+      "rejected": 2,
+      "rows": 24578,
+      "sha256": "595c0b142a6c9b558dc6a09b1bc77f3fbdfdcd9fff1accb735051512d006cabc"
+    },
+    "fifo2": {
+      "rejected": 2,
+      "rows": 49154,
+      "sha256": "8cb6faff406806496ad96d1d89254507baadbc832793e49f120910e85f91dfb3"
+    },
+    "mac2": {
+      "rejected": 2,
+      "rows": 4096,
+      "sha256": "d8d25aed20d27404f23d6d08f6dd7798f75622380350295644bd6e6f9dcc4f80"
+    },
+    "n4b": {
+      "rejected": 2,
+      "rows": 2048,
+      "sha256": "3e0bb04ca437bdd192c609e8323c0a050ca29be12a1e75133a7893da31a1b5ff"
+    },
+    "pair": {
+      "rejected": 2,
+      "rows": 16960,
+      "sha256": "e96a06375284c94fa4be292266739df2d50eb25e6c0e3253c5fa7ca0e212ed5d"
+    },
+    "pipe": {
+      "rejected": 2,
+      "rows": 6464,
+      "sha256": "90370b82d1ae6220646956a607227784bfad49a23d3bd94ca568876cbacd5557"
+    },
+    "r6c": {
+      "rejected": 2,
+      "rows": 2048,
+      "sha256": "9a7ca7d72d004cee8d5f8ecbcd2c7459a1a8b21d81391e3bfa11833a157e5c19"
+    },
+    "r8": {
+      "rejected": 1,
+      "rows": 2048,
+      "sha256": "8eafe6812c6f4ee856d86f777fcc35169f2e3046fd3ce1b755e156f463d6214d"
+    },
+    "ram": {
+      "rejected": 2,
+      "rows": 2048,
+      "sha256": "cd6d23aa9d700d134d5ca71cfe5bd0d485a805362c63536155f83b8de233a0e7"
+    },
+    "rig": {
+      "rejected": 2,
+      "rows": 6152,
+      "sha256": "0de4a90d29920ca492acd4d97c9edcd9d290f7a19d1755dbff69ea540238c60d"
+    },
+    "round_robin": {
+      "rejected": 2,
+      "rows": 4104,
+      "sha256": "e4033dad0d3432c7cd2bdc9337b07f8f9d88cf991aca84eca00d58d3eacad685"
+    },
+    "uart": {
+      "rejected": 2,
+      "rows": 20485,
+      "sha256": "39568d45350feddd0760a5474c978d5b29b1e280a61d84b4edea82b6168eea6f"
+    }
+  },
+  "compiler": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+  "probe": "76112a77ea1e8ccadac0915cd58b9de3bfd6700749d9ead4953aa5b80c0d287c"
+}
