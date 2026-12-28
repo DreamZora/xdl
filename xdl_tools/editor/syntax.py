@@ -150,8 +150,13 @@ KINDS = {"library": 4, "import": 3, "export": 2, "private": 2,
          "sync_level": 13, "ram": 18, "rom": 18}
 
 
+# Contextual spellings also occur in ordinary identifier positions. Check
+# the declaration shape before entering a type or function scope.
+DECLARATIONS = {"fn": (12, "("), "struct": (23, "{"), "enum": (10, "{"), "interface": (11, "{")}
+
+
 def symbols(uri: str, text: str) -> list[dict]:
-    """Return flat SymbolInformation, with module and sync block as container."""
+    """Describe source declarations, including both arms of static branches."""
     lines = text.split("\n")
     tokens = list(_tokens(lines))
     names = [word for word, *_ in tokens] + ["", ""]
@@ -160,7 +165,7 @@ def symbols(uri: str, text: str) -> list[dict]:
         imports = {ref.local for ref in header(text).references if ref.local}
     last_binding = max((token[1:] for token in imports), default=(-1, -1))
     result = []
-    module = block = ""
+    module = block = declaration = ""
     depth = 0
     for i, (name, row, start) in enumerate(tokens):
         if name == "{":
@@ -170,7 +175,7 @@ def symbols(uri: str, text: str) -> list[dict]:
         elif name == "}":
             depth -= 1
             if depth <= 1:
-                block = ""
+                block = declaration = ""
         if not i or not re.fullmatch(IDENT, name):
             continue
         # A reserved word can occur in a key (e.g. module as M). Within
@@ -185,20 +190,43 @@ def symbols(uri: str, text: str) -> list[dict]:
         # 'rom' is also a legal identifier, e.g. 'let a = rom drive q = a'.
         if kind == "rom" and names[i + 1] != ":":
             continue
+        following = names[i + 1]
+        enters = ""
         if tokens[i] in imports:
             kind = "import"
+            symbol_kind = KINDS[kind]
+        elif depth == 1 and kind in DECLARATIONS and following == DECLARATIONS[kind][1]:
+            symbol_kind, _ = DECLARATIONS[kind]
+            enters = kind
+        elif depth == 1 and declaration == "fn" and kind in {"(", ","} and following == ":":
+            symbol_kind = 13  # function parameter
+        elif depth == 2 and declaration == "struct" and kind in {"{", ","} and following == ":":
+            symbol_kind = 8  # field
+        elif depth == 2 and declaration == "enum" and kind in {"{", ","} and following in {",", "}"}:
+            symbol_kind = 22  # enum member
+        elif depth == 0 and kind in {"sink", "source"} and following == ":":
+            symbol_kind = 8
+        elif depth >= 1 and kind == "for" and following == "in":
+            symbol_kind = 14  # elaboration index
+        elif (kind == "in" and i >= 3 and names[i - 3] == "for"
+              and re.fullmatch(IDENT, names[i - 2])):
+            continue  # Loop bound, not an input declaration.
         elif kind == "import" or kind not in KINDS:
             continue
+        else:
+            symbol_kind = KINDS[kind]
         # Library words are still legal signal names inside a module.
         if kind == "library" and i != 1:
             continue
         if kind in {"export", "private"} and (names[0] != "library" or depth != 1):
             continue
         span = line_range(row, lines[row], start, start + len(name))
-        symbol = {"name": name, "kind": KINDS[kind], "location": {"uri": uri, "range": span}}
+        symbol = {"name": name, "kind": symbol_kind, "location": {"uri": uri, "range": span}}
         if kind in {"module", "library"}:
             module = name
         elif kind != "import":
             symbol["containerName"] = module + block
         result.append(symbol)
+        if enters:
+            declaration, block = enters, "." + name
     return result
