@@ -1,0 +1,75 @@
+{
+  "patched": "1e09a6fb278c15fd73d79c0adc3c4573e1bbc32cac5db245e173479974f476ad",
+  "routes": {
+    "smul/auto-1": {
+      "asc": "3d6b9ba71bc6d1d18f419e1b50a125cf3f9bffd23379af2558b212b94f0dc035",
+      "endpoints": 16,
+      "fresh_ps": 15806,
+      "paths": 280,
+      "stock_ps": 20796
+    },
+    "smul/auto-19": {
+      "asc": "a5e4ebfcceedf5d4137afa8b51356ec9c7b1965ade1c580b64517936b963ffe1",
+      "endpoints": 16,
+      "fresh_ps": 15189,
+      "paths": 280,
+      "stock_ps": 20518
+    },
+    "smul/auto-41": {
+      "asc": "7924e8ff9a864309d134e9b121515f42ae8caeac467f498fef0fd608d8487ff7",
+      "endpoints": 16,
+      "fresh_ps": 15710,
+      "paths": 280,
+      "stock_ps": 21539
+    },
+    "smul/auto-7": {
+      "asc": "643d7bcdb3c1e297378ebe3401a9dda5f835172a087ccc0ab8b177b0bb5a406b",
+      "endpoints": 16,
+      "fresh_ps": 15545,
+      "paths": 280,
+      "stock_ps": 21405
+    },
+    "smul/auto-83": {
+      "asc": "1b3d0cda78b15ca1de2d21987ac491046aaee90e69c73cf5a2f7978b7de18ba4",
+      "endpoints": 16,
+      "fresh_ps": 15525,
+      "paths": 280,
+      "stock_ps": 21505
+    },
+    "umul/auto-1": {
+      "asc": "d3feb6fa77b93bbd8019a30c4bf00b9396a5d6c72e481101c2275efd90ae017e",
+      "endpoints": 16,
+      "fresh_ps": 15536,
+      "paths": 204,
+      "stock_ps": 24024
+    },
+    "umul/auto-19": {
+      "asc": "63f9f4a141d83642fff9e895a3efe3fbc3878cc514ec8060f5e4c57d7839b4ae",
+      "endpoints": 16,
+      "fresh_ps": 15624,
+      "paths": 204,
+      "stock_ps": 20178
+    },
+    "umul/auto-41": {
+      "asc": "a29b96450b2d94b5f94f6826ef9ea707800057fddb803c552ee70187ab56ca0e",
+      "endpoints": 16,
+      "fresh_ps": 15630,
+      "paths": 204,
+      "stock_ps": 22088
+    },
+    "umul/auto-7": {
+      "asc": "83622f20c1abc198bcb315a7609379de18316b894b0f023366995224774ff173",
+      "endpoints": 16,
+      "fresh_ps": 15806,
+      "paths": 204,
+      "stock_ps": 21179
+    },
+    "umul/auto-83": {
+      "asc": "c325904b86cffa1e91e396400cf75b5ca51f4c8d11ee2234cb18854b33603d32",
+      "endpoints": 16,
+      "fresh_ps": 15781,
+      "paths": 204,
+      "stock_ps": 22564
+    }
+  }
+}

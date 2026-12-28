@@ -43,6 +43,19 @@ pkg+=(--locked "$work/lock.json")
 
 结果限于单个同符号 8 位乘法、完整 16 位输出、输入输出外置寄存器和共同主钟。仅核对内部数据路径的建立时间。保持时间、外部接口、复位恢复、寄存器模式的器件内部路径与实板均未签核。隔离构建覆盖的十种模式及其边界见 [53db](stage-53db.md)。
 
+## 为什么原版自动布局未达标
+
+上表的 `auto` 专指原版 nextpnr-ice40 0.9-3。其端口分类遗漏 SB_MAC16 的组合贯通路径，报告里的 `fmax` 为空，布局器也缺少这部分路径的时序信息。按[独立逐脚复算](stage-53dsp.md#逐路径重算)，无符号种子 41 最慢路径中，寄存器时钟到输出与建立共 2.624 ns，DSP 内部约 7.869 ns，两侧连线共 11.595 ns，合计 22.088 ns，超过 20 ns 预算。保持原布线只补分析也会报告违例。
+
+**补齐组合时序数据再重新自动布局，原十组均达标。** [补测](../experiments/stage54dsp/automatic.py)沿用上表每份自动布局的映射网表，核对输入摘要，保持 UP5K-SG48、50 MHz、原 16×16 旁路模式、外部寄存器和五个种子。显式使用 [53db 隔离版](stage-53db.md)重新布局布线，没有固定位置或增加流水级。对新 SDF 和时序报告逐脚复核，共 2,420 条路径、160 个捕获端点。[十份结果](../experiments/stage54dsp/automatic.json)与第二次运行的周期和 ASC 摘要一致。
+
+| 同一 8×8 全积 | 原版所需周期 | 补库版所需周期 | 补库版最小裕量 |
+| --- | ---: | ---: | ---: |
+| 无符号 | 20.178～24.024 ns | 15.536～15.806 ns | +4.194 ns |
+| 补码 | 20.518～21.539 ns | 15.189～15.806 ns | +4.194 ns |
+
+两组均按 DSP 弧向上取整，与 53db 截断口径最多差 1 ps。实验未替换默认工具，结果限本电路的内部建立检查。不能据此推断其他种子、整机、内部流水模式或实板结果。
+
 ## 复测与交叉检查
 
 ```bash
@@ -61,6 +74,8 @@ old=target/p53/db
 "${pkg[@]}" --run ice40.product:build -- --nextpnr "$old/nextpnr" \
   --icestorm "$old/icestorm" --prefix "$old/deps/usr" --out "$work/rebuild" --jobs 6
 patched="$work/rebuild/build/nextpnr-ice40"
+python3 -m experiments.stage54dsp.automatic --build "$work/replay" --icestorm "$old/icestorm" \
+  --patched "$patched" --out "$work/automatic" --compare
 python3 -m experiments.stage53db --compiler target/release/xdl --icestorm "$old/icestorm" \
   --patched "$patched" --out "$work/db" --compare
 python3 -m experiments.stage53dsp --compiler target/release/xdl --patched "$patched" \
