@@ -1,0 +1,83 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 562c718..c43ab61 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -172 +172 @@ endif()
+-set(boost_libs filesystem program_options iostreams system)
++set(boost_libs filesystem program_options iostreams)
+diff --git a/bba/CMakeLists.txt b/bba/CMakeLists.txt
+index e2cba85..3f929a2 100644
+--- a/bba/CMakeLists.txt
++++ b/bba/CMakeLists.txt
+@@ -7,2 +7 @@ find_package(Boost REQUIRED COMPONENTS
+-    program_options
+-    system)
++    program_options)
+diff --git a/ice40/arch.cc b/ice40/arch.cc
+index a77dd61..7de2f0b 100644
+--- a/ice40/arch.cc
++++ b/ice40/arch.cc
+@@ -942,0 +943,9 @@ std::vector<GraphicElement> Arch::getDecalGraphics(DecalId decal) const
++// The table generator enforces exactly the UP5K mode signatures in icefuzz.
++struct DspTiming
++{
++    bool registered;
++    const int (*paths)[32];
++    int setup[32], hold[32], clktoq[32];
++};
++#include "up5k_dsp.inc"
++
+@@ -944,0 +954,10 @@ bool Arch::getCellDelay(const CellInfo *cell, IdString fromPort, IdString toPort
++    if (cell->type == id_ICESTORM_DSP) {
++        if (args.type != ArchArgs::UP5K)
++            log_error("DSP extension requires UP5K\n");
++        const auto &model = dsp_model(cell);
++        int a = dsp_input(fromPort), b = dsp_output(toPort);
++        if (model.registered || a < 0 || b < 0 || model.paths[a][b] < 0)
++            return false;
++        delay = DelayQuad(model.paths[a][b]);
++        return true;
++    }
+@@ -1022 +1041,25 @@ TimingPortClass Arch::getPortTimingClass(const CellInfo *cell, IdString port, in
+-    } else if (cell->type.in(id_ICESTORM_DSP, id_ICESTORM_SPRAM)) {
++    } else if (cell->type == id_ICESTORM_DSP) {
++        if (args.type != ArchArgs::UP5K)
++            log_error("DSP extension requires UP5K\n");
++        const auto &model = dsp_model(cell);
++        if (port == id_CLK)
++            return TMG_CLOCK_INPUT;
++        bool input = dsp_input(port) >= 0;
++        if (!input && dsp_output(port) < 0) {
++            if (cell->getPort(port) != nullptr)
++                log_error("unsupported UP5K DSP control or auxiliary port %s\n", port.c_str(this));
++            return TMG_IGNORE;
++        }
++        if (!model.registered)
++            return input ? TMG_COMB_INPUT : TMG_COMB_OUTPUT;
++        if (cell->getPort(id_CLK) == nullptr)
++            log_error("registered UP5K DSP requires CLK\n");
++        static const bool warned = []() {
++            log_warning("UP5K DSP boundary timing only: internal register paths and minimum clock period "
++                        "are unavailable. Fmax does not cover them.\n");
++            return true;
++        }();
++        (void)warned;
++        clockInfoCount = 1;
++        return input ? TMG_REGISTER_INPUT : TMG_REGISTER_OUTPUT;
++    } else if (cell->type == id_ICESTORM_SPRAM) {
+@@ -1189 +1232,14 @@ TimingClockingInfo Arch::getPortClockingInfo(const CellInfo *cell, IdString port
+-    } else if (cell->type.in(id_ICESTORM_DSP, id_ICESTORM_SPRAM)) {
++    } else if (cell->type == id_ICESTORM_DSP) {
++        const auto &model = dsp_model(cell);
++        NPNR_ASSERT(args.type == ArchArgs::UP5K && model.registered);
++        info.clock_port = id_CLK;
++        info.edge = RISING_EDGE;
++        int a = dsp_input(port), b = dsp_output(port);
++        if (a >= 0) {
++            info.setup = DelayPair(model.setup[a]);
++            info.hold = DelayPair(model.hold[a]);
++        } else {
++            NPNR_ASSERT(b >= 0);
++            info.clockToQ = DelayQuad(model.clktoq[b]);
++        }
++    } else if (cell->type == id_ICESTORM_SPRAM) {
