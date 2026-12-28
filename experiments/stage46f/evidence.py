@@ -4,6 +4,7 @@ from pathlib import Path
 
 from xdl_tools.catalog import STANDARD, bindings
 from xdl_tools.project import digest
+from ..stage13 import library
 
 HERE = Path(__file__).resolve().parent
 COUNTS = dict(arb=1, bits=2, cdc=1, coding=8, control=5, crossing=3, flow=2,
@@ -38,7 +39,10 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def verify(report):
+def verify(report, *, rc1=False):
+    def source(path):
+        return library(Path(path), "rc1" if rc1 else False)
+
     files = report["files"]
     public = report["signatures"]
     groups = bindings([STANDARD], [])
@@ -49,7 +53,7 @@ def verify(report):
     require(set(groups) == {"std."+k for k in COUNTS}, "incomplete logical keys")
     modules, hidden = {}, set()
     for path, row in files.items():
-        require(row["sha256"] == digest(path), f"{path}: changed source")
+        require(row["sha256"] == digest(source(path)), f"{path}: changed source")
         key = row["key"]
         require(key in groups, f"unknown owner {key}")
         index = groups[key].relative_to(Path.cwd()).as_posix()
@@ -75,7 +79,7 @@ def verify(report):
                 and spec["source"] == modules[name], f"{name}: wrong interface source")
         require(spec["format"] == "xdl-signature-v1" and spec["inputs"] and spec["outputs"],
                 f"{name}: incomplete signature")
-        lines = Path(spec["source"]).read_text(encoding="utf-8").split("\n")
+        lines = source(spec["source"]).read_text(encoding="utf-8").split("\n")
         for port, pin in (spec["inputs"] | spec["outputs"]).items():
             pos = pin["at"]
             token = lines[pos["line"]-1][pos["column"]-1:pos["end_column"]-1]

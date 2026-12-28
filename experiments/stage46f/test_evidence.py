@@ -12,7 +12,7 @@ class Inventory(unittest.TestCase):
         cls.saved = json.loads((HERE/"results.json").read_bytes())
 
     def test_sources_and_signatures(self):
-        verify(self.saved)
+        verify(self.saved, rc1=True)
         self.assertEqual(len(self.saved["files"]), 63)
         self.assertEqual(len(self.saved["signatures"]), 45)
         self.assertEqual(sum(row.get("summary", {}).get("checked", 0)
@@ -35,4 +35,4 @@ class Inventory(unittest.TestCase):
             if fault == "caller":
                 report["callers"]["examples/std/MaskedPick"]["summary"]["checked"] -= 1
             with self.subTest(fault=fault), self.assertRaises(ValueError):
-                verify(report)
+                verify(report, rc1=True)

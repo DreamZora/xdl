@@ -11,6 +11,7 @@ import tempfile
 
 from xdl_tools.verify.formal import CHECKS, READ, interface, run, verify
 from xdl_tools.verify.trials import score, simulate, stimulus
+from ..stage13 import MASK_BEFORE
 from .models import CASES
 
 
@@ -171,6 +172,13 @@ def check(args):
         work = Path(tmp).resolve()
         for folder in ("examples/imports", "stdlib"):
             shutil.copytree(ROOT / folder, work / folder)
+        if saved is not None:
+            mask = "stdlib/trial/XMaskMerge.xdl"
+            # A relocated witness still binds the exact source used by its proof.
+            recorded = saved["projects"]["AlarmPanel"]["original"]["files"][mask]
+            if recorded == digest(MASK_BEFORE):
+                shutil.copyfile(MASK_BEFORE, work / mask)
+            require(recorded == digest(work / mask), "unrecognized XMaskMerge snapshot")
         if not args.replay:
             report["yosys"] = dict(version=run(["yosys", "-V"]).strip(),
                                    sha256=digest(Path(shutil.which("yosys"))))

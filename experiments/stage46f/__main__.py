@@ -73,6 +73,12 @@ def main():
     verify(report)
     if args.compare:
         saved = json.loads((HERE/"results.json").read_bytes())
+        verify(saved, rc1=True)
+        # The F47 fix changes only this digest. Signatures, including positions,
+        # and all 15 callers retain the archived expectations.
+        mask = "stdlib/trial/XMaskMerge.xdl"
+        current = json.loads((HERE.parent/"stage78mask/after22.json").read_bytes())
+        saved["files"][mask]["sha256"] = current["files"][mask]
         require(dict(saved, compiler=original) == report, "changed inventory, signatures or callers")
         print(f"{len(report['signatures'])} signatures and {len(CALLERS)} callers matched. Same compiler:", saved["compiler"] == original)
     else:
