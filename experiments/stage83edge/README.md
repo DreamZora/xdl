@@ -18,3 +18,12 @@ python3 -m experiments.stage83edge --base "$base" --trial "$trial" --out "$work/
 | Adder | 单独检查语法、深度、NUL、重复键与冒号间空白及错误顺序 | 0 | 39 |
 
 合法输入涵盖每一层对象逆序、空白变化、非 ASCII 字符及标点转义、真实生成键 `$xdl$c0` 的等价写法，以及关闭源码注释。另测同名转义的重复键、末尾重复键、私有数字伪装对象、`-0`、指数和大整数，核对过期引用优先于参数和其他字段。旧实现对整份 JSON 的结构检查会在早到的重复键之前报告尾部坏转义、坏数字或首键为私有 RawValue 的对象。嵌套重复键位置相对当前子树。保留这些可观察行为的差分证据不代表扩大格式支持范围。
+
+## 复核结果
+
+原版 `45262762` 与优化版 `cd712d7c` 的 [release 对照](results.json.gz)中，16 份生成文件均相同，176 次核验无差异，含 15 次成功和 161 次预期拒绝。首次开发版试跑曾发现超深成员的诊断列偏移，修正后增加空白和结尾分隔符的定向用例。实际包的程序身份和升级验证另查[候选验收单](../../docs/release-checklist.md)。
+
+```sh
+python3 -m unittest discover -s experiments/stage83edge -t .
+gzip -dc experiments/stage83edge/results.json.gz | cmp - "$work/trial.json"
+```
