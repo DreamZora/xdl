@@ -93,3 +93,34 @@ class MappingTests(unittest.TestCase):
             (saved/"net").symlink_to(generated/"net")
             with self.assertRaisesRegex(ValueError, "different file: net"):
                 compare(saved, generated)
+
+    def test_materials_and_paired_observations(self):
+        import json
+        from xdl_tools.project.manifest import digest
+        from .__main__ import MULT
+        archive = json.loads((HERE/"results.json").read_bytes())
+        self.assertEqual(len(archive["cases"]), 6)
+        self.assertEqual(len(archive["rejections"]), 14)
+        for op in ("umul", "smul", "ram"):
+            hard = archive["cases"][op+"-hard"]
+            logic = archive["cases"][op+"-logic"]
+            self.assertEqual((hard["backend"], logic["backend"]), ("rtlil", "gates"))
+            for key in ("profile", "inputs", "stimulus", "bench", "replay"):
+                self.assertEqual(hard[key], logic[key])
+            for key in ("ir.json", "sources.json"):
+                self.assertEqual(hard["artifacts"][key], logic["artifacts"][key])
+            self.assertNotEqual(hard["artifacts"]["design.il"], logic["artifacts"]["design.il"])
+            ram = op == "ram"
+            target = HERE/("hx1k.toml" if ram else "up5k.toml")
+            self.assertEqual(hard["profile"], digest(target))
+            key = "ram" if ram else "product"
+            primitive = profile(target.read_bytes())["capabilities"][key]["cell"]
+            self.assertEqual(hard["cells"][primitive], 1)
+            self.assertNotIn(primitive, logic["cells"])
+            block, = hard["matches"][key].values()
+            self.assertEqual(block["live_bits"], 16)
+            if ram:
+                self.assertEqual(hard["replay"]["observations"], 3079)
+            else:
+                self.assertEqual(hard["replay"], dict(pairs=65536))
+                self.assertEqual(hard["bench"], digest(MULT/"bench.sv"))
