@@ -1,0 +1,148 @@
+{
+  "compilers": [
+    "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+    "b7e186a652ee4002004917c8d8eb829903ea0ea6d9e7f346271e2410cb405c92"
+  ],
+  "session": {
+    "first": {
+      "rebuilt": [
+        "demo$ops$$Mix",
+        "demo$panels$$Merge",
+        "Top"
+      ],
+      "plan_reused": false,
+      "operator": "^",
+      "samples": 64,
+      "sha256": {
+        "v": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "sv": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "source-graph": "b6365d959c1befac13217e4c0d54afa8c783861c3855173a85a91c155f823a89"
+      }
+    },
+    "warm": {
+      "rebuilt": [],
+      "plan_reused": true,
+      "operator": "^",
+      "samples": 64,
+      "sha256": {
+        "v": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "sv": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "source-graph": "b6365d959c1befac13217e4c0d54afa8c783861c3855173a85a91c155f823a89"
+      }
+    },
+    "name": {
+      "code": "E_NAME",
+      "primary": {
+        "column": 19,
+        "end_column": 26,
+        "file": "甲 目录/demo/Mix.xdl",
+        "line": 2
+      }
+    },
+    "repair": {
+      "rebuilt": [],
+      "plan_reused": true,
+      "operator": "^",
+      "samples": 64,
+      "sha256": {
+        "v": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "sv": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "source-graph": "b6365d959c1befac13217e4c0d54afa8c783861c3855173a85a91c155f823a89"
+      }
+    },
+    "change": {
+      "rebuilt": [
+        "demo$ops$$Mix",
+        "demo$panels$$Merge",
+        "Top"
+      ],
+      "plan_reused": false,
+      "operator": "&",
+      "samples": 64,
+      "sha256": {
+        "v": "95d97933dbeceaca3f040b899478a59942d1be5129e311324d97b589656252c6",
+        "sv": "95d97933dbeceaca3f040b899478a59942d1be5129e311324d97b589656252c6",
+        "source-graph": "36a7eaf6a178513038d6a6fa2f48724d57ac3a0211a7cddf1569182662b5820f"
+      }
+    },
+    "conflict": {
+      "code": "E_LIBRARY",
+      "primary": {
+        "column": 8,
+        "end_column": 16,
+        "file": "甲 目录/demo/Merge.xdl",
+        "line": 1
+      }
+    },
+    "reversed": {
+      "code": "E_LIBRARY",
+      "primary": {
+        "column": 8,
+        "end_column": 16,
+        "file": "甲 目录/demo/Merge.xdl",
+        "line": 1
+      }
+    },
+    "pin": {
+      "rebuilt": [
+        "demo$ops$$Mix",
+        "demo$panels$$Merge",
+        "Top"
+      ],
+      "plan_reused": false,
+      "operator": "^",
+      "samples": 64,
+      "sha256": {
+        "v": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "sv": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "source-graph": "b6365d959c1befac13217e4c0d54afa8c783861c3855173a85a91c155f823a89"
+      }
+    },
+    "switch": {
+      "rebuilt": [
+        "demo$ops$$Mix",
+        "demo$panels$$Merge",
+        "Top"
+      ],
+      "plan_reused": false,
+      "operator": "&",
+      "samples": 64,
+      "sha256": {
+        "v": "dbece41e04d3b7830d94a5af913f5193166221d3eabfe3dcb840ad75e8b1c8b2",
+        "sv": "dbece41e04d3b7830d94a5af913f5193166221d3eabfe3dcb840ad75e8b1c8b2",
+        "source-graph": "e36db42c39a045ee2ef64af9248dbac25c53e1463e668e5194cec1ae9360b5c5"
+      }
+    },
+    "unbound": {
+      "code": "E_IMPORT",
+      "primary": {
+        "column": 8,
+        "end_column": 19,
+        "file": "Top.xdl",
+        "line": 1
+      }
+    },
+    "restore": {
+      "rebuilt": [
+        "demo$ops$$Mix",
+        "demo$panels$$Merge",
+        "Top"
+      ],
+      "plan_reused": false,
+      "operator": "^",
+      "samples": 64,
+      "sha256": {
+        "v": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "sv": "2912f291876f8def814fa2195fb64a56e8bc327a4d865ec8afe290e4150bc9f6",
+        "source-graph": "b6365d959c1befac13217e4c0d54afa8c783861c3855173a85a91c155f823a89"
+      }
+    }
+  },
+  "locks": {
+    "hot": "reused=rebuilt",
+    "save": "E_LOCK",
+    "undo": "reused=rebuilt",
+    "add": "E_LIBRARY",
+    "remove": "reused=rebuilt"
+  }
+}

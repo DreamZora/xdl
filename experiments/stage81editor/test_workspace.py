@@ -1,11 +1,18 @@
 """F51: diagnose the same transitive user library as the compiler."""
 import subprocess
 
+from xdl_tools.project import build
 from ..editor.test_server import COMPILER, LspClient, span
 from . import CELL, INDEX, INNER, LEAF, MANIFEST, OTHER, PIN, ROOTS, TOP, prepare
 
 
 class Roots(LspClient):
+    def send(self, method, params=None, **extra):
+        if method == "initialize":
+            params = {"capabilities": {"workspace": {"workspaceEdit": {"documentChanges": True}},
+                                       "textDocument": {"rename": {"prepareSupport": True}}}}
+        super().send(method, params, **extra)
+
     def setUp(self):
         super().setUp()
         prepare(self.root)
@@ -26,6 +33,8 @@ class Roots(LspClient):
         issue, = self.diagnostics(self.leaf, 1)
         self.assertEqual((issue["code"], issue["range"], issue["data"]["instance"]),
                          ("E_NAME", span(1, 18, 25), "Top.stage.unit"))
+        related, = issue["relatedInformation"]
+        self.assertEqual(related["location"], dict(uri=self.inner, range=span(2, 9, 13)))
         self.change(self.leaf, 2, dict(range=span(1, 18, 25), text="m"))
         self.assertEqual(self.diagnostics(self.top, 1), [])
         self.assertEqual(self.diagnostics(self.leaf, 2), [])
@@ -57,3 +66,28 @@ class Roots(LspClient):
                              position=dict(line=2, character=19))
         self.assertEqual(where, dict(uri=self.leaf, range=span(0, 7, 10)))
         self.shutdown()
+
+    def test_lock_blocks_rename_until_overlay_undone(self):
+        build(self.manifest, COMPILER, write_lock=True)
+        lock = self.manifest.with_suffix(".lock")
+        original = lock.read_bytes()
+        self.start("--project", self.manifest)
+        self.open(self.top, TOP)
+        self.assertEqual(self.diagnostics(self.top, 1), [])
+        self.open(self.leaf, CELL.replace("^", "&"))
+        self.assertEqual(self.diagnostics(self.top, 1), [])
+        self.assertEqual(self.diagnostics(self.leaf, 1), [])
+        params = dict(textDocument=dict(uri=self.top), position=dict(line=2, character=17))
+        self.send("textDocument/prepareRename", params, id=7)
+        error = self.receive()["error"]
+        self.assertEqual(error["code"], -32602)
+        self.assertIn("E_LOCK", error["message"])
+        self.change(self.leaf, 2, dict(text=CELL))
+        self.assertEqual(self.diagnostics(self.top, 1), [])
+        self.assertEqual(self.diagnostics(self.leaf, 2), [])
+        self.assertEqual(self.request("textDocument/prepareRename", **params)["placeholder"], "P")
+        edit, = self.request("textDocument/rename", **params, newName="Blue")["documentChanges"]
+        self.assertEqual(edit["textDocument"], dict(uri=self.top, version=1))
+        self.assertEqual([change["newText"] for change in edit["edits"]], ["Blue", "Blue"])
+        self.shutdown()
+        self.assertEqual((lock.read_bytes(), (self.root / "Top.xdl").read_text()), (original, TOP))
