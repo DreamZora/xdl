@@ -1,0 +1,17 @@
+{
+  "A_REG": "only equal-sign, all-bypass multiplication is covered",
+  "A_SIGNED": "only equal-sign, all-bypass multiplication is covered",
+  "BOTOUTPUT_SELECT": "only equal-sign, all-bypass multiplication is covered",
+  "NEG_TRIGGER": "only equal-sign, all-bypass multiplication is covered",
+  "clock": "routed register",
+  "clock_skew": "nonuniform clock insertion outside supported scope",
+  "db": "unverified UP5K timing database",
+  "duplicate": "duplicate SDF net",
+  "missing_sign_route": "missing SDF interconnect x_SB_DFFSR_Q_DFFLC/O -> x_SB_MAC16_A_DSP/A_15",
+  "scale": "unexpected SDF timescale",
+  "setup": "missing setup at p_SB_DFFSR_Q_15_DFFLC",
+  "slower_ps": -127,
+  "swap": "capture mismatch at bit 0",
+  "wrong_site": "misplaced y_SB_DFFSR_Q_6_DFFLC",
+  "zero_extended": "wrong operand A"
+}
