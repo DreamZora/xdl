@@ -1,0 +1,8 @@
+import local.stages.logic as L
+
+module Falling(in clk: clock, in rst: bit, in d: uint[2], out q: uint[2]) {
+    sync falling(clk) reset low(rst) {
+        inst pipe = L.Delay3(clk = clk, rst = rst, d = d)
+        drive q = pipe.q
+    }
+}

@@ -1,0 +1,11 @@
+module Delay3(in clk: clock, in rst: bit, in d: uint[2], out q: uint[2]) {
+    sync falling(clk) reset low(rst) {
+        reg first: uint[2] = 2
+        reg middle: uint[2] = 2
+        reg last: uint[2] = 2
+        next first = d
+        next middle = first
+        next last = middle
+        drive q = last
+    }
+}

@@ -1,0 +1,4 @@
+library Logic {
+    export TagPipe from "TagPipe.xdl"
+    export Delay3 from "Delay3.xdl"
+}

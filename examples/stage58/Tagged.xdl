@@ -1,0 +1,12 @@
+import local.stages.logic as L
+
+module Tagged(
+    in clk: clock @period(20ns), in rst: bit, in ce: bit,
+    in d: bit, in tag: bit, out q: bit, out tag_q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst pipe = L.TagPipe(clk = clk, rst = rst, ce = ce, d = d, tag = tag)
+        drive q = pipe.q
+        drive tag_q = pipe.tag_q
+    }
+}

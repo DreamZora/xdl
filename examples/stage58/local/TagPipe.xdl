@@ -1,0 +1,18 @@
+// Data and tag advance together. Reset also clears a stalled transaction.
+module TagPipe(
+    in clk: clock, in rst: bit, in ce: bit,
+    in d: bit, in tag: bit, out q: bit, out tag_q: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg head: bit = 0
+        reg tail: bit = 0
+        reg head_tag: bit = 1
+        reg tail_tag: bit = 1
+        next head = ce ? d : head
+        next tail = ce ? head : tail
+        next head_tag = ce ? tag : head_tag
+        next tail_tag = ce ? head_tag : tail_tag
+        drive q = tail
+        drive tag_q = tail_tag
+    }
+}

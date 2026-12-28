@@ -1,0 +1,58 @@
+schema = 1
+name = "local.stages"
+version = "1.0.0"
+
+[files]
+index = "Logic.xdl"
+tagged = "TagPipe.xdl"
+falling = "Delay3.xdl"
+up = "LabTagged.v"
+down = "LabFalling.v"
+
+[libraries]
+logic = "index"
+
+[bindings.pair]
+logical = "local.stages.logic.TagPipe"
+device = "lab"
+cell = "LabTagged"
+model = "up"
+parameters = {}
+inputs = { clk = 1, rst = 1, ce = 1, d = 1, tag = 1 }
+outputs = { q = 1, tag_q = 1 }
+latency = 2
+state_bits = 4
+input_pins = { CK = "clk", CLR = "rst", EN = "ce", D = "d", TAG = "tag" }
+output_pins = { Q = "q", TAG_Q = "tag_q" }
+
+[bindings.pair.behavior]
+kind = "pipeline"
+clock = "clk"
+edge = "rising"
+reset = "rst"
+polarity = "high"
+priority = "reset"
+enable = "ce"
+lanes = { q = { data = "d", reset_value = 0 }, tag_q = { data = "tag", reset_value = 1 } }
+
+[bindings.delay]
+logical = "local.stages.logic.Delay3"
+device = "lab"
+cell = "LabFalling"
+model = "down"
+parameters = {}
+inputs = { clk = 1, rst = 1, d = 2 }
+outputs = { q = 2 }
+latency = 3
+state_bits = 6
+input_pins = { CK = "clk", CLR = "!rst", D = "d" }
+output_pins = { Q = "q" }
+
+[bindings.delay.behavior]
+kind = "pipeline"
+clock = "clk"
+edge = "falling"
+reset = "rst"
+polarity = "low"
+priority = "reset"
+lanes = { q = { data = "d", reset_value = 2 } }
