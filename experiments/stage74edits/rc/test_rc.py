@@ -35,11 +35,9 @@ class ReleaseCandidateTests(unittest.TestCase):
             for version in VERSIONS:
                 final = run["checkpoints"][version][-1]
                 self.assertEqual((final["edit"], final["rebuilt"], final["recovered"]), (1010, 1215, 101))
-        if flagged is None:
-            return release
         for metric in ("response_ns", "checked_ns"):
             self.assertEqual([k for k, result in release["cases"].items() if result[metric]["review"]],
-                             [flagged])
+                             [flagged] if flagged else [])
             for key, result in release["cases"].items():
                 self.assertLess(abs(result[metric]["paired_median_ratio"]-1),
                                 control["cases"][key][metric]["paired_median_abs_change"])
@@ -62,3 +60,26 @@ class ReleaseCandidateTests(unittest.TestCase):
         pick = quiet.select([[0, 1], [2, 3]], 22, 0, allow_busy=True)
         self.assertFalse(pick["quiet"])
         self.assertEqual(pick["cpu"], 2)
+
+    def test_auxiliary_capture(self):
+        folder = HERE/"rc/aux"
+        record = json.loads((folder/"core.json").read_bytes())
+        self.assertEqual(record["limit"], 22)
+        self.assertFalse(record["quiet"])
+        self.assertEqual(len(record["cores"]), 16)
+        best = min(record["cores"], key=lambda group: max(map(occupied, group.values())))
+        self.assertEqual(record["pre"], best)
+        self.assertEqual(record["quiet"], record["load1"] < 22 and max(map(occupied, best.values())) < .1)
+        self.assertEqual(set(record["pre"]), {str(record["cpu"]), str(record["cpu"]+16)})
+        for row in record["pre"].values():
+            self.assertLessEqual(occupied(row), 1)
+            self.assertGreaterEqual(occupied(row), 0)
+        release = self.compare(HERE/"rc-repeat/aux", folder, None, record["cpu"])
+        control = check(HERE/"rc-repeat/aux")
+        for kind, data in (("control", control), ("release", release)):
+            self.assertEqual(record[kind+"_sha256"], data["samples_sha256"])
+            self.assertEqual(set(record[kind]), set(record["pre"]))
+            for row in record[kind].values():
+                self.assertGreater(row["total"], 0)
+                self.assertLessEqual(row["idle"], row["total"])
+                self.assertGreaterEqual(row["idle"], 0)
