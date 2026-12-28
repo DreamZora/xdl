@@ -1,0 +1,6 @@
+import loom.local.wires as Lanes
+
+module Braid(in a: uint[4], in b: uint[4], in swap: bit, out y: uint[8]) {
+    inst weave = Lanes.Interleave(first = a, second = b, flip = swap)
+    drive y = weave.result
+}

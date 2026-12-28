@@ -1,0 +1,10 @@
+// One pair per bit position. The first word normally occupies the even bits.
+module Interleave(in first: uint[4], in second: uint[4], in flip: bit, out result: uint[8]) {
+    let even = flip ? second : first
+    let odd = flip ? first : second
+    let pair0 = cat(bit_at(odd, 0), bit_at(even, 0))
+    let pair1 = cat(bit_at(odd, 1), bit_at(even, 1))
+    let pair2 = cat(bit_at(odd, 2), bit_at(even, 2))
+    let pair3 = cat(bit_at(odd, 3), bit_at(even, 3))
+    drive result = cat(cat(pair3, pair2), cat(pair1, pair0))
+}

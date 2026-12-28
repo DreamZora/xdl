@@ -1,0 +1,32 @@
+schema = 1
+name = "loom.local"
+version = "1.0.0"
+
+[files]
+index = "Wires.xdl"
+interleave = "Interleave.xdl"
+switch = "LaneSwitch.v"
+
+[libraries]
+wires = "index"
+
+[bindings.weave]
+logical = "loom.local.wires.Interleave"
+device = "loom4"
+cell = "LaneSwitch"
+model = "switch"
+parameters = {}
+inputs = { first = 4, second = 4, flip = 1 }
+outputs = { result = 8 }
+latency = 0
+state_bits = 0
+behavior = { kind = "combinational", dependencies = { result = ["first", "second", "flip"] } }
+
+[bindings.weave.input_pins]
+P = ["first[3]", "first[2]", "first[1]", "first[0]"]
+Q = ["second[3]", "second[2]", "second[1]", "second[0]"]
+S = "flip"
+
+[bindings.weave.output_pins]
+D = ["result[6]", "result[4]", "result[2]", "result[0]"]
+E = ["result[7]", "result[5]", "result[3]", "result[1]"]
