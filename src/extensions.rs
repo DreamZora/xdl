@@ -11,6 +11,28 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
+/// For a normalized, absolute path from the registry, a successful kernel
+/// walk without links proves that canonicalization would return it unchanged.
+/// Never add O_NOFOLLOW here: with O_PATH it accepts the final link itself.
+/// A failed probe (including an older kernel) leaves the original check in charge.
+fn resolved_without_links(path: &Path) -> bool {
+    debug_assert!(path.is_absolute() && crate::source_key(path).as_os_str() == path.as_os_str());
+    #[cfg(target_os = "linux")]
+    {
+        use rustix::fs::{openat2, Mode, OFlags, ResolveFlags, CWD};
+        openat2(
+            CWD,
+            path,
+            OFlags::PATH | OFlags::CLOEXEC,
+            Mode::empty(),
+            ResolveFlags::NO_SYMLINKS,
+        )
+        .is_ok()
+    }
+    #[cfg(not(target_os = "linux"))]
+    false
+}
+
 struct Package {
     directory: PathBuf,
     files: BTreeMap<String, PathBuf>,

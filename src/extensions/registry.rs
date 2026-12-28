@@ -89,7 +89,7 @@ impl Loader {
     fn claim(&mut self, path: &Path) -> Result<(), String> {
         let error = |e| format!("{}: {e}", path.display());
         if !fs::symlink_metadata(path).map_err(error)?.is_file()
-            || path.canonicalize().map_err(error)? != path
+            || (!super::resolved_without_links(path) && path.canonicalize().map_err(error)? != path)
         {
             return Err(format!("indirect or non-regular input {}", path.display()));
         }

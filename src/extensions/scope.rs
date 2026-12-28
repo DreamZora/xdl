@@ -56,6 +56,13 @@ fn physical(path: &str, base: &Path, owners: &BTreeMap<&Path, &str>) -> Result<P
     // An index and its members can move behind the same directory symlink
     // between registration and discovery. Checking the resolved path alone
     // would classify the entire package as ordinary, unverified sources.
+    // Only exact registered spellings are known to be normalized. Path
+    // equality alone would also admit a trailing slash or a redundant "./".
+    if let Some((&original, _)) = owners.get_key_value(file) {
+        if original.as_os_str() == file.as_os_str() && super::resolved_without_links(original) {
+            return Ok(original.to_owned());
+        }
+    }
     match file.canonicalize() {
         Ok(path) if path == declared || !owners.contains_key(declared) => Ok(path),
         Ok(_) => Err(format!("{path}: E_CHANGED: registered source redirected")),
@@ -279,6 +286,22 @@ mod tests {
         let (registry, graph) = probe("import local.cells.logic as L", true);
         let error = validate(&registry, &graph).unwrap_err();
         assert!(error.contains("SampleReg.xdl: E_CHANGED"), "{error}");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn exact_spelling_required_even_if_the_path_key_is_equal() {
+        let base = std::env::current_dir().unwrap();
+        let original = base.join("examples/stage54bind/local/Logic.xdl");
+        let owners = BTreeMap::from([(original.as_path(), "local.cells")]);
+        let spelling = original.to_str().unwrap();
+        assert_eq!(physical(spelling, &base, &owners).unwrap(), original);
+        // Path equality ignores trailing '/' but an OS file lookup must fail.
+        let slash = format!("{spelling}/");
+        assert!(owners.contains_key(Path::new(&slash)));
+        assert!(physical(&slash, &base, &owners)
+            .unwrap_err()
+            .contains("E_EXTENSION"));
     }
 
     #[cfg(unix)]
