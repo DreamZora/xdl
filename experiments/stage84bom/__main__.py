@@ -44,9 +44,10 @@ def main():
     cli.add_argument("--out", required=True, type=Path, help="new local output directory")
     cli.add_argument("--compare", type=Path, help="also require exact archived inventory")
     args = cli.parse_args()
+    reference = args.compare.read_bytes() if args.compare else None
     raw = audit(args.dist.resolve(), args.revision, args.archive_sha256, args.out.absolute())
-    if args.compare:
-        require(args.compare.read_bytes() == raw, "archived inventory differs")
+    if reference is not None:
+        require(reference == raw, "archived inventory differs")
     print(digest(raw))
 
 

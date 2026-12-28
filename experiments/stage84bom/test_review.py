@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from .review import review
@@ -13,6 +14,14 @@ class Reference(unittest.TestCase):
 
     def test_inventory(self):
         review(self.record, self.receipts)
+
+    def test_stale_f45_receipt(self):
+        with TemporaryDirectory() as folder:
+            stale = Path(folder)
+            (stale / "unified.json").write_bytes((self.receipts / "unified.json").read_bytes())
+            (stale / "f45.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "stale F45"):
+                review(self.record, stale)
 
     def test_substituted_binary(self):
         self.record["link"]["binary_sha256"] = "ab" * 32

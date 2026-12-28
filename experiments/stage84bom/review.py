@@ -17,10 +17,12 @@ def check(record, package, release_raw, f45):
             delivery["lock_sha256"] == manifest["lock_sha256"] and
             delivery["features"] == manifest["features"] and
             delivery["archive_sha256"] == package["sha256"] and
-            delivery["trial_sha256"] == release["trial_sha256"] == package["trial"], "build")
+            delivery["trial_sha256"] == release["trial_sha256"] == package["trial"]
+            == f45["kit"] and delivery["commit"] == f45["commit"], "build")
     files = delivery["files"]
     require(files == {**release["sha256"], "release.json": digest(release_raw)}
             and len(files) == package["files"]
+            and files["manifest.json"] == digest(encode(manifest))
             and files["xdl"] == f45["binaries"]["static"] == package["compiler"]
             == link["binary_sha256"], "delivery")
     claims = {k: {field: row[field] for field in ("license", "source", "checksum")}
@@ -43,10 +45,14 @@ def review(record, receipts, local=None):
         first, second = json.loads((receipts / "results.json").read_bytes())["builds"]
         require(first == second, "different builds")
         package = first["package"]
+        expected = first["f45"]
     else:
-        package = json.loads((receipts / "unified.json").read_bytes())["package"]
+        prior = json.loads((receipts / "unified.json").read_bytes())
+        package, expected = prior["package"], prior["reports"]["f45"]
+    raw = (receipts / "f45.json").read_bytes()
+    require(expected == digest(raw), "stale F45 receipt")
     check(record, package, (receipts / "release.json").read_bytes(),
-          json.loads((receipts / "f45.json").read_bytes()))
+          json.loads(raw))
     if local:
         files = {str(p.relative_to(local)): p.read_bytes() for p in local.rglob("*")
                  if p.is_file() and not p.is_symlink()}

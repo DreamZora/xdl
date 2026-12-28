@@ -30,6 +30,10 @@ def rebuild(tree, out, expected):
                RUSTFLAGS=f"-C target-feature=+crt-static --remap-path-prefix={tree}=.",
                XDL_REAL_CC=cc, XDL_MAP=str(link), PATH=f'{wrapper.parent}:{os.environ["PATH"]}')
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
+    if any(c.isspace() for c in str(tree)):
+        del env["RUSTFLAGS"]
+        env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(
+            ("-C", "target-feature=+crt-static", f"--remap-path-prefix={tree}=."))
     with (out / "cargo.jsonl").open("xb") as stream:
         subprocess.run(["cargo", "build", "--release", "--locked", "--offline", "--bin", "xdl",
                         "--target", TARGET, "-j2", "--message-format=json"], env=env,
