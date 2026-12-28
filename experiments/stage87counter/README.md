@@ -18,3 +18,15 @@ python3 -m experiments.stage87counter target/stage87a \
 python3 -m experiments.stage87counter.report target/counter87-samples.json.gz
 python3 -m unittest discover -s experiments/stage87counter -t .
 ```
+
+## 追加无插桩交叉试验
+
+首轮默认路径只有 CPU 10 超过同版波动，现有流式路径两窗都偏慢，插桩后两窗反向。为排查观测扰动，追加独立的两窗，不与首轮合并。两份源码仅互换 `src/sim.rs`、`src/sim/events.rs` 和 `src/sim/word.rs`，不更改 V1、命令行或依赖。两边先分别从 Git 重建原始静态程序并要求与交付程序 SHA-256 一致。换入后仍用原程序相同构建选项，三个文件摘要须与另一份原版一致。交换版只作诊断，不可交付。
+
+沿用前述 12 轮三方交错、CPU 10 和 12、每次一行预热再完整回放、首差及恢复。三组均走默认 V1。original 组比较交付程序的两份重建，old_outer 组固定 RC1 其余源码，new_outer 组固定 RC2 其余源码。两组均比较旧仿真源码到新仿真源码。若三组同向超出波动且换参照和 CPU 同向，保留三文件合并的风险。更换源码也会影响代码布局，不据此断言某个分支是唯一原因。
+
+```sh
+python3 -m experiments.stage87counter.cross_build target/stage87cross
+python3 -m experiments.stage87counter.cross target/stage87cross --out target/counter87-cross.json.gz
+python3 -m experiments.stage87counter.cross target/counter87-cross.json.gz
+```
