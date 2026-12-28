@@ -14,3 +14,5 @@ python3 -m experiments.stage83build "$rev" "$work/one" "$work/two" "$rc1" --quic
 - 对照 RC1，外包中预期改变的文件为 xdl、manifest.json、[XMaskMerge](../../stdlib/trial/XMaskMerge.xdl)、[START](../stage72/START.md)、[SUPPORT](SUPPORT.md)、[CHANGES](CHANGES.md)、[LIBRARIES](LIBRARIES.md)及记录这些摘要的 release.json。其余试用项、库和示例应逐字节相同。用原版 RC1 替换程序后重写清单、错用旧动态程序和对调两个动态程序各须拒绝，见 `mismatch.log`。
 - 在第二份检出中跑 quick，显式指定解包程序。核对 R7 缓存、N4b 轮询和 R8 固件短测，保留各自原始报告。启动完整系统和矩阵前查验 `pair.json` 和错版检查的返回码。最终仍须按[候选验收单](../../docs/release-checklist.md#83-第二候选的增量验收)独立复查矩阵、迁移、系统、工具、器件和性能。快速检查只证明本层结果。
 - 此流程针对受信本地构建。核验已有归档还需另行取得并比对可信的 SHA-256。工作目录中的摘要和版本字符串无法单独证明来源。
+
+在完整复测结束后用 `python3 -m experiments.stage83build.archive "$newdir" --from-work "$work"` 收集两次相同构建的一份原始 F45、隔离记录、外包清单、错版日志、两份构建签收与三个短测报告。以后用 `python3 -m experiments.stage83build.archive "$newdir"` 离线重验。离线检查不执行程序，不检验本机二进制是否与记录相同。
