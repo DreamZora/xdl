@@ -1,0 +1,1065 @@
+{
+  "compiler": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+  "faults": {
+    "automatic": {
+      "cold_zero_bits": 15,
+      "failure": {
+        "error": [
+          "abandoned"
+        ],
+        "phase": "uncertain_before",
+        "trace": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "gates": 94,
+      "mode": 3,
+      "replay": {
+        "abandoned": [
+          1
+        ],
+        "accepted": 1,
+        "effects": [],
+        "events": 60,
+        "final_q": 8,
+        "outputs": {
+          "abandoned": 0,
+          "effect": 0,
+          "ready": 0,
+          "safe": 1,
+          "serial": 1,
+          "total": 0,
+          "uncertain": 0
+        },
+        "safe_before": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "vectors": "150b08a3c5d9ef69e5719e2992eea6b71ee934ee83962cecff735c3058654e34"
+      },
+      "source": "46ae8e217fab5e69e075fafde465e5f354114d9dc5da1293f67a9118b400ce7d",
+      "verilog": "9c34d74eda97b20dc34cdb8b86a1f67ff09abc334c0e7d7024cb7ebefd9839e0"
+    },
+    "early_safe": {
+      "cold_zero_bits": 15,
+      "failure": {
+        "error": [
+          "safe"
+        ],
+        "phase": "withdraw_1",
+        "trace": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "gates": 90,
+      "mode": 2,
+      "replay": {
+        "abandoned": [],
+        "accepted": 1,
+        "effects": [
+          1
+        ],
+        "events": 75,
+        "final_q": 4104,
+        "outputs": {
+          "abandoned": 0,
+          "effect": 0,
+          "ready": 0,
+          "safe": 1,
+          "serial": 1,
+          "total": 1,
+          "uncertain": 0
+        },
+        "safe_before": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "vectors": "beb8a567e30e6241fec0b8b3937e42b3e450af1236e765163034fa6f9cd33f62"
+      },
+      "source": "ce61d27ac696d9fc7f84fdad7e80265cd79fc8f53da275664a9f183e20854ea6",
+      "verilog": "10526b1b3b567264382ea2d0c0a8a946d8dccc625361753634e683ed6c2181ca"
+    },
+    "forget": {
+      "cold_zero_bits": 15,
+      "failure": {
+        "error": [
+          "effect"
+        ],
+        "phase": "reply_1",
+        "trace": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "gates": 86,
+      "mode": 1,
+      "replay": {
+        "abandoned": [],
+        "accepted": 1,
+        "effects": [
+          1,
+          1
+        ],
+        "events": 69,
+        "final_q": 8200,
+        "outputs": {
+          "abandoned": 0,
+          "effect": 0,
+          "ready": 0,
+          "safe": 1,
+          "serial": 1,
+          "total": 2,
+          "uncertain": 0
+        },
+        "safe_before": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "vectors": "e5add439b24ab26d5fbe6ff0a11c5e2687be76cf5c6146163eb1efd19cd0dfdb"
+      },
+      "source": "234e6aad303cc71bc35670e9bcdfa2b3bc5135265684b83f0e74569435289bf7",
+      "verilog": "74301c4953b6b73cb280ea3036ce9efdd1eaa2caec92852d5ff4892689c51c25"
+    },
+    "resume": {
+      "cold_zero_bits": 15,
+      "failure": {
+        "error": [
+          "uncertain"
+        ],
+        "phase": "uncertain_before",
+        "trace": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "gates": 88,
+      "mode": 2,
+      "replay": {
+        "abandoned": [],
+        "accepted": 1,
+        "effects": [
+          1
+        ],
+        "events": 63,
+        "final_q": 4104,
+        "outputs": {
+          "abandoned": 0,
+          "effect": 0,
+          "ready": 0,
+          "safe": 1,
+          "serial": 1,
+          "total": 1,
+          "uncertain": 0
+        },
+        "safe_before": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "vectors": "d9336aaa4adf71438e772696ad9ebe752c8c16f72cc73b1e14e57edf2c6bb5ba"
+      },
+      "source": "f7e702172a115a3645ec501f7c35a4c630348c6510adae3d003bb3f87388edbd",
+      "verilog": "c1f1ccff5961e6196a7102b3404d37fd3f697ec47bd6cfaec9146b6e020699c1"
+    }
+  },
+  "modes": {
+    "1": {
+      "authorized": {
+        "bound": {
+          "histogram": {
+            "0": 8,
+            "1": 8,
+            "10": 8,
+            "11": 8,
+            "12": 8,
+            "13": 8,
+            "2": 8,
+            "3": 8,
+            "4": 8,
+            "5": 8,
+            "6": 8,
+            "7": 8,
+            "8": 8,
+            "9": 8
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {},
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {},
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "f588a4a560a74a63d03a364f920434aa0af4bd2dc3b148e60b5b6865f2dd0953"
+        }
+      },
+      "cold_zero_bits": 15,
+      "coverage": {
+        "pairs": 112,
+        "phases": {
+          "execute": 8,
+          "idle": 8,
+          "lower": 8,
+          "prepare": 8,
+          "publish": 8,
+          "reply_1": 8,
+          "reply_2": 8,
+          "request_1": 8,
+          "request_2": 8,
+          "return_1": 8,
+          "return_2": 8,
+          "withdraw": 8,
+          "withdraw_1": 8,
+          "withdraw_2": 8
+        },
+        "planned": 112,
+        "release_after": 0,
+        "release_before": 0,
+        "serial_wrap": 16,
+        "states": 112,
+        "total_wrap": 16,
+        "transitions": 14336
+      },
+      "drain": {
+        "bound": {
+          "histogram": {
+            "0": 8,
+            "1": 8,
+            "10": 8,
+            "11": 8,
+            "12": 8,
+            "13": 8,
+            "2": 8,
+            "3": 8,
+            "4": 8,
+            "5": 8,
+            "6": 8,
+            "7": 8,
+            "8": 8,
+            "9": 8
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {},
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {},
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "06b77122f47447cdffd2f8747ec58439ae3f0c409ee84c5cc311aebd9363d34f"
+        }
+      },
+      "gates": 84,
+      "mode": 1,
+      "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+      "verilog": "5d13e0adb8db54d3c9aba3621321355499656a568dc510be7d800bd848191a40"
+    },
+    "2": {
+      "authorized": {
+        "bound": {
+          "histogram": {
+            "0": 8,
+            "1": 8,
+            "10": 8,
+            "11": 8,
+            "12": 8,
+            "13": 8,
+            "2": 8,
+            "3": 16,
+            "4": 16,
+            "5": 16,
+            "6": 16,
+            "7": 16,
+            "8": 16,
+            "9": 8
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {},
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {
+            "uncertain_after": 8,
+            "uncertain_before": 8
+          },
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "f588a4a560a74a63d03a364f920434aa0af4bd2dc3b148e60b5b6865f2dd0953"
+        }
+      },
+      "cold_zero_bits": 15,
+      "coverage": {
+        "pairs": 176,
+        "phases": {
+          "execute": 8,
+          "idle": 8,
+          "lower": 16,
+          "prepare": 8,
+          "publish": 8,
+          "reply_1": 16,
+          "reply_2": 16,
+          "request_1": 8,
+          "request_2": 8,
+          "return_1": 8,
+          "return_2": 8,
+          "uncertain_after": 8,
+          "uncertain_before": 8,
+          "withdraw": 16,
+          "withdraw_1": 16,
+          "withdraw_2": 16
+        },
+        "planned": 112,
+        "release_after": 0,
+        "release_before": 0,
+        "serial_wrap": 16,
+        "states": 176,
+        "total_wrap": 16,
+        "transitions": 22528
+      },
+      "drain": {
+        "bound": {
+          "histogram": {
+            "0": 8,
+            "1": 8,
+            "10": 8,
+            "11": 8,
+            "12": 8,
+            "13": 8,
+            "2": 8,
+            "3": 16,
+            "4": 16,
+            "5": 16,
+            "6": 16,
+            "7": 16,
+            "8": 16,
+            "9": 8
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {},
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {
+            "uncertain_after": 8,
+            "uncertain_before": 8
+          },
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "06b77122f47447cdffd2f8747ec58439ae3f0c409ee84c5cc311aebd9363d34f"
+        }
+      },
+      "gates": 89,
+      "mode": 2,
+      "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+      "stalled": {
+        "abandoned": [],
+        "accepted": 1,
+        "effects": [],
+        "events": 57,
+        "final_q": 3593,
+        "outputs": {
+          "abandoned": 0,
+          "effect": 0,
+          "ready": 0,
+          "safe": 0,
+          "serial": 1,
+          "total": 0,
+          "uncertain": 1
+        },
+        "safe_before": [],
+        "vectors": "e3f395223f2b694f64a5bfec9aa307e6aaa334352f2b828942a1487a5eae15fe"
+      },
+      "verilog": "86cf9de593009dcc22e8b9432c44dc7f57b22eb848a075a723c2a45a174d14b9"
+    },
+    "3": {
+      "authorized": {
+        "bound": {
+          "histogram": {
+            "0": 64,
+            "1": 64,
+            "10": 64,
+            "11": 64,
+            "12": 64,
+            "13": 64,
+            "2": 64,
+            "3": 128,
+            "4": 128,
+            "5": 128,
+            "6": 128,
+            "7": 128,
+            "8": 128,
+            "9": 192
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {
+            "9": 128
+          },
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {},
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "f588a4a560a74a63d03a364f920434aa0af4bd2dc3b148e60b5b6865f2dd0953"
+        }
+      },
+      "cold_zero_bits": 15,
+      "coverage": {
+        "pairs": 1408,
+        "phases": {
+          "execute": 64,
+          "idle": 64,
+          "lower": 128,
+          "prepare": 64,
+          "publish": 64,
+          "reply_1": 128,
+          "reply_2": 128,
+          "request_1": 64,
+          "request_2": 64,
+          "return_1": 64,
+          "return_2": 64,
+          "uncertain_after": 64,
+          "uncertain_before": 64,
+          "withdraw": 128,
+          "withdraw_1": 128,
+          "withdraw_2": 128
+        },
+        "planned": 112,
+        "release_after": 1024,
+        "release_before": 1024,
+        "serial_wrap": 128,
+        "states": 1344,
+        "total_wrap": 128,
+        "transitions": 180224
+      },
+      "drain": {
+        "bound": {
+          "histogram": {
+            "0": 64,
+            "1": 64,
+            "10": 64,
+            "11": 64,
+            "12": 64,
+            "13": 64,
+            "2": 64,
+            "3": 128,
+            "4": 128,
+            "5": 128,
+            "6": 128,
+            "7": 128,
+            "8": 128,
+            "9": 64
+          },
+          "prefix": [
+            [
+              1,
+              1
+            ]
+          ],
+          "resolved": {},
+          "rounds": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "stalled": {
+            "uncertain_after": 64,
+            "uncertain_before": 64
+          },
+          "worst": 13
+        },
+        "replay": {
+          "abandoned": [],
+          "accepted": 1,
+          "effects": [
+            1
+          ],
+          "events": 45,
+          "final_q": 4104,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 1,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "06b77122f47447cdffd2f8747ec58439ae3f0c409ee84c5cc311aebd9363d34f"
+        }
+      },
+      "gates": 95,
+      "histories": {
+        "after": {
+          "abandoned": [
+            1
+          ],
+          "accepted": 2,
+          "effects": [
+            2
+          ],
+          "events": 66,
+          "final_q": 7697,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 0,
+            "serial": 2,
+            "total": 1,
+            "uncertain": 1
+          },
+          "safe_before": [],
+          "vectors": "81262d4814f145efe51dae5351bef670b32f79e9ea68550382d3eede515b0798"
+        },
+        "after_released": {
+          "abandoned": [
+            1,
+            2
+          ],
+          "accepted": 2,
+          "effects": [
+            2
+          ],
+          "events": 93,
+          "final_q": 4112,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 2,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "7c8eb738cc7f67620c72f016d9de169f434ac2729ec02a35e3f082315e077655"
+        },
+        "aliases": 64,
+        "before": {
+          "abandoned": [
+            1
+          ],
+          "accepted": 2,
+          "effects": [
+            1
+          ],
+          "events": 66,
+          "final_q": 7697,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 0,
+            "serial": 2,
+            "total": 1,
+            "uncertain": 1
+          },
+          "safe_before": [],
+          "vectors": "95d618bf92d2eaa020e60d1d8822cebefc46df85e35cbf3845737e70336bc20e"
+        },
+        "before_released": {
+          "abandoned": [
+            1,
+            2
+          ],
+          "accepted": 2,
+          "effects": [
+            1
+          ],
+          "events": 93,
+          "final_q": 4112,
+          "outputs": {
+            "abandoned": 0,
+            "effect": 0,
+            "ready": 0,
+            "safe": 1,
+            "serial": 2,
+            "total": 1,
+            "uncertain": 0
+          },
+          "safe_before": [],
+          "vectors": "beb8d27eacae097db3f850b275d61d26196249cdaae628818a9832fafbd48bb8"
+        }
+      },
+      "mode": 3,
+      "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+      "verilog": "d247db8120b9779eb871cb7824e231c04f666428482c0a31174db64ed78a817b"
+    }
+  },
+  "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+}

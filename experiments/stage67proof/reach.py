@@ -78,6 +78,7 @@ def close(circuit, mode):
                 require(counts(nxt) == ((serial + send) % 8, (total + apply) % 8),
                         "counter differs from actual effect")
                 require(not release or (uncertain and not apply), "invalid abandonment")
+                require(not safe or nxt == q, "safe clearance changed gate state")
                 step = (nxt, advance(mode, phase, data, edges))
                 if step not in parents:
                     parents[step] = key, data, edges
@@ -121,6 +122,7 @@ def progress(graph, data):
         return best+1
 
     histogram = Counter(rank(k) for k in drain if k not in stalled)
+    released = Counter(rank(k) for k in drain if k[1] >= WAIT0 and k not in stalled)
     start = max((k for k in drain if k not in stalled), key=rank)
     current, path = start, []
     while current[1]:
@@ -128,4 +130,5 @@ def progress(graph, data):
         path.append(edges)
     return dict(worst=rank(start), prefix=trace(graph["parents"], start), rounds=path,
                 histogram={str(i): n for i, n in sorted(histogram.items())},
+                resolved={str(i): n for i, n in sorted(released.items())},
                 stalled=dict(Counter(PHASES[p] for _, p in stalled)))
