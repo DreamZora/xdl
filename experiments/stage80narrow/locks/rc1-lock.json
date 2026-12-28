@@ -1,0 +1,50 @@
+{
+  "dependencies": [],
+  "format": "xdl-lock-v1",
+  "imports": {
+    "stdlib/std/XRoundEven.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XRoundEven",
+      "public": true,
+      "sha256": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e"
+    },
+    "stdlib/std/numeric.xdl": {
+      "key": "std.numeric",
+      "kind": "library",
+      "library": "Numeric",
+      "name": "Numeric",
+      "public": true,
+      "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897"
+    },
+    "stdlib/trial/XExtend.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XExtend",
+      "public": true,
+      "sha256": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf"
+    },
+    "stdlib/trial/XNarrow.xdl": {
+      "key": "std.numeric",
+      "kind": "module",
+      "library": "Numeric",
+      "name": "XNarrow",
+      "public": true,
+      "sha256": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+    }
+  },
+  "libraries": {
+    "std.numeric": {
+      "path": "stdlib/std/numeric.xdl",
+      "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+      "used": true
+    }
+  },
+  "library_roots": [
+    "stdlib"
+  ],
+  "packages": {},
+  "target": null
+}

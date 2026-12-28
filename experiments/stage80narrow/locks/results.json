@@ -1,0 +1,105 @@
+{
+  "cases": {
+    "13": {
+      "artifacts": "98286e7f401efd1a885582140465b97b5f4df745c8adcf4a64fd2e18f187bbee",
+      "instance": "std$numeric$$XNarrow$W$13$N$8",
+      "result128": {
+        "exceeded": 1,
+        "limited": 127,
+        "raw": 128
+      },
+      "samples": 9,
+      "signature": "640d7cef2ec6cdae2ae80c3132b57e042724620f229454628f581da21cc539c1",
+      "trace": "a4401fda003ee6e4a0d5f3d8d937ad56ae7017e1203b47d806b6ce87a7c433c2",
+      "vectors": "241c81568967483643d06a887f187578803f188f01cfe4eebf148b5d95f31e9a"
+    },
+    "26": {
+      "artifacts": "dc9fa70bf98601c5cfa7a43f8900f4375351ee830ac4277aeff20c25e679bc76",
+      "instance": "std$numeric$$XNarrow$W$26$N$8",
+      "result128": {
+        "exceeded": 1,
+        "limited": 127,
+        "raw": 128
+      },
+      "samples": 9,
+      "signature": "7423d83ec718d30a259069b76e100619702b12d27a4b149adf90797098827062",
+      "trace": "a4401fda003ee6e4a0d5f3d8d937ad56ae7017e1203b47d806b6ce87a7c433c2",
+      "vectors": "24e38acf2e3b8fd560f9541ee4f70d453611fcd7eb96c9166b30837700290cab"
+    },
+    "9": {
+      "artifacts": "69ec353ec02d451b4b4fb4f1be4faa2e43b46c01f2e33b9f17ca9a5451336afb",
+      "instance": "std$numeric$$XNarrow$W$9$N$8",
+      "result128": {
+        "exceeded": 1,
+        "limited": 127,
+        "raw": 128
+      },
+      "samples": 9,
+      "signature": "b8a96a25f673a97e71ea69c481a4432899f5986736aa66ad211228519fbf0e67",
+      "trace": "a4401fda003ee6e4a0d5f3d8d937ad56ae7017e1203b47d806b6ce87a7c433c2",
+      "vectors": "1dbb2dd88ef60564a6c6748e4d1ad278c1ba22dd43638ae59f4a0960358d1322"
+    }
+  },
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "faults": {
+    "changed": {
+      "artifacts": "b601c29c54f8cc732f23ae26b9955e4cd029d3d5f6e53d1df295e15b3792096a",
+      "instance": "std$numeric$$XNarrow$W$9$N$8",
+      "result128": {
+        "exceeded": 1,
+        "limited": 128,
+        "raw": 128
+      },
+      "samples": 9,
+      "signature": "b8a96a25f673a97e71ea69c481a4432899f5986736aa66ad211228519fbf0e67",
+      "trace": "9ef000f1ad42b32d2e85ead37faa0db96e5dad7c5e0c71f9cbf76cf09ea4fdc8",
+      "vectors": "7ccb5e4889f1eb8154f3252651d47be747a200db9e0f87ffd95ece8f28fa708d"
+    },
+    "lock": "6d776b5b0b9a63d206a253f067187d4c53030699b973b1dda34ab42ea6ba3294",
+    "restore": "reused",
+    "reverse": "E_LOCK",
+    "stale": {
+      "stdlib/std/numeric.xdl": "E_LOCK",
+      "stdlib/trial/XExtend.xdl": "E_LOCK",
+      "stdlib/trial/XNarrow.xdl": "E_LOCK"
+    }
+  },
+  "lock": "0382ac0260c2ea36a3cf2825b4c0c645029f39158ecb63ab992ddf5b83ecd1ee",
+  "rc1": {
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "release": "27c95f515c62c9ac2503f5277ab4d200690da4cee8f35e48cefa23739ab971a8",
+    "stdlib": "b409d4769f6d5b6342d21c0bfa0ceaf86117d918914641aaf32bf189a351c656",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "xdl 1.0.0-rc.1"
+  },
+  "sources": {
+    "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+    "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+    "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+    "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+  },
+  "states": {
+    "fresh": [
+      "reused",
+      "reused",
+      "reused"
+    ],
+    "old": [
+      "rebuilt",
+      "rebuilt",
+      "rebuilt"
+    ],
+    "rollback": [
+      "reused",
+      "reused",
+      "reused"
+    ],
+    "\u5347\u7ea7 A": [
+      "rebuilt",
+      "rebuilt",
+      "rebuilt"
+    ]
+  },
+  "top": "fbf3f6c92827a5f395c7d1b75f16bbc40e205370e87312689a9887c5a90ba5c0"
+}
