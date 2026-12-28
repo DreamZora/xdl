@@ -1,0 +1,8 @@
+module Midpoint[W: pos = 5](
+    in left: uint[W], in right: uint[W], out center: uint[W]
+) {
+    let total = left +& right
+    let lower = slice(total, W, 1)
+    let round_up = bit_at(total, 0) & bit_at(total, 1)
+    drive center = round_up ? lower +% 1 : lower
+}

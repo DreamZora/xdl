@@ -1,0 +1,17 @@
+{
+  "case": "C",
+  "changes": {
+    "Midpoint.xdl": {
+      "+": 4,
+      "-": 2
+    }
+  },
+  "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "diagnostic": null,
+  "elapsed_ns": 13820115825,
+  "finished": 1798452084816952948,
+  "public_ns": 4941497,
+  "repair": false,
+  "started": 1798452070996837123,
+  "timeout": false
+}

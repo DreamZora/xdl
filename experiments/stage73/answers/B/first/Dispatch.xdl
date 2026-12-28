@@ -1,0 +1,21 @@
+module Dispatch[W: pos = 6](
+    in clk: clock, in rst: bit,
+    in present: bit, in data_in: uint[W], in mark: bit, in consume: bit,
+    out space: bit, out valid: bit, out delivered: uint[W], out tagged: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg payload: uint[W] = 0
+        reg stamp: bit = 0
+        let room = !full | consume
+        let push = room & present
+
+        next full = room ? present : full
+        next payload = push ? data_in : payload
+        next stamp = push ? mark : stamp
+        drive space = room
+        drive valid = full
+        drive delivered = full ? payload : 0
+        drive tagged = full ? stamp : 0
+    }
+}

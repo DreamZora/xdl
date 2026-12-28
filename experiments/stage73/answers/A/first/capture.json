@@ -1,0 +1,21 @@
+{
+  "case": "A",
+  "changes": {
+    "Probe.xdl": {
+      "+": 2,
+      "-": 2
+    },
+    "Thermal.xdl": {
+      "+": 2,
+      "-": 2
+    }
+  },
+  "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+  "diagnostic": null,
+  "elapsed_ns": 21791663224,
+  "finished": 1798452078838281488,
+  "public_ns": 3149794,
+  "repair": false,
+  "started": 1798452057046618264,
+  "timeout": false
+}

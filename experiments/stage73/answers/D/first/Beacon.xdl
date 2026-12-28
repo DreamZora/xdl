@@ -1,0 +1,10 @@
+module Beacon(
+    in clk: clock, in trip_clear: reset, in pulse: bit @monitor, out alarm: bit @monitor
+) {
+    domain monitor = rising(clk) reset sync high(trip_clear)
+    sync monitor {
+        reg held: bit = 0
+        next held = held | pulse
+        drive alarm = held
+    }
+}

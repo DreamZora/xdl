@@ -1,0 +1,6 @@
+timing for Beacon {
+    clock clk = 16ns
+    reset trip_clear relative rising(clk) min 215ps max 625ps
+    input pulse relative rising(clk) min 120ps max 340ps
+    output alarm relative rising(clk) min -85ps max 160ps
+}
