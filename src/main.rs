@@ -20,14 +20,16 @@ const USAGE: &str =
                 [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
        xdl FILE [OPTIONS] --events EVENTS.jsonl [--known-bits] [--batch-size N]
-       xdl FILE [--lib FILE]... [--library KEY=FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
+       xdl FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
-OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
 import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
 --library common.math=lib/math.xdl binds import common.math or import common.math as M.
 Keys are dot-separated ASCII identifiers. Entry paths are relative to the working directory
-or absolute. Only imported entries are read. No directory search is performed.
+or absolute. Only imported entries are read. No implicit directory search is performed.
+--library-root DIR checks DIR/common/math.xdl for common.math. Repeat for more
+roots. Ambiguous keys fail. An explicit --library for the key overrides roots.
 --emit sources lists module and library headers and hashes without elaborating a design.
 --image binds init NAME to one hex word per line, in address order.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
@@ -37,6 +39,7 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --session-v1 reads one complete request per line, e.g.
   {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
 Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/math.xdl\"}}.
+Use library_roots for explicit source roots, e.g. {\"library_roots\":[\"libs\"]}.
 Only version and top are required. Use events instead of sim for explicit clock levels.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved XDL text and cannot be used with capture.
@@ -125,8 +128,21 @@ struct Files {
     top: String,
     libs: Vec<String>,
     libraries: libraries::Paths,
+    library_roots: Vec<String>,
+    output: Option<String>,
     timing: BTreeSet<String>,
     images: images::Paths,
+}
+
+// A missing entry under a second root could turn the next invocation into
+// an ambiguous build. Compare its parent as well as the literal path.
+fn same_output(input: &str, output: &str) -> bool {
+    let (a, b) = (Path::new(input), Path::new(output));
+    source_id(a) == source_id(b)
+        || (a.file_name() == b.file_name()
+            && a.parent()
+                .zip(b.parent())
+                .is_some_and(|(a, b)| source_id(a) == source_id(b)))
 }
 
 fn read_source(path: &str) -> Result<String, String> {
@@ -146,7 +162,7 @@ impl Files {
         std::iter::once(&self.top).chain(&self.libs)
     }
 
-    fn load(&self) -> Result<BTreeMap<String, String>, String> {
+    fn load(&self) -> Result<(libraries::Paths, libraries::Selection<'_>), String> {
         let mut sources = BTreeMap::new();
         for path in self.sources() {
             if sources.insert(path.clone(), read_source(path)?).is_some() {
@@ -154,14 +170,33 @@ impl Files {
             }
         }
         let mut check = import_guard(self.sources());
-        xdl::project::load_mapped_imports_at(&mut sources, &self.libraries, |path, caller, at| {
-            check(path).map_err(|e| format!("E_LIBRARY: {e}"))?;
-            read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
-        })?;
+        let selection = libraries::Selection::load(
+            &mut sources,
+            &self.libraries,
+            &self.library_roots,
+            |path, caller, at| {
+                libraries::probe(path)
+                    .map_err(|e| format!("{caller}:{}:{}: E_IO: {path}: {e}", at.line, at.column))
+            },
+            |path, caller, at| {
+                check(path).map_err(|e| format!("E_LIBRARY: {e}"))?;
+                read_source(path).map_err(|e| format!("{caller}:{}:{}: {e}", at.line, at.column))
+            },
+        )?;
         if sources.len() == 1 + self.libs.len() {
             check_source_aliases(&sources).map_err(|e| format!("E_LIBRARY: {e}"))?;
         }
-        Ok(sources)
+        if let Some(e) = &selection.error {
+            return Err(self.diagnostic(e.clone()));
+        }
+        if let Some(dest) = self.output.as_ref() {
+            for (path, present) in &selection.candidates {
+                if !present && same_output(path, dest) {
+                    return Err(format!("output would create library candidate {path}"));
+                }
+            }
+        }
+        Ok((sources, selection))
     }
 
     fn build<'a>(
@@ -175,7 +210,7 @@ impl Files {
             self.sources().chain(&self.timing).chain(other_inputs),
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
-        let sources = self.load()?;
+        let (sources, selection) = self.load()?;
         if sources.len() > 1 + self.libs.len() {
             images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }
@@ -204,7 +239,7 @@ impl Files {
                 params,
                 &files,
                 &images,
-                &self.libraries,
+                &selection.bindings,
             )
             .map_err(|e| self.diagnostic(e))
     }
@@ -364,6 +399,7 @@ fn run() -> Result<ExitCode, String> {
     let mut timing = BTreeSet::new();
     let mut libs = Vec::new();
     let mut libraries = libraries::Paths::new();
+    let mut library_roots = vec![];
     let mut images = images::Paths::new();
     let mut session = false;
     while let Some(arg) = args.next() {
@@ -389,6 +425,11 @@ fn run() -> Result<ExitCode, String> {
                 }
             }
             "--lib" => libs.push(take()?),
+            "--library-root" => {
+                let path = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
+                libraries::validate_root(&path).map_err(|e| format!("E_LIBRARY: {e}"))?;
+                library_roots.push(path);
+            }
             "--library" => {
                 let item = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
                 let (key, path) = item
@@ -486,6 +527,8 @@ fn run() -> Result<ExitCode, String> {
         top: source.ok_or(USAGE)?,
         libs,
         libraries,
+        library_roots,
+        output: out.clone(),
         timing,
         images,
     };
@@ -498,7 +541,7 @@ fn run() -> Result<ExitCode, String> {
             || !params.is_empty()
         {
             return Err(
-                "--session accepts only --lib, --library, --timing and --image. Pass params and emit in each request"
+                "--session accepts only --lib, --library, --library-root, --timing and --image. Pass params and emit in each request"
                     .into(),
             );
         }
@@ -537,8 +580,8 @@ fn run() -> Result<ExitCode, String> {
         {
             return Err("--emit sources accepts only source files and -o".into());
         }
-        let sources = files.load()?;
-        let inventory = xdl::project::source_manifest_with_libraries(&sources, &files.libraries)
+        let (sources, selection) = files.load()?;
+        let inventory = xdl::project::source_manifest_with_libraries(&sources, &selection.bindings)
             .map_err(|e| files.diagnostic(e))?;
         return deliver(inventory, out, sources.keys().map(String::as_str));
     }
@@ -596,8 +639,13 @@ fn deliver<'a>(
                     return Err(format!("output would overwrite input {input}"));
                 }
             }
+            fs::write(&dest, code).map_err(|e| format!("{dest}: {e}"))?;
+        } else {
+            // Do not create a missing library candidate via a dangling symlink.
+            fs::File::create_new(&dest)
+                .and_then(|mut file| file.write_all(code.as_bytes()))
+                .map_err(|e| format!("{dest}: {e}"))?;
         }
-        fs::write(&dest, code).map_err(|e| format!("{dest}: {e}"))?;
     } else {
         io::stdout()
             .write_all(code.as_bytes())

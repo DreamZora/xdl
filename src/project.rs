@@ -8,8 +8,8 @@ use crate::elab::Builder;
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
 pub use imports::{
-    has_imports, load_imports, load_imports_at, load_mapped_imports_at, source_manifest,
-    source_manifest_with_libraries, valid_library_key,
+    has_imports, load_imports, load_imports_at, load_imports_with_resolver, load_mapped_imports_at,
+    source_manifest, source_manifest_with_libraries, source_path, valid_library_key,
 };
 use num_bigint::BigUint;
 use std::collections::{BTreeMap, BTreeSet};

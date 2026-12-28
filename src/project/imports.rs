@@ -29,6 +29,11 @@ fn relative(base: &str, path: &str) -> String {
         .expect("UTF-8 source paths")
 }
 
+/// Normalize a UTF-8 path exactly as used by the import graph (no host I/O).
+pub fn source_path(path: &str) -> String {
+    relative("", path)
+}
+
 /// Logical keys are explicitly bound. No directory search or file suffix inference.
 pub fn valid_library_key(key: &str) -> bool {
     key.split('.').all(|part| {
@@ -80,6 +85,18 @@ pub fn load_imports_at<E>(
 pub fn load_mapped_imports_at<E>(
     sources: &mut Texts,
     roots: &Texts,
+    read: impl FnMut(&str, &str, crate::Span) -> std::result::Result<String, E>,
+) -> std::result::Result<(), E> {
+    load_imports_with_resolver(sources, |key, _, _| Ok(roots.get(key).cloned()), read)
+}
+
+/// Visit the same reachable headers with a caller-provided logical-key lookup.
+/// The resolver receives the key, importing source and span. It can record the
+/// resulting key-to-index bindings for use by the source manifest and build.
+/// Returning None leaves the missing import for the normal graph diagnostic.
+pub fn load_imports_with_resolver<E>(
+    sources: &mut Texts,
+    mut resolve: impl FnMut(&str, &str, crate::Span) -> std::result::Result<Option<String>, E>,
     mut read: impl FnMut(&str, &str, crate::Span) -> std::result::Result<String, E>,
 ) -> std::result::Result<(), E> {
     if !has_imports(sources) {
@@ -108,9 +125,15 @@ pub fn load_mapped_imports_at<E>(
         match header {
             Header::Module { imports, .. } if expected != Some(true) => {
                 for item in imports {
-                    if let Some(file) = entry(&path, &item, roots) {
-                        add(file, item.path, true)?;
-                    }
+                    let file = if item.logical {
+                        let Some(file) = resolve(&item.path.text, &path, item.path.at)? else {
+                            continue;
+                        };
+                        relative("", &file)
+                    } else {
+                        relative(&path, &item.path.text)
+                    };
+                    add(file, item.path, true)?;
                 }
             }
             Header::Library { members, .. } if expected != Some(false) => {

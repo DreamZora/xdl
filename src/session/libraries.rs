@@ -1,7 +1,7 @@
 //! User-selected logical library roots. Relative bindings are process-relative,
 //! not relative to the XDL file that first imports the key.
 use serde::de::{self, Deserializer, MapAccess, Visitor};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::Path;
 
@@ -42,4 +42,99 @@ pub(super) fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Paths, D::E
         }
     }
     d.deserialize_map(Libraries)
+}
+
+pub(crate) fn validate_root(path: &str) -> Result<(), String> {
+    if path.is_empty() || path == "-" || path.chars().any(char::is_control) {
+        return Err(format!("invalid library root {path:?}"));
+    }
+    Ok(())
+}
+
+pub(crate) fn probe(file: &str) -> std::io::Result<bool> {
+    // A dangling index symlink is an invalid input, not an absent alternative.
+    match std::fs::symlink_metadata(file) {
+        Ok(info) if info.is_file() || (info.is_symlink() && std::fs::metadata(file)?.is_file()) => {
+            Ok(true)
+        }
+        Ok(_) => Err(std::io::Error::other("expected a regular library index")),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(e),
+    }
+}
+
+/// Per-load selection. The ordinary exact-binding path borrows its map.
+/// Remember even the absent candidates for output protection and replay.
+pub(crate) struct Selection<'a> {
+    pub bindings: std::borrow::Cow<'a, Paths>,
+    pub candidates: BTreeMap<String, bool>,
+    pub error: Option<xdl::Error>,
+}
+
+impl<'a> Selection<'a> {
+    pub(crate) fn load<E>(
+        sources: &mut Paths,
+        exact: &'a Paths,
+        roots: &[String],
+        mut exists: impl FnMut(&str, &str, xdl::Span) -> Result<bool, E>,
+        read: impl FnMut(&str, &str, xdl::Span) -> Result<String, E>,
+    ) -> Result<Self, E> {
+        let mut selection = Self {
+            bindings: std::borrow::Cow::Borrowed(exact),
+            candidates: BTreeMap::new(),
+            error: None,
+        };
+        xdl::project::load_imports_with_resolver(
+            sources,
+            |key, caller, at| {
+                if let Some(file) = selection.bindings.get(key) {
+                    return Ok(Some(file.clone()));
+                }
+                if roots.is_empty() || selection.error.is_some() {
+                    return Ok(None);
+                }
+                // Logical keys are already dot-separated ASCII identifiers.
+                let suffix = format!("{}.xdl", key.replace('.', "/"));
+                let paths: BTreeSet<_> = roots
+                    .iter()
+                    .map(|root| {
+                        let path = Path::new(root).join(&suffix);
+                        xdl::project::source_path(path.to_str().expect("UTF-8 library path"))
+                    })
+                    .collect();
+                let mut matches = Vec::new();
+                for path in &paths {
+                    let present = exists(path, caller, at)?;
+                    selection.candidates.insert(path.clone(), present);
+                    if present {
+                        matches.push(path.clone());
+                    }
+                }
+                if let [path] = &matches[..] {
+                    selection
+                        .bindings
+                        .to_mut()
+                        .insert(key.to_owned(), path.clone());
+                    return Ok(Some(path.clone()));
+                }
+                let (code, message) = if matches.is_empty() {
+                    (
+                        "E_IMPORT",
+                        format!("unbound library {key}, tried {paths:?}"),
+                    )
+                } else {
+                    (
+                        "E_LIBRARY",
+                        format!("ambiguous library {key}, found {matches:?}"),
+                    )
+                };
+                let mut error = xdl::Error::new(at, code, message);
+                error.source = Some(caller.to_owned());
+                selection.error = Some(error);
+                Ok(None)
+            },
+            read,
+        )?;
+        Ok(selection)
+    }
 }
