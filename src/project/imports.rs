@@ -207,6 +207,13 @@ pub(super) struct Catalog {
     declarations: BTreeMap<String, (String, String)>,
 }
 
+// Only inventory requests collect JSON. The original sources format has
+// no relative import array, even when a file is reachable by both routes.
+pub(super) struct BindingRows {
+    logical: Vec<serde_json::Value>,
+    relative: Option<Vec<serde_json::Value>>,
+}
+
 fn problem(path: &str, item: &Name, code: &'static str, why: impl Into<String>) -> Error {
     locate(Error::new(item.at, code, why), path)
 }
@@ -227,7 +234,7 @@ impl Catalog {
     pub fn index(
         sources: &Texts,
         roots: &Texts,
-        mut bindings: Option<&mut Vec<serde_json::Value>>,
+        mut bindings: Option<&mut BindingRows>,
     ) -> Result<Self> {
         let mut catalog = Self::default();
         let mut headers = BTreeMap::new();
@@ -368,11 +375,20 @@ impl Catalog {
                     ));
                 }
                 // Avoid allocating JSON during normal elaboration.
-                if let (true, Some(rows)) = (item.logical, bindings.as_deref_mut()) {
-                    rows.push(serde_json::json!({
-                        "source": path, "key": id, "local": item.name.text, "path": file,
+                if let Some(rows) = bindings
+                    .as_deref_mut()
+                    .filter(|r| item.logical || r.relative.is_some())
+                {
+                    let mut row = serde_json::json!({
+                        "source": path, "local": item.name.text, "path": file,
                         "library": declared, "line": item.path.at.line, "column": item.path.at.column,
-                    }));
+                    });
+                    if item.logical {
+                        row["key"] = id.as_str().into();
+                        rows.logical.push(row);
+                    } else if let Some(relative) = &mut rows.relative {
+                        relative.push(row);
+                    }
                 }
                 if let Some(owner) = &scope.owner {
                     edges.entry(owner.clone()).or_default().push((
@@ -450,7 +466,20 @@ pub fn source_manifest(sources: &Texts) -> Result<serde_json::Value> {
 
 /// List logical binding edges as well as the source file inventory.
 pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<serde_json::Value> {
-    let mut bindings = Vec::new();
+    inventory(sources, roots, false)
+}
+
+/// Include relative import edges and each member's owning index so callers
+/// can check dependency boundaries even for mixed logical and path imports.
+pub fn source_graph_with_libraries(sources: &Texts, roots: &Texts) -> Result<serde_json::Value> {
+    inventory(sources, roots, true)
+}
+
+fn inventory(sources: &Texts, roots: &Texts, detailed: bool) -> Result<serde_json::Value> {
+    let mut bindings = BindingRows {
+        logical: Vec::new(),
+        relative: detailed.then(Vec::new),
+    };
     let graph = Catalog::index(sources, roots, Some(&mut bindings))?;
     let names: BTreeMap<_, _> = graph
         .declarations
@@ -459,13 +488,15 @@ pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<
         .collect();
     let mut files = vec![];
     for (path, text) in sources {
-        let (name, library, kind, key) = if let Some((name, scope)) = graph.modules.get(path) {
+        let (name, library, kind, key, owner) = if let Some((name, scope)) = graph.modules.get(path)
+        {
             let owner = scope.owner.as_ref().map(|id| &graph.declarations[id]);
             (
                 name.text.clone(),
                 owner.map(|(declared, _)| declared.as_str()),
                 "module",
                 owner.and_then(|(_, index)| graph.mapped.get(index)),
+                owner.map(|(_, index)| index),
             )
         } else {
             let name = names[path];
@@ -474,6 +505,7 @@ pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<
                 Some(name),
                 "library",
                 graph.mapped.get(path),
+                None,
             )
         };
         let hash = Sha256::digest(text.as_bytes());
@@ -485,11 +517,20 @@ pub fn source_manifest_with_libraries(sources: &Texts, roots: &Texts) -> Result<
         if let Some(key) = key {
             row["key"] = key.as_str().into();
         }
+        if let Some(index) = owner.filter(|_| detailed) {
+            row["owner"] = index.as_str().into();
+        }
         files.push(row);
     }
+    if let Some(relative) = bindings.relative {
+        return Ok(serde_json::json!({
+            "format":"xdl-source-graph-v1", "files":files,
+            "bindings":bindings.logical, "relative_bindings":relative
+        }));
+    }
     let mut result = serde_json::json!({"format":"xdl-sources-v1","files":files});
-    if !bindings.is_empty() {
-        result["bindings"] = bindings.into();
+    if !bindings.logical.is_empty() {
+        result["bindings"] = bindings.logical.into();
     }
     Ok(result)
 }

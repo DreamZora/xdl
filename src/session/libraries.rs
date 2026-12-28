@@ -72,6 +72,18 @@ pub(crate) struct Selection<'a> {
 }
 
 impl<'a> Selection<'a> {
+    pub(crate) fn inventory(
+        &self,
+        sources: &BTreeMap<String, String>,
+        target: &str,
+    ) -> xdl::Result<serde_json::Value> {
+        match target {
+            "sources" => xdl::project::source_manifest_with_libraries(sources, &self.bindings),
+            "source-graph" => xdl::project::source_graph_with_libraries(sources, &self.bindings),
+            _ => unreachable!("expected a source inventory"),
+        }
+    }
+
     pub(crate) fn load<E>(
         sources: &mut Paths,
         exact: &'a Paths,

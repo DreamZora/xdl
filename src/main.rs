@@ -14,7 +14,7 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
@@ -31,6 +31,7 @@ or absolute. Only imported entries are read. No implicit directory search is per
 --library-root DIR checks DIR/common/math.xdl for common.math. Repeat for more
 roots. Ambiguous keys fail. An explicit --library for the key overrides roots.
 --emit sources lists module and library headers and hashes without elaborating a design.
+--emit source-graph also lists relative import edges and each member's owning index.
 --image binds init NAME to one hex word per line, in address order.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
@@ -571,17 +572,18 @@ fn run() -> Result<ExitCode, String> {
             }
         }
     }
-    if target == "sources" {
+    if matches!(target, "sources" | "source-graph") {
         if sim_rtl
             || !comments
             || !params.is_empty()
             || !files.images.is_empty()
             || !files.timing.is_empty()
         {
-            return Err("--emit sources accepts only source files and -o".into());
+            return Err(format!("--emit {target} accepts only source files and -o"));
         }
         let (sources, selection) = files.load()?;
-        let inventory = xdl::project::source_manifest_with_libraries(&sources, &selection.bindings)
+        let inventory = selection
+            .inventory(&sources, target)
             .map_err(|e| files.diagnostic(e))?;
         return deliver(inventory, out, sources.keys().map(String::as_str));
     }

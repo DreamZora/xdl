@@ -136,6 +136,7 @@ impl Request {
                 "sv" | "v"
                     | "ir"
                     | "sources"
+                    | "source-graph"
                     | "signature"
                     | "timing"
                     | "map"
@@ -285,11 +286,8 @@ impl<'a> Snapshot<'a> {
         let mut plan_reused = false;
         let result = (|| {
             for target in &req.emit {
-                let artifact = if target == "sources" {
-                    xdl::project::source_manifest_with_libraries(
-                        &self.sources,
-                        &self.selection.bindings,
-                    )?
+                let artifact = if matches!(target.as_str(), "sources" | "source-graph") {
+                    self.selection.inventory(&self.sources, target)?
                 } else {
                     Files::artifact(
                         self.sources.len() == 1,
