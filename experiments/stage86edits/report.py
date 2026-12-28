@@ -32,6 +32,9 @@ def audit(design, system, rounds):
     require(len(rows) == 1 + 2 * rounds * len(STEPS), "missing step")
     require(set(replies) == {r["response"] for r in rows} and
             all(sha(text.encode()) == key for key, text in replies.items()), "altered replies")
+    fresh = {r["pid"] for r in rows if r["mode"] == "fresh"}
+    require(len(fresh) == rounds * len(STEPS) and rows[0]["pid"] not in fresh,
+            "expected one independent process per fresh request")
     snapshots = {}
     for (i, step, mode), row in zip(schedule(rounds), rows, strict=True):
         require((i, step, mode) == (row["round"], row["step"], row["mode"]), "out of order")
