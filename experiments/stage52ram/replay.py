@@ -5,7 +5,7 @@ from shutil import copyfile
 from ..stage33b.__main__ import digest, run
 from ..stage33b.audit import coverage
 from ..stage39b import flow
-from ..stage39b.shared import require
+from ..stage39b.shared import require, word
 from ..stage42ecp.boundary import targeted
 from . import hash_text, vectors
 
@@ -16,6 +16,29 @@ def compare(trace, expected, label):
     for a, b in zip(trace.splitlines(), expected.splitlines(), strict=True):
         require(a == b, f"{label} received {a} instead of {b}")
     raise ValueError(f"{label}: trailing bytes")
+
+
+def warm_restart(sub, model, active, expected):
+    # Exercise all output drivers by reading just two untouched words. Check
+    # their final capture before replaying the entire trace from a new reset.
+    require(word(2) | word(43) == 0xffff, "warmup coverage")
+    warm = sub/"warm"
+    warm.mkdir()
+    for filename in ("routed.v", "stimulus.txt"):
+        copyfile(sub/filename, warm/filename)
+    bench = (sub/"bench.sv").read_text()
+    prefix = """#2 clk = 0;
+        rst = 1; we = 0; re = 0; waddr = 0; wdata = 0; mask = 0; raddr = 0;
+        #20 clk = 1; #20 clk = 0;
+        rst = 0; re = 1; raddr = 2;
+        #20 clk = 1; #20 clk = 0;
+        raddr = 43;
+        #20 clk = 1; #20 clk = 0;
+        #20 clk = 1; #20 clk = 0;
+        if ({q, delayed} !== 32'hedceedce) $fatal(1, "prelude capture");"""
+    require(bench.count("#2 clk = 0;") == 1 and word(43) == 0xedce, "warmup")
+    (warm/"bench.sv").write_text(bench.replace("#2 clk = 0;", prefix))
+    return compare(flow.simulate(warm, "routed", model, active), expected, "warm SB_IO")
 
 
 def execute(work, sub, depth, variant, compiler, model, row):
@@ -54,6 +77,7 @@ def execute(work, sub, depth, variant, compiler, model, row):
         records[label] = compare(flow.simulate(sub, label, model, counts), expected, label)
     # Keep the unmodified SB_IO model and check every non-initial bit.
     initial = flow.initial_output(sub, model, active)
+    records["warm_io"] = warm_restart(sub, model, active, expected)
     probe, response = targeted()
     return dict(cycles=n, observations=2*n-1, inputs=hash_text(inputs), expected=hash_text(expected),
                 trace=records, interpreter=hash_text(log), raw_io=initial, bits=16*depth,
