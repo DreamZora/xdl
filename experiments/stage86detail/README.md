@@ -23,3 +23,20 @@
 | expand | expansion | limits 为宽度及展开上限，layouts 含初始模型、常量和读别名布局，inline 为逐实例发射、重定位、连接和寄存器收集，schedule 为扁平图排序、重编号与函数返回清理。剩余 expand 含计划查找和保存 |
 
 原始 trace 依次为常驻 V1 就绪、收到请求、flush 打点、分段时长和进入次数。旧分段扣除新增项，其余含义同 86b。带探针列完整响应之后先收 stderr 打点再校验。调度可导致 flush 打点略晚于父进程取得完整回复，正差另列，不加到分段。计时包含探针与分类开销。
+
+## 复测与复算
+
+在仓库根运行。需要 Linux x86-64、Python 3.14、Rust 1.99、Git 历史中的 RC2 与已缓存的锁定 Cargo 依赖。仅构建命令在 `target/` 新目录提取冻结文件。实包、诊断程序和修改过的文件均核对摘要。两个窗口串行运行，每个 `--out` 指向新目录。可用 `--rounds 2` 作短测，离线 `--check` 只接受完整 101 轮。
+
+```sh
+python3 -m experiments.stage86detail.build target/p86detail/new
+python3 -m experiments.stage86detail --compiler target/p83build/one/dist/kit/xdl \
+  --probe target/p86detail/new --cpu 10 --out target/p86detail/a
+python3 -m experiments.stage86detail --compiler target/p83build/one/dist/kit/xdl \
+  --probe target/p86detail/new --cpu 12 --out target/p86detail/b
+python3 -m experiments.stage86detail --check experiments/stage86detail/first
+python3 -m experiments.stage86detail --check experiments/stage86detail/repeat
+python3 -m unittest discover -s experiments/stage86detail -t .
+```
+
+每窗压缩原样本与摘要分开保留。`calls` 是与每份实测记录逐项核对过的次数。摘要的四个占比为同一次请求内的比值中位数。空分母记为 null。原版等待占比按系统、窗口、列在去掉预热后汇总 `wait_ns` 再除以汇总 `response_ns`。报告见[分段实测](../../docs/stage-86detail.md)。
