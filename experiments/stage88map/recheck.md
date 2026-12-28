@@ -13,3 +13,28 @@
 - 保留当前来源、选项及输出摘要，仅换入全部旧追踪表，必须指出 definitions 不符。旧表与新表数量、键与连接一致，变更至少一条实际单元或线的源码坐标。
 
 其次截断门级实体文件，检查当前映射可报出实体差异，带旧表时映射错误仍优先，恢复后重新核验。另列环境监测和重复次数，不拿两对观察判定速度或归因。
+
+## 复现
+
+按[两份程序](README.md#从仓库根复测)的命令准备好同一 shell 中的 `work`、`base` 和 `trial`。使用原有目录时需保留试验副本中的时间脚本补丁。只在受信的 Linux x86-64 测试机上运行，建议先确认普通用户能单独使用 CPU 10 和 12。独立复测的每个新目录都须完整保存。
+
+```sh
+set -eu
+test "$(sha256sum "$base" | cut -d' ' -f1)" = 5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c
+test "$(sha256sum "$trial" | cut -d' ' -f1)" = 6f3fbf28a61fcdf9684bba06e92952f04e8db068599e534ddc65c7255ef227b6
+repeat="$work/repeat"
+mkdir "$repeat"
+(cd "$work/trial" && python3 -m experiments.stage83perf --base "$base" --trial "$trial" --out "$repeat/results")
+(cd "$work/trial" && python3 -m experiments.stage83perf.report "$repeat/results") > "$repeat/results/summary.json"
+python3 -m experiments.stage88map.limits --base "$base" --trial "$trial" --out "$repeat/limits.json"
+gzip -nc "$repeat/limits.json" > "$repeat/results/limits.json.gz"
+```
+
+额外边界试验使用逻辑核 12，核 10 监测每秒负载、编译工具和同核另一线程的分段忙碌度。CPU 时间包含独立 GNU time 启动器。每一轮校验原始回执及退出码。峰值取每身份两次运行的最大值，时间取两次中值。不使用该组比较判定版本提速。
+
+从仓库根复核[封存的独立双窗与边界试验](repeat/)，同时核对原有首组完整记录、两组程序身份和不同实测输入窗口。
+
+```sh
+python3 -m experiments.stage88map.recheck
+python3 -m unittest discover -s experiments/stage88map -t .
+```
