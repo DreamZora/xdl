@@ -1,0 +1,174 @@
+{
+  "compiler": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
+  "package": "71c355947c832305e1ad0ae449bbd09e9a8e704e45e9dbc09247ca15d8b76f02",
+  "templates": {
+    "scenario": {
+      "related.toml": {
+        "cells": {
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3
+        },
+        "observed": 124,
+        "ports": {
+          "rx_rst": {
+            "clock": "rx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          },
+          "tx_rst": {
+            "clock": "tx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          }
+        },
+        "reset_checks": 24,
+        "views": {
+          "fast_1p32V_m40C": "1119168035f7b504438809ebdd0e31d5cf287e0e913d5a5d9e7d80a6d1f16c54",
+          "slow_1p08V_125C": "a1b472c12fc86173bd61c07cb960d515afaad3ee2e361a3d4adf4e31123ab783",
+          "typ_1p20V_25C": "48ce05b2e2bdc15f118f0d4fc9ef5a19efdec0775e1e2bfe54db5c86fcb7a6e2"
+        },
+        "waived": 0
+      },
+      "reviewed.toml": {
+        "cells": {
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3
+        },
+        "observed": 120,
+        "ports": {
+          "rx_rst": {
+            "clock": "rx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          },
+          "tx_rst": {
+            "clock": "tx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          }
+        },
+        "reset_checks": 24,
+        "views": {
+          "fast_1p32V_m40C": "6d747b49cac8673d53ae879e306f179341c35ab21e8c27886239f45aa10886dc",
+          "slow_1p08V_125C": "0a7d2c116f50ad35e381bcc02ac5e4e8b68642afc2d290e3c91076290d0e952d",
+          "typ_1p20V_25C": "e20c272a7eec497d375b8059e1fca480e9d0abb00651235aa05dd1f4d39dc828"
+        },
+        "waived": 4
+      }
+    },
+    "timing": {
+      "related.toml": {
+        "cells": {
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3
+        },
+        "observed": 124,
+        "ports": {
+          "rx_rst": {
+            "clock": "rx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          },
+          "tx_rst": {
+            "clock": "tx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          }
+        },
+        "reset_checks": 24,
+        "views": {
+          "fast_1p32V_m40C": "1119168035f7b504438809ebdd0e31d5cf287e0e913d5a5d9e7d80a6d1f16c54",
+          "slow_1p08V_125C": "a1b472c12fc86173bd61c07cb960d515afaad3ee2e361a3d4adf4e31123ab783",
+          "typ_1p20V_25C": "48ce05b2e2bdc15f118f0d4fc9ef5a19efdec0775e1e2bfe54db5c86fcb7a6e2"
+        },
+        "waived": 0
+      },
+      "reviewed.toml": {
+        "cells": {
+          "sg13g2_a21oi_1": 4,
+          "sg13g2_and3_1": 2,
+          "sg13g2_dfrbpq_1": 12,
+          "sg13g2_inv_1": 2,
+          "sg13g2_nand2_1": 1,
+          "sg13g2_nand2b_1": 1,
+          "sg13g2_nand4_1": 2,
+          "sg13g2_nor2_1": 2,
+          "sg13g2_nor2b_1": 6,
+          "sg13g2_nor3_1": 2,
+          "sg13g2_o21ai_1": 3,
+          "sg13g2_xnor2_1": 1,
+          "sg13g2_xor2_1": 3
+        },
+        "observed": 120,
+        "ports": {
+          "rx_rst": {
+            "clock": "rx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          },
+          "tx_rst": {
+            "clock": "tx_clk",
+            "direction": "input",
+            "max": "0.2",
+            "min": "0.1",
+            "reset": true
+          }
+        },
+        "reset_checks": 24,
+        "views": {
+          "fast_1p32V_m40C": "6d747b49cac8673d53ae879e306f179341c35ab21e8c27886239f45aa10886dc",
+          "slow_1p08V_125C": "0a7d2c116f50ad35e381bcc02ac5e4e8b68642afc2d290e3c91076290d0e952d",
+          "typ_1p20V_25C": "e20c272a7eec497d375b8059e1fca480e9d0abb00651235aa05dd1f4d39dc828"
+        },
+        "waived": 4
+      }
+    }
+  }
+}
