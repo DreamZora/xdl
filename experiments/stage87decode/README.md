@@ -14,7 +14,8 @@
 离线需要 Python 3.14、仓库中的两个公开电路与本目录数据。复算重建激励及正确回复，检查样本、输入摘要和首差，不重跑程序。
 
 ```sh
-python3 -m experiments.stage87decode.report experiments/stage87decode/samples.json.gz
+python3 -m experiments.stage87decode.report experiments/stage87decode/samples.json.gz \
+  --short experiments/stage87decode/short.json.gz
 python3 -m unittest discover -s experiments/stage87decode -t .
 ```
 
@@ -37,4 +38,6 @@ python3 -m experiments.stage87decode.report target/stage87b-replay.json.gz
 python3 -m experiments.stage87decode.short target/stage87b \
   target/p83build/one/dist/kit/xdl target/p83build/one/jit/release/xdl \
   --out target/stage87b-short.json.gz
+python3 -m experiments.stage87decode.report target/stage87b-replay.json.gz \
+  --short target/stage87b-short.json.gz
 ```

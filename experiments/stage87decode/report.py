@@ -10,6 +10,7 @@ from ..stage87counter import PHASES
 from . import CASES, HERE, JIT, LENGTHS, LLVM, STATIC, Fixture, sha
 from .__main__ import labels, schedule
 from .checks import check_diag, controls, wide
+from .short import schedule as short_schedule
 
 KEYS = ("cold", *map(str, LENGTHS), "error", "repair")
 LONG = str(LENGTHS[-1])
@@ -41,15 +42,17 @@ def verify_controls(data):
     require(data["limits"] == limits, "unsupported engine or wide conversion")
 
 
-def verify_samples(data):
+def verify_samples(data, *, short=False):
     rows = data["samples"]
-    require([(r["cpu"], r["round"], r["case"], r["label"]) for r in rows] == list(schedule()),
+    expected_order = list(short_schedule() if short else schedule())
+    keys = {"cold", "2", "error", "repair"} if short else set(KEYS)
+    require([(r["cpu"], r["round"], r["case"], r["label"]) for r in rows] == expected_order,
             "missing sample or changed order")
-    require(set(data["loads"]) == {f"{cpu}.{i}" for cpu, i, _, _ in schedule()} and
+    require(set(data["loads"]) == {f"{cpu}.{i}" for cpu, i, _, _ in expected_order} and
             all(len(v) == 3 and min(v) >= 0 for v in data["loads"].values()), "load")
     for r in rows:
         timings = r["timings"]
-        require(set(timings) == set(KEYS) and r["peak_kib"] > 0, "incomplete measurements")
+        require(set(timings) == keys and r["peak_kib"] > 0, "incomplete measurements")
         for key, t in timings.items():
             require(all(type(t[k]) is int and t[k] >= 0 for k in ("first", "tail", "cpu", "wait"))
                     and t["wall"] == t["first"] + t["tail"] > 0
@@ -89,11 +92,13 @@ def jit_comparison(a, b):
 
 
 def tail(values):
-    return 100 * (max(values["fast"]) / max(*values["base"], *values["repeat"]) - 1)
+    baseline = max(max(values["base"]), max(values["repeat"]))
+    return 100 * (max(values["fast"]) - baseline) / baseline
 
 
 def distribution(values):
-    return dict(p50=median(values), p95=max(values))
+    # Nearest rank, e.g. rank 12 of 12 and 97 of 102.
+    return dict(p50=median(values), p95=sorted(values)[(95 * len(values) - 1) // 100])
 
 
 def summarize(rows):
@@ -166,7 +171,37 @@ def audit(data):
     return report
 
 
+def audit_short(data, main):
+    verify_samples(data, short=True)
+    ids = dict(base=STATIC, repeat=STATIC, llvm=LLVM, orc=LLVM,
+               **{k: v["compiler"] for k, v in main["build"]["builds"].items()})
+    require(data["tools"] == ids, "changed short programs")
+    rows = data["samples"]
+    summary = dict(processes=len(rows), max_load=max(v[0] for v in data["loads"].values()),
+                   risks=[], cases={})
+    for name in CASES:
+        windows = summary["cases"][name] = {}
+        for cpu in (10, 12):
+            group = [r for r in rows if r["case"] == name and r["cpu"] == cpu]
+            window = windows[str(cpu)] = {}
+            for key in ("cold", "2", "error", "repair"):
+                stats = {k: distribution([r["timings"][key]["wall"] for r in group
+                                          if r["label"] == k]) for k in ("base", "fast", "repeat")}
+                limit = max(stats[k]["p95"] for k in ("base", "repeat"))
+                pct = 100 * (stats["fast"]["p95"] - limit) / limit
+                if pct > 5:
+                    summary["risks"].append([name, cpu, key])
+                window[key] = dict(wall_ns=stats, change_pct=pct)
+    return summary
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("samples", type=Path)
-    print(encode(audit(read(cli.parse_args().samples))).decode(), end="")
+    cli.add_argument("--short", type=Path)
+    args = cli.parse_args()
+    raw = read(args.samples)
+    result = audit(raw)
+    if args.short:
+        result["short"] = audit_short(read(args.short), raw)
+    print(encode(result).decode(), end="")
