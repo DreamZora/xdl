@@ -1,0 +1,7 @@
+// Each level keeps its carry, including the all-ones case.
+module XCount8(in octet: uint[8], out count: uint[4]) {
+    for i in 4 {
+        let pair[i] = slice(octet, i * 2, i * 2) +& slice(octet, i * 2 + 1, i * 2 + 1)
+    }
+    drive count = (pair[0] +& pair[1]) +& (pair[2] +& pair[3])
+}

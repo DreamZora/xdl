@@ -1,0 +1,10 @@
+// Population count. bits(W) includes the value W.
+module XPopCount[W: pos = 8](in data_in: uint[W], out count: uint[bits(W)]) where W <= 64 {
+    inst word = XPad64[W = W](data_in = data_in)
+    for i in 8 {
+        inst chunk[i] = XCount8(octet = slice(word.padded, i * 8 + 7, i * 8))
+    }
+    let lo = (chunk[0].count +& chunk[1].count) +& (chunk[2].count +& chunk[3].count)
+    let hi = (chunk[4].count +& chunk[5].count) +& (chunk[6].count +& chunk[7].count)
+    drive count = slice(lo +& hi, bits(W) - 1, 0)
+}

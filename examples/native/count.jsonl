@@ -1,0 +1,5 @@
+{"inputs":{"data_in":0},"expect":{"count":0}}
+{"inputs":{"data_in":128},"expect":{"count":1}}
+{"inputs":{"data_in":85},"expect":{"count":4}}
+{"inputs":{"data_in":252},"expect":{"count":6}}
+{"inputs":{"data_in":255},"expect":{"count":8}}
