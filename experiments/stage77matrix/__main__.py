@@ -89,12 +89,15 @@ def python_suite(log, compiler, revision):
         names = path.with_suffix(".txt").read_text().splitlines()
         text = path.read_text(errors="replace")
         check(len(names) == group["modules"] and group["complete"] and group["exit"] == 0 and
-              group["tests"] > 0 and text.rstrip().endswith("\nOK"), path)
+              group["tests"] > 0 and text.rstrip().endswith("\nOK") and
+              re.findall(r"^Ran (\d+) tests? in .*$", text, re.M) == [str(group["tests"])], path)
         checked.extend(names)
         count += group["tests"]
     check(result["complete"] and result["modules"] == len(planned) and sorted(checked) == planned
           and count == result["tests"] and compiler == result["compiler"], "Python coverage")
-    return dict(modules=len(planned), passed=count, compiler=compiler)
+    return dict(modules=len(planned), passed=count, compiler=compiler,
+                module_list_sha256=sha256(("\n".join(planned)+"\n").encode()).hexdigest(),
+                groups=[group["tests"] for group in result["groups"]])
 
 
 def audit(log, cache, installed, dist):
