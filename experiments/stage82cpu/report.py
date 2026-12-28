@@ -90,8 +90,11 @@ def collect(folder):
     mode = folder.name
     if mode == "partition":
         release = read(folder/"release.json")
-        require(release["removed"] is True and release["before"] == release["after"]
-                and release["before"] == "0-31" and 0 < release["elapsed"] <= 600, "unverified cleanup")
+        minimum = sum(w["samples"][-1]["seconds"] +
+                      sum(t["seconds"] for t in w["preflight"]["windows"]) for w in windows)
+        require(release["removed"] is True and release["before"] == release["after"] == "0-31"
+                and type(release["elapsed"]) in (int, float)
+                and 0 < minimum <= release["elapsed"] <= 600, "unverified cleanup")
     observations = [window(w, i, mode) for i, w in enumerate(windows)]
     peaks = summary(read(folder/"rss.json"))
     results = {}

@@ -29,7 +29,7 @@ def record(data, binaries, audit, mode, index):
 
     def check(pid):
         if mode == "partition":
-            flags.append(partition_snapshot())
+            flags.append(partition_snapshot(pid))
         return audit(pid)
 
     with ThreadPoolExecutor(1) as pool:
