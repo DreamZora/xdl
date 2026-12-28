@@ -9,7 +9,7 @@ import sys
 from xdl_tools.coverage import require
 from xdl_tools.process import execute, replay
 from xdl_tools.project import ProjectError, build, digest, encoded
-from . import fingerprint, lines
+from . import ARGS, fingerprint, lines
 
 
 @contextmanager
@@ -72,6 +72,8 @@ def positions(instances, logical, physical, expected):
     for path, site in instances.items():
         refs = site["connections"]
         extra = site.pop("bound_connections", None)
+        if expected is None:
+            expected = extra is not None
         require((extra is not None) == expected, f"wrong binding view: {path}")
         if extra is not None:
             require(extra.keys() == refs.keys(), "missing physical connection")
@@ -131,6 +133,24 @@ def extension(t, create, expected):
     common = dict(lock=frozen, binding=fingerprint(json.loads(normalized)), trace=fingerprint(trace),
                   logical=fingerprint(logical), stale="E_LOCK")
     return common, view
+
+
+def readonly(t):
+    # Keep a non-empty artifact at the exact output path. Testing only a missing
+    # directory cannot distinguish a clean refusal from truncation before failure.
+    output = t.out / "existing.json"
+    original = b'{"previous": true}\n'
+    output.write_bytes(original)
+    output.chmod(0o400)
+    args = (*ARGS, "--emit", "signature", "-o", output)
+    try:
+        t.run("readonly", *args, code=1, error="Permission denied")
+        require(output.read_bytes() == original, "clobbered read-only output")
+    finally:
+        output.chmod(0o600)
+    t.run("writable", *args)
+    require(digest(output) == digest(t.logs / "signature/stdout"), "wrong output after permission repair")
+    return dict(error=13, retained=True, restored=digest(output))
 
 
 def processes(t):

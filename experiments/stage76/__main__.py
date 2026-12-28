@@ -9,7 +9,7 @@ from xdl_tools.coverage import require
 from xdl_tools.project import digest, encoded
 from . import HERE, PHASES, ROOT, Trial, fingerprint, inventory, stimulus
 from .protocol import artifacts, capture, catalog, replay, simulation
-from .recovery import edit, extension, processes, project
+from .recovery import edit, extension, processes, project, readonly
 
 VERSIONS = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate"}
 
@@ -56,7 +56,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
     before = inventory(t.app)
     create = old_project is None
     built, state, faults = project(t, cache, create)
-    binding, added = extension(t, create, kit["version"] == "xdl 1.0.0-rc.1")
+    binding, added = extension(t, create, None if preflight else kit["version"] == "xdl 1.0.0-rc.1")
     signals = artifacts(t, built)
     behavior = simulation(t, events)
     current = capture(t, kit["version"])
@@ -72,7 +72,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
         require(error["diagnostic"]["code"] == "E_STALE", error)
     require(replay(t, live, current, "restored") == "reproduced", "restored capture did not reproduce")
     result = dict(compiler=kit["compiler"], added=added, cache=state, previous=replay_status,
-                  bundle=digest(live), catalog=catalog(t), behavior=behavior, outputs=signals,
+                  bundle=digest(live), catalog=catalog(t), behavior=behavior, language=signals, readonly=readonly(t),
                   failures=faults, binding=binding, diagnostic=current["diagnostic"], tools=processes(t))
     after = inventory(t.app)
     require(after == (before | {k: after[k] for k in ("xdl.lock", "bank.lock")} if create else before),
@@ -84,6 +84,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
 
 
 def compare(records, kits):
+    require(set(records) == set(PHASES), "incomplete migration matrix")
     base = records["baseline"]
     variable = {"compiler", "cache", "previous", "bundle", "added"}
     for name in PHASES:
@@ -100,7 +101,8 @@ def compare(records, kits):
         twin = records["baseline" if old else "fresh"]
         require(current["bundle"] == twin["bundle"] and current["added"] == twin["added"],
                 f"non-reproducible capture or bound coordinates: {name}")
-        different = {k for k in set(current) | set(base) if base.get(k) != current.get(k)}
+        require(current.keys() == base.keys(), f"incomplete measurements: {name}")
+        different = {k for k in base if base[k] != current[k]}
         require(not (different - variable), (name, different))
     return {k: base[k] for k in base if k not in variable}
 
@@ -128,6 +130,10 @@ def run(old, compiler, out, preflight=False):
             baseline = t.app
             frozen = inventory(t.out)
     shared = compare(records, kits)
+    recovery = Trial(out / "restore-check", reserved)
+    backup = json.loads((out / "baseline/bundle.json").read_bytes())
+    recovery.app = baseline
+    replay(recovery, out / "baseline/bundle.json", backup, "saved")
     require(inventory(out / "baseline") == frozen and digest(reserved) == kits["old"]["compiler"],
             "changed backup")
     for exe, role, version in ((old, "old", "0.6.0"), (compiler, "new", "1.0.0-rc.1")):
