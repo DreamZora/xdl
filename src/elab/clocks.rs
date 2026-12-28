@@ -105,7 +105,8 @@ impl Builder {
         }
 
         for port in &m.ports {
-            let s = &mut self.design.signals[self.index[&port.name.text]];
+            let index = self.index[self.design.port_path(&port.name.text)];
+            let s = &mut self.design.signals[index];
             if !matches!(s.ty, Type::Bit | Type::Uint(_)) {
                 continue;
             }

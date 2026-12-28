@@ -21,10 +21,23 @@ impl Type {
     }
 }
 
+/// A grouped port is visible in XDL by path and in emitted hardware by pin.
+#[cfg(feature = "experimental-interfaces")]
+#[derive(Debug, Clone)]
+pub struct InterfacePin {
+    pub path: String,
+    pub role: &'static str,
+    pub kind: String,
+    pub field_at: Span,
+    pub type_at: Span,
+}
+
 #[derive(Debug, Clone)]
 pub struct Design {
     #[cfg(feature = "experimental-data")]
     pub layouts: BTreeMap<String, SharedLayout>,
+    #[cfg(feature = "experimental-interfaces")]
+    pub interface_pins: BTreeMap<String, InterfacePin>,
     pub source: String,
     pub module: String,
     pub at: Span,
@@ -35,6 +48,18 @@ pub struct Design {
     pub nodes: Vec<Node>,
     pub instances: Vec<Instance>,
     pub memories: Vec<Memory>,
+}
+
+impl Design {
+    /// Source spelling of an input or output. Internal aliases and output
+    /// names are never looked up by guessing where to split an underscore.
+    pub(crate) fn port_path<'a>(&'a self, pin: &'a str) -> &'a str {
+        #[cfg(feature = "experimental-interfaces")]
+        if let Some(item) = self.interface_pins.get(pin) {
+            return &item.path;
+        }
+        pin
+    }
 }
 
 /// A checked memory with one clock for writes and any registered read.

@@ -284,6 +284,8 @@ pub struct Module {
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,
+    #[cfg(feature = "experimental-interfaces")]
+    pub interface_pins: std::collections::BTreeMap<String, crate::ir::InterfacePin>,
     /// One comparison per clause. The outer expression points to `where`.
     pub constraints: Vec<Expr>,
     pub constants: Vec<(Name, Expr)>,

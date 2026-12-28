@@ -103,6 +103,8 @@ impl Builder {
             #[cfg(feature = "experimental-data")]
             types: Default::default(),
             design: Design {
+                #[cfg(feature = "experimental-interfaces")]
+                interface_pins: module.interface_pins.clone(),
                 source: source.to_owned(),
                 module: module.name.text.clone(),
                 at: module.name.at,
@@ -188,9 +190,29 @@ impl Builder {
         for constraint in &m.constraints {
             self.constraint(constraint)?;
         }
+        #[cfg(feature = "experimental-interfaces")]
+        let grouped = !m.interface_pins.is_empty();
+        #[cfg(not(feature = "experimental-interfaces"))]
+        let grouped = false;
+        if grouped {
+            // Local interface declarations follow const declarations.
+            self.local_constants(m)?;
+        }
         #[cfg(feature = "experimental-data")]
         self.data_types(m)?;
+        #[cfg(feature = "experimental-interfaces")]
+        let mut endpoints = BTreeSet::new();
         for port in &m.ports {
+            #[cfg(feature = "experimental-interfaces")]
+            if let Some(pin) = m.interface_pins.get(&port.name.text) {
+                let (base, _) = pin.path.split_once('.').expect("declared field");
+                if endpoints.insert(base) {
+                    self.declare(&Name {
+                        text: base.into(),
+                        at: port.name.at,
+                    })?;
+                }
+            }
             #[cfg(feature = "experimental-data")]
             self.tag(&port.name, &port.ty)?;
             let ty = self.ty(&port.ty)?;
@@ -204,19 +226,39 @@ impl Builder {
             let role = if port.input {
                 Role::Input
             } else {
-                self.pending.insert(port.name.text.clone());
+                self.pending
+                    .insert(self.design.port_path(&port.name.text).to_owned());
                 Role::Output { drive: Id::MAX }
             };
             self.signal(&port.name, ty, role)?;
+            #[cfg(feature = "experimental-interfaces")]
+            if let Some(pin) = m.interface_pins.get(&port.name.text) {
+                self.rename_pin(&port.name.text, pin.path.clone());
+            }
         }
+        if !grouped {
+            self.local_constants(m)?;
+        }
+        #[cfg(feature = "experimental-functions")]
+        self.check_functions(&m.functions)?;
+        self.clocks(m)
+    }
+
+    #[cfg(feature = "experimental-interfaces")]
+    fn rename_pin(&mut self, flat: &str, path: String) {
+        // Keep the flattened name reserved in declarations but only expose
+        // its logical path to expression resolution.
+        let index = self.index.remove(flat).expect("declared port");
+        self.index.insert(path, index);
+    }
+
+    fn local_constants(&mut self, m: &Module) -> Result<()> {
         for (name, expr) in &m.constants {
             self.declare(name)?;
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }
-        #[cfg(feature = "experimental-functions")]
-        self.check_functions(&m.functions)?;
-        self.clocks(m)
+        Ok(())
     }
 
     pub(crate) fn finish(

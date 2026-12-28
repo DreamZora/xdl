@@ -219,6 +219,8 @@ mod tests {
 
     fn design() -> Design {
         Design {
+            #[cfg(feature = "experimental-interfaces")]
+            interface_pins: Default::default(),
             source: "top.xdl".into(),
             module: "Top".into(),
             at: AT,

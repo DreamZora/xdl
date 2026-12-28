@@ -1,0 +1,205 @@
+//! Local data-only interface declarations. Expand in header order, preserving
+//! the path for source resolution and the field declaration for diagnostics.
+use super::{Error, Name, Parser, Port, Result, Timing, Type};
+use crate::ir::InterfacePin;
+use std::collections::{BTreeMap, BTreeSet};
+
+pub(super) enum Entry {
+    Plain(Port),
+    Group {
+        endpoint: Name,
+        kind: Name,
+        domain: Option<Name>,
+        sink: bool,
+    },
+}
+
+struct Definition {
+    name: Name,
+    fields: Vec<Port>,
+    bytes: usize,
+}
+
+impl Parser<'_> {
+    pub(super) fn field_name(&mut self, mut name: Name, allowed: bool) -> Result<Name> {
+        if allowed && self.eat(".") {
+            name.append_segment(&self.name()?);
+        }
+        Ok(name)
+    }
+
+    pub(super) fn port_list(&mut self, timing: &mut Vec<Timing>) -> Result<Vec<Entry>> {
+        let mut entries = Vec::new();
+        loop {
+            let entry = if matches!(self.here().text, "sink" | "source") {
+                let sink = self.take().text == "sink";
+                let endpoint = self.binding_name(true)?;
+                self.need(":")?;
+                let kind = self.name()?;
+                let domain = self.annotations(&endpoint, &Type::Bit, timing)?;
+                if domain.as_ref().is_some_and(|d| d.text == "async") {
+                    return Err(Error::new(
+                        endpoint.at,
+                        "E_DOMAIN",
+                        "interface ports require a synchronous domain",
+                    ));
+                }
+                Entry::Group {
+                    endpoint,
+                    kind,
+                    domain,
+                    sink,
+                }
+            } else {
+                Entry::Plain(self.port(timing)?)
+            };
+            entries.push(entry);
+            if !self.eat(",") {
+                return Ok(entries);
+            }
+        }
+    }
+
+    fn interface_definition(&mut self) -> Result<Definition> {
+        let name = self.name()?;
+        self.need("{")?;
+        let start = self.tokens;
+        let mut fields = Vec::new();
+        let mut seen = BTreeSet::new();
+        loop {
+            let input = self.eat("in");
+            if !input && !self.eat("out") {
+                return Err(self.expected("E_INTERFACE", "an in or out data field"));
+            }
+            let field = self.binding_name(true)?;
+            if !seen.insert(field.text.clone()) {
+                return Err(Error::new(
+                    field.at,
+                    "E_DUP",
+                    format!("duplicate field {}.{}", name.text, field.text),
+                ));
+            }
+            self.need(":")?;
+            if !matches!(self.here().text, "bit" | "uint") {
+                return Err(self.expected("E_INTERFACE", "bit or uint[width]"));
+            }
+            let ty = self.ty(false)?;
+            fields.push(Port {
+                name: field,
+                input,
+                ty,
+                domain: None,
+            });
+            if !self.eat(",") {
+                break;
+            }
+        }
+        self.need("}")?;
+        let bytes = start[..start.len() - self.tokens.len()]
+            .iter()
+            .map(|t| t.text.len())
+            .sum();
+        Ok(Definition {
+            name,
+            fields,
+            bytes,
+        })
+    }
+
+    pub(super) fn expand_interfaces(
+        &mut self,
+        entries: Vec<Entry>,
+    ) -> Result<(Vec<Port>, BTreeMap<String, InterfacePin>)> {
+        let mut types = BTreeMap::new();
+        while self.eat("interface") {
+            let def = self.interface_definition()?;
+            if types.contains_key(&def.name.text) {
+                return Err(Error::new(
+                    def.name.at,
+                    "E_DUP",
+                    format!("duplicate interface {}", def.name.text),
+                ));
+            }
+            types.insert(def.name.text.clone(), def);
+        }
+        let mut ports = Vec::new();
+        let mut pins = BTreeMap::new();
+        let mut endpoints = BTreeSet::new();
+        // Bound the Cartesian expansion, including long identifiers and
+        // repeated width expressions, before allocating any cloned fields.
+        let mut pin_budget = 65_536usize;
+        let mut text_budget = 1usize << 20;
+        for entry in entries {
+            let Entry::Group {
+                endpoint,
+                kind,
+                domain,
+                sink,
+            } = entry
+            else {
+                if let Entry::Plain(port) = entry {
+                    ports.push(port);
+                }
+                continue;
+            };
+            if !endpoints.insert(endpoint.text.clone()) {
+                return Err(Error::new(
+                    endpoint.at,
+                    "E_DUP",
+                    format!("duplicate interface port {}", endpoint.text),
+                ));
+            }
+            let def = types.get(&kind.text).ok_or_else(|| {
+                Error::new(
+                    kind.at,
+                    "E_INTERFACE",
+                    format!("unknown interface {}", kind.text),
+                )
+            })?;
+            let prefix =
+                endpoint.text.len() + kind.text.len() + domain.as_ref().map_or(0, |d| d.text.len());
+            let cost = def
+                .bytes
+                .saturating_add(prefix.saturating_mul(def.fields.len()));
+            if def.fields.len() > pin_budget || cost > text_budget {
+                return Err(Error::new(
+                    endpoint.at,
+                    "E_LIMIT",
+                    "interface expansion exceeds 65536 pins or 1048576 token bytes",
+                ));
+            }
+            pin_budget -= def.fields.len();
+            text_budget -= cost;
+            for field in &def.fields {
+                let flat = format!("{}_{}", endpoint.text, field.name.text);
+                let info = InterfacePin {
+                    path: format!("{}.{}", endpoint.text, field.name.text),
+                    role: if sink { "sink" } else { "source" },
+                    kind: kind.text.clone(),
+                    field_at: field.name.at,
+                    type_at: def.name.at,
+                };
+                if let Some(old) = pins.insert(flat.clone(), info) {
+                    return Err(Error::new(
+                        endpoint.at,
+                        "E_DUP",
+                        format!(
+                            "{} collides with {}.{} as {flat}",
+                            old.path, endpoint.text, field.name.text
+                        ),
+                    ));
+                }
+                ports.push(Port {
+                    name: Name {
+                        text: flat,
+                        at: endpoint.at,
+                    },
+                    input: field.input ^ sink,
+                    ty: field.ty.clone(),
+                    domain: domain.clone(),
+                });
+            }
+        }
+        Ok((ports, pins))
+    }
+}

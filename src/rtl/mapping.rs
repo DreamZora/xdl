@@ -119,6 +119,9 @@ impl Build {
         for call in &d.instances {
             let mut pins = Map::new();
             for (port, expr) in &calls[call.name.as_str()].inputs {
+                #[cfg(feature = "experimental-interfaces")]
+                let name = &port.text.replace('.', "_");
+                #[cfg(not(feature = "experimental-interfaces"))]
                 let name = &port.text;
                 let refs = match call.controls.get(name) {
                     Some(pin) => vec![pin.as_str()],
@@ -164,6 +167,8 @@ impl Build {
             "parameters":parameters, "signals":signals, "instances":instances,
             "generated":{}
         });
+        #[cfg(feature = "experimental-interfaces")]
+        crate::dump::interface_pins(&mut def, d);
         if !d.memories.is_empty()
             || d.domains.len() > 1
             || d.signals.iter().any(|s| {

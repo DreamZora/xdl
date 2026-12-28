@@ -330,6 +330,8 @@ fn interleaved_bindings_and_multiline_output_references() {
         "inst a = M[W=1,]()",
         "let z=a.",
         #[cfg(not(feature = "experimental-data"))]
+        "let z=a.b.c.d",
+        #[cfg(not(any(feature = "experimental-interfaces", feature = "experimental-data")))]
         "let z=a.b.c",
         "drive q=0 inst a=M()",
     ] {

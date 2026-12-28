@@ -52,7 +52,10 @@ impl IoBudget {
     fn resolve(ir: &TimingIr, design: &Design, spec: &IoSpec) -> Result<Self> {
         let port = &spec.port.text;
         let clock = &spec.clock.text;
-        let pin = design.signals.iter().find(|s| s.name == *port);
+        let pin = design
+            .signals
+            .iter()
+            .find(|s| design.port_path(&s.name) == port);
         let reset = design
             .domains
             .values()
@@ -127,7 +130,7 @@ impl IoBudget {
         };
         ordered(port, &min, &max, at)?;
         Ok(Self {
-            port: port.clone(),
+            port: pin.name.clone(),
             input: spec.input,
             width: pin.ty.width(),
             clock: clock.clone(),

@@ -300,6 +300,10 @@ impl Builder {
                                 .insert(name.text.clone(), layout.clone());
                         }
                         self.signal(&name, out.ty, Role::InstanceOutput)?;
+                        #[cfg(feature = "experimental-interfaces")]
+                        if let Some(pin) = child.interface_pins.get(&out.name) {
+                            self.rename_pin(&name.text, format!("{}.{}", call.name.text, pin.path));
+                        }
                     }
                 }
             }
@@ -320,7 +324,7 @@ impl Builder {
             .signals
             .iter()
             .filter(|s| matches!(s.role, Role::Input))
-            .map(|s| (s.name.as_str(), s))
+            .map(|s| (child.port_path(&s.name), s))
             .collect();
         let mut inputs = BTreeMap::new();
         let mut seen = BTreeMap::new();
@@ -376,7 +380,7 @@ impl Builder {
                     e.related(&child.source, port.at)
                 });
                 self.owner = owner;
-                inputs.insert(pin.text.clone(), input?);
+                inputs.insert(port.name.clone(), input?);
             }
         }
         if let Some(port) = ports.values().next() {

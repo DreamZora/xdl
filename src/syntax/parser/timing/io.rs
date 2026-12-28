@@ -9,6 +9,8 @@ impl Parser<'_> {
         let keyword = self.take();
         let input = keyword.text == "input";
         let port = self.name()?;
+        #[cfg(feature = "experimental-interfaces")]
+        let port = self.field_name(port, true)?;
         if !self.eat("relative") {
             return Err(Error::new(
                 keyword.at,

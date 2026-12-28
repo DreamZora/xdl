@@ -70,6 +70,8 @@ impl Build {
         }
         let (forward, keys) = self.check_expansion(symbol)?;
         let mut model = Design {
+            #[cfg(feature = "experimental-interfaces")]
+            interface_pins: top.interface_pins.clone(),
             source: top.source.clone(),
             module: top.module.clone(),
             at: top.at,

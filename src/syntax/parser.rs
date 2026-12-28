@@ -6,6 +6,8 @@ mod functions;
 #[cfg(feature = "experimental-generate")]
 mod generate;
 mod header;
+#[cfg(feature = "experimental-interfaces")]
+mod interfaces;
 mod memory;
 mod timing;
 pub use header::{header, module_name};
@@ -147,10 +149,16 @@ impl<'a> Parser<'a> {
         }
         self.need("(")?;
         let mut timing = vec![];
-        let mut ports = vec![self.port(&mut timing)?];
-        while self.eat(",") {
-            ports.push(self.port(&mut timing)?);
-        }
+        #[cfg(feature = "experimental-interfaces")]
+        let ports = self.port_list(&mut timing)?;
+        #[cfg(not(feature = "experimental-interfaces"))]
+        let ports = {
+            let mut ports = vec![self.port(&mut timing)?];
+            while self.eat(",") {
+                ports.push(self.port(&mut timing)?);
+            }
+            ports
+        };
         self.need(")")?;
         let mut constraints = vec![];
         while self.here().text == "where" {
@@ -160,6 +168,8 @@ impl<'a> Parser<'a> {
         let constants = self.equations("const")?;
         #[cfg(feature = "experimental-data")]
         let data = self.data_types()?;
+        #[cfg(feature = "experimental-interfaces")]
+        let (ports, interface_pins) = self.expand_interfaces(ports)?;
         #[cfg(feature = "experimental-functions")]
         let functions = self.functions()?;
         self.timing_declarations(&mut timing)?;
@@ -223,6 +233,8 @@ impl<'a> Parser<'a> {
             name,
             params,
             ports,
+            #[cfg(feature = "experimental-interfaces")]
+            interface_pins,
             constraints,
             constants,
             #[cfg(feature = "experimental-functions")]
@@ -553,6 +565,8 @@ impl<'a> Parser<'a> {
         // Only port lists may be empty or have a trailing comma.
         while close != ")" || self.here().text != ")" {
             let name = self.name()?;
+            #[cfg(feature = "experimental-interfaces")]
+            let name = self.field_name(name, close == ")")?;
             self.need("=")?;
             args.push((name, self.expr()?));
             if !self.eat(",") {
@@ -567,6 +581,8 @@ impl<'a> Parser<'a> {
         let mut assignments = vec![];
         while self.eat(keyword) {
             let name = self.name()?;
+            #[cfg(feature = "experimental-interfaces")]
+            let name = self.field_name(name, matches!(keyword, "drive" | "follow"))?;
             self.need("=")?;
             assignments.push((name, self.expr()?));
         }
@@ -671,6 +687,8 @@ impl<'a> Parser<'a> {
                 ExprKind::Call(token.text.into(), args)
             } else if self.eat(".") {
                 let port = self.name()?;
+                #[cfg(feature = "experimental-interfaces")]
+                let port = self.field_name(port, true)?;
                 at = port.at;
                 let mut path = format!("{}.{}", token.text, port.text);
                 let mut parts = 2;

@@ -174,6 +174,16 @@ pub(crate) fn domains(design: &Design) -> Value {
     Value::Object(result)
 }
 
+#[cfg(feature = "experimental-interfaces")]
+pub(crate) fn interface_pins(result: &mut Value, design: &Design) {
+    for (pin, info) in &design.interface_pins {
+        result["interface_pins"][pin] = json!({
+            "path": info.path, "role": info.role, "kind": info.kind,
+            "field_at": location(info.field_at), "type_at": location(info.type_at)
+        });
+    }
+}
+
 fn interface(design: &Design) -> Value {
     let parameters: Map<_, _> = design
         .parameters
@@ -185,10 +195,17 @@ fn interface(design: &Design) -> Value {
             "gate": control.gate, "high": control.high, "at": location(control.at)
         })
     });
-    json!({
+    let result = json!({
         "source": design.source, "module": design.module,
         "parameters": parameters, "domains": domains(design), "latch": latch
-    })
+    });
+    #[cfg(feature = "experimental-interfaces")]
+    let result = {
+        let mut result = result;
+        interface_pins(&mut result, design);
+        result
+    };
+    result
 }
 
 fn signal_type(s: &Signal) -> Value {
