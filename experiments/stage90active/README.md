@@ -22,3 +22,16 @@ taskset -c 5 python3 -m experiments.stage90memory.run objects --compiler "$compi
 python3 -m experiments.stage90resident.run --compiler "$compiler" --out "$out/resident"
 python3 -m experiments.stage90resident.review "$out/resident"
 ```
+
+从根目录用 Python 3.11+ 离线复算，工作区无需可执行的 RC2。长程数据格式见 [90d 采集与复算](../stage90memory/README.md#采集与复算)，计时、进程和空闲字段见 [90c 复测](../stage90resident/README.md#从仓库根复核)。
+
+```sh
+python3 -m experiments.stage90active
+python3 -m unittest discover -s experiments/stage90active -t .
+# 用新采集的记录及同一份历史对照
+python3 -m experiments.stage90active "$out"
+```
+
+复算分列 `historical_memory`、`memory`、`resident`。前两组保留服务和检查进程的 41 个私有页读数、两段增量、后半段范围和计数结果。双窗保留 [90c 判定](../stage90resident/review.py)的整窗、首组和末组统计，以及各服务和检查进程的驻留信息。
+
+按 `91c4fac9` 的采集源码复跑。长程与双窗各自锁定原程序记录的 `sources` 摘要，按[采集器的规范化方式](../stage90resident/__init__.py)对所有键排序、紧凑 JSON 编码后取 SHA-256。两组复用的四个源码目录必须一致。旧版的 `flat` 记录和完整旧双窗即使独立复算能通过，也不能计入开发版。

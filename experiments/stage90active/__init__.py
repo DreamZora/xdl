@@ -34,17 +34,20 @@ def memory(rows):
     return result
 
 
-def review(directory):
-    rows = load(directory / "memory", CPUS)
-    current = memory(rows)
-    plain = rows["plain"]
-    windows = read(directory / "resident")
+def resident(windows, plain):
     for window in windows:
         inputs = window["inputs"]
         require(fingerprint(inputs["sources"]) == WINDOW_SOURCES
                 and inputs["python"] == plain["python"] and inputs["machine"] == plain["system"]
                 and all(inputs["sources"][k] == v for k, v in plain["sources"].items()),
                 "wrong window sources or runtime")
+    return review_windows(windows)
+
+
+def review(directory):
+    rows = load(directory / "memory", CPUS)
+    current = memory(rows)
+    paired = resident(read(directory / "resident"), rows["plain"])
     history = load(MEMORY / "rc2", (*CPUS, "flat"))
     return dict(historical_memory={k: check(row, k) for k, row in history.items()},
-                memory=current, resident=review_windows(windows))
+                memory=current, resident=paired)
