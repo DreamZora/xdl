@@ -1,0 +1,150 @@
+{
+  "controls": {
+    "violated": {
+      "rx_clk": {
+        "achieved_mhz": 290.61319,
+        "delay_ps": 3441,
+        "end": "link.ack_SB_DFFESR_Q_DFFLC",
+        "slack_ps": 16559,
+        "start": "link.ack_SB_DFFESR_Q_DFFLC",
+        "target_mhz": 50
+      },
+      "tx_clk": {
+        "achieved_mhz": 226.55188,
+        "delay_ps": 4414,
+        "end": "queue.count_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+        "slack_ps": -3414,
+        "start": "offer_SB_LUT4_I2_LC",
+        "target_mhz": 1000
+      }
+    },
+    "wrong_mhz": {
+      "missing": {
+        "rx_clk": 12,
+        "tx_clk": 100
+      },
+      "swapped": {
+        "rx_clk": 100,
+        "tx_clk": 50
+      }
+    },
+    "wrong_pins": [
+      "address[0]",
+      "address[1]"
+    ]
+  },
+  "mapping": {
+    "design.il": "7936d95bfa2c36ca55bf8e8e66b81ca1b9daccccb6206efb82a5aa0228210a26",
+    "ir.json": "9fba936c3bc593d86d634ef9057a78dcc43c24cac10ba6c2f6c075efc2def104",
+    "mapped.json@YOSYS": "b8c33a9cddf86365eca6b628b60ca559e1765edb6f20c459b3526ec847daa59d",
+    "mapped.v": "ec12954f156bcb5f8c05d2823f1fba090b41abaca898e2ade6031c1e2b2f4608",
+    "raw.json": "7d674dc3d526d4f81696315b6a066f9fd77610be02324c1c752da22f2a6a3b99",
+    "sources.json": "9f32bb84113bdb8a85e38f4436027606b971cc3fa34c61230afde0d2cf8c6967"
+  },
+  "periods_ns": {
+    "rx_clk": 20,
+    "tx_clk": 10
+  },
+  "resources": {
+    "ICESTORM_LC": 103,
+    "ICESTORM_RAM": 1,
+    "SB_GB": 3,
+    "SB_IO": 65
+  },
+  "seeds": {
+    "seed41": {
+      "files": {
+        "design.asc": "087c3d326e6ddd1b6f8ba770c4302d25275024e25d9039190612bd9170c76eb6",
+        "design.pcf": "d6ca86ca870e60b1b870550b6c38f2732a44313b471b4a6051303dcef90e0299",
+        "design.sdc": "7381e0c14a5d5fab41c8d1d1b10513168ab8faa3bb30319f9edd64cbdfe1188c",
+        "design.sdf": "2b0187887f0ce9ff23f49df932e67bd5eafef4964ed959f505a8d68b00688595",
+        "report.json@YOSYS": "fc745b2e64bbf72b91e178d7755404ada2c17025d8e139896e988fde89321094",
+        "routed.json@YOSYS": "73b17d34cf27fa4c5fedd85199134d0321115967178cb99985244f55087ecb5a"
+      },
+      "paths": {
+        "rx_clk": {
+          "achieved_mhz": 290.61319,
+          "delay_ps": 3441,
+          "end": "link.ack_SB_DFFESR_Q_DFFLC",
+          "slack_ps": 16559,
+          "start": "link.ack_SB_DFFESR_Q_DFFLC",
+          "target_mhz": 50
+        },
+        "tx_clk": {
+          "achieved_mhz": 226.55188,
+          "delay_ps": 4414,
+          "end": "queue.count_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+          "slack_ps": 5586,
+          "start": "offer_SB_LUT4_I2_LC",
+          "target_mhz": 100
+        }
+      },
+      "ram": "X3/Y5/ram"
+    },
+    "seed42": {
+      "files": {
+        "design.asc": "e9021260f5765995d94e97dd3f0a11838a307f5b4c84822b72d80b63d5474562",
+        "design.pcf": "d6ca86ca870e60b1b870550b6c38f2732a44313b471b4a6051303dcef90e0299",
+        "design.sdc": "7381e0c14a5d5fab41c8d1d1b10513168ab8faa3bb30319f9edd64cbdfe1188c",
+        "design.sdf": "415afe5feabed7eb00b239448136a4a64c4912865836fe6c34be0767de4ac1db",
+        "report.json@YOSYS": "d503fc6ee9ff45a97e40e23be3247305a7f3a3844d4eb5fdad8ab3ec99f87c75",
+        "routed.json@YOSYS": "0aa1f50dddbad2eb1296d4752d0280b61b4d07ea4283f5033ec9fefa8edb75a4"
+      },
+      "paths": {
+        "rx_clk": {
+          "achieved_mhz": 230.202591,
+          "delay_ps": 4344,
+          "end": "link.ack_SB_DFFESR_Q_DFFLC",
+          "slack_ps": 15656,
+          "start": "link.ack_SB_DFFESR_Q_DFFLC",
+          "target_mhz": 50
+        },
+        "tx_clk": {
+          "achieved_mhz": 225.123825,
+          "delay_ps": 4442,
+          "end": "accepted_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+          "slack_ps": 5558,
+          "start": "offer_SB_LUT4_I2_LC",
+          "target_mhz": 100
+        }
+      },
+      "ram": "X3/Y5/ram"
+    },
+    "seed43": {
+      "files": {
+        "design.asc": "6b121213ad66c0c1d05335106972691443909e7b15e93f2337e9f62a918a6839",
+        "design.pcf": "d6ca86ca870e60b1b870550b6c38f2732a44313b471b4a6051303dcef90e0299",
+        "design.sdc": "7381e0c14a5d5fab41c8d1d1b10513168ab8faa3bb30319f9edd64cbdfe1188c",
+        "design.sdf": "e1147d06f37dc0d34ae50a8c915a25f193535c5585bfec3801f98453c302ca9f",
+        "report.json@YOSYS": "599e1db7a67dd0c0d9513d782c61342c7d66707cd67720819be3b589db24e9ad",
+        "routed.json@YOSYS": "e21cfd29a9419b25b291007b0f99bfb6a09880cfb2890176d1bcc680f8bbe478"
+      },
+      "paths": {
+        "rx_clk": {
+          "achieved_mhz": 290.61319,
+          "delay_ps": 3441,
+          "end": "link.ack_SB_DFFESR_Q_DFFLC",
+          "slack_ps": 16559,
+          "start": "link.ack_SB_DFFESR_Q_DFFLC",
+          "target_mhz": 50
+        },
+        "tx_clk": {
+          "achieved_mhz": 225.123825,
+          "delay_ps": 4442,
+          "end": "queue.count_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+          "slack_ps": 5558,
+          "start": "link.req_SB_LUT4_I3_LC",
+          "target_mhz": 100
+        }
+      },
+      "ram": "X3/Y5/ram"
+    }
+  },
+  "timing": "151eb4bf5456582d05f3e9ee2f2ebdb90419f395771c4d65af1a7c34feba2321",
+  "tools": {
+    "chipdb": "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1",
+    "nextpnr": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+    "pin_db": "45fc87943a5dbf5ef1f0d7e38ccb30214a9946073367cfb39eb7e547a2aaf073",
+    "version": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)"
+  }
+}
