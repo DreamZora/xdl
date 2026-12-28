@@ -1,0 +1,19 @@
+module PulseWindow(
+    in descriptor: uint[32], in trigger_tick: uint[19],
+    out offset_ticks: uint[19], out width_ticks: uint[19],
+    out open_tick: uint[19], out close_tick: uint[19], out enabled: bit
+) {
+    let offset_half = slice(descriptor, 31, 16)
+    let width_half = slice(descriptor, 15, 0)
+    let sign = bit_at(offset_half, 15)
+    let offset = cat(cat(sign, cat(sign, sign)), offset_half)
+    let padding: uint[3] = 0
+    let width = cat(padding, width_half)
+    let start = trigger_tick +% offset
+
+    drive offset_ticks = offset
+    drive width_ticks = width
+    drive open_tick = start
+    drive close_tick = start +% width
+    drive enabled = width != 0
+}
