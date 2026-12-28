@@ -1,0 +1,11 @@
+import std.coding as Base
+
+module XMux[N: pos = 4, W: pos = 8](
+    in words: uint[N * W], in index: uint[bits(N - 1)],
+    out data_out: uint[W], out valid: bit
+) where N <= 16 {
+    inst pick = Base.XMux[N = N, W = W](words = words, index = index)
+    inst check = IndexValid[N = N](index = index)
+    drive data_out = pick.data_out
+    drive valid = check.valid
+}

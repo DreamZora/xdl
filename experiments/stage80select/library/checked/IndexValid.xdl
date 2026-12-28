@@ -1,0 +1,17 @@
+// Compare the low i+1 bits against a constant. The empty suffix is equal.
+module IndexValid[N: pos = 4](
+    in index: uint[bits(N - 1)], out valid: bit
+) where N <= 64 {
+    const K = bits(N - 1)
+    let limit: uint[K] = N - 1
+    for i in K {
+        if i == 0 {
+            let prior[i]: bit = 1
+        } else {
+            let prior[i] = fits[i - 1]
+        }
+        let clear[i] = !bit_at(index, i)
+        let fits[i] = bit_at(limit, i) ? (clear[i] | prior[i]) : (clear[i] & prior[i])
+    }
+    drive valid = fits[K - 1]
+}
