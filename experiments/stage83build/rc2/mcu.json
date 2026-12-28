@@ -1,0 +1,51 @@
+{
+  "compiler_sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "cost": null,
+  "jobs": 4,
+  "quick": true,
+  "reference_sha256": {
+    "cache": "6b5989247b7401af59bf2555dfdf1508d84fb412529b39da60e248f35711d096"
+  },
+  "runner": {
+    "__init__.py": "f14ccb5463bbb842dd0489eb962d50ce4ec9f45a65699738e744c3b91f3d1d28",
+    "__main__.py": "164e6019b49302ad5e03a09322c88ff2c0cb3c29e24fae33d16d577f6db2a3ce",
+    "archive.py": "537f1db6307530ac796fd7285ccaa7a827950620248747e0ac970d29cc254bbb",
+    "cost.py": "00f0ae0b1a953cf967e3085f7bd0e76bd8e5c00e5f8805ad2a62543da276b439",
+    "test_contract.py": "4d6e14edcd3d32e5f38204245c1edb8df1d2ff37f1c29bb703f2562260b73047",
+    "test_evidence.py": "e9bff324f9cb0c16940d3954e19d8a2d92ccaa59e8ac0b6be5aa0356d2fed16d"
+  },
+  "runner_revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "runs": {
+    "short": {
+      "args": [
+        "-m",
+        "experiments.r7.run",
+        "--compiler",
+        "/home/zmmfly/prjs/xdl/target/p83build/two/dist/kit/xdl",
+        "--json",
+        "/home/zmmfly/prjs/xdl/target/p83build/two/mcu-short/short.json",
+        "--quick"
+      ],
+      "checked_sha256": "cd23f4ed83c2a03cb544b8d61e7a3d3302d7d18c712760e107da0627e4273c37",
+      "log_sha256": "a7ec6473a5614e9132f9b28e67f69109177f7de49063d76782ece6b711257f58",
+      "ns": 4572931633,
+      "peak_kib": 237600,
+      "reference": "experiments/r7/results.json",
+      "report_sha256": "db29b68dfb4bef38d4e48ad38f86c29f71f7e20305927f70b961421b5f4e173a",
+      "status": "passed"
+    }
+  },
+  "static_verified": true,
+  "sv": null,
+  "tools": {
+    "/usr/bin/time": {
+      "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+      "version": "time (GNU Time) UNKNOWN"
+    },
+    "python": {
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "3.14.4"
+    }
+  },
+  "version": "xdl 1.0.0-rc.2"
+}

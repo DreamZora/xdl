@@ -1,0 +1,154 @@
+{
+  "records": {
+    "handoff/retry": {
+      "cache": {
+        "cpu_first": 3229630464,
+        "ctrl": 35,
+        "d_cold": 36,
+        "d_hit": 96,
+        "d_invalidated": 2,
+        "d_pass": 38,
+        "d_replace": 34,
+        "discarded": 90,
+        "i_capacity": 136,
+        "i_cold": 27,
+        "i_hit": 529,
+        "i_replace": 161,
+        "local": 864,
+        "lower": 846,
+        "wb": 1
+      },
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 390,
+            "error": 1,
+            "issued": 247,
+            "response": 264,
+            "start": 246
+          },
+          {
+            "ack": 842,
+            "error": 0,
+            "issued": 442,
+            "response": 729,
+            "start": 441
+          }
+        ],
+        "dma_bytes": 253,
+        "dma_first": 3229630464,
+        "ram_sha256": "8a15d2ecab465599aa3a401c1c33dbdd6b7d670e3e369ba9978f13f616fc2c3c",
+        "scratch": 0
+      },
+      "program": {
+        "exit": 1,
+        "guards": 4,
+        "irq_at": [
+          281,
+          735
+        ],
+        "irq_count": 2,
+        "mret_at": [
+          446,
+          892
+        ],
+        "mret_count": 2,
+        "pairs": 64,
+        "polls": 24,
+        "retired": 602,
+        "scratch": 0,
+        "services": [
+          4,
+          2
+        ]
+      },
+      "project_sha256": "4d778167e469f21b36983cd838a3586193ebef7a09ce523f6c7dcdfed4fa4f24",
+      "rom_sha256": "a683ae4adea483f2dc562d3a324e34b2483a8a00d57c05321a330751b2744c0a",
+      "samples": 4614,
+      "vectors_sha256": "35efc3a297b16bdff0c8a9af175168ae7969a85e07290631e29e889ff6c13b37"
+    },
+    "stale-cpu/quiet": {
+      "cache": {
+        "cpu_first": 1019454810,
+        "ctrl": 31,
+        "d_cold": 2,
+        "d_hit": 2,
+        "d_pass": 32,
+        "discarded": 26,
+        "i_capacity": 3,
+        "i_cold": 20,
+        "i_hit": 118,
+        "i_replace": 21,
+        "local": 177,
+        "lower": 136,
+        "wb": 1
+      },
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 627,
+            "error": 0,
+            "issued": 247,
+            "response": 534,
+            "start": 246
+          }
+        ],
+        "dma_bytes": 253,
+        "dma_first": 3229630464,
+        "ram_sha256": "c8a3ac1291184310375ed978f67b7618acb449315b5670352c14c3a1facaa973",
+        "scratch": 0
+      },
+      "program": {
+        "exit": 4
+      },
+      "project_sha256": "8a92834ff418321376d5c3721805d92ce78deff0e392189260346bff8bf2561f",
+      "rom_sha256": "71ca65cd1717e580cae7655f4a953b6f38d662517ceda5e260b41a4d56556408",
+      "samples": 821,
+      "vectors_sha256": "2c9fab3774852aa9f75ca1418172f30bcdada70e2784da04107dfd885ea701fd"
+    },
+    "stale-dma/quiet": {
+      "cache": {
+        "cpu_first": 3735928559,
+        "ctrl": 31,
+        "d_cold": 2,
+        "d_invalidated": 2,
+        "d_pass": 32,
+        "discarded": 26,
+        "i_capacity": 3,
+        "i_cold": 20,
+        "i_hit": 117,
+        "i_replace": 21,
+        "local": 176,
+        "lower": 140
+      },
+      "memory": {
+        "collisions": 0,
+        "commands": [
+          {
+            "ack": 611,
+            "error": 0,
+            "issued": 231,
+            "response": 518,
+            "start": 230
+          }
+        ],
+        "dma_bytes": 253,
+        "dma_first": 3735928559,
+        "ram_sha256": "ce818c6a250766f95035378e26327a5285b10ea1b4a4b7464561219c289e09de",
+        "scratch": 0
+      },
+      "program": {
+        "exit": 4
+      },
+      "project_sha256": "3177926033f3a34562a87a96b72176b4fdd58b6786a8215c0caaa47ce8ddb018",
+      "rom_sha256": "71ca65cd1717e580cae7655f4a953b6f38d662517ceda5e260b41a4d56556408",
+      "samples": 835,
+      "vectors_sha256": "2b8f2e236d7baa156502104e4801fab9d29a56b8e6fac237d20bd7de497e4de9"
+    }
+  },
+  "tools": {
+    "xdl_sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+  }
+}

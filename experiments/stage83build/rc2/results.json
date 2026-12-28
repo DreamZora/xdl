@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "channel": "release-candidate",
+    "commands": 35,
+    "commit": "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007",
+    "compiler": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+    "files": 124,
+    "isolation": "9f8f2608cad60cb8490d70bfdcba61aca68308c91e656c9d4bb851a209a406f5",
+    "rejected": 8,
+    "sha256": "f6b23ced0a4b92ebcce795ae4a98530486a2e3d0b1d59f021c083339f1322b42",
+    "trial": "0e6a3e3d8674688f0f04910546d758dc0a33621fde74abac48c5dc5400aa73f0",
+    "version": "1.0.0-rc.1"
+  },
+  "builds": [
+    {
+      "f45": "9c4455f07c3391a3f1533c7e78ed55a01adc904e9e2b0fcc9353ee51f229e8da",
+      "libraries": {
+        "files": 69,
+        "mask": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+        "sha256": "a5d8f7a0711203cfd1776feb581387db45d91c6458701582931677a45514b7b5"
+      },
+      "lock": "11e056f4008abd44beb0229f258978aadd18ecebe72d800d251bb649c61955db",
+      "package": {
+        "channel": "release-candidate",
+        "commands": 35,
+        "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+        "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+        "files": 124,
+        "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+        "rejected": 8,
+        "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+        "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+        "version": "1.0.0-rc.2"
+      },
+      "programs": {
+        "default": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+        "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+        "static": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+      },
+      "release": "1dbab96bbc80757e3288929ddd753f955c87943fc5367f436c4ac4fe4eb44a4d",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+    },
+    {
+      "f45": "9c4455f07c3391a3f1533c7e78ed55a01adc904e9e2b0fcc9353ee51f229e8da",
+      "libraries": {
+        "files": 69,
+        "mask": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+        "sha256": "a5d8f7a0711203cfd1776feb581387db45d91c6458701582931677a45514b7b5"
+      },
+      "lock": "11e056f4008abd44beb0229f258978aadd18ecebe72d800d251bb649c61955db",
+      "package": {
+        "channel": "release-candidate",
+        "commands": 35,
+        "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+        "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+        "files": 124,
+        "isolation": "238bc1e4b83d1fd9a0e1593b47e591accfd988450ee99eafba486b37ce83c440",
+        "rejected": 8,
+        "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+        "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+        "version": "1.0.0-rc.2"
+      },
+      "programs": {
+        "default": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+        "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+        "static": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+      },
+      "release": "1dbab96bbc80757e3288929ddd753f955c87943fc5367f436c4ac4fe4eb44a4d",
+      "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+    }
+  ],
+  "quick": {
+    "fpga": "6247e9adab0d53c2f177bc06b1817cbe0e336bce3b885ac42c71cc0e987ce873",
+    "mcu": "a6a58c3b5aa7a294d76ef4a9dda3942d8d19d363ebbf4fac4bfcbce662bcbcbd",
+    "npu": "10f5c188d9ca5d5f0091293a4f9fb9fa1148b200ed0d900c3b721b0b1c069805"
+  }
+}

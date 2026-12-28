@@ -1,0 +1,194 @@
+{
+  "binary": {
+    "development": false,
+    "platform": "x86_64",
+    "sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "static": true,
+    "tools": {
+      "clang": {
+        "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+        "version": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      },
+      "ld.lld-21": {
+        "sha256": "6a65863a9eba1af6b6e8969f8e96a5ad4df0e8b705f98491a28b1790ce35718c",
+        "version": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)"
+      },
+      "llvm-objcopy": {
+        "sha256": "0de5f7adbb648ed88aa04f2d91bd05c08306b99a27741540cc0473cbac0a0b40",
+        "version": "llvm-objcopy, compatible with GNU objcopy"
+      },
+      "llvm-readelf": {
+        "sha256": "35716d1eaa870ee4a723aa89c843df941d00645e734da803d797f230c31de50b",
+        "version": "Ubuntu LLVM version 21.1.8"
+      },
+      "python3": {
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "version": "Python 3.14.4"
+      },
+      "time": {
+        "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+        "version": "time (GNU Time) UNKNOWN"
+      }
+    },
+    "version": "xdl 1.0.0-rc.2"
+  },
+  "costs": {
+    "short": {
+      "elapsed_ns": 314386066,
+      "peak_kib": 77472
+    }
+  },
+  "harness": {
+    "__init__.py": "86cac1e4eb864f9409b269d97e714598777c168a86e192cbc1aed3a34311b31d",
+    "__main__.py": "1365807ba4538f99225cf9390af36920e6f6405f55ca8dca056f2422d68e0ecf",
+    "archive.py": "b0ef916ef8fc57caf26539672f3eabcbaa8b33edcca98ee2bba6b46ab552cf1f",
+    "audit.py": "e28c815365f81acaa27aaba05ffb653f2df5b24524a178bdcc50caae56b29d30",
+    "driver.py": "ecaf72fa3e568c95c41e9bae2e06aa266693059fb2f3ffb2e64ef19e8a90d1b4",
+    "evidence.py": "d128147257898201a5c02903acb5a885c58242a5c9a7ed5b0c24682b89d14571",
+    "hardware.py": "5379ee860cf8b9949a333bb43adc5f4f02722b09eebf99c4d45ea98bcaf267a2",
+    "logical.py": "4fdff4dfe7298da8e7954eaecc9ad5a919b04b6fa380e712b2d34f5f09c19481",
+    "test_archive.py": "69cc2e14a8cc627874cfdd9d26f073442f854dfa9446f813c9cd8f229345f3f5",
+    "test_driver.py": "4d6f688a828e0dac1676841840009dcf750c511eedacf7c43aa6a9fe0405f001"
+  },
+  "package": {
+    "channel": "release-candidate",
+    "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "sha256": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "version": "1.0.0-rc.2"
+  },
+  "quick": true,
+  "references": {
+    "r8/firmware/boot.hex": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9",
+    "r8/hardware/faults.json": "d659b282dc3cd792d92f1d8441252a1c53de4c2579f5d77d48be6ea18ec19235",
+    "r8/hardware/results.json": "d6346032a8d0f429114cddfaacb121fe5c521ab6aa9a61c65861fb5515917159",
+    "r8/results.json": "a9cf690998c1767bc4f55c473f912f845155bef5f41203a3dc332ae91c313a30",
+    "stage33a/results.json": "1794775884bb4f5b277d1ce161c2beee76e6e1bf98752642007bbd4b4c41c282",
+    "stage33b/results.json": "10d23a5445209f0d64c2405884de6d153868d9c0f00324edfa2868ab3ea577e5"
+  },
+  "reports": {
+    "short/results.json": "02c13352e88db6299316888cca3cbb2bafde7bcc6cae2365bccd2e301497787f"
+  },
+  "short": {
+    "assets": {
+      "boot.S": "bcb6a6f49f32647c22ebf53656dbe5942e8a305384e9b642bb894c2a2078c6b2",
+      "boot.bin": "f73048ee527d7be23dcaba139e72d9bc02ad8060900287d43a329d73f17c7f11",
+      "boot.elf": "b43ef080da25acd4c84cedc4d9d35c5da69511f26b12707bc572e250f0f9db33",
+      "boot.o": "1f4b1aac4bf98980952fc85100fae3266e11626233a19da32412339fe5055ce2"
+    },
+    "code": "bbc8a9a7504c8a2fe10b7ebe1c899fb0dd0698b71a0bb8625704ef28e9fd3f66",
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "control": {
+      "arm": 29,
+      "held_response": 3,
+      "read_errors": 1,
+      "refresh": 93,
+      "ticks": 159,
+      "timeout": 157,
+      "write_errors": 7
+    },
+    "data": "806ee708cd4a13ca4a3a19fdc79c1461ec3db2065bc01c6b90a98fe1e75c46dd",
+    "firmware": {
+      "copy": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [
+          2147483740
+        ],
+        "result": 2,
+        "returns": [
+          2147483740
+        ],
+        "samples": 429,
+        "signature": 4,
+        "tx": ""
+      },
+      "gpio": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [],
+        "result": 2,
+        "returns": [],
+        "samples": 162,
+        "signature": 8,
+        "tx": ""
+      },
+      "guard": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [
+          2147483740
+        ],
+        "result": 2,
+        "returns": [
+          2147483740
+        ],
+        "samples": 1809,
+        "signature": 6,
+        "tx": ""
+      },
+      "irq": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [
+          2147483740
+        ],
+        "result": 2,
+        "returns": [],
+        "samples": 320,
+        "signature": 7,
+        "tx": ""
+      },
+      "success": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [
+          2147483740
+        ],
+        "result": 1,
+        "returns": [
+          2147483740
+        ],
+        "samples": 1933,
+        "signature": 1,
+        "tx": "52380a"
+      },
+      "tail": {
+        "boots": [
+          1,
+          87
+        ],
+        "interrupts": [
+          2147483740
+        ],
+        "result": 2,
+        "returns": [
+          2147483740
+        ],
+        "samples": 1775,
+        "signature": 5,
+        "tx": ""
+      }
+    },
+    "images": {
+      "CODE": {
+        "path": "code.hex",
+        "sha256": "13c795638c06f5c97da7590f86a3b1a9b0c7f622d60253511840219ab9fac2b9"
+      },
+      "DATA": {
+        "path": "data.hex",
+        "sha256": "b0b5cd8d3fc6d45834a3adcfc3edf9389aee65891c49b90da23d7b14fbb8ea50"
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "compiler_sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "cost": {
+    "poll": {
+      "ns": 4021493630,
+      "peak_kib": 289972
+    }
+  },
+  "engine": "interpreter",
+  "evidence": {
+    "poll.command.json": "f382bf4933164ccb09cf5ed427ee46f9acfc6ef497bda9fe8f0a7402c782e40e",
+    "poll.json": "11da8bcacd043668e36620937a52fb29339d10969273c9f6f15c54e8f2b0e8d6",
+    "poll.log": "637d3d5e07d44fd6c61b6cd6e950e924dea9868cbb7dfc17e783cdc247c5b08f",
+    "poll.rss": "6da5a93824102e8ffe64b69ab99cac40778c0c607266916ab2560210b25af01d",
+    "start.json": "cb5193b15c9a6b2182100c66f5aea9a1e8fe2c48f46bd62a4941202c9040d2b3"
+  },
+  "inputs": {
+    "conv/reference/__init__.py": "c30676b503f790739e6cb119b53027edc03ed4d71b2b391ae5d4b4167e1de2e9",
+    "n4a/layout.py": "c4d26ca806547633af433058a68be83176a49626fbf8ef8fbb4048dc61c04715",
+    "n4b/arbiter/__init__.py": "2a1d0ee51b2a54cc75a3aefd5178a4b681f5d3b69989182e2f8d4a1b722c3411",
+    "n4b/arbiter/plan.py": "e3101afb85aabe58a1024554828b5c0a463770de5ac2c38c19fd36ccdb4105cc",
+    "n4b/audit.py": "d5afe92ae097278987c22aaa18a1e60d5992e4320be5edda4a102a8f9ce15479",
+    "n4b/board.py": "3edeae29a3c66611ca4b2d6e1cc101af530acfcc4de76fb27547a0479b22d108",
+    "n4b/cache/audit.py": "cea2a67288786a24626030cc4b9c1ae552157bbef0e4275a37c74ebc5045d5ca",
+    "n4b/cache/results.json": "696a17d56b5963aefa9c0810068cc26d6024bbc248f5030900ca51a94eb65b7f",
+    "n4b/faults.py": "134cf38254633c222aedd799889d18c36a5410b6970f7f433f4dba0c6e558688",
+    "n4b/firmware/control.S": "d463e58fabb2e4b64e4e3a429a1da5a7c48659b14d93c8ea99738a4cb1c33173",
+    "n4b/hardware/results.json": "64eead0837e0d0e5fd2477edc56406f55fccaf9a8d07e732b0e784b109c910d3",
+    "n4b/recovery.json": "bf9bdcf836691b9662b3cff8c5c2446bdca81b25c61a4f1899bf29b248cb1d9b",
+    "n4b/recovery.py": "ce046710590c03731eda49165cad7a44c4f1d41a0123f4c833adba4adf9019f7",
+    "n4b/results.json": "65b7006aa5c31069703c4c66680b90e723f3c2c73bfcf92d0d05769db3b94102",
+    "n5/inputs.json": "4d78d3b7d449f8bef87996d170e56b63c464de0b0922d200e287d8574578c748",
+    "n5/reference/results.json": "8f0066ec7fe237aaf469aa4265f71c2093e4d0be3b9dd0da1fd4221e882b7c90",
+    "n5/results.json": "70f4d6a4cd8c3df8b904d2dafad9fd37c34ff2185352b1d3056b5dd7cc61dd9f",
+    "r6c/firmware/link.ld": "1851552c633f14b846e275cb0168e391e96ce1f03e7caccba9b79383c4aa8caf"
+  },
+  "quick": true,
+  "runner": {
+    "__init__.py": "b76f0798321d20a4cab103d38bb67683bd1e5f51c3807f273e94a0bd855b93aa",
+    "__main__.py": "e8cf0118b63621827b763d0ac0544e0f11fff935b06ec9f98fbc96c43dec6be1",
+    "native.py": "a77106aa98120b492857c0689035eda5db0f3913c2ce1c792e97728cdc2a52e0",
+    "test_archive.py": "c987f8f5de606bdfc01af05581375297a48f9d0bbf27e7ccb8cea0246261e462",
+    "test_release.py": "f43757ca5c43682ca7535af741f3088ce01aa428ca58d6592722743cadf13f20"
+  },
+  "runner_revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "short": {
+    "poll": {
+      "attempts": [
+        {
+          "ack": 3095,
+          "base": 2147500032,
+          "clear": 297,
+          "error": 0,
+          "first_read": 111,
+          "first_write": 2461,
+          "job": 0,
+          "last_mask": 7,
+          "last_read_reply": 296,
+          "last_store": 2458,
+          "last_word": 14416142,
+          "last_write": 3056,
+          "reads": 82,
+          "response": 3057,
+          "start": 109,
+          "writes": 219
+        },
+        {
+          "ack": 6393,
+          "base": 2147502080,
+          "clear": 3595,
+          "error": 0,
+          "first_read": 3409,
+          "first_write": 5759,
+          "job": 1,
+          "last_mask": 7,
+          "last_read_reply": 3594,
+          "last_store": 5756,
+          "last_word": 10550786,
+          "last_write": 6354,
+          "reads": 82,
+          "response": 6355,
+          "start": 3407,
+          "writes": 219
+        }
+      ],
+      "cpu_wins": 20,
+      "dma_wins": 2,
+      "firmware": "aed53c563f46f9ee58a44e319feb0fe7a29f6b7afbf6865908877552a25f7774",
+      "guards": 2334,
+      "irq": [],
+      "memory_sha256": "c8224e7bcf36ebee6de2bcd4c1b229953dc7bfd62d91cc48c742ab1adfb4ebc7",
+      "mret": [],
+      "observation_faults": 0,
+      "phases": 15921,
+      "project": "40b694c983c35500df2ec42032780dfa136f7c13dc641d35a71ec38bab30609c",
+      "retired": 899,
+      "samples": 6937,
+      "scan": 1024,
+      "source_faults": 0,
+      "vector_sha256": "ec675d1bbcf2cd405c5a5fd545612a40e5c1e5715e03cbdb89c674cc0418791b"
+    }
+  },
+  "static_verified": true,
+  "status": "short_only",
+  "tools": {
+    "python": {
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "Python 3.14.4"
+    },
+    "time": {
+      "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+      "version": "time (GNU Time) UNKNOWN"
+    },
+    "xdl": {
+      "sha256": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "version": "xdl 1.0.0-rc.2"
+    }
+  },
+  "version": "xdl 1.0.0-rc.2"
+}
