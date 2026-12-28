@@ -31,7 +31,7 @@ def schedule(number):
 
 def summarize(rows):
     result = {}
-    for group in PAIRS:
+    for group in dict.fromkeys(r["group"] for r in rows):
         series = [row for row in rows if row["group"] == group]
         result[group] = {}
         for key in series[0]["a"]:
@@ -74,7 +74,7 @@ def host(cpu):
                 start=datetime.now(timezone.utc).isoformat(), load_start=os.getloadavg())
 
 
-def measure(binaries, cpu, rounds):
+def measure(binaries, cpu, rounds, *, lock_only=False):
     os.sched_setaffinity(0, {cpu})
     info = host(cpu)
     records, proof = [], {}
@@ -84,6 +84,8 @@ def measure(binaries, cpu, rounds):
         inputs = {str(p.relative_to(root)): digest(p) for p in sorted(root.rglob("*")) if p.is_file()}
         for number in range(-1, rounds):
             for group, order in schedule(number):
+                if lock_only and group != "lock":
+                    continue
                 data = dict(group=group, round=number, order=order)
                 for side in order:
                     version, mode = PAIRS[group][side == "b"]
@@ -98,7 +100,8 @@ def measure(binaries, cpu, rounds):
                     data[side] = cost
                 if number >= 0:
                     records.append(data)
-    require(proof["exact"] == proof["roots"], "different binding results")
+    if not lock_only:
+        require(proof["exact"] == proof["roots"], "different binding results")
     info["load_end"] = os.getloadavg()
     info["end"] = datetime.now(timezone.utc).isoformat()
     return dict(host=info, compilers={label: digest(path) for label, path in binaries.items()},
@@ -115,15 +118,19 @@ def save(path, result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--old", type=Path, required=True)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--old", type=Path)
+    selection.add_argument("--lock-only", action="store_true", help="repeat the paired project API calls only")
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--rounds", type=int, default=ROUNDS)
     parser.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))
     args = parser.parse_args()
     require(args.rounds >= 2 and args.rounds % 2 == 0, "use a positive even number of pairs")
-    compilers = dict(old=args.old.resolve(strict=True), new=args.candidate.resolve(strict=True))
-    result = measure(compilers, args.cpu, args.rounds)
+    compilers = dict(new=args.candidate.resolve(strict=True))
+    if args.old:
+        compilers["old"] = args.old.resolve(strict=True)
+    result = measure(compilers, args.cpu, args.rounds, lock_only=args.lock_only)
     save(args.out, result)
     print(json.dumps(result["summary"], indent=2))
 
