@@ -1,0 +1,28 @@
+{
+  "inventory": {
+    "adjacent_full": 0,
+    "adjacent_leaf": 3,
+    "distinct_mappings": 12,
+    "fixed_library_entry": 2,
+    "index_files": 33,
+    "logical_imports": 63,
+    "manifests": 10,
+    "mappings": 19,
+    "multi_index_directories": 5,
+    "prefix_suffix": 14,
+    "primitive_entries": [
+      "buffer.toml",
+      "cells.toml"
+    ],
+    "root_suffix": 7,
+    "std_indices": 14,
+    "target_selections": 9
+  },
+  "replay": {
+    "adjacent_differences": 256,
+    "explicit_binding_unchanged": true,
+    "missing_binding": "E_IMPORT",
+    "reverse_differences": 256,
+    "samples": 256
+  }
+}
