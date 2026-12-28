@@ -4,33 +4,34 @@ import subprocess
 from pathlib import Path
 
 from ..stage78lang.replay import call, require
-from . import HERE, Case, unpack
+from . import HERE, unpack
+from .checked import LIBRARY, roots, source
 
 SOURCES = {"Select": HERE.parent/"stage46b/Select.xdl", "Decode": HERE/"Decode.xdl"}
 
 
-def negatives(work: Path, compiler):
+def negatives(work: Path, compiler, checked=False):
     for src in SOURCES.values():
-        (work/src.name).write_bytes(src.read_bytes())
+        (work/src.name).write_text(source(src, checked))
     cases = (("Select", "N=0"), ("Select", "W=0"), ("Select", "N=17"),
              ("Decode", "N=0"), ("Decode", "N=65"))
     errors = {}
     root = compiler.parent/"stdlib"
     for name, param in cases:
         code = "E_PARAM" if param.endswith("=0") else "E_CONSTRAINT"
-        err = call(work, compiler, name+".xdl", "--library-root", root, "-P", param,
+        err = call(work, compiler, name+".xdl", *roots(compiler, checked), "-P", param,
                    "--emit", "signature", fails=True)
         require(code in err and name+".xdl:" in err and "(end column" in err, err)
         if code == "E_CONSTRAINT":
             require(name+".pick" in err, err)
-        errors[name+"/"+param] = err.replace(str(root), "stdlib")
+        errors[name+"/"+param] = err.replace(str(root), "stdlib").replace(str(LIBRARY), "library")
     return errors
 
 
-def mutate(work, compiler, orc, case, reverse):
+def mutate(work, compiler, orc, case, reverse, checked=False):
     path = work/SOURCES[case.name].name
-    canonical = SOURCES[case.name].read_text()
-    args = [path.name, "--library-root", compiler.parent/"stdlib"]
+    canonical = source(SOURCES[case.name], checked)
+    args = [path.name, *roots(compiler, checked)]
     for key, value in case.params.items():
         args += ["-P", f"{key}={value}"]
     if case.w:

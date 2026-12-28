@@ -11,6 +11,7 @@ from ..stage80extend import FORMATS
 from . import CASES, HERE, Case, compare, unpack
 from .faults import SOURCES, mutate, negatives
 from .guard import replace_valid
+from .checked import roots, source as read_source, verify_units
 
 
 def identify(compiler, orc):
@@ -48,10 +49,11 @@ def hardware(work, cmd, case, rows):
     return result
 
 
-def component(work, compiler, orc, case, guard=False):
+def component(work, compiler, orc, case, guard=False, *, checked=False):
+    require(not (guard and checked), "incompatible wrapper variants")
     source = SOURCES[case.name]
-    (work/source.name).write_text(replace_valid(source, case) if guard else source.read_text())
-    args = ["--library-root", compiler.parent/"stdlib"]
+    (work/source.name).write_text(replace_valid(source, case) if guard else read_source(source, checked))
+    args = roots(compiler, checked)
     for key, value in case.params.items():
         args.extend(["-P", f"{key}={value}"])
     cmd = [compiler, source.name, *args]
@@ -63,8 +65,7 @@ def component(work, compiler, orc, case, guard=False):
             require(sig[side][key]["type"] == ("bit" if key == "valid" else f"uint[{width}]"), sig)
     units = json.loads(call(work, *cmd, "--emit", "ir"))["definitions"]
     child = units[case.name]["instances"]["pick"]["definition"]
-    expected = "std$coding$$"+("XMux" if case.w else "XOneHotDecode")
-    require(units[child]["module"] == expected and units[child]["parameters"] == case.params, child)
+    verify_units(units, units[child], case, compiler, checked)
     widest = max(node["width"] for unit in units.values() for node in unit["nodes"])
     rows = [(bits, case.expect(bits)) for bits in case.inputs_text()]
     known = [(unpack(case.inputs, bits), unpack(case.outputs, want))
@@ -92,8 +93,9 @@ def component(work, compiler, orc, case, guard=False):
     if case.w == 65:
         return result
     cold = HERE/("Cold"+source.name)
-    if guard:
-        (work/cold.name).write_text(replace_valid(cold, case, cold=True))
+    if guard or checked:
+        text = replace_valid(cold, case, cold=True) if guard else read_source(cold, checked)
+        (work/cold.name).write_text(text)
         cold = work/cold.name
     pins = [(dict(clk=0, rst=0, mask=int("".join("1" if b == "x" else "0" for b in bits), 2),
                   payload=int(bits.replace("x", "0"), 2)), None) for bits, _ in rows]
@@ -103,12 +105,20 @@ def component(work, compiler, orc, case, guard=False):
     return result
 
 
-def faults(report, compiler, orc):
+def faults(report, compiler, orc, checked=False):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        report["errors"] = negatives(work, compiler)
-        report["faults"] = {case.name+"/"+label: mutate(work, compiler, orc, case, label == "reverse")
+        report["errors"] = negatives(work, compiler, checked)
+        report["faults"] = {case.name+"/"+label: mutate(work, compiler, orc, case, label == "reverse", checked)
                             for case in (Case(3, 2), Case(3)) for label in ("reverse", "invalid")}
+
+
+def tools():
+    versions = {}
+    for tool in ("yosys", "iverilog", "vvp"):
+        info = subprocess.run([tool, "-V"], check=True, capture_output=True, text=True, timeout=10)
+        versions[tool] = (info.stdout+info.stderr).splitlines()[0]
+    return versions
 
 
 def main():
@@ -125,10 +135,7 @@ def main():
         report["baseline"] = digest(HERE/"results.json")
     else:
         faults(report, compiler, orc)
-    report["tools"] = {}
-    for tool in ("yosys", "iverilog", "vvp"):
-        info = subprocess.run([tool, "-V"], check=True, capture_output=True, text=True, timeout=10)
-        report["tools"][tool] = (info.stdout+info.stderr).splitlines()[0]
+    report["tools"] = tools()
     for case in CASES:
         with TemporaryDirectory() as tmp:
             if args.guard and case.w == 65:
