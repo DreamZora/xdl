@@ -6,6 +6,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
+#[path = "fixtures/bank.rs"]
+mod bank;
+
 struct Bank(PathBuf);
 
 impl Bank {
@@ -14,11 +17,7 @@ impl Bank {
         fs::create_dir(&dir).unwrap();
         let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
         fs::copy(source.join("Bank.xdl"), dir.join("Bank.xdl")).unwrap();
-        fs::create_dir(dir.join("package")).unwrap();
-        for item in fs::read_dir(source.join("local")).unwrap() {
-            let item = item.unwrap();
-            fs::copy(item.path(), dir.join("package").join(item.file_name())).unwrap();
-        }
+        bank::copy_package(&source, &dir.join("package"));
         Self(dir)
     }
 
@@ -66,6 +65,32 @@ impl Bank {
 impl Drop for Bank {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+#[cfg(not(feature = "full-product"))]
+#[test]
+fn the_original_package_requires_full_product() {
+    let sample = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
+    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .env_clear()
+        .current_dir(sample)
+        .args([
+            "Bank.xdl",
+            "--extension",
+            "local",
+            "--device",
+            "lab",
+            "--emit",
+            "binding",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(result.status.code(), Some(1));
+    assert!(result.stdout.is_empty());
+    let reason = String::from_utf8(result.stderr).unwrap();
+    for expected in ["Multiply.xdl", "E_CALL", "umul/2"] {
+        assert!(reason.contains(expected), "{reason}");
     }
 }
 

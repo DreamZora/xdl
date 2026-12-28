@@ -404,7 +404,7 @@ mod tests {
         let build = design(&[(
             "logic.xdl",
             "module Pair(in a: bit, in b: bit, out x: bit, out y: bit) {
-            let mixed: bit = a ^ b
+            let mixed = a ^ b
             drive x = mixed | a
             drive y = !b
         }",
@@ -531,7 +531,7 @@ mod tests {
             ("en ? tag : delayed", "en ? delayed : delayed"),
             ("drive y = delayed", "drive y = tag"),
             ("drive y = delayed", "drive y = last"),
-            ("next first = en ? a : first", "let tap: uint[2] = a\n                next first = en ? tap : first"),
+            ("next first = en ? a : first", "let tap = a\n                next first = en ? tap : first"),
             ("next first =", "reg extra: uint[2] = 0\n                next extra = a\n                next first ="),
         ] {
             let err = check(&code.replace(from, to), &spec).unwrap_err();

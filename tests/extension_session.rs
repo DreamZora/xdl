@@ -6,6 +6,9 @@ use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
 
+#[path = "fixtures/bank.rs"]
+mod bank;
+
 const TOP: &str = r#"import local.logic as U
 module Top(in d: bit, out y: bit) {
     inst u = U.Pass(d = d)
@@ -313,7 +316,8 @@ fn explicit_top_and_libs_cannot_launder_package_sources() {
 fn cli_lock_and_stateful_models_replay_in_both_clock_modes() {
     let files = Files::new("edges");
     let sample = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
-    let extension = sample.join("local");
+    let extension = files.0.join("bank package");
+    bank::copy_package(&sample, &extension);
     let issued = Command::new(env!("CARGO_BIN_EXE_xdl"))
         .current_dir(&files.0)
         .env_clear()
