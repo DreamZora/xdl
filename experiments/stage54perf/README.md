@@ -45,3 +45,18 @@ python3 -m experiments.stage54perf \
 `python3 -m experiments.stage54perf.audit --compiler "$work/4325f221/target/release/xdl" --scopes` 用 Linux strace 独立检查两次 V1 请求和 Python 层文件打开次数，需支持 `AT_SYMLINK_NOFOLLOW` 的追踪输出。另核对撤去依赖后的拒绝、修改成员后的锁失效与还原恢复。计时运行不加载探针。初次数据来自 `0623d246` 的 Rust 源码、 `17f1f288` 的工程工具和 `a7ccb7fc` 的计时入口。复现初版需要去掉 `--scopes`，在单独目录取出相应修订的 `xdl_tools` 与当前的测试目录及 `experiments/stage51timing/Product.xdl`。Python 打开次数只计算工作区中通过 `Path.open` 读取的文件，不含 Rust 子进程。
 
 合并数据对应 Rust `4325f221` 与工程层 `e866ed04`。两次独立启动同一命令分别生成 `scopes/main.json` 和 `scopes/recheck.json`。完整命令里的 `--out` 自选新路径，避免覆盖已提交样本。额外定位用 `python3 -m experiments.stage54perf.isolate --compiler "$work/4325f221/target/release/xdl" --cpu 8`。在一个已热的会话里，三种输入顺序的六种排列各跑两轮。每次连续 8 个错误请求，组内及组间依次取中位数。首次错误和后续重复错误分开判断。实际使用时指定本机允许的逻辑核。
+
+## 只复测工程工具
+
+`identity/` 对应工程层 `e60f1169`。Rust 仍用 `4325f221`，只重复工作区解析和验锁。以下命令沿用前面构建的候选程序。归档使用逻辑核 8，运行时按本机可用核选择。故障探针另需支持硬链接和目录符号链接的临时文件系统。
+
+```sh
+compiler="$work/4325f221/target/release/xdl"
+for run in main recheck; do
+    python3 -m experiments.stage54perf --lock-only --candidate "$compiler" --cpu 8 \
+        --out "$work/lock-$run.json"
+done
+python3 -m experiments.stage54perf.audit --lock-only --compiler "$compiler"
+```
+
+常规配对使用完全相同的输入。额外故障探针临时收窄公开包范围，将调用方的私有依赖经未登记的硬链接引入，检查工程工具给出的失败原因。随后保留目录中的硬链接，恢复原始导入和清单，要求原锁重新通过。另查含符号链接的父路径归一。故障注入与恢复均在计时外。
