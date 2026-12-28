@@ -2,6 +2,7 @@
 from copy import deepcopy
 import unittest
 
+from ..stage72mcu import expected, check
 from . import CHANGED, MASK, RC1, ROOT, VERSION, digest, encode, read, verify_evidence, verify_quick
 
 
@@ -52,20 +53,31 @@ class Trial(unittest.TestCase):
         sha = meta["compiler"]
         base = dict(compiler_sha256=sha, static_verified=True, version="xdl "+VERSION, quick=True)
         mcu = dict(base, runs={"short": read(ROOT / "stage72mcu/candidate/results.json")["runs"]["short"]})
+        short = expected("short", sha, base["version"], None)
+        mcu["runs"]["short"].update(checked_sha256=check("short", short, sha, base["version"]),
+                                     report_sha256=digest(encode(short)))
         npu = dict(base, status="short_only", engine="interpreter",
                    short=read(ROOT / "stage72npu/rc.json")["short"])
         fpga = dict(quick=True, binary=dict(sha256=sha, static=True, version=base["version"]),
                     package={k: meta[k] for k in ("commit", "version", "channel", "compiler", "sha256")},
                     short=dict(read(ROOT / "stage72fpga/candidate/results.json")["short"], compiler=sha))
-        verify_quick(meta, mcu, npu, fpga)
+        verify_quick(meta, mcu, npu, fpga, short)
         with self.assertRaises(ValueError):
-            verify_quick(meta, dict(mcu, compiler_sha256="b"*64), npu, fpga)
+            verify_quick(meta, dict(mcu, compiler_sha256="b"*64), npu, fpga, short)
         with self.assertRaises(ValueError):
-            verify_quick(meta, dict(mcu, runs={}), npu, fpga)
+            verify_quick(meta, dict(mcu, runs={}), npu, fpga, short)
         with self.assertRaises(ValueError):
-            verify_quick(meta, mcu, dict(npu, short={}), fpga)
+            verify_quick(meta, mcu, dict(npu, short={}), fpga, short)
         with self.assertRaises(ValueError):
-            verify_quick(meta, mcu, npu, dict(fpga, quick=False))
-        del fpga["short"]["firmware"]["irq"]
+            verify_quick(meta, mcu, npu, dict(fpga, quick=False), short)
+        missing = deepcopy(fpga)
+        del missing["short"]["firmware"]["irq"]
         with self.assertRaises(ValueError):
-            verify_quick(meta, mcu, npu, fpga)
+            verify_quick(meta, mcu, npu, missing, short)
+        wrong = deepcopy(mcu)
+        wrong["runs"]["short"]["checked_sha256"] = "stale"
+        with self.assertRaisesRegex(ValueError, "R7 cache"):
+            verify_quick(meta, wrong, npu, fpga, short)
+        short["tools"]["xdl_sha256"] = "stale"
+        with self.assertRaisesRegex(ValueError, "xdl_sha256"):
+            verify_quick(meta, mcu, npu, fpga, short)

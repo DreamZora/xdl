@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..stage51.kit import unique
 from ..stage72 import digest, encode, require
+from ..stage72mcu import check as check_mcu
 
 ROOT = Path(__file__).resolve().parents[1]
 RC1 = ROOT / "stage77/rc1"
@@ -48,7 +49,7 @@ def verify_evidence(commit, meta, release, cross, isolation):
             and meta["rejected"] == original["intentional_errors"], "isolated replay")
 
 
-def verify_quick(meta, mcu, npu, fpga):
+def verify_quick(meta, mcu, npu, fpga, short):
     """Check the three smoke runs separately from the mandatory full-suite records."""
     sha = meta["compiler"]
     for report in (mcu, npu, fpga):
@@ -57,8 +58,13 @@ def verify_quick(meta, mcu, npu, fpga):
         require(report["compiler_sha256"] == sha and report["static_verified"] is True
                 and report["version"] == "xdl " + VERSION, "quick compiler")
     ref = read(ROOT / "stage72mcu/candidate/results.json")["runs"]["short"]
-    require(set(mcu["runs"]) == {"short"} and all(mcu["runs"]["short"][key] == ref[key]
-            for key in ("status", "checked_sha256", "reference")), "R7 cache")
+    # The R7 check digest includes the actual compiler, including for identical traces.
+    checked = check_mcu("short", short, sha, mcu["version"])
+    require(set(mcu["runs"]) == {"short"}, "R7 short run")
+    run = mcu["runs"]["short"]
+    require(all(run[key] == ref[key] for key in ("status", "reference"))
+            and run["checked_sha256"] == checked and run["report_sha256"] == digest(encode(short)),
+            "R7 cache")
     require(npu["status"] == "short_only" and npu["engine"] == "interpreter"
             and npu["short"] == read(ROOT / "stage72npu/rc.json")["short"], "N4b poll")
     require(fpga["package"] == {k: meta[k] for k in ("commit", "version", "channel", "compiler", "sha256")}

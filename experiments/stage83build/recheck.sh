@@ -25,5 +25,6 @@ python3 -m experiments.stage71kit.mismatch --revision "$rev" \
     > "$out/mismatch.log"
 echo "Two builds and wrong-version checks passed"
 (cd "$two/tree" && sh "$run" quick "$two") > "$out/quick.log" 2>&1
-python3 -m experiments.stage83build "$rev" "$one" "$two" "$rc1" --quick > "$out/results.json"
+python3 -m experiments.stage83build "$rev" "$one" "$two" "$rc1" --quick > "$out/results.json.tmp"
+mv "$out/results.json.tmp" "$out/results.json"
 echo "Smoke reports verified. See $out/results.json"

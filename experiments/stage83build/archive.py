@@ -8,6 +8,7 @@ from . import MASK, RC1, read, verify_evidence, verify_quick
 
 FILES = {
     "results.json": "results.json",
+    "short.json": "two/mcu-short/short.json",
     "mismatch.log": "mismatch.log",
     "isolation.json": "one/dist/isolation.json",
     "release.json": "one/dist/kit/release.json",
@@ -45,7 +46,7 @@ def audit(root):
     ], "missing executable mismatch")
     reports = {k: root / f"{k}.json" for k in ("mcu", "npu", "fpga")}
     require(record["quick"] == {k: digest(p.read_bytes()) for k, p in reports.items()}, "quick receipts")
-    verify_quick(meta, **{k: read(p) for k, p in reports.items()})
+    verify_quick(meta, short=read(root / "short.json"), **{k: read(p) for k, p in reports.items()})
     return record
 
 

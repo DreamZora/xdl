@@ -39,7 +39,8 @@ def pair(first, second, old, commit, *, quick):
     report = dict(baseline=package(old), builds=results)
     if quick:
         paths = {name: second / f"{name}-short/results.json" for name in ("mcu", "npu", "fpga")}
-        verify_quick(meta, **{k: read(path) for k, path in paths.items()})
+        verify_quick(meta, short=read(second / "mcu-short/short.json"),
+                     **{k: read(path) for k, path in paths.items()})
         report["quick"] = {k: digest(path.read_bytes()) for k, path in paths.items()}
     return report
 
