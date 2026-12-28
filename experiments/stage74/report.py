@@ -103,4 +103,7 @@ def check(out):
     with TemporaryDirectory() as tmp:
         for name, _, _, meta, _, _ in fixtures(Path(tmp), Path(__file__)):
             require(meta == data["cases"][name]["input"], f"{name} inputs changed")
+    if (out / "support.json.gz").is_file():
+        from .support import check as check_support
+        check_support(out)
     print(len(report), "workloads,", data["rounds"], "paired rounds checked")

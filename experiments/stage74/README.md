@@ -9,7 +9,7 @@
 - 正式配对每组至少七轮，基线和候选按轮次正反交错，另跑同机重复基线估计波动。保留逐轮数据，中位数用排序中点，P95 取向上整秩。短跑只用于定位。收益必须高于同机基线波动，核对错误、重复性、尾延迟和资源回归。先保持解释器默认，ORC 若要改选择须另过 [7d.4](../../docs/stage-7d4.md#测量与判定) 的两轮相邻档判据。
 - 负例应拒绝错预期、缺或多行、错引擎、遗漏一轮、错误摘要、错误计划复用和被修改的产物。每版外部检查强度相同。正式结果同时保留未执行与不稳定项。
 
-计划入口为 `python3 -m experiments.stage74 --compiler "$old" --candidate "$new" --cpu 13 --out "$fresh_dir"`。同时传入两份对应的探针，用 `--check` 复核归档。未传候选的单次测量仅供定位。
+入口为 `python3 -m experiments.stage74 --compiler "$old" --candidate "$new" --cpu 13 --out "$fresh_dir"`。同时传入两份对应的探针，用 `--check` 复核归档。未传候选的单次测量仅供定位。
 
 ## 试验边界与配对
 
@@ -18,3 +18,18 @@
 每一轮将预览、候选和重复预览三份测量轮换，六轮遍历所有次序。七轮分别报告 P50、P95（七轮时即最大值），并按每轮候选相对预览的百分比取中位数，重复预览的相对偏差绝对值中位数作为波动参考。每组只绑定一个逻辑 CPU，可以用 `--cpu 11,12,13,14` 把不同组分给不同物理核。并行运行其他负载仍会影响时钟和尾延迟。
 
 新进程测量包含 GNU time 启动和采集峰值的成本，V1 峰值采用 Linux VmHWM。双 RTL 用两次输出、map 和一次核对的进程时间之和。四份输出用四次输出、netmap 和一次核对之和，不计额外生成的双 RTL map。单独报告两个核对步骤。各路径的文件摘要检查和实验记录写入均在计时外。打包输入以探针的 kernel_ns 为准，探针内的批量编码与 CLI 流式编码不同。
+
+## 从仓库根复测
+
+使用 Python 3.11+、Rust 1.99、GNU time、Linux、Yosys 0.52、OpenSTA 2.0.17 和 [67d 三角 Liberty](../../docs/stage-67area.md#从仓库根复测)。从源码树构建两个对应的探针，两个正式 CLI 均从各自的交付包取出。替换为试验补丁时，从 `508d14f1` 另取源码副本，在副本应用 `trial.patch`。在其根目录使用 `RUSTFLAGS="-C target-feature=+crt-static --remap-path-prefix=$PWD=." cargo build --release --locked --bin xdl --target x86_64-unknown-linux-gnu -j4`。测量对象为 `target/x86_64-unknown-linux-gnu/release/xdl`。
+
+```sh
+python3 -m unittest discover -s experiments/stage74 -t .
+python3 -m experiments.stage74probe --srcdir "$base_src" --out "$work/base"
+python3 -m experiments.stage74probe --srcdir "$trial_src" --out "$work/test"
+sh experiments/stage74/recheck.sh "$base" "$work/base/release/examples/stage74" \
+    "$trial" "$work/test/release/examples/stage74" "$work/results"
+python3 -m experiments.stage74 --check "$work/results/runs"
+```
+
+设置 `REPLAY_CPUS` 为一组逗号分隔的可用逻辑核，`MAP_CPU` 和 `EDIT_CPU` 各用一个核。三者默认分别为 11～14、7 和 9。脚本依次复跑两个程序的完整工程、探针、三角时序、映射、主测、编辑与同版重复。首次采集各任务独立执行，有其他任务同机运行。报告按实际二进制摘要比对。归档的 `runs.json.gz` 记录原始配对和文件摘要，`summary.json` 各项按 P50、P95 排列，`support.json.gz` 含硬件、全轨迹和故障对照。映射中的绝对来源路径会随运行位置改变，逐字节对比只在同一次运行内进行。
