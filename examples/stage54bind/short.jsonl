@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"en_l":0,"en_r":0,"d_l":1,"d_r":0,"a":7,"b":9},"expect":{"q_l":0,"q_r":0,"grant":0,"product":63}}
+{"inputs":{"rst":0,"en_l":1,"en_r":0,"d_l":1,"d_r":1,"a":255,"b":255},"before":{"q_l":0,"q_r":0,"grant":0,"product":65025},"expect":{"q_l":1,"q_r":0,"grant":1,"product":65025}}
+{"inputs":{"rst":0,"en_l":0,"en_r":1,"d_l":0,"d_r":1,"a":0,"b":255},"before":{"q_l":1,"q_r":0,"grant":1,"product":0},"expect":{"q_l":1,"q_r":1,"grant":0,"product":0}}
+{"inputs":{"rst":1,"en_l":0,"en_r":0,"d_l":1,"d_r":1,"a":15,"b":16},"before":{"q_l":1,"q_r":1,"grant":0,"product":240},"expect":{"q_l":0,"q_r":0,"grant":0,"product":240}}

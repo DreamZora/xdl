@@ -1,0 +1,50 @@
+{
+  "compiler": "4c4ff0abd8fbbbb2522213ac1b72ce26a8a3567b6b801e3538db9fcfd6835de3",
+  "modules": 554,
+  "tests": 2317,
+  "complete": true,
+  "groups": [
+    {
+      "log": "0.log",
+      "modules": 93,
+      "exit": 0,
+      "tests": 387,
+      "complete": true
+    },
+    {
+      "log": "1.log",
+      "modules": 93,
+      "exit": 0,
+      "tests": 383,
+      "complete": true
+    },
+    {
+      "log": "2.log",
+      "modules": 92,
+      "exit": 0,
+      "tests": 387,
+      "complete": true
+    },
+    {
+      "log": "3.log",
+      "modules": 92,
+      "exit": 0,
+      "tests": 396,
+      "complete": true
+    },
+    {
+      "log": "4.log",
+      "modules": 92,
+      "exit": 0,
+      "tests": 347,
+      "complete": true
+    },
+    {
+      "log": "5.log",
+      "modules": 92,
+      "exit": 0,
+      "tests": 417,
+      "complete": true
+    }
+  ]
+}
