@@ -1,0 +1,12 @@
+import checked.select as C
+
+module Select(
+    in words: uint[25], in index: uint[3],
+    out data_out: uint[5], out valid: bit,
+    in tag: uint[3], out echo: uint[3]
+) {
+    inst pick = C.XMux[N = 5, W = 5](words = words, index = index)
+    drive data_out = pick.data_out
+    drive valid = pick.valid
+    drive echo = tag
+}

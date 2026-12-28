@@ -1,0 +1,15 @@
+module Decode(
+    in index: uint[4],
+    out one_hot: uint[9], out valid: bit,
+    in tag: uint[3], out echo: uint[3]
+) {
+    let bits01 = cat(index == 1, index == 0)
+    let bits23 = cat(index == 3, index == 2)
+    let bits45 = cat(index == 5, index == 4)
+    let bits67 = cat(index == 7, index == 6)
+    let lo = cat(bits23, bits01)
+    let hi = cat(bits67, bits45)
+    drive one_hot = cat(index == 8, cat(hi, lo))
+    drive valid = !(bit_at(index, 3) & (bit_at(index, 2) | bit_at(index, 1) | bit_at(index, 0)))
+    drive echo = tag
+}
