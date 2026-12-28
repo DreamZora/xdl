@@ -32,6 +32,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+改[时序包](docs/stage-57.md)复跑长周期、真实负裕量和漏路径反例，按原始路径时间与报告逐项核对。改[多路流水绑定](docs/stage-58.md)须覆盖暂停、复位和逐级移出。改[器件映射](docs/stage-59.md)须对照逐级声明和移位写法。外部工具成功退出、末尾结构检查通过仍可能产生恒零输出，须核对真实驱动和独立轨迹。
+
 改[原生扩展](docs/stage-55.md)先跑 `cargo test --locked --test extension_scope --test extension_session --test extension_binding`，再按[联合复测](docs/stage-55.md#55d-验收与复测)检查隔离交付、锁互认、双 RTL 与独立物理模型。`--device` 随仿真请求只校验绑定并执行 XDL 行为，不能据此判定外部模型通过。
 
 改[源码根或来源图](docs/stage-54roots.md)先跑 `cargo test --locked --test library_roots --test source_graph`。改[工程扩展](docs/stage-54project.md)用 `python3 -m unittest discover -s experiments/stage54project -t .`，再按[合并复测](docs/stage-54.md#合并复测)验证。新增原语用[显式包](docs/stage-54contract.md)，不要在核心、命令分发器或标准库按厂商加分支。分开检查源码权限、物理引脚和数字模型，功能等价也可能掩盖错接。
