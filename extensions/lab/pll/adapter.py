@@ -116,6 +116,9 @@ def compile_unit(project, role, cfg, compiler, work):
         v == "reset" or (type(v) is int and v in (0,1)) for v in pins.values()), "E_INPUTS", name)
     if role == "sink":
         check(cfg["probe"] in outputs, "E_PROBE", cfg["probe"])
+        domain = sig["domains"].get(outputs[cfg["probe"]]["domain"], {})
+        check(domain.get("clock") == clock and domain.get("edge") == "rising",
+              "E_PROBE_DOMAIN", f"{name}.{cfg['probe']} requires rising({clock})")
     return dict(module=name, inputs=list(inputs), outputs=list(outputs), cfg=cfg,
                 period=int(period), sources=clk["sources"],
                 files={os.path.relpath(f,root):digest(f) for f in (source,*libs)})
