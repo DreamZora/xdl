@@ -1,0 +1,291 @@
+{
+  "absent": "E_IMPORT",
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "conflict": "E_LIBRARY",
+  "history": {
+    "budget": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "92d1955db0ef8d7a5808685f7fc9d5a29916b51f562ab06fa771cc52f38cedc6",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [],
+      "plan_reused": true,
+      "rebuilt": [
+        "@root"
+      ],
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "budget_back": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [],
+      "plan_reused": true,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "error": {
+      "code": "E_NAME",
+      "event": null,
+      "instance": "Capture.filter.compare",
+      "message": "unknown or unreadable value missing in signal$level$$Threshold {} in instance Capture.filter.compare called from measure/Measure.xdl:10:14",
+      "params": {},
+      "primary": {
+        "column": 27,
+        "end_column": 34,
+        "file": "measure/lib/signal/Threshold.xdl",
+        "line": 2
+      },
+      "secondary": {
+        "column": 14,
+        "end_column": 21,
+        "file": "measure/Measure.xdl",
+        "line": 10
+      }
+    },
+    "error_back": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [],
+      "plan_reused": true,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": false,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "image": {
+      "artifacts": {
+        "ir": "ad8a8a64787e6e074dc0b4f22f0c4e4f0c4d16afd8eb7c58ea04ac977d388c36",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "bb6d7eff42ee2cb2b86121b17c4ef5c148aabc4e90da5077d35b172c1d3c6847",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "42d014ae1ad8703de1f6cecf1a89066b4b79084bd26ad700b8fde4518bc7bc1a"
+      },
+      "definitions": [
+        "Measure",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [
+        "measure",
+        "@root"
+      ],
+      "rtl": {
+        "sv": 1034,
+        "v": 1034
+      },
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "5480cc5c42b85ea90460262465e597c9f3d3116c7eadca6d5242b1c39e50f8c2"
+    },
+    "image_back": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [
+        "Measure",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "initial": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [
+        "signal$level$$Threshold",
+        "Measure",
+        "stream$slot$$Buffer",
+        "Events",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [
+        "events",
+        "measure",
+        "@root"
+      ],
+      "rtl": {
+        "sv": 1034,
+        "v": 1034
+      },
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "relocate": {
+      "artifacts": {
+        "ir": "5ec921fe2996e85215ac9beae9eac37452c308f14b44ae74f3603cacb7cfbf50",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "e45e59a29025d8260020773153554484b4fe581f255b74cc78c5ec6aa0d3ff0c",
+        "timing": "a4fc829056b641cb576e7684cc9aed0b6c2f436a562047aabaef8fc1f27bacf7",
+        "v": "1e34b3179b745b54d0044d4ae4377885c8b5f8fddf931a79491e493075bd1fd2"
+      },
+      "definitions": [
+        "stream$slot$$Buffer",
+        "Events",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [
+        "events",
+        "@root"
+      ],
+      "rtl": {
+        "sv": 1034,
+        "v": 1034
+      },
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "621c457b6722619e6b3b59687ad0dd1d771ce24da207785236c3c4b66b7b650d"
+    },
+    "relocate_back": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [
+        "stream$slot$$Buffer",
+        "Events",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "repeat": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [],
+      "plan_reused": true,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": false,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    },
+    "strict": {
+      "artifacts": {
+        "ir": "2852dbb57f6685877782902a5bdc7244efde592e70ccf52e787687822d2f9a29",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "599d7d828a345c929eb97ad760f9f05001dad7c8506f3da3224306ffdcec8bb9",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "86936edbbc56464a7a3ac40a524f89ab44f80dcfffe19cfcdc092cf06581ad80"
+      },
+      "definitions": [
+        "signal$level$$Threshold",
+        "Measure",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [
+        "measure",
+        "@root"
+      ],
+      "rtl": {
+        "sv": 1034,
+        "v": 1034
+      },
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "9e0cc533f9a76e9e96c300056d826f630a764d3bb5e8ba72b7a37a140ba26303"
+    },
+    "strict_back": {
+      "artifacts": {
+        "ir": "b5a74ccf62b296aeba985bd4a4a3282c120a6e7825e6dc458a019d3db1bb9d7a",
+        "signature": "f901f70450af2c4b388fef0f89ee98bbe9412535a9bea0357252a57c37fb7045",
+        "sv": "383f86d32aafe0cf1c1692041b6d9ac748341d215bb3cec950e5272855f442b2",
+        "timing": "7ec7a424fb90b010d8b42518edb1f26799028162f3811a25479d51e86bfcfd03",
+        "v": "09219ff9c11d547f836fa6dd9c996fa262e37f815993d107b5f1974f605d3da2"
+      },
+      "definitions": [
+        "signal$level$$Threshold",
+        "Measure",
+        "Capture"
+      ],
+      "plan_reused": false,
+      "rebuilt": [],
+      "samples": 1034,
+      "timing_rebound": true,
+      "trace": "4eedb189e9e270a851d0d0278674b6469005c5647e363aa10499c189ea1ee1cf"
+    }
+  },
+  "lock": "a20d6428e3c8e6c4cac8789aa44ac30887acbaa68a5fd2e23f4a658ac670a71a",
+  "sequence": [
+    "initial",
+    "repeat",
+    "strict",
+    "strict_back",
+    "image",
+    "image_back",
+    "budget",
+    "budget_back",
+    "error",
+    "error_back",
+    "relocate",
+    "relocate_back"
+  ],
+  "stale": {
+    "error": [
+      "packages",
+      "measure",
+      "sha256",
+      "measure/lib/signal/Threshold.xdl"
+    ],
+    "image": [
+      "packages",
+      "measure",
+      "images",
+      "LIMITS",
+      "sha256"
+    ],
+    "relocate": [
+      "packages",
+      "events",
+      "bindings"
+    ],
+    "strict": [
+      "packages",
+      "measure",
+      "sha256",
+      "measure/lib/signal/Threshold.xdl"
+    ]
+  }
+}
