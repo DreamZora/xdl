@@ -45,7 +45,7 @@ def replay(folder, exe, project, replies):
             rss, peak = memory(proc)
             require(replies.setdefault(step, raw.decode()) == raw.decode(), "changed response")
             events[step] = [rss, peak]
-        finish(proc, True)
+        finish(proc, "loop" in project)
     return events
 
 
