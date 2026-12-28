@@ -1,0 +1,150 @@
+{
+  "bound": "0101010101010101001100110011001100001111000011110000000011111111",
+  "cells_sha256": "10f8afc61bf708949ebf238294327dce95eaa68919bb0ab5938d40f24e39d15e",
+  "compensated": {
+    "INIT": "1111111100000000111100001111000011001100110011001010101010101010",
+    "O": "active",
+    "cell": "LUT6",
+    "instance": "pick.physical",
+    "miswired": [
+      "I1",
+      "I2",
+      "I4",
+      "I5"
+    ],
+    "pins": {
+      "I0": "flags[0]",
+      "I1": "flags[2]",
+      "I2": "flags[1]",
+      "I3": "flags[3]",
+      "I4": "index[1]",
+      "I5": "index[0]"
+    },
+    "trace": "0101010101010101001100110011001100001111000011110000000011111111"
+  },
+  "compiler_sha256": "d513583644baff91fc0e738eae3c933f3a32c03f5c304f0d129264063d4bd8e1",
+  "initial_error": "E_NAME: expected an identifier, got channel (reserved word). Try 'channel_data' and check callers of this port (end column 47)",
+  "initial_source_sha256": "d17889ca3848c8d693334667b82fbdcaa8f99f784a10b70c4de8967bd86db225",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "model": "0101010101010101001100110011001100001111000011110000000011111111",
+  "restored": true,
+  "simulation": {
+    "checked": 64,
+    "engine": "interpreter",
+    "samples": 64,
+    "status": "ok"
+  },
+  "swaps": {
+    "I0_I1": {
+      "first_address": 1,
+      "mismatches": 16,
+      "trace": "0011001100110011010101010101010100001111000011110000000011111111",
+      "verify_case": 4
+    },
+    "I0_I2": {
+      "first_address": 1,
+      "mismatches": 16,
+      "trace": "0000111100001111001100110011001101010101010101010000000011111111",
+      "verify_case": 4
+    },
+    "I0_I3": {
+      "first_address": 1,
+      "mismatches": 16,
+      "trace": "0000000011111111001100110011001100001111000011110101010101010101",
+      "verify_case": 4
+    },
+    "I0_I4": {
+      "first_address": 1,
+      "mismatches": 16,
+      "trace": "0001000100010001101110111011101100001010010111110000101001011111",
+      "verify_case": 1
+    },
+    "I0_I5": {
+      "first_address": 1,
+      "mismatches": 16,
+      "trace": "0000010100000101001000100111011110101111101011110010001001110111",
+      "verify_case": 2
+    },
+    "I1_I2": {
+      "first_address": 18,
+      "mismatches": 16,
+      "trace": "0101010101010101000011110000111100110011001100110000000011111111",
+      "verify_case": 9
+    },
+    "I1_I3": {
+      "first_address": 18,
+      "mismatches": 16,
+      "trace": "0101010101010101000000001111111100001111000011110011001100110011",
+      "verify_case": 9
+    },
+    "I1_I4": {
+      "first_address": 3,
+      "mismatches": 16,
+      "trace": "0100010001000100011101110111011100001100001111110000110000111111",
+      "verify_case": 5
+    },
+    "I1_I5": {
+      "first_address": 3,
+      "mismatches": 16,
+      "trace": "0100011101000111000000000011001101000111010001111100110011111111",
+      "verify_case": 3
+    },
+    "I2_I3": {
+      "first_address": 36,
+      "mismatches": 16,
+      "trace": "0101010101010101001100110011001100000000111111110000111100001111",
+      "verify_case": 18
+    },
+    "I2_I4": {
+      "first_address": 5,
+      "mismatches": 16,
+      "trace": "0101001101010011010100110101001100000000000011111111000011111111",
+      "verify_case": 3
+    },
+    "I2_I5": {
+      "first_address": 5,
+      "mismatches": 16,
+      "trace": "0101000001010000001100000011111101011111010111110011000000111111",
+      "verify_case": 6
+    },
+    "I3_I4": {
+      "first_address": 9,
+      "mismatches": 16,
+      "trace": "0101010100110011010101010011001100001111000000000000111111111111",
+      "verify_case": 5
+    },
+    "I3_I5": {
+      "first_address": 9,
+      "mismatches": 16,
+      "trace": "0101010100001111001100110000000001010101000011110011001111111111",
+      "verify_case": 6
+    },
+    "I4_I5": {
+      "first_address": 18,
+      "mismatches": 16,
+      "trace": "0101010101010101000011110000111100110011001100110000000011111111",
+      "verify_case": 9
+    }
+  },
+  "synthesis": {
+    "INIT": "1111111100000000111100001111000011001100110011001010101010101010",
+    "O": "active",
+    "cell": "LUT6",
+    "instance": "pick.physical",
+    "miswired": [],
+    "pins": {
+      "I0": "flags[0]",
+      "I1": "flags[1]",
+      "I2": "flags[2]",
+      "I3": "flags[3]",
+      "I4": "index[0]",
+      "I5": "index[1]"
+    },
+    "trace": "0101010101010101001100110011001100001111000011110000000011111111"
+  },
+  "verify": {
+    "cases": 64,
+    "status": "passed"
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
