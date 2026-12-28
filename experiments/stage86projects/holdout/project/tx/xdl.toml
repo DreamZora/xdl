@@ -1,0 +1,11 @@
+version = 1
+top = "SendCommand"
+source = "SendCommand.xdl"
+library_roots = ["lib"]
+
+[package]
+name = "tx"
+version = "1.0.0"
+
+[libraries]
+"symbols.frame" = "format/index.xdl"

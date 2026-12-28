@@ -1,0 +1,7 @@
+import symbols.parity as Check
+
+module Encode(in payload: uint[8], out frame: uint[11]) {
+    inst parity = Check.Even(d = payload)
+    let zero_bit: bit = 0
+    drive frame = cat(cat(!zero_bit, parity.p), cat(payload, zero_bit))
+}

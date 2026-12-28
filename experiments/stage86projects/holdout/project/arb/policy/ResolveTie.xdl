@@ -1,0 +1,3 @@
+module ResolveTie(in a: bit, in b: bit, out choose_b: bit) {
+    drive choose_b = b & !a
+}

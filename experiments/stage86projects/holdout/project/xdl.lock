@@ -1,0 +1,176 @@
+{
+  "dependencies": [
+    "arb",
+    "tx"
+  ],
+  "format": "xdl-lock-v1",
+  "packages": {
+    "arb": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "broker.priority",
+          "library": "PolicyCells",
+          "line": 1,
+          "local": "Policy",
+          "path": "arb/policy/index.xdl",
+          "source": "arb/PickCommand.xdl"
+        },
+        {
+          "column": 8,
+          "key": "broker.data",
+          "library": "Buses",
+          "line": 2,
+          "local": "Bus",
+          "path": "arb/lib/broker/data.xdl",
+          "source": "arb/PickCommand.xdl"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "arb/lib/broker/Route.xdl": {
+          "key": "broker.data",
+          "kind": "module",
+          "library": "Buses",
+          "name": "Route",
+          "public": true
+        },
+        "arb/lib/broker/data.xdl": {
+          "key": "broker.data",
+          "kind": "library",
+          "library": "Buses",
+          "name": "Buses",
+          "public": true
+        },
+        "arb/policy/Arbitrate.xdl": {
+          "key": "broker.priority",
+          "kind": "module",
+          "library": "PolicyCells",
+          "name": "Arbitrate",
+          "public": true
+        },
+        "arb/policy/ResolveTie.xdl": {
+          "key": "broker.priority",
+          "kind": "module",
+          "library": "PolicyCells",
+          "name": "ResolveTie",
+          "public": false
+        },
+        "arb/policy/index.xdl": {
+          "key": "broker.priority",
+          "kind": "library",
+          "library": "PolicyCells",
+          "name": "PolicyCells",
+          "public": true
+        }
+      },
+      "libraries": {
+        "broker.data": {
+          "path": "arb/lib/broker/data.xdl",
+          "sha256": "963ceeffb962ba56ef9597b966a58968f48b7a93e2d6871f69ee8f80e8bdedd0",
+          "used": true
+        },
+        "broker.priority": {
+          "path": "arb/policy/index.xdl",
+          "sha256": "23d730d8fa60670b8a4c747b8c828f09c53571cac79f73744907353c208a1810",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "arb/lib"
+      ],
+      "path": "arb/xdl.toml",
+      "sha256": {
+        "arb/PickCommand.xdl": "163d36e4c8053da60d484840309358a88b3e7a67c9a8fac89e4bf9b3f42ec77e",
+        "arb/lib/broker/Route.xdl": "b67cdb2755c33a8a8e8ba9728e9a5237a4c3851fb4d9beb73f56d70cc61f4c8c",
+        "arb/lib/broker/data.xdl": "963ceeffb962ba56ef9597b966a58968f48b7a93e2d6871f69ee8f80e8bdedd0",
+        "arb/policy/Arbitrate.xdl": "920aca9f1b7015dc609460335db8462f20593255c65f12e3843960cf03c8bc19",
+        "arb/policy/ResolveTie.xdl": "c8b6f80e7c222ebc9e159e05693c3b1a5169530c84395fbf5dcc74127295b331",
+        "arb/policy/index.xdl": "23d730d8fa60670b8a4c747b8c828f09c53571cac79f73744907353c208a1810",
+        "arb/xdl.toml": "b6c63006e8ac0e64c6470061d35d58b8b800e3e6f243ac721ecad66897a57e9b"
+      },
+      "top": "PickCommand",
+      "version": "1.0.0"
+    },
+    "tx": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "symbols.frame",
+          "library": "Framing",
+          "line": 1,
+          "local": "WireFormat",
+          "path": "tx/format/index.xdl",
+          "source": "tx/SendCommand.xdl"
+        },
+        {
+          "column": 8,
+          "key": "symbols.parity",
+          "library": "Checks",
+          "line": 1,
+          "local": "Check",
+          "path": "tx/lib/symbols/parity.xdl",
+          "source": "tx/format/Encode.xdl"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "tx/format/Encode.xdl": {
+          "key": "symbols.frame",
+          "kind": "module",
+          "library": "Framing",
+          "name": "Encode",
+          "public": true
+        },
+        "tx/format/index.xdl": {
+          "key": "symbols.frame",
+          "kind": "library",
+          "library": "Framing",
+          "name": "Framing",
+          "public": true
+        },
+        "tx/lib/symbols/Even.xdl": {
+          "key": "symbols.parity",
+          "kind": "module",
+          "library": "Checks",
+          "name": "Even",
+          "public": true
+        },
+        "tx/lib/symbols/parity.xdl": {
+          "key": "symbols.parity",
+          "kind": "library",
+          "library": "Checks",
+          "name": "Checks",
+          "public": true
+        }
+      },
+      "libraries": {
+        "symbols.frame": {
+          "path": "tx/format/index.xdl",
+          "sha256": "24c6d9de0d98c05400bcc6813577fb3f3ac0fcdb4d1da8cb941b31ccc22a54bc",
+          "used": true
+        },
+        "symbols.parity": {
+          "path": "tx/lib/symbols/parity.xdl",
+          "sha256": "9e96ec0bfc45714a2521d4f0cbf53aea077dfded1ccc00fc63c1727739e4f66c",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "tx/lib"
+      ],
+      "path": "tx/xdl.toml",
+      "sha256": {
+        "tx/SendCommand.xdl": "e342dcc83e768cc0d3fb9381d928d42cede64c72c9483b87fa97d29f33b8a32f",
+        "tx/format/Encode.xdl": "47bc58805a172de232788e0695f4275ae514da01603c1f7bd818b72233f740ed",
+        "tx/format/index.xdl": "24c6d9de0d98c05400bcc6813577fb3f3ac0fcdb4d1da8cb941b31ccc22a54bc",
+        "tx/lib/symbols/Even.xdl": "b1d82706748a64b9e0107af03f32ae00c003e3e9ef38fc874c028672357588c1",
+        "tx/lib/symbols/parity.xdl": "9e96ec0bfc45714a2521d4f0cbf53aea077dfded1ccc00fc63c1727739e4f66c",
+        "tx/xdl.toml": "c19cb47c34aa6b0e23173cde2358cd53a18f6946ed09f6e022e62d70f2d4591c"
+      },
+      "top": "SendCommand",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

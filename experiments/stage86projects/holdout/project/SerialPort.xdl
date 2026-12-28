@@ -1,0 +1,17 @@
+module SerialPort(
+    in clk: clock, in rst: bit, in tick: bit,
+    in request_a: bit, in byte_a: uint[8], in request_b: bit, in byte_b: uint[8],
+    out loaded: uint[2], out retired: uint[2], out owner: uint[2], out line: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst pick = PickCommand(request_a = request_a, byte_a = byte_a,
+                                request_b = request_b, byte_b = byte_b)
+        inst sender = SendCommand(clk = clk, rst = rst, tick = tick,
+                                source_id = pick.source_id, payload = pick.payload)
+
+        drive loaded = sender.loaded
+        drive retired = sender.retired
+        drive owner = sender.owner
+        drive line = sender.line
+    }
+}

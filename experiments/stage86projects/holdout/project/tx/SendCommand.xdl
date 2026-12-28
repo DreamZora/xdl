@@ -1,0 +1,33 @@
+import symbols.frame as WireFormat
+
+module SendCommand(
+    in clk: clock, in rst: bit, in tick: bit,
+    in source_id: uint[2], in payload: uint[8],
+    out loaded: uint[2], out retired: uint[2], out owner: uint[2], out line: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg origin: uint[2] = 0
+        reg launch: uint[2] = 0
+        reg finish: uint[2] = 0
+        reg remaining: uint[4] = 0
+        reg symbols: uint[11] = 0
+
+        inst packet = WireFormat.Encode(payload = payload)
+        let idle = remaining == 0
+        let last_bit = tick & (remaining == 1)
+        let load_word = (idle | last_bit) & !(source_id == 0)
+        let advance = tick & !idle
+        let shifted = cat(bit_at(symbols, 10), slice(symbols, 10, 1))
+
+        next origin = load_word ? source_id : (last_bit ? 0 : origin)
+        next launch = load_word ? source_id : 0
+        next finish = last_bit ? origin : 0
+        next remaining = load_word ? 11 : (advance ? remaining -% 1 : remaining)
+        next symbols = load_word ? packet.frame : (advance ? shifted : symbols)
+
+        drive loaded = launch
+        drive retired = finish
+        drive owner = origin
+        drive line = idle | bit_at(symbols, 0)
+    }
+}

@@ -1,0 +1,10 @@
+version = 1
+top = "SerialPort"
+source = "SerialPort.xdl"
+
+[dependencies]
+arb = { path = "arb/xdl.toml", version = "1.0.0" }
+tx = { path = "tx/xdl.toml", version = "1.0.0" }
+
+[tests]
+smoke = "smoke.jsonl"

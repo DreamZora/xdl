@@ -1,0 +1,5 @@
+module Arbitrate(in a: bit, in b: bit, out use_a: bit, out use_b: bit) {
+    inst rule = ResolveTie(a = a, b = b)
+    drive use_a = a & !rule.choose_b
+    drive use_b = rule.choose_b
+}

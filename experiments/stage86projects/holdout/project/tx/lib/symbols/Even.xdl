@@ -1,0 +1,5 @@
+module Even(in d: uint[8], out p: bit) {
+    let pairs = slice(d, 7, 4) ^ slice(d, 3, 0)
+    let halves = slice(pairs, 3, 2) ^ slice(pairs, 1, 0)
+    drive p = bit_at(halves, 0) ^ bit_at(halves, 1)
+}

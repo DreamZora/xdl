@@ -1,0 +1,11 @@
+version = 1
+top = "PickCommand"
+source = "PickCommand.xdl"
+library_roots = ["lib"]
+
+[package]
+name = "arb"
+version = "1.0.0"
+
+[libraries]
+"broker.priority" = "policy/index.xdl"

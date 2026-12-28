@@ -1,0 +1,13 @@
+import broker.priority as Policy
+import broker.data as Bus
+
+module PickCommand(
+    in request_a: bit, in byte_a: uint[8], in request_b: bit, in byte_b: uint[8],
+    out source_id: uint[2], out payload: uint[8]
+) {
+    inst winner = Policy.Arbitrate(a = request_a, b = request_b)
+    inst route = Bus.Route(a = byte_a, b = byte_b, use_b = winner.use_b)
+
+    drive source_id = cat(winner.use_b, winner.use_a)
+    drive payload = route.payload
+}

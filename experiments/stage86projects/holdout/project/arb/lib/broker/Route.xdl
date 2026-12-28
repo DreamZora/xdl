@@ -1,0 +1,3 @@
+module Route(in a: uint[8], in b: uint[8], in use_b: bit, out payload: uint[8]) {
+    drive payload = use_b ? b : a
+}
