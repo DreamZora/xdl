@@ -1,0 +1,139 @@
+//! Data-only package inputs for the xdl driver. No tool or vendor dispatch.
+mod contract;
+mod registry;
+mod schema;
+mod scope;
+
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::Read;
+use std::path::{Path, PathBuf};
+
+struct Package {
+    directory: PathBuf,
+    files: BTreeMap<String, PathBuf>,
+    libraries: BTreeMap<String, PathBuf>,
+    dependencies: BTreeSet<String>,
+    hashes: BTreeMap<PathBuf, String>,
+    bindings: BTreeMap<String, Value>,
+}
+
+pub(crate) struct Registry {
+    roots: BTreeSet<String>,
+    packages: BTreeMap<String, Package>,
+    pub(crate) lock: Value,
+}
+
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    let mut result = String::with_capacity(bytes.len() * 2);
+    for byte in bytes {
+        write!(&mut result, "{byte:02x}").unwrap();
+    }
+    result
+}
+
+fn hash(bytes: impl AsRef<[u8]>) -> String {
+    hex(&Sha256::digest(bytes))
+}
+
+fn digest(path: &Path) -> Result<String, String> {
+    let mut input = std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut section = vec![0u8; 65536];
+    let mut h = Sha256::new();
+    loop {
+        let n = input
+            .read(&mut section)
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+        if n == 0 {
+            return Ok(hex(&h.finalize()));
+        }
+        h.update(&section[..n]);
+    }
+}
+
+/// Private keys are available to the resolver. Scope checks below grant access
+/// to the requester per import edge, even for uninstantiated library members.
+pub(crate) fn load(
+    dirs: &[String],
+    libraries: &mut BTreeMap<String, String>,
+) -> Result<Option<Registry>, String> {
+    if dirs.is_empty() {
+        return Ok(None);
+    }
+    let registry = registry::load(dirs)?;
+    for (prefix, package) in &registry.packages {
+        for (short, path) in &package.libraries {
+            let key = format!("{prefix}.{short}");
+            let entry = path
+                .to_str()
+                .ok_or_else(|| format!("E_EXTENSION: non-UTF-8 path for {key}"))?;
+            crate::libraries::add(libraries, &key, entry)
+                .map_err(|e| format!("E_EXTENSION: {e}"))?;
+        }
+    }
+    Ok(Some(registry))
+}
+
+impl Registry {
+    pub(crate) fn validate(&self, graph: &Value) -> Result<BTreeMap<String, String>, String> {
+        scope::validate(self, graph)
+    }
+}
+impl Registry {
+    pub(crate) fn check_sources<'a>(
+        &self,
+        paths: impl Iterator<Item = &'a String>,
+    ) -> Result<(), String> {
+        let mut explicit = BTreeMap::new();
+        for path in paths {
+            // A diskless editor buffer cannot be an alias of an existing file.
+            if let Ok(id) = crate::file_id(path) {
+                explicit.insert(id, path);
+            }
+        }
+        for package in self.packages.values() {
+            for file in package.hashes.keys() {
+                let id = crate::file_id(file)
+                    .map_err(|e| format!("{}: E_CHANGED: {e}", file.display()))?;
+                if let Some(path) = explicit.get(&id) {
+                    return Err(format!(
+                        "{path}: E_EXTENSION: use a public library import for package input {}",
+                        file.display()
+                    ));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub(crate) fn check_lock(&self, path: &str) -> Result<(), String> {
+        let error = |e: String| format!("{path}: E_LOCK: {e}");
+        let raw = std::fs::read(path).map_err(|e| error(e.to_string()))?;
+        let wanted: Value = serde_json::from_slice(&raw).map_err(|e| error(e.to_string()))?;
+        if wanted != self.lock {
+            return Err(error("extension declarations or content changed".into()));
+        }
+        Ok(())
+    }
+
+    /// Include even unused models and tool inputs in overwrite protection.
+    pub(crate) fn protect(&self, dest: &str) -> Result<(), String> {
+        if !Path::new(dest).exists() {
+            return Ok(());
+        }
+        let output = crate::file_id(dest).map_err(|e| format!("{dest}: {e}"))?;
+        for path in self.packages.values().flat_map(|p| p.hashes.keys()) {
+            if crate::file_id(path).map_err(|e| format!("{}: E_CHANGED: {e}", path.display()))?
+                == output
+            {
+                return Err(format!(
+                    "E_EXTENSION: output would overwrite input {}",
+                    path.display()
+                ));
+            }
+        }
+        Ok(())
+    }
+}

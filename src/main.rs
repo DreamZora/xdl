@@ -1,3 +1,4 @@
+mod extensions;
 mod session;
 mod vectors;
 mod verify_map;
@@ -14,7 +15,7 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
@@ -23,8 +24,12 @@ const USAGE: &str =
        xdl FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
-OPTIONS: [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+       xdl --extension DIR ... --emit extension-lock [-o FILE]
+OPTIONS: [--extension DIR]... [--extension-lock FILE] [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
 import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
+--extension DIR reads DIR/package.toml and its explicit dependencies as data.
+--extension-lock FILE checks the complete package closure before compilation.
+Use extensions in --session-v1 requests for per-request package selection.
 --library common.math=lib/math.xdl binds import common.math or import common.math as M.
 Keys are dot-separated ASCII identifiers. Entry paths are relative to the working directory
 or absolute. Only imported entries are read. No implicit directory search is performed.
@@ -130,6 +135,7 @@ struct Files {
     libs: Vec<String>,
     libraries: libraries::Paths,
     library_roots: Vec<String>,
+    extensions: Option<extensions::Registry>,
     output: Option<String>,
     timing: BTreeSet<String>,
     images: images::Paths,
@@ -150,6 +156,9 @@ fn read_source(path: &str) -> Result<String, String> {
     fs::read_to_string(path).map_err(|e| format!("{path}: E_IO: {e}"))
 }
 
+type Members = BTreeMap<String, String>;
+type Loaded<'a> = (libraries::Paths, libraries::Selection<'a>, Members);
+
 impl Files {
     fn diagnostic(&self, e: xdl::Error) -> String {
         let path = images::source(&self.images, &self.top, &e);
@@ -163,7 +172,7 @@ impl Files {
         std::iter::once(&self.top).chain(&self.libs)
     }
 
-    fn load(&self) -> Result<(libraries::Paths, libraries::Selection<'_>), String> {
+    fn load(&self) -> Result<Loaded<'_>, String> {
         let mut sources = BTreeMap::new();
         for path in self.sources() {
             if sources.insert(path.clone(), read_source(path)?).is_some() {
@@ -197,7 +206,16 @@ impl Files {
                 }
             }
         }
-        Ok((sources, selection))
+        let members = match &self.extensions {
+            None => Members::new(),
+            Some(packages) => {
+                let graph = selection
+                    .inventory(&sources, "source-graph")
+                    .map_err(|e| self.diagnostic(e))?;
+                packages.validate(&graph)?
+            }
+        };
+        Ok((sources, selection, members))
     }
 
     fn build<'a>(
@@ -205,13 +223,13 @@ impl Files {
         project: &mut Project,
         params: &BTreeMap<String, BigUint>,
         other_inputs: impl Iterator<Item = &'a String>,
-    ) -> Result<Build, String> {
+    ) -> Result<(Build, Members), String> {
         images::distinct(
             &self.images,
             self.sources().chain(&self.timing).chain(other_inputs),
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
-        let (sources, selection) = self.load()?;
+        let (sources, selection, members) = self.load()?;
         if sources.len() > 1 + self.libs.len() {
             images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }
@@ -242,6 +260,7 @@ impl Files {
                 &images,
                 &selection.bindings,
             )
+            .map(|build| (build, members))
             .map_err(|e| self.diagnostic(e))
     }
 
@@ -401,6 +420,8 @@ fn run() -> Result<ExitCode, String> {
     let mut libs = Vec::new();
     let mut libraries = libraries::Paths::new();
     let mut library_roots = vec![];
+    let mut package_dirs = vec![];
+    let mut lock_file = None;
     let mut images = images::Paths::new();
     let mut session = false;
     while let Some(arg) = args.next() {
@@ -426,6 +447,8 @@ fn run() -> Result<ExitCode, String> {
                 }
             }
             "--lib" => libs.push(take()?),
+            "--extension" => package_dirs.push(take()?),
+            "--extension-lock" if lock_file.is_none() => lock_file = Some(take()?),
             "--library-root" => {
                 let path = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
                 libraries::validate_root(&path).map_err(|e| format!("E_LIBRARY: {e}"))?;
@@ -523,12 +546,53 @@ fn run() -> Result<ExitCode, String> {
             );
         }
     }
+    let emit_lock = target.as_deref() == Some("extension-lock");
+    if (lock_file.is_some() || emit_lock) && package_dirs.is_empty() {
+        return Err("E_EXTENSION: expected --extension DIR".into());
+    }
+    if session && !package_dirs.is_empty() {
+        return Err("E_EXTENSION: use --session-v1 with per-request extensions".into());
+    }
+    let explicit_libraries = !libraries.is_empty();
+    let packages = extensions::load(&package_dirs, &mut libraries)?;
+    if let Some(registry) = &packages {
+        registry.check_sources(source.iter().chain(&libs))?;
+        if let Some(lock) = &lock_file {
+            registry.check_lock(lock)?;
+            if out.as_deref().is_some_and(|dest| same_output(lock, dest)) {
+                return Err(format!("E_LOCK: output would overwrite input {lock}"));
+            }
+        }
+        if let Some(dest) = &out {
+            registry.protect(dest)?;
+        }
+        if emit_lock && source.is_none() {
+            if explicit_libraries
+                || vectors.is_some()
+                || !comments
+                || sim_rtl
+                || !params.is_empty()
+                || !libs.is_empty()
+                || !images.is_empty()
+                || !timing.is_empty()
+                || !library_roots.is_empty()
+                || !verify.is_empty()
+            {
+                return Err(
+                    "E_EXTENSION: standalone extension-lock accepts only package options and -o"
+                        .into(),
+                );
+            }
+            return deliver(registry.lock.clone(), out, std::iter::empty());
+        }
+    }
     libs.sort();
     let files = Files {
         top: source.ok_or(USAGE)?,
         libs,
         libraries,
         library_roots,
+        extensions: packages,
         output: out.clone(),
         timing,
         images,
@@ -572,7 +636,7 @@ fn run() -> Result<ExitCode, String> {
             }
         }
     }
-    if matches!(target, "sources" | "source-graph") {
+    if matches!(target, "sources" | "source-graph" | "extension-lock") {
         if sim_rtl
             || !comments
             || !params.is_empty()
@@ -581,7 +645,18 @@ fn run() -> Result<ExitCode, String> {
         {
             return Err(format!("--emit {target} accepts only source files and -o"));
         }
-        let (sources, selection) = files.load()?;
+        let (sources, selection, _) = files.load()?;
+        if emit_lock {
+            let registry = files
+                .extensions
+                .as_ref()
+                .ok_or("E_EXTENSION: expected --extension DIR")?;
+            return deliver(
+                registry.lock.clone(),
+                out,
+                sources.keys().map(String::as_str),
+            );
+        }
         let inventory = selection
             .inventory(&sources, target)
             .map_err(|e| files.diagnostic(e))?;
@@ -593,7 +668,7 @@ fn run() -> Result<ExitCode, String> {
             .map(|(_, file)| file)
             .filter(|file| file.as_str() != "-"),
     );
-    let build = files.build(&mut Project::default(), &params, other_inputs)?;
+    let (build, _members) = files.build(&mut Project::default(), &params, other_inputs)?;
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;

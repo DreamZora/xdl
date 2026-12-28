@@ -82,7 +82,7 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
             ))
         }
     }
-    let build = files.build(project, &req.params, std::iter::empty())?;
+    let (build, _) = files.build(project, &req.params, std::iter::empty())?;
     let mut reply = json!({
         "ok": true, "top": build.top, "rebuilt": build.rebuilt, "reused": build.reused,
         "timing_rebound":build.timing_rebound
