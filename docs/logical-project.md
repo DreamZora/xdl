@@ -1,5 +1,7 @@
 # 20c 与 20d · 工程清单中的逻辑库
 
+[54b 工程目录入口](stage-54project.md)在原有 `[libraries]` 基础上增加按单元声明的 `library_roots` 和根工程选择的 `extensions`。有扩展时用 `--emit source-graph` 检查每条逻辑与相对导入的权限。下文保留精确文件绑定的验收方法。
+
 ## 验收前约定
 
 沿用第 19 阶段的[本地源码库](source-libraries.md)和[工程锁](import-project.md)。库名与本地文件位置可以分别维护。工程工具传入对应关系，Rust 完成导入和绑定。入口不改写 XDL，不搜索目录，不运行第三方脚本。

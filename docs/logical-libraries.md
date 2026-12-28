@@ -52,7 +52,14 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 
 ## 外部构建工具直接调用
 
-下文使用现有精确文件映射。只传目录的方案已在[54a 查找规则评估](stage-54paths.md)选定，`--library-root` 计划在 54b 实现。
+目录布局符合逻辑键时，可以一次给出整个[源码根](stage-54roots.md)。例如下面的命令只在 `stdlib/std/bits.xdl` 查找 `std.bits` 的索引，再按索引读成员。显式相对导入仍相对于声明文件。传入多个根时，若不同路径同时命中同一键，构建会列出冲突文件并失败。精确绑定优先，指定文件缺失时不会回退到目录。
+
+```sh
+target/release/xdl examples/std/MaskedPick.xdl --library-root stdlib --emit source-graph
+target/release/xdl examples/std/MaskedPick.xdl --library-root stdlib --sim examples/std/MaskedPick.jsonl
+```
+
+当文件布局不对应逻辑名，或调用方已经选定索引，可按下面的方式传精确映射。
 
 构建系统可以直接传参，编译和解释共用同一份绑定。这里从仓库根取得路径，再进入临时目录调用 `xdl`，不依赖当前目录中的工程清单或包管理器。调用者传入 [Lower](../experiments/logical_project/workspace/low/Lower.xdl) 直接导入的 `common.math`，以及 [Leaf](../experiments/logical_project/workspace/lib/Leaf.xdl) 导入的 `basic.ops`。每个参数是一个独立的字符串，路径中可以有空格。
 
@@ -72,7 +79,7 @@ set -- "$src/low/Lower.xdl" --library "common.math=$src/lib/math.xdl" \
 
 实测 `lo=3`，解释器检查 1 个样本。切换为 `alternate/ops.xdl` 且把预期值同步改为 4，得到 4。省略 `basic.ops` 映射时，即使工作目录里有 `xdl.toml` 和 `basic/ops.xdl`，编译和解释都在 `Leaf.xdl:1:8` 返回 `E_IMPORT`。构建工具可以通过 `sources.json` 收集实际导入的源码和绑定，另外跟踪本身提供的清单、模型、配置与工具版本。
 
-单模块用 `--lib FILE`，逻辑库用可重复的 `--library KEY=FILE`。它们都不接受扩展包清单。[第 54 阶段](stage-54.md#外部工具集成)将在工程层定义显式扩展包入口，核心只消费解析后的输入。
+单模块用 `--lib FILE`，逻辑库用可重复的 `--library-root DIR` 或 `--library KEY=FILE`。它们都不接受扩展包清单。显式[扩展目录](stage-54project.md)交给工程工具处理。
 
 ## 工程、会话和工具
 
@@ -82,7 +89,7 @@ set -- "$src/low/Lower.xdl" --library "common.math=$src/lib/math.xdl" \
 python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --compiler target/release/xdl --locked
 ```
 
-V1 请求用 `libraries` 对象传入键到路径的映射。未保存内容用 `overlays`，故障捕获用 `capture`，两者分开使用。捕获包同时保存映射和所需源码。Rust 宿主通过 `load_mapped_imports_at` 提供读取函数，调用 `source_manifest_with_libraries` 检查头部，或用 `Project::build_with_libraries` 完成编译。内存接口按逻辑路径核对，文件系统身份由宿主检查。
+V1 请求用 `library_roots` 数组传入目录，用 `libraries` 对象传入键到路径的映射。未保存内容用 `overlays`，故障捕获用 `capture`，两者分开使用。捕获包同时保存映射和所需源码。Rust 宿主通过 `load_mapped_imports_at` 提供读取函数，调用 `source_manifest_with_libraries` 检查头部，或用 `Project::build_with_libraries` 完成编译。内存接口按逻辑路径核对，文件系统身份由宿主检查。
 
 [方案对照](stage-20a.md)记录搬移成本和硬件回放。[编辑器](logical-editor.md)、[工程锁与增量](logical-project.md)和[可选 Git 获取](stage-20e.md)分别说明操作与限制。回归覆盖[同名及改绑](../tests/logical_libraries.rs)、[命令行与会话](../tests/logical_session.rs)。
 

@@ -24,6 +24,23 @@ logic = "index"
 - 可选 `[bindings.实现名]` 表达实现与引脚。逻辑身份用完整库键加公开模块名。显式选择和按器件唯一匹配分别验证。先核对寄存器及组合叶的硬件 IR，再按所选实现的参数、时钟、复位、状态、位序和延迟验收。只能核验的部分单列。禁止依赖特定模块名或顶层实例路径。
 - 可选 `[tools]` 把任务名指向已登记的 Python 入口文件 ID。工程层仅在调用者显式指定 `包名:任务名` 时运行对应的可信外部程序，传递独立参数，不拼命令行。首版只交付该启动约定，不把任意脚本当作已验证的时序报告或进程沙箱。单纯加载、验锁、绑定声明、普通编译不执行包代码。
 
+## 从工程或外部构建系统使用
+
+从仓库根运行，需 Python 3.11+。这两次调用只读取清单和登记的文件，无需安装厂商工具。指定的目录可以属于当前工程，也可以是外部构建系统准备的本地目录。包管理器自行选择来源和版本。
+
+```sh
+work=$(mktemp -d)
+python3 -m xdl_tools extensions --extension examples/stage54bind/local \
+    --extension extensions/ice40/register --write-lock "$work/packages.json"
+python3 -m xdl_tools extensions --extension extensions/ice40/register \
+    --extension examples/stage54bind/local --locked "$work/packages.json"
+```
+
+- [解析器](../xdl_tools/extensions/__init__.py)只读取显式根和它们声明的依赖。命令行相对路径以调用目录为准。包目录先折叠 `..` 再解析目录链接。`[files]` 必须指向包内普通文件，拒绝符号链接和同一物理文件的重复登记。包名、版本、相对布局和所有已登记文件的 SHA-256 构成扩展锁。锁记录整个清单的原始字节摘要，所以只改清单空白也须更新锁。
+- `extensions --write-lock FILE` 只新建。迁移一组包时保持相对调用目录的布局，用 `--locked FILE` 复核。检查锁无法证明包来源可信。外部库、工具和脚本自行读取的未登记输入仍要由调用方或对应适配器另行核对。
+- 组合 [XDL 工程](stage-54project.md)可使用 `xdl.toml` 的 `extensions` 或 `project --extension DIR`。工程的 `xdl.lock` 另外记录工程单元和源码图。制锁或验锁不触发物理替换。要替换已知的逻辑叶，显式调用 [bind](stage-54bind.md) 并检查返回的包锁、实际引脚和选中视图。只运行普通编译或解释可直接向 `xdl` 提供[源码根或精确绑定](stage-54roots.md)。
+- 只对可信包显式运行 `--run 包名:任务名 -- 参数…`，例如[乘法布局](stage-54dsp.md#从仓库根使用)。入口仅限根包公开的任务。工具在调用目录执行 Python 子进程，沿用当前用户权限。启动前和退出后复查文件，执行期间若发生修改，检查失败也无法撤销外部命令的副作用。没有沙箱、联网或文件访问限制。
+
 ## 原实现与迁移验收
 
 | 输入 | 原实现及边界 | 必须拒绝或保留的反例 |
