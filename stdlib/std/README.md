@@ -27,7 +27,7 @@ python3 -m xdl_tools catalog check --std
 | `std.flow` | [flow.xdl](flow.xdl) | [XStored](../trial/XStored.xdl) 单槽可替换，[XCutReady](XCutReady.xdl) 双槽切断就绪通路 | [StoredFifo](../../examples/std/StoredFifo.xdl)、[GrantPair](../../examples/std/GrantPair.xdl) |
 | `std.storage` | [storage.xdl](storage.xdl) | [XFifo](../trial/XFifo.xdl) 同域 D 项，异步读、同步写，满时可替换 | [StoredFifo](../../examples/std/StoredFifo.xdl) |
 | `std.arb` | [arb.xdl](arb.xdl) | [XRoundRobin](../trial/XRoundRobin.xdl) 双源轮转，停顿锁定来源，不存载荷 | [GrantPair](../../examples/std/GrantPair.xdl) |
-| `std.queues` | [queues.xdl](queues.xdl) | [XSyncFifo、XSkid、XFork2、XJoin2、XDelay](../../docs/stage-46a.md) 提供同步读队列、直通、分发、汇合和可冻结延时。上升沿、同步高复位。按握手选择寄存与反压通路 | [SampleTap](../../experiments/stage46a/SampleTap.xdl) |
+| `std.queues` | [queues.xdl](queues.xdl) | [XSyncFifo、XSkid、XFork2、XJoin2、XDelay](../../docs/stage-46a.md) 提供同步读队列、直通、分发、汇合和可冻结延时。上升沿、同步高复位。按握手选择寄存与反压通路。只取末级且统一推进时用单个 XDelay 指定深度，可避免[重复屏蔽无效数据](../../docs/stage-62flow.md) | [SampleTap](../../experiments/stage46a/SampleTap.xdl) |
 | `std.coding` | [coding.xdl](coding.xdl) | [XBinaryToGray、XGrayToBinary、XOneHotDecode、XOneHotEncode、XMux、XPopCount、XZeroCount、XReduce](../../docs/stage-46b.md) 均为组合电路。选择器最多 16 路，逆格雷和计数等有 64 位上限，非法选择查看 valid | [Select](../../experiments/stage46b/Select.xdl) |
 | `std.control` | [control.xdl](control.xdl) | [XModulo、XBoundedCounter、XEdges、XPulseStretch、XStickyBits](../../docs/stage-46c.md) 同域上升沿、同步高复位。使用使能推进，用粘滞位保留事件 | [BurstMonitor](../../experiments/stage46c/BurstMonitor.xdl) |
 | `std.math` | [math.xdl](math.xdl) | [XAddCarry、XSubBorrow、XSignedOrder、XMagnitude、XShiftBy、XShift](../../docs/stage-46d.md) 组合进借位、饱和、补码次序、幅值与移位。动态档 W ≤ 64 | [Butterfly8](../../experiments/stage46d/Butterfly8.xdl) |
