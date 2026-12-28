@@ -5,3 +5,5 @@
 实现修订冻结前仅发布本边界和清单摘要。独立执行者在仓库外保存了合同、模型、三份手写源文件、九档参数及每档四个预定故障的首差。用 GNU `sha256sum contract.md oracle.py ordinary/*.xdl` 按 C 排序写入清单。清单 SHA-256 为 `17f7e96685077ab3b653c48503970583f2ff44ac13ea1b0bf125b0fa449e1d3b`。分工按信息隔离约定，没有系统级保密或访问审计。
 
 冻结后公开上述材料，先提交候选首稿再编译。分别核对解释器、ORC、SV、Verilog、字级及直接门级的综合前后结果、时钟及复位、交付顺序、故障位置和硬件代价。首次不通过与超限分别保留，不根据任务修改编译器，不将定向修复或后续回放算作新保留任务。
+
+已解封，见[第三轮结果与复测](../../docs/stage-52hold.md)。从仓库根运行 `python3 -m unittest discover -s experiments/stage52hold -t .` 离线核对。实跑请使用新的输出路径，保留 [first.json](first.json) 与 [results.json](results.json)。
