@@ -39,3 +39,23 @@ test "$(sha256sum "$trial" | cut -d' ' -f1)" = 6f3fbf28a61fcdf9684bba06e92952f04
 - 目标路径为 R6c 四格式。核验独立峰值至少减少 20%，原样、重排、交付的双窗口墙钟与 CPU 若未同时符合原提速门槛，不能宣称加速。额外用 N4b 四格式和 R8 四格式交叉核对峰值，不能用改变工作量的结果代替计时。
 - **N4b 双 RTL 是未改的对照路径。** 原合同要求其也提速。报告完整保留原 `stop`，分开说明该对照与 R6c。两个工程的每一项均复查超过 1.10 的同版噪声、超过 `max(1.05, 同版噪声)` 的中位比、双窗重复尾部和独立峰值超线，包括旧图和尾部重复键。任何一项触发则继续隔离，禁止用内存下降掩盖错误路径退化。
 - 本轮不改变默认实现。若满足上述判据，另行评估是否纳入源码、复测实际交付包与相关配置。不能用普通 release 的结论替代发行版验收。
+
+## 分开验证峰值和两棵树的存活期
+
+沿用上方目录。在另外两份源码中增加 [Linux RSS 探针](rss.patch)，不对这些二进制计时。复测时无需重复运行双窗即可独立复核此项。
+
+```sh
+for role in base trial; do
+  stage="$work/$role-probe"
+  mkdir "$stage"
+  git archive 4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11 | tar x -C "$stage"
+  if [ "$role" = trial ]; then patch -p1 -d "$stage" < experiments/stage88map/trace.patch; fi
+  patch -p1 -d "$stage" < experiments/stage88map/rss.patch
+  (cd "$stage" && cargo build --offline --locked --release --bin xdl -j 3)
+done
+python3 -m experiments.stage88map "$work" "$work/peak.json"
+```
+
+- 两个普通 release 在 Pair 上比较四类产物、映射和实际文件。分别对空表与含单元的特化注错，[24 个改动](edges.py)对照完整错误消息，保留多项同时不符时的接线和参数优先级。
+- 用[原始工程](../stage74systems/)和 83 的 14 组归档确认三套源文件、镜像和激励身份。工作目录名改为固定的 `systems-stage88a0`，避免注释路径影响两次复测的摘要。保持原有嵌套层次和文件长度。这部分只检查导出与核验，未运行激励。
+- 对每个工程、每份普通程序，在各自生成的四份文件和 netmap 上独立核验一次，以 GNU time 的 %M 分别记录 netmap 生成与完整核验的峰值 KiB。使用同版探针再核验一次，回执逐字节相等。报告中的 profile 按阶段存储 [当前 RSS, 累计高水位]，单位 KiB。已释放的堆内存可能仍在进程中，RSS 不能直接换算为存活对象字节数。

@@ -1,0 +1,50 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -94,2 +94,10 @@
+     Ok(Compilation { design, timing })
+ }
++
++// Diagnostic builds only. Report process RSS and high water after each step.
++pub fn rss88(label: &str) {
++    let state = std::fs::read_to_string("/proc/self/status").unwrap();
++    let kib = |key: &str| state.lines().find(|s| s.starts_with(key)).unwrap()
++        .split_whitespace().nth(1).unwrap().parse::<u64>().unwrap();
++    eprintln!("{label} {} {}", kib("VmRSS:"), kib("VmHWM:"));
++}
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -325,6 +325,8 @@
+         simulation: bool,
+     ) -> Result<Value, String> {
++        xdl::rss88("build");
+         let saved = verify_map::parse(&read_source(map)?)
+             .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
++        xdl::rss88("decoded");
+         let direct = saved["format"] == "xdl-netmap-v1";
+         if direct && simulation {
+@@ -342,4 +344,5 @@
+         }
+         .map_err(|e| self.diagnostic(e))?;
++        xdl::rss88("compared");
+         let mut verified = vec!["map"];
+         for (target, path) in rtl {
+@@ -348,4 +351,5 @@
+                 .map_err(|e| self.diagnostic(e))?;
+             verify_rtl(target, path, expected.as_bytes())?;
++            xdl::rss88(&format!("file_{target}"));
+             verified.push(target);
+         }
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -291,4 +291,5 @@
+         let mut map = self.rtl_map(comments, false)?;
+         map["format"] = json!("xdl-netmap-v1");
++        crate::rss88("second_rtl");
+         for target in ["rtlil", "gates"] {
+             let mut hash = Sha256::new();
+@@ -311,4 +312,5 @@
+                 lines += text.lines().count();
+             }
++            crate::rss88(target);
+             map["outputs"][target] = json!({"lines":lines, "sha256":hex(hash.finalize())});
+         }
