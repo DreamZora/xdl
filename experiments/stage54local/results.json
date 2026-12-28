@@ -1,0 +1,133 @@
+{
+  "Alternate": {
+    "auto": {
+      "binding": "loom.local.weave",
+      "first": null,
+      "leaf": {
+        "cell": "LaneSwitch",
+        "gates": {
+          "$_MUX_": 8
+        },
+        "pin_bits": 17
+      },
+      "mismatches": 0,
+      "netlist_cases": 512,
+      "rtl_cases": 512,
+      "verification": {
+        "cases": 512,
+        "status": "passed"
+      }
+    },
+    "plain_verilog": 512,
+    "selected": {
+      "binding": "loom.local.weave",
+      "first": null,
+      "leaf": {
+        "cell": "LaneSwitch",
+        "gates": {
+          "$_MUX_": 8
+        },
+        "pin_bits": 17
+      },
+      "mismatches": 0,
+      "netlist_cases": 512,
+      "rtl_cases": 512,
+      "verification": {
+        "cases": 512,
+        "status": "passed"
+      }
+    },
+    "simulation": {
+      "checked": 512,
+      "engine": "interpreter",
+      "samples": 512,
+      "status": "ok"
+    }
+  },
+  "Lanes": {
+    "auto": {
+      "binding": "loom.local.weave",
+      "first": null,
+      "leaf": {
+        "cell": "LaneSwitch",
+        "gates": {
+          "$_MUX_": 8
+        },
+        "pin_bits": 17
+      },
+      "mismatches": 0,
+      "netlist_cases": 512,
+      "rtl_cases": 512,
+      "verification": {
+        "cases": 512,
+        "status": "passed"
+      }
+    },
+    "plain_verilog": 512,
+    "selected": {
+      "binding": "loom.local.weave",
+      "first": null,
+      "leaf": {
+        "cell": "LaneSwitch",
+        "gates": {
+          "$_MUX_": 8
+        },
+        "pin_bits": 17
+      },
+      "mismatches": 0,
+      "netlist_cases": 512,
+      "rtl_cases": 512,
+      "verification": {
+        "cases": 512,
+        "status": "passed"
+      }
+    },
+    "simulation": {
+      "checked": 512,
+      "engine": "interpreter",
+      "samples": 512,
+      "status": "ok"
+    }
+  },
+  "crossed": {
+    "binding": "loom.local.weave",
+    "first": {
+      "a": 1,
+      "actual": 2,
+      "b": 0,
+      "expected": 1,
+      "swap": 0
+    },
+    "leaf": {
+      "cell": "LaneSwitch",
+      "gates": {
+        "$_MUX_": 8
+      },
+      "pin_bits": 17
+    },
+    "mismatches": 480,
+    "netlist_cases": 512,
+    "rejection": {
+      "actual": "00000001",
+      "case": 2,
+      "exit": 2,
+      "expected": "00000010"
+    },
+    "rtl_cases": 512,
+    "verification": {
+      "cases": 0,
+      "status": "not_run"
+    }
+  },
+  "package_sha256": {
+    "Interleave.xdl": "92e432041c27ea93de72e0a3cc9d43c6fd58c22dbe7fbe2eff1ec629ecbe183f",
+    "LaneSwitch.v": "db20d38f03319f2095d56b2a7e65cfd6f4fd5f8e99e9ccb200df2b549011c715",
+    "Wires.xdl": "c33482ab778b5689d078c67eed8e0232d289f2ceeb0d690276cd44c3fe198035",
+    "package.toml": "453b3cfc6674a1d9130c34ec12b479af511285aa11c874d463bbc6ea33d679a7"
+  },
+  "tools": {
+    "icarus": "Icarus Verilog version 12.0 (stable) ()",
+    "xdl_sha256": "d513583644baff91fc0e738eae3c933f3a32c03f5c304f0d129264063d4bd8e1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
