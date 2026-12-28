@@ -1,0 +1,13 @@
+module Select(
+    in words: uint[15], in index: uint[2],
+    out data_out: uint[5], out valid: bit,
+    in tag: uint[3], out echo: uint[3]
+) {
+    let a = bit_at(index, 0)
+    let b = bit_at(index, 1)
+    let lo = a ? slice(words, 9, 5) : slice(words, 4, 0)
+    let hi = a ? 0 : slice(words, 14, 10)
+    drive data_out = b ? hi : lo
+    drive valid = !(b & a)
+    drive echo = tag
+}
