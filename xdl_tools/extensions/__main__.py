@@ -23,7 +23,12 @@ def command(argv):
     record = selection.lock()
     content = json.dumps(record, sort_keys=True, indent=2) + "\n"
     if args.locked:
-        require(args.locked.read_text() == content, f"changed extension lock {args.locked}")
+        # The native compiler writes UTF-8 paths. Keep exact comparisons so
+        # duplicate keys cannot be hidden by deserializing the supplied lock.
+        saved = args.locked.read_text(encoding="utf-8")
+        require(saved == content or saved == json.dumps(
+            record, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+            f"changed extension lock {args.locked}")
     if args.run is None:
         require(not rest, "adapter arguments require --run")
         if args.write_lock:

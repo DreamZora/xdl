@@ -292,6 +292,45 @@ pub(super) fn load(dirs: &[String]) -> Result<Registry, String> {
     resolve(&base, dirs).map_err(|e| format!("E_EXTENSION: {e}"))
 }
 
+// The Python writer escapes non-ASCII characters and DEL, including UTF-16
+// surrogate pairs. All other JSON escaping is already done by serde_json.
+fn python_escapes(pretty: &str) -> String {
+    use std::fmt::Write;
+    let mut out = String::with_capacity(pretty.len());
+    for unit in pretty.encode_utf16() {
+        if unit < 0x7f {
+            out.push(unit as u8 as char);
+        } else {
+            write!(out, "\\u{unit:04x}").unwrap();
+        }
+    }
+    out
+}
+
+/// Compare known serializations directly. Deserializing into a map would
+/// silently discard duplicate keys, accepting an ambiguous lock.
+pub(super) fn check_lock(lock: &Value, path: &str) -> Result<(), String> {
+    let error = |e: String| format!("{path}: E_LOCK: {e}");
+    let raw = fs::read_to_string(path).map_err(|e| error(e.to_string()))?;
+    let raw = if raw.contains('\r') {
+        raw.replace("\r\n", "\n")
+    } else {
+        raw
+    };
+    let text = raw.strip_suffix('\n').unwrap_or(&raw);
+    let pretty = serde_json::to_string_pretty(lock).map_err(|e| error(e.to_string()))?;
+    if text == pretty
+        || text == serde_json::to_string(lock).map_err(|e| error(e.to_string()))?
+        || text == python_escapes(&pretty)
+    {
+        Ok(())
+    } else {
+        Err(error(
+            "extension declarations, content or lock encoding changed".into(),
+        ))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -348,6 +387,25 @@ run = "script"
         fn load(&self, dirs: &[&str]) -> Result<Registry, String> {
             let dirs = dirs.iter().map(|s| s.to_string()).collect::<Vec<_>>();
             resolve(&self.0, &dirs)
+        }
+    }
+
+    #[test]
+    fn check_writer_and_session_lock_encodings() {
+        let tmp = Fixture::new();
+        let file = tmp.0.join("test.lock");
+        let path = file.to_str().unwrap();
+        let lock = json!({"roots": ["示例", "𠀀"]});
+        let pretty = serde_json::to_string_pretty(&lock).unwrap();
+        let escaped = python_escapes(&pretty);
+        assert!(escaped.contains(r"\ud840\udc00"));
+        for encoding in [pretty, escaped, lock.to_string()] {
+            for suffix in ["", "\n", "\r\n"] {
+                fs::write(path, format!("{encoding}{suffix}")).unwrap();
+                check_lock(&lock, path).unwrap();
+            }
+            fs::write(path, format!(" {encoding}")).unwrap();
+            assert!(check_lock(&lock, path).unwrap_err().contains("E_LOCK"));
         }
     }
 
