@@ -1,0 +1,146 @@
+{
+  "checks": {
+    "ClaimSet_N1/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "a74c3e1da38114fbd7380985ec7b365a46e681fe750d964233960cdf0b9e212c",
+      "trial": "701f866ad91c2f5a4e690afae424728d519d0f7f5e2f5fe95963080ac2bb7f34"
+    },
+    "ClaimSet_N1/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "97a7017a4921b05ead9ba5a3cea999fce82ed58b05d295d056bfc748e8c646e1",
+      "trial": "d2e35984efd2dccabe68319d1cbb2132b0bf89a6cbfbe18d1a798f65341966f5"
+    },
+    "ClaimSet_N1/native-compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "a74c3e1da38114fbd7380985ec7b365a46e681fe750d964233960cdf0b9e212c",
+      "trial": "fb7d4eb055ca7079ac1f84febf0a10a9390c8f8cc42579e82c391a43107fbce8"
+    },
+    "ClaimSet_N1/native-compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "97a7017a4921b05ead9ba5a3cea999fce82ed58b05d295d056bfc748e8c646e1",
+      "trial": "c45869e51e26096e71c53f9ace9a9f10629be911d2494cac53c91b36fe41ac26"
+    },
+    "ClaimSet_N1/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "a74c3e1da38114fbd7380985ec7b365a46e681fe750d964233960cdf0b9e212c",
+      "trial": "3c5de4c727ac64dfb0c6211cbc4ef39e773f093c4599708cfb3654a0fbf2ba4d"
+    },
+    "ClaimSet_N1/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "97a7017a4921b05ead9ba5a3cea999fce82ed58b05d295d056bfc748e8c646e1",
+      "trial": "9a855916f138963d9ff0acb2871b5585fc14cea0df8c0e605ca451e931834b08"
+    },
+    "ClaimSet_N32/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "8a8fc1a66d26c653db200644f41ee091dc2a7c331232a25606c396bb6a730ed6",
+      "trial": "de510c941fd67a3fae301b8317aabafd4cd30e4b7c33fe12500acef73ea62a85"
+    },
+    "ClaimSet_N32/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "0536c9db46c28d85692bdf82a90b5def2e9d97b154263ba77755a2cf2449066b",
+      "trial": "2c6fd1418f32526ba70340619be48f38f42cf485232549f72c0a8e6406f9a7e0"
+    },
+    "ClaimSet_N32/native-compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "8a8fc1a66d26c653db200644f41ee091dc2a7c331232a25606c396bb6a730ed6",
+      "trial": "572cde769d8665fc4292ffa3dac1f76bce8454bc5741c81e19d676a885f31c8d"
+    },
+    "ClaimSet_N32/native-compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "0536c9db46c28d85692bdf82a90b5def2e9d97b154263ba77755a2cf2449066b",
+      "trial": "450f4b68e71e8b075fb9477685d28fe2167ca5bfac40fbad482a1628aab95597"
+    },
+    "ClaimSet_N32/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "8a8fc1a66d26c653db200644f41ee091dc2a7c331232a25606c396bb6a730ed6",
+      "trial": "d23db747fc7183b5444598775e4c0068b85ab4dd4482c388b3f5913f83b424c2"
+    },
+    "ClaimSet_N32/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "0536c9db46c28d85692bdf82a90b5def2e9d97b154263ba77755a2cf2449066b",
+      "trial": "bffe66326c9d05c4edeae6b1aff66c77bb13583227db7660aa2d8661619303f1"
+    },
+    "ClaimSet_N8/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "036f574050357cec2a2d205627222607f728d58807c0afab00e233e6962e9474"
+    },
+    "ClaimSet_N8/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "9d24f8c3a919bf57bca97dc2cd878bec4eee7bd1b082d0dd7f5be5eeba986a76"
+    },
+    "ClaimSet_N8/native-compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "6db7bb0dac2dec8cb01cc05fe46d62f066df428f245aad63a0ddc772723fd659"
+    },
+    "ClaimSet_N8/native-compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "fa54dc7b099289d253306eb9b82eb684a0d50b3b5f2c680a4383b7913b69e587"
+    },
+    "ClaimSet_N8/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "503ac86cd5d62c73d034bff9f154999db09e6a266276ab3e5911803969be9297"
+    },
+    "ClaimSet_N8/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "5914672c10c83e96cb2db73f9f391c0000ffbc3153379398f4eb0a28b7c643b8"
+    },
+    "ClaimSet_N8/native/priority/gates": {
+      "outcome": "counterexample",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "90ba4208fa6c5eea7e6c39ca1aa4ffd16bd5ca823abc3938037a125d83bd16c3"
+    },
+    "ClaimSet_N8/native/priority/rtlil": {
+      "outcome": "counterexample",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "98e45211b073f75316423b378ac4b719b7d20da949d9e50d5ce0054404e24f3d"
+    },
+    "PatchRange_N1/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "fd9aeffc5c8800460efd72de907137a39288f2af395c0ed8aef04e145fdd4e74",
+      "trial": "b279ac3dc46109bbfdd67660dc9e23d15552290c1750e78a7a9cafcb40947114"
+    },
+    "PatchRange_N1/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "c45af6f7c87f9df9d86760cf8929f11e8637405f58146a0f1e52eaf3c5d3a9f8",
+      "trial": "004250ebeb8e796b38464a53595a2d55c916fb2918aed30db496b065a429d711"
+    },
+    "PatchRange_N3/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "8336e00769f3965701a1618757425eccfded4f2ca48ca5690c16ad0b799593c1",
+      "trial": "94e6d2dd355fd3e1f7ef3094c8aa918fee5199e49b871bfa1724d85fd8710479"
+    },
+    "PatchRange_N3/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "9dc83cb7984a67925f5b2fb311500d6fef9c0b315b75848faa69b2697c4f6fbc",
+      "trial": "cd4af662842e811cd910838313dde166c73d2075e12f98283f04466f716e8582"
+    },
+    "PatchRange_N9/native/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "7d66e31594f6a1873d0e324ff44dfdcfa5b326a663808224757467f7ab4dec16",
+      "trial": "d55164fb791fc41013557dc59c56fda640b71c89fdb001a9e823ce1222f49bd7"
+    },
+    "PatchRange_N9/native/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "89b7a36ca3cf09f401f296d8892e9bae8ce4733cc4933541fc4f5c09bd274e60",
+      "trial": "2e6038c1912a50154d1c31986dd92136de20ca3afd83b210b26755cf8411fa01"
+    },
+    "PatchRange_N9/native/layout/gates": {
+      "outcome": "counterexample",
+      "reference": "7d66e31594f6a1873d0e324ff44dfdcfa5b326a663808224757467f7ab4dec16",
+      "trial": "ebab2e33a96a97d4d7c1341ac31aea9ca8d6088ae9c44d5b7bfeee5c43597ef3"
+    },
+    "PatchRange_N9/native/layout/rtlil": {
+      "outcome": "counterexample",
+      "reference": "89b7a36ca3cf09f401f296d8892e9bae8ce4733cc4933541fc4f5c09bd274e60",
+      "trial": "774babcaca43f516b4afb403af4c8ddc5bb2e9413e120d3212619a84fac6236d"
+    }
+  },
+  "program": "ec93a3af39083d7a8a3b42e5259354d015c37ca97f49244678470d649fe274b4",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
