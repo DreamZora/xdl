@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from ..stage72 import digest
+from ..stage72 import digest, encode
 from .rc import check_matrix, reconcile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,3 +65,57 @@ class CandidateReports(unittest.TestCase):
         matrix["profiles"]["default"]["rerun"] -= 1
         with self.assertRaisesRegex(ValueError, "long tests"):
             check_matrix(self.meta, self.record["reports"]["f45"], matrix)
+
+    def test_bad_matrix_evidence(self):
+        original = json.loads(self.matrix.read_bytes())
+        rerun = original["rerun"]
+        bad = [
+            ("rerun", None), ("rerun", [*rerun[:-1], rerun[0]]),
+            ("aliases", {str(i): 0 for i in range(9)}), ("aliases.product", 0),
+            ("aliases.product", True), ("profiles.default.passed", 1),
+            ("product", {}), ("product.samples", 1), ("product.trace", "1"*64),
+            ("product.inputs", "1"*64), ("product.sources", {}),
+            ("lock", "0"*64), ("acceptance", 1), ("quick", True),
+            ("python.groups", []), ("installed_python.groups", [1]*6),
+            ("hashes.jit", "1"*64), ("hashes.forward", "1"*64),
+            ("hashes.legacy", None), ("hashes.word", original["hashes"]["default"]),
+            ("revision", "HEAD"), ("version", "0.6.0"),
+        ]
+        for key, value in bad:
+            with self.subTest(key=key, value=value):
+                row = json.loads(self.matrix.read_bytes())
+                parent = row
+                for name in key.split(".")[:-1]:
+                    parent = parent[name]
+                leaf = key.split(".")[-1]
+                if value is None:
+                    del parent[leaf]
+                else:
+                    parent[leaf] = value
+                with self.assertRaises(ValueError):
+                    check_matrix(self.meta, self.record["reports"]["f45"], row)
+
+    def test_consistent_but_wrong_python_inventory(self):
+        matrix = json.loads(self.matrix.read_bytes())
+        for key in ("python", "installed_python"):
+            matrix[key]["module_list_sha256"] = "1"*64
+        with self.assertRaisesRegex(ValueError, "Python"):
+            check_matrix(self.meta, self.record["reports"]["f45"], matrix)
+
+    def test_rehashed_cross_report(self):
+        for group in ("manifest", "binaries", "summaries", "hardware"):
+            with self.subTest(group=group):
+                matrix = json.loads(self.matrix.read_bytes())
+                cross = json.loads((ARCHIVE / "f45.json").read_bytes())
+                if group == "manifest":
+                    cross[group]["lock_sha256"] = "1"*64
+                elif group == "binaries":
+                    cross[group]["orc"] = "1"*64
+                elif group == "summaries":
+                    cross[group]["orc"]["checked"] -= 1
+                else:
+                    del cross[group]["rtlil/synth"]
+                raw = encode(cross)
+                matrix["cross"] = digest(raw)
+                with self.assertRaisesRegex(ValueError, "F45"):
+                    check_matrix(self.meta, digest(raw), matrix, f45=raw)
