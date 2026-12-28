@@ -1,0 +1,195 @@
+{
+  "cases": {
+    "ram-hard": {
+      "artifacts": {
+        "design.il": "7bd8f4b3830bf907487073c9e208835e8ca313dfe93fd66f51ddc78d6fa1dd5c",
+        "ir.json": "049d74e07cf4e206a203644fda592812c814d254c407159022ec6239fdcc246d",
+        "mapped.json@YOSYS": "bc389692a26c79d2d7a8387612d8a7a7cba855742daef86589d701291d6bcc36",
+        "mapped.v": "785c112c79d619789bfc79562386ccc7f8590b737e91c82715eddbebb5aa7d73",
+        "raw.json": "f9da854846767af590048c09bb31571f81b08cfd67b23d5fa079016c63bb6fa3",
+        "sources.json": "a761d91ddc356dfc2d9b0fc2ebc89b37e323b03d815069216c0f584eb8504215"
+      },
+      "backend": "rtlil",
+      "bench": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 120,
+        "SB_RAM40_4K": 1
+      },
+      "inputs": {
+        "DATA": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612"
+      },
+      "matches": {
+        "ram": {
+          "cells.0.0": {
+            "live_bits": 16,
+            "pin": "RDATA"
+          }
+        }
+      },
+      "profile": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+      "replay": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "stimulus": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+    },
+    "ram-logic": {
+      "artifacts": {
+        "design.il": "269787082a0c7d626037f22f091f16e04c1cc9d2ad6829ee9655df4e060bf65f",
+        "ir.json": "049d74e07cf4e206a203644fda592812c814d254c407159022ec6239fdcc246d",
+        "mapped.json@YOSYS": "a8676e24eae996028fa2a6802c6b05141b0e1335e1846854edbee47a5b80a0b0",
+        "mapped.v": "0f89933af8798bd17258bec850b68cbc964043cf72e6259e30200bcb1e4acd9f",
+        "raw.json": "2d57bfec1cbc74bcfcff63b194e7bfdfabfa66b6df5a96bb38931da7bc8d3d2f",
+        "sources.json": "a761d91ddc356dfc2d9b0fc2ebc89b37e323b03d815069216c0f584eb8504215"
+      },
+      "backend": "gates",
+      "bench": "fb526654712bc46710c23aa4b7128fcfb920209db585a6a90d9f65bba4ac1b9d",
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 48,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 8099
+      },
+      "inputs": {
+        "DATA": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612"
+      },
+      "matches": {},
+      "profile": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+      "replay": {
+        "cycles": 1540,
+        "observations": 3079,
+        "sha256": "716c7c980a7e7118ac4967155e634e7b245f084e08267eacc9f958faebea8702"
+      },
+      "stimulus": "d862e0d692114bef2f477d2fdeb44becf13362a121406979ff1647989f124b57"
+    },
+    "smul-hard": {
+      "artifacts": {
+        "design.il": "b262a91a3accad03430dccc673f5f2df0e349c05eb2d247e5a66eb30757810c9",
+        "ir.json": "8237d45e877fa6622f9d9132525620995488b8a13b8aa58becb23d3bbee73edc",
+        "mapped.json@YOSYS": "58ceb398ffd6d0acea502dba258b418d47a9c4c3259c5acb958ef7fc76ab01b3",
+        "mapped.v": "63786a1483a880cd8d625f469555b9cd5b1261defa73805221c6bfd8dac7b85a",
+        "raw.json": "3b63235059d8fbff116dbae4472c088085e0a3b614b536b6fae78b7525a1d745",
+        "sources.json": "0d0103a957a261833e257aabed60ca5b259a604fadab00c78d06ddf2315667f9"
+      },
+      "backend": "rtlil",
+      "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "inputs": {},
+      "matches": {
+        "product": {
+          "x_SB_MAC16_A": {
+            "live_bits": 16,
+            "pin": "O"
+          }
+        }
+      },
+      "profile": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4",
+      "replay": {
+        "pairs": 65536
+      },
+      "stimulus": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281"
+    },
+    "smul-logic": {
+      "artifacts": {
+        "design.il": "428cdadfa912e25d7f4836ac12631720af9257d8ecc4a57411dceb83a799d3eb",
+        "ir.json": "8237d45e877fa6622f9d9132525620995488b8a13b8aa58becb23d3bbee73edc",
+        "mapped.json@YOSYS": "bbd327bf3fb6989e4a0b397b38d44fbe3bfc824baced8c466808ff1968028117",
+        "mapped.v": "fc91c354f2bc17542401d0327658edac8a65b2974fb3be47cf9e20fdbf1c4c13",
+        "raw.json": "e3b544374a179cc110f05e600c026f81a92c2858778985a89c0084b69cf64a63",
+        "sources.json": "0d0103a957a261833e257aabed60ca5b259a604fadab00c78d06ddf2315667f9"
+      },
+      "backend": "gates",
+      "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "inputs": {},
+      "matches": {},
+      "profile": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4",
+      "replay": {
+        "pairs": 65536
+      },
+      "stimulus": "d8ae7a1b08403364acdb3058236c316b9298dacdb8ed292079dec8e19a955281"
+    },
+    "umul-hard": {
+      "artifacts": {
+        "design.il": "2a6a61c6a9d4d9d27b79ba236afa2122479806c671a341dabc3954a3b58fa150",
+        "ir.json": "8c49fd14cc2672348ab1e57405239e33f536b37506058933dcc58dd17390e65f",
+        "mapped.json@YOSYS": "a78e8601fab1bb2fd06e61344f642ad75c9f646d224bbe058cddb6c94e1449e8",
+        "mapped.v": "86cd3a5f65fcf49972665bf4f986b7164ec2d1632fbb2a17e74020c6182b0cb0",
+        "raw.json": "1a27f8d3329595672bf80e92f7d845b042a413e09b5b0f2ed0d27f977393f4da",
+        "sources.json": "6642abf9bc63117fe3983b38243bc05bc2d9683ae990690068da0f48ab1e1677"
+      },
+      "backend": "rtlil",
+      "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_MAC16": 1
+      },
+      "inputs": {},
+      "matches": {
+        "product": {
+          "x_SB_MAC16_A": {
+            "live_bits": 16,
+            "pin": "O"
+          }
+        }
+      },
+      "profile": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4",
+      "replay": {
+        "pairs": 65536
+      },
+      "stimulus": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0"
+    },
+    "umul-logic": {
+      "artifacts": {
+        "design.il": "966d3a1cd53549092971a2e9c5baaa27c614bc47bc10ec6caa1393ea0a740fdb",
+        "ir.json": "8c49fd14cc2672348ab1e57405239e33f536b37506058933dcc58dd17390e65f",
+        "mapped.json@YOSYS": "b763a43ad9ee37ac246c548d473294c8ee59315d97ec25ce90e5b767c691d4b0",
+        "mapped.v": "140c1e2c6439fcaef4abdfa28848ed0328dd6df8279af6c0ab9523347c1ec75d",
+        "raw.json": "2ecd7eb393769447717fe5b267dd7cf7d6798c39f3f576424a8d81993e03ebc1",
+        "sources.json": "6642abf9bc63117fe3983b38243bc05bc2d9683ae990690068da0f48ab1e1677"
+      },
+      "backend": "gates",
+      "bench": "3602a8bf94273e2a1d868820368ab00190c3c8b436f8b9ecf6eb99fc1386502c",
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 147
+      },
+      "inputs": {},
+      "matches": {},
+      "profile": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4",
+      "replay": {
+        "pairs": 65536
+      },
+      "stimulus": "cc7a167e788a2af31f9bdf6d3cf3bf39e2b2f2dc30982ef2ae49e8eb01d7fcc0"
+    }
+  },
+  "compiler": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "rejections": {
+    "absent": "E_MAPPING: no product in XDL",
+    "image": "E_MAPPING: different file: design.il",
+    "ram": "E_MAPPING: ram expected 1 SB_RAM40_4K, found 0",
+    "ram/design.il": "E_MAPPING: different file: design.il",
+    "ram/hx1k.toml": "E_MAPPING: different file: report.json",
+    "ram/mapped.json": "E_MAPPING: different file: mapped.json",
+    "ram/report.json": "E_MAPPING: different file: report.json",
+    "target": "E_MAPPING: ice40-up5k-sg48 lacks capability ram",
+    "umul": "E_MAPPING: product expected 1 SB_MAC16, found 0",
+    "umul/design.il": "E_MAPPING: different file: design.il",
+    "umul/mapped.json": "E_MAPPING: different file: mapped.json",
+    "umul/report.json": "E_MAPPING: different file: report.json",
+    "umul/up5k.toml": "E_MAPPING: different file: report.json",
+    "width": "E_MAPPING: unsupported product umul [7, 8] at Product"
+  }
+}

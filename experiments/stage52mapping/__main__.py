@@ -1,5 +1,6 @@
 """Rebuild the 52m target selection trials and simulate the emitted netlists."""
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -37,6 +38,18 @@ def command(work, exe, name, kind):
     shutil.copyfile(HERE/profile, work/profile)
     params = ["--image", "DATA=data.hex"] if kind == "ram" else []
     return [source, *params, "--compiler", exe, "--target", profile, "--out", name]
+
+
+def portable_digests(out, report):
+    """Only normalize Yosys's installation prefix in the cross-machine summary."""
+    root = Path(shutil.which("yosys")).resolve().parent/"../share/yosys"
+    data = (out/"mapped.json").read_bytes()
+    for path in (root, root.resolve()):
+        data = data.replace(str(path).encode()+b"/", b"@YOSYS@/")
+    result = dict(report["artifacts"])
+    del result["mapped.json"]
+    result["mapped.json@YOSYS"] = sha256(data).hexdigest()
+    return result
 
 
 def trial(work, exe, model, op, hard):
@@ -83,7 +96,7 @@ def trial(work, exe, model, op, hard):
         require(trace.strip() == "PASS 65536", "wrong product")
         replay = dict(pairs=65536)
     return dict(backend=fmt, cells=counts, matches=report["matches"], replay=replay,
-                artifacts=report["artifacts"], inputs=report["image_sha256"],
+                artifacts=portable_digests(out, report), inputs=report["image_sha256"],
                 profile=report["profile_sha256"], bench=digest(work/"bench.sv"),
                 stimulus=digest(work/("stimulus.txt" if ram else "expected.hex")))
 
