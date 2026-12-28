@@ -34,3 +34,9 @@ target/release/xdl target/priority-tree/XFirstOne.xdl -P W=65 --emit sv
 ```
 
 [参数与激励](cases.py)沿用 22 阶段的种子 2201，再逐位加入唯一候选、相邻对和跨越到最高位的对。[树生成器](tree.py)只负责输出普通 XDL。[检查程序](hardware.py)对每种格式在全新进程里综合、预导出和执行两次 SAT。预导出用来检查原始模块结构，并给两种 RTLIL 提供 Icarus 可读的仿真输入。[扫描参照](reference.v)独立检查所有输出。正常版本求无约束输入下的反例，故障版本限定为登记的故障输入。超时、工具报错或缺少明确结论会中止报告。见[逐宽度结果和选择建议](../../docs/stage-30b.md)。
+
+## 第 78 阶段复测
+
+原归档的离线检查继续使用 [RC1 的 XMaskMerge](../stage78mask/before/XMaskMerge.xdl)。上述编译命令使用当前库。用静态 `xdl 1.0.0-rc.1` 和[修复后掩码](../../stdlib/trial/XMaskMerge.xdl)实跑 33 组，11,001 个正常样本、三个故障、264 次硬件回放和 264 次二态 SAT 均符合预期。完整 JSON 的 SHA-256 为 `677dde41f637180df8f739278db1583e7c20e0b10394c0f6f8cacfa5e2951388`。
+
+对照[原始结果](results.json)，同宽、同实现、同格式的 132 对记录都增加 `4 × W` 个组合单元和一级深度。原选择器 65 位的双 RTL 和 RTLIL 为 34 级，gates 为 76 级。三个选择器之间的相对差异保持不变。二态 SAT 不能替代[未知位测试](../stage78mask/README.md)。
