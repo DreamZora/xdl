@@ -32,3 +32,16 @@ class Candidate(unittest.TestCase):
             for name, case in raw["cases"].items():
                 value = evidence["reports"][label]["probe"]["cases"][name]
                 self.assertEqual(case["input"]["trace"], value["sha256"])
+
+    def test_followup(self):
+        from .focus import select, summarize as review
+        data = json.loads(gzip.decompress((RC / "focus.json.gz").read_bytes()))
+        raw = json.loads(gzip.decompress((RC / "runs.json.gz").read_bytes()))
+        table = validate(raw)
+        self.assertEqual(data["tools"], raw["tools"])
+        self.assertEqual(select(table), dict(uart=["kernel"], pipe=["cli"], r6c=["four_checked"],
+                                            n4b=["dual_checked"], r8=["session", "kernel"]))
+        self.assertEqual(review(table, data["runs"]), data["summary"])
+        data["runs"]["r8"].pop()
+        with self.assertRaises(ValueError):
+            review(table, data["runs"])
