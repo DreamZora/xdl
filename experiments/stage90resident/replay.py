@@ -31,6 +31,7 @@ class Project:
     def request(self, name):
         trace = self.scratch / f"{name}.jsonl"
         trace.write_text("".join(json.dumps(r) + "\n" for r in vectors(name)))
+        expected(name)  # Prepare client-side expectations before the first edit.
         return dict(self.manifest, sim=str(trace))
 
     def verify(self, name, request, reply):
