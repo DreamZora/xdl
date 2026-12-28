@@ -269,3 +269,22 @@ fn session_detects_new_candidates_and_recovers_with_the_cold_result() {
         p.emit(ROOTS, "sv")
     );
 }
+
+#[cfg(unix)]
+#[test]
+fn a_dangling_output_cannot_create_a_candidate() {
+    let p = Fixture::new("dangling-out");
+    std::os::unix::fs::symlink(MISSING, p.0.join("out.sv")).unwrap();
+    p.fails(&[ROOTS, &["-o", "out.sv"]].concat(), &["out.sv"]);
+    assert!(!p.0.join(MISSING).exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_dangling_candidate_cannot_become_an_output_alias() {
+    let p = Fixture::new("dangling-candidate");
+    let out = p.0.join("out.sv");
+    std::os::unix::fs::symlink(&out, p.0.join(MISSING)).unwrap();
+    p.fails(&[ROOTS, &["-o", "out.sv"]].concat(), &["E_IO", MISSING]);
+    assert!(!out.exists());
+}
