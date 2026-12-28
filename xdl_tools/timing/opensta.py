@@ -4,10 +4,8 @@ from decimal import Decimal
 from pathlib import Path
 import re
 
-from experiments.constraints.modes.measure import fs
-from experiments.project_manifest.__main__ import digest as identity
-
-from . import require
+from .common import fs, identity, require
+from .sg13g2 import LIBRARY_PREFIX
 
 
 def program(top, constraints, pairs, inputs):
@@ -58,7 +56,7 @@ def parse(log, token, corner, constraints, registers, pairs):
     require("Error:" not in log and "Warning:" not in log, "E_STA", log[:800])
     header, *blocks = re.split("^CHECK ", log.removesuffix(f"DONE {token}\n"), flags=re.M)
     name = constraints.clock
-    for label, expected in (("LIB", ["sg13g2_stdcell_"+corner]), ("REG", registers),
+    for label, expected in (("LIB", [LIBRARY_PREFIX+corner]), ("REG", registers),
                             ("RISE", registers), ("PORT", [name, *constraints.delays])):
         actual = re.findall(rf"^{label} (\S+)$", header, re.M)
         require(sorted(actual) == sorted(expected), "E_COVERAGE",

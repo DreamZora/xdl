@@ -4,9 +4,8 @@ from math import gcd
 from pathlib import Path
 import re
 
-from experiments.constraints.modes.measure import fs
-from experiments.project_manifest.__main__ import digest as identity
-from xdl_tools.timing import require
+from xdl_tools.timing.common import fs, identity, require
+from xdl_tools.timing.sg13g2 import LIBRARY_PREFIX
 
 
 def sdc(clocks, chains):
@@ -110,7 +109,7 @@ def readback(log, effective, token, corner, clocks, chains):
     require(log.startswith(f"BEGIN {token}\n") and log.endswith(f"END {token}\n"),
             "E_STALE", "wrong or truncated STA output")
     header, *blocks = log.removesuffix(f"END {token}\n").split("QUERY ")
-    require(re.findall("^LIB (.+)$", header, re.M) == ["sg13g2_stdcell_"+corner],
+    require(re.findall("^LIB (.+)$", header, re.M) == [LIBRARY_PREFIX+corner],
             "E_MODEL", "wrong actual library")
     read_clocks(header, clocks)
     require(len(blocks) == 4*len(chains), "E_COVERAGE", f"observed {len(blocks)} queries")

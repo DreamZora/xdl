@@ -1,10 +1,9 @@
 """Resolve top-level clock intent and locate named XDL stages through real Q pins."""
 
-from xdl_tools.timing import REGISTER, identifier, ns, require
-from experiments.constraints.modes.measure import fs
+from xdl_tools.timing.common import fs, identifier, ns, require
+from xdl_tools.timing.sg13g2 import GATES, INVERTER, REGISTER
 
 DFF = REGISTER["cell"]
-GATES = {"sg13g2_inv_1": ("Y", True), "sg13g2_buf_1": ("X", False)}
 
 
 def clocks(meta, spec):
@@ -154,7 +153,7 @@ def board(top, module, spec):
         declarations.extend([
             "  input xdl_div_reset_n;",
             f"  wire {target}, xdl_feedback;",
-            f"  sg13g2_inv_1 feedback(.A({target}), .Y(xdl_feedback));",
+            f"  {INVERTER} feedback(.A({target}), .Y(xdl_feedback));",
             f"  {DFF} divider(.CLK({source}), .RESET_B(xdl_div_reset_n), .D(xdl_feedback), .Q({target}));",
         ])
     links = ", ".join(f".{name}({name})" for name in ports)
@@ -176,7 +175,7 @@ def verify_board(wrapper, top, ports, spec):
             "E_BOARD", "unexpected wrapper ports")
     divider, inv = cells["divider"], cells["feedback"]
     d, f = divider["connections"], inv["connections"]
-    require(divider["type"] == DFF and inv["type"] == "sg13g2_inv_1"
+    require(divider["type"] == DFF and inv["type"] == INVERTER
             and d["Q"] == f["A"] == pins[spec["target"]] and d["D"] == f["Y"]
             and d["CLK"] == external[spec["source"]] and d["RESET_B"] == external["xdl_div_reset_n"]
             and len({d[p][0] for p in ("Q", "D", "CLK", "RESET_B")}) == 4,

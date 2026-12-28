@@ -14,6 +14,7 @@ import tomllib
 from xdl_tools.project import digest, encoded
 from xdl_tools.timing import LIBRARIES, TYPICAL, require
 from xdl_tools.timing.mapping import script
+from xdl_tools.timing.sg13g2 import LIBRARY_PREFIX
 from . import model, sta
 
 
@@ -88,7 +89,7 @@ def analyze(args, work):
     require(len(corners) == len(set(corners)), "E_MODEL", "duplicate corner")
     models = {}
     for corner in {TYPICAL, *corners}:
-        path = args.liberty/f"sg13g2_stdcell_{corner}.lib"
+        path = args.liberty/f"{LIBRARY_PREFIX}{corner}.lib"
         require(path.is_file(), "E_MODEL", f"missing Liberty {path}")
         models[corner] = path.read_bytes()
         require(sha256(models[corner]).hexdigest() == LIBRARIES[corner],

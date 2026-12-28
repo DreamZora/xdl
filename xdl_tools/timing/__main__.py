@@ -10,10 +10,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from experiments.project_manifest.targets import resolve as resolve_target
 from xdl_tools.project import check_boundaries, digest, encoded, resolve
 from xdl_tools.project.manifest import library_flags, library_options
 from xdl_tools.project.sources import images_match, source_graph
+from xdl_tools.project.targets import resolve as resolve_target
+from .sg13g2 import LIBRARY_PREFIX
 from . import LIBRARIES, TYPICAL, mapping, opensta, require, settings
 from .constraints import lower
 
@@ -117,7 +118,7 @@ def analyze(args, work, report, constraints, meta):
     require(tools["sta"]["version"] == "2.0.17", "E_TOOLCHAIN", f"got {tools['sta']['version']}")
     models = {}
     for corner in sorted({TYPICAL, *corners}):
-        file = args.liberty/f"sg13g2_stdcell_{corner}.lib"
+        file = args.liberty/f"{LIBRARY_PREFIX}{corner}.lib"
         require(file.is_file(), "E_MODEL", f"missing {file}")
         models[corner] = file.read_bytes()
         require(sha256(models[corner]).hexdigest() == LIBRARIES[corner],
