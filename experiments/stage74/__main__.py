@@ -6,34 +6,9 @@ import json
 import os
 from pathlib import Path
 import platform
-from tempfile import TemporaryDirectory
 
 from ..stage7d.measure import digest, version
-from . import fixtures, sample, fault, order
-
-
-def collect(j, cpus, programs, rounds, out):
-    os.sched_setaffinity(0, {cpus[j]})
-    with TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        for i, (name, case, opts, meta, want, one) in enumerate(fixtures(work, programs["base"][0])):
-            if i % len(cpus) != j:
-                continue
-            data = dict(input=meta, samples=[], cpu=cpus[j])
-            for compiler, _ in programs.values():
-                error = fault(work, [compiler, *opts], case["events"])
-                if error != data.setdefault("fault", error):
-                    raise ValueError(f"{name}: different first error")
-            for r in range(1, rounds+1):
-                labels = order(i, r) if "test" in programs else ["base"]
-                for label in labels:
-                    pair = programs["base" if label == "repeat" else label]
-                    row, files = sample(work, *pair, case, opts, meta, want, one)
-                    if files != data.setdefault("files", files):
-                        raise ValueError(f"{name}: changed output artifacts at {label} {r}")
-                    data["samples"].append(dict(round=r, label=label, values=row))
-                print(name, r, round(row["four_ns"]/1e6, 1), "ms", flush=True)
-            (out / f"{name}.json").write_text(json.dumps(data))
+from . import collect
 
 
 def run(args):
