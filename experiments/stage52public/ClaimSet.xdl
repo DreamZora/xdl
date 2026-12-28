@@ -1,0 +1,36 @@
+module ClaimSet[N: pos = 8](
+    in clk: clock, in rst: bit, sink src: Snapshot, source dst: Choice
+) {
+    struct Claim { winner: uint[N], remaining: uint[N] }
+    enum Load { Empty, Single, Contended }
+    interface Snapshot { out valid: bit, out data: uint[2 * N], in ready: bit }
+    interface Choice { out valid: bit, out data: uint[2 * N], out status: uint[2], in ready: bit }
+    fn prefer(first: uint[N], other: uint[N]) -> uint[N] { return first != 0 ? first : other }
+
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg saved: uint[2 * N] = 0
+        reg status_q: Load = Load.Empty
+        let ready = !occupied | dst.ready
+        let eligible = slice(src.data, N - 1, 0) & slice(src.data, 2 * N - 1, N)
+        let unit: uint[N] = 1
+        for i in N {
+            let active[i] = eligible & shl(unit, i)
+            if i == 0 {
+                let first[i] = active[i]
+            } else {
+                let first[i] = prefer(first[i - 1], active[i])
+            }
+        }
+        let picked = first[N - 1]
+        let claim: Claim = Claim(winner = picked, remaining = eligible ^ picked)
+        let load: Load = claim.winner == 0 ? Load.Empty : (claim.remaining == 0 ? Load.Single : Load.Contended)
+        next occupied = ready ? src.valid : occupied
+        next saved = (ready & src.valid) ? pack(claim) : saved
+        next status_q = (ready & src.valid) ? load : status_q
+        drive src.ready = ready
+        drive dst.valid = occupied
+        drive dst.data = occupied ? saved : 0
+        drive dst.status = occupied ? pack(status_q) : 0
+    }
+}

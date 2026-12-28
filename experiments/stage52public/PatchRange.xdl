@@ -1,0 +1,37 @@
+module PatchRange[N: pos = 9](
+    in clk: clock, in rst: bit, sink src: Pixels, source dst: Result
+) {
+    struct Span { dark: uint[8], bright: uint[8] }
+    enum Contrast { Flat, Gentle, Strong }
+    interface Pixels { out valid: bit, out data: uint[8 * N], in ready: bit }
+    interface Result { out valid: bit, out data: uint[16], out status: uint[2], in ready: bit }
+    fn smaller(a: uint[8], b: uint[8]) -> uint[8] { return a < b ? a : b }
+    fn larger(a: uint[8], b: uint[8]) -> uint[8] { return a > b ? a : b }
+
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg saved: uint[16] = 0
+        reg status_q: Contrast = Contrast.Flat
+        let ready = !occupied | dst.ready
+        for i in N {
+            let pixel[i] = slice(src.data, 8 * i + 7, 8 * i)
+            if i == 0 {
+                let lo[i] = pixel[i]
+                let hi[i] = pixel[i]
+            } else {
+                let lo[i] = smaller(lo[i - 1], pixel[i])
+                let hi[i] = larger(hi[i - 1], pixel[i])
+            }
+        }
+        let span: Span = Span(dark = lo[N - 1], bright = hi[N - 1])
+        let delta = span.bright -% span.dark
+        let level: Contrast = delta == 0 ? Contrast.Flat : (delta < 32 ? Contrast.Gentle : Contrast.Strong)
+        next occupied = ready ? src.valid : occupied
+        next saved = (ready & src.valid) ? pack(span) : saved
+        next status_q = (ready & src.valid) ? level : status_q
+        drive src.ready = ready
+        drive dst.valid = occupied
+        drive dst.data = occupied ? saved : 0
+        drive dst.status = occupied ? pack(status_q) : 0
+    }
+}
