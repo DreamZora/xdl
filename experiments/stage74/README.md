@@ -54,3 +54,10 @@ python3 -m experiments.stage74.process --compiler "$base" --probe "$probe" \
 ### 首轮异常的统一复查
 
 逐工程检查新进程、常驻、内核、双 RTL 和四输出五个耗时指标，凡候选变慢且配对变化中位数超过同轮重复基线偏差的全部复测。首轮共 6 项，涉及 UART 内核、Pipe 新进程、R6c 四输出、N4b 双 RTL、R8 常驻和内核。使用相同配对顺序与输入，单 CPU 串行运行每个受影响工作负载七轮。每组只运行到对应指标的最晚步骤。重测保留首轮及同版重复值。仅在复测同方向超过波动时登记为重复出现的风险，仍不能据两轮推断具体代码原因。
+
+使用本仓库已归档的 RC1 两份程序与对应探针复测。复查命令读取 `rc/summary.json` 选择首轮超出波动的变慢项，核对工具和输入摘要，结果另写新文件。将其放入相同首轮数据的复核副本并命名为 `focus.json.gz`，使用 `--check` 验证。
+
+```sh
+python3 -m experiments.stage74.focus --compiler "$base" --probe "$probe" \
+    --candidate "$rc" --candidate-probe "$other" --cpu 10 --out "$work/focus.json.gz"
+```

@@ -93,7 +93,7 @@ def session(work, binary, case, one, want):
         stop(process)
 
 
-def sample(work, binary, probe, case, options, meta, want, one):
+def sample(work, binary, probe, case, options, meta, want, one, *, targets=FILES):
     cmd = [binary, *options]
     result = {}
     artifacts = {}
@@ -112,7 +112,7 @@ def sample(work, binary, probe, case, options, meta, want, one):
     result["session_ns"], result["session_kib"] = session(work, binary, case, one, want)
     _, report = execute("probe", [probe, "case.json", "checked.jsonl"], True)
     result.update(timings(report))
-    for target in FILES:
+    for target in targets:
         path = work / target
         path.unlink(missing_ok=True)
         data, _ = execute(target, [*cmd, "--emit", target, "-o", target])

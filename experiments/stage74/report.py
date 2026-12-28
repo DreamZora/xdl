@@ -106,6 +106,11 @@ def check(out, compiler=None, candidate=None):
             require(meta == data["cases"][name]["input"], f"{name} inputs changed")
     from .support import check as check_support
     check_support(out)
+    if (out / "focus.json.gz").exists():
+        from .focus import summarize as focused
+        extra = json.loads(gzip.decompress((out / "focus.json.gz").read_bytes()))
+        require(extra["tools"] == data["tools"] and focused(report, extra["runs"]) == extra["summary"],
+                "wrong focused replay")
     if (out / "process.json").exists():
         from .process import summarize as cpu_summary
         cpu = json.loads((out / "process.json").read_bytes())
