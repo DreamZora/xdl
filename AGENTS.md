@@ -32,6 +32,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
+改[源码根或来源图](docs/stage-54roots.md)先跑 `cargo test --locked --test library_roots --test source_graph`。改[工程扩展](docs/stage-54project.md)用 `python3 -m unittest discover -s experiments/stage54project -t .`，再按[合并复测](docs/stage-54.md#合并复测)验证。新增原语用[显式包](docs/stage-54contract.md)，不要在核心、命令分发器或标准库按厂商加分支。分开检查源码权限、物理引脚和数字模型，功能等价也可能掩盖错接。
+
 复核 [iCE40 引脚、UP5K 一拍乘法或 DSP 路径](docs/stage-53.md)用[统一复测](docs/stage-53.md#统一复测)。先区分仿真语言模式和实际硬件，再按原语精确配置、寄存器边界和布线检查。原工具缺失的频率与独立器件库计算分列，禁止由外部延迟推断内部最小周期。改变网表或引脚须重新布局布线。
 
 Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](docs/syntax.md#rust-具名数据与参数化结构)。修改这些语义时按[第 52 阶段](docs/stage-52.md)复核源位置、类型身份、展开预算、缓存和实际端口。用 `cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system` 短测。块 RAM 的主验证目标为 [HX1K-TQ144](docs/stage-52ram.md)。分别报告模型是否能执行、[原始引脚冷启动](docs/stage-52cold.md)、位流回放和[时序覆盖](docs/stage-52coverage.md)。
