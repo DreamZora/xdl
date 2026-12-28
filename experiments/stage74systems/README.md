@@ -12,3 +12,15 @@
 主测从初态开始取前 2,048 行，另用 `--full` 完整重放。每行传全部输入和全部沿后或事件后输出。前缀应触发总线竞争、阵列装载、看门狗与 GPIO 改变、掩码写与无转发读回。不得把前缀计作固件通过、完整串口输出或全地址扫描。R8 的 GPIO 回送按上一事件的已知外部值产生，不随待测输出改变。历史时间戳只约束该配置的数字行为。
 
 独立复测再比隐式沿前值，包括首拍无观测，检查行号、行数、终态汇总和首差。R8 仅比事件后值。输入发生变化、遗漏输出或使用错误镜像都不得沿用原结论。这里不测器件时序、布线、板卡或 ORC。
+
+## 复测
+
+从仓库根使用 Python 3.11+ 和显式指定的 release 程序。最后一条跑完整轨迹。命令输出机器可读的程序、输入与观测摘要，以及各组故意翻转一位的首差。
+
+```sh
+python3 -m unittest discover -s experiments/stage74systems -t .
+python3 -m experiments.stage74systems --compiler target/release/xdl
+python3 -m experiments.stage74systems --compiler target/release/xdl --full
+```
+
+计时脚本调用 `from experiments.stage74systems import build` 和 `build(work, compiler, full=False)`，两参数为 Path。返回值按上表键名索引，`top`、`libs` 和 `images` 使用绝对路径，`params` 为空字典，`events` 选择输入模式，`rows` 含 `inputs` 与 `expect`。开启 `before=True` 会像独立复测一样为第二拍起的隐式沿加入 `before`。对于一次配对，只生成一次，共用同一目录及输入，最后由调用方清理工作目录。请勿将两种检查强度混合统计。
