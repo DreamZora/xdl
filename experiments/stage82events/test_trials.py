@@ -39,10 +39,11 @@ class Archive(unittest.TestCase):
     def test_archive(self):
         data = series()
         self.assertEqual(set(data["verdict"]), set(LENGTHS))
-        if data["selected"] is None:
-            self.assertEqual(set(data["verdict"].values()), {"uncertain"})
-        else:
-            self.assertEqual(data["selected"], len(data["groups"]))
+        self.assertEqual(data["selected"], 4)
+        self.assertEqual([g["eligibility"]["eligible"] for g in data["groups"]],
+                         [False, False, False, True])
+        self.assertEqual(data["verdict"], dict(short="faster", full="faster", capture="faster",
+                                              pipeline="uncertain"))
 
     def test_tamper(self):
         for target in ("source", "count", "position", "fault", "clock"):

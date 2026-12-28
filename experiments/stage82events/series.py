@@ -24,6 +24,12 @@ def series():
             ready = json.loads((folder/"ready.json").read_bytes())
             peak = max(s["load1"] for w in ready["windows"] for s in w["samples"])
             require(not choose(ready)["reasons"] and peak < 5.5, "no quiet launch interval")
+        if i == 4:
+            quiet = json.loads((folder/"quiet.json").read_bytes())
+            choice = choose(quiet)
+            peak = max(s["load1"] for w in quiet["windows"] for s in w["samples"])
+            require(not choice["reasons"] and peak < 3 and choice["worst_busy"] < .04,
+                    "missing fourth-group quiet interval")
         info = inspect(folder)
         require(info == json.loads((folder/"environment.json").read_bytes()), "changed eligibility")
         trial = read(folder/"1.json.gz")

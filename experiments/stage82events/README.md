@@ -45,3 +45,19 @@ python3 -m experiments.stage82events.series
 ```sh
 python3 -m experiments.stage82events.resume --baseline "$work/a" --candidate "$work/b" --out "$work"
 ```
+
+本次归档的第四组启动前，另由外部调度方筛选过一次主机负载低于 3、可用核最差占用低于 4% 的时段。原始记录为 [quiet.json](group4/quiet.json)。该记录只用于解释本次调度时机。复核脚本检查该记录和原先的启动检查，正式判据与前三组相同。重做这个额外的调度检查可先运行下列命令，观察负载与最小占用，再在空闲时启动上述 `resume`。
+
+```sh
+python3 -m experiments.stage78perf --out "$work/quiet-check.json"
+python3 - "$work/quiet-check.json" > "$work/quiet.json" <<'CHECK'
+import json, sys
+with open(sys.argv[1]) as raw:
+    data = json.load(raw)
+env, choice = data["environment"], data["decision"]
+peak = max(s["load1"] for w in env["windows"] for s in w["samples"])
+if choice["reasons"] or peak >= 3 or choice["worst_busy"] >= .04:
+    sys.exit("wait for an idle interval")
+print(json.dumps(env, sort_keys=True))
+CHECK
+```
