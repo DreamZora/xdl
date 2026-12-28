@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
-import tomllib
+from .source import cargo, revision
 
 TARGET = "x86_64-unknown-linux-gnu"
 BLINK = "examples/blink/next.xdl"
@@ -30,7 +30,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def check_default(root):
+def check_default(root, *, native=True):
     def run(*args, error=None, data=b""):
         result = subprocess.run(["./xdl", *args], cwd=root, env={}, input=data,
                                 capture_output=True, timeout=20)
@@ -80,16 +80,17 @@ def check_default(root):
     for kind in ("sv", "v", "rtlil", "gates"):
         out = run(*view, "--emit", kind)
         require(b"ProductView" in out and b"XWindow" in out, f"{kind} incomplete library view")
-    block = f"{NATIVE}/BlockFold.xdl"
-    observations = [json.loads(row) for row in run(block, "--sim", f"{NATIVE}/short.jsonl").splitlines()]
-    require([row["after"]["dst_data"] for row in observations[:-1]] == [2, 12, 12, 9, 16, 0]
-            and observations[-1]["checked"] == 6, "typed fold or illegal mode")
-    for kind in ("sv", "v", "rtlil", "gates"):
-        require(b"BlockFold" in run(block, "--emit", kind), f"{kind} missing fold")
-    for impl in ("std", "native"):
-        count = run(f"{NATIVE}/CountTop.xdl", "--library", f"std.coding=stdlib/{impl}/coding.xdl",
-                    "--sim", f"{NATIVE}/count.jsonl")
-        require(json.loads(count.splitlines()[-1])["checked"] == 5, impl)
+    if native:
+        block = f"{NATIVE}/BlockFold.xdl"
+        observations = [json.loads(row) for row in run(block, "--sim", f"{NATIVE}/short.jsonl").splitlines()]
+        require([row["after"]["dst_data"] for row in observations[:-1]] == [2, 12, 12, 9, 16, 0]
+                and observations[-1]["checked"] == 6, "typed fold or illegal mode")
+        for kind in ("sv", "v", "rtlil", "gates"):
+            require(b"BlockFold" in run(block, "--emit", kind), f"{kind} missing fold")
+        for impl in ("std", "native"):
+            count = run(f"{NATIVE}/CountTop.xdl", "--library", f"std.coding=stdlib/{impl}/coding.xdl",
+                        "--sim", f"{NATIVE}/count.jsonl")
+            require(json.loads(count.splitlines()[-1])["checked"] == 5, impl)
     trial = root / "Local.xdl"
     trial.write_text("module T(in a:bit, out q:bit) { let v: bit = a ? 2 : 0 drive q = v }")
     run(trial.name, error=b"E_RANGE")
@@ -121,8 +122,10 @@ def archive(files):
 def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
+    config = cargo(rev)
+    native = [NATIVE] if "native" in config["features"]["default"] else []
     source = subprocess.check_output(["git", "archive", rev, "Cargo.toml", "Cargo.lock",
-                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, NATIVE, DOC])
+                                      "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, *native, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
@@ -143,9 +146,8 @@ def build(root, rev):
              *(root / IMPORTS).rglob("*.xdl"), *(root / IMPORTS).glob("*.jsonl")]
     files = {str(path.relative_to(root)): path.read_bytes() for path in paths}
     files.update({"xdl": binary.read_bytes(), "README.md": (root / DOC).read_bytes()})
-    cargo = tomllib.loads((root / "Cargo.toml").read_text())
-    metadata = dict(commit=rev, target=TARGET, features=cargo["features"]["default"], channel="local-trial",
-                    version=cargo["package"]["version"],
+    metadata = dict(commit=rev, target=TARGET, features=config["features"]["default"], channel="local-trial",
+                    version=config["package"]["version"],
                     rustc=subprocess.check_output(["rustc", "-V"], text=True).strip(),
                     lock_sha256=digest((root / "Cargo.lock").read_bytes()),
                     sha256={k: digest(v) for k, v in files.items()})
@@ -156,10 +158,11 @@ def build(root, rev):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="new .tar.gz path")
+    parser.add_argument("--revision", default="HEAD", help="trusted Git revision to build")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("output already exists")
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    rev = revision(args.revision)
     with TemporaryDirectory() as root:
         data = build(Path(root), rev)
     with TemporaryDirectory() as folder:
@@ -169,7 +172,7 @@ def main():
         manifest = json.loads((root / "manifest.json").read_bytes())
         for name, expected in manifest["sha256"].items():
             require(digest((root / name).read_bytes()) == expected, name)
-        check_default(root)
+        check_default(root, native="native" in manifest["features"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("xb") as file:
         file.write(data)
