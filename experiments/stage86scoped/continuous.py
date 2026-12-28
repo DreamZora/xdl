@@ -66,7 +66,7 @@ def verify(data, trial):
             require(json.loads(row["replies"][step]) ==
                     dict(version=1, ok=True, top="Top", artifacts={}, plan_reused=False, timing_rebound=True,
                          rebuilt=rebuilt, reused=reused), "wrong specialization")
-        require("".join(x["label"] for x in row["runs"]) == "".join(ORDERS), "incomplete runs")
+        require([x["label"] for x in row["runs"]] == [k for order in ORDERS for k in order], "incomplete runs")
         for run in row["runs"]:
             require(set(run["samples"]) == set(STEPS) and
                     all(type(peak) is int and type(rss) is int and peak >= rss > 0

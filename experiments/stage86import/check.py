@@ -21,8 +21,9 @@ def count_trials(root):
     expected = json.loads((count.HERE/"counts.json").read_bytes())
     tables = {}
     signal.signal(signal.SIGALRM, timeout)
-    for k, path in (("first", count.PATCH), ("session", continuous.HERE/"scoped.patch"), ("imported", PATCH)):
-        probe = count.compile_probe(root/k, True, path)
+    for k, path in (("original", None), ("first", count.PATCH),
+                    ("session", continuous.HERE/"scoped.patch"), ("imported", PATCH)):
+        probe = count.compile_probe(root/k, path is not None, path)
         tables[k] = {}
         for name in SYSTEMS:
             with TemporaryDirectory() as tmp:
@@ -34,7 +35,7 @@ def count_trials(root):
 
 def verify_counts(tables):
     prior = json.loads((count.HERE/"counts.json").read_bytes())["systems"]
-    require(set(tables) == {"first", "session", "imported"}, "missing trial")
+    require(set(tables) == {"original", "first", "session", "imported"}, "missing trial")
     for key, designs in tables.items():
         require(set(designs) == set(SYSTEMS), "missing design")
         for name, rows in designs.items():
@@ -42,7 +43,7 @@ def verify_counts(tables):
             for label, row in rows.items():
                 step = label.removeprefix("again_")
                 base, optimal = (prior[name][k][step] for k in "AB")
-                expected = optimal
+                expected = base if key == "original" else optimal
                 if key == "session" and label == "again_leaf":
                     # The failed walk discarded the session's optional table.
                     expected = base

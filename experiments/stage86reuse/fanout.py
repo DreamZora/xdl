@@ -93,7 +93,7 @@ def verify(data, trial=None):
             reused = {"parent": ["Leaf"], "undo": ["Leaf", "Top"]}.get(step, [])
             require(reply == dict(artifacts={}, ok=True, plan_reused=False, rebuilt=rebuilt, reused=reused,
                                   timing_rebound=bool(rebuilt), top="Top", version=1), "wrong reuse")
-        require("".join(x["label"] for x in case["runs"]) == "".join(ORDERS), "wrong order")
+        require([x["label"] for x in case["runs"]] == [k for order in ORDERS for k in order], "wrong order")
         for row in case["runs"]:
             samples = row["samples"]
             require(set(samples) == set(STEPS), "missing memory sample")

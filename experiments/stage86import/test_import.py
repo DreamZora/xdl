@@ -28,3 +28,14 @@ class Import(unittest.TestCase):
         self.data["edges"]["history"].pop()
         with self.assertRaisesRegex(ValueError, "diagnostic"):
             verify(self.data)
+
+    def test_merged_labels_cannot_hide_a_missing_process(self):
+        for group, key in (("fanout", "512"), ("continuous", "parameter/512")):
+            with self.subTest(group=group):
+                runs = self.data[group]["cases"][key]["runs"]
+                a = runs.pop(0)
+                runs[0]["label"] = a["label"] + runs[0]["label"]
+                with self.assertRaisesRegex(ValueError, "order|incomplete runs"):
+                    verify(self.data)
+                runs[0]["label"] = "R"
+                runs.insert(0, a)
