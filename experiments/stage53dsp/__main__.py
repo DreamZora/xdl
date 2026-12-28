@@ -69,7 +69,8 @@ def cross(work, summary, binary):
         subprocess.run(command, cwd=frozen, check=True, timeout=120, stdout=fp, stderr=subprocess.STDOUT)
     require((frozen/"test.asc").read_bytes() == (work/"test.asc").read_bytes(), "different ASC")
     sdf = (frozen/"timing.sdf").read_text()
-    require(Sdf(sdf).wires == Sdf((work/"timing.sdf").read_text()).wires, "different wires")
+    updated = Sdf(sdf)
+    require(updated.wires == Sdf((work/"timing.sdf").read_text()).wires, "different wires")
     delays = {(src, int(out)): int(value) for src,out,value in re.findall(
         r"\(IOPATH ([AB]_\d+) O_(\d+) \((\d+):", sdf)}
     paths = json.loads((work/"paths.json").read_bytes())
@@ -93,7 +94,10 @@ def cross(work, summary, binary):
             candidates = [p for p in paths if p["output"] == i]
             require(i not in endpoints and pin["event"] == edge and pin["port"] == "I0"
                     and {p["capture"] for p in candidates} == {pin["cell"]}, "capture")
-            observed = round(max(pin["delay"])*1000)-summary["common_clock_ps"]
+            # detailed_net_timings contains arrival time at I0, including
+            # the launch clock and excluding the capture setup requirement.
+            observed = (round(max(pin["delay"])*1000) - summary["common_clock_ps"]
+                        + updated.setup(pin["cell"]))
             require(observed == max(p["truncated_ps"] for p in candidates), (i, observed, "endpoint"))
             endpoints[i] = observed
     require(set(endpoints) == set(range(16)), "missing endpoint")
