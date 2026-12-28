@@ -10,6 +10,7 @@ from ..stage82patch.check import FILES, command, digest, require, write
 from ..stage82patch.check.hardware import rtl_bench
 from ..stage10.analyze import TCL
 from . import HERE, trace
+from .report import archive, identity
 
 
 def run(work, label, *args):
@@ -94,8 +95,10 @@ def main():
     parser = argparse.ArgumentParser()
     for arg in ("compiler", "libs", "out"):
         parser.add_argument("--"+arg, required=True, type=Path)
+    parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     exe = args.compiler.resolve()
+    tools = identity(exe)
     libs = {}
     for key, identity, *_ in CASES:
         lib = args.libs/f"sg13g2_stdcell_{key}.lib"
@@ -111,6 +114,8 @@ def main():
         for case, lib in libs.items():
             for scenario in (("base", "tight", "missing", "cut") if case.startswith("typ") else ("base",)):
                 analyze(work, graph, case, lib, scenario)
+    require(tools == identity(exe), "tools changed during replay")
+    archive(args.out, tools, args.compare)
 
 
 if __name__ == "__main__":
