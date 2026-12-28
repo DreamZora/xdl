@@ -19,6 +19,9 @@ class Workspace:
         self.docs = docs
         self.libraries = libraries or {}
         self.project_libraries = project.libraries | self.libraries if project else {}
+        # Each package has its own visibility. Never give a dependency access
+        # to its parent's search roots by forwarding a flattened union.
+        self.project_roots = project.library_roots if project and not project.dependencies else ()
         self.images = set(project.images.values()) if project else set()
         self.texts = {path: doc.text for path, doc in docs.items()}
         self.headers = {}
@@ -31,7 +34,7 @@ class Workspace:
             self.texts[path] = path.read_bytes().decode("utf-8")
         return self.texts[path]
 
-    def _closure(self, roots, libraries):
+    def _closure(self, roots, libraries, directories=()):
         pending = list(roots)
         seen = set()
         while pending:
@@ -45,14 +48,19 @@ class Workspace:
                 if path not in self.headers:
                     self.headers[path] = header(self.text(path))
                 for ref in self.headers[path].references:
-                    if ref.logical:
-                        member = libraries.get(ref.target)
-                        if member is None:
-                            continue  # Rust reports undeclared keys at the import.
+                    if not ref.logical:
+                        candidates = [(path.parent / ref.target).resolve()]
+                    elif ref.target in libraries:
+                        candidates = [libraries[ref.target]]
                     else:
-                        member = (path.parent / ref.target).resolve()
-                    self.references[path, member] = ref.position
-                    pending.append(member)
+                        # Track every live candidate for didOpen/didClose, even
+                        # one that exists only in memory. Rust decides ambiguity.
+                        suffix = ref.target.replace(".", "/") + ".xdl"
+                        paths = (base / suffix for base in directories)
+                        candidates = [p for p in paths if p in self.docs or p.is_file()]
+                    for member in candidates:
+                        self.references[path, member] = ref.position
+                        pending.append(member)
             except (OSError, ValueError, RuntimeError):
                 # Keep the path in the group. The compiler must still report
                 # missing/invalid imports and the next edit may repair them.
@@ -65,7 +73,7 @@ class Workspace:
         members = set()
         if project:
             members = self._closure((project.source, *project.libs, *project.timing),
-                                    self.project_libraries)
+                                    self.project_libraries, self.project_roots)
             members.update(self.images)
         groups = {p: self._closure([p], self.libraries) for p in sorted(self.docs.keys() - members)}
         # Closures already include indirect dependencies. A cycle still gets
@@ -132,6 +140,8 @@ class Workspace:
                         names[path] = name
                 request["top"] = names[root]
                 if project:
+                    if self.project_roots:
+                        request["library_roots"] = [str(p) for p in self.project_roots]
                     if self.images:
                         request["images"] = {key: names[p] for key, p in project.images.items()}
                     request.update(libs=[names[p] for p in project.libs],
