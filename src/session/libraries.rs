@@ -104,8 +104,13 @@ impl<'a> Selection<'a> {
                     .collect();
                 let mut matches = Vec::new();
                 for path in &paths {
-                    let present = exists(path, caller, at)?;
-                    selection.candidates.insert(path.clone(), present);
+                    // Overlapping roots can yield the same path for distinct
+                    // keys. Live lookup and replay both consume it only once.
+                    use std::collections::btree_map::Entry;
+                    let present = match selection.candidates.entry(path.clone()) {
+                        Entry::Occupied(e) => *e.get(),
+                        Entry::Vacant(e) => *e.insert(exists(path, caller, at)?),
+                    };
                     if present {
                         matches.push(path.clone());
                     }

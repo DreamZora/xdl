@@ -549,3 +549,24 @@ fn bad_source_root_requests_do_not_inherit_an_earlier_binding() {
     }
     assert_eq!(replies[6]["diagnostic"]["code"], "E_IMPORT");
 }
+
+#[test]
+fn overlapping_roots_share_each_probe_in_capture_and_replay() {
+    let (p, mut req) = roots_fixture("overlapping-roots");
+    fs::write(
+        p.0.join("design/Top.xdl"),
+        TOP.replace("module Top", "import math as N\nmodule Top"),
+    )
+    .unwrap();
+    req["capture"] = json!(true);
+    // src/common/math.xdl is the same candidate for common.math under
+    // src and for math under src/common. It cannot have two identities.
+    req["library_roots"] = json!(["src", "src/common"]);
+    let error = &p.session(&[req])[0];
+    assert_eq!(error["diagnostic"]["code"], "E_LIBRARY", "{error}");
+    for verify in [false, true] {
+        let replay = p.replay(&error["bundle"], verify);
+        assert_eq!(replay["reproduced"], true, "{replay}");
+        assert_eq!(replay["diagnostic"], error["diagnostic"]);
+    }
+}
