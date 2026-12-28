@@ -8,7 +8,8 @@ fi
 mkdir -p target
 d=$(mktemp -d "$PWD/target/check-XXXXXXXX")
 echo "$d"
-git rev-parse HEAD > "$d/revision"
+revision=$(git rev-parse --verify HEAD)
+echo "$revision" > "$d/revision"
 # A supplied Cargo cache must use one subdirectory per feature set.
 cache=${CARGO_TARGET_DIR:-"$d"}
 case "$cache" in /*) ;; *) cache="$PWD/$cache" ;; esac
@@ -58,8 +59,9 @@ cp "$(head -1 "$d/tests.log")/results.json" "$d/results.json"
 if [ -f tests/full_product.rs ]; then
   python3 -m xdl_tools catalog check --std
   python3 -m experiments.stage51.snippets --compiler "$exe" --jit "$cache/jit/release/xdl"
-  python3 -m experiments.stage18 --out "$d/xdl-linux-x86_64.tar.gz"
+  python3 -m experiments.stage18 --revision "$revision" --out "$d/xdl-linux-x86_64.tar.gz" > "$d/receipt.json"
   python3 -m experiments.stage51 --compiler "$exe" --jit "$cache/jit/release/xdl" \
+      --revision "$revision" --receipt "$d/receipt.json" --json "$d/view.json" \
       --kit "$d/xdl-linux-x86_64.tar.gz" --compare
 fi
 for n in default legacy forward word combined jit; do

@@ -5,11 +5,13 @@ from itertools import product
 import json
 from pathlib import Path
 import subprocess
-import tarfile
 from tempfile import TemporaryDirectory
 
+from ..stage18.source import revision
+from .kit import check_linkage, unique, unpack
+from .probes import confirm
+
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 TOP = "examples/word_view/ProductView.xdl"
 FLAGS = (TOP, "--library", "std.words=stdlib/std/words.xdl")
 COUNT = 65536
@@ -46,35 +48,15 @@ def vectors(root):
             word = (want["valid"] << 11) | (want["old_field"] << 8) | want["updated"]
             print(f"{word:03x}", file=words)
 
-def validate(root, kit, compiler, jit):
-    with tarfile.open(kit) as archive:
-        archive.extractall(root, filter="data")
-    meta = json.loads((root/"manifest.json").read_bytes())
-    for path, checksum in meta["sha256"].items():
-        require(digest(root/path) == checksum, path)
-    sources = {str(p.relative_to(ROOT)) for folder in ("stdlib/std", "stdlib/trial")
-               for p in (ROOT/folder).glob("*.xdl")}
-    require(len(sources) == 63, "unexpected library inventory")
-    for path in sources | {TOP}:
-        require(digest(root/path) == digest(ROOT/path), path)
-    legacy = ["local-types", "word-ops", "full-product"]
-    if meta["features"] == legacy + ["native"]:
-        extras = {str(p.relative_to(ROOT)) for folder in ("stdlib/native", "examples/native")
-                  for p in (ROOT/folder).iterdir() if p.suffix in (".xdl", ".jsonl")}
-        require(len(extras) == 7, "alternate library and examples")
-        for path in extras:
-            require(digest(root/path) == meta["sha256"][path] == digest(ROOT/path), path)
-        block = "examples/native/BlockFold.xdl"
-        for fmt in ("signature", "ir", "netmap", "sv", "v", "rtlil", "gates"):
-            cmd = [block, "--emit", fmt]
-            outputs = [subprocess.check_output([exe, *cmd], cwd=root, timeout=20)
-                       for exe in (compiler, jit, root/"xdl")]
-            require(len(set(outputs)) == 1, (block, fmt))
-    else:
-        require(meta["features"] == legacy and "examples/native/BlockFold.xdl" not in meta["sha256"],
-                "kit features")
-    vectors(root)
+def validate(root, kit, compiler, jit, *, ref="HEAD", receipt=None):
+    data = kit.read_bytes()
+    meta = unpack(root, data, revision(ref), receipt)
     binaries = {"default": compiler, "orc": jit, "static": root/"xdl"}
+    hashes = {name: digest(path) for name, path in binaries.items()}
+    check_linkage(binaries)
+    probes = confirm(root, meta, binaries)
+    sources = [p for p in meta["sha256"] if p.startswith(("stdlib/std/", "stdlib/trial/"))]
+    vectors(root)
 
     def xdl(name, *args):
         return subprocess.check_output([binaries[name], *FLAGS, *args], cwd=root,
@@ -117,8 +99,10 @@ def validate(root, kit, compiler, jit):
             require(output == b"checked 65536\n", (fmt, stage, output[:80]))
             hardware[f"{fmt}/{stage}"] = COUNT
 
-    return dict(kit=digest(kit), commit=meta["commit"], library_files=len(sources),
-                binaries={name: digest(path) for name, path in binaries.items()},
+    require(hashes == {name: digest(path) for name, path in binaries.items()}, "program changed during run")
+    return dict(kit=sha256(data).hexdigest(), commit=meta["commit"], library_files=len(sources),
+                probes=probes, manifest=meta,
+                binaries=hashes,
                 inputs=digest(root/"rows"), expected=digest(root/"expected.hex"),
                 bench=digest(HERE/"view.sv"), sources=digest(root/TOP),
                 artifacts=artifacts, hardware=hardware, summaries=summaries)
@@ -127,20 +111,28 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("kit", "compiler", "jit"):
         cli.add_argument("--" + field, type=Path, required=True)
+    cli.add_argument("--revision", default="HEAD", help="trusted Git commit, independent of kit")
+    cli.add_argument("--receipt", type=Path, help="trusted stage18 stdout, else rebuild static kit")
+    cli.add_argument("--json", type=Path, help="save all checks, including build identities")
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     with TemporaryDirectory() as work:
-        report = validate(Path(work), args.kit.resolve(), args.compiler.resolve(), args.jit.resolve())
+        receipt = json.loads(args.receipt.read_bytes(), object_pairs_hook=unique) if args.receipt else None
+        report = validate(Path(work), args.kit.resolve(), args.compiler.resolve(), args.jit.resolve(),
+                          ref=args.revision, receipt=receipt)
+    output = json.dumps(report, indent=2, sort_keys=True)
     if args.compare:
         previous = json.loads((HERE/"view.json").read_bytes())
-        for key in ("kit", "commit", "binaries"):
+        for key in ("kit", "commit", "binaries", "library_files"):
             if previous[key] != report[key]:
                 print("different build", key, report[key])
-            del previous[key], report[key]
-        require(report == previous, "changed artifact, input or validation result")
+            del previous[key]
+        require({k: report[k] for k in previous} == previous, "changed artifact, input or validation result")
         print("verified")
     else:
-        print(json.dumps(report, indent=2, sort_keys=True))
+        print(output)
+    if args.json:
+        args.json.write_text(output + "\n")
 
 
 if __name__ == "__main__":
