@@ -1,0 +1,1240 @@
+{
+  "baseline": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "checks": {
+    "1+1": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "d26fff9491fbdbbe2e213615f754c1730f7ef42f04c3b6ee89f9de1b38dabc21",
+      "known": 2,
+      "signature": "e42f1c11ec10956c352cc23d1e2024cf879b3ad44428297d30be9e453202c2d6",
+      "total": 3
+    },
+    "16+3": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "c78c3582d628260d351c25c2d5ed42794ee043aa42dcda565848f3e62bf03a6c",
+      "known": 531,
+      "signature": "abbf113c0c5b8487d7f711f276941f94ea2cd79ee6cb05c4ff010d8b5c743ba1",
+      "total": 1059
+    },
+    "32+2": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "bd49c5581760adff4361982c5f8475efcf9ccb37a8cb4affd587b6b78948880d",
+      "known": 546,
+      "signature": "5c6ef9c0efca62ccfdec480e1522ee8bd56ffb8b0014034c5fd1bebc48b92b35",
+      "total": 1091
+    },
+    "8+1": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "bb89f4a4070929c229e9c532d7a2b4daa094967b43ab43fc4f60d6657ae7732b",
+      "known": 256,
+      "signature": "417ce74d5e1d81652566ea1553e45ac129516218debc4b980f1a8f3b24b9bef3",
+      "total": 6561
+    },
+    "8+3": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "01d8709eaf51136749efe6eb7a8928eb552ae50a3a48199f914cd53485d3aef7",
+      "known": 256,
+      "signature": "f8533a34993283642e2046c4e3bf38df05d7128f624931f039116d2e47213337",
+      "total": 6561
+    },
+    "8+8": {
+      "cost": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0
+        }
+      },
+      "expected": "b289bbb3fe4d18a115063ee8e0eac7ad6ad3ed5e7ec84ec72a7d3d94fb587066",
+      "known": 256,
+      "signature": "d77e098bf4421dda3250bd7429a03f43806e3157271d59a061b3fa4e28692041",
+      "total": 6561
+    },
+    "edited": {
+      "cost": [
+        {
+          "gates": {
+            "combinational": 122,
+            "depth": 22,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          }
+        },
+        {
+          "gates": {
+            "combinational": 122,
+            "depth": 22,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 256,
+            "depth": 22,
+            "flops": 0
+          }
+        }
+      ],
+      "samples": 175,
+      "sources": {
+        "modified/explicit.xdl": "436b9739966c9e0c9b59d7b45609ff69c21cf9a9d29604bf9ce13b2f9f9a0f44",
+        "modified/grouped.xdl": "8f4e57149958c50e69d5a325dda12f54097fda0b979f55b2e0b54902390a429f"
+      },
+      "vectors": "fa97a8f2ac8ac9717c9ed1b445c59e8a3acb727315cd4c2f3eaebea8e6e2e6c8",
+      "wrong_sign_vector": 76
+    },
+    "initial": {
+      "cost": [
+        {
+          "gates": {
+            "combinational": 66,
+            "depth": 14,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          }
+        },
+        {
+          "gates": {
+            "combinational": 66,
+            "depth": 14,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 126,
+            "depth": 17,
+            "flops": 0
+          }
+        }
+      ],
+      "samples": 904,
+      "sources": {
+        "grouped/PulseWindow.xdl": "9c36984dd374d00adf99cd41d0b38260acb681b4f35e0cfa871fcb407f24c8c3",
+        "holdout/PulseWindow.xdl": "336e5871ade7e5b3b4459e9b1306e9c545f458fc4cb3ff7c6a8b22f495211dec"
+      },
+      "vectors": "998f8a994196438a2b16010239e2b96c0ea4a8032a3e7311aa020bb8e16d26ca",
+      "wrong_sign_vector": 46
+    }
+  },
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "orc": "9893c6b16bd4281cdacf012f94e5dd36cb6077e883aac6245ad67d4fc9f63405",
+  "projects": {
+    "fir": {
+      "direct": {
+        "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+        "hardware": {
+          "gates": {
+            "bytes": 342890,
+            "cells": 1078,
+            "combinational": 1026,
+            "depth": 29,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "5b3842b9fd4e285978ff5ed0faa2a90c6b00ea7cdf521e1b25fcdbc6782ccdc7"
+          },
+          "rtlil": {
+            "bytes": 27801,
+            "cells": 1453,
+            "combinational": 1401,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "7ae97886dd8ee9008b3b229d4d2f1f51c26dfa5ed8f8e35a411dda43b459e188"
+          },
+          "sv": {
+            "bytes": 4550,
+            "cells": 1453,
+            "combinational": 1401,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "aab1f14c404dfa177b88f82bf150ecf683d019f8b3a22d0cb7cfeec51d49b5dc"
+          },
+          "v": {
+            "bytes": 7464,
+            "cells": 1476,
+            "combinational": 1424,
+            "depth": 36,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "5ee89690713e557912045373720c1018c813a1154e7438be3b1df1de33bbda38"
+          }
+        },
+        "orc": "3b43bc5a73c4d04aa2cfeddc7e48c5d45a4b65bfcf5b0210e5dc1d32620f5b94",
+        "paths": {
+          "Fir5": "Fir5",
+          "Fir5.m0": "dsp$multiply$$Mul8",
+          "Fir5.m1": "dsp$multiply$$Mul8",
+          "Fir5.m2": "dsp$multiply$$Mul8",
+          "Fir5.m3": "dsp$multiply$$Mul8",
+          "Fir5.m4": "dsp$multiply$$Mul8"
+        },
+        "register_bits": 52,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clear": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "acc": {
+              "domain": "default",
+              "type": "uint[19]",
+              "width": 19
+            },
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          }
+        },
+        "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+        "source": "1824a00660cf936b378fa38bda400c283ece06e3cb007396b76182104c735177",
+        "sources": {
+          "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Fir5.xdl": "1824a00660cf936b378fa38bda400c283ece06e3cb007396b76182104c735177",
+          "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+        }
+      },
+      "explicit": {
+        "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+        "hardware": {
+          "gates": {
+            "bytes": 378863,
+            "cells": 1072,
+            "combinational": 1020,
+            "depth": 29,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "78811084a0e3b85531b7acd9dbb2ee59fe59f5246a35ed6dc7e1e95795991126"
+          },
+          "rtlil": {
+            "bytes": 35696,
+            "cells": 1449,
+            "combinational": 1397,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "9ed510511a999e1da9c6d4ada4f1a75a3086684b3501683e14da8e8e07d65b0e"
+          },
+          "sv": {
+            "bytes": 6296,
+            "cells": 1449,
+            "combinational": 1397,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "56dadf34363003d115ccee3a757f33f066a2d013dec64e2d36d3f057245a1877"
+          },
+          "v": {
+            "bytes": 10124,
+            "cells": 1487,
+            "combinational": 1435,
+            "depth": 36,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "5c85f7b81bff100cdfdf48a323721985b02a84bb67d801f34bff1e0454c6142f"
+          }
+        },
+        "orc": "3b43bc5a73c4d04aa2cfeddc7e48c5d45a4b65bfcf5b0210e5dc1d32620f5b94",
+        "paths": {
+          "Fir5": "Fir5",
+          "Fir5.clip": "std$numeric$$XNarrow$W$13$N$8",
+          "Fir5.m0": "dsp$multiply$$Mul8",
+          "Fir5.m1": "dsp$multiply$$Mul8",
+          "Fir5.m2": "dsp$multiply$$Mul8",
+          "Fir5.m3": "dsp$multiply$$Mul8",
+          "Fir5.m4": "dsp$multiply$$Mul8",
+          "Fir5.rounded": "std$numeric$$XRoundEven$W$19$F$7"
+        },
+        "register_bits": 52,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clear": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "acc": {
+              "domain": "default",
+              "type": "uint[19]",
+              "width": 19
+            },
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          }
+        },
+        "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+        "source": "b7f6466f0894d131ef1bd34be0c4dedf3b0da582082bbfc5359d2faee3b8871f",
+        "sources": {
+          "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+          "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "Fir5.xdl": "b7f6466f0894d131ef1bd34be0c4dedf3b0da582082bbfc5359d2faee3b8871f",
+          "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+        }
+      },
+      "library": {
+        "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+        "hardware": {
+          "gates": {
+            "bytes": 383969,
+            "cells": 1072,
+            "combinational": 1020,
+            "depth": 29,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "ebafc3c46f42fe0e7658ca73c1763f6223a15c3ec73acaab5d2847613536f3df"
+          },
+          "rtlil": {
+            "bytes": 36076,
+            "cells": 1449,
+            "combinational": 1397,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "b5140a2c936f0d17decb9779805396f1b36e9cf3d9b1f434e642ed07005c2a0b"
+          },
+          "sv": {
+            "bytes": 7306,
+            "cells": 1449,
+            "combinational": 1397,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "0094371e26be35c03054c2fcfd94b0873ae8735daa3160e76eb8dc4988bdbe26"
+          },
+          "v": {
+            "bytes": 10511,
+            "cells": 1487,
+            "combinational": 1435,
+            "depth": 36,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "f04d604eb10146bfaaeebe446d94d26eb9cc37f88346f7235e7ff83ea1309554"
+          }
+        },
+        "orc": "3b43bc5a73c4d04aa2cfeddc7e48c5d45a4b65bfcf5b0210e5dc1d32620f5b94",
+        "paths": {
+          "Fir5": "Fir5",
+          "Fir5.clip": "std$numeric$$XNarrow$W$13$N$8",
+          "Fir5.ext0": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext1": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext2": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext3": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext4": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.m0": "dsp$multiply$$Mul8",
+          "Fir5.m1": "dsp$multiply$$Mul8",
+          "Fir5.m2": "dsp$multiply$$Mul8",
+          "Fir5.m3": "dsp$multiply$$Mul8",
+          "Fir5.m4": "dsp$multiply$$Mul8",
+          "Fir5.rounded": "std$numeric$$XRoundEven$W$19$F$7"
+        },
+        "register_bits": 52,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clear": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "acc": {
+              "domain": "default",
+              "type": "uint[19]",
+              "width": 19
+            },
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          }
+        },
+        "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+        "source": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8",
+        "sources": {
+          "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+          "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "Fir5.xdl": "57263da63c683f70564ee9b462f1116d18a25b2c202a71fadad8c4bb51d079d8",
+          "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+        }
+      },
+      "only": {
+        "events": "27380a966bb8ed1a3549b10166d855cd1d1d997f2b14169ecf63573167e3e087",
+        "hardware": {
+          "gates": {
+            "bytes": 348919,
+            "cells": 1078,
+            "combinational": 1026,
+            "depth": 29,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "db280890d4e22378b11cf5c4d77318eb035eb65612758f397710c882d20d1659"
+          },
+          "rtlil": {
+            "bytes": 28866,
+            "cells": 1453,
+            "combinational": 1401,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "00aff57dc5d94341959278429e0d31264b6746c4cca2ba49c5334204589d8113"
+          },
+          "sv": {
+            "bytes": 5604,
+            "cells": 1453,
+            "combinational": 1401,
+            "depth": 37,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "6b7d6e0f7d84e9d0d20c0ac78a20b0277a553361140a840ad28db6010b6ca5a4"
+          },
+          "v": {
+            "bytes": 8240,
+            "cells": 1476,
+            "combinational": 1424,
+            "depth": 36,
+            "flops": 52,
+            "samples": 795,
+            "sha256": "410795fe42990e2c48159d7ebfaee0ec8f96d8bc264b426b0154e528ea4c605c"
+          }
+        },
+        "orc": "3b43bc5a73c4d04aa2cfeddc7e48c5d45a4b65bfcf5b0210e5dc1d32620f5b94",
+        "paths": {
+          "Fir5": "Fir5",
+          "Fir5.ext0": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext1": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext2": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext3": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext4": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.m0": "dsp$multiply$$Mul8",
+          "Fir5.m1": "dsp$multiply$$Mul8",
+          "Fir5.m2": "dsp$multiply$$Mul8",
+          "Fir5.m3": "dsp$multiply$$Mul8",
+          "Fir5.m4": "dsp$multiply$$Mul8"
+        },
+        "register_bits": 52,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clear": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "acc": {
+              "domain": "default",
+              "type": "uint[19]",
+              "width": 19
+            },
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          }
+        },
+        "sim": "d5302b7e5dce868e22c6e449d4942174f1cf4a58574df41cd8e12b0fa6aeefb0",
+        "source": "c8fb0d675b502af11b29d87a7dccce594ed9cddf12013fb272a510a4e53d0026",
+        "sources": {
+          "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+          "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "Fir5.xdl": "c8fb0d675b502af11b29d87a7dccce594ed9cddf12013fb272a510a4e53d0026",
+          "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+        }
+      },
+      "oracle": "2be9b69391dd7f1d9da60b00f0ebc9cda7e565d1564de490b84167a42f685be2",
+      "samples": 795,
+      "zero_extend": {
+        "events": "ad82940d1a88331f7a5515d2439949d10eb3b5b12954931c35568abd2ef8ded6",
+        "first": [
+          4,
+          "after",
+          "acc",
+          "1111110011011000000",
+          "0001110011011000000"
+        ],
+        "hardware": {
+          "gates": {
+            "bytes": 383969,
+            "cells": 1072,
+            "combinational": 1020,
+            "depth": 29,
+            "flops": 52,
+            "samples": 4,
+            "sha256": "a896ab0e054706b9c25774a85780786ca5810f5381a2e7be63517dfddafac6ef"
+          },
+          "rtlil": {
+            "bytes": 36076,
+            "cells": 1454,
+            "combinational": 1402,
+            "depth": 37,
+            "flops": 52,
+            "samples": 4,
+            "sha256": "2b874b69904864f491db37cd6e76f460f3b7cb7d4a638483b2407ec57ff78edb"
+          },
+          "sv": {
+            "bytes": 7306,
+            "cells": 1454,
+            "combinational": 1402,
+            "depth": 37,
+            "flops": 52,
+            "samples": 4,
+            "sha256": "d63c4f9360c0e41eb401df829c6e5bffb0d57474ae948514db5b08514b39908b"
+          },
+          "v": {
+            "bytes": 10511,
+            "cells": 1492,
+            "combinational": 1440,
+            "depth": 36,
+            "flops": 52,
+            "samples": 4,
+            "sha256": "3481f753c0f952c0d00afbd86d1b45582404d439e412e4a69916d3d2ba86e721"
+          }
+        },
+        "paths": {
+          "Fir5": "Fir5",
+          "Fir5.clip": "std$numeric$$XNarrow$W$13$N$8",
+          "Fir5.ext0": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext1": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext2": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext3": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.ext4": "std$numeric$$XExtend$W$16$E$3",
+          "Fir5.m0": "dsp$multiply$$Mul8",
+          "Fir5.m1": "dsp$multiply$$Mul8",
+          "Fir5.m2": "dsp$multiply$$Mul8",
+          "Fir5.m3": "dsp$multiply$$Mul8",
+          "Fir5.m4": "dsp$multiply$$Mul8",
+          "Fir5.rounded": "std$numeric$$XRoundEven$W$19$F$7"
+        },
+        "register_bits": 52,
+        "source": "cf06b2bf31822bbd7839bf52b1fbccb5d23fc153fd8e81298f594492d12bd789",
+        "sources": {
+          "../../../examples/mac/Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+          "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "Fir5.xdl": "cf06b2bf31822bbd7839bf52b1fbccb5d23fc153fd8e81298f594492d12bd789",
+          "multiply.xdl": "1cee3b7e9a8b29837d80e7f3900a85b6e55c0a05e8a9f11ab890702e6b970497"
+        }
+      }
+    },
+    "video": {
+      "explicit": {
+        "events": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+        "hardware": {
+          "gates": {
+            "bytes": 461006,
+            "cells": 1084,
+            "combinational": 830,
+            "depth": 38,
+            "flops": 254,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "b0f04804cbfaf5d310ee41633960cbee38d524d7c5973bda05d814a6589dd01c"
+          },
+          "rtlil": {
+            "bytes": 48019,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "55ee1108d42a0e1b1decbdaf2e9558d8c9e20e1d6498b6d59fbf90be3bbb6a76"
+          },
+          "sv": {
+            "bytes": 8730,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "e30bc6077b031388fbca95a2674226d0205457f8316a348b51132688f45d1598"
+          },
+          "v": {
+            "bytes": 11688,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "0ce253bd3f7842d592ace6fe675d4d564261f26c68cab93be57cb0666a53fcb0"
+          }
+        },
+        "orc": "E_TARGET: memory recent",
+        "paths": {
+          "VideoEdge": "VideoEdge",
+          "VideoEdge.stage": "stream$flow$$Elastic$W$15",
+          "VideoEdge.window": "video$rows$$Window$W$7$H$5$P$8"
+        },
+        "register_bits": 150,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "pixel": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "eol": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "first": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "last_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "strength": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "x": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "y": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            }
+          }
+        },
+        "sim": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+        "source": "3040aa02daa3a6749be6bc678af4a35fe389a5e8ed1fe59bfe1bd87ddae652b9",
+        "sources": {
+          "../../../examples/elastic/next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e",
+          "../../../examples/window/Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+          "VideoEdge.xdl": "3040aa02daa3a6749be6bc678af4a35fe389a5e8ed1fe59bfe1bd87ddae652b9",
+          "flow.xdl": "38f9424e3690e23f4983f82482d7f42f559fe1dec963793cb373382f0119de4b",
+          "rows.xdl": "7fb3f4c7d14eb47b8924b65364096120c9a48fcf6060c04a8e768e543503bdbd"
+        }
+      },
+      "library": {
+        "events": "ee5271fe96d3ed2322382c0a4d4028363ddc89e7b0f6774b7584a0de4d4cc54c",
+        "hardware": {
+          "gates": {
+            "bytes": 470138,
+            "cells": 1084,
+            "combinational": 830,
+            "depth": 38,
+            "flops": 254,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "dd133920b11b53b5eb95b49db42b882547cb16947214222dc27d562debd927fd"
+          },
+          "rtlil": {
+            "bytes": 51349,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "919b919521c306617e0d72a9d94c7779ac4fa2a05a9ae9acd5254a691b580809"
+          },
+          "sv": {
+            "bytes": 10482,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "5b6a6024e8b8765c2573054bef8445ad0350f73a5a3be13cbb5f6b96df54cd77"
+          },
+          "v": {
+            "bytes": 13508,
+            "cells": 1354,
+            "combinational": 1097,
+            "depth": 44,
+            "flops": 257,
+            "ready_depth": 2,
+            "samples": 508,
+            "sha256": "091699b7debb9b89573a7d17330a2cd3b9738798cf00a7d24e4b68ab149f5acb"
+          }
+        },
+        "orc": "E_TARGET: memory recent",
+        "paths": {
+          "VideoEdge": "VideoEdge",
+          "VideoEdge.e": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.n": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.ne": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.nw": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.s": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.se": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.stage": "stream$flow$$Elastic$W$15",
+          "VideoEdge.sw": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.w": "std$numeric$$XExtend$W$8$E$3",
+          "VideoEdge.window": "video$rows$$Window$W$7$H$5$P$8"
+        },
+        "register_bits": 150,
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "pixel": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "outputs": {
+            "eol": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "first": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "last_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "strength": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "x": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "y": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            }
+          }
+        },
+        "sim": "5f560593a1d87395abe923edb7cb2ff545977316ada7de96db771a0506669507",
+        "source": "5185abef844d0c90ab1cc7d0fb2abaffe1d3f5417add8d91ed190969806bb9c4",
+        "sources": {
+          "../../../examples/elastic/next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e",
+          "../../../examples/window/Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+          "../../../stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+          "../../../stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "../../../stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+          "../../../stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+          "VideoEdge.xdl": "5185abef844d0c90ab1cc7d0fb2abaffe1d3f5417add8d91ed190969806bb9c4",
+          "flow.xdl": "38f9424e3690e23f4983f82482d7f42f559fe1dec963793cb373382f0119de4b",
+          "rows.xdl": "7fb3f4c7d14eb47b8924b65364096120c9a48fcf6060c04a8e768e543503bdbd"
+        }
+      },
+      "oracle": "8faed2e4a0cb4c06245f711cc95ba37df66ab7721de2d503571128e6b58e9149",
+      "samples": 508
+    }
+  },
+  "upgrade": {
+    "artifacts": "920e44e5ea8fca6776ca7c31e2f1d191029fd67f6a564c25fdeac81a61786850",
+    "changed": "68d8a83efb2f7ce31a03065301bc5c1febe8852ee3f6c7b3b690a22f97546943",
+    "failures": {
+      "E0": "E_PARAM",
+      "W0": "E_PARAM",
+      "reverse": "E_LOCK",
+      "stdlib/trial/XExtend.xdl": "E_LOCK",
+      "too_wide": "E_CONSTRAINT",
+      "unbound": "E_IMPORT"
+    },
+    "rc1_lock": {
+      "dependencies": [],
+      "format": "xdl-lock-v1",
+      "imports": {
+        "stdlib/std/XRoundEven.xdl": {
+          "key": "std.numeric",
+          "kind": "module",
+          "library": "Numeric",
+          "name": "XRoundEven",
+          "public": true,
+          "sha256": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e"
+        },
+        "stdlib/std/numeric.xdl": {
+          "key": "std.numeric",
+          "kind": "library",
+          "library": "Numeric",
+          "name": "Numeric",
+          "public": true,
+          "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897"
+        },
+        "stdlib/trial/XExtend.xdl": {
+          "key": "std.numeric",
+          "kind": "module",
+          "library": "Numeric",
+          "name": "XExtend",
+          "public": true,
+          "sha256": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf"
+        },
+        "stdlib/trial/XNarrow.xdl": {
+          "key": "std.numeric",
+          "kind": "module",
+          "library": "Numeric",
+          "name": "XNarrow",
+          "public": true,
+          "sha256": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+        }
+      },
+      "libraries": {
+        "std.numeric": {
+          "path": "stdlib/std/numeric.xdl",
+          "sha256": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "stdlib"
+      ],
+      "packages": {},
+      "target": null
+    },
+    "restored_offset": 1920,
+    "sources": {
+      "stdlib/std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+      "stdlib/std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+      "stdlib/trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+      "stdlib/trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c"
+    },
+    "states": {
+      "move": "rebuilt",
+      "old": "rebuilt",
+      "rollback": "reused"
+    },
+    "wrong_offset": 128
+  }
+}
