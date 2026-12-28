@@ -21,3 +21,20 @@
 静态解释器与同修订 ORC 独立核对全部已知输入。逐项核对实际实例、来源、参数、全图最大位宽、端口和状态。SV、Verilog、字级及直接门级 RTLIL 各以 Yosys `synth -flatten -noabc` 综合，分别在综合前后由 Icarus 回放。RTLIL 综合前用 Yosys 转写。Lane32 须无状态，Cordic 须保持 74 位。漏项、错算、静默切换、不可恢复或增加状态阻断对应项。逐格式报告组合单元与最长组合级数，单项和联用分别与原工程对比，试验库另与原库同写法对比。保留退化，不据此推断器件时序或编辑效率。
 
 两个工程均采用二次幂路数，不消费 valid，本轮不证明有效位精度改善。另见[三值判据](../stage80select/README.md)。相同输入的重复执行不增加独立样本数。
+
+## 从仓库根复测
+
+用 [RC2 双构建](../stage83build/README.md)的已解包静态程序及同一修订的可选 ORC。环境同[第一轮](../stage80select/README.md#从仓库根复核)。需要 Python 3.14、LLVM 21、Yosys 0.52、Icarus 12.0。默认串行执行，`--jobs 4` 可并发回放同一设计的四种格式。加 `--quick` 只做软件、导出和映射核验，此时不比较全量归档。
+
+```sh
+set -eu
+build=target/p83build/one
+python3 -m experiments.stage80second --compiler "$build/dist/kit/xdl" \
+    --orc "$build/jit/release/xdl" --out target/stage80second.json --jobs 4
+cmp target/stage80second.json experiments/stage80second/results.json
+python3 -m unittest discover -s experiments/stage80second -t .
+```
+
+最后一条命令离线复算输入、首差、工程来源并核对资源，包含[旧锁迁移](locks/README.md)的归档检查。迁移实跑另需 RC1。两组工程及两种使用 valid 的小工程分别记录。
+
+[主记录](results.json)中的 `std` 使用原库，`dual` 使用试验库。`baseline` 是相应写法无错时的结果。每项 `faulty` 为注错后实测，`recovery` 是恢复后再次执行同一套核验所得的报告摘要，必须与 `baseline` 一致。`files` 是源码相对路径到 SHA-256 的整表摘要。`outputs` 分列四份实际产物。只有综合前后两次引脚核对都成功，才会保存相应 `cost`。故障组只运行至首错，资源比较仅使用正常组。

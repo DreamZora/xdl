@@ -1,0 +1,1485 @@
+{
+  "identity": {
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "libraries": "2e1fc3a447c954c6adc2e0a1f7d6294f7c0ba25b6fa9b2ab49600f4cb022254b",
+    "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11"
+  },
+  "projects": {
+    "Cordic": {
+      "arms": {
+        "dual-both": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 881,
+                "depth": 31,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "8aebe6e8e85125b0582a66c3c0365422326b1b8a45fcb846d44ceb229c15144c",
+            "instances": 21,
+            "max_width": 120,
+            "netmap": "87831181d147920641f4ba1283f19c60afa1fad51afc5dcb2f5f2cebc27504c4",
+            "outputs": {
+              "gates": "b815311f54f39a946cd258089d7a35ae3ed73cb058724ee9b75a296accd9de34",
+              "rtlil": "4474b85c9488c1d93645c92c7d52b145129c7bccd8ff5a3590ac01588860c9ea",
+              "sv": "794b206129ab2812cbddce7262a59577cd9d1cc525dd30159a56581f31b08be3",
+              "v": "c5ffdb9cca9bc6354c2748c4505d1d03f162fe81faec0c21387b4e380ff7e158"
+            },
+            "source": "d82ead1f9f276e3de55419809ac2a51d6e6a8a45bdf7c2ad511ba1d59c81633a",
+            "widths": {
+              "Cordic": 96,
+              "CordicShift": 22,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XMux$N$4$W$24": 96,
+              "checked$select$$XOneHotDecode$N$4": 4,
+              "std$coding$$XMux$N$4$W$24": 120,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {
+            "axis": {
+              "difference": [
+                19,
+                "after",
+                "dbg_y",
+                3557553,
+                636751
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 871,
+                    "depth": 31,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1141,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1141,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1141,
+                    "depth": 26,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "61e67ba30ad39c02a9f753efd52c243a9cdcd07c62d1386d9b1e9e207b926967",
+                "instances": 21,
+                "max_width": 120,
+                "netmap": "d19f44258dc826655972ed8fa11b7c42695570f458c2e90864495f461b986d6e",
+                "outputs": {
+                  "gates": "e25c5718f7c47731b988bfda95ce2dddb964ad25bec1375eceafeab3a8d3c7c1",
+                  "rtlil": "41d24b785e7b8631517369a407118da5119581f9f6d9c3a0dacf393135376eb2",
+                  "sv": "7f0510fe43b65dfdf845c65a28b9fae2325e1870a30010d57c587846678b96ad",
+                  "v": "208d7949913b37503f92ce80fbfbc32454f99cf29c6a4b572437b90b33ec7feb"
+                },
+                "source": "64b21de48060299cb25fafdf6fc39181a00f079b5ea5a4b1cb9a789f7d5f3066",
+                "widths": {
+                  "Cordic": 96,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$4$W$24": 96,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$4$W$24": 120,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "a62027701262b1f8209e6f1ea0724e1a25ba0024075dd1f3f5d28ce410cfc760",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            },
+            "column": {
+              "difference": [
+                3,
+                "after",
+                "dbg_z",
+                14680064,
+                15539195
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 883,
+                    "depth": 31,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1143,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1143,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1143,
+                    "depth": 26,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "b79721fba42c7044954e352f23faedef46a67bc52bbb7d2f9772de0080506fac",
+                "instances": 21,
+                "max_width": 120,
+                "netmap": "395fd6937b67ee6145fb3c2f12d080c1b1e065266017d1d99589cb479b8472be",
+                "outputs": {
+                  "gates": "90ee224baac3a26ba966500165301da683b1d843332c1e645a340c93dce1fdca",
+                  "rtlil": "1ab92b6bfe32226161f340420a9e0982d485f4d18377e7bc89ad8b1145d6516c",
+                  "sv": "7442e314fa4d66d63fe4d272438c10a13e0715199fbe1015c5deb45c94cf898e",
+                  "v": "f6c574b7cef8d2ed83a8ffb3abfe7ecf11d698520f4fe8ca71a0e60e935e9e1e"
+                },
+                "source": "e05278b45f10b64903ef8723561f8acf9628ac7b8f7c917e2cdd0835c2b9ef5a",
+                "widths": {
+                  "Cordic": 96,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$4$W$24": 96,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$4$W$24": 120,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "a62027701262b1f8209e6f1ea0724e1a25ba0024075dd1f3f5d28ce410cfc760",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            },
+            "row": {
+              "difference": [
+                3,
+                "after",
+                "dbg_z",
+                14680064,
+                16610547
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 881,
+                    "depth": 31,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1142,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1142,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1142,
+                    "depth": 26,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "9027de2680aae44f9a3d8228a68c6bab2549f417ada7abff6f6a1d8588dfe1cb",
+                "instances": 21,
+                "max_width": 120,
+                "netmap": "69f7f6d89769c58e6df6856350ef1221d365a9ab12559bcafb9a8cccd497f083",
+                "outputs": {
+                  "gates": "fe9c795f5f4f25bb41e596f1d2d476cf9a79a2b8048b7ea56e3307e73dcef2f1",
+                  "rtlil": "72c07803aa7a0506559c9e4c037f81b4db38d92dbefabd1c26270d6665041c44",
+                  "sv": "b1e621ac40b5621a0f6d10773868f08e04f3257bd706216915c315ed8d7b768b",
+                  "v": "1ddb627cc62bab2df24d66b3defc6658c2b016570bc6961e7a2d6f3f2ab7bebd"
+                },
+                "source": "9a6b9c4d1b8f9ea6e852eade0846e980c082228cb3ef9660c509e62db3d38dd4",
+                "widths": {
+                  "Cordic": 96,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$4$W$24": 96,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$4$W$24": 120,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "a62027701262b1f8209e6f1ea0724e1a25ba0024075dd1f3f5d28ce410cfc760",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            }
+          }
+        },
+        "dual-decode": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 898,
+                "depth": 34,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "4af2accd5c07f4dd65a5c172943a9ac00bbf3415d8a68192861440e7bbf9be18",
+            "instances": 6,
+            "max_width": 66,
+            "netmap": "52fdab868587f7afe287d67c3a66d9f02452f1dbf69d536e34746df9aabe59df",
+            "outputs": {
+              "gates": "491f095eeae97ca99749fc49ff5a6d8b3375e0df0747b5b711ecd80f67c64bca",
+              "rtlil": "8caad292f79d61abfe8f5429d942bf3a601ae716348d7cc5518826c571036793",
+              "sv": "945cee770ef055f47311e9a838b146bb7b5f044e65932ceee8559f46ff591681",
+              "v": "2aff2230d8737a73a509b5659912f87f14ffa33af2379d4e6647f767988f3e1b"
+            },
+            "source": "e90a975df47faaac3f27a47940e6d799c0f55eecdf34cb9965b021d9ce0cd4ef",
+            "widths": {
+              "Cordic": 24,
+              "CordicShift": 22,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XOneHotDecode$N$4": 4,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {
+            "axis": {
+              "difference": [
+                19,
+                "after",
+                "dbg_y",
+                3557553,
+                636751
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 888,
+                    "depth": 34,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1155,
+                    "depth": 30,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1155,
+                    "depth": 30,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1155,
+                    "depth": 30,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "3d2347c45b1c3808f8fffc84c4982b05a93152c9989ac1f139ef60dbfca0338c",
+                "instances": 6,
+                "max_width": 66,
+                "netmap": "b4452103235cb717bba03ee5c299715176bd24d78ddb2e2d359cb28fe5b526fa",
+                "outputs": {
+                  "gates": "47a691b3a068889ca12a4a0e667137f705423447cc7fd1e347836ae0b13a948c",
+                  "rtlil": "914f606de1652c4469fc56135f2206567cd80cc9aea418897cb8aada6cd55e07",
+                  "sv": "6ece45a824bcbad2ed91b473098d2aac81c7941efffaecdb7c943dbd62374a8d",
+                  "v": "6c4b76267dc1bc76434a3a36e18290e9d5c2ce54c1f112c19e86f9c66813acb7"
+                },
+                "source": "9cf48987da9c68df30debb7fe99567578ff5c0bcad374caf0cb16fc3079ff5c7",
+                "widths": {
+                  "Cordic": 24,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "f81f1d0aae4386f7c571affb5edd8902e6f93b450f4d87c81087e3e9fe8637b0",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            }
+          }
+        },
+        "dual-mux": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 886,
+                "depth": 31,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "fc659c90a672dfb6cbe694164c58d84249ec58d2d7fa49244f40aafefd816c77",
+            "instances": 17,
+            "max_width": 120,
+            "netmap": "a192ecdf424d72b9202084256618c27170dc1cde438b02d875cd9f71eb8d7095",
+            "outputs": {
+              "gates": "dd14cf37a682b0d2dc2e9e083e18cb8d7ba69eb2b103cd1563392e830cc88032",
+              "rtlil": "d483dbcd0c62e83ff78a672d333d16c9e6500143b3266d41935a208f1847190d",
+              "sv": "850f75100e197d6b8526cc40f86f8653d15b3c5f595be009cde336ba271195b9",
+              "v": "882b5bdc699ca7cc2bd8823f5044077524c3805dcf091f7cb4d1ff441792e1a5"
+            },
+            "source": "b8b2a4e22711ea7f5e3fba186ca18defb46ad099690e456f834f2006c16b3d6b",
+            "widths": {
+              "Cordic": 96,
+              "CordicShift": 22,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XMux$N$4$W$24": 96,
+              "std$coding$$XMux$N$4$W$24": 120
+            }
+          },
+          "faults": {
+            "column": {
+              "difference": [
+                3,
+                "after",
+                "dbg_z",
+                14680064,
+                15539195
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 888,
+                    "depth": 31,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1148,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1148,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1148,
+                    "depth": 26,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "0134f31360fbe2ee4170d900b80e5684b80d95a457d52d63e97541b81fd6d63a",
+                "instances": 17,
+                "max_width": 120,
+                "netmap": "8a55d36f7e6b6b36cdee888916abca2e8fc9305bda84a0beb6e51daf2fd78754",
+                "outputs": {
+                  "gates": "e44620af8e8da7b741beac06635c16e70d18a646dd39c56434f0870d25c91ced",
+                  "rtlil": "9a40eb421cf53dad2b5a2ad7bc35b5e3c53990105128bc85fac4b7789a51d7f4",
+                  "sv": "aadf65334adeb73f50796c2d255f66f70d8961848545062fb8b6d69ae2e28e27",
+                  "v": "cf6d52a7d643777711ee41225dd008b1d4ffdfab94b860afb1f54f810b79f85a"
+                },
+                "source": "0d2e03146bfb5d20d2921e32ec29342d6c6dec990788fa1f3ae0a65cbc0596c4",
+                "widths": {
+                  "Cordic": 96,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$4$W$24": 96,
+                  "std$coding$$XMux$N$4$W$24": 120
+                }
+              },
+              "recovery": "683dfba4c6a4b2eccda7ca92243b6f73c5d97a29752cc6831c36466dc8ffc7d5",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            },
+            "row": {
+              "difference": [
+                3,
+                "after",
+                "dbg_z",
+                14680064,
+                16610547
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 886,
+                    "depth": 31,
+                    "flops": 74
+                  },
+                  "rtlil": {
+                    "combinational": 1147,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "sv": {
+                    "combinational": 1147,
+                    "depth": 26,
+                    "flops": 74
+                  },
+                  "v": {
+                    "combinational": 1147,
+                    "depth": 26,
+                    "flops": 74
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "9b18108657c4f11a6eb7f45d29b133b1c45beff19fd99af2c529dff6d984c884",
+                "instances": 17,
+                "max_width": 120,
+                "netmap": "446008489c1092e46b0432d51bd603b129db686f91e1297a2de27cb9bb0a7a1e",
+                "outputs": {
+                  "gates": "cef9f36b9feb690747a09dcf05cb41604b6303b42384857816398f41b8ee9002",
+                  "rtlil": "0c2e6534c858d303d24e5473e30c4fce435737a0cafa32673a999b36235d3fac",
+                  "sv": "3870d4a79f7c8584b3f2042d8b29f1c8dc9076d9fd5b1e80dae3fcd963ab4c84",
+                  "v": "5b1299bf19ccf9755596037a572ae66d34233e1b09d2dbafdd2e86605d8f11e6"
+                },
+                "source": "520b433a04e45e0908294e1775c837fbdf5fb1b40f066ba171a7efbd375e8ddc",
+                "widths": {
+                  "Cordic": 96,
+                  "CordicShift": 22,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$4$W$24": 96,
+                  "std$coding$$XMux$N$4$W$24": 120
+                }
+              },
+              "recovery": "683dfba4c6a4b2eccda7ca92243b6f73c5d97a29752cc6831c36466dc8ffc7d5",
+              "stale": "Cordic.xdl:5:8: E_STALE_MAP: RTL map mismatch in sources for Cordic (changed input \"Cordic.xdl\") (end column 14)"
+            }
+          }
+        },
+        "explicit": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 903,
+                "depth": 34,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1161,
+                "depth": 30,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1161,
+                "depth": 30,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1161,
+                "depth": 30,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "3a53ced241651df58dae569b18729ff87a8a8585599ad8c218ae5ebe18a7a3fa",
+            "instances": 2,
+            "max_width": 24,
+            "netmap": "d8f337fcbe2d8b41f8d46d38f12023b8b1474941ca2b32665e54e3c860066202",
+            "outputs": {
+              "gates": "ef8c81ca06707fadb187551fb439d0d677295a6dbe9d4a2be076c15622f20016",
+              "rtlil": "57f27f44550f0787bb2425a01cf899e3ad3df9862482ef4487281a18947abfd1",
+              "sv": "70ae0298a585fb38712c99172b17f66717ba2e9fc051e7907f42ee9b0958c76b",
+              "v": "30b5d9517144cdd8d28297f8d7b08d787dc3dce75bb71e28159215aebbf5fa6e"
+            },
+            "source": "a7670a109995864a4426b64a93697adf83becc1c1e43aec6afab6fe47610e12b",
+            "widths": {
+              "Cordic": 24,
+              "CordicShift": 22
+            }
+          },
+          "faults": {}
+        },
+        "std-both": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 881,
+                "depth": 31,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1142,
+                "depth": 26,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "9469405db07f8c1400b12aa85913185d92e92f2bee5c5ed1a8be37a13dee2484",
+            "instances": 9,
+            "max_width": 120,
+            "netmap": "e77305914cd3f096ebcaf9aaa1e1684d182fe550d1196721ff3ff2d8a16dfc96",
+            "outputs": {
+              "gates": "5dfd3a0bbafc983548a92d4421700b8a61e06314ced9be8af30e3eab73a87e41",
+              "rtlil": "277f5d60a21b82ca7a4e2f7e7db2c6dd983aa14a8ad9d1fef2eb1de784dd866e",
+              "sv": "05128ceccb3fff6804c868d58d011f1e824dc29a99936ede9cd8f0cdd2c286a2",
+              "v": "11c4678faf426a075d0462100b8af0faff39997de64ef78d989d41ae86be8c1c"
+            },
+            "source": "1d061d4644227b7a0570cbfac7ff730f184cef85c15d6cd79bcb321584224420",
+            "widths": {
+              "Cordic": 96,
+              "CordicShift": 22,
+              "std$coding$$XMux$N$4$W$24": 120,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {}
+        },
+        "std-decode": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 898,
+                "depth": 34,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1156,
+                "depth": 30,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "fc3bc926d88384668632c0d3efc1b66be0de9d8701c781ee0ae40a1d680ed131",
+            "instances": 4,
+            "max_width": 66,
+            "netmap": "fa6e8874ddb83abbdc1f10372ac823b5d9d691f0241aac4b32878dddf6cbc737",
+            "outputs": {
+              "gates": "e75ff812dc1d408e2108ccacbd8f94a7deb9c2989751c307d5fbcb57d6601440",
+              "rtlil": "db5c515087cdeefd8fab4d6ac90e16ccc38dbd0843da8aa1f51298a4974ceb55",
+              "sv": "33973d441dc247d85a5a403a441b17b35b2dd70b6ef0694345d3ed25757e2528",
+              "v": "97987541c8e2e1014bcc08c648cca9c6edc1682a417dc4d692f8919ecc621594"
+            },
+            "source": "1a5ed28e4d39f606408313c64de3dd954afd706e4ffc9832f580a5d8bb5967f5",
+            "widths": {
+              "Cordic": 24,
+              "CordicShift": 22,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {}
+        },
+        "std-mux": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 886,
+                "depth": 31,
+                "flops": 74
+              },
+              "rtlil": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              },
+              "sv": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              },
+              "v": {
+                "combinational": 1147,
+                "depth": 26,
+                "flops": 74
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "d92c2539c54bd190cf0bffe73d7788a92dfecdaf689b3443ab176c060aa68007",
+            "instances": 7,
+            "max_width": 120,
+            "netmap": "347daf58b9e299d246e983aef06a1dce2eadba0d17244b0df64e84148e505d61",
+            "outputs": {
+              "gates": "d504498945882e0fef4c94332d8374b7d8055ede1a739e5236ca8ae0b314908a",
+              "rtlil": "2b9420f6b35b600b3f3c4ff151d7bec7dd372261897f50aa5719dddd20b4da6f",
+              "sv": "87051745a7b5980f8703090540b0f5bc36f502dffdd3ab38ef493e925cd1ec60",
+              "v": "276dda192c9dec7b98380d65b5e82178c05ab9d47095ed2ba41ff22383ed7c9d"
+            },
+            "source": "2469adcdc2599018e66a7cc0fb6b7a9d0e95e5cc6741425198bb0ef1de25f75b",
+            "widths": {
+              "Cordic": 96,
+              "CordicShift": 22,
+              "std$coding$$XMux$N$4$W$24": 120
+            }
+          },
+          "faults": {}
+        }
+      },
+      "coverage": {
+        "aborted_steps": [
+          0,
+          7,
+          15
+        ],
+        "accepted": 301,
+        "angles": [
+          2097152,
+          1238021,
+          654136,
+          332050,
+          166669,
+          83416,
+          41718,
+          20860,
+          10430,
+          5215,
+          2608,
+          1304,
+          652,
+          326,
+          163,
+          81
+        ],
+        "completions": 298,
+        "distinct_phases": 297,
+        "iterations": 16,
+        "limit_lsb": 2,
+        "max_error": {
+          "cosine": {
+            "lsb": "1.323240812",
+            "phase": 9828
+          },
+          "sine": {
+            "lsb": "1.418501271",
+            "phase": 31656
+          }
+        },
+        "pending_busy_edges": 2368,
+        "reciprocal_gain": 636751,
+        "resets": 5
+      },
+      "samples": 5245,
+      "vectors": "370efa4ab7ef4eeb2e3f626acf8d51ef9bea45afd12001cd08856c77c303c571"
+    },
+    "Lane32": {
+      "arms": {
+        "dual-both": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "741ba39f769899b682a2477009848abb3cf19246d795665df7f51c96d7876565",
+            "instances": 10,
+            "max_width": 66,
+            "netmap": "daeeae5a5d9409527a8b455443d877fa5ad1ba05e16bfa22549d2ebbb7c94cd5",
+            "outputs": {
+              "gates": "b15eb11a6635f927f8153501424db736113b1d15cd5a7b8c5b2e500d743300ff",
+              "rtlil": "5af81f9a17551b8514c843888c387018df8dd46eeb2b1d1f50f60bbc4545c853",
+              "sv": "f9bd5179193094e9b2fc63f68d75fb7d5560d8af420b6ae93b8fd3bd47f0015e",
+              "v": "4edc81c60543de16d013d22e4e5d3e6c5967618724dd64342d98753afbcd343e"
+            },
+            "source": "c4ef7abb7b353bec3ff0cd4903ef15db21abfd605cb88cf9587855f4e5a62922",
+            "widths": {
+              "Lane32": 32,
+              "checked$select$$IndexValid$N$2": 1,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XMux$N$2$W$16": 32,
+              "checked$select$$XMux$N$4$W$8": 32,
+              "checked$select$$XOneHotDecode$N$4": 4,
+              "std$coding$$XMux$N$2$W$16": 48,
+              "std$coding$$XMux$N$4$W$8": 40,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {
+            "bytes": {
+              "difference": [
+                2,
+                "after",
+                "load",
+                1,
+                0
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "a0d6cfdcf4d3d9cbb11bb7858348e0b6b7e3eaf4a6c506ffa4921b2d709c7006",
+                "instances": 10,
+                "max_width": 66,
+                "netmap": "59b7bceeac30a93ac7773e9a7b222fdd89279e82cc741a8c284645fbb6ba41fe",
+                "outputs": {
+                  "gates": "0ec80b8f57b217de2a4672878f39ee8aefe59ddd70caa10b43f988062e1e4d26",
+                  "rtlil": "ee00bcdd11f47ad6b47105f8e0c2206b962232e9017e21c66845107fe7a1ba46",
+                  "sv": "9b028862928ed5783a8af49f0bdd3900746fadee8f5866183dc50d1eff2631a4",
+                  "v": "16677e6f6bb2c2d3fce46c21f702101da58fd18e5e74c2ee7e2e84a06c31cc13"
+                },
+                "source": "1d3313d8d660862b0144ba4ce2e22e6d06b2d5641f850721a6a0b49a5c6c2ded",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$2": 1,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$2$W$16": 32,
+                  "checked$select$$XMux$N$4$W$8": 32,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$2$W$16": 48,
+                  "std$coding$$XMux$N$4$W$8": 40,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "c7a79f5d5487349304739958d38678bd42b1a6c542aa6da56bf0dff15200efc7",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            },
+            "halves": {
+              "difference": [
+                22,
+                "after",
+                "load",
+                1,
+                0
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 327,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 327,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 327,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 327,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "57f65febc45b942592853c3dccf1ac0e460fb5be7c26f2558d314640d74e7370",
+                "instances": 10,
+                "max_width": 66,
+                "netmap": "e8adfc7e708e7979530970db223a163be2f61d94f4ca2c5def5c2a0833127717",
+                "outputs": {
+                  "gates": "bb27d2c263af0d576254210eb644a00249afca7d2c28a18a336b4865aceabde8",
+                  "rtlil": "19091db26608a5f9212cfb43d22d435d214930b4827b5fb336ddce1803cb24a1",
+                  "sv": "b50f6d82c7978aeb32081546d085745e1f7bfcb46de13cdc9386d0154e7f2cb1",
+                  "v": "319868a583a58e34f19dc83e341b2d18b1fce712d59ef82a06335aadf9ac441a"
+                },
+                "source": "fe1f88e722f359f652907f16700a5669548c5d4ded5399d95b19e6e219055ae7",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$2": 1,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$2$W$16": 32,
+                  "checked$select$$XMux$N$4$W$8": 32,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$2$W$16": 48,
+                  "std$coding$$XMux$N$4$W$8": 40,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "c7a79f5d5487349304739958d38678bd42b1a6c542aa6da56bf0dff15200efc7",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            },
+            "lane": {
+              "difference": [
+                1,
+                "after",
+                "byte_en",
+                1,
+                2
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "0ad96b50860ac0343b0f53620759d89f54589ef323afb8afa55b49481c9a046d",
+                "instances": 10,
+                "max_width": 66,
+                "netmap": "ebdca522f3f87703e99a074087a05745e4e43f73ecc6e6b83f17d3c3e119b69c",
+                "outputs": {
+                  "gates": "cb71041f0dce22ac96c02f1f9c79f4499f9c6683310165890c76dbc752f442c0",
+                  "rtlil": "b985adaaddda51df517881b0aab8f5a8bea03ee433a7d5dd7c08b9c79c170d10",
+                  "sv": "3234bea11637a4c843a1b1d49a71fa4a7b3b42ce02512c509f38a9e446ec73b0",
+                  "v": "d295f41586fb7ff49f23ebd7fa67c213a64474ea6584a292f256dc1d78b8e08d"
+                },
+                "source": "9e22dc4c5fe8f69ad473eb154687dc4805a50b5c5619ccc9af62667aaa3937e6",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$2": 1,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$2$W$16": 32,
+                  "checked$select$$XMux$N$4$W$8": 32,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XMux$N$2$W$16": 48,
+                  "std$coding$$XMux$N$4$W$8": 40,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "c7a79f5d5487349304739958d38678bd42b1a6c542aa6da56bf0dff15200efc7",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            }
+          }
+        },
+        "dual-decode": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "1d8eff1990f1f9acf67e7f0512502c19af53779ff06d43a682427739df0932f2",
+            "instances": 4,
+            "max_width": 66,
+            "netmap": "01194fa28206b4f3f975e6249287563479ad8a207b0518acb7ca637bf8900fb2",
+            "outputs": {
+              "gates": "f0261e96972a5fe3d92f698ef54ed475203e27951eb164c4b66cde4db656c1d3",
+              "rtlil": "4f555fe8ec338fab2c09f2a411e1f325aee2a34ae522a29956d742e4b669452a",
+              "sv": "0d94ee3cd0e6168ec3f5086012376fdef8d7fe74f7af1bf7222d58b9d281f636",
+              "v": "371a45e045150171c91f60baeb3d75497c32a322c1aabaf3a08552d133e51b25"
+            },
+            "source": "64af9217b27356c840914e595760092a043d842012e997e31220e97dba7030b5",
+            "widths": {
+              "Lane32": 32,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XOneHotDecode$N$4": 4,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {
+            "lane": {
+              "difference": [
+                1,
+                "after",
+                "byte_en",
+                1,
+                2
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 311,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "1e12c447a591635e7718847254b0b4cab2ffb10a91add967c713c1c44d6548ba",
+                "instances": 4,
+                "max_width": 66,
+                "netmap": "46c246e29d4e78582f25a3003160e729fba305306dc869d04dce279317ea37d5",
+                "outputs": {
+                  "gates": "d86cf7d772f5012e277a3fde0387b6a9fc65c25a02ce0b75e5f3fef53ba1e632",
+                  "rtlil": "9066a9db8a48017b35f1bd21ec9fc4c29b8a697a791dfa31ee32e73ef28876f2",
+                  "sv": "b7f02539f49c0a755cdb803b64abac81e86c647cf7722a02d4eaf7506e91c5c5",
+                  "v": "6acc8edc1eb1a4bc1be2ba457d6a6f7301cb4979c8d4ebf678fcab7ecede0b64"
+                },
+                "source": "b6dfb464177fd0bd3b2bbfc20293b92b665d6f32879071e80f0873de9b1225c1",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XOneHotDecode$N$4": 4,
+                  "std$coding$$XOneHotDecode$N$4": 64,
+                  "std$coding$$XPad64$W$2": 66
+                }
+              },
+              "recovery": "8765bb5a8b03f0faa382101cbd16786381596bcf6d589c056d2037116b5fd82f",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            }
+          }
+        },
+        "dual-mux": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "d46188a064a3a7ea7b4d8fbfc4e1245e870e42b071ebe0bb8527bb12ee2fc7ac",
+            "instances": 6,
+            "max_width": 48,
+            "netmap": "59c4407d234c4c1e16ec75196c73ef9b515aebfe3ece94bc43f5fe6309fdaf6c",
+            "outputs": {
+              "gates": "82edbe1fcce5b45b919fa3730d48155fc1fd1f45f80b3842ef6a78aee213b6a6",
+              "rtlil": "f8aad3db90a305a0153193a18171517692d39df8fadca1fd3af917857a2b73a4",
+              "sv": "3789af22145776600beb35bf0720b00f4dad5a97f395c380673a5e95a1f7aa09",
+              "v": "9791c1ab309ed92912ebd6da755910af05e39b94a774ce2dc822ae8b8232e972"
+            },
+            "source": "503eaf9978885318f063bacc27dcc65e64bd2d18c2b70a21901998e6b02168f5",
+            "widths": {
+              "Lane32": 32,
+              "checked$select$$IndexValid$N$2": 1,
+              "checked$select$$IndexValid$N$4": 2,
+              "checked$select$$XMux$N$2$W$16": 32,
+              "checked$select$$XMux$N$4$W$8": 32,
+              "std$coding$$XMux$N$2$W$16": 48,
+              "std$coding$$XMux$N$4$W$8": 40
+            }
+          },
+          "faults": {
+            "bytes": {
+              "difference": [
+                2,
+                "after",
+                "load",
+                1,
+                0
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 316,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 316,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 316,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 316,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "4ae4036cfffd8f32be8da8c5b6423f30a38f642eb6a5fc0d8e8f30a46d5435bd",
+                "instances": 6,
+                "max_width": 48,
+                "netmap": "954654f4abd69d126f976f1641ed3a8d9a8b29bc1f2de7649bdb60f824b424ff",
+                "outputs": {
+                  "gates": "d6662bcd46ce3702e9babe0ab3b897e1ef7994decb5f9726cf2e879d1fb25156",
+                  "rtlil": "359ebc96ba4cc150478cdde05572935c875fbeaefbe63fb440e3e9c0d7ae82f5",
+                  "sv": "af2abc7628cd6b1c150262d7f39610e3dcff86c9fc7c828a0a122c8b43546c91",
+                  "v": "c1f3b455da6c05857d62e91a3e2d568a26bbbe62aaa3ab2b6b1be68c662acbbd"
+                },
+                "source": "6c14e85a329f75b9152fd733bc205f61f063846d07aa9466b9a151f021e958dd",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$2": 1,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$2$W$16": 32,
+                  "checked$select$$XMux$N$4$W$8": 32,
+                  "std$coding$$XMux$N$2$W$16": 48,
+                  "std$coding$$XMux$N$4$W$8": 40
+                }
+              },
+              "recovery": "60c6636d86d3312bd96d64b9d37e3c5605da892c9799c5083e0638744be58a8a",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            },
+            "halves": {
+              "difference": [
+                22,
+                "after",
+                "load",
+                1,
+                0
+              ],
+              "faulty": {
+                "cost": {
+                  "gates": {
+                    "combinational": 332,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "rtlil": {
+                    "combinational": 332,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "sv": {
+                    "combinational": 332,
+                    "depth": 9,
+                    "flops": 0
+                  },
+                  "v": {
+                    "combinational": 332,
+                    "depth": 9,
+                    "flops": 0
+                  }
+                },
+                "engines": {
+                  "interpreter": "detected",
+                  "orc": "detected"
+                },
+                "files": "2eb305c0bdfaa79248695f6170f5bab856483ed016dbd31974cea7a8f099f803",
+                "instances": 6,
+                "max_width": 48,
+                "netmap": "6c8d81c65425b811c6c583dde6b4fd423aa7d0c0d536f4fd79f1ee88f41cbe24",
+                "outputs": {
+                  "gates": "05bde0ef1434bb4ceab531cf81124276fac0603a4b59b61970444dbcb7370952",
+                  "rtlil": "84e75b78e236423cd9d47beacf86f117ac57526305ebfba5a19198e1b2db844d",
+                  "sv": "19cb851a87d09e9e4d4899ad3c68f40f68bf45ebdf2ba6213ad4a0873ed36a95",
+                  "v": "524156062ac81313a9ba4299a476d4f163f1b3ab3014c808b5c21f832dcbc4f6"
+                },
+                "source": "3a5e0438ee65978b3cda42f3c463b8f6a4f8eb1572c3f4e3bb0e766aab45b9b1",
+                "widths": {
+                  "Lane32": 32,
+                  "checked$select$$IndexValid$N$2": 1,
+                  "checked$select$$IndexValid$N$4": 2,
+                  "checked$select$$XMux$N$2$W$16": 32,
+                  "checked$select$$XMux$N$4$W$8": 32,
+                  "std$coding$$XMux$N$2$W$16": 48,
+                  "std$coding$$XMux$N$4$W$8": 40
+                }
+              },
+              "recovery": "60c6636d86d3312bd96d64b9d37e3c5605da892c9799c5083e0638744be58a8a",
+              "stale": "Lane32.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for Lane32 (changed input \"Lane32.xdl\") (end column 14)"
+            }
+          }
+        },
+        "explicit": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "85b9789f31ab1e8199baf542792f139affd672bc9bc55d56d66404872b513b27",
+            "instances": 0,
+            "max_width": 32,
+            "netmap": "59aac282f7e2fa94ce6b35a7c167179543ae0367bd52393c0d9428775df2d958",
+            "outputs": {
+              "gates": "f047254659b8ba7b334292e724d94fde0111b6badfd0ddd562be0a7196874d11",
+              "rtlil": "8327462fea442a925720b11baa491755676e64fe042b40e6e86f72f001b9c7f0",
+              "sv": "ab9654a7e45d8e382d911c2e2ad41ea616b499c8b8f7313684b6bdd65ad6441e",
+              "v": "1ae1d89041b874eec3016a85f41c2acc42738201094066fb029387840976355f"
+            },
+            "source": "5a6c89800ee8138b0c0fa32075c942437d8cffb5a22792efd1a22e018d8191b9",
+            "widths": {
+              "Lane32": 32
+            }
+          },
+          "faults": {}
+        },
+        "std-both": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "eb4437b1285eba6311814a6b0d1fa65783e625038e2badeefa232feb9d543527",
+            "instances": 4,
+            "max_width": 66,
+            "netmap": "e25f7b7748b8c2d2d5144eacf99dd414ab47796d3fd49782da9bde12e16cb395",
+            "outputs": {
+              "gates": "7816a516e97b35e78f01bcd5ff004a22eee2571951c92100f81967f1b117f7ab",
+              "rtlil": "a62343492c948f47d548ebae1bb62b5309686224fc6837588927bec4a62aaba1",
+              "sv": "e2d483ceccc0cb0e686d1d3ba7da90f84fdd7f864c860f68034093b9f6c11de8",
+              "v": "3e8a8c3f9ef16a983bf3348a7c326e0fb15a5c35c4addbd972dd3fd6afdbe01e"
+            },
+            "source": "69e919c91ac7a3663a0a2161685fa40738e41b93d28dcfb1a366f51f94f43441",
+            "widths": {
+              "Lane32": 32,
+              "std$coding$$XMux$N$2$W$16": 48,
+              "std$coding$$XMux$N$4$W$8": 40,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {}
+        },
+        "std-decode": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 311,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "2637754f041c75635ff146f1163b3016d972edf3cae51e8ece9df1d7b4a6f6e9",
+            "instances": 2,
+            "max_width": 66,
+            "netmap": "b533a03794d61986b1bd50d51f9c26b76952538e52c4e0f23d4071a1b32e2f16",
+            "outputs": {
+              "gates": "5839caaa3b547f00119ac6845ab4d1fa4c4d04772c8fc49db4b2bbfe82cef5cd",
+              "rtlil": "47dfc356f9320ccfebad4ce026d99d2593d7b96d7897a3286e99fe7ac80d256a",
+              "sv": "517eb22332fe07faa6c8c53ce5069c012922817b7b583d03f99a0510668915bd",
+              "v": "abe5a4908ab9ab5edc952f0668696b4bc1a9b900ad62071567c71074d68f5b8b"
+            },
+            "source": "02f1d90a1529cb74ce212241eb74a6d671c97563b67cfe4e046f5826030d596c",
+            "widths": {
+              "Lane32": 32,
+              "std$coding$$XOneHotDecode$N$4": 64,
+              "std$coding$$XPad64$W$2": 66
+            }
+          },
+          "faults": {}
+        },
+        "std-mux": {
+          "baseline": {
+            "cost": {
+              "gates": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "rtlil": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "sv": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              },
+              "v": {
+                "combinational": 316,
+                "depth": 9,
+                "flops": 0
+              }
+            },
+            "engines": {
+              "interpreter": "passed",
+              "orc": "passed"
+            },
+            "files": "311f397bfda77e4e4f258a620571994f7a5d130b7f3c02a085ada21cfaaaa4b7",
+            "instances": 2,
+            "max_width": 48,
+            "netmap": "730cd0b6d998fc43a9402097484194d175717bb6d8496d0c87bb83e32c13299c",
+            "outputs": {
+              "gates": "a351137f10709d796713d944094e0a585287fa743dd9434cf847219be923f4a3",
+              "rtlil": "e8d80ab0a7f786ec536bf07b52e389c81c8d84c7d0dbcf945a7a25a2d0ed0bad",
+              "sv": "28fb6b07fe6a3c89163d07b3d2da43325d37847335e4f4cbd7afe6fe7790efd8",
+              "v": "aee2caac3accfe894f6c39bc8a1215d75b17b7ac0f78bf1dd5386da2dbffe009"
+            },
+            "source": "8356518b768f9439647484050e3b1dac33640fd0f1348a45bb984f8ba7ef4bbc",
+            "widths": {
+              "Lane32": 32,
+              "std$coding$$XMux$N$2$W$16": 48,
+              "std$coding$$XMux$N$4$W$8": 40
+            }
+          },
+          "faults": {}
+        }
+      },
+      "coverage": {
+        "aligned": 140,
+        "masks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      "samples": 320,
+      "vectors": "11966d5ed61cc662549df9c015fc028d6a73c11873c9f69a61712c33cedfb484"
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
