@@ -318,7 +318,7 @@ def resolve(path: str | Path, *, compiler=None) -> Project:
         if "target" in data:
             if chain:
                 raise ProjectError("E_TARGET", f"{path}: only the root selects a target")
-            from experiments.project_manifest.targets import resolve as target_resolver
+            from .targets import resolve as target_resolver
             selection = target_resolver(path, data)
             target = selection.lock()
             for pkg in selection.packages.values():
