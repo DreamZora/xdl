@@ -138,6 +138,11 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(steps[5]["rebuilt"], steps[2]["rebuilt"])
 
 
+class NarrowFixTests(TrialTests):
+    historical = "rc1"
+    archive = Path(__file__).resolve().parents[1] / "narrow_fix/current13.json"
+
+
 class UpdatedTrialTests(TrialTests):
     historical = False
-    archive = Path(__file__).resolve().parents[1] / "narrow_fix/current13.json"
+    archive = Path(__file__).resolve().parents[1] / "stage78mask/after13.json"

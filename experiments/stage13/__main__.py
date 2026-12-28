@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from platform import python_version
 
-from ..narrow_fix import BEFORE, library
+from ..narrow_fix import BEFORE
+from . import MASK_BEFORE, library
 from ..stage7d.measure import digest, version
 from .cases import LIB
 from .project import edits, refusals
@@ -46,11 +47,14 @@ def main():
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--json", type=Path)
-    parser.add_argument("--historical", action="store_true", help="use the original XNarrow snapshot")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--historical", action="store_true", help="use the original XNarrow and XMaskMerge")
+    source.add_argument("--rc1", dest="historical", action="store_const", const="rc1",
+                        help="use the RC1 XMaskMerge with the corrected XNarrow")
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    if args.json and args.json.resolve() in {binary, orc, BEFORE, *(LIB / p for p in inventory())}:
+    if args.json and args.json.resolve() in {binary, orc, BEFORE, MASK_BEFORE, *(LIB / p for p in inventory())}:
         parser.error("use a separate output file")
     report = run(binary, orc, args.quick, args.historical)
     if args.json:

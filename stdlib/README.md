@@ -20,7 +20,7 @@ target/release/xdl stdlib/examples/LimitStage.xdl \
 
 | 文件和默认参数 | 输入与输出 | 硬件与使用边界 |
 | --- | --- | --- |
-| [XMaskMerge](trial/XMaskMerge.xdl) W=8 | `prior`、`replacement`、`mask` 各 W 位。掩码为 1 的位选新值，其余选旧值。`merged` 为 W 位，`changed` 仅当实际改变至少一位为 1 | 逐位选择和变化归约。无存储。写一清零、冲突优先级和使能由调用者指定 |
+| [XMaskMerge](trial/XMaskMerge.xdl) W=8 | `prior`、`replacement`、`mask` 各 W 位。掩码为 1 的位选新值，为 0 选旧值。掩码未知但两侧为同一已知位时保留该位。`merged` 为 W 位，`changed` 仅当实际改变至少一位为 1 | 逐位选择和变化归约。无存储。写一清零、冲突优先级和使能由调用者指定 |
 | [XExtend](trial/XExtend.xdl) W=8、E=8 | `data_in` 为 W 位。`zero_ext` 补零，`sign_ext` 复制符号位。均为 W+E 位，E ≤ W | 常量与扇出接线。E 是新增宽度。不能缩位、改变小数点或单次超过两倍宽度 |
 | [XNarrow](trial/XNarrow.xdl) W=10、N=8 | 2 ≤ N < W。`data_in` 为 W 位，`low_bits` 取低 N 位，`saturated` 夹至 [−2^(N−1), 2^(N−1)−1] 后输出 N 位。`clipped` 标记越界 | 仅丢一位时直接比较两个符号位。丢多位时，检查被丢弃位和保留符号是否同时含 0 和 1。无舍入，不改变小数点，不能当无符号饱和 |
 

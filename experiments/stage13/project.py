@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from ..narrow_fix import library
+from . import library
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 from ..stage7d.check_session import request

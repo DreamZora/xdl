@@ -7,7 +7,7 @@ import re
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from ..narrow_fix import library
+from . import library
 from ..baselines.runner import check_fault, project
 from ..stage5.runner import edit
 from ..stage6a.oracle import _check, _samples, vectors_text
@@ -37,6 +37,9 @@ def prepare(work, binary, case, mutated=False, *, historical=False):
     fault = None
     if mutated:
         src, replacement, fault = FAULTS[case.name]
+        if case.name == "XMaskMerge" and not historical:
+            # The mask on the new data path now controls merged independently of changed.
+            src, replacement = "(replacement & mask)", "replacement"
         path = work / command[1]
         path.write_text(edit(path.read_text(), src, replacement))
         n, phase, signal, expected, actual = fault
