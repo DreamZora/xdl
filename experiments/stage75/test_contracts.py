@@ -47,3 +47,24 @@ class Contracts(TestCase):
         report["runs"]["AxiBridge.base"]["hardware"]["sv"]["combinational"] -= 1
         with self.assertRaises(ValueError):
             recheck.verify(suite, report, stamps)
+
+    def test_explicit_candidate_version(self):
+        rc = "1.0.0-rc.1"
+        self.assertEqual(recheck.versions(rc), dict(compiler="xdl "+rc, orc="xdl "+rc, baseline="xdl 0.6.0"))
+        for suite in ("stage13", "stage22", "round3.batches"):
+            report = json.loads(recheck.archive(suite).read_bytes())
+            if suite == "round3.batches":
+                stamps = dict(compiler=report["binaries"]["interpreter"], orc=report["binaries"]["orc"])
+                key = "xdl"
+            else:
+                stamps = report["tools"]
+                key = "version"
+            with self.assertRaises(ValueError):
+                recheck.verify(suite, report, stamps, rc)
+            report["tools"][key] = "xdl " + rc
+            recheck.verify(suite, report, stamps, rc)
+            with self.assertRaises(ValueError):
+                recheck.verify(suite, report, stamps)
+            report["cases" if suite != "round3.batches" else "versions"].popitem()
+            with self.assertRaises(ValueError):
+                recheck.verify(suite, report, stamps, rc)

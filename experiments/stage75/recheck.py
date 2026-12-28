@@ -1,4 +1,4 @@
-"""Rerun the full independent suites. Compare every field except the executable digests."""
+"""Rerun the full independent suites. Compare every field against declared program versions and digests."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import redirect_stdout
@@ -14,6 +14,11 @@ from ..stage17.compatibility import fft_cost
 from . import HERE, ROOT, SUITES, fingerprint
 
 ALL = (*SUITES, "round3.batches", "narrow_fix")
+PREVIEW = "0.6.0"
+
+
+def versions(candidate):
+    return dict(baseline=f"xdl {PREVIEW}", compiler=f"xdl {candidate}", orc=f"xdl {candidate}")
 
 
 def archive(suite):
@@ -22,8 +27,12 @@ def archive(suite):
     return HERE.parent / path
 
 
-def verify(suite, report, binaries):
+def verify(suite, report, binaries, candidate=PREVIEW):
     expected = json.loads(archive(suite).read_bytes())
+    if suite in ("stage13", "stage22", "round3.batches"):
+        key = "xdl" if suite == "round3.batches" else "version"
+        require(expected["tools"][key] == f"xdl {PREVIEW}", "unexpected reference version")
+        expected["tools"][key] = versions(candidate)["compiler"]
     metadata = ("binaries" if suite == "round3.batches" else
                 None if "compiler" in expected else "tools")
     fields = (("interpreter", "orc") if metadata == "binaries" else
@@ -39,7 +48,7 @@ def verify(suite, report, binaries):
     return dict(reference=digest(archive(suite)), rows=len(groups))
 
 
-def replay(suite, out, programs, stamps, jobs):
+def replay(suite, out, programs, stamps, jobs, candidate):
     cmd = [sys.executable, "-m", "experiments." + suite, "--compiler", programs["compiler"]]
     if suite == "stage62flow":
         result = out / suite / "results.json"
@@ -55,7 +64,7 @@ def replay(suite, out, programs, stamps, jobs):
     with log.open("x") as output:
         proc = subprocess.run(cmd, stdout=output, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2400)
     require(not proc.returncode, f"{suite} failed, see {log}")
-    summary = verify(suite, json.loads(result.read_bytes()), stamps)
+    summary = verify(suite, json.loads(result.read_bytes()), stamps, candidate)
     print(suite, summary["rows"], "rows match", flush=True)
     return summary
 
@@ -74,9 +83,9 @@ def fft(compiler, out):
     return counts
 
 
-def all_suites(out, programs, stamps, jobs):
+def all_suites(out, programs, stamps, jobs, candidate):
     # Start wide products first. Other independent suites use their own local pools.
     with ThreadPoolExecutor(min(jobs, 4)) as pool:
-        futures = {pool.submit(replay, suite, out, programs, stamps, jobs): suite
+        futures = {pool.submit(replay, suite, out, programs, stamps, jobs, candidate): suite
                    for suite in sorted(ALL, key=lambda name: name != "stage46h")}
         return {futures[f]: f.result() for f in as_completed(futures)}

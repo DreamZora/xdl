@@ -41,17 +41,18 @@ def inventory(programs):
                 signatures=signatures["compiler"])
 
 
-def run(programs, out, jobs, short):
+def run(programs, out, jobs, short, candidate):
     stamps = tools(programs)
+    actual = {k: version(v, "--version") for k, v in programs.items()}
+    require(actual == recheck.versions(candidate), f"wrong program versions {actual}")
     public = inventory(programs)
-    result = dict(programs=stamps, public=public, short=short,
-                  versions={k: version(v, "--version") for k, v in programs.items()})
+    result = dict(programs=stamps, public=public, short=short, versions=actual)
     with ThreadPoolExecutor(max_workers=min(2, jobs)) as pool:
         calls = {task.__name__: pool.submit(stored.check, task, programs) for task in TASKS}
         result["stored"] = {name: call.result() for name, call in calls.items()}
     if not short:
         result["fft"] = recheck.fft(programs["compiler"], out)
-        result["suites"] = recheck.all_suites(out, programs, stamps, jobs)
+        result["suites"] = recheck.all_suites(out, programs, stamps, jobs, candidate)
     require(stamps == tools(programs) and public == inventory(programs), "inputs changed during replay")
     return result
 
@@ -63,16 +64,20 @@ def main():
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True, help="new working directory")
     cli.add_argument("--jobs", type=int, default=4, choices=range(1, 9))
+    cli.add_argument("--candidate-version", default=recheck.PREVIEW,
+                     help="exact version of both candidate binaries (default 0.6.0)")
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--stored-only", action="store_true", help="smoke test, no acceptance decision")
     args = cli.parse_args()
     programs = {k: getattr(args, k).resolve(strict=True) for k in ("compiler", "baseline", "orc")}
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    result = run(programs, out, args.jobs, args.stored_only)
+    result = run(programs, out, args.jobs, args.stored_only, args.candidate_version)
     (out / "results.json").write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
     if args.compare:
         prior = json.loads((HERE / "results.json").read_bytes())
+        require(prior["versions"] == recheck.versions(recheck.PREVIEW), "unexpected preview versions")
+        prior["versions"] = recheck.versions(args.candidate_version)
         prior["programs"] = result["programs"]
         if args.stored_only:
             prior["short"] = True
