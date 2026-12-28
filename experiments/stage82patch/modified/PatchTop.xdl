@@ -1,0 +1,35 @@
+module PatchTop(
+    in clk: clock, in rst: bit @main,
+    in wr_valid: bit @main, in wr_addr: uint[3] @main, in wr_data: uint[12] @main, in wr_mask: uint[12] @main,
+    in rd_valid: bit @main, in rd_addr: uint[3] @main, in rd_tag: uint[3] @main,
+    in rd_post: bit @main, in rsp_ready: bit @main,
+    out wr_ready: bit @main, out rd_ready: bit @main,
+    out rsp_valid: bit @main, out rsp_error: bit @main, out rsp_tag: uint[3] @main, out rsp_data: uint[12] @main,
+    out rsp_bypass: bit @main
+) {
+    // rst also masks the interface between edges, so it is an explicit input.
+    domain main = rising(clk) reset none
+    sync main {
+        let illegal = rd_addr >= 6
+        let write_en = !rst & wr_valid
+        let forward = rd_post & !illegal & write_en & (wr_addr == rd_addr) & (wr_mask != 0)
+
+        inst flow = PatchFlow(
+            clk = clk, rst = rst, rd_valid = rd_valid, rd_tag = rd_tag,
+            rd_error = illegal, rd_bypass = forward, rsp_ready = rsp_ready
+        )
+        inst bank = PatchBank(
+            clk = clk, wr_enable = write_en, wr_addr = wr_addr,
+            wr_data = wr_data, wr_mask = wr_mask,
+            rd_addr = rd_addr, rd_enable = flow.rd_fire, rd_bypass = forward
+        )
+
+        drive wr_ready = !rst
+        drive rd_ready = flow.rd_ready
+        drive rsp_valid = flow.rsp_valid
+        drive rsp_error = flow.rsp_error
+        drive rsp_tag = flow.rsp_tag
+        drive rsp_bypass = flow.rsp_bypass
+        drive rsp_data = flow.rsp_valid ? bank.word : 0
+    }
+}

@@ -1,0 +1,19 @@
+module PatchBank(
+    in clk: clock,
+    in wr_enable: bit @main, in wr_addr: uint[3] @main, in wr_data: uint[12] @main, in wr_mask: uint[12] @main,
+    in rd_enable: bit @main, in rd_addr: uint[3] @main, in rd_bypass: bit @main,
+    out word: uint[12] @main
+) {
+    domain main = rising(clk) reset none
+    sync main {
+        reg snapshot: uint[12]
+        ram cells: uint[12] depth 6
+        // Sample the selected value once, before committing the write.
+        port prior = read_now(cells, rd_addr)
+        let merged = (prior & (wr_mask ^ 4095)) | (wr_data & wr_mask)
+        let selected = rd_bypass ? merged : prior
+        write cells(wr_addr, wr_data, wr_enable, wr_mask)
+        next snapshot = rd_enable ? selected : snapshot
+        drive word = snapshot
+    }
+}
