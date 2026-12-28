@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "ClaimSet_N1/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "a74c3e1da38114fbd7380985ec7b365a46e681fe750d964233960cdf0b9e212c",
+      "trial": "701f866ad91c2f5a4e690afae424728d519d0f7f5e2f5fe95963080ac2bb7f34"
+    },
+    "ClaimSet_N1/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "97a7017a4921b05ead9ba5a3cea999fce82ed58b05d295d056bfc748e8c646e1",
+      "trial": "d2e35984efd2dccabe68319d1cbb2132b0bf89a6cbfbe18d1a798f65341966f5"
+    },
+    "ClaimSet_N32/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "8a8fc1a66d26c653db200644f41ee091dc2a7c331232a25606c396bb6a730ed6",
+      "trial": "de510c941fd67a3fae301b8317aabafd4cd30e4b7c33fe12500acef73ea62a85"
+    },
+    "ClaimSet_N32/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "0536c9db46c28d85692bdf82a90b5def2e9d97b154263ba77755a2cf2449066b",
+      "trial": "2c6fd1418f32526ba70340619be48f38f42cf485232549f72c0a8e6406f9a7e0"
+    },
+    "ClaimSet_N8/compact/correct/gates": {
+      "outcome": "reset+induction",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "036f574050357cec2a2d205627222607f728d58807c0afab00e233e6962e9474"
+    },
+    "ClaimSet_N8/compact/correct/rtlil": {
+      "outcome": "reset+induction",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "9d24f8c3a919bf57bca97dc2cd878bec4eee7bd1b082d0dd7f5be5eeba986a76"
+    },
+    "ClaimSet_N8/plain/priority/gates": {
+      "outcome": "counterexample",
+      "reference": "e5186deb7e66f7b599f5aa0c2a2a617e0d96e780ad6ea619d3f1d76d2b168b87",
+      "trial": "8114d92e34e163377569e5a32fa820611f838fb324f5ab984d3f92a2cfb40908"
+    },
+    "ClaimSet_N8/plain/priority/rtlil": {
+      "outcome": "counterexample",
+      "reference": "99099ecefa0b04358a05d8ace191a2ec14c87e0713138bb61dcddd59170d8161",
+      "trial": "3c3bd0709c0295c91c3c4a9887d450a11e4b9075878ff6fdaeb1314daa3a7adc"
+    }
+  },
+  "program": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
