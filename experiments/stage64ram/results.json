@@ -1,0 +1,191 @@
+{
+  "compiler_sha256": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
+  "counts": {
+    "collisions": 149,
+    "events": 21248,
+    "fill_writes": 256,
+    "holds": 498,
+    "normal_events": 13052,
+    "normal_writes": 149,
+    "reads": 2577,
+    "reset_edges": 13,
+    "reset_write_requests": 1,
+    "retained_reads": 8,
+    "stopped_slots": 2224,
+    "stopped_write_requests": 398,
+    "sweep": 256,
+    "wraps": 6
+  },
+  "inputs": {
+    "examples/stage61/Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+    "examples/stage64/EventQueue.xdl": "f5dc5961da913d7b8c5366b7d30a5487a5baf638594f91d3922d78b8e73b2c31",
+    "experiments/stage64ram/BufferedMeter.xdl": "1bef9ddeaa8910009ff8213250f79bca409a4c2a2ce917d9b5a33312b0afd6be",
+    "experiments/stage64ram/budgets.xdlt": "56ea667db051247d600c7c6b532ba9a1b2bb714b0d7672899eed4520eb620c37",
+    "experiments/stage64ram/related.toml": "cd5d4456981e0c77a7fea3e592a4725defad322354764eff34579fd3b8cf34ae"
+  },
+  "interpreter": {
+    "checked": 21248,
+    "engine": "interpreter",
+    "events": 21248,
+    "status": "ok"
+  },
+  "logical": "73edb9efb3d8156623a3c7bb89e9e190adbce02b294b6f939ec6dcbbf5416f58",
+  "maps": {
+    "gates": {
+      "artifacts": {
+        "design.il": "e28f94a47ffefb18944f0a61cd2a7ce1a041ad37e052d5603a7b92871eb48009",
+        "ir.json": "9fba936c3bc593d86d634ef9057a78dcc43c24cac10ba6c2f6c075efc2def104",
+        "mapped.json@YOSYS": "f4ffb1714f05092d6de4fbc17afdf2662bb8e5880d69e9f9d043829393b54705",
+        "mapped.v": "abba31b8a87bf5342184c58dd7e31c6c7203760e3ea59c380f2124d0e55de7ef",
+        "raw.json": "a1b886e072b4e3fbac6a7f76fa48ab8d37c71d1527a35a2bddebd0ef9ad5e245",
+        "sources.json": "9f32bb84113bdb8a85e38f4436027606b971cc3fa34c61230afde0d2cf8c6967"
+      },
+      "cells": {
+        "$scopeinfo": 2,
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 26,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 4,
+        "SB_LUT4": 3967
+      },
+      "checked": 21243,
+      "clocks": {
+        "rx_clk": {
+          "checked": 3088,
+          "edge": "rising"
+        },
+        "tx_clk": {
+          "checked": 3022,
+          "edge": "rising"
+        }
+      },
+      "contract": "ed0f8f83b9d52799bebed69987210f75bb9201d4e9bdd204ec157424dfd82e61",
+      "pins": {
+        "checked": 0,
+        "mismatches": [],
+        "status": "not_run"
+      },
+      "status": "passed",
+      "timing": "not_run",
+      "tools": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+      }
+    },
+    "rtlil": {
+      "artifacts": {
+        "design.il": "7936d95bfa2c36ca55bf8e8e66b81ca1b9daccccb6206efb82a5aa0228210a26",
+        "ir.json": "9fba936c3bc593d86d634ef9057a78dcc43c24cac10ba6c2f6c075efc2def104",
+        "mapped.json@YOSYS": "b8c33a9cddf86365eca6b628b60ca559e1765edb6f20c459b3526ec847daa59d",
+        "mapped.v": "ec12954f156bcb5f8c05d2823f1fba090b41abaca898e2ade6031c1e2b2f4608",
+        "raw.json": "7d674dc3d526d4f81696315b6a066f9fd77610be02324c1c752da22f2a6a3b99",
+        "sources.json": "9f32bb84113bdb8a85e38f4436027606b971cc3fa34c61230afde0d2cf8c6967"
+      },
+      "audit": {
+        "cell": "SB_RAM40_4K",
+        "depth": 256,
+        "functional_replay": "not_run",
+        "image": null,
+        "image_checked": false,
+        "instance": "history.0.0",
+        "known_bits": 0,
+        "source_binding": "not_checked",
+        "status": "inspected",
+        "target": "ice40-hx1k-tq144",
+        "timing": "not_run",
+        "top": "BufferedMeter",
+        "width": 16
+      },
+      "cells": {
+        "$scopeinfo": 2,
+        "SB_CARRY": 8,
+        "SB_DFF": 25,
+        "SB_DFFE": 17,
+        "SB_DFFESR": 11,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 4,
+        "SB_LUT4": 52,
+        "SB_RAM40_4K": 1
+      },
+      "checked": 21243,
+      "clocks": {
+        "rx_clk": {
+          "checked": 3088,
+          "edge": "rising"
+        },
+        "tx_clk": {
+          "checked": 3022,
+          "edge": "rising"
+        }
+      },
+      "contract": "ec2ff38e0962f2319101474ba3d6895be3e8b4655970d685c2d7bcfb3d4307a4",
+      "fault": {
+        "first": {
+          "actual": "xxxxxxxxxxxxxxxx",
+          "event": 146,
+          "expected": "1101111100000001",
+          "port": "observed"
+        },
+        "mismatches": 8836,
+        "pins": {
+          "checked": 11,
+          "mismatches": [
+            [
+              "address[0]",
+              "history.0.0.RADDR[0]"
+            ],
+            [
+              "address[1]",
+              "history.0.0.RADDR[1]"
+            ]
+          ],
+          "status": "failed"
+        }
+      },
+      "pins": {
+        "checked": 11,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "timing": "not_run",
+      "tools": {
+        "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+        "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+        "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+      }
+    }
+  },
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "packages": {
+    "ram": "80d8b5c2629d5542eee619c0541f7cce399f39f2367688be31dfba19dc1d68f3",
+    "sg13g2": "71c355947c832305e1ad0ae449bbd09e9a8e704e45e9dbc09247ca15d8b76f02"
+  },
+  "timing": {
+    "resets": {
+      "rx_rst": {
+        "clock": "rx_clk",
+        "clocked_memories": 1,
+        "max_ns": "9/20",
+        "min_ns": "3/20",
+        "register_bits": 14
+      },
+      "tx_rst": {
+        "clock": "tx_clk",
+        "clocked_memories": 0,
+        "max_ns": "1/5",
+        "min_ns": "1/10",
+        "register_bits": 8
+      }
+    },
+    "sg13g2": {
+      "code": "E_UNMODELED",
+      "error": "E_UNMODELED: BufferedMeter: memory timing arcs",
+      "status": "error"
+    },
+    "sta": "not_run",
+    "wrong_clock": "E_TIMING_TARGET"
+  },
+  "vectors": "95e81a430b4a61448c3d912fc51f4aedbf987176194f45bc664bfbe9b8b87096"
+}
