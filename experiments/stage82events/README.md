@@ -25,3 +25,11 @@ python3 -m experiments.stage82events.report "$work/run"
 python3 -m unittest discover -s experiments/stage82events -t .
 python3 -m experiments.stage82events.report | cmp - experiments/stage82events/summary.json
 ```
+
+## 环境复查的停止条件
+
+首组第一窗口的预检已经同时发现主机负载和物理核占用超限。在查看分段或汇总性能结果前固定以下条件。
+
+1. 最多四组，每组均为一对完整的窗口。每个窗口的预热、预检、顺序、时钟策略、排除原因和完整测量都保留。先等协调好的安静时段，不能因预检发生在不同时间而合并两个组的窗口。
+2. 只按环境决定是否复测。第一组两个窗口都满足预检、运行监测和相同调频策略时立即停止。否则经协调可在新目录重做整组。任何功能、输入或首错不一致直接停止调查，不能继续筛选。不得看耗时、快慢次数、同版噪声或场景是否达标来决定补测。
+3. 先用 `python3 -m experiments.stage82events.screen 目录` 查看环境。归档每个启动的组，包括所有无效窗口。若有整组满足环境条件，则只按该组既定判据裁决。达到上限也没有整组合格，或不能再取得独立窗口，则仅保留诊断，不宣称提速。
