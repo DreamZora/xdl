@@ -41,8 +41,15 @@ def controls(case):
 def check_diag(case, entry, result):
     key, index, line, code, event, msg = entry
     diag = result["diagnostic"]
+    # The drive's ternary operator, over-wide input's port, or enclosing module.
+    if code == "E_MISMATCH":
+        place = (26, 23, 24) if case.top == "Alu32" else (16, 29, 30)
+    else:
+        place = (2, 54, 61) if msg == "does not fit 8 bits" else (1, 8, 16)
+    primary = dict(file=case.source, line=place[0], column=place[1], end_column=place[2])
     require(diag["code"] == code and encoded(diag["event"]) == encoded(event)
-            and diag["instance"] == case.top and diag["primary"]["file"] == case.source
+            and diag["instance"] == case.top and diag["primary"] == primary
+            and diag["params"] == ({"W": 8} if case.top == "Pipeline" else {})
             and diag["secondary"] == dict(line=index, column=1, end_column=len(line), file="bad")
             and msg in diag["message"] and result["prefix"] == sha(b",".join(case.views[:index-1]))
             and result["recovered"] is True, f"{case.name} {key}: wrong first error or recovery")

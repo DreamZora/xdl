@@ -100,7 +100,7 @@ class Archive(unittest.TestCase):
                 verify_samples(data)
 
     def test_same_wrong_result_and_divergence(self):
-        for fault in ("input", "prefix", "phase", "recovery", "duplicate"):
+        for fault in ("input", "prefix", "phase", "location", "recovery", "duplicate"):
             with self.subTest(fault=fault), self.assertRaises(ValueError):
                 data = copy.deepcopy(self.main)
                 if fault == "input":
@@ -110,6 +110,8 @@ class Archive(unittest.TestCase):
                         checks["1025"]["prefix"] = ""
                     elif fault == "phase":
                         checks["1024"]["diagnostic"]["event"]["phase"] = "after"
+                    elif fault == "location":
+                        checks["1025"]["diagnostic"]["primary"]["column"] += 1
                     elif fault == "recovery":
                         checks["1024"]["recovered"] = False
                     elif fault == "duplicate" and label == "fast":
