@@ -1,5 +1,5 @@
 """Match an opt-in leaf against the compiler's *elaborated* graph."""
-from .schema import require
+from .schema import lanes, require
 
 
 def check(ok, what):
@@ -25,36 +25,52 @@ def dependencies(block, node):
     return result
 
 
-def register(block, binding, registers):
+def check_stages(block, binding, registers):
     b, signals, nodes = binding["behavior"], block["signals"], block["nodes"]
-    width = binding["inputs"][b["data"]]
-    check(len(registers) == 1 and binding["state_bits"] == width and binding["latency"] == 1,
-          "expected one register matching state_bits and latency 1")
-    name, = registers
-    stored = signals[name]
-    check(stored["width"] == width and len(block["domains"]) == 1, "state width or domain count")
-    domain = block["domains"][stored["domain"]]
+    depth = binding["latency"]
+    outputs = binding["outputs"]
+    if b["kind"] == "register":
+        check(depth == 1, "expected register latency 1")
+    check(len(registers) == depth * len(outputs) and binding["state_bits"] == depth * sum(outputs.values()),
+          "state count, state bits or latency mismatch")
+    check(len(block["domains"]) == 1, "expected a single register domain")
+    (domain_name, domain), = block["domains"].items()
     check(domain["clock"] == b["clock"] and domain["edge"] == b["edge"], "clock or edge")
     check(domain["reset"] == {
         "mode": "sync", "signal": b["reset"], "active_high": b["polarity"] == "high",
         "priority": "before_update", "release_stages": 0,
     }, "expected synchronous reset with declared polarity and reset priority")
-    # reset_value, next and drive are node indices, including when the initializer is 0.
-    check("reset_value" in stored, "missing reset value")
-    init = nodes[stored["reset_value"]]
-    check(init["op"] == "const" and init["value"] == b["reset_value"], "wrong reset value")
 
     def ref(index):
         term = nodes[index]
         return term.get("signal") if term["op"] == "ref" else None
 
-    check(ref(signals[b["output"]]["drive"]) == name, "output must be the register value")
-    if "enable" in b:
-        update = nodes[stored["next"]]
-        check(update["op"] == "mux" and list(map(ref, update["args"])) == [b["enable"], b["data"], name],
-              "expected active-high enable, new data and old-state hold")
-    else:
-        check(ref(stored["next"]) == b["data"], "expected unconditional data update")
+    # Walk backwards from each output. A register may serve exactly one
+    # stage, even if two ports have identical widths and reset values.
+    remaining = set(registers)
+    for output, lane in lanes(b).items():
+        name = ref(signals[output]["drive"])
+        for level in range(depth, 0, -1):
+            where = f"{output} stage {level}"
+            check(name in remaining, f"{where}: expected distinct register, got {name}")
+            remaining.remove(name)
+            stored = signals[name]
+            check(stored["domain"] == domain_name and stored["width"] == outputs[output],
+                  f"{where}: wrong domain or width")
+            check("reset_value" in stored, f"{where}: missing reset value")
+            init = nodes[stored["reset_value"]]
+            check(init["op"] == "const" and init["value"] == lane["reset_value"],
+                  f"{where}: wrong reset value")
+            if "enable" in b:
+                update = nodes[stored["next"]]
+                check(update["op"] == "mux" and len(update["args"]) == 3,
+                      f"{where}: expected enable mux")
+                control, previous, hold = map(ref, update["args"])
+                check(control == b["enable"] and hold == name, f"{where}: wrong enable or hold")
+                name = previous
+            else:
+                name = ref(stored["next"])
+        check(name == lane["data"], f"{output}: expected input {lane['data']}, got {name}")
 
 
 def contract(block, mapping, binding):
@@ -80,8 +96,8 @@ def contract(block, mapping, binding):
             ports[name] = pin["v"]["name"]
     check("physical" not in ports.values(), "reserved physical instance name conflicts with a port")
     states = [k for k, s in signals.items() if s["role"] == "register"]
-    if b["kind"] == "register":
-        register(block, binding, states)
+    if b["kind"] in ("register", "pipeline"):
+        check_stages(block, binding, states)
     else:
         check(not block["domains"] and not states and not binding["state_bits"] and not binding["latency"],
               "combinational leaf requires zero state_bits, zero latency and no clock")

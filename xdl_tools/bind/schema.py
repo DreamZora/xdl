@@ -96,6 +96,13 @@ def pin_connections(binding, rtl_names=None):
     return result
 
 
+def lanes(b):
+    """The single-register notation describes one input and one output."""
+    if b["kind"] == "register":
+        return {b["output"]: dict(data=b["data"], reset_value=b["reset_value"])}
+    return b["lanes"]
+
+
 def behavior(binding):
     b = binding["behavior"]
     inputs, outputs = binding["inputs"], binding["outputs"]
@@ -108,18 +115,30 @@ def behavior(binding):
             require(isinstance(terms, list) and all(isinstance(x, str) and x in inputs for x in terms)
                     and len(set(terms)) == len(terms), f"invalid dependencies for {port}")
         return
-    require(b.get("kind") == "register", "unsupported behavior kind")
-    fields(b, "kind clock data output edge reset polarity reset_value priority", "enable")
-    ports = [b[k] for k in ("clock", "reset", "data", "enable") if k in b]
-    require(all(match(NAME, p) for p in ports) and set(ports) == inputs.keys() and len(ports) == len(inputs)
-            and match(NAME, b["output"]) and {b["output"]} == outputs.keys(), "invalid register roles")
-    width = inputs[b["data"]]
-    require(outputs[b["output"]] == width and all(inputs[k] == 1 for k in ports if k != b["data"]),
-            "wrong clock, control or data width")
+    common = "kind clock edge reset polarity priority"
+    if b.get("kind") == "register":
+        fields(b, common + " data output reset_value", "enable")
+        require(match(NAME, b["output"]), "invalid register output")
+    else:
+        require(b.get("kind") == "pipeline", "unsupported behavior kind")
+        fields(b, common + " lanes", "enable")
+        require(1 <= binding["latency"] <= MAX_WIDTH
+                and binding["state_bits"] == binding["latency"] * sum(outputs.values()) <= MAX_WIDTH,
+                "invalid pipeline latency or state size")
     require(b["edge"] in ("rising", "falling") and b["polarity"] in ("high", "low")
             and b["priority"] == "reset", "invalid edge, reset polarity or priority")
-    r = b["reset_value"]
-    require(type(r) is int and 0 <= r and r.bit_length() <= width, "invalid reset value")
+    ports = [b[k] for k in ("clock", "reset", "enable") if k in b]
+    require(all(match(NAME, p) and inputs.get(p) == 1 for p in ports), "invalid clock or control")
+    paths = lanes(b)
+    require(isinstance(paths, dict) and paths.keys() == outputs.keys(), "expected one lane per output")
+    for output, lane in paths.items():
+        fields(lane, "data reset_value")
+        data, width = lane["data"], outputs[output]
+        require(match(NAME, data) and inputs.get(data) == width, f"{output}: invalid data port or width")
+        ports.append(data)
+        r = lane["reset_value"]
+        require(type(r) is int and 0 <= r and r.bit_length() <= width, f"{output}: invalid reset value")
+    require(set(ports) == inputs.keys() and len(ports) == len(inputs), "missing or duplicate input role")
 
 
 def binding(obj, files):

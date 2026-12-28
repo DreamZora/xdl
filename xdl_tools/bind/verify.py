@@ -4,7 +4,7 @@ import re
 import subprocess
 import tempfile
 
-from .schema import require
+from .schema import lanes, require
 
 MAX_BITS = 16
 BENCH = "XdlBindBench"
@@ -12,6 +12,61 @@ BENCH = "XdlBindBench"
 
 def packed(terms):
     return "{" + ", ".join(terms) + "}"
+
+
+def clocked(binding, stimuli, bits, checks):
+    """Exercise a complete old state and one transition, then observe every new stage."""
+    b = binding["behavior"]
+    clk, rst = (stimuli[b[k]] for k in ("clock", "reset"))
+    en = stimuli.get(b.get("enable"))
+    active, reset = int(b["edge"] == "rising"), int(b["polarity"] == "high")
+    outputs, paths = binding["outputs"], lanes(b)
+    width, depth, state = sum(outputs.values()), binding["latency"], binding["state_bits"]
+    data = packed(stimuli[paths[k]["data"]] for k in outputs)
+    initial = packed(f"{w}'d{paths[k]['reset_value']}" for k, w in outputs.items())
+    apply = packed([rst] + ([en] if en else []) + [data])
+    advance = f"{rst} = {1-reset}; " + (f"{en} = 1;" if en else "")
+    observed = packed(f"gold{n}" for n in range(len(outputs)))
+    # The oldest stage lives at the MSB. Cross-check the compiler's own RTL
+    # against this packed queue as well as comparing with the physical model.
+    # Change controls while the clock is held active to expose transparent
+    # latches and asynchronous controls that can mimic edge-triggered behavior.
+    tasks = f"""
+integer j;
+reg [{state-1}:0] history;
+task sample;
+begin
+    if ({observed} !== history[{state-1}:{state-width}])
+        $fatal(1,"case=%d time=%t XDL history=%b output=%b",i,$time,history,{observed});
+    {checks}
+end
+endtask
+task pulse(input known);
+begin
+    #1; if (known) sample;
+    if ({rst} == {reset}) history = {{{depth}{{{initial}}}}};
+    else if ({en or "1'b1"}) history = (history << {width}) | {data};
+    {clk} = {active}; #1; sample;
+    {apply} = ~{apply}; #1; sample;
+    {clk} = {1-active}; #1; sample;
+end
+endtask"""
+    # The high bits supply all old states, oldest word first. The low bits
+    # select reset, optional enable and the new word. Drain even on hold/reset:
+    # observing only the first output would miss changes to internal stages.
+    step = f"""
+{clk} = {1-active}; {rst} = {reset}; {data} = 0; {f'{en} = 1;' if en else ''}
+pulse(0);
+for (j=0; j<{depth}; j=j+1) begin
+    {advance} {data} = i >> ({bits} - (j+1)*{width});
+    pulse(1);
+end
+if (history !== i[{bits-1}:{bits-state}]) $fatal(1,"failed to load case %d",i);
+{apply} = i; pulse(1);
+for (j=1; j<{depth}; j=j+1) begin
+    {advance} {data} = 0; pulse(1);
+end"""
+    return tasks, step
 
 
 def testbench(binding, names, original, replacement, module):
@@ -34,26 +89,11 @@ def testbench(binding, names, original, replacement, module):
     for n, k in enumerate(outputs):
         checks.append(f'if ((^gold{n} === 1\'bx) || gold{n} !== cell{n}) '
                       f'$fatal(1,"case=%d time=%t {k} expected=%b actual=%b",i,$time,gold{n},cell{n});')
-    compare = "#1;\n" + "\n".join(checks)
     if b["kind"] == "combinational":
-        step = (f"{packed(stimuli.values())} = i;\n" if stimuli else "") + compare
+        step = (f"{packed(stimuli.values())} = i;\n" if stimuli else "") + "#1;\n" + "\n".join(checks)
     else:
-        clk, rst, data = (stimuli[b[k]] for k in ("clock", "reset", "data"))
-        en = stimuli.get(b.get("enable"))
-        active, reset = int(b["edge"] == "rising"), int(b["polarity"] == "high")
-        old = f"i >> {bits-binding['state_bits']}"
-        apply = packed([rst] + ([en] if en else []) + [data])
-        # Each vector first establishes a known starting state, even for a cell
-        # that incorrectly masks reset while disabled. Sample both sides of
-        # the active edge and the return edge after changing the controls.
-        edge = f"{clk} = {active}; {compare}\n{clk} = {1-active}; {compare}"
-        step = f"""
-{clk} = {1-active}; {rst} = {reset}; {data} = 0; {f'{en} = 1;' if en else ''}
-#1; {edge}
-{rst} = {1-reset}; {data} = {old}; {compare}
-{edge}
-{apply} = i; {compare}
-{edge}"""
+        tasks, step = clocked(binding, stimuli, bits, "\n".join(checks))
+        code.append(tasks)
     code.append(f"""initial begin
 for (i=0; i<{cases}; i=i+1) begin
 {step}
