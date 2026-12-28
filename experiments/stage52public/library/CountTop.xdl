@@ -1,0 +1,8 @@
+import std.coding as C
+
+module CountTop[W: pos = 8](
+    in data_in: uint[W], out count: uint[bits(W)]
+) where W <= 64 {
+    inst unit = C.XPopCount[W = W](data_in = data_in)
+    drive count = unit.count
+}

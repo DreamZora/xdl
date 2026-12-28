@@ -1,0 +1,13 @@
+import std.queues as Q
+
+module DelayTop[W: pos = 8, N: pos = 2](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in advance: bit,
+    out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst unit = Q.XDelay[W = W, N = N](clk = clk, rst = rst,
+            valid_in = valid_in, data_in = data_in, advance = advance)
+        drive valid_out = unit.valid_out
+        drive data_out = unit.data_out
+    }
+}
