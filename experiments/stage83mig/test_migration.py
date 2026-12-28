@@ -4,15 +4,14 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.project import ProjectError
-from . import MASK, library_delta, old_and_new
+from xdl_tools.project import ProjectError, digest
+from . import MASK, ROOT, library_delta, old_and_new
+from .library import rows
 from .migration import stale
 
 
 class Migration(unittest.TestCase):
     def test_only_masked_merge(self):
-        from xdl_tools.project import digest
-        from . import ROOT
         key = MASK.removeprefix("stdlib/")
         a, b = old_and_new()
         old = {key: a, "std/bits.xdl": digest(ROOT / "stdlib/std/bits.xdl")}
@@ -42,3 +41,15 @@ class Migration(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "mutation"):
                     stale(root, "exe", b"after", "cache")
             self.assertEqual((root / MASK).read_bytes(), b"before")
+
+    def test_values_at_boundaries(self):
+        for width in (8, 16):
+            high = 1 << (width - 1)
+            samples = {row["inputs"]["data_in"]: row["expect"] for row in rows(width)
+                       if row["inputs"]["data_in"] in (high - 1, high)}
+            self.assertEqual(samples[high - 1], dict(zero_ext=high - 1, sign_ext=high - 1))
+            self.assertEqual(samples[high], dict(zero_ext=high, sign_ext=15 * high))
+        for width in (9, 13):
+            samples = list(rows(width))
+            for i, saturated, clipped in ((-129, 128, 1), (-128, 128, 0), (127, 127, 0), (128, 127, 1)):
+                self.assertEqual(samples[i]["expect"], dict(low_bits=i % 256, saturated=saturated, clipped=clipped))
