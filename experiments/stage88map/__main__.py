@@ -28,7 +28,7 @@ def collect(work):
             # Freeze the generated directory name in source comments without
             # changing any source bytes or their nesting relative to the outputs.
             original = Path(case["top"]).parent
-            fixed = root / "systems-stage88a0" / name
+            fixed = root / "systems-stage88a" / name
             shutil.copytree(original, fixed)
             opts = [s.replace(str(original), str(fixed)) for s in args]
             frozen = archive["cases"][name]

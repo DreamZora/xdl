@@ -1,0 +1,408 @@
+{
+  "mutations": {
+    "all": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "container": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "definition": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_cells_first": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_cells_last": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_empty": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_empty_owner": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_extra": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_missing": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_null": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_wires_first": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "gates_wires_last": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "overridden": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in options for Pair (end column 12)\n",
+    "parameters": "Pair.xdl:1:8: E_STALE_MAP: Pair parameter W: saved 7, current 8 (end column 12)\n",
+    "rtlil_cells_first": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_cells_last": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_empty": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_empty_owner": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_extra": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_missing": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_null": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_wires_first": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "rtlil_wires_last": "Pair.xdl:1:8: E_STALE_MAP: RTL map mismatch in definitions for Pair (end column 12)\n",
+    "wires": "Pair.xdl:9:26: E_STALE_MAP: Pair.a expected references [], found [\"narrow.data\"] (end column 30)\n"
+  },
+  "programs": {
+    "base": "5634fb9161176bcf95a9c45fca8aa7fd021a7d867f8fd2afb54bed45ebe3527c",
+    "base-probe": "e13e4a034da225af27c126725193e1ea92020500f74e0cc8440a13924b7f9ee6",
+    "trial": "6f3fbf28a61fcdf9684bba06e92952f04e8db068599e534ddc65c7255ef227b6",
+    "trial-probe": "fa7fc9d1c1556db699d5cd32b445afd4d9b3b5de53e95fe0ec5b9b001c5f5117"
+  },
+  "systems": {
+    "n4b": {
+      "files": {
+        "gates": {
+          "bytes": 55977908,
+          "sha256": "01b32e24f6c9b1b9bca57f69e9903f18d96cfcf546fcd09497ba488b56f8774d"
+        },
+        "netmap": {
+          "bytes": 99050194,
+          "sha256": "0a86a593265a70bdd1cd77845709b754930b2ece6f0c4cd28b974c3ceb0b43ba"
+        },
+        "rtlil": {
+          "bytes": 1132842,
+          "sha256": "70355d1d049691b7790f0ef53654761b5fd85c06aa669a21766197d8689f9dd5"
+        },
+        "sv": {
+          "bytes": 216912,
+          "sha256": "5b2ec00ceb29b049b69743012ff560d9ee43642dd131e511d9b5331db9c31db1"
+        },
+        "v": {
+          "bytes": 257059,
+          "sha256": "7fffece646d1031c889438e1a06e643381a791111af126c9d269a3be07ed0614"
+        }
+      },
+      "peak_kib": {
+        "base": {
+          "netmap": 771832,
+          "verify": 1358972
+        },
+        "trial": {
+          "netmap": 772624,
+          "verify": 855876
+        }
+      },
+      "profile": {
+        "base": {
+          "build": [
+            9744,
+            9744
+          ],
+          "compared": [
+            1328348,
+            1358960
+          ],
+          "decoded": [
+            669864,
+            766096
+          ],
+          "file_gates": [
+            1328348,
+            1358960
+          ],
+          "file_rtlil": [
+            1328348,
+            1358960
+          ],
+          "file_sv": [
+            1328348,
+            1358960
+          ],
+          "file_v": [
+            1252576,
+            1358960
+          ],
+          "gates": [
+            1328348,
+            1358960
+          ],
+          "rtlil": [
+            699060,
+            766096
+          ],
+          "second_rtl": [
+            687180,
+            766096
+          ]
+        },
+        "trial": {
+          "build": [
+            9580,
+            9580
+          ],
+          "compared": [
+            729040,
+            855736
+          ],
+          "decoded": [
+            669636,
+            766188
+          ],
+          "file_gates": [
+            729040,
+            855736
+          ],
+          "file_rtlil": [
+            689068,
+            855736
+          ],
+          "file_sv": [
+            689068,
+            855736
+          ],
+          "file_v": [
+            689068,
+            855736
+          ],
+          "gates": [
+            822048,
+            855736
+          ],
+          "rtlil": [
+            687532,
+            766188
+          ],
+          "second_rtl": [
+            687016,
+            766188
+          ]
+        }
+      },
+      "receipt": {
+        "base": "{\"ok\":true,\"top\":\"ConvDmaSoc\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n",
+        "trial": "{\"ok\":true,\"top\":\"ConvDmaSoc\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n"
+      }
+    },
+    "r6c": {
+      "files": {
+        "gates": {
+          "bytes": 16615034,
+          "sha256": "78709b0e7594fbde8f62b5ac80b322c223ddf89f4a3770cf4e93c670456b3ad6"
+        },
+        "netmap": {
+          "bytes": 31122883,
+          "sha256": "432735b98145f9d3f0006966c64070a1677737245c1e55e0d44600585218c4af"
+        },
+        "rtlil": {
+          "bytes": 674287,
+          "sha256": "1bfd0c7430509838c8002ef5b425729cc45e376bb64770d22e880cd4d3274ec9"
+        },
+        "sv": {
+          "bytes": 114233,
+          "sha256": "012b86704331d3a1de9932eddb65620b095e3633a1449c56fd7c5a2210ed86c4"
+        },
+        "v": {
+          "bytes": 135487,
+          "sha256": "22125d10d442b94504f6004c1ccd062af26d6b7e1de1c5b3b4d8ee2cb11b4166"
+        }
+      },
+      "peak_kib": {
+        "base": {
+          "netmap": 255508,
+          "verify": 433460
+        },
+        "trial": {
+          "netmap": 255276,
+          "verify": 247700
+        }
+      },
+      "profile": {
+        "base": {
+          "build": [
+            7976,
+            7976
+          ],
+          "compared": [
+            433792,
+            433792
+          ],
+          "decoded": [
+            217612,
+            247780
+          ],
+          "file_gates": [
+            433792,
+            433792
+          ],
+          "file_rtlil": [
+            433792,
+            433792
+          ],
+          "file_sv": [
+            433792,
+            433792
+          ],
+          "file_v": [
+            433792,
+            433792
+          ],
+          "gates": [
+            433792,
+            433792
+          ],
+          "rtlil": [
+            234260,
+            247780
+          ],
+          "second_rtl": [
+            227172,
+            247780
+          ]
+        },
+        "trial": {
+          "build": [
+            7912,
+            7912
+          ],
+          "compared": [
+            241448,
+            247524
+          ],
+          "decoded": [
+            217548,
+            247524
+          ],
+          "file_gates": [
+            241448,
+            247524
+          ],
+          "file_rtlil": [
+            241448,
+            247524
+          ],
+          "file_sv": [
+            241448,
+            247524
+          ],
+          "file_v": [
+            241448,
+            247524
+          ],
+          "gates": [
+            241448,
+            247524
+          ],
+          "rtlil": [
+            227572,
+            247524
+          ],
+          "second_rtl": [
+            227172,
+            247524
+          ]
+        }
+      },
+      "receipt": {
+        "base": "{\"ok\":true,\"top\":\"DmaSoc\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n",
+        "trial": "{\"ok\":true,\"top\":\"DmaSoc\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n"
+      }
+    },
+    "r8": {
+      "files": {
+        "gates": {
+          "bytes": 18622799,
+          "sha256": "230ca78f2b433aa9b0fc74888347f8601285892d6e4101a2ef1fb67cf4d0303b"
+        },
+        "netmap": {
+          "bytes": 36009166,
+          "sha256": "f26b1ff4a5cef27c5accc3f5599a25e7883485c3a961ae864a76f17fe8d20598"
+        },
+        "rtlil": {
+          "bytes": 928623,
+          "sha256": "ed0c026eded83132a5f077b3ff84d9d8b868c725c468f613292cf37568cdc683"
+        },
+        "sv": {
+          "bytes": 162870,
+          "sha256": "c7d3a354b4f183533d98f4058338833f221c205ad394744a013d24e54ce155e1"
+        },
+        "v": {
+          "bytes": 187599,
+          "sha256": "3f4a37a9b3a5f1ee3befe3fb0f819673dd26c684281d47671e3dd389ef3bb25b"
+        }
+      },
+      "peak_kib": {
+        "base": {
+          "netmap": 293668,
+          "verify": 497520
+        },
+        "trial": {
+          "netmap": 293772,
+          "verify": 286472
+        }
+      },
+      "profile": {
+        "base": {
+          "build": [
+            8680,
+            8680
+          ],
+          "compared": [
+            493912,
+            497420
+          ],
+          "decoded": [
+            251552,
+            286104
+          ],
+          "file_gates": [
+            493912,
+            497420
+          ],
+          "file_rtlil": [
+            493912,
+            497420
+          ],
+          "file_sv": [
+            493912,
+            497420
+          ],
+          "file_v": [
+            493912,
+            497420
+          ],
+          "gates": [
+            493912,
+            497420
+          ],
+          "rtlil": [
+            275064,
+            286104
+          ],
+          "second_rtl": [
+            265188,
+            286104
+          ]
+        },
+        "trial": {
+          "build": [
+            8748,
+            8748
+          ],
+          "compared": [
+            265692,
+            286636
+          ],
+          "decoded": [
+            251620,
+            286636
+          ],
+          "file_gates": [
+            265692,
+            286636
+          ],
+          "file_rtlil": [
+            265692,
+            286636
+          ],
+          "file_sv": [
+            265692,
+            286636
+          ],
+          "file_v": [
+            265692,
+            286636
+          ],
+          "gates": [
+            265692,
+            286636
+          ],
+          "rtlil": [
+            265684,
+            286636
+          ],
+          "second_rtl": [
+            265320,
+            286636
+          ]
+        }
+      },
+      "receipt": {
+        "base": "{\"ok\":true,\"top\":\"R8Top\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n",
+        "trial": "{\"ok\":true,\"top\":\"R8Top\",\"verified\":[\"map\",\"gates\",\"rtlil\",\"sv\",\"v\"]}\n"
+      }
+    }
+  }
+}
