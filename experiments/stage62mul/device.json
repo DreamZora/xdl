@@ -1,0 +1,243 @@
+{
+  "cases": [
+    {
+      "hashes": {
+        "analysis/checks.json": "3c4071d321ce8a5c5df61d6547aee5cf59f8f7435181a681a8b354af5656ba71",
+        "analysis/timing.sdf": "86aed8423ca5e6fb4d140462e04a3c47d271f2c0c70a98adc188cac5145e0c22",
+        "test.asc": "20c29615f76ba601c4b2c388c100153db2bfc2740163d4a20598dbf6bfb10dd4",
+        "timing.sdf": "41107b67ba7cf9c0c2a5f7df21a360c8a85eed2efe5bec8ffd854908642747dd"
+      },
+      "mapped": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "d91053f8d7df3a08c010ceca6326177d50ab2ead445ae7968b456eac0c2ab6db"
+      },
+      "mode": 1,
+      "routed": {
+        "cells": {
+          "ICESTORM_LC": 66,
+          "SB_GB": 2,
+          "SB_IO": 34,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "e732096c0be9aaa7d02d0ac5374230b27bd1da95ed0097fc18094b83938063c9"
+      },
+      "scopes": [
+        "delay$gen$0",
+        "delay$gen$1"
+      ],
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "stages": 2,
+      "template": "SB_MAC16_MUL_U_16X16_BYPASS",
+      "timing": {
+        "arrivals": 48,
+        "ceil_ps": 15806,
+        "data_setup": "met",
+        "fabric_paths": 32,
+        "fabric_ps": 5576,
+        "period_ps": 15805,
+        "product_paths": 204,
+        "slack_ps": 4194,
+        "worst": {
+          "ceil_ps": 15806,
+          "delay_ps": 15805,
+          "end": "delay$gen$0.word_SB_DFF_Q_1_DFFLC",
+          "region": "product",
+          "start": "B_3"
+        }
+      }
+    },
+    {
+      "hashes": {
+        "analysis/checks.json": "bbcf733a1e83321654f27926256409882e2252e9ac11f2dbee23ed65d1b690bb",
+        "analysis/timing.sdf": "0bb54f13c978a778438d5de767d493b563434ac9dd389d1575182d591535ceee",
+        "test.asc": "5fb8c92a0bac1ff9bc16dc1e90c76bd28c8a594f406c43e0ce688eb39e673cc0",
+        "timing.sdf": "d8234527ae31807ce20650bb2e14b9b381fab95ed189c9652041623c4c3f2166"
+      },
+      "mapped": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "82356a9a3147869b915a984a2d7fe3848423f1e84857a714f4ef5c2c3ec3e4e4"
+      },
+      "mode": 1,
+      "routed": {
+        "cells": {
+          "ICESTORM_LC": 82,
+          "SB_GB": 2,
+          "SB_IO": 34,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "f0e4c7d7f809b3f59fd3cc0f8114640152e74627ae8ea34747d467c3a1f3ca75"
+      },
+      "scopes": [
+        "delay$gen$0",
+        "delay$gen$1",
+        "delay$gen$2"
+      ],
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "stages": 3,
+      "template": "SB_MAC16_MUL_U_16X16_BYPASS",
+      "timing": {
+        "arrivals": 64,
+        "ceil_ps": 17234,
+        "data_setup": "met",
+        "fabric_paths": 48,
+        "fabric_ps": 6847,
+        "period_ps": 17233,
+        "product_paths": 204,
+        "slack_ps": 2766,
+        "worst": {
+          "ceil_ps": 17234,
+          "delay_ps": 17233,
+          "end": "delay$gen$0.word_SB_DFF_Q_1_DFFLC",
+          "region": "product",
+          "start": "A_5"
+        }
+      }
+    },
+    {
+      "hashes": {
+        "analysis/checks.json": "47ba12f8318c26ca80f830da5f769b7faf718821c22efb70466ab48f5107963a",
+        "analysis/timing.sdf": "b22a002a2076f63668d42f788122332369018ab86c9a9a44bece9622c9b29839",
+        "test.asc": "36a831deeedd0d5261084703d31135cba7c465d581dcb031596213d9fbe91c37",
+        "timing.sdf": "6b737d83c2c83e7aadd7e6052778f127b4ec89f0b78c7b045044d205d0a7c8f8"
+      },
+      "mapped": {
+        "cells": {
+          "SB_DFF": 32,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "be359e6b9625e118271737571ab4f0bc1ec27e1217676ba6b7f7603cf3d2d979"
+      },
+      "mode": 2,
+      "routed": {
+        "cells": {
+          "ICESTORM_LC": 65,
+          "SB_GB": 2,
+          "SB_IO": 34,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "bc1105e7faaf356d741d532a6bd50b6f874f5288a29ccf5d9ff4e732dc8a1025"
+      },
+      "scopes": [
+        "delay$gen$0",
+        "delay$gen$1"
+      ],
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "stages": 2,
+      "template": "SB_MAC16_MUL_S_16X16_BYPASS",
+      "timing": {
+        "arrivals": 48,
+        "ceil_ps": 15710,
+        "data_setup": "met",
+        "fabric_paths": 32,
+        "fabric_ps": 6662,
+        "period_ps": 15709,
+        "product_paths": 280,
+        "slack_ps": 4290,
+        "worst": {
+          "ceil_ps": 15710,
+          "delay_ps": 15709,
+          "end": "delay$gen$0.word_SB_DFF_Q_1_DFFLC",
+          "region": "product",
+          "start": "B_2"
+        }
+      }
+    },
+    {
+      "hashes": {
+        "analysis/checks.json": "e5ebfae141c6968c903305481db12fe11931f1ab6803bd6cee0aea547b01e0eb",
+        "analysis/timing.sdf": "b43ffed4bf14a40dbfc224a8156b868a05361721fc30da824b3e07090e37f76a",
+        "test.asc": "453e5f54be103499949f47ba3102c41ea8c2ababe9c434c80bf4ae23290c9f47",
+        "timing.sdf": "a4c06e9345e549046860833e0688ee987737ab9aa8e19e193ad9162c1435122d"
+      },
+      "mapped": {
+        "cells": {
+          "SB_DFF": 48,
+          "SB_DFFSR": 32,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "1e254d531eb18cf0f4928cdda214b207ff12be6b7a4d73b8de520b8258269ef8"
+      },
+      "mode": 2,
+      "routed": {
+        "cells": {
+          "ICESTORM_LC": 81,
+          "SB_GB": 2,
+          "SB_IO": 34,
+          "SB_MAC16": 1
+        },
+        "observations": 196702,
+        "rtl": "2a610d70d3905de2e89f53e5429243e5b331f6cb96da9ba140538e02d2e69ae2"
+      },
+      "scopes": [
+        "delay$gen$0",
+        "delay$gen$1",
+        "delay$gen$2"
+      ],
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "stages": 3,
+      "template": "SB_MAC16_MUL_S_16X16_BYPASS",
+      "timing": {
+        "arrivals": 64,
+        "ceil_ps": 15701,
+        "data_setup": "met",
+        "fabric_paths": 48,
+        "fabric_ps": 6119,
+        "period_ps": 15700,
+        "product_paths": 280,
+        "slack_ps": 4299,
+        "worst": {
+          "ceil_ps": 15701,
+          "delay_ps": 15700,
+          "end": "delay$gen$0.word_SB_DFF_Q_1_DFFLC",
+          "region": "product",
+          "start": "B_3"
+        }
+      }
+    }
+  ],
+  "package": {
+    "adapter.py": "9ad98bba1624d10b80c20d7e0a745ebedc49351829bec96da63901c382a25fb0",
+    "build.py": "a0a85e243d2c62c137825aabd4d7ef81ed98382575bdbef2851a818705879227",
+    "engine/__init__.py": "f057ec32edac43b513ad114322b513ff4c54f88383639a27b9b88895cff08478",
+    "engine/driver.py": "6c32ac3d4ab4b558a6d8abbd86fa77e2d8955322d1514a9a3d6767b3d7b65517",
+    "engine/timing.py": "8992a72c89dcba1854086214b85d7e2619d67c73e14ed728663bacacce9fbc23",
+    "map_external.py": "cde9de07a3d11ee2e0055c1ca5a3a1408ae03776ab2320fd0243ed6ede43cc29",
+    "map_product.py": "b6454a18e6984b2d46c1ab8b7365305089d6f92a37a97b130d8ec89c9ed35ae0",
+    "nextpnr/__init__.py": "cb9fff5acb23156f83e70d1fd780805f2c393cc1f63b6ac3b443e618a7bf9a6d",
+    "nextpnr/build.py": "7587110f2ab04a86063a439a673fc39153a8065f408563b0f89ea7181b003184",
+    "nextpnr/library.py": "6da283e12996bf5343bdda0d4186555a1d7e86950d46bd0bfedccab146628eaf",
+    "nextpnr/up5k.patch": "19a2b0f012707d6e168cbd605b7200d155a51f422c84089ab1d0d04bded3e26d",
+    "package.toml": "830157f29491f26b9c4add0d39bc07115657c013cc6b511795c858dde8a2a3b5",
+    "policy.toml": "15fa82f6eb0a085fc55fe7eba1df1f244b232cb93e308fa3ec70c3b4cbd84f59",
+    "up5k.toml": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4"
+  },
+  "sources": [
+    "38cdc16859aaaaefa5838f1392956f87cecca83fff397c5c06778138cf8c871e",
+    "2caa902e49c836c35fcbd15a613aa04f333621896d9f2f9048a44ce959e48baf"
+  ],
+  "tools": {
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "patched": "1e09a6fb278c15fd73d79c0adc3c4573e1bbc32cac5db245e173479974f476ad",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
