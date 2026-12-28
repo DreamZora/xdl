@@ -2,7 +2,7 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-**当前本地候选为 [1.0.0-rc.1](docs/stage-77.md)，平台为 Linux x86-64。** [从源码开始](#rust-快速开始)或[独立打包](experiments/stage77/README.md)。使用 [0.6.0 工程预览](docs/stage-72.md)的项目先看[升级与回退](docs/stage-76.md)。[支持范围](docs/stage-71.md#支持表)、[标准库兼容范围](docs/stage-75.md)和[路线图](docs/roadmap.md#第-69-至-77-阶段)分别说明可依赖的行为和已知限制。
+**当前本地候选为 [1.0.0-rc.1](docs/stage-77.md)，平台为 Linux x86-64。** [从源码开始](#rust-快速开始)或[独立打包](experiments/stage77/README.md)。使用 [0.6.0 工程预览](docs/stage-72.md)的项目先看[升级与回退](docs/stage-76.md)。[支持范围](docs/stage-71.md#支持表)、[标准库兼容范围](docs/stage-75.md)和[候选之后的路线图](docs/roadmap.md#从-10-候选到正式版)分别说明可依赖的行为和已知限制。
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
