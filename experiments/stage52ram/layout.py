@@ -114,3 +114,143 @@ def trace(walk, ports, depth, read_enable):
     lanes = [names.index(walk(bit, 1)) for bit in ports["WDATA"]]
     mask_checks(depth, lanes, [walk(b, 1, True) for b in ports["MASK"]], walk(ports["WCLKE"][0], 1, True))
     return lanes
+
+
+FIELDS = tuple(f"INIT_{i:X}" for i in range(16))
+
+
+def decode(raw):
+    pattern = (r"// RAM TILE (\d+) (\d+)\nSB_RAM40_4K #\(\n(.*?)\n\) ram40_\1_\2 \(\n"
+               r"(.*?)\n\);")
+    blocks = {}
+    for x, y, init, nets in re.findall(pattern, raw, re.S):
+        site = f"X{x}/Y{y}/ram"
+        fields = re.findall(r"\.(INIT_[0-9A-F])\(256'h([a-f0-9]{64})\)", init)
+        require(tuple(k for k, _ in fields) == FIELDS and site not in blocks, "decoded INIT coverage")
+        controls = dict(re.findall(r"\.(READ_MODE|WRITE_MODE)\((\d)\)", init))
+        ports = {k: values.strip("{}").split(", ")[::-1]
+                 for k, values in re.findall(r"\.(\w+)\(([^)]+)\)", nets)}
+        blocks[site] = (dict(fields), controls, ports)
+    require(len(blocks) == raw.count("SB_RAM40_4K #("), "missing decoded block")
+    return blocks
+
+
+def raw_pins(raw, routed, pcf):
+    # Map decoded net symbols to the physical LC outputs that drive the RAM.
+    lanes = {f"X{x}/Y{y}/lc{i}": n for x, y, i, n in re.findall(
+        r"/\* FF\s+(\d+)\s+(\d+)\s+(\d+) \*/ (?:assign |always [^;]*? if \([^)]+\) )(\w+) ", raw)}
+    drivers = {"0": "1'b0"}
+    sinks = {}
+    for cell in routed["cells"].values():
+        if cell["type"] != "ICESTORM_LC":
+            continue
+        site = cell["attributes"]["NEXTPNR_BEL"]
+        pins = cell["connections"]
+        if pins["O"] and site in lanes:
+            drivers[pins["O"][0]] = lanes[site]
+        for i in range(4):
+            for bit in pins[f"I{i}"]:
+                sinks.setdefault(bit, set()).add(site)
+    usage = {}
+    for x, y, i, expr in re.findall(r"/\* LUT\s+(\d+)\s+(\d+)\s+(\d+) \*/ ([^;]+);", raw):
+        for name in re.findall(r"\bn\d+\b", expr):
+            usage.setdefault(name, set()).add(f"X{x}/Y{y}/lc{i}")
+    aliases = dict(re.findall(r"assign (\w+) = /\* LUT[^*]+\*/ (\w+|1'b1);", raw))
+    aliases.update(re.findall(r"\*/ assign (\w+) = (\w+);", raw))
+
+    def resolved(net):
+        for _ in range(8):
+            if net not in aliases:
+                return net
+            net = aliases[net]
+        raise ValueError("long pin alias chain")
+
+    def check(physical, decoded, read_enable, depth):
+        expected = {k: [drivers[b] for b in physical[k]] for k in ("MASK", "WDATA", "WADDR", "WCLKE")}
+        for key, nets in expected.items():
+            require(list(map(resolved, nets)) == list(map(resolved, decoded[key])), f"decoded {key} pin order {nets} {decoded[key]}")
+        shift = int(depth == 512)
+        address = list(range(shift, 8+shift)) + ([0] if shift else [])
+        require(decoded["RADDR"] == [pcf[f"raddr[{i}]"] for i in address] + ["1'b0"]*(3-shift),
+                "decoded read address")
+        for key, pin in dict(WCLK="clk", RCLK="clk", WE="1", RE="1", RCLKE=read_enable).items():
+            require(resolved(decoded[key][0]) == ("1'b1" if pin == "1" else pcf[pin]),
+                    f"decoded {key} pin")
+        for i, (bit, name) in enumerate(zip(physical["RDATA"], decoded["RDATA"], strict=True)):
+            if shift and i & 1:
+                require(name.startswith("open_") and bit not in sinks, "used inactive lane")
+            else:
+                require(bool(sinks.get(bit)) and sinks[bit] == usage.get(name), f"decoded RDATA[{i}]")
+    return check
+
+
+def verify_fields(fields, depth, lanes, source):
+    reverse = {}
+    for field, values in fields.items():
+        base = 16 * int(field[-1], 16)
+        for offset in range(256):
+            lane = offset % 16
+            row = base + offset // 16
+            if depth == 512:
+                row = 2*row + (lane & 1)
+            key = row, lanes[lane]
+            require(key not in reverse, "duplicate INIT bit")
+            if (int(values, 16) >> offset) & 1 != (source[row] >> lanes[lane]) & 1:
+                raise ValueError(f"{field}[{offset}] row={row} bit={lanes[lane]}")
+            reverse[key] = field, offset
+    return reverse
+
+
+def audit(work: Path, depth: int) -> dict:
+    require(depth in (256, 512), "unexpected memory depth")
+    image = [int(value, 16) for value in (work/"data.hex").read_text().splitlines()]
+    require(image == [word(i) for i in range(depth)], "wrong image")
+    mapped = json.loads((work/"mapped.json").read_bytes())["modules"]["Ram"]
+    routed = json.loads((work/"routed.json").read_bytes())["modules"]["top"]
+    raw = (work/"raw.v").read_text()
+    asc = (work/"decoded.asc").read_text()
+    pcf = {name: "pin_"+number for _, name, number in
+           (line.split() for line in (work/"pins.pcf").read_text().splitlines())}
+    check = raw_pins(raw, routed, pcf)
+    mapped_pin, routed_pin = pins(mapped, False), pins(routed, True)
+    decoded = decode(raw)
+    blocks = {k: c for k, c in mapped["cells"].items() if c["type"] == "SB_RAM40_4K"}
+    placed = {k: c for k, c in routed["cells"].items() if c["type"] == "ICESTORM_RAM"}
+    require(len(blocks) == len(placed) == len(decoded) == depth//256, "block count")
+    read_enable = "1" if (work/"ram.il").exists() else "re"
+    layout, found, fault = {}, set(), None
+    for name, cell in sorted(blocks.items()):
+        packed = placed[name+"_RAM"]
+        site = packed["attributes"]["NEXTPNR_BEL"]
+        fields, mode, decoded_pins = decoded.pop(site)
+        require(mode == dict(READ_MODE=str(int(depth == 512)), WRITE_MODE="0"), "wrong read/write mode")
+        p = cell["parameters"]
+        require(all(int(p[k], 2) == int(v) for k, v in mode.items()) and
+                packed["parameters"] == dict(p, NEG_CLK_R="0", NEG_CLK_W="0"), "mode or routed INIT")
+        lanes = trace(mapped_pin, read_port(cell, False), depth, read_enable)
+        physical = read_port(packed, True)
+        require(trace(routed_pin, physical, depth, read_enable) == lanes, "changed lanes")
+        check(physical, decoded_pins, read_enable, depth)
+        x, y = re.findall(r"\d+", site)
+        tile = asc.split(f".ram_data {x} {y}\n")[1].splitlines()[:16]
+        require(tile == list(fields.values()) and
+                all(p[k] == f"{int(fields[k],16):0256b}" for k in FIELDS), "INIT disagreement")
+        reverse = verify_fields(fields, depth, lanes, image)
+        require(found.isdisjoint(reverse), "INIT overlaps blocks")
+        found.update(reverse)
+        probe = (FAULT_ADDRESS, FAULT_BIT)
+        if probe in reverse:
+            key, offset = reverse[probe]
+            changed = dict(fields)
+            changed[key] = f"{int(changed[key], 16) ^ (1 << offset):064x}"
+            try:
+                verify_fields(changed, depth, lanes, image)
+            except ValueError as error:
+                require(str(error) == f"{key}[{offset}] row={probe[0]} bit={probe[1]}", str(error))
+                fault = dict(site=site, error=str(error))
+            else:
+                raise ValueError("missed flipped INIT bit")
+        layout[site] = dict(lanes=lanes, init_sha256=sha256("".join(tile).encode()).hexdigest())
+    require(fault and found == {(i, k) for i in range(depth) for k in range(16)}, "incomplete INIT")
+    return dict(bits=len(found), blocks=layout, active_low_mask=True, controls=COUNT,
+                read_enable=read_enable, fault=fault)
