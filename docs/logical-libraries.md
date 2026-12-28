@@ -79,7 +79,7 @@ set -- "$src/low/Lower.xdl" --library "common.math=$src/lib/math.xdl" \
 
 实测 `lo=3`，解释器检查 1 个样本。切换为 `alternate/ops.xdl` 且把预期值同步改为 4，得到 4。省略 `basic.ops` 映射时，即使工作目录里有 `xdl.toml` 和 `basic/ops.xdl`，编译和解释都在 `Leaf.xdl:1:8` 返回 `E_IMPORT`。构建工具可以通过 `sources.json` 收集实际导入的源码和绑定，另外跟踪本身提供的清单、模型、配置与工具版本。
 
-单模块用 `--lib FILE`，逻辑库用可重复的 `--library-root DIR` 或 `--library KEY=FILE`。它们都不接受扩展包清单。显式[扩展目录](stage-54project.md)交给工程工具处理。
+单模块用 `--lib FILE`，逻辑库用可重复的 `--library-root DIR` 或 `--library KEY=FILE`。对于声明了模型、依赖或物理实现的包，另用 [`xdl --extension DIR`](stage-55.md) 指定目录。需要工程清单或根包别名时可用[工程工具](stage-54project.md)。
 
 ## 工程、会话和工具
 

@@ -4,6 +4,15 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 [正式工具链架构](docs/architecture.md)已确定采用 Rust、独立硬件 IR、直接输出与双引擎仿真，CIRCT 可选。Rust 版支持[多时钟层次、事件桥、异步 FIFO](docs/stage-8c.md)与增量编译、[父子直接异步复位](docs/stage-n1b1.md)、主钟和顶层单沿 I/O 预算检查、解释仿真、IR 查看、双格式 RTL 和[两级 RTLIL 直出](docs/stage-8a.md)。多时钟重放使用显式事件。Rust 支持[带镜像的 ROM、可选初值的 RAM 和同步 FIFO](docs/storage.md#rust-存储与镜像)。[进程内 LLVM ORC](docs/stage-7d3.md)可选，默认解释器无需外部 LLVM。早期[外置实验](experiments/orc/README.md)仍可单独读取硬件图。
 
+**[第 55 阶段](docs/stage-55.md)** 可直接把工程包或厂商包目录传给同一个 `xdl`，编译和解释都无需先运行工程工具。下面先用本地逻辑包仿真，再加一个目录生成 iCE40 的 SystemVerilog。选择器件时，仿真仍执行 XDL 行为。外部模型、引脚和综合网表见[独立回放](docs/stage-55eda.md)。
+
+```sh
+cargo build --locked --release --bin xdl
+set -- examples/stage54bind/Bank.xdl --extension examples/stage54bind/local
+target/release/xdl "$@" --sim examples/stage54bind/short.jsonl
+target/release/xdl "$@" --extension extensions/ice40/register --device ice40 --emit sv
+```
+
 **[第 54 阶段](docs/stage-54.md)** 同一个 `xdl` 负责普通 XDL 的编译与解释。用 [`--library-root DIR`](docs/stage-54roots.md) 指定源码库根，多个根命中不同索引会报错。工程工具用 [`--extension DIR`](docs/stage-54project.md) 选择自研或厂商包，按需[替换物理单元](docs/stage-54bind.md)或[运行包内工具](docs/stage-54contract.md#从工程或外部构建系统使用)。库与包都不会因放在源码旁边而自动启用。
 
 **[第 53 阶段](docs/stage-53.md)** 支持用[未修改的 iCE40 引脚模型](docs/stage-53io.md)从首拍回放。UP5K 的 8×8 全积在 50 MHz 保留一拍，可选[近邻 DSP 布局](docs/stage-53dsp.md)或[固定位置的纯逻辑实现](docs/stage-53place.md)。[独立时序复核](docs/stage-53db.md)覆盖组合 DSP 路径，内部带寄存器的模式只报告可见边界。
