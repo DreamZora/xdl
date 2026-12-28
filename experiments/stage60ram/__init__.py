@@ -51,7 +51,7 @@ def inputs(work):
             print(json.dumps(row, separators=(",", ":")), file=stream)
     plan = dict(format="xdl-replay-v1", top="Ram", events=3*counts.total(), warmup=1,
                 inputs=dict(clk=1, rst=1, re=1, raddr=8, we=1, waddr=8, wdata=16, mask=16),
-                outputs=dict(q=16, delayed=16), cells=CELLS, links=LINKS,
+                outputs=dict(q=16, delayed=16), clocks=dict(clk="rising"), cells=CELLS, links=LINKS,
                 model=dict(files={"cells_sim.v": MODEL}, sources=["cells_sim.v"],
                            defines=["NO_ICE40_DEFAULT_ASSIGNMENTS"]))
     (work / "contract.json").write_text(json.dumps(plan, indent=2) + "\n")

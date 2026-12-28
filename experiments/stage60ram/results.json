@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "design.il": "7bd8f4b3830bf907487073c9e208835e8ca313dfe93fd66f51ddc78d6fa1dd5c",
+    "ir.json": "049d74e07cf4e206a203644fda592812c814d254c407159022ec6239fdcc246d",
+    "mapped.json@YOSYS": "bc389692a26c79d2d7a8387612d8a7a7cba855742daef86589d701291d6bcc36",
+    "mapped.v": "785c112c79d619789bfc79562386ccc7f8590b737e91c82715eddbebb5aa7d73",
+    "raw.json": "f9da854846767af590048c09bb31571f81b08cfd67b23d5fa079016c63bb6fa3",
+    "sources.json": "a761d91ddc356dfc2d9b0fc2ebc89b37e323b03d815069216c0f584eb8504215"
+  },
+  "cases": {
+    "MASK": {
+      "binding": "unchecked",
+      "clocks": {
+        "clk": {
+          "checked": 9546,
+          "edge": "rising"
+        }
+      },
+      "first": {
+        "actual": "1100101101101000",
+        "event": 785,
+        "expected": "1100101001101000",
+        "port": "q"
+      },
+      "image_bits": 4096,
+      "mismatches": 13068,
+      "pins": {
+        "checked": 11,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "failed",
+      "trace": "6de9f6e7dd49c4bc8924fd82bd9d4c0da7ac258ccc72f033e1b7a35dc9f99ef0"
+    },
+    "RADDR": {
+      "binding": "unchecked",
+      "clocks": {
+        "clk": {
+          "checked": 9546,
+          "edge": "rising"
+        }
+      },
+      "first": {
+        "actual": "1001011011111111",
+        "event": 8,
+        "expected": "1111100011001000",
+        "port": "q"
+      },
+      "image_bits": 4096,
+      "mismatches": 14744,
+      "pins": {
+        "checked": 11,
+        "mismatches": [
+          [
+            "raddr[0]",
+            "cells.0.0.RADDR[0]"
+          ],
+          [
+            "raddr[1]",
+            "cells.0.0.RADDR[1]"
+          ]
+        ],
+        "status": "failed"
+      },
+      "status": "failed",
+      "trace": "43bcbd643be8268b5ca87977a7c0b739bfe23eb7e0517da664fdf0ed215357c0"
+    },
+    "WADDR": {
+      "binding": "unchecked",
+      "clocks": {
+        "clk": {
+          "checked": 9546,
+          "edge": "rising"
+        }
+      },
+      "first": {
+        "actual": "0100110101101000",
+        "event": 785,
+        "expected": "1100101001101000",
+        "port": "q"
+      },
+      "image_bits": 4096,
+      "mismatches": 13598,
+      "pins": {
+        "checked": 11,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "failed",
+      "trace": "9e48c094b08d2f87ac7bfe7c16153fee9af68a55510a837a7faf31e69d742e52"
+    },
+    "normal": {
+      "binding": "checked",
+      "clocks": {
+        "clk": {
+          "checked": 9546,
+          "edge": "rising"
+        }
+      },
+      "first": null,
+      "image_bits": 4096,
+      "mismatches": 0,
+      "pins": {
+        "checked": 11,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "trace": "3e291b051642069be567bf25ec32ac5b1af5b84a7ad0dc3740967bebd8d9e524"
+    }
+  },
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "counts": {
+    "all_masked": 1,
+    "boot": 1,
+    "different": 64,
+    "disabled": 1,
+    "final": 256,
+    "initial": 256,
+    "inverted": 256,
+    "next": 1,
+    "observe": 4096,
+    "partial": 1,
+    "pre_reset": 1,
+    "reload": 256,
+    "reset": 3,
+    "retained": 256,
+    "same": 1,
+    "walk": 4096
+  },
+  "cycles": 9546,
+  "events": 28638,
+  "files": {
+    "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+    "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
+    "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+    "package.toml": "d4f9dd1d3e734a116cd040135ab2181a43984877a5d5d66fc7f2008b78535eec"
+  },
+  "inputs": {
+    "Ram.xdl": "5512c8cf81471e96085ed410467a829a89a2954de50ee9e185b4e0bb676d0648",
+    "contract.json": "5d19eb220d5d1d81fe696f8c925e804d7ebb82bdd98c9f2e2d08674b0ce59c6a",
+    "data.hex": "16ecb16bc1b9293f453caaa03513c751891dcedcfb015b2412c659cb0065a612",
+    "events.jsonl": "22da04254b61255e3c4d64d4248c7d67133a738e48faa87c79c4795e72dc7b77"
+  },
+  "interpreter": {
+    "checked": 28637,
+    "engine": "interpreter",
+    "events": 28638,
+    "status": "ok"
+  },
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "rejected": {
+    "edge.jsonl": "event 2: data changed on active edge: clk",
+    "events.jsonl": "cells_sim.v",
+    "partial.jsonl": "event 2: incomplete or unexpected outputs",
+    "truncated.jsonl": "expected 28638 events, got 28637"
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  },
+  "verified": {
+    "binding": "checked",
+    "checked": 28637,
+    "events": 28638,
+    "pins": {
+      "checked": 11,
+      "mismatches": [],
+      "status": "passed"
+    }
+  }
+}
