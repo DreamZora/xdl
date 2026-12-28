@@ -4,6 +4,8 @@ import runpy
 import sys
 
 COMMANDS = {
+    "extensions": "inspect explicit local extension directories or run a selected tool",
+    "bind": "bind checked leaf implementations from explicit extension packages",
     "project": "resolve a manifest, check locks and build units",
     "catalog": "list, inspect or select explicit XDL source libraries",
     "editor": "format XDL or run the stdio language server",

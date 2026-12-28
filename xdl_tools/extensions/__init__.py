@@ -1,0 +1,171 @@
+"""Resolve explicit local XDL packages as data. No directory scans or activation."""
+from dataclasses import dataclass
+from hashlib import sha256
+import os
+from pathlib import Path
+import re
+import tomllib
+
+ID = r"[A-Za-z_][A-Za-z_0-9]*"
+KEY = rf"{ID}(?:\.{ID})*"
+SECTIONS = {"schema", "name", "version", "dependencies", "files", "libraries", "tools", "bindings"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def valid(value, pattern=KEY):
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
+
+
+def relative(value):
+    return isinstance(value, str) and bool(value) and "\x00" not in value and not Path(value).is_absolute()
+
+
+def table(data, section, path, pattern=ID):
+    items = data.get(section, {})
+    require(isinstance(items, dict) and all(valid(k, pattern) for k in items),
+            f"{path}: invalid [{section}] or key")
+    return items
+
+
+def file_digest(path):
+    with path.open("rb") as file:
+        h = sha256()
+        while block := file.read(256 * 1024):
+            h.update(block)
+    return h.hexdigest()
+
+
+@dataclass(frozen=True)
+class Package:
+    directory: Path
+    name: str
+    version: str
+    files: dict[str, Path]
+    libraries: dict[str, Path]
+    tools: dict[str, Path]
+    bindings: dict
+    dependencies: dict[str, Path]
+    hashes: dict[Path, str]
+
+
+def read_package(directory):
+    path = directory / "package.toml"
+    require(path.is_file() and not path.is_symlink(), f"missing or linked manifest {path}")
+    raw = path.read_bytes()
+    try:
+        data = tomllib.loads(raw.decode())
+    except ValueError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+    name, version = data.get("name"), data.get("version")
+    require(type(data.get("schema")) is int and data["schema"] == 1 and
+            valid(name) and valid(version, r"[0-9]+\.[0-9]+\.[0-9]+"),
+            f"{path}: expected schema 1, name and numeric major.minor.patch")
+    require(data.keys() <= SECTIONS, f"{path}: unknown fields {sorted(data.keys()-SECTIONS)}")
+    files, hashes = {}, {path: sha256(raw).hexdigest()}
+    for key, value in table(data, "files", path).items():
+        require(relative(value), f"{path}: expected relative path for files.{key}")
+        source = directory / value
+        require(source.is_file() and source.resolve() == source and source.is_relative_to(directory)
+                and source not in hashes, f"{path}: missing, duplicate or indirect file {key}={value}")
+        files[key] = source
+        hashes[source] = file_digest(source)
+
+    def references(section, suffix, pattern):
+        selected = {}
+        for key, file_id in table(data, section, path, pattern).items():
+            require(valid(file_id, ID) and file_id in files and files[file_id].suffix == suffix,
+                    f"{path}: {section}.{key} requires the ID of a {suffix} file")
+            selected[key] = files[file_id]
+        return selected
+
+    libraries = references("libraries", ".xdl", KEY)
+    tools = references("tools", ".py", ID)
+    bindings = table(data, "bindings", path)
+    if bindings:
+        from xdl_tools.bind import validate
+        try:
+            validate(bindings, files)
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+    dependencies = {}
+    for dep, entry in table(data, "dependencies", path, KEY).items():
+        require(relative(entry), f"{path}: expected a package directory for {dep}")
+        dependencies[dep] = (directory / entry).resolve()
+    require(files or dependencies or bindings, f"{path}: empty extension")
+    return Package(directory, name, version, files, libraries, tools, bindings, dependencies, hashes)
+
+
+@dataclass(frozen=True)
+class Selection:
+    base: Path
+    packages: dict[str, Package]  # Only explicitly published roots, keyed by local name.
+    closure: dict[str, Package]  # Includes private dependencies, keyed by declared name.
+    libraries: dict[str, Path]
+    files: tuple[Path, ...]
+
+    def lock(self):
+        """Anchor paths at the project, not at the machine where the lock was made."""
+        return {
+            "format": "xdl-extensions-v1",
+            "roots": {key: pkg.name for key, pkg in self.packages.items()},
+            "packages": {
+                name: {
+                    "version": pkg.version,
+                    "path": os.path.relpath(pkg.directory, self.base),
+                    "dependencies": sorted(pkg.dependencies),
+                    "files": {p.relative_to(pkg.directory).as_posix(): digest
+                              for p, digest in sorted(pkg.hashes.items())},
+                }
+                for name, pkg in self.closure.items()
+            },
+        }
+
+
+def resolve(paths, *, base, aliases=None):
+    """Resolve a closed set of directory arguments, relative to base if needed."""
+    base = Path(base).resolve()
+
+    def absolute(path):
+        return (base / path).resolve()
+
+    directories = [absolute(p) for p in paths]
+    require(len(set(directories)) == len(directories), "duplicate extension directory")
+    aliases = {absolute(p): key for p, key in (aliases or {}).items()}
+    require(aliases.keys() <= set(directories), "alias without matching extension")
+    loaded, closure, visiting = {}, {}, []
+
+    def visit(folder):
+        if folder in visiting:
+            raise ValueError("extension cycle: " + " -> ".join(map(str, [*visiting, folder])))
+        if folder in loaded:
+            return loaded[folder]
+        require(len(visiting) < 128, f"{folder}: extension dependency depth limit")
+        pkg = read_package(folder)
+        if pkg.name in closure:
+            raise ValueError(f"conflicting extension {pkg.name}: {closure[pkg.name].directory}, {folder}")
+        closure[pkg.name] = pkg
+        visiting.append(folder)
+        for expected, dep in sorted(pkg.dependencies.items()):
+            actual = visit(dep).name
+            require(actual == expected, f"{folder}: expected dependency {expected}, got {actual}")
+        visiting.pop()
+        loaded[folder] = pkg
+        return pkg
+
+    public, libraries = {}, {}
+    for directory in sorted(directories):
+        pkg = visit(directory)
+        alias = aliases.get(directory, pkg.name)
+        require(valid(alias) and alias not in public, f"{directory}: invalid or duplicate alias {alias}")
+        public[alias] = pkg
+        for short, entry in pkg.libraries.items():
+            key = f"{alias}.{short}"
+            require(key not in libraries, f"ambiguous exported library {key}")
+            libraries[key] = entry
+    inputs = tuple(sorted(p for pkg in closure.values() for p in pkg.hashes))
+    require(len(inputs) == len(set(inputs)), "multiple packages claim the same input")
+    return Selection(base, dict(sorted(public.items())), dict(sorted(closure.items())), libraries, inputs)
