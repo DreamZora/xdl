@@ -136,7 +136,7 @@ def synth(work, fmt, mapping, modified):
                 mapped=digest(work/"mapped.v"))
 
 
-def replay(work, name, source, outputs, rows):
+def replay(work, name, source, outputs, rows, changed):
     mode = "-g2012" if source.endswith(".sv") else "-g2005"
     run(work, "compile-"+name, "iverilog", mode, "-s", "bench", "-o", name+".vvp", source, "bench.v")
     text, err = run(work, "run-"+name, "vvp", name+".vvp")
@@ -146,10 +146,13 @@ def replay(work, name, source, outputs, rows):
         row = dict(zip(outputs, line.split(), strict=True))
         require(all(len(row[k]) == w and set(row[k]) <= set("01xz") for k, w in outputs.items()), row)
         trace.append(row)
+    if changed is not None:
+        first = observe(trace, outputs, changed)
+        require(first is None, (work, name, "mutated model", first))
     return observe(trace, outputs, rows)
 
 
-def hardware(work, exe, modified, rows, fault=None):
+def hardware(work, exe, modified, rows, fault=None, changed=None):
     data = mapping(work, exe, modified)
     inputs, outputs = ports(modified)
     require(len(rows) == 701, "truncated workload")
@@ -164,8 +167,8 @@ def hardware(work, exe, modified, rows, fault=None):
         (folder/"drive.txt").write_text(patterns)
         cost = synth(folder, fmt, data, modified)
         source = "dut."+fmt if fmt in ("v", "sv") else "raw.v"
-        raw = replay(folder, "raw", source, outputs, rows)
-        mapped = replay(folder, "mapped", "mapped.v", outputs, rows)
+        raw = replay(folder, "raw", source, outputs, rows, changed)
+        mapped = replay(folder, "mapped", "mapped.v", outputs, rows, changed)
         require(raw == mapped == fault, (fmt, raw, mapped, fault))
         require((folder/"run-raw.stdout").read_bytes() == (folder/"run-mapped.stdout").read_bytes(),
                 f"{fmt}: synthesis changed the observed trace")

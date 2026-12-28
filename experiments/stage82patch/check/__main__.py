@@ -47,11 +47,14 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--phase", choices=("initial", "modified", "both"), default="both")
     parser.add_argument("--interpreter-only", action="store_true")
+    parser.add_argument("--faults", action="store_true", help="inject source faults and restore")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
     seal = HERE.parent/"expected.json"
-    require(report() == json.loads(seal.read_bytes()), "changed independent baseline")
+    refs = report()
+    require(refs == json.loads(seal.read_bytes()), "changed independent baseline")
+    require(not (args.interpreter_only and args.faults), "--faults requires hardware replay")
     out = args.out.resolve()
     out.mkdir(parents=True)
     tools = {"compiler": exe, "reference": seal}
@@ -63,6 +66,12 @@ def main():
     write(out/"inputs.json", identity)
     phases = ("initial", "modified") if args.phase == "both" else (args.phase,)
     data = {phase: phase_check(phase, exe, orc, out, args.interpreter_only) for phase in phases}
+    if args.faults:
+        from .faults import exercise
+        for phase, record in data.items():
+            changed = phase == "modified"
+            ref = refs["modified" if changed else "original"]["first"]
+            record["faults"] = exercise(out/phase/"normal", exe, changed, ref)
     require(identity == {k: digest(v) for k, v in tools.items()}, "input changed")
     write(out/"results.json", dict(identity=identity, short=args.interpreter_only, phases=data))
 

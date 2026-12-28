@@ -74,7 +74,7 @@ def observe(trace, widths, rows):
     return None
 
 
-def interpret(work, exe, modified, rows):
+def interpret(work, exe, modified, rows, changed=None):
     text, err = run(work, "events", *command(exe), "--events", "events.jsonl", "--known-bits")
     results = [json.loads(line) for line in text.splitlines()]
     n = len(rows)*3
@@ -85,6 +85,9 @@ def interpret(work, exe, modified, rows):
     for i, record in enumerate(results, 1):
         require(record["event"] == i, i)
         trace.append(known(record["after"], outputs))
+    if changed is not None:
+        first = observe(trace, outputs, changed)
+        require(first is None, (work, "mutated model", first))
     return observe(trace, outputs, rows)
 
 
