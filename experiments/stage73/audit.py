@@ -8,7 +8,7 @@ import subprocess
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest
 from ..syntax.verify_rtl import run
-from . import HERE, TOP, command, packet, public
+from . import HERE, command, packet, public
 from .collect import changes
 from .grade import WIDTHS, arithmetic, beacon, exercise, queue
 
@@ -42,6 +42,10 @@ def sealed(case):
     grade = json.loads((folder/"grade.json").read_text())
     require(capture["case"] == case and capture["compiler"] == grade["compiler"], case)
     require(capture["changes"] == changes(case, folder) and not scope(case, folder), "scope")
+    if case == "A":
+        for path in folder.glob("*.xdl"):
+            require(path.read_text().count("fallback") == 2 and "backup" not in path.read_text(),
+                    "incomplete port rename")
     require(grade["answers"] == {p.name: digest(p) for p in folder.glob("*.xdl*")}, "snapshot changed")
     require(capture["diagnostic"] is None and not capture["repair"] and not capture["timeout"]
             and capture["elapsed_ns"] == capture["finished"] - capture["started"]
