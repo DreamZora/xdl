@@ -1,0 +1,815 @@
+{
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "python": {
+    "74b3fc05cb531ddde4d9e974b205f77eba561a6bb08fba998a7170305251a825": {
+      "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+      "complete": true,
+      "groups": [
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "aee3ed31d36e4f3f577e27a328b25b4110b07807c52d8c41cda8e4c0f046b452",
+          "modules": 110,
+          "plan_sha256": "22d230629136c4b743fd5f08772f5b64ffa88bcd9f77001a600f500c8303805e",
+          "tests": 444
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "521bc031c464f9e049bf04ead4fc24860fed580cb76ce0d953ca026c2da47f88",
+          "modules": 110,
+          "plan_sha256": "2c9c1390ebe5b19afb049ff4e7e7dd81249bbcde50073b2c69f3cc3bb76a9319",
+          "tests": 469
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "40ffe68fb7f0bc174ffa7cd260fbbe15b0ba7deef6abd175a39ff46965e610b8",
+          "modules": 110,
+          "plan_sha256": "af3ae909d330e97830d9374fdf5ad4c266492bf8888bff6e3669551dd3eb9684",
+          "tests": 449
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "3989cd16425e975ebd2a05a77513a57b6bf2ccba317bf679e1011a190c2184f1",
+          "modules": 110,
+          "plan_sha256": "90a028bc35a19da6a3687a0af43b703a45ba4e4eeb89e2b49b99d4efd30c1ee3",
+          "tests": 462
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "7ee1e53345d4becb0b14593033b9e601d9f76cd3b03d2fee68acdd80a5e2613b",
+          "modules": 109,
+          "plan_sha256": "0d4a7725048558a7704a90189faea5850927c6c0556cae3916e00b4774f60ade",
+          "tests": 409
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "7a3ba121321005b273ed0dc347d997591a289a3f52fdf2216ca22c2daa9acf6a",
+          "modules": 109,
+          "plan_sha256": "068bb2266791a6f61e740f7cfb259d1fb006d9ecad08972f5ec5e7e9cacb0065",
+          "tests": 477
+        }
+      ],
+      "modules": 658,
+      "tests": 2710
+    },
+    "ae19e0d955e3bd6f249fa9732471f5032c61625269f69ee49626a240e32b6c58": {
+      "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+      "complete": true,
+      "groups": [
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "12659518edca7aad9ad26d1cef907298d5fa249880e1b8edeb656d74ac836d46",
+          "modules": 110,
+          "plan_sha256": "01dc651ad7c1730a2d2afd1afe2f60cf7b352bdd56f6b5cae12e12b1b72944f3",
+          "tests": 451
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "030b163a8314e9b158e1ac0aaf414d28963e89654c39ac1a7e2a507a4358ae05",
+          "modules": 110,
+          "plan_sha256": "5f8466ab73a8182f66261b773001dc71b15ecd2f939323b3fe5d332a284fc48f",
+          "tests": 458
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "2bbc624444bbf030074465dcd690afae2f380c0eca69eff94c2ae28dfda64766",
+          "modules": 110,
+          "plan_sha256": "72c13106412dbb236289693987ee5518bb50aaa15589a61f6de39b4e8d8f4207",
+          "tests": 455
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "d350a2501a7535352279bacc069add3af74b437688adf3575ab598736b748858",
+          "modules": 110,
+          "plan_sha256": "af8b74313dfbd02bde72fc5838e7cc920a118a48d1eec61a71e562b4978b834c",
+          "tests": 479
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "7d65c658eb0317ddf0476eece3b9bd5cb7ee2e6798bfd192bdfb8cbbf6d0b97f",
+          "modules": 110,
+          "plan_sha256": "aa4285da6ad1fa7643fdc67fb43593b5c8192971114128a94fd610417023e417",
+          "tests": 401
+        },
+        {
+          "complete": true,
+          "exit": 0,
+          "log_sha256": "83c201f5829e75cd714766b1a7ceaa192dd2eebcdbff30bcd8aab94ae356a3ab",
+          "modules": 110,
+          "plan_sha256": "c3a4cba127177fd528afc2100628e15f8176a434f9c7416f72ab1e28afa8f186",
+          "tests": 471
+        }
+      ],
+      "modules": 660,
+      "tests": 2715
+    }
+  },
+  "rust": {
+    "ignored": 10,
+    "log": "ef8679a381c275ce97a891b27dc5d562d7b6e0cd1061aeae32ba2eba00790cce",
+    "passed": 484
+  },
+  "rust_long": {
+    "ignored": 0,
+    "log": "92f1fef6621783de96126710cfef6c7916051079e423e7fa4d8c538736a6bf26",
+    "passed": 10
+  },
+  "stage5": {
+    "extra_log": "877a477e93ad475fcb7018b58fe529f37b5ed7f685f355bc72ffa858fc49ae67",
+    "results": [
+      {
+        "cells": 78,
+        "compile_ms": 1.408023,
+        "dffs": 0,
+        "params": {},
+        "seeded": false,
+        "sha256": "558b5fa60c3cf9671b6968a7113850b5e6c49c24d221007caa59aec6ed783abc",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 72
+      },
+      {
+        "cells": 6,
+        "compile_ms": 1.657221,
+        "dffs": 0,
+        "params": {
+          "W": 1
+        },
+        "seeded": false,
+        "sha256": "0e2f8095847e657fe6fe3214f20cb828e43f05df6fea6ad4cb31bd3b69b7fdff",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 8
+      },
+      {
+        "cells": 14,
+        "compile_ms": 1.153015,
+        "dffs": 0,
+        "params": {
+          "W": 2
+        },
+        "seeded": false,
+        "sha256": "690148267158b95d70f5e7aaacd17340d4c595ef049315f8f514777c2c8b97fe",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 32
+      },
+      {
+        "cells": 746,
+        "compile_ms": 1.032127,
+        "dffs": 0,
+        "params": {
+          "W": 65
+        },
+        "seeded": false,
+        "sha256": "6e3db7e5f81443e5e7b57c499cef6c817db62284a8150ef8d33b1e376b7719f8",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 50
+      },
+      {
+        "cells": 22,
+        "compile_ms": 1.221763,
+        "dffs": 0,
+        "seeded": false,
+        "sha256": "c391cd09a1638bda818e98ce60f13d668b2ac2f0ba19f2964c9cd0c3694b3524",
+        "status": "ok",
+        "target": "sv",
+        "test": "edit",
+        "top": "Adder"
+      },
+      {
+        "locations": 10,
+        "status": "ok",
+        "target": "sv",
+        "test": "trace",
+        "top": "Adder"
+      },
+      {
+        "compile_ms": 1.057324,
+        "first_difference": "19: carry=0 expected_carry=1",
+        "params": {
+          "W": 65
+        },
+        "sha256": "4c92955923b129ffc85920767419215c81dcc990a094d03c382549ad0cbb22c4",
+        "status": "ok",
+        "target": "sv",
+        "test": "fault",
+        "top": "Adder"
+      },
+      {
+        "cells": 5,
+        "compile_ms": 1.291935,
+        "dffs": 2,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 6
+        },
+        "seeded": false,
+        "sha256": "c3e081175ccce3229908c2fc24f2ef928f8b2563ffb4d5267737260abc459084",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 15
+      },
+      {
+        "cells": 5,
+        "compile_ms": 0.982474,
+        "dffs": 2,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 12
+        },
+        "seeded": false,
+        "sha256": "40608817e93a971f93caf54bf3f80f0427070cc2ef5fb76a7ca3f946f58d6e18",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 25
+      },
+      {
+        "cells": 10,
+        "compile_ms": 0.994476,
+        "dffs": 3,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 18
+        },
+        "seeded": false,
+        "sha256": "225ef66e9f1e97cd12d77a1b53cf6d237d04d754b8770eab693d5fe85c4e5d93",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 35
+      },
+      {
+        "cells": 14,
+        "compile_ms": 1.559087,
+        "dffs": 4,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 30
+        },
+        "seeded": false,
+        "sha256": "183f98927a8313a7a8d25397d7708183e83d0b5e0b31b19493eb987a70e2e6bb",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 55
+      },
+      {
+        "cells": 15,
+        "compile_ms": 1.160879,
+        "dffs": 4,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 48
+        },
+        "seeded": false,
+        "sha256": "dc45bc72f399e8ecb4e42e98112daf5213f21532d25ed8a09e5c2eb3d05ac17b",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 85
+      },
+      {
+        "cells": 18,
+        "compile_ms": 1.123158,
+        "dffs": 5,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 54
+        },
+        "seeded": false,
+        "sha256": "8515568897616505052be03690ed18ac2d65b0775640c702b8ccda8ed3cb90b1",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 95
+      },
+      {
+        "cells": 135,
+        "compile_ms": 1.164325,
+        "dffs": 26,
+        "params": {},
+        "seeded": true,
+        "sha256": "583ab77fd3c360880dd534438dd7133647cdce0621c30a16f746be37f3388d19",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 34
+      },
+      {
+        "cells": 161,
+        "compile_ms": 1.45962,
+        "dffs": 34,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 25769803794
+        },
+        "seeded": true,
+        "sha256": "ba916b9edd459a61bd515b57eee632a2c4b2c89dcbcb32f016d1643df8ae40d4",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 34
+      },
+      {
+        "cells": 135,
+        "compile_ms": 1.430335,
+        "dffs": 26,
+        "seeded": true,
+        "sha256": "28877dcf3c9613f237a32ce23581b807ad1bd3c8d40e150b0a08422ab59bf2d5",
+        "status": "ok",
+        "target": "sv",
+        "test": "edit",
+        "top": "Blink"
+      },
+      {
+        "locations": 13,
+        "status": "ok",
+        "target": "sv",
+        "test": "trace",
+        "top": "Blink"
+      },
+      {
+        "compile_ms": 1.168523,
+        "first_difference": "5: led=1 expected_led=0",
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 18
+        },
+        "sha256": "1cc86bf50ec6a172bfdbbde88adf3ec9082684821d0880b1863234e6ba6b04fb",
+        "status": "ok",
+        "target": "sv",
+        "test": "fault",
+        "top": "Blink"
+      },
+      {
+        "cells": 50,
+        "compile_ms": 1.255898,
+        "dffs": 18,
+        "params": {},
+        "seeded": false,
+        "sha256": "f0360922ff0e13b6e95f5fb4f52255a0e05b0bd3b3b54481f12a20566e2e3dc0",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 22,
+        "compile_ms": 1.32098,
+        "dffs": 4,
+        "params": {
+          "W": 1
+        },
+        "seeded": false,
+        "sha256": "ea3d24c296edc120135e5a5a0a55577b92fea885ab7ce40bc98c51a0874f5afa",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 86,
+        "compile_ms": 1.23051,
+        "dffs": 36,
+        "params": {
+          "W": 17
+        },
+        "seeded": false,
+        "sha256": "e5059314ce8e3dd104a6d787dd80d2894c71842391e8f1f7ee6936afbb9db0bf",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "sv",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 50,
+        "compile_ms": 1.534861,
+        "dffs": 18,
+        "seeded": false,
+        "sha256": "92b12e2a0d0448b77dd04c928c1669dc70335a3e61b8dfa366ea73c79da85730",
+        "status": "ok",
+        "target": "sv",
+        "test": "edit",
+        "top": "Fifo2"
+      },
+      {
+        "locations": 31,
+        "status": "ok",
+        "target": "sv",
+        "test": "trace",
+        "top": "Fifo2"
+      },
+      {
+        "compile_ms": 1.267329,
+        "first_difference": "7: ready_in=0 before_ready_in=1",
+        "params": {},
+        "sha256": "2a620c84248e0906f3554c0ec23c3e08ed10cd9b93587ac5459aed23b34e0642",
+        "status": "ok",
+        "target": "sv",
+        "test": "fault",
+        "top": "Fifo2"
+      },
+      {
+        "cells": 78,
+        "compile_ms": 1.293779,
+        "dffs": 0,
+        "params": {},
+        "seeded": false,
+        "sha256": "4de5782adc9a8708435286cc468671754317fbf84aa973bafd8e0a17855e7e8a",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 72
+      },
+      {
+        "cells": 6,
+        "compile_ms": 1.231341,
+        "dffs": 0,
+        "params": {
+          "W": 1
+        },
+        "seeded": false,
+        "sha256": "64129b611877694acbf050e63ab4e9cff4d721a402d8d938d54b57bc54ca0861",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 8
+      },
+      {
+        "cells": 14,
+        "compile_ms": 1.201957,
+        "dffs": 0,
+        "params": {
+          "W": 2
+        },
+        "seeded": false,
+        "sha256": "1f33ed224061eea5dfe6c51124cc041d9e4b97234c1a87a2d64146f4b1223718",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 32
+      },
+      {
+        "cells": 746,
+        "compile_ms": 1.224418,
+        "dffs": 0,
+        "params": {
+          "W": 65
+        },
+        "seeded": false,
+        "sha256": "07249075a815609ce14f7a77f9a02d5eaf8d88eea1dd64ef457f181ba84c7db2",
+        "source": "examples/adder/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Adder",
+        "vectors": 50
+      },
+      {
+        "cells": 22,
+        "compile_ms": 1.169495,
+        "dffs": 0,
+        "seeded": false,
+        "sha256": "05b9c307cf33394034b5245f929c301834f86246159b478e6d14a00e011e7a5e",
+        "status": "ok",
+        "target": "v",
+        "test": "edit",
+        "top": "Adder"
+      },
+      {
+        "locations": 16,
+        "status": "ok",
+        "target": "v",
+        "test": "trace",
+        "top": "Adder"
+      },
+      {
+        "compile_ms": 1.09243,
+        "first_difference": "19: carry=0 expected_carry=1",
+        "params": {
+          "W": 65
+        },
+        "sha256": "6d2594637b198fa17bf9bb1479b6368c313548b3be0ffb164bd9d015742f8e76",
+        "status": "ok",
+        "target": "v",
+        "test": "fault",
+        "top": "Adder"
+      },
+      {
+        "cells": 5,
+        "compile_ms": 1.224639,
+        "dffs": 2,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 6
+        },
+        "seeded": false,
+        "sha256": "a4ee7d06c7cb16fbbee832402f7d38a351a7c9ccdd098412b1a2c32576fc4f5e",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 15
+      },
+      {
+        "cells": 5,
+        "compile_ms": 1.255697,
+        "dffs": 2,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 12
+        },
+        "seeded": false,
+        "sha256": "14fd6d87f5eaf375a6f8ea5b11a81f25699bb7ad10fdad8e28046f20c996f661",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 25
+      },
+      {
+        "cells": 10,
+        "compile_ms": 1.285293,
+        "dffs": 3,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 18
+        },
+        "seeded": false,
+        "sha256": "fb1ef183ece89c1938f2db041e5f35633e25b2be30da2ec4faa556ed63c79cde",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 35
+      },
+      {
+        "cells": 14,
+        "compile_ms": 1.256859,
+        "dffs": 4,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 30
+        },
+        "seeded": false,
+        "sha256": "507ce94f4212cd5d7ec89ac27e128418b3e19a02078c6a704c90ccb2c76f0a51",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 55
+      },
+      {
+        "cells": 15,
+        "compile_ms": 1.366596,
+        "dffs": 4,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 48
+        },
+        "seeded": false,
+        "sha256": "c84e3d219bfa7515912e32b6c596413345fa0f95b784f50f9d9a3f454baf9633",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 85
+      },
+      {
+        "cells": 18,
+        "compile_ms": 1.673672,
+        "dffs": 5,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 54
+        },
+        "seeded": false,
+        "sha256": "dcc20a8bf9f4823e7807f1d78bc408c027367814a5a490a683beab96e42a55c1",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 95
+      },
+      {
+        "cells": 135,
+        "compile_ms": 1.372847,
+        "dffs": 26,
+        "params": {},
+        "seeded": true,
+        "sha256": "d5263fb64ef58b56a73cc095a078744f640b4736a939c76c7e48375c185ed814",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 34
+      },
+      {
+        "cells": 161,
+        "compile_ms": 1.49153,
+        "dffs": 34,
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 25769803794
+        },
+        "seeded": true,
+        "sha256": "826015d3b587542e830d248e2e1ccf547eaa8bc4343bbac15b7a19cf607697e1",
+        "source": "examples/blink/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Blink",
+        "vectors": 34
+      },
+      {
+        "cells": 135,
+        "compile_ms": 1.524953,
+        "dffs": 26,
+        "seeded": true,
+        "sha256": "962d47bbb004d9e1453cc3646e8698e59aca706305fc7d904ee2ad47a87a534d",
+        "status": "ok",
+        "target": "v",
+        "test": "edit",
+        "top": "Blink"
+      },
+      {
+        "locations": 15,
+        "status": "ok",
+        "target": "v",
+        "test": "trace",
+        "top": "Blink"
+      },
+      {
+        "compile_ms": 1.470971,
+        "first_difference": "5: led=1 expected_led=0",
+        "params": {
+          "BLINK_HZ": 3,
+          "CLK_HZ": 18
+        },
+        "sha256": "b30657dadcb0e8afaf4d63ac0f14e8699e500a58abeda22e72af9b6b580efce1",
+        "status": "ok",
+        "target": "v",
+        "test": "fault",
+        "top": "Blink"
+      },
+      {
+        "cells": 50,
+        "compile_ms": 1.228015,
+        "dffs": 18,
+        "params": {},
+        "seeded": false,
+        "sha256": "140f83d1cf7805f7d1ced254d70b1ae6b4fc8c7113e00671b8df14c7fbacac1e",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 22,
+        "compile_ms": 1.660858,
+        "dffs": 4,
+        "params": {
+          "W": 1
+        },
+        "seeded": false,
+        "sha256": "d08617a40d38b9f16065da87b67187c5dddd1be152b7b831461de89ed3fa3929",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 86,
+        "compile_ms": 1.813905,
+        "dffs": 36,
+        "params": {
+          "W": 17
+        },
+        "seeded": false,
+        "sha256": "8b14f0566c72ecb0eaab615655b43016c6c54e7e8c14261b7e605e0fabfc6846",
+        "source": "examples/fifo2/next.xdl",
+        "status": "ok",
+        "target": "v",
+        "test": "vectors",
+        "top": "Fifo2",
+        "vectors": 192
+      },
+      {
+        "cells": 50,
+        "compile_ms": 1.967954,
+        "dffs": 18,
+        "seeded": false,
+        "sha256": "0370d278f1ecf6133c45ac8f17d886c20e08e97e33c9c2d4f7ee7a53a824c3db",
+        "status": "ok",
+        "target": "v",
+        "test": "edit",
+        "top": "Fifo2"
+      },
+      {
+        "locations": 37,
+        "status": "ok",
+        "target": "v",
+        "test": "trace",
+        "top": "Fifo2"
+      },
+      {
+        "compile_ms": 2.6317,
+        "first_difference": "7: ready_in=0 before_ready_in=1",
+        "params": {},
+        "sha256": "36da8d59dc675a44e7081a9782577971f492fbb680cff03f54d468bfba0189a8",
+        "status": "ok",
+        "target": "v",
+        "test": "fault",
+        "top": "Fifo2"
+      },
+      {
+        "diagnostic": "E_PARAM",
+        "status": "ok",
+        "test": "E_PARAM"
+      },
+      {
+        "diagnostic": "E_DIV",
+        "status": "ok",
+        "test": "E_DIV"
+      },
+      {
+        "diagnostic": "E_MISSING",
+        "status": "ok",
+        "test": "E_MISSING"
+      },
+      {
+        "diagnostic": "E_CDC",
+        "status": "ok",
+        "test": "domains"
+      }
+    ],
+    "revision": "74b3fc05cb531ddde4d9e974b205f77eba561a6bb08fba998a7170305251a825",
+    "tests": 52
+  },
+  "stdlib_mask": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf"
+}
