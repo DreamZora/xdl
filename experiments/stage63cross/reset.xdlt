@@ -1,0 +1,3 @@
+timing for Mac2 {
+    reset rst relative rising(clk) min 100ps max 200ps
+}

@@ -1,0 +1,15 @@
+timing for Mac2 {
+    clock clk = 20ns
+    input load0 relative rising(clk) min 0.1ns max 0.2ns
+    input load1 relative rising(clk) min 0.1ns max 0.2ns
+    input w0 relative rising(clk) min 0.1ns max 0.2ns
+    input w1 relative rising(clk) min 0.1ns max 0.2ns
+    input act relative rising(clk) min 0.1ns max 0.2ns
+    input psum relative rising(clk) min 0.1ns max 0.2ns
+    output weight0 relative rising(clk) min -0.05ns max 0.15ns
+    output weight1 relative rising(clk) min -0.05ns max 0.15ns
+    output act0 relative rising(clk) min -0.05ns max 0.15ns
+    output act1 relative rising(clk) min -0.05ns max 0.15ns
+    output sum0 relative rising(clk) min -0.05ns max 0.15ns
+    output sum1 relative rising(clk) min -0.05ns max 0.15ns
+}

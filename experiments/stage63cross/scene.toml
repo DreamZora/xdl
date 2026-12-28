@@ -1,0 +1,4 @@
+[resets.rst]
+clock = "clk"
+min_ns = "0.1"
+max_ns = "0.2"
