@@ -1,0 +1,148 @@
+"""Map XDL to a trusted local target, or rebuild and check an existing delivery."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from ..project.manifest import digest, encoded, library_options
+from . import choose, inspect, operations, profile, require
+
+
+def assignments(pairs, convert=str):
+    values = {}
+    for pair in pairs:
+        name, sep, value = pair.partition("=")
+        require(sep and name and value and name not in values, f"invalid or duplicate {pair!r}")
+        values[name] = convert(value)
+    return values
+
+
+def executable(name):
+    path = shutil.which(name)
+    require(path, f"missing executable: {name}")
+    return Path(path).resolve()
+
+
+def compile_design(compiler, req):
+    proc = subprocess.run([compiler, "--session-v1"], input=json.dumps(req).encode()+b"\n",
+                          capture_output=True, timeout=120)
+    if not proc.stdout:
+        raise ValueError(proc.stderr.decode(errors="replace"))
+    reply = json.loads(proc.stdout)
+    require(proc.returncode == 0 and reply["ok"] and reply["version"] == 1,
+            f"XDL rejected input: {reply.get('diagnostic')}")
+    return reply["artifacts"]
+
+
+def dependencies(path):
+    """Bind the persistent files in Yosys's dependency record, not ABC scratch names."""
+    files = {}
+    for word in path.read_text().split(": ", 1)[1].split():
+        if word == "design.il" or re.fullmatch(r".*/yosys-abc-[A-Za-z0-9]+/output\.aig", word):
+            continue
+        source = Path(word)
+        require(source.is_absolute(), f"unsupported dependency path: {word}")
+        files[str(source.resolve())] = digest(source)
+    path.unlink()
+    return files
+
+
+def build(args, work):
+    config = args.target.read_bytes()
+    doc = profile(config)
+    kinds = sorted(args.require or [])
+    fmt = choose(doc, kinds)
+    caps = {k: doc["capabilities"][k] for k in kinds}
+    compiler, yosys = executable(args.compiler), executable("yosys")
+    tools = dict(compiler=compiler, yosys=yosys, abc=yosys.with_name("yosys-abc"))
+    inputs = {k: digest(p) for k, p in tools.items()}
+    req = dict(version=1, top=args.source, libs=args.lib, libraries=library_options(args.library),
+               images=assignments(args.image), params=assignments(args.params, int),
+               emit=["ir", "sources", fmt])
+    images = {k: digest(p) for k, p in req["images"].items()}
+    art = compile_design(compiler, req)
+    top, rows = operations(art["ir"], caps)
+    (work/"design.il").write_text(art[fmt])
+    (work/"ir.json").write_bytes(encoded(art["ir"]))
+    (work/"sources.json").write_bytes(encoded(art["sources"]))
+    flags = doc["options"] + [f for cap in caps.values() for f in cap["options"]]
+    synth = " ".join([doc["synth"], "-top", top, *flags])
+    script = (f"read_rtlil design.il; hierarchy -check -top {top}; flatten; "
+              f"check -assert; write_json raw.json; {synth}; check -assert; scc -expect 0; "
+              "write_json mapped.json; write_verilog -noattr mapped.v")
+    proc = subprocess.run([yosys, "-E", "deps", "-qp", script], cwd=work,
+                          capture_output=True, timeout=180)
+    require(proc.returncode == 0, proc.stderr.decode(errors="replace"))
+    tech = dependencies(work/"deps")
+    raw, mapped = (json.loads((work/p).read_bytes())["modules"][top]
+                   for p in ("raw.json", "mapped.json"))
+    matches = inspect(raw, mapped, rows, caps)
+    for row in art["sources"]["files"]:
+        require(row["sha256"] == digest(row["path"]), f"source changed: {row['path']}")
+    require(config == args.target.read_bytes()
+            and images == {k: digest(p) for k, p in req["images"].items()}
+            and inputs == {k: digest(p) for k, p in tools.items()}, "input changed during build")
+    report = dict(format="xdl-mapping-v1", top=top, target=doc["target"],
+                  profile_sha256=sha256(config).hexdigest(), request=req, required=kinds,
+                  backend=fmt, operations=rows, matches=matches, image_sha256=images,
+                  tools=inputs, dependencies=tech, script=script,
+                  cells=Counter(c["type"] for c in mapped["cells"].values()),
+                  artifacts={p.name: digest(p) for p in work.iterdir()},
+                  status="mapped", timing="not_run", functional_replay="not_run")
+    (work/"report.json").write_bytes(encoded(report))
+    return report
+
+
+def compare(actual, expected):
+    require(actual.is_dir() and not actual.is_symlink(), "expected an existing delivery directory")
+    require({p.name for p in actual.iterdir()} == {p.name for p in expected.iterdir()},
+            "different file set")
+    for p in sorted(expected.iterdir()):
+        file = actual/p.name
+        require(not file.is_symlink() and file.is_file() and digest(file) == digest(p),
+                f"different file: {p.name}")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("source", help="top .xdl source")
+    cli.add_argument("--target", type=Path, required=True, help="trusted target TOML")
+    cli.add_argument("--compiler", default="target/release/xdl")
+    cli.add_argument("--lib", action="append", default=[])
+    cli.add_argument("--library", action="append", default=[])
+    cli.add_argument("--image", action="append", default=[])
+    cli.add_argument("-P", dest="params", action="append", default=[])
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--require", action="append", choices=("product", "ram"),
+                      help="require one hard block per selected operation")
+    mode.add_argument("--logic", action="store_true", help="use ordinary direct gates")
+    cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--check", action="store_true", help="rebuild and compare, without writing")
+    args = cli.parse_args()
+    try:
+        if not args.check:
+            require(not args.out.exists() and not args.out.is_symlink(), "output already exists")
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=None if args.check else args.out.parent) as tmp:
+            work = Path(tmp)/"stage"
+            work.mkdir()
+            report = build(args, work)
+            if args.check:
+                compare(args.out, work)
+            else:
+                work.rename(args.out)
+        print(json.dumps(report, sort_keys=True, indent=2))
+        return 0
+    except (OSError, ValueError, TypeError, IndexError, KeyError, subprocess.TimeoutExpired) as exc:
+        print(f"E_MAPPING: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
