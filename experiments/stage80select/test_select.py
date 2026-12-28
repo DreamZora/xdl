@@ -64,3 +64,29 @@ class Selection(unittest.TestCase):
                     self.assertLessEqual(result[phase]["lost"].keys(), {"valid"})
         self.assertEqual(report["cases"]["Select-3x2"]["events"]["lost"]["valid"]["bits"], 1458)
         self.assertEqual(report["cases"]["Decode-3"]["events"]["lost"]["valid"]["bits"], 2)
+
+    def test_guard_comparison(self):
+        current = json.loads((HERE/"results.json").read_bytes())
+        alternate = json.loads((HERE/"guard.json").read_bytes())
+        self.assertEqual(alternate["baseline"], digest(HERE/"results.json"))
+        self.assertEqual(alternate["identity"], current["identity"])
+        self.assertEqual(set(alternate["cases"]), set(current["cases"])-{"Select-16x65"})
+        for case in CASES:
+            if case.w == 65:
+                continue
+            row = alternate["cases"][case.key]
+            before = current["cases"][case.key]
+            for name in ["vectors", "known", "rows", "invalid", "orc", "interpreter"]:
+                self.assertEqual(row[name], before[name])
+            self.assertEqual(row["events"]["lost"], {})
+            self.assertEqual(set(row["hardware"]), set(before["hardware"]))
+            want = []
+            for bits in case.inputs_text():
+                expected = case.expect(bits)
+                want.append({next(iter(case.outputs)): expected[:-1], "valid": expected[-1]})
+            self.assertEqual(row["events"]["trace"], fingerprint(want))
+            for fmt, replay in row["hardware"].items():
+                self.assertEqual(replay["cost"]["flops"], 0)
+                for phase in ("pre", "post"):
+                    self.assertEqual(replay[phase]["trace"], row["events"]["trace"])
+                    self.assertEqual(replay[phase]["lost"], {})

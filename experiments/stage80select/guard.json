@@ -1,0 +1,786 @@
+{
+  "baseline": "80d96d022bb630de2f196872dec8eee16c9e9a618f462fb102114f9070b3f94e",
+  "cases": {
+    "Decode-1": {
+      "events": {
+        "lost": {},
+        "source": "af8abeaa48ceb8784ebc2f4fbea95ba160ef7c12e98abd43a54addcacaa9b9ad",
+        "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 1,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "a4a46d58044de9236c813d4e4bcfe2e49150b1cfc96faf84820e79116f879d2d"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 1,
+      "known": 2,
+      "max_node_width": 65,
+      "orc": "checked",
+      "rows": 3,
+      "source": "68ad435b156c90aedc8d8571913002a0790f163c2950966d3337690a9cda1c75",
+      "vectors": "ad5ffd7dea43dd9466eb82d687c8dcc48b1d60397a3c49e778074c4479532d84"
+    },
+    "Decode-3": {
+      "events": {
+        "lost": {},
+        "source": "1246b48beea9ded001a06f568b962989ef3efde7987fbf8340cc6aa5788e0588",
+        "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5a0464f4a830f6702c9deac460a80cb6a4a609a27367569e91019b3660bda6cb"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 1,
+      "known": 4,
+      "max_node_width": 66,
+      "orc": "checked",
+      "rows": 9,
+      "source": "f8c586f7e79e605e5d02448c836f50626ba8e2e5c5474b856e7ca3f64a73d785",
+      "vectors": "c2ae65f7c1c0b7365ad64b306b08166f0c23ed036b0d71d2586de16fcaa79df4"
+    },
+    "Decode-4": {
+      "events": {
+        "lost": {},
+        "source": "de7825d258df843ddeacc1707c89f8dda8817bc8bae229c1e13bbb0c9f43cc92",
+        "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 5,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "23de170eca3eb561a465f81a256b482996e93fe0869726b11503ba29b14e01a2"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 4,
+      "max_node_width": 66,
+      "orc": "checked",
+      "rows": 9,
+      "source": "bae9ff3fc3e535594a50853924c63cda20c1ed9a014ba6823aea707256251b57",
+      "vectors": "e4f1467588b4e14a9725b3156786b12fa598739740eeb49ca1f0159edafcf726"
+    },
+    "Decode-64": {
+      "events": {
+        "lost": {},
+        "source": "ece74dd2af410c1da24dcc2826abe39d4126fa312b70b9837d4f9c0278806be3",
+        "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 125,
+            "depth": 6,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "adaa638a3ab60da31c49c31010f804124a077b821f25a736a4190679a9aeeba1"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 64,
+      "max_node_width": 70,
+      "orc": "checked",
+      "rows": 729,
+      "source": "2e402326e811eb68f8199a79c70b52123b7040efbc90272230e748460b5b3afc",
+      "vectors": "990fc26ae2fdd0b413e8241c322dbbf611de633ffe3ab645fcc68dea9669877d"
+    },
+    "Select-16x8": {
+      "events": {
+        "lost": {},
+        "source": "f278742fcb2d5174a81269d11caf2fd373eaa75ad45f97497cffbb68d396f365",
+        "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 120,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 120,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 120,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 120,
+            "depth": 4,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d5f5ad972cb4d1e5d80aa0b18d6a3fdd684d2f3cfdc8b70c11b072a570f7b89a"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 48,
+      "max_node_width": 136,
+      "orc": "E_TARGET/136",
+      "rows": 243,
+      "source": "bb4c63d44e4113f09a3deb70afdfa0e8ce927819cd5826d29c9f1faea429a721",
+      "vectors": "d14b16b7a23e4ff1bfacc06826f59afe54d0f4ad07706be069d8d135836cd818"
+    },
+    "Select-1x1": {
+      "events": {
+        "lost": {},
+        "source": "d702b684d278842735c79bed0e61dfbd62784f7cd79482ec62e3d19567718a02",
+        "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 2,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "5f6a4032108035675ae65479a3f322356bd727ff0dd73352daa71a4798560e5a"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 2,
+      "known": 4,
+      "max_node_width": 4,
+      "orc": "checked",
+      "rows": 9,
+      "source": "d46f224f66d746d202c1c497d16463c6d29cd7bbf30c5ac4abe9dfba947b7b1a",
+      "vectors": "2c54fa2ffd70445adcc1742565f7a41637e6eccf8dc275b432011d75cfd429e6"
+    },
+    "Select-2x16": {
+      "events": {
+        "lost": {},
+        "source": "221d90e81a50e5aa2d18feecc6f45f0e24f888d60cbdefed93c1d0b00bb8b457",
+        "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 16,
+            "depth": 1,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "d0114fd335b7c083e4a4ff28f1d64ab9ad609e13b8d8e779436462829b10723c"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 6,
+      "max_node_width": 48,
+      "orc": "checked",
+      "rows": 9,
+      "source": "63fc741fe88733d34d56bae9084a52c8f061a2c9f77d6a04713dbdbfa2fb1e6c",
+      "vectors": "bedfe794ba299f88ce81d324753189d4f3ac96057706cac7cb63ab29410df34e"
+    },
+    "Select-3x2": {
+      "events": {
+        "lost": {},
+        "source": "8f5120b9d4977a2e1e17de0ff3aa7350b2eae003430c5412209bee495fa63212",
+        "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 9,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 9,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 9,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 9,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "de98b1d46b8ceb9b966cd5b8f387e8fc3fa8ceed41d4f01bdae568d20d3e0d97"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 64,
+      "known": 256,
+      "max_node_width": 8,
+      "orc": "checked",
+      "rows": 6561,
+      "source": "89511d57bb3eb85501d446d2da3195d8ee1d938161f64d68374266acb1c0a43c",
+      "vectors": "c058a82bd05c6947002d0c250545d3093692fcf7b701ce8d9a9c4325ed936513"
+    },
+    "Select-4x24": {
+      "events": {
+        "lost": {},
+        "source": "8e85ccb7da0de0b8ce2bac6ecb6991844ea69044fe26889e74b2fe3ae67af288",
+        "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 72,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 72,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 72,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 72,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "efa873e582956e567070890ab811a14393efa5d8757896f7f2e3b03ae4998c3f"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 12,
+      "max_node_width": 120,
+      "orc": "checked",
+      "rows": 27,
+      "source": "dc0c552568b9c42dbc77491c2e95cf704c593e19d6be1e33a6e2c4921c59c9f6",
+      "vectors": "8d1f7fd10318d6b74516a1b41d02109faeba473acc417694890d0e40391e5f66"
+    },
+    "Select-4x8": {
+      "events": {
+        "lost": {},
+        "source": "8e85ccb7da0de0b8ce2bac6ecb6991844ea69044fe26889e74b2fe3ae67af288",
+        "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+      },
+      "hardware": {
+        "gates": {
+          "cost": {
+            "combinational": 24,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          }
+        },
+        "rtlil": {
+          "cost": {
+            "combinational": 24,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          }
+        },
+        "sv": {
+          "cost": {
+            "combinational": 24,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          }
+        },
+        "v": {
+          "cost": {
+            "combinational": 24,
+            "depth": 2,
+            "flops": 0
+          },
+          "post": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          },
+          "pre": {
+            "lost": {},
+            "trace": "392e32daaeb1d74926479c36472efa201decec4d1fb78ed35a8e8a5170dc4519"
+          }
+        }
+      },
+      "interpreter": "checked",
+      "invalid": 0,
+      "known": 12,
+      "max_node_width": 40,
+      "orc": "checked",
+      "rows": 27,
+      "source": "dc0c552568b9c42dbc77491c2e95cf704c593e19d6be1e33a6e2c4921c59c9f6",
+      "vectors": "c45f3e32d9f9e2b4704a4a06ce06480c9348cbe19c9c1bf30bd01e6ff127bf15"
+    }
+  },
+  "identity": {
+    "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "libraries": "2e1fc3a447c954c6adc2e0a1f7d6294f7c0ba25b6fa9b2ab49600f4cb022254b",
+    "orc": "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b",
+    "revision": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

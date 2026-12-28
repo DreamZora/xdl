@@ -31,3 +31,15 @@ cmp experiments/stage80select/results.json target/stage80select.json
 ```
 
 `known` 和 `invalid` 分别为全已知输入行数及其中非法地址行数，`rows` 包括全已知和含 X 的行。`lost` 只记录独立预期能确定、实测为 X 的位，首例依次给出拼接输入、预期和实测。相同轨迹的解释器与各硬件视图用 `trace` 摘要比较。错误确定位、全已知输入产生 X、缺行、缺脚或出错后偷偷切换引擎均拒绝。
+
+## 有效位的附加对照
+
+初测发现可确定的 valid 在未知下标下可能退化为 X。仅在调用方按参数生成逐位判断的[工程实验](guard.py)，保留完整原库、输入及解析路径。两组仅改变调用方的 valid 连线。此项为发现问题后的探索，不属于预登记的库实现。只对有硬件回放的十档运行。使用上面的程序和环境。
+
+```sh
+set -eu
+build=target/p83build/one
+python3 -m experiments.stage80select --compiler "$build/dist/kit/xdl" \
+  --orc "$build/jit/release/xdl" --guard > target/stage80select-guard.json
+cmp experiments/stage80select/guard.json target/stage80select-guard.json
+```
