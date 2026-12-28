@@ -45,3 +45,12 @@ class Checks(unittest.TestCase):
         extra["runs"]["r8"].pop()
         with self.assertRaises(ValueError):
             reruns(raw, table, extra)
+
+    def test_additional_windows(self):
+        from .review import HERE, audit, counter
+        root = HERE/"diagnostics"
+        self.assertEqual(audit(root), read(root/"summary.json"))
+        row = read(root/"12/counter.json.gz")
+        row["samples"].pop()
+        with self.assertRaises(ValueError):
+            counter(row, 12, row["input"], row["tools"])

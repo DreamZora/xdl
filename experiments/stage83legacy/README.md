@@ -23,3 +23,5 @@ python3 -m experiments.stage83legacy.check "$archive" "$rc2/dist/report.json"
 ## 首轮后另列的两项诊断
 
 主测和 6 项复测后，counter 常驻请求两次变慢，编辑首条新进程回复的 P95 一次超线。追加一组独立诊断，不改第 74 阶段判据。依次固定 CPU 10 和 12，沿用同一输入、完整字节与同版参照。每窗重复 12 组三方 counter 常驻请求，另测 101 轮完整编辑和同版 101 轮。仍按原配对变化与波动比较 counter，首条回复沿用原 P95 与 MAD 复查线。保留两个窗口的所有样本。复测命令为 `python3 -m experiments.stage83legacy.extra "$new" "$rc1/dist/kit/xdl" "$rc2/dist/kit/xdl"`。
+
+追加两窗的[压缩样本与摘要](diagnostics/)可用 `python3 -m experiments.stage83legacy.review` 重算。记录保留完整编辑输入、回复和原始时间，判读只针对预先选定的两项。主回归的[原始样本](rc2/)独立保留。
