@@ -1,0 +1,26 @@
+{
+  "package": {
+    "channel": "engineering-preview",
+    "commands": 35,
+    "commit": "508d14f1f0411e7ba4eda838d2d4b9884f62a10586a9c2a0792fd8484342d937",
+    "compiler": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616",
+    "files": 122,
+    "isolation": "1f0284f20e82cbc568b7dba6e0457a4546ef3869cb49c0c2602f539c9c7f3be9",
+    "rejected": 8,
+    "sha256": "9ac621d53679a5b001895cfde014990b5823346fcbf04bfcc8071e16a6d562f1",
+    "trial": "8d016dbab93230a6c9dd7434d501f01558ef6a69ca78277eb34adb2f24fe165a",
+    "version": "0.6.0"
+  },
+  "reports": {
+    "banked": "ac8e5487fa37116868dd2ed358b9575610b34062928967225bfd33f5174ea9ba",
+    "f45": "94c983c8e4500d0ed2ea36778818a307cf590bab78fc04df74df143d6c149d39",
+    "forward": "c9e9f94a9b8248a66f1c953ad7f62a1abddd9b24783f8836e403e78803879221",
+    "fpga": "bd341c93aa914966c5029d3cde3761a0a58e4d24f490fadeaccb15c9bc11bdbd",
+    "language": "393410f88b14e679d819047ec7234772dba43fcef048351c9824d667d5e57691",
+    "mcu": "9bdf58cd52ce93f0cb1fd693f51232a5071344f0889a62505fa46df52144fe93",
+    "npu": "1aad1e7aaa6e45f2dd267a915b417c3fcdf1e7a282fb99d296b438d7a80dc143",
+    "scale": "75473c0382c66cdd44f562c0f18c8b6d872befa79da3ebe358561a11d6096086",
+    "timing/stage69": "45468f4d01a0bb3e0761721746a2977cead225dcddf7d698c59da9997efc10df",
+    "timing/stage69multi": "d2852af260760928f524638bcdc1a87e2913c9c65951e4ca947f38dcf7def080"
+  }
+}
