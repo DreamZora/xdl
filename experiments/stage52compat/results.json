@@ -1,0 +1,29 @@
+{
+  "baseline": "7f70216293a2b7ebb093a8a2754afd4c90a2e84ee38e4126f67565c0624d8869",
+  "compiler": "59d1a94ab596e454ec3a5c8ac0a5f599a286e247a41b47f7fa0a2a46e91b1bb8",
+  "result": {
+    "counts": {
+      "both": 1,
+      "clocked": 6,
+      "events": 4,
+      "names": 320,
+      "output": 403,
+      "project": 31,
+      "reserved": 40,
+      "sim": 9,
+      "source": 404
+    },
+    "hashes": {
+      "both": "7a58af392867c6a7fb7f81d97f4a1052bd9e7087b277daa25438994d0d050eb6",
+      "clocked": "064d133d000300a2ad44be5ba369a78f3cd765975e323b5741e087960ef538a2",
+      "events": "a0eb91a579bf3885661afa74185cc84e7ef4b13aedd8c657d32237186bf9350f",
+      "names": "0f51fe7aaee301578dc7c5b83182524ce012a159b67a168b207e081acb8a8ed5",
+      "output": "609ad8914008e6f410eaa012fa939275353a1fa8b8dd007a0301d0f3ffbcbf81",
+      "project": "f163798e3790bb3967dac93619a758fb9b5b992025aafa563a227bcecf61585f",
+      "reserved": "c4bc48ffab021c8930ef35ae52b8316b29dd313bcac57f380b527f90d0f15301",
+      "sim": "492d6ae10a76b31b1b8d453188b41e8986db36c922dae01a43cb62de0c471ee3",
+      "source": "dbc87852f93305d055cac72b242ce2f86845fcd3e5a233aa76166a2d3f407663"
+    },
+    "inputs": "d8ae7045d768ad0b6485ef073c945547f6f5ac6e45f371589eb2c423ad5d9f52"
+  }
+}

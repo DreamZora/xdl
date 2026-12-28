@@ -1,0 +1,441 @@
+examples/round_robin/xdl.toml
+examples/stage10/xdl.toml events
+examples/stage11/xdl.toml
+examples/stage47f/left/xdl.toml
+examples/stage47f/right/xdl.toml
+examples/stage47f/xdl.toml
+examples/stage9b/xdl.toml
+examples/storage/xdl.toml events
+examples/targets/xdl.toml
+experiments/hierarchy_probe/rig/xdl.toml
+experiments/import_project/design/xdl.toml
+experiments/logical_project/workspace/high/xdl.toml
+experiments/logical_project/workspace/low/xdl.toml
+experiments/logical_project/workspace/xdl.toml
+experiments/project_manifest/pipe/xdl.toml
+experiments/stage14/rig/xdl.toml
+experiments/stage14/xdl.toml
+experiments/stage15/xdl.toml events
+experiments/stage26dsp/fir/xdl.toml
+experiments/stage26dsp/video/xdl.toml
+experiments/stage31/project/capture/xdl.toml
+experiments/stage31/project/storage/xdl.toml
+experiments/stage31/project/xdl.toml
+experiments/stage31editor/fixture/table/xdl.toml
+experiments/stage31editor/fixture/xdl.toml
+experiments/stage36a/xdl.toml
+experiments/stage36b/project/table/xdl.toml
+experiments/stage36b/project/xdl.toml events
+experiments/stage39hold/project/xdl.toml
+experiments/stage44c/fixture/xdl.toml
+experiments/targets7/xdl.toml
+examples/adder/next.xdl
+examples/ahb/AhbBridge.xdl
+examples/ahb/AhbPair.xdl examples/ahb/AhbWord.xdl
+examples/ahb/AhbWord.xdl
+examples/alu/next.xdl
+examples/arbiter/clocked.xdl
+examples/arbiter/next.xdl
+examples/async_hierarchy/Pipeline.xdl examples/async_hierarchy/Stage.xdl
+examples/async_hierarchy/Stage.xdl
+examples/axi_lite/AxiBridge.xdl
+examples/axi_lite/AxiDevice.xdl
+examples/axi_lite/AxiLoop.xdl examples/axi_lite/AxiBridge.xdl examples/axi_lite/AxiDevice.xdl
+examples/axi_lite/CoreAxi.xdl examples/rv32/Core32.xdl examples/axi_lite/AxiBridge.xdl examples/rv32/Decode32.xdl examples/rv32/Imm32.xdl examples/rv32/Alu32.xdl examples/rv32/Lane32.xdl examples/rv32/RegFile.xdl
+examples/blink/clocked.xdl
+examples/blink/next.xdl
+examples/clocks/both.xdl
+examples/clocks/falling.xdl
+examples/clocks/high.xdl
+examples/clocks/level.xdl
+examples/clocks/low.xdl
+examples/clocks/phases.xdl
+examples/clocks/rising.xdl
+examples/conv/Accumulate.xdl
+examples/conv/Quant.xdl
+examples/conv/TileQueue.xdl
+examples/conv/Writeback.xdl examples/conv/Quant.xdl
+examples/counter/clocked.xdl
+examples/counter/next.xdl
+examples/detect101/clocked.xdl
+examples/detect101/next.xdl
+examples/dma/DmaControl.xdl
+examples/dma/DmaCopy.xdl examples/dma/DmaPlan.xdl
+examples/dma/DmaPair.xdl examples/dma/DmaPlan.xdl
+examples/dma/DmaPlan.xdl
+examples/dsp/Cordic.xdl examples/dsp/CordicShift.xdl
+examples/dsp/CordicShift.xdl
+examples/dsp/Fir5.xdl examples/mac/Mul8.xdl
+examples/dsp/FixedPipe.xdl examples/mac/Mul8.xdl
+examples/edge_detect/next.xdl
+examples/elastic/clocked.xdl
+examples/elastic/next.xdl
+examples/encoder/next.xdl
+examples/fft/Butterfly8.xdl examples/fft/Narrow8.xdl
+examples/fft/Fft4.xdl examples/fft/Butterfly8.xdl examples/fft/Narrow8.xdl
+examples/fft/Narrow8.xdl
+examples/fifo2/next.xdl
+examples/hierarchy/Lane.xdl examples/counter/next.xdl
+examples/hierarchy/Pair.xdl examples/hierarchy/Lane.xdl examples/counter/next.xdl
+examples/imports/AlarmPanel.xdl
+examples/imports/AudioMeter.xdl
+examples/imports/Widen.xdl
+examples/imports/alerts/Channel.xdl examples/imports/alerts/detail/Flags.xdl
+examples/imports/alerts/detail/Flags.xdl
+examples/imports/samples/Channel.xdl examples/imports/samples/detail/Clip.xdl
+examples/imports/samples/detail/Clip.xdl
+examples/interconnect/AxiInbox.xdl
+examples/interconnect/Bank.xdl examples/axi_lite/AxiDevice.xdl
+examples/interconnect/BusGrant.xdl
+examples/interrupts/ApbMsip.xdl
+examples/interrupts/ApbMtime.xdl
+examples/irq_scale/IrqCell.xdl
+examples/local_bus/LocalBus.xdl examples/local_bus/LocalDevice.xdl
+examples/local_bus/LocalDevice.xdl
+examples/mac/Mac1.xdl examples/mac/Mul8.xdl
+examples/mac/Mac2.xdl examples/mac/Mac1.xdl examples/mac/Mul8.xdl
+examples/mac/Mul8.xdl
+examples/mac/linear/Mul8.xdl
+examples/mac_frames/CrcByte.xdl
+examples/mac_frames/MacFrames.xdl examples/mac_frames/CrcByte.xdl
+examples/mapping/TraceLane.xdl
+examples/mapping/TraceTop.xdl examples/mapping/TraceLane.xdl
+examples/mcu/ApbGpio.xdl
+examples/mcu/ApbI2c.xdl
+examples/mcu/ApbPwm.xdl
+examples/mcu/ApbSpi.xdl
+examples/mcu/ApbTimer.xdl
+examples/mcu/ApbUart.xdl examples/uart/UartTx.xdl examples/fifo2/next.xdl
+examples/mcu/ApbWatchdog.xdl
+examples/mcu/AxiApb.xdl examples/interconnect/AxiInbox.xdl
+examples/mux/next.xdl
+examples/n4b/ConvControl.xdl
+examples/n5/N5Bank.xdl
+examples/n5/N5Cursor.xdl
+examples/n5/N5Dot.xdl examples/n5/N5Product.xdl examples/mac/Mul8.xdl
+examples/n5/N5Feature.xdl
+examples/n5/N5Mask.xdl
+examples/n5/N5Partial.xdl
+examples/n5/N5Product.xdl examples/mac/Mul8.xdl
+examples/n5/N5ReadData.xdl
+examples/n5/N5ReadWeight.xdl
+examples/n5/N5Select.xdl
+examples/n5/N5Sum.xdl
+examples/noc/Fabric.xdl examples/noc/Merge.xdl examples/noc/Slot.xdl
+examples/noc/Merge.xdl
+examples/noc/Slot.xdl
+examples/pipeline/next.xdl
+examples/pwm/next.xdl
+examples/r7/CacheLine.xdl
+examples/r7/WordCache.xdl examples/r7/CacheLine.xdl
+examples/r8/BoardIo.xdl
+examples/rle/Rle.xdl
+examples/rle_fifo/BufferedRle.xdl examples/rle/Rle.xdl examples/storage/fifo.xdl
+examples/round_robin/Grant.xdl
+examples/round_robin/RoundRobinTx.xdl examples/fifo2/next.xdl examples/round_robin/Grant.xdl examples/uart/UartTx.xdl
+examples/rv32/Alu32.xdl
+examples/rv32/Core32.xdl examples/rv32/Decode32.xdl examples/rv32/Imm32.xdl examples/rv32/Alu32.xdl examples/rv32/Lane32.xdl examples/rv32/RegFile.xdl
+examples/rv32/Decode32.xdl
+examples/rv32/Imm32.xdl
+examples/rv32/IrqCore32.xdl examples/rv32/IrqCsr.xdl examples/rv32/Decode32.xdl examples/rv32/Imm32.xdl examples/rv32/Alu32.xdl examples/rv32/Lane32.xdl examples/rv32/RegFile.xdl
+examples/rv32/IrqCsr.xdl
+examples/rv32/Lane32.xdl
+examples/rv32/MachineCore32.xdl examples/rv32/MachineCsr.xdl examples/rv32/Decode32.xdl examples/rv32/Imm32.xdl examples/rv32/Alu32.xdl examples/rv32/Lane32.xdl examples/rv32/RegFile.xdl
+examples/rv32/MachineCsr.xdl
+examples/rv32/PipeCore32.xdl examples/rv32/Decode32.xdl examples/rv32/Imm32.xdl examples/rv32/Alu32.xdl examples/rv32/Lane32.xdl examples/rv32/IrqCsr.xdl examples/rv32/RegFile.xdl
+examples/rv32/RegFile.xdl
+examples/shift/clocked.xdl
+examples/shift/next.xdl
+examples/sortnet/Exchange.xdl
+examples/sortnet/Record.xdl
+examples/sortnet/Sort8.xdl examples/sortnet/Record.xdl examples/sortnet/Exchange.xdl
+examples/stage10/PipeAdd.xdl
+examples/stage46h/Fir5.xdl std.product=stdlib/std/product.xdl
+examples/stage46h/Mac1.xdl std.product=stdlib/std/product.xdl
+examples/stage46h/Products.xdl std.product=stdlib/std/product.xdl
+examples/stage46i/LineTap.xdl std.memory=stdlib/std/memory.xdl
+examples/stage46i/RouteLookup.xdl std.memory=stdlib/std/memory.xdl
+examples/stage47f/codec/Delay.xdl std.queues=stdlib/std/queues.xdl
+examples/stage47f/codec/Encode.xdl examples/stage47f/codec/Encoder.xdl std.coding=stdlib/std/coding.xdl
+examples/stage47f/codec/Encoder.xdl std.coding=stdlib/std/coding.xdl
+examples/stage8c/Consumer.xdl
+examples/stage8c/Producer.xdl
+examples/stage8c/Relay.xdl examples/stage8c/Producer.xdl examples/storage/async_fifo.xdl examples/stage8c/Consumer.xdl
+examples/stage8c/Twins.xdl examples/stage8c/Producer.xdl examples/stage8c/Consumer.xdl
+examples/stage9b/FastToggle.xdl
+examples/stage9b/SampleReg.xdl
+examples/stage9b/SampleTop.xdl examples/stage9b/SampleReg.xdl
+examples/std/GrantPair.xdl std.arb=stdlib/std/arb.xdl std.flow=stdlib/std/flow.xdl
+examples/std/LevelMonitor.xdl std.cdc=stdlib/std/cdc.xdl
+examples/std/MaskedPick.xdl std.bits=stdlib/std/bits.xdl
+examples/std/Quantize.xdl std.numeric=stdlib/std/numeric.xdl
+examples/std/StoredFifo.xdl std.flow=stdlib/std/flow.xdl std.storage=stdlib/std/storage.xdl
+examples/storage/async_fifo.xdl
+examples/storage/event.xdl
+examples/storage/fifo.xdl
+examples/storage/ram.xdl
+examples/targets/Buffer.xdl
+examples/targets/demo.xdl examples/targets/Buffer.xdl
+examples/timing/Blink.xdl
+examples/tiny_tpu/Array4.xdl examples/tiny_tpu/Pe.xdl examples/mac/Mul8.xdl
+examples/tiny_tpu/Controller4.xdl
+examples/tiny_tpu/Input4.xdl
+examples/tiny_tpu/Pe.xdl examples/mac/Mul8.xdl
+examples/tiny_tpu/PeColumn.xdl examples/tiny_tpu/Pe.xdl examples/mac/Mul8.xdl
+examples/tiny_tpu/PeRow.xdl examples/tiny_tpu/Pe.xdl examples/mac/Mul8.xdl
+examples/tiny_tpu/Result4.xdl
+examples/tiny_tpu/TinyTpu.xdl examples/tiny_tpu/Input4.xdl examples/tiny_tpu/Controller4.xdl examples/tiny_tpu/Array4.xdl examples/tiny_tpu/Result4.xdl examples/tiny_tpu/Pe.xdl examples/mac/Mul8.xdl
+examples/uart/UartTx.xdl examples/fifo2/next.xdl
+examples/video/VideoEdge.xdl examples/window/Window.xdl examples/elastic/next.xdl
+examples/window/Window.xdl
+examples/word_view/ProductView.xdl std.words=stdlib/std/words.xdl
+experiments/agent_trials/answers/behavior.1.xdl
+experiments/agent_trials/answers/diagnostic.1.xdl
+experiments/agent_trials/answers/generate.1.xdl
+experiments/hierarchy_probe/Pipe.xdl examples/fifo2/next.xdl
+experiments/hierarchy_probe/rig/Rig.xdl experiments/hierarchy_probe/rig/lanes/Dual.xdl experiments/hierarchy_probe/rig/monitor/Monitor.xdl examples/counter/next.xdl experiments/hierarchy_probe/rig/lanes/Sender.xdl examples/edge_detect/next.xdl examples/uart/UartTx.xdl examples/fifo2/next.xdl
+experiments/hierarchy_probe/rig/lanes/Dual.xdl experiments/hierarchy_probe/rig/lanes/Sender.xdl examples/edge_detect/next.xdl examples/counter/next.xdl examples/uart/UartTx.xdl examples/fifo2/next.xdl
+experiments/hierarchy_probe/rig/lanes/Sender.xdl examples/edge_detect/next.xdl examples/counter/next.xdl examples/uart/UartTx.xdl examples/fifo2/next.xdl
+experiments/hierarchy_probe/rig/monitor/Monitor.xdl examples/counter/next.xdl
+experiments/import_project/design/Combine.xdl
+experiments/import_project/design/PipeAdd.xdl
+experiments/import_project/design/math/Sum.xdl experiments/import_project/design/math/detail/Leaf.xdl
+experiments/import_project/design/math/detail/Leaf.xdl
+experiments/import_project/design/math/detail/Spare.xdl
+experiments/logical_project/workspace/alternate/Add.xdl
+experiments/logical_project/workspace/lib/Join.xdl
+experiments/logical_project/workspace/lib/Spare.xdl
+experiments/logical_project/workspace/normal/Add.xdl
+experiments/narrow_fix/Probe.xdl experiments/narrow_fix/before/XNarrow.xdl
+experiments/narrow_fix/before/XNarrow.xdl
+experiments/r6c/edits/Turn.xdl
+experiments/ram_defined/OneBit.xdl
+experiments/round1/control/Launch.xdl
+experiments/round2/elastic/Chain.xdl
+experiments/round2/elastic/FixedPipe.xdl experiments/stage30a/Mul8.xdl experiments/stage47d/Replace.xdl
+experiments/round2/enable/WordEnable.xdl
+experiments/round3/allocator/Allocator.xdl
+experiments/round3/batches/Batch.xdl
+experiments/round3/scaling/ScaleLog.xdl experiments/round3/scaling/Strip.xdl
+experiments/round3/scaling/Strip.xdl
+experiments/round4/answers/queue-old/Chain.xdl
+experiments/round4/answers/width-local/Step.xdl
+experiments/round4/answers/width-old/Step.xdl
+experiments/round4/repair/answers/bus-plain/final/Join.xdl
+experiments/round4/repair/answers/bus-plain/final/Slot.xdl
+experiments/round4/repair/answers/bus-plain/first/Join.xdl
+experiments/round4/repair/answers/bus-plain/first/Slot.xdl
+experiments/round4/repair/answers/bus-trace/final/Join.xdl
+experiments/round4/repair/answers/bus-trace/final/Slot.xdl
+experiments/round4/repair/answers/bus-trace/first/Join.xdl
+experiments/round4/repair/answers/bus-trace/first/Slot.xdl
+experiments/round4/repair/answers/last-plain/final/Cursor.xdl
+experiments/round4/repair/answers/last-plain/final/Readout.xdl experiments/round4/repair/answers/last-plain/final/Cursor.xdl experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/answers/last-plain/first/Cursor.xdl
+experiments/round4/repair/answers/last-plain/first/Readout.xdl experiments/round4/repair/answers/last-plain/first/Cursor.xdl experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/answers/last-trace/final/Cursor.xdl
+experiments/round4/repair/answers/last-trace/final/Readout.xdl experiments/round4/repair/answers/last-trace/final/Cursor.xdl experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/answers/last-trace/first/Cursor.xdl
+experiments/round4/repair/answers/last-trace/first/Readout.xdl experiments/round4/repair/answers/last-trace/first/Cursor.xdl experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/answers/mask-plain/final/Mask.xdl
+experiments/round4/repair/answers/mask-plain/final/Store.xdl experiments/round4/repair/answers/mask-plain/final/Mask.xdl experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/answers/mask-plain/first/Mask.xdl
+experiments/round4/repair/answers/mask-plain/first/Store.xdl experiments/round4/repair/answers/mask-plain/first/Mask.xdl experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/answers/mask-trace/final/Mask.xdl
+experiments/round4/repair/answers/mask-trace/final/Store.xdl experiments/round4/repair/answers/mask-trace/final/Mask.xdl experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/answers/mask-trace/first/Mask.xdl
+experiments/round4/repair/answers/mask-trace/first/Store.xdl experiments/round4/repair/answers/mask-trace/first/Mask.xdl experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/answers/sign-plain/final/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-plain/final/Tile.xdl experiments/round4/repair/answers/sign-plain/final/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-plain/first/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-plain/first/Tile.xdl experiments/round4/repair/answers/sign-plain/first/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-trace/final/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-trace/final/Tile.xdl experiments/round4/repair/answers/sign-trace/final/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-trace/first/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/answers/sign-trace/first/Tile.xdl experiments/round4/repair/answers/sign-trace/first/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/sources/Cursor.xdl
+experiments/round4/repair/sources/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/round4/repair/sources/Join.xdl
+experiments/round4/repair/sources/Mask.xdl
+experiments/round4/repair/sources/Pair.xdl experiments/round4/repair/sources/Slot.xdl experiments/round4/repair/sources/Join.xdl
+experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/sources/Readout.xdl experiments/round4/repair/sources/Cursor.xdl experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/sources/SelectByte.xdl
+experiments/round4/repair/sources/Slot.xdl
+experiments/round4/repair/sources/Store.xdl experiments/round4/repair/sources/Mask.xdl experiments/round4/repair/sources/Place.xdl
+experiments/round4/repair/sources/Tile.xdl experiments/round4/repair/sources/Dot.xdl experiments/stage30a/Mul8.xdl
+experiments/stage15/Ram.xdl
+experiments/stage15/User.xdl experiments/targets7/PipeAdd.xdl
+experiments/stage17/trial/BufferedRle.xdl examples/rle/Rle.xdl stdlib/trial/XFifo.xdl
+experiments/stage17/trial/Butterfly8.xdl stdlib/trial/XExtend.xdl experiments/stage17/trial/Narrow8.xdl experiments/narrow_fix/before/XNarrow.xdl
+experiments/stage17/trial/Fabric.xdl examples/noc/Merge.xdl stdlib/trial/XStored.xdl
+experiments/stage17/trial/Narrow8.xdl experiments/narrow_fix/before/XNarrow.xdl
+experiments/stage17/trial/Quant.xdl stdlib/trial/XExtend.xdl experiments/narrow_fix/before/XNarrow.xdl
+experiments/stage17/trial/RoundRobinTx.xdl examples/fifo2/next.xdl stdlib/trial/XRoundRobin.xdl examples/uart/UartTx.xdl
+experiments/stage22/ref/GrantPair.xdl
+experiments/stage22/ref/MaskedPick.xdl
+experiments/stage22/ref/Quantize.xdl
+experiments/stage30a/Mul8.xdl
+experiments/stage30b/prefix/XFirstOne.xdl
+experiments/stage30c/Probe.xdl experiments/stage30b/prefix/XFirstOne.xdl
+experiments/stage31/project/codec/ByteMask.xdl
+experiments/stage31/project/codec/Pack.xdl
+experiments/stage31/project/codec/Unpack.xdl experiments/stage31/project/codec/ByteMask.xdl
+experiments/stage39hold/project/Crc8Byte.xdl
+experiments/stage40b/Dispatch.xdl experiments/stage30c/Probe.xdl experiments/stage30b/prefix/XFirstOne.xdl
+experiments/stage41b/Dispatch.xdl experiments/stage30c/Probe.xdl experiments/stage30b/prefix/XFirstOne.xdl
+experiments/stage44b/Condition.xdl
+experiments/stage44b/Leaf.xdl
+experiments/stage44c/fixture/BaseCell.xdl
+experiments/stage45a/DualFilter.xdl experiments/stage45a/Typed.xdl
+experiments/stage45a/Qualifier.xdl
+experiments/stage45a/Typed.xdl
+experiments/stage45ai/Charge.xdl
+experiments/stage45ai/answers/a-plain/first/DualFilter.xdl experiments/stage45ai/answers/a-plain/first/Qualifier.xdl
+experiments/stage45ai/answers/a-plain/first/Qualifier.xdl
+experiments/stage45ai/answers/a-typed/first/DualFilter.xdl experiments/stage45ai/answers/a-typed/first/Qualifier.xdl
+experiments/stage45ai/answers/a-typed/first/Qualifier.xdl
+experiments/stage45ai/answers/b-plain/first/Charge.xdl
+experiments/stage45ai/answers/b-typed/first/Charge.xdl
+experiments/stage45hold/baseline/HexScan.xdl
+experiments/stage45hold/typed/HexScan.xdl
+experiments/stage46a/SampleTap.xdl std.queues=stdlib/std/queues.xdl
+experiments/stage46b/Cordic.xdl experiments/stage48b/dsp/CordicShift.xdl std.coding=stdlib/std/coding.xdl
+experiments/stage46b/Encoder.xdl std.coding=stdlib/std/coding.xdl
+experiments/stage46b/Lane32.xdl std.coding=stdlib/std/coding.xdl
+experiments/stage46b/Select.xdl std.coding=stdlib/std/coding.xdl
+experiments/stage46b/Word.xdl std.coding=stdlib/std/coding.xdl
+experiments/stage46b/ref/XOneHotEncode.xdl stdlib/std/XZeroCount.xdl stdlib/std/XPad64.xdl
+experiments/stage46c/BurstMonitor.xdl std.control=stdlib/std/control.xdl
+experiments/stage46c/SampleMeter.xdl std.control=stdlib/std/control.xdl
+experiments/stage46c/ref/BurstMonitor.xdl
+experiments/stage46c/ref/SampleMeter.xdl
+experiments/stage46d/Alu32.xdl std.math=stdlib/std/math.xdl
+experiments/stage46d/Arithmetic.xdl std.math=stdlib/std/math.xdl
+experiments/stage46d/Butterfly8.xdl std.math=stdlib/std/math.xdl std.numeric=stdlib/std/numeric.xdl
+experiments/stage46d/Saturate.xdl std.math=stdlib/std/math.xdl
+experiments/stage46d/Shifts.xdl std.math=stdlib/std/math.xdl
+experiments/stage46d/ref/Saturate.xdl std.numeric=stdlib/std/numeric.xdl
+experiments/stage46d/wide/Butterfly8.xdl experiments/stage46d/wide/Narrow8.xdl std.math=stdlib/std/math.xdl std.numeric=stdlib/std/numeric.xdl
+experiments/stage46d/wide/Narrow8.xdl std.numeric=stdlib/std/numeric.xdl
+experiments/stage46e/LampBank.xdl std.crossing=stdlib/std/crossing.xdl
+experiments/stage46e/SensorHub.xdl std.crossing=stdlib/std/crossing.xdl
+experiments/stage46e/reference/LampBank.xdl
+experiments/stage46e/reference/SensorHub.xdl
+experiments/stage46i/reference/LineTap.xdl
+experiments/stage46i/reference/RouteLookup.xdl
+experiments/stage46i/reference/XBankSplit.xdl
+experiments/stage47a/Deskew.xdl std.queues=stdlib/std/queues.xdl
+experiments/stage47a/Invert.xdl
+experiments/stage47a/Morph.xdl
+experiments/stage47c/AudioGate.xdl experiments/stage47c/ref/AudioMode.xdl
+experiments/stage47c/QueueMeter.xdl experiments/stage47c/ref/QueueOp.xdl
+experiments/stage47c/ref/AudioMode.xdl
+experiments/stage47c/ref/QueueOp.xdl
+experiments/stage47d/Replace.xdl
+experiments/stage47d/UnknownRead.xdl
+experiments/stage48ai/Align.xdl
+experiments/stage48ai/Record.xdl
+experiments/stage48ai/answers/a-explicit/first/Align.xdl
+experiments/stage48ai/answers/a-short/first/Align.xdl
+experiments/stage48ai/answers/b-explicit/first/Record.xdl
+experiments/stage48ai/answers/b-short/first/Record.xdl
+experiments/stage48b/cpu/Alu32.xdl
+experiments/stage48b/cpu/Factored.xdl
+experiments/stage48b/cpu/Imm32.xdl
+experiments/stage48b/cpu/Lane32.xdl
+experiments/stage48b/cpu/Shared.xdl
+experiments/stage48b/dsp/Cordic.xdl experiments/stage48b/dsp/CordicShift.xdl
+experiments/stage48b/dsp/CordicShift.xdl
+experiments/stage48e/CircularMeter.xdl std.words=stdlib/std/words.xdl
+experiments/stage48e/DispatchRing.xdl std.words=stdlib/std/words.xdl
+experiments/stage48e/explicit/CircularMeter.xdl
+experiments/stage48e/explicit/DispatchRing.xdl
+experiments/stage48hold/Strip.xdl
+experiments/stage48hw/Copies.xdl
+experiments/stage48hw/Distance.xdl
+experiments/stage48hw/Fixed.xdl
+experiments/stage48hw/Unknown.xdl
+experiments/stage48hw/library/Distance.xdl std.math=stdlib/std/math.xdl
+experiments/stage48hw/library/Unknown.xdl
+experiments/stage50ai/Address.xdl std.product=stdlib/std/product.xdl
+experiments/stage50ai/Difference.xdl std.product=stdlib/std/product.xdl
+experiments/stage50ai/answers/a-library/first/Address.xdl std.product=stdlib/std/product.xdl
+experiments/stage50ai/answers/a-native/first/Address.xdl
+experiments/stage50ai/answers/b-library/first/Difference.xdl std.product=stdlib/std/product.xdl
+experiments/stage50ai/answers/b-native/first/Difference.xdl
+experiments/stage50four/Inject.xdl experiments/stage50hw/Products.xdl
+experiments/stage50hold/native/Ledger.xdl
+experiments/stage50hold/ordinary/Ledger.xdl std.product=stdlib/std/product.xdl
+experiments/stage50hw/BlockAddress.xdl
+experiments/stage50hw/Fir5.xdl
+experiments/stage50hw/Nested.xdl
+experiments/stage50hw/Products.xdl
+experiments/stage50hw/library/BlockAddress.xdl std.product=stdlib/std/product.xdl
+experiments/stage51timing/Product.xdl
+experiments/stage6a/trials/answers/rtl/behavior_distance.1.xdl
+experiments/stage6a/trials/answers/rtl/behavior_fork.1.xdl
+experiments/stage6a/trials/answers/rtl/diagnostic_borrow.1.xdl
+experiments/stage6a/trials/answers/rtl/diagnostic_shift.1.xdl
+experiments/stage6a/trials/answers/rtl/generate_blend.1.xdl
+experiments/stage6a/trials/answers/rtl/generate_pairs.1.xdl
+experiments/stage6a/trials/answers/sim/behavior_distance.1.xdl
+experiments/stage6a/trials/answers/sim/behavior_fork.1.xdl
+experiments/stage6a/trials/answers/sim/diagnostic_borrow.1.xdl
+experiments/stage6a/trials/answers/sim/diagnostic_shift.1.xdl
+experiments/stage6a/trials/answers/sim/generate_blend.1.xdl
+experiments/stage6a/trials/answers/sim/generate_pairs.2.xdl
+experiments/stage6b/fixtures/async_high.xdl
+experiments/stage6b/fixtures/async_low.xdl
+experiments/stage6b/fixtures/level_reversed.xdl
+experiments/targets7/PipeAdd.xdl
+stdlib/examples/LimitStage.xdl stdlib/trial/XNarrow.xdl stdlib/trial/XStored.xdl stdlib/trial/XExtend.xdl
+stdlib/std/XAddCarry.xdl
+stdlib/std/XAsyncFifo.xdl
+stdlib/std/XBankSplit.xdl
+stdlib/std/XBinaryToGray.xdl
+stdlib/std/XBoundedCounter.xdl
+stdlib/std/XCount8.xdl
+stdlib/std/XCutReady.xdl
+stdlib/std/XDelay.xdl
+stdlib/std/XEdges.xdl
+stdlib/std/XEventBridge.xdl
+stdlib/std/XFirstOne.xdl
+stdlib/std/XFork2.xdl
+stdlib/std/XGrayToBinary.xdl
+stdlib/std/XJoin2.xdl
+stdlib/std/XMagnitude.xdl
+stdlib/std/XMaskedReadNew.xdl
+stdlib/std/XMaskedReadOld.xdl
+stdlib/std/XModulo.xdl
+stdlib/std/XMux.xdl
+stdlib/std/XOneHotDecode.xdl stdlib/std/XPad64.xdl
+stdlib/std/XOneHotEncode.xdl stdlib/std/XPad64.xdl
+stdlib/std/XPad64.xdl
+stdlib/std/XPopCount.xdl stdlib/std/XPad64.xdl stdlib/std/XCount8.xdl
+stdlib/std/XProductByte.xdl
+stdlib/std/XProductJoin.xdl
+stdlib/std/XPulseStretch.xdl
+stdlib/std/XReduce.xdl stdlib/std/XPad64.xdl
+stdlib/std/XResetReady.xdl
+stdlib/std/XRotate.xdl
+stdlib/std/XRoundEven.xdl
+stdlib/std/XShift.xdl
+stdlib/std/XShiftBy.xdl
+stdlib/std/XSignedOrder.xdl
+stdlib/std/XSignedProduct.xdl stdlib/std/XUnsignedProduct.xdl stdlib/std/XProductByte.xdl stdlib/std/XProductJoin.xdl
+stdlib/std/XSkid.xdl
+stdlib/std/XStickyBits.xdl
+stdlib/std/XSubBorrow.xdl stdlib/std/XAddCarry.xdl
+stdlib/std/XSyncFifo.xdl
+stdlib/std/XUnsignedProduct.xdl stdlib/std/XProductByte.xdl stdlib/std/XProductJoin.xdl
+stdlib/std/XWideShift.xdl
+stdlib/std/XWindow.xdl
+stdlib/std/XZeroCount.xdl stdlib/std/XPad64.xdl
+stdlib/trial/XExtend.xdl
+stdlib/trial/XFifo.xdl
+stdlib/trial/XLevelSync.xdl
+stdlib/trial/XMaskMerge.xdl
+stdlib/trial/XNarrow.xdl
+stdlib/trial/XRoundRobin.xdl
+stdlib/trial/XStored.xdl
