@@ -111,6 +111,12 @@ def check(out, compiler=None, candidate=None):
         extra = json.loads(gzip.decompress((out / "focus.json.gz").read_bytes()))
         require(extra["tools"] == data["tools"] and focused(report, extra["runs"]) == extra["summary"],
                 "wrong focused replay")
+    if (out / "pair.json").exists():
+        from .pair import summarize as cpu_pair
+        pair = json.loads((out / "pair.json").read_bytes())
+        require(pair["tools"] == {k: v["compiler"] for k, v in data["tools"].items()}
+                and pair["vectors"] == data["cases"]["r8"]["input"]["checked"]
+                and cpu_pair(pair["runs"]) == pair["summary"], "wrong dual-RTL or V1 trial")
     if (out / "process.json").exists():
         from .process import summarize as cpu_summary
         cpu = json.loads((out / "process.json").read_bytes())
