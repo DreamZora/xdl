@@ -1,0 +1,16 @@
+{
+  "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "compiler": "b17694648ac68ae4f6aab6b9351f31bfc0750594c1918ef7b31972069e49019b",
+  "patched": {
+    "Cargo.toml": "1d07da205e3453e6485fedf64ec713f8f80b4cf788b889cb977220a77b05fcc0",
+    "src/lib.rs": "afe320fca6ccee01da4573040053df49be1a4ab8464b27c3e6ef366ec1e8af6d",
+    "src/phases.rs": "4f0b3ae152e6af1b559764151015e344904204dab05ebe2b68371070cf2b2ced",
+    "src/project.rs": "4aaa1d7ab221126f0ba1cd7dd0f3e42b8b6be1345036897daef1231b7bf6fc01",
+    "src/project/connections.rs": "865719b2c547149d47076ae8178d1ca9dda9ccce3e83ce8e7752d61ca7b7a59f",
+    "src/session/v1.rs": "813383d309fb29a94abdf3e129ffd741450c38f8c0953df803b9c6e1790b266d",
+    "src/sim.rs": "9eca548cc07d9cf11e2d8d7453e18bae3ac190abe5f3ccfbfcd40e1e83c02d68",
+    "src/sim/hierarchy.rs": "337c56075dc053fa4665137b40311c63d72f111bee8b4aa82ead6d0a46fbf98d",
+    "src/vectors.rs": "726eb6d77c57706b0cda29091e4dfc0e3083bd3110f488c2c437d4bee2e01f9d"
+  },
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n"
+}
