@@ -49,4 +49,4 @@ LabReg 与 LabGate 是示例单元。行为模型随包放在 local 中，独立
 
 ## 外部工具
 
-需要可选工具时取得 release.json 指定修订的完整仓库，在仓库根阅读 README.md、docs/logical-project.md、docs/stage-14-editor.md 与 docs/stage-55.md。Python 工程工具使用 Python 3.12 或更新版本，`python3 -m xdl_tools catalog check --std` 核对库目录。另建 ORC 版可用 `LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc`，运行时须保留 LLVM 21 共享库。独立仿真、综合与时序分别另需 Icarus、Yosys 和相应的目标包、模型与 EDA 工具，详见同一修订的复测命令。
+需要可选工具时取得 release.json 指定修订的完整仓库，在仓库根阅读 README.md、docs/logical-project.md、docs/stage-14-editor.md 与 docs/stage-55.md。Python 工程工具使用 Python 3.12 或更新版本，`python3 -m xdl_tools catalog check --std --compiler "$kit/xdl"` 核对库目录。其中 `kit` 是解包根目录的绝对路径。另建 ORC 版可用 `LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc`，运行时须保留 LLVM 21 共享库。独立仿真、综合与时序分别另需 Icarus、Yosys 和相应的目标包、模型与 EDA 工具，详见同一修订的复测命令。

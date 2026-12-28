@@ -16,3 +16,7 @@ python3 -m experiments.stage77 "$work/one" --replica "$work/two"
 
 `rev` 为要交付的完整提交号。脚本使用新目录，各层可分别重建。quick 检查包、故障、库和三个短测。systems 验证语言、MCU、计算阵列和规模。device 复测时序、写入和 FPGA 整机。各组可并行执行，保留相同程序、参数和输出路径。汇总器检查已成功执行的报告是否同版、齐全且非短测，不替代各程序的行为断言。用公开交付记录的外部摘要核对包来源，不要把同目录内的摘要当作信任依据。
 另用 `sh "$run" matrix "$work/full" "$rev"` 独立完成全仓六配置测试、Clippy、长测、别名和 Python 全集。参照[第 73 阶段](../../docs/stage-73.md)和[迁移步骤](../../docs/stage-76.md)分别核对编辑与升级。候选还需对照预览版的性能、库合同和故障。只有实际重建、复核通过的项目才列入放行记录。
+
+### 全新目录的标准库检查
+
+冻结的 rc.1 包中 START.md 末段可选的 Python 命令默认读取开发树的 `target/release/xdl`。使用未构建的干净源码时，在仓库根运行 `python3 -m xdl_tools catalog check --std --compiler "$work/one/dist/kit/xdl"`。quick 现在显式传入包内程序，避免误用开发树程序。纯 XDL 的快速上手不依赖这个工具。

@@ -34,7 +34,7 @@ sha=$(python3 -m experiments.stage77 "$d" --package-only)
 case "$1" in
 quick)
     python3 -m unittest experiments.stage72.test_kit experiments.stage77.test_check
-    python3 -m xdl_tools catalog check --std
+    python3 -m xdl_tools catalog check --std --compiler "$exe"
     python3 -m experiments.stage72mcu --compiler "$exe" --out "$d/mcu-short" --static --sha256 "$sha" --quick
     python3 -m experiments.stage72npu --compiler "$exe" --out "$d/npu-short" --static --sha256 "$sha" --quick
     python3 -m experiments.stage72fpga --compiler "$exe" --out "$d/fpga-short" \
