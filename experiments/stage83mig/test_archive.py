@@ -10,6 +10,13 @@ from .audit import audit
 
 
 class Receipt(unittest.TestCase):
+    def test_wrong_editor_version(self):
+        for label in ("rc1", "rc2"):
+            data = read(HERE / "results.json")
+            data["editor"][label]["source"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, f"wrong {label} editor source"):
+                audit(data, HERE.parent / "stage83build/rc2")
+
     def test_contracts(self):
         folder = HERE.parent / "stage83build/rc2"
         data = read(HERE / "results.json")

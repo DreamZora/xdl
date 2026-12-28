@@ -14,7 +14,7 @@ from ..stage76.audit import audit, check_processes
 from ..stage76.protocol import replay
 from ..stage76.recovery import edit
 from ..stage81editor import TOP, prepare
-from . import HERE, MASK, MEMBER, ROOT, history, old_and_new, read
+from . import EDITOR_SOURCES, HERE, MASK, MEMBER, ROOT, history, old_and_new, read
 from .library import legacy_slot
 
 
@@ -185,8 +185,7 @@ def editor(old, new, revision, folder):
         subprocess.run(["tar", "-xf", "tools.tar"], cwd=tree, check=True)
         tools = tree / "xdl_tools"
         result = dict(source=digest(tools / "editor/diagnostics.py"))
-        if label == "rc2":
-            require(result["source"] == digest(ROOT / "xdl_tools/editor/diagnostics.py"), "wrong editor source")
+        require(result["source"] == EDITOR_SOURCES.get(rev), "wrong editor source")
         for tool, exe in (("rc1", old), ("rc2", new)):
             client = LspClient()
             client.setUp()

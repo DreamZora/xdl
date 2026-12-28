@@ -13,6 +13,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MEMBER = "std.bits.XMaskMerge"
 
+# The editor is external to the binary kit. Pin the diagnostics.py blobs
+# independently of the current checkout and of the migration report itself.
+EDITOR_SOURCES = {
+    "ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007":
+        "b1ee6fe31988781617372229b82ca26f120d8112163226cecc82e0a7e3feaa0a",
+    "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11":
+        "5ad0ec2aca7cfe7bfeaee41356dcdfb4d93b0af50911ff5915ba52468db249d2",
+}
+
 
 def history():
     return read(HERE.parent / "stage76/results.json")

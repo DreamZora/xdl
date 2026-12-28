@@ -11,7 +11,7 @@ from ..stage76 import PHASES, fingerprint
 from ..stage78.__main__ import SUITES
 from ..stage83build import RC1
 from ..stage83build.archive import audit as builds
-from . import HERE, MASK, RC2, ROOT, history, library_delta, read
+from . import EDITOR_SOURCES, HERE, MASK, RC2, ROOT, history, library_delta, read
 from .library import UPDATED, WIDTH, reference, rows, stored_reference
 
 
@@ -122,8 +122,11 @@ def audit(data, folder):
             and mask["fresh"]["first"] == dict(prior=None, direct=1, changed=None, library_value=1),
             "missing F47 migration")
     editor = data["editor"]
+    for label in ("rc1", "rc2"):
+        revision = actual["kits"][label]["commit"]
+        require(revision in EDITOR_SOURCES and editor[label]["source"] == EDITOR_SOURCES[revision],
+                f"wrong {label} editor source")
     require(editor["rc1"]["source"] != editor["rc2"]["source"]
-            and editor["rc2"]["source"] == digest(ROOT / "xdl_tools/editor/diagnostics.py")
             and editor["rc2"]["rc1"] == editor["rc2"]["rc2"] == []
             and editor["rc1"]["rc1"] == editor["rc1"]["rc2"]
             and [issue["code"] for issue in editor["rc1"]["rc1"]] == ["E_IMPORT"], "F51 drift")
