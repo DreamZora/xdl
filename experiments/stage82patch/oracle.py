@@ -47,8 +47,8 @@ def stimulus():
     cycle(reset=1)
     for addr in range(6):
         cycle(write=(addr, 0xA53 ^ (addr * 0x135), FULL))
-    cycle((2, 7, 0), (2, 0x530, 0x0F0))
-    cycle((2, 3, 1), (2, 0x82B, 0x505))
+    cycle((2, 7, 0), (2, 0x5D0, 0x0F0))
+    cycle((2, 3, 1), (2, 0x928, 0x505))
     for n in range(19):
         cycle((2, 1, 1), (2, n+1, FULL), ready=0)
     cycle(write=(2, 19, FULL))  # Valid same-value bypass.

@@ -1,0 +1,186 @@
+{
+  "modified": {
+    "coverage": {
+      "accepted": 324,
+      "blocked_cancelled": 3,
+      "bypass": 30,
+      "cancelled": 4,
+      "delivered": 320,
+      "error_held": 79,
+      "invalid": 84,
+      "max_stall": 19,
+      "refill": 287,
+      "same": 81,
+      "same_value": 8,
+      "write_held_addr": 43,
+      "writes": 515
+    },
+    "cycles": 701,
+    "first": {
+      "alias": [
+        31,
+        "after",
+        "rsp_data",
+        0,
+        2643
+      ],
+      "erase": [
+        37,
+        "after",
+        "rsp_data",
+        2643,
+        0
+      ],
+      "ignore_mask": [
+        9,
+        "after",
+        "rsp_data",
+        2520,
+        2344
+      ],
+      "ignore_post": [
+        9,
+        "after",
+        "rsp_data",
+        2520,
+        2265
+      ],
+      "lose_refill": [
+        9,
+        "after",
+        "rsp_valid",
+        1,
+        0
+      ],
+      "read_new": [
+        8,
+        "after",
+        "rsp_data",
+        2105,
+        2265
+      ],
+      "resample": [
+        10,
+        "after",
+        "rsp_data",
+        2520,
+        1
+      ],
+      "reset_write": [
+        37,
+        "after",
+        "rsp_data",
+        2643,
+        4095
+      ],
+      "same_value": [
+        29,
+        "after",
+        "rsp_bypass",
+        1,
+        0
+      ],
+      "stall_writes": [
+        10,
+        "before",
+        "wr_ready",
+        1,
+        0
+      ],
+      "whole_word": [
+        9,
+        "after",
+        "rsp_data",
+        2520,
+        2344
+      ],
+      "zero_mask": [
+        30,
+        "after",
+        "rsp_bypass",
+        0,
+        1
+      ]
+    },
+    "inputs": "745429ad881ad34716451fe77f2acab51f850e923abde5c3a18ad86c76509f9f",
+    "trace": "0cdc43cbfeeafe1f025fc0651acdc84eff23c3aaa5dfd5241b608fa95d486155"
+  },
+  "original": {
+    "coverage": {
+      "accepted": 324,
+      "blocked_cancelled": 3,
+      "bypass": 0,
+      "cancelled": 4,
+      "delivered": 320,
+      "error_held": 79,
+      "invalid": 84,
+      "max_stall": 19,
+      "refill": 287,
+      "same": 81,
+      "same_value": 0,
+      "write_held_addr": 43,
+      "writes": 515
+    },
+    "cycles": 701,
+    "first": {
+      "alias": [
+        31,
+        "after",
+        "rsp_data",
+        0,
+        2643
+      ],
+      "erase": [
+        37,
+        "after",
+        "rsp_data",
+        2643,
+        0
+      ],
+      "ignore_mask": [
+        9,
+        "after",
+        "rsp_data",
+        2265,
+        1488
+      ],
+      "lose_refill": [
+        9,
+        "after",
+        "rsp_valid",
+        1,
+        0
+      ],
+      "read_new": [
+        8,
+        "after",
+        "rsp_data",
+        2105,
+        2265
+      ],
+      "resample": [
+        10,
+        "after",
+        "rsp_data",
+        2265,
+        1
+      ],
+      "reset_write": [
+        37,
+        "after",
+        "rsp_data",
+        2643,
+        4095
+      ],
+      "stall_writes": [
+        10,
+        "before",
+        "wr_ready",
+        1,
+        0
+      ]
+    },
+    "inputs": "2fa5713ce4985f7f7c89f268b3a2b4391f39ff2bd2447b790c0675f3e75756bf",
+    "trace": "aacf7587db6f0971c4a6d7a44311b63dba05538c2a84a426c0d90bf72e5d05b3"
+  }
+}
