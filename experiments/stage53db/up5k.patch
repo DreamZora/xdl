@@ -14,7 +14,7 @@ index e2cba85..3f929a2 100644
 -    system)
 +    program_options)
 diff --git a/ice40/arch.cc b/ice40/arch.cc
-index a77dd61..eb672e2 100644
+index a77dd61..7de2f0b 100644
 --- a/ice40/arch.cc
 +++ b/ice40/arch.cc
 @@ -942,0 +943,9 @@ std::vector<GraphicElement> Arch::getDecalGraphics(DecalId decal) const
@@ -38,7 +38,7 @@ index a77dd61..eb672e2 100644
 +        delay = DelayQuad(model.paths[a][b]);
 +        return true;
 +    }
-@@ -1022 +1041,17 @@ TimingPortClass Arch::getPortTimingClass(const CellInfo *cell, IdString port, in
+@@ -1022 +1041,25 @@ TimingPortClass Arch::getPortTimingClass(const CellInfo *cell, IdString port, in
 -    } else if (cell->type.in(id_ICESTORM_DSP, id_ICESTORM_SPRAM)) {
 +    } else if (cell->type == id_ICESTORM_DSP) {
 +        if (args.type != ArchArgs::UP5K)
@@ -54,10 +54,18 @@ index a77dd61..eb672e2 100644
 +        }
 +        if (!model.registered)
 +            return input ? TMG_COMB_INPUT : TMG_COMB_OUTPUT;
++        if (cell->getPort(id_CLK) == nullptr)
++            log_error("registered UP5K DSP requires CLK\n");
++        static const bool warned = []() {
++            log_warning("UP5K DSP boundary timing only: internal register paths and minimum clock period "
++                        "are unavailable. Fmax does not cover them.\n");
++            return true;
++        }();
++        (void)warned;
 +        clockInfoCount = 1;
 +        return input ? TMG_REGISTER_INPUT : TMG_REGISTER_OUTPUT;
 +    } else if (cell->type == id_ICESTORM_SPRAM) {
-@@ -1189 +1224,14 @@ TimingClockingInfo Arch::getPortClockingInfo(const CellInfo *cell, IdString port
+@@ -1189 +1232,14 @@ TimingClockingInfo Arch::getPortClockingInfo(const CellInfo *cell, IdString port
 -    } else if (cell->type.in(id_ICESTORM_DSP, id_ICESTORM_SPRAM)) {
 +    } else if (cell->type == id_ICESTORM_DSP) {
 +        const auto &model = dsp_model(cell);
