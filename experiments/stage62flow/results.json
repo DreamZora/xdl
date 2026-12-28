@@ -1,0 +1,825 @@
+{
+  "cases": [
+    {
+      "depth": 1,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 12356,
+          "export": "e03a061ec8fdf60443b9eaa6d01a9ccc5d1d2b6b7d918064ca0a566a4ffa2ed6",
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4322,
+          "export": "b3389f54c94d44fd8f4e59a103384bc24aa6587669310556512528ac45075e28",
+          "ff": 10,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1148,
+          "export": "ce06fd857a1707ecd03e7fc2f91e9bfc2b688150c8e18eb7ed463959261d97e1",
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1359,
+          "export": "5f26fae19f66ff4a25a72478ff1f053d04fe00a821de3c26ac9e218217f80df4",
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1256,
+        "first_event": 58
+      },
+      "form": "explicit",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "FrameTags.first": 6,
+          "FrameTags.fourth": 6,
+          "FrameTags.frame": 4,
+          "FrameTags.second": 6,
+          "FrameTags.third": 6
+        },
+        "state_bits": 28
+      },
+      "last_only": null,
+      "source": "a7fbf1dc7b95dcb1b58adcced22a03a5b9cfd07c10ab194515a14334e75729d0",
+      "trace": "98715f646a38e9d9cd4cd8d79ce0ec32f965a27f0a6b1c957884381d8083b065"
+    },
+    {
+      "depth": 2,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 12357,
+          "export": "93202680a9d20325422dd2973096d76d50fdd629b17e57c54400955b8be8fbc2",
+          "ff": 16,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4323,
+          "export": "957b4b7a9ac9d9c5c2814fec070876063e1830ee21a79386e1a52af8d42d2202",
+          "ff": 16,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1149,
+          "export": "92bd8648d6c5bd910256565e4848674f09022586e075940f71b370aae1443f38",
+          "ff": 16,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1360,
+          "export": "235cd1d01cc0a3c9502c044e8dc691a5289381b34decff14b2904543bd1071f5",
+          "ff": 16,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1228,
+        "first_event": 82
+      },
+      "form": "explicit",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "FrameTags.first": 6,
+          "FrameTags.fourth": 6,
+          "FrameTags.frame": 4,
+          "FrameTags.second": 6,
+          "FrameTags.third": 6
+        },
+        "state_bits": 28
+      },
+      "last_only": null,
+      "source": "a7fbf1dc7b95dcb1b58adcced22a03a5b9cfd07c10ab194515a14334e75729d0",
+      "trace": "708f55c679558e9e631ba52b636cd0352c3a696db4ea53b90cb783df266c4032"
+    },
+    {
+      "depth": 3,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 12356,
+          "export": "4b83355f37176520f8de1e9ba0f533159dda9e8bc7ef6d89688bec80f0fd27b1",
+          "ff": 22,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4322,
+          "export": "6dc943c3215e0e664efa19cde65e7c2b399234ba729115ddbc54784a64f5d03f",
+          "ff": 22,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1148,
+          "export": "077353302d1ea7cb0a195f346eb37a1435fcf1df7ed8805f3fbc07508c3d5814",
+          "ff": 22,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1359,
+          "export": "3e8932f1d363915168fcf1ee526f7c8afdbff95650f21f1ef0b2806f615c0794",
+          "ff": 22,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1236,
+        "first_event": 86
+      },
+      "form": "explicit",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "FrameTags.first": 6,
+          "FrameTags.fourth": 6,
+          "FrameTags.frame": 4,
+          "FrameTags.second": 6,
+          "FrameTags.third": 6
+        },
+        "state_bits": 28
+      },
+      "last_only": null,
+      "source": "a7fbf1dc7b95dcb1b58adcced22a03a5b9cfd07c10ab194515a14334e75729d0",
+      "trace": "5ac7af65cb9e1667312aa808ea44fe19ef64d080c92ab2454dacff8675b32cbc"
+    },
+    {
+      "depth": 4,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 12357,
+          "export": "e96c04521b77616237c0d322f6ecaf8e63042fd15cb27f41c7b855a4c69447b9",
+          "ff": 28,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4323,
+          "export": "143abb98b6a068e6cf26ca8ade1d1c4fb2a78046ea90289599b837259e080770",
+          "ff": 28,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1149,
+          "export": "a38030f6ec8af53455cb43fdeea606938890d70d73f54ddadf86ca698589d4f5",
+          "ff": 28,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1360,
+          "export": "c201a01a37fecdff18477e6dfe5683d6b7867e457197fe05839d6e61cfc36510",
+          "ff": 28,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1160,
+        "first_event": 90
+      },
+      "form": "explicit",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "FrameTags.first": 6,
+          "FrameTags.fourth": 6,
+          "FrameTags.frame": 4,
+          "FrameTags.second": 6,
+          "FrameTags.third": 6
+        },
+        "state_bits": 28
+      },
+      "last_only": null,
+      "source": "a7fbf1dc7b95dcb1b58adcced22a03a5b9cfd07c10ab194515a14334e75729d0",
+      "trace": "20b28910464f576a0eab2b7025c3fc5483c04bc18b7f84f340dc918ea1319dd9"
+    },
+    {
+      "depth": 1,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 7691,
+          "export": "68b11e5bae840ac0ab42bfc4b54f059450268be85f6eef5007fbb84c6b06580c",
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3861,
+          "export": "fb9aba4a5853c63223527738a5a29d2ff55f6347dd51773f7b36084868aefb89",
+          "ff": 10,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1547,
+          "export": "69f1762a462f0848af28ebad65b6697db5b0ea9f4b556e10ae5789a03d2a4268",
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1819,
+          "export": "f94c400881d7b0e74f7807b615283cefdcc75e17203377f553fc82db7f63cf4d",
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1256,
+        "first_event": 58
+      },
+      "form": "packed",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay": "std$queues$$XDelay$W$5$N$1"
+        },
+        "registers": {
+          "FrameTags.delay.stages": 6,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 10
+      },
+      "last_only": null,
+      "source": "e81fdee213991edf6f0a15a447becb04455fda18d4732bb37a99506537eefa74",
+      "trace": "98715f646a38e9d9cd4cd8d79ce0ec32f965a27f0a6b1c957884381d8083b065"
+    },
+    {
+      "depth": 2,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 9469,
+          "export": "a412f57ebf9c4fb3d749f277e112141b6ebccff6164ad48c279d5f6c0877af6d",
+          "ff": 16,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3876,
+          "export": "51570f12a639f65d96ceafa33c0a71fdad2d872e6337ece569d2effede5c33e3",
+          "ff": 16,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1551,
+          "export": "b0088aef8e860a6cb4cacf5c79c7a43ff5d3a70f5a1fe8b6db471cb8aa9a2ac3",
+          "ff": 16,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1823,
+          "export": "2975f42365335c74662c02df97fd00a8efc8851699de3835584f95855c73fa5b",
+          "ff": 16,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1228,
+        "first_event": 82
+      },
+      "form": "packed",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay": "std$queues$$XDelay$W$5$N$2"
+        },
+        "registers": {
+          "FrameTags.delay.stages": 12,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 16
+      },
+      "last_only": null,
+      "source": "e81fdee213991edf6f0a15a447becb04455fda18d4732bb37a99506537eefa74",
+      "trace": "708f55c679558e9e631ba52b636cd0352c3a696db4ea53b90cb783df266c4032"
+    },
+    {
+      "depth": 3,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 11258,
+          "export": "ce0dbd2b0f257b5b474190cb7817ac65a36d7f5a99feb60cb5b579dbfeb5f399",
+          "ff": 22,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3883,
+          "export": "30b2d75e16acb61e19bab3fbee62facf76e88c2c2f67e0602bb733b2bc1d324f",
+          "ff": 22,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1552,
+          "export": "8350f4839de66db2a0fe40f33464ae0edb0a752c1f69a53f3a3e2d24dcc5b15e",
+          "ff": 22,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1824,
+          "export": "2be315a678abb53e5d5ac82237bab4c16c37e3571f6dffdab27ec033fda44c7e",
+          "ff": 22,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1236,
+        "first_event": 86
+      },
+      "form": "packed",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay": "std$queues$$XDelay$W$5$N$3"
+        },
+        "registers": {
+          "FrameTags.delay.stages": 18,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 22
+      },
+      "last_only": null,
+      "source": "e81fdee213991edf6f0a15a447becb04455fda18d4732bb37a99506537eefa74",
+      "trace": "5ac7af65cb9e1667312aa808ea44fe19ef64d080c92ab2454dacff8675b32cbc"
+    },
+    {
+      "depth": 4,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 13046,
+          "export": "42157f3fbf1abb63e4559f0895dde9ce32656b70c26bb8579c07c71a1211cd3d",
+          "ff": 28,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3889,
+          "export": "426d0101a6588e014e6a7ff6c427ef7efda2e037d5d4420f43d72acd70cd6464",
+          "ff": 28,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1552,
+          "export": "74e6e93d739d2bb88360cbf5c71864045b6340d6ecfa3326f5137aeb9a4a9ca8",
+          "ff": 28,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1824,
+          "export": "be84debb536009c272cf5994a81755b48a4c1f64baf52cfd0a29fe85a6b56c93",
+          "ff": 28,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1160,
+        "first_event": 90
+      },
+      "form": "packed",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay": "std$queues$$XDelay$W$5$N$4"
+        },
+        "registers": {
+          "FrameTags.delay.stages": 24,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 28
+      },
+      "last_only": null,
+      "source": "e81fdee213991edf6f0a15a447becb04455fda18d4732bb37a99506537eefa74",
+      "trace": "20b28910464f576a0eab2b7025c3fc5483c04bc18b7f84f340dc918ea1319dd9"
+    },
+    {
+      "depth": 1,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 7864,
+          "export": "3e907d13079e97a31bec170a065637c84b0950c7c68e1f1f323a61dd1462f543",
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4034,
+          "export": "14913a3d04dba5379014cbb45d19515fcaa979fe3fad5c3673c928fb0057012c",
+          "ff": 10,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1671,
+          "export": "7f2b49804e30e8b3c6ba237aca260782f6e45c6f91910875b609627a1ba67698",
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1990,
+          "export": "37f697bed59b75eac9f4578e5579cf3f78b33c992ffb911e730f4272decf0c7c",
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "fault": {
+        "changes": 1256,
+        "first_event": 58
+      },
+      "form": "generated",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay$gen$0": "std$queues$$XDelay$W$5$N$1"
+        },
+        "registers": {
+          "FrameTags.delay$gen$0.stages": 6,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 10
+      },
+      "last_only": {
+        "gates": {
+          "bytes": 7886,
+          "export": "d61bd0c1765615619adf80cc8b40b75443ad198e6a53c5de185aaba2e72ed915",
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4036,
+          "export": "eb2b7ff75f4a65df922945445472d2a133e03336573f3afee5b2910e8ff51b27",
+          "ff": 10,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 1673,
+          "export": "4bcc3e9ed70ce9d34592ca71d2b87c4723ff7a2000587f7d4b2fd71ca2b721d3",
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1992,
+          "export": "34cdf5832820db436dfe515f5350c1e90ab6fc3b6cfb4ad529787de9827bfa5e",
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "source": "53f8e22ccc42848523f2f9ae2bb428d76153adc522909f0652af805057cf2c67",
+      "trace": "98715f646a38e9d9cd4cd8d79ce0ec32f965a27f0a6b1c957884381d8083b065"
+    },
+    {
+      "depth": 2,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 8370,
+          "export": "6fc295461ad55c80c9baebc62a1340e03c7e80f138f8a2c35bd998ea0b74848f",
+          "ff": 16,
+          "logic": 20
+        },
+        "rtlil": {
+          "bytes": 4540,
+          "export": "9ca2bb837056f509e9cb469fb4acb45e2aa58708dd4b08598530658466a605ce",
+          "ff": 16,
+          "logic": 20
+        },
+        "sv": {
+          "bytes": 2035,
+          "export": "f39a4fec740912231f9a3c8dbaa6e3f3a7377cb64a39413aed8ddb2d572da39c",
+          "ff": 16,
+          "logic": 20
+        },
+        "v": {
+          "bytes": 2401,
+          "export": "fe8f2231832998ba0ef4d63dd62988722de1e575cc21d0c67a1d15049f91a8ef",
+          "ff": 16,
+          "logic": 20
+        }
+      },
+      "fault": {
+        "changes": 1228,
+        "first_event": 82
+      },
+      "form": "generated",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay$gen$0": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$1": "std$queues$$XDelay$W$5$N$1"
+        },
+        "registers": {
+          "FrameTags.delay$gen$0.stages": 6,
+          "FrameTags.delay$gen$1.stages": 6,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 16
+      },
+      "last_only": {
+        "gates": {
+          "bytes": 8392,
+          "export": "0c38658ac2d26a1bb4a174da3807c47ac0a2f8c5a5965366c2b050fc780daea0",
+          "ff": 16,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 4542,
+          "export": "1f8ce2ef3c677297b963784f325c0a2ae031aac4f1a204edb14aa33860d9612b",
+          "ff": 16,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 2037,
+          "export": "64fde834e597fbdbdc598efe9314fc2562bac34a65c8e7d205b3c0b182ecb958",
+          "ff": 16,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 2403,
+          "export": "55b5d199419cfc83014f009151c6c0325746dfceecb88f64b4a1ceac4a98f76f",
+          "ff": 16,
+          "logic": 15
+        }
+      },
+      "source": "53f8e22ccc42848523f2f9ae2bb428d76153adc522909f0652af805057cf2c67",
+      "trace": "708f55c679558e9e631ba52b636cd0352c3a696db4ea53b90cb783df266c4032"
+    },
+    {
+      "depth": 3,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 8876,
+          "export": "3367827e333704e6a331aec536997fe559ec68a23247ef8fc03561fc5612c7ed",
+          "ff": 22,
+          "logic": 25
+        },
+        "rtlil": {
+          "bytes": 5046,
+          "export": "1fa18d3538d638d02d5f852aeac4b53deffe9737178ac7e545930e8dfc807dbd",
+          "ff": 22,
+          "logic": 25
+        },
+        "sv": {
+          "bytes": 2399,
+          "export": "e346d146c4520f465b16f02491327df17d04a3ded0d75b2a9a7dde85e1b8f19f",
+          "ff": 22,
+          "logic": 25
+        },
+        "v": {
+          "bytes": 2812,
+          "export": "9eec1b755d12839c11276d417b252781743c2c9264d20e1631e7fce4e58456ab",
+          "ff": 22,
+          "logic": 25
+        }
+      },
+      "fault": {
+        "changes": 1236,
+        "first_event": 86
+      },
+      "form": "generated",
+      "inputs": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay$gen$0": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$1": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$2": "std$queues$$XDelay$W$5$N$1"
+        },
+        "registers": {
+          "FrameTags.delay$gen$0.stages": 6,
+          "FrameTags.delay$gen$1.stages": 6,
+          "FrameTags.delay$gen$2.stages": 6,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 22
+      },
+      "last_only": {
+        "gates": {
+          "bytes": 8898,
+          "export": "08ca9536f35d4491f93525a227c375b5c733a8164cd57a04b60570e1c76cde1e",
+          "ff": 22,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 5048,
+          "export": "183f9fcde49ae8c6b3dc321d5571c2f8ace95d790675f61208a54f689d081067",
+          "ff": 22,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 2401,
+          "export": "82949ff7f53cf120a397ea22870b10c948f12ec2e17acc97b9c7d6dec90c7d34",
+          "ff": 22,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 2814,
+          "export": "b2a96ea4919a75349aedf6955229b3667667e2715b0ff2bf71321852935550e7",
+          "ff": 22,
+          "logic": 15
+        }
+      },
+      "source": "53f8e22ccc42848523f2f9ae2bb428d76153adc522909f0652af805057cf2c67",
+      "trace": "5ac7af65cb9e1667312aa808ea44fe19ef64d080c92ab2454dacff8675b32cbc"
+    },
+    {
+      "depth": 4,
+      "events": 1600,
+      "exports": {
+        "gates": {
+          "bytes": 9382,
+          "export": "ae9deffff2bf4551c8f5f08dc58a48b0766eb7d350d1a3972f02842de9c15678",
+          "ff": 28,
+          "logic": 30
+        },
+        "rtlil": {
+          "bytes": 5552,
+          "export": "b9705bbea7ab3a53c68ba8145c54eb47697f9c7c7ddbd2440f49643ba7a606af",
+          "ff": 28,
+          "logic": 30
+        },
+        "sv": {
+          "bytes": 2763,
+          "export": "1140c5b6f7153c47c4edabb25f4126cc60e18593f9f767dd8e7a9a43ee22c27d",
+          "ff": 28,
+          "logic": 30
+        },
+        "v": {
+          "bytes": 3223,
+          "export": "e176b955189ed6a3bd902f0b6764e2b4c8cdccb87943449b6ac23442a4b281b5",
+          "ff": 28,
+          "logic": 30
+        }
+      },
+      "fault": {
+        "changes": 1160,
+        "first_event": 90
+      },
+      "form": "generated",
+      "inputs": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "inventory": {
+        "definitions": 2,
+        "instances": {
+          "FrameTags.delay$gen$0": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$1": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$2": "std$queues$$XDelay$W$5$N$1",
+          "FrameTags.delay$gen$3": "std$queues$$XDelay$W$5$N$1"
+        },
+        "registers": {
+          "FrameTags.delay$gen$0.stages": 6,
+          "FrameTags.delay$gen$1.stages": 6,
+          "FrameTags.delay$gen$2.stages": 6,
+          "FrameTags.delay$gen$3.stages": 6,
+          "FrameTags.frame": 4
+        },
+        "state_bits": 28
+      },
+      "last_only": {
+        "gates": {
+          "bytes": 9404,
+          "export": "06d57aa998a784405a2a72cf2e29952ba444e02798919c67c12ac185210c48e9",
+          "ff": 28,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 5554,
+          "export": "9ce0def8703ac86cd989b590ef51a659a83c9e950678f586823624f360621302",
+          "ff": 28,
+          "logic": 15
+        },
+        "sv": {
+          "bytes": 2765,
+          "export": "a23a39cc862a367f588529dd4140901565e022d4b61e196d70e81ed95c02ed68",
+          "ff": 28,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 3225,
+          "export": "8c29a755b00fa03fa0a6415e114a5431f07477a323351cca4bbca124d4673b38",
+          "ff": 28,
+          "logic": 15
+        }
+      },
+      "source": "53f8e22ccc42848523f2f9ae2bb428d76153adc522909f0652af805057cf2c67",
+      "trace": "20b28910464f576a0eab2b7025c3fc5483c04bc18b7f84f340dc918ea1319dd9"
+    }
+  ],
+  "tools": {
+    "bench": "768cb9036f47acca90193388ffc3bdc1b7142d31f7618b7f0ff7887d6db2ca27",
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "delay": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "library": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}

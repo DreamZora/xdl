@@ -64,6 +64,25 @@ def hardware(work, cmd, fmt, expected):
                 bytes=(work / filename).stat().st_size)
 
 
+def last_mask_only(work, text, compiler, depth, expected):
+    """A private one-stage variant. Only the external tag has an invalid-data contract."""
+    src = LIB.with_name("XDelay.xdl").read_text()
+    old = "valid ? slice(stages, TOTAL - 2, TOTAL - FRAME) : 0"
+    require(src.count(old) == 1, "unknown masking logic")
+    local = work / "internal"
+    local.mkdir()
+    for name in ("events.jsonl", "inputs.txt"):
+        shutil.copyfile(work / name, local / name)
+    (local / "XDelay.xdl").write_text(src.replace(old, "slice(stages, TOTAL - 2, TOTAL - FRAME)"))
+    (local / "library.xdl").write_text('library Internal { export XDelay from "XDelay.xdl" }\n')
+    top = text.replace("std.queues", "local.taps").replace("drive tag = visible",
+                                                         "drive tag = present ? visible : 0")
+    (local / "FrameTags.xdl").write_text(top)
+    cmd = [compiler, "FrameTags.xdl", "--library", "local.taps=library.xdl", "-P", f"N={depth}"]
+    require(not compare(interpret(local, cmd), expected), "moved mask changed frame tags")
+    return {f: hardware(local, cmd, f, expected) for f in READ}
+
+
 def check(root, compiler, form, depth):
     work = root / f"{form}-{depth}"
     work.mkdir()
@@ -84,6 +103,7 @@ def check(root, compiler, form, depth):
     require(not errors, f"{work}: mismatches at {errors[:3]}")
     exports = {fmt: hardware(work, command, fmt, expected) for fmt in READ}
     require(all(row["ff"] == 4 + 6 * depth for row in exports.values()), "unexpected register count")
+    ablation = last_mask_only(work, text, compiler, depth, expected) if form == "generated" else None
     # Deliberately ignore backpressure when incrementing the sequence counter.
     token = "valid_in & advance & last"
     require(text.count(token) == 1, "missing sequence increment")
@@ -92,7 +112,7 @@ def check(root, compiler, form, depth):
     errors = compare(fault, expected)
     require(errors, "missed duplicate increment")
     hardware(work, command, "rtlil", fault)
-    return dict(form=form, depth=depth, inputs=counts, source=digest(dut), inventory=ir,
+    return dict(form=form, depth=depth, inputs=counts, source=digest(dut), inventory=ir, last_only=ablation,
                 events=len(expected), trace=sha256("".join(expected).encode()).hexdigest(), exports=exports,
                 fault=dict(first_event=errors[0], changes=len(errors)))
 
