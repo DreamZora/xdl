@@ -15,7 +15,7 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
@@ -25,11 +25,15 @@ const USAGE: &str =
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
        xdl --extension DIR ... --emit extension-lock [-o FILE]
-OPTIONS: [--extension DIR]... [--extension-lock FILE] [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
+OPTIONS: [--extension DIR]... [--extension-lock FILE] [--device ID] [--select PACKAGE.BINDING]... [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
 import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
 --extension DIR reads DIR/package.toml and its explicit dependencies as data.
 --extension-lock FILE checks the complete package closure before compilation.
-Use extensions in --session-v1 requests for per-request package selection.
+--device ID binds physical leaves in sv or v. Use --select PACKAGE.BINDING to
+disambiguate, --emit binding for pin and clock provenance. --sim and --events
+validate requested bindings but run XDL models, never external HDL or scripts.
+In --session-v1 use extensions and optional extension_lock. Package inputs
+are incompatible with capture. Physical output requires a one-shot command.
 --library common.math=lib/math.xdl binds import common.math or import common.math as M.
 Keys are dot-separated ASCII identifiers. Entry paths are relative to the working directory
 or absolute. Only imported entries are read. No implicit directory search is performed.
@@ -421,6 +425,8 @@ fn run() -> Result<ExitCode, String> {
     let mut libraries = libraries::Paths::new();
     let mut library_roots = vec![];
     let mut package_dirs = vec![];
+    let mut device = None;
+    let mut selected = BTreeSet::new();
     let mut lock_file = None;
     let mut images = images::Paths::new();
     let mut session = false;
@@ -448,6 +454,13 @@ fn run() -> Result<ExitCode, String> {
             }
             "--lib" => libs.push(take()?),
             "--extension" => package_dirs.push(take()?),
+            "--device" if device.is_none() => device = Some(take()?),
+            "--select" => {
+                let name = take()?;
+                if !selected.insert(name.clone()) {
+                    return Err(format!("E_SELECT: duplicate --select {name}"));
+                }
+            }
             "--extension-lock" if lock_file.is_none() => lock_file = Some(take()?),
             "--library-root" => {
                 let path = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
@@ -545,6 +558,21 @@ fn run() -> Result<ExitCode, String> {
                     .into(),
             );
         }
+    }
+    if device.is_some() {
+        if package_dirs.is_empty()
+            || sim_rtl
+            || !verify.is_empty()
+            || session
+            || !matches!(
+                target.as_deref(),
+                None | Some("v" | "sv" | "rtl" | "binding")
+            )
+        {
+            return Err("E_SELECT: --device requires --extension and a v, sv, binding, --sim or --events request".into());
+        }
+    } else if !selected.is_empty() || target.as_deref() == Some("binding") {
+        return Err("E_SELECT: --select and --emit binding require --device".into());
     }
     let emit_lock = target.as_deref() == Some("extension-lock");
     if (lock_file.is_some() || emit_lock) && package_dirs.is_empty() {
@@ -668,12 +696,32 @@ fn run() -> Result<ExitCode, String> {
             .map(|(_, file)| file)
             .filter(|file| file.as_str() != "-"),
     );
-    let (build, _members) = files.build(&mut Project::default(), &params, other_inputs)?;
+    let (build, members) = files.build(&mut Project::default(), &params, other_inputs)?;
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;
         return Ok(ExitCode::SUCCESS);
     }
+    let bound = if let Some(device) = device {
+        let dialect = if vectors.is_some() {
+            "simulate"
+        } else if target == "rtl" {
+            "sv"
+        } else {
+            target
+        };
+        let packages = files
+            .extensions
+            .as_ref()
+            .ok_or("E_EXTENSION: missing packages")?;
+        let artifact = packages.bind(&build, &members, &device, &selected, dialect, comments)?;
+        if vectors.is_some() {
+            eprintln!("xdl: checked bindings for {device}. Running XDL behavior models. Physical verification not run.");
+        }
+        Some(artifact)
+    } else {
+        None
+    };
     if let Some(mode) = vectors {
         return files.replay(
             &build,
@@ -683,8 +731,11 @@ fn run() -> Result<ExitCode, String> {
             batch.unwrap_or(NonZeroUsize::MIN),
         );
     }
-    let artifact = Files::artifact(files.libs.is_empty(), &build, target, comments, sim_rtl)
-        .map_err(|e| files.diagnostic(e))?;
+    let artifact = match bound {
+        Some(value) => value,
+        None => Files::artifact(files.libs.is_empty(), &build, target, comments, sim_rtl)
+            .map_err(|e| files.diagnostic(e))?,
+    };
     deliver(
         artifact,
         out,

@@ -1,0 +1,201 @@
+//! Resolve each specialization once. The interpreter always consumes its
+//! original XDL state machine; the optional physical view affects only RTL.
+use super::{contract, hash, schema, Registry};
+use crate::Members;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use xdl::project::Build;
+use xdl::rtl::CellInstance;
+
+struct Candidate<'a> {
+    key: String,
+    spec: &'a Value,
+}
+
+#[derive(Default)]
+struct Plan {
+    cells: BTreeMap<String, CellInstance>,
+    definitions: BTreeMap<String, Value>,
+    instances: BTreeMap<String, Value>,
+}
+
+fn expressions(map: &Value) -> BTreeMap<String, String> {
+    map.as_object()
+        .into_iter()
+        .flatten()
+        .map(|(key, v)| {
+            (
+                key.clone(),
+                v.as_str().map_or_else(|| v.to_string(), str::to_owned),
+            )
+        })
+        .collect()
+}
+
+impl Registry {
+    fn candidates(&self) -> BTreeMap<&str, Vec<Candidate<'_>>> {
+        let mut by_member = BTreeMap::<_, Vec<_>>::new();
+        for prefix in &self.roots {
+            for (name, spec) in &self.packages[prefix].bindings {
+                let logical = spec["logical"].as_str().expect("validated logical key");
+                by_member.entry(logical).or_default().push(Candidate {
+                    key: format!("{prefix}.{name}"),
+                    spec,
+                });
+            }
+        }
+        by_member
+    }
+
+    fn plan(
+        &self,
+        members: &Members,
+        ir: &Value,
+        mapping: &Value,
+        device: &str,
+        selected: &BTreeSet<String>,
+    ) -> Result<Plan, String> {
+        let mut paths = BTreeMap::<_, Vec<_>>::new();
+        for (path, symbol) in mapping["paths"]
+            .as_object()
+            .ok_or("E_BIND: physical instance map exceeds the hierarchy limit")?
+        {
+            paths
+                .entry(symbol.as_str().ok_or("E_BIND: invalid path index")?)
+                .or_default()
+                .push(path);
+        }
+        let candidates = self.candidates();
+        let clocks = contract::clocks(mapping);
+        let mut result = Plan::default();
+        let mut used = BTreeSet::new();
+        for (ident, block) in ir["definitions"]
+            .as_object()
+            .ok_or("E_BIND: expected project IR")?
+        {
+            let source = block["source"].as_str().ok_or("E_BIND: missing source")?;
+            let Some(logical) = members.get(source) else {
+                continue;
+            };
+            let Some(entries) = candidates.get(logical.as_str()) else {
+                continue;
+            };
+            let sites = paths
+                .get(ident.as_str())
+                .ok_or_else(|| format!("E_BIND: no sites for {ident}"))?;
+            let mut options: Vec<_> = entries
+                .iter()
+                .filter(|c| {
+                    c.spec["device"] == device && c.spec["parameters"] == block["parameters"]
+                })
+                .collect();
+            if options.iter().any(|c| selected.contains(&c.key)) {
+                options.retain(|c| selected.contains(&c.key));
+            }
+            let [choice] = options.as_slice() else {
+                let names: Vec<_> = entries.iter().map(|c| c.key.as_str()).collect();
+                return Err(format!("{source}: E_SELECT: {logical} {sites:?} {device} {}: {} matching candidates, registered {names:?}",
+                    block["parameters"],options.len()));
+            };
+            let spec = choice.spec;
+            let key = &choice.key;
+            used.insert(key.clone());
+            let context = |e: String| format!("{source}: {logical} {key} {sites:?}: {e}");
+            let def = &mapping["definitions"][ident];
+            let names = contract::contract(block, def, spec, "v").map_err(context)?;
+            // Both dialects use the same identifier escaping policy.
+            if contract::contract(block, def, spec, "sv").map_err(context)? != names {
+                return Err(context("E_PIN: inconsistent RTL port spellings".into()));
+            }
+            let pins = schema::pin_connections(spec, &names).map_err(context)?;
+            let cell = spec["cell"].as_str().ok_or("E_PIN: expected a cell")?;
+            if mapping["definitions"].get(cell).is_some() {
+                return Err(context(format!("E_PIN: conflicting cell name {cell}")));
+            }
+            result.cells.insert(
+                ident.clone(),
+                CellInstance {
+                    logical: logical.clone(),
+                    cell: cell.into(),
+                    parameters: expressions(&spec["cell_parameters"]),
+                    pins: expressions(&pins),
+                },
+            );
+            let mut entry = spec.clone();
+            if entry.get("cell_parameters").is_none() {
+                entry["cell_parameters"] = json!({});
+            }
+            entry["binding"] = json!(key);
+            entry["ports"] = names;
+            entry["source"] = json!(source);
+            entry["at"] = block["at"].clone();
+            entry["verification"] = json!({"status":"not_run","cases":0});
+            entry["pins"] = pins;
+            result.definitions.insert(ident.clone(), entry);
+            for path in sites {
+                let mut site = contract::instance(path, ident, mapping, spec, "v", &clocks)
+                    .map_err(context)?;
+                site["binding"] = json!(key);
+                result.instances.insert((*path).clone(), site);
+            }
+        }
+        if let Some(name) = selected.difference(&used).next() {
+            return Err(format!("E_SELECT: unused --select {name}"));
+        }
+        if result.cells.is_empty() {
+            return Err(format!(
+                "E_SELECT: no matching public logical members for {device}"
+            ));
+        }
+        Ok(result)
+    }
+
+    pub(crate) fn bind(
+        &self,
+        build: &Build,
+        members: &Members,
+        device: &str,
+        selected: &BTreeSet<String>,
+        target: &str,
+        comments: bool,
+    ) -> Result<Value, String> {
+        let ir = build.dump();
+        let mapping = build
+            .rtl_map(comments, false)
+            .map_err(|e| format!("{}: {}", e.code, e.message))?;
+        let mut plan = self.plan(members, &ir, &mapping, device, selected)?;
+        if target == "simulate" {
+            return Ok(Value::Null);
+        }
+        let render = |lang| {
+            build
+                .rtl_with_cells(lang, comments, &plan.cells)
+                .map_err(|e| format!("{}: {}", e.code, e.message))
+        };
+        if target != "binding" {
+            return Ok(Value::String(render(target)?.text));
+        }
+        let mut checksums = BTreeMap::new();
+        for (lang, field) in [("v", "rtl_line"), ("sv", "sv_line")] {
+            let rtl = render(lang)?;
+            checksums.insert(format!("bound.{lang}"), hash(&rtl.text));
+            for (symbol, line) in &rtl.lines {
+                plan.definitions
+                    .get_mut(symbol)
+                    .ok_or("E_BIND: unknown definition")?[field] = json!(line);
+            }
+            for site in plan.instances.values_mut() {
+                let id = site["definition"]
+                    .as_str()
+                    .ok_or("E_BIND: missing definition")?;
+                site[field] = json!(rtl.lines[id]);
+            }
+        }
+        Ok(
+            json!({"format":"xdl-cell-bindings-v1","device":device,"top":build.top,
+            "lock":self.lock,"sources":mapping["sources"],"definitions":plan.definitions,
+            "instances":plan.instances,"sha256":checksums,"simulation":"xdl",
+            "physical_verification":"not_run"}),
+        )
+    }
+}

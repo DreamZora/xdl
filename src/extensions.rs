@@ -1,4 +1,5 @@
 //! Data-only package inputs for the xdl driver. No tool or vendor dispatch.
+mod bind;
 mod contract;
 mod registry;
 mod schema;
@@ -109,13 +110,7 @@ impl Registry {
     }
 
     pub(crate) fn check_lock(&self, path: &str) -> Result<(), String> {
-        let error = |e: String| format!("{path}: E_LOCK: {e}");
-        let raw = std::fs::read(path).map_err(|e| error(e.to_string()))?;
-        let wanted: Value = serde_json::from_slice(&raw).map_err(|e| error(e.to_string()))?;
-        if wanted != self.lock {
-            return Err(error("extension declarations or content changed".into()));
-        }
-        Ok(())
+        registry::check_lock(&self.lock, path)
     }
 
     /// Include even unused models and tool inputs in overwrite protection.
