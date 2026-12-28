@@ -4,7 +4,7 @@ import unittest
 
 from ...stage82delivery import read
 from ..prepare import save
-from . import FIRST, TOKEN, admission
+from . import FIRST, HERE, TOKEN, admission
 from .review import difference, inspect
 
 
@@ -39,3 +39,16 @@ class Admission(unittest.TestCase):
                             {"new": ["A"], "both": ["C"], "shifted": ["B"]})
         self.assertEqual(result, dict(first_only=["first"], repeat_only=["new"],
                                       shared=["both", "shifted"], shared_reasons={"both": ["C"]}))
+
+    def test_recorded_denial(self):
+        root = HERE / "results"
+        result = inspect(root)
+        self.assertEqual(result["denied"], 1)
+        self.assertNotIn("shared", result)
+        self.assertNotIn("stops", result)
+        env = read(root / "gate1.json.gz")["preflight"]
+        for part in env["windows"]:
+            for sample in part["samples"]:
+                self.assertLessEqual(sample["load1"], 8)
+                self.assertEqual(sample["processes"], {"g++": 1, "ld": 1, "xmake": 1})
+                self.assertEqual(sample["unreadable"], 0)
