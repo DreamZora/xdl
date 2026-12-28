@@ -6,3 +6,16 @@
 - 变更端口、时钟和约束，核对真实绑定和错接。换外部 ROM 内容、制造镜像错误及读地址反馈。注入可通过静态检查的叶级行为差异和镜像差异，先取实际首差，再用旧预期检查原生首错和有效前缀。
 - 每个程序用同一个 V1 进程连续修改，逐步与独立目录落盘后的新进程对照。除复用字段外完整比较回复，另查重建范围及撤销。原版和候选之间保留复用字段对照。逐拍预期由独立输入与旧状态计算。检查来源图、签名、IR、映射、双 RTL 和时序。
 - 工程工具另用同一电路的显式库及镜像生成锁，分别测试缓存、干净路径下的错版拒绝、显式更新与切回。V1 自身不负责工程验锁。任一不符都停止并报告，拒绝不算行为通过。无需厂商工具，不涉及工程交付、硬件签核或默认路径变更。
+
+## 从仓库根复测
+
+实测 Linux、Python 3.14.4，使用标准库和仓库工具。离线五项检查校验输入、历史、诊断与首差、变化的产物类别、锁和切回。离线不启动编译器。完整命令需要与 [86a](../stage86edits/) 及 [86c 构建记录](../stage86reuse/build.json) 相符的静态程序，默认重跑并逐字节对照 [results.json](results.json)。另存副本可加 `--output` 指向新文件。
+
+```sh
+taskset -c 2-5 python3 -B -m unittest discover -s experiments/stage86edges -t .
+taskset -c 2-5 python3 -B -m experiments.stage86edges \
+  --rc2 target/p83build/one/dist/kit/xdl \
+  --candidate target/p86reuse/static/target/x86_64-unknown-linux-gnu/release/xdl
+```
+
+归档中的 `hot`、`fresh` 分别为两版完全相同的常驻和新进程原始回复流 SHA-256。成功产物和轨迹按工程工具 `encoded` 规范化后取摘要。失败保留诊断原文和已有轨迹。重复成功快照核对摘要相等后共用记录。复核双 RTL 正文、完整来源、所有重建和复用字段要运行完整命令。

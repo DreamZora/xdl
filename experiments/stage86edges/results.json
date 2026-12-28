@@ -1,0 +1,818 @@
+{
+  "compilers": {
+    "candidate": "bf9716250a066ab1a7f5ec8423dbe7d6e298faedbede95717b4eddddbf29c4b2",
+    "rc2": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+  },
+  "errors": {
+    "bad_image": {
+      "issue": {
+        "code": "E_IMAGE",
+        "event": null,
+        "instance": "Top.lut",
+        "message": "image CODE: word 1 does not fit uint[8] in Table {} in instance Top.lut called from Top.xdl:6:14",
+        "params": {},
+        "primary": {
+          "column": 1,
+          "end_column": 4,
+          "file": "code.hex",
+          "line": 2
+        },
+        "secondary": {
+          "column": 41,
+          "end_column": 45,
+          "file": "Table.xdl",
+          "line": 3
+        }
+      },
+      "prefix": null
+    },
+    "conflict": {
+      "issue": {
+        "code": "E_TIMING_CONFLICT",
+        "event": null,
+        "instance": "Top.first.inner",
+        "message": "Top.first.inner.c requires 12ns (250000000/3Hz) at leaf.xdlt:1:30, but Top.clk is 10ns (100000000Hz, rise 0ns, fall 5ns) at board.xdlt:1:18 in Top.first.inner (local$cells$$Gate$K$1 {\"K\": 1}) called at Layer.xdl:4:14",
+        "params": {
+          "K": 1
+        },
+        "primary": {
+          "column": 30,
+          "end_column": 35,
+          "file": "leaf.xdlt",
+          "line": 1
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 23,
+          "file": "board.xdlt",
+          "line": 1
+        }
+      },
+      "prefix": null
+    },
+    "image": {
+      "issue": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 117,
+          "expected": 133,
+          "index": 3,
+          "inputs": {
+            "addr": 1,
+            "rst": 0,
+            "x": 0
+          },
+          "kind": "sample",
+          "phase": "before",
+          "signal": "word"
+        },
+        "instance": "Top",
+        "message": "sample 3 phase=before signal=word expected=133 actual=117 inputs={\"addr\":1,\"rst\":0,\"x\":0} in Top {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 27,
+          "file": "Top.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 136,
+          "file": "steps.jsonl",
+          "line": 3
+        }
+      },
+      "prefix": [
+        {
+          "after": {
+            "feed": 0,
+            "held": 0,
+            "word": 20
+          },
+          "before": null,
+          "sample": 1
+        },
+        {
+          "after": {
+            "feed": 0,
+            "held": 1,
+            "word": 20
+          },
+          "before": {
+            "feed": 1,
+            "held": 0,
+            "word": 20
+          },
+          "sample": 2
+        }
+      ]
+    },
+    "leaf": {
+      "issue": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "addr": 0,
+            "rst": 0,
+            "x": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "feed"
+        },
+        "instance": "Top",
+        "message": "sample 2 phase=after signal=feed expected=0 actual=1 inputs={\"addr\":0,\"rst\":0,\"x\":1} in Top {}",
+        "params": {},
+        "primary": {
+          "column": 28,
+          "end_column": 29,
+          "file": "Top.xdl",
+          "line": 7
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 134,
+          "file": "steps.jsonl",
+          "line": 2
+        }
+      },
+      "prefix": [
+        {
+          "after": {
+            "feed": 0,
+            "held": 0,
+            "word": 20
+          },
+          "before": null,
+          "sample": 1
+        }
+      ]
+    },
+    "leaf_loop": {
+      "issue": {
+        "code": "E_COMB_LOOP",
+        "event": null,
+        "instance": "Top",
+        "message": "combinational loop (reads from) -> Top.first.q (Top.xdl:4:14) -> Top.first.q (Layer.xdl:2:67) -> Top.first.inner.q (Layer.xdl:4:14) -> Top.first.inner.q (cells/Gate.xdl:1:66) -> Top.first.inner.selected (cells/Gate.xdl:4:25) -> Top.first.inner.d (cells/Gate.xdl:1:54) -> Top.first.inner.d (Layer.xdl:4:54) -> Top.first.d (Layer.xdl:2:55) -> Top.first.d (Top.xdl:4:59) -> Top.last.q (Top.xdl:5:14) -> Top.last.q (Layer.xdl:2:67) -> Top.last.inner.q (Layer.xdl:4:14) -> Top.last.inner.q (cells/Gate.xdl:1:66) -> Top.last.inner.selected (cells/Gate.xdl:5:20) -> Top.last.inner.d (cells/Gate.xdl:1:54) -> Top.last.inner.d (Layer.xdl:4:54) -> Top.last.d (Layer.xdl:2:55) -> Top.last.d (Top.xdl:5:62) -> Top.first.q (Top.xdl:4:14)",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 4
+        },
+        "secondary": {
+          "column": 67,
+          "end_column": 68,
+          "file": "Layer.xdl",
+          "line": 2
+        }
+      },
+      "prefix": null
+    },
+    "loop": {
+      "issue": {
+        "code": "E_COMB_LOOP",
+        "event": null,
+        "instance": "Top",
+        "message": "combinational loop (reads from) -> Top.first.q (Top.xdl:4:14) -> Top.first.q (Layer.xdl:2:67) -> Top.first.inner.q (Layer.xdl:4:14) -> Top.first.inner.q (cells/Gate.xdl:1:66) -> Top.first.inner.selected (cells/Gate.xdl:4:25) -> Top.first.inner.d (cells/Gate.xdl:1:54) -> Top.first.inner.d (Layer.xdl:4:54) -> Top.first.d (Layer.xdl:2:55) -> Top.first.d (Top.xdl:4:59) -> Top.last.q (Top.xdl:5:14) -> Top.last.q (Layer.xdl:2:67) -> Top.last.inner.q (Layer.xdl:4:14) -> Top.last.inner.q (cells/Gate.xdl:1:66) -> Top.last.inner.selected (cells/Gate.xdl:4:25) -> Top.last.inner.d (cells/Gate.xdl:1:54) -> Top.last.inner.d (Layer.xdl:4:54) -> Top.last.d (Layer.xdl:2:55) -> Top.last.d (Top.xdl:5:62) -> Top.first.q (Top.xdl:4:14)",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 4
+        },
+        "secondary": {
+          "column": 67,
+          "end_column": 68,
+          "file": "Layer.xdl",
+          "line": 2
+        }
+      },
+      "prefix": null
+    },
+    "moved_loop": {
+      "issue": {
+        "code": "E_COMB_LOOP",
+        "event": null,
+        "instance": "Top",
+        "message": "combinational loop (reads from) -> Top.driver.q (Top.xdl:4:14) -> Top.driver.q (Layer.xdl:2:67) -> Top.driver.inner.q (Layer.xdl:4:14) -> Top.driver.inner.q (cells/Gate.xdl:1:66) -> Top.driver.inner.selected (cells/Gate.xdl:4:25) -> Top.driver.inner.d (cells/Gate.xdl:1:54) -> Top.driver.inner.d (Layer.xdl:4:54) -> Top.driver.d (Layer.xdl:2:55) -> Top.driver.d (Top.xdl:4:60) -> Top.ret.q (Top.xdl:5:14) -> Top.ret.q (Layer.xdl:2:67) -> Top.ret.inner.q (Layer.xdl:4:14) -> Top.ret.inner.q (cells/Gate.xdl:1:66) -> Top.ret.inner.selected (cells/Gate.xdl:4:25) -> Top.ret.inner.d (cells/Gate.xdl:1:54) -> Top.ret.inner.d (Layer.xdl:4:54) -> Top.ret.d (Layer.xdl:2:55) -> Top.ret.d (Top.xdl:5:62) -> Top.driver.q (Top.xdl:4:14)",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 20,
+          "file": "Top.xdl",
+          "line": 4
+        },
+        "secondary": {
+          "column": 67,
+          "end_column": 68,
+          "file": "Layer.xdl",
+          "line": 2
+        }
+      },
+      "prefix": null
+    },
+    "rom_loop": {
+      "issue": {
+        "code": "E_COMB_LOOP",
+        "event": null,
+        "instance": "Top",
+        "message": "combinational loop (reads from) -> Top.lut.q (Top.xdl:6:14) -> Top.lut.q (Table.xdl:1:62) -> Top.lut.data (Table.xdl:4:14) -> Top.lut.addr (Table.xdl:1:43) -> Top.lut.addr (Top.xdl:6:51) -> Top.lut.q (Top.xdl:6:14)",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 17,
+          "file": "Top.xdl",
+          "line": 6
+        },
+        "secondary": {
+          "column": 62,
+          "end_column": 63,
+          "file": "Table.xdl",
+          "line": 1
+        }
+      },
+      "prefix": null
+    },
+    "shifted_loop": {
+      "issue": {
+        "code": "E_COMB_LOOP",
+        "event": null,
+        "instance": "Top",
+        "message": "combinational loop (reads from) -> Top.first.q (Top.xdl:4:14) -> Top.first.q (Layer.xdl:2:67) -> Top.first.inner.q (Layer.xdl:4:14) -> Top.first.inner.q (cells/Gate.xdl:3:66) -> Top.first.inner.selected (cells/Gate.xdl:6:25) -> Top.first.inner.d (cells/Gate.xdl:3:54) -> Top.first.inner.d (Layer.xdl:4:54) -> Top.first.d (Layer.xdl:2:55) -> Top.first.d (Top.xdl:4:59) -> Top.last.q (Top.xdl:5:14) -> Top.last.q (Layer.xdl:2:67) -> Top.last.inner.q (Layer.xdl:4:14) -> Top.last.inner.q (cells/Gate.xdl:3:66) -> Top.last.inner.selected (cells/Gate.xdl:6:25) -> Top.last.inner.d (cells/Gate.xdl:3:54) -> Top.last.inner.d (Layer.xdl:4:54) -> Top.last.d (Layer.xdl:2:55) -> Top.last.d (Top.xdl:5:62) -> Top.first.q (Top.xdl:4:14)",
+        "params": {},
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 4
+        },
+        "secondary": {
+          "column": 67,
+          "end_column": 68,
+          "file": "Layer.xdl",
+          "line": 2
+        }
+      },
+      "prefix": null
+    },
+    "wrong_edge": {
+      "issue": {
+        "code": "E_CLOCK",
+        "event": null,
+        "instance": "Top.first",
+        "message": "first.c requires a Rising edge of a matching enclosing clock binding Top.first to Layer$K$1 (Layer.xdl:2:8) in Top {}",
+        "params": {
+          "K": 1
+        },
+        "primary": {
+          "column": 39,
+          "end_column": 42,
+          "file": "Top.xdl",
+          "line": 4
+        },
+        "secondary": {
+          "column": 10,
+          "end_column": 16,
+          "file": "Layer.xdl",
+          "line": 3
+        }
+      },
+      "prefix": null
+    },
+    "wrong_pin": {
+      "issue": {
+        "code": "E_PORT",
+        "event": null,
+        "instance": "Top.last",
+        "message": "Layer$K$2 has no input z binding Top.last to Layer$K$2 (Layer.xdl:2:8) in Top {}",
+        "params": {
+          "K": 2
+        },
+        "primary": {
+          "column": 52,
+          "end_column": 53,
+          "file": "Top.xdl",
+          "line": 5
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 13,
+          "file": "Layer.xdl",
+          "line": 2
+        }
+      },
+      "prefix": null
+    }
+  },
+  "fresh": "c7030a41abe47da17dcabdae0f2fd7b8f1ed4c0c24d345c24a6f06314f39c373",
+  "history": [
+    {
+      "design": "straight",
+      "name": "straight",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Table",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "loop",
+      "name": "first_loop"
+    },
+    {
+      "design": "straight",
+      "name": "straight_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "base",
+      "name": "baseline",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "base",
+      "name": "repeat",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "loop",
+      "name": "loop"
+    },
+    {
+      "design": "base",
+      "name": "loop_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "leaf_loop",
+      "name": "leaf_loop"
+    },
+    {
+      "design": "base",
+      "name": "leaf_loop_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "rom_loop",
+      "name": "rom_loop"
+    },
+    {
+      "design": "base",
+      "name": "rom_loop_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_CLOCK",
+      "design": "wrong_edge",
+      "name": "wrong_edge"
+    },
+    {
+      "design": "base",
+      "name": "wrong_edge_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_PORT",
+      "design": "wrong_pin",
+      "name": "wrong_pin"
+    },
+    {
+      "design": "base",
+      "name": "wrong_pin_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_IMAGE",
+      "design": "bad_image",
+      "name": "bad_image"
+    },
+    {
+      "design": "base",
+      "name": "bad_image_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "code": "E_TIMING_CONFLICT",
+      "design": "conflict",
+      "name": "conflict"
+    },
+    {
+      "design": "base",
+      "name": "conflict_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "moved",
+      "name": "moved",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "moved_loop",
+      "name": "moved_loop"
+    },
+    {
+      "design": "moved",
+      "name": "moved_repair",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "base",
+      "name": "moved_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "shifted",
+      "name": "shifted",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "code": "E_COMB_LOOP",
+      "design": "shifted_loop",
+      "name": "shifted_loop"
+    },
+    {
+      "design": "shifted",
+      "name": "shifted_repair",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "base",
+      "name": "shifted_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "port",
+      "name": "port",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "base",
+      "name": "port_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "clock",
+      "name": "clock",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "base",
+      "name": "clock_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "period",
+      "name": "period",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": true
+    },
+    {
+      "design": "base",
+      "name": "period_back",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": true
+    },
+    {
+      "design": "leaf",
+      "difference": [
+        2,
+        "after",
+        {
+          "feed": [
+            0,
+            1
+          ],
+          "held": [
+            1,
+            0
+          ]
+        }
+      ],
+      "name": "leaf_raw",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Top"
+      ],
+      "timing_rebound": true,
+      "trace": "6b0fa66828b0b964fb372bb0c06a49648494603176158a10ed651b9603a7cb7b"
+    },
+    {
+      "design": "base",
+      "name": "leaf_raw_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "code": "E_MISMATCH",
+      "design": "leaf",
+      "name": "leaf_mismatch"
+    },
+    {
+      "design": "leaf",
+      "name": "leaf_fixed",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "base",
+      "name": "leaf_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "local$cells$$Gate$K$1",
+        "Layer$K$1",
+        "local$cells$$Gate$K$2",
+        "Layer$K$2",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "design": "image",
+      "difference": [
+        3,
+        "before",
+        {
+          "word": [
+            133,
+            117
+          ]
+        }
+      ],
+      "name": "image_raw",
+      "plan_reused": false,
+      "rebuilt": [
+        "Table",
+        "Top"
+      ],
+      "timing_rebound": true,
+      "trace": "8980e222174734e1e167755cdc44821b1f3b8a6a7cd1eb5f7c85c284e503e7f4"
+    },
+    {
+      "design": "base",
+      "name": "image_raw_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "Table",
+        "Top"
+      ],
+      "timing_rebound": true
+    },
+    {
+      "code": "E_MISMATCH",
+      "design": "image",
+      "name": "image_mismatch"
+    },
+    {
+      "design": "image",
+      "name": "image_fixed",
+      "plan_reused": true,
+      "rebuilt": [],
+      "timing_rebound": false
+    },
+    {
+      "design": "base",
+      "name": "image_back",
+      "plan_reused": false,
+      "rebuilt": [
+        "Table",
+        "Top"
+      ],
+      "timing_rebound": true
+    }
+  ],
+  "hot": "c908836f49bc2a094c183e3c3f1a7a717f1cc3f622b6647e249ca9983b8975dd",
+  "inputs": "f83ffdd0039ac961c6ec40c134b0bc4f7ad5bf6f3544a4b78550c87f07744a5b",
+  "locks": {
+    "base": "83101486e62ffe0537c5716124bea47cae99ccc3b155ed9b72e1930c201026a9",
+    "image": {
+      "changed": [
+        "images",
+        "CODE",
+        "sha256"
+      ],
+      "forward": "E_LOCK",
+      "lock": "6e00130802219a698d24ab8c19d2fb11b271e3f07835c9224e93cd6432e52851",
+      "restored": "83101486e62ffe0537c5716124bea47cae99ccc3b155ed9b72e1930c201026a9",
+      "reverse": "E_LOCK",
+      "update_error": "E_MISMATCH"
+    },
+    "leaf": {
+      "changed": [
+        "imports",
+        "cells/Gate.xdl",
+        "sha256"
+      ],
+      "forward": "E_LOCK",
+      "lock": "b691c0970d9cdc952101e2407ce90b32ea0070a2328ef024a01b2dec0657f00a",
+      "restored": "83101486e62ffe0537c5716124bea47cae99ccc3b155ed9b72e1930c201026a9",
+      "reverse": "E_LOCK",
+      "update_error": "E_MISMATCH"
+    }
+  },
+  "outputs": {
+    "base": {
+      "artifacts": {
+        "ir": "82e6b37ba64b4b20cbc022745415e095e7288884dab319049d1dc47cb4c2fabf",
+        "map": "440150f7696ab835e8c4d5608c9185c4c0825cc87abe1bafaf649f764f32fbeb",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "563c0a044da649b7870d086369dff9534252c776fc025b8bf910eddb71f91c34",
+        "sv": "715b08f022acc54124805112611b6d8adc6295958f204a9ccad78872024f716d",
+        "timing": "a606d1311f219b9d8cdca84777370d5d4cebfdbbe8bbed150196018099ae7d7d",
+        "v": "2f707629a2002a0822dfc636f2deeeb0c053d219ae8314d10ba5db2d4bd33365"
+      },
+      "trace": "00277fdef92845dc70855c0adc2ec1ed1b3c5fdefdd27b371363282d7044bc54"
+    },
+    "clock": {
+      "artifacts": {
+        "ir": "b9057b1b9552d79bb72c20d19c7206b8d19dc4100f3f8af5ecdece19e42054c2",
+        "map": "9c9bd9e3c3a4570a77ea1f5fbfd8e91e44f3bb5f8b6e8ea67c2467f3874e276d",
+        "signature": "89adc07e6d74e317e0bfa33b4637c1a9e588b018f96c8f9dc1efb4f9b767cc15",
+        "source-graph": "869ed727e8f9f4d199956e05ea5d1c3bf68ca59a394c71cd8007ff34874bd1f1",
+        "sv": "92a974f5b0fe6f69dd8cbd21cb14b04c6ad92c66d97a52df1ab2e3037d26f733",
+        "timing": "651492a4155948e26295fd59cd10d6f7a5fe9d7d488425fae44b8c54991f2761",
+        "v": "f58f18c08758e4c749c10bd532c987042c3f348db1bbba65523bea94924ee85a"
+      },
+      "trace": "00277fdef92845dc70855c0adc2ec1ed1b3c5fdefdd27b371363282d7044bc54"
+    },
+    "image": {
+      "artifacts": {
+        "ir": "cc0d24c7b90b85406a098c9b4a0ff0ebfadaf830483f58dd9b39109ea1043d49",
+        "map": "9359f0ecdb25cf4c298f83b57f637736591a0535fb0b317ab65c880bf4966b05",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "563c0a044da649b7870d086369dff9534252c776fc025b8bf910eddb71f91c34",
+        "sv": "ac4327d8eb4c8ca3f5a7f0f79df712c304c8176ab311a0ed3435f3e7f4c258d4",
+        "timing": "a606d1311f219b9d8cdca84777370d5d4cebfdbbe8bbed150196018099ae7d7d",
+        "v": "5dc56177d96eb00ba941bb4821e286bc2998a1d1e1a3469566df4d353eeeee50"
+      },
+      "trace": "d311fa5e9cb0bd86e58114b8b4735e4b0b435e9190c4b2dc1b99a47f16d6691f"
+    },
+    "leaf": {
+      "artifacts": {
+        "ir": "d65e4e0ec3ab14368b452a7c9a132ffcac7c86eb6142d97cd9b702051fb4aa0f",
+        "map": "56d4eb21a8209b183569ec4a8865c5c32c51592218c26a66289c45d11ef98383",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "7e647bca6a615e10435e4fc63684526946ee0ae7b01242e935472065c113e09c",
+        "sv": "97df426ffd2ea75cfa0df357b0dc9fe54029fc40fbe7495ce893a9ab3ce3f277",
+        "timing": "a606d1311f219b9d8cdca84777370d5d4cebfdbbe8bbed150196018099ae7d7d",
+        "v": "8b700d0c132700677342e90a73f385d53c9eaedb1560472cec6d98f32dfe014e"
+      },
+      "trace": "ac7ae4a82b95388d17c489242b44007d2f2bae6db14b9dc17a58cd09977f6cdf"
+    },
+    "moved": {
+      "artifacts": {
+        "ir": "4cefc9e01bafb91764d87201dfe445378da0e21d4a24dda086c3b41b9c485629",
+        "map": "5298c52c46b6b2a027f77025df72e49e37090a389eaedef9ac443cad177df2ec",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "259d629c2bd6eb00a35c501749da523bdb87d20222557c945d7fa374497d2101",
+        "sv": "e6214cdf1017ec3202655fd415a4edec2724a9a23fe2c9d21dbfe7d86114f5dc",
+        "timing": "5115350a1c7ff0b65e341c56acdc07cc71a029d3769a424d4a06a98dfa2f087a",
+        "v": "66884cce45c8351548635e2ddf10cf95b7ce512e18869f008ab941e1f64f2d53"
+      },
+      "trace": "00277fdef92845dc70855c0adc2ec1ed1b3c5fdefdd27b371363282d7044bc54"
+    },
+    "period": {
+      "artifacts": {
+        "ir": "82e6b37ba64b4b20cbc022745415e095e7288884dab319049d1dc47cb4c2fabf",
+        "map": "85ab395a36494d7750e96e1b9b1a17afb8c6be1fa4973be2528f7a9c692a38eb",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "563c0a044da649b7870d086369dff9534252c776fc025b8bf910eddb71f91c34",
+        "sv": "715b08f022acc54124805112611b6d8adc6295958f204a9ccad78872024f716d",
+        "timing": "629e4796c1daaab52ac231c29c7e67e82f14e61bed2119d838d8a6f33e5f0dc0",
+        "v": "2f707629a2002a0822dfc636f2deeeb0c053d219ae8314d10ba5db2d4bd33365"
+      },
+      "trace": "00277fdef92845dc70855c0adc2ec1ed1b3c5fdefdd27b371363282d7044bc54"
+    },
+    "port": {
+      "artifacts": {
+        "ir": "65dcef726b34b6a386fd0f794b18694ed5572bf43a8ec5ab30d5c311866a7c3a",
+        "map": "ca5ad9760212621b3e07b987189dca83fda14112c86542c17e55e52bcf569b1c",
+        "signature": "1288e087efed9c645ed04a499a81a6af29b85ffe53223605dfbfc50ecb38d4fa",
+        "source-graph": "d46d99156501f564b360b1452e4bd9a5e3ded986a0ee11479ec5e9ffee2b4d71",
+        "sv": "e99fef127f13d793113f762c706488e0ff78c2d377fdb91cbb49030d622cb253",
+        "timing": "0f9e6825bb63e143b2448e3cc7f40a8ef1d71a310cf2519783eeb6fa16344f0b",
+        "v": "d4e9d4d85d5fc4b2f0be42d66aeb6da13cfe563a797927a0004cf483349c72b0"
+      },
+      "trace": "cb6c07c5f4f9bdca5cc4faf9e55767174dc12761f45481807bf9c63c21b87ec4"
+    },
+    "shifted": {
+      "artifacts": {
+        "ir": "419509d6e9003523d9e0c95d75747d1f8396a6ea862daae1c6b1cf67b8584de7",
+        "map": "4fc96e11b18e181f5d3c9cb3c1fdb4a274751e8c277064123fb96b9e9f5f31f3",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "12e0276f44647c262d3f8920fd8699a30d751f69cd30bb757d16d6c4c4206d28",
+        "sv": "fbd1d41969adac2a8fc12cdd15e291ba99ce6d0bbf822af7e9a64dc101a502eb",
+        "timing": "b6081f4aceae5425547669df5833149456a65f9b41ec6807df7a579bf806a249",
+        "v": "5e52abbdb40ee8498734f185eba8e9be332ef8c01f77896c0828a2455e3b370d"
+      },
+      "trace": "00277fdef92845dc70855c0adc2ec1ed1b3c5fdefdd27b371363282d7044bc54"
+    },
+    "straight": {
+      "artifacts": {
+        "ir": "b87f9a6cb31f3b9d2c99a92320600dc80480fa7515bf19c7c9103cd2ce3eae29",
+        "map": "ad3d34269ac6b9d165d8cc5ac22cd29b39387927cef63d3b42783998d2ea3425",
+        "signature": "4a0c7823128218fd1896a4e15e34e77962f4c139f44211b35235779d517ea2b3",
+        "source-graph": "15a7abc2c8728f1a8d8abc1b2d966aaa468e0530e874d793daf170e9fc88b117",
+        "sv": "0d4607d915e595e7213c688938c5e6b6cd414b0bfee650e19e024f244d22e5fc",
+        "timing": "a606d1311f219b9d8cdca84777370d5d4cebfdbbe8bbed150196018099ae7d7d",
+        "v": "784409dfec44ab578e58055cdb079cac55466c1269711d1b7bda15ee1f032ad9"
+      },
+      "trace": "08c48831e839db1746906855c0c1099c9c503565ed54c6fa763ccbc7be55028f"
+    }
+  }
+}
