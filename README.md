@@ -75,6 +75,8 @@ python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --lo
 python3 -m xdl_tools editor fmt examples/blink/next.xdl
 ```
 
+[编辑器会话](docs/stage-90b.md)支持在可信 POSIX 工作区显式指定 `--compiler-session persistent`，连续编辑时复用同一编译器。
+
 [接线与布局](docs/stage-12d.md)、[首差追踪](docs/stage-12b.md)、[有界范围](docs/stage-12c-ranges.md)、[静态生成](docs/stage-12e.md)、[外部进程](docs/stage-16-process.md)、[资源](docs/stage-15-resources.md)和[时序](docs/stage-15.md)各自列出复测命令与依赖。[采样检查](docs/stage-12f.md)通过 Python 库调用。
 
 [路线图与验收边界](docs/roadmap.md)汇总各阶段进度。可以从三份工程入手。
