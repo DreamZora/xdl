@@ -1,0 +1,203 @@
+{
+  "related": {
+    "edits": {
+      "budget": {
+        "added": [
+          "set_output_delay 0.250000 -clock [get_clocks {tx_clk}] -max -add_delay [get_ports {queued[1]}]"
+        ],
+        "code": "E_DELAY",
+        "removed": [
+          "set_output_delay 0.150000 -clock [get_clocks {tx_clk}] -max -add_delay [get_ports {queued[1]}]"
+        ]
+      },
+      "local": {
+        "added": [
+          "set_false_path -from [get_pins {g80/CLK}] -to [get_pins {g81/D}]"
+        ],
+        "code": "E_COVERAGE",
+        "removed": []
+      },
+      "reset": {
+        "added": [
+          "set_false_path -from [get_ports {tx_rst}] -to [get_pins {g81/D}]"
+        ],
+        "code": "E_COVERAGE",
+        "removed": []
+      }
+    },
+    "mapped": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd",
+    "sdc": "a4e052603e20d7daa24f2506936ce4b8ed31411ac387fb9e070c167a3eb678a7",
+    "views": {
+      "fast_1p32V_m40C": {
+        "cases": {
+          "budget": {
+            "changed": {
+              "g81/Q queued[1] max": [
+                "2.3135447724254021e-10 9.849999926814235e-9 9.618645435693907e-9",
+                "2.3135447724254021e-10 9.749999918540198e-9 9.51864542741987e-9"
+              ]
+            },
+            "lost": [],
+            "observed": 154,
+            "restored": []
+          },
+          "local": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          },
+          "reset": {
+            "changed": {},
+            "lost": [
+              "tx_rst g81/D max",
+              "tx_rst g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          }
+        },
+        "observed": 154
+      },
+      "slow_1p08V_125C": {
+        "cases": {
+          "budget": {
+            "changed": {
+              "g81/Q queued[1] max": [
+                "5.499231070515975e-10 9.849999926814235e-9 9.300077152829545e-9",
+                "5.499231070515975e-10 9.749999918540198e-9 9.200077144555507e-9"
+              ]
+            },
+            "lost": [],
+            "observed": 154,
+            "restored": []
+          },
+          "local": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          },
+          "reset": {
+            "changed": {},
+            "lost": [
+              "tx_rst g81/D max",
+              "tx_rst g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          }
+        },
+        "observed": 154
+      },
+      "typ_1p20V_25C": {
+        "cases": {
+          "budget": {
+            "changed": {
+              "g81/Q queued[1] max": [
+                "3.527135528091918e-10 9.849999926814235e-9 9.497286512782921e-9",
+                "3.527135528091918e-10 9.749999918540198e-9 9.397286504508884e-9"
+              ]
+            },
+            "lost": [],
+            "observed": 154,
+            "restored": []
+          },
+          "local": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          },
+          "reset": {
+            "changed": {},
+            "lost": [
+              "tx_rst g81/D max",
+              "tx_rst g81/D min"
+            ],
+            "observed": 152,
+            "restored": []
+          }
+        },
+        "observed": 154
+      }
+    }
+  },
+  "reviewed": {
+    "edits": {
+      "swap": {
+        "added": [
+          "set_false_path -from [get_pins {g80/CLK}] -to [get_pins {g81/D}]"
+        ],
+        "code": "E_COVERAGE",
+        "removed": [
+          "set_false_path -from [get_pins {g93/CLK}] -to [get_pins {g90/D}]"
+        ]
+      }
+    },
+    "mapped": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd",
+    "sdc": "a7347f4f38247a17fc881309aaf69302853358cb0e8db529ef675c03b125dded",
+    "views": {
+      "fast_1p32V_m40C": {
+        "cases": {
+          "swap": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 150,
+            "restored": [
+              "g93/Q g90/D max",
+              "g93/Q g90/D min"
+            ]
+          }
+        },
+        "observed": 150
+      },
+      "slow_1p08V_125C": {
+        "cases": {
+          "swap": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 150,
+            "restored": [
+              "g93/Q g90/D max",
+              "g93/Q g90/D min"
+            ]
+          }
+        },
+        "observed": 150
+      },
+      "typ_1p20V_25C": {
+        "cases": {
+          "swap": {
+            "changed": {},
+            "lost": [
+              "g80/Q g81/D max",
+              "g80/Q g81/D min"
+            ],
+            "observed": 150,
+            "restored": [
+              "g93/Q g90/D max",
+              "g93/Q g90/D min"
+            ]
+          }
+        },
+        "observed": 150
+      }
+    }
+  }
+}
