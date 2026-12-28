@@ -1,0 +1,68 @@
+// MODE 1 unsigned, 2 two's complement. Emit input n on edge n+3.
+module Product[MODE: pos = 1](
+    in clk: clock @period(20ns), in rst: bit,
+    in a: uint[8], in b: uint[8], out result: uint[16]
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg x: uint[8] = 0
+        reg y: uint[8] = 0
+        reg sum_lo: uint[16] = 0
+        reg carry_lo: uint[16] = 0
+        reg sum_hi: uint[16] = 0
+        reg carry_hi: uint[16] = 0
+        reg d0: uint[5] = 0
+        reg d1: uint[5] = 0
+        reg d2: uint[5] = 0
+        reg d3: uint[4] = 0
+        reg p: uint[16] = 0
+
+        // Baugh-Wooley. Invert negatively weighted terms and add 0x8100.
+        let mode: uint[2] = MODE
+        let signed_mode = bit_at(mode, 1)
+        let mask: uint[8] = signed_mode ? 128 : 0
+        let last: uint[8] = signed_mode ? 127 : 0
+        let low_bias: uint[16] = signed_mode ? 256 : 0
+        let high_bias: uint[16] = signed_mode ? 32768 : 0
+        let z: uint[8] = 0
+        let row0 = cat(z, (x & repeat(bit_at(y, 0), 8)) ^ mask) | low_bias
+        let row1 = shl(cat(z, (x & repeat(bit_at(y, 1), 8)) ^ mask), 1)
+        let row2 = shl(cat(z, (x & repeat(bit_at(y, 2), 8)) ^ mask), 2)
+        let row3 = shl(cat(z, (x & repeat(bit_at(y, 3), 8)) ^ mask), 3)
+        let row4 = shl(cat(z, (x & repeat(bit_at(y, 4), 8)) ^ mask), 4)
+        let row5 = shl(cat(z, (x & repeat(bit_at(y, 5), 8)) ^ mask), 5)
+        let row6 = shl(cat(z, (x & repeat(bit_at(y, 6), 8)) ^ mask), 6)
+        let row7 = shl(cat(z, (x & repeat(bit_at(y, 7), 8)) ^ last), 7) | high_bias
+
+        // Reduce each set of four rows independently, without ripple carry.
+        let l = row0 ^ row1 ^ row2
+        let lc = shl((row0 & row1) | ((row0 ^ row1) & row2), 1)
+        let h = row4 ^ row5 ^ row6
+        let hc = shl((row4 & row5) | ((row4 ^ row5) & row6), 1)
+        let joined = sum_lo ^ carry_lo ^ sum_hi
+        let shifted = shl((sum_lo & carry_lo) | ((sum_lo ^ carry_lo) & sum_hi), 1)
+
+        let total = joined ^ shifted ^ carry_hi
+        let carry = shl((joined & shifted) | ((joined ^ shifted) & carry_hi), 1)
+
+        // Carry into each four-bit group, including a possible carry through 15.
+        let c1 = bit_at(d0, 4)
+        let c2 = bit_at(d1, 4) | ((d1 == 15) & c1)
+        let c3 = bit_at(d2, 4) | ((d2 == 15) & c2)
+        let out1 = slice(c1 ? d1 +% 1 : d1, 3, 0)
+        let out2 = slice(c2 ? d2 +% 1 : d2, 3, 0)
+        let out3 = c3 ? d3 +% 1 : d3
+
+        next x = a
+        next y = b
+        next sum_lo = l ^ lc ^ row3
+        next carry_lo = shl((l & lc) | ((l ^ lc) & row3), 1)
+        next sum_hi = h ^ hc ^ row7
+        next carry_hi = shl((h & hc) | ((h ^ hc) & row7), 1)
+        next d0 = slice(total, 3, 0) +& slice(carry, 3, 0)
+        next d1 = slice(total, 7, 4) +& slice(carry, 7, 4)
+        next d2 = slice(total, 11, 8) +& slice(carry, 11, 8)
+        next d3 = slice(total, 15, 12) +% slice(carry, 15, 12)
+        next p = cat(cat(out3, out2), cat(out1, slice(d0, 3, 0)))
+        drive result = p
+    }
+}
