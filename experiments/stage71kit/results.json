@@ -1,0 +1,127 @@
+{
+  "checker": "58b62fbe4d689b8107878bb2e77e42c8fcdca6a94ca6f7668127a38913a46583",
+  "rebuild_script": "cff8022f141b0ea4bd4b5bdf8d677b066b4fa8e934b30fbfc88a8d2737cc640c",
+  "environment": {
+    "platform": "x86_64-unknown-linux-gnu",
+    "rustc": "1.99.0",
+    "cargo": "1.99.0",
+    "python": "3.14.4",
+    "llvm": "21.1.8",
+    "iverilog": "12.0",
+    "yosys": "0.52",
+    "readelf": "2.46"
+  },
+  "baseline_sha256": "ce868edece1cf94c6219263ada6bbe834a13af99f2a669fe67c8c9e6cdcf61a1",
+  "cases": [
+    {
+      "commit": "5df5423fada1828e667777e936b721435bc875d7717b03f7e8daeb356a01ff39",
+      "features": [
+        "local-types",
+        "word-ops",
+        "full-product"
+      ],
+      "version": "0.6.0",
+      "lock_sha256": "b3a36775e7458aaaf2995ea2dc4ffb962d42655fb59b417f6b4f472eb88dd866",
+      "members": 94,
+      "kit": "8d71e691c7b5e351a252f15255c6e65c764d7d8c00d295a41be5ddc856b85128",
+      "binaries": {
+        "default": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+        "orc": "4ba1ecbfcc09066d3670b30e54444a17154f3872ef32051e64a21795b29fcfdc",
+        "static": "7f70216293a2b7ebb093a8a2754afd4c90a2e84ee38e4126f67565c0624d8869"
+      },
+      "report_sha256": "3af256b7ef2de97056ef568080ca9769e442158a8e264db92be7a94ad13cda3e",
+      "native": "rejected E_SYNTAX",
+      "reset": "rejected E_TIMING_UNSUPPORTED"
+    },
+    {
+      "commit": "2d4fcd4fa310d32dae1c8f29584bce8a3301eeef1be24b0d04b2676c129f9836",
+      "features": [
+        "local-types",
+        "word-ops",
+        "full-product",
+        "native"
+      ],
+      "version": "0.6.0",
+      "lock_sha256": "b3a36775e7458aaaf2995ea2dc4ffb962d42655fb59b417f6b4f472eb88dd866",
+      "members": 101,
+      "kit": "18a0e6bad2a73748a862db07ed6a295cadfd0c65c4224cbb9b0e18622c4a92d5",
+      "binaries": {
+        "default": "9078f48ce924d5e114022fc49b3306da47f8672c94588b3d9a9b95bd9ecd2d92",
+        "orc": "49cb4b576d994166f2ddc0c066d62e6f4389d641aeea6686418b863618016f37",
+        "static": "f699525a3397357d68188982e303499da209cadf7a73c1e7a3bc182e36c7a597"
+      },
+      "report_sha256": "fa51cdf456e2855edc98496f184a895c194b6302ca29cc3743402da90c27d019",
+      "native": "accepted",
+      "reset": "rejected E_TIMING_UNSUPPORTED"
+    },
+    {
+      "commit": "cbead8049f8d4dc3bf23c2179b53108ec057f6d437bef536028d76eb60e971a7",
+      "features": [
+        "local-types",
+        "word-ops",
+        "full-product",
+        "native",
+        "reset-budgets"
+      ],
+      "version": "0.6.0",
+      "lock_sha256": "56d47b755249f96ca1c72ffc84151251828182a97267df7de39f846c728cc0cd",
+      "members": 101,
+      "kit": "74444c3f7acc68918fbd9d838d4834520948163a5757c1baa38604798eeeb499",
+      "binaries": {
+        "default": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+        "orc": "92439d7dde0417219de83abfef3f6cad1119eb2211cf6c842871485404eb0a8a",
+        "static": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616"
+      },
+      "report_sha256": "f503a5205a5713948d7714c69af6111cc597dc1802ee8b7be1f44d04257cba88",
+      "native": "accepted",
+      "reset": "accepted"
+    },
+    {
+      "commit": "58b62fbe4d689b8107878bb2e77e42c8fcdca6a94ca6f7668127a38913a46583",
+      "features": [
+        "local-types",
+        "word-ops",
+        "full-product",
+        "native",
+        "reset-budgets"
+      ],
+      "version": "0.6.0",
+      "lock_sha256": "56d47b755249f96ca1c72ffc84151251828182a97267df7de39f846c728cc0cd",
+      "members": 101,
+      "kit": "f56749831319fa06282c0a18d6b190549e7ab615ff811d5b99134f9207fe919a",
+      "binaries": {
+        "default": "cab4da59f52072c733d63b70cc670df08a5e39f9da3b82b55984eb01bd546ac2",
+        "orc": "92439d7dde0417219de83abfef3f6cad1119eb2211cf6c842871485404eb0a8a",
+        "static": "5011bb6bf4b8302698572d7b216deaf83d9b51e46974fb496756e112115ea616"
+      },
+      "report_sha256": "e584c803ae282be4bb353c18ae6b438dedb07cf90c942f396739497f50e25b7b",
+      "native": "accepted",
+      "reset": "accepted"
+    }
+  ],
+  "verified_probes": {
+    "native": {
+      "gates": "eaf8b7929ae7cd7fc4786d9df0d26c008f15f89e98f200890c25d6fa4b0d202f",
+      "ir": "1ee5ff93687a99ceefd939a1a61ef26bdd30181c31f4f242eef5ec9a243b0db0",
+      "netmap": "2ccbbd5c22f9a25e43589275f82d194a98cc185dc2ace438c6b6c4f8d4a1ae04",
+      "rtlil": "54ec191271423a6317dd1309e6c38a4b70b9637d415f4037f66071b137d15043",
+      "signature": "8a74cbe2283e43d8d921c6a6534a43a7fb814788d5e7b545282bf0bd8d912ec2",
+      "sv": "88a1cc1e450e04ed1cb5b6a1237543310f4f9037c4a85477eba742dc4094c5e9",
+      "trace": "631cbb4b70e9b442fe43c935f26b9a377ffdbf202914932e8de7479cd5fe2831",
+      "v": "dc0600c147cb2de2ed52a9268770f57181626886c336fd0a035d3434038d8ce4"
+    },
+    "reset": {
+      "bits": {
+        "rx_rst": 6,
+        "tx_rst": 6
+      },
+      "timing": "94cebd49ac683b08b164a5d3317466819f98ca4d2a59b11f1f88d77a610252ed"
+    },
+    "reset_inputs": {
+      "examples/stage61/EventMeter.xdl": "a1321a3aa37d3cf30ec659e9b33e68b7cc96dc62647338512b63e9e8c436f695",
+      "examples/stage61/Toggle.xdl": "0807411b34184a4b16f3bd6cc2327205980a408c9bcfedad858ddf9ea8bae803",
+      "examples/stage63/budgets.xdlt": "fa420d6d5e69771e46d1b86cefee78d7af4aa05b81373d42bf64cb1d807f00e8"
+    },
+    "self_check": "ok"
+  }
+}
