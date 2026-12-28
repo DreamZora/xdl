@@ -1,0 +1,260 @@
+{
+  "results": {
+    "Falling": {
+      "early": {
+        "events": 12292,
+        "first": [
+          10
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 8443,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "73a1a57f86a04cff14d798dc2aef19e6ff6e49752a668853d98b135eb94c17b4",
+          "LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "500d671dd5cf57d13c6afa6cd2943a8a1a7ddeb5e516ca9b912f7b7c2c498cd4",
+        "stale_rejected": true,
+        "trace": "4dc988894c4592100ac608539aaebddf532b837bd993240e2d7f956f772be141",
+        "wiring": {
+          "rejected": true
+        }
+      },
+      "original": {
+        "events": 12292,
+        "first": [],
+        "leaf": {
+          "cases": 512,
+          "status": "passed"
+        },
+        "mismatches": 0,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "500d671dd5cf57d13c6afa6cd2943a8a1a7ddeb5e516ca9b912f7b7c2c498cd4",
+        "stale_rejected": false,
+        "trace": "4dc988894c4592100ac608539aaebddf532b837bd993240e2d7f956f772be141",
+        "wiring": {
+          "cell": "LabFalling",
+          "chains": {
+            "D[0] -> Q[0]": [
+              "$_SDFF_NP0_",
+              "$_SDFF_NP0_",
+              "$_SDFF_NP0_"
+            ],
+            "D[1] -> Q[1]": [
+              "$_SDFF_NP1_",
+              "$_SDFF_NP1_",
+              "$_SDFF_NP1_"
+            ]
+          },
+          "counts": {
+            "$_NOT_": 1,
+            "$_SDFF_NP0_": 3,
+            "$_SDFF_NP1_": 3
+          },
+          "pins": {
+            "CK": "clk",
+            "CLR": "!rst",
+            "D": "d",
+            "Q": "q"
+          }
+        }
+      },
+      "wrong_edge": {
+        "events": 12292,
+        "first": [
+          2
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 7934,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93386130063ba1adbe1fb82b02c5d1a2ba9725e508bb77e71f74ded0dd6a8e09",
+          "LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "500d671dd5cf57d13c6afa6cd2943a8a1a7ddeb5e516ca9b912f7b7c2c498cd4",
+        "stale_rejected": true,
+        "trace": "4dc988894c4592100ac608539aaebddf532b837bd993240e2d7f956f772be141",
+        "wiring": {
+          "rejected": true
+        }
+      }
+    },
+    "Tagged": {
+      "blocked_reset": {
+        "events": 4100,
+        "first": [
+          142
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 384,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "eb0394506a4933122c02eccae58964522c24c525b6b813d4c941747d109418d0",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": true,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "rejected": true
+        }
+      },
+      "early": {
+        "events": 4100,
+        "first": [
+          6
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 2819,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "3e59bf2367671dacc2ee9364a7f6762091d807cf407c47efd880ca749f4576fb",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": true,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "rejected": true
+        }
+      },
+      "free_run": {
+        "events": 4100,
+        "first": [
+          34
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 384,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "370625bc73434bfd8203ce585707ffbf77fc46f5eacfe01ca3ff259eec4e2296",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": true,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "rejected": true
+        }
+      },
+      "original": {
+        "events": 4100,
+        "first": [],
+        "leaf": {
+          "cases": 256,
+          "status": "passed"
+        },
+        "mismatches": 0,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "90df996e80c1f5b204f7ccfa58b50ac21a6b1e54e2bb433dd65e80389548ffc4"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": false,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "cell": "LabTagged",
+          "chains": {
+            "D[0] -> Q[0]": [
+              "$_SDFFE_PP0P_",
+              "$_SDFFE_PP0P_"
+            ],
+            "TAG[0] -> TAG_Q[0]": [
+              "$_SDFFE_PP1P_",
+              "$_SDFFE_PP1P_"
+            ]
+          },
+          "counts": {
+            "$_SDFFE_PP0P_": 2,
+            "$_SDFFE_PP1P_": 2
+          },
+          "pins": {
+            "CK": "clk",
+            "CLR": "rst",
+            "D": "d",
+            "EN": "ce",
+            "Q": "q",
+            "TAG": "tag",
+            "TAG_Q": "tag_q"
+          }
+        }
+      },
+      "rerouted": {
+        "events": 4100,
+        "first": [],
+        "leaf": {
+          "cases": 256,
+          "status": "passed"
+        },
+        "mismatches": 0,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "406df7ff4ca5e9c20eb814234522553fb9b73b5aa1f65a1cf2523f40b7cc5d06",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "f2bc9a2e3a8bd4c8a2cf3e4b06b1a2acb0260c86de2e2c6d14e9ba24733450cd"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": true,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "rejected": true
+        }
+      },
+      "swap": {
+        "events": 4100,
+        "first": [
+          98
+        ],
+        "leaf": "E_SIM",
+        "mismatches": 1024,
+        "package": {
+          "Delay3.xdl": "48990691f17cdb1fc186fb870a4975a5b413b3562cbb7501c8d7578f15bacdf5",
+          "LabFalling.v": "93d80360c3c478b352baa0f2bf9c0d8db30c402d9138fbd0163272d86544e664",
+          "LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a",
+          "Logic.xdl": "831ad2fa6ecec3fea7a327a1a71a97970265711441b3f372ebf871a20f63a05d",
+          "TagPipe.xdl": "3160f8a778655b62f81f3cde5fe2f4516e8339a26f8ec91280fa7077acbc03e0",
+          "package.toml": "9f584627ec01e4c592c5a05417424ba3eca26dff8b4f354e5b961064257acc65"
+        },
+        "source": "a8bdca0969e61459eda2e576280aa74b245f4c231b26a11d982dd4f42c0029f5",
+        "stale_rejected": true,
+        "trace": "d44966ff7763d42b6888d7fd2a9d6ccf69907c4baf4fbb1fc4ad93e6d6096336",
+        "wiring": {
+          "rejected": true
+        }
+      }
+    }
+  },
+  "tools": {
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
