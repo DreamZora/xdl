@@ -1,0 +1,19 @@
+module AlarmBank(
+    in pending: uint[11], in enabled: uint[11], in sensor: uint[4],
+    out updated: uint[11], out illegal: bit
+) {
+    let a = bit_at(sensor, 0)
+    let b = bit_at(sensor, 1)
+    let c = bit_at(sensor, 2)
+    let d = bit_at(sensor, 3)
+    let low_pair = cat(!b & a, !b & !a)
+    let group = cat(cat(b & a, b & !a), low_pair)
+    let bottom = (!d & !c) ? group : (group & 0)
+    let middle = (!d & c) ? group : (group & 0)
+    let upper = (d & !c) ? slice(group, 2, 0) : (slice(group, 2, 0) & 0)
+    let hot = cat(upper, cat(middle, bottom))
+    let supported = !d | (!c & (!b | !a))
+    let raised = hot & enabled
+    drive updated = pending | raised
+    drive illegal = !supported
+}

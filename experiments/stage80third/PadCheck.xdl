@@ -1,0 +1,16 @@
+module PadCheck(
+    in reference: uint[55], in sensed: uint[11], in strobe: bit, in fixture: uint[3],
+    out delta: uint[11], out compared: bit
+) {
+    let patterns = reference
+    let a = bit_at(fixture, 0)
+    let b = bit_at(fixture, 1)
+    let c = bit_at(fixture, 2)
+    let first_pair = a ? slice(patterns, 21, 11) : slice(patterns, 10, 0)
+    let next_pair = a ? slice(patterns, 43, 33) : slice(patterns, 32, 22)
+    let last_word = slice(patterns, 54, 44)
+    let pattern = c ? ((a | b) ? (last_word & 0) : last_word) : (b ? next_pair : first_pair)
+    let supported = !c | (!b & !a)
+    drive delta = pattern ^ sensed
+    drive compared = strobe & supported
+}
