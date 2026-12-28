@@ -1,0 +1,526 @@
+{
+  "abandon": {
+    "events": 9348,
+    "hardware": {
+      "gates": {
+        "raw": "0e6df04556a00b2490d85460b48757c61abc64ca2e5405a7bf77bc191f91622f",
+        "synthesized": "2ca9fdc962fbb494eb51c78602ada6b8db48fb29b21e3f901fc535f7c147f212",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "rtlil": {
+        "raw": "d1c949e7b3b7bae9c2db5b7d717f0b60cd26a85dbdbaa83300d2874fe814a1c8",
+        "synthesized": "177cc3f6ee47c2bfef7b43966edd330bea61aaaface693426d205c0a8d95fc3f",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "sv": {
+        "raw": "58d37d2190edc2639f729829986f3d5f9ee262b68d70d8787e6bc43f5c5d0882",
+        "synthesized": "c16728df8fbed7b271344b70199e3e9f3fc385604bf070afadb3b6cf531f39da",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "v": {
+        "raw": "d247db8120b9779eb871cb7824e231c04f666428482c0a31174db64ed78a817b",
+        "synthesized": "e6e2974239cb69f54c0306020f204ea847b92621dddfcb30dcbe7ae5dfc2f2c6",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      }
+    },
+    "inputs": "f0ff982b30fdfd9c27cbbcdb4fbe21c3960dda5271e76f57dadd0caec91746b9",
+    "losses": {
+      "-1": 11,
+      "0": 74,
+      "1": 17,
+      "10": 17,
+      "11": 13,
+      "12": 16,
+      "13": 11,
+      "2": 16,
+      "3": 12,
+      "4": 12,
+      "5": 8,
+      "6": 14,
+      "7": 14,
+      "8": 15,
+      "9": 10
+    },
+    "mode": 3,
+    "samples": "874c77480759dc7d60db66b3dcfc013d8d213e410c719d6ba87a54f908ac75e3",
+    "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+    "stats": {
+      "abandoned_after": 8,
+      "abandoned_before": 24,
+      "accepted": 123,
+      "applied": 99,
+      "completed": 91,
+      "serial_wraps": 15,
+      "total_wraps": 12
+    },
+    "tickets": "3f3e3b1295d88f214071ac911a4f9c4a0336909668e7efcaff5742b88e7e6e2f",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "automatic_abandon": {
+    "differences": 2462,
+    "events": 9348,
+    "first": {
+      "actual": {
+        "abandoned": 1,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 6,
+        "total": 3,
+        "uncertain": 1
+      },
+      "event": 3257,
+      "expected": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 6,
+        "total": 3,
+        "uncertain": 1
+      }
+    },
+    "hardware": {
+      "gates": {
+        "raw": "154561e8bc7fb7bd2f1076f02119ed23f1e4c255faafe82aaec31889153fde14",
+        "synthesized": "93c49ab4676cbf1dc017a396d21956483e3f9b3efc50b38c96d693bf4f03ff9d",
+        "warmup": [
+          "x0xxx0xxxxx",
+          "x0xxx0xxxxx"
+        ]
+      },
+      "rtlil": {
+        "raw": "0bee1a6e25c09150b7a258bf26751e34b0ad1ab5555a6b562eaed1a1db57b233",
+        "synthesized": "cc7d206109bcb6a5a35511890c239b5d6801c0291e1eba70ca2b1578406f06ee",
+        "warmup": [
+          "x0xxx0xxxxx",
+          "x0xxx0xxxxx"
+        ]
+      },
+      "sv": {
+        "raw": "cf1d5914179bdb358cc478c80893cdcd32fca5bfefd9b0f13f74b30f269632c2",
+        "synthesized": "3883bcd8070c5a4c237e2bed930389716b454cb618be7f362df755ed6f59ddea",
+        "warmup": [
+          "x0xxx0xxxxx",
+          "x0xxx0xxxxx"
+        ]
+      },
+      "v": {
+        "raw": "9c34d74eda97b20dc34cdb8b86a1f67ff09abc334c0e7d7024cb7ebefd9839e0",
+        "synthesized": "f47abf13919131aaa16cc9ccdb552df9f90bf09eb195cdc3f85e1d6fb0a94c46",
+        "warmup": [
+          "x0xxx0xxxxx",
+          "x0xxx0xxxxx"
+        ]
+      }
+    },
+    "inputs": "f0ff982b30fdfd9c27cbbcdb4fbe21c3960dda5271e76f57dadd0caec91746b9",
+    "mode": 3,
+    "samples": "86c051d81ebef174cd6811f7afd6b6f9ac82cef567f7d398fd8c172b751bed2d",
+    "source": "46ae8e217fab5e69e075fafde465e5f354114d9dc5da1293f67a9118b400ce7d",
+    "warmup": "x0xxx0xxxxx"
+  },
+  "drain": {
+    "events": 9540,
+    "hardware": {
+      "gates": {
+        "raw": "63b6b40c4b3d97ff1c2e8a0f2a1119c3df1f9e9eac1afbb934fd9fa5447dcf68",
+        "synthesized": "43430a2b8095e6ac88ffb514c420562e34a0254e53c2a59dea44a26dd64ad1ce",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "rtlil": {
+        "raw": "b7cdc4226005671cafd0dcc16afaa21e458c60f375f471bf9e6c572166b223f8",
+        "synthesized": "6e268d489648a55c9b12a2770511dd32c08cae859869b992ec966c3f63099b05",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "sv": {
+        "raw": "52702647842fc402be8cd04ea21dd164c2e3fb42d60c422a6ffd3fb409b1d600",
+        "synthesized": "8a163e1fab36153f0a114eb6a5bc2eca321f3d9307404f26dbb609f7dd15995b",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "v": {
+        "raw": "86cf9de593009dcc22e8b9432c44dc7f57b22eb848a075a723c2a45a174d14b9",
+        "synthesized": "35d21957a2ab0ba6cfa3afa8ca2f2b8e589253c3d5af98c05ce146c80fe824e5",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      }
+    },
+    "inputs": "cd0a07dfa360f5a4d73685bfa85f965dae7e32bd71cca13b2ecac4c2e948fc37",
+    "losses": {
+      "-1": 3,
+      "0": 44,
+      "1": 1,
+      "10": 2,
+      "11": 2,
+      "12": 3,
+      "13": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 1
+    },
+    "mode": 2,
+    "samples": "af6ce49d49396616787a2d14d3c65a2d5cf448e704c4b252486f74aec500e85f",
+    "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+    "stats": {
+      "accepted": 124,
+      "applied": 120,
+      "blocked_after": 2,
+      "blocked_before": 4,
+      "completed": 118,
+      "serial_wraps": 14,
+      "total_wraps": 14
+    },
+    "tickets": "4d6229794f4b71b6663d4e44de7767f3db104d7c1afd5d92c19f358704c8394c",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "forget_commit": {
+    "differences": 5084,
+    "events": 9264,
+    "first": {
+      "actual": {
+        "abandoned": 0,
+        "effect": 1,
+        "ready": 0,
+        "safe": 0,
+        "serial": 4,
+        "total": 4,
+        "uncertain": 0
+      },
+      "event": 3153,
+      "expected": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 4,
+        "total": 4,
+        "uncertain": 0
+      }
+    },
+    "hardware": {
+      "gates": {
+        "raw": "ff55f2841089b27bf905fa74ec0ad97b29dca335bea3ad7e60bd0a7da8f650e2",
+        "synthesized": "15378acf374739bb7e61bdfa242055db8a0d8a58905cc8bc8819d8a837ef6f1a",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "rtlil": {
+        "raw": "c37653a19b4408c43bff707e3434e4aceb8aaff89fba9312e893631166654f21",
+        "synthesized": "7223a38f9113a08f7fbf7c9ed7244160bd6f0cf17c85e1df2ae8b3ff7222d8a3",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "sv": {
+        "raw": "77cab947fb7866e71f027f72ee7f56237408f6e5bedc5ece634c7755ca04d308",
+        "synthesized": "e28bc159f7fa236acb5b60d55d34eac3c358119e054389a1a97adf59538a27d9",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "v": {
+        "raw": "74301c4953b6b73cb280ea3036ce9efdd1eaa2caec92852d5ff4892689c51c25",
+        "synthesized": "e31550866547a0c1846882d332803184668156c9cad7fa14f6fe2864b834b56c",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      }
+    },
+    "inputs": "3a4118d7ba314c5f2b113da94f09f20dc4f1fa5c59782817fdda0310d395d956",
+    "mode": 1,
+    "samples": "cf060b3c10af1bf9da9a0960a25543c923edb2d1fb079bda5f293c73417dd57a",
+    "source": "234e6aad303cc71bc35670e9bcdfa2b3bc5135265684b83f0e74569435289bf7",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "report_idle_early": {
+    "differences": 1556,
+    "events": 9540,
+    "first": {
+      "actual": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 1,
+        "serial": 1,
+        "total": 1,
+        "uncertain": 0
+      },
+      "event": 38,
+      "expected": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 1,
+        "total": 1,
+        "uncertain": 0
+      }
+    },
+    "hardware": {
+      "gates": {
+        "raw": "c399107f98c7120cb43c611015f6370d0f8b674a1e40734be0013599a09ca7ad",
+        "synthesized": "e348b7db5f1e2e09c0266bf10e5d5b1c3a3d3f010014cab11d870c828970f0bd",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "rtlil": {
+        "raw": "0d0c17dbe0ca092aacdd269781b6e6918319a4776e5e9eeb34e757490f06bfdd",
+        "synthesized": "9b1ba2e664c04064e0dc1822b33243cae0c9ded0501e8152a6b0bd56302fc6ee",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "sv": {
+        "raw": "ce3f0ded52cf42103e76aa27944f438a93d8cfe886cc9c1354b1692e553393a4",
+        "synthesized": "cfcc09af3633f267b57d461bf094915a6d1f9d39fd9655ee18fd28f64a2674ea",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "v": {
+        "raw": "10526b1b3b567264382ea2d0c0a8a946d8dccc625361753634e683ed6c2181ca",
+        "synthesized": "e60811d44e9efd910458efeb152a965d96beb17d0381aa69ede0320aee000874",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      }
+    },
+    "inputs": "cd0a07dfa360f5a4d73685bfa85f965dae7e32bd71cca13b2ecac4c2e948fc37",
+    "mode": 2,
+    "samples": "c61c2019206e916681f3f76931cbfc63fb87d1e297d32351a9b65c56f99ff308",
+    "source": "ce61d27ac696d9fc7f84fdad7e80265cd79fc8f53da275664a9f183e20854ea6",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "retain": {
+    "events": 9264,
+    "hardware": {
+      "gates": {
+        "raw": "29678ce22a5795b954afd8428d481c5b03778adb21b1e3f0c5427c575fbd0733",
+        "synthesized": "ffebd7c74803fb57127e38b5fe6cd8306119bcf178047c6cb3916f2b81758c96",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "rtlil": {
+        "raw": "51d6244551edad3ee38c4a3ccef9d6d2c9cabaaf953e0942a7efca1bc6806b7d",
+        "synthesized": "7a665648ff0fddb9abd1de304a6ab45d0f7a6b36b5b5620783fe7b5219bf28fe",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "sv": {
+        "raw": "853b2d4f28b52dc4921dd2f6e91cd2b2aea642047b7c6290c0398fccbe9c71ad",
+        "synthesized": "c4b7e7380b260fa707d7673afde9cede37fd5d83654f4855e8a1efbb16be1079",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "v": {
+        "raw": "5d13e0adb8db54d3c9aba3621321355499656a568dc510be7d800bd848191a40",
+        "synthesized": "5322831aca70d0b48cd3f656a3db456345f6bf617eb8e9732ef73ab9c2366865",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      }
+    },
+    "inputs": "3a4118d7ba314c5f2b113da94f09f20dc4f1fa5c59782817fdda0310d395d956",
+    "losses": {
+      "0": 70,
+      "1": 15,
+      "10": 14,
+      "11": 16,
+      "12": 11,
+      "13": 12,
+      "2": 13,
+      "3": 25,
+      "4": 18,
+      "5": 16,
+      "6": 13,
+      "7": 7,
+      "8": 14,
+      "9": 16
+    },
+    "mode": 1,
+    "samples": "302e76ca9fc974a22eff742a808f5edcdba5c526987ff2a1924a19159fa9a5d0",
+    "source": "cc8d4d1746ecae6293ad753c8e185f67bfaa42bcbb576588fab4081efe5763fc",
+    "stats": {
+      "accepted": 117,
+      "applied": 117,
+      "completed": 117,
+      "serial_wraps": 14,
+      "total_wraps": 14
+    },
+    "tickets": "3c4394d11e093255c7163a52f4a356516f89e763558c3b30308a865c1983d053",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "retry_unknown": {
+    "differences": 631,
+    "events": 9540,
+    "first": {
+      "actual": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 7,
+        "total": 6,
+        "uncertain": 0
+      },
+      "event": 7122,
+      "expected": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 7,
+        "total": 6,
+        "uncertain": 1
+      }
+    },
+    "hardware": {
+      "gates": {
+        "raw": "c4c8a76c7cbba28b4d0a4558b8fc3a1e5cf49b1ca5fc1be5be65820acd2e837b",
+        "synthesized": "c4fe2fc3726fbd2453bbd21c3a129054da4086de3417c080b765c85380450a9d",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "rtlil": {
+        "raw": "56102a2b9fac4535ca12c10b775470b75d4310d5ab95cb97aa61b54729ee2bc0",
+        "synthesized": "f920a3814e9a14453ee973d6f7c2a8e4c845fa627d42a23dd5e8fe9ee7688838",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "sv": {
+        "raw": "bdb97dd5e1d6dc0a30955088d199d82d56778870687f8ccea847f6d6deb6c3a0",
+        "synthesized": "721a77a49aa083ede1bec45253bd2c8d4b234e83b6a796c8d94b3d21788c79dc",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      },
+      "v": {
+        "raw": "a68e7574189dad33f100241a58289339689ee0e204d2c805c44a797cfc9ad6da",
+        "synthesized": "a20e7b590a4c292fe3175628d742a9e5e6fff9ea0840307550bcf6d798b7c33f",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxxx0"
+        ]
+      }
+    },
+    "inputs": "cd0a07dfa360f5a4d73685bfa85f965dae7e32bd71cca13b2ecac4c2e948fc37",
+    "mode": 2,
+    "samples": "03a9cbfd150b9e0c82a2a813b0ca55d499849d185aba0dba9cce5cbf45a13839",
+    "source": "da9e33364d6208200d9c4a3c10aa31ce37981bb4a7bf87a3aa31c48b8ab7de8d",
+    "warmup": "x0xxx0xxxx0"
+  },
+  "skip_effect": {
+    "differences": 7812,
+    "events": 9264,
+    "first": {
+      "actual": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 1,
+        "total": 0,
+        "uncertain": 0
+      },
+      "event": 22,
+      "expected": {
+        "abandoned": 0,
+        "effect": 0,
+        "ready": 0,
+        "safe": 0,
+        "serial": 1,
+        "total": 1,
+        "uncertain": 0
+      }
+    },
+    "hardware": {
+      "gates": {
+        "raw": "5b93b1f7f5e57b69c4f70ee935460839ed41c8ce6b27d7f7b8a57a73cb16d07b",
+        "synthesized": "2a637658c61df9965bfb41e709be5438829ba9657ed5d5da35741fe621d0a28b",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "rtlil": {
+        "raw": "73f95c6812183584aceed6ae15be40879091336055f1c64fcaa22b10d9f6e8bf",
+        "synthesized": "fb856cf8321a72f600bbd6e0e1491186becfb1269f190ecdccd733a2f072a64a",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "sv": {
+        "raw": "b74ea21ca4a86b143548de56d321c550c30899b3a9a97f05b4670bf6a6fd9922",
+        "synthesized": "e35f8f7de7f09e7abe2dd2d4a9b5e9f168985582320d9cc6ae10adcdc1a184b3",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      },
+      "v": {
+        "raw": "cbe06d573c0d030f8366df19ba74f911de6af99ad06f48e98f9d4b8cb7cdde9f",
+        "synthesized": "c2d4d158d76437861e2b18f58b7089ee1a1ec0ff95f5764585bd3d7a45983308",
+        "warmup": [
+          "x0xxx0xxxx0",
+          "x0xxx0xxx00"
+        ]
+      }
+    },
+    "inputs": "3a4118d7ba314c5f2b113da94f09f20dc4f1fa5c59782817fdda0310d395d956",
+    "mode": 1,
+    "samples": "e1e7cfe622e4a541319c05f5ad253d71680944165e3e3151f0c981f18c086093",
+    "source": "acc49ca3ce4efa82c0f6b5fd1ee980c1a9b1fe4a81d01be15d433350131c4ef2",
+    "warmup": "x0xxx0xxxx0"
+  }
+}
