@@ -1,0 +1,1382 @@
+{
+  "cases": {
+    "explicit/1/gates": {
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 158
+      },
+      "mapped": "078957089420ff4bf31823ef3272be4b634b473ea6b00129fa134a550f519428",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 24.74574,
+          "asc": "c63d0e915f296cefc266a0f6d5ca659dd37516426fd83a3c36e3f9f0519c2570",
+          "delay_ps": 40411,
+          "end": "product_SB_LUT4_O_14_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 25923,
+          "seed": 41,
+          "slack_ps": -20411,
+          "start": "x_SB_DFFSR_Q_6_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 52,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 176,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "cbf0e79ba721703412257256f0bee565a6f3d87c9356445dbb2302be04805255",
+      "vectors": "29165c361e5cfd26f06b2c623518932f7392166c6d205f5d580b011f6897031d"
+    },
+    "explicit/1/rtlil": {
+      "cells": {
+        "SB_CARRY": 14,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 151
+      },
+      "mapped": "69ba1ba8a0fc9e7f6d12aa91040583df0377b015857c23f100eb778f28eb37cd",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 44.89741,
+          "asc": "d38a4e7065e1fb6c9e97f5b08ef55bff6eac6cc6480d6361642c04221103a5ae",
+          "delay_ps": 22273,
+          "end": "product_SB_LUT4_O_14_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12327,
+          "seed": 41,
+          "slack_ps": -2273,
+          "start": "x_SB_DFFSR_Q_2_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 44,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "b616292baf529b878dacb45af02d734dca3d1c4ec128896d295cea7417920c1a",
+      "vectors": "29165c361e5cfd26f06b2c623518932f7392166c6d205f5d580b011f6897031d"
+    },
+    "explicit/2/gates": {
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 140
+      },
+      "mapped": "094f6dc5911b7ac9ed82e5749c174dd09d625f0554fdb400459c6e67c917a614",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 30.15954,
+          "asc": "90e158e942a1848239ae45c3acecd2f3d74f70374d544974a814b00f2f5c0cb8",
+          "delay_ps": 33157,
+          "end": "product_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 21210,
+          "seed": 41,
+          "slack_ps": -13157,
+          "start": "x_SB_DFFSR_Q_6_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 54,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 158,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "85a6cafe409a2c749f53df021ca6d39b1140b480b365688087a666e286de9217",
+      "vectors": "dacd805ebb39e9c4a7ad7d700420594737ddd79980e16528a37abb3c0b01516e"
+    },
+    "explicit/2/recover": {
+      "cells": {
+        "SB_CARRY": 12,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 137
+      },
+      "mapped": "e8c72f5ee4c030a1dc86d0c3727ea5d298360488267e1acf5ac225c6b93be5ec",
+      "proofs": {
+        "gates": "5ea2ed620da724b5312b9cdfb8cd3fdc0d0e766d6a49c0f661fc22bb00c829ca",
+        "rtlil": "980512cedf4b6772b23f89acd622ce56c1d48275810d67ce6524b128aed6b4cb"
+      },
+      "runs": {
+        "default": {
+          "achieved_mhz": 46.93954,
+          "asc": "8817093f28ac9701eddfd1730f7333b07728733131256f2046a7a8839731ba9c",
+          "delay_ps": 21304,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12510,
+          "seed": 41,
+          "slack_ps": -1304,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed1": {
+          "achieved_mhz": 52.40541,
+          "asc": "4557957687689720eee16feb3268944c67fee459a995be4899232beeb15c144a",
+          "delay_ps": 19082,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 10566,
+          "seed": 1,
+          "slack_ps": 918,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed10": {
+          "achieved_mhz": 50.68424,
+          "asc": "ec178b5071ed783baffdbad06d58d0ba82f1e4d538f218a25b0e8d9ded1f1308",
+          "delay_ps": 19730,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 10,
+          "slack_ps": 270,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed2": {
+          "achieved_mhz": 51.69027,
+          "asc": "67cfdc81facec11403ba2e4d74c86da01438bbd444d8a989137325d7e90de580",
+          "delay_ps": 19346,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 2,
+          "slack_ps": 654,
+          "start": "x_SB_DFFSR_Q_7_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed3": {
+          "achieved_mhz": 49.20049,
+          "asc": "984bdec564d40c57855059e4a7a54b5e656a76cd15df32baac3bd6672bf0e2bc",
+          "delay_ps": 20325,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 3,
+          "slack_ps": -325,
+          "start": "x_SB_DFFSR_Q_3_DFFLC",
+          "starttemp": 100,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed4": {
+          "achieved_mhz": 50.24368,
+          "asc": "e8752b76b1fd6dbcc92fb1c50d3a1083dad737ed65d1f654c6de440061826aca",
+          "delay_ps": 19903,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11109,
+          "seed": 4,
+          "slack_ps": 97,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed41": {
+          "achieved_mhz": 52.3341,
+          "asc": "c0ff0acd6eb136a5658b90a42f578a16f5cc500cf8a61bac2ce376b55c43f121",
+          "delay_ps": 19108,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 10671,
+          "seed": 41,
+          "slack_ps": 892,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed5": {
+          "achieved_mhz": 50.24368,
+          "asc": "9f5e6a9cea0c15be8806d27223c14ec8be90454767411859da6f3127fe1f88f6",
+          "delay_ps": 19903,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11109,
+          "seed": 5,
+          "slack_ps": 97,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed6": {
+          "achieved_mhz": 49.35834,
+          "asc": "c557cfe1a11074484e14ac661c1cb044113ad3d9bb3ea2a9389cfa532f3d569e",
+          "delay_ps": 20260,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 6,
+          "slack_ps": -260,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed7": {
+          "achieved_mhz": 49.35834,
+          "asc": "88e66250e3e78e99b562e49f55c6a5462f1ddd8030fc1333aab31bc5a13ba961",
+          "delay_ps": 20260,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 7,
+          "slack_ps": -260,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed8": {
+          "achieved_mhz": 50.7872,
+          "asc": "f1293a4babac1e37ad505529e79e3bfca7df751992b0f0fccbf8c930b378c10e",
+          "delay_ps": 19690,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 8,
+          "slack_ps": 310,
+          "start": "one0_SB_DFFSR_Q_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed9": {
+          "achieved_mhz": 52.26299,
+          "asc": "654ae7fac31211f60fe594a834dcf00c2d3d37492b1a7f916180dee018cd1bff",
+          "delay_ps": 19134,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 10671,
+          "seed": 9,
+          "slack_ps": 866,
+          "start": "x_SB_DFFSR_Q_3_DFFLC",
+          "starttemp": 100,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 156,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "85a6cafe409a2c749f53df021ca6d39b1140b480b365688087a666e286de9217",
+      "vectors": "dacd805ebb39e9c4a7ad7d700420594737ddd79980e16528a37abb3c0b01516e"
+    },
+    "explicit/2/rtlil": {
+      "cells": {
+        "SB_CARRY": 12,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 134
+      },
+      "mapped": "027978ac55af093040aad2baccc8d78465b592a04b2a76604f7337032a25d0d6",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 50.27905,
+          "asc": "3e2727744fa2474c5cba239d7a44eb9f1fb78170316db79d88e782e5f4a7e0be",
+          "delay_ps": 19889,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11757,
+          "seed": 41,
+          "slack_ps": 111,
+          "start": "x_SB_DFFSR_Q_7_DFFLC",
+          "starttemp": null,
+          "status": "pass",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed1": {
+          "achieved_mhz": 48.4731,
+          "asc": "a579f8a043ed55e7ab8255e2873d38ef464e855b82878d25f0a759cad383cacc",
+          "delay_ps": 20630,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 1,
+          "slack_ps": -630,
+          "start": "x_SB_DFFSR_Q_2_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed10": {
+          "achieved_mhz": 49.91265,
+          "asc": "15cbc0fd78f596a5942f6bdca0fc3b2579d40a9d866c2a67e0de5fa751b2496d",
+          "delay_ps": 20035,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 10,
+          "slack_ps": -35,
+          "start": "x_SB_DFFSR_Q_1_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed2": {
+          "achieved_mhz": 49.4878,
+          "asc": "d0a675d37ecbe6bb05c3c1751401d0bc6a0db1955e5134f448fbfaae3eff37c6",
+          "delay_ps": 20207,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 2,
+          "slack_ps": -207,
+          "start": "s1_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed3": {
+          "achieved_mhz": 47.08541,
+          "asc": "cebe55a263365a9c47e4fe7291c855650de1e96aa3b6783e55816e37e68740d9",
+          "delay_ps": 21238,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 13053,
+          "seed": 3,
+          "slack_ps": -1238,
+          "start": "s1_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed4": {
+          "achieved_mhz": 49.61548,
+          "asc": "116b959749c56a7f294ede39a5db28770857cdefca301f3c6cc50b4777e4ae73",
+          "delay_ps": 20155,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11109,
+          "seed": 4,
+          "slack_ps": -155,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed5": {
+          "achieved_mhz": 49.26351,
+          "asc": "01642b40047e7e7da97015ac2e39328110e446abc2694078733c75c77df3f64f",
+          "delay_ps": 20299,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 5,
+          "slack_ps": -299,
+          "start": "s1_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed6": {
+          "achieved_mhz": 47.34624,
+          "asc": "4465618942a4b5f2dbb34ca83d59134a0befe2e009a67bbd94feed0f7fb61bbf",
+          "delay_ps": 21121,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12300,
+          "seed": 6,
+          "slack_ps": -1121,
+          "start": "x_SB_DFFSR_Q_1_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed7": {
+          "achieved_mhz": 49.98001,
+          "asc": "03ed218b931e89d9365da007e9238279e9344829efb7542569f69543dcd54bb2",
+          "delay_ps": 20008,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 7,
+          "slack_ps": -8,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed8": {
+          "achieved_mhz": 48.32085,
+          "asc": "dc16271b3ec0d2084df178eb0dda6982642e4f89654a7096964289a3b05236a7",
+          "delay_ps": 20695,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12510,
+          "seed": 8,
+          "slack_ps": -695,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed9": {
+          "achieved_mhz": 47.83087,
+          "asc": "bfd8ef54f2caaae914f8bb670e2dbd3400ff2f7b143b9f673490922cefa6fe6b",
+          "delay_ps": 20907,
+          "end": "product_SB_LUT4_O_12_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 13053,
+          "seed": 9,
+          "slack_ps": -907,
+          "start": "x_SB_DFFSR_Q_5_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 46,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 153,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "ed891920bdf7473eafee4f2293a4106ee542df06231e13d9312406b503818ac8",
+      "vectors": "dacd805ebb39e9c4a7ad7d700420594737ddd79980e16528a37abb3c0b01516e"
+    },
+    "folded/1/gates": {
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 161
+      },
+      "mapped": "0ac8c10f7b88b75601307ec2214d20fe5a2589b5ec03a8bc9c0a352e55aa2f32",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 27.90801,
+          "asc": "963352e7c76a8913ed1bc3f638117bdf3ff94fa27009b178ebd318abd39291c6",
+          "delay_ps": 35832,
+          "end": "one0_SB_LUT4_I3_O_SB_LUT4_O_13_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 22323,
+          "seed": 41,
+          "slack_ps": -15832,
+          "start": "s1_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 55,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 179,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "632f6ccad1d66756fef06229f39dc929d257d640253327eb95612649a6ef757c",
+      "vectors": "29165c361e5cfd26f06b2c623518932f7392166c6d205f5d580b011f6897031d"
+    },
+    "folded/1/recover": {
+      "cells": {
+        "SB_CARRY": 12,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 150
+      },
+      "mapped": "279cf7824767fab5536781162f9e55b44319ff9d368e6adc9c8694dc98f56494",
+      "proofs": {
+        "gates": "5ea2ed620da724b5312b9cdfb8cd3fdc0d0e766d6a49c0f661fc22bb00c829ca",
+        "rtlil": "980512cedf4b6772b23f89acd622ce56c1d48275810d67ce6524b128aed6b4cb"
+      },
+      "runs": {
+        "default": {
+          "achieved_mhz": 44.71472,
+          "asc": "c7a444027efb6d6baadda9b06ca990a3344fba6e67d01d44ba28fba248a22f3e",
+          "delay_ps": 22364,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12948,
+          "seed": 41,
+          "slack_ps": -2364,
+          "start": "x_SB_DFFSR_Q_1_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed1": {
+          "achieved_mhz": 48.4731,
+          "asc": "0e8ad2faf19793f6f0752ec8bde09560b035cb4d9c19c5d0f482719707683b3d",
+          "delay_ps": 20630,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 1,
+          "slack_ps": -630,
+          "start": "x_SB_DFFSR_Q_1_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed10": {
+          "achieved_mhz": 49.45599,
+          "asc": "44c638da9a8a2703f79320e6cc988d4114dc377d9a493c608c8b07e506ac94fc",
+          "delay_ps": 20220,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 10,
+          "slack_ps": -220,
+          "start": "x_SB_DFFSR_Q_6_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed2": {
+          "achieved_mhz": 46.70497,
+          "asc": "d0b9a6422a0c2cf5b26399b78f829c2063b2f8392903ffef446bcac54738ff91",
+          "delay_ps": 21411,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12405,
+          "seed": 2,
+          "slack_ps": -1411,
+          "start": "x_SB_DFFSR_Q_6_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed3": {
+          "achieved_mhz": 48.78525,
+          "asc": "19caed9ed8903d1a9e232626089d41978e3431479f7669d96a00787e9d51d0e9",
+          "delay_ps": 20498,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 3,
+          "slack_ps": -498,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed4": {
+          "achieved_mhz": 48.41208,
+          "asc": "a7a0d00ffe627236e500c53f936d5f3932f273b92619aeacd593644a29e16f9a",
+          "delay_ps": 20656,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11319,
+          "seed": 4,
+          "slack_ps": -656,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed41": {
+          "achieved_mhz": 50.11275,
+          "asc": "bd428924aac3fa35c51474969b4f99059f16588a9487a99bf18df99c367ddc88",
+          "delay_ps": 19955,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 10671,
+          "seed": 41,
+          "slack_ps": 45,
+          "start": "x_SB_DFFSR_Q_3_DFFLC",
+          "starttemp": 200,
+          "status": "pass",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed5": {
+          "achieved_mhz": 48.53662,
+          "asc": "c7c4d9a683adc94c1659fe693adf4983d720bdcf80c9bbff3b7c9093512c01f6",
+          "delay_ps": 20603,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 5,
+          "slack_ps": -603,
+          "start": "x_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed6": {
+          "achieved_mhz": 46.64614,
+          "asc": "9a8d90a1bf4e3a596cd527d43d187bc00df167f3037895eb702ec4976df95288",
+          "delay_ps": 21438,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12405,
+          "seed": 6,
+          "slack_ps": -1438,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed7": {
+          "achieved_mhz": 48.84721,
+          "asc": "f53bceabce53c25476941207111ce1f24d6d1861ea96d2f0fb87c03119f2fd7e",
+          "delay_ps": 20472,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 7,
+          "slack_ps": -472,
+          "start": "s1_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed8": {
+          "achieved_mhz": 46.21713,
+          "asc": "4a6dbc2ec9246d19dc20eaf4e385d16d239b82366bf6c569c5ae8e74c89110bd",
+          "delay_ps": 21637,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12300,
+          "seed": 8,
+          "slack_ps": -1637,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed9": {
+          "achieved_mhz": 48.44257,
+          "asc": "4db009cac7662070712de2d0464d01307c84e49e344c6bc367e6da1c2d0869bf",
+          "delay_ps": 20643,
+          "end": "u2_SB_LUT4_O_1_I2_SB_LUT4_I3_O_SB_LUT4_I1_O_SB_LUT4_O_11_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 9,
+          "slack_ps": -643,
+          "start": "x_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 168,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "632f6ccad1d66756fef06229f39dc929d257d640253327eb95612649a6ef757c",
+      "vectors": "29165c361e5cfd26f06b2c623518932f7392166c6d205f5d580b011f6897031d"
+    },
+    "folded/1/rtlil": {
+      "cells": {
+        "SB_CARRY": 12,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 152
+      },
+      "mapped": "77123604a148d1d6333a731569760da4a50a654cea346de22daa3877239db57c",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 47.91796,
+          "asc": "16884e1cabb0693c7cb1ca355fc2535999d2d73ec4042f7d282da180c5819807",
+          "delay_ps": 20869,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 41,
+          "slack_ps": -869,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed1": {
+          "achieved_mhz": 47.76918,
+          "asc": "79204b109e7b8fc4aea060f8add77364f94ab6a3432ecfbfe95256fe60099ee3",
+          "delay_ps": 20934,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11862,
+          "seed": 1,
+          "slack_ps": -934,
+          "start": "y_SB_DFFSR_Q_2_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed10": {
+          "achieved_mhz": 48.62867,
+          "asc": "fe233bb5e38d4f41955693cbd61b9daf1cff8bee46074bed548bd36d01828cbe",
+          "delay_ps": 20564,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11109,
+          "seed": 10,
+          "slack_ps": -564,
+          "start": "x_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed2": {
+          "achieved_mhz": 48.62867,
+          "asc": "32293546dbcb0b9607db7bd297050d7255005b857137f4dcd793aa0fb1f56490",
+          "delay_ps": 20564,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 2,
+          "slack_ps": -564,
+          "start": "x_SB_DFFSR_Q_3_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed3": {
+          "achieved_mhz": 45.88208,
+          "asc": "c53ebabb70361345724a9a03f008ee8907764da897c58ed1582038d9d46033cb",
+          "delay_ps": 21795,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12948,
+          "seed": 3,
+          "slack_ps": -1795,
+          "start": "x_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed4": {
+          "achieved_mhz": 48.38163,
+          "asc": "46114033a279e6c7626d05396b8673c21a876e8179329fa8824dbd24aaf848ef",
+          "delay_ps": 20669,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 4,
+          "slack_ps": -669,
+          "start": "x_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed41": {
+          "achieved_mhz": 50.17813,
+          "asc": "cf9f0278b70a1f7a15ed540e07133efa3be50bf4b17666f7142e729876f56e19",
+          "delay_ps": 19929,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 0,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 41,
+          "slack_ps": 71,
+          "start": "s0_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "pass",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed5": {
+          "achieved_mhz": 49.29508,
+          "asc": "d0c7963565efa34bd50a7bd29ed69a53890424203d08c7c264d27e987be9c4f1",
+          "delay_ps": 20286,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 5,
+          "slack_ps": -286,
+          "start": "x_SB_DFFSR_Q_2_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed6": {
+          "achieved_mhz": 47.91796,
+          "asc": "021e8ae2ae1656f2a2e6b87ee4852d3cba61e3dbb2d4289107ace570b026ddf0",
+          "delay_ps": 20869,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 6,
+          "slack_ps": -869,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed7": {
+          "achieved_mhz": 48.1626,
+          "asc": "bd71cad074b81438d12fb54be39e3670add398df08fcf756402af5828afe81cd",
+          "delay_ps": 20763,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 12300,
+          "seed": 7,
+          "slack_ps": -763,
+          "start": "s0_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed8": {
+          "achieved_mhz": 48.25789,
+          "asc": "467da0e60fac900b916d36c671c765be2adcc16042c19b04b03fff6a7b8d005e",
+          "delay_ps": 20722,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11319,
+          "seed": 8,
+          "slack_ps": -722,
+          "start": "s3_SB_DFFSR_Q_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        },
+        "seed9": {
+          "achieved_mhz": 48.31852,
+          "asc": "fef2e02e3c98cea9b9b4456967b3ed20821e67e817d845de330dd99f46a75ce7",
+          "delay_ps": 20696,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 9,
+          "slack_ps": -696,
+          "start": "x_SB_DFFSR_Q_1_DFFLC",
+          "starttemp": 200,
+          "status": "fail",
+          "timed_pins": 47,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 170,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "5e540c3e71c234ffef2d3e262aafbe85d67d08a3cdda17db7f78be96fe052a3b",
+      "vectors": "29165c361e5cfd26f06b2c623518932f7392166c6d205f5d580b011f6897031d"
+    },
+    "folded/2/gates": {
+      "cells": {
+        "SB_DFFSR": 32,
+        "SB_LUT4": 142
+      },
+      "mapped": "97cd1ef37ccd6ffd4f213a17f835f468539318a5f5807783e45e6beabef0b486",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 33.56268,
+          "asc": "2948f9d862728cef7d50219bb9c9f942b700da3d6e5a88c1bcfe89c5c747036e",
+          "delay_ps": 29795,
+          "end": "one0_SB_LUT4_I3_O_SB_LUT4_O_10_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 18696,
+          "seed": 41,
+          "slack_ps": -9795,
+          "start": "x_SB_DFFSR_Q_4_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 57,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 160,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "3705ecbd6178b6e1117e2c566787f8b5b263be7fbfe78418e51ee6747f350263",
+      "vectors": "dacd805ebb39e9c4a7ad7d700420594737ddd79980e16528a37abb3c0b01516e"
+    },
+    "folded/2/rtlil": {
+      "cells": {
+        "SB_CARRY": 10,
+        "SB_DFFSR": 32,
+        "SB_LUT4": 139
+      },
+      "mapped": "1cbb9b7b519b26526d61f8d759788ce1c22c7b09729fcef54d32723a9bd30bbd",
+      "proofs": {},
+      "runs": {
+        "default": {
+          "achieved_mhz": 48.69023,
+          "asc": "98370e108a9b5dec69d29c72edb22c675d6c6d1cb6a5633550c608f18276cfcb",
+          "delay_ps": 20538,
+          "end": "u2_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_O_7_LC",
+          "exit_code": 1,
+          "inputs": 16,
+          "outputs": 16,
+          "reset": 32,
+          "routing_ps": 11214,
+          "seed": 41,
+          "slack_ps": -538,
+          "start": "s2_SB_DFFSR_Q_DFFLC",
+          "starttemp": null,
+          "status": "fail",
+          "timed_pins": 50,
+          "timed_registers": 16,
+          "used": {
+            "ICESTORM_LC": 157,
+            "SB_GB": 2,
+            "SB_IO": 34
+          }
+        }
+      },
+      "samples": 65546,
+      "source": "fcf1bb7f576a88b1c1699602491c23e78dd6fcfdd2733d4ea7ec4e809286a8f2",
+      "vectors": "dacd805ebb39e9c4a7ad7d700420594737ddd79980e16528a37abb3c0b01516e"
+    }
+  },
+  "inputs": {
+    "adder": "ee590a9843e865dcdb23d1ad3ee428d451eb9c4bbceea88ce79641380051c60d",
+    "baseline": "097ef2a6545bbc37d57eeb0ed4d6ccaea12b6a3810d25a41af179c0e54d396cc",
+    "bench": "175a6c70daf23976ef4e4c54d11955d20a55102347462faaddf2946dc7fa42d5",
+    "explicit": "999645bbce74cd3753b2f20643db46faa7fc88d05a8dc4905984cb91393a29ab",
+    "folded": "cca3289e07ee9bd39e3fb4a491de2811375dd52baf51442aa89a60778b0bc6d9"
+  },
+  "tools": {
+    "chipdb": "ef3d16940fad12cb3eb5104adf2fde4d2a3e43039b954e300689dfad9c2146f2",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "xdl": "363ed866f22b36f400daaa6796d795e18b4b121127d416fcfdf74a7690182cdb",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
