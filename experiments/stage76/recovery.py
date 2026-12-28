@@ -61,7 +61,35 @@ def project(t, cache, create):
     return first.artifacts, first.report["units"]["@root"]["state"], {k: v["code"] for k, v in faults.items()}
 
 
-def extension(t, create):
+def token(text, pin):
+    row = text.splitlines()[pin["line"] - 1]
+    return row[pin["column"] - 1:pin["end_column"] - 1]
+
+
+def positions(instances, logical, physical, expected):
+    """Keep V1 logical coordinates unchanged. Check the new view on its own emitted RTL."""
+    views = {}
+    for path, site in instances.items():
+        refs = site["connections"]
+        extra = site.pop("bound_connections", None)
+        require((extra is not None) == expected, f"wrong binding view: {path}")
+        if extra is not None:
+            require(extra.keys() == refs.keys(), "missing physical connection")
+            views[path] = extra
+        for port, ref in refs.items():
+            for lang in ("sv", "v"):
+                pin = ref[lang]
+                require(token(logical[lang], pin) == pin["name"] == port, f"wrong logical pin: {port}")
+                if extra is not None:
+                    bound = extra[port][lang]
+                    require(token(physical[lang], bound) == bound["name"] == port
+                            and bound["line"] != pin["line"], f"wrong bound pin: {port}")
+    count = sum(len(pins) for pins in views.values()) * 2
+    require(count == (24 if expected else 0), "wrong physical pin count")
+    return dict(positions=count, sha256=fingerprint(views) if views else None)
+
+
+def extension(t, create, expected):
     ext = ("--extension", "bank/local")
     lock = t.app / "bank.lock"
     if create:
@@ -80,9 +108,12 @@ def extension(t, create):
             and {k: v["binding"] for k, v in binding["instances"].items()}
             == {"Bank.choose": "local.cells.gate", "Bank.left.stage": "local.cells.reg",
                 "Bank.right.stage": "local.cells.reg"}, "extension bindings")
+    logical, physical = {}, {}
     for fmt in ("sv", "v"):
-        rtl = t.run(f"bank-{fmt}", *args, "--device", "lab", "--emit", fmt)
+        logical[fmt] = t.run(f"logical-{fmt}", *args, "--emit", fmt)
+        physical[fmt] = rtl = t.run(f"bank-{fmt}", *args, "--device", "lab", "--emit", fmt)
         require(sha256(rtl.encode()).hexdigest() == binding["sha256"]["bound." + fmt], "different bound RTL")
+    view = positions(binding["instances"], logical, physical, expected)
     model = t.app / "bank/local/LabReg.v"
     frozen = digest(lock)
     with edit(model, model.read_bytes() + b"\n"):
@@ -97,7 +128,9 @@ def extension(t, create):
     normalized = json.dumps(binding, sort_keys=True)
     for path in sources:
         normalized = normalized.replace(json.dumps(path), json.dumps(path.removeprefix(str(t.app) + "/")))
-    return dict(lock=frozen, binding=fingerprint(json.loads(normalized)), trace=fingerprint(trace), stale="E_LOCK")
+    common = dict(lock=frozen, binding=fingerprint(json.loads(normalized)), trace=fingerprint(trace),
+                  logical=fingerprint(logical), stale="E_LOCK")
+    return common, view
 
 
 def processes(t):

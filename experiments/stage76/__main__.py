@@ -56,7 +56,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
     before = inventory(t.app)
     create = old_project is None
     built, state, faults = project(t, cache, create)
-    binding = extension(t, create)
+    binding, added = extension(t, create, kit["version"] == "xdl 1.0.0-rc.1")
     signals = artifacts(t, built)
     behavior = simulation(t, events)
     current = capture(t, kit["version"])
@@ -71,7 +71,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
         error = json.loads(t.run("changed-image", "--replay-bundle", live, "--verify-files", code=1))
         require(error["diagnostic"]["code"] == "E_STALE", error)
     require(replay(t, live, current, "restored") == "reproduced", "restored capture did not reproduce")
-    result = dict(compiler=kit["compiler"], cache=state, previous=replay_status,
+    result = dict(compiler=kit["compiler"], added=added, cache=state, previous=replay_status,
                   bundle=digest(live), catalog=catalog(t), behavior=behavior, outputs=signals,
                   failures=faults, binding=binding, diagnostic=current["diagnostic"], tools=processes(t))
     after = inventory(t.app)
@@ -85,6 +85,7 @@ def trial(t, kit, cache, old_project, previous, preflight):
 
 def compare(records, kits):
     base = records["baseline"]
+    variable = {"compiler", "cache", "previous", "bundle", "added"}
     for name in PHASES:
         current = records[name]
         old = name in ("baseline", "rollback")
@@ -96,11 +97,12 @@ def compare(records, kits):
         require(current["previous"] == expected, f"missing archive check: {name}")
         reuse = name == "rollback" or (name == "upgrade" and kits["old"]["compiler"] == kits["new"]["compiler"])
         require(current["cache"] == ("reused" if reuse else "rebuilt"), f"unexpected cache: {name}")
-        require(current["bundle"] == records["baseline" if old else "fresh"]["bundle"],
-                f"non-reproducible capture: {name}")
+        twin = records["baseline" if old else "fresh"]
+        require(current["bundle"] == twin["bundle"] and current["added"] == twin["added"],
+                f"non-reproducible capture or bound coordinates: {name}")
         different = {k for k in set(current) | set(base) if base.get(k) != current.get(k)}
-        require(not (different - {"compiler", "cache", "previous", "bundle"}), (name, different))
-    return {k: base[k] for k in base if k not in {"compiler", "cache", "previous", "bundle"}}
+        require(not (different - variable), (name, different))
+    return {k: base[k] for k in base if k not in variable}
 
 
 def run(old, compiler, out, preflight=False):
