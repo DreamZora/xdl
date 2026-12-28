@@ -1,6 +1,7 @@
 """Offline replay of both latency summaries and fixture checksums."""
 from hashlib import sha256
 import json
+from itertools import permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,6 +10,7 @@ from xdl_tools.project import digest
 from .__main__ import ROUNDS, schedule, summarize
 from .fixture import sources
 from .probe import BASE
+from . import isolate
 
 
 class Archive(unittest.TestCase):
@@ -16,6 +18,13 @@ class Archive(unittest.TestCase):
         root = Path(__file__).resolve().parent
         initial = self.validate(root / "binding")
         scoped = self.validate(root / "scopes")
+        extra = json.loads((root / "scopes" / "first-error.json").read_text())
+        self.assertEqual(extra["compiler"], scoped["compilers"]["new"])
+        self.assertEqual(extra["diagnostic"], scoped["proof"]["roots"]["error"])
+        batches = extra["batches"]
+        self.assertEqual([tuple(b) for b in batches], list(permutations(isolate.MODES))*2)
+        self.assertTrue(all(len(v) == 8 and min(v) > 0 for b in batches for v in b.values()))
+        self.assertEqual(isolate.summarize(batches), extra["us"])
         self.assertEqual(initial["proof"], scoped["proof"])
         self.assertEqual(initial["inputs"], scoped["inputs"])
         self.assertEqual(initial["compilers"]["old"], scoped["compilers"]["old"])
