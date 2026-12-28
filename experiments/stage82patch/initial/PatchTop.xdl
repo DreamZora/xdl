@@ -1,0 +1,26 @@
+module PatchTop(
+    in clk: clock, in rst: bit,
+    in wr_valid: bit, in wr_addr: uint[3], in wr_data: uint[12], in wr_mask: uint[12],
+    in rd_valid: bit, in rd_addr: uint[3], in rd_tag: uint[3], in rsp_ready: bit,
+    out wr_ready: bit, out rd_ready: bit,
+    out rsp_valid: bit, out rsp_error: bit, out rsp_tag: uint[3], out rsp_data: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        inst flow = PatchFlow(
+            clk = clk, rst = rst, rd_valid = rd_valid, rd_tag = rd_tag,
+            rd_error = rd_addr >= 6, rsp_ready = rsp_ready
+        )
+        inst bank = PatchBank(
+            clk = clk, rst = rst, wr_valid = wr_valid, wr_addr = wr_addr,
+            wr_data = wr_data, wr_mask = wr_mask,
+            rd_addr = rd_addr, rd_enable = flow.accept
+        )
+
+        drive wr_ready = !rst
+        drive rd_ready = flow.rd_ready
+        drive rsp_valid = flow.rsp_valid
+        drive rsp_error = flow.rsp_error
+        drive rsp_tag = flow.rsp_tag
+        drive rsp_data = flow.rsp_valid ? bank.word : 0
+    }
+}

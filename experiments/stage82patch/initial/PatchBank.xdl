@@ -1,0 +1,14 @@
+module PatchBank(
+    in clk: clock, in rst: bit,
+    in wr_valid: bit, in wr_addr: uint[3], in wr_data: uint[12], in wr_mask: uint[12],
+    in rd_enable: bit, in rd_addr: uint[3],
+    out word: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[12] depth 6
+        // The read register holds stalled data. Out-of-range reads give zero.
+        port snapshot = read_old(cells, rd_addr, rd_enable)
+        write cells(wr_addr, wr_data, wr_valid, wr_mask)
+        drive word = snapshot
+    }
+}
