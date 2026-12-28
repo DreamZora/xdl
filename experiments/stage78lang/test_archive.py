@@ -54,6 +54,21 @@ class Frozen(unittest.TestCase):
         flags = sum((Counter(row["coverage"]) for row in rows), Counter())
         self.assertEqual([flags[f"changed_{bit}"] for bit in "01x"], [3072, 784, 8])
 
+    def test_same_program_with_repaired_library(self):
+        fixed = json.loads((HERE/"fixed.json").read_bytes())
+        validate(fixed, False)
+        merged = "trial/XMaskMerge.xdl"
+        expected = deepcopy(self.data)
+        expected["identity"]["library"][merged] = (
+            "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf")
+        for w in WIDTHS:
+            name = f"Masked-{w}"
+            for key in ("differences", "outputs", "rtl", "status"):
+                replacement = fixed["cases"][name][key]
+                self.assertNotEqual(expected["cases"][name][key], replacement)
+                expected["cases"][name][key] = replacement
+        self.assertEqual(expected, fixed)
+
     def test_minimal(self):
         rows, _ = vectors("Masked", 1)
         file = [json.loads(line)["inputs"] for line in (HERE/"one.jsonl").read_text().splitlines()]
