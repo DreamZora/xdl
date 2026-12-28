@@ -27,6 +27,7 @@ CONTROLS = {"we": COLUMNS[16], "rst": COLUMNS[17], "waddr[0]": COLUMNS[18],
 def mask_checks(depth, lanes, masks, enable):
     # Physical writes are 256 x 16 in both cases. For 512 x 8 reads, bit 0
     # of the logical address chooses one member of each adjacent lane pair.
+    require(len(masks) == len(lanes) == 16, "physical write port width")
     group = 0
     for channel, bit in enumerate(lanes):
         active = CONTROLS[f"mask[{bit}]"] & CONTROLS["we"] & ~CONTROLS["rst"]
@@ -128,8 +129,12 @@ def decode(raw):
         fields = re.findall(r"\.(INIT_[0-9A-F])\(256'h([a-f0-9]{64})\)", init)
         require(tuple(k for k, _ in fields) == FIELDS and site not in blocks, "decoded INIT coverage")
         controls = dict(re.findall(r"\.(READ_MODE|WRITE_MODE)\((\d)\)", init))
-        ports = {k: values.strip("{}").split(", ")[::-1]
-                 for k, values in re.findall(r"\.(\w+)\(([^)]+)\)", nets)}
+        pairs = re.findall(r"\.(\w+)\(([^)]+)\)", nets)
+        ports = {k: values.strip("{}").split(", ")[::-1] for k, values in pairs}
+        widths = dict(WADDR=11, RADDR=11, MASK=16, WDATA=16, RDATA=16,
+                      WE=1, WCLKE=1, WCLK=1, RE=1, RCLKE=1, RCLK=1)
+        require(len(pairs) == len(widths) and {k: len(v) for k, v in ports.items()} == widths,
+                "decoded pin coverage")
         blocks[site] = (dict(fields), controls, ports)
     require(len(blocks) == raw.count("SB_RAM40_4K #("), "missing decoded block")
     return blocks
@@ -168,7 +173,8 @@ def raw_pins(raw, routed, pcf):
     def check(physical, decoded, read_enable, depth):
         expected = {k: [drivers[b] for b in physical[k]] for k in ("MASK", "WDATA", "WADDR", "WCLKE")}
         for key, nets in expected.items():
-            require(list(map(resolved, nets)) == list(map(resolved, decoded[key])), f"decoded {key} pin order {nets} {decoded[key]}")
+            require(list(map(resolved, nets)) == list(map(resolved, decoded[key])),
+                    f"decoded {key} pin order {nets} {decoded[key]}")
         shift = int(depth == 512)
         address = list(range(shift, 8+shift)) + ([0] if shift else [])
         require(decoded["RADDR"] == [pcf[f"raddr[{i}]"] for i in address] + ["1'b0"]*(3-shift),
@@ -185,6 +191,7 @@ def raw_pins(raw, routed, pcf):
 
 
 def verify_fields(fields, depth, lanes, source):
+    require(set(fields) == set(FIELDS), "incomplete INIT fields")
     reverse = {}
     for field, values in fields.items():
         base = 16 * int(field[-1], 16)
