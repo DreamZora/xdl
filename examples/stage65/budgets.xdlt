@@ -1,0 +1,17 @@
+timing for RestartMeter {
+    clock tx_clk = 10ns
+    clock rx_clk = 20ns
+    reset tx_rst relative rising(tx_clk) min 100ps max 0.2ns
+    reset rx_rst relative rising(rx_clk) min 0.1ns max 200ps
+    input offer relative rising(tx_clk) min 0.1ns max 0.2ns
+    input take relative rising(rx_clk) min 0.1ns max 0.2ns
+    input tx_restart relative rising(tx_clk) min 0.1ns max 0.2ns
+    input rx_restart relative rising(rx_clk) min 0.1ns max 0.2ns
+    output tx_busy relative rising(tx_clk) min -0.05ns max 0.15ns
+    output rx_busy relative rising(rx_clk) min -0.05ns max 0.15ns
+    output ready relative rising(tx_clk) min -0.05ns max 0.15ns
+    output pending relative rising(rx_clk) min -0.05ns max 0.15ns
+    output sent relative rising(tx_clk) min -0.05ns max 0.15ns
+    output queued relative rising(tx_clk) min -0.05ns max 0.15ns
+    output received relative rising(rx_clk) min -0.05ns max 0.15ns
+}

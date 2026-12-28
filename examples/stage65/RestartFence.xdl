@@ -1,0 +1,36 @@
+// Retained during a local restart. Only a coordinated cold reset clears this link.
+module RestartFence(
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in tx_restart: bit @tx, in rx_restart: bit @rx,
+    out tx_busy: bit @tx, out rx_busy: bit @rx
+) {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg tx_request: bit = 0
+        reg tx_retry: bit = 0
+        reg tx_response: bit = 0
+        sync_level tx_peer = rx_request
+        sync_level tx_confirmed = rx_response
+
+        // A new pulse while the acknowledgement returns low must survive.
+        next tx_request = tx_request ? (tx_restart | !tx_confirmed)
+                                     : (!tx_confirmed & (tx_restart | tx_retry))
+        next tx_retry = tx_confirmed & !tx_request & (tx_restart | tx_retry)
+        next tx_response = tx_peer
+        drive tx_busy = tx_restart | tx_request | tx_retry | tx_confirmed | tx_peer | tx_response
+    }
+    sync rx {
+        reg rx_request: bit = 0
+        reg rx_retry: bit = 0
+        reg rx_response: bit = 0
+        sync_level rx_peer = tx_request
+        sync_level rx_confirmed = tx_response
+
+        next rx_request = rx_request ? (rx_restart | !rx_confirmed)
+                                     : (!rx_confirmed & (rx_restart | rx_retry))
+        next rx_retry = rx_confirmed & !rx_request & (rx_restart | rx_retry)
+        next rx_response = rx_peer
+        drive rx_busy = rx_restart | rx_request | rx_retry | rx_confirmed | rx_peer | rx_response
+    }
+}

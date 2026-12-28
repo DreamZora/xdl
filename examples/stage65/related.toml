@@ -1,0 +1,4 @@
+kind = "related"
+source = "tx_clk"
+target = "rx_clk"
+reason = "Both ideal primary clocks share the time origin of the project test fixture."

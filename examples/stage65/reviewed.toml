@@ -1,0 +1,12 @@
+kind = "asynchronous"
+source = "tx_clk"
+target = "rx_clk"
+reason = "The event phase is held through delivery. Each restart request and response is held until the peer observes it."
+waive = [
+  "RestartMeter.link.ack -> RestartMeter.link.xdl$confirmed$meta",
+  "RestartMeter.link.req -> RestartMeter.link.xdl$arrived$meta",
+  "RestartMeter.fence.tx_request -> RestartMeter.fence.xdl$rx_peer$meta",
+  "RestartMeter.fence.rx_request -> RestartMeter.fence.xdl$tx_peer$meta",
+  "RestartMeter.fence.tx_response -> RestartMeter.fence.xdl$rx_confirmed$meta",
+  "RestartMeter.fence.rx_response -> RestartMeter.fence.xdl$tx_confirmed$meta"
+]

@@ -1,0 +1,41 @@
+// Cold resets are paired. Either restart clears local accounting and preserves work.
+module RestartMeter(
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in offer: bit @tx, in take: bit @rx,
+    in tx_restart: bit @tx, in rx_restart: bit @rx,
+    out ready: bit @tx, out pending: bit @rx,
+    out sent: uint[3] @tx, out received: uint[3] @rx, out queued: uint[2] @tx,
+    out tx_busy: bit @tx, out rx_busy: bit @rx
+) {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg accepted: uint[3] = 0
+        inst fence = RestartFence(
+            tx_clk = tx_clk, rx_clk = rx_clk, tx_rst = tx_rst, rx_rst = rx_rst,
+            tx_restart = tx_restart, rx_restart = rx_restart
+        )
+        inst queue = EventQueue(
+            clk = tx_clk, rst = tx_rst,
+            offer = offer & !fence.tx_busy, consume = link.ready & !fence.tx_busy
+        )
+        inst link = Toggle(
+            tx_clk = tx_clk, rx_clk = rx_clk, tx_rst = tx_rst, rx_rst = rx_rst,
+            offer = queue.valid & !fence.tx_busy, take = take & !fence.rx_busy
+        )
+        let space = queue.ready & !fence.tx_busy
+        next accepted = tx_restart ? 0 : ((offer & space) ? accepted +% 1 : accepted)
+        drive ready = space
+        drive queued = queue.used
+        drive sent = accepted
+        drive tx_busy = fence.tx_busy
+    }
+    sync rx {
+        reg delivered: uint[3] = 0
+        let valid = link.pending & !fence.rx_busy
+        next delivered = rx_restart ? 0 : ((take & valid) ? delivered +% 1 : delivered)
+        drive pending = valid
+        drive received = delivered
+        drive rx_busy = fence.rx_busy
+    }
+}
