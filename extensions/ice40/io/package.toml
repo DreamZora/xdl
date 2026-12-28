@@ -1,0 +1,10 @@
+schema = 1
+name = "ice40.io"
+version = "1.0.0"
+
+[files]
+adapter = "adapter.py"
+probe = "pin.v"
+
+[tools]
+replay = "adapter"
