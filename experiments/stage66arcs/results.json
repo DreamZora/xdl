@@ -1,0 +1,336 @@
+{
+  "model": {
+    "clock_driver": "$gbuf_rx_clk$SB_IO_IN_$glb_clk",
+    "inputs": {
+      "MASK": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "clock": "WCLK",
+        "hold_ps": [
+          "0",
+          "0",
+          "0"
+        ],
+        "setup_ps": [
+          "219.852",
+          "243.112",
+          "273.525"
+        ]
+      },
+      "RADDR": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "clock": "RCLK",
+        "hold_ps": [
+          "45.0979",
+          "49.869",
+          "56.1077"
+        ],
+        "setup_ps": [
+          "163.48",
+          "180.775",
+          "203.39"
+        ]
+      },
+      "RCLKE": {
+        "bits": [
+          0
+        ],
+        "clock": "RCLK",
+        "hold_ps": [
+          "42.2793",
+          "46.7522",
+          "52.6009"
+        ],
+        "setup_ps": [
+          "214.215",
+          "236.878",
+          "266.511"
+        ]
+      },
+      "RE": {
+        "bits": [
+          0
+        ],
+        "clock": "RCLK",
+        "hold_ps": [
+          "67.6469",
+          "74.8036",
+          "84.1615"
+        ],
+        "setup_ps": [
+          "78.9214",
+          "87.2708",
+          "98.1884"
+        ]
+      },
+      "WADDR": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "clock": "WCLK",
+        "hold_ps": [
+          "28.1862",
+          "31.1682",
+          "35.0673"
+        ],
+        "setup_ps": [
+          "180.392",
+          "199.476",
+          "224.431"
+        ]
+      },
+      "WCLKE": {
+        "bits": [
+          0
+        ],
+        "clock": "WCLK",
+        "hold_ps": [
+          "21.9852",
+          "24.3112",
+          "27.3525"
+        ],
+        "setup_ps": [
+          "214.215",
+          "236.878",
+          "266.511"
+        ]
+      },
+      "WDATA": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "clock": "WCLK",
+        "hold_ps": [
+          "28.1862",
+          "31.1682",
+          "35.0673"
+        ],
+        "setup_ps": [
+          "129.657",
+          "143.374",
+          "161.31"
+        ]
+      },
+      "WE": {
+        "bits": [
+          0
+        ],
+        "clock": "WCLK",
+        "hold_ps": [
+          "39.4607",
+          "43.6354",
+          "49.0942"
+        ],
+        "setup_ps": [
+          "107.108",
+          "118.439",
+          "133.256"
+        ]
+      }
+    },
+    "instance": "history.0.0_RAM",
+    "library_sha256": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+    "outputs": {
+      "RDATA": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "clk_to_q_ps": [
+          "1725",
+          "1907.49",
+          "2146.12"
+        ],
+        "clock": "RCLK"
+      }
+    },
+    "sdf": {
+      "default_hold_ps": 0,
+      "default_setup_ps": 100,
+      "iopath": 16,
+      "setuphold": 104
+    },
+    "unused": [
+      "RADDR_10",
+      "RADDR_8",
+      "RADDR_9",
+      "WADDR_10",
+      "WADDR_8",
+      "WADDR_9"
+    ],
+    "zero_hold": [
+      "MASK_0",
+      "MASK_1",
+      "MASK_10",
+      "MASK_11",
+      "MASK_12",
+      "MASK_13",
+      "MASK_14",
+      "MASK_15",
+      "MASK_2",
+      "MASK_3",
+      "MASK_4",
+      "MASK_5",
+      "MASK_6",
+      "MASK_7",
+      "MASK_8",
+      "MASK_9"
+    ]
+  },
+  "seeds": {
+    "41": {
+      "rejected": {
+        "deleted": 120,
+        "mutations": [
+          "NEG_CLK_R",
+          "NEG_CLK_W",
+          "READ_MODE",
+          "WRITE_MODE",
+          "clock_driver",
+          "direction",
+          "duplicate_input",
+          "duplicate_output",
+          "family",
+          "high_address",
+          "hold",
+          "library",
+          "read_clock",
+          "read_fall",
+          "setup",
+          "short",
+          "unconnected",
+          "units",
+          "wrong_clock",
+          "wrong_edge",
+          "wrong_instance",
+          "wrong_read_clock"
+        ]
+      },
+      "routed_sha256": "c72704db5ea4b3e10312fcd2686105112cf76c95a4e71d828a84c992281c8c62",
+      "sdf_sha256": "2b0187887f0ce9ff23f49df932e67bd5eafef4964ed959f505a8d68b00688595"
+    },
+    "42": {
+      "rejected": {
+        "deleted": 120,
+        "mutations": [
+          "NEG_CLK_R",
+          "NEG_CLK_W",
+          "READ_MODE",
+          "WRITE_MODE",
+          "clock_driver",
+          "direction",
+          "duplicate_input",
+          "duplicate_output",
+          "family",
+          "high_address",
+          "hold",
+          "library",
+          "read_clock",
+          "read_fall",
+          "setup",
+          "short",
+          "unconnected",
+          "units",
+          "wrong_clock",
+          "wrong_edge",
+          "wrong_instance",
+          "wrong_read_clock"
+        ]
+      },
+      "routed_sha256": "71c778a7b6162bd5c46aa6f5cb86e000cefcd4c43e39513cf2711969d0301b0c",
+      "sdf_sha256": "415afe5feabed7eb00b239448136a4a64c4912865836fe6c34be0767de4ac1db"
+    },
+    "43": {
+      "rejected": {
+        "deleted": 120,
+        "mutations": [
+          "NEG_CLK_R",
+          "NEG_CLK_W",
+          "READ_MODE",
+          "WRITE_MODE",
+          "clock_driver",
+          "direction",
+          "duplicate_input",
+          "duplicate_output",
+          "family",
+          "high_address",
+          "hold",
+          "library",
+          "read_clock",
+          "read_fall",
+          "setup",
+          "short",
+          "unconnected",
+          "units",
+          "wrong_clock",
+          "wrong_edge",
+          "wrong_instance",
+          "wrong_read_clock"
+        ]
+      },
+      "routed_sha256": "4b5455b3de0aed27be8e56bb854bcfb41b7d19d7a5dce9ea6d017749601259b6",
+      "sdf_sha256": "e1147d06f37dc0d34ae50a8c915a25f193535c5585bfec3801f98453c302ca9f"
+    }
+  }
+}
