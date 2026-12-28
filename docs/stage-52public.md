@@ -36,6 +36,25 @@
 
 按非空且不只含注释的行统计，窗口从 25、31、49 行的固定展开源码变为一份 36 行参数化源码。中断逐项从 26、40、88 行变为 35 行。紧凑中断从 23 行变为 26 行，原有写法本身已经参数化。普遍收益是减少外部生成和重复声明，同宽误接仍需独立预期检查。行数不含生成器和测试程序，也不能用于推断阅读速度。
 
+## 每次只改变一个抽象
+
+按[第二轮条件](circuit-validation.md#四轮验证与收录条件)补做[单项对照](../experiments/stage52public/isolation.md)。保持其余四项原生写法不变，分别撤回一项。选择窗口的完整 9 个像素和 8 路逐项中断选择，直接复用原先的两套激励、队列模型和预定停顿首差。以下为正常电路的非空代码行数 / 展开后 IR 节点数。
+
+| 从原生版撤回的项 | 固定的替代写法 | 窗口 N=9 | 中断 N=8 |
+| --- | --- | ---: | ---: |
+| 无，重放原生版 | 完整 5 项 | 36 / 216 | 35 / 174 |
+| 记录 | 等宽字拼接与切片取字段 | 35 / 216 | 34 / 174 |
+| 枚举 | 两位整数和显式编码 | 35 / 216 | 34 / 174 |
+| 组合函数 | 在原循环内直接写出条件选择 | 34 / 168 | 34 / 153 |
+| 静态展开 | 对指定 N 逐项写出原连接与函数调用 | 53 / 216 | 43 / 174 |
+| 方向接口 | 原端口名与显式输入、输出方向 | 36 / 216 | 35 / 174 |
+
+[实测归档](../experiments/stage52public/isolated.json)采用 `24df2ba` 的冻结构建。12 份正常电路均符合预期，每份窗口 272 拍，中断 345 拍。各另运行一次分类寄存器在数据暂停时提前更新的故障。两引擎及 96 份硬件输出综合前后都在第 3 拍沿后发现 `dst_status` 错拍，应为 2，实得 1。注错分支只与对应原生故障版对照。
+
+10 组单项对照在同一输出格式下，组合单元、逻辑深度、触发器和反向路径全部不变。正常窗口为 19 个触发器，双 RTL 及字级 844 个组合单元、105 层，直接门级 550 个、64 层。中断逐项选择四路均为 19 个触发器、109 个组合单元、28 层。两者就绪反向路径均为一层。函数调用的参数和返回值保留来源，分别多出 48 与 21 个 IR 节点，未增加综合单元。由此不能推断编译耗时或仿真吞吐。记录和枚举在小例中增加声明，主要作用在位型检查和名称追踪。静态展开减少重复接线，保留原先的串行依赖。重复输入不累计独立工程数。
+
+判据、脚本与证据依次在 `fa4c225`、`c3fdfa2`、`5bf76ec` 登记。首次归档比对把内存元组和 JSON 数组当作不同对象，实际两份文件逐字节一致。统一首差表示后再次运行，程序检查与文件比对均通过。
+
 ## P1 试迁移
 
 [相同调用者和真实逻辑绑定](../experiments/stage52public/library/README.md)使用原始的 `std.coding` 和 `std.queues`。仅在临时目录替换三个实现。所有未引用库成员仍检查摘要，不额外实例化。计数顶层保留八个字节实例与一级补位实例，延迟顶层保留一个延迟实例。
@@ -53,6 +72,12 @@
 [计数树](../experiments/stage52public/library/XPopCount.xdl)及[叶子](../experiments/stage52public/library/XCount8.xdl)用索引展开八个实例和四对输入，仍显式写出平衡归并。两份源码含注释共 23 行降至 17 行。相同结构的双引擎与四格式结果一致，未用线性累加替代树。试迁移有明确的维护收益。
 
 [延迟级](../experiments/stage52public/library/XDelay.xdl)将有效位与载荷命名后打包，源码从 18 行增到 20 行。输出仍须明确指出最后一级的有效位和载荷。三组分别有 64、66、56 拍有效输出受暂停保持，复位各取消 3、2、2 次有效输出。对于仅一次拼接的局部实现，新增类型声明的收益有限。
+
+### 原地替换的兼容性
+
+暂不把计数树换入已发布的同一份库。以 `12cbd2f` 导出隔离副本，仅在副本内替换 `XCount8.xdl`、`XPopCount.xdl`。两版程序在替换前都能验证目录与锁。替换后，冻结版仍通过 45 项公开签名，旧版编译 [Word](../experiments/stage46b/Word.xdl) 和检查目录时在 `XPopCount.xdl` 第 4 行拒绝 `for`。只用格雷码的 [Encoder](../experiments/stage46b/Encoder.xdl) 继续通过，说明仅导入同一库并不要求用到每个实现。
+
+[47f 的锁](../examples/stage47f/xdl.lock)在两个调用包中都记录公开与私有成员摘要。即使调用点只取格雷码，两个编译器仍拒绝旧锁。用冻结版在副本里重锁只改了四处摘要，工程两版均通过，随后[原锁校验](../experiments/stage47f/test_pair.py)失败。[46b 源清单](../experiments/stage46b/test_coding.py)、[46f 整库盘点](../experiments/stage46f/evidence.py)和[本轮历史对照](../experiments/stage52public/test_evidence.py)也会检测到来源变化。后续应先固定旧版库输入与复测环境，再按新的版本边界创建锁和归档。本次没有重写现有库、工程锁或历史结果。
 
 ## 故障、来源及等价范围
 
@@ -78,7 +103,7 @@
 | `62f9b18` | `experimental-native` | `ec93a3af` | `5fad814a` |
 | `24df2ba` | `experimental-native` | `59d1a94a` | `8f49cc1e` |
 
-从仓库根执行。Python 3.10+ 的离线检查可直接运行。完整回放需 Rust、共享版 LLVM 21、Linux x86-64、Icarus 和 Yosys。下列构建使用独立目录。已备好冻结程序时可直接令 `xdl=target/p52/frozen/release/xdl`、`jit=target/p52/frozen-jit/release/xdl`，从后三条命令开始。
+从仓库根执行。Python 3.10+ 的离线检查可直接运行。完整回放需 Rust、共享版 LLVM 21、Linux x86-64、Icarus 和 Yosys。下列构建使用独立目录。已备好冻结程序时可直接令 `xdl=target/p52/frozen/release/xdl`、`jit=target/p52/frozen-jit/release/xdl`，从后四条命令开始。
 
 ```bash
 set -eu
@@ -94,6 +119,7 @@ cargo build --locked --release --bin xdl --manifest-path "$work/Cargo.toml" \
 xdl="$work/trial/release/xdl"
 jit="$work/orc/release/xdl"
 python3 -m experiments.stage52public --compiler "$xdl" --orc "$jit" --jobs 3 --compare
+python3 -m experiments.stage52public.isolate --compiler "$xdl" --orc "$jit" --jobs 3 --compare
 python3 -m experiments.stage52public.proof --compiler "$xdl" --compare
 python3 -m experiments.stage52public.provenance --compiler "$xdl" --compare
 ```
