@@ -1,7 +1,7 @@
 //! Sidecar for the two RTL renderings. Offsets come from the emitter, never
 //! from parsing generated comments. All graph indices stay local to this pass.
 use super::render;
-use crate::dump::{domains, hex, integer, location, memories};
+use crate::dump::{domains, hex, integer, memories};
 use crate::ir::{Design, Id, Op, ResetMode, Role, Signal, Type};
 use crate::project::Build;
 use crate::syntax::Binding;
@@ -63,7 +63,7 @@ fn signal(d: &Design, s: &Signal) -> Value {
         _ => "data",
     };
     let mut item = json!({
-        "source":location(s.at), "role":role, "usage":usage, "domain":s.domain,
+        "source":s.at, "role":role, "usage":usage, "domain":s.domain,
         "lsb":0, "msb":s.ty.width()-1
     });
     if matches!(s.role, Role::Input) && s.name.contains('$') {
@@ -74,7 +74,7 @@ fn signal(d: &Design, s: &Signal) -> Value {
     }
     if let Role::SyncLevel { source, source_at } = &s.role {
         item["synchronizer"] = json!({
-            "source":location(*source_at), "input":source,
+            "source":*source_at, "input":source,
             "stages":[format!("xdl${}$meta",s.name),s.name]
         });
     }
@@ -130,7 +130,7 @@ impl Build {
                 pins.insert(
                     name.clone(),
                     json!({
-                        "source":location(port.at),"actual":location(expr.at),
+                        "source":port.at,"actual":expr.at,
                         "direction":"input", "references":refs
                     }),
                 );
@@ -140,7 +140,7 @@ impl Build {
                     pins.insert(
                         port.clone(),
                         json!({
-                            "source":location(call.at),"direction":"input","references":[wire],
+                            "source":call.at,"direction":"input","references":[wire],
                             "generated":"synchronized_reset"
                         }),
                     );
@@ -151,22 +151,23 @@ impl Build {
                 pins.insert(
                     port.clone(),
                     json!({
-                        "source":location(call.at),"direction":"output","wire":wire
+                        "source":call.at,"direction":"output","wire":wire
                     }),
                 );
             }
-            instances.insert(
-                call.name.clone(),
-                json!({
-                    "source":location(call.at),"definition":call.definition,"pins":pins
-                }),
-            );
+            let mut instance = json!({"source":call.at,"definition":call.definition});
+            instance["pins"] = Value::Object(pins);
+            instances.insert(call.name.clone(), instance);
         }
         let mut def = json!({
-            "module":d.module, "source":d.source, "at":location(d.at),
-            "parameters":parameters, "signals":signals, "instances":instances,
+            "module":d.module, "source":d.source, "at":d.at,
             "generated":{}
         });
+        // Move assembled subtrees into place. json! would serialize each
+        // nested Value again, including every pin and source coordinate.
+        def["parameters"] = Value::Object(parameters);
+        def["signals"] = Value::Object(signals);
+        def["instances"] = Value::Object(instances);
         #[cfg(feature = "interfaces")]
         crate::dump::interface_pins(&mut def, d);
         if !d.memories.is_empty()
@@ -182,7 +183,7 @@ impl Build {
             def["memories"] = memories(
                 d,
                 "source",
-                |id| json!({"source":location(d.nodes[id].at), "references":references(d,id)}),
+                |id| json!({"source":d.nodes[id].at, "references":references(d,id)}),
             );
             for memory in &d.memories {
                 let domain = &self.definitions[symbol].design.domains[&memory.domain];
@@ -262,9 +263,11 @@ impl Build {
         let mut map = json!({
             "format":"xdl-rtl-map-v1","top":self.top,
             "options":{"source_comments":comments,"sim_rtl":simulation},
-            "sources":sources, "timing_files":timing_files, "timing":self.timing_json(),
-            "paths":self.paths(), "outputs":outputs
+            "sources":sources, "paths":self.paths()
         });
+        map["timing_files"] = Value::Array(timing_files);
+        map["timing"] = self.timing_json();
+        map["outputs"] = Value::Object(outputs);
         map["definitions"] = Value::Object(definitions);
         // Include the exact text of each reachable input by digest, even when
         // a comment-only edit leaves the normalized word stream unchanged.
@@ -461,7 +464,7 @@ impl super::Rtl {
                 Site::Generated(at, width, role) => {
                     let item = &mut def["generated"][&self.text[start..end]];
                     if item.is_null() {
-                        *item = json!({"source":location(at),"role":role,"lsb":0,"msb":width-1});
+                        *item = json!({"source":at,"role":role,"lsb":0,"msb":width-1});
                     }
                     item
                 }
@@ -475,7 +478,7 @@ impl super::Rtl {
                     };
                     let item = &mut def["signals"][name]["drivers"][kind];
                     if item.is_null() {
-                        *item = json!({"source":location(d.nodes[id].at),"references":references(d,id)});
+                        *item = json!({"source":d.nodes[id].at,"references":references(d,id)});
                     }
                     item
                 }

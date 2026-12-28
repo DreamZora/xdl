@@ -785,11 +785,12 @@ fn deliver<'a>(
     inputs: impl Iterator<Item = &'a str>,
 ) -> Result<ExitCode, String> {
     let code = match artifact {
-        Value::String(rtl) => rtl,
-        json => format!(
-            "{}\n",
-            serde_json::to_string_pretty(&json).map_err(|e| e.to_string())?
-        ),
+        Value::String(rtl) => rtl.into_bytes(),
+        json => {
+            let mut bytes = serde_json::to_vec_pretty(&json).map_err(|e| e.to_string())?;
+            bytes.push(b'\n');
+            bytes
+        }
     };
     if let Some(dest) = out {
         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {
@@ -803,13 +804,11 @@ fn deliver<'a>(
         } else {
             // Do not create a missing library candidate via a dangling symlink.
             fs::File::create_new(&dest)
-                .and_then(|mut file| file.write_all(code.as_bytes()))
+                .and_then(|mut file| file.write_all(&code))
                 .map_err(|e| format!("{dest}: {e}"))?;
         }
     } else {
-        io::stdout()
-            .write_all(code.as_bytes())
-            .map_err(|e| e.to_string())?;
+        io::stdout().write_all(&code).map_err(|e| e.to_string())?;
     }
     Ok(ExitCode::SUCCESS)
 }

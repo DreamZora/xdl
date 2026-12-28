@@ -109,9 +109,10 @@ impl Writer<'_> {
         self.declare_wire(sig, at, "", sync);
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            def["netlists"][target]["wires"][sig.text.trim_start_matches('\\')] = json!({
-                "source":crate::dump::location(at),"line":self.line,"msb":sig.width-1,"lsb":0
-            });
+            trace_table(def, target, "wires").insert(
+                sig.text.trim_start_matches('\\').to_owned(),
+                json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
+            );
         }
     }
 
@@ -126,10 +127,10 @@ impl Writer<'_> {
         self.line(format_args!("  cell {kind} $xdl$c{serial}"));
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            def["netlists"][target]["cells"][format!("$xdl$c{serial}")] = json!({
-                "type":kind,"line":self.line,"source":crate::dump::location(at),
-                "output":pins.last().unwrap().1
-            });
+            trace_table(def, target, "cells").insert(
+                format!("$xdl$c{serial}"),
+                json!({"type":kind,"line":self.line,"source":at,"output":pins.last().unwrap().1}),
+            );
         }
         for (key, value) in params {
             self.line(format_args!("    parameter \\{key} {value}"));
@@ -207,6 +208,20 @@ impl Writer<'_> {
         self.drivers(design, &nodes);
         self.line(format_args!("end"));
     }
+}
+
+// module() has already created both tables. Borrow the lookup keys so
+// recording each cell or wire only allocates its own name.
+fn trace_table<'a>(
+    def: &'a mut Value,
+    target: &str,
+    table: &str,
+) -> &'a mut serde_json::Map<String, Value> {
+    def.get_mut("netlists")
+        .and_then(|nets| nets.get_mut(target))
+        .and_then(|net| net.get_mut(table))
+        .and_then(Value::as_object_mut)
+        .expect("initialized netlist trace")
 }
 
 fn site(name: &str, line: usize) -> Value {

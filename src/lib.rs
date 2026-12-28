@@ -3,7 +3,7 @@ pub mod project;
 pub mod sim;
 pub mod syntax;
 pub mod timing;
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 pub struct Span {
     pub line: usize,
     pub column: usize,
