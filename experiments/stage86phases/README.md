@@ -47,3 +47,15 @@ python3 -m experiments.stage86phases --check target/p86phases/b
 | output | render 按需生成来源图，encode 写观察行，reply 收尾、析构、诊断、封装回复并写入管道到 flush |
 
 `probe_pct` 与 `repeat_pct` 是两列相对同期原版的逐轮完整响应耗时变化百分比的中位数，`noise_pct` 是同版逐轮变化绝对值的中位数。每步均保留三列的 P50、P95、中位绝对偏差、调度等待和收到回复后观测的 VmHWM。原始样本中的 `spawn_ns` 仅为 Popen 调用，`response_ns` 和 `checked_ns` 从保存或提交起算。
+
+## 两窗离线复核
+
+[第一窗](first/) 和 [第二窗](repeat/) 各含一份原始压缩记录和一份可重算摘要。摘要中 `composition` 是采集后加的统计项。分母为本次请求的 `service`，先逐请求计算每组占比，再按同一系统、步骤和模式取中位数。`build_model` 合计构建和建模，`walk` 仅取构建中的硬件遍历。两项次数按逐请求严格大于计算。
+
+```sh
+python3 -m experiments.stage86phases --check experiments/stage86phases/first
+python3 -m experiments.stage86phases --check experiments/stage86phases/repeat
+python3 -m unittest discover -s experiments/stage86phases -t .
+```
+
+十项检查包含两窗重算、同版校验、交替顺序、进程混用、启动时刻、失去一拍、故障后虚构执行、漏计时段、缺失恢复和回复不一致。见[分析与局限](../../docs/stage-86b.md)。

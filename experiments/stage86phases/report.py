@@ -66,6 +66,16 @@ def validate_order(rows, rounds, expected):
             require("trace" not in r and "trace_received_ns" not in r, "instrumented control")
 
 
+def composition(probe):
+    # Derive the share inside each trace before reducing across rounds.
+    fields = {k: (k,) for k in GROUPS}
+    fields.update(walk=("walk",), build_model=("build", "model"))
+    shares = {k: round(median(100*sum(p[v] for v in keys)/p["service"] for p in probe), 2)
+              for k, keys in fields.items()}
+    return dict(median_pct=shares, build_above_model=sum(p["build"] > p["model"] for p in probe),
+                walk_above_model=sum(p["walk"] > p["model"] for p in probe))
+
+
 def reduce_system(system, baseline, design, rounds):
     rows = system["rows"]
     require(system["manifest"] == baseline["manifest"] and
@@ -93,6 +103,7 @@ def reduce_system(system, baseline, design, rounds):
             result[step][mode] = dict(
                 metrics={label: summaries[label][step][mode] for label in LABELS},
                 phases_ns={k: distribution(p[k] for p in probe) for k in probe[0]},
+                composition=composition(probe),
                 probe_pct=ratio("probe"), repeat_pct=ratio("repeat"), noise_pct=ratio("repeat", True))
     return result
 
