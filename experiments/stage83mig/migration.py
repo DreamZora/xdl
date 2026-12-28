@@ -1,9 +1,9 @@
 """Replay both four-phase upgrades and isolate the only changed library file."""
+from contextlib import chdir
+from itertools import product
 import json
-from pathlib import Path
 import shutil
 import subprocess
-from contextlib import chdir
 
 from xdl_tools.coverage import require
 from xdl_tools.project import ProjectError, build, digest, encoded
@@ -75,16 +75,20 @@ def chain(preview, old, new, identity, work):
 
 
 def stale(work, exe, data, cache):
+    refusals = {}
     with edit(work / MASK, data):
         before = inventory(work)
-        for directory in (cache, None):
+        for locked, directory in product((True, False), (cache, None)):
             try:
-                build(work / "xdl.toml", exe, cache=directory, locked=True)
+                build(work / "xdl.toml", exe, cache=directory, locked=locked)
             except ProjectError as error:
                 require(error.code == "E_LOCK" and error.context["changed"] == ["imports", MASK, "sha256"]
                         and inventory(work) == before, "wrong lock refusal or mutation")
+                mode = ("locked" if locked else "default") + ("-hot" if directory else "-cold")
+                refusals[mode] = error.code
             else:
                 raise ValueError("accepted a stale XMaskMerge")
+    return refusals
 
 
 def unused_dependency(old, new, out):
@@ -102,7 +106,7 @@ def unused_dependency(old, new, out):
     original = read(lock)
     first, second = old_and_new()
     require(original["imports"][MASK]["sha256"] == first, "missing unused export")
-    stale(out, new, (new.parent / MASK).read_bytes(), cache)
+    refused = stale(out, new, (new.parent / MASK).read_bytes(), cache)
     with edit(out / MASK, (new.parent / MASK).read_bytes()), edit(lock, saved):
         current = build(manifest, new, write_lock=True, cache=cache)
         change = digest(lock)
@@ -112,7 +116,8 @@ def unused_dependency(old, new, out):
         require(all(before.artifacts[fmt] == current.artifacts[fmt] for fmt in ("sv", "v", "signature")),
                 "inactive mask changed generated hardware")
     require(before.artifacts == build(manifest, old, locked=True, cache=cache).artifacts, "legacy restore")
-    return dict(old=digest(lock), new=change, rtl=fingerprint([before.artifacts[k] for k in ("sv", "v")]))
+    return dict(old=digest(lock), new=change, rtl=fingerprint([before.artifacts[k] for k in ("sv", "v")]),
+                refused=refused)
 
 
 def mask_upgrade(old, new, out):
@@ -139,7 +144,7 @@ def mask_upgrade(old, new, out):
         manifest = work / "xdl.toml"
         lock = work / "xdl.lock"
         if phase == "migrate":
-            stale(work, exe, (new.parent / MASK).read_bytes(), cache)
+            result["forward"] = stale(work, exe, (new.parent / MASK).read_bytes(), cache)
             shutil.copyfile(new.parent / MASK, work / MASK)
         if relock:
             build(manifest, exe, write_lock=True)
@@ -158,7 +163,7 @@ def mask_upgrade(old, new, out):
                 and status == dict(status="ok", engine="interpreter", checked=0, events=2),
                 "incorrect F47 behavior")
         if phase == "migrate":
-            stale(work, exe, (old.parent / MASK).read_bytes(), cache)
+            result["reverse"] = stale(work, exe, (old.parent / MASK).read_bytes(), cache)
         require(inventory(work) == before, "changed project")
         result[phase] = dict(lock=digest(lock), artifacts=fingerprint(hot.artifacts), first=first["after"])
     require(result["old"] == result["compiler"] == result["rollback"]

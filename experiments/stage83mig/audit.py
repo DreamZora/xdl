@@ -111,6 +111,9 @@ def audit(data, folder):
     require(data["cross"] == cross(stamps), "wrong cross-feature evidence")
     require(data["numeric"] == {k: reference(k, stamps) for k in WIDTH}, "width suite change")
     mask = data["mask"]
+    refused = {mode + "-" + state: "E_LOCK" for mode in ("locked", "default") for state in ("hot", "cold")}
+    require(mask["forward"] == mask["reverse"] == mask["unused"]["refused"] == refused,
+            "missing stale lock refusal")
     require(mask["old"] == mask["compiler"] == mask["rollback"] and mask["migrate"] == mask["fresh"]
             and mask["unused"]["old"] != mask["unused"]["new"]
             and mask["old"]["lock"] != mask["fresh"]["lock"]
