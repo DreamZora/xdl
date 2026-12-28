@@ -1,0 +1,22 @@
+{
+  "baseline": "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a",
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "reports": {
+    "lang": {
+      "actual": "639860cee662002950dac327951aed0bbe7636ad29e57370d173fc2e41f0a138",
+      "reference": "6370e96e48b93909b962de3afb9058d037ea89a8fa8d343590a4c2717363f3a4"
+    },
+    "mask": {
+      "actual": "87b2e69eaf45556f7dcd0877477fa287647b9d2a3a7b32c624b260b7366c8649",
+      "reference": "f4b930f12a828ca807d380279dd45302d2f443aa4fb0baa1f019cce7a8a13755"
+    },
+    "project": {
+      "actual": "a373f122d1c2bbadb316bc6223b109ae015277a1c1800f0fb336038bbbc234ad",
+      "reference": "a373f122d1c2bbadb316bc6223b109ae015277a1c1800f0fb336038bbbc234ad"
+    },
+    "state": {
+      "actual": "4f9201e6938c33f952d84bb0ed19870508f386154d2b155b017d73116e5a2be2",
+      "reference": "bb2d27bf056d5e18a7eeed9726bb470b64cfe70477f96eee14ceb4deeee115ff"
+    }
+  }
+}
