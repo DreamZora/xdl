@@ -67,7 +67,7 @@ class Index:
             if root in workspace.images or root.suffix != ".xdl" or workspace.headers[root].kind == "library":
                 raise ValueError("open an importing module or select its project")
             data = {}
-            issue = workspace.check(server.compiler, root, groups[root], navigation=data)
+            issue = workspace.check(server.session, root, groups[root], navigation=data)
             if issue:
                 source, diagnostic, _ = issue
                 raise ValueError(f"{source}: {diagnostic['code']}: {diagnostic['message']}")

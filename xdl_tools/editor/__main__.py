@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .server import serve
+from .session import MODES
 from .syntax import format_text
 
 
@@ -21,6 +22,8 @@ def main():
         "lsp", help="serve trusted workspaces on stdin/stdout",
         description="Open only trusted XDL workspaces. Imports may read relative paths including ../.")
     lsp.add_argument("--compiler", type=Path, required=True, help="trusted Rust XDL executable")
+    lsp.add_argument("--compiler-session", choices=MODES, default="process",
+                     help="V1 child lifetime: per check (default), LSP message, or server (reuse needs POSIX)")
     for entry in (fmt, lsp):
         entry.add_argument("--project", type=Path, help="explicit xdl.toml for LSP or --write checks")
         entry.add_argument("--library", metavar="KEY=PATH", action="append", default=[],
@@ -39,7 +42,7 @@ def main():
             compiler = args.compiler or Path(__file__).resolve().parents[2]/"target/release/xdl"
             compiler = compiler.resolve(strict=True)
             if args.command == "lsp":
-                return serve(compiler, project, libraries)
+                return serve(compiler, project, libraries, args.compiler_session)
             from .write import write_source
             write_source(args.file, compiler, project, libraries)
             return 0

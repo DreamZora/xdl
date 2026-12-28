@@ -5,6 +5,7 @@ import stat
 from tempfile import NamedTemporaryFile
 
 from .diagnostics import Workspace
+from .session import CompilerSession
 from .syntax import format_text, header
 from .text import Document
 
@@ -19,7 +20,7 @@ def _validate(path, text, compiler, project, libraries):
     if path not in members:
         raise ValueError(f"{path}: not a member of the selected project")
     module = path if path.suffix == ".xdl" and header(text).kind != "library" else None
-    issue = workspace.check(compiler, root, members, require_module=module)
+    issue = workspace.check(CompilerSession(compiler), root, members, require_module=module)
     if issue:
         source, diagnostic, _ = issue
         start = diagnostic["range"]["start"]

@@ -1,12 +1,12 @@
 """Check live source groups with the caller-selected Rust compiler."""
 
-import json
 from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from .session import CompilerSession
 from .syntax import header
 from .text import Document, end_position, line_range
 
@@ -108,7 +108,7 @@ class Workspace:
                               "range": line_range(0, "", 0, 0)}, None
             seen[key] = path
 
-    def check(self, compiler: Path, root: Path, members: set[Path], *, require_module=None,
+    def check(self, session: CompilerSession, root: Path, members: set[Path], *, require_module=None,
               navigation=None):
         project = self.project if self.project and root == self.project.source else None
         try:
@@ -117,6 +117,7 @@ class Workspace:
                 if alias:
                     return alias
             with TemporaryDirectory(prefix="xdl-editor-") as scratch:
+                buffers = Path(scratch).absolute() if session.mode != "process" else Path()
                 request = {"version": 1}
                 names = {}
                 imports = any(p in self.headers and self.headers[p].kind in {"library", "import"}
@@ -128,7 +129,7 @@ class Workspace:
                         if path in self.docs:
                             name = f"xdl-buffer-{i}.hex"
                             (Path(scratch) / name).write_bytes(self.texts[path].encode("utf-8"))
-                            names[path] = name
+                            names[path] = str(buffers / name)
                         else:
                             names[path] = str(path)
                     elif (imports or (project and self.images) or navigation is not None) and path.suffix == ".xdl":
@@ -141,7 +142,7 @@ class Workspace:
                         # and keep non-import projects compatible with older V1.
                         name = f"xdl-buffer-{i}{path.suffix}"
                         (Path(scratch) / name).write_bytes(self.text(path).encode("utf-8"))
-                        names[path] = name
+                        names[path] = str(buffers / name)
                 request["top"] = names[root]
                 if project:
                     if not project.dependencies and project.library_roots:
@@ -155,7 +156,7 @@ class Workspace:
                 bindings = project.libraries | self.libraries if project else self.libraries
                 selected = {}
                 if imports and project and project.dependencies:
-                    error = self._check_scopes(compiler, scratch, names, request, bindings, selected)
+                    error = self._check_scopes(session, scratch, names, request, bindings, selected)
                     if error:
                         return error
                 if imports and bindings:
@@ -166,8 +167,8 @@ class Workspace:
                     request["emit"] = ["ir", "sources"]
                 elif require_module:
                     request["emit"] = ["ir"]
-                proc = _run(compiler, scratch, request)
-                result = self._diagnostic(proc, project, root, names, request["top"],
+                reply = session.run(scratch, request)
+                result = self._diagnostic(reply, project, root, names, request["top"],
                                           require_module=require_module, navigation=navigation)
                 if result or not project or not self.images:
                     return result
@@ -184,18 +185,20 @@ class Workspace:
                                  libraries={k: str(v) for k, v in linked.items()},
                                  images={k: names[p] for k, p in unit.images.items()},
                                  overlays=request.get("overlays", {}))
-                    proc = _run(compiler, scratch, probe)
-                    result = self._diagnostic(proc, unit, unit.source, names, probe["top"])
+                    reply = session.run(scratch, probe)
+                    result = self._diagnostic(reply, unit, unit.source, names, probe["top"])
                     if result:
                         item = result[1]
                         item["message"] = f"{unit.manifest} — {item['message']}"
                         return result
                 return None
-        except (OSError, subprocess.TimeoutExpired, KeyError, TypeError, IndexError, ValueError) as exc:
+        except (OSError, subprocess.TimeoutExpired, KeyError, TypeError, IndexError,
+                AttributeError, RecursionError, ValueError) as exc:
+            session.close(abort=True)
             return root, {"source": "xdl-editor", "severity": 1, "code": "E_EDITOR_CHECK",
                           "message": str(exc), "range": line_range(0, "", 0, 0)}, None
 
-    def _check_scopes(self, compiler, scratch, names, request, bindings, selected):
+    def _check_scopes(self, session, scratch, names, request, bindings, selected):
         """Have Rust resolve each local import graph before linking exact identities.
 
         A synthetic top indexes the package without elaborating any instances
@@ -222,7 +225,7 @@ class Workspace:
                 probe["library_roots"] = [str(p) for p in unit.library_roots]
                 probe["emit"] = ["sources"]
                 inventory = {}
-            result = _run(compiler, scratch, probe)
+            result = session.run(scratch, probe)
             error = self._diagnostic(result, None, self.project.source, names, top,
                                      inventory=inventory)
             if error:
@@ -253,13 +256,8 @@ class Workspace:
                                                f"{other} and {path}", "range": span}, None
                 selected[unit.name][key] = path
 
-    def _diagnostic(self, proc, project, root, names, top, *, require_module=None, navigation=None,
+    def _diagnostic(self, reply, project, root, names, top, *, require_module=None, navigation=None,
                     inventory=None):
-        if proc.returncode not in (0, 1):
-            raise ValueError(f"unexpected compiler exit {proc.returncode}")
-        reply = json.loads(proc.stdout)
-        if reply["version"] != 1 or reply["ok"] is not (proc.returncode == 0):
-            raise ValueError("invalid compiler reply")
         if reply["ok"]:
             outputs = reply["artifacts"]
             expected = set()
@@ -303,8 +301,13 @@ class Workspace:
             return path, line_range(row, line, location["column"] - 1, location["end_column"] - 1)
 
         path, span = locate(diag["primary"])
+        message = diag["message"]
+        if "xdl-buffer-" in message:
+            for name, original in paths.items():
+                if Path(name).name.startswith("xdl-buffer-") and Path(name).is_absolute():
+                    message = message.replace(name, str(original))
         message = re.sub(r"\bxdl-buffer-\d+\.(?:xdlt?|hex)\b",
-                         lambda match: str(paths.get(match[0], match[0])), diag["message"])
+                         lambda match: str(paths.get(match[0], match[0])), message)
         if top != names[root]:
             message = message.replace(top, str(root))
         if diag["instance"] and diag["instance"] not in message:
@@ -322,11 +325,6 @@ class Workspace:
                     item["range"] = line_range(row, line, start, end)
                     return source, item, (path, span)
         return path, item, related
-
-
-def _run(compiler, scratch, request):
-    return subprocess.run([compiler, "--session-v1"], cwd=scratch, timeout=10,
-                          input=(json.dumps(request) + "\n").encode(), capture_output=True)
 
 
 def _probe_library(request, root, name):

@@ -8,6 +8,7 @@ import sys
 from .diagnostics import Workspace
 from .navigation import navigate
 from .rename import Stale, rename
+from .session import CompilerSession
 from .syntax import format_text, symbols
 from .text import Document, apply_changes, end_position, offset, path_of, position, units
 
@@ -94,8 +95,9 @@ def formatting(text, options, selection=None):
 
 
 class Server:
-    def __init__(self, compiler: Path, project=None, libraries=None):
+    def __init__(self, compiler: Path, project=None, libraries=None, compiler_session="process"):
         self.compiler = compiler
+        self.session = CompilerSession(compiler, compiler_session)
         self.project = project
         self.libraries = libraries or {}
         self.images = set(project.images.values()) if project else set()
@@ -130,7 +132,7 @@ class Server:
                 affected.add(previous[0])
             if not new:
                 continue
-            issue = workspace.check(self.compiler, root, new)
+            issue = workspace.check(self.session, root, new)
             if issue:
                 target, diagnostic, related = issue
                 if related:
@@ -140,6 +142,10 @@ class Server:
                 self.issues[root] = target, diagnostic
                 affected.add(target)
         self.groups = groups
+        # Include teardown in the time to the first diagnostic. Other LSP
+        # requests (e.g. rename) close their snapshot in handle().
+        if self.session.mode == "snapshot":
+            self.session.close()
         # More than one open caller can depend on the same library file.
         for source in sorted(affected):
             items = [item for _, (target, item) in sorted(self.issues.items()) if source == target]
@@ -227,7 +233,11 @@ class Server:
             elif method == "initialized":
                 return
             else:
-                result = self.document(method, packet["params"])
+                try:
+                    result = self.document(method, packet["params"])
+                finally:
+                    if self.session.mode == "snapshot":
+                        self.session.close()
             if request:
                 send(id=packet["id"], result=result)
         except Stale as exc:
@@ -240,8 +250,15 @@ class Server:
                 send(method="window/logMessage", params={"type": 1, "message": str(exc)})
 
 
-def serve(compiler, project, libraries=None):
-    server = Server(compiler, project, libraries)
+def serve(compiler, project, libraries=None, compiler_session="process"):
+    server = Server(compiler, project, libraries, compiler_session)
+    try:
+        return _loop(server)
+    finally:
+        server.session.close()
+
+
+def _loop(server):
     while (payload := read_frame(sys.stdin.buffer)) is not None:
         try:
             packet = json.loads(payload.decode("utf-8"))
