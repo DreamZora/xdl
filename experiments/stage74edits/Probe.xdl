@@ -1,0 +1,11 @@
+module Probe[W: pos = 8](
+    in clk: clock, in rst: reset, in run: bit, in addr: uint[2],
+    out count: uint[W], out data: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        inst timer = Counter[W = W](clk = clk, rst = rst, clear = 0, enable = run)
+        inst lookup = Table(clk = clk, rst = rst, addr = addr)
+        drive count = timer.value
+        drive data = lookup.value
+    }
+}

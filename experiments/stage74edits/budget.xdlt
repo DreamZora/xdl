@@ -1,0 +1,8 @@
+timing for Probe {
+    clock clk = 10ns
+    reset rst relative rising(clk) min 0.1ns max 0.2ns
+    input run relative rising(clk) min 0.1ns max 0.3ns
+    input addr relative rising(clk) min 0.1ns max 0.3ns
+    output count relative rising(clk) min 0ns max 1ns
+    output data relative rising(clk) min 0ns max 1ns
+}
