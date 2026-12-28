@@ -1,0 +1,1523 @@
+{
+  "benches": [
+    "6993d0c303021fae8e637d0d3447d81b002dc3e25b982bbf54d6951b11abcf70",
+    "b6061b515b212099a5252e6b29ec1fae5e525780d74889e57b6e9b2c31787a57"
+  ],
+  "cases": [
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 32,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          8769,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          7905
+        ]
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "d6c064d37ddd2db32ce0515a4b1359b3f711e436bdbe1371d593a9c09c337117",
+          "observations": 196702,
+          "rtl": "ce3184c022feb330a0f4b4dc89665746951d56a1b910db64f9a4e53f853491b9"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "64e8709368f3f82e6311811471723fea51feb040a6df8995354288f08dd34d8e",
+          "observations": 196702,
+          "rtl": "3e69b73c460d6805b9c59a823cbe5fb08fa50e640544747f62ebec2c5a33c4e5"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "54352c896dcfb867ff046e6f1144a620f057a2f0e8442b25fc5a415a3baf2059",
+          "observations": 196702,
+          "rtl": "54352c896dcfb867ff046e6f1144a620f057a2f0e8442b25fc5a415a3baf2059"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "b2634418005d8cec2bcc0df0d7db08ac7d39487e36890b0867565e51d19434a9"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "e75ef104d95db5ad68fb4362a0d2bc2e7fa9dc19a807756892a1ae8f274a608a",
+          "observations": 196702,
+          "rtl": "e75ef104d95db5ad68fb4362a0d2bc2e7fa9dc19a807756892a1ae8f274a608a"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.first": 16,
+          "Product.p": 16,
+          "Product.second": 16,
+          "Product.third": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 1,
+      "stages": 2,
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 48,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          8769,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          7905
+        ]
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "25b073e7200117967997af319e058c54591804eca4995fa27f05a64ea727e279",
+          "observations": 196702,
+          "rtl": "51ced0cc2f2f111c0d6700fd3544cfc766fc2983f877c1d58af7b8874054778b"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "e7ce98c20edccc80015a17183f3695d5d1ae30e953430ab18c845e3ab6a983b0",
+          "observations": 196702,
+          "rtl": "3f4ff84dfb1ff41084ce9b07ee7a27c847800beb02f86b8d691be38346367271"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "fb1825f9d52a37cf7c5dc4454abd51f235b32536eda3fde6a1994d1d89e02fba",
+          "observations": 196702,
+          "rtl": "fb1825f9d52a37cf7c5dc4454abd51f235b32536eda3fde6a1994d1d89e02fba"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "bad6466599e739201e34814b0fce8cad8aad468316c07bdde3d8ed28f924dcaa"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "d96dfeac640d1f7d00a71e005d3cb35853ffb00866d853c8a1d5e3317e75f44e",
+          "observations": 196702,
+          "rtl": "d96dfeac640d1f7d00a71e005d3cb35853ffb00866d853c8a1d5e3317e75f44e"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.first": 16,
+          "Product.p": 16,
+          "Product.second": 16,
+          "Product.third": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 1,
+      "stages": 3,
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 32,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          64833,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          65505
+        ]
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "315f5a7962a391dd3b90b7c77f5e0a87689ad21991f176e87318b6a59a8ec75f",
+          "observations": 196702,
+          "rtl": "de6d45c45ac2a3d6f00fee16dff402b63453cc8132915d36b4ced669aa29254b"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "0514a8b45589147a42c9782050c67a53b553ad2ea02559260e60023f328dadfa",
+          "observations": 196702,
+          "rtl": "013d33b01c91a35c82db2ba1e5f0c55f20d5d11fcfe3fc6f8b30e9e3cc242b93"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "a7b7c609851e8503a240d6292f9bff442d10a63c30a0468262eaf40cff407100",
+          "observations": 196702,
+          "rtl": "a7b7c609851e8503a240d6292f9bff442d10a63c30a0468262eaf40cff407100"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "8ca2d790bf4d2882a5e3e09693927b75f7599898102ee3fd9203c10f64c978bf"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "5f5ef663e7f85ea2d885630bf2af44ddd2ee9471ad2431d41e0e3600b85437ca",
+          "observations": 196702,
+          "rtl": "5f5ef663e7f85ea2d885630bf2af44ddd2ee9471ad2431d41e0e3600b85437ca"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.first": 16,
+          "Product.p": 16,
+          "Product.second": 16,
+          "Product.third": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 2,
+      "stages": 2,
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 48,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          64833,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          65505
+        ]
+      },
+      "form": "explicit",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "41af8fa7fd25f2192de7015f695402e1dd79e3126c132b3598604104aab10e66",
+          "observations": 196702,
+          "rtl": "049800f143dc0b38d1d0439efd866708ec42acf3fffb7324e177ea7347a22e99"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "c83c6193c16a8114ec0491aba4e707e01e2e28fe4d95908fdaeb61e31ee1d1d9",
+          "observations": 196702,
+          "rtl": "fa939cc58ae42b008b321f2dc3c6bbbef745c6c88f048004f796e51115bab9ae"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "a4fb6c9bde8d3fa021edc82204969ec43e5d66935762a75f4f84815bfb51d999",
+          "observations": 196702,
+          "rtl": "a4fb6c9bde8d3fa021edc82204969ec43e5d66935762a75f4f84815bfb51d999"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "5e532d2ec3f4ac1bc099a9167a642d31579ba41f5ccf62d181a5a1b8a1951ac2"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "5952f8e7a87f5ed1e61a95afa55a1f1154d9cf0e767a0c6dc4acc9794b1ef350",
+          "observations": 196702,
+          "rtl": "5952f8e7a87f5ed1e61a95afa55a1f1154d9cf0e767a0c6dc4acc9794b1ef350"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.first": 16,
+          "Product.p": 16,
+          "Product.second": 16,
+          "Product.third": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 2,
+      "stages": 3,
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 32,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          8769,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          7905
+        ]
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "3fd20d411279262aa752d341f8b50ba6b600cba88fd8775cafd5a5ea2f8810a9",
+          "observations": 196702,
+          "rtl": "43f0d547a15f0c2622d7d6f278fe334195c45ab8e67114ea2ab7a90a90c31dfd"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "a20cb7d459da9133f2d69b43876d413c457b59d420b2fae0c510aac487d5e006",
+          "observations": 196702,
+          "rtl": "e08bc9c9ccb49658384749fbc9b4c2e34c608476413bfc21dee45688d7d90a0e"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "4f9298e7eba30b420830ceaa7f13f4be37bcf9a7faca6f09384c04b77c00d809",
+          "observations": 196702,
+          "rtl": "4f9298e7eba30b420830ceaa7f13f4be37bcf9a7faca6f09384c04b77c00d809"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "254ce216718b20706f2f5a1afc6a8e11763ae93bafa7ee2bb7f6f843b9233e9b"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "01b39a3316d9c2738231fa555b3433cd9afc7c19080803db59ed52942502ae92",
+          "observations": 196702,
+          "rtl": "01b39a3316d9c2738231fa555b3433cd9afc7c19080803db59ed52942502ae92"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.history": 32,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 64
+      },
+      "mode": 1,
+      "stages": 2,
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 48,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          8769,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          7905
+        ]
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "bc30e0c4728aefdef418859b1c7657f7a58bb2db686ee222ea8917a570e6099c",
+          "observations": 196702,
+          "rtl": "1f051fa11006cbc80f903f2d8aaf2bd188650f0ca553f8aad0ef06fa5a45d44f"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "90e93193bf8de55c57f55f82cc2d96908298b705477c848f05e0f84365e13e46",
+          "observations": 196702,
+          "rtl": "80e605ec13eaba63d0280c91eb649943716554ef2bd45e96ccfe71b3ce884764"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "6013e67f291b8e0c0467e4ee7424c5146b1424e95c45b935d33786860971e2ce",
+          "observations": 196702,
+          "rtl": "6013e67f291b8e0c0467e4ee7424c5146b1424e95c45b935d33786860971e2ce"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "9864e223f6d51af160cd3005d1f2c080760e73564023371c9dca018f446a070f"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "163a4f629ed0ee5c860cff685c7e289626a547945664662e14818a27451d1548",
+          "observations": 196702,
+          "rtl": "163a4f629ed0ee5c860cff685c7e289626a547945664662e14818a27451d1548"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.history": 48,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 1,
+      "stages": 3,
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 32,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          64833,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          65505
+        ]
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "192a61713415f05674391155dd0953f96874c930a78d9d16ec18086f5dd3599b",
+          "observations": 196702,
+          "rtl": "f652c21beadb1326149006bc998123e19c4bc0474da2ef309d8bba685cb988c6"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "45bbeba75af90b5779aecc17f251e4186f76e0775eede1242029c3846ff0cf02",
+          "observations": 196702,
+          "rtl": "b4d4d67b2e1885e5de95578820fe1649640d543a28a2ef544a713a4d9e1d9ddc"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "0d8e347d34341db87703e3096c760e6b262ab944a728a3835efdf4c614b28650",
+          "observations": 196702,
+          "rtl": "0d8e347d34341db87703e3096c760e6b262ab944a728a3835efdf4c614b28650"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "39c5cc4e8c70bceff3114c7e64a0bd58e6cc3c3a825d2a85a03aba2dfd26ff34"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "e1b9cfaed4ea3814c1fff6a7c797a5275195a9e38e7c3f06bd4b18966b18bac3",
+          "observations": 196702,
+          "rtl": "e1b9cfaed4ea3814c1fff6a7c797a5275195a9e38e7c3f06bd4b18966b18bac3"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.history": 32,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 64
+      },
+      "mode": 2,
+      "stages": 2,
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 48,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          64833,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          65505
+        ]
+      },
+      "form": "packed",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "aed0dbe64f0b2b0bbb30855943d22e86754ca5025848f260f19f209e4dd3af0e",
+          "observations": 196702,
+          "rtl": "ee00f27e0f9caa0115136dd3c75b5190dc582461ac916ec5f9b5945b2fda4fb8"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "6b7cec4cdba7c740705989383acc1e269c23c87b701f41fe62fd303538dd8965",
+          "observations": 196702,
+          "rtl": "dc4fb411f2d073a149e495be25accdd57462f84069994ea70310c1579bc8d4d3"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "0e9f79185b2f547804eb40338c929f8abfbbd5f04f6ed072d8c2c710b57c9d39",
+          "observations": 196702,
+          "rtl": "0e9f79185b2f547804eb40338c929f8abfbbd5f04f6ed072d8c2c710b57c9d39"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "3a96ed5699443bb0111ee009114cbcd65cd7994f5f2decabee9355f4d6b9e0e9"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "5f67b5551f5ac939463a6dbffca3c191c70d28ecc92671862714cbef7128c6dd",
+          "observations": 196702,
+          "rtl": "5f67b5551f5ac939463a6dbffca3c191c70d28ecc92671862714cbef7128c6dd"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 1,
+        "instances": {},
+        "registers": {
+          "Product.history": 48,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 2,
+      "stages": 3,
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 32,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86,
+        "$scopeinfo": 2
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          8769,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          7905
+        ]
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "e540b96ff30f558f80117fe0ae5b25a244d7d249980a7a9de5e91c5cba42420b",
+          "observations": 196702,
+          "rtl": "9e25e23d5931f7212443fc5d58024fe28ee9f853e2ec8dcb482cf66886db550e"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "6f25805f2263d50520c50ea7cf2facf31bda8854af17ea6ae6eb10a619ed0fd5",
+          "observations": 196702,
+          "rtl": "5e4e82e78decacbbb674ba74df91ee83dd4ecf8c24504b9ebfac26b0b8f5cefa"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "799d170f197d61ed63b492c9568cf8c3d43842158b3af99a04fcd35f1f777c73",
+          "observations": 196702,
+          "rtl": "799d170f197d61ed63b492c9568cf8c3d43842158b3af99a04fcd35f1f777c73"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "5086810096967b2fcf884c896316d81556b65dee784db33e4b6bfb1b17eed71a"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "ffbf994a7285b24d91de2bc4b5d6e7f11e18232b89f514eb6c856be5115f55bb",
+          "observations": 196702,
+          "rtl": "ffbf994a7285b24d91de2bc4b5d6e7f11e18232b89f514eb6c856be5115f55bb"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 2,
+        "instances": {
+          "Product.delay$gen$0": "Stage$W$16",
+          "Product.delay$gen$1": "Stage$W$16"
+        },
+        "registers": {
+          "Product.delay$gen$0.word": 16,
+          "Product.delay$gen$1.word": 16,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 64
+      },
+      "mode": 1,
+      "stages": 2,
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 97,
+        "$_AND_": 55,
+        "$_DFF_P_": 48,
+        "$_NAND_": 25,
+        "$_NOR_": 12,
+        "$_NOT_": 7,
+        "$_ORNOT_": 10,
+        "$_OR_": 37,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 25,
+        "$_XOR_": 86,
+        "$scopeinfo": 3
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          8769,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          7905
+        ]
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "1afa3ea41f59b75aaa8deb091b7c91981b93f56efcde992ae84c45886d0aaddc",
+          "observations": 196702,
+          "rtl": "c0934a31e9a280c34c21890285ca51a4ccca4e44726ae25050f8dc719e9dfe1c"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "b4057474447a7c56147130347e5e6564177047538d894d08e524047f043c1051",
+          "observations": 196702,
+          "rtl": "8def6933f31d1c3a34ebb78f580e993b853580199ad49b9697a1151a3f9d4b1d"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "12eefa6c044dbd7d10adbc9f65a74670e8586689a134a5803aa3d02bad0cc678",
+          "observations": 196702,
+          "rtl": "12eefa6c044dbd7d10adbc9f65a74670e8586689a134a5803aa3d02bad0cc678"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "0bfd40532687f5b685527452751f84b03aaf1f773652de0e5f145136fe3751e0"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "d96378172c46e2e764b410d89ca67d80dc811dcac9ac6dfec34cbd45d1af8b02",
+          "observations": 196702,
+          "rtl": "d96378172c46e2e764b410d89ca67d80dc811dcac9ac6dfec34cbd45d1af8b02"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 2,
+        "instances": {
+          "Product.delay$gen$0": "Stage$W$16",
+          "Product.delay$gen$1": "Stage$W$16",
+          "Product.delay$gen$2": "Stage$W$16"
+        },
+        "registers": {
+          "Product.delay$gen$0.word": 16,
+          "Product.delay$gen$1.word": 16,
+          "Product.delay$gen$2.word": 16,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 1,
+      "stages": 3,
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 32,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99,
+        "$scopeinfo": 2
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          46,
+          64833,
+          0
+        ],
+        "early": [
+          23,
+          0,
+          65505
+        ]
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "3ea5cf9af3c4c18f861d13e357ea3ad762b71d8f8c2502c6be6a82aa3aff3485",
+          "observations": 196702,
+          "rtl": "b8135c0b3bbef02bb52fcb4748ae2e50f57ae6dbe69020363a7adf4c0bfe58e2"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "eeb92d86a0b54bcf4661595dcabe1eeb8261845ee6b6a39460b9d8065ea70057",
+          "observations": 196702,
+          "rtl": "bade08b369fc9fa3d6cb479acd634e7a617208631349ca2c74e00e73dad16a9b"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "edddfb1c41e7ae1832338c719fee796b2966b5d0ac7f55545cdae304ced7b029",
+          "observations": 196702,
+          "rtl": "edddfb1c41e7ae1832338c719fee796b2966b5d0ac7f55545cdae304ced7b029"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "483af1b8d5a428415a3b58c1fd45823a5b04b34e3dcc5424cf8988455c02283c"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "4d2eda5b7670c12e5539a0a5347fb73151585eb0b7d0463488793c7383a64a98",
+          "observations": 196702,
+          "rtl": "4d2eda5b7670c12e5539a0a5347fb73151585eb0b7d0463488793c7383a64a98"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 2,
+        "instances": {
+          "Product.delay$gen$0": "Stage$W$16",
+          "Product.delay$gen$1": "Stage$W$16"
+        },
+        "registers": {
+          "Product.delay$gen$0.word": 16,
+          "Product.delay$gen$1.word": 16,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 64
+      },
+      "mode": 2,
+      "stages": 2,
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    {
+      "cells": {
+        "$_ANDNOT_": 129,
+        "$_AND_": 47,
+        "$_DFF_P_": 48,
+        "$_NAND_": 26,
+        "$_NOR_": 13,
+        "$_NOT_": 7,
+        "$_ORNOT_": 7,
+        "$_OR_": 53,
+        "$_SDFF_PP0_": 32,
+        "$_XNOR_": 42,
+        "$_XOR_": 99,
+        "$scopeinfo": 3
+      },
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "errors": {
+        "clear": [
+          49,
+          64833,
+          0
+        ],
+        "early": [
+          26,
+          0,
+          65505
+        ]
+      },
+      "form": "generated",
+      "hardware": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "d35e455c9eb218b06b68bc98d7868394787b80cc97cb5052f4e52d7da4495f64",
+          "observations": 196702,
+          "rtl": "116d7ccf15fa67c834c37e835e89c6494b481b4f6a07b53e04fddc4a0ee32c1c"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "ac378a195b376e87b214ffc2f2ac542daf682e434f499d3998567108867590fa",
+          "observations": 196702,
+          "rtl": "8d1c693e4383ff6d59e841bc45e5712d5d2fa0e71ff8f88d14b17481b1db00df"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "03b2740e4341b8a8c263d77388e029e85e1fa37226d2c31dcc015ed13fe54a5c",
+          "observations": 196702,
+          "rtl": "03b2740e4341b8a8c263d77388e029e85e1fa37226d2c31dcc015ed13fe54a5c"
+        },
+        "synth": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "observations": 196702,
+          "rtl": "bbec9ffd69d8afe66e1357f897cdd7c9861868f380f53ea16eb88b7be2d54c2b"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "a69692e7d420b3cc1c99fedfb7cf614698e427ae0750210db3b3758c6f306dba",
+          "observations": 196702,
+          "rtl": "a69692e7d420b3cc1c99fedfb7cf614698e427ae0750210db3b3758c6f306dba"
+        }
+      },
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "ir": {
+        "definitions": 2,
+        "instances": {
+          "Product.delay$gen$0": "Stage$W$16",
+          "Product.delay$gen$1": "Stage$W$16",
+          "Product.delay$gen$2": "Stage$W$16"
+        },
+        "registers": {
+          "Product.delay$gen$0.word": 16,
+          "Product.delay$gen$1.word": 16,
+          "Product.delay$gen$2.word": 16,
+          "Product.p": 16,
+          "Product.x": 8,
+          "Product.y": 8
+        },
+        "state_bits": 80
+      },
+      "mode": 2,
+      "stages": 3,
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    }
+  ],
+  "sources": {
+    "explicit": [
+      "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    ],
+    "generated": [
+      "38cdc16859aaaaefa5838f1392956f87cecca83fff397c5c06778138cf8c871e",
+      "2caa902e49c836c35fcbd15a613aa04f333621896d9f2f9048a44ce959e48baf"
+    ],
+    "packed": [
+      "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    ]
+  },
+  "tools": {
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+  }
+}
