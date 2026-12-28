@@ -1,0 +1,35 @@
+module Capture(
+    in sample_clk: clock, in log_clk: clock, in rst_n: reset,
+    in offer: bit @src, in amplitude: uint[8] @src,
+    out space: bit @src, out next_id: uint[4] @src,
+    in take: bit @dst, out pending: bit @dst,
+    out head_id: uint[4] @dst, out level: uint[8] @dst, out crossed: bit @dst,
+    out hits: uint[4] @dst, out total: uint[12] @dst
+) {
+    domain src = rising(sample_clk) reset async_sync low(rst_n)
+    domain dst = falling(log_clk) reset async_sync low(rst_n)
+    channel samples: async_fifo[13, 4] from src to dst
+
+    sync src {
+        inst stamp = Stamp(clk = sample_clk, rst_n = rst_n,
+                           received = offer & samples.ready, amplitude = amplitude)
+        send samples(offer, cat(stamp.next_id, cat(stamp.crossed, amplitude)))
+        drive space = samples.ready
+        drive next_id = stamp.next_id
+    }
+
+    sync dst {
+        // The FIFO returns a zero word while empty.
+        let value = slice(samples.data, 7, 0)
+        let mark = bit_at(samples.data, 8)
+        inst ledger = Ledger(clk = log_clk, rst_n = rst_n,
+                             delivered = samples.valid & take, level = value, crossed = mark)
+        accept samples(take)
+        drive pending = samples.valid
+        drive head_id = slice(samples.data, 12, 9)
+        drive level = value
+        drive crossed = mark
+        drive hits = ledger.hits
+        drive total = ledger.total
+    }
+}

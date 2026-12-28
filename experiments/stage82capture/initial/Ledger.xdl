@@ -1,0 +1,16 @@
+module Ledger(
+    in clk: clock, in rst_n: reset,
+    in delivered: bit @dst, in level: uint[8] @dst, in crossed: bit @dst,
+    out hits: uint[4] @dst, out total: uint[12] @dst
+) {
+    domain dst = falling(clk) reset async_sync low(rst_n)
+    sync dst {
+        reg count: uint[4] = 0
+        reg sum: uint[12] = 0
+        let zeros: uint[4] = 0
+        next count = (delivered & crossed) ? count +% 1 : count
+        next sum = delivered ? sum +% cat(zeros, level) : sum
+        drive hits = count
+        drive total = sum
+    }
+}
