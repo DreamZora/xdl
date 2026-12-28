@@ -49,7 +49,8 @@ def local_model(library):
     # Keep distinct high/low transitions, multiple enables, signed hold times and zeros.
     muxes = ("InMux", "LocalMux", "CEMux", "Sp12to4", "IoSpan4Mux",
              "Span4Mux_h4", "Span4Mux_v4", "Span12Mux_h12", "Span12Mux_v12")
-    return dict(mux_ps={key: pair(key, "I", "O") for key in muxes},
+    return dict(mux_ps={key: pair(key, "I", "O") for key in muxes}
+                | {"LUT3toO": pair("LogicCell40", "in3", "lcout")},
                 control_ps=controls, clk_q_ps=pair("LogicCell40", "posedge:clk", "lcout"),
                 clock_ps=dict(gb=pair("ICE_GB", "USERSIGNALTOGLOBALBUFFER", "GLOBALBUFFEROUTPUT"),
                               mux=pair("ClkMux", "I", "O")),
