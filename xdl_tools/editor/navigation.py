@@ -71,7 +71,13 @@ class Index:
             if issue:
                 source, diagnostic, _ = issue
                 raise ValueError(f"{source}: {diagnostic['code']}: {diagnostic['message']}")
-            self._read(root, groups[root], data["sources"], data["ir"])
+            try:
+                self._read(root, groups[root], data["sources"], data["ir"])
+            except (AttributeError, KeyError, TypeError, IndexError, ValueError) as exc:
+                # Ownership and location checks need the live index. A broken
+                # artifact here must retire the child just like a bad V1 frame.
+                server.session.close(abort=True)
+                raise ValueError(f"{root}: E_EDITOR_CHECK: {exc}") from exc
         self._exports()
 
     @staticmethod

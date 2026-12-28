@@ -268,6 +268,8 @@ class Workspace:
             if not isinstance(reply["top"], str) or not isinstance(outputs, dict) or set(outputs) != expected:
                 raise ValueError("invalid check result")
             if navigation is not None:
+                if not all(isinstance(outputs[key], dict) for key in ("ir", "sources")):
+                    raise ValueError("invalid navigation artifacts")
                 navigation.update(outputs)
             if inventory is not None:
                 inventory.update(outputs["sources"])

@@ -45,6 +45,28 @@ class Transport(unittest.TestCase):
                 self.assertIsNone(self.check())
                 self.session.close()
 
+    def test_bad_navigation_artifacts_are_not_reused(self):
+        from xdl_tools.editor.navigation import Index
+        from xdl_tools.editor.server import Server
+
+        server = Server(self.program, compiler_session="persistent")
+        self.addCleanup(server.session.close)
+        source = self.root / "Top.xdl"
+        docs = {source: Document(source.as_uri(), 1, "module Top(in x: bit, out y: bit) { drive y = x }")}
+        for bad in (dict(ir=None, sources=None),
+                    dict(ir={"format": "xdl-ir-v1"}, sources={"format": "xdl-sources-v1", "files": []})):
+            with self.subTest(bad=bad):
+                self.stub(f"""input()
+print(json.dumps(dict(version=1, ok=True, top='Top', artifacts={bad!r})), flush=True)
+time.sleep(30)
+""")
+                with self.assertRaisesRegex(ValueError, "E_EDITOR_CHECK"):
+                    Index(server, source, docs)
+                self.assertIsNone(server.session._child)
+                self.stub(f"import os\nos.execv({str(COMPILER)!r}, sys.argv)\n")
+                self.assertIn(source, Index(server, source, docs).files)
+                server.session.close()
+
     def test_process_killed_between_edits(self):
         self.session = CompilerSession(COMPILER, "persistent")
         self.addCleanup(self.session.close)
