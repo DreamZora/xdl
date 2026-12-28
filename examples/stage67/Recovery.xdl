@@ -1,0 +1,61 @@
+// One operation per four-phase request. Cold reset is coordinated.
+// MODE 1 retains the commit bit, 2 drains first, 3 permits explicit abandonment.
+module Recovery[MODE: pos = 1](
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in offer: bit @tx, in freeze: bit @tx,
+    in take: bit @rx, in lost: bit @rx, in give_up: bit @rx,
+    out ready: bit @tx, out safe: bit @tx, out serial: uint[3] @tx,
+    out effect: bit @rx, out total: uint[3] @rx,
+    out uncertain: bit @rx, out abandoned: bit @rx
+) where MODE <= 3 {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg request: bit = 0
+        reg issued: uint[3] = 0
+        sync_level confirmed = answer
+        let idle = !request & !confirmed
+        let space = idle & !freeze
+        let accepted = space & offer
+
+        next request = accepted | (request & !confirmed)
+        next issued = accepted ? issued +% 1 : issued
+        drive ready = space
+        drive safe = idle & freeze
+        drive serial = issued
+    }
+    sync rx {
+        // Synchronizers and a published answer survive loss of the service.
+        reg answer: bit = 0
+        reg prepared: bit = 0
+        reg committed: bit = 0
+        reg unknown_result: bit = 0
+        reg effects: uint[3] = 0
+        sync_level visible = request
+
+        let open_slot = visible & !answer
+        let work = open_slot & !unknown_result & !committed & !lost
+        let apply_now = work & prepared & take
+        if MODE == 3 { let release_slot = unknown_result & give_up & !lost }
+        else { let release_slot: bit = 0 }
+
+        if MODE == 1 {
+            let keep_commit = visible & (committed | apply_now)
+            let keep_unknown: bit = 0
+        } else {
+            let keep_commit = visible & !lost & (committed | apply_now)
+            let keep_unknown = open_slot & !release_slot & (lost | unknown_result)
+        }
+        next prepared = work & !apply_now
+        next committed = keep_commit
+        next unknown_result = keep_unknown
+        next answer = visible & (answer | release_slot | (committed & !lost))
+
+        // This counter observes an irreversible effect. Recovery cannot read it.
+        next effects = apply_now ? effects +% 1 : effects
+        drive effect = apply_now
+        drive total = effects
+        drive uncertain = unknown_result
+        drive abandoned = release_slot
+    }
+}
