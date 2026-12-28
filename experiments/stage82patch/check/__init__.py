@@ -90,14 +90,26 @@ def interpret(work, exe, modified, rows):
 
 def implicit(work, exe, orc, rows):
     args = ["--sim", "samples.jsonl", "--batch-size", "47"]
-    text, err = run(work, "sim", *command(exe), *args)
-    lines = [json.loads(line) for line in text.splitlines()]
-    require(not err and lines.pop() == dict(engine="interpreter", status="ok", checked=len(rows),
-                                           samples=len(rows)), "implicit completion")
-    for i, (result, (_, after, before)) in enumerate(zip(lines, rows, strict=True), 1):
-        require(result == dict(sample=i, before=before if i > 1 else None, after=after), (i, result))
+    # A synchronous clear implemented in next-state data logic is not a
+    # declared reset. Determine --sim eligibility *before* trying that path.
+    sig, err = run(work, "domain", *command(exe), "--emit", "signature")
+    domain, = json.loads(sig)["domains"].values()
+    require(not err and (domain["clock"], domain["edge"]) == ("clk", "rising"), domain)
+    if domain["reset"] is None:
+        text, err = run(work, "sim", *command(exe), *args, code=1)
+        require(not text and "E_TARGET: interpreter requires combinational logic or one edge "
+                "with synchronous reset" in err, err)
+        result = dict(implicit=dict(status="rejected", diagnostic=err.strip()))
+    else:
+        text, err = run(work, "sim", *command(exe), *args)
+        lines = [json.loads(line) for line in text.splitlines()]
+        require(not err and lines.pop() == dict(engine="interpreter", status="ok", checked=len(rows),
+                                               samples=len(rows)), "implicit completion")
+        for i, (sample, (_, after, before)) in enumerate(zip(lines, rows, strict=True), 1):
+            require(sample == dict(sample=i, before=before if i > 1 else None, after=after), (i, sample))
+        result = dict(implicit=dict(status="ok", samples_sha256=digest(work/"sim.stdout")))
     if orc is None:
-        return "not_run"
+        return dict(**result, orc="not_run")
     text, err = run(work, "orc", *command(orc), *args, "--engine", "orc", code=1)
     require(not text and "E_TARGET: LLVM ORC does not support memory cells" in err, err)
-    return err.strip()
+    return dict(**result, orc=err.strip())

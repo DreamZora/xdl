@@ -131,7 +131,8 @@ def synth(work, fmt, mapping, modified):
     require(not any("LATCH" in c for c in kinds), "unexpected latch")
     sequential = sum(len(c["connections"]["Q"]) for c in cells if "DFF" in c["type"])
     require(sequential >= 72, "missing mapped state")
-    return dict(cells=dict(kinds), flops=sequential, combinational=len(cells)-sequential,
+    logic = len(cells) - sequential - kinds["$scopeinfo"]
+    return dict(cells=dict(kinds), flops=sequential, combinational=logic,
                 mapped=digest(work/"mapped.v"))
 
 

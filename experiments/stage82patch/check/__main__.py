@@ -27,10 +27,9 @@ def phase_check(phase, exe, orc, out, short):
         stimuli(work, rows)
         first = interpret(work, exe, modified, rows)
         require(first is None, (work, "interpreter", first))
-        rejection = implicit(work, exe, orc, rows)
+        optional = implicit(work, exe, orc, rows)
         record = dict(trace=fingerprint(rows), cycles=len(rows), events=len(rows)*3, counts=counts,
-                      orc=rejection, samples_sha256=digest(work/"sim.stdout"),
-                      events_sha256=digest(work/"events.stdout"))
+                      events_sha256=digest(work/"events.stdout"), **optional)
         if not short:
             from .hardware import hardware
             record["hardware"] = hardware(work, exe, modified, rows)
