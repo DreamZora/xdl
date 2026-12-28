@@ -1,0 +1,41 @@
+// Flush both domains together. A transfer always uses the previous queue state.
+module BufferedMeter[LAYOUT: pos = 1](
+    in tx_clk: clock, in rx_clk: clock, in tx_rst: reset, in rx_rst: reset,
+    in spare: uint[LAYOUT + 1] @tx, in offer: bit @tx, in take: bit @rx,
+    out ready: bit @tx, out pending: bit @rx,
+    out sent: uint[3] @tx, out received: uint[3] @rx, out queued: uint[LAYOUT + 3] @tx
+) where LAYOUT <= 2 {
+    domain tx = rising(tx_clk) reset sync high(tx_rst)
+    domain rx = rising(rx_clk) reset sync high(rx_rst)
+    sync tx {
+        reg accepted: uint[3] = 0
+        // The mapped zero has a different cold-start history than this register.
+        reg marker: bit = 0
+        inst queue = EventQueue(
+            clk = tx_clk, rst = tx_rst,
+            offer = offer, consume = link.ready
+        )
+        inst link = Toggle(
+            tx_clk = tx_clk, rx_clk = rx_clk, tx_rst = tx_rst, rx_rst = rx_rst,
+            offer = queue.valid, take = take
+        )
+        let flag: bit = 1
+        if LAYOUT == 1 {
+            let status = cat(flag, cat(queue.used, marker))
+        } else {
+            let blank: bit = 0
+            let status = cat(queue.used, cat(flag, cat(marker, blank)))
+        }
+        next marker = 0
+        next accepted = (offer & queue.ready) ? accepted +% 1 : accepted
+        drive ready = queue.ready
+        drive queued = status
+        drive sent = accepted
+    }
+    sync rx {
+        reg delivered: uint[3] = 0
+        next delivered = (take & link.pending) ? delivered +% 1 : delivered
+        drive pending = link.pending
+        drive received = delivered
+    }
+}
