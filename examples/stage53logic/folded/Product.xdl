@@ -1,0 +1,70 @@
+// MODE 1 unsigned, 2 two's complement. Accept every edge and deliver the full product one edge later.
+module Product[MODE: pos = 1](
+    in clk: clock @period(20ns), in rst: bit,
+    in a: uint[8], in b: uint[8], out result: uint[16]
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg x: uint[8] = 0
+        reg y: uint[8] = 0
+        reg p: uint[16] = 0
+
+        let mode: uint[2] = MODE
+        let sd = bit_at(mode, 1)
+        let z: bit = 0
+        let xx = cat(sd & bit_at(x, 7), x)
+        let twice = cat(x, z)
+
+        // Radix-4 Booth groups overlap at the previous sign bit. For each
+        // digit choose x first, then 2x or zero. Invert for negative digits.
+        let s0 = bit_at(y, 1)
+        let one0 = (bit_at(y, 0) ^ z)
+        let two0 = (bit_at(y, 0) ^ s0)
+        let raw0 = one0 ? (xx ^ repeat(s0, 9)) : ((twice & repeat(two0, 9)) ^ repeat(s0, 9))
+        let low0 = bit_at(x, 0) & one0
+        let t0 = sd ? bit_at(raw0, 8) : s0
+        let s1 = bit_at(y, 3)
+        let one1 = (bit_at(y, 2) ^ bit_at(y, 1))
+        let two1 = (bit_at(y, 2) ^ s1)
+        let raw1 = one1 ? (xx ^ repeat(s1, 9)) : ((twice & repeat(two1, 9)) ^ repeat(s1, 9))
+        let low1 = bit_at(x, 0) & one1
+        let t1 = sd ? bit_at(raw1, 8) : s1
+        let s2 = bit_at(y, 5)
+        let one2 = (bit_at(y, 4) ^ bit_at(y, 3))
+        let two2 = (bit_at(y, 4) ^ s2)
+        let raw2 = one2 ? (xx ^ repeat(s2, 9)) : ((twice & repeat(two2, 9)) ^ repeat(s2, 9))
+        let low2 = bit_at(x, 0) & one2
+        let t2 = sd ? bit_at(raw2, 8) : s2
+        let s3 = bit_at(y, 7)
+        let one3 = (bit_at(y, 6) ^ bit_at(y, 5))
+        let two3 = (bit_at(y, 6) ^ s3)
+        let raw3 = one3 ? (xx ^ repeat(s3, 9)) : ((twice & repeat(two3, 9)) ^ repeat(s3, 9))
+        let low3 = bit_at(x, 0) & one3
+        let t3 = sd ? bit_at(raw3, 8) : s3
+
+        // Replace sign tails with inverted bits and a common 0x5000 bias.
+        // Fold each increment into its low bit. Put carries in bits 1, 3, 5, 7.
+        let bias: uint[4] = 5
+        let r0 = cat(bias, cat(!t0, cat(repeat(t0, 2), cat(slice(raw0, 8, 1), low0))))
+        let r1 = cat(repeat(z, 4), cat(!t1, cat(cat(slice(raw1, 8, 1), low1), cat(s0 & !low0, z))))
+        let r2 = cat(repeat(z, 2), cat(!t2, cat(cat(slice(raw2, 8, 1), low2), cat(s1 & !low1, cat(z, repeat(z, 2))))))
+        let r3 = cat(!t3, cat(cat(slice(raw3, 8, 1), low3), cat(s2 & !low2, cat(z, repeat(z, 4)))))
+        let r4 = cat(!sd & s3 ? x : 0, cat(s3 & !low3, cat(z, repeat(z, 6))))
+
+        // Keep the sum and the shifted majority in separate rows.
+        let u0 = r0 ^ r1 ^ r3
+        let v0 = shl((r0 & r1) | ((r0 ^ r1) & r3), 1)
+        let u1 = u0 ^ r2 ^ r4
+        let v1 = shl((u0 & r2) | ((u0 ^ r2) & r4), 1)
+        let u2 = v0 ^ u1 ^ v1
+        let v2 = shl((v0 & u1) | ((v0 ^ u1) & v1), 1)
+
+        // Signed 8x8 has one positive result reaching bit 14: (-128)^2.
+        let neg = (bit_at(x, 7) ^ bit_at(y, 7)) & (x != 0) & (y != 0)
+        let boundary = (x == 128) & (y == 128)
+
+        next x = a
+        next y = b
+        next p = sd ? cat(neg, cat(neg | boundary, slice(u2 +% v2, 13, 0))) : u2 +% v2
+        drive result = p
+    }
+}
