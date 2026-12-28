@@ -1,0 +1,1000 @@
+{
+  "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+  "first": "9a20f234d9eb8c11564e411afdd483aac0eb4e47ad3588927e7dbebb5cb708fe",
+  "hardware": {
+    "disabled": {
+      "after": 10101,
+      "before": 10100,
+      "netmap": "874ba316c8e5c1733b3dfdf61616697f0cd49bd0a9febbbe0e54e7faa2e0d9a6",
+      "outputs": {
+        "gates": {
+          "cells": {
+            "$_AND_": 8,
+            "$_MUX_": 19,
+            "$_NOT_": 11,
+            "$_OR_": 18,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 67,
+          "flops": 21,
+          "mapped": "3eceb1d5fc6cbef41e79f45a32de2a903984d6b75facdd11b7c5afe093314aa9",
+          "source": "b52873f67fb30bbc9e1e03a9badca730f39f2346b234d4a45dc50bd64190a671",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "rtlil": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "60770e2e97eafed8bd2605fac056b39d974f33faccfd3db26bd85c922cb088af",
+          "source": "20b2049e9cdfb5d08bd60313153f5af435a41170b9c2a98258bcbc62eddd4b79",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "sv": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "1cda7361ce0d42a8f5110bcf2ea2e325870bc9475b64724de7cf93f2f94c5ff1",
+          "source": "546fc2a44c50369d11666d52b507e8f93cf460fdc738dc44d2471552f635f160",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "v": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "6e0184443678166b409caf1dbaf216842cdbcd5d505eabc5d4b0d4aa75dfb5ea",
+          "source": "b8fd3b1701758d94fced5b34ec670c82897bd566589300492b92b6c84e2851a2",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        }
+      },
+      "samples": 10101,
+      "stimulus": "864dd07d141716eaf748fa931e8544214820c721eba1c096c973cd9b9108eedf"
+    },
+    "initial": {
+      "after": 10101,
+      "before": 10100,
+      "netmap": "f17b1e69521898006a76ae0f646c7a6fa4889b29cabf2971ff21bd44d970cddd",
+      "outputs": {
+        "gates": {
+          "cells": {
+            "$_AND_": 7,
+            "$_MUX_": 19,
+            "$_NOT_": 10,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 10
+          },
+          "combinational": 62,
+          "flops": 21,
+          "mapped": "89307dcfb35fc512733c92cf8dfc8c917eeeacc5ebb6a375526544ea1689f83d",
+          "source": "b03d473dd8484ea8a59543cea042099d78f24d80811f548c07127fe546ac512b",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "rtlil": {
+          "cells": {
+            "$_AND_": 10,
+            "$_MUX_": 35,
+            "$_NOT_": 10,
+            "$_OR_": 14,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 10
+          },
+          "combinational": 79,
+          "flops": 21,
+          "mapped": "c53af5fca4f33df46e22f5fea8e2c3636f630a5230c32360afb58a080cd5a664",
+          "source": "6cf312d42560ecad3ac38c0e3442e29f464e69671a1d69244528389dbdb97738",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "sv": {
+          "cells": {
+            "$_AND_": 10,
+            "$_MUX_": 35,
+            "$_NOT_": 10,
+            "$_OR_": 14,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 10
+          },
+          "combinational": 79,
+          "flops": 21,
+          "mapped": "1c776055a0e42dc1d1a72dd63fbd759a98aac88f3a2b494acd594b60405d327c",
+          "source": "ae339882696ad4c6f2744c5ea2275c84c7be02939fcec5b530e254d9801d03ff",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        },
+        "v": {
+          "cells": {
+            "$_AND_": 10,
+            "$_MUX_": 35,
+            "$_NOT_": 10,
+            "$_OR_": 14,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 10
+          },
+          "combinational": 79,
+          "flops": 21,
+          "mapped": "09b5d7543511e0e72bc70b4c56a8ab1aad22972cf69d3188716c11aef2155a45",
+          "source": "579e9999cc81bc0e41022702301a768ef523ed8fe0f6d3ff39c06ffd548ed214",
+          "state_bits": 21,
+          "trace": "26a178f45dceb22ddfb33c7ba113d268eed331c62896891966acd4db927c7c8e"
+        }
+      },
+      "samples": 10101,
+      "stimulus": "daf2419032ec987c3a3c3b223b22efdb8d88b0f7421b6c110468043e411e45ef"
+    },
+    "modified": {
+      "after": 10101,
+      "before": 10100,
+      "netmap": "874ba316c8e5c1733b3dfdf61616697f0cd49bd0a9febbbe0e54e7faa2e0d9a6",
+      "outputs": {
+        "gates": {
+          "cells": {
+            "$_AND_": 8,
+            "$_MUX_": 19,
+            "$_NOT_": 11,
+            "$_OR_": 18,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 67,
+          "flops": 21,
+          "mapped": "3eceb1d5fc6cbef41e79f45a32de2a903984d6b75facdd11b7c5afe093314aa9",
+          "source": "b52873f67fb30bbc9e1e03a9badca730f39f2346b234d4a45dc50bd64190a671",
+          "state_bits": 21,
+          "trace": "3c4c03676d9fccc483eea5b8ac417109fd6ff2828514c60be6ec5aa4a7c83042"
+        },
+        "rtlil": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "60770e2e97eafed8bd2605fac056b39d974f33faccfd3db26bd85c922cb088af",
+          "source": "20b2049e9cdfb5d08bd60313153f5af435a41170b9c2a98258bcbc62eddd4b79",
+          "state_bits": 21,
+          "trace": "3c4c03676d9fccc483eea5b8ac417109fd6ff2828514c60be6ec5aa4a7c83042"
+        },
+        "sv": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "1cda7361ce0d42a8f5110bcf2ea2e325870bc9475b64724de7cf93f2f94c5ff1",
+          "source": "546fc2a44c50369d11666d52b507e8f93cf460fdc738dc44d2471552f635f160",
+          "state_bits": 21,
+          "trace": "3c4c03676d9fccc483eea5b8ac417109fd6ff2828514c60be6ec5aa4a7c83042"
+        },
+        "v": {
+          "cells": {
+            "$_AND_": 11,
+            "$_MUX_": 35,
+            "$_NOT_": 11,
+            "$_OR_": 16,
+            "$_SDFFE_PP0P_": 17,
+            "$_SDFF_PP0_": 4,
+            "$_XOR_": 11
+          },
+          "combinational": 84,
+          "flops": 21,
+          "mapped": "6e0184443678166b409caf1dbaf216842cdbcd5d505eabc5d4b0d4aa75dfb5ea",
+          "source": "b8fd3b1701758d94fced5b34ec670c82897bd566589300492b92b6c84e2851a2",
+          "state_bits": 21,
+          "trace": "3c4c03676d9fccc483eea5b8ac417109fd6ff2828514c60be6ec5aa4a7c83042"
+        }
+      },
+      "samples": 10101,
+      "stimulus": "b78539a8dc46791613d55eb77bc287a45106649d0b0af2db2a3f6d71d865f0b2"
+    }
+  },
+  "lsp": {
+    "persistent": {
+      "ambiguous": {
+        "replies": 16,
+        "sha256": "ae71908b795ef5d8c559596d12eebe153b02c38057b6aae8ba1507ea7c5e8179"
+      },
+      "both": {
+        "replies": 33,
+        "sha256": "5c149bfd9a8ff71146820b5b4ba992b090837dd5493a7a84a695710099daa835"
+      },
+      "even_b": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "force_a": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "missing": {
+        "replies": 15,
+        "sha256": "d73f02ba906dc17326de7637498f13575a845976f607790e6e56c89cdbb06c5e"
+      },
+      "modified": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "no_root": {
+        "replies": 16,
+        "sha256": "954ef9adaaf12201d6f3e76803b8a759263f65dc7d8b4778ffdff74761618a06"
+      },
+      "overlay_candidate": {
+        "replies": 10,
+        "sha256": "9682b131df60bccabd3983465e97cf043bdf7880f7ca1d31e6416d166b766571"
+      },
+      "parity": {
+        "replies": 15,
+        "sha256": "1c02a4c1375c6ef2a80daba22d33f816fe1ae5ca4403b4ef7b945e6578b92f7d"
+      },
+      "route": {
+        "replies": 15,
+        "sha256": "ad6e4fcb37c851786cfc10ff8b5d323ab0a10d4f7e178e5f89509f552f3c1b47"
+      },
+      "tie": {
+        "replies": 15,
+        "sha256": "3628664f55ddc6acc8092686ef935199c49ecd5f78f49046eee4e3f36a3d105d"
+      }
+    },
+    "process": {
+      "ambiguous": {
+        "replies": 16,
+        "sha256": "ae71908b795ef5d8c559596d12eebe153b02c38057b6aae8ba1507ea7c5e8179"
+      },
+      "both": {
+        "replies": 33,
+        "sha256": "5c149bfd9a8ff71146820b5b4ba992b090837dd5493a7a84a695710099daa835"
+      },
+      "even_b": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "force_a": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "missing": {
+        "replies": 15,
+        "sha256": "d73f02ba906dc17326de7637498f13575a845976f607790e6e56c89cdbb06c5e"
+      },
+      "modified": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "no_root": {
+        "replies": 16,
+        "sha256": "954ef9adaaf12201d6f3e76803b8a759263f65dc7d8b4778ffdff74761618a06"
+      },
+      "overlay_candidate": {
+        "replies": 10,
+        "sha256": "9682b131df60bccabd3983465e97cf043bdf7880f7ca1d31e6416d166b766571"
+      },
+      "parity": {
+        "replies": 15,
+        "sha256": "1c02a4c1375c6ef2a80daba22d33f816fe1ae5ca4403b4ef7b945e6578b92f7d"
+      },
+      "route": {
+        "replies": 15,
+        "sha256": "ad6e4fcb37c851786cfc10ff8b5d323ab0a10d4f7e178e5f89509f552f3c1b47"
+      },
+      "tie": {
+        "replies": 15,
+        "sha256": "3628664f55ddc6acc8092686ef935199c49ecd5f78f49046eee4e3f36a3d105d"
+      }
+    },
+    "snapshot": {
+      "ambiguous": {
+        "replies": 16,
+        "sha256": "ae71908b795ef5d8c559596d12eebe153b02c38057b6aae8ba1507ea7c5e8179"
+      },
+      "both": {
+        "replies": 33,
+        "sha256": "5c149bfd9a8ff71146820b5b4ba992b090837dd5493a7a84a695710099daa835"
+      },
+      "even_b": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "force_a": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "missing": {
+        "replies": 15,
+        "sha256": "d73f02ba906dc17326de7637498f13575a845976f607790e6e56c89cdbb06c5e"
+      },
+      "modified": {
+        "replies": 138,
+        "sha256": "4cce6b1e3e31b6d304a6565b63288d9afccc8f987daae95993d566ea2eea8477"
+      },
+      "no_root": {
+        "replies": 16,
+        "sha256": "954ef9adaaf12201d6f3e76803b8a759263f65dc7d8b4778ffdff74761618a06"
+      },
+      "overlay_candidate": {
+        "replies": 10,
+        "sha256": "9682b131df60bccabd3983465e97cf043bdf7880f7ca1d31e6416d166b766571"
+      },
+      "parity": {
+        "replies": 15,
+        "sha256": "1c02a4c1375c6ef2a80daba22d33f816fe1ae5ca4403b4ef7b945e6578b92f7d"
+      },
+      "route": {
+        "replies": 15,
+        "sha256": "ad6e4fcb37c851786cfc10ff8b5d323ab0a10d4f7e178e5f89509f552f3c1b47"
+      },
+      "tie": {
+        "replies": 15,
+        "sha256": "3628664f55ddc6acc8092686ef935199c49ecd5f78f49046eee4e3f36a3d105d"
+      }
+    }
+  },
+  "seal": "fee06857513452cf52caa8eb09c188cc39c19926eb78bf5b85e16766552609d2",
+  "sequence": {
+    "disabled": {
+      "artifacts": {
+        "ir": "7c3dc842e9cb87e0bc0b98e35eab3a5dc2586ead5723deed1abb7d06cb4bcdd9",
+        "map": "26b69b3400280dca78302086dadd80f71fe81ad605e9fdbde7d618136e751f82",
+        "signature": "021968e453fd507df747340c21d7236fea70626da4793df7102cf9e011988ae5",
+        "source-graph": "4ae2ef96b905f801f2d99d8ce057460db34ea7b042531a3dea011fddb7cd9334",
+        "sv": "a528fcf4bce2d04964828b8b65b3fddeed57d4f6c6c10bdbadde4ff5b4ad4d88",
+        "timing": "cb898509cecbdfd84d44c1ac523e7a030cdf4267beb1c2c61337ce564ae6a0ce",
+        "v": "c581317f9ea0ac9eacd4d044481bc543ad590f73187be05ffd5ff4957b5d9781"
+      },
+      "project": {
+        "build": "dd88a16002b26c6d8234662609a6a708f1ca298df09ce75a4f4cf9d79b28f5c7",
+        "lock": "aa4ffce76188c8b75bb535fc54315bdb80f79c362da19ea783d4dc450551783c",
+        "rebuilt": []
+      },
+      "rebuilt": [],
+      "reused_plan": true,
+      "samples": 10101,
+      "trace": "4f3e9d8c7e9dd737a75726485703b08c24137cf675baa8e0f57424d46c784240"
+    },
+    "edits": {
+      "ambiguous": {
+        "diagnostic": {
+          "code": "E_LIBRARY",
+          "event": null,
+          "instance": null,
+          "message": "ambiguous library symbols.parity, found [\"tx/extra/symbols/parity.xdl\", \"tx/lib/symbols/parity.xdl\"]",
+          "params": {},
+          "primary": {
+            "column": 8,
+            "end_column": 22,
+            "file": "tx/format/Encode.xdl",
+            "line": 1
+          },
+          "secondary": null
+        },
+        "project": {
+          "locked": "E_LIBRARY",
+          "write_lock": "E_LIBRARY"
+        },
+        "restore_definitions": [],
+        "restore_reused_plan": true
+      },
+      "both": {
+        "concurrent": [
+          {
+            "code": "E_NAME",
+            "event": null,
+            "instance": "PickCommand.winner.rule",
+            "message": "unknown or unreadable value missing in broker$priority$$ResolveTie {} in instance PickCommand.winner.rule called from arb/policy/Arbitrate.xdl:2:10",
+            "params": {},
+            "primary": {
+              "column": 27,
+              "end_column": 34,
+              "file": "arb/policy/ResolveTie.xdl",
+              "line": 2
+            },
+            "secondary": {
+              "column": 10,
+              "end_column": 14,
+              "file": "arb/policy/Arbitrate.xdl",
+              "line": 2
+            }
+          },
+          {
+            "code": "E_NAME",
+            "event": null,
+            "instance": "SendCommand.packet.parity",
+            "message": "unknown or unreadable value missing_tx in symbols$parity$$Even {} in instance SendCommand.packet.parity called from tx/format/Encode.xdl:4:10",
+            "params": {},
+            "primary": {
+              "column": 22,
+              "end_column": 32,
+              "file": "tx/lib/symbols/Even.xdl",
+              "line": 4
+            },
+            "secondary": {
+              "column": 10,
+              "end_column": 16,
+              "file": "tx/format/Encode.xdl",
+              "line": 4
+            }
+          }
+        ],
+        "diagnostic": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "SerialPort.pick.winner.rule",
+          "message": "unknown or unreadable value missing in broker$priority$$ResolveTie {} in instance SerialPort.pick.winner.rule called from arb/policy/Arbitrate.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 27,
+            "end_column": 34,
+            "file": "arb/policy/ResolveTie.xdl",
+            "line": 2
+          },
+          "secondary": {
+            "column": 10,
+            "end_column": 14,
+            "file": "arb/policy/Arbitrate.xdl",
+            "line": 2
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/policy/ResolveTie.xdl"
+          ],
+          "instance": "PickCommand.winner.rule",
+          "locked": "E_LOCK",
+          "write_lock": "E_NAME"
+        },
+        "restore_definitions": [],
+        "restore_reused_plan": true
+      },
+      "even_b": {
+        "affected": {
+          "line": [
+            1,
+            0
+          ]
+        },
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 0,
+            "expected": 1,
+            "index": 11,
+            "inputs": {
+              "byte_a": 0,
+              "byte_b": 255,
+              "request_a": 1,
+              "request_b": 1,
+              "rst": 0,
+              "service": 0,
+              "tick": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "line"
+          },
+          "instance": "SerialPort",
+          "message": "sample 11 phase=after signal=line expected=1 actual=0 inputs={\"byte_a\":0,\"byte_b\":255,\"request_a\":1,\"request_b\":1,\"rst\":0,\"service\":0,\"tick\":1} in SerialPort {}",
+          "params": {},
+          "primary": {
+            "column": 29,
+            "end_column": 33,
+            "file": "SerialPort.xdl",
+            "line": 15
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 147,
+            "file": "smoke.jsonl",
+            "line": 11
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/PickCommand.xdl"
+          ],
+          "changed_from_modified": [
+            "packages",
+            "tx",
+            "sha256",
+            "tx/format/Encode.xdl"
+          ],
+          "locked": "E_LOCK",
+          "write_lock": "E_MISMATCH"
+        },
+        "rebuilt": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false
+      },
+      "force_a": {
+        "affected": {
+          "loaded": [
+            2,
+            1
+          ],
+          "owner": [
+            2,
+            1
+          ]
+        },
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 1,
+            "expected": 2,
+            "index": 2,
+            "inputs": {
+              "byte_a": 131,
+              "byte_b": 66,
+              "request_a": 1,
+              "request_b": 1,
+              "rst": 0,
+              "service": 1,
+              "tick": 0
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "loaded"
+          },
+          "instance": "SerialPort",
+          "message": "sample 2 phase=after signal=loaded expected=2 actual=1 inputs={\"byte_a\":131,\"byte_b\":66,\"request_a\":1,\"request_b\":1,\"rst\":0,\"service\":1,\"tick\":0} in SerialPort {}",
+          "params": {},
+          "primary": {
+            "column": 31,
+            "end_column": 37,
+            "file": "SerialPort.xdl",
+            "line": 12
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 148,
+            "file": "smoke.jsonl",
+            "line": 2
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/PickCommand.xdl"
+          ],
+          "changed_from_modified": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/policy/ResolveTie.xdl"
+          ],
+          "locked": "E_LOCK",
+          "write_lock": "E_MISMATCH"
+        },
+        "rebuilt": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false
+      },
+      "missing": {
+        "diagnostic": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "SerialPort.pick.winner.rule",
+          "message": "unknown or unreadable value missing in broker$priority$$ResolveTie {} in instance SerialPort.pick.winner.rule called from arb/policy/Arbitrate.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 27,
+            "end_column": 34,
+            "file": "arb/policy/ResolveTie.xdl",
+            "line": 2
+          },
+          "secondary": {
+            "column": 10,
+            "end_column": 14,
+            "file": "arb/policy/Arbitrate.xdl",
+            "line": 2
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/policy/ResolveTie.xdl"
+          ],
+          "instance": "PickCommand.winner.rule",
+          "locked": "E_LOCK",
+          "write_lock": "E_NAME"
+        },
+        "restore_definitions": [],
+        "restore_reused_plan": true
+      },
+      "modified": {
+        "artifacts": {
+          "ir": "7c3dc842e9cb87e0bc0b98e35eab3a5dc2586ead5723deed1abb7d06cb4bcdd9",
+          "map": "26b69b3400280dca78302086dadd80f71fe81ad605e9fdbde7d618136e751f82",
+          "signature": "021968e453fd507df747340c21d7236fea70626da4793df7102cf9e011988ae5",
+          "source-graph": "4ae2ef96b905f801f2d99d8ce057460db34ea7b042531a3dea011fddb7cd9334",
+          "sv": "a528fcf4bce2d04964828b8b65b3fddeed57d4f6c6c10bdbadde4ff5b4ad4d88",
+          "timing": "cb898509cecbdfd84d44c1ac523e7a030cdf4267beb1c2c61337ce564ae6a0ce",
+          "v": "c581317f9ea0ac9eacd4d044481bc543ad590f73187be05ffd5ff4957b5d9781"
+        },
+        "project": {
+          "build": "dd88a16002b26c6d8234662609a6a708f1ca298df09ce75a4f4cf9d79b28f5c7",
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/PickCommand.xdl"
+          ],
+          "lock": "aa4ffce76188c8b75bb535fc54315bdb80f79c362da19ea783d4dc450551783c",
+          "locked": "E_LOCK",
+          "rebuilt": [
+            "arb",
+            "tx",
+            "@root"
+          ]
+        },
+        "rebuilt": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false,
+        "reused_plan": false,
+        "samples": 10101,
+        "trace": "71fd8943761a56c5b6163e70c01f1ad8abcab351fd85f61e6eefeae33289377f"
+      },
+      "no_root": {
+        "diagnostic": {
+          "code": "E_IMPORT",
+          "event": null,
+          "instance": null,
+          "message": "unbound library symbols.parity, tried {\"arb/lib/symbols/parity.xdl\"}",
+          "params": {},
+          "primary": {
+            "column": 8,
+            "end_column": 22,
+            "file": "tx/format/Encode.xdl",
+            "line": 1
+          },
+          "secondary": null
+        },
+        "project": {
+          "locked": "E_IMPORT",
+          "write_lock": "E_IMPORT"
+        },
+        "restore_definitions": [],
+        "restore_reused_plan": true
+      },
+      "parity": {
+        "affected": {
+          "line": [
+            1,
+            0
+          ]
+        },
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 0,
+            "expected": 1,
+            "index": 11,
+            "inputs": {
+              "byte_a": 0,
+              "byte_b": 255,
+              "request_a": 1,
+              "request_b": 1,
+              "rst": 0,
+              "tick": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "line"
+          },
+          "instance": "SerialPort",
+          "message": "sample 11 phase=after signal=line expected=1 actual=0 inputs={\"byte_a\":0,\"byte_b\":255,\"request_a\":1,\"request_b\":1,\"rst\":0,\"tick\":1} in SerialPort {}",
+          "params": {},
+          "primary": {
+            "column": 29,
+            "end_column": 33,
+            "file": "SerialPort.xdl",
+            "line": 15
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 135,
+            "file": "smoke.jsonl",
+            "line": 11
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "tx",
+            "sha256",
+            "tx/lib/symbols/Even.xdl"
+          ],
+          "locked": "E_LOCK",
+          "write_lock": "E_MISMATCH"
+        },
+        "rebuilt": [
+          "symbols$parity$$Even",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "symbols$parity$$Even",
+          "symbols$frame$$Encode",
+          "SendCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false
+      },
+      "route": {
+        "affected": {
+          "line": [
+            1,
+            0
+          ]
+        },
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 0,
+            "expected": 1,
+            "index": 3,
+            "inputs": {
+              "byte_a": 0,
+              "byte_b": 255,
+              "request_a": 1,
+              "request_b": 1,
+              "rst": 0,
+              "tick": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "line"
+          },
+          "instance": "SerialPort",
+          "message": "sample 3 phase=after signal=line expected=1 actual=0 inputs={\"byte_a\":0,\"byte_b\":255,\"request_a\":1,\"request_b\":1,\"rst\":0,\"tick\":1} in SerialPort {}",
+          "params": {},
+          "primary": {
+            "column": 29,
+            "end_column": 33,
+            "file": "SerialPort.xdl",
+            "line": 15
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 135,
+            "file": "smoke.jsonl",
+            "line": 3
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/lib/broker/Route.xdl"
+          ],
+          "locked": "E_LOCK",
+          "write_lock": "E_MISMATCH"
+        },
+        "rebuilt": [
+          "broker$data$$Route",
+          "PickCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "broker$data$$Route",
+          "PickCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false
+      },
+      "tie": {
+        "affected": {
+          "loaded": [
+            1,
+            2
+          ],
+          "owner": [
+            1,
+            2
+          ]
+        },
+        "diagnostic": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 2,
+            "expected": 1,
+            "index": 2,
+            "inputs": {
+              "byte_a": 131,
+              "byte_b": 66,
+              "request_a": 1,
+              "request_b": 1,
+              "rst": 0,
+              "tick": 0
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "loaded"
+          },
+          "instance": "SerialPort",
+          "message": "sample 2 phase=after signal=loaded expected=1 actual=2 inputs={\"byte_a\":131,\"byte_b\":66,\"request_a\":1,\"request_b\":1,\"rst\":0,\"tick\":0} in SerialPort {}",
+          "params": {},
+          "primary": {
+            "column": 31,
+            "end_column": 37,
+            "file": "SerialPort.xdl",
+            "line": 12
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 136,
+            "file": "smoke.jsonl",
+            "line": 2
+          }
+        },
+        "project": {
+          "changed": [
+            "packages",
+            "arb",
+            "sha256",
+            "arb/policy/ResolveTie.xdl"
+          ],
+          "locked": "E_LOCK",
+          "write_lock": "E_MISMATCH"
+        },
+        "rebuilt": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "SerialPort"
+        ],
+        "restore_definitions": [
+          "broker$priority$$ResolveTie",
+          "broker$priority$$Arbitrate",
+          "PickCommand",
+          "SerialPort"
+        ],
+        "restore_reused_plan": false
+      }
+    },
+    "initial": {
+      "artifacts": {
+        "ir": "02e3436f7ee16f4ab89c59455f0b7df5469b534232bb4942e241b08d188f8db2",
+        "map": "cf5cef5caa1baed9f88fc8391db4d58ab5714ade69206959bc3de8d38a596414",
+        "signature": "bbf1c6c03733b6c976b689351e6d2d5ac30e7d26845c713a07461049b6d6a1eb",
+        "source-graph": "46862b2328a787b1d13c8a3e5efb0126778a02671826f092ba82ab7899af741c",
+        "sv": "9ed5519a7831bda25f57b650157aada4c24fb88578867214ca5934c13827c344",
+        "timing": "d650bc67d278de16b73570c16b7951928363bf447b4b704b8d24d260d00f9496",
+        "v": "4d06d3e089fb4bd6b3050487e8e14e70aae9999ebb4a0923a3b4398d9de39b76"
+      },
+      "project": {
+        "build": "d642b7b1d04e99e36a00e5582b8a38d503aa45d7818dd2326a7c968717f0a72b",
+        "lock": "3b693d2fb8f71436cc5601d2d7f8f2347c31c66582abd3d5c0b71225c003321a",
+        "rebuilt": [
+          "arb",
+          "tx",
+          "@root"
+        ]
+      },
+      "rebuilt": [
+        "broker$priority$$ResolveTie",
+        "broker$priority$$Arbitrate",
+        "broker$data$$Route",
+        "PickCommand",
+        "symbols$parity$$Even",
+        "symbols$frame$$Encode",
+        "SendCommand",
+        "SerialPort"
+      ],
+      "reused_plan": false,
+      "samples": 10101,
+      "trace": "4f3e9d8c7e9dd737a75726485703b08c24137cf675baa8e0f57424d46c784240"
+    },
+    "order": [
+      "tie",
+      "route",
+      "parity",
+      "missing",
+      "both",
+      "no_root",
+      "ambiguous",
+      "modified",
+      "force_a",
+      "even_b"
+    ]
+  },
+  "tools": "bf08fc42b2481f85dfdb14b91332ca61fca76818e1ae82366e34e876ebf32168"
+}
