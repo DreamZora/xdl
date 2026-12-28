@@ -145,15 +145,44 @@ struct Files {
     images: images::Paths,
 }
 
-// A missing entry under a second root could turn the next invocation into
-// an ambiguous build. Compare its parent as well as the literal path.
-fn same_output(input: &str, output: &str) -> bool {
-    let (a, b) = (Path::new(input), Path::new(output));
-    source_id(a) == source_id(b)
-        || (a.file_name() == b.file_name()
-            && a.parent()
-                .zip(b.parent())
-                .is_some_and(|(a, b)| source_id(a) == source_id(b)))
+fn containing_dir(path: &Path) -> &Path {
+    path.parent()
+        .filter(|dir| !dir.as_os_str().is_empty())
+        .unwrap_or(Path::new("."))
+}
+
+// Creating the first missing component of a probed path can turn an absent
+// alternative into either a second index or a NotADirectory error. The first
+// unresolved entry can itself be a symlink whose target is missing elsewhere.
+fn protect_candidate(candidate: &str, dest: &str) -> Result<(), String> {
+    let mut entry = PathBuf::from(candidate);
+    let io_error = |e| format!("{candidate}: E_IO: {e}");
+    loop {
+        let parent = containing_dir(&entry);
+        if !parent.try_exists().map_err(io_error)? {
+            entry.pop();
+            continue;
+        }
+        match fs::read_link(&entry) {
+            Ok(target) => entry = parent.join(target),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => break,
+            Err(e) => return Err(io_error(e)),
+        }
+    }
+
+    // Resolve the actual output directory: lexical `..` can cross symlinks.
+    let output = Path::new(dest);
+    if entry.file_name() == output.file_name()
+        && file_id(containing_dir(&entry)).map_err(io_error)?
+            == file_id(containing_dir(output)).map_err(|e| format!("{dest}: {e}"))?
+    {
+        return Err(if entry == Path::new(candidate) {
+            format!("output would create library candidate {candidate}")
+        } else {
+            format!("output {dest} would block library candidate {candidate}")
+        });
+    }
+    Ok(())
 }
 
 fn read_source(path: &str) -> Result<String, String> {
@@ -205,8 +234,8 @@ impl Files {
         }
         if let Some(dest) = self.output.as_ref() {
             for (path, present) in &selection.candidates {
-                if !present && same_output(path, dest) {
-                    return Err(format!("output would create library candidate {path}"));
+                if !present {
+                    protect_candidate(path, dest)?;
                 }
             }
         }
@@ -587,7 +616,10 @@ fn run() -> Result<ExitCode, String> {
         registry.check_sources(source.iter().chain(&libs))?;
         if let Some(lock) = &lock_file {
             registry.check_lock(lock)?;
-            if out.as_deref().is_some_and(|dest| same_output(lock, dest)) {
+            if out
+                .as_deref()
+                .is_some_and(|dest| source_id(Path::new(lock)) == source_id(Path::new(dest)))
+            {
                 return Err(format!("E_LOCK: output would overwrite input {lock}"));
             }
         }
