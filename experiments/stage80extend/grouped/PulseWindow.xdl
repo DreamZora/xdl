@@ -1,0 +1,21 @@
+import std.numeric as N
+
+module PulseWindow(
+    in descriptor: uint[16], in trigger_tick: uint[11],
+    out offset_ticks: uint[11], out width_ticks: uint[11],
+    out open_tick: uint[11], out close_tick: uint[11], out enabled: bit
+) {
+    let offset_byte = slice(descriptor, 15, 8)
+    let width_byte = slice(descriptor, 7, 0)
+    inst delta = N.XExtend[W = 8, E = 3](data_in = offset_byte)
+    inst count = N.XExtend[W = 8, E = 3](data_in = width_byte)
+    let offset = delta.sign_ext
+    let width = count.zero_ext
+    let start = trigger_tick +% offset
+
+    drive offset_ticks = offset
+    drive width_ticks = width
+    drive open_tick = start
+    drive close_tick = start +% width
+    drive enabled = width != 0
+}
