@@ -1,0 +1,50 @@
+"""Check the archived reports without calling a synthesis or simulation tool."""
+from hashlib import sha256
+import json
+import unittest
+
+from . import CASES, EXAMPLE, HERE, LINKS, STAGE58, TOP, contract, digest, vectors
+from .__main__ import verdict
+
+
+class Pipeline(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.evidence = json.loads((HERE / "results.json").read_bytes())
+        cls.prior = json.loads((STAGE58 / "results.json").read_bytes())["results"][TOP]
+
+    def test_inputs(self):
+        self.assertEqual(self.evidence["trace"], sha256(vectors().encode()).hexdigest())
+        self.assertEqual(self.evidence["source"], digest(EXAMPLE / "Tagged.xdl"))
+        self.assertEqual(set(self.evidence["results"]), set(CASES))
+        for name in CASES:
+            self.assertEqual(self.prior[name]["trace"], self.evidence["trace"])
+            self.assertEqual(self.prior[name]["source"], self.evidence["source"])
+            self.assertEqual(set(self.evidence["results"][name]), {"flat", "leaf"})
+            for view, row in self.evidence["results"][name].items():
+                model = self.prior[name]["package"]["LabTagged.v"]
+                plan = json.dumps(contract(name, view, model), sort_keys=True, indent=2) + "\n"
+                self.assertEqual(row["contract"], sha256(plan.encode()).hexdigest())
+                self.assertRegex(row["netlist"], r"^[0-9a-f]{64}$")
+
+    def test_observations(self):
+        for name, views in self.evidence["results"].items():
+            prior = self.prior[name]
+            for view, row in views.items():
+                actual = verdict(name, view)
+                self.assertEqual(row["mismatches"], prior["mismatches"])
+                self.assertEqual(row["events"], prior["events"])
+                self.assertEqual(row["binding"], "checked")
+                self.assertEqual(row["timing"], "not_run")
+                self.assertEqual([row["first"]["event"]] if row["first"] else [], prior["first"])
+                self.assertEqual({k: row[k] for k in actual}, actual)
+
+    def test_effect_of_pins(self):
+        views = self.evidence["results"]["rerouted"]
+        self.assertEqual(views["flat"]["status"], "passed")
+        self.assertEqual(views["flat"]["pins"]["status"], "not_run")
+        self.assertEqual(views["leaf"]["functional_replay"], "passed")
+        self.assertEqual(views["leaf"]["status"], "failed")
+        self.assertEqual(views["leaf"]["pins"], dict(status="failed", checked=7, mismatches=LINKS[3:]))
+        self.assertEqual(set(self.evidence["rejected"]),
+                         {"truncated", "omitted_output", "changed_model", "lost_register", "stale_receipt"})
