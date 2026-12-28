@@ -107,7 +107,16 @@ def summarize(row):
             chains.setdefault(k, {}).setdefault(obs["round"], {})[obs["label"]] = obs["checked_ns"]
     for k, series in chains.items():
         result[k] = paired(list(series.values()), not problems)
-    return dict(excluded=problems, cpu=row["cpu"], comparisons=result)
+    parts = {}
+    events_b = [r["values"]["B"] for r in row["events"]]
+    for key in ("ordinary", "split", "session"):
+        values = [v[key] for v in events_b]
+        parts[key] = {k: median(v[k] for v in values)
+                      for k in values[0] if k.endswith("_ns")}
+        if key != "session":
+            parts[key].update({k: median(v["phases"][k] for v in values)
+                               for k in values[0]["phases"]})
+    return dict(excluded=problems, cpu=row["cpu"], comparisons=result, candidate_ns=parts)
 
 
 def report(work):
