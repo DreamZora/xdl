@@ -1,0 +1,498 @@
+{
+  "bench": "6993d0c303021fae8e637d0d3447d81b002dc3e25b982bbf54d6951b11abcf70",
+  "cases": [
+    {
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "device": {
+        "hashes": {
+          "checks.json": "6a404a28de86829086045b9aa9eb1dc1683d55dd013adb1d06806a03d24828d8",
+          "test.asc": "54e936f72f9b0c043b98c2ff4fa76d212b99c6bb5da3e2e803ea74b703286787",
+          "timing.sdf": "d01a4d8eabcad2907185f2470636f366038e2c2cbac093a30b4a397e5701de36"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "38d0fb14d70ac9611646b2d0533c70db6a497ac9656ba552492981fda212eae3"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 66,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "f1b690ed2e9e65c927a72514749311b2e8d7a37ab47fe9cbdb68aeb0272d63dc"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 15630,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 5576,
+          "period_ps": 15630,
+          "product_paths": 204,
+          "slack_ps": 4370,
+          "worst": {
+            "ceil_ps": 15630,
+            "delay_ps": 15630,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_5"
+          }
+        }
+      },
+      "edges": 65567,
+      "exports": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "d6c064d37ddd2db32ce0515a4b1359b3f711e436bdbe1371d593a9c09c337117",
+          "observations": 196702,
+          "rtl": "ce3184c022feb330a0f4b4dc89665746951d56a1b910db64f9a4e53f853491b9"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "64e8709368f3f82e6311811471723fea51feb040a6df8995354288f08dd34d8e",
+          "observations": 196702,
+          "rtl": "3e69b73c460d6805b9c59a823cbe5fb08fa50e640544747f62ebec2c5a33c4e5"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "54352c896dcfb867ff046e6f1144a620f057a2f0e8442b25fc5a415a3baf2059",
+          "observations": 196702,
+          "rtl": "54352c896dcfb867ff046e6f1144a620f057a2f0e8442b25fc5a415a3baf2059"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "e75ef104d95db5ad68fb4362a0d2bc2e7fa9dc19a807756892a1ae8f274a608a",
+          "observations": 196702,
+          "rtl": "e75ef104d95db5ad68fb4362a0d2bc2e7fa9dc19a807756892a1ae8f274a608a"
+        }
+      },
+      "fault": "E_MISMATCH: event 46 signal=result expected=8769 actual=0",
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "mode": 1,
+      "stages": 2,
+      "vectors": "3ef4c7de505462b7af1dfa79838f0c0de1e8a2d42723438e82b16864d1b88856"
+    },
+    {
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "device": {
+        "hashes": {
+          "checks.json": "792d4f2509d87732e8fc3ae5a874e2bb08ba6da2826bd912050e2ad4c1c7dac6",
+          "test.asc": "55fa08574a28b9f2966e2c3000af88a265cbc50ddeccbedb3f24d44e718d893b",
+          "timing.sdf": "6b6621de2af23dc2a9a60bb03d7a2da9f136c15007c331db5d359f6289b3d77c"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "1af6e630b072ff0b02e97ffde2665f1081210d5f2c5f6fa720c0721c3ef3548e"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 82,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "76be7d75afdac118eb157ca8e7fece31aaeeba0e153cf4556a2c84918b17b3d0"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 16253,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6119,
+          "period_ps": 16252,
+          "product_paths": 204,
+          "slack_ps": 3747,
+          "worst": {
+            "ceil_ps": 16253,
+            "delay_ps": 16252,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_2"
+          }
+        }
+      },
+      "edges": 65567,
+      "exports": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "25b073e7200117967997af319e058c54591804eca4995fa27f05a64ea727e279",
+          "observations": 196702,
+          "rtl": "51ced0cc2f2f111c0d6700fd3544cfc766fc2983f877c1d58af7b8874054778b"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "e7ce98c20edccc80015a17183f3695d5d1ae30e953430ab18c845e3ab6a983b0",
+          "observations": 196702,
+          "rtl": "3f4ff84dfb1ff41084ce9b07ee7a27c847800beb02f86b8d691be38346367271"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "fb1825f9d52a37cf7c5dc4454abd51f235b32536eda3fde6a1994d1d89e02fba",
+          "observations": 196702,
+          "rtl": "fb1825f9d52a37cf7c5dc4454abd51f235b32536eda3fde6a1994d1d89e02fba"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "d96dfeac640d1f7d00a71e005d3cb35853ffb00866d853c8a1d5e3317e75f44e",
+          "observations": 196702,
+          "rtl": "d96dfeac640d1f7d00a71e005d3cb35853ffb00866d853c8a1d5e3317e75f44e"
+        }
+      },
+      "fault": "E_MISMATCH: event 49 signal=result expected=8769 actual=0",
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "mode": 1,
+      "stages": 3,
+      "vectors": "e9c622ef135f8b58f84b7639f9efe4803bba4126741bcbc61ebfb125c28389b2"
+    },
+    {
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a",
+        "000a"
+      ],
+      "device": {
+        "hashes": {
+          "checks.json": "d918651e4e85030028cc2d390276cfa25ac8856319edd91ca995e13b460133c2",
+          "test.asc": "4a355225e9f9b50de41fa7e792f30651a67735dd68bd2ff7c12837ae4d82e7f8",
+          "timing.sdf": "e3eccdd3048485e3be18eb0d7de0755008ed8386032c9817c828577043116c5b"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "04634c16326d18d6a3f881bb45e274e71efcdb96896f7e6f22793173e4adf65d"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 65,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "45415c9fb60316779f77212e3976affefe6a3b357b598b1d32442c2492af5161"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 15298,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 5576,
+          "period_ps": 15297,
+          "product_paths": 280,
+          "slack_ps": 4702,
+          "worst": {
+            "ceil_ps": 15298,
+            "delay_ps": 15297,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "A_6"
+          }
+        }
+      },
+      "edges": 65567,
+      "exports": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "315f5a7962a391dd3b90b7c77f5e0a87689ad21991f176e87318b6a59a8ec75f",
+          "observations": 196702,
+          "rtl": "de6d45c45ac2a3d6f00fee16dff402b63453cc8132915d36b4ced669aa29254b"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "0514a8b45589147a42c9782050c67a53b553ad2ea02559260e60023f328dadfa",
+          "observations": 196702,
+          "rtl": "013d33b01c91a35c82db2ba1e5f0c55f20d5d11fcfe3fc6f8b30e9e3cc242b93"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "a7b7c609851e8503a240d6292f9bff442d10a63c30a0468262eaf40cff407100",
+          "observations": 196702,
+          "rtl": "a7b7c609851e8503a240d6292f9bff442d10a63c30a0468262eaf40cff407100"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a",
+            "000a"
+          ],
+          "export": "5f5ef663e7f85ea2d885630bf2af44ddd2ee9471ad2431d41e0e3600b85437ca",
+          "observations": 196702,
+          "rtl": "5f5ef663e7f85ea2d885630bf2af44ddd2ee9471ad2431d41e0e3600b85437ca"
+        }
+      },
+      "fault": "E_MISMATCH: event 46 signal=result expected=64833 actual=0",
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "mode": 2,
+      "stages": 2,
+      "vectors": "7bf2b983f9fa8af9858262713558578675b898f7f582a0308f23946d5e7e81a3"
+    },
+    {
+      "cold": [
+        "0000",
+        "xxxx",
+        "xxxx",
+        "xxxx",
+        "0000",
+        "000a"
+      ],
+      "device": {
+        "hashes": {
+          "checks.json": "0900ca0c3cd54fbe9d9604a9aa365c4a2df5ac325079e6123a98295300c0ee89",
+          "test.asc": "35b31c51a8da53e62294e5c5b26831017c234e55c73e08bfebbb2b442a3c1449",
+          "timing.sdf": "ebac30af1c2d8e078ef5b92221f0478e23853ed5925abd5d888deba560665700"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "699046af71cf28fdd26b14922b50d6ce855a6755c4341b15be911fff3ab3f79c"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 81,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "21be7ca52ca7e3d15abf6ca00944bf35638cc8ef77fc72d30af338a24b8cc599"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 15749,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6224,
+          "period_ps": 15748,
+          "product_paths": 280,
+          "slack_ps": 4251,
+          "worst": {
+            "ceil_ps": 15749,
+            "delay_ps": 15748,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_1"
+          }
+        }
+      },
+      "edges": 65567,
+      "exports": {
+        "gates": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "41af8fa7fd25f2192de7015f695402e1dd79e3126c132b3598604104aab10e66",
+          "observations": 196702,
+          "rtl": "049800f143dc0b38d1d0439efd866708ec42acf3fffb7324e177ea7347a22e99"
+        },
+        "rtlil": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "c83c6193c16a8114ec0491aba4e707e01e2e28fe4d95908fdaeb61e31ee1d1d9",
+          "observations": 196702,
+          "rtl": "fa939cc58ae42b008b321f2dc3c6bbbef745c6c88f048004f796e51115bab9ae"
+        },
+        "sv": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "a4fb6c9bde8d3fa021edc82204969ec43e5d66935762a75f4f84815bfb51d999",
+          "observations": 196702,
+          "rtl": "a4fb6c9bde8d3fa021edc82204969ec43e5d66935762a75f4f84815bfb51d999"
+        },
+        "v": {
+          "cold": [
+            "0000",
+            "xxxx",
+            "xxxx",
+            "xxxx",
+            "0000",
+            "000a"
+          ],
+          "export": "5952f8e7a87f5ed1e61a95afa55a1f1154d9cf0e767a0c6dc4acc9794b1ef350",
+          "observations": 196702,
+          "rtl": "5952f8e7a87f5ed1e61a95afa55a1f1154d9cf0e767a0c6dc4acc9794b1ef350"
+        }
+      },
+      "fault": "E_MISMATCH: event 49 signal=result expected=64833 actual=0",
+      "interpreter": {
+        "checked": 196702,
+        "engine": "interpreter",
+        "events": 196703,
+        "status": "ok"
+      },
+      "mode": 2,
+      "stages": 3,
+      "vectors": "6dd2f66b8fb468a500875b5d156d73b16d5db063f76c6e70117937a5f016ffb9"
+    }
+  ],
+  "cold_bench": "b6061b515b212099a5252e6b29ec1fae5e525780d74889e57b6e9b2c31787a57",
+  "rejected": [
+    "STAGES=1",
+    "STAGES=4",
+    "MODE=3"
+  ],
+  "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d",
+  "tools": {
+    "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+    "modes": "7f58008a3ebf9bdc0f872a820596764442f329d0c1011108db79353bf6da120f",
+    "patched": "1e09a6fb278c15fd73d79c0adc3c4573e1bbc32cac5db245e173479974f476ad",
+    "timings": "eb8abb3dead9c1d4f2a02dcd395cee7e5a99ad607685007317b540928916e848",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
