@@ -1,0 +1,31 @@
+// Align a packet's sequence number and final beat. Reset cancels all pending tags.
+module FrameTags[N: pos = 2](
+    in clk: clock, in rst: bit, in valid_in: bit, in last: bit, in consume: bit,
+    out ready_in: bit, out valid_out: bit, out tag: uint[5]
+) where N <= 4 {
+    sync rising(clk) reset high(rst) {
+        reg frame: uint[4] = 0
+        reg first: uint[6] = 0
+        reg second: uint[6] = 0
+        reg third: uint[6] = 0
+        reg fourth: uint[6] = 0
+        if N == 1 { let tail = first }
+        if N == 2 { let tail = second }
+        if N == 3 { let tail = third }
+        if N == 4 { let tail = fourth }
+        let present = bit_at(tail, 5)
+        let visible = present ? slice(tail, 4, 0) : 0
+        let payload = cat(last, frame)
+        let advance = !present | consume
+
+        next first = advance ? cat(valid_in, payload) : first
+        next second = advance ? first : second
+        next third = advance ? second : third
+        next fourth = advance ? third : fourth
+
+        next frame = valid_in & advance & last ? frame +% 1 : frame
+        drive ready_in = advance
+        drive valid_out = present
+        drive tag = visible
+    }
+}
