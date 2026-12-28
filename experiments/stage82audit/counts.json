@@ -1,0 +1,70 @@
+{
+  "base": {
+    "binary": "3b880d7e8a12edbfd43d8c3e04a0b7fa9157b5962732e302184238597eba6e45",
+    "rev": "1f1dea19920217438d30b49d607a29143cfddd9ea377b4025e3e93456bb8b5b3",
+    "traces": {
+      "capture": {
+        "checked": 20352,
+        "events": 2544,
+        "first_error": "Error: \"event 1272 crossed expected=1 actual=0\"\n",
+        "passes": 3751,
+        "stimulus": "7a96a1be95ddea3f6e28b3b97045b3ffcc96d70d8836a04a86c767a5305f795b"
+      },
+      "full": {
+        "checked": 144006,
+        "events": 24001,
+        "first_error": "Error: \"event 12001 done expected=0 actual=1\"\n",
+        "passes": 36002,
+        "stimulus": "0477202abe4d0c18a2820181373e873730a94ed016a15811c103f21ac8f95c43"
+      },
+      "pipeline": {
+        "checked": 49152,
+        "events": 16384,
+        "first_error": "Error: \"event 8192 data_out expected=3 actual=2\"\n",
+        "passes": 20607,
+        "stimulus": "faf3f2a12af573caf8fd4650355e31f43688425c54f742093b1b0730ecf69287"
+      },
+      "short": {
+        "checked": 12288,
+        "events": 2048,
+        "first_error": "Error: \"event 1024 done expected=1 actual=0\"\n",
+        "passes": 3073,
+        "stimulus": "0fa17070aadf64b5a3c12edba229437d41d3fb60acd3b21ed6669451cd7627c0"
+      }
+    }
+  },
+  "candidate": {
+    "binary": "88839baa5ceea583f2af5af45d32097a21fe042b06ab9ffedc69e3afa7faa23e",
+    "rev": "af2c470b1d086c84fdaa0bd76e55312e5802102e1de8b36a2b79a6eb2d3b5a2d",
+    "traces": {
+      "capture": {
+        "checked": 20352,
+        "events": 2544,
+        "first_error": "Error: \"event 1272 crossed expected=1 actual=0\"\n",
+        "passes": 2050,
+        "stimulus": "7a96a1be95ddea3f6e28b3b97045b3ffcc96d70d8836a04a86c767a5305f795b"
+      },
+      "full": {
+        "checked": 144006,
+        "events": 24001,
+        "first_error": "Error: \"event 12001 done expected=0 actual=1\"\n",
+        "passes": 12005,
+        "stimulus": "0477202abe4d0c18a2820181373e873730a94ed016a15811c103f21ac8f95c43"
+      },
+      "pipeline": {
+        "checked": 49152,
+        "events": 16384,
+        "first_error": "Error: \"event 8192 data_out expected=3 actual=2\"\n",
+        "passes": 16307,
+        "stimulus": "faf3f2a12af573caf8fd4650355e31f43688425c54f742093b1b0730ecf69287"
+      },
+      "short": {
+        "checked": 12288,
+        "events": 2048,
+        "first_error": "Error: \"event 1024 done expected=1 actual=0\"\n",
+        "passes": 1029,
+        "stimulus": "0fa17070aadf64b5a3c12edba229437d41d3fb60acd3b21ed6669451cd7627c0"
+      }
+    }
+  }
+}
