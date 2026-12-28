@@ -2,7 +2,7 @@
 mod bundle;
 mod stream;
 use super::{images, libraries, parameters};
-use crate::{source_key, vectors, Files};
+use crate::{extensions, source_key, vectors, Files};
 pub use bundle::replay;
 use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
@@ -34,6 +34,8 @@ struct Request {
     libraries: libraries::Paths,
     #[serde(default)]
     library_roots: Vec<String>,
+    #[serde(default)]
+    extensions: Vec<String>,
     #[serde(default, deserialize_with = "overlays")]
     overlays: Option<BTreeMap<PathBuf, String>>,
     #[serde(default)]
@@ -103,6 +105,11 @@ impl Request {
         if req.capture && req.overlays.is_some() {
             return Err("overlays and capture are mutually exclusive".into());
         }
+        // Bundles only freeze the source graph, not package manifests and
+        // their private inputs. Reject this before opening any package.
+        if req.capture && !req.extensions.is_empty() {
+            return Err("capture cannot freeze extension packages".into());
+        }
         if req.sim.is_some() && req.events.is_some() {
             return Err("sim and events are mutually exclusive".into());
         }
@@ -131,12 +138,16 @@ impl Request {
         }
         let mut targets = BTreeSet::new();
         for target in &req.emit {
+            if target == "extension-lock" && req.extensions.is_empty() {
+                return Err("extension-lock requires extensions".into());
+            }
             if !matches!(
                 target.as_str(),
                 "sv" | "v"
                     | "ir"
                     | "sources"
                     | "source-graph"
+                    | "extension-lock"
                     | "signature"
                     | "timing"
                     | "map"
@@ -264,6 +275,7 @@ impl<'a> Snapshot<'a> {
         &self,
         project: &mut Project,
         req: &Request,
+        mut artifacts: serde_json::Map<String, Value>,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Value> {
         if let Some(err) = &self.selection.error {
@@ -282,10 +294,12 @@ impl<'a> Snapshot<'a> {
             &self.images,
             &self.selection.bindings,
         )?;
-        let mut artifacts = serde_json::Map::new();
         let mut plan_reused = false;
         let result = (|| {
             for target in &req.emit {
+                if !req.extensions.is_empty() && artifacts.contains_key(target) {
+                    continue;
+                }
                 let artifact = if matches!(target.as_str(), "sources" | "source-graph") {
                     self.selection.inventory(&self.sources, target)?
                 } else {
@@ -366,6 +380,43 @@ fn failure(code: &str, message: &str) -> Value {
         "instance":null,"params":{},"event":null}})
 }
 
+// The driver keeps file and import-site context in its CLI text. Only
+// publish a JSON location if it agrees with an actual graph edge.
+fn scope_failure(message: &str, graph: &Value) -> Value {
+    for file in graph["files"].as_array().into_iter().flatten() {
+        if let Some(path) = file["path"].as_str() {
+            if message
+                .strip_prefix(path)
+                .is_some_and(|s| s.starts_with(": E_CHANGED: "))
+            {
+                let mut reply = failure("E_CHANGED", message);
+                reply["diagnostic"]["primary"] =
+                    json!({"file":path,"line":1,"column":1,"end_column":1});
+                return reply;
+            }
+        }
+    }
+    let mut reply = failure("E_EXTENSION", message);
+    for key in ["bindings", "relative_bindings"] {
+        for edge in graph[key].as_array().into_iter().flatten() {
+            let Some(path) = edge["source"].as_str() else {
+                continue;
+            };
+            let Some(site) = message.strip_prefix(path) else {
+                continue;
+            };
+            let line = &edge["line"];
+            let column = &edge["column"];
+            if site.starts_with(&format!(":{line}:{column}: E_EXTENSION: ")) {
+                reply["diagnostic"]["primary"] = json!({"file":path, "line":line,
+                    "column":column, "end_column":column});
+                return reply;
+            }
+        }
+    }
+    reply
+}
+
 fn diagnostic(req: &Request, error: Error) -> Value {
     let mut reply = failure(error.code, &error.message);
     let d = &mut reply["diagnostic"];
@@ -412,9 +463,11 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
     let mut live = None;
     let mut trace = None;
     let fields = (|| {
-        let req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
+        let mut req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
+        let registry = extensions::load(&req.extensions, &mut req.libraries)
+            .map_err(|e| failure("E_EXTENSION", &e))?;
         let mut check_import = req.import_check();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(
@@ -465,15 +518,36 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
         if snapshot.sources.len() == 1 + req.libs.len() {
             crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
         }
+        // Validate before touching the incremental project or starting a trace.
+        // Reuse the exact graph that was checked if it was also requested.
+        let mut artifacts = serde_json::Map::new();
+        if let Some(registry) = registry {
+            if let Some(err) = &snapshot.selection.error {
+                return Err(diagnostic(&req, err.clone()));
+            }
+            let graph = snapshot
+                .selection
+                .inventory(&snapshot.sources, "source-graph")
+                .map_err(|e| diagnostic(&req, e))?;
+            registry
+                .validate(&graph)
+                .map_err(|e| scope_failure(&e, &graph))?;
+            if req.emit.iter().any(|s| s == "source-graph") {
+                artifacts.insert("source-graph".into(), graph);
+            }
+            if req.emit.iter().any(|s| s == "extension-lock") {
+                artifacts.insert("extension-lock".into(), registry.lock);
+            }
+        }
         let result = if req.stream_trace {
-            snapshot.execute(project, &req, || {
+            snapshot.execute(project, &req, artifacts, || {
                 live.insert(stream::Array::new(
                     writer.take().expect("first trace"),
                     req.capture,
                 ))
             })
         } else {
-            snapshot.execute(project, &req, || trace.insert(Vec::new()))
+            snapshot.execute(project, &req, artifacts, || trace.insert(Vec::new()))
         };
         result.map_err(|e| {
             let mut reply = diagnostic(&req, e);

@@ -177,7 +177,7 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     }
     let mut trace = None;
     let error = snapshot
-        .execute(&mut Project::default(), &req, || {
+        .execute(&mut Project::default(), &req, Default::default(), || {
             trace.insert(super::stream::Prefix::default())
         })
         .err()
