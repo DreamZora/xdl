@@ -14,6 +14,16 @@ else:
     import arcs
 
 
+# Expected integer ps in the pinned HX1K nextpnr export. These values
+# authenticate neither a speed grade nor the physical CEN/SR defaults.
+_LUT = {"I0": 448, "I1": 399, "I2": 378, "I3": 315}
+_CHECK = {pin: ps + 20 for pin, ps in _LUT.items()} | {"CEN": 100, "SR": 100}
+_GATE = {(pin, "O"): ps for pin, ps in _LUT.items()} | {
+    ("CLK", "O"): 540, ("CIN", "COUT"): 126, ("I1", "COUT"): 259, ("I2", "COUT"): 231,
+    ("USER_SIGNAL_TO_GLOBAL_BUFFER", "GLOBAL_BUFFER_OUTPUT"): 617,
+}
+
+
 def _check(ok, reason):
     if not ok:
         raise ValueError(f"E_RAM_PATH: {reason}")
@@ -48,7 +58,10 @@ def _parse(cells, sdf):
                     _check(rise == fall, f"asymmetric delay {name} {a} {b}")
                     if name:
                         _check(op == "IOPATH", f"bad cell delay {name}")
-                        _add(delays, (name, a, b), _ps(rise))
+                        ps = _ps(rise)
+                        if cells[name]["type"] != "ICESTORM_RAM":
+                            _check(_GATE.get((a, b)) == ps, f"unexpected cell delay {name} {a} {b}")
+                        _add(delays, (name, a, b), ps)
                     else:
                         _check(op == "INTERCONNECT", f"bad wire {a} {b}")
                         _add(wires, arcs.sdf_name(b), (arcs.sdf_name(a), _ps(rise)))
@@ -57,7 +70,10 @@ def _parse(cells, sdf):
                 for op, (edge, pin), (ref, clk), setup, hold in section[1:]:
                     _check(op == "SETUPHOLD" and ref == "posedge" and _ps(hold) == 0,
                            f"unsupported register check {name}/{pin}")
-                    _add(checks, (name, pin, clk, edge), _ps(setup))
+                    ps = _ps(setup)
+                    if cells[name]["type"] != "ICESTORM_RAM":
+                        _check(_CHECK.get(pin) == ps, f"unexpected setup {name}/{pin}")
+                    _add(checks, (name, pin, clk, edge), ps)
     _check(not types, f"missing SDF cells {sorted(types)}")
     return wires, delays, checks
 
