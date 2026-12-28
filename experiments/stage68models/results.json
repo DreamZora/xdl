@@ -1,0 +1,888 @@
+{
+  "cases": {
+    "seed41": {
+      "clocks": {
+        "rx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "16559",
+          "nominal_pulse_in_range": true,
+          "pairs": 148,
+          "period_ps": 20000,
+          "with_skew_ps": "15832"
+        },
+        "tx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "5586",
+          "nominal_pulse_in_range": true,
+          "pairs": 33,
+          "period_ps": 10000,
+          "with_skew_ps": "4859"
+        }
+      },
+      "conditional_write_min_ps": {
+        "320.2855": 1,
+        "328.0003": 24
+      },
+      "gaps": [
+        "interconnect_min",
+        "actual_skew",
+        "io_conditions",
+        "cell_control",
+        "ram_mask_hold",
+        "cross_domain"
+      ],
+      "hold_slack_ps": null,
+      "io_slack_ps": null,
+      "pins": {
+        "controls": {
+          "CEN": 36,
+          "SR": 23
+        },
+        "fabric_clock_inputs": 2,
+        "independent_wire_minima": 0,
+        "input_pads": 31,
+        "output_pads": 34,
+        "single_delay_wires": 426
+      },
+      "rejected": {
+        "asynchronous_sr": "asynchronous control",
+        "dropped_wire": "missing wire",
+        "fabricated_min": "minimum wire delay",
+        "hold_pass": "unsupported hold",
+        "mask_omitted": "wrong zero holds",
+        "mux_change": "switch maximum",
+        "other_target": "wrong target",
+        "registered_input": "unregistered IO"
+      },
+      "sdf": "2b0187887f0ce9ff23f49df932e67bd5eafef4964ed959f505a8d68b00688595",
+      "status": "incomplete",
+      "writes": {
+        "all_paths_sha256": "e0b7db005dd0700dd6bbd131c91e035534bf2d1af51403c490a906cf4ec1e447",
+        "groups": {
+          "WADDR": {
+            "count": 8,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WADDR_5",
+            "required_ps": "328.0003",
+            "route": [
+              "2.4.lutff_5:out",
+              "3.5.local_g2_5",
+              "3.5.ram:WADDR_5"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          },
+          "WCLKE": {
+            "count": 1,
+            "delta_ps": "897.3585",
+            "min_sum_ps": "1217.644",
+            "pin": "WCLKE",
+            "required_ps": "320.2855",
+            "route": [
+              "1.7.lutff_5:out",
+              "1.9.sp4_v_b_2",
+              "1.5.sp4_h_r_2",
+              "3.5.local_g2_2",
+              "3.5.ram:WCLKE"
+            ],
+            "sdf_ps": 1618,
+            "switches": [
+              "Span4Mux_v4",
+              "Span4Mux_h4",
+              "LocalMux",
+              "CEMux"
+            ]
+          },
+          "WDATA": {
+            "count": 16,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WDATA_0",
+            "required_ps": "328.0003",
+            "route": [
+              "4.4.lutff_3:out",
+              "3.5.local_g0_3",
+              "3.5.ram:WDATA_0"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          }
+        },
+        "signed_off": false,
+        "switches": {
+          "CEMux": 1,
+          "InMux": 24,
+          "IoSpan4Mux": 1,
+          "LocalMux": 25,
+          "Span4Mux_h4": 7,
+          "Span4Mux_v4": 18
+        }
+      }
+    },
+    "seed42": {
+      "clocks": {
+        "rx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "15656",
+          "nominal_pulse_in_range": true,
+          "pairs": 148,
+          "period_ps": 20000,
+          "with_skew_ps": "14929"
+        },
+        "tx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "5558",
+          "nominal_pulse_in_range": true,
+          "pairs": 33,
+          "period_ps": 10000,
+          "with_skew_ps": "4831"
+        }
+      },
+      "conditional_write_min_ps": {
+        "320.2855": 1,
+        "328.0003": 24
+      },
+      "gaps": [
+        "interconnect_min",
+        "actual_skew",
+        "io_conditions",
+        "cell_control",
+        "ram_mask_hold",
+        "cross_domain"
+      ],
+      "hold_slack_ps": null,
+      "io_slack_ps": null,
+      "pins": {
+        "controls": {
+          "CEN": 36,
+          "SR": 23
+        },
+        "fabric_clock_inputs": 2,
+        "independent_wire_minima": 0,
+        "input_pads": 31,
+        "output_pads": 34,
+        "single_delay_wires": 426
+      },
+      "rejected": {
+        "asynchronous_sr": "asynchronous control",
+        "dropped_wire": "missing wire",
+        "fabricated_min": "minimum wire delay",
+        "hold_pass": "unsupported hold",
+        "mask_omitted": "wrong zero holds",
+        "mux_change": "switch maximum",
+        "other_target": "wrong target",
+        "registered_input": "unregistered IO"
+      },
+      "sdf": "415afe5feabed7eb00b239448136a4a64c4912865836fe6c34be0767de4ac1db",
+      "status": "incomplete",
+      "writes": {
+        "all_paths_sha256": "8f5bb164dcab0ffc16212adf7f94d3d25596838faf9ae57348dac34ae787a4e4",
+        "groups": {
+          "WADDR": {
+            "count": 8,
+            "delta_ps": "337.1937",
+            "min_sum_ps": "665.194",
+            "pin": "WADDR_6",
+            "required_ps": "328.0003",
+            "route": [
+              "1.5.lutff_5:out",
+              "1.5.sp4_h_r_10",
+              "3.5.local_g2_2",
+              "3.5.ram:WADDR_6"
+            ],
+            "sdf_ps": 903,
+            "switches": [
+              "Span4Mux_h4",
+              "LocalMux",
+              "InMux"
+            ]
+          },
+          "WCLKE": {
+            "count": 1,
+            "delta_ps": "1167.9465",
+            "min_sum_ps": "1488.232",
+            "pin": "WCLKE",
+            "required_ps": "320.2855",
+            "route": [
+              "1.7.lutff_3:out",
+              "0.7.span4_horz_11",
+              "4.7.sp4_h_r_2",
+              "4.7.sp4_v_b_2",
+              "3.5.local_g0_2",
+              "3.5.ram:WCLKE"
+            ],
+            "sdf_ps": 1996,
+            "switches": [
+              "Span4Mux_v4",
+              "IoSpan4Mux",
+              "Span4Mux_v4",
+              "LocalMux",
+              "CEMux"
+            ]
+          },
+          "WDATA": {
+            "count": 16,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WDATA_10",
+            "required_ps": "328.0003",
+            "route": [
+              "4.6.lutff_1:out",
+              "3.6.local_g2_1",
+              "3.6.ram:WDATA_10"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          }
+        },
+        "signed_off": false,
+        "switches": {
+          "CEMux": 1,
+          "InMux": 27,
+          "IoSpan4Mux": 7,
+          "LUT3toO": 3,
+          "LocalMux": 28,
+          "Span4Mux_h4": 7,
+          "Span4Mux_v4": 20,
+          "permutation": 3
+        }
+      }
+    },
+    "seed43": {
+      "clocks": {
+        "rx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "16559",
+          "nominal_pulse_in_range": true,
+          "pairs": 148,
+          "period_ps": 20000,
+          "with_skew_ps": "15832"
+        },
+        "tx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "5558",
+          "nominal_pulse_in_range": true,
+          "pairs": 33,
+          "period_ps": 10000,
+          "with_skew_ps": "4831"
+        }
+      },
+      "conditional_write_min_ps": {
+        "320.2855": 1,
+        "328.0003": 24
+      },
+      "gaps": [
+        "interconnect_min",
+        "actual_skew",
+        "io_conditions",
+        "cell_control",
+        "ram_mask_hold",
+        "cross_domain"
+      ],
+      "hold_slack_ps": null,
+      "io_slack_ps": null,
+      "pins": {
+        "controls": {
+          "CEN": 36,
+          "SR": 23
+        },
+        "fabric_clock_inputs": 2,
+        "independent_wire_minima": 0,
+        "input_pads": 31,
+        "output_pads": 34,
+        "single_delay_wires": 426
+      },
+      "rejected": {
+        "asynchronous_sr": "asynchronous control",
+        "dropped_wire": "missing wire",
+        "fabricated_min": "minimum wire delay",
+        "hold_pass": "unsupported hold",
+        "mask_omitted": "wrong zero holds",
+        "mux_change": "switch maximum",
+        "other_target": "wrong target",
+        "registered_input": "unregistered IO"
+      },
+      "sdf": "e1147d06f37dc0d34ae50a8c915a25f193535c5585bfec3801f98453c302ca9f",
+      "status": "incomplete",
+      "writes": {
+        "all_paths_sha256": "187b76b64dacf571288b06ebd81cfbad52e1fbfd78b2cd37a41d3061a7fa934c",
+        "groups": {
+          "WADDR": {
+            "count": 8,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WADDR_1",
+            "required_ps": "328.0003",
+            "route": [
+              "2.6.lutff_7:out",
+              "3.5.local_g2_7",
+              "3.5.ram:WADDR_1"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          },
+          "WCLKE": {
+            "count": 1,
+            "delta_ps": "897.3585",
+            "min_sum_ps": "1217.644",
+            "pin": "WCLKE",
+            "required_ps": "320.2855",
+            "route": [
+              "1.7.lutff_1:out",
+              "1.9.sp4_v_b_10",
+              "1.5.sp4_h_r_3",
+              "3.5.local_g3_3",
+              "3.5.ram:WCLKE"
+            ],
+            "sdf_ps": 1618,
+            "switches": [
+              "Span4Mux_v4",
+              "Span4Mux_h4",
+              "LocalMux",
+              "CEMux"
+            ]
+          },
+          "WDATA": {
+            "count": 16,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WDATA_0",
+            "required_ps": "328.0003",
+            "route": [
+              "4.5.lutff_1:out",
+              "3.5.local_g2_1",
+              "3.5.ram:WDATA_0"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          }
+        },
+        "signed_off": false,
+        "switches": {
+          "CEMux": 1,
+          "InMux": 24,
+          "IoSpan4Mux": 1,
+          "LocalMux": 25,
+          "Span4Mux_h4": 11,
+          "Span4Mux_v4": 17
+        }
+      }
+    },
+    "violated": {
+      "clocks": {
+        "rx_clk": {
+          "frequency_in_range": true,
+          "negative": 0,
+          "nominal_ps": "16559",
+          "nominal_pulse_in_range": true,
+          "pairs": 148,
+          "period_ps": 20000,
+          "with_skew_ps": "15832"
+        },
+        "tx_clk": {
+          "frequency_in_range": false,
+          "negative": 33,
+          "nominal_ps": "-3414",
+          "nominal_pulse_in_range": false,
+          "pairs": 33,
+          "period_ps": 1000,
+          "with_skew_ps": "-4141"
+        }
+      },
+      "conditional_write_min_ps": {
+        "320.2855": 1,
+        "328.0003": 24
+      },
+      "gaps": [
+        "interconnect_min",
+        "actual_skew",
+        "io_conditions",
+        "cell_control",
+        "ram_mask_hold",
+        "cross_domain"
+      ],
+      "hold_slack_ps": null,
+      "io_slack_ps": null,
+      "pins": {
+        "controls": {
+          "CEN": 36,
+          "SR": 23
+        },
+        "fabric_clock_inputs": 2,
+        "independent_wire_minima": 0,
+        "input_pads": 31,
+        "output_pads": 34,
+        "single_delay_wires": 426
+      },
+      "rejected": {
+        "asynchronous_sr": "asynchronous control",
+        "dropped_wire": "missing wire",
+        "fabricated_min": "minimum wire delay",
+        "hold_pass": "unsupported hold",
+        "mask_omitted": "wrong zero holds",
+        "mux_change": "switch maximum",
+        "other_target": "wrong target",
+        "registered_input": "unregistered IO"
+      },
+      "sdf": "2b0187887f0ce9ff23f49df932e67bd5eafef4964ed959f505a8d68b00688595",
+      "status": "violated",
+      "writes": {
+        "all_paths_sha256": "e0b7db005dd0700dd6bbd131c91e035534bf2d1af51403c490a906cf4ec1e447",
+        "groups": {
+          "WADDR": {
+            "count": 8,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WADDR_5",
+            "required_ps": "328.0003",
+            "route": [
+              "2.4.lutff_5:out",
+              "3.5.local_g2_5",
+              "3.5.ram:WADDR_5"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          },
+          "WCLKE": {
+            "count": 1,
+            "delta_ps": "897.3585",
+            "min_sum_ps": "1217.644",
+            "pin": "WCLKE",
+            "required_ps": "320.2855",
+            "route": [
+              "1.7.lutff_5:out",
+              "1.9.sp4_v_b_2",
+              "1.5.sp4_h_r_2",
+              "3.5.local_g2_2",
+              "3.5.ram:WCLKE"
+            ],
+            "sdf_ps": 1618,
+            "switches": [
+              "Span4Mux_v4",
+              "Span4Mux_h4",
+              "LocalMux",
+              "CEMux"
+            ]
+          },
+          "WDATA": {
+            "count": 16,
+            "delta_ps": "94.7927",
+            "min_sum_ps": "422.793",
+            "pin": "WDATA_0",
+            "required_ps": "328.0003",
+            "route": [
+              "4.4.lutff_3:out",
+              "3.5.local_g0_3",
+              "3.5.ram:WDATA_0"
+            ],
+            "sdf_ps": 588,
+            "switches": [
+              "LocalMux",
+              "InMux"
+            ]
+          }
+        },
+        "signed_off": false,
+        "switches": {
+          "CEMux": 1,
+          "InMux": 24,
+          "IoSpan4Mux": 1,
+          "LocalMux": 25,
+          "Span4Mux_h4": 7,
+          "Span4Mux_v4": 18
+        }
+      }
+    }
+  },
+  "library": {
+    "clk_q_ps": [
+      [
+        "434.067",
+        "479.99",
+        "540.036"
+      ],
+      [
+        "434.067",
+        "479.99",
+        "540.036"
+      ]
+    ],
+    "clock_ps": {
+      "gb": [
+        [
+          "496.077",
+          "548.56",
+          "617.184"
+        ],
+        [
+          "450.979",
+          "498.69",
+          "561.077"
+        ]
+      ],
+      "mux": [
+        [
+          "248.039",
+          "274.28",
+          "308.592"
+        ],
+        [
+          "186.029",
+          "205.71",
+          "231.444"
+        ]
+      ]
+    },
+    "control_ps": {
+      "CEN": {
+        "negedge": {
+          "HOLD": [
+            "0",
+            "0",
+            "0"
+          ],
+          "SETUP": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "posedge": {
+          "HOLD": [
+            "0",
+            "0",
+            "0"
+          ],
+          "SETUP": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "SR": {
+        "negedge": {
+          "HOLD": [
+            "-158.688",
+            "-175.477",
+            "-197.429"
+          ],
+          "SETUP": [
+            "112.745",
+            "124.673",
+            "140.269"
+          ]
+        },
+        "posedge": {
+          "HOLD": [
+            "-143.975",
+            "-159.207",
+            "-179.124"
+          ],
+          "SETUP": [
+            "163.48",
+            "180.775",
+            "203.39"
+          ]
+        }
+      }
+    },
+    "io_ps": {
+      "enable": [
+        [
+          [
+            "1902",
+            "1902",
+            "1902"
+          ],
+          [
+            "1990",
+            "1990",
+            "1990"
+          ]
+        ],
+        [
+          [
+            "1973",
+            "1973",
+            "1973"
+          ],
+          [
+            "1942",
+            "1942",
+            "1942"
+          ]
+        ],
+        [
+          [
+            "2291.5",
+            "2291.5",
+            "2291.5"
+          ],
+          [
+            "2353.2",
+            "2353.2",
+            "2353.2"
+          ]
+        ]
+      ],
+      "in_pad": [
+        [
+          "590",
+          "590",
+          "590"
+        ],
+        [
+          "540",
+          "540",
+          "540"
+        ]
+      ],
+      "in_pre": [
+        [
+          "496.077",
+          "548.56",
+          "617.184"
+        ],
+        [
+          "372.058",
+          "411.42",
+          "462.888"
+        ]
+      ],
+      "out_pad": [
+        [
+          "2291.5",
+          "2291.5",
+          "2291.5"
+        ],
+        [
+          "2353.2",
+          "2353.2",
+          "2353.2"
+        ]
+      ],
+      "out_pre": [
+        [
+          "1612.25",
+          "1782.82",
+          "2005.85"
+        ],
+        [
+          "1798.28",
+          "1988.53",
+          "2237.29"
+        ]
+      ]
+    },
+    "mux_ps": {
+      "CEMux": [
+        [
+          "484.803",
+          "536.092",
+          "603.157"
+        ],
+        [
+          "445.342",
+          "492.457",
+          "554.063"
+        ]
+      ],
+      "InMux": [
+        [
+          "208.578",
+          "230.644",
+          "259.498"
+        ],
+        [
+          "174.754",
+          "193.243",
+          "217.417"
+        ]
+      ],
+      "IoSpan4Mux": [
+        [
+          "231.127",
+          "255.579",
+          "287.552"
+        ],
+        [
+          "259.313",
+          "286.747",
+          "322.619"
+        ]
+      ],
+      "LUT3toO": [
+        [
+          "253.676",
+          "280.513",
+          "315.606"
+        ],
+        [
+          "231.127",
+          "255.579",
+          "287.552"
+        ]
+      ],
+      "LocalMux": [
+        [
+          "264.95",
+          "292.981",
+          "329.632"
+        ],
+        [
+          "248.039",
+          "274.28",
+          "308.592"
+        ]
+      ],
+      "Sp12to4": [
+        [
+          "343.872",
+          "380.251",
+          "427.821"
+        ],
+        [
+          "360.783",
+          "398.952",
+          "448.861"
+        ]
+      ],
+      "Span12Mux_h12": [
+        [
+          "394.607",
+          "436.354",
+          "490.942"
+        ],
+        [
+          "434.067",
+          "479.99",
+          "540.036"
+        ]
+      ],
+      "Span12Mux_v12": [
+        [
+          "394.607",
+          "436.354",
+          "490.942"
+        ],
+        [
+          "434.067",
+          "479.99",
+          "540.036"
+        ]
+      ],
+      "Span4Mux_h4": [
+        [
+          "242.401",
+          "268.046",
+          "301.579"
+        ],
+        [
+          "253.676",
+          "280.513",
+          "315.606"
+        ]
+      ],
+      "Span4Mux_v4": [
+        [
+          "281.862",
+          "311.682",
+          "350.673"
+        ],
+        [
+          "298.774",
+          "330.382",
+          "371.713"
+        ]
+      ]
+    }
+  },
+  "rejected_models": [
+    "missing HX1K library",
+    "wrong HX1K library"
+  ],
+  "sources": {
+    "CMakeLists.txt": {
+      "sha256": "7092b9bbf62a8bbad02c972a885f65fcfbc3a4e9d7235073511a4fccd8a447cb",
+      "url": "https://raw.githubusercontent.com/YosysHQ/nextpnr/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/CMakeLists.txt"
+    },
+    "arch.cc": {
+      "sha256": "38b29034363b9fa23dc0b5db292a90d9523bb558e7a10b87a59149a846ec7926",
+      "url": "https://raw.githubusercontent.com/YosysHQ/nextpnr/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc"
+    },
+    "arch.h": {
+      "sha256": "cce339de5924e1a0074e99d469e9f12fb187dded0defc2b227741e578f3137a0",
+      "url": "https://raw.githubusercontent.com/YosysHQ/nextpnr/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.h"
+    },
+    "chipdb.py": {
+      "sha256": "76cf8ac04652a21a9211b385b4414f8697dc49cc7a7dd0db9aadb1e2c8e152bf",
+      "url": "https://raw.githubusercontent.com/YosysHQ/nextpnr/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/chipdb.py"
+    },
+    "hx.pdf": {
+      "sha256": "4f79ef6843e84939a632790807752c64b3121b3942d1bfc6cc8ba2735462ed14",
+      "url": "https://www.latticesemi.com/api/document/download?id=49312"
+    },
+    "timings.py": {
+      "sha256": "e4f96b6a1a854bacac89affa2fae1b09b00d8d56bb9312e88e1205f2b5ab90d5",
+      "url": "https://raw.githubusercontent.com/YosysHQ/icestorm/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings.py"
+    },
+    "timings_hx1k.txt": {
+      "sha256": "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01",
+      "url": "https://raw.githubusercontent.com/YosysHQ/icestorm/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_hx1k.txt"
+    }
+  },
+  "spec": {
+    "commercial_c": 85,
+    "document": "FPGA-DS-02029-4.3",
+    "io": {
+      "bank_skew_ps": 696,
+      "load_pf": 0,
+      "pio_register": {
+        "co_ps": 5000,
+        "hold_ps": 1920,
+        "setup_ps": -230
+      },
+      "pll": false,
+      "vccio_mv": 2500
+    },
+    "max_mhz": 275,
+    "max_skew_ps": 727,
+    "min_pulse_ps": 880,
+    "page": 34,
+    "part": "iCE40HX1K",
+    "table": "4.26",
+    "vcc_mv": 1140
+  },
+  "tools": {
+    "chipdb": "aa02964924bf24738564c50f56b1aaa2aaf68c29cd04cb7328eaf911f1a981d1",
+    "nextpnr": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+    "pin_db": "45fc87943a5dbf5ef1f0d7e38ccb30214a9946073367cfb39eb7e547a2aaf073",
+    "version": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)"
+  }
+}
