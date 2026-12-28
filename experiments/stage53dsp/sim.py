@@ -68,6 +68,11 @@ def mutate(cells, fault):
     elif fault == "flip_a_signed":
         params = block["parameters"]
         params["A_SIGNED"] = params["A_SIGNED"][:-1] + str(1-int(params["A_SIGNED"], 2))
+    elif fault == "lost_reset":
+        # Only the capture flops ignore reset. The pending 3*5 leaks through.
+        for c in cells.values():
+            if c["type"] == "SB_DFFSR" and c["connections"]["D"][0] in block["connections"]["O"]:
+                c["connections"]["R"] = ["0"]
     elif fault == "async_reset":
         for c in cells.values():
             if c["type"] == "SB_DFFSR":
@@ -120,7 +125,9 @@ def verify(work: Path, signed: bool, model: Path) -> dict:
     hashes = dict(net=sha256(net).hexdigest(), bench=digest(BENCH), model=sha,
                   vectors=sha256(stream).hexdigest())
     faults = {}
-    for case in ("original", "swap_a", "drop_high", "flip_a_signed", "async_reset"):
+    first = dict(swap_a=(3, "after"), drop_high=(4 if signed else 3, "after"),
+                 flip_a_signed=(3, "after"), async_reset=(3, "assert"), lost_reset=(5, "after"))
+    for case in ("original", *first):
         folder = work/"sim"/case
         folder.mkdir(parents=True, exist_ok=True)
         top["cells"] = cells if case == "original" else mutate(cells, case)
@@ -138,6 +145,8 @@ def verify(work: Path, signed: bool, model: Path) -> dict:
             faults[case] = dict(status="unobservable", pairs=PAIRS)
         else:
             require(difference is not None, f"missed {case}")
+            require((difference["edge"], difference["phase"]) == first[case],
+                    f"wrong first difference for {case}: {difference}")
             faults[case] = dict(status="detected", **difference)
     return dict(pairs=PAIRS, edges=edges, observations=3*edges+1, faults=faults,
                 reset=dict(boot=1, in_flight=5, between_rising_edges=[3, 4]), sha256=hashes)
