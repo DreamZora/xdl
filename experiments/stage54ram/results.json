@@ -16,12 +16,15 @@
         "dependencies": [],
         "files": {
           "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+          "arcs.py": "e0dfcfd84dc1386b9fab26bdabc7c630b0c75190732c7c6da6cb1c59a687621e",
           "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
           "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
-          "package.toml": "d4f9dd1d3e734a116cd040135ab2181a43984877a5d5d66fc7f2008b78535eec"
+          "package.toml": "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401",
+          "paths.py": "7eb6b65e592f2cb3cd889696acc622416d34112037ad628523deb45544017d3f",
+          "timing.py": "59092e63b548d03efdae9c9eed9577f40f93e1299f89ae49c0ad4325d625bbea"
         },
         "path": "vendor files/memory",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     },
     "roots": {

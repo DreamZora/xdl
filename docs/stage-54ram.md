@@ -23,7 +23,7 @@ tools=(python3 -m xdl_tools extensions --extension extensions/ice40/io \
 
 ## 与原工程逐项核对
 
-[隔离驱动](../experiments/stage54ram/__init__.py)新建只含通用命令入口、扩展解析、工程工具和映射器的宿主目录，排除实验和旧兼容入口。将两个包分别复制到 `vendor files/memory` 和 `devices/pin adapter`。写锁后搬移整个工作区、交换参数顺序，再通过显式任务名调用。修改配置或探针时，锁在适配器执行前拒绝，恢复后可重放。[归档](../experiments/stage54ram/results.json)包含两个包的七个文件摘要、三个基线身份和 30 份完整引脚报告的摘要。
+[隔离驱动](../experiments/stage54ram/__init__.py)新建只含通用命令入口、扩展解析、工程工具和映射器的宿主目录，排除实验和旧兼容入口。将两个包分别复制到 `vendor files/memory` 和 `devices/pin adapter`。写锁后搬移整个工作区、交换参数顺序，再通过显式任务名调用。修改配置或探针时，锁在适配器执行前拒绝，恢复后可重放。[归档](../experiments/stage54ram/results.json)包含两个包的文件摘要、三个基线身份和 30 份完整引脚报告的摘要。第 66 阶段用 `ice40.ram` 1.1.0 重跑，两个包的锁定文件从七个增至十个，映射、引脚回放与故障结果均未改变。
 
 | 对照 | 复验结果 |
 | --- | --- |
