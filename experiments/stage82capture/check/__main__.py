@@ -6,6 +6,7 @@ import shutil
 
 from . import Audit, BASE, FORMATS, HERE, SEAL, SOURCES, digest, interpret, prepare, require
 from .hardware import audit_map, hardware
+from .faults import faults
 
 
 def stable(doc):
@@ -18,7 +19,7 @@ def stable(doc):
 
 
 def run(mode, work, source, compiler, compare):
-    expected, _ = prepare(work, mode, source)
+    expected, contract = prepare(work, mode, source)
     audit = Audit(work, compiler)
     summary = dict(mode=mode, compiler=digest(compiler), seal=SEAL, events=len(expected),
                    tools={t: digest(Path(shutil.which(t))) for t in ("iverilog", "vvp", "yosys")},
@@ -26,11 +27,12 @@ def run(mode, work, source, compiler, compare):
                                     lines=len((work/f).read_bytes().splitlines())) for f in SOURCES},
                    runs=audit.stats)
     try:
-        interpret(audit, mode, expected)
+        clean = interpret(audit, mode, expected)
         summary["mapping"] = audit_map(audit)
         summary["hardware"] = {}
         for fmt in FORMATS:
             summary["hardware"][fmt] = hardware(audit, mode, fmt, expected)
+        summary["faults"] = faults(audit, mode, expected, contract, clean)
         require(digest(compiler) == summary["compiler"], "changed executable")
         require(all(digest(source/f) == digest(work/f) == summary["sources"][f]["sha256"]
                     for f in SOURCES), "changed submission")

@@ -1,0 +1,1729 @@
+{
+  "compiler": "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096",
+  "events": 2544,
+  "faults": {
+    "all": {
+      "file": "Ledger.xdl",
+      "first": {
+        "event": 124,
+        "expected": 160,
+        "observed": 319,
+        "port": "total"
+      },
+      "mutated": "f52ce8acb1b3393cf9eac66088c63094b2ea9cab3df49f9720b9b1675d7f7fa2"
+    },
+    "id_bit": {
+      "file": "Capture.xdl",
+      "first": {
+        "event": 46,
+        "expected": 0,
+        "observed": 1,
+        "port": "head_id"
+      },
+      "mutated": "de0671e04837c5473340f878c83cbe88e16dcc72a7047c522cf0d96c7ca06129"
+    },
+    "rearm": {
+      "file": "Stamp.xdl",
+      "first": {
+        "event": 164,
+        "expected": 1,
+        "observed": 0,
+        "port": "crossed"
+      },
+      "mutated": "c63befab3279cd14cb256b4bfeae0dbf5e45a918a2cfd635cb8b53fbd17f9f21"
+    },
+    "repeat": {
+      "file": "Capture.xdl",
+      "first": {
+        "event": 102,
+        "expected": 0,
+        "observed": 1,
+        "port": "hits"
+      },
+      "mutated": "d55257085b5499b87921332a461dceeb7dff9b08eb9b33dfa28b1f58195e5a72"
+    },
+    "sample_bit": {
+      "file": "Capture.xdl",
+      "first": {
+        "event": 46,
+        "expected": 159,
+        "observed": 158,
+        "port": "level"
+      },
+      "mutated": "ef0d2cd56e709afdcc03c49ae1570664cc4a87d5b865c9fdf64e5a2d2a68862c"
+    },
+    "threshold": {
+      "file": "Stamp.xdl",
+      "first": {
+        "event": 100,
+        "expected": 1,
+        "observed": 0,
+        "port": "crossed"
+      },
+      "mutated": "66257df207f5d5bb8fe66067dbc6afe56a7f83c79cff2427cab87ea1bc27789c"
+    }
+  },
+  "hardware": {
+    "gates": {
+      "cells": 270,
+      "events": 2544,
+      "mapped": "ef844467dc47493200df4516cbbe73027476cc60fe2b665b422c336d892d54b3",
+      "raw": "dc5e25b30107b03c4dd68d0cea1c5d81dd3ccffee5c57124add39e75978a8ea0",
+      "registers": {
+        "log_clk": 31,
+        "sample_clk": 72
+      },
+      "types": {
+        "$_AND_": 27,
+        "$_DFFE_NP0P_": 21,
+        "$_DFFE_PP0P_": 9,
+        "$_DFFE_PP1P_": 1,
+        "$_DFFE_PP_": 52,
+        "$_DFF_NN1_": 2,
+        "$_DFF_NP0_": 8,
+        "$_DFF_PN1_": 2,
+        "$_DFF_PP0_": 8,
+        "$_MUX_": 68,
+        "$_NOT_": 14,
+        "$_OR_": 19,
+        "$_XOR_": 39
+      }
+    },
+    "rtlil": {
+      "cells": 300,
+      "events": 2544,
+      "mapped": "651fe7b60359e1726254bcf57b75f20b0bc4cdc8c55771dc31cd9a1e86039991",
+      "raw": "7b57776acaf62d794ea3ee66d8555346a45f5a9312e414d286ae495573e5384f",
+      "registers": {
+        "log_clk": 31,
+        "sample_clk": 72
+      },
+      "types": {
+        "$_AND_": 65,
+        "$_DFFE_NP0P_": 21,
+        "$_DFFE_PP0P_": 9,
+        "$_DFFE_PP1P_": 1,
+        "$_DFFE_PP_": 52,
+        "$_DFF_NN1_": 2,
+        "$_DFF_NP0_": 8,
+        "$_DFF_PN1_": 2,
+        "$_DFF_PP0_": 8,
+        "$_MUX_": 52,
+        "$_NOT_": 20,
+        "$_OR_": 21,
+        "$_XOR_": 39
+      }
+    },
+    "sv": {
+      "cells": 303,
+      "events": 2544,
+      "mapped": "5a30d60970d10c8002b0a5b03d6e6fec803fdceea8ad47ec56efcd8d6d88a4bd",
+      "raw": "6ed92e3102556df9e39fc7149961383030440bd1ed7884126d32191426a4d98a",
+      "registers": {
+        "log_clk": 31,
+        "sample_clk": 72
+      },
+      "types": {
+        "$_AND_": 68,
+        "$_DFFE_NP0P_": 21,
+        "$_DFFE_PP0P_": 9,
+        "$_DFFE_PP1P_": 1,
+        "$_DFFE_PP_": 52,
+        "$_DFF_NN1_": 2,
+        "$_DFF_NP0_": 8,
+        "$_DFF_PN1_": 2,
+        "$_DFF_PP0_": 8,
+        "$_MUX_": 52,
+        "$_NOT_": 20,
+        "$_OR_": 21,
+        "$_XOR_": 39
+      }
+    },
+    "v": {
+      "cells": 303,
+      "events": 2544,
+      "mapped": "114d39c3c1c611f557dfe4504260c69deb5dd81ca2d28d7c017d006dbef0868a",
+      "raw": "db4daae8bc8bf0c2a49b7a7309e31e9f582e5a791109f420cbdf182cd5427b7f",
+      "registers": {
+        "log_clk": 31,
+        "sample_clk": 72
+      },
+      "types": {
+        "$_AND_": 68,
+        "$_DFFE_NP0P_": 21,
+        "$_DFFE_PP0P_": 9,
+        "$_DFFE_PP1P_": 1,
+        "$_DFFE_PP_": 52,
+        "$_DFF_NN1_": 2,
+        "$_DFF_NP0_": 8,
+        "$_DFF_PN1_": 2,
+        "$_DFF_PP0_": 8,
+        "$_MUX_": 52,
+        "$_NOT_": 20,
+        "$_OR_": 21,
+        "$_XOR_": 39
+      }
+    }
+  },
+  "mapping": {
+    "domains": {
+      "log_clk": "dst",
+      "sample_clk": "src"
+    },
+    "instances": {
+      "ledger": "Ledger",
+      "stamp": "Stamp"
+    },
+    "netmap": "7489e6beb1d7bd4f492ca68033cf0e4e27bb9e6d4fd08286779c0483ea8d42f1",
+    "outputs": {
+      "gates": {
+        "lines": 3895,
+        "sha256": "6f106f0226f0a25883b553c1df743e56ad92b8024176d5d819ccd6590bad6d0c"
+      },
+      "rtlil": {
+        "lines": 944,
+        "sha256": "2fcb35d7d28cd29cdafc24f7b11e5cfb144419848d955c7c3d1001974f6b2204"
+      },
+      "sv": {
+        "lines": 159,
+        "sha256": "6ed92e3102556df9e39fc7149961383030440bd1ed7884126d32191426a4d98a"
+      },
+      "v": {
+        "lines": 180,
+        "sha256": "db4daae8bc8bf0c2a49b7a7309e31e9f582e5a791109f420cbdf182cd5427b7f"
+      }
+    },
+    "pins": 15,
+    "ports": 14,
+    "sources": {
+      "Capture.xdl": "e485c1aecb2a3de949b99ab4006535a2baa908e58df91488c76bb7bd125f9757",
+      "Ledger.xdl": "be5dcda55a2ec458b15102eabfa71a9f51ec7330b6f6870c95d85a65c315a5b7",
+      "Stamp.xdl": "dc323ec203bdfe468477b330f97ec63f86259997383c564c2a625c98ab1c0718"
+    }
+  },
+  "mode": "modified",
+  "ok": true,
+  "runs": {
+    "all": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7127376,
+      "peak_kib": 5760,
+      "rc": 0,
+      "size": 291542,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "82dbae54887e9a95a0ea82b0db504c47677056995c6dab03e0c3af38ba3159ee"
+    },
+    "all-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 10760155,
+      "peak_kib": 6044,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "all-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:33:30: E_MISMATCH: event 124 signal=total expected=160 actual=319 inputs={\"amplitude\":161,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":0,\"take\":1} in Capture {} (end column 35)\n",
+      "ns": 2472460,
+      "peak_kib": 6276,
+      "rc": 1,
+      "size": 13619,
+      "stderr": "c037615c3a4ab5586d40ee821afe49f2b7733158b4dcb0fe0f4c728498366dce",
+      "stdout": "dd8497cebf4868b31381a70d95686736979d719668de6b8cba49095ccb08d15c"
+    },
+    "all-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 2336285,
+      "peak_kib": 5764,
+      "rc": 0,
+      "size": 8411,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0074b70065993b4c7b5888be59980dfb1dd73563c9fee4ebe1b7b480436a79e8"
+    },
+    "all-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "all-sv.sim",
+        "all-sv.sv",
+        "tb.v"
+      ],
+      "ns": 6051297,
+      "peak_kib": 7948,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all-sv-run": {
+      "command": [
+        "vvp",
+        "all-sv.sim"
+      ],
+      "ns": 11832818,
+      "peak_kib": 8128,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9952054c1b44aa4aa09d54f60473f888b46057944afb9ecc6bff23fdd0f5cba5"
+    },
+    "all-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 2006175,
+      "peak_kib": 6020,
+      "rc": 0,
+      "size": 9415,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3e9a5ae1616a68935026fb45709cdd6e8238981b3b4740328b14e23d4987ffe4"
+    },
+    "all-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "all-v.sim",
+        "all-v.v",
+        "tb.v"
+      ],
+      "ns": 5327649,
+      "peak_kib": 7620,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all-v-run": {
+      "command": [
+        "vvp",
+        "all-v.sim"
+      ],
+      "ns": 11547623,
+      "peak_kib": 8128,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9952054c1b44aa4aa09d54f60473f888b46057944afb9ecc6bff23fdd0f5cba5"
+    },
+    "gates": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "gates"
+      ],
+      "ns": 2358888,
+      "peak_kib": 6328,
+      "rc": 0,
+      "size": 109618,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6f106f0226f0a25883b553c1df743e56ad92b8024176d5d819ccd6590bad6d0c"
+    },
+    "gates-mapped-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "gates-mapped.sim",
+        "gates-mapped.v",
+        "tb.v"
+      ],
+      "ns": 9463903,
+      "peak_kib": 9660,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gates-mapped-run": {
+      "command": [
+        "vvp",
+        "gates-mapped.sim"
+      ],
+      "ns": 34354207,
+      "peak_kib": 8668,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "gates-raw-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "gates-raw.sim",
+        "gates-raw.v",
+        "tb.v"
+      ],
+      "ns": 11168251,
+      "peak_kib": 9800,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gates-raw-run": {
+      "command": [
+        "vvp",
+        "gates-raw.sim"
+      ],
+      "ns": 32234960,
+      "peak_kib": 8892,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "gates-synth": {
+      "command": [
+        "yosys",
+        "-q",
+        "-p",
+        "read_rtlil gates.il; hierarchy -check -top Capture; design -save original; check -assert; write_json gates-raw.json; write_verilog -noattr gates-raw.v; design -load original; synth -top Capture -flatten -noabc; check -assert; scc -expect 0; select -assert-none t:$mem*; write_json gates-mapped.json; write_verilog -noattr gates-mapped.v"
+      ],
+      "ns": 81824782,
+      "peak_kib": 21000,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "id_bit": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7110656,
+      "peak_kib": 6272,
+      "rc": 0,
+      "size": 293021,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "561b52ca6704f173c897a5e207d93370ee08af0792f4ed019d7972a8c9a854ce"
+    },
+    "id_bit-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 11005235,
+      "peak_kib": 6124,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "id_bit-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:29:25: E_MISMATCH: event 46 signal=head_id expected=0 actual=1 inputs={\"amplitude\":96,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":0,\"take\":0} in Capture {} (end column 30)\n",
+      "ns": 2359538,
+      "peak_kib": 6020,
+      "rc": 1,
+      "size": 4941,
+      "stderr": "71de1733a8eb2ca2d272024d2ffb56693ace60fe7c41404a5aaddc2b46cc5dff",
+      "stdout": "4bd5494fb5a24f4e3487cd960a6a7b6fc2b93b0542495b817b8b115fab23a781"
+    },
+    "id_bit-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 2072360,
+      "peak_kib": 6064,
+      "rc": 0,
+      "size": 8416,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f254ad0e689f33d3f153f148bc96933f456e14b94493cba856975602f4f1dd8e"
+    },
+    "id_bit-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "id_bit-sv.sim",
+        "id_bit-sv.sv",
+        "tb.v"
+      ],
+      "ns": 5086266,
+      "peak_kib": 7608,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "id_bit-sv-run": {
+      "command": [
+        "vvp",
+        "id_bit-sv.sim"
+      ],
+      "ns": 11810376,
+      "peak_kib": 8084,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "35d02da7487db3195eb858f3693d7dfeda6485b3f39e4930a163b7c611c65d90"
+    },
+    "id_bit-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1995314,
+      "peak_kib": 6072,
+      "rc": 0,
+      "size": 9418,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6966a51c1022aa6799e259379931ac011472e4a9a624208e54f213cf41c20982"
+    },
+    "id_bit-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "id_bit-v.sim",
+        "id_bit-v.v",
+        "tb.v"
+      ],
+      "ns": 5264941,
+      "peak_kib": 7916,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "id_bit-v-run": {
+      "command": [
+        "vvp",
+        "id_bit-v.sim"
+      ],
+      "ns": 12433887,
+      "peak_kib": 8020,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "35d02da7487db3195eb858f3693d7dfeda6485b3f39e4930a163b7c611c65d90"
+    },
+    "implicit": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--sim",
+        "stimulus.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:9:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)\n",
+      "ns": 2259972,
+      "peak_kib": 5856,
+      "rc": 1,
+      "size": 0,
+      "stderr": "d0c0f4573eb4f1a27d3b17851ef2a5b19370d60b2f3923a392f8f01c469b2310",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "map-recovered": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--verify-map",
+        "map.json",
+        "--verify-sv",
+        "dut.sv",
+        "--verify-v",
+        "dut.v",
+        "--verify-rtlil",
+        "word.il",
+        "--verify-gates",
+        "gates.il"
+      ],
+      "ns": 11062693,
+      "peak_kib": 11084,
+      "rc": 0,
+      "size": 72,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "339a1aac775c6351f7832f950237c7b26e67985fd37cdd7fcd68ee5ca70320bf"
+    },
+    "netmap": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "netmap"
+      ],
+      "ns": 7029543,
+      "peak_kib": 9384,
+      "rc": 0,
+      "size": 355874,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7489e6beb1d7bd4f492ca68033cf0e4e27bb9e6d4fd08286779c0483ea8d42f1"
+    },
+    "rearm": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7109664,
+      "peak_kib": 6060,
+      "rc": 0,
+      "size": 292935,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d2e8d0cba67a0210582fd3f6000ba6017e27ba861fb10bd40af5c2443f6e8a9a"
+    },
+    "rearm-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 11021726,
+      "peak_kib": 6016,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "rearm-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:31:25: E_MISMATCH: event 164 signal=crossed expected=1 actual=0 inputs={\"amplitude\":255,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":1,\"take\":1} in Capture {} (end column 29)\n",
+      "ns": 2494522,
+      "peak_kib": 6084,
+      "rc": 1,
+      "size": 18159,
+      "stderr": "4e0cb5739aa0a39cc49bf70821ed82b9841fadc508f8157ce2261298d38c4ec5",
+      "stdout": "f9e52962538d96e74ba13c217b5fec8c5754969a893aa492005adf60cf464630"
+    },
+    "rearm-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 1876472,
+      "peak_kib": 5888,
+      "rc": 0,
+      "size": 8405,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "af5ed6566ba948c05379ba5b62d8e90968a1420f2369db5562f0b4e64d09eeb0"
+    },
+    "rearm-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "rearm-sv.sim",
+        "rearm-sv.sv",
+        "tb.v"
+      ],
+      "ns": 5669531,
+      "peak_kib": 7908,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rearm-sv-run": {
+      "command": [
+        "vvp",
+        "rearm-sv.sim"
+      ],
+      "ns": 11793996,
+      "peak_kib": 8224,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d0b1bd0f9465b49ccbd150c47990557ec2ac32cadf847940f7c02d7cef46334e"
+    },
+    "rearm-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1813313,
+      "peak_kib": 6048,
+      "rc": 0,
+      "size": 9409,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a4d941efec0b835651071f84e08cd2cac178de4aeb4982e18d3d73d8aa9052d5"
+    },
+    "rearm-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "rearm-v.sim",
+        "rearm-v.v",
+        "tb.v"
+      ],
+      "ns": 5739362,
+      "peak_kib": 7804,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rearm-v-run": {
+      "command": [
+        "vvp",
+        "rearm-v.sim"
+      ],
+      "ns": 13091681,
+      "peak_kib": 8148,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d0b1bd0f9465b49ccbd150c47990557ec2ac32cadf847940f7c02d7cef46334e"
+    },
+    "recovered-gates": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "gates"
+      ],
+      "ns": 2106794,
+      "peak_kib": 6324,
+      "rc": 0,
+      "size": 109618,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6f106f0226f0a25883b553c1df743e56ad92b8024176d5d819ccd6590bad6d0c"
+    },
+    "recovered-netmap": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "netmap"
+      ],
+      "ns": 5987157,
+      "peak_kib": 9312,
+      "rc": 0,
+      "size": 355874,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7489e6beb1d7bd4f492ca68033cf0e4e27bb9e6d4fd08286779c0483ea8d42f1"
+    },
+    "recovered-rtlil": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "rtlil"
+      ],
+      "ns": 1867435,
+      "peak_kib": 6068,
+      "rc": 0,
+      "size": 27002,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "2fcb35d7d28cd29cdafc24f7b11e5cfb144419848d955c7c3d1001974f6b2204"
+    },
+    "recovered-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 2112154,
+      "peak_kib": 5768,
+      "rc": 0,
+      "size": 8405,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6ed92e3102556df9e39fc7149961383030440bd1ed7884126d32191426a4d98a"
+    },
+    "recovered-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1884867,
+      "peak_kib": 6148,
+      "rc": 0,
+      "size": 9409,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "db4daae8bc8bf0c2a49b7a7309e31e9f582e5a791109f420cbdf182cd5427b7f"
+    },
+    "repeat": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7639628,
+      "peak_kib": 6112,
+      "rc": 0,
+      "size": 293273,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "69eed2dd874d7bdfad14dc8a7a033db9f212fb8272533ccdcf0132700a32d0cd"
+    },
+    "repeat-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 10786746,
+      "peak_kib": 5748,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "repeat-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:32:29: E_MISMATCH: event 102 signal=hits expected=0 actual=1 inputs={\"amplitude\":161,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":0,\"take\":0} in Capture {} (end column 33)\n",
+      "ns": 2314104,
+      "peak_kib": 6044,
+      "rc": 1,
+      "size": 11129,
+      "stderr": "9c99afe83e8fbc73abb625791eaf9910af90ea64837e0582b560808817111097",
+      "stdout": "69b50cc61611a439e01674ecfc6e522750a5444fe03e71335a01d017cbb3c0c4"
+    },
+    "repeat-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 1840224,
+      "peak_kib": 6092,
+      "rc": 0,
+      "size": 8396,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "90b0258d5423a64edc01a172f60ca5cef12becaade4a9b200e395bfb3a3f658d"
+    },
+    "repeat-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "repeat-sv.sim",
+        "repeat-sv.sv",
+        "tb.v"
+      ],
+      "ns": 5622723,
+      "peak_kib": 7908,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repeat-sv-run": {
+      "command": [
+        "vvp",
+        "repeat-sv.sim"
+      ],
+      "ns": 11757227,
+      "peak_kib": 7908,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "bc74ed4303ceeeef9c43896123d6ef3d54aef1bb50c10e8ab0dbbf85ca9e6fe7"
+    },
+    "repeat-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1759001,
+      "peak_kib": 6308,
+      "rc": 0,
+      "size": 9400,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "40ae2307bcae6c09ed1228616dc943756bbb9bdf525528a3e2d539e6dac45c30"
+    },
+    "repeat-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "repeat-v.sim",
+        "repeat-v.v",
+        "tb.v"
+      ],
+      "ns": 5730856,
+      "peak_kib": 7796,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repeat-v-run": {
+      "command": [
+        "vvp",
+        "repeat-v.sim"
+      ],
+      "ns": 11753891,
+      "peak_kib": 7992,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "bc74ed4303ceeeef9c43896123d6ef3d54aef1bb50c10e8ab0dbbf85ca9e6fe7"
+    },
+    "replay": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 11831276,
+      "peak_kib": 6024,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "rtlil": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "rtlil"
+      ],
+      "ns": 1955109,
+      "peak_kib": 5872,
+      "rc": 0,
+      "size": 27002,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "2fcb35d7d28cd29cdafc24f7b11e5cfb144419848d955c7c3d1001974f6b2204"
+    },
+    "rtlil-mapped-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "rtlil-mapped.sim",
+        "rtlil-mapped.v",
+        "tb.v"
+      ],
+      "ns": 10026098,
+      "peak_kib": 9596,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rtlil-mapped-run": {
+      "command": [
+        "vvp",
+        "rtlil-mapped.sim"
+      ],
+      "ns": 35200035,
+      "peak_kib": 8444,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "rtlil-raw-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "rtlil-raw.sim",
+        "rtlil-raw.v",
+        "tb.v"
+      ],
+      "ns": 6188445,
+      "peak_kib": 8044,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rtlil-raw-run": {
+      "command": [
+        "vvp",
+        "rtlil-raw.sim"
+      ],
+      "ns": 12846110,
+      "peak_kib": 7940,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "rtlil-synth": {
+      "command": [
+        "yosys",
+        "-q",
+        "-p",
+        "read_rtlil word.il; hierarchy -check -top Capture; design -save original; check -assert; write_json rtlil-raw.json; write_verilog -noattr rtlil-raw.v; design -load original; synth -top Capture -flatten -noabc; check -assert; scc -expect 0; select -assert-none t:$mem*; write_json rtlil-mapped.json; write_verilog -noattr rtlil-mapped.v"
+      ],
+      "ns": 74683789,
+      "peak_kib": 22236,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample_bit": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7265656,
+      "peak_kib": 6036,
+      "rc": 0,
+      "size": 293021,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f0ba7832575f2ecdd08ba7a2ec22b5a405d60fbbd8315657e72d55cc5f0e1604"
+    },
+    "sample_bit-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 14758549,
+      "peak_kib": 6032,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "sample_bit-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:30:23: E_MISMATCH: event 46 signal=level expected=159 actual=158 inputs={\"amplitude\":96,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":0,\"take\":0} in Capture {} (end column 28)\n",
+      "ns": 2258689,
+      "peak_kib": 6288,
+      "rc": 1,
+      "size": 4941,
+      "stderr": "37b635de924b0a457e5b3b6960450339de8aca3e5b4426e429d16393ade94a0e",
+      "stdout": "4bd5494fb5a24f4e3487cd960a6a7b6fc2b93b0542495b817b8b115fab23a781"
+    },
+    "sample_bit-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 1930082,
+      "peak_kib": 6080,
+      "rc": 0,
+      "size": 8416,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7afc3605ea9e47586d2c6eb8a7d3833c7c34633fb6ad5799c05b50bad8ff16d8"
+    },
+    "sample_bit-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "sample_bit-sv.sim",
+        "sample_bit-sv.sv",
+        "tb.v"
+      ],
+      "ns": 5439278,
+      "peak_kib": 7796,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample_bit-sv-run": {
+      "command": [
+        "vvp",
+        "sample_bit-sv.sim"
+      ],
+      "ns": 11726198,
+      "peak_kib": 8020,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9c5ff6fa3d1cc0fdc5382386398dcb67958067a3870d32cbe9deadff48ae8c2a"
+    },
+    "sample_bit-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1826919,
+      "peak_kib": 6100,
+      "rc": 0,
+      "size": 9418,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6ef44ac527a53c6de1fc5798fb70945a718a5b5093189eb54b7f2ba599424bee"
+    },
+    "sample_bit-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "sample_bit-v.sim",
+        "sample_bit-v.v",
+        "tb.v"
+      ],
+      "ns": 5392060,
+      "peak_kib": 7732,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sample_bit-v-run": {
+      "command": [
+        "vvp",
+        "sample_bit-v.sim"
+      ],
+      "ns": 12229503,
+      "peak_kib": 8000,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9c5ff6fa3d1cc0fdc5382386398dcb67958067a3870d32cbe9deadff48ae8c2a"
+    },
+    "stale": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--verify-map",
+        "map.json",
+        "--verify-sv",
+        "dut.sv",
+        "--verify-v",
+        "dut.v",
+        "--verify-rtlil",
+        "word.il",
+        "--verify-gates",
+        "gates.il"
+      ],
+      "diagnostic": "dut.v:181:1: E_STALE_RTL: v expected EOF, found 0x0a\n",
+      "ns": 11045070,
+      "peak_kib": 11092,
+      "rc": 1,
+      "size": 0,
+      "stderr": "7434b73651cfe1f50ca859d8d01eb9acd2740083b203d9975953bf232fb4de84",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 2040099,
+      "peak_kib": 5776,
+      "rc": 0,
+      "size": 8405,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6ed92e3102556df9e39fc7149961383030440bd1ed7884126d32191426a4d98a"
+    },
+    "sv-mapped-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "sv-mapped.sim",
+        "sv-mapped.v",
+        "tb.v"
+      ],
+      "ns": 10193952,
+      "peak_kib": 9360,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sv-mapped-run": {
+      "command": [
+        "vvp",
+        "sv-mapped.sim"
+      ],
+      "ns": 37605380,
+      "peak_kib": 8644,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "sv-raw-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "sv-raw.sim",
+        "dut.sv",
+        "tb.v"
+      ],
+      "ns": 6030798,
+      "peak_kib": 7872,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sv-raw-run": {
+      "command": [
+        "vvp",
+        "sv-raw.sim"
+      ],
+      "ns": 11864027,
+      "peak_kib": 8228,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "sv-synth": {
+      "command": [
+        "yosys",
+        "-q",
+        "-p",
+        "read_verilog -sv dut.sv; proc; hierarchy -check -top Capture; design -save original; opt_clean; memory_collect; check -assert; write_json sv-raw.json; design -load original; synth -top Capture -flatten -noabc; check -assert; scc -expect 0; select -assert-none t:$mem*; write_json sv-mapped.json; write_verilog -noattr sv-mapped.v"
+      ],
+      "ns": 78957110,
+      "peak_kib": 22764,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "threshold": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "stimulus.jsonl"
+      ],
+      "ns": 7681877,
+      "peak_kib": 6160,
+      "rc": 0,
+      "size": 292903,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7397cfe8ecc8140e5615c47c96d8ca7ed5eb078ca46ee1e5d9a05da3144ff9c9"
+    },
+    "threshold-restored": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "ns": 11071900,
+      "peak_kib": 6028,
+      "rc": 0,
+      "size": 293024,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6d4306d7d3bb5b0138957c00b712467b8afa85bcaa56f1fab3c776d02edf81f8"
+    },
+    "threshold-stop": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--events",
+        "modified.jsonl"
+      ],
+      "diagnostic": "Capture.xdl:31:25: E_MISMATCH: event 100 signal=crossed expected=1 actual=0 inputs={\"amplitude\":161,\"log_clk\":0,\"offer\":1,\"rst_n\":1,\"sample_clk\":0,\"take\":0} in Capture {} (end column 29)\n",
+      "ns": 2293635,
+      "peak_kib": 6112,
+      "rc": 1,
+      "size": 10903,
+      "stderr": "c9f14ac1b09eb14a0d784da2d0d5bb055eb4e9dfa4261c13f1ee03cafb8a64a6",
+      "stdout": "13abc671e272086b20106a951934a2b904db62925b24e2980af449f0b062d0d8"
+    },
+    "threshold-sv": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "sv"
+      ],
+      "ns": 2037063,
+      "peak_kib": 5856,
+      "rc": 0,
+      "size": 8405,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "5320f930a3195d6fb93d623f392074f34988e1b0c2fa3c2d2acc48ca2a94f600"
+    },
+    "threshold-sv-build": {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "threshold-sv.sim",
+        "threshold-sv.sv",
+        "tb.v"
+      ],
+      "ns": 6013276,
+      "peak_kib": 7232,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "threshold-sv-run": {
+      "command": [
+        "vvp",
+        "threshold-sv.sim"
+      ],
+      "ns": 12331183,
+      "peak_kib": 8164,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d7a281490cbe36efc897856c39836804ad8102af57a80328603fefa05d0fdeca"
+    },
+    "threshold-v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1845673,
+      "peak_kib": 5608,
+      "rc": 0,
+      "size": 9409,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "40bab5cf7beae0fc9e10397e9874aaae5675c78840e017d8026f8eb0d1f6defb"
+    },
+    "threshold-v-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "threshold-v.sim",
+        "threshold-v.v",
+        "tb.v"
+      ],
+      "ns": 5484904,
+      "peak_kib": 7804,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "threshold-v-run": {
+      "command": [
+        "vvp",
+        "threshold-v.sim"
+      ],
+      "ns": 11972150,
+      "peak_kib": 8012,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d7a281490cbe36efc897856c39836804ad8102af57a80328603fefa05d0fdeca"
+    },
+    "v": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--emit",
+        "v"
+      ],
+      "ns": 1954999,
+      "peak_kib": 5868,
+      "rc": 0,
+      "size": 9409,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "db4daae8bc8bf0c2a49b7a7309e31e9f582e5a791109f420cbdf182cd5427b7f"
+    },
+    "v-mapped-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "v-mapped.sim",
+        "v-mapped.v",
+        "tb.v"
+      ],
+      "ns": 9942090,
+      "peak_kib": 9844,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v-mapped-run": {
+      "command": [
+        "vvp",
+        "v-mapped.sim"
+      ],
+      "ns": 38705133,
+      "peak_kib": 8600,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "v-raw-build": {
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-s",
+        "tb",
+        "-o",
+        "v-raw.sim",
+        "dut.v",
+        "tb.v"
+      ],
+      "ns": 6142498,
+      "peak_kib": 7852,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v-raw-run": {
+      "command": [
+        "vvp",
+        "v-raw.sim"
+      ],
+      "ns": 12509198,
+      "peak_kib": 8008,
+      "rc": 0,
+      "size": 103197,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3818a905b10456de04ddfc3ed0c9651896223b3edba1fdb0786b724728f8b22d"
+    },
+    "v-synth": {
+      "command": [
+        "yosys",
+        "-q",
+        "-p",
+        "read_verilog  dut.v; proc; hierarchy -check -top Capture; design -save original; opt_clean; memory_collect; check -assert; write_json v-raw.json; design -load original; synth -top Capture -flatten -noabc; check -assert; scc -expect 0; select -assert-none t:$mem*; write_json v-mapped.json; write_verilog -noattr v-mapped.v"
+      ],
+      "ns": 80057926,
+      "peak_kib": 22288,
+      "rc": 0,
+      "size": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "command": [
+        "xdl",
+        "Capture.xdl",
+        "--lib",
+        "Stamp.xdl",
+        "--lib",
+        "Ledger.xdl",
+        "--verify-map",
+        "map.json",
+        "--verify-sv",
+        "dut.sv",
+        "--verify-v",
+        "dut.v",
+        "--verify-rtlil",
+        "word.il",
+        "--verify-gates",
+        "gates.il"
+      ],
+      "ns": 11306420,
+      "peak_kib": 10716,
+      "rc": 0,
+      "size": 72,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "339a1aac775c6351f7832f950237c7b26e67985fd37cdd7fcd68ee5ca70320bf"
+    }
+  },
+  "seal": "ed47ba33b9df922d78cbf7b5c803babbe9b8008e8da73fee7e0498a6ad1660c0",
+  "sources": {
+    "Capture.xdl": {
+      "bytes": 1426,
+      "lines": 35,
+      "sha256": "e485c1aecb2a3de949b99ab4006535a2baa908e58df91488c76bb7bd125f9757"
+    },
+    "Ledger.xdl": {
+      "bytes": 548,
+      "lines": 17,
+      "sha256": "be5dcda55a2ec458b15102eabfa71a9f51ec7330b6f6870c95d85a65c315a5b7"
+    },
+    "Stamp.xdl": {
+      "bytes": 569,
+      "lines": 17,
+      "sha256": "dc323ec203bdfe468477b330f97ec63f86259997383c564c2a625c98ab1c0718"
+    }
+  },
+  "tools": {
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  }
+}
