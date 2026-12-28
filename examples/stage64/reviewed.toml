@@ -1,0 +1,15 @@
+kind = "asynchronous"
+source = "tx_clk"
+target = "rx_clk"
+reason = "Both independent toggle controls are held until acknowledgement."
+waive = ["BufferedMeter.link.ack -> BufferedMeter.link.xdl$confirmed$meta", "BufferedMeter.link.req -> BufferedMeter.link.xdl$arrived$meta"]
+
+[resets.tx_rst]
+clock = "tx_clk"
+min_ns = "0.1"
+max_ns = "0.2"
+
+[resets.rx_rst]
+clock = "rx_clk"
+min_ns = "0.1"
+max_ns = "0.2"

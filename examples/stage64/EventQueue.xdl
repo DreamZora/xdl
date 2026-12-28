@@ -1,0 +1,18 @@
+// Three identical tokens. No bypass on empty, no replacement when full.
+module EventQueue(
+    in clk: clock, in rst: reset, in offer: bit @core, in consume: bit @core,
+    out valid: bit @core, out ready: bit @core, out used: uint[2] @core
+) {
+    domain core = rising(clk) reset sync high(rst)
+    sync core {
+        reg count: uint[2] = 0
+        let room = count != 3
+        let present = count != 0
+        let push = offer & room
+        let pop = consume & present
+        next count = (push & !pop) ? count +% 1 : (pop & !push) ? count -% 1 : count
+        drive ready = room
+        drive valid = present
+        drive used = count
+    }
+}
