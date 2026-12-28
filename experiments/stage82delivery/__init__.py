@@ -30,6 +30,11 @@ def interval(ratios):
 def table(row):
     require(all(row[key] == ref for key, ref in reference().items()), "changed release or workload")
     data = summarize(row)
+    if data:
+        minimum = sum(phase["wall"] for items in row["runs"].values() for run in items
+                      for phases in run["values"].values() for phase in phases.values())
+        require(0 <= row["samples"][0]["seconds"] < 1.5
+                and row["samples"][-1]["seconds"] * 1e9 >= minimum, "truncated load survey")
     output = {}
     for name, stats in data.items():
         times = stats["total"]

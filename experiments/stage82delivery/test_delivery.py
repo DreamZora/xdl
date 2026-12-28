@@ -41,6 +41,10 @@ class Delivery(TestCase):
         # The historical 79d pair has one eligible window and one interference.
         folder = Path(__file__).resolve().parents[1]/"stage79d/output"
         good, bad = (read(folder/f"{i}.json.gz") for i in (1, 2))
+        early = deepcopy(good)
+        early["samples"] = early["samples"][:11]
+        with self.assertRaisesRegex(ValueError, "truncated load survey"):
+            table(early)
         pairs = [[good, bad], [bad, good]]
         with self.assertRaisesRegex(ValueError, "duplicate"):
             decide([[good, good]])
