@@ -1,0 +1,6 @@
+module Midpoint[W: pos = 5](
+    in left: uint[W], in right: uint[W], out center: uint[W]
+) {
+    let total = left +% right
+    drive center = total
+}

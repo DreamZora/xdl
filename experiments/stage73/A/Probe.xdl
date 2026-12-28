@@ -1,0 +1,5 @@
+module Probe[W: pos = 4](
+    in base: uint[W], in backup: uint[W], in alternate: bit, out sample: uint[W]
+) {
+    drive sample = alternate ? backup : base
+}

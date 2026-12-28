@@ -1,0 +1,9 @@
+module Thermal[W: pos = 4](
+    in live: uint[W], in mirror: uint[W], in spare: uint[W], in swap: bit,
+    out sense: uint[W], out check_word: uint[W]
+) {
+    inst main_lane = Probe[W = W](base = live, backup = spare, alternate = swap)
+    inst test_lane = Probe[W = W](base = mirror, backup = live, alternate = swap)
+    drive sense = main_lane.sample
+    drive check_word = test_lane.sample
+}
