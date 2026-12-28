@@ -64,3 +64,32 @@ python3 -m experiments.stage74edits --check experiments/stage74edits/paired
 | 2 | 常驻修复 | 0.636 / 3.307 | 0.640 / 3.213 | −0.37% | 21.51% |
 
 两轮 RC 配对中，预览进程初始 RSS 为 4,592 KiB，结束和峰值均 4,700 KiB。RC 初始 4,608 KiB，结束和峰值均 4,720 KiB。两轮共四组 16,976 次回复均通过验证，常驻每次都完成全部 1,010 次编辑和 101 次故障恢复。两轮超出尾部阈值的项目不同，不能据此认定持续性回退。
+
+### 第三轮辅助定位
+
+本轮单独选择了当时最空的物理核。[选核记录](../experiments/stage74edits/rc/aux/core.json)保留 16 个物理核各线程在前 5 秒的总时钟滴答和空闲滴答。以每个物理核更忙的线程为准，选择其中占用最低的一个物理核。平均负载低于 22 且同核两个线程占用都低于 10% 才算空闲。等候期间未找到符合条件的窗口。限时结束时 CPU 10 和 26 分别占用 8.91% 和 11.87%，故**只记为辅助数据**。本轮平均负载从 16.93 降至 16.01。绑定 CPU 10 时，两线程在[同版重复](../experiments/stage74edits/rc-repeat/aux/summary.json)中分别占用 66.14% 和 16.70%，在[RC 配对](../experiments/stage74edits/rc/aux/summary.json)中分别占用 63.08% 和 1.67%。这些占用值包括测量本身和其他任务。
+
+| 操作 | 预览 P50 / P95（ms） | RC P50 / P95（ms） | 配对变化 | 同版偏差 |
+| --- | ---: | ---: | ---: | ---: |
+| 首建 | 0.853 / 1.083 | 0.847 / 1.030 | −0.60% | 2.48% |
+| 常驻改宽度 | 0.304 / 0.369 | 0.308 / 0.374 | +0.47% | 4.33% |
+| 常驻首错 | 0.197 / 0.241 | 0.200 / 0.248 | −0.04% | 3.75% |
+| 常驻修复 | 0.286 / 0.338 | 0.283 / 0.342 | −0.41% | 5.30% |
+
+第二轮越界的新进程首错 P95 此次为预览 0.835 ms 和 RC 0.842 ms。21 组变化 −0.80%～+1.27%，同版偏差 1.93%～6.57%。本轮没有一组 P95 越界，两个高负载异常均未重复。三轮 25,464 次回复的独立检查、缓存和恢复均一致。保留前两轮的尾延迟异常，暂不判定版本优劣。
+
+以下命令从仓库根复核全部 RC 归档。11 个单测也覆盖选核时同核另一线程忙碌、未找到空闲窗口、错误地套用原试验件或以前的同版样本等情况。
+
+```sh
+python3 -m unittest discover -s experiments/stage74edits -t .
+for run in rc rc-repeat rc/recheck rc-repeat/recheck rc/aux rc-repeat/aux; do
+    python3 -m experiments.stage74edits --check "experiments/stage74edits/$run"
+done
+```
+
+另测选核后的配对时使用以下入口，`--out` 指定的目录及其同级附加 `-repeat` 后缀的目录都应不存在。去掉 `--allow-busy` 可在未达到空闲条件时直接报错。
+
+```sh
+python3 -m experiments.stage74edits.rc.quiet --compiler "$preview" --candidate "$rc" \
+    --max-load 22 --timeout 90 --allow-busy --out target/p77/new-v1
+```
