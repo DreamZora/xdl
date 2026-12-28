@@ -68,6 +68,10 @@ def prepare(work):
             require(digest(folder/"good") == seal["files"]["modified.jsonl"], "changed Capture")
         ports = sorted(items[0]["expect"])
         require(all(sorted(row["expect"]) == ports for row in items), "port coverage")
+        clocks = {"clk", "sys_clk", "io_clk", "sample_clk", "log_clk"}
+        pins = items[0]["inputs"].keys()-clocks
+        stable = sum(all(a["inputs"][k] == b["inputs"][k] for k in pins)
+                     for a, b in zip(items, items[1:]))
         index, pin = (length-1)//2, ports[0]
         actual = items[index]["expect"][pin]
         items[index]["expect"][pin] ^= 1
@@ -76,5 +80,5 @@ def prepare(work):
         fault = f'Error: "event {index+1} {pin} expected={actual^1} actual={actual}"\n'
         files = ["case.json", case["top"], *case["libs"], *case["images"].values(), "good", "bad"]
         cases[name] = dict(files={f: digest(folder/f) for f in files}, fault=fault, outputs=ports,
-                           events=length, bytes=(folder/"good").stat().st_size)
+                           events=length, stable_inputs=stable, bytes=(folder/"good").stat().st_size)
     return cases
