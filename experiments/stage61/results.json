@@ -646,8 +646,8 @@
           "engine/dual/__init__.py": "48fdb9ac410d10eb1f6178a114653928e7edaca09401398fb4393ee66362e6b6",
           "engine/dual/check.tcl": "b98dbf02ebde338299b0ab5bcb1707752ddf6a44fe00b48bfd8a9d25c09ba3c4",
           "engine/dual/driver.py": "38b8fb6ac7995e50a098c4ac0f1a44da3a053cc6cc54411b8eb1a10209453611",
-          "engine/dual/intent.py": "dbe33626ee2124dc89665afe6bc35318f7e36012fea8c50f019ce05318d379bb",
-          "engine/dual/inventory.py": "f3948d9c0f6e7e2f6041fe74ef89aaeffa407d1fc043ea6a49dbfdd9400afc89",
+          "engine/dual/intent.py": "4f1c305533b46f9a457956a8a44c103645682db3b5b76537ab110cf6ac0c25b3",
+          "engine/dual/inventory.py": "1bffdc4b0039f92d1ad38999ce320c77146433e0618d23a30f712c568689a9af",
           "engine/dual/report.py": "c1adb70ac699b2ca1c67047e6e8f9b0f5c71c9418319a3b15f2df2fc371eb9b7",
           "engine/timing/__init__.py": "fa81ce05c927742eed0fc00008af7153c6b23bb51373d80a20be7a83bc3e8fb5",
           "engine/timing/__main__.py": "d65e5ef0b3b97e032f808ba62df5bf008fa363021d2c75ead9ac396e55f43703",
@@ -658,7 +658,7 @@
           "engine/timing/opensta.py": "a6cad0dd6a686018fb1aa1776e389fdd6561e964c2fa9b8bdc5f7bdc5696bbff",
           "engine/timing/sg13g2.py": "6144757aa16a51e37a16f788a27381f4b5979f74ba1f69ceb89cc76ae4c44c3c",
           "opensta.toml": "dce90fc737a978540959021203c0d52adb31d887c41303636c2af1072a35902c",
-          "package.toml": "837551443eb848b4038ae880ef9b44f2f6dd7a56cd277862345ebe3ff284338a",
+          "package.toml": "1ac7b0a0f45a0d1e9713784cac44b97f0079508c41212d70acae95d4ca12f7a2",
           "register.toml": "812a69ea3da6106d28796efef723f96e083b0094b521990b833ace5155210e0e",
           "run_clockpaths.py": "ebf19cbf2c4484197d8b102a4a310506293a587d92182946ebbfd693640e36aa",
           "run_dual.py": "28b0c0033cf6596dceee39f9773e3222029acf36d70c67fb133d1d7b72e29104",
@@ -666,7 +666,7 @@
           "target.toml": "119be50cc6af1a49ae0aa4ea7d6886ed6341f3fa74633c03cced3426ccb5a96e"
         },
         "path": ".",
-        "version": "1.1.0"
+        "version": "1.2.0"
       }
     },
     "roots": {
@@ -1110,7 +1110,7 @@
       "version": "2.0.17"
     },
     "xdl": {
-      "sha256": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+      "sha256": "693db195adb33d38e3fc2f58fc88e28474b2127d6a161a68b6721888ec1be546",
       "version": "xdl 0.6.0"
     },
     "yosys": {
