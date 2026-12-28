@@ -1,0 +1,221 @@
+{
+  "cases": {
+    "seed41": {
+      "bitstream": "087c3d326e6ddd1b6f8ba770c4302d25275024e25d9039190612bd9170c76eb6",
+      "checked": {
+        "arrivals": 248,
+        "critical": 8,
+        "endpoints": 226
+      },
+      "failed_clocks": [],
+      "negative_estimates": 0,
+      "paths_sha256": "175938336fa5cc123571cf89f91d4fdedcb95565cbcf4bbb8b33734fa64ab54a",
+      "sdf": "2b0187887f0ce9ff23f49df932e67bd5eafef4964ed959f505a8d68b00688595",
+      "status": "incomplete",
+      "summary": {
+        "by_kind": {
+          "cross": 2,
+          "input": 117,
+          "internal": 181,
+          "output": 84
+        },
+        "clock_pins": 67,
+        "constants": 3,
+        "control_estimates": 119,
+        "ends": 229,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 384,
+        "per_clock": {
+          "rx_clk": {
+            "count": 148,
+            "min_slack_ps": "16559",
+            "model_max_ps": "3441",
+            "negative": 0,
+            "period_ps": "20000",
+            "sdf_max_ps": 3441
+          },
+          "tx_clk": {
+            "count": 33,
+            "min_slack_ps": "5586",
+            "model_max_ps": "4414",
+            "negative": 0,
+            "period_ps": "10000",
+            "sdf_max_ps": 4414
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 426
+      }
+    },
+    "seed42": {
+      "bitstream": "e9021260f5765995d94e97dd3f0a11838a307f5b4c84822b72d80b63d5474562",
+      "checked": {
+        "arrivals": 248,
+        "critical": 8,
+        "endpoints": 226
+      },
+      "failed_clocks": [],
+      "negative_estimates": 0,
+      "paths_sha256": "631accfb3965cfac919036ab69c21cfb480c46200b34ec4ff39d661ca29b73fb",
+      "sdf": "415afe5feabed7eb00b239448136a4a64c4912865836fe6c34be0767de4ac1db",
+      "status": "incomplete",
+      "summary": {
+        "by_kind": {
+          "cross": 2,
+          "input": 117,
+          "internal": 181,
+          "output": 84
+        },
+        "clock_pins": 67,
+        "constants": 3,
+        "control_estimates": 119,
+        "ends": 229,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 384,
+        "per_clock": {
+          "rx_clk": {
+            "count": 148,
+            "min_slack_ps": "15656",
+            "model_max_ps": "4344",
+            "negative": 0,
+            "period_ps": "20000",
+            "sdf_max_ps": 4344
+          },
+          "tx_clk": {
+            "count": 33,
+            "min_slack_ps": "5558",
+            "model_max_ps": "4442",
+            "negative": 0,
+            "period_ps": "10000",
+            "sdf_max_ps": 4442
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 426
+      }
+    },
+    "seed43": {
+      "bitstream": "6b121213ad66c0c1d05335106972691443909e7b15e93f2337e9f62a918a6839",
+      "checked": {
+        "arrivals": 248,
+        "critical": 8,
+        "endpoints": 226
+      },
+      "failed_clocks": [],
+      "negative_estimates": 0,
+      "paths_sha256": "763e4a57cc9f6d326b7efcac0878462a66a2180406204f05e643d7c792dd6a65",
+      "sdf": "e1147d06f37dc0d34ae50a8c915a25f193535c5585bfec3801f98453c302ca9f",
+      "status": "incomplete",
+      "summary": {
+        "by_kind": {
+          "cross": 2,
+          "input": 117,
+          "internal": 181,
+          "output": 84
+        },
+        "clock_pins": 67,
+        "constants": 3,
+        "control_estimates": 119,
+        "ends": 229,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 384,
+        "per_clock": {
+          "rx_clk": {
+            "count": 148,
+            "min_slack_ps": "16559",
+            "model_max_ps": "3441",
+            "negative": 0,
+            "period_ps": "20000",
+            "sdf_max_ps": 3441
+          },
+          "tx_clk": {
+            "count": 33,
+            "min_slack_ps": "5558",
+            "model_max_ps": "4442",
+            "negative": 0,
+            "period_ps": "10000",
+            "sdf_max_ps": 4442
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 426
+      }
+    },
+    "violated": {
+      "checked": {
+        "arrivals": 248,
+        "critical": 8,
+        "endpoints": 226
+      },
+      "failed_clocks": [
+        "tx_clk$SB_IO_IN_$glb_clk"
+      ],
+      "negative_estimates": 33,
+      "status": "violated",
+      "summary": {
+        "by_kind": {
+          "cross": 2,
+          "input": 117,
+          "internal": 181,
+          "output": 84
+        },
+        "clock_pins": 67,
+        "constants": 3,
+        "control_estimates": 119,
+        "ends": 229,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 384,
+        "per_clock": {
+          "rx_clk": {
+            "count": 148,
+            "min_slack_ps": "16559",
+            "model_max_ps": "3441",
+            "negative": 0,
+            "period_ps": "20000",
+            "sdf_max_ps": 3441
+          },
+          "tx_clk": {
+            "count": 33,
+            "min_slack_ps": "-3414",
+            "model_max_ps": "4414",
+            "negative": 33,
+            "period_ps": "1000",
+            "sdf_max_ps": 4414
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 426
+      }
+    }
+  },
+  "package": {
+    "adapter.py": "8048d2a1e80490151b2c185b5cdb36c8001596262758c46f9e275edb01398f6d",
+    "arcs.py": "e0dfcfd84dc1386b9fab26bdabc7c630b0c75190732c7c6da6cb1c59a687621e",
+    "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
+    "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
+    "package.toml": "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401",
+    "paths.py": "7eb6b65e592f2cb3cd889696acc622416d34112037ad628523deb45544017d3f",
+    "timing.py": "59092e63b548d03efdae9c9eed9577f40f93e1299f89ae49c0ad4325d625bbea"
+  },
+  "rejected": {
+    "coverage.json": "different file: coverage.json",
+    "design.sdf": "different file: design.sdf",
+    "domain": "budget disagrees",
+    "duplicate_pin": "duplicate pin",
+    "fraction": "unsupported clock",
+    "missing": "incomplete",
+    "missing_pin": "PCF port set",
+    "other_model": "unverified HX1K",
+    "paths.json": "different file: paths.json",
+    "seed": "positive 32-bit seed",
+    "stale_constraint": "different file:"
+  }
+}
