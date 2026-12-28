@@ -1,6 +1,8 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 mod channels;
 mod clocks;
+#[cfg(feature = "experimental-data")]
+mod data;
 mod expr;
 mod instances;
 mod memory;
@@ -25,6 +27,8 @@ pub fn build(
 }
 
 pub(crate) struct Builder {
+    #[cfg(feature = "experimental-data")]
+    types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
@@ -72,6 +76,8 @@ impl Builder {
                 })?;
                 Type::Uint(width)
             }
+            #[cfg(feature = "experimental-data")]
+            syntax::Type::Named(name) => Type::Uint(self.layout(name)?.width),
             syntax::Type::Bit => Type::Bit,
             syntax::Type::Clock => Type::Clock,
             syntax::Type::Reset => Type::Reset,
@@ -84,6 +90,8 @@ impl Builder {
         overrides: &BTreeMap<String, BigUint>,
     ) -> Result<Self> {
         let mut b = Self {
+            #[cfg(feature = "experimental-data")]
+            types: Default::default(),
             design: Design {
                 source: source.to_owned(),
                 module: module.name.text.clone(),
@@ -94,6 +102,8 @@ impl Builder {
                 signals: vec![],
                 nodes: vec![],
                 instances: vec![],
+                #[cfg(feature = "experimental-data")]
+                layouts: Default::default(),
                 memories: vec![],
             },
             images: Default::default(),
@@ -166,7 +176,11 @@ impl Builder {
         for constraint in &m.constraints {
             self.constraint(constraint)?;
         }
+        #[cfg(feature = "experimental-data")]
+        self.data_types(m)?;
         for port in &m.ports {
+            #[cfg(feature = "experimental-data")]
+            self.tag(&port.name, &port.ty)?;
             let ty = self.ty(&port.ty)?;
             if let Some(owner) = port.domain.as_ref().filter(|_| !m.named) {
                 return Err(Error::new(
@@ -212,10 +226,18 @@ impl Builder {
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for reg in &block.regs {
+                #[cfg(feature = "experimental-data")]
+                self.tag(&reg.name, &reg.ty)?;
                 let ty = self.ty(&reg.ty)?;
                 let domain = &self.design.domains[self.owner.as_ref().expect("sync block")];
                 let reset = match (domain.reset.is_some(), &reg.init) {
                     (false, None) => None,
+                    #[cfg(feature = "experimental-data")]
+                    (true, Some(init)) if matches!(&reg.ty, syntax::Type::Named(_)) => {
+                        let layout = self.design.layouts[&reg.name.text].clone();
+                        let bits = self.packed_init(init, &layout)?;
+                        Some(self.node(init.at, ty, Op::Const(bits)))
+                    }
                     (true, Some(init)) => {
                         let value = self.natural(init)?;
                         Some(self.fit(expr::Value::Natural(value, init.at), ty, init.at)?)
@@ -274,13 +296,18 @@ impl Builder {
             for binding in &block.bindings {
                 match binding {
                     Binding::Let(name, expr) => {
-                        let bind = self.expr(expr, None)?.node(expr.at)?;
+                        let value = self.expr(expr, None)?;
+                        #[cfg(feature = "experimental-data")]
+                        let value = self.infer_layout(name, value);
+                        let bind = value.node(expr.at)?;
                         self.signal(name, self.design.nodes[bind].ty, Role::Let { bind })?;
                     }
                     #[cfg(feature = "local-types")]
                     Binding::TypedLet(name, annotation, expr) => {
                         let ty = self.ty(annotation)?;
-                        let bind = self.operand(expr, ty)?;
+                        #[cfg(feature = "experimental-data")]
+                        self.tag(name, annotation)?;
+                        let bind = self.destination(name, expr, ty)?;
                         self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
@@ -349,6 +376,14 @@ impl Builder {
         self.fit(value, ty, expr.at)
     }
 
+    fn destination(&mut self, _name: &Name, expr: &Expr, ty: Type) -> Result<Id> {
+        #[cfg(feature = "experimental-data")]
+        if let Some(layout) = self.design.layouts.get(&_name.text).cloned() {
+            return self.packed_operand(expr, &layout);
+        }
+        self.operand(expr, ty)
+    }
+
     fn assign(&mut self, name: &Name, expr: &Expr, register: bool) -> Result<()> {
         let expected = if register { "register" } else { "output" };
         let wrong = || {
@@ -379,7 +414,7 @@ impl Builder {
             )
             .related(&self.design.source, previous));
         }
-        let id = self.operand(expr, s.ty)?;
+        let id = self.destination(name, expr, s.ty)?;
         match &mut self.design.signals[i].role {
             Role::Reg { next, .. } => *next = id,
             Role::Output { drive } => *drive = id,

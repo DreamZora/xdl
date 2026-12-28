@@ -293,6 +293,12 @@ impl Builder {
                         if let Some(binding) = &multi {
                             self.owner = out.domain.as_ref().map(|k| binding.domains[k].clone());
                         }
+                        #[cfg(feature = "experimental-data")]
+                        if let Some(layout) = child.layouts.get(&out.name) {
+                            self.design
+                                .layouts
+                                .insert(name.text.clone(), layout.clone());
+                        }
                         self.signal(&name, out.ty, Role::InstanceOutput)?;
                     }
                 }
@@ -355,16 +361,20 @@ impl Builder {
                 if let Some(domain) = &port.domain {
                     self.owner = Some(domains[domain].clone());
                 }
-                let input = self
-                    .expr(expr, Some(port.ty))
-                    .and_then(|v| self.fit(v, port.ty, expr.at))
-                    .map_err(|mut e| {
-                        e.message.push_str(&format!(
-                            " for {name}.{p} at {}:{}:{}",
-                            child.source, port.at.line, port.at.column
-                        ));
-                        e.related(&child.source, port.at)
-                    });
+                let input = (|| {
+                    #[cfg(feature = "experimental-data")]
+                    if let Some(layout) = child.layouts.get(p) {
+                        return self.packed_operand(expr, layout);
+                    }
+                    self.operand(expr, port.ty)
+                })()
+                .map_err(|mut e| {
+                    e.message.push_str(&format!(
+                        " for {name}.{p} at {}:{}:{}",
+                        child.source, port.at.line, port.at.column
+                    ));
+                    e.related(&child.source, port.at)
+                });
                 self.owner = owner;
                 inputs.insert(pin.text.clone(), input?);
             }

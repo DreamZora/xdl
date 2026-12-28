@@ -55,6 +55,8 @@ pub enum ExprKind {
 
 #[derive(Debug)]
 pub enum Type {
+    #[cfg(feature = "experimental-data")]
+    Named(Name),
     Bit,
     Uint(Expr),
     Clock,
@@ -243,8 +245,18 @@ pub enum Timing {
     },
 }
 
+#[cfg(feature = "experimental-data")]
+#[derive(Debug)]
+pub struct DataDecl {
+    pub name: Name,
+    /// Enum labels have no payload. Struct fields have a fixed data type.
+    pub fields: Vec<(Name, Option<Type>)>,
+}
+
 #[derive(Debug)]
 pub struct Module {
+    #[cfg(feature = "experimental-data")]
+    pub data: Vec<DataDecl>,
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,

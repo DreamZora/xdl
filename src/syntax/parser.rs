@@ -1,4 +1,6 @@
 mod channels;
+#[cfg(feature = "experimental-data")]
+mod data;
 mod header;
 mod memory;
 mod timing;
@@ -152,6 +154,8 @@ impl<'a> Parser<'a> {
         }
         self.need("{")?;
         let constants = self.equations("const")?;
+        #[cfg(feature = "experimental-data")]
+        let data = self.data_types()?;
         self.timing_declarations(&mut timing)?;
 
         let named = self.here().text == "domain";
@@ -208,6 +212,8 @@ impl<'a> Parser<'a> {
             return Err(self.expected("E_SYNTAX", "end of file"));
         }
         Ok(Module {
+            #[cfg(feature = "experimental-data")]
+            data,
             name,
             params,
             ports,
@@ -280,6 +286,17 @@ impl<'a> Parser<'a> {
         }
         if self.eat("bit") {
             return Ok(Type::Bit);
+        }
+        #[cfg(feature = "experimental-data")]
+        if self.here().identifier()
+            && !self.here().reserved()
+            && self.all.windows(3).any(|t| {
+                matches!(t[0].text, "struct" | "enum")
+                    && t[1].text == self.here().text
+                    && t[2].text == "{"
+            })
+        {
+            return Ok(Type::Named(self.name()?));
         }
         if !self.eat("uint") {
             let choices = if allow_control {
@@ -587,6 +604,10 @@ impl<'a> Parser<'a> {
                 return Err(self.expected("E_SYNTAX", "an expression"));
             }
             self.take();
+            #[cfg(feature = "experimental-data")]
+            if self.here().text == "(" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
+                return self.constructor(token, depth);
+            }
             if self.eat("(") {
                 let mut args = vec![];
                 loop {
@@ -602,7 +623,19 @@ impl<'a> Parser<'a> {
             } else if self.eat(".") {
                 let port = self.name()?;
                 at = port.at;
-                ExprKind::Ref(format!("{}.{}", token.text, port.text))
+                let mut path = format!("{}.{}", token.text, port.text);
+                let mut parts = 2;
+                while cfg!(feature = "experimental-data") && self.eat(".") {
+                    parts += 1;
+                    if parts > 18 {
+                        return Err(self.expected("E_LIMIT", "at most 18 path components"));
+                    }
+                    let part = self.name()?;
+                    at = part.at;
+                    path.push('.');
+                    path.push_str(&part.text);
+                }
+                ExprKind::Ref(path)
             } else {
                 ExprKind::Ref(token.text.into())
             }

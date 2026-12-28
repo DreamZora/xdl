@@ -77,7 +77,7 @@ impl Parser<'_> {
                     },
                     attribute: true,
                 });
-            } else if domain.is_none() && matches!(ty, Type::Bit | Type::Uint(_)) {
+            } else if domain.is_none() && !matches!(ty, Type::Clock | Type::Reset) {
                 domain = Some(if tag.text == "async" {
                     self.take().name()
                 } else {
@@ -91,7 +91,7 @@ impl Parser<'_> {
                         "E_TIMING_ATTRIBUTE",
                         format!("reset input {} cannot have an annotation", port.text),
                     ),
-                    Type::Bit | Type::Uint(_) => Error::new(
+                    _ => Error::new(
                         tag.at,
                         "E_TIMING_ATTRIBUTE",
                         format!("{} already has a domain annotation", port.text),

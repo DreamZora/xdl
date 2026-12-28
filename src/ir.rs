@@ -23,6 +23,8 @@ impl Type {
 
 #[derive(Debug, Clone)]
 pub struct Design {
+    #[cfg(feature = "experimental-data")]
+    pub layouts: BTreeMap<String, SharedLayout>,
     pub source: String,
     pub module: String,
     pub at: Span,
@@ -257,4 +259,34 @@ pub(crate) fn dependency_order(
         }
     }
     Ok(order)
+}
+/// Logical identity survives specialization. Hardware operations and storage
+/// see only the packed unsigned width after all connections have been checked.
+#[cfg(feature = "experimental-data")]
+pub type SharedLayout = std::sync::Arc<Layout>;
+
+#[cfg(feature = "experimental-data")]
+#[derive(Debug, PartialEq, Eq)]
+pub struct Layout {
+    pub name: String,
+    pub width: usize,
+    pub body: LayoutBody,
+    pub(crate) depth: usize,
+    pub(crate) size: usize,
+}
+
+#[cfg(feature = "experimental-data")]
+#[derive(Debug, PartialEq, Eq)]
+pub enum LayoutBody {
+    Enum(Vec<String>),
+    Struct(Vec<Field>),
+}
+
+#[cfg(feature = "experimental-data")]
+#[derive(Debug, PartialEq, Eq)]
+pub struct Field {
+    pub name: String,
+    pub ty: Type,
+    pub low: usize,
+    pub nested: Option<SharedLayout>,
 }

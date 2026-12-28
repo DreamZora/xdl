@@ -15,6 +15,7 @@ llvm-orc = []
 experimental-local-types = ["local-types"]
 experimental-word-ops = ["word-ops"]
 experimental-product = ["full-product"]
+experimental-data = ["local-types"]
 experimental-ram-forwarding = []
 experimental-rtlil-forwarding = []
 

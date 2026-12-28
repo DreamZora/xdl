@@ -54,7 +54,7 @@ impl Builder {
                     self.shift_stage(at, value, shift, fill, left)
                 });
             }
-            Value::Hardware(id) => id,
+            value => value.node(k.at)?,
         };
         let Type::Uint(bits) = self.design.nodes[amount].ty else {
             return Err(Error::new(

@@ -79,6 +79,8 @@ impl Build {
             signals: vec![],
             nodes: vec![],
             instances: vec![],
+            #[cfg(feature = "experimental-data")]
+            layouts: Default::default(),
             memories: vec![],
         };
         let mut registers = vec![];

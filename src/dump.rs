@@ -227,6 +227,10 @@ pub fn dump(design: &Design) -> Value {
             _ => "data",
         });
         let mut record = signal_type(s);
+        #[cfg(feature = "experimental-data")]
+        if let Some(layout) = design.layouts.get(&s.name) {
+            record["layout"] = data_layout(layout);
+        }
         record["object_id"] = json!(format!("{}.{}", design.module, s.name));
         record["bits"] = json!({"low": 0, "high": s.ty.width() - 1});
         record["direction"] = json!(direction);
@@ -302,4 +306,20 @@ pub fn dump(design: &Design) -> Value {
     result["nodes"] = Value::Array(nodes);
     result["sync_level"] = Value::Object(levels);
     result
+}
+#[cfg(feature = "experimental-data")]
+fn data_layout(layout: &crate::ir::Layout) -> Value {
+    use crate::ir::LayoutBody;
+    let mut value = json!({"name":layout.name,"width":layout.width});
+    match &layout.body {
+        LayoutBody::Enum(fields) => value["variants"] = json!(fields),
+        LayoutBody::Struct(fields) => {
+            value["fields"]=Value::Array(fields.iter().map(|field|{
+                let mut f=json!({"name":field.name,"low":field.low,"width":field.ty.width(),"type":label(field.ty)});
+                if let Some(inner)=&field.nested {f["layout"]=data_layout(inner);}
+                f
+            }).collect());
+        }
+    }
+    value
 }

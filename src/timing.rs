@@ -234,6 +234,8 @@ mod tests {
             }],
             nodes: vec![],
             instances: vec![],
+            #[cfg(feature = "experimental-data")]
+            layouts: Default::default(),
             memories: vec![],
         }
     }
