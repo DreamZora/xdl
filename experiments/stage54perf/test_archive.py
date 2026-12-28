@@ -13,7 +13,13 @@ from .probe import BASE
 
 class Archive(unittest.TestCase):
     def test_reports(self):
-        self.validate(Path(__file__).resolve().parent / "binding")
+        root = Path(__file__).resolve().parent
+        initial = self.validate(root / "binding")
+        scoped = self.validate(root / "scopes")
+        self.assertEqual(initial["proof"], scoped["proof"])
+        self.assertEqual(initial["inputs"], scoped["inputs"])
+        self.assertEqual(initial["compilers"]["old"], scoped["compilers"]["old"])
+        self.assertNotEqual(initial["compilers"]["new"], scoped["compilers"]["new"])
 
     def validate(self, folder):
         record, repeat, audit = [json.loads((folder / f"{name}.json").read_text())
@@ -57,3 +63,8 @@ class Archive(unittest.TestCase):
             package = audit["python"]["extension"][phase]
             self.assertEqual(len(package.keys() - pinned.keys()), 2)
             self.assertTrue(all(key.endswith("/package.toml") for key in package.keys() - pinned.keys()))
+        if folder.name == "scopes":
+            scopes = audit["scopes"]
+            self.assertEqual(scopes["calls"], {"extension": ["source-graph"], "pinned": ["sources"]})
+            self.assertEqual(scopes["failures"], {"Multiply.xdl": "E_LOCK", "package.toml": "E_EXTENSION"})
+        return record
