@@ -105,6 +105,11 @@ def physical(work, patched, model, signed, stages, codes, data):
         "-D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; "
         "synth_ice40 -device u -top Product -run coarse:; "
         "check -assert; write_json net.json")
+    return check_device(work, patched, model, signed, stages, codes, data)
+
+
+def check_device(work, patched, model, signed, stages, codes, data):
+    """Check a delivered mapping without rewriting it before routing."""
     mapped = json.loads((work / "net.json").read_bytes())["modules"]["Product"]
     before = simulate(work, model, mapped, False, ROWS)
     require(before["cells"] == dict(SB_DFFSR=32, SB_DFF=16*stages, SB_MAC16=1), "unexpected mapping")

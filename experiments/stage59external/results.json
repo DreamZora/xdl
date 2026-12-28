@@ -1,0 +1,408 @@
+{
+  "cases": {
+    "explicit-1-2": {
+      "device": {
+        "hashes": {
+          "checks.json": "6a404a28de86829086045b9aa9eb1dc1683d55dd013adb1d06806a03d24828d8",
+          "test.asc": "54e936f72f9b0c043b98c2ff4fa76d212b99c6bb5da3e2e803ea74b703286787",
+          "timing.sdf": "d01a4d8eabcad2907185f2470636f366038e2c2cbac093a30b4a397e5701de36"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "38d0fb14d70ac9611646b2d0533c70db6a497ac9656ba552492981fda212eae3"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 66,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "f1b690ed2e9e65c927a72514749311b2e8d7a37ab47fe9cbdb68aeb0272d63dc"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 15630,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 5576,
+          "period_ps": 15630,
+          "product_paths": 204,
+          "slack_ps": 4370,
+          "worst": {
+            "ceil_ps": 15630,
+            "delay_ps": 15630,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_5"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-1-3": {
+      "device": {
+        "hashes": {
+          "checks.json": "792d4f2509d87732e8fc3ae5a874e2bb08ba6da2826bd912050e2ad4c1c7dac6",
+          "test.asc": "55fa08574a28b9f2966e2c3000af88a265cbc50ddeccbedb3f24d44e718d893b",
+          "timing.sdf": "6b6621de2af23dc2a9a60bb03d7a2da9f136c15007c331db5d359f6289b3d77c"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "1af6e630b072ff0b02e97ffde2665f1081210d5f2c5f6fa720c0721c3ef3548e"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 82,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "76be7d75afdac118eb157ca8e7fece31aaeeba0e153cf4556a2c84918b17b3d0"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 16253,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6119,
+          "period_ps": 16252,
+          "product_paths": 204,
+          "slack_ps": 3747,
+          "worst": {
+            "ceil_ps": 16253,
+            "delay_ps": 16252,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_2"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-2-2": {
+      "device": {
+        "hashes": {
+          "checks.json": "d918651e4e85030028cc2d390276cfa25ac8856319edd91ca995e13b460133c2",
+          "test.asc": "4a355225e9f9b50de41fa7e792f30651a67735dd68bd2ff7c12837ae4d82e7f8",
+          "timing.sdf": "e3eccdd3048485e3be18eb0d7de0755008ed8386032c9817c828577043116c5b"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "04634c16326d18d6a3f881bb45e274e71efcdb96896f7e6f22793173e4adf65d"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 65,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "45415c9fb60316779f77212e3976affefe6a3b357b598b1d32442c2492af5161"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 15298,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 5576,
+          "period_ps": 15297,
+          "product_paths": 280,
+          "slack_ps": 4702,
+          "worst": {
+            "ceil_ps": 15298,
+            "delay_ps": 15297,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "A_6"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "explicit-2-3": {
+      "device": {
+        "hashes": {
+          "checks.json": "0900ca0c3cd54fbe9d9604a9aa365c4a2df5ac325079e6123a98295300c0ee89",
+          "test.asc": "35b31c51a8da53e62294e5c5b26831017c234e55c73e08bfebbb2b442a3c1449",
+          "timing.sdf": "ebac30af1c2d8e078ef5b92221f0478e23853ed5925abd5d888deba560665700"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "699046af71cf28fdd26b14922b50d6ce855a6755c4341b15be911fff3ab3f79c"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 81,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "21be7ca52ca7e3d15abf6ca00944bf35638cc8ef77fc72d30af338a24b8cc599"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 15749,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6224,
+          "period_ps": 15748,
+          "product_paths": 280,
+          "slack_ps": 4251,
+          "worst": {
+            "ceil_ps": 15749,
+            "delay_ps": 15748,
+            "end": "first_SB_DFF_Q_1_DFFLC",
+            "region": "product",
+            "start": "B_1"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e0b2526babd8a83a3391b3e37f24dcc88182c46c6523be3009bfb58d7e11252d"
+    },
+    "packed-1-2": {
+      "device": {
+        "hashes": {
+          "checks.json": "a794a2bc5e98a5f500962d238f0d6513d6c411b789ec71295b07bcb9ef0dab34",
+          "test.asc": "908db995a8727b380f3183c2a4803fee88d0864891b9e0011ae272d257151294",
+          "timing.sdf": "066c574db5662adbc8dd22372d5169cdafdc9eda9023f1d1adb7cec36c0aa251"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "cca1e9431ce09757864702e9c5e27d6571cf85ea4e53f75c76f2f5873df179d0"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 66,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "666da89a6c457df2b30fb37713652841539ba08af701c88613a31ac61ce033ad"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 16397,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 6224,
+          "period_ps": 16396,
+          "product_paths": 204,
+          "slack_ps": 3603,
+          "worst": {
+            "ceil_ps": 16397,
+            "delay_ps": 16396,
+            "end": "history_SB_DFF_Q_17_DFFLC",
+            "region": "product",
+            "start": "B_1"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-1-3": {
+      "device": {
+        "hashes": {
+          "checks.json": "b462703463ad4665b274a374da650048cf69e899cc2f776b29545db121bf03b4",
+          "test.asc": "e5951c72a0440684fb5e600fa49d97ee413d890dbd3928d878843df9d2eaa5f4",
+          "timing.sdf": "77b516ebb000c5c1296e27ffa20dcb937faf0b36c2ceab2cc40b5f1cda404ef6"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "706e98232557d4e52a5d351e75fd5424c33a595a13d1c8f7152fcd8bd6c56f2c"
+        },
+        "mode": "SB_MAC16_MUL_U_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 82,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "f9dd0277df5ff5713050a4fefe622f84dd669dfa473f0eefa40d69b730e104c4"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 15806,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6119,
+          "period_ps": 15805,
+          "product_paths": 204,
+          "slack_ps": 4194,
+          "worst": {
+            "ceil_ps": 15806,
+            "delay_ps": 15805,
+            "end": "history_SB_DFF_Q_33_DFFLC",
+            "region": "product",
+            "start": "B_3"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-2-2": {
+      "device": {
+        "hashes": {
+          "checks.json": "f574b01955685e816171202d11375b058520aa2b15c47d54fb5fc0b5bb72e4bb",
+          "test.asc": "0aa12ef7626787cf5c110a9b19ac6a6a3f155a22561216a1765a2cbab9221646",
+          "timing.sdf": "507d68b7f6bae615d48e9acfc1d8d59500499908255304a027aef7067d2cc580"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 32,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "733c1068e5bbc2981d10d17a8ce851101368ea57680a45414a15aff613bd7eb5"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 65,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "e66ec11ce36264ca21fdc03539444e2f0230fa5efe0ee4cb6ab81c1b08f89124"
+        },
+        "timing": {
+          "arrivals": 48,
+          "ceil_ps": 15883,
+          "data_setup": "met",
+          "fabric_paths": 32,
+          "fabric_ps": 6119,
+          "period_ps": 15882,
+          "product_paths": 280,
+          "slack_ps": 4117,
+          "worst": {
+            "ceil_ps": 15883,
+            "delay_ps": 15882,
+            "end": "history_SB_DFF_Q_16_DFFLC",
+            "region": "product",
+            "start": "B_4"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    },
+    "packed-2-3": {
+      "device": {
+        "hashes": {
+          "checks.json": "e48e645b1c8622553db9046ac50e2634fd4285eaea0237d72b1a24b9587cec6c",
+          "test.asc": "d55e3f541993c6ca76e7d2fc2b6763e61076028e5bb8c84a6bc65d330c9b38f5",
+          "timing.sdf": "d529b83b250ff9c6fa9a591575bbeef0d3eb1206f2fffeefed386de742769a7b"
+        },
+        "mapped": {
+          "cells": {
+            "SB_DFF": 48,
+            "SB_DFFSR": 32,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "8fd41f36b2340266600cb6762955e9a90ac2bbd5d572775b007163aac66853fd"
+        },
+        "mode": "SB_MAC16_MUL_S_16X16_BYPASS",
+        "routed": {
+          "cells": {
+            "ICESTORM_LC": 81,
+            "SB_GB": 2,
+            "SB_IO": 34,
+            "SB_MAC16": 1
+          },
+          "observations": 196702,
+          "rtl": "e00ab4457fd87ac9bab556ef9c6efffe750818c22701c280f9ca51f9d2d28047"
+        },
+        "timing": {
+          "arrivals": 64,
+          "ceil_ps": 15294,
+          "data_setup": "met",
+          "fabric_paths": 48,
+          "fabric_ps": 6662,
+          "period_ps": 15293,
+          "product_paths": 280,
+          "slack_ps": 4706,
+          "worst": {
+            "ceil_ps": 15294,
+            "delay_ps": 15293,
+            "end": "history_SB_DFF_Q_33_DFFLC",
+            "region": "product",
+            "start": "A_4"
+          }
+        }
+      },
+      "script": "read_rtlil design.il; hierarchy -check -top Product; flatten; check -assert; write_json raw.json; synth_ice40 -device u -top Product -run begin:coarse; techmap -map +/mul2dsp.v -map +/ice40/dsp_map.v -D DSP_A_MAXWIDTH=16 -D DSP_B_MAXWIDTH=16 -D DSP_A_MINWIDTH=2 -D DSP_B_MINWIDTH=2 -D DSP_Y_MINWIDTH=11 -D DSP_NAME=$__MUL16X16; synth_ice40 -device u -top Product -run coarse:; check -assert; scc -expect 0; write_json mapped.json; write_verilog -noattr mapped.v",
+      "source": "e5e246e85f831cca0eee6230a6c52bb76f335baab8916ff20219a0bdc5eaf25f"
+    }
+  },
+  "compiler": "83e5c88a8bd4382ad5b6bf9ed14d9ffbee430cdbecd603e043aea1c6aac3e1b3",
+  "model": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+  "package": {
+    "adapter.py": "9ad98bba1624d10b80c20d7e0a745ebedc49351829bec96da63901c382a25fb0",
+    "build.py": "a0a85e243d2c62c137825aabd4d7ef81ed98382575bdbef2851a818705879227",
+    "engine/__init__.py": "f057ec32edac43b513ad114322b513ff4c54f88383639a27b9b88895cff08478",
+    "engine/driver.py": "6c32ac3d4ab4b558a6d8abbd86fa77e2d8955322d1514a9a3d6767b3d7b65517",
+    "engine/timing.py": "8992a72c89dcba1854086214b85d7e2619d67c73e14ed728663bacacce9fbc23",
+    "map_external.py": "cde9de07a3d11ee2e0055c1ca5a3a1408ae03776ab2320fd0243ed6ede43cc29",
+    "map_product.py": "b6454a18e6984b2d46c1ab8b7365305089d6f92a37a97b130d8ec89c9ed35ae0",
+    "nextpnr/__init__.py": "cb9fff5acb23156f83e70d1fd780805f2c393cc1f63b6ac3b443e618a7bf9a6d",
+    "nextpnr/build.py": "7587110f2ab04a86063a439a673fc39153a8065f408563b0f89ea7181b003184",
+    "nextpnr/library.py": "6da283e12996bf5343bdda0d4186555a1d7e86950d46bd0bfedccab146628eaf",
+    "nextpnr/up5k.patch": "19a2b0f012707d6e168cbd605b7200d155a51f422c84089ab1d0d04bded3e26d",
+    "package.toml": "830157f29491f26b9c4add0d39bc07115657c013cc6b511795c858dde8a2a3b5",
+    "policy.toml": "15fa82f6eb0a085fc55fe7eba1df1f244b232cb93e308fa3ec70c3b4cbd84f59",
+    "up5k.toml": "7da688ddd9634c892b3d044a07b1ad216f3e45a9b19a854fd64bf32ef3ca9cf4"
+  },
+  "patched": "1e09a6fb278c15fd73d79c0adc3c4573e1bbc32cac5db245e173479974f476ad",
+  "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+}
