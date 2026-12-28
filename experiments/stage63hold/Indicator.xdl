@@ -1,0 +1,17 @@
+module Indicator(
+    in a: clock, in b: clock, in init_n: reset, in clear: reset,
+    in trip: bit @capture, in dismiss: bit @capture,
+    out pending: bit @capture, out visible: bit @panel
+) {
+    domain capture = rising(a) reset sync low(init_n)
+    domain panel = rising(b) reset sync high(clear)
+    sync capture {
+        reg active: bit = 0
+        next active = trip | (active & !dismiss)
+        drive pending = active
+    }
+    sync panel {
+        sync_level notice = active
+        drive visible = notice
+    }
+}

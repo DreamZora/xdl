@@ -1,0 +1,14 @@
+kind = "related"
+source = "sense"
+target = "display"
+reason = "The fixture drives both clocks from the same phase reference."
+
+[resets.clear_n]
+clock = "sense"
+min_ns = "-0.025"
+max_ns = "0.375"
+
+[resets.blank]
+clock = "display"
+min_ns = "0.125"
+max_ns = "0.25"

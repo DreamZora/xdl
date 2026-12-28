@@ -1,0 +1,18 @@
+module FaultLog(
+    in sense: clock, in display: clock, in clear_n: reset, in blank: reset,
+    in fault: bit @sense_domain, in erase: bit @sense_domain,
+    out latched: bit @sense_domain, out alarm: bit @view
+) {
+    domain sense_domain = rising(sense) reset sync low(clear_n)
+    domain view = rising(display) reset sync high(blank)
+    sync sense_domain {
+        inst status = Indicator(
+            a = sense, b = display, init_n = clear_n, clear = blank,
+            trip = fault, dismiss = erase
+        )
+        drive latched = status.pending
+    }
+    sync view {
+        drive alarm = status.visible
+    }
+}

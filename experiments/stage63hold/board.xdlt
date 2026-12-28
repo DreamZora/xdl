@@ -1,0 +1,8 @@
+timing for FaultLog {
+    clock sense = 12.5ns
+    clock display = 12.5ns
+    input fault relative rising(sense) min 0.1ns max 0.2ns
+    input erase relative rising(sense) min 0.1ns max 0.2ns
+    output latched relative rising(sense) min -0.05ns max 0.15ns
+    output alarm relative rising(display) min -0.05ns max 0.15ns
+}
