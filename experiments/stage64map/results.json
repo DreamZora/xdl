@@ -1,0 +1,330 @@
+{
+  "mapping": {
+    "files": {
+      "cells.json": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+      "mapped.v": "73c96c5ebc4d23f7b2392e8560f7e6610fad1828f0ce52e50d4a196d1a602bfd"
+    },
+    "cells": {
+      "sg13g2_a21o_1": 1,
+      "sg13g2_a21oi_1": 5,
+      "sg13g2_and2_1": 1,
+      "sg13g2_and3_1": 2,
+      "sg13g2_dfrbpq_1": 14,
+      "sg13g2_inv_1": 2,
+      "sg13g2_nand2_1": 3,
+      "sg13g2_nand2b_1": 3,
+      "sg13g2_nand3b_1": 1,
+      "sg13g2_nand4_1": 2,
+      "sg13g2_nor2_1": 6,
+      "sg13g2_nor2b_1": 5,
+      "sg13g2_nor3_1": 1,
+      "sg13g2_o21ai_1": 3,
+      "sg13g2_or2_1": 1,
+      "sg13g2_xnor2_1": 2,
+      "sg13g2_xor2_1": 3,
+      "$scopeinfo": 2
+    },
+    "links": [
+      [
+        "tx_clk",
+        "g82.CLK"
+      ],
+      [
+        "g82.Q",
+        "sent[0]"
+      ],
+      [
+        "tx_clk",
+        "g83.CLK"
+      ],
+      [
+        "g83.Q",
+        "sent[1]"
+      ],
+      [
+        "tx_clk",
+        "g84.CLK"
+      ],
+      [
+        "g84.Q",
+        "sent[2]"
+      ],
+      [
+        "tx_clk",
+        "g80.CLK"
+      ],
+      [
+        "g80.Q",
+        "queued[0]"
+      ],
+      [
+        "tx_clk",
+        "g81.CLK"
+      ],
+      [
+        "g81.Q",
+        "queued[1]"
+      ],
+      [
+        "tx_clk",
+        "g93.CLK"
+      ],
+      [
+        "tx_clk",
+        "g91.CLK"
+      ],
+      [
+        "tx_clk",
+        "g92.CLK"
+      ],
+      [
+        "rx_clk",
+        "g86.CLK"
+      ],
+      [
+        "g86.Q",
+        "received[0]"
+      ],
+      [
+        "rx_clk",
+        "g87.CLK"
+      ],
+      [
+        "g87.Q",
+        "received[1]"
+      ],
+      [
+        "rx_clk",
+        "g88.CLK"
+      ],
+      [
+        "g88.Q",
+        "received[2]"
+      ],
+      [
+        "rx_clk",
+        "g85.CLK"
+      ],
+      [
+        "rx_clk",
+        "g89.CLK"
+      ],
+      [
+        "rx_clk",
+        "g90.CLK"
+      ]
+    ],
+    "aliases": {
+      "BufferedMeter.queue.count[0]": "g80",
+      "BufferedMeter.queue.count[1]": "g81",
+      "BufferedMeter.accepted[0]": "g82",
+      "BufferedMeter.accepted[1]": "g83",
+      "BufferedMeter.accepted[2]": "g84",
+      "BufferedMeter.link.ack[0]": "g85",
+      "BufferedMeter.delivered[0]": "g86",
+      "BufferedMeter.delivered[1]": "g87",
+      "BufferedMeter.delivered[2]": "g88",
+      "BufferedMeter.link.arrived[0]": "g89",
+      "BufferedMeter.link.xdl$arrived$meta[0]": "g90",
+      "BufferedMeter.link.confirmed[0]": "g91",
+      "BufferedMeter.link.xdl$confirmed$meta[0]": "g92",
+      "BufferedMeter.link.req[0]": "g93"
+    }
+  },
+  "template": "659bb102a63fae9b7c5b1aa0619f69ef4e2d6d9647fa7678ee41eeb90e4d0ce8",
+  "libraries": {
+    "fast_1p32V_m40C": "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+    "typ_1p20V_25C": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+    "slow_1p08V_125C": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3"
+  },
+  "views": {
+    "fast_1p32V_m40C": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "model": {
+        "sources": [
+          "model.v"
+        ],
+        "files": {
+          "model.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54"
+        },
+        "defines": []
+      },
+      "checked": 13052,
+      "clocks": {
+        "tx_clk": {
+          "edge": "rising",
+          "checked": 1230
+        },
+        "rx_clk": {
+          "edge": "rising",
+          "checked": 1039
+        }
+      },
+      "pins": {
+        "checked": 22,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "binding": "checked",
+      "timing": "not_run"
+    },
+    "typ_1p20V_25C": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "model": {
+        "sources": [
+          "model.v"
+        ],
+        "files": {
+          "model.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54"
+        },
+        "defines": []
+      },
+      "checked": 13052,
+      "clocks": {
+        "tx_clk": {
+          "edge": "rising",
+          "checked": 1230
+        },
+        "rx_clk": {
+          "edge": "rising",
+          "checked": 1039
+        }
+      },
+      "pins": {
+        "checked": 22,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "binding": "checked",
+      "timing": "not_run"
+    },
+    "slow_1p08V_125C": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "c154088714d79f4d646749202548ba3e84b6ab409fa31b937b53cf8929600dfd",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "model": {
+        "sources": [
+          "model.v"
+        ],
+        "files": {
+          "model.v": "97c22826d8382a9e4d9be01dc7224acdbafa51e2f21c709b7b18a9d096642c54"
+        },
+        "defines": []
+      },
+      "checked": 13052,
+      "clocks": {
+        "tx_clk": {
+          "edge": "rising",
+          "checked": 1230
+        },
+        "rx_clk": {
+          "edge": "rising",
+          "checked": 1039
+        }
+      },
+      "pins": {
+        "checked": 22,
+        "mismatches": [],
+        "status": "passed"
+      },
+      "status": "passed",
+      "binding": "checked",
+      "timing": "not_run"
+    }
+  },
+  "faults": {
+    "bit_order": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "330baafe550b213109630b95e58de601316772af3e0a777eff2fa02cc6bb0971",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "first": {
+        "event": 10,
+        "port": "queued",
+        "expected": "01",
+        "actual": "10"
+      },
+      "mismatches": 2492,
+      "pins": {
+        "checked": 22,
+        "mismatches": [
+          [
+            "g80.Q",
+            "queued[0]"
+          ],
+          [
+            "g81.Q",
+            "queued[1]"
+          ]
+        ],
+        "status": "failed"
+      }
+    },
+    "clock": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "14a1e6d2827773fa213df9a5ddc02dd8bfefca7df9ba5a0359431c35c03648b0",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "first": {
+        "event": 2,
+        "port": "queued",
+        "expected": "00",
+        "actual": "0x"
+      },
+      "mismatches": 11347,
+      "pins": {
+        "checked": 22,
+        "mismatches": [
+          [
+            "tx_clk",
+            "g80.CLK"
+          ]
+        ],
+        "status": "failed"
+      }
+    },
+    "clear": {
+      "inputs": {
+        "contract": "da5f5193f844083d4240446bca6a0cf0135f90b57bcf5cbf50df2e99ccbc0c9c",
+        "netlist": "fcfe097908c2fae2ac3a7bc0b405c2fa7a50918cc4a10f6fca3bd50e2d732867",
+        "vectors": "34283cd7f99a7d3d8fc1c256f7a450e2fb832238e6ac50b551fe81df160e615a"
+      },
+      "first": {
+        "event": 10,
+        "port": "queued",
+        "expected": "01",
+        "actual": "00"
+      },
+      "mismatches": 180,
+      "pins": {
+        "checked": 22,
+        "mismatches": [],
+        "status": "passed"
+      }
+    }
+  },
+  "rejected": {
+    "receipt": "receipt does not match artifacts",
+    "model": "model mismatch: model.v",
+    "missing": "Module `\\sg13g2_dfrbpq_1' referenced in module `\\BufferedMeter'"
+  },
+  "tools": {
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+    "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d"
+  }
+}
