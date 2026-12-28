@@ -1,0 +1,37 @@
+{
+  "builds": {
+    "fast": {
+      "compiler": "cd6c5878630f7eaac01c0b047255ab7776c20b869d515a96df04a7765b12ae4f",
+      "jit": "7cd0e758accd644ec4a8a7a48fb5eaa7c5c780cbf51567eb00a708ffc2576c75",
+      "session": "c0e0d86fd367ec82acf6a6de1d2f9b6429cf5b83541195ce4a3e116239ee7ef1",
+      "vectors": "ddacdc5fd89378a2451f60b639fb607665e3afeaf68c6fe02c6809c171380eb5"
+    },
+    "fast_probe": {
+      "compiler": "76c84f74d687c25f1d1a4af34dad92ade092e1b52c3ba6bfe07bb32b846a0815",
+      "jit": "7cd0e758accd644ec4a8a7a48fb5eaa7c5c780cbf51567eb00a708ffc2576c75",
+      "session": "b242e42eecfffa10f183ce19996d474669ffd9777fba2dcdea62c5184ae79493",
+      "vectors": "da253bac8980d046a7973ab281646e672270859d28ee2d9d7c4a731e57188124"
+    },
+    "jit_probe": {
+      "compiler": "9c0fe9e3fca9f6eced57d69f3015955fa303789651d73b00a4185f29f225ecc8",
+      "jit": "7d925181b3f1e1ad2b99f0ee300e9d347508277b120427a8ba7046ac83c13e71",
+      "session": "c0e0d86fd367ec82acf6a6de1d2f9b6429cf5b83541195ce4a3e116239ee7ef1",
+      "vectors": "dee72eb686a5c95a53c88ab2a4b5ed6eaebc919e923c2f768d08dd347f219799"
+    },
+    "original": {
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "jit": "7cd0e758accd644ec4a8a7a48fb5eaa7c5c780cbf51567eb00a708ffc2576c75",
+      "session": "c0e0d86fd367ec82acf6a6de1d2f9b6429cf5b83541195ce4a3e116239ee7ef1",
+      "vectors": "dee72eb686a5c95a53c88ab2a4b5ed6eaebc919e923c2f768d08dd347f219799"
+    },
+    "probe": {
+      "compiler": "d28f17d7e15bb99e95491b8d23d2b76c90e8642d78c53ebca3041c511fcbdc4d",
+      "jit": "7cd0e758accd644ec4a8a7a48fb5eaa7c5c780cbf51567eb00a708ffc2576c75",
+      "session": "b242e42eecfffa10f183ce19996d474669ffd9777fba2dcdea62c5184ae79493",
+      "vectors": "77d20a829b16c269bb77b4bb3c0e6e640db4411013a51d93fe08f2762517e08d"
+    }
+  },
+  "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "llvm": "21.1.8",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+}
