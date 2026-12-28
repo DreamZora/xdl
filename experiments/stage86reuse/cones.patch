@@ -1,0 +1,74 @@
+diff --git a/src/project.rs b/src/project.rs
+index c9847f15..e6b5a5e1 100644
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -65,0 +66,3 @@ pub struct Definition {
++    // Summaries use local pin IDs and spans. An imported definition has
++    // unchanged descendants, including their source and specialization.
++    cone: OnceLock<connections::Summary>,
+@@ -435 +437,0 @@ impl Project {
+-            cones: BTreeMap::new(),
+@@ -509 +510,0 @@ struct Walk<'a> {
+-    cones: BTreeMap<String, connections::Summary>,
+@@ -722 +723 @@ impl Walk<'_> {
+-            connections::check(&self.next, &design, &frame.path, &mut self.cones)
++            connections::check(&self.next, &design, &frame.path)
+@@ -739,0 +741 @@ impl Walk<'_> {
++                cone: OnceLock::new(),
+diff --git a/src/project/connections.rs b/src/project/connections.rs
+index d8a0e544..f43fee63 100644
+--- a/src/project/connections.rs
++++ b/src/project/connections.rs
+@@ -26,0 +27 @@ pub(super) fn has_forward(d: &Design) -> bool {
++#[derive(Debug)]
+@@ -34 +35 @@ struct Pin {
+-#[derive(Default)]
++#[derive(Debug, Default)]
+@@ -39,0 +41 @@ struct Cone {
++#[derive(Debug)]
+@@ -72 +74 @@ impl Graph {
+-    fn build(d: &Design, summaries: &BTreeMap<String, Summary>) -> Self {
++    fn build(d: &Design, build: &Build) -> Self {
+@@ -134 +136,8 @@ impl Graph {
+-                for input in summaries[&call.definition].outputs[out].inputs.keys() {
++                for input in build.definitions[&call.definition]
++                    .cone
++                    .get()
++                    .expect("computed in postorder")
++                    .outputs[out]
++                    .inputs
++                    .keys()
++                {
+@@ -174,6 +183 @@ impl Graph {
+-pub(super) fn check(
+-    build: &Build,
+-    d: &Design,
+-    path: &str,
+-    summaries: &mut BTreeMap<String, Summary>,
+-) -> Result<()> {
++pub(super) fn check(build: &Build, d: &Design, path: &str) -> Result<()> {
+@@ -181 +185 @@ pub(super) fn check(
+-    // previously checked, cached children in this bottom-up traversal.
++    // cached children by reference. Diagnostic paths use the current build.
+@@ -188 +192,2 @@ pub(super) fn check(
+-        if summaries.contains_key(name) {
++        let def = &build.definitions[name];
++        if def.cone.get().is_some() {
+@@ -191 +196 @@ pub(super) fn check(
+-        let child = &build.definitions[name].design;
++        let child = &def.design;
+@@ -201,2 +206,2 @@ pub(super) fn check(
+-            let summary = Graph::build(child, summaries).summary();
+-            summaries.insert(name.to_string(), summary);
++            def.cone
++                .get_or_init(|| Graph::build(child, build).summary());
+@@ -205 +210 @@ pub(super) fn check(
+-    let graph = Graph::build(d, summaries);
++    let graph = Graph::build(d, build);
+@@ -241 +246,5 @@ pub(super) fn check(
+-                    let route = summaries[&call.definition].route(out, input);
++                    let route = build.definitions[&call.definition]
++                        .cone
++                        .get()
++                        .expect("computed in postorder")
++                        .route(out, input);
