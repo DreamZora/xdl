@@ -1,0 +1,267 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -336,7 +336,7 @@
+             ));
+         }
+         if direct {
+-            build.verify_netmap(&saved, comments)
++            build.verify_owned_netmap(saved, comments)
+         } else {
+             build.verify_rtl_map(&saved, comments, simulation)
+         }
+--- a/src/rtl.rs
++++ b/src/rtl.rs
+@@ -113,7 +113,7 @@
+                 "--sim-rtl does not apply to direct netlists",
+             ));
+         }
+-        return crate::rtlil::render(d, symbol, target, path, None, 0);
++        return crate::rtlil::render(d, symbol, target, path, None, 0, None);
+     }
+     Ok(render(d, symbol, target, path, simulation, false)?.text)
+ }
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -288,6 +288,16 @@
+     /// Extend the original two-dialect map only when requested. Direct
+     /// netlists have no behavioral dual-edge mode.
+     pub fn netmap(&self, comments: bool) -> Result<Value> {
++        self.netmap_inner(comments, None)
++    }
++
++    // Consume only the CLI's private copy, after strict JSON validation.
++    pub fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
++        let current = self.netmap_inner(comments, Some(&mut saved))?;
++        self.compare_map(&saved, current)
++    }
++
++    fn netmap_inner(&self, comments: bool, mut saved: Option<&mut Value>) -> Result<Value> {
+         let mut map = self.rtl_map(comments, false)?;
+         map["format"] = json!("xdl-netmap-v1");
+         for target in ["rtlil", "gates"] {
+@@ -295,6 +305,16 @@
+             let mut lines = 0;
+             for symbol in &self.order {
+                 let d = &*self.output_design(symbol);
++                // A present target becomes null. A missing path stays missing,
++                // and null is never a well-formed cells/wires object.
++                let previous = saved.as_deref_mut().map(|v| {
++                    v.get_mut("definitions")
++                        .and_then(|defs| defs.get_mut(symbol))
++                        .and_then(|def| def.get_mut("netlists"))
++                        .and_then(|nets| nets.get_mut(target))
++                        .map(Value::take)
++                        .unwrap_or(Value::Null)
++                });
+                 let text = crate::rtlil::render(
+                     d,
+                     symbol,
+@@ -302,6 +322,7 @@
+                     self.comment_path(d, comments),
+                     Some(&mut map["definitions"][symbol]),
+                     lines,
++                    previous,
+                 )
+                 .map_err(|mut e| {
+                     e.source = Some(d.source.clone());
+--- a/src/rtlil.rs
++++ b/src/rtlil.rs
+@@ -64,6 +64,7 @@
+     serial: usize,
+     line: usize,
+     trace: Option<&'a mut Value>,
++    previous: Option<Value>,
+ }
+ 
+ impl Writer<'_> {
+@@ -109,7 +110,11 @@
+         self.declare_wire(sig, at, "", sync);
+         let target = self.target();
+         if let Some(def) = self.trace.as_deref_mut() {
+-            trace_table(def, target, "wires").insert(
++            record(
++                def,
++                target,
++                self.previous.as_ref(),
++                "wires",
+                 sig.text.trim_start_matches('\\').to_owned(),
+                 json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
+             );
+@@ -120,14 +125,25 @@
+         self.line(format_args!("  connect {} {rhs}", lhs.text));
+     }
+ 
+-    fn cell(&mut self, at: Span, kind: &str, params: &[(&str, String)], pins: &[(&str, &str)]) {
++    fn cell(
++        &mut self,
++        at: Span,
++        kind: &str,
++        params: &[(&str, String)],
++        pins: &[(&str, &str)],
++    ) -> usize {
+         self.source(at);
+         let serial = self.serial;
+         self.serial += 1;
+         self.line(format_args!("  cell {kind} $xdl$c{serial}"));
++        let line = self.line;
+         let target = self.target();
+         if let Some(def) = self.trace.as_deref_mut() {
+-            trace_table(def, target, "cells").insert(
++            record(
++                def,
++                target,
++                self.previous.as_ref(),
++                "cells",
+                 format!("$xdl$c{serial}"),
+                 json!({"type":kind,"line":self.line,"source":at,"output":pins.last().unwrap().1}),
+             );
+@@ -139,6 +155,7 @@
+             self.line(format_args!("    connect \\{pin} {value}"));
+         }
+         self.line(format_args!("  end"));
++        line
+     }
+ 
+     fn instances(&mut self, design: &Design, nodes: &[Sig]) {
+@@ -210,18 +227,39 @@
+     }
+ }
+ 
+-// module() has already created both tables. Borrow the lookup keys so
+-// recording each cell or wire only allocates its own name.
+-fn trace_table<'a>(
+-    def: &'a mut Value,
++// When verifying, retain only the last comparison per generated key.
++// This has the same overwrite semantics as inserting the complete rows.
++fn record(
++    def: &mut Value,
+     target: &str,
++    previous: Option<&Value>,
+     table: &str,
+-) -> &'a mut serde_json::Map<String, Value> {
++    name: String,
++    row: Value,
++) {
++    let value = match previous {
++        None => row,
++        Some(old) => Value::Bool(old[table].get(&name) == Some(&row)),
++    };
+     def.get_mut("netlists")
+         .and_then(|nets| nets.get_mut(target))
+         .and_then(|net| net.get_mut(table))
+         .and_then(Value::as_object_mut)
+         .expect("initialized netlist trace")
++        .insert(name, value);
++}
++
++// Equal keys and complete row values in both tables, no third member.
++// Count distinct keys so renaming or adding a key cannot pass.
++fn matches_trace(old: &Value, current: &Value) -> bool {
++    old.as_object().is_some_and(|o| o.len() == 2)
++        && ["cells", "wires"].into_iter().all(|field| {
++            let checks = current[field].as_object().unwrap();
++            old[field]
++                .as_object()
++                .is_some_and(|rows| rows.len() == checks.len())
++                && checks.values().all(|v| v.as_bool() == Some(true))
++        })
+ }
+ 
+ fn site(name: &str, line: usize) -> Value {
+@@ -320,6 +358,7 @@
+     path: Option<&str>,
+     trace: Option<&mut Value>,
+     offset: usize,
++    previous: Option<Value>,
+ ) -> Result<String> {
+     let gates = target == "gates";
+     check(d, gates)?;
+@@ -329,8 +368,19 @@
+         line: offset,
+         gates,
+         trace,
++        previous,
+         path: path.map(|s| s.replace('\\', "\\\\").replace('"', "\\\"")),
+     };
+     writer.module(d, symbol);
++    if let Some(old) = writer.previous {
++        let current = &mut writer.trace.unwrap()["netlists"][target];
++        // compare_map still owns error ordering. Only a match may equal
++        // the null left by Value::take, even for a malformed saved value.
++        *current = if matches_trace(&old, current) {
++            Value::Null
++        } else {
++            Value::Bool(false)
++        };
++    }
+     Ok(writer.text)
+ }
+--- a/src/rtlil/logic.rs
++++ b/src/rtlil/logic.rs
+@@ -56,27 +56,31 @@
+                 result.reverse();
+                 self.connect(&y, &format!("{{ {} }}", result.join(" ")));
+             }
+-            Op::Not(a) => self.cell(
+-                at,
+-                "$not",
+-                &[
+-                    ("A_SIGNED", "0".into()),
+-                    ("A_WIDTH", width.to_string()),
+-                    ("Y_WIDTH", width.to_string()),
+-                ],
+-                &[("A", &value(a).text), ("Y", &y.text)],
+-            ),
+-            Op::Mux(s, t, f) => self.cell(
+-                at,
+-                "$mux",
+-                &[("WIDTH", width.to_string())],
+-                &[
+-                    ("S", &value(s).text),
+-                    ("A", &value(f).text),
+-                    ("B", &value(t).text),
+-                    ("Y", &y.text),
+-                ],
+-            ),
++            Op::Not(a) => {
++                self.cell(
++                    at,
++                    "$not",
++                    &[
++                        ("A_SIGNED", "0".into()),
++                        ("A_WIDTH", width.to_string()),
++                        ("Y_WIDTH", width.to_string()),
++                    ],
++                    &[("A", &value(a).text), ("Y", &y.text)],
++                );
++            }
++            Op::Mux(s, t, f) => {
++                self.cell(
++                    at,
++                    "$mux",
++                    &[("WIDTH", width.to_string())],
++                    &[
++                        ("S", &value(s).text),
++                        ("A", &value(f).text),
++                        ("B", &value(t).text),
++                        ("Y", &y.text),
++                    ],
++                );
++            }
+             Op::Binary(op, a, b) => {
+                 let (a, b) = (value(a), value(b));
+                 let kind = match op {
+--- a/src/rtlil/memory.rs
++++ b/src/rtlil/memory.rs
+@@ -214,10 +214,9 @@
+             ("RD_DATA", &y.text),
+         ];
+         let serial = self.serial;
+-        self.cell(mem.at, "$mem_v2", &params, &pins);
++        let line = self.cell(mem.at, "$mem_v2", &params, &pins);
+         if let Some(def) = self.trace.as_deref_mut() {
+             let name = format!("$xdl$c{serial}");
+-            let line = &def["netlists"]["rtlil"]["cells"][&name]["line"];
+             def["memories"][&mem.name]["rtlil"] = json!({"name":name,"line":line});
+         }
+         y
