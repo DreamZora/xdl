@@ -1,0 +1,16 @@
+module events(in codes: uint[10], out selected: uint[2]) {
+    const IDS = [9,7,6,8]
+    const LEFT = [3,9,2,6]
+    const RIGHT = [1,4,0,7]
+    for i in 5 {
+        let winner[i] = slice(codes, 2*i + 1, 2*i)
+    }
+    for i in $len(IDS) {
+        inst choose[$at(IDS, i)] = prefer(
+            first = winner[$at(LEFT, i)],
+            second = winner[$at(RIGHT, i)]
+        )
+        let winner[$at(IDS, i)] = choose[$at(IDS, i)].code
+    }
+    drive selected = winner[8]
+}

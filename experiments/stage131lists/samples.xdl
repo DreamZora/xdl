@@ -1,0 +1,24 @@
+// The ADC packs channels in wire order. The consumer needs IDs 16, 12, 4
+// from least to most significant, with one extra sign bit per sample.
+module samples[
+    const INPUTS = [{id=12, width=3}, {id=4, width=5}, {id=16, width=2}],
+    const ORDER = [$index(INPUTS.id, 16), $index(INPUTS.id, 12), $index(INPUTS.id, 4)],
+    const OUTPUTS = $gather(INPUTS, ORDER),
+    const WIDTHS = $map(OUTPUTS.width, extended)
+](
+    in raw: uint[$sum(INPUTS.width)], out result: uint[$sum(WIDTHS)]
+) {
+    const fn extended(w:pos) -> pos { return w + 1 }
+    for i in $len(OUTPUTS) {
+        let sample[i] = slice(raw,
+            $offset(INPUTS.width, $at(ORDER, i) + 1) - 1,
+            $offset(INPUTS.width, $at(ORDER, i)))
+        inst widen[$at(OUTPUTS.id, i)] = extend[W=$at(OUTPUTS.width, i)](value=sample[i])
+        if i == 0 {
+            let bundle[i] = widen[$at(OUTPUTS.id, i)].word
+        } else {
+            let bundle[i] = cat(widen[$at(OUTPUTS.id, i)].word, bundle[i - 1])
+        }
+    }
+    drive result = bundle[$len(OUTPUTS) - 1]
+}

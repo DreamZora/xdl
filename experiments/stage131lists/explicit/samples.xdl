@@ -1,0 +1,21 @@
+// Widths in wire order. The consumer's IDs and wire positions must agree.
+module samples[
+    const WIDTHS = [3,5,2],
+    const ORDER = [2,0,1],
+    const IDS = [16,12,4]
+](
+    in raw: uint[$sum(WIDTHS)], out result: uint[$sum(WIDTHS) + $len(ORDER)]
+) {
+    for i in $len(ORDER) {
+        let sample[i] = slice(raw,
+            $offset(WIDTHS, $at(ORDER, i) + 1) - 1,
+            $offset(WIDTHS, $at(ORDER, i)))
+        inst widen[$at(IDS, i)] = extend[W=$at(WIDTHS, $at(ORDER, i))](value=sample[i])
+        if i == 0 {
+            let bundle[i] = widen[$at(IDS, i)].word
+        } else {
+            let bundle[i] = cat(widen[$at(IDS, i)].word, bundle[i - 1])
+        }
+    }
+    drive result = bundle[$len(ORDER) - 1]
+}
