@@ -30,6 +30,7 @@ commands! {
     expand => "Expand a bounded XDL template and check its source map",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses.",
+    ranges => "check finite input domains and witness overflows on checked IR",
     regmap => "Generate an XDL register bank, software bindings, address table and test vectors",
     topology => "Locate generated lines or build an XDL layout from a table",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
