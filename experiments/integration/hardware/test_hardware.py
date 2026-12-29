@@ -55,3 +55,29 @@ class DevelopmentHardware(unittest.TestCase):
                 row[keys[-1]] = value
                 with self.assertRaises(ValueError):
                     review(data)
+
+
+class FinalProfile(unittest.TestCase):
+    def test_verified_files_and_replay_count(self):
+        from .production import review as profile
+
+        checked = profile()
+        self.assertEqual((checked["files"], checked["reused_replays"], checked["new_replays"]),
+                         (24, 24, 0))
+
+    def test_stale_program_changed_outputs_or_double_count(self):
+        from .production import ARCHIVE, review as profile
+
+        data = read(ARCHIVE)
+        for group, key, wrong in [
+            ("programs", "B", data["reused"]["from_build"]["programs"]["B"]),
+            ("reused", "new_replays", 24),
+            ("exports", "r8", {}),
+            ("faults", "gpio_low", {}),
+            ("probes", "r6c", {}),
+        ]:
+            with self.subTest(group=group):
+                changed = deepcopy(data)
+                changed[group][key] = wrong
+                with self.assertRaises(ValueError):
+                    profile(changed)
