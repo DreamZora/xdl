@@ -1,0 +1,21 @@
+module PatchRegister[W: pos = 8](
+    in clk: clock, in rst: bit, in apply: bit,
+    in data: uint[W], in mask: uint[W],
+    out word: uint[W], out changed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg stored: uint[W] = 0
+        reg receipt: bit = 0
+
+        let one: bit = 1
+        let keep = mask ^ repeat(one, W)
+        // Preserve a common one even if its mask bit is unknown.
+        let merged = (stored & keep) | (data & mask) | (stored & data)
+        let delta = (stored ^ data) & mask
+
+        next stored = apply ? merged : stored
+        next receipt = apply ? (delta != 0) : 0
+        drive word = stored
+        drive changed = receipt
+    }
+}
