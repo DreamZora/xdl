@@ -1,0 +1,26 @@
+module = "panel"
+
+[[register]]
+name = "gain"
+offset = 0x00
+access = "rw"
+width = 12
+reset = 0x123
+
+[[register]]
+name = "version"
+offset = 0x04
+access = "ro"
+width = 8
+
+[[register]]
+name = "pending"
+offset = 0x08
+access = "w1c"
+width = 12
+
+[[register]]
+name = "errors"
+offset = 0x0c
+access = "rc"
+width = 8
