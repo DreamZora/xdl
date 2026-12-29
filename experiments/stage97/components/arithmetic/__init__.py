@@ -5,6 +5,8 @@ import re
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 LIB = HERE.parent / 'lib'
+LEGACY = Path('experiments/stdlib')
+INITIAL = LIB.relative_to(ROOT)
 CALL = re.compile(r"^    inst (\w+) = (\w+)\.(\w+)\[.*$", re.M)
 
 # Local versions: the key is the call being *removed*. Each exposes the same
@@ -86,3 +88,19 @@ def inject(text, name):
     if text.count(old) != 1:
         raise ValueError((old, text))
     return text.replace(old, new)
+
+
+def binding(top, keep, label):
+    text = source(top, keep)
+    if not keep:
+        return text, [], []
+    if label == "legacy":
+        text = text.replace("import trial.", "import std.")
+        names = []
+        for name in keep:
+            old = "X" + "".join(part.capitalize() for part in name.split("_"))
+            text = text.replace(f".{name}[", f".{old}[")
+            names.append(old)
+        return text, ["--library-root", LEGACY], [f"{LEGACY}/std/{n}.xdl" for n in names]
+    root = INITIAL if label == "initial" else LIB
+    return text, ["--library-root", root], [f"{root}/trial/{n}.xdl" for n in keep]

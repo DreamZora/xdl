@@ -2,4 +2,5 @@ library words {
     export wide_shift from "wide_shift.xdl"
     export rotate from "rotate.xdl"
     export window from "window.xdl"
+    private distance_valid from "distance_valid.xdl"
 }

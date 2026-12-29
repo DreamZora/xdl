@@ -3,10 +3,10 @@ module rotate[W: pos = 8, K: pos = bits(W)](
     in data_in: uint[W], in amount: uint[K],
     out valid: bit, out left: uint[W], out right: uint[W]
 ) where K >= bits(W - 1) {
-    let ok = amount <= W - 1
+    inst bound = distance_valid[COUNT = W, K = K](distance = amount)
     // Split off the fixed one to keep W - 1 representable for minimal K.
     let back = (W - 1) -% amount
-    drive valid = ok
-    drive left = ok ? shl(data_in, amount) | shr(shr(data_in, 1), back) : data_in
-    drive right = ok ? shr(data_in, amount) | shl(shl(data_in, 1), back) : data_in
+    drive valid = bound.valid
+    drive left = bound.valid ? shl(data_in, amount) | shr(shr(data_in, 1), back) : data_in
+    drive right = bound.valid ? shr(data_in, amount) | shl(shl(data_in, 1), back) : data_in
 }

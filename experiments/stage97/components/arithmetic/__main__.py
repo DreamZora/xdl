@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage78lang.replay import bench, call, require
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
-from . import HERE, LIB, ROOT, CALL, inject, source
+from . import HERE, LIB, ROOT, CALL, INITIAL, LEGACY, binding, inject
 from . import vectors, unknown
 
 
@@ -34,37 +34,23 @@ def shapes():
         yield vectors.field_patch, dict(W=w, N=n, K=k), outputs, w <= 3, w == 11
 
 
-def legacy_name(component):
-    return "X" + "".join(part.capitalize() for part in component.split("_"))
-
-
-def prepare(work, top, compiler, params, keep, legacy=False):
+def prepare(work, top, compiler, params, keep, label="combined"):
     path = work / (top + ".xdl")
-    text = source(top, keep)
-    if legacy:
-        text = text.replace("import trial.", "import std.")
-        for name in keep:
-            text = text.replace(f".{name}[", f".{legacy_name(name)}[")
+    text, extra, expected = binding(top, keep, label)
     path.write_text(text)
-    cmd = [compiler, path.name]
-    if keep:
-        cmd += ["--library-root", "experiments/stdlib" if legacy else LIB]
+    cmd = [compiler, path.name, *extra]
     for k, v in params.items():
         cmd += ["-P", f"{k}={v}"]
-    return text, cmd
+    return text, cmd, expected
 
 
-def signatures(work, top, cmd, keep, inputs, outputs, legacy):
+def signatures(work, top, cmd, expected, inputs, outputs):
     sig = json.loads(call(work, *cmd, "--emit", "signature"))
     for key, pins in (("inputs", inputs), ("outputs", outputs)):
         require({k: v["width"] for k, v in sig[key].items()} == pins, (cmd, key))
     graph = json.loads(call(work, *cmd, "--emit", "map"))["definitions"]
     modules = graph[top]["instances"].values()
     origins = sorted(graph[instance["definition"]]["source"] for instance in modules)
-    if legacy:
-        expected = [f"experiments/stdlib/std/{legacy_name(name)}.xdl" for name in keep]
-    else:
-        expected = [str(LIB / "trial" / f"{name}.xdl") for name in keep]
     require(origins == sorted(expected), origins)
 
 
@@ -151,6 +137,7 @@ def compare(work, compiler, jit, circuit, params, outputs, exhaustive, synthesiz
         modules.remove("shift")
     versions = {"direct": [], "legacy": modules, "combined": modules}
     if top == "field_patch":
+        versions["initial"] = modules
         versions["narrow"] = []
     if top == "filter_pair" and params["A"] == 64:
         versions["native_scale"] = [m for m in modules if m != "shift_by"]
@@ -158,10 +145,9 @@ def compare(work, compiler, jit, circuit, params, outputs, exhaustive, synthesiz
         versions.update({name: [name] for name in modules})
     result = dict(top=top, params=params, samples=len(rows), exhaustive=exhaustive, variants={})
     for label, keep in versions.items():
-        legacy = label == "legacy"
         dut = "narrow_path" if label == "narrow" else top
-        text, cmd = prepare(work, dut, compiler, params, keep, legacy)
-        signatures(work, dut, cmd, keep, shape[0], outputs, legacy)
+        text, cmd, expected = prepare(work, dut, compiler, params, keep, label)
+        signatures(work, dut, cmd, expected, shape[0], outputs)
         if synthesize and label == "combined":
             result["faults"] = controls(work, work / (top + ".xdl"), text, cmd, keep)
         checked = run_engine(work, cmd, rows, None)
@@ -173,7 +159,8 @@ def compare(work, compiler, jit, circuit, params, outputs, exhaustive, synthesiz
         result["variants"][label] = variant
     if synthesize:
         cases = result["variants"]
-        require(cases["legacy"]["costs"] == cases["combined"]["costs"], (top, cases))
+        renamed = "initial" if top == "field_patch" else "combined"
+        require(cases["legacy"]["costs"] == cases[renamed]["costs"], (top, cases))
     return result
 
 
@@ -183,7 +170,7 @@ def boundaries(work, compiler):
         ("row_address", dict(B=66), "unsigned_product", "B <= 65"),
         ("filter_pair", dict(B=66), "signed_product", "B <= 65"),
     ]:
-        _, cmd = prepare(work, top, compiler, params, [name])
+        _, cmd, _ = prepare(work, top, compiler, params, [name])
         error = call(work, *cmd, "--emit", "ir", fails=True)
         require(f"E_CONSTRAINT: {rule} failed" in error and f"{name}.xdl:" in error, error)
         yield dict(top=top, params=params, rejection=error.replace(str(LIB), "lib"))
@@ -197,14 +184,16 @@ def main():
     compiler, jit = (path.resolve(strict=True) for path in (args.compiler, args.orc))
     with TemporaryDirectory() as folder:
         work = Path(folder)
-        archive = subprocess.check_output(["git", "archive", "728c782b", "experiments/stdlib/std"], cwd=ROOT)
-        with tarfile.open(fileobj=BytesIO(archive)) as old:
-            old.extractall(path=work, filter="data")
+        for revision, path in (("728c782b", LEGACY / "std"), ("75e63bd0", INITIAL / "trial")):
+            archive = subprocess.check_output(["git", "archive", revision, path], cwd=ROOT)
+            with tarfile.open(fileobj=BytesIO(archive)) as old:
+                old.extractall(path=work, filter="data")
         for shape in shapes():
             print(json.dumps(compare(work, compiler, jit, *shape)), flush=True)
         for result in boundaries(work, compiler):
             print(json.dumps(result))
         cold = unknown.check(work, compiler)
+        cold["bounds"] = unknown.check_bounds(work, compiler)
         print(json.dumps({"cold": cold}))
 
 

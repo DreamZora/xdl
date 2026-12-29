@@ -4,7 +4,7 @@ from itertools import product
 
 from experiments.stage78lang.replay import bench, interpreter, require, word
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
-from . import HERE, LIB, source
+from . import HERE, LIB, binding
 from .vectors import field_patch
 
 
@@ -51,14 +51,13 @@ def check(work, compiler):
                     for name, width in inputs.items()) for distance, pins, _ in rows]
     (work / "rows.txt").write_text("\n".join(data) + "\n")
     result = dict(samples=len(rows), unknown=sum("x" in r[0] for r in rows))
-    for name, keep in [("direct", []), ("combined", ["shift", "wide_shift", "rotate", "window"]),
-                       ("narrow", [])]:
+    for name in ("direct", "legacy", "initial", "combined", "narrow"):
         top = "narrow_path" if name == "narrow" else "field_patch"
-        text = (HERE / "narrow_path.xdl").read_text() if name == "narrow" else source(top, keep)
+        keep = [] if name in ("direct", "narrow") else ["shift", "wide_shift", "rotate", "window"]
+        text, extra, _ = binding(top, keep, name)
         dut = top + ".xdl"
         (work / dut).write_text(text)
         (work / "cold.xdl").write_text((HERE / "cold.xdl").read_text().replace("field_patch", top))
-        extra = ["--library-root", LIB] if keep else []
         cmd = [compiler, "cold.xdl", "--lib", dut, *extra]
         trace = interpreter(work, cmd, outputs, source_rows)
         checks = {"interpreter": compare(rows, trace)}
@@ -70,7 +69,7 @@ def check(work, compiler):
                 lines = simulate(work, file, top)
                 trace = [dict(zip(outputs, line.split(), strict=True)) for line in lines]
                 checks[f"{fmt}.{stage}"] = compare(rows, trace)
-        if name == "narrow":
+        if name in ("combined", "narrow"):
             for path, observation in checks.items():
                 require(not ({"aligned", "valid"} & observation["conservative"].keys()),
                         (path, observation))
@@ -83,4 +82,33 @@ def check(work, compiler):
                 summary.append(group)
             group["paths"].append(path)
         result[name] = summary
+    require(result["initial"] == result["legacy"], "behavior changed in rename")
+    before = result["initial"][0]["result"]["conservative"]
+    require((before["aligned"], before["valid"]) == (512, 640), before)
+    return result
+
+
+def check_bounds(work, compiler):
+    """Check minimal K, full-word replacement, and long high-bit zero tests."""
+    result = []
+    for w, n, k in [(1, 1, 1), (4, 3, 2), (5, 3, 4), (17, 17, 5), (5, 3, 129)]:
+        pins = []
+        if k <= 5:
+            distances = ["".join(code) for code in product("01x", repeat=k)]
+        else:
+            distances = [hi + "0" * (k - 5) + lo for hi in ("01", "1x", "x1", "xx", "00")
+                         for lo in ("00x", "011", "100", "101", "xxx")]
+        for code in distances:
+            lowest = int(code.replace("x", "0"), 2)
+            highest = int(code.replace("x", "1"), 2)
+            row = dict(clk=0, rst=0, distance=lowest, unknown=lowest ^ highest)
+            expected = {pin: "1" if highest < count else "0" if lowest >= count else "x"
+                        for pin, count in [("aligned", w), ("valid", w-n+1)]}
+            pins.append((row, expected))
+        cmd = [compiler, HERE / "cold_bounds.xdl", "--library-root", LIB,
+               "-P", f"W={w}", "-P", f"N={n}", "-P", f"K={k}"]
+        trace = interpreter(work, cmd, dict(aligned=1, valid=1), pins)
+        for code, (_, expected), actual in zip(distances, pins, trace, strict=True):
+            require(actual == expected, (w, n, k, code, expected, actual))
+        result.append(dict(W=w, N=n, K=k, samples=len(trace)))
     return result

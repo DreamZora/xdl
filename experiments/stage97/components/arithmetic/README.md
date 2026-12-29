@@ -10,7 +10,7 @@
 
 ## 运行
 
-[行地址](row_address.xdl)、[滤波](filter_pair.xdl)、[位段重排](field_patch.xdl)直接导入小写试用组件。旧根由脚本从 Git 提取。运行 128 位[窄中间量版本](narrow_path.xdl)不需要库。普通编译只用第一或第二条命令。完整复查另需 Python 3.12+、Icarus 12.0、Yosys 0.52 和启用 LLVM 21 的 ORC 程序。
+[行地址](row_address.xdl)、[滤波](filter_pair.xdl)、[位段重排](field_patch.xdl)直接导入小写试用组件。脚本从 Git 提取旧根 `728c782b` 和字段操作初版 `75e63bd0`，分别标记为 `legacy` 与 `initial`。`combined` 使用本目录配套的小写根。运行 128 位[窄中间量版本](narrow_path.xdl)不需要库。普通编译只用第一或第二条命令。完整复查另需 Python 3.12+、Icarus 12.0、Yosys 0.52 和启用 LLVM 21 的 ORC 程序。
 
 ```sh
 target/release/xdl experiments/stage97/components/arithmetic/field_patch.xdl --library-root experiments/stage97/components/lib --emit sv
@@ -20,4 +20,4 @@ python3 -m experiments.stage97.components.arithmetic --compiler target/release/x
 cmp target/stage97-arithmetic.jsonl experiments/stage97/components/arithmetic/results.jsonl
 ```
 
-[逐项结果](results.jsonl)每行是一个参数档次，各方案以同一独立整数和位坐标预期计分。三条 `rejection` 行是参数错误。末行的四态检查按各引脚的保守未知位数和首差分组，未出现错定或相反值才能结束。复测时工具版本和生成文本位置会影响首差位置或综合统计，应逐字段判断差异。
+[逐项结果](results.jsonl)每行是一个参数档次，各方案以同一独立整数和位坐标预期计分。三条 `rejection` 行是参数错误。末行的四态检查按各引脚的保守未知位数和首差分组，要求当前库的两个有效位均等于全部二态补全的共识，数据未出现错定。另查[最窄与超宽距离](cold_bounds.xdl)。复测时工具版本和生成文本位置会影响首差位置或综合统计，应逐字段判断差异。

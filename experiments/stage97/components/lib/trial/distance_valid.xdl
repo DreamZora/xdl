@@ -1,0 +1,23 @@
+// Exactly COUNT legal positions, starting at zero. Compare only the digits
+// of the last legal value, and check every higher input bit against zero.
+module distance_valid[COUNT: pos = 8, K: pos = bits(COUNT)](
+    in distance: uint[K], out valid: bit
+) where K >= bits(COUNT - 1) {
+    const B = bits(COUNT - 1)
+    let limit: uint[B] = COUNT - 1
+    for i in B {
+        if i == 0 {
+            let prior[i]: bit = 0
+        } else {
+            let prior[i] = past[i - 1]
+        }
+        let digit[i] = bit_at(distance, i)
+        let past[i] = bit_at(limit, i) ? (digit[i] & prior[i]) : (digit[i] | prior[i])
+    }
+    if K == B {
+        let fits: bit = 1
+    } else {
+        let fits = slice(distance, K - 1, B) == 0
+    }
+    drive valid = fits & !past[B - 1]
+}

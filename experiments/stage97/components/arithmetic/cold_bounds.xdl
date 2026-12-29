@@ -1,0 +1,19 @@
+import trial.words
+
+// With clk held low, each masked bit of the distance is unknown.
+module cold_bounds[W: pos = 5, N: pos = 3, K: pos = 4](
+    in clk: clock, in rst: bit, in distance: uint[K], in unknown: uint[K],
+    out aligned: bit, out valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg seed: uint[K] = 0
+        let index = distance | (seed & unknown)
+        let empty: uint[W] = 0
+        let patch: uint[N] = 0
+        inst turn = words.rotate[W = W, K = K](data_in = empty, amount = index)
+        inst field = words.window[W = W, K = K, N = N](data_in = empty, offset = index, replacement = patch)
+        next seed = seed
+        drive aligned = turn.valid
+        drive valid = field.valid
+    }
+}
