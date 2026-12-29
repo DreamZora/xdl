@@ -60,7 +60,7 @@ impl Bank<'_> {
 
 #[derive(Default)]
 pub(super) struct Ports<'a> {
-    disjoint: BTreeSet<&'a str>,
+    readers: BTreeSet<&'a str>,
     ids: BTreeMap<&'a str, usize>,
     banks: Vec<Bank<'a>>,
 }
@@ -71,9 +71,7 @@ impl<'a> Ports<'a> {
         for block in &m.blocks {
             for binding in &block.bindings {
                 if let Binding::Read(read) = binding {
-                    if read.mode == crate::ir::ReadMode::Disjoint {
-                        ports.disjoint.insert(&read.memory.text);
-                    }
+                    ports.readers.insert(&read.memory.text);
                 }
             }
             b.owner = block.domain.as_ref().map(|d| d.text.clone());
@@ -239,7 +237,7 @@ impl<'a> Ports<'a> {
     pub(super) fn check_block(&self, block: &syntax::Block) -> Result<()> {
         for spec in &block.memories {
             let name = spec.name.text.as_str();
-            self.banks[self.ids[name]].check(self.disjoint.contains(name))?;
+            self.banks[self.ids[name]].check(self.readers.contains(name))?;
         }
         Ok(())
     }

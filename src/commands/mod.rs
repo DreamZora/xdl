@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    memory => "Report logical storage, port clocks, masks and shared write buses",
 }
