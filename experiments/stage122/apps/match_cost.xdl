@@ -1,0 +1,20 @@
+import trial.coding
+import trial.numeric
+
+// Match image descriptors over visible features and penalize motion.
+module match_cost[W: pos = 8](
+    in a: uint[W], in b: uint[W], in mask: uint[W], in shift: sint[W],
+    out mismatches: uint[$uint_bits(W)], out found: bit,
+    out feature: uint[$uint_bits(W - 1)], out cost: uint[W + 1]
+) {
+    let mismatch = (a ^ b) & mask
+    inst tally = coding.pop_count[W = W](data_in = mismatch)
+    inst first = coding.priority_encoder[W = W](data_in = mismatch)
+    inst penalty = numeric.magnitude[W = W](data_in = shift)
+    let zeros: uint[W] = 0
+    let distance = slice(cat(zeros, tally.count), W - 1, 0)
+    drive mismatches = tally.count
+    drive found = first.valid
+    drive feature = first.index
+    drive cost = distance +& penalty.magnitude
+}

@@ -1,0 +1,30 @@
+module trim_batch[W: pos = 8](
+    in clk: clock, in rst: bit, in start: bit, in targets: uint[W],
+    in delta: sint[W], in take: bit,
+    out pending: uint[$uint_bits(W)], out offered: bit,
+    out lane: uint[$uint_bits(W - 1)], out down: bit, out amount: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg jobs: uint[W] = 0
+        reg saved: sint[W] = 0
+        let load = (jobs == 0) & start
+        let total[0]: uint[$uint_bits(W)] = 0
+        let chosen[0]: uint[$uint_bits(W - 1)] = 0
+        for i in W {
+            let hit[i] = bit_at(jobs, W - 1 - i)
+            let total[i + 1] = hit[i] ? total[i] +% 1 : total[i]
+            let chosen[i + 1] = hit[i] ? W - 1 - i : chosen[i]
+        }
+        let busy = jobs != 0
+        let raw = as_uint(saved)
+        let zeros: uint[W] = 0
+        let magnitude = (saved < 0) ? zeros -% raw : raw
+        next jobs = load ? targets : (take ? jobs & (jobs -% 1) : jobs)
+        next saved = load ? delta : saved
+        drive pending = total[W]
+        drive offered = busy
+        drive lane = chosen[W]
+        drive down = busy & (saved < 0)
+        drive amount = busy ? magnitude : 0
+    }
+}

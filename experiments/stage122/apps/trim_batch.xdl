@@ -1,0 +1,27 @@
+import trial.coding
+import trial.numeric
+
+// Distribute one signed trim command to selected channels, lowest index first.
+// Accept a new batch only on an idle edge, never on the last service edge.
+module trim_batch[W: pos = 8](
+    in clk: clock, in rst: bit, in start: bit, in targets: uint[W],
+    in delta: sint[W], in take: bit,
+    out pending: uint[$uint_bits(W)], out offered: bit,
+    out lane: uint[$uint_bits(W - 1)], out down: bit, out amount: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg jobs: uint[W] = 0
+        reg saved: sint[W] = 0
+        let load = (jobs == 0) & start
+        inst left = coding.pop_count[W = W](data_in = jobs)
+        inst head = coding.priority_encoder[W = W](data_in = jobs)
+        inst trim = numeric.magnitude[W = W](data_in = saved)
+        next jobs = load ? targets : (take ? jobs & (jobs -% 1) : jobs)
+        next saved = load ? delta : saved
+        drive pending = left.count
+        drive offered = head.valid
+        drive lane = head.index
+        drive down = head.valid & trim.negative
+        drive amount = head.valid ? trim.magnitude : 0
+    }
+}
