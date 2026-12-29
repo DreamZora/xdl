@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from experiments.stage78lang.replay import require
 from experiments.stage92.sharing.__main__ import cold, hot
 
-from .check import FILE, FORMATS, OLD, PLAIN, QUERY, cases, compile_case, extract
+from .check import FILE, FORMATS, OLD, QUERY, cases, compile_case, extract
 from .oracle import HERE, ORIGINAL, encode
 
 TYPED = (HERE / "typed" / FILE).read_text()
@@ -27,6 +27,7 @@ def erroneous_edits():
     yield "empty", TYPED, dict(N=0), "E_PARAM"
     yield "too_many", TYPED, dict(N=17), "E_CONSTRAINT"
     yield "bad_layout", TYPED, dict(LAYOUT=3), "E_CONSTRAINT"
+    yield "dynamic_layout", TYPED.replace("if tagged(LAYOUT)", "if tagged(mode)"), {}, "E_CONST"
     yield "stale_width", widen(OLD), {}, "E_TYPE"
     yield "reordered_record", SWAPPED, {}, "E_MISMATCH"
     yield "skip_channel_check", TYPED.replace("if tagged(LAYOUT)", "if tagged(1)"), dict(LAYOUT=2), "E_MISMATCH"
@@ -54,6 +55,12 @@ def edits(work, exe):
             require(diag["code"] == error, (name, diag))
             at = diag["primary"]
             require(at["file"] == FILE and extract(source, at), (name, at))
+            if error in ("E_PARAM", "E_CONST", "E_CONSTRAINT"):
+                if error == "E_PARAM":
+                    token, = params
+                else:
+                    token = "mode" if error == "E_CONST" else "where"
+                require(extract(source, at) == token, (name, at))
             if error == "E_MISMATCH":
                 event = diag["event"]
                 require((event["signal"], event["index"], event["phase"]) == ("dst_data", 1, "after"), event)
@@ -63,6 +70,7 @@ def edits(work, exe):
             recovered = hot(live, req)
             for field in ("artifacts", "trace"):
                 require(recovered[field] == initial[field], (name, field))
+            require(recovered["plan_reused"] == (error != "E_MISMATCH"), name)
             report[name] = dict(code=error, at=at, token=extract(source, at), event=diag["event"],
                                 plan_reused=recovered["plan_reused"])
         live.stdin.close()
@@ -74,7 +82,7 @@ def run(work, old, new):
     results = {}
     for key, source, params in cases():
         original, expected = compile_case(work, old, source, params)
-        replacement = LAYOUT if source == OLD else TYPED
+        replacement = TYPED if "LAYOUT" in params else LAYOUT
         migrated, actual = compile_case(work, new, replacement, params)
         require(original == migrated and expected == actual, (key, expected, actual))
         results[key] = expected
