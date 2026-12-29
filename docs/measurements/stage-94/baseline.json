@@ -1,0 +1,4199 @@
+{
+  "xdl": {
+    "fifo0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 63,
+      "flops": 18,
+      "device": {
+        "cells": {
+          "SB_LUT4": 33,
+          "SB_DFFESR": 16,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 22,
+        "routes": {
+          "1": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 230.203,
+                "period_ns": 4.344,
+                "slack_ns": 15.656
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.893,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.883
+            }
+          },
+          "7": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 226.912,
+                "period_ns": 4.407,
+                "slack_ns": 15.593
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.039,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.796
+            }
+          },
+          "41": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 230.203,
+                "period_ns": 4.344,
+                "slack_ns": 15.656
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.969,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.19
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 63,
+          "flops": 18
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 63,
+          "flops": 18
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 63,
+          "flops": 18
+        }
+      }
+    },
+    "fifo1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 147,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 155.159,
+                "period_ns": 6.445,
+                "slack_ns": 13.555
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.137,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.483
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 145.307,
+                "period_ns": 6.882,
+                "slack_ns": 13.118
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.476,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.976
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 137.874,
+                "period_ns": 7.253,
+                "slack_ns": 12.747
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.476,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.45
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 147,
+          "flops": 53
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 147,
+          "flops": 53
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 147,
+          "flops": 53
+        }
+      }
+    },
+    "fifo2": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 148,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 155.328,
+                "period_ns": 6.438,
+                "slack_ns": 13.562
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.059,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.956,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.381
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 144.279,
+                "period_ns": 6.931,
+                "slack_ns": 13.069
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.103,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.885,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.686
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 166.113,
+                "period_ns": 6.02,
+                "slack_ns": 13.98
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.263,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.797,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.06
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 148,
+          "flops": 53
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 148,
+          "flops": 53
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 148,
+          "flops": 53
+        }
+      }
+    },
+    "mac0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 194,
+      "flops": 8,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 8,
+          "SB_CARRY": 4
+        },
+        "mapped_steps": 256,
+        "pins": 33,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.584,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.651
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.232,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.748
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.071,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.567
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 194,
+          "flops": 8
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 194,
+          "flops": 8
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 119,
+          "flops": 8
+        }
+      }
+    },
+    "mac1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 579,
+      "flops": 24,
+      "device": {
+        "cells": {
+          "SB_LUT4": 228,
+          "SB_DFFESR": 24,
+          "SB_CARRY": 9
+        },
+        "mapped_steps": 256,
+        "pins": 53,
+        "routes": {
+          "1": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.647,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.074
+            }
+          },
+          "7": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.431,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.074
+            }
+          },
+          "41": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.202,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.389
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 579,
+          "flops": 24
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 579,
+          "flops": 24
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 352,
+          "flops": 24
+        }
+      }
+    },
+    "arb0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 24,
+      "flops": 4,
+      "device": {
+        "cells": {
+          "SB_LUT4": 8,
+          "SB_DFFSR": 2,
+          "SB_DFFESR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 288.6,
+                "period_ns": 3.465,
+                "slack_ns": 16.535
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.171,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 3.804,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.997
+            }
+          },
+          "7": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 288.6,
+                "period_ns": 3.465,
+                "slack_ns": 16.535
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.469,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 3.657,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.617
+            }
+          },
+          "41": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 288.6,
+                "period_ns": 3.465,
+                "slack_ns": 16.535
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.68,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.905,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.077
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 24,
+          "flops": 4
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 24,
+          "flops": 4
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 24,
+          "flops": 4
+        }
+      }
+    },
+    "arb1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 82,
+      "flops": 10,
+      "device": {
+        "cells": {
+          "SB_LUT4": 23,
+          "SB_CARRY": 4,
+          "SB_DFFSR": 5,
+          "SB_DFFESR": 5
+        },
+        "mapped_steps": 256,
+        "pins": 13,
+        "routes": {
+          "1": {
+            "logic_cells": 34,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 86.911,
+                "period_ns": 11.506,
+                "slack_ns": 8.494
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 11.301,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.509,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 10.298
+            }
+          },
+          "7": {
+            "logic_cells": 34,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 84.253,
+                "period_ns": 11.869,
+                "slack_ns": 8.131
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 11.113,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.886,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 10.096
+            }
+          },
+          "41": {
+            "logic_cells": 34,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 91.191,
+                "period_ns": 10.966,
+                "slack_ns": 9.034
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 11.315,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.983,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 10.298
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256,
+        "samples": 256
+      },
+      "additional": {
+        ".v": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 82,
+          "flops": 10
+        },
+        ".il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 82,
+          "flops": 10
+        },
+        ".gates.il": {
+          "steps": 256,
+          "net_steps": 256,
+          "cells": 75,
+          "flops": 10
+        }
+      }
+    },
+    "cdc": {
+      "steps": 1536,
+      "net_steps": 1536,
+      "cells": 26,
+      "flops": 14,
+      "synchronizers": {
+        "clk_src_cross": 2,
+        "clk_dst_cross": 2,
+        "clk_src_release": 1,
+        "clk_dst_release": 1
+      },
+      "device": {
+        "cells": {
+          "SB_DFFER": 2,
+          "SB_LUT4": 10,
+          "SB_DFFR": 8,
+          "SB_DFFS": 4
+        },
+        "mapped_steps": 1536,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 266.241,
+                "period_ns": 3.756,
+                "slack_ns": 16.244
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 266.241,
+                "period_ns": 3.756,
+                "slack_ns": 16.244
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 2.754,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 4.003,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 3.368,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 3.368
+            }
+          },
+          "7": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 266.241,
+                "period_ns": 3.756,
+                "slack_ns": 16.244
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.447,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.39,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 4.617,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 3.739
+            }
+          },
+          "41": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 230.203,
+                "period_ns": 4.344,
+                "slack_ns": 15.656
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 262.329,
+                "period_ns": 3.812,
+                "slack_ns": 16.188
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.664,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 2.858,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 3.683,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 3.739
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 1536,
+        "events": 3072
+      },
+      "additional": {
+        ".v": {
+          "steps": 1536,
+          "net_steps": 1536,
+          "cells": 26,
+          "flops": 14
+        },
+        ".il": {
+          "steps": 1536,
+          "net_steps": 1536,
+          "cells": 26,
+          "flops": 14
+        },
+        ".gates.il": {
+          "steps": 1536,
+          "net_steps": 1536,
+          "cells": 26,
+          "flops": 14
+        }
+      }
+    },
+    "array0": {
+      "steps": 168,
+      "net_steps": 168,
+      "cells": 1650,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 673,
+          "SB_CARRY": 112
+        },
+        "mapped_steps": 168,
+        "pins": 288,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      },
+      "native": {
+        "steps": 168,
+        "samples": 168
+      },
+      "additional": {
+        ".v": {
+          "steps": 168,
+          "net_steps": 168,
+          "cells": 1650,
+          "flops": 0
+        },
+        ".il": {
+          "steps": 168,
+          "net_steps": 168,
+          "cells": 1650,
+          "flops": 0
+        },
+        ".gates.il": {
+          "steps": 168,
+          "net_steps": 168,
+          "cells": 1248,
+          "flops": 0
+        }
+      }
+    },
+    "array1": {
+      "steps": 166,
+      "net_steps": 166,
+      "cells": 1553,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 614,
+          "SB_CARRY": 105
+        },
+        "mapped_steps": 166,
+        "pins": 268,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      },
+      "native": {
+        "steps": 166,
+        "samples": 166
+      },
+      "additional": {
+        ".v": {
+          "steps": 166,
+          "net_steps": 166,
+          "cells": 1553,
+          "flops": 0
+        },
+        ".il": {
+          "steps": 166,
+          "net_steps": 166,
+          "cells": 1553,
+          "flops": 0
+        },
+        ".gates.il": {
+          "steps": 166,
+          "net_steps": 166,
+          "cells": 1179,
+          "flops": 0
+        }
+      }
+    },
+    "bus0": {
+      "steps": 397,
+      "net_steps": 397,
+      "cells": 85,
+      "flops": 16,
+      "firmware": {
+        "samples": 89,
+        "retired": 12,
+        "waits": 4,
+        "reads": 4,
+        "writes": 2,
+        "irq_edges": [
+          20,
+          51
+        ],
+        "ram": 219,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 40,
+          "SB_DFFESR": 16
+        },
+        "mapped_steps": 397,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 58,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 8.642,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.262,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.328
+            }
+          },
+          "7": {
+            "logic_cells": 58,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 7.296,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.655,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.817
+            }
+          },
+          "41": {
+            "logic_cells": 58,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 8.227,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.033,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.957
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 397,
+        "samples": 397
+      },
+      "additional": {
+        ".v": {
+          "steps": 397,
+          "net_steps": 397,
+          "cells": 85,
+          "flops": 16
+        },
+        ".il": {
+          "steps": 397,
+          "net_steps": 397,
+          "cells": 85,
+          "flops": 16
+        },
+        ".gates.il": {
+          "steps": 397,
+          "net_steps": 397,
+          "cells": 85,
+          "flops": 16
+        }
+      }
+    },
+    "bus1": {
+      "steps": 403,
+      "net_steps": 403,
+      "cells": 116,
+      "flops": 24,
+      "firmware": {
+        "samples": 123,
+        "retired": 17,
+        "waits": 7,
+        "reads": 6,
+        "writes": 3,
+        "irq_edges": [
+          25,
+          79
+        ],
+        "ram": 424,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 60,
+          "SB_DFFESR": 24
+        },
+        "mapped_steps": 403,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 8.504,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.419,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.051
+            }
+          },
+          "7": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 7.767,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.597,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.349
+            }
+          },
+          "41": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.376,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.427,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.484
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 403,
+        "samples": 403
+      },
+      "additional": {
+        ".v": {
+          "steps": 403,
+          "net_steps": 403,
+          "cells": 116,
+          "flops": 24
+        },
+        ".il": {
+          "steps": 403,
+          "net_steps": 403,
+          "cells": 116,
+          "flops": 24
+        },
+        ".gates.il": {
+          "steps": 403,
+          "net_steps": 403,
+          "cells": 116,
+          "flops": 24
+        }
+      }
+    },
+    "faults": {
+      "fifo_drop_replacement": {
+        "key": "fifo2",
+        "fault": "fifo_drop_replacement",
+        "first_drive": {
+          "step": 6,
+          "original": {
+            "rst": 0,
+            "vi": 1,
+            "di": 49148,
+            "ro": 1
+          },
+          "injected": {
+            "rst": 0,
+            "vi": 0,
+            "di": 49148,
+            "ro": 1
+          }
+        },
+        "step": 8,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 49148,
+        "actual": 100027,
+        "instance": "testbench.uut",
+        "check": "tb.sv:35:25",
+        "restored_steps": 256
+      },
+      "arb_false_ready": {
+        "key": "arb1",
+        "fault": "arb_false_ready",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 2,
+            "ro": 1
+          }
+        },
+        "step": 2,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "arb_swap_requests": {
+        "key": "arb1",
+        "fault": "arb_swap_requests",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "ro": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "mac_unsigned_xa": {
+        "key": "mac1",
+        "fault": "mac_unsigned_xa",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 262144
+          },
+          "injected": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 131072
+          }
+        },
+        "step": 7,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 16,
+        "actual": 2032,
+        "instance": "testbench.uut",
+        "check": "tb.sv:32:25",
+        "restored_steps": 256
+      },
+      "mac_late_valid": {
+        "key": "mac1",
+        "fault": "mac_late_valid",
+        "first_drive": {
+          "step": 0,
+          "original": {
+            "rst": 1,
+            "en": 1,
+            "vi": 1,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          },
+          "injected": {
+            "rst": 1,
+            "en": 1,
+            "vi": 0,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          }
+        },
+        "step": 2,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:31:21",
+        "restored_steps": 256
+      },
+      "cdc_lost_ready": {
+        "key": "cdc",
+        "fault": "cdc_lost_ready",
+        "first_drive": {
+          "step": 30,
+          "original": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 1
+          },
+          "injected": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 0
+          }
+        },
+        "step": 30,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:21",
+        "restored_steps": 1536,
+        "events": [
+          "send 16",
+          "receive 30",
+          "receive 40"
+        ]
+      },
+      "array_column_major": {
+        "key": "array1",
+        "fault": "array_column_major",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "lhs": 8,
+            "rhs": 32768,
+            "col": 0
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 8,
+            "col": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "array_column_alias": {
+        "key": "array1",
+        "fault": "array_column_alias",
+        "first_drive": {
+          "step": 35,
+          "original": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 5
+          },
+          "injected": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 0
+          }
+        },
+        "step": 35,
+        "phase": "pre",
+        "signal": "picked",
+        "expected": 0,
+        "actual": 1618274,
+        "instance": "testbench.uut",
+        "check": "tb.sv:29:45",
+        "restored_steps": 166
+      },
+      "array_drop_last_b": {
+        "key": "array1",
+        "fault": "array_drop_last_b",
+        "first_drive": {
+          "step": 9,
+          "original": {
+            "lhs": 8,
+            "rhs": 134217728,
+            "col": 4
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 0,
+            "col": 4
+          }
+        },
+        "step": 9,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 268435456,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "bus_address_alias": {
+        "key": "bus1",
+        "fault": "bus_address_alias",
+        "first_drive": {
+          "step": 147,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 128,
+            "wd": 128,
+            "allow": 1
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 0,
+            "wd": 128,
+            "allow": 1
+          }
+        },
+        "step": 211,
+        "phase": "pre",
+        "signal": "err",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:34:39",
+        "restored_steps": 403
+      },
+      "bus_swap_controls": {
+        "key": "bus1",
+        "fault": "bus_swap_controls",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 1,
+            "addr": 64,
+            "wd": 17,
+            "allow": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 64,
+            "wd": 17,
+            "allow": 1
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "ack",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:39",
+        "restored_steps": 403
+      }
+    }
+  },
+  "chisel": {
+    "fifo0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 54,
+      "flops": 18,
+      "device": {
+        "cells": {
+          "SB_DFFSR": 2,
+          "SB_LUT4": 24,
+          "SB_DFFESR": 16
+        },
+        "mapped_steps": 256,
+        "pins": 22,
+        "routes": {
+          "1": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 283.688,
+                "period_ns": 3.525,
+                "slack_ns": 16.475
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.269,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.157
+            }
+          },
+          "7": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 225.836,
+                "period_ns": 4.428,
+                "slack_ns": 15.572
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.274,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.95
+            }
+          },
+          "41": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 234.357,
+                "period_ns": 4.267,
+                "slack_ns": 15.733
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.877,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.666
+            }
+          }
+        }
+      }
+    },
+    "fifo1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 131,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_DFFSR": 2,
+          "SB_LUT4": 61,
+          "SB_DFFESR": 51
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 163.319,
+                "period_ns": 6.123,
+                "slack_ns": 13.877
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.291,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.697
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 156.47,
+                "period_ns": 6.391,
+                "slack_ns": 13.609
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.82,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.595
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 153.917,
+                "period_ns": 6.497,
+                "slack_ns": 13.503
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.107,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.493
+            }
+          }
+        }
+      }
+    },
+    "fifo2": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 132,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_DFFSR": 2,
+          "SB_LUT4": 61,
+          "SB_DFFESR": 51
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 149.276,
+                "period_ns": 6.699,
+                "slack_ns": 13.301
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.213,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.237,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.27
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 159.439,
+                "period_ns": 6.272,
+                "slack_ns": 13.728
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.098,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.043,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.909
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 159.439,
+                "period_ns": 6.272,
+                "slack_ns": 13.728
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.643,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.33,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.281
+            }
+          }
+        }
+      }
+    },
+    "mac0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 194,
+      "flops": 8,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 8,
+          "SB_CARRY": 4
+        },
+        "mapped_steps": 256,
+        "pins": 33,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.584,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.651
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.232,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.748
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.071,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.567
+            }
+          }
+        }
+      }
+    },
+    "mac1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 579,
+      "flops": 24,
+      "device": {
+        "cells": {
+          "SB_LUT4": 228,
+          "SB_DFFESR": 24,
+          "SB_CARRY": 9
+        },
+        "mapped_steps": 256,
+        "pins": 53,
+        "routes": {
+          "1": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.286,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.878
+            }
+          },
+          "7": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.984,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.333
+            }
+          },
+          "41": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.608,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.111
+            }
+          }
+        }
+      }
+    },
+    "arb0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 18,
+      "flops": 3,
+      "device": {
+        "cells": {
+          "SB_LUT4": 8,
+          "SB_DFFSR": 2,
+          "SB_DFFESR": 1
+        },
+        "mapped_steps": 256,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 12,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 217.58,
+                "period_ns": 4.596,
+                "slack_ns": 15.404
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 2.527,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.857,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.997
+            }
+          },
+          "7": {
+            "logic_cells": 12,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 217.58,
+                "period_ns": 4.596,
+                "slack_ns": 15.404
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.381,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.14,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.837
+            }
+          },
+          "41": {
+            "logic_cells": 12,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 201.329,
+                "period_ns": 4.967,
+                "slack_ns": 15.033
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.171,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.183,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.997
+            }
+          }
+        }
+      }
+    },
+    "arb1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 77,
+      "flops": 8,
+      "device": {
+        "cells": {
+          "SB_LUT4": 30,
+          "SB_DFFSR": 5,
+          "SB_DFFESR": 3,
+          "SB_CARRY": 1
+        },
+        "mapped_steps": 256,
+        "pins": 13,
+        "routes": {
+          "1": {
+            "logic_cells": 38,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 112.88,
+                "period_ns": 8.859,
+                "slack_ns": 11.141
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 7.808,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 10.009,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.658
+            }
+          },
+          "7": {
+            "logic_cells": 38,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 114.863,
+                "period_ns": 8.706,
+                "slack_ns": 11.294
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 7.703,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.807,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.602
+            }
+          },
+          "41": {
+            "logic_cells": 38,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 112.969,
+                "period_ns": 8.852,
+                "slack_ns": 11.148
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 8.574,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.953,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 7.473
+            }
+          }
+        }
+      }
+    },
+    "cdc": {
+      "steps": 1536,
+      "net_steps": 1536,
+      "cells": 23,
+      "flops": 14,
+      "synchronizers": {
+        "clk_dst_release": 1,
+        "clk_dst_cross": 2,
+        "clk_src_release": 1,
+        "clk_src_cross": 2
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 6,
+          "SB_DFFER": 1,
+          "SB_DFFR": 13
+        },
+        "mapped_steps": 1536,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 21,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 308.166,
+                "period_ns": 3.245,
+                "slack_ns": 16.755
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 390.32,
+                "period_ns": 2.562,
+                "slack_ns": 17.438
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.915,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.915,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 3.69,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 3.103
+            }
+          },
+          "7": {
+            "logic_cells": 21,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 347.947,
+                "period_ns": 2.874,
+                "slack_ns": 17.126
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 390.32,
+                "period_ns": 2.562,
+                "slack_ns": 17.438
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 2.858,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 2.697,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.486,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.486
+            }
+          },
+          "41": {
+            "logic_cells": 21,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 347.947,
+                "period_ns": 2.874,
+                "slack_ns": 17.126
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 390.32,
+                "period_ns": 2.562,
+                "slack_ns": 17.438
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.777,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.777,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.857,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.655
+            }
+          }
+        }
+      }
+    },
+    "array0": {
+      "steps": 168,
+      "net_steps": 168,
+      "cells": 1563,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 673,
+          "SB_CARRY": 112
+        },
+        "mapped_steps": 168,
+        "pins": 288,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      }
+    },
+    "array1": {
+      "steps": 166,
+      "net_steps": 166,
+      "cells": 1585,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 614,
+          "SB_CARRY": 105
+        },
+        "mapped_steps": 166,
+        "pins": 268,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      }
+    },
+    "bus0": {
+      "steps": 397,
+      "net_steps": 397,
+      "cells": 94,
+      "flops": 16,
+      "firmware": {
+        "samples": 89,
+        "retired": 12,
+        "waits": 4,
+        "reads": 4,
+        "writes": 2,
+        "irq_edges": [
+          20,
+          51
+        ],
+        "ram": 219,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 37,
+          "SB_DFFESR": 16
+        },
+        "mapped_steps": 397,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 55,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.803,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.175,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.559
+            }
+          },
+          "7": {
+            "logic_cells": 55,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.933,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.151,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.3
+            }
+          },
+          "41": {
+            "logic_cells": 55,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 10.718,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.115,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.932
+            }
+          }
+        }
+      }
+    },
+    "bus1": {
+      "steps": 403,
+      "net_steps": 403,
+      "cells": 133,
+      "flops": 24,
+      "firmware": {
+        "samples": 123,
+        "retired": 17,
+        "waits": 7,
+        "reads": 6,
+        "writes": 3,
+        "irq_edges": [
+          25,
+          79
+        ],
+        "ram": 424,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 62,
+          "SB_DFFESR": 24
+        },
+        "mapped_steps": 403,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 88,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.355,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.371,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.002
+            }
+          },
+          "7": {
+            "logic_cells": 88,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 7.579,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.676,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.608
+            }
+          },
+          "41": {
+            "logic_cells": 88,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.556,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.102,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.316
+            }
+          }
+        }
+      }
+    },
+    "faults": {
+      "fifo_drop_replacement": {
+        "key": "fifo2",
+        "fault": "fifo_drop_replacement",
+        "first_drive": {
+          "step": 6,
+          "original": {
+            "rst": 0,
+            "vi": 1,
+            "di": 49148,
+            "ro": 1
+          },
+          "injected": {
+            "rst": 0,
+            "vi": 0,
+            "di": 49148,
+            "ro": 1
+          }
+        },
+        "step": 8,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 49148,
+        "actual": 100027,
+        "instance": "testbench.uut",
+        "check": "tb.sv:35:25",
+        "restored_steps": 256
+      },
+      "arb_false_ready": {
+        "key": "arb1",
+        "fault": "arb_false_ready",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 2,
+            "ro": 1
+          }
+        },
+        "step": 2,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "arb_swap_requests": {
+        "key": "arb1",
+        "fault": "arb_swap_requests",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "ro": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "mac_unsigned_xa": {
+        "key": "mac1",
+        "fault": "mac_unsigned_xa",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 262144
+          },
+          "injected": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 131072
+          }
+        },
+        "step": 7,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 16,
+        "actual": 2032,
+        "instance": "testbench.uut",
+        "check": "tb.sv:32:25",
+        "restored_steps": 256
+      },
+      "mac_late_valid": {
+        "key": "mac1",
+        "fault": "mac_late_valid",
+        "first_drive": {
+          "step": 0,
+          "original": {
+            "rst": 1,
+            "en": 1,
+            "vi": 1,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          },
+          "injected": {
+            "rst": 1,
+            "en": 1,
+            "vi": 0,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          }
+        },
+        "step": 2,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:31:21",
+        "restored_steps": 256
+      },
+      "cdc_lost_ready": {
+        "key": "cdc",
+        "fault": "cdc_lost_ready",
+        "first_drive": {
+          "step": 30,
+          "original": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 1
+          },
+          "injected": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 0
+          }
+        },
+        "step": 30,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:21",
+        "restored_steps": 1536,
+        "events": [
+          "send 16",
+          "receive 30",
+          "receive 40"
+        ]
+      },
+      "array_column_major": {
+        "key": "array1",
+        "fault": "array_column_major",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "lhs": 8,
+            "rhs": 32768,
+            "col": 0
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 8,
+            "col": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "array_column_alias": {
+        "key": "array1",
+        "fault": "array_column_alias",
+        "first_drive": {
+          "step": 35,
+          "original": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 5
+          },
+          "injected": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 0
+          }
+        },
+        "step": 35,
+        "phase": "pre",
+        "signal": "picked",
+        "expected": 0,
+        "actual": 1618274,
+        "instance": "testbench.uut",
+        "check": "tb.sv:29:45",
+        "restored_steps": 166
+      },
+      "array_drop_last_b": {
+        "key": "array1",
+        "fault": "array_drop_last_b",
+        "first_drive": {
+          "step": 9,
+          "original": {
+            "lhs": 8,
+            "rhs": 134217728,
+            "col": 4
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 0,
+            "col": 4
+          }
+        },
+        "step": 9,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 268435456,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "bus_address_alias": {
+        "key": "bus1",
+        "fault": "bus_address_alias",
+        "first_drive": {
+          "step": 147,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 128,
+            "wd": 128,
+            "allow": 1
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 0,
+            "wd": 128,
+            "allow": 1
+          }
+        },
+        "step": 211,
+        "phase": "pre",
+        "signal": "err",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:34:39",
+        "restored_steps": 403
+      },
+      "bus_swap_controls": {
+        "key": "bus1",
+        "fault": "bus_swap_controls",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 1,
+            "addr": 64,
+            "wd": 17,
+            "allow": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 64,
+            "wd": 17,
+            "allow": 1
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "ack",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:39",
+        "restored_steps": 403
+      }
+    }
+  },
+  "spinal": {
+    "fifo0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 55,
+      "flops": 18,
+      "device": {
+        "cells": {
+          "SB_LUT4": 26,
+          "SB_DFFESR": 18
+        },
+        "mapped_steps": 256,
+        "pins": 22,
+        "routes": {
+          "1": {
+            "logic_cells": 36,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 230.203,
+                "period_ns": 4.344,
+                "slack_ns": 15.656
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.397,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.573
+            }
+          },
+          "7": {
+            "logic_cells": 36,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 262.329,
+                "period_ns": 3.812,
+                "slack_ns": 16.188
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.966,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.321
+            }
+          },
+          "41": {
+            "logic_cells": 36,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.27,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.904
+            }
+          }
+        }
+      }
+    },
+    "fifo1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 132,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 63,
+          "SB_DFFESR": 53
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 150.512,
+                "period_ns": 6.644,
+                "slack_ns": 13.356
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.157,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.291
+            }
+          },
+          "7": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 146.8,
+                "period_ns": 6.812,
+                "slack_ns": 13.188
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.35,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.982
+            }
+          },
+          "41": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 149.12,
+                "period_ns": 6.706,
+                "slack_ns": 13.294
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.267,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.854
+            }
+          }
+        }
+      }
+    },
+    "fifo2": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 133,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 63,
+          "SB_DFFESR": 53
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 163.319,
+                "period_ns": 6.123,
+                "slack_ns": 13.877
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.074,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.096,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.066
+            }
+          },
+          "7": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 152.439,
+                "period_ns": 6.56,
+                "slack_ns": 13.44
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.397,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.598,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.01
+            }
+          },
+          "41": {
+            "logic_cells": 82,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 151.953,
+                "period_ns": 6.581,
+                "slack_ns": 13.419
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.789,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.021,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.381
+            }
+          }
+        }
+      }
+    },
+    "mac0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 194,
+      "flops": 8,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 8,
+          "SB_CARRY": 4
+        },
+        "mapped_steps": 256,
+        "pins": 33,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.653,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.651
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.232,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.748
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.983,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.567
+            }
+          }
+        }
+      }
+    },
+    "mac1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 579,
+      "flops": 24,
+      "device": {
+        "cells": {
+          "SB_DFFESR": 24,
+          "SB_LUT4": 228,
+          "SB_CARRY": 9
+        },
+        "mapped_steps": 256,
+        "pins": 53,
+        "routes": {
+          "1": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.398,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.018
+            }
+          },
+          "7": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 13.105,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.657
+            }
+          },
+          "41": {
+            "logic_cells": 243,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.552,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.333
+            }
+          }
+        }
+      }
+    },
+    "arb0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 34,
+      "flops": 3,
+      "device": {
+        "cells": {
+          "SB_LUT4": 8,
+          "SB_DFFESR": 3,
+          "SB_CARRY": 1
+        },
+        "mapped_steps": 256,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 206.868,
+                "period_ns": 4.834,
+                "slack_ns": 15.166
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.976,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.015,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.795
+            }
+          },
+          "7": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 206.868,
+                "period_ns": 4.834,
+                "slack_ns": 15.166
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.284,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.015,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.97
+            }
+          },
+          "41": {
+            "logic_cells": 13,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 216.591,
+                "period_ns": 4.617,
+                "slack_ns": 15.383
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 5.588,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.798,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.407
+            }
+          }
+        }
+      }
+    },
+    "arb1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 124,
+      "flops": 7,
+      "device": {
+        "cells": {
+          "SB_LUT4": 41,
+          "SB_CARRY": 8,
+          "SB_DFFESR": 7
+        },
+        "mapped_steps": 256,
+        "pins": 13,
+        "routes": {
+          "1": {
+            "logic_cells": 46,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 123.411,
+                "period_ns": 8.103,
+                "slack_ns": 11.897
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 6.191,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.604,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 7.69
+            }
+          },
+          "7": {
+            "logic_cells": 46,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 128.403,
+                "period_ns": 7.788,
+                "slack_ns": 12.212
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 7.296,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.817,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 7.267
+            }
+          },
+          "41": {
+            "logic_cells": 46,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 120.192,
+                "period_ns": 8.32,
+                "slack_ns": 11.68
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 8.052,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.445,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 7.927
+            }
+          }
+        }
+      }
+    },
+    "cdc": {
+      "steps": 1536,
+      "net_steps": 1536,
+      "cells": 24,
+      "flops": 14,
+      "synchronizers": {
+        "clk_src_cross": 2,
+        "clk_src_release": 1,
+        "clk_dst_release": 1,
+        "clk_dst_cross": 2
+      },
+      "device": {
+        "cells": {
+          "SB_DFFER": 10,
+          "SB_LUT4": 14,
+          "SB_DFFR": 4
+        },
+        "mapped_steps": 1536,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 29,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 296.033,
+                "period_ns": 3.378,
+                "slack_ns": 16.622
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 266.738,
+                "period_ns": 3.749,
+                "slack_ns": 16.251
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 4.521,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.383,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.97,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.836
+            }
+          },
+          "7": {
+            "logic_cells": 29,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 246.063,
+                "period_ns": 4.064,
+                "slack_ns": 15.936
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 246.063,
+                "period_ns": 4.064,
+                "slack_ns": 15.936
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 4.765,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 4.765,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.655,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.655
+            }
+          },
+          "41": {
+            "logic_cells": 29,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 270.783,
+                "period_ns": 3.693,
+                "slack_ns": 16.307
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 255.232,
+                "period_ns": 3.918,
+                "slack_ns": 16.082
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.216,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.812,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.78,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.115
+            }
+          }
+        }
+      }
+    },
+    "array0": {
+      "steps": 168,
+      "net_steps": 168,
+      "cells": 1570,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 673,
+          "SB_CARRY": 112
+        },
+        "mapped_steps": 168,
+        "pins": 288,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      }
+    },
+    "array1": {
+      "steps": 166,
+      "net_steps": 166,
+      "cells": 1478,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 614,
+          "SB_CARRY": 105
+        },
+        "mapped_steps": 166,
+        "pins": 268,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      }
+    },
+    "bus0": {
+      "steps": 397,
+      "net_steps": 397,
+      "cells": 91,
+      "flops": 16,
+      "firmware": {
+        "samples": 89,
+        "retired": 12,
+        "waits": 4,
+        "reads": 4,
+        "writes": 2,
+        "irq_edges": [
+          20,
+          51
+        ],
+        "ram": 219,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 38,
+          "SB_DFFESR": 16
+        },
+        "mapped_steps": 397,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 56,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.282,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.201,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.736
+            }
+          },
+          "7": {
+            "logic_cells": 56,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.158,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.907,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.873
+            }
+          },
+          "41": {
+            "logic_cells": 56,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.173,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.756,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.253
+            }
+          }
+        }
+      }
+    },
+    "bus1": {
+      "steps": 403,
+      "net_steps": 403,
+      "cells": 130,
+      "flops": 24,
+      "firmware": {
+        "samples": 123,
+        "retired": 17,
+        "waits": 7,
+        "reads": 6,
+        "writes": 3,
+        "irq_edges": [
+          25,
+          79
+        ],
+        "ram": 424,
+        "errors": 1,
+        "fault": 5
+      },
+      "device": {
+        "cells": {
+          "SB_LUT4": 60,
+          "SB_DFFESR": 24
+        },
+        "mapped_steps": 403,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.305,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.605,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.518
+            }
+          },
+          "7": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 8.27,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.926,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.979
+            }
+          },
+          "41": {
+            "logic_cells": 86,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.994,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.698,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.989
+            }
+          }
+        }
+      }
+    },
+    "faults": {
+      "fifo_drop_replacement": {
+        "key": "fifo2",
+        "fault": "fifo_drop_replacement",
+        "first_drive": {
+          "step": 6,
+          "original": {
+            "rst": 0,
+            "vi": 1,
+            "di": 49148,
+            "ro": 1
+          },
+          "injected": {
+            "rst": 0,
+            "vi": 0,
+            "di": 49148,
+            "ro": 1
+          }
+        },
+        "step": 8,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 49148,
+        "actual": 100027,
+        "instance": "testbench.uut",
+        "check": "tb.sv:35:25",
+        "restored_steps": 256
+      },
+      "arb_false_ready": {
+        "key": "arb1",
+        "fault": "arb_false_ready",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 2,
+            "ro": 1
+          }
+        },
+        "step": 2,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "arb_swap_requests": {
+        "key": "arb1",
+        "fault": "arb_swap_requests",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "ro": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "mac_unsigned_xa": {
+        "key": "mac1",
+        "fault": "mac_unsigned_xa",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 262144
+          },
+          "injected": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 131072
+          }
+        },
+        "step": 7,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 16,
+        "actual": 2032,
+        "instance": "testbench.uut",
+        "check": "tb.sv:32:25",
+        "restored_steps": 256
+      },
+      "mac_late_valid": {
+        "key": "mac1",
+        "fault": "mac_late_valid",
+        "first_drive": {
+          "step": 0,
+          "original": {
+            "rst": 1,
+            "en": 1,
+            "vi": 1,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          },
+          "injected": {
+            "rst": 1,
+            "en": 1,
+            "vi": 0,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          }
+        },
+        "step": 2,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:31:21",
+        "restored_steps": 256
+      },
+      "cdc_lost_ready": {
+        "key": "cdc",
+        "fault": "cdc_lost_ready",
+        "first_drive": {
+          "step": 30,
+          "original": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 1
+          },
+          "injected": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 0
+          }
+        },
+        "step": 30,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:21",
+        "restored_steps": 1536,
+        "events": [
+          "send 16",
+          "receive 30",
+          "receive 40"
+        ]
+      },
+      "array_column_major": {
+        "key": "array1",
+        "fault": "array_column_major",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "lhs": 8,
+            "rhs": 32768,
+            "col": 0
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 8,
+            "col": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "array_column_alias": {
+        "key": "array1",
+        "fault": "array_column_alias",
+        "first_drive": {
+          "step": 35,
+          "original": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 5
+          },
+          "injected": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 0
+          }
+        },
+        "step": 35,
+        "phase": "pre",
+        "signal": "picked",
+        "expected": 0,
+        "actual": 1618274,
+        "instance": "testbench.uut",
+        "check": "tb.sv:29:45",
+        "restored_steps": 166
+      },
+      "array_drop_last_b": {
+        "key": "array1",
+        "fault": "array_drop_last_b",
+        "first_drive": {
+          "step": 9,
+          "original": {
+            "lhs": 8,
+            "rhs": 134217728,
+            "col": 4
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 0,
+            "col": 4
+          }
+        },
+        "step": 9,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 268435456,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "bus_address_alias": {
+        "key": "bus1",
+        "fault": "bus_address_alias",
+        "first_drive": {
+          "step": 147,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 128,
+            "wd": 128,
+            "allow": 1
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 0,
+            "wd": 128,
+            "allow": 1
+          }
+        },
+        "step": 211,
+        "phase": "pre",
+        "signal": "err",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:34:39",
+        "restored_steps": 403
+      },
+      "bus_swap_controls": {
+        "key": "bus1",
+        "fault": "bus_swap_controls",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 1,
+            "addr": 64,
+            "wd": 17,
+            "allow": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 64,
+            "wd": 17,
+            "allow": 1
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "ack",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:39",
+        "restored_steps": 403
+      }
+    }
+  },
+  "veryl": {
+    "fifo0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 60,
+      "flops": 18,
+      "device": {
+        "cells": {
+          "SB_LUT4": 25,
+          "SB_DFFESR": 16,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 22,
+        "routes": {
+          "1": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.822,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.573
+            }
+          },
+          "7": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.288,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.321
+            }
+          },
+          "41": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.088,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.98
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "fifo1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 137,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 62,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 159.261,
+                "period_ns": 6.279,
+                "slack_ns": 13.721
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.889,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.394
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 153.917,
+                "period_ns": 6.497,
+                "slack_ns": 13.503
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.01,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.853
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 155.087,
+                "period_ns": 6.448,
+                "slack_ns": 13.552
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.058,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.662
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "fifo2": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 138,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 62,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 151.953,
+                "period_ns": 6.581,
+                "slack_ns": 13.419
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.285,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.682,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.864
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 158.028,
+                "period_ns": 6.328,
+                "slack_ns": 13.672
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.735,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.099,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.594
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 156.863,
+                "period_ns": 6.375,
+                "slack_ns": 13.625
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.418,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.208,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.807
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "mac0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 194,
+      "flops": 8,
+      "device": {
+        "cells": {
+          "SB_LUT4": 78,
+          "SB_DFFESR": 8,
+          "SB_CARRY": 4
+        },
+        "mapped_steps": 256,
+        "pins": 33,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 10.086,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.651
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.758,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.748
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.001,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.298
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "mac1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 579,
+      "flops": 24,
+      "device": {
+        "cells": {
+          "SB_LUT4": 231,
+          "SB_DFFESR": 24,
+          "SB_CARRY": 9
+        },
+        "mapped_steps": 256,
+        "pins": 53,
+        "routes": {
+          "1": {
+            "logic_cells": 246,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.385,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.333
+            }
+          },
+          "7": {
+            "logic_cells": 246,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.175,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.927
+            }
+          },
+          "41": {
+            "logic_cells": 246,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 626.566,
+                "period_ns": 1.596,
+                "slack_ns": 18.404
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.782,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 3.298
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "arb0": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 23,
+      "flops": 4,
+      "device": {
+        "cells": {
+          "SB_DFFESR": 3,
+          "SB_DFFESS": 1,
+          "SB_LUT4": 12
+        },
+        "mapped_steps": 256,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 16,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 207.426,
+                "period_ns": 4.821,
+                "slack_ns": 15.179
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 6.239,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.424,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.636
+            }
+          },
+          "7": {
+            "logic_cells": 16,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 201.329,
+                "period_ns": 4.967,
+                "slack_ns": 15.033
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 5.351,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.739,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.579
+            }
+          },
+          "41": {
+            "logic_cells": 16,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 201.329,
+                "period_ns": 4.967,
+                "slack_ns": 15.033
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 6.144,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.654,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.457
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "arb1": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 73,
+      "flops": 10,
+      "device": {
+        "cells": {
+          "SB_DFFESR": 9,
+          "SB_DFFESS": 1,
+          "SB_LUT4": 33,
+          "SB_CARRY": 6
+        },
+        "mapped_steps": 256,
+        "pins": 13,
+        "routes": {
+          "1": {
+            "logic_cells": 43,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 85.616,
+                "period_ns": 11.68,
+                "slack_ns": 8.32
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 8.396,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.816,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 11.26
+            }
+          },
+          "7": {
+            "logic_cells": 43,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 85.668,
+                "period_ns": 11.673,
+                "slack_ns": 8.327
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 9.285,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 10.112,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 10.846
+            }
+          },
+          "41": {
+            "logic_cells": 43,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 85.668,
+                "period_ns": 11.673,
+                "slack_ns": 8.327
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 9.84,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 10.429,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 11.084
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 256
+      }
+    },
+    "cdc": {
+      "steps": 1536,
+      "net_steps": 1536,
+      "cells": 24,
+      "flops": 14,
+      "synchronizers": {
+        "clk_dst_release": 1,
+        "clk_dst_cross": 2,
+        "clk_src_release": 1,
+        "clk_src_cross": 2
+      },
+      "device": {
+        "cells": {
+          "SB_DFFER": 10,
+          "SB_LUT4": 8,
+          "SB_DFFR": 4
+        },
+        "mapped_steps": 1536,
+        "pins": 7,
+        "routes": {
+          "1": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 296.033,
+                "period_ns": 3.378,
+                "slack_ns": 16.622
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 270.783,
+                "period_ns": 3.693,
+                "slack_ns": 16.307
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 4.521,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.587,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 3.018,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.346
+            }
+          },
+          "7": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 266.738,
+                "period_ns": 3.749,
+                "slack_ns": 16.251
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 296.033,
+                "period_ns": 3.378,
+                "slack_ns": 16.622
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 4.352,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 4.148,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.655,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.857
+            }
+          },
+          "41": {
+            "logic_cells": 23,
+            "clocks": {
+              "clk_dst$SB_IO_IN_$glb_clk": {
+                "mhz": 270.783,
+                "period_ns": 3.693,
+                "slack_ns": 16.307
+              },
+              "clk_src$SB_IO_IN_$glb_clk": {
+                "mhz": 246.063,
+                "period_ns": 4.064,
+                "slack_ns": 15.936
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk_dst$SB_IO_IN_$glb_clk": 3.909,
+              "<async> → posedge clk_src$SB_IO_IN_$glb_clk": 3.958,
+              "posedge clk_dst$SB_IO_IN_$glb_clk → <async>": 2.115,
+              "posedge clk_src$SB_IO_IN_$glb_clk → <async>": 2.486
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 1536
+      }
+    },
+    "array0": {
+      "steps": 168,
+      "net_steps": 168,
+      "cells": 1563,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 673,
+          "SB_CARRY": 112
+        },
+        "mapped_steps": 168,
+        "pins": 288,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      },
+      "native": {
+        "steps": 168
+      }
+    },
+    "array1": {
+      "steps": 166,
+      "net_steps": 166,
+      "cells": 1471,
+      "flops": 0,
+      "device": {
+        "cells": {
+          "SB_LUT4": 615,
+          "SB_CARRY": 105
+        },
+        "mapped_steps": 166,
+        "pins": 268,
+        "routes": {
+          "1": {
+            "capacity": "SB_IO"
+          },
+          "7": {
+            "capacity": "SB_IO"
+          },
+          "41": {
+            "capacity": "SB_IO"
+          }
+        }
+      },
+      "native": {
+        "steps": 166
+      }
+    },
+    "bus0": {
+      "steps": 397,
+      "net_steps": 397,
+      "cells": 79,
+      "flops": 16,
+      "device": {
+        "cells": {
+          "SB_LUT4": 39,
+          "SB_DFFESR": 16
+        },
+        "mapped_steps": 397,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 57,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.975,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.466,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.344
+            }
+          },
+          "7": {
+            "logic_cells": 57,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.578,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 9.061,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.761
+            }
+          },
+          "41": {
+            "logic_cells": 57,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.397,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.819,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.566
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 397
+      },
+      "firmware": {
+        "samples": 89,
+        "retired": 12,
+        "waits": 4,
+        "reads": 4,
+        "writes": 2,
+        "irq_edges": [
+          20,
+          51
+        ],
+        "ram": 219,
+        "errors": 1,
+        "fault": 5
+      }
+    },
+    "bus1": {
+      "steps": 403,
+      "net_steps": 403,
+      "cells": 111,
+      "flops": 24,
+      "device": {
+        "cells": {
+          "SB_LUT4": 55,
+          "SB_DFFESR": 24
+        },
+        "mapped_steps": 403,
+        "pins": 32,
+        "routes": {
+          "1": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.396,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.922,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.799
+            }
+          },
+          "7": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 9.244,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.83,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.664
+            }
+          },
+          "41": {
+            "logic_cells": 81,
+            "clocks": {},
+            "async_ns": {
+              "<async> → <async>": 8.913,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.348,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.706
+            }
+          }
+        }
+      },
+      "native": {
+        "steps": 403
+      },
+      "firmware": {
+        "samples": 123,
+        "retired": 17,
+        "waits": 7,
+        "reads": 6,
+        "writes": 3,
+        "irq_edges": [
+          25,
+          79
+        ],
+        "ram": 424,
+        "errors": 1,
+        "fault": 5
+      }
+    },
+    "faults": {
+      "fifo_drop_replacement": {
+        "key": "fifo2",
+        "fault": "fifo_drop_replacement",
+        "first_drive": {
+          "step": 6,
+          "original": {
+            "rst": 0,
+            "vi": 1,
+            "di": 49148,
+            "ro": 1
+          },
+          "injected": {
+            "rst": 0,
+            "vi": 0,
+            "di": 49148,
+            "ro": 1
+          }
+        },
+        "step": 8,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 49148,
+        "actual": 100027,
+        "instance": "testbench.uut",
+        "check": "tb.sv:35:25",
+        "restored_steps": 256
+      },
+      "arb_false_ready": {
+        "key": "arb1",
+        "fault": "arb_false_ready",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 2,
+            "ro": 1
+          }
+        },
+        "step": 2,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "arb_swap_requests": {
+        "key": "arb1",
+        "fault": "arb_swap_requests",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 2,
+            "ro": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "ro": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "grant",
+        "expected": 2,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:21:43",
+        "restored_steps": 256
+      },
+      "mac_unsigned_xa": {
+        "key": "mac1",
+        "fault": "mac_unsigned_xa",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 262144
+          },
+          "injected": {
+            "rst": 0,
+            "en": 1,
+            "vi": 1,
+            "xa": 256,
+            "xb": 256,
+            "bias": 131072
+          }
+        },
+        "step": 7,
+        "phase": "post",
+        "signal": "dout",
+        "expected": 16,
+        "actual": 2032,
+        "instance": "testbench.uut",
+        "check": "tb.sv:32:25",
+        "restored_steps": 256
+      },
+      "mac_late_valid": {
+        "key": "mac1",
+        "fault": "mac_late_valid",
+        "first_drive": {
+          "step": 0,
+          "original": {
+            "rst": 1,
+            "en": 1,
+            "vi": 1,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          },
+          "injected": {
+            "rst": 1,
+            "en": 1,
+            "vi": 0,
+            "xa": 105,
+            "xb": 45,
+            "bias": 366118
+          }
+        },
+        "step": 2,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:31:21",
+        "restored_steps": 256
+      },
+      "cdc_lost_ready": {
+        "key": "cdc",
+        "fault": "cdc_lost_ready",
+        "first_drive": {
+          "step": 30,
+          "original": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 1
+          },
+          "injected": {
+            "clk_src": 1,
+            "clk_dst": 1,
+            "rst_n": 1,
+            "vi": 1,
+            "ro": 0
+          }
+        },
+        "step": 30,
+        "phase": "post",
+        "signal": "vo",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:21",
+        "restored_steps": 1536,
+        "events": [
+          "send 16",
+          "receive 30",
+          "receive 40"
+        ]
+      },
+      "array_column_major": {
+        "key": "array1",
+        "fault": "array_column_major",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "lhs": 8,
+            "rhs": 32768,
+            "col": 0
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 8,
+            "col": 0
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "array_column_alias": {
+        "key": "array1",
+        "fault": "array_column_alias",
+        "first_drive": {
+          "step": 35,
+          "original": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 5
+          },
+          "injected": {
+            "lhs": 262143,
+            "rhs": 1073741823,
+            "col": 0
+          }
+        },
+        "step": 35,
+        "phase": "pre",
+        "signal": "picked",
+        "expected": 0,
+        "actual": 1618274,
+        "instance": "testbench.uut",
+        "check": "tb.sv:29:45",
+        "restored_steps": 166
+      },
+      "array_drop_last_b": {
+        "key": "array1",
+        "fault": "array_drop_last_b",
+        "first_drive": {
+          "step": 9,
+          "original": {
+            "lhs": 8,
+            "rhs": 134217728,
+            "col": 4
+          },
+          "injected": {
+            "lhs": 8,
+            "rhs": 0,
+            "col": 4
+          }
+        },
+        "step": 9,
+        "phase": "pre",
+        "signal": "total",
+        "expected": 268435456,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:28:43",
+        "restored_steps": 166
+      },
+      "bus_address_alias": {
+        "key": "bus1",
+        "fault": "bus_address_alias",
+        "first_drive": {
+          "step": 147,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 128,
+            "wd": 128,
+            "allow": 1
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 0,
+            "wd": 128,
+            "allow": 1
+          }
+        },
+        "step": 211,
+        "phase": "pre",
+        "signal": "err",
+        "expected": 1,
+        "actual": 0,
+        "instance": "testbench.uut",
+        "check": "tb.sv:34:39",
+        "restored_steps": 403
+      },
+      "bus_swap_controls": {
+        "key": "bus1",
+        "fault": "bus_swap_controls",
+        "first_drive": {
+          "step": 1,
+          "original": {
+            "rst": 0,
+            "req": 1,
+            "wr": 1,
+            "addr": 64,
+            "wd": 17,
+            "allow": 0
+          },
+          "injected": {
+            "rst": 0,
+            "req": 1,
+            "wr": 0,
+            "addr": 64,
+            "wd": 17,
+            "allow": 1
+          }
+        },
+        "step": 1,
+        "phase": "pre",
+        "signal": "ack",
+        "expected": 0,
+        "actual": 1,
+        "instance": "testbench.uut",
+        "check": "tb.sv:33:39",
+        "restored_steps": 403
+      }
+    }
+  }
+}

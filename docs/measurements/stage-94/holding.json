@@ -1,0 +1,242 @@
+{
+  "fifo0": {
+    "sv": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 58,
+      "flops": 18,
+      "device": {
+        "cells": {
+          "SB_LUT4": 25,
+          "SB_DFFESR": 16,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 22,
+        "routes": {
+          "1": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 246.063,
+                "period_ns": 4.064,
+                "slack_ns": 15.936
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.968,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.211
+            }
+          },
+          "7": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.911,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.988
+            }
+          },
+          "41": {
+            "logic_cells": 35,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 242.307,
+                "period_ns": 4.127,
+                "slack_ns": 15.873
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.64,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.909
+            }
+          }
+        }
+      }
+    },
+    "v": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 58,
+      "flops": 18
+    },
+    "rtlil": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 58,
+      "flops": 18
+    },
+    "gates": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 54,
+      "flops": 18
+    }
+  },
+  "fifo1": {
+    "sv": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 133,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 61,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 163.132,
+                "period_ns": 6.13,
+                "slack_ns": 13.87
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.613,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.741
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 163.319,
+                "period_ns": 6.123,
+                "slack_ns": 13.877
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.503,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.122
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 150.512,
+                "period_ns": 6.644,
+                "slack_ns": 13.356
+              }
+            },
+            "async_ns": {
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.745,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.262
+            }
+          }
+        }
+      }
+    },
+    "v": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 133,
+      "flops": 53
+    },
+    "rtlil": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 133,
+      "flops": 53
+    },
+    "gates": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 129,
+      "flops": 53
+    }
+  },
+  "fifo2": {
+    "sv": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 134,
+      "flops": 53,
+      "device": {
+        "cells": {
+          "SB_LUT4": 61,
+          "SB_DFFESR": 51,
+          "SB_DFFSR": 2
+        },
+        "mapped_steps": 256,
+        "pins": 40,
+        "routes": {
+          "1": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 165.017,
+                "period_ns": 6.06,
+                "slack_ns": 13.94
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.915,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.21,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 5.902
+            }
+          },
+          "7": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 157.853,
+                "period_ns": 6.335,
+                "slack_ns": 13.665
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 3.375,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 6.945,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.431
+            }
+          },
+          "41": {
+            "logic_cells": 80,
+            "clocks": {
+              "clk$SB_IO_IN_$glb_clk": {
+                "mhz": 166.362,
+                "period_ns": 6.011,
+                "slack_ns": 13.989
+              }
+            },
+            "async_ns": {
+              "<async> → <async>": 4.104,
+              "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.069,
+              "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.079
+            }
+          }
+        }
+      }
+    },
+    "v": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 134,
+      "flops": 53
+    },
+    "rtlil": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 134,
+      "flops": 53
+    },
+    "gates": {
+      "steps": 256,
+      "net_steps": 256,
+      "cells": 130,
+      "flops": 53
+    }
+  }
+}
