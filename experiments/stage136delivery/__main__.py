@@ -1,0 +1,87 @@
+"""Pack a local XDL acceptance kit and verify the extracted binary, libraries and examples."""
+
+import argparse
+import json
+from pathlib import Path
+import shutil
+
+from experiments.iteration.standalone import MEMBERS, PUBLIC, RUNTIME, examples, exercise, isolated_run
+from experiments.stage72 import archive, dependencies, digest, encode, install, read_members, require
+from experiments.stage84bom import check_tree
+
+KIT = "xdl-stage136-local-linux-x86_64.tar.gz"
+
+
+def sources():
+    # The directory is intentionally recursive: equally named stream and
+    # word components live in different files. Exclude all other materials.
+    root = Path("stdlib")
+    files = {p for p in root.rglob("*.xdl")}
+    require(len(files) == 41 and all(p.is_file() and p.resolve().is_relative_to(root.resolve())
+                                    for p in files), "expected 41 local standard-library sources")
+    return {str(p): p.read_bytes() for p in files | {root / "catalog.toml"}}
+
+
+def catalog(run):
+    root = ("--std", "--library-root", "stdlib", "--json")
+    report = json.loads(run("catalog", "check", *root))
+    samples = {"std.stream." + name: {"T": "uint[8]"} for name in PUBLIC["std.stream"]}
+    require(report["status"] == "ok" and set(report["keys"]) == set(PUBLIC)
+            and set(report["checked"]) == MEMBERS and report["sources"] == 41
+            and report["samples"] == samples, "unexpected installed signatures or samples")
+    explicit = json.loads(run("catalog", "check", "--catalog", "stdlib/catalog.toml", "--json"))
+    require(report == explicit, "explicit catalog and standard root disagree")
+    fifo = ("catalog", "show", "std.stream.fifo", *root, "--type", "T=sint[17]")
+    run(*fifo, "-P", "D=0", error="E_PARAM")
+    sig = json.loads(run(*fifo, "-P", "D=5"))["signature"]
+    require(sig["inputs"]["src_data"]["type"] == sig["outputs"]["dst_data"]["type"] == "sint[17]"
+            and sig["outputs"]["used"]["width"] == 3, "incorrect specialization after recovery")
+    return dict(keys=report["keys"], sources=report["sources"], samples=samples,
+                fifo_recovery="D=0: E_PARAM; D=5: sint[17], used:uint[3]")
+
+
+def launches(path):
+    """Only bubblewrap and the installed program may run in the traced command chain."""
+    lines = path.read_text().splitlines()
+    expected = (shutil.which("bwrap"), "/xdl")
+    require(lines and len(lines) % 2 == 0, "incomplete process record")
+    for i, line in enumerate(lines):
+        require(f'execve("{expected[i % 2]}",' in line and line.endswith("= 0"), line)
+    return len(lines) // 2
+
+
+def build(compiler, out, static_orc):
+    require(not out.is_relative_to(Path.cwd()), "choose a new output directory outside the repository")
+    out.mkdir(parents=True)
+    files = {"xdl": compiler.read_bytes(), "RIGHTS.md": Path("RIGHTS.md").read_bytes(),
+             "START.md": Path(__file__).with_name("START.md").read_bytes(),
+             "dependencies.json": encode(dependencies()), **sources(), **examples()}
+    package = out / KIT
+    package.write_bytes(archive(files))
+    restored = read_members(package.read_bytes())
+    require(restored == files, "local kit changed during packaging")
+    root = out / "kit"
+    install(restored, root)
+    check_tree(root, files)
+
+    # Record the exact binary and process chain actually used, not just the
+    # semantic version (shared with earlier packages).
+    executable = root / "xdl"
+    trace = out / "exec.log"
+    run = isolated_run(root, executable, runtime=() if static_orc else RUNTIME, trace=trace)
+    report = {"archive": KIT, "channel": "local-acceptance", "compiler_sha256": digest(executable.read_bytes()),
+              "version": run("--version").decode().strip(), "catalog": catalog(run)}
+    report.update(exercise(root, executable, static_orc=static_orc, trace=trace))
+    report["isolated_invocations"] = launches(trace)
+    (out / "report.json").write_bytes(encode(report))
+    print(f"{executable}: {len(report['modules'])} exports in {len(report['designs'])} examples, "
+          f"{report['isolated_invocations']} isolated invocations")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiler", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--static-orc", action="store_true")
+    args = parser.parse_args()
+    build(args.compiler.resolve(strict=True), args.out.resolve(), args.static_orc)

@@ -55,7 +55,7 @@ CASES = {
 RUNTIME = ("libgcc_s.so.1", "libc.so.6", "libm.so.6", "ld-linux-x86-64.so.2")
 
 
-def isolated_run(root, compiler, *, runtime=RUNTIME):
+def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
     prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv"]
     for name in runtime:
         path = Path("/lib/x86_64-linux-gnu") / name
@@ -63,6 +63,10 @@ def isolated_run(root, compiler, *, runtime=RUNTIME):
         prefix += ["--ro-bind", path.resolve(strict=True), f"{dest}/{name}"]
     prefix += ["--ro-bind", compiler, "/xdl", "--ro-bind", root, "/project",
                "--chdir", "/project", "/xdl"]
+
+    if trace is not None:
+        prefix = ["strace", "-f", "-qq", "-A", "-e", "trace=execve,execveat",
+                  "-e", "signal=none", "-o", trace, *prefix]
 
     def run(*args, data=b"", error=None, status=0):
         result = subprocess.run([*prefix, *args], input=data, capture_output=True, timeout=60)
@@ -87,10 +91,10 @@ def check_orc(run, top, stem, rows):
     return len(rows)
 
 
-def check_history(root, compiler):
+def check_history(root, compiler, *, trace=None):
     """Exercise a large kernel, the first error and recovery in one isolated JIT."""
     task = Workload(root / "history", "history")
-    run = isolated_run(task.path, compiler, runtime=())
+    run = isolated_run(task.path, compiler, runtime=(), trace=trace)
     calls = task.calls["orc"]
     fault = json.dumps(task.bad | {"engine": "orc"}).encode() + b"\n"
     requests = calls["source"][0] + calls["first"][0] + calls["long"][0] + fault + calls["reuse"][0]
@@ -119,7 +123,7 @@ def examples():
     return files
 
 
-def exercise(root, compiler, *, static_orc=False):
+def exercise(root, compiler, *, static_orc=False, trace=None):
     """Run the installed examples and replay their actual generated files."""
     if static_orc:
         headers = subprocess.check_output(["readelf", "-W", "-l", "-d", compiler], text=True)
@@ -128,7 +132,7 @@ def exercise(root, compiler, *, static_orc=False):
     report = {}
     orc = {}
     used = set()
-    run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME)
+    run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME, trace=trace)
     for top, (stem, _, imports, paths, *_) in CASES.items():
         rows, artifacts = standard(root, run, top, designs=CASES)
         if static_orc:
@@ -143,7 +147,7 @@ def exercise(root, compiler, *, static_orc=False):
         report[top] = playback(top, rows, artifacts, designs=CASES)
     if static_orc:
         with TemporaryDirectory() as tmp:
-            orc["history"] = check_history(Path(tmp), compiler)
+            orc["history"] = check_history(Path(tmp), compiler, trace=trace)
     require(used == MEMBERS, f"unexpected or missing public modules: {used ^ MEMBERS}")
     result = dict(modules=sorted(used), designs=report)
     if static_orc:
