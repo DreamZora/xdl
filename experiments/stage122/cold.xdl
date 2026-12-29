@@ -1,0 +1,17 @@
+// No edge: each bit selected by mask is an independent uninitialized bit.
+module cold[W: pos = 8](
+    in clk: clock, in rst: bit, in value: uint[W], in mask: uint[W],
+    out count: uint[$uint_bits(W)], out index: uint[$uint_bits(W - 1)], out valid: bit,
+    out magnitude: uint[W], out negative: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg seed: uint[W] = 0
+        inst dut = monitor[W = W](data_in = value | (mask & seed))
+        next seed = seed
+        drive count = dut.count
+        drive index = dut.index
+        drive valid = dut.valid
+        drive magnitude = dut.magnitude
+        drive negative = dut.negative
+    }
+}

@@ -1,0 +1,19 @@
+import counts.coding
+import trial.math
+
+// The previous count of trailing zeroes equals the winning index only when valid.
+module monitor[W: pos = 8](
+    in data_in: uint[W], out count: uint[$uint_bits(W)],
+    out index: uint[$uint_bits(W - 1)], out valid: bit,
+    out magnitude: uint[W], out negative: bit
+) {
+    inst tally = coding.pop_count[W = W](data_in = data_in)
+    inst scan = coding.zero_count[W = W](data_in = data_in)
+    inst absolute = math.magnitude[W = W](data_in = data_in)
+    let present = data_in != 0
+    drive count = tally.count
+    drive index = present ? slice(scan.trailing, $uint_bits(W - 1) - 1, 0) : 0
+    drive valid = present
+    drive magnitude = absolute.magnitude
+    drive negative = absolute.negative
+}

@@ -1,0 +1,1723 @@
+{
+  "faults": {
+    "count": {
+      "restored": 8,
+      "sample": 2
+    },
+    "magnitude": {
+      "restored": 8,
+      "sample": 6
+    },
+    "valid": {
+      "restored": 8,
+      "sample": 2
+    }
+  },
+  "widths": {
+    "1": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {},
+          "gates.raw": {},
+          "interpreter": {},
+          "rtlil.mapped": {},
+          "rtlil.raw": {},
+          "sv.mapped": {},
+          "sv.raw": {},
+          "v.mapped": {},
+          "v.raw": {}
+        },
+        "whole": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 3,
+      "partial": 1,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "index": 1
+          },
+          "gates.raw": {
+            "index": 1
+          },
+          "interpreter": {
+            "index": 1
+          },
+          "rtlil.mapped": {},
+          "rtlil.raw": {
+            "index": 1
+          },
+          "sv.mapped": {},
+          "sv.raw": {
+            "index": 1
+          },
+          "v.mapped": {},
+          "v.raw": {
+            "index": 1
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 3,
+            "depth": 3,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "index": 1
+          },
+          "gates.raw": {
+            "index": 1
+          },
+          "interpreter": {
+            "index": 1
+          },
+          "rtlil.mapped": {
+            "index": 1
+          },
+          "rtlil.raw": {
+            "index": 1
+          },
+          "sv.mapped": {
+            "index": 1
+          },
+          "sv.raw": {
+            "index": 1
+          },
+          "v.mapped": {
+            "index": 1
+          },
+          "v.raw": {
+            "index": 1
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 6,
+            "depth": 2,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 9,
+      "partial": 5,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 1,
+            "index": 1,
+            "magnitude": 1
+          },
+          "gates.raw": {
+            "count": 1,
+            "index": 1,
+            "magnitude": 1
+          },
+          "interpreter": {
+            "count": 2,
+            "index": 1,
+            "magnitude": 3
+          },
+          "rtlil.mapped": {
+            "index": 1,
+            "magnitude": 1
+          },
+          "rtlil.raw": {
+            "count": 2,
+            "index": 1,
+            "magnitude": 3
+          },
+          "sv.mapped": {
+            "index": 1,
+            "magnitude": 1
+          },
+          "sv.raw": {
+            "count": 2,
+            "index": 1,
+            "magnitude": 3
+          },
+          "v.mapped": {
+            "index": 1,
+            "magnitude": 1
+          },
+          "v.raw": {
+            "count": 2,
+            "index": 1,
+            "magnitude": 3
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 3,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 2,
+            "index": 6
+          },
+          "gates.raw": {
+            "count": 2,
+            "index": 6
+          },
+          "interpreter": {
+            "count": 2,
+            "index": 6
+          },
+          "rtlil.mapped": {
+            "count": 2,
+            "index": 6
+          },
+          "rtlil.raw": {
+            "count": 2,
+            "index": 6
+          },
+          "sv.mapped": {
+            "count": 2,
+            "index": 6
+          },
+          "sv.raw": {
+            "count": 2,
+            "index": 6
+          },
+          "v.mapped": {
+            "count": 2,
+            "index": 6
+          },
+          "v.raw": {
+            "count": 2,
+            "index": 6
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 15,
+            "depth": 3,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 3,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 3,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 3,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 27,
+      "partial": 19,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 4,
+            "index": 7,
+            "magnitude": 5
+          },
+          "gates.raw": {
+            "count": 4,
+            "index": 7,
+            "magnitude": 5
+          },
+          "interpreter": {
+            "count": 6,
+            "index": 7,
+            "magnitude": 17
+          },
+          "rtlil.mapped": {
+            "count": 2,
+            "index": 7,
+            "magnitude": 5
+          },
+          "rtlil.raw": {
+            "count": 6,
+            "index": 7,
+            "magnitude": 17
+          },
+          "sv.mapped": {
+            "count": 2,
+            "index": 7,
+            "magnitude": 5
+          },
+          "sv.raw": {
+            "count": 6,
+            "index": 7,
+            "magnitude": 17
+          },
+          "v.mapped": {
+            "count": 2,
+            "index": 7,
+            "magnitude": 5
+          },
+          "v.raw": {
+            "count": 6,
+            "index": 7,
+            "magnitude": 17
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 23,
+            "depth": 5,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 22,
+            "depth": 5,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 22,
+            "depth": 5,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 22,
+            "depth": 5,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "4": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 32,
+            "index": 9
+          },
+          "gates.raw": {
+            "count": 32,
+            "index": 9
+          },
+          "interpreter": {
+            "count": 32,
+            "index": 9
+          },
+          "rtlil.mapped": {
+            "count": 32,
+            "index": 9
+          },
+          "rtlil.raw": {
+            "count": 32,
+            "index": 9
+          },
+          "sv.mapped": {
+            "count": 32,
+            "index": 9
+          },
+          "sv.raw": {
+            "count": 32,
+            "index": 9
+          },
+          "v.mapped": {
+            "count": 32,
+            "index": 9
+          },
+          "v.raw": {
+            "count": 32,
+            "index": 9
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 29,
+            "depth": 4,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 4,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 4,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 4,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 81,
+      "partial": 65,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 52,
+            "index": 9,
+            "magnitude": 19
+          },
+          "gates.raw": {
+            "count": 52,
+            "index": 9,
+            "magnitude": 19
+          },
+          "interpreter": {
+            "count": 66,
+            "index": 9,
+            "magnitude": 75
+          },
+          "rtlil.mapped": {
+            "count": 26,
+            "index": 9,
+            "magnitude": 19
+          },
+          "rtlil.raw": {
+            "count": 66,
+            "index": 9,
+            "magnitude": 75
+          },
+          "sv.mapped": {
+            "count": 26,
+            "index": 9,
+            "magnitude": 19
+          },
+          "sv.raw": {
+            "count": 66,
+            "index": 9,
+            "magnitude": 75
+          },
+          "v.mapped": {
+            "count": 26,
+            "index": 9,
+            "magnitude": 19
+          },
+          "v.raw": {
+            "count": 66,
+            "index": 9,
+            "magnitude": 75
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 88,
+            "index": 42
+          },
+          "gates.raw": {
+            "count": 88,
+            "index": 42
+          },
+          "interpreter": {
+            "count": 88,
+            "index": 42
+          },
+          "rtlil.mapped": {
+            "count": 88,
+            "index": 42
+          },
+          "rtlil.raw": {
+            "count": 88,
+            "index": 42
+          },
+          "sv.mapped": {
+            "count": 88,
+            "index": 42
+          },
+          "sv.raw": {
+            "count": 88,
+            "index": 42
+          },
+          "v.mapped": {
+            "count": 88,
+            "index": 42
+          },
+          "v.raw": {
+            "count": 88,
+            "index": 42
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 43,
+            "depth": 7,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 41,
+            "depth": 7,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 41,
+            "depth": 7,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 41,
+            "depth": 7,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 243,
+      "partial": 211,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 130,
+            "index": 44,
+            "magnitude": 65
+          },
+          "gates.raw": {
+            "count": 130,
+            "index": 44,
+            "magnitude": 65
+          },
+          "interpreter": {
+            "count": 150,
+            "index": 44,
+            "magnitude": 297
+          },
+          "rtlil.mapped": {
+            "count": 64,
+            "index": 44,
+            "magnitude": 65
+          },
+          "rtlil.raw": {
+            "count": 150,
+            "index": 44,
+            "magnitude": 297
+          },
+          "sv.mapped": {
+            "count": 64,
+            "index": 44,
+            "magnitude": 65
+          },
+          "sv.raw": {
+            "count": 150,
+            "index": 44,
+            "magnitude": 297
+          },
+          "v.mapped": {
+            "count": 76,
+            "index": 44,
+            "magnitude": 65
+          },
+          "v.raw": {
+            "count": 150,
+            "index": 44,
+            "magnitude": 297
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 50,
+            "depth": 8,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 47,
+            "depth": 8,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 47,
+            "depth": 8,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 49,
+            "depth": 8,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "6": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 226,
+            "index": 85
+          },
+          "gates.raw": {
+            "count": 226,
+            "index": 85
+          },
+          "interpreter": {
+            "count": 226,
+            "index": 85
+          },
+          "rtlil.mapped": {
+            "count": 226,
+            "index": 85
+          },
+          "rtlil.raw": {
+            "count": 226,
+            "index": 85
+          },
+          "sv.mapped": {
+            "count": 226,
+            "index": 85
+          },
+          "sv.raw": {
+            "count": 226,
+            "index": 85
+          },
+          "v.mapped": {
+            "count": 226,
+            "index": 85
+          },
+          "v.raw": {
+            "count": 226,
+            "index": 85
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 54,
+            "depth": 7,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 51,
+            "depth": 7,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 51,
+            "depth": 7,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 51,
+            "depth": 7,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 729,
+      "partial": 665,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 305,
+            "index": 88,
+            "magnitude": 211
+          },
+          "gates.raw": {
+            "count": 305,
+            "index": 88,
+            "magnitude": 211
+          },
+          "interpreter": {
+            "count": 338,
+            "index": 88,
+            "magnitude": 1103
+          },
+          "rtlil.mapped": {
+            "count": 202,
+            "index": 88,
+            "magnitude": 211
+          },
+          "rtlil.raw": {
+            "count": 338,
+            "index": 88,
+            "magnitude": 1103
+          },
+          "sv.mapped": {
+            "count": 184,
+            "index": 88,
+            "magnitude": 211
+          },
+          "sv.raw": {
+            "count": 338,
+            "index": 88,
+            "magnitude": 1103
+          },
+          "v.mapped": {
+            "count": 184,
+            "index": 88,
+            "magnitude": 211
+          },
+          "v.raw": {
+            "count": 338,
+            "index": 88,
+            "magnitude": 1103
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 57,
+            "depth": 9,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 57,
+            "depth": 8,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 57,
+            "depth": 8,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 57,
+            "depth": 8,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "7": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 642,
+            "index": 204
+          },
+          "gates.raw": {
+            "count": 642,
+            "index": 204
+          },
+          "interpreter": {
+            "count": 642,
+            "index": 204
+          },
+          "rtlil.mapped": {
+            "count": 642,
+            "index": 204
+          },
+          "rtlil.raw": {
+            "count": 642,
+            "index": 204
+          },
+          "sv.mapped": {
+            "count": 642,
+            "index": 204
+          },
+          "sv.raw": {
+            "count": 642,
+            "index": 204
+          },
+          "v.mapped": {
+            "count": 642,
+            "index": 204
+          },
+          "v.raw": {
+            "count": 642,
+            "index": 204
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 66,
+            "depth": 7,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 62,
+            "depth": 7,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 62,
+            "depth": 7,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 62,
+            "depth": 7,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 2187,
+      "partial": 2059,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 794,
+            "index": 211,
+            "magnitude": 665
+          },
+          "gates.raw": {
+            "count": 794,
+            "index": 211,
+            "magnitude": 665
+          },
+          "interpreter": {
+            "count": 854,
+            "index": 211,
+            "magnitude": 3925
+          },
+          "rtlil.mapped": {
+            "count": 582,
+            "index": 211,
+            "magnitude": 665
+          },
+          "rtlil.raw": {
+            "count": 854,
+            "index": 211,
+            "magnitude": 3925
+          },
+          "sv.mapped": {
+            "count": 582,
+            "index": 211,
+            "magnitude": 665
+          },
+          "sv.raw": {
+            "count": 854,
+            "index": 211,
+            "magnitude": 3925
+          },
+          "v.mapped": {
+            "count": 582,
+            "index": 211,
+            "magnitude": 665
+          },
+          "v.raw": {
+            "count": 854,
+            "index": 211,
+            "magnitude": 3925
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 67,
+            "depth": 9,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 66,
+            "depth": 9,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 66,
+            "depth": 9,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 66,
+            "depth": 9,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "8": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 6408,
+            "index": 525
+          },
+          "gates.raw": {
+            "count": 6408,
+            "index": 525
+          },
+          "interpreter": {
+            "count": 6408,
+            "index": 525
+          },
+          "rtlil.mapped": {
+            "count": 6408,
+            "index": 525
+          },
+          "rtlil.raw": {
+            "count": 6408,
+            "index": 525
+          },
+          "sv.mapped": {
+            "count": 6408,
+            "index": 525
+          },
+          "sv.raw": {
+            "count": 6408,
+            "index": 525
+          },
+          "v.mapped": {
+            "count": 6408,
+            "index": 525
+          },
+          "v.raw": {
+            "count": 6408,
+            "index": 525
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 23,
+            "depth": 5,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 38,
+            "depth": 8,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 83,
+            "depth": 8,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 78,
+            "depth": 8,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 78,
+            "depth": 8,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 78,
+            "depth": 8,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 6561,
+      "partial": 6305,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 7770,
+            "index": 543,
+            "magnitude": 2059
+          },
+          "gates.raw": {
+            "count": 7770,
+            "index": 543,
+            "magnitude": 2059
+          },
+          "interpreter": {
+            "count": 8418,
+            "index": 543,
+            "magnitude": 13555
+          },
+          "rtlil.mapped": {
+            "count": 5352,
+            "index": 543,
+            "magnitude": 2059
+          },
+          "rtlil.raw": {
+            "count": 8418,
+            "index": 543,
+            "magnitude": 13555
+          },
+          "sv.mapped": {
+            "count": 5352,
+            "index": 543,
+            "magnitude": 2059
+          },
+          "sv.raw": {
+            "count": 8418,
+            "index": 543,
+            "magnitude": 13555
+          },
+          "v.mapped": {
+            "count": 5352,
+            "index": 543,
+            "magnitude": 2059
+          },
+          "v.raw": {
+            "count": 8418,
+            "index": 543,
+            "magnitude": 13555
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 30,
+            "depth": 7,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 26,
+            "depth": 11,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 21,
+            "depth": 8,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 75,
+            "depth": 9,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 77,
+            "depth": 11,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 77,
+            "depth": 11,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 77,
+            "depth": 11,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "17": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 64,
+            "index": 58
+          },
+          "gates.raw": {
+            "count": 64,
+            "index": 58
+          },
+          "interpreter": {
+            "count": 64,
+            "index": 58
+          },
+          "rtlil.mapped": {
+            "count": 64,
+            "index": 58
+          },
+          "rtlil.raw": {
+            "count": 64,
+            "index": 58
+          },
+          "sv.mapped": {
+            "count": 64,
+            "index": 58
+          },
+          "sv.raw": {
+            "count": 64,
+            "index": 58
+          },
+          "v.mapped": {
+            "count": 64,
+            "index": 58
+          },
+          "v.raw": {
+            "count": 64,
+            "index": 58
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 240,
+            "depth": 15,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 226,
+            "depth": 15,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 226,
+            "depth": 15,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 226,
+            "depth": 15,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 215,
+      "partial": 66,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 165,
+            "index": 84,
+            "magnitude": 2
+          },
+          "gates.raw": {
+            "count": 165,
+            "index": 84,
+            "magnitude": 2
+          },
+          "interpreter": {
+            "count": 232,
+            "index": 84,
+            "magnitude": 395
+          },
+          "rtlil.mapped": {
+            "count": 64,
+            "index": 84,
+            "magnitude": 2
+          },
+          "rtlil.raw": {
+            "count": 232,
+            "index": 84,
+            "magnitude": 395
+          },
+          "sv.mapped": {
+            "count": 64,
+            "index": 84,
+            "magnitude": 2
+          },
+          "sv.raw": {
+            "count": 232,
+            "index": 84,
+            "magnitude": 395
+          },
+          "v.mapped": {
+            "count": 64,
+            "index": 84,
+            "magnitude": 2
+          },
+          "v.raw": {
+            "count": 232,
+            "index": 84,
+            "magnitude": 395
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 208,
+            "depth": 18,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 212,
+            "depth": 17,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 226,
+            "depth": 17,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 220,
+            "depth": 17,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "64": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "index": 192
+          },
+          "gates.raw": {
+            "index": 192
+          },
+          "interpreter": {
+            "index": 192
+          },
+          "rtlil.mapped": {
+            "index": 192
+          },
+          "rtlil.raw": {
+            "index": 192
+          },
+          "sv.mapped": {
+            "index": 192
+          },
+          "sv.raw": {
+            "index": 192
+          },
+          "v.mapped": {
+            "index": 192
+          },
+          "v.raw": {
+            "index": 192
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 312,
+            "depth": 8,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 468,
+            "depth": 20,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 189,
+            "depth": 7,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 1159,
+            "depth": 20,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 912,
+            "depth": 20,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 912,
+            "depth": 20,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 912,
+            "depth": 20,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 544,
+      "partial": 254,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 507,
+            "index": 192,
+            "magnitude": 2
+          },
+          "gates.raw": {
+            "count": 507,
+            "index": 192,
+            "magnitude": 2
+          },
+          "interpreter": {
+            "count": 1014,
+            "index": 192,
+            "magnitude": 5988
+          },
+          "rtlil.mapped": {
+            "index": 192,
+            "magnitude": 2
+          },
+          "rtlil.raw": {
+            "count": 1014,
+            "index": 192,
+            "magnitude": 5988
+          },
+          "sv.mapped": {
+            "index": 192,
+            "magnitude": 2
+          },
+          "sv.raw": {
+            "count": 1014,
+            "index": 192,
+            "magnitude": 5988
+          },
+          "v.mapped": {
+            "index": 192,
+            "magnitude": 2
+          },
+          "v.raw": {
+            "count": 1014,
+            "index": 192,
+            "magnitude": 5988
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 304,
+            "depth": 13,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 311,
+            "depth": 26,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 164,
+            "depth": 23,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 713,
+            "depth": 65,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 779,
+            "depth": 26,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 779,
+            "depth": 26,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 779,
+            "depth": 26,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "65": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 384,
+            "index": 334
+          },
+          "gates.raw": {
+            "count": 384,
+            "index": 334
+          },
+          "interpreter": {
+            "count": 384,
+            "index": 334
+          },
+          "rtlil.mapped": {
+            "count": 384,
+            "index": 334
+          },
+          "rtlil.raw": {
+            "count": 384,
+            "index": 334
+          },
+          "sv.mapped": {
+            "count": 384,
+            "index": 334
+          },
+          "sv.raw": {
+            "count": 384,
+            "index": 334
+          },
+          "v.mapped": {
+            "count": 384,
+            "index": 334
+          },
+          "v.raw": {
+            "count": 384,
+            "index": 334
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 320,
+            "depth": 8,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 481,
+            "depth": 23,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 239,
+            "depth": 8,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 1243,
+            "depth": 23,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 1038,
+            "depth": 23,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 1038,
+            "depth": 23,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 1038,
+            "depth": 23,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 551,
+      "partial": 258,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 969,
+            "index": 454,
+            "magnitude": 2
+          },
+          "gates.raw": {
+            "count": 969,
+            "index": 454,
+            "magnitude": 2
+          },
+          "interpreter": {
+            "count": 1420,
+            "index": 454,
+            "magnitude": 6179
+          },
+          "rtlil.mapped": {
+            "count": 384,
+            "index": 454,
+            "magnitude": 2
+          },
+          "rtlil.raw": {
+            "count": 1420,
+            "index": 454,
+            "magnitude": 6179
+          },
+          "sv.mapped": {
+            "count": 384,
+            "index": 454,
+            "magnitude": 2
+          },
+          "sv.raw": {
+            "count": 1420,
+            "index": 454,
+            "magnitude": 6179
+          },
+          "v.mapped": {
+            "count": 384,
+            "index": 454,
+            "magnitude": 2
+          },
+          "v.raw": {
+            "count": 1420,
+            "index": 454,
+            "magnitude": 6179
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 313,
+            "depth": 13,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 369,
+            "depth": 25,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 262,
+            "depth": 30,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 834,
+            "depth": 66,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 972,
+            "depth": 30,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 964,
+            "depth": 30,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 968,
+            "depth": 30,
+            "flops": 0
+          }
+        }
+      }
+    },
+    "129": {
+      "candidate": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 896,
+            "index": 784
+          },
+          "gates.raw": {
+            "count": 896,
+            "index": 784
+          },
+          "interpreter": {
+            "count": 896,
+            "index": 784
+          },
+          "rtlil.mapped": {
+            "count": 896,
+            "index": 784
+          },
+          "rtlil.raw": {
+            "count": 896,
+            "index": 784
+          },
+          "sv.mapped": {
+            "count": 896,
+            "index": 784
+          },
+          "sv.raw": {
+            "count": 896,
+            "index": 784
+          },
+          "v.mapped": {
+            "count": 896,
+            "index": 784
+          },
+          "v.raw": {
+            "count": 896,
+            "index": 784
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 704,
+            "depth": 9,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 989,
+            "depth": 27,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 479,
+            "depth": 9,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 2873,
+            "depth": 27,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 2170,
+            "depth": 27,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 2170,
+            "depth": 27,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 2170,
+            "depth": 27,
+            "flops": 0
+          }
+        }
+      },
+      "inputs": 999,
+      "partial": 514,
+      "previous": {
+        "conservative_bits": {
+          "gates.mapped": {
+            "count": 2251,
+            "index": 1031,
+            "magnitude": 2
+          },
+          "gates.raw": {
+            "count": 2251,
+            "index": 1031,
+            "magnitude": 2
+          },
+          "interpreter": {
+            "count": 3342,
+            "index": 1031,
+            "magnitude": 24643
+          },
+          "rtlil.mapped": {
+            "count": 896,
+            "index": 1031,
+            "magnitude": 2
+          },
+          "rtlil.raw": {
+            "count": 3342,
+            "index": 1031,
+            "magnitude": 24643
+          },
+          "sv.mapped": {
+            "count": 896,
+            "index": 1031,
+            "magnitude": 2
+          },
+          "sv.raw": {
+            "count": 3342,
+            "index": 1031,
+            "magnitude": 24643
+          },
+          "v.mapped": {
+            "count": 896,
+            "index": 1031,
+            "magnitude": 2
+          },
+          "v.raw": {
+            "count": 3342,
+            "index": 1031,
+            "magnitude": 24643
+          }
+        },
+        "separate_sv": {
+          "magnitude": {
+            "combinational": 632,
+            "depth": 15,
+            "flops": 0
+          },
+          "pop_count": {
+            "combinational": 827,
+            "depth": 30,
+            "flops": 0
+          },
+          "priority_encoder": {
+            "combinational": 519,
+            "depth": 38,
+            "flops": 0
+          }
+        },
+        "whole": {
+          "gates": {
+            "combinational": 1667,
+            "depth": 130,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 1798,
+            "depth": 38,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 1982,
+            "depth": 38,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 1798,
+            "depth": 38,
+            "flops": 0
+          }
+        }
+      }
+    }
+  }
+}
