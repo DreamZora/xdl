@@ -26,7 +26,9 @@ macro_rules! commands {
 commands! {
     assist => "Compare complete checked replays with unsaved source changes",
     bind => "deliver logical and physical RTL with optional model verification",
+    clockpaths => "Check synchronizer chains against explicit clock relations",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
+    coverage => "Audit mapped models, routed connectivity and timing coverage",
     editor => "fmt [FILE|-] [--check|--write] | lsp [--project xdl.toml]",
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
     enums => "Generate or verify a decoder and its line map from an encoding table",
@@ -44,6 +46,7 @@ commands! {
     replay => "Check a mapped netlist, pin links and independent event or write observations.",
     resources => "Inventory hardware, compare reports and check optional Yosys budgets",
     rtl_ip => "Inspect external RTL, bind one XDL instance and replay both hardware views",
+    timing => "Export constraints and check mapped endpoint coverage with OpenSTA",
     topology => "Locate generated lines or build an XDL layout from a table",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
     vendor => "Install locked XDL sources offline or explicitly fetch Git commits",
