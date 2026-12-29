@@ -1,0 +1,10 @@
+{
+  "records": {
+    "Sample": {"width": 4, "fields": [["delta", 0, "sint[3]"], ["valid", 3, "bit"]]},
+    "Pair": {"width": 9, "fields": [["lane", 0, "Sample", 2], ["tag", 8, "uint[1]"]]},
+    "Word": {"width": 8, "fields": [["value", 0, "uint[8]"]]}
+  },
+  "interfaces": {
+    "Line": {"forward": "Word"}
+  }
+}

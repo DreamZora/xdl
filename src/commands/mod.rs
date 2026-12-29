@@ -24,6 +24,7 @@ macro_rules! commands {
 }
 
 commands! {
-    enums => "Generate a checked decoder and trace its branches to an encoding table.",
+    enums => "Generate or verify a decoder and its line map from an encoding table",
+    records => "Export fields, generate codecs and verify named instance connections",
     wiring => "Check endpoint intent and generate field layouts",
 }
