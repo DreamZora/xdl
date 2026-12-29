@@ -1,0 +1,16 @@
+module WordOps[W: pos = 3](
+    in a: uint[W], in b: uint[2], in k: uint[3],
+    out full: uint[W + 2], out signed_full: uint[W + 2],
+    out plus: uint[W + 1], out delta: uint[W], out selected: bit,
+    out above_zero: bit, out asr: uint[W], out lsl: uint[W]
+) where W <= 5 {
+    let incv: uint[W] = bit_at(b, 1) ? 1 : 0
+    drive full = umul(a, b)
+    drive signed_full = smul(a, b)
+    drive plus = a +& incv
+    drive delta = a -% incv
+    drive selected = bit_at(shr(a, k), 0)
+    drive above_zero = smul(a, b) > 0
+    drive asr = sar(a, k)
+    drive lsl = shl(a, k)
+}

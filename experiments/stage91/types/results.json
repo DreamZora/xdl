@@ -1,0 +1,240 @@
+{
+  "compilers": {
+    "default": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+    "published": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
+  },
+  "edits": {
+    "bit_vector": {
+      "at": "WordOps.xdl:12:22",
+      "code": "E_TYPE",
+      "message": "expected Uint(1), got Bit in WordOps {\"W\": 3}",
+      "token": "bit_at"
+    },
+    "capture_unused": {
+      "at": "Fold.xdl:6:39",
+      "code": "E_NAME",
+      "message": "unknown or unreadable value mode in Fold {\"N\": 3}",
+      "token": "mode"
+    },
+    "carry": {
+      "at": "WordOps.xdl:10:20",
+      "code": "E_TYPE",
+      "message": "expected Uint(3), got Uint(4) in WordOps {\"W\": 3}",
+      "token": "+&"
+    },
+    "constraint": {
+      "at": "WordOps.xdl:6:3",
+      "code": "E_CONSTRAINT",
+      "message": "W <= 5 failed (6 <= 5) in WordOps {\"W\": 6}",
+      "token": "where"
+    },
+    "direct_field": {
+      "at": "Fold.xdl:20:65",
+      "code": "E_SYNTAX",
+      "message": "expected }, got .",
+      "token": "."
+    },
+    "dynamic_bit": {
+      "at": "WordOps.xdl:12:32",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number, got signal k in WordOps {\"W\": 3}",
+      "token": "k"
+    },
+    "dynamic_count": {
+      "at": "Fold.xdl:13:14",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number, got signal data in Fold {\"N\": 3}",
+      "token": "data"
+    },
+    "dynamic_index": {
+      "at": "Fold.xdl:23:24",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number, got signal data in Fold {\"N\": 3}",
+      "token": "data"
+    },
+    "dynamic_slice": {
+      "at": "WordOps.xdl:12:38",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number, got signal k in WordOps {\"W\": 3}",
+      "token": "k"
+    },
+    "enum_literal": {
+      "at": "Fold.xdl:15:72",
+      "code": "E_TYPE",
+      "message": "expected Mode instead of a raw value in Fold {\"N\": 3}",
+      "token": "2"
+    },
+    "function_width": {
+      "at": "WordOps.xdl:8:20",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number in WordOps {\"W\": 3}",
+      "token": "ident"
+    },
+    "no_width": {
+      "at": "WordOps.xdl:7:27",
+      "code": "E_TYPE",
+      "message": "cannot infer width of two untyped operands of '+%'. Give one operand a hardware type. The result type cannot determine operand widths in WordOps {\"W\": 3}",
+      "token": "+%"
+    },
+    "one_trip": {
+      "at": "Fold.xdl:13:35",
+      "code": "E_NAME",
+      "message": "unknown or unreadable value missing in Fold {\"N\": 3}",
+      "token": "missing"
+    },
+    "packed_pair": {
+      "at": "Fold.xdl:8:16",
+      "code": "E_TYPE",
+      "message": "expected Pair instead of a raw value in Fold {\"N\": 3}",
+      "token": "pack"
+    },
+    "past_end": {
+      "at": "WordOps.xdl:12:22",
+      "code": "E_RANGE",
+      "message": "invalid slice [3:3] of 3 bits in WordOps {\"W\": 3}",
+      "token": "bit_at"
+    },
+    "raw_multiplier": {
+      "at": "WordOps.xdl:9:33",
+      "code": "E_TYPE",
+      "message": "expected hardware data, got a constant without a target width. Use a typed signal or assign the constant to a typed destination in WordOps {\"W\": 3}",
+      "token": "2"
+    },
+    "recursion": {
+      "at": "Fold.xdl:6:8",
+      "code": "E_RECURSION",
+      "message": "recursive function call: update -> update in Fold {\"N\": 3}",
+      "token": "update"
+    },
+    "remainder": {
+      "at": "WordOps.xdl:7:20",
+      "code": "E_DIV",
+      "message": "expected exact division, got 3 / 2 in WordOps {\"W\": 3}",
+      "token": "exact_div"
+    },
+    "selected": {
+      "at": "Fold.xdl:17:46",
+      "code": "E_CONST",
+      "message": "negative elaboration value in Fold {\"N\": 2}",
+      "token": "-"
+    },
+    "signed_type": {
+      "at": "WordOps.xdl:2:11",
+      "code": "E_SYNTAX",
+      "message": "expected clock, reset, bit or uint[width], got sint",
+      "token": "sint"
+    },
+    "skipped": {
+      "ok": true
+    },
+    "static_product": {
+      "at": "WordOps.xdl:8:18",
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number, got signal a in WordOps {\"W\": 3}",
+      "token": "a"
+    },
+    "unparsed": {
+      "at": "Fold.xdl:17:44",
+      "code": "E_SYNTAX",
+      "message": "expected an expression, got ]",
+      "token": "]"
+    },
+    "zero_param": {
+      "at": "WordOps.xdl:1:16",
+      "code": "E_PARAM",
+      "message": "expected positive W, got 0 (default 3) in WordOps {}",
+      "token": "W"
+    },
+    "zero_trip": {
+      "ok": true
+    }
+  },
+  "points": {
+    "Fold": [
+      {
+        "outputs": {
+          "gates": "08a125567b87ccde6de732917cb018bebdcaca1d966ac7de9d37bde818cfa102",
+          "rtlil": "fa91858af475ce38ea817bb585f54b44b58e405895a7ac18496d05e85667edc7",
+          "sv": "9922d1a5390c05449a419531c967403d5428b4918bdaad7304a8c0661e492bba",
+          "v": "cdecb59c62069605f90d000f53256180014814d619e5d832297f80b29ca67a52"
+        },
+        "parameters": {
+          "N": 1
+        },
+        "table": "11cc891dd0ae6b084d28e1274d1a76f2d1d45ebb555d18c99a8fe0fdbad30cf4",
+        "vectors": 8
+      },
+      {
+        "outputs": {
+          "gates": "02f74433aeb2937fbf88e5856741c35e3012fde6a3f6e9eead017c6ac525148e",
+          "rtlil": "fc9b0b1f11ee9f755dc3e75c39d284c2266d463ee20a4ecfb5007c1cb327a8e9",
+          "sv": "24f6fd1d56dc777be0286fc8b2b4496cd3ec4c5c1803c2e427d0fd999e1c4b76",
+          "v": "a19a44117bab1ad202430d041e833a0645d7bfc2e0d52a3866328584d51862d2"
+        },
+        "parameters": {
+          "N": 3
+        },
+        "table": "f53fd327adaf91b9e409375c12069d78a0ec29b6a56037a56698f1d397636c4a",
+        "vectors": 32
+      },
+      {
+        "outputs": {
+          "gates": "a460c3053cc4c33536cf72da455da2e090f31a6e7267b5d369fa597572b6c900",
+          "rtlil": "466fefd229b26394def46b21e0bf2171256368852994c7d95b2d0c2c97816096",
+          "sv": "02e884713020711e87fe3070cdc347000282ec58f3ab3835bfa891d101d23d05",
+          "v": "00a1057c631db0210cb32c5ea113df42cc69907496e3a0fc0421c0b44ab84d89"
+        },
+        "parameters": {
+          "N": 5
+        },
+        "table": "b97af89c086a48e2b2ae93a8a3cf62ad6c977a5c09594339c52487406d8b3e85",
+        "vectors": 128
+      }
+    ],
+    "WordOps": [
+      {
+        "outputs": {
+          "gates": "406390182897ac170fdf229cef91ae94d4e32647b8f760a3f2397d7192f6e49b",
+          "rtlil": "e9e3780562713d8ad41c0d91909e996160e1b54fd718d8abf7d071b7e618b02b",
+          "sv": "6de9e1326cdd5c50f54e82e620cfe0a8fab6e833796495af6fb5b1a5ddaf2f86",
+          "v": "01ec8e71975df048aa54a4516b27545a65660c562f56f91ae63951724e1f10d5"
+        },
+        "parameters": {
+          "W": 1
+        },
+        "table": "bb52c4c7f9e9a976bab57885ad7d2b9e1947fa65848566cdfaff71e3aa3fec2f",
+        "vectors": 64
+      },
+      {
+        "outputs": {
+          "gates": "e440bc20d4692a90d2176791185db1be39ccf460403c369040bb084f472807db",
+          "rtlil": "2b415c59c9abd7636ae379444c25e61c3f7fc9b4f11ae38a6dd9b2a3fa868c9f",
+          "sv": "ffdab59ee813f8f0f630741103ed2baf7d72869a6cfd0e86136718085428bbec",
+          "v": "3c6bd0e76173f57eb9b49ea19a6c7a28f51cd18ae1241d36e55223010c4d5c79"
+        },
+        "parameters": {
+          "W": 3
+        },
+        "table": "60983be93c808639ad3380f31d1fa53d012604aed1b6db6a4788f5f0c74b25df",
+        "vectors": 256
+      },
+      {
+        "outputs": {
+          "gates": "67a1b54e3fb259c7b43af775960ff4ab7399900d1fdf0939ea311e0291f85b3f",
+          "rtlil": "b5ce80d3c6dfcacd66c73ebfcbffe3baab62e3611b6172b40f6b3ea501082097",
+          "sv": "521366724e9b7bb409ac08b2bb7001aca9405499a214c5f89c417c4435b9af84",
+          "v": "c04c428f4877bd9c251b9c5a0bea5196bbcf57f4a068c06ef4e4645ccec55515"
+        },
+        "parameters": {
+          "W": 5
+        },
+        "table": "a000bdeb820e1835464980bab327c705666feed9cef4a31c9b5c82e6f7dc3b2d",
+        "vectors": 1024
+      }
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

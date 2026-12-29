@@ -1,0 +1,24 @@
+module Fold[N: pos = 3](in data: uint[N], in mode: Mode,
+    out code: uint[4], out last: bit, out valid: bit) where N <= 5 {
+    enum Mode { Xor, Or, Keep }
+    struct Pair { valid: bit, value: bit }
+    struct Item { op: Mode, pair: Pair }
+    fn update(x: bit, y: bit, op: Mode) -> Pair {
+        let z = op == Mode.Xor ? x ^ y : (op == Mode.Or ? x | y : x)
+        return Pair(value = z, valid = enum_valid(op))
+    }
+    fn make_item(x: bit, y: bit, op: Mode) -> Item {
+        return Item(pair = update(x, y, op), op = op)
+    }
+    for i in N {
+        if i == 0 {
+            let items[i] = make_item(bit_at(data, i), bit_at(data, i), Mode.Keep)
+        } else {
+            let items[i] = make_item(items[i - 1].pair.value, bit_at(data, i), mode)
+        }
+    }
+    let probe = update(bit_at(data, 0), bit_at(data, 0), mode)
+    drive valid = probe.valid
+    drive code = pack(items[N - 1])
+    drive last = items[N - 1].pair.value
+}
