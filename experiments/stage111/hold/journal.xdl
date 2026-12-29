@@ -1,0 +1,26 @@
+module journal(
+    in clk: clock, in rst: bit,
+    in pause: bit, in offer: bit, in sample: uint[8],
+    in refresh: bit, in slot: uint[3],
+    out hit: bit, out value: uint[8],
+    out cursor: uint[3], out committed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg head: uint[3] = 0
+        reg wrapped: bit = 0
+        reg visible: bit = 0
+        reg pushed: bit = 0
+        ram log_data: uint[8] depth 8
+        port saved = read_old(log_data, slot, refresh & !pause)
+        let push = offer & !pause
+        write log_data(head, sample, push)
+        next head = push ? head +% 1 : head
+        next wrapped = wrapped | (push & (head == 7))
+        next visible = refresh & !pause & (wrapped | (slot < head))
+        next pushed = push
+        drive hit = visible
+        drive value = visible ? saved : 0
+        drive cursor = head
+        drive committed = pushed
+    }
+}

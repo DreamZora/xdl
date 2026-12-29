@@ -1,0 +1,5 @@
+{"inputs": {"rst": 1, "put": 0, "dst": 2, "tag": 0, "get": 0, "src": 2}, "expect": {"hit": 0, "value": 0}}
+{"inputs": {"rst": 0, "put": 1, "dst": 2, "tag": 7, "get": 1, "src": 2}, "expect": {"hit": 0, "value": 0}}
+{"inputs": {"rst": 0, "put": 1, "dst": 2, "tag": 9, "get": 1, "src": 2}, "expect": {"hit": 1, "value": 7}}
+{"inputs": {"rst": 0, "put": 0, "dst": 2, "tag": 0, "get": 1, "src": 2}, "expect": {"hit": 1, "value": 9}}
+{"inputs": {"rst": 0, "put": 0, "dst": 2, "tag": 0, "get": 0, "src": 2}, "expect": {"hit": 0, "value": 0}}

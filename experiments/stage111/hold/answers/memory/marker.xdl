@@ -1,0 +1,24 @@
+module marker(
+    in clk: clock, in rst: bit,
+    in put: bit, in dst: uint[2], in tag: uint[5],
+    in get: bit, in src: uint[2],
+    out hit: bit, out value: uint[5]
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy0: bit = 0
+        reg busy1: bit = 0
+        reg busy2: bit = 0
+        reg busy3: bit = 0
+        reg valid: bit = 0
+        ram words: uint[5] depth 4
+        port readback = read_old(words, src, get)
+        write words(dst, tag, put)
+        next busy0 = busy0 | (put & (dst == 0))
+        next busy1 = busy1 | (put & (dst == 1))
+        next busy2 = busy2 | (put & (dst == 2))
+        next busy3 = busy3 | (put & (dst == 3))
+        next valid = get & ((src == 0) ? busy0 : ((src == 1) ? busy1 : ((src == 2) ? busy2 : busy3)))
+        drive hit = valid
+        drive value = valid ? readback : 0
+    }
+}

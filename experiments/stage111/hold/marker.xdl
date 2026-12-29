@@ -1,0 +1,19 @@
+module marker(
+    in clk: clock, in rst: bit,
+    in put: bit, in dst: uint[2], in tag: uint[5],
+    in get: bit, in src: uint[2],
+    out hit: bit, out value: uint[5]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[5] = 0
+        reg present: bit = 0
+        reg q: uint[5] = 0
+        reg valid: bit = 0
+        next saved = put ? tag : saved
+        next present = present | put
+        next q = get ? saved : 0
+        next valid = get & present
+        drive hit = valid
+        drive value = valid ? q : 0
+    }
+}

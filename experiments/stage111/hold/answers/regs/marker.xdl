@@ -1,0 +1,31 @@
+module marker(
+    in clk: clock, in rst: bit,
+    in put: bit, in dst: uint[2], in tag: uint[5],
+    in get: bit, in src: uint[2],
+    out hit: bit, out value: uint[5]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved0: uint[5] = 0
+        reg saved1: uint[5] = 0
+        reg saved2: uint[5] = 0
+        reg saved3: uint[5] = 0
+        reg present0: bit = 0
+        reg present1: bit = 0
+        reg present2: bit = 0
+        reg present3: bit = 0
+        reg q: uint[5] = 0
+        reg valid: bit = 0
+        next saved0 = (put & (dst == 0)) ? tag : saved0
+        next saved1 = (put & (dst == 1)) ? tag : saved1
+        next saved2 = (put & (dst == 2)) ? tag : saved2
+        next saved3 = (put & (dst == 3)) ? tag : saved3
+        next present0 = present0 | (put & (dst == 0))
+        next present1 = present1 | (put & (dst == 1))
+        next present2 = present2 | (put & (dst == 2))
+        next present3 = present3 | (put & (dst == 3))
+        next q = (src == 0) ? saved0 : ((src == 1) ? saved1 : ((src == 2) ? saved2 : saved3))
+        next valid = get & ((src == 0) ? present0 : ((src == 1) ? present1 : ((src == 2) ? present2 : present3)))
+        drive hit = valid
+        drive value = valid ? q : 0
+    }
+}
