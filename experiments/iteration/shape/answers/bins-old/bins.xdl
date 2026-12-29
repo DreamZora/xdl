@@ -1,0 +1,10 @@
+module bins(
+    in items: uint[18], in bank: uint[1], in slot: uint[2],
+    out item: uint[3], out valid: bit
+) {
+    let selected: uint[9] = bank == 1 ? slice(items, 17, 9) : slice(items, 8, 0)
+    let z: uint[3] = 0
+    drive item = slot == 0 ? slice(selected, 2, 0) :
+        slot == 1 ? slice(selected, 5, 3) : slot == 2 ? slice(selected, 8, 6) : z
+    drive valid = slot < 3
+}

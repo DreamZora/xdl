@@ -1,0 +1,7 @@
+module badge[T: type](
+    in first: T, in second: T, in take: bit, out chosen: T
+) {
+    struct Person { team: uint[2], desk: uint[2] }
+    enum Shift { A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P }
+    drive chosen = take ? second : first
+}

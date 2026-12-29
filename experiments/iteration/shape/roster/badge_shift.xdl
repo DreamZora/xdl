@@ -1,0 +1,6 @@
+module badge_shift(
+    in first: Shift, in second: Shift, in take: bit, out chosen: Shift
+) {
+    enum Shift { A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P }
+    drive chosen = take ? second : first
+}

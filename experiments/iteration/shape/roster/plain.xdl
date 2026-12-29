@@ -1,0 +1,11 @@
+module seat(
+    in board: uint[60], in row: uint[2], in col: uint[3],
+    out person: uint[4], out hit: bit
+) {
+    let strip: uint[20] = row == 0 ? slice(board, 19, 0) :
+        row == 1 ? slice(board, 39, 20) : row == 2 ? slice(board, 59, 40) : 0
+    drive person = col == 0 ? slice(strip, 3, 0) : col == 1 ? slice(strip, 7, 4) :
+        col == 2 ? slice(strip, 11, 8) : col == 3 ? slice(strip, 15, 12) :
+        col == 4 ? slice(strip, 19, 16) : 0
+    drive hit = (row < 3) & (col < 5)
+}

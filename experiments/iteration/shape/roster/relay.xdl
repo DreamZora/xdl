@@ -1,0 +1,7 @@
+module relay(
+    in current: uint[4], in standby: uint[4], in change: bit,
+    out duty: uint[4], out waiting: uint[4]
+) {
+    drive duty = change ? standby : current
+    drive waiting = change ? current : standby
+}

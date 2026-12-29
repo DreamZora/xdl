@@ -1,0 +1,7 @@
+module filters[T: type](
+    in left: T, in right: T, in right_ok: bit, in reject: bit, out result: T
+) {
+    struct Tag { group: uint[2], odd: bit }
+    enum Event { A, B, C, D, E, F, G, H }
+    drive result = (right_ok & !reject) ? right : left
+}

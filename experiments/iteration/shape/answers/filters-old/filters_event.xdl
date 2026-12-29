@@ -1,0 +1,7 @@
+module filters_event(
+    in left: Event, in right: Event, in right_ok: bit, in reject: bit, out result: Event
+) {
+
+    enum Event { A, B, C, D, E, F, G, H }
+    drive result = (right_ok & !reject) ? right : left
+}

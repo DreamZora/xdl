@@ -1,0 +1,8 @@
+module bins(
+    in items: uint[18], in bank: uint[1], in slot: uint[2],
+    out item: uint[3], out valid: bit
+) {
+    inst found = pick_2d[R = 2, C = 3, W = 3](words = items, row = bank, col = slot)
+    drive item = found.value
+    drive valid = found.valid
+}

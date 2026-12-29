@@ -1,0 +1,8 @@
+module seat(
+    in board: uint[60], in row: uint[2], in col: uint[3],
+    out person: uint[4], out hit: bit
+) {
+    inst found = pick_2d[R = 3, C = 5, W = 4](words = board, row = row, col = col)
+    drive person = found.value
+    drive hit = found.valid
+}

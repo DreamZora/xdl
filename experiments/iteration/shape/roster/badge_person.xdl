@@ -1,0 +1,6 @@
+module badge_person(
+    in first: Person, in second: Person, in take: bit, out chosen: Person
+) {
+    struct Person { team: uint[2], desk: uint[2] }
+    drive chosen = take ? second : first
+}

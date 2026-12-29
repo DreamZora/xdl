@@ -1,0 +1,7 @@
+module filters_tag(
+    in left: Tag, in right: Tag, in right_ok: bit, in reject: bit, out result: Tag
+) {
+    struct Tag { group: uint[2], odd: bit }
+
+    drive result = (right_ok & !reject) ? right : left
+}

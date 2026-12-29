@@ -1,0 +1,41 @@
+{
+  "bins-old": {
+    "start_ns": 1798553523094299612,
+    "finish_ns": 1798553539787481887,
+    "first_exit": 0,
+    "first_diagnostics": []
+  },
+  "bins-new": {
+    "start_ns": 1798553512767520500,
+    "finish_ns": 1798553529466844080,
+    "first_exit": 0,
+    "first_diagnostics": [
+      "../../../stdlib/std/mux.xdl:7:15: NOTICE N_UNVERIFIED_PARAMS: std.coding.mux {\"N\": 2, \"W\": 9} at bins.found.stripe is outside declared verification coverage (N == 1, W == 1 or N == 3, W == 2 or N == 4, W == 8 or N == 16, W == 8 or N == 17, W == 6)",
+      "../../../stdlib/std/mux.xdl:7:15: NOTICE N_UNVERIFIED_PARAMS: std.coding.mux {\"N\": 3, \"W\": 3} at bins.found.lane is outside declared verification coverage (N == 1, W == 1 or N == 3, W == 2 or N == 4, W == 8 or N == 16, W == 8 or N == 17, W == 6)"
+    ]
+  },
+  "filters-old": {
+    "start_ns": 1798553562256570298,
+    "finish_ns": 1798553577263976704,
+    "first_exit": 0,
+    "first_diagnostics": []
+  },
+  "filters-new": {
+    "start_ns": 1798553571657951990,
+    "finish_ns": 1798553587560150294,
+    "first_exit": 0,
+    "first_diagnostics": []
+  },
+  "scales-old": {
+    "start_ns": 1798553733770180283,
+    "finish_ns": 1798553748578556711,
+    "first_exit": 0,
+    "first_diagnostics": []
+  },
+  "scales-new": {
+    "start_ns": 1798553724478206385,
+    "finish_ns": 1798553739228613018,
+    "first_exit": 0,
+    "first_diagnostics": []
+  }
+}

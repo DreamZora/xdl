@@ -1,0 +1,7 @@
+{
+  "top": "scales",
+  "checks": {
+    "scales.unit.gross": ["input", 3, "a"],
+    "scales.unit.adjust": ["input", 3, "b"]
+  }
+}

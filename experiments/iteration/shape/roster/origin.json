@@ -1,0 +1,10 @@
+{
+  "top": "handoff",
+  "checks": {
+    "handoff.route.current": ["input", 4, ["origin", "active"]],
+    "handoff.route.standby": ["input", 4, ["origin", "relief"]],
+    "handoff.route.change": ["input", 1, "reserve"],
+    "handoff.now": ["drive", 4, "route.duty"],
+    "handoff.later": ["drive", 4, "route.waiting"]
+  }
+}

@@ -1,0 +1,6 @@
+module scales(in load: uint[3], in tare: uint[3], out net: uint[3]) {
+    let a = tare
+    let b = load
+    inst unit = weigh(gross = a, adjust = b)
+    drive net = unit.net
+}

@@ -1,0 +1,10 @@
+module handoff(
+    in active: uint[4], in relief: uint[4], in reserve: bit,
+    out now: uint[4], out later: uint[4]
+) {
+    let primary = active
+    let substitute = relief
+    inst route = relay(current = primary, standby = substitute, change = reserve)
+    drive now = route.duty
+    drive later = route.waiting
+}
