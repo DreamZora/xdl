@@ -6,6 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from ..ir import hierarchy
 from ..notices import parameter_notices
 from .session import CompilerSession
 from .syntax import header
@@ -282,9 +283,8 @@ class Workspace:
             if inventory is not None:
                 inventory.update(outputs["sources"])
             if require_module:
-                ir = outputs["ir"]
-                units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
-                if not any(unit["source"] == names[require_module] for unit in units):
+                _, definitions = hierarchy(outputs["ir"])
+                if not any(unit["source"] == names[require_module] for unit in definitions.values()):
                     raise ValueError(f"{require_module}: module body not checked by this top")
             if project and reply["top"] != project.top:
                 raise ValueError(f"expected top {project.top}, got {reply['top']}")

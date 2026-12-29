@@ -1,12 +1,8 @@
 """Index local compile-time names in a module body already accepted by Rust."""
 
-from .syntax import declarations, instance_type
+from .syntax import OPERANDS, declarations, instance_type
 
 
-# Operator and statement tokens that can introduce an expression. Avoid
-# mistaking contextual words (e.g. timing) for same-named user constants.
-OPERANDS = {"=", "(", "[", ",", "?", ":", "!", "+", "-", "*", "/", "&", "|",
-            "^", "==", "!=", "<", ">", "<=", ">=", "+%", "-%", "+&"}
 EXPRESSIONS = OPERANDS | {"where", "in", "if", "return", "depth"}
 
 
@@ -88,6 +84,9 @@ def bindings(text, tokens, module):
         # Never treat a member label, instance type, or argument key as a
         # constant use. The same exclusions apply inside static branches.
         if site in excluded or (prev not in EXPRESSIONS and prev != "->"):
+            continue
+        # A local record may still be named sint; sint[W] is a built-in type.
+        if name == "sint" and following == "[":
             continue
         if following == "(" and name in functions:
             # These are timing declarations, not calls to local functions.

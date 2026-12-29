@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 import re
 import tomllib
 
+from ..ir import hierarchy
+
 
 def require(ok, message):
     if not ok:
@@ -56,17 +58,13 @@ def choose(doc, kinds):
 
 def operations(ir, caps):
     """Count instantiated uses, even when a definition is shared."""
-    if ir["format"] == "xdl-project-v1":
-        top, definitions = ir["top"], ir["definitions"]
-    else:
-        top, definitions = ir["module"], {ir["module"]: ir}
+    top, definitions = hierarchy(ir)
     require(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", top), "invalid top")
     result = {key: [] for key in caps}
     todo = [(top, top)]
     while todo:
         path, symbol = todo.pop()
         unit = definitions[symbol]
-        require(unit["format"] == "xdl-ir-v1", "unknown IR")
         for name, child in unit.get("instances", {}).items():
             todo.append((path+"."+name, child["definition"]))
 

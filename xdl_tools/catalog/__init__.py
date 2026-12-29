@@ -8,6 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import tomllib
 
+from ..ir import SIGNATURE_FORMATS
 from ..project import ProjectError, digest
 from ..project.manifest import library_flags, library_options, validate_library_key
 from ..project.sources import source_graph
@@ -78,7 +79,7 @@ class Selection:
             raise ProjectError("E_SIGNATURE", f"{member}: {result.stderr.decode(errors='replace').strip()}")
         data = json.loads(result.stdout)
         key, name = member.rsplit(".", 1)
-        if (not isinstance(data, dict) or data.get("format") != "xdl-signature-v1"
+        if (not isinstance(data, dict) or data.get("format") not in SIGNATURE_FORMATS
                 or data.get("source") != path or data.get("module") != key.replace(".", "$")+"$$"+name
                 or any(not isinstance(data.get(n), dict) for n in ("inputs", "outputs", "domains", "parameters"))
                 or not isinstance(data.get("constraints"), list)):

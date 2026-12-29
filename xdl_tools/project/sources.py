@@ -7,13 +7,14 @@ from pathlib import Path
 import re
 import subprocess
 
+from ..ir import PROJECT_FORMATS
 from .manifest import ProjectError, digest, library_flags, validate_library_key
 from .scopes import library_bindings, validate_sources
 
 
 def images_match(ir, mapped, declared):
     """Netmaps contain the exact elaborated read set, project locks all bindings."""
-    units = ir["definitions"].values() if ir["format"] == "xdl-project-v1" else (ir,)
+    units = ir["definitions"].values() if ir["format"] in PROJECT_FORMATS else (ir,)
     used = {bank["image"] for unit in units for bank in unit.get("memories", {}).values()
             if bank.get("image")}
     return used <= declared.keys() and mapped == {name: declared[name] for name in used}

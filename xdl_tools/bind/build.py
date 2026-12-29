@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from xdl_tools.extensions import file_digest
+from xdl_tools.ir import PROJECT_FORMATS
 from xdl_tools.project import ProjectError
 from xdl_tools.project.scopes import library_bindings, validate_sources
 from .contract import contract, instance
@@ -45,7 +46,7 @@ def read_project(args, selection):
                     f"{key}: wrong library {path}", "E_CONTRACT")
             members[path] = key + "." + row["name"]
     ir, mapping, rtl = emit("ir"), emit("map"), emit("v")
-    require(ir.get("format") == "xdl-project-v1", "no library instance in project", "E_SELECT")
+    require(ir.get("format") in PROJECT_FORMATS, "no library instance in project", "E_SELECT")
     require(mapping["format"] == "xdl-rtl-map-v1" and mapping["top"] == ir["top"] and
             mapping["definitions"].keys() == ir["definitions"].keys() and
             mapping["outputs"]["v"]["sha256"] == sha256(rtl).hexdigest() and

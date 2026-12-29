@@ -3,6 +3,8 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 import re
 
+from ..ir import hierarchy
+
 
 def mask(width):
     if type(width) is not int or not 1 <= width <= 1_048_576:
@@ -114,12 +116,7 @@ class Graph:
     """Canonical names are rooted instance paths. Node numbers stay definition-local."""
 
     def __init__(self, ir, netmap=None):
-        if ir["format"] == "xdl-ir-v1":
-            self.top, definitions = ir["module"], {ir["module"]: ir}
-        elif ir["format"] == "xdl-project-v1":
-            self.top, definitions = ir["top"], ir["definitions"]
-        else:
-            raise ValueError("expected XDL project or single-definition IR v1")
+        self.top, definitions = hierarchy(ir)
         self.info = {}
         self._connections = {}
         self.incoming = defaultdict(list)
@@ -133,8 +130,8 @@ class Graph:
                 raise ValueError("recursive or oversized hierarchy")
             paths[path] = name
             unit = definitions[name]
-            if unit["format"] != "xdl-ir-v1" or unit["latch"] or len(unit["domains"]) > 1:
-                raise ValueError("expected combinational or single-clock synchronous IR v1")
+            if unit["latch"] or len(unit["domains"]) > 1:
+                raise ValueError("expected combinational or single-clock synchronous IR")
             for domain in unit["domains"].values():
                 edge = domain["edge"]
                 if (edge not in ("rising", "falling") or self.edge not in (None, edge)

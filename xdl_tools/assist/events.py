@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from collections import defaultdict, deque
 
+from xdl_tools.ir import hierarchy
 from xdl_tools.trace import at, mask, operands
 
 
@@ -36,12 +37,7 @@ class EventGraph:
     """Resolve local clock pins through actual control bindings and follow observed events."""
 
     def __init__(self, ir, rows):
-        if ir["format"] == "xdl-ir-v1":
-            self.top, units = ir["module"], {ir["module"]: ir}
-        elif ir["format"] == "xdl-project-v1":
-            self.top, units = ir["top"], ir["definitions"]
-        else:
-            raise ValueError("unsupported IR format")
+        self.top, units = hierarchy(ir)
         self.count = len(rows)
         self.scopes, self.domains = {}, {}
         clocks = {}

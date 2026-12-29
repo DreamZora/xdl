@@ -1,4 +1,5 @@
 """Match an opt-in leaf against the compiler's *elaborated* graph."""
+from ..ir import MODULE_FORMATS
 from .schema import lanes, require
 
 
@@ -74,7 +75,7 @@ def check_stages(block, binding, registers):
 
 
 def contract(block, mapping, binding):
-    check(block["format"] == "xdl-ir-v1" and all(
+    check(block["format"] in MODULE_FORMATS and all(
         block[k] == mapping[k] for k in ("source", "module", "parameters", "at")), "IR and map disagree")
     check(not any(block.get(k) for k in ("instances", "memories", "sync_level", "latch"))
           and not mapping["instances"], "expected a leaf without storage macros or latches")

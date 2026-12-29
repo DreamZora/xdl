@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
+from ..ir import hierarchy
 from . import constants
 from .diagnostics import Workspace
 from .syntax import _tokens, header, instance_type
@@ -71,8 +72,8 @@ class Index:
             raise ValueError(f"ambiguous ownership at {key}")
 
     def _read(self, root, group, sources, ir):
-        if sources["format"] != "xdl-sources-v1" or ir["format"] not in ("xdl-ir-v1", "xdl-project-v1"):
-            raise ValueError("expected XDL source and IR v1")
+        if sources["format"] != "xdl-sources-v1":
+            raise ValueError("expected XDL source inventory v1")
         paths = set()
         for row in sources["files"]:
             path = Path(row["path"]).resolve()
@@ -95,7 +96,7 @@ class Index:
             self._unique(logical, (path, b["key"]), b["local"])
             self.bindings[root, path, b["key"]] = dest
 
-        definitions = ir["definitions"] if ir["format"] == "xdl-project-v1" else {ir["module"]: ir}
+        _, definitions = hierarchy(ir)
         for unit in definitions.values():
             path = Path(unit["source"]).resolve()
             tokens = self.tokens[path]

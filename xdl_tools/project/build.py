@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
+from ..ir import MODULE_FORMATS, PROJECT_FORMATS
 from ..notices import parameter_notices
 from .manifest import ProjectError, digest, encoded, resolve
 
@@ -81,8 +82,10 @@ def _check_image_scope(unit, graph, owners):
 
 def check_boundaries(unit, graph):
     """Check real instance edges, including edges inside private definitions."""
-    if graph.get("format") != "xdl-project-v1":
+    if graph.get("format") in MODULE_FORMATS:
         return
+    if graph.get("format") not in PROJECT_FORMATS:
+        raise ProjectError("E_TOOL", "unsupported project IR format")
     owners = {p: owner for owner in unit.units().values()
               for p in (owner.source, *owner.local_libs)}
 

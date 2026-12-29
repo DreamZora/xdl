@@ -11,6 +11,10 @@ IDENT = r"[A-Za-z_][A-Za-z_0-9]*"
 WORD = rf"(?:{IDENT}|\$[A-Za-z_0-9]*)"
 TOKEN = re.compile(rf'//.*|"[^"]*"?|{WORD}|[0-9][A-Za-z0-9_.]*|[+-]%|\+&|[=!<>]=|->|\S')
 PAIRS = {"(": ")", "[": "]", "{": "}"}
+# Operator and statement tokens that can introduce an expression. Avoid
+# mistaking contextual words (e.g. timing) for same-named user constants.
+OPERANDS = {"=", "(", "[", ",", "?", ":", "!", "+", "-", "*", "/", "&", "|",
+            "^", "==", "!=", "<", ">", "<=", ">=", "+%", "-%", "+&"}
 
 
 def _tokens(lines):
@@ -119,10 +123,14 @@ def format_text(text: str, indent: str = "    ", *, max_chars: int | None = None
                     raise ValueError(f"line {number}: unexpected {word}")
                 if i == 0:
                     depth -= 1
-            # Keep a timing sign adjacent to its quantity, even though the
-            # lexer emits two tokens. Do not bind subtraction in "min - 1".
+            # Keep unary signs adjacent to signed literals and timing quantities.
+            # A binary subtraction (e.g. W - 1) still needs spaces on both sides.
             signed = (i >= 2 and words[i-2] in {"min", "max"} and words[i-1] in {"+", "-"}
                       and re.fullmatch(r"[0-9][0-9_.]*[A-Za-z]+", word))
+            if i and words[i-1] == "-" and re.fullmatch(r"[0-9][0-9_]*", word):
+                after_return = (i >= 2 and words[i-2] == "return"
+                                and (i == 2 or words[i-3] not in OPERANDS))
+                signed = i == 1 or words[i-2] in OPERANDS or after_return
             if i and not signed and _space(words[i - 1], word, bool(pending)):
                 parts.append(" ")
             parts.append(word)

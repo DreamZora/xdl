@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 
+from xdl_tools.ir import MODULE_FORMATS, PROJECT_FORMATS
 from xdl_tools.project.sources import images_match
 
 
@@ -54,7 +55,7 @@ def memory(name, bank, loc, signals):
 
 def inspect(unit, mapped, lines):
     module = unit["module"]
-    if (unit["format"] != "xdl-ir-v1"
+    if (unit["format"] not in MODULE_FORMATS
             or any(unit[k] != mapped[k] for k in ("module", "parameters", "source", "at"))):
         raise ValueError(f"inconsistent definition: {module}")
 
@@ -119,7 +120,7 @@ def inventory(art, files, inputs):
     m, ir = art["netmap"], art["ir"]
     top = m["top"]
     outputs = {t: digest(art[t].encode()) for t in TARGETS}
-    units = ir["definitions"] if ir["format"] == "xdl-project-v1" else {top: ir}
+    units = ir["definitions"] if ir["format"] in PROJECT_FORMATS else {top: ir}
     params = units[top]["parameters"]
     if (m["format"] != "xdl-netmap-v1" or m["sources"] != inputs["sources"]
             or not images_match(ir, m.get("images", {}), inputs["images"])

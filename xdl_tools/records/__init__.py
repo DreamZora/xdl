@@ -54,7 +54,7 @@ def flatten(records, name, root, cache, trail=()):
             children = flatten(records, kind, root, cache, (*trail, name))
             size = records[kind]["width"]
         else:
-            match = re.fullmatch(r"bit|uint\[([1-9][0-9]{0,3})\]", kind)
+            match = re.fullmatch(r"bit|[su]int\[([1-9][0-9]{0,3})\]", kind)
             require(match, at, f"unknown data type {kind!r}")
             size = int(match[1] or 1)
             children = None
