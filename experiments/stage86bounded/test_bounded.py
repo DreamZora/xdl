@@ -50,3 +50,19 @@ class Retention(unittest.TestCase):
         row["raw"] = row["raw"].replace(".a31 ", ".a32 ")
         with self.assertRaisesRegex(ValueError, "incomplete route"):
             budget.verify(data)
+
+    def test_paired_feedback_includes_all_failed_edits_and_tails(self):
+        from ..stage86reuse import EDITS
+        from ..stage86reuse.__main__ import verify
+        from . import PATCH
+
+        report = verify(HERE / "results", patch=PATCH)
+        self.assertTrue(report["passed"])
+        for window in report["windows"]:
+            for system in window["systems"].values():
+                self.assertEqual(set(system["gains"]), set(EDITS))
+                self.assertFalse(system["tail"])
+                self.assertFalse(system["peak_risk"])
+                self.assertEqual(len(system["steps"]), 11)
+                for key in EDITS:
+                    self.assertEqual(system["steps"][key]["cpu"]["status"], "faster")
