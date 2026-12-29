@@ -12,3 +12,34 @@
 - [连续视频](../video/)短集重放解释器和四种输出综合前后，保留窗口错位、梯度错误、漏尾、漏像素、漂移及停顿六种故障。另跑 2,048 帧连续随机灰度流。每帧 7×5，固定随机种子，只有开头复位，加入输入气泡和输出背压。按接受顺序独立计算每个卷积结果，每帧必须实际交付 15 个有效窗口。核实每拍沿前与沿后全部引脚。将倒数第二帧尾部有效交付前的强度期望翻转一位，核对完整正确前缀、首差和还原后整条轨迹。长流单独计为解释器结果。
 
 开发程序试跑、RC2 归档和正式版执行分别计数。历史归档仅作独立预期或对照。
+
+## 从仓库根复查
+
+完整 Git 历史和 Python 3.14 可执行离线复算。验收工具脚本放在本仓库，实际执行取自发行修订的干净检出。程序身份对应[两个重建目录](../release/build.json)。
+
+```sh
+python3 -m unittest discover -s experiments/release_systems -t .
+python3 -m experiments.release_systems.archive
+```
+
+全量新跑需[原系统工具环境](../stage77/README.md)，设置好 `PATH`、`XDL_ECP_ROOT` 和 `XDL_ICE_ROOT`。在两份相同交付包中选用同一个安装位置，指定其兄弟目录 `tree` 为冻结检出。系统重放之间可以并发，避免与独立性能计时重叠。下例按顺序执行，输出放在全新目录。
+
+```sh
+set -eu
+kit="$PWD/target/v1/one"
+work=$(mktemp -d)
+for layer in fpga mcu npu scale stream projects
+do
+    set --
+    if test "$layer" = projects
+    then
+        set -- --orc "$kit/jit/release/xdl"
+    fi
+    python3 -m experiments.release_systems "$layer" --src "$kit/tree" \
+        --dist "$kit/dist" --out "$work" "$@"
+done
+python3 -m experiments.release_systems.archive --src "$kit/tree" --dist "$kit/dist" \
+    --orc "$kit/jit/release/xdl" --work "$work" --archive "$work/evidence"
+```
+
+归档器先核对所有程序、发行清单、驱动版本、实际调用参数与原始结果。MCU 和 NPU 的命令行只将主机路径规范成 `kit/xdl`、本地文件名和 `projects`，另留两份原始结果文件摘要。四种 R8 视图和外设故障保留实际引脚轨迹与位流。长流采用固定输入、首差和完整轨迹摘要，开发程序的[首次实跑](stream-reference.json)只用于核对数据。正式重放时仍从独立卷积模型生成所有输入和预期，逐值检查整条轨迹。
