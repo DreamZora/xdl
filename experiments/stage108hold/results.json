@@ -1,0 +1,707 @@
+{
+  "initial": "initial/dispatch.xdl:13:50: E_RESET: reset used as data in dispatch {\"W\": 5} (end column 53)",
+  "before_edit": {
+    "cycle": 3,
+    "phase": "before",
+    "pins": {
+      "room": {
+        "first": 5,
+        "expected": "0",
+        "observed": "1",
+        "events": 144,
+        "bits": 144
+      }
+    }
+  },
+  "calibration": {
+    "direct": [
+      {
+        "width": 1,
+        "counts": {
+          "cycles": 328,
+          "accepted": 100,
+          "delivered": [
+            97,
+            97
+          ],
+          "cancelled": [
+            3,
+            3
+          ],
+          "replacements": 72,
+          "suspended": 0
+        },
+        "notice": false,
+        "costs": {
+          "sv": {
+            "flops": 6,
+            "combinational": 23,
+            "depth": 6
+          },
+          "v": {
+            "flops": 6,
+            "combinational": 23,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 23,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 21,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 15,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 4
+          },
+          "events": 656,
+          "packed_lc": 21,
+          "setup_ns": 3.441
+        }
+      },
+      {
+        "width": 7,
+        "counts": {
+          "cycles": 328,
+          "accepted": 113,
+          "delivered": [
+            109,
+            111
+          ],
+          "cancelled": [
+            4,
+            2
+          ],
+          "replacements": 81,
+          "suspended": 0
+        },
+        "notice": false,
+        "costs": {
+          "sv": {
+            "flops": 12,
+            "combinational": 35,
+            "depth": 6
+          },
+          "v": {
+            "flops": 12,
+            "combinational": 35,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 12,
+            "combinational": 35,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 12,
+            "combinational": 33,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 27,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 10
+          },
+          "events": 656,
+          "packed_lc": 39,
+          "setup_ns": 4.344
+        }
+      },
+      {
+        "width": 17,
+        "counts": {
+          "cycles": 328,
+          "accepted": 104,
+          "delivered": [
+            100,
+            101
+          ],
+          "cancelled": [
+            4,
+            3
+          ],
+          "replacements": 80,
+          "suspended": 0
+        },
+        "notice": false,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 55,
+            "depth": 6
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 55,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 55,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 53,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 47,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 20
+          },
+          "events": 656,
+          "packed_lc": 69,
+          "setup_ns": 5.437
+        }
+      }
+    ],
+    "library": [
+      {
+        "width": 1,
+        "counts": {
+          "cycles": 328,
+          "accepted": 100,
+          "delivered": [
+            97,
+            97
+          ],
+          "cancelled": [
+            3,
+            3
+          ],
+          "replacements": 72,
+          "suspended": 0
+        },
+        "notice": true,
+        "costs": {
+          "sv": {
+            "flops": 6,
+            "combinational": 28,
+            "depth": 6
+          },
+          "v": {
+            "flops": 6,
+            "combinational": 28,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 28,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 28,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 16,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 4
+          },
+          "events": 656,
+          "packed_lc": 22,
+          "setup_ns": 4.344
+        }
+      },
+      {
+        "width": 7,
+        "counts": {
+          "cycles": 328,
+          "accepted": 113,
+          "delivered": [
+            109,
+            111
+          ],
+          "cancelled": [
+            4,
+            2
+          ],
+          "replacements": 81,
+          "suspended": 0
+        },
+        "notice": true,
+        "costs": {
+          "sv": {
+            "flops": 12,
+            "combinational": 52,
+            "depth": 6
+          },
+          "v": {
+            "flops": 12,
+            "combinational": 52,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 12,
+            "combinational": 52,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 12,
+            "combinational": 52,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 28,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 10
+          },
+          "events": 656,
+          "packed_lc": 40,
+          "setup_ns": 4.344
+        }
+      },
+      {
+        "width": 17,
+        "counts": {
+          "cycles": 328,
+          "accepted": 104,
+          "delivered": [
+            100,
+            101
+          ],
+          "cancelled": [
+            4,
+            3
+          ],
+          "replacements": 80,
+          "suspended": 0
+        },
+        "notice": true,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 92,
+            "depth": 6
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 92,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 92,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 92,
+            "depth": 6
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 48,
+            "SB_DFFSR": 2,
+            "SB_DFFESR": 20
+          },
+          "events": 656,
+          "packed_lc": 70,
+          "setup_ns": 4.751
+        }
+      }
+    ]
+  },
+  "faults": {
+    "swap_ack": {
+      "cycle": 16,
+      "phase": "after",
+      "pins": {
+        "visible": {
+          "first": 32,
+          "expected": "10",
+          "observed": "01",
+          "events": 260,
+          "bits": 520
+        },
+        "meter": {
+          "first": 32,
+          "expected": "0000000000",
+          "observed": "1110001111",
+          "events": 260,
+          "bits": 1341
+        },
+        "audit": {
+          "first": 32,
+          "expected": "0001111111",
+          "observed": "0000000000",
+          "events": 260,
+          "bits": 1341
+        }
+      }
+    },
+    "stale_revision": {
+      "cycle": 3,
+      "phase": "before",
+      "pins": {
+        "audit": {
+          "first": 5,
+          "expected": "1110001110",
+          "observed": "1110001101",
+          "events": 250,
+          "bits": 434
+        }
+      }
+    },
+    "lose_replacement": {
+      "cycle": 3,
+      "phase": "after",
+      "pins": {
+        "visible": {
+          "first": 6,
+          "expected": "11",
+          "observed": "00",
+          "events": 246,
+          "bits": 368
+        },
+        "meter": {
+          "first": 6,
+          "expected": "1010111111",
+          "observed": "0000000000",
+          "events": 238,
+          "bits": 1204
+        },
+        "audit": {
+          "first": 6,
+          "expected": "0111111101",
+          "observed": "0000000000",
+          "events": 250,
+          "bits": 1190
+        }
+      }
+    }
+  },
+  "dispatch": {
+    "library": {
+      "seconds": 16.192201752,
+      "added": 11,
+      "removed": 11,
+      "cases": [
+        {
+          "width": 1,
+          "counts": {
+            "cycles": 328,
+            "accepted": 52,
+            "delivered": [
+              48,
+              50
+            ],
+            "cancelled": [
+              4,
+              2
+            ],
+            "replacements": 40,
+            "suspended": 97
+          },
+          "notice": false,
+          "costs": {
+            "sv": {
+              "flops": 3,
+              "combinational": 20,
+              "depth": 7
+            },
+            "v": {
+              "flops": 3,
+              "combinational": 20,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 3,
+              "combinational": 20,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 3,
+              "combinational": 20,
+              "depth": 7
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 10,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 1
+            },
+            "events": 656,
+            "packed_lc": 13,
+            "setup_ns": 4.183
+          }
+        },
+        {
+          "width": 5,
+          "counts": {
+            "cycles": 328,
+            "accepted": 64,
+            "delivered": [
+              61,
+              61
+            ],
+            "cancelled": [
+              3,
+              3
+            ],
+            "replacements": 56,
+            "suspended": 108
+          },
+          "notice": true,
+          "costs": {
+            "sv": {
+              "flops": 7,
+              "combinational": 36,
+              "depth": 7
+            },
+            "v": {
+              "flops": 7,
+              "combinational": 36,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 7,
+              "combinational": 36,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 7,
+              "combinational": 36,
+              "depth": 7
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 18,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 5
+            },
+            "events": 656,
+            "packed_lc": 25,
+            "setup_ns": 4.344
+          }
+        },
+        {
+          "width": 11,
+          "counts": {
+            "cycles": 328,
+            "accepted": 66,
+            "delivered": [
+              63,
+              63
+            ],
+            "cancelled": [
+              3,
+              3
+            ],
+            "replacements": 52,
+            "suspended": 91
+          },
+          "notice": true,
+          "costs": {
+            "sv": {
+              "flops": 13,
+              "combinational": 60,
+              "depth": 7
+            },
+            "v": {
+              "flops": 13,
+              "combinational": 60,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 13,
+              "combinational": 60,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 13,
+              "combinational": 60,
+              "depth": 7
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 30,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 11
+            },
+            "events": 656,
+            "packed_lc": 43,
+            "setup_ns": 4.344
+          }
+        }
+      ]
+    },
+    "plain": {
+      "seconds": 16.325959699,
+      "added": 13,
+      "removed": 8,
+      "cases": [
+        {
+          "width": 1,
+          "counts": {
+            "cycles": 328,
+            "accepted": 52,
+            "delivered": [
+              48,
+              50
+            ],
+            "cancelled": [
+              4,
+              2
+            ],
+            "replacements": 40,
+            "suspended": 97
+          },
+          "notice": false,
+          "costs": {
+            "sv": {
+              "flops": 3,
+              "combinational": 19,
+              "depth": 10
+            },
+            "v": {
+              "flops": 3,
+              "combinational": 19,
+              "depth": 10
+            },
+            "rtlil": {
+              "flops": 3,
+              "combinational": 19,
+              "depth": 10
+            },
+            "gates": {
+              "flops": 3,
+              "combinational": 19,
+              "depth": 10
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 11,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 1
+            },
+            "events": 656,
+            "packed_lc": 14,
+            "setup_ns": 3.981
+          }
+        },
+        {
+          "width": 5,
+          "counts": {
+            "cycles": 328,
+            "accepted": 64,
+            "delivered": [
+              61,
+              61
+            ],
+            "cancelled": [
+              3,
+              3
+            ],
+            "replacements": 56,
+            "suspended": 108
+          },
+          "notice": false,
+          "costs": {
+            "sv": {
+              "flops": 7,
+              "combinational": 27,
+              "depth": 10
+            },
+            "v": {
+              "flops": 7,
+              "combinational": 27,
+              "depth": 10
+            },
+            "rtlil": {
+              "flops": 7,
+              "combinational": 27,
+              "depth": 10
+            },
+            "gates": {
+              "flops": 7,
+              "combinational": 27,
+              "depth": 10
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 19,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 5
+            },
+            "events": 656,
+            "packed_lc": 26,
+            "setup_ns": 4.344
+          }
+        },
+        {
+          "width": 11,
+          "counts": {
+            "cycles": 328,
+            "accepted": 66,
+            "delivered": [
+              63,
+              63
+            ],
+            "cancelled": [
+              3,
+              3
+            ],
+            "replacements": 52,
+            "suspended": 91
+          },
+          "notice": false,
+          "costs": {
+            "sv": {
+              "flops": 13,
+              "combinational": 39,
+              "depth": 10
+            },
+            "v": {
+              "flops": 13,
+              "combinational": 39,
+              "depth": 10
+            },
+            "rtlil": {
+              "flops": 13,
+              "combinational": 39,
+              "depth": 10
+            },
+            "gates": {
+              "flops": 13,
+              "combinational": 39,
+              "depth": 10
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_LUT4": 31,
+              "SB_DFFSR": 2,
+              "SB_DFFESR": 11
+            },
+            "events": 656,
+            "packed_lc": 44,
+            "setup_ns": 4.183
+          }
+        }
+      ]
+    }
+  }
+}

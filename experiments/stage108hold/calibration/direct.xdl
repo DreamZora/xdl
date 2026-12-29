@@ -1,0 +1,25 @@
+module calibrate[W: pos = 7](
+    in clk: clock, in rst: bit, in active: bit,
+    in offered: bit, in gain: uint[W], in revision: uint[3], in take: uint[2],
+    out room: bit, out visible: uint[2],
+    out meter: uint[W + 3], out audit: uint[W + 3]
+) {
+    sync rising(clk) reset high(rst) {
+        reg reading: uint[W] = 0
+        reg seq: uint[3] = 0
+        reg pending_meter: bit = 0
+        reg pending_audit: bit = 0
+        let meter_waits = pending_meter & !bit_at(take, 0)
+        let audit_waits = pending_audit & !bit_at(take, 1)
+        let open = !meter_waits & !audit_waits
+        let push = offered & open
+        next reading = push ? gain : reading
+        next seq = push ? revision : seq
+        next pending_meter = meter_waits | push
+        next pending_audit = audit_waits | push
+        drive room = active & open
+        drive visible = active ? cat(pending_audit, pending_meter) : 0
+        drive meter = active & pending_meter ? cat(seq, reading) : 0
+        drive audit = active & pending_audit ? cat(reading, seq) : 0
+    }
+}

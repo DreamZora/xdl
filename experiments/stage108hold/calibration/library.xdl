@@ -1,0 +1,22 @@
+import trial.flow
+
+module calibrate[W: pos = 7](
+    in clk: clock, in rst: bit, in active: bit,
+    in offered: bit, in gain: uint[W], in revision: uint[3], in take: uint[2],
+    out room: bit, out visible: uint[2],
+    out meter: uint[W + 3], out audit: uint[W + 3]
+) {
+    sync rising(clk) reset high(rst) {
+        inst fan = flow.broadcast[N = 2, W = W + 3](
+            clk = clk, rst = rst, valid_in = offered,
+            data_in = cat(revision, gain), ready_out = take)
+        let record_a = slice(fan.data_out, W + 2, 0)
+        let record_b = slice(fan.data_out, 2 * (W + 3) - 1, W + 3)
+        let gain_b = slice(record_b, W - 1, 0)
+        let tag_b = slice(record_b, W + 2, W)
+        drive room = active & fan.ready_in
+        drive visible = active ? fan.valid_out : 0
+        drive meter = active ? record_a : 0
+        drive audit = active ? cat(gain_b, tag_b) : 0
+    }
+}
