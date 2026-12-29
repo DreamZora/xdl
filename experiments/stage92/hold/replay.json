@@ -1,0 +1,126 @@
+{
+  "hardware": {
+    "delay": {
+      "gates": {
+        "cones": "218a9fdf250979d1728df518f096aecadf105479700d754c13437d7d76db6ee8",
+        "depth": 15,
+        "ff_bits": 45,
+        "generic": 171,
+        "lut4": 60,
+        "lut_depth": 6
+      },
+      "rtlil": {
+        "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 174,
+        "lut4": 56,
+        "lut_depth": 6
+      },
+      "sv": {
+        "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 174,
+        "lut4": 56,
+        "lut_depth": 6
+      },
+      "v": {
+        "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 174,
+        "lut4": 56,
+        "lut_depth": 6
+      }
+    },
+    "library": {
+      "gates": {
+        "cones": "674bc025b5bcb6cd662f65ebbcb7e66d8f148e5e54bfb89b5a5a417a9fd6be03",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 139,
+        "lut4": 56,
+        "lut_depth": 5
+      },
+      "rtlil": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "sv": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 56,
+        "lut_depth": 5
+      },
+      "v": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 55,
+        "lut_depth": 5
+      }
+    },
+    "mask": {
+      "gates": {
+        "cones": "15a47cae5cba32cbe7ce2ad62d3d4538e71b9fd88a05802ae7215f5d4f7bf580",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 145,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "rtlil": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "sv": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 53,
+        "lut_depth": 5
+      },
+      "v": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 54,
+        "lut_depth": 5
+      }
+    }
+  },
+  "inputs": {
+    "XDelay.xdl": "c4a5eb310df987679686e3e5fcd91d7b2efead6a5910c6d698707b31f26eb949",
+    "XExtend.xdl": "0460ec6547a4b76c70fd29604f4e6ea9bf1c9ec76e44a54d96e0284bf700a21f",
+    "XMaskMerge.xdl": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+    "XNarrow.xdl": "f102c9e4e12e6bad887c8c8a47f4ce82c56a8a319d036b085dafcc01e97e95e0",
+    "XRoundEven.xdl": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1",
+    "XStored.xdl": "21be0a832dae72a7ecfcfa631db4f584ed68870998e3b9c85acbd9d47e188aa7",
+    "bits.xdl": "d859ed9f7ec67b8ee367ee6bb0d2e9d046a14d4d801a65adef0297a76c7b81c8",
+    "flow.xdl": "5b55310425127cf2ac667282b845ee7eb308f152ed181e99e798254096ea9239",
+    "numeric.xdl": "1719bfc2e4cb0d9fa228b7341d20a7ae32de9149b2e1ec14092af66818278f58",
+    "queues.xdl": "28e69f74bfb19f6e03d81b1790201e25e4ee4454116914ac8e23c6a02d063f26"
+  },
+  "original_sha256": "8535d02132154640336f9d5d3a27511e00821e08dc36bb2019471872d1200984",
+  "replays": 84,
+  "samples": 10456,
+  "tools": {
+    "compiler": "b2cb48346dbcce65fd9d3886b63a0ded92197e1046b427e0b460012a8c31f49d",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
