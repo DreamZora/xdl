@@ -9,11 +9,12 @@
 ./xdl examples/native/BlockFold.xdl --sim examples/native/short.jsonl
 ./xdl examples/std/LimitStage.xdl --library-root stdlib --sim examples/std/short.jsonl
 ./xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+./xdl examples/std/conveyor.xdl --library-root stdlib --sim examples/std/conveyor.jsonl
 ./xdl examples/user/Use.xdl --library-root examples/user/libs --sim examples/user/short.jsonl
 ./xdl examples/stage54bind/Bank.xdl --extension examples/stage54bind/local --sim examples/stage54bind/short.jsonl
 ```
 
-依次检查 5、6、10、6、2、4 个采样。去掉库根或扩展目录会收到 `E_IMPORT`。将分频器参数恢复默认值会在第 4 拍报 `E_MISMATCH`，改回 6 后重跑。
+依次检查 5、6、10、6、20、2、4 个采样。去掉库根或扩展目录会收到 `E_IMPORT`。将分频器参数恢复默认值会在第 4 拍报 `E_MISMATCH`，改回 6 后重跑。
 
 ```sh
 ./xdl examples/std/Blend.xdl --library-root stdlib --emit sv > Blend.sv
@@ -22,6 +23,8 @@
 ./xdl examples/std/Blend.xdl --library-root stdlib --emit gates > Blend.gates.il
 ./xdl examples/std/Blend.xdl --library-root stdlib --emit sources
 ```
+
+四级例子 `conveyor.xdl` 依次连接 `skid`、`cut_ready`、`fifo` 和 `sync_fifo`。第 9 拍沿后输入停止就绪，第 12 拍同步复位取消积压，第 15 拍沿后新队首为 167。观察 `hops` 从高到低的三位可知相邻两级之间哪一处握手成立；复位沿不计交付。
 
 ## 从原私有版迁移
 

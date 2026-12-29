@@ -20,12 +20,14 @@ MATERIALS = "xdl-stage103-linux-x86_64-materials.tar.gz"
 CODE = ("Cargo.toml", "Cargo.lock", "build.rs", "src", "examples/*.rs", "RIGHTS.md")
 LOCAL = {
     "README.md": "START.md",
+    "examples/std/conveyor.jsonl": "examples/std/conveyor.jsonl",
     "examples/std/LimitStage.xdl": "examples/std/LimitStage.xdl",
     "examples/user/Use.xdl": "examples/user/Use.xdl",
     "examples/user/libs/demo/logic.xdl": "examples/user/libs/demo/logic.xdl",
     "examples/user/libs/demo/probe.xdl": "examples/user/libs/demo/probe.xdl",
 }
 SHIPPED = {
+    "examples/std/conveyor.xdl": "experiments/stage93/flow/edit/usinglib/first.xdl",
     **{k: k for k in EXAMPLES | {"RIGHTS.md", "examples/std/Blend.xdl", "examples/std/blend.jsonl"}},
     **{k: "experiments/stage103/delivery/" + v for k, v in LOCAL.items()},
     **{k: "experiments/patchkit/" + k for k in ("examples/std/short.jsonl", "examples/user/short.jsonl")},
@@ -33,9 +35,9 @@ SHIPPED = {
 # This is the public interface allowlist, independent of the archive and compiler.
 PUBLIC = {
     "std.bits": ["mask_merge"],
-    "std.flow": ["stored"],
+    "std.flow": ["cut_ready", "skid", "stored"],
     "std.numeric": ["extend", "narrow", "round_even"],
-    "std.queues": ["delay"],
+    "std.queues": ["delay", "fifo", "sync_fifo"],
 }
 CATALOG = "xdl_tools/catalog/std.toml"
 

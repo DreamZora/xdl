@@ -17,6 +17,10 @@ from . import VERSION
 
 
 DESIGNS = {
+    "conveyor": ("conveyor", 20, {"flow", "queues"},
+                 {"a": "skid", "b": "cut_ready", "c": "fifo", "c.storage": "fifo_pair", "d": "sync_fifo"},
+                 dict(clk=1, rst=1, valid_in=1, data_in=8, ready_out=1),
+                 dict(ready_in=1, valid_out=1, data_out=8, hops=3, counts=4)),
     "LimitStage": ("short", 10, {"flow", "numeric"}, {"limit": "narrow", "widen": "extend", "slot": "stored"},
                    dict(clk=1, rst=1, valid_in=1, data_in=9, ready_out=1),
                    dict(ready_in=1, valid_out=1, data_out=11, clipped=1)),
