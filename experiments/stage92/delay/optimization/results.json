@@ -1,0 +1,600 @@
+{
+  "cases": {
+    "probe-127-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 127,
+          "depth": 1,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 127,
+          "depth": 1,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 127,
+          "depth": 1,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 127,
+          "depth": 1,
+          "flops": 128
+        }
+      },
+      "counts": {
+        "accepted": 129,
+        "cancelled": 0,
+        "stalls": 86,
+        "visible": 129
+      },
+      "deps": {},
+      "events": 436,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 218,
+      "params": {
+        "N": 1,
+        "W": 127
+      },
+      "previous": {
+        "orc": "E_TARGET: 256 > 128",
+        "widths": {
+          "shifted": 256,
+          "stages": 128,
+          "widest": 256
+        }
+      },
+      "state_bits": 128,
+      "vectors": "5d8e7b91454297ea8f52855ca5215698c3e1f91e0b495916fbb66b673f472b10",
+      "widths": {
+        "shifted": 128,
+        "stages": 128,
+        "widest": 128
+      }
+    },
+    "probe-128-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 128,
+          "depth": 1,
+          "flops": 129
+        },
+        "rtlil": {
+          "combinational": 128,
+          "depth": 1,
+          "flops": 129
+        },
+        "sv": {
+          "combinational": 128,
+          "depth": 1,
+          "flops": 129
+        },
+        "v": {
+          "combinational": 128,
+          "depth": 1,
+          "flops": 129
+        }
+      },
+      "counts": {
+        "accepted": 130,
+        "cancelled": 0,
+        "stalls": 86,
+        "visible": 130
+      },
+      "deps": {},
+      "events": 438,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": "E_TARGET: 129 > 128",
+      "params": {
+        "N": 1,
+        "W": 128
+      },
+      "previous": {
+        "orc": "E_TARGET: 129 > 128",
+        "widths": {
+          "shifted": 258,
+          "stages": 129,
+          "widest": 258
+        }
+      },
+      "state_bits": 129,
+      "vectors": "257ddf7e1b5d2cfe29d3f5ab1e5ea2868efb3f69cd122ad196358cad3338c86b",
+      "widths": {
+        "shifted": 129,
+        "stages": 129,
+        "widest": 129
+      }
+    },
+    "probe-15-8": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 1,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 1,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 1,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 1,
+          "flops": 128
+        }
+      },
+      "counts": {
+        "accepted": 24,
+        "cancelled": 7,
+        "stalls": 16,
+        "visible": 17
+      },
+      "deps": {},
+      "events": 100,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 50,
+      "params": {
+        "N": 8,
+        "W": 15
+      },
+      "previous": {
+        "orc": "E_TARGET: 144 > 128",
+        "widths": {
+          "shifted": 144,
+          "stages": 128,
+          "widest": 144
+        }
+      },
+      "state_bits": 128,
+      "vectors": "b00fc334486c13fbffee491068f7e406d6b803ed9e17b839a69dc67cbb03ba0b",
+      "widths": {
+        "shifted": 128,
+        "stages": 128,
+        "widest": 128
+      }
+    },
+    "probe-31-4": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 31,
+          "depth": 1,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 31,
+          "depth": 1,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 31,
+          "depth": 1,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 31,
+          "depth": 1,
+          "flops": 128
+        }
+      },
+      "counts": {
+        "accepted": 36,
+        "cancelled": 3,
+        "stalls": 24,
+        "visible": 33
+      },
+      "deps": {},
+      "events": 132,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 66,
+      "params": {
+        "N": 4,
+        "W": 31
+      },
+      "previous": {
+        "orc": "E_TARGET: 160 > 128",
+        "widths": {
+          "shifted": 160,
+          "stages": 128,
+          "widest": 160
+        }
+      },
+      "state_bits": 128,
+      "vectors": "dd63e702cfd5c63432f9c901e17607f067fe4db95391aab481940f6ff25573ed",
+      "widths": {
+        "shifted": 128,
+        "stages": 128,
+        "widest": 128
+      }
+    },
+    "probe-42-3": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 42,
+          "depth": 1,
+          "flops": 129
+        },
+        "rtlil": {
+          "combinational": 42,
+          "depth": 1,
+          "flops": 129
+        },
+        "sv": {
+          "combinational": 42,
+          "depth": 1,
+          "flops": 129
+        },
+        "v": {
+          "combinational": 42,
+          "depth": 1,
+          "flops": 129
+        }
+      },
+      "counts": {
+        "accepted": 46,
+        "cancelled": 2,
+        "stalls": 30,
+        "visible": 44
+      },
+      "deps": {},
+      "events": 162,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": "E_TARGET: 129 > 128",
+      "params": {
+        "N": 3,
+        "W": 42
+      },
+      "previous": {
+        "orc": "E_TARGET: 129 > 128",
+        "widths": {
+          "shifted": 172,
+          "stages": 129,
+          "widest": 172
+        }
+      },
+      "state_bits": 129,
+      "vectors": "4f9614dfd93389cab1108e34bbb8884db8688ee32424e8db9c89ed72988d872f",
+      "widths": {
+        "shifted": 129,
+        "stages": 129,
+        "widest": 129
+      }
+    },
+    "probe-63-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 64
+        },
+        "rtlil": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 64
+        },
+        "sv": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 64
+        },
+        "v": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 64
+        }
+      },
+      "counts": {
+        "accepted": 65,
+        "cancelled": 0,
+        "stalls": 44,
+        "visible": 65
+      },
+      "deps": {},
+      "events": 224,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 112,
+      "params": {
+        "N": 1,
+        "W": 63
+      },
+      "previous": {
+        "orc": 112,
+        "widths": {
+          "shifted": 128,
+          "stages": 64,
+          "widest": 128
+        }
+      },
+      "state_bits": 64,
+      "vectors": "131defad8692c85845ec5684a845ff08fdd829dbd0584193e41c3ffc8b71793a",
+      "widths": {
+        "shifted": 64,
+        "stages": 64,
+        "widest": 64
+      }
+    },
+    "probe-63-2": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 63,
+          "depth": 1,
+          "flops": 128
+        }
+      },
+      "counts": {
+        "accepted": 66,
+        "cancelled": 1,
+        "stalls": 44,
+        "visible": 65
+      },
+      "deps": {},
+      "events": 228,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 114,
+      "params": {
+        "N": 2,
+        "W": 63
+      },
+      "previous": {
+        "orc": "E_TARGET: 192 > 128",
+        "widths": {
+          "shifted": 192,
+          "stages": 128,
+          "widest": 192
+        }
+      },
+      "state_bits": 128,
+      "vectors": "dd95578a82be5119351248d845bde82bda3b4e20a3a6d8d8784359bb184833e1",
+      "widths": {
+        "shifted": 128,
+        "stages": 128,
+        "widest": 128
+      }
+    },
+    "probe-64-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 65
+        },
+        "rtlil": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 65
+        },
+        "sv": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 65
+        },
+        "v": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 65
+        }
+      },
+      "counts": {
+        "accepted": 66,
+        "cancelled": 0,
+        "stalls": 44,
+        "visible": 66
+      },
+      "deps": {},
+      "events": 226,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 113,
+      "params": {
+        "N": 1,
+        "W": 64
+      },
+      "previous": {
+        "orc": "E_TARGET: 130 > 128",
+        "widths": {
+          "shifted": 130,
+          "stages": 65,
+          "widest": 130
+        }
+      },
+      "state_bits": 65,
+      "vectors": "3e094cf106c73f6307cded2cfa08c2c23dce8bd36947ef43b16eb9c3b0631e86",
+      "widths": {
+        "shifted": 65,
+        "stages": 65,
+        "widest": 65
+      }
+    },
+    "probe-64-2": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 130
+        },
+        "rtlil": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 130
+        },
+        "sv": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 130
+        },
+        "v": {
+          "combinational": 64,
+          "depth": 1,
+          "flops": 130
+        }
+      },
+      "counts": {
+        "accepted": 67,
+        "cancelled": 1,
+        "stalls": 44,
+        "visible": 66
+      },
+      "deps": {},
+      "events": 230,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": "E_TARGET: 130 > 128",
+      "params": {
+        "N": 2,
+        "W": 64
+      },
+      "previous": {
+        "orc": "E_TARGET: 130 > 128",
+        "widths": {
+          "shifted": 195,
+          "stages": 130,
+          "widest": 195
+        }
+      },
+      "state_bits": 130,
+      "vectors": "0c35d28a29ca76538e850f2c1f1b6b9eef5447a0a8e0498fa008e9eff4156c5e",
+      "widths": {
+        "shifted": 130,
+        "stages": 130,
+        "widest": 130
+      }
+    },
+    "probe-65-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 66
+        },
+        "rtlil": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 66
+        },
+        "sv": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 66
+        },
+        "v": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 66
+        }
+      },
+      "counts": {
+        "accepted": 67,
+        "cancelled": 0,
+        "stalls": 44,
+        "visible": 67
+      },
+      "deps": {},
+      "events": 228,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 114,
+      "params": {
+        "N": 1,
+        "W": 65
+      },
+      "previous": {
+        "orc": "E_TARGET: 132 > 128",
+        "widths": {
+          "shifted": 132,
+          "stages": 66,
+          "widest": 132
+        }
+      },
+      "state_bits": 66,
+      "vectors": "9c53f69b86f207169de04ef91067d6efda9b88005e31e117eb2fd883a7c9ad3e",
+      "widths": {
+        "shifted": 66,
+        "stages": 66,
+        "widest": 66
+      }
+    }
+  },
+  "compilers": [
+    "b2cb48346dbcce65fd9d3886b63a0ded92197e1046b427e0b460012a8c31f49d",
+    "2bffdfcef4ddc8797ad70f61e6784711926495bac634d846f10b6c55b01589bb"
+  ],
+  "library": "c4a5eb310df987679686e3e5fcd91d7b2efead6a5910c6d698707b31f26eb949",
+  "original": "8e9b9f97e98f82728089b195f30e2cc679ce43484b4ecf9eb0dc8b0e427e6a60"
+}

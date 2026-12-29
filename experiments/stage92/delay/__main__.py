@@ -13,7 +13,12 @@ from experiments.stage7a.runner import check_ports
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang.replay import bench, call, compare, digest, fingerprint, require
 from experiments.stage91.widths.cost import FORMATS, run_xdl
-from . import HERE, LIBRARY, REPORT, ROOT, cases, replace, word
+from . import HERE, LIBRARY, REPORT, ROOT, cases, probe, replace, word
+
+
+OPTIMIZED = HERE / "optimization"
+BOUNDARIES = ((63, 1), (64, 1), (65, 1), (127, 1), (128, 1),
+              (63, 2), (64, 2), (42, 3), (31, 4), (15, 8))
 
 
 def coverage(case):
@@ -150,12 +155,29 @@ def samples_for(work, case):
     return samples, before
 
 
-def compiled(work, cmd, case, samples, before):
+def widths(ir, case, bounded):
+    definitions = ir["definitions"]
+    child = definitions[case.top]["instances"]["line"]["definition"]
+    signals = definitions[child]["signals"]
+    state = signals["stages"]["width"]
+    shifted = signals["shifted"]["width"]
+    widest = max(node["width"] for d in definitions.values() for node in d["nodes"])
+    frame = case.params["W"] + 1
+    require(state == frame * case.params["N"] and shifted == widest == state + (0 if bounded else frame),
+            (case.name, state, shifted, widest))
+    return dict(stages=state, shifted=shifted, widest=widest)
+
+
+def compiled(work, cmd, case, samples, before, bits):
     args = [*cmd, "--sim", "samples.jsonl", "--engine", "orc"]
-    if case.name == "probe-65-2":
+    if bits and bits["widest"] > 128:
+        # An oversized register is diagnosed before any temporary expressions.
+        signal = "stages" if bits["stages"] > 128 else "shifted"
+        width = bits[signal]
         msg = call(work, *args, fails=True)
-        require("E_TARGET: LLVM ORC supports values up to 128 bits, got 132 bits" in msg, msg)
-        return "E_TARGET: 132 > 128"
+        require(f"E_TARGET: LLVM ORC supports values up to 128 bits, got {width} bits" in msg
+                and "NOTICE" not in msg, msg)
+        return f"E_TARGET: {width} > 128"
     lines = run_xdl(work, *args, notice=case.notice).splitlines()
     size = len(samples)
     require(json.loads(lines.pop()) == dict(checked=size, engine="orc", samples=size, status="ok"), case.name)
@@ -180,7 +202,7 @@ def first_failure(work, cmd, case, fault):
     return msg.group()
 
 
-def run_case(exe, orc, library, case):
+def run_case(exe, orc, library, case, bounded=False):
     result = coverage(case)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -200,7 +222,10 @@ def run_case(exe, orc, library, case):
         diff = compare(case.rows, interpreted(work, cmd, case))
         require(not diff, (case.name, diff))
         samples, before = samples_for(work, case)
-        result["orc"] = compiled(work, [orc, *cmd[1:]], case, samples, before)
+        bits = widths(ir, case, bounded) if case.top == "DelayProbe" else None
+        result["orc"] = compiled(work, [orc, *cmd[1:]], case, samples, before, bits)
+        if bits and (case.params["W"], case.params["N"]) in BOUNDARIES:
+            result["widths"] = bits
         result["costs"] = hardware(work, cmd, case)
         changes = mutation(case)
         if changes:
@@ -216,15 +241,30 @@ def run_case(exe, orc, library, case):
     return result
 
 
+def paired(exe, orc, library, case):
+    old = run_case(exe, orc, LIBRARY, case)
+    new = run_case(exe, orc, library, case, True)
+    prior = {key: old.pop(key) for key in ("widths", "orc")}
+    require(old == {k: v for k, v in new.items() if k not in prior}, (case.name, "caller or hardware changed"))
+    return dict(new, previous=prior)
+
+
 def run(exe, orc, library, jobs):
     compilers = [digest(exe), digest(orc)]
     errors = error_cases(exe, library)
     result = dict(compilers=compilers, library=digest(library / "std/XDelay.xdl"), errors=errors,
                   formats=list(FORMATS), cases={})
+    bounded = result["library"] != digest(LIBRARY / "std/XDelay.xdl")
+    if bounded:
+        require(result["library"] == digest(OPTIMIZED / "std/XDelay.xdl"), "unknown XDelay revision")
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        tasks = [(case.name, pool.submit(run_case, exe, orc, library, case)) for case in cases()]
+        tasks = [(case.name, pool.submit(run_case, exe, orc, library, case, bounded)) for case in cases()]
+        extra = [probe(w, n) for w, n in BOUNDARIES] if bounded else []
+        pairs = [(c.name, pool.submit(paired, exe, orc, library, c)) for c in extra]
         for name, task in tasks:
             result["cases"][name] = task.result()
+        if pairs:
+            result["boundary"] = {name: task.result() for name, task in pairs}
     require(compilers == [digest(exe), digest(orc)], "compiler changed during replay")
     return result
 
@@ -239,12 +279,25 @@ def main():
     args = ap.parse_args()
     data = run(args.compiler.resolve(strict=True), (args.orc or args.compiler).resolve(strict=True),
                args.library_root.resolve(strict=True), args.jobs)
-    if args.write:
-        REPORT.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
-    else:
-        previous = json.loads(REPORT.read_bytes())
-        previous["compilers"] = data["compilers"]
-        require(previous == data, "archived results differ")
+    boundary = data.pop("boundary", {})
+    previous = json.loads(REPORT.read_bytes())
+    require(previous["library"] == digest(LIBRARY / "std/XDelay.xdl"), "frozen candidate changed")
+    previous.update(compilers=data["compilers"], library=data["library"])
+    require(previous == data, "archived results differ")
+    if boundary:
+        # All shared observations were checked against the untouched 22-case evidence.
+        # Archive the paired additions only, with a digest of that evidence.
+        delta = dict(compilers=data["compilers"], library=data["library"], original=digest(REPORT), cases=boundary)
+        path = OPTIMIZED / "results.json"
+        if args.write:
+            path.write_text(json.dumps(delta, sort_keys=True, indent=2) + "\n")
+        else:
+            expected = json.loads(path.read_bytes())
+            expected["compilers"] = data["compilers"]
+            require(expected == delta, "paired results differ")
+        data["cases"].update(boundary)
+    elif args.write:
+        ap.error("frozen results are read-only; select the optimized root with --library-root")
     records = data["cases"].values()
     passed = sum(type(v["orc"]) is int for v in records)
     print(len(records), "cases,", sum(v["events"] for v in records), "events, 9 paths,",
