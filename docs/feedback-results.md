@@ -4,7 +4,7 @@
 
 [F59](language-feedback.md#f59-首错前的重复快照检查) 的[当前程序复验](development-validation.md#编辑到正确结果)通过，24 项有效修改省时 11.56%～16.56%，两套工程的首次报错均无回退。
 
-[F52](language-feedback.md#f52-仿真与编译进程峰值被启动器放大) 按[独立进程复测](delivery-validation.md)确认三套工程完整四格式交付的峰值比 RC2 低 74.50%～76.66%。计时和峰值分开判定。
+[F52](language-feedback.md#f52-仿真与编译进程峰值被启动器放大) 按[独立进程复测](delivery-validation.md)确认三套工程完整四格式交付的峰值比 RC2 低 74.50%～76.66%。[完整交付计时](development-validation.md#交付结论)另外判定。双 RTL 的三个分项未确认等效或提速，未触发回退线。
 
 [F58](language-feedback.md#f58-重复请求保存整张库绑定表) 与 [F57](language-feedback.md#f57-组合依赖摘要在特化换代时的峰值) 已合入开发版。分别核对[五档换表](replay-validation.md)、[宽图和失败恢复](project-validation.md)。RC2 原包不变。
 
