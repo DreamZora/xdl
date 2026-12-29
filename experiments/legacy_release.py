@@ -25,3 +25,10 @@ def extract_inputs(destination):
 _snapshot = TemporaryDirectory(prefix="xdl-1.0.0-inputs-")
 ROOT = Path(_snapshot.name).resolve()
 extract_inputs(ROOT)
+
+
+def source(path):
+    """Resolve a historical input while leaving experiment scripts in this checkout."""
+    path = Path(path)
+    base = ROOT if path.parts[:1] in (("stdlib",), ("examples",)) else Path(__file__).resolve().parents[1]
+    return base / path
