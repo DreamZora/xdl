@@ -1,0 +1,10 @@
+module display[T: type](
+    in clk: clock, in rst: bit, in erase: bit, in save: bit, in back: bit,
+    in d: T, out q: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg shown: T = T.zero
+        next shown = save ? d : shown
+        drive q = shown
+    }
+}

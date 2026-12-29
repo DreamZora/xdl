@@ -1,0 +1,13 @@
+module display_cue(
+    in clk: clock, in rst: bit, in erase: bit, in save: bit, in back: bit,
+    in d: Cue, out q: Cue
+) {
+    enum Cue { Silent, Warm, Alert, Ding, Ring }
+    sync rising(clk) reset high(rst) {
+        reg shown: Cue = Cue.Silent
+        reg history: Cue = Cue.Silent
+        next shown = erase ? Cue.Silent : (save ? d : (back ? history : shown))
+        next history = erase ? Cue.Silent : (save ? shown : (back ? shown : history))
+        drive q = shown
+    }
+}

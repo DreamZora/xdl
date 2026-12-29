@@ -1,0 +1,14 @@
+module slot[T: type](
+    in clk: clock, in rst: bit, in send_word: bit, in d: T, in take: bit,
+    out full: bit, out q: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg word: T = T.zero
+        let accept_word = !active | take
+        next active = accept_word ? send_word : active
+        next word = accept_word ? (send_word ? d : T.zero) : word
+        drive full = active
+        drive q = word
+    }
+}

@@ -1,0 +1,14 @@
+module panel(
+    in clk: clock, in rst: bit, in erase: bit, in save: bit, in back: bit,
+    in style: Style, in cue: Cue,
+    out layout_out: uint[3], out tone_out: uint[3]
+) {
+    struct Style { theme: bit, border: uint[2] }
+    enum Cue { Silent, Warm, Alert, Ding, Ring }
+    sync rising(clk) reset high(rst) {
+        inst screen = display_style(clk = clk, rst = rst, erase = erase, save = save, back = back, d = style)
+        inst sound = display_cue(clk = clk, rst = rst, erase = erase, save = save, back = back, d = cue)
+        drive layout_out = pack(screen.q)
+        drive tone_out = pack(sound.q)
+    }
+}

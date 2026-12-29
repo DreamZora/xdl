@@ -1,0 +1,16 @@
+module slot_parcel(
+    in clk: clock, in rst: bit, in send_word: bit, in d: Parcel, in take: bit,
+    out full: bit, out q: Parcel
+) {
+    struct Route { area: uint[2] }
+    struct Parcel { priority_id: bit, dest: Route }
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg word: Parcel = Parcel(priority_id = 0, dest = Route(area = 0))
+        let accept_word = !active | take
+        next active = accept_word ? send_word : active
+        next word = accept_word ? (send_word ? d : Parcel(priority_id = 0, dest = Route(area = 0))) : word
+        drive full = active
+        drive q = word
+    }
+}

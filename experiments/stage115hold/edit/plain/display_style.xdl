@@ -1,0 +1,11 @@
+module display_style(
+    in clk: clock, in rst: bit, in erase: bit, in save: bit, in back: bit,
+    in d: Style, out q: Style
+) {
+    struct Style { theme: bit, border: uint[2] }
+    sync rising(clk) reset high(rst) {
+        reg shown: Style = Style(theme = 0, border = 0)
+        next shown = save ? d : shown
+        drive q = shown
+    }
+}

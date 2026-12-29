@@ -1,0 +1,34 @@
+module dispatch(
+    in clk: clock,
+    in rst: bit,
+    in v_west: bit,
+    in d_west: Parcel,
+    in r_west: bit,
+    in v_east: bit,
+    in d_east: Parcel,
+    in r_east: bit,
+    in v_event: bit,
+    in d_event: EventCode,
+    in r_event: bit,
+    out ok_west: bit,
+    out q_west: uint[3],
+    out ok_east: bit,
+    out q_east: uint[3],
+    out ok_event: bit,
+    out q_event: uint[3]
+) {
+    struct Route { area: uint[2] }
+    struct Parcel { priority_id: bit, dest: Route }
+    enum EventCode { Idle, Receive, Sort, Load, Return }
+    sync rising(clk) reset high(rst) {
+        inst s_west = slot[T = Parcel](clk = clk, rst = rst, send_word = v_west, d = d_west, take = r_west)
+        inst s_east = slot[T = Parcel](clk = clk, rst = rst, send_word = v_east, d = d_east, take = r_east)
+        inst s_event = slot[T = EventCode](clk = clk, rst = rst, send_word = v_event, d = d_event, take = r_event)
+        drive ok_west = s_west.full
+        drive q_west = pack(s_west.q)
+        drive ok_east = s_east.full
+        drive q_east = pack(s_east.q)
+        drive ok_event = s_event.full
+        drive q_event = pack(s_event.q)
+    }
+}
