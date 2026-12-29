@@ -1,0 +1,19 @@
+import std.bits as B
+
+module PatchRegister[W: pos = 8](
+    in clk: clock, in rst: bit, in apply: bit,
+    in data: uint[W], in mask: uint[W],
+    out word: uint[W], out changed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg stored: uint[W] = 0
+        reg receipt: bit = 0
+
+        inst patch = B.XMaskMerge[W = W](prior = stored, replacement = data, mask = mask)
+        next stored = apply ? patch.merged : stored
+        next receipt = apply ? patch.changed : 0
+
+        drive word = stored
+        drive changed = receipt
+    }
+}
