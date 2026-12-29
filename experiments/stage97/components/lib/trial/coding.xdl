@@ -1,0 +1,13 @@
+library coding {
+    export binary_to_gray from "binary_to_gray.xdl"
+    export gray_to_binary from "gray_to_binary.xdl"
+    export one_hot_decode from "one_hot_decode.xdl"
+    export one_hot_encode from "one_hot_encode.xdl"
+    export mux from "mux.xdl"
+    export pop_count from "pop_count.xdl"
+    export zero_count from "zero_count.xdl"
+    export reduce from "reduce.xdl"
+    private pad64 from "pad64.xdl"
+    private count8 from "count8.xdl"
+    private index_valid from "index_valid.xdl"
+}

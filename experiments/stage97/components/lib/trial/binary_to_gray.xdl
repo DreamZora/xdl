@@ -1,0 +1,5 @@
+// Binary reflected Gray code. This combinational encoder is not a synchronizer.
+module binary_to_gray[W: pos = 8](in binary: uint[W], out gray: uint[W]) {
+    let z = bit_at(binary, 0) & 0
+    drive gray = binary ^ slice(cat(z, binary), W, 1)
+}

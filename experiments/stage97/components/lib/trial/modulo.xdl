@@ -1,0 +1,15 @@
+// The current index is the address to use on this transfer.
+// Sample wrap as a same-edge enable outside reset. Never use it as a clock.
+// Reset overrides the update but does not mask combinational wrap.
+module modulo[N: pos = 8](
+    in clk: clock, in rst: bit, in enable: bit, in clear: bit,
+    out index: uint[bits(N - 1)], out wrap: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg position: uint[bits(N - 1)] = 0
+        let last = position == N - 1
+        next position = clear ? 0 : (enable ? (last ? 0 : position +% 1) : position)
+        drive index = position
+        drive wrap = !clear & enable & last
+    }
+}

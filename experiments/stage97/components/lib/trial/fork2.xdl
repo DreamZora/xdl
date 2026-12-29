@@ -1,0 +1,27 @@
+// One shared word, one acknowledgement per output. Replace the word
+// on the same edge that consumes its last outstanding copy.
+module fork2[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W],
+    in ready_a: bit, in ready_b: bit,
+    out ready_in: bit, out valid_a: bit, out data_a: uint[W],
+    out valid_b: bit, out data_b: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending_a: bit = 0
+        reg pending_b: bit = 0
+        reg payload: uint[W] = 0
+        let hold_a = pending_a & !ready_a
+        let hold_b = pending_b & !ready_b
+        let ready = !hold_a & !hold_b
+        let push = valid_in & ready
+        next pending_a = push | hold_a
+        next pending_b = push | hold_b
+        next payload = push ? data_in : payload
+
+        drive ready_in = ready
+        drive valid_a = pending_a
+        drive data_a = pending_a ? payload : 0
+        drive valid_b = pending_b
+        drive data_b = pending_b ? payload : 0
+    }
+}

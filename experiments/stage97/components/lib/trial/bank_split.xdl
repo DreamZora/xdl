@@ -1,0 +1,18 @@
+// Two contiguous banks of L and H words. Disabled and out-of-range
+// accesses select neither bank. Only the selected row is meaningful.
+module bank_split[L: pos = 4, H: pos = 4](
+    in enable: bit, in addr: uint[bits(L + H - 1)],
+    out lo: bit, out hi: bit,
+    out lo_row: uint[bits(L - 1)], out hi_row: uint[bits(H - 1)]
+) {
+    let offset = addr -% L
+    // A singleton uses one address pin but has only row zero. Use the
+    // address width for both constant comparisons.
+    let zero = addr & 0
+    let single_lo = zero == L - 1
+    let lower = single_lo ? addr == 0 : addr < L
+    drive lo = enable & lower
+    drive hi = enable & !lower & (addr <= L + H - 1)
+    drive lo_row = single_lo ? 0 : slice(addr, bits(L - 1) - 1, 0)
+    drive hi_row = zero == H - 1 ? 0 : slice(offset, bits(H - 1) - 1, 0)
+}

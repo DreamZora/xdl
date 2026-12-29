@@ -1,0 +1,8 @@
+// Each level keeps its carry, including the all-ones case.
+module count8(in octet: uint[8], out count: uint[4]) {
+    let a = slice(octet, 0, 0) +& slice(octet, 1, 1)
+    let b = slice(octet, 2, 2) +& slice(octet, 3, 3)
+    let c = slice(octet, 4, 4) +& slice(octet, 5, 5)
+    let d = slice(octet, 6, 6) +& slice(octet, 7, 7)
+    drive count = (a +& b) +& (c +& d)
+}

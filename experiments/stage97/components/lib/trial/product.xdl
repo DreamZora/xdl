@@ -1,0 +1,6 @@
+library product {
+    export unsigned_product from "unsigned_product.xdl"
+    export signed_product from "signed_product.xdl"
+    private product_byte from "product_byte.xdl"
+    private product_join from "product_join.xdl"
+}

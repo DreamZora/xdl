@@ -1,0 +1,37 @@
+// Find both endpoints of the occupied interval. The all-zero input has no endpoints.
+module zero_count[W: pos = 8](
+    in data_in: uint[W], out leading: uint[bits(W)], out trailing: uint[bits(W)]
+) where W <= 64 {
+    const TOP = W - 1
+    inst word = pad64[W = W](data_in = data_in)
+    let v = word.padded
+    let h5 = slice(v, 63, 32) != 0
+    let hi32 = h5 ? slice(v, 63, 32) : slice(v, 31, 0)
+    let h4 = slice(hi32, 31, 16) != 0
+    let hi16 = h4 ? slice(hi32, 31, 16) : slice(hi32, 15, 0)
+    let h3 = slice(hi16, 15, 8) != 0
+    let hi8 = h3 ? slice(hi16, 15, 8) : slice(hi16, 7, 0)
+    let h2 = slice(hi8, 7, 4) != 0
+    let hi4 = h2 ? slice(hi8, 7, 4) : slice(hi8, 3, 0)
+    let h1 = slice(hi4, 3, 2) != 0
+    let hi2 = h1 ? slice(hi4, 3, 2) : slice(hi4, 1, 0)
+    let h0 = bit_at(hi2, 1)
+
+    let l5 = slice(v, 31, 0) == 0
+    let lo32 = l5 ? slice(v, 63, 32) : slice(v, 31, 0)
+    let l4 = slice(lo32, 15, 0) == 0
+    let lo16 = l4 ? slice(lo32, 31, 16) : slice(lo32, 15, 0)
+    let l3 = slice(lo16, 7, 0) == 0
+    let lo8 = l3 ? slice(lo16, 15, 8) : slice(lo16, 7, 0)
+    let l2 = slice(lo8, 3, 0) == 0
+    let lo4 = l2 ? slice(lo8, 7, 4) : slice(lo8, 3, 0)
+    let l1 = slice(lo4, 1, 0) == 0
+    let lo2 = l1 ? slice(lo4, 3, 2) : slice(lo4, 1, 0)
+    let l0 = !bit_at(lo2, 0)
+
+    let z = bit_at(v, 0) & 0
+    let high_index = cat(z, cat(cat(h5, h4), cat(cat(h3, h2), cat(h1, h0))))
+    let low_index = cat(z, cat(cat(l5, l4), cat(cat(l3, l2), cat(l1, l0))))
+    drive leading = data_in == 0 ? W : TOP -% slice(high_index, bits(W) - 1, 0)
+    drive trailing = data_in == 0 ? W : slice(low_index, bits(W) - 1, 0)
+}

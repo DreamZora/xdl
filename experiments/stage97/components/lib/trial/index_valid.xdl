@@ -1,0 +1,17 @@
+// Compare the low i+1 bits against a constant. The empty suffix is within range.
+module index_valid[N: pos = 4](
+    in index: uint[bits(N - 1)], out valid: bit
+) where N <= 64 {
+    const K = bits(N - 1)
+    let limit: uint[K] = N - 1
+    for i in K {
+        if i == 0 {
+            let prior[i]: bit = 0
+        } else {
+            let prior[i] = exceeds[i - 1]
+        }
+        let upper_bit[i] = bit_at(index, i)
+        let exceeds[i] = bit_at(limit, i) ? (upper_bit[i] & prior[i]) : (upper_bit[i] | prior[i])
+    }
+    drive valid = !exceeds[K - 1]
+}

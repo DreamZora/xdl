@@ -1,0 +1,11 @@
+// A fixed tree leaf vector. Masking forces a known zero even with unknown data.
+module pad64[W: pos = 8](in data_in: uint[W], out padded: uint[64]) where W <= 64 {
+    let z = bit_at(data_in, 0) & 0
+    let z2 = cat(z, z)
+    let z4 = cat(z2, z2)
+    let z8 = cat(z4, z4)
+    let z16 = cat(z8, z8)
+    let z32 = cat(z16, z16)
+    let z64 = cat(z32, z32)
+    drive padded = slice(cat(z64, data_in), 63, 0)
+}

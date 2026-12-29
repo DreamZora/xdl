@@ -1,0 +1,20 @@
+// One outstanding request. Hold valid_in until accepted. valid_out stays
+// high until ready_out. An assertion of rst_n low discards a pending event.
+module event_sync(
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in valid_in: bit @src, out ready_in: bit @src,
+    in ready_out: bit @dst, out valid_out: bit @dst
+) {
+    domain src = rising(clk_src) reset async_sync low(rst_n)
+    domain dst = rising(clk_dst) reset async_sync low(rst_n)
+    channel link: event_bridge from src to dst
+
+    sync src {
+        send link(valid_in)
+        drive ready_in = link.ready
+    }
+    sync dst {
+        accept link(ready_out)
+        drive valid_out = link.valid
+    }
+}

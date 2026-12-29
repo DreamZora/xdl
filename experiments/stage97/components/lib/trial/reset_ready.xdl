@@ -1,0 +1,12 @@
+// Local enable after N extra rising edges beyond async_sync release.
+// This is a data bit. The domain still owns asynchronous reset.
+module reset_ready[N: pos = 1](
+    in clk: clock, in rst_n: reset, out ready: bit @local
+) {
+    domain local = rising(clk) reset async_sync low(rst_n)
+    sync local {
+        reg elapsed: uint[bits(N)] = 0
+        next elapsed = elapsed == N ? elapsed : elapsed +% 1
+        drive ready = elapsed == N
+    }
+}

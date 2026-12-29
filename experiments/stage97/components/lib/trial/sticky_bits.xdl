@@ -1,0 +1,13 @@
+// Each bit records whether an event has occurred since its last acknowledgement.
+// A new event wins a simultaneous acknowledgement on the same bit.
+module sticky_bits[W: pos = 8](
+    in clk: clock, in rst: bit, in set_bits: uint[W], in clear_bits: uint[W],
+    out pending: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        let ones = (clear_bits & 0) -% 1
+        next held = set_bits | (held & (clear_bits ^ ones))
+        drive pending = held
+    }
+}

@@ -1,0 +1,16 @@
+// Index zero selects the low bit. Unused indices select nothing, including N=1, index=1.
+module one_hot_decode[N: pos = 8](
+    in index: uint[bits(N - 1)], out one_hot: uint[N], out valid: bit
+) where N <= 64 {
+    inst addr = pad64[W = bits(N - 1)](data_in = index)
+    let z = bit_at(index, 0) & 0
+    let a = bit_at(addr.padded, 0) ? cat(!z, z) : cat(z, !z)
+    let b = bit_at(addr.padded, 1) ? cat(a, a & 0) : cat(a & 0, a)
+    let c = bit_at(addr.padded, 2) ? cat(b, b & 0) : cat(b & 0, b)
+    let d = bit_at(addr.padded, 3) ? cat(c, c & 0) : cat(c & 0, c)
+    let e = bit_at(addr.padded, 4) ? cat(d, d & 0) : cat(d & 0, d)
+    let f = bit_at(addr.padded, 5) ? cat(e, e & 0) : cat(e & 0, e)
+    inst check = index_valid[N = N](index = index)
+    drive one_hot = slice(f, N - 1, 0)
+    drive valid = check.valid
+}

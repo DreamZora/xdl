@@ -1,0 +1,15 @@
+// Population count. bits(W) includes the value W.
+module pop_count[W: pos = 8](in data_in: uint[W], out count: uint[bits(W)]) where W <= 64 {
+    inst word = pad64[W = W](data_in = data_in)
+    inst a = count8(octet = slice(word.padded, 7, 0))
+    inst b = count8(octet = slice(word.padded, 15, 8))
+    inst c = count8(octet = slice(word.padded, 23, 16))
+    inst d = count8(octet = slice(word.padded, 31, 24))
+    inst e = count8(octet = slice(word.padded, 39, 32))
+    inst f = count8(octet = slice(word.padded, 47, 40))
+    inst g = count8(octet = slice(word.padded, 55, 48))
+    inst h = count8(octet = slice(word.padded, 63, 56))
+    let lo = (a.count +& b.count) +& (c.count +& d.count)
+    let hi = (e.count +& f.count) +& (g.count +& h.count)
+    drive count = slice(lo +& hi, bits(W) - 1, 0)
+}
