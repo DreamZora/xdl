@@ -29,3 +29,5 @@ python3 -m experiments.stage86first --check target/first-time
 ## 两部分改动的对照
 
 `python3 -m experiments.stage86first.work` 复核四份调试程序共 184 次请求。重建用 `python3 -m experiments.stage86first.work --old target/session-first --new target/first --out target/first-probes`，旧目录由[上轮命令](../stage86session/README.md#从仓库根构建)创建。沿用解码与查环源码，只在源码索引结束、开始计算未变定义处拼合两种实现。记录实际进入全量索引、使用新表、命中、重用同一表和转入摘要的符号。对照全部完整回复摘要和成功时的转入次序，不从调试程序推断时间。
+
+`python3 -m experiments.stage86first.report` 重新核对两窗原始记录，另算首错是否超过同版波动。离线测试用 `python3 -m unittest discover -s experiments/stage86first -t .`。原版 86e 的有效修改曾通过，但首错仍会被追加判据检出。
