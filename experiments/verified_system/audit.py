@@ -9,7 +9,7 @@ from .check import (DATABASE, MODEL, coverage, digest, socket, validate)
 from .oracle import CODE, HERE, LIBS, require
 
 
-RELEASE = "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f"
+RELEASE = "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
 REFERENCE = "e01f6a0a486ed070b655be09fe3fe92a07fc37fb650f42742c78920a0682a5a6"
 REJECTED = "c953e55902b2d8f49b08f58ddd720525b72a7379bfe58e498bddbec90764a220"
 

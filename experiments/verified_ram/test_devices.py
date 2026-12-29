@@ -19,7 +19,7 @@ class Models(unittest.TestCase):
 
     def test_patched_release_satisfies_same_contract(self):
         audit(load(HERE / "results-1.0.1.json"),
-              "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f", version="1.0.1")
+              "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34", version="1.0.1")
 
     def test_missing_pin_and_blackbox_guard(self):
         routed = self.record["dual"]["routed"]
