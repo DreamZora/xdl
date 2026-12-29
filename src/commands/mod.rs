@@ -22,4 +22,6 @@ macro_rules! commands {
 }
 
 commands! {
+    mapping => "Map direct gates or required word operations to an explicit target.",
+    replay => "Check a mapped netlist, pin links and independent event or write observations.",
 }
