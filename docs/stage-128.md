@@ -49,7 +49,7 @@ EOF
 
 ## 用 JSON 区分差异、未知与未配对
 
-加 `--json` 后保留 `xdl-diff-v1`。比较完成时退出 0，有差异也如此。顶层 `changed` 只表示结构变化；同时给出激励时另有 `behavior`，记录 `mode`、`engine`、行数 `rows`、带旧版预期的行数 `checked_old`、观察点和所选时钟。
+加 `--json` 后保留 `xdl-diff-v1`。只作行为比较时，退出 0 表示比较完成，可以有差异。另选[综合或物理预算](stage-136.md#同一次改动的五类证据)时，超限返回非零。顶层 `changed` 只表示结构变化；同时给出激励时另有 `behavior`，记录 `mode`、`engine`、行数 `rows`、带旧版预期的行数 `checked_old`、观察点和所选时钟。
 
 - `before`、`after` 分开统计原始输出，`state` 汇总两相探针。另看 `delays[引脚名]` 和 `transactions[通道序号]`。每组的 `compared`、`differences` 分别计比较和不同的值数；事务按笔计，不按字段数计。
 - `first_difference` 给出第一个可判别差异的行号 `index`（从 1 起）、`phase`、信号、输入和两侧值。输出与探针带两侧实例路径、文件、行列。非同拍比较带 `old_index`、`new_index` 和两侧输入。完全已知的值为无符号整数，部分未知的值给出 `width`、`value`、`known`，未知位置的数据记零。

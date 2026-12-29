@@ -5,6 +5,7 @@
 依据[用户操作清单](python-independence.md)逐项核对实际解包程序。在隔离环境只提供用户输入、显式依赖和该项需要的外部工具。启用进程记录，核对从原始输入到交付物不需要 Python、`xdl_tools`、隐式缓存、源码仓库或预生成的必需中间文件。协作规则同样适用于编辑服务、验证和扩展任务；旧包已有签收记录不能代替新版本执行。
 
 - 带标准库的交付物包含 `stdlib/catalog.toml` 和清单指向的源码。移动目录后用 `xdl catalog check --catalog stdlib/catalog.toml` 核对真实签名，再用[隔离用例](../experiments/stage125/README.md#合并后的独立运行)检查未授权成员、布局不一致与恢复。
+- 用[本机验收包](../experiments/stage136delivery/README.md)核对程序、清单、递归源码和示例后，按[操作组](../experiments/through136/README.md#用解包的同一个程序复测)检查 `kit/xdl`。使用自定义任务时重验新旧锁和 `--check`，并检查隔离环境中实际使用的工具和模型。
 - 每项能力分别标明原生已验、仍需迁移、外部依赖缺失或未测。仍需先运行 Python 的操作不能计为独立交付。下方各版历史清单按原修订保留。
 
 ## 1.0 正式发行

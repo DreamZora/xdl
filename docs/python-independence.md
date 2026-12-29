@@ -1,82 +1,85 @@
-# 一个 xdl 覆盖全部用户操作
+# 用一个 xdl 完成工程操作
 
-**验收单位是用户要完成的操作。** 例如，只拿到一份 `xdl.toml`，能否检查锁并构建项目？若用户还得先运行 Python 提取文件列表，即使编译本身已由 Rust 完成，工程构建仍未通过。按[协作规则](../AGENTS.md#根本规则)，所有正式功能都要能从一个 `xdl` 进入，不能要求安装 `xdl_tools`、内嵌 Python、手工预生成中间文件或另装 XDL 专用辅助程序。
+从当前源码构建一次，日常操作直接运行 `xdl`。在仓库根试下面三个命令，不需要 Python、Scala 或 EDA：
+
+```sh
+cargo build --locked --release --bin xdl
+x=target/release/xdl
+"$x" project experiments/stage14/xdl.toml --locked
+"$x" catalog check --std --library-root stdlib
+"$x" examples/std/dispatch.xdl --library-root stdlib --sim examples/std/dispatch.jsonl
+```
+
+`project` 按清单检查工程锁并运行测试。`catalog` 核对 7 个库、27 个公开组件和 41 份源码。最后一条通过九拍命令分发，两个接收端分别确认同一项。标准库随包带源码；第三方库、目标包、工程输入和选用的第三方程序仍由调用者提供。
 
 ## 怎样查当前状态
 
-- **已能直接运行。** [Rust CLI](../src/main.rs)读取显式源码、库根、扩展目录、镜像和约束，执行检查、解释和四种输出；支持逐位未知值、常驻请求、错误包重放和映射核验。[结构差异](stage-113.md)比较两个工程，[静态 ORC](stage-7d3.md#静态单文件构建)可在同一个程序内加速适用的仿真。编译时取得的依赖和运行时所需的文件分开列。
-- **迁移起点。** 在 `cf147b92` 核对了 [26 个分发命令](../xdl_tools/__main__.py)、[两个兼容名](../xdl_tools/legacy.py)和下列可直接调用的库能力。表中“原生基础”只说明已有机制；右列列出原生入口还要完成的实际任务及反例。阶段是[交付责任](roadmap.md#第-125-至-136-阶段)，不是通过证明。分批迁移期间，原有 Python 用法继续保留。
-- **首批迁移。** 第 125 阶段的[原生目录](native-catalog.md) `xdl catalog check --std --library-root stdlib` 已能直接核对 6 个库中的 22 个公开签名。目录清单与源码来自显式根，不再需要从 Python 包定位标准库。`list`、`show`、`check`、`select` 是同一工具的四个动作。
+开发版 `d2fe2bf1` 在 Linux x86-64 用[实际解包程序](stage-136.md)验证。以 `cf147b92` 的 [26 个旧命令](../xdl_tools/__main__.py)为起点，每个命令对应的用户操作都有原生入口。旧前缀 `python3 -m xdl_tools` 换成 `xdl`，不再传 `--compiler`。下表按实际任务列出变化，最后一列对应[分组复测](../experiments/through136/README.md#用解包的同一个程序复测)。旧工具和历史归档仍按各自版本复现，不把旧脚本当作新程序的运行依赖。
+
+[核心 CLI](../src/main.rs)直接接受源码、参数、库根、扩展目录、镜像与时序约束。`--sim`、`--events`、`--session-v1`、故障重放、四种输出和映射核验不要求外部工具。[静态 ORC](stage-7d3.md#静态单文件构建)加速适用的二态隐式沿仿真；含 RAM 或多时钟事件的工程使用解释器。`--engine orc` 超出支持范围会明确报错。
 
 ## 逐个入口如何替代
 
-左列是 `python3 -m xdl_tools` 后的现行命令，链接指向具体实现。除明确列出的外部工具外，目标路径只接收用户输入和明确提供的依赖。
-
 ### 工程、源码库与编辑
 
-| 入口 | 原生基础 | 待交付或核对的操作 | 阶段 |
-| --- | --- | --- | --- |
-| [`catalog`](../xdl_tools/catalog/__main__.py) | [已原生验收](native-catalog.md#兼容与隔离验证) | 列出公开模块、按参数和镜像查看签名、批量检查、输出绑定参数或 TOML。验证重名、私有成员、路径空格和合法未测参数 | 125 |
-| [`vendor`](../xdl_tools/vendor/__main__.py) | 只消费显式依赖，不替工程选版 | 由工具子命令按清单和 `vendor.lock` 离线安装；显式取回才使用 Git。缓存缺失、内容改变均报错，普通编译不联网、不查缓存 | 126 |
-| [`project`](../xdl_tools/project/__main__.py) | 单次构建、源码依赖图、镜像与扩展锁 | 直接读 `xdl.toml`，核对工作区、单元、传递依赖、目标、工程锁、选择构建、测试和跨进程缓存。换库或改镜像不能复用旧结果，失败不得写新锁 | 131 |
-| [`regmap`](stage-123.md) | 生成后的普通 XDL 已可直接编译 | 从寄存器表直接生成 XDL、C/C++ 头、Rust 模块、地址表和激励；按读清、写一清零、等待、重叠和非法写核对软件与引脚。C/C++ 和 Rust 编译器仅供测试消费者 | 131 |
-| [`editor`](stage-124.md) | `--session-v1` 的未保存输入、增量重建和磁盘工程 `diff` | 原生格式化、检查、写回与 stdio LSP。核对 UTF-16 定位、诊断、符号、引用、改名、未保存硬件差异、陈旧请求拒绝及撤销。编辑器插件不承担分析 | 136 |
+| 原生入口 | 操作与边界 | 复测组 |
+| --- | --- | --- |
+| [`xdl catalog`](native-catalog.md) | `list`、`show`、`check`、`select` 列举公开成员、核对签名与镜像、导出命令行或 TOML 绑定。`--type 'T=sint[17]'` 覆盖目录的展示样例，不改变编译规则 | 验收包、`static` |
+| [`xdl vendor`](stage-126-vendor.md) | 用指定缓存和 `vendor.lock` 离线安装。只有 `--fetch`、`--write-lock` 请求取回才需要 Git。旧锁、两种对象格式、回环 HTTPS、缓存损坏与写锁回滚分别验收 | `sources` |
+| [`xdl project`](stage-131-project.md) | 直接用 `xdl.toml` 构建、选单元、检查传递依赖和目标、验锁、运行测试与缓存。`--inputs` 只列输入，不能代替构建 | `sources`、`static` |
+| [`xdl regmap`](stage-131-regmap.md) | 显式寄存器表生成电路、C/C++ 头、Rust 接口、地址表和预期；复核读清、写一清零、等待和非法写。编译客户程序只用于验收 | `data` |
+| [`xdl editor`](stage-136-editor.md) | `fmt`、`--check`、`--write` 和 `lsp`。服务内执行诊断、UTF-16 定位、导航、改名预览、未保存差异和撤销，不再传 `--compiler-session` | `sources` |
 
 ### 数据布局与自动生成
 
-| 入口 | 原生基础 | 待交付或核对的操作 | 阶段 |
-| --- | --- | --- | --- |
-| [`wiring`](stage-106.md) | `connect` 检查字段兼容和方向 | 核对独立接线合同、别名背后的 `origin` 和整组 `links`，识别同型互换；保留按表生成位段布局。不能从可连接推断接对了来源 | 126、130 |
-| [`records`](../xdl_tools/records/__main__.py) | 具名记录、载荷形参、`pack` 和逐字段连接 | 保留显式外部表的字段导出、编解码、具名槽连接与现有调用检查；核对位序、符号、字段来源以及同宽错序。不得恢复隐式声明共享 | 126、130 |
-| [`enums`](../xdl_tools/enums/__main__.py) | 原生枚举与 `enum_valid` | 由显式编码表生成译码器和来源映射，复查紧凑与普通版本；保留码、重复编码和被改写的映射必须可查 | 130 |
-| [`topology`](../xdl_tools/topology/) | 静态坐标、形状和展开名 | 由生成行定位模板坐标；覆盖 `Layout`、`RuntimeIndex`、低位优先拼接的工程用途。核对转置、非整幂、越界与过期记录 | 130、131 |
-| [`expand`](../xdl_tools/expand/) | 静态生成和编译期列表 | 直接处理受限模板和参数、取回生成源码与坐标并检查调用。缺输入、展开超限和构造错误必须指回模板；无需预先运行生成脚本 | 131 |
+| 原生入口 | 操作与边界 | 复测组 |
+| --- | --- | --- |
+| [`xdl wiring`](stage-126-wiring.md) | `check` 比对显式 `origin`、`links` 与真实别名链，检查同型错接。`layout` 生成位段布局 | `stream` |
+| [`xdl records`](stage-130-records.md) | `export`、`codec`、`connect`、`check` 处理外部字段表，检查位序、符号和具名槽；不注入共享声明 | `data` |
+| [`xdl enums`](stage-130-records.md#从操作码生成译码器并核对来源) | 显式编码表生成普通或紧凑译码器，核对保留码、来源映射及被改写的产物 | `data` |
+| [`xdl topology`](stage-131-generation.md#拓扑表分清静态切片和运行期选择) | 从源码行查模板坐标。`generate` 从表构造不等长布局、转置和运行期选择，拒绝越界与过期输入 | `data` |
+| [`xdl expand`](stage-131-generation.md) | 展开 `.xdl.in` 并生成坐标表。用 `--compile` 检查调用，用 `--check` 对照现有产物，失败不覆盖原稿 | `data` |
 
 ### 诊断、验证与差异
 
-| 入口 | 原生基础 | 待交付或核对的操作 | 阶段 |
-| --- | --- | --- | --- |
-| [`properties`](stage-118.md) | 解释器有沿前、沿后和事件采样 | 断言、假设、覆盖、期限、历史和稳定性先进入原生检查；再支持内部观测、事务与多钟。可选 Yosys 形式检查和 Icarus 外部观测分别复核。区分未触发、有界、已证、超时与反例 | 127、134 |
-| [`contracts`](../xdl_tools/contracts/) | `--sim`、`--events`、错误捕获与重放 | 检查反压保持、交付、取消及次序，重放带检查规则的故障。原生错误包与脚本保存的合同包不可混读；同时沿、复位和未排空分别判定 | 127、134 |
-| [`trace`](../xdl_tools/trace/) | IR、源码坐标、映射和首错 | 从信号、位或首差沿前后追上下游与相邻拍，保留实例来源。候选依赖不是实测值；过期映射须拒绝 | 128 |
-| [`assist`](../xdl_tools/assist/) | 会话覆盖、首差与结构对比 | 对原工程和未保存替换运行共同激励，核对观察点、差异组、基线身份、故障包及修复后完整轨迹。工作区清单随 `project` 联验 | 128、131 |
-| [`ranges`](../xdl_tools/ranges/) | 位宽、符号、类型错误及有界常量求值 | 对已检查 IR 交付取值域及越界见证，保留有意回绕、假设、取偶和有符号解释。预算不足不能判安全 | 129 |
-| [`resources`](../xdl_tools/resources/) | `xdl diff` 提供结构量及寄存器距离 | 单设计清单、真实综合、报告比较、身份与映射核验；将[独立综合对照](../experiments/stage113/synth/README.md)纳入原生可选路径。Yosys 只在请求综合时使用 | 129 |
-| [`verify`](../xdl_tools/verify/) | 逻辑导出及解释器复跑输入 | 在四格式上对照外部参考及监测器，支持显式 Yosys SAT 检查；保留定种子激励、计分与功能覆盖。属性成立、等价和空触发必须分开 | 134 |
+| 原生入口 | 操作与边界 | 复测组 |
+| --- | --- | --- |
+| [`xdl properties`](stage-134-properties.md) | 历史、期限、假设、覆盖、跨域有序交付与内部探针。支持独立导出检查器；显式选择 Yosys 求解或 Icarus 核对探针 | `proofs`、`static` |
+| [`xdl contracts`](stage-134-contracts.md) | 按有效位匹配、保持、完成、取消、排空和顺序检查。旧故障前缀绑定原检查器，用相同故障和完整输入重新捕获 | `proofs` |
+| [`xdl trace`](stage-128-trace.md) | 从一位信号或首差查询上下游、相邻拍和实例来源。拒绝过期映射，区分静态依赖与实测值 | `behavior` |
+| [`xdl assist`](stage-128-trace.md) | 对照草稿、工程锁、镜像和基线身份，修复后重放完整轨迹 | `behavior` |
+| [`xdl ranges`](stage-129-ranges.md) | 从已检查 IR 求有界值域、补码溢出与取偶见证。区分有意回绕、预算不足及未知 | `resources` |
+| [`xdl resources`](stage-129.md) | 按实例盘点资源、核对映射与报告、检查工程预算。只有要求实际综合才需要 Yosys | `resources` |
+| [`xdl verify`](stage-134-equivalence.md) | 对照设计或外部规范；显式 Yosys 做四种输出的 SAT 检查。`stimulus` 和 `score` 可独立使用，反例可交给 `replay` | `proofs` |
 
-[`observe`](../xdl_tools/observe/__init__.py) **是 Python 库，不是第 27 个 CLI**。第 127、134 阶段须覆盖[采样与有效位匹配、保持、完成、排空及取消](stage-12f.md)等用户操作。`verify.trials` 的独立评分、`replay.writes` 的[实际写沿核对](stage-68.md)也要有无 Python 的数据入口。用户自己编写的任意 Python 回调不由编译器执行，独立参考可提供明确的激励、预期值或外部验证合同。
+设计内的 [`verify`](stage-127.md) 由 `xdl FILE --verify --sim FILE` 或 `--events FILE` 执行，和上表的 `xdl verify` 不同。用 [`xdl diff`](stage-136.md#同一次改动的五类证据) 比较结构、行为、综合、等价和物理结果。`changed` 指结构，不能当成电路是否等价的答案。
+
+历史库 [`observe`](../xdl_tools/observe/__init__.py) 的采样、有效位和完成等检查用 `contracts --observe`。`verify.trials` 改用[声明式计分表](../experiments/stage134equiv/trials/README.md)，`replay.writes` 改用 [JSON 写入记录](stage-135-replay.md#从接受验证到实际写沿)。独立参考提供数据或硬件规范，不在编译器中执行用户的 Python 回调。
 
 ### 外部实现、执行与时序
 
-| 入口 | 原生基础 | 待交付或核对的操作 | 阶段 |
-| --- | --- | --- | --- |
-| [`process`](stage-16-process.md) | `--replay-bundle` 只重放编译或仿真请求 | 为明确授权的外部工具隔离输入、记录输出和失败，核验后再交付或重跑。正常退出却有错误日志、旧文件、超时、信号终止与真实失配分开处理 | 129 |
-| [`mapping`](../xdl_tools/mapping/) | 通用网表、来源与声明资源 | 显式目标驱动 Yosys/ABC，核对存储、乘法、逻辑和引脚映射，验证所用文件及报告。不能把直接门图的寄存器展开计作硬 RAM | 132、135 |
-| [`extensions`](../xdl_tools/extensions/__main__.py) | `--extension`、`--emit extension-lock`、`--extension-lock` | 对照清单与闭包锁互认；将显式任务调用迁到无 Python 的扩展合同，任务执行前后核对输入，拒绝任务缺失或越权 | 133、135 |
-| [`bind`](../xdl_tools/bind/) | `--device`、`--select`、`--emit binding` 和绑定后双 RTL | 交付选定实现、引脚来源、独立模型输入和可选 Icarus 回放。`--device --sim` 执行的是 XDL 行为，不是厂商模型 | 133 |
-| [`rtl_ip`](stage-120.md) | 逻辑签名和模型可直接运行 | 读取受信外部 Verilog/SV，按实例接入，验证特化、符号、方向、延迟及绑定后的实际文件。用 Yosys、Icarus 对照综合前后；缺行为模型不得声称内置仿真通过 | 133 |
-| [`replay`](../xdl_tools/replay/) | 逻辑仿真及带预期的轨迹 | 向实际映射网表和模型重放事件，核对引脚、写入落地和首差。Yosys、Icarus、vvp 版本、模型及替换配置可追溯 | 134、135 |
-| [`timing`](../xdl_tools/timing/) | `--timing` 与 `--emit timing` 产生逻辑检查结果 | 直接导出并回读约束，按显式 Liberty 和目标调用综合与 OpenSTA。核对单位、角、路径覆盖与负裕量，不能把 L0 当签核 | 135 |
-| [`clockpaths`](../xdl_tools/clockpaths/) | 时钟域、同步结构及约束 | 按声明的关系核对映射后的跨域端点、路径与例外，使用 Yosys、OpenSTA；查仅一端覆盖、漏同步级和过期报告 | 135 |
-| [`coverage`](../xdl_tools/coverage/) | 逻辑图、来源和定时对象 | 对照目标合同核验模型、布线网表与时序覆盖，必要时显式调用 Icarus 与 Yosys 展开。区分缺模型、黑盒、无路径及未测；不是功能覆盖率 | 135 |
+| 原生入口 | 操作与边界 | 复测组 |
+| --- | --- | --- |
+| [`xdl process`](stage-129-tools.md) | `run`、`verify`、`publish`、`replay`。分开记录超时、信号、旧产物和退出 0 但日志含错误的情况 | `resources` |
+| [`xdl mapping`](stage-135-mapping.md) | 用显式目标和 Yosys/ABC 映射，检查 RAM、乘法、单元引脚和报告。`--check` 重建后比较 | `devices` |
+| [`xdl extensions`](stage-133-packages.md) | 检查扩展闭包及锁，显式授权单项任务。`--check` 从受信清单重建并核对交付，不运行旧记录中的命令 | `ip`、`devices` |
+| [`xdl bind`](stage-133-bind.md) | 导出逻辑与物理 RTL、引脚来源和绑定，显式选择独立模型及 Icarus 回放。只跑 `--device --sim` 仍是 XDL 行为 | `ip` |
+| [`xdl rtl_ip`](stage-133.md) | 用 Yosys 查外部 RTL 参数和引脚，以 `--instance` 指定替换路径。有模型可对照 XDL；无模型用 `--cosim` 和外部预期 | `ip` |
+| [`xdl replay`](stage-135-replay.md) | 用实际映射网表和模型核对事件、引脚与写入落地，保留首差及版本信息 | `devices` |
+| [`xdl timing`](stage-135-timing.md) | 直接导出约束，或用目标、Liberty、Yosys、ABC、OpenSTA 核对生效时钟、端点、工艺角和负裕量。报告为 `xdl-native-sta-v1` | `devices` |
+| [`xdl clockpaths`](stage-135-timing.md) | 复用映射与 STA 读取器，逐段核对跨域端点和例外；时钟关系未决不能按正裕量签收 | `devices` |
+| [`xdl coverage`](stage-135-coverage.md) | 核对模型、布线后端点和凭据。显式开启展开才调用 Icarus 与 Yosys；区分漏脚、缺模型、黑盒与已展开 | `coverage` |
 
-## 不能只替换命令分发器
+## 扩展任务与锁
 
-在 `cf147b92` 的 [extensions/](../extensions/) 下有 9 份包清单。7 份声明了 `[tools]`，按清单版本合计 18 个入口，按包名与任务名去重为 12 个。另两份 [ice40.register](../extensions/ice40/register/package.toml) 和 [xilinx.xc7](../extensions/xilinx/xc7/package.toml) 只有数据绑定，不计入脚本任务。
+旧的 9 份清单中，7 份按版本共声明 18 个脚本入口，另两份 [ice40.register](../extensions/ice40/register/package.toml) 和 [xilinx.xc7](../extensions/xilinx/xc7/package.toml) 只提供数据。现在显式选择[七个原生包](stage-135-packages.md)，用 `xdl extensions --extension DIR --locked FILE --trust --run 包名:任务` 运行。分开两种 I/O 方言后共有 19 个任务。两个[旧简称](../xdl_tools/legacy.py)可作为 `--run` 的参数，不沿用 Python 位置参数。
 
-| 包与任务 | 必须复测的结果 |
-| --- | --- |
-| [ice40.io](../extensions/ice40/io/package.toml) `replay` | Icarus 两种语言模式、实际模型、引脚冷启动与首差。兼容名 `iceio` 对应此入口 |
-| [ice40.product](../extensions/ice40/product/package.toml) `map / external / place / build` | 分别核对 XDL 与外部乘法映射、nextpnr 布线及路径。兼容名 `iceproduct` 指向布线。构建定制 nextpnr 属工具准备，须提供可直接指定的成品工具路径，不能要求用户先跑 Python |
-| [ice40.ram](../extensions/ice40/ram/package.toml) `map / inspect / timing` | 复核真实 RAM 数、初始化位、实际写沿和时序弧，区分寄存器与硬块 |
-| [ihp.sg13g2 1.2.0](../extensions/ihp/sg13g2/package.toml)、[1.3.0](../extensions/ihp/sg13g2_v13/package.toml)、[1.3.1](../extensions/ihp/sg13g2_v131/package.toml) `timing / clockpaths / dual` | 分别回放单钟、跨域关系和双钟预算。保留工具、Liberty、约束、端点及版本差异，不跨版本复用结论 |
-| [lab.pll](../extensions/lab/pll/package.toml) `verify` | 独立模型仿真和 OpenSTA 派生时钟对象回读分别验收，不能把实验模型当器件认证 |
+- `iceio` 对应 `ice40.io:replay`，另一方言用 `ice40.io:replay_sv`。用 `--param top=bench` 指定测试台顶层，第一沿的 0 和 X 按原始模型分别核对。
+- `iceproduct` 对应 `ice40.product:place`。`--param layout=auto`、`cluster`、`dual` 分别选自动、固定和双 8×8 模式。[包配置](../experiments/stage135packages/product/README.md)定义引脚、时序和器件上限。`build` 检查显式指定的 nextpnr 成品；编译第三方工具属于环境准备。
+- `ice40.ram` 核对实际硬块、初值、写沿和时序弧。`ihp.sg13g2` 的三个版本各自运行单钟、同步链和双钟任务。`lab.pll` 分开检查数字模型及 OpenSTA 的派生时钟。
 
-旧 [Rust 读取器](../src/extensions/registry.rs)和 [Python 读取器](../xdl_tools/extensions/__init__.py)均要求任务引用 `.py` 文件。[扩展宿主](../xdl_tools/extensions/__main__.py)用当前 Python 执行包脚本，[进程管理](../xdl_tools/process/__init__.py)还会启动 Python 监督进程。第 133 阶段须同时解决任务描述、执行器和锁版本，第 135 阶段逐包核对实际输出。保留旧清单与锁的读取和篡改检查，不把加载旧包等同于执行过任务。新入口只能按明确的操作和输入执行受信外部工具；不得让通用核心按厂商分支、执行包内任意脚本，或将旧锁静默升级。
+[旧版锁](stage-133-packages.md#一个清单只用一种任务合同)仍能核验。原生任务清单使用 `schema = 2`，切换时先审阅，再新建锁。旧脚本不能通过 `--trust` 被自动执行。执行外部工具需可信输入、工具和 Linux 进程监督环境；仅解析清单、编译和解释无需这些工具。
 
 ## 验收与发布
 
-1. **按用户输入验收。** 只挂载实际 `xdl`、用户原始输入和明确的依赖，清空环境，不挂载 Python、`xdl_tools`、源码仓库、隐式缓存或旧工具生成的必需中间文件。外部工具只在所选操作需要时单列，核对其启动链不依赖 Python。规定离线模式的功能断网执行。
-2. **同时核对成功和失败。** 对比输出内容、路径、JSON 字段、错误码、首差位置、改动传播、恢复与外部副作用。锁不符、缺工具或超时按实际原因返回，不允许悄然调用旧入口。删去旧路径前确认历史输入仍能按原有合同使用。
-3. **区分产品与验收器。** [Rust 集成测试](../tests/)、[隔离回放](../experiments/iteration/standalone.py)、四语言基准、独立预期和[历史包构建](../experiments/stage103/delivery/)是开发或发行端工具。宿主可以用 Python 驱动，但发布物和用户操作不能依赖它。若一种能力目前只出现在实验脚本中，例如综合差异，须提供原生入口后才能计入用户能力。
-4. **第 136 阶段按交付物复核。** 从[候选包](release-checklist.md)解包，逐项记录命令、输入、实际程序、所需外部工具、结果及复测位置。以同一个程序完成编译、验证、工具操作与编辑服务；仅检查 `--help`、二进制依赖、输出文件存在或历史归档，都不能结案。
+按[合并验收](../experiments/through136/README.md)对每个组测试实际产物、首差、拒绝与恢复。普通操作清空环境、断网，不挂载仓库、Python 或全局缓存。明确选用的工具及其运行文件单列；联网取回只使用受控回环地址。宿主可用 Python 驱动隔离与独立参考。发布前须按[验收单](release-checklist.md)重新核对该次解包程序，不能借用其他版本的结果。
