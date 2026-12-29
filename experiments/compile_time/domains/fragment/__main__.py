@@ -78,6 +78,8 @@ def errors(work, exe, files):
         bad_bus=reject(work, exe, header, {"WORD_BITS": 31}, "E_DIV", "/"),
         wrong_arm=reject(work, exe, reversed_guard, {}, "E_DIV", "/"),
     )
+    nested = bad["wrong_arm"]["message"]
+    require("last_index(n=23, size=4)" in nested and "3:30" in nested, nested)
     # Both edits compile and retain the same public pin widths.
     witnesses = {}
     case = CASES[0]
