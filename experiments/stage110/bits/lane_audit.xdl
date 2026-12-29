@@ -1,0 +1,20 @@
+import counts.coding
+
+// Audit a byte-enable mask without assuming a single lane is active.
+module lane_audit[W: pos = 5, const K = $uint_bits(W)](
+    in lanes: uint[W],
+    out active: uint[K], out parity: bit,
+    out leading: uint[K], out trailing: uint[K],
+    out single: bit, out multiple: bit, out number: uint[$uint_bits(W - 1)]
+) {
+    inst total = coding.pop_count[W = W](data_in = lanes)
+    inst edges = coding.zero_count[W = W](data_in = lanes)
+    inst pick = coding.one_hot_encode[N = W](one_hot = lanes)
+    drive active = total.count
+    drive parity = bit_at(total.count, 0)
+    drive leading = edges.leading
+    drive trailing = edges.trailing
+    drive single = pick.valid
+    drive multiple = pick.multiple
+    drive number = pick.index
+}

@@ -1,0 +1,32 @@
+// Measure the run of zeros from each end by testing groups of 2^i bits.
+// The nonzero result fits K bits. Reserve one more bit for W when needed.
+module zero_count[W: pos = 8, const K = $uint_bits(W - 1)](
+    in data_in: uint[W], out leading: uint[$uint_bits(W)], out trailing: uint[$uint_bits(W)]
+) {
+    let zero: bit = 0
+    let unit: uint[K] = 1
+    let ones = repeat(!zero, W)
+    let front[0] = data_in
+    let back[0] = data_in
+    for i in K {
+        let distance[i] = shl(unit, K - 1 - i)
+        let prefix[i] = ones ^ shr(ones, distance[i])
+        let suffix[i] = ones ^ shl(ones, distance[i])
+        let skip_front[i] = (front[i] & prefix[i]) == 0
+        let skip_back[i] = (back[i] & suffix[i]) == 0
+        if i + 1 < K {
+            let front[i + 1] = skip_front[i] ? shl(front[i], distance[i]) : front[i]
+            let back[i + 1] = skip_back[i] ? shr(back[i], distance[i]) : back[i]
+        }
+        if i == 0 {
+            let head[i] = repeat(skip_front[i], 1)
+            let tail[i] = repeat(skip_back[i], 1)
+        } else {
+            let head[i] = cat(head[i - 1], skip_front[i])
+            let tail[i] = cat(tail[i - 1], skip_back[i])
+        }
+    }
+    let empty = data_in == 0
+    drive leading = empty ? W : slice(cat(zero, head[K - 1]), $uint_bits(W) - 1, 0)
+    drive trailing = empty ? W : slice(cat(zero, tail[K - 1]), $uint_bits(W) - 1, 0)
+}

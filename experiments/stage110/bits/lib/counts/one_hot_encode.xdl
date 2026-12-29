@@ -1,0 +1,29 @@
+// Each fold partitions the remaining indices by the next index bit.
+// Two different active indices disagree at one or more partitions.
+module one_hot_encode[N: pos = 8, const K = $uint_bits(N - 1)](
+    in one_hot: uint[N], out index: uint[K], out valid: bit, out multiple: bit
+) {
+    let unit: uint[N] = 1
+    let stride: uint[K] = 1
+    let fold[0] = one_hot
+    for i in K {
+        let distance[i] = shl(stride, K - 1 - i)
+        let mask[i] = shl(unit, distance[i]) -% 1
+        let lower[i] = fold[i] & mask[i]
+        let upper[i] = shr(fold[i], distance[i])
+        let hit[i] = upper[i] != 0
+        let paired[i] = hit[i] & (lower[i] != 0)
+        if i + 1 < K { let fold[i + 1] = lower[i] | upper[i] }
+        if i == 0 {
+            let encoded[i] = repeat(hit[i], 1)
+            let clashes[i] = repeat(paired[i], 1)
+        } else {
+            let encoded[i] = cat(encoded[i - 1], hit[i])
+            let clashes[i] = cat(clashes[i - 1], paired[i])
+        }
+    }
+    let collision = clashes[K - 1] != 0
+    drive index = collision ? 0 : encoded[K - 1]
+    drive valid = (one_hot != 0) & !collision
+    drive multiple = collision
+}

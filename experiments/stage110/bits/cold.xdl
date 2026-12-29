@@ -1,0 +1,20 @@
+// Sample the uninitialized register without raising clk.
+module cold[W: pos = 5, const K = $uint_bits(W)](
+    in clk: clock, in rst: bit, in value: uint[W], in mask: uint[W],
+    out active: uint[K], out parity: bit,
+    out leading: uint[K], out trailing: uint[K],
+    out single: bit, out multiple: bit, out number: uint[$uint_bits(W - 1)]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seed: uint[W] = 0
+        inst check = lane_audit[W = W](lanes = value | (mask & seed))
+        next seed = seed
+        drive active = check.active
+        drive parity = check.parity
+        drive leading = check.leading
+        drive trailing = check.trailing
+        drive single = check.single
+        drive multiple = check.multiple
+        drive number = check.number
+    }
+}
