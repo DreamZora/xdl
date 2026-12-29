@@ -1,0 +1,915 @@
+{
+  "BufferedRle": {
+    "cut_ready": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          327,
+          70,
+          20,
+          null
+        ],
+        "rtlil": [
+          331,
+          70,
+          20,
+          null
+        ],
+        "sv": [
+          331,
+          70,
+          20,
+          null
+        ],
+        "v": [
+          331,
+          70,
+          20,
+          null
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "std$flow$$cut_ready$W$17"
+        },
+        "read_register": 0,
+        "registers": 70
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 7
+      }
+    },
+    "fifo": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          401,
+          91,
+          20,
+          3
+        ],
+        "rtlil": [
+          413,
+          93,
+          20,
+          3
+        ],
+        "sv": [
+          413,
+          93,
+          20,
+          3
+        ],
+        "v": [
+          413,
+          93,
+          20,
+          3
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "source": {
+        "array": 51,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "std$queues$$fifo$W$17$D$3",
+          "BufferedRle.queue.storage": "std$queues$$fifo_ring$W$17$D$3"
+        },
+        "read_register": 0,
+        "registers": 40
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 5
+      }
+    },
+    "native": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          401,
+          91,
+          20,
+          3
+        ],
+        "rtlil": [
+          413,
+          93,
+          20,
+          3
+        ],
+        "sv": [
+          413,
+          93,
+          20,
+          3
+        ],
+        "v": [
+          413,
+          93,
+          20,
+          3
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "source": {
+        "array": 51,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "Fifo$W$17$D$3"
+        },
+        "read_register": 0,
+        "registers": 40
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 5
+      }
+    },
+    "registers": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          328,
+          70,
+          20,
+          3
+        ],
+        "rtlil": [
+          332,
+          70,
+          20,
+          3
+        ],
+        "sv": [
+          332,
+          70,
+          20,
+          3
+        ],
+        "v": [
+          332,
+          70,
+          20,
+          3
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "Fifo2$W$17"
+        },
+        "read_register": 0,
+        "registers": 70
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 6
+      }
+    },
+    "skid": {
+      "edges": 299,
+      "fault": [
+        22,
+        "after",
+        "last_out",
+        1,
+        0
+      ],
+      "hardware": {
+        "gates": [
+          300,
+          52,
+          20,
+          null
+        ],
+        "rtlil": [
+          304,
+          52,
+          20,
+          null
+        ],
+        "sv": [
+          304,
+          52,
+          20,
+          null
+        ],
+        "v": [
+          304,
+          52,
+          20,
+          null
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "std$flow$$skid$W$17"
+        },
+        "read_register": 0,
+        "registers": 52
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 3,
+        "output_stalls": 10,
+        "stalls": 8
+      }
+    },
+    "stored": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          280,
+          52,
+          20,
+          3
+        ],
+        "rtlil": [
+          284,
+          52,
+          20,
+          3
+        ],
+        "sv": [
+          284,
+          52,
+          20,
+          3
+        ],
+        "v": [
+          284,
+          52,
+          20,
+          3
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "std$flow$$stored$W$17"
+        },
+        "read_register": 0,
+        "registers": 52
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 7
+      },
+      "unguarded": [
+        5,
+        "after",
+        "data_out",
+        0,
+        128
+      ]
+    },
+    "sync_fifo": {
+      "edges": 301,
+      "fault": [
+        2,
+        "after",
+        "last_out",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          492,
+          108,
+          20,
+          3
+        ],
+        "rtlil": [
+          500,
+          108,
+          20,
+          3
+        ],
+        "sv": [
+          450,
+          108,
+          20,
+          3
+        ],
+        "v": [
+          450,
+          108,
+          20,
+          3
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "source": {
+        "array": 51,
+        "instances": {
+          "BufferedRle.encoder": "Rle",
+          "BufferedRle.queue": "std$queues$$sync_fifo$W$17$D$3"
+        },
+        "read_register": 17,
+        "registers": 40
+      },
+      "transactions": {
+        "accepted": 284,
+        "cancelled": 1,
+        "delivered": 29,
+        "first_delivery": 4,
+        "output_stalls": 8,
+        "stalls": 5
+      }
+    }
+  },
+  "UartTx": {
+    "cut_ready": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          113,
+          33,
+          12,
+          null
+        ],
+        "rtlil": [
+          111,
+          33,
+          12,
+          null
+        ],
+        "sv": [
+          111,
+          33,
+          12,
+          null
+        ],
+        "v": [
+          111,
+          33,
+          12,
+          null
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "UartTx.queue": "std$flow$$cut_ready$W$8"
+        },
+        "read_register": 0,
+        "registers": 33
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          34,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 29
+      }
+    },
+    "fifo": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          114,
+          33,
+          14,
+          null
+        ],
+        "rtlil": [
+          112,
+          33,
+          14,
+          null
+        ],
+        "sv": [
+          112,
+          33,
+          14,
+          null
+        ],
+        "v": [
+          112,
+          33,
+          14,
+          null
+        ]
+      },
+      "orc": "ok",
+      "short": 33,
+      "source": {
+        "array": 0,
+        "instances": {
+          "UartTx.queue": "std$queues$$fifo$W$8$D$2",
+          "UartTx.queue.storage": "std$queues$$fifo_pair$W$8"
+        },
+        "read_register": 0,
+        "registers": 33
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          33,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 28
+      }
+    },
+    "native": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          122,
+          35,
+          11,
+          null
+        ],
+        "rtlil": [
+          123,
+          36,
+          12,
+          null
+        ],
+        "sv": [
+          123,
+          36,
+          12,
+          null
+        ],
+        "v": [
+          123,
+          36,
+          12,
+          null
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "short": 33,
+      "source": {
+        "array": 16,
+        "instances": {
+          "UartTx.queue": "Fifo$W$8$D$2"
+        },
+        "read_register": 0,
+        "registers": 19
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          33,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 28
+      }
+    },
+    "registers": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          114,
+          33,
+          14,
+          null
+        ],
+        "rtlil": [
+          112,
+          33,
+          14,
+          null
+        ],
+        "sv": [
+          112,
+          33,
+          14,
+          null
+        ],
+        "v": [
+          112,
+          33,
+          14,
+          null
+        ]
+      },
+      "orc": "ok",
+      "short": 33,
+      "source": {
+        "array": 0,
+        "instances": {
+          "UartTx.queue": "Fifo2$W$8"
+        },
+        "read_register": 0,
+        "registers": 33
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          33,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 28
+      }
+    },
+    "skid": {
+      "edges": 196,
+      "fault": [
+        3,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          96,
+          24,
+          9,
+          null
+        ],
+        "rtlil": [
+          94,
+          24,
+          9,
+          null
+        ],
+        "sv": [
+          94,
+          24,
+          9,
+          null
+        ],
+        "v": [
+          94,
+          24,
+          9,
+          null
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "UartTx.queue": "std$flow$$skid$W$8"
+        },
+        "read_register": 0,
+        "registers": 24
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          33,
+          63,
+          123,
+          124,
+          136,
+          137
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 32,
+        "first_start": 2,
+        "stalls": 58
+      }
+    },
+    "stored": {
+      "edges": 198,
+      "fault": [
+        3,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          77,
+          24,
+          9,
+          null
+        ],
+        "rtlil": [
+          75,
+          24,
+          9,
+          null
+        ],
+        "sv": [
+          75,
+          24,
+          9,
+          null
+        ],
+        "v": [
+          75,
+          24,
+          9,
+          null
+        ]
+      },
+      "orc": "ok",
+      "source": {
+        "array": 0,
+        "instances": {
+          "UartTx.queue": "std$flow$$stored$W$8"
+        },
+        "read_register": 0,
+        "registers": 24
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          33,
+          63,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 58
+      }
+    },
+    "sync_fifo": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          165,
+          43,
+          13,
+          null
+        ],
+        "rtlil": [
+          164,
+          43,
+          13,
+          null
+        ],
+        "sv": [
+          141,
+          43,
+          12,
+          null
+        ],
+        "v": [
+          141,
+          43,
+          12,
+          null
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "short": 33,
+      "source": {
+        "array": 16,
+        "instances": {
+          "UartTx.queue": "std$queues$$sync_fifo$W$8$D$2"
+        },
+        "read_register": 8,
+        "registers": 19
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          33,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 28
+      }
+    },
+    "trial": {
+      "edges": 198,
+      "fault": [
+        4,
+        "after",
+        "ready_in",
+        0,
+        1
+      ],
+      "hardware": {
+        "gates": [
+          122,
+          35,
+          11,
+          null
+        ],
+        "rtlil": [
+          123,
+          36,
+          12,
+          null
+        ],
+        "sv": [
+          123,
+          36,
+          12,
+          null
+        ],
+        "v": [
+          123,
+          36,
+          12,
+          null
+        ]
+      },
+      "orc": "E_TARGET: LLVM ORC does not support memory cells",
+      "short": 33,
+      "source": {
+        "array": 16,
+        "instances": {
+          "UartTx.queue": "Fifo2$W$8",
+          "UartTx.queue.buf": "std$storage$$XFifo$W$8$D$2"
+        },
+        "read_register": 0,
+        "registers": 19
+      },
+      "transactions": {
+        "acceptance_edges": [
+          2,
+          3,
+          4,
+          33,
+          124,
+          125,
+          137,
+          138
+        ],
+        "accepted": 8,
+        "cancelled": 2,
+        "delivered": 6,
+        "first_delivery": 33,
+        "first_start": 3,
+        "stalls": 28
+      }
+    }
+  },
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "hardware_fields": [
+    "cells",
+    "flops",
+    "depth",
+    "ready_depth"
+  ],
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
