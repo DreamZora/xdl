@@ -1,0 +1,37 @@
+{
+  "builds": {
+    "decode_probe": {
+      "compiler": "ff1072390b141ce1f8d4cf3feec72016ef84db79de2386d6be0296848ba6c368",
+      "project": "4d176cdb6a5de36fc29f03249ef8b42d0f8d3159a987a64d5da85a96c13f44bc",
+      "session": "80395ef75de845df47b2a8a1c89464dfec6ab213001b96652f7577a01dc3c3db",
+      "vectors": "443e5a369bfcb7211d4289d16f010aa6ac67d07a982e4537445f5b652da0a738"
+    },
+    "fast": {
+      "compiler": "ea435f0db343fa7b62f35380bdfc53e27070afb83185d1875f4fc5ce0448e197",
+      "project": "cb1a528611fc83a691851f434d7655c5330c3be8a208fbd891b45261f962d4a5",
+      "session": "c0e0d86fd367ec82acf6a6de1d2f9b6429cf5b83541195ce4a3e116239ee7ef1",
+      "vectors": "ddacdc5fd89378a2451f60b639fb607665e3afeaf68c6fe02c6809c171380eb5"
+    },
+    "fast_probe": {
+      "compiler": "b5509ef2ca91b2d00751bff99843556498201238f23b896eedad0bf3a2930823",
+      "project": "cb1a528611fc83a691851f434d7655c5330c3be8a208fbd891b45261f962d4a5",
+      "session": "80395ef75de845df47b2a8a1c89464dfec6ab213001b96652f7577a01dc3c3db",
+      "vectors": "443e5a369bfcb7211d4289d16f010aa6ac67d07a982e4537445f5b652da0a738"
+    },
+    "original": {
+      "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+      "project": "4d176cdb6a5de36fc29f03249ef8b42d0f8d3159a987a64d5da85a96c13f44bc",
+      "session": "c0e0d86fd367ec82acf6a6de1d2f9b6429cf5b83541195ce4a3e116239ee7ef1",
+      "vectors": "dee72eb686a5c95a53c88ab2a4b5ed6eaebc919e923c2f768d08dd347f219799"
+    },
+    "probe": {
+      "compiler": "d5d9a7afddd0177d1f2202e71999396c4c09a35064b74fe2a018291a452813c2",
+      "project": "4d176cdb6a5de36fc29f03249ef8b42d0f8d3159a987a64d5da85a96c13f44bc",
+      "session": "80395ef75de845df47b2a8a1c89464dfec6ab213001b96652f7577a01dc3c3db",
+      "vectors": "60951e0ccc45d43e79152707a0219d87da581be4735379d826f7787ddeeacff0"
+    }
+  },
+  "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "patch": "c3ca9a1032d323b14f02ad501370176ac7cebdaa05ba201ba92d04d95aa88d0c",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+}
