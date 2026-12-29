@@ -15,14 +15,17 @@ TYPE = re.compile(rf"\s*(?:struct|enum) ({IDENT}) \{{")
 SOURCE = HERE / "frame.xdl.in"
 
 
-def specialize(source, actual=None):
+def specialize(source, actual=None, *, prune=True):
     """Compile an already bounded, line-oriented XDL template to a closed module."""
     lines = source.splitlines()
+    if not lines:
+        raise ValueError("E_TYPE_PARAM: empty template")
     header = HEADER.fullmatch(lines[0])
     if not header:
         raise ValueError("E_TYPE_PARAM: expected one leading type parameter with a local default")
     formal = header["formal"]
-    names = [m[1] for line in lines if (m := TYPE.match(line))]
+    layouts = {i: m[1] for i, line in enumerate(lines) if (m := TYPE.match(line))}
+    names = list(layouts.values())
     if not 1 <= len(names) <= 16 or len(set(n.lower() for n in names)) != len(names):
         raise ValueError("E_TYPE_SET: expected 1..16 distinct local layouts and output names")
     if actual is None:
@@ -41,12 +44,23 @@ def specialize(source, actual=None):
     lines[index] = f"    // {fn['fn']}({actual}, extra) -> uint[$packed_width({actual}) + extra]"
     lines[0] = f"module {header['base']}_{actual.lower()}[{header['rest']}"
     for i, line in enumerate(lines):
+        if i in layouts:
+            # Only independent, one-line layout alternatives are allowed.
+            # Otherwise dropping a declaration could hide a nested dependency.
+            if not line.rstrip().endswith("}") or any(
+                    word in names or word == formal for word in TOKEN.findall(line)[2:]):
+                raise ValueError(f"E_TYPE_SET at line {i+1}: expected independent layouts")
+            if prune and layouts[i] != actual:
+                lines[i] = ""
+            continue
         spans = list(TOKEN.finditer(line))
         tokens = [s[0] for s in spans]
         edits = []
         j = 0
         while j < len(tokens):
             name = tokens[j]
+            if name in names and name != actual:
+                raise ValueError(f"E_TYPE_USE at line {i+1}: unselected layout {name}")
             if name != formal and name != fn["fn"]:
                 j += 1
                 continue

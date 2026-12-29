@@ -25,6 +25,7 @@ class Specialization(unittest.TestCase):
             ("widened(T, K)", "widened(T, 0)", "E_TYPE_ARGS"),
             ("drive chosen = item", "drive chosen = T", "E_TYPE_USE"),
             ("struct Flags", "struct PAIR", "E_TYPE_SET"),
+            ("upper: uint[5]", "upper: Flags", "E_TYPE_SET"),
         ):
             with self.subTest(old=old), self.assertRaisesRegex(ValueError, code):
                 specialize(source.replace(old, new), "Mark")

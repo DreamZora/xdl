@@ -12,6 +12,7 @@ from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
 from experiments.stage96.runner import session
 from . import HERE, PLAIN, flow, sorter_files, sorting
 from .specialize import render
+from .edits import check_edits, propagation
 
 LAYOUTS = {
     "Pair": dict(name="Pair", width=8, fields=[
@@ -148,6 +149,10 @@ def main():
                 if name != "mixed" and variant in ("query", "generic"):
                     require(sig == expected and exports == plain, (name, variant, "different outputs"))
                 result[variant] = out
+            _, req, *_ = prepare(work, name, "generic")
+            result["faults"] = check_edits(work, exe, name, req)
+            if name == "mixed":
+                result["unrelated"] = propagation(work, exe, req)
         print(json.dumps(report, sort_keys=True, indent=2))
 
 
