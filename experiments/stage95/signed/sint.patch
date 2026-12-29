@@ -1,0 +1,321 @@
+--- a/src/dump.rs
++++ b/src/dump.rs
+@@ -30,0 +31 @@
++        Type::Sint(width) => format!("sint[{width}]"),
+--- a/src/elab/clocks.rs
++++ b/src/elab/clocks.rs
+@@ -110 +110 @@
+-            if !matches!(s.ty, Type::Bit | Type::Uint(_)) {
++            if !matches!(s.ty, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
+--- a/src/elab/data.rs
++++ b/src/elab/data.rs
+@@ -25,0 +26 @@
++            (None, Type::Sint(w)) => format!("sint[{w}]"),
+@@ -295,0 +297,2 @@
++                    } else if matches!(field.ty, Type::Sint(_)) {
++                        self.constant_bits(arg, field.ty)?
+@@ -400,2 +403,6 @@
+-        if self.design.nodes[id].ty == Type::Bit {
+-            id = self.node(at, Type::Uint(1), Op::Slice { value: id, low: 0 });
++        if !matches!(self.design.nodes[id].ty, Type::Uint(_)) {
++            id = self.node(
++                at,
++                Type::Uint(layout.width),
++                Op::Slice { value: id, low: 0 },
++            );
+--- a/src/elab/expr.rs
++++ b/src/elab/expr.rs
+@@ -9,0 +10 @@
++    Negative(BigUint, Span),
+@@ -105,0 +107,9 @@
++    pub(super) fn constant_bits(&self, e: &Expr, ty: Type) -> Result<BigUint> {
++        match &e.kind {
++            ExprKind::Number(raw) if raw.starts_with('-') => {
++                encode(raw[1..].parse().expect("parsed decimal"), true, ty, e.at)
++            }
++            _ => encode(self.natural(e)?, false, ty, e.at),
++        }
++    }
++
+@@ -110,6 +120,2 @@
+-            Value::Natural(n, loc) if n.bits() > ty.width() as u64 => Err(Error::new(
+-                loc,
+-                "E_RANGE",
+-                format!("{n} does not fit {ty:?}"),
+-            )),
+-            Value::Natural(n, loc) => Ok(self.node(loc, ty, Op::Const(n))),
++            Value::Natural(n, loc) => Ok(self.node(loc, ty, Op::Const(encode(n, false, ty, loc)?))),
++            Value::Negative(n, loc) => Ok(self.node(loc, ty, Op::Const(encode(n, true, ty, loc)?))),
+@@ -153,0 +160,6 @@
++            ExprKind::Number(raw) if raw.starts_with('-') => {
++                return Ok(Value::Negative(
++                    raw[1..].parse().expect("parsed decimal"),
++                    at,
++                ));
++            }
+@@ -210,0 +223,42 @@
++                // Keep all backends on the existing bitvector operations. Flipping the
++                // high bit maps signed order to unsigned order at the same width.
++                if let Type::Sint(w) = ty {
++                    match op.as_str() {
++                        "<" | "<=" | ">" | ">=" => {
++                            let mask = self.node(
++                                at,
++                                Type::Uint(w),
++                                Op::Const(BigUint::from(1u8) << (w - 1)),
++                            );
++                            let a = self.node(at, Type::Uint(w), Op::Binary(Bin::Xor, a, mask));
++                            let b = self.node(at, Type::Uint(w), Op::Binary(Bin::Xor, b, mask));
++                            let kind = match op.as_str() {
++                                "<" => Bin::Lt,
++                                "<=" => Bin::Le,
++                                ">" => Bin::Gt,
++                                _ => Bin::Ge,
++                            };
++                            return Ok(Value::Hardware(self.node(
++                                at,
++                                Type::Bit,
++                                Op::Binary(kind, a, b),
++                            )));
++                        }
++                        "+&" => {
++                            let wide = signed_width(w, 1, at)?;
++                            let mut extend = |value| {
++                                let sign =
++                                    self.node(at, Type::Bit, Op::Slice { value, low: w - 1 });
++                                self.node(at, wide, Op::Binary(Bin::Cat, sign, value))
++                            };
++                            let a = extend(a);
++                            let b = extend(b);
++                            return Ok(Value::Hardware(self.node(
++                                at,
++                                wide,
++                                Op::Binary(Bin::AddWrap, a, b),
++                            )));
++                        }
++                        _ => (),
++                    }
++                }
+@@ -251 +305 @@
+-                let mut operand = |v: &Expr| -> Result<(Id, usize)> {
++                let mut operand = |v: &Expr| -> Result<(Id, usize, bool)> {
+@@ -254 +308,2 @@
+-                        Type::Uint(w) => Ok((id, w)),
++                        Type::Uint(w) => Ok((id, w, false)),
++                        Type::Sint(w) if name == "smul" => Ok((id, w, true)),
+@@ -258,2 +313,9 @@
+-                let (a, aw) = operand(x)?;
+-                let (b, bw) = operand(y)?;
++                let (a, aw, sa) = operand(x)?;
++                let (b, bw, sb) = operand(y)?;
++                if sa != sb {
++                    return Err(Error::new(
++                        y.at,
++                        "E_TYPE",
++                        "smul needs two sint or two uint operands; convert explicitly",
++                    ));
++                }
+@@ -261 +323,6 @@
+-                self.node(at, widen(aw, bw, at)?, Op::Binary(op, a, b))
++                let out = if sa {
++                    signed_width(aw, bw, at)?
++                } else {
++                    widen(aw, bw, at)?
++                };
++                self.node(at, out, Op::Binary(op, a, b))
+@@ -300,0 +368,15 @@
++            ("as_sint" | "as_uint", [x]) => {
++                let value = self.expr(x, None)?.node(x.at)?;
++                let out = match (name, self.design.nodes[value].ty) {
++                    ("as_sint", Type::Uint(w)) => signed_width(w, 0, at)?,
++                    ("as_uint", Type::Sint(w)) => Type::Uint(w),
++                    _ => {
++                        return Err(Error::new(
++                            x.at,
++                            "E_TYPE",
++                            format!("{name} requires the opposite signedness"),
++                        ))
++                    }
++                };
++                self.node(at, out, Op::Slice { value, low: 0 })
++            }
+@@ -304,0 +387,37 @@
++}
++
++fn encode(n: BigUint, negative: bool, ty: Type, at: Span) -> Result<BigUint> {
++    let w = ty.width();
++    let sign = matches!(ty, Type::Sint(_));
++    if negative {
++        if !sign {
++            return Err(Error::new(at, "E_TYPE", "a negative literal requires sint"));
++        }
++        if n.is_zero() {
++            return Ok(n);
++        }
++        let limit = BigUint::from(1u8) << (w - 1);
++        if n > limit {
++            return Err(Error::new(
++                at,
++                "E_RANGE",
++                format!("-{n} does not fit {ty:?}"),
++            ));
++        }
++        return Ok((limit << 1) - n);
++    }
++    if n.bits() > (w - usize::from(sign)) as u64 {
++        return Err(Error::new(
++            at,
++            "E_RANGE",
++            format!("{n} does not fit {ty:?}"),
++        ));
++    }
++    Ok(n)
++}
++
++fn signed_width(a: usize, b: usize, at: Span) -> Result<Type> {
++    a.checked_add(b)
++        .filter(|w| *w <= 1 << 20)
++        .map(Type::Sint)
++        .ok_or_else(|| Error::new(at, "E_LIMIT", "sint exceeds 1048576 bits"))
+--- a/src/elab/generate.rs
++++ b/src/elab/generate.rs
+@@ -315 +315 @@
+-                if let syntax::Type::Uint(width) = ty {
++                if let syntax::Type::Uint(width) | syntax::Type::Sint(width) = ty {
+--- a/src/elab/word_ops.rs
++++ b/src/elab/word_ops.rs
+@@ -8,0 +9,34 @@
++        let ty = self.design.nodes[value].ty;
++        if let Type::Sint(width) = ty {
++            if name == "shr" {
++                return Err(Error::new(
++                    x.at,
++                    "E_TYPE",
++                    "use sar for sint or explicitly convert to uint",
++                ));
++            }
++            let raw = self.node(at, Type::Uint(width), Op::Slice { value, low: 0 });
++            let bits = self.word_bits(name, raw, x.at, k, at)?;
++            if name == "repeat" {
++                return Ok(bits);
++            }
++            return Ok(self.node(
++                at,
++                ty,
++                Op::Slice {
++                    value: bits,
++                    low: 0,
++                },
++            ));
++        }
++        self.word_bits(name, value, x.at, k, at)
++    }
++
++    fn word_bits(
++        &mut self,
++        name: &str,
++        value: Id,
++        operand: Span,
++        k: &Expr,
++        at: Span,
++    ) -> Result<Id> {
+@@ -25 +59 @@
+-            return Err(Error::new(x.at, "E_TYPE", "shift data must be uint"));
++            return Err(Error::new(operand, "E_TYPE", "shift data must be uint"));
+--- a/src/elab.rs
++++ b/src/elab.rs
+@@ -85 +85 @@
+-            syntax::Type::Uint(expr) => {
++            syntax::Type::Uint(expr) | syntax::Type::Sint(expr) => {
+@@ -88 +88,12 @@
+-                    Error::new(expr.at, "E_RANGE", format!("invalid uint width {w}"))
++                    Error::new(
++                        expr.at,
++                        "E_RANGE",
++                        format!(
++                            "invalid {} width {w}",
++                            if matches!(ty, syntax::Type::Sint(_)) {
++                                "sint"
++                            } else {
++                                "uint"
++                            }
++                        ),
++                    )
+@@ -90 +101,8 @@
+-                Type::Uint(width)
++                if matches!(ty, syntax::Type::Sint(_)) {
++                    if width > 1 << 20 {
++                        return Err(Error::new(expr.at, "E_LIMIT", "sint exceeds 1048576 bits"));
++                    }
++                    Type::Sint(width)
++                } else {
++                    Type::Uint(width)
++                }
+@@ -341,2 +359,2 @@
+-                        let value = self.natural(init)?;
+-                        Some(self.fit(expr::Value::Natural(value, init.at), ty, init.at)?)
++                        let value = self.constant_bits(init, ty)?;
++                        Some(self.node(init.at, ty, Op::Const(value)))
+--- a/src/ir.rs
++++ b/src/ir.rs
+@@ -12,0 +13 @@
++    Sint(usize),
+@@ -18 +19 @@
+-            Self::Uint(w) => w,
++            Self::Uint(w) | Self::Sint(w) => w,
+--- a/src/syntax/parser/interfaces.rs
++++ b/src/syntax/parser/interfaces.rs
+@@ -90,2 +90,2 @@
+-            if !matches!(self.here().text, "bit" | "uint") {
+-                return Err(self.expected("E_INTERFACE", "bit or uint[width]"));
++            if !matches!(self.here().text, "bit" | "uint" | "sint") {
++                return Err(self.expected("E_INTERFACE", "bit, uint[width] or sint[width]"));
+--- a/src/syntax/parser.rs
++++ b/src/syntax/parser.rs
+@@ -409,0 +410 @@
++            && self.tokens[1].text != "["
+@@ -423 +424,4 @@
+-        if !self.eat("uint") {
++        let signed = self.here().text == "sint" && self.tokens[1].text == "[";
++        if signed {
++            self.take();
++        } else if !self.eat("uint") {
+@@ -425 +429 @@
+-                "clock, reset, bit or uint[width]"
++                "clock, reset, bit, uint[width] or sint[width]"
+@@ -427 +431 @@
+-                "bit or uint[width]"
++                "bit, uint[width] or sint[width]"
+@@ -437 +441,5 @@
+-        Ok(Type::Uint(width))
++        Ok(if signed {
++            Type::Sint(width)
++        } else {
++            Type::Uint(width)
++        })
+@@ -755,0 +764,10 @@
++        } else if self.eat("-") {
++            let n = self.here();
++            if !decimal(n.text) || !n.text.starts_with(|c: char| c.is_ascii_digit()) {
++                return Err(self.expected("E_SYNTAX", "decimal digits after unary minus"));
++            }
++            if n.at.line == at.line {
++                at.end_column = n.at.end_column;
++            }
++            self.take();
++            ExprKind::Number(format!("-{}", n.text.replace('_', "")))
+--- a/src/syntax/tests/named_diagnostics.rs
++++ b/src/syntax/tests/named_diagnostics.rs
+@@ -30 +30 @@
+-    for wrong in ["sint[3]", "", "R.", "R.0", "a.b.c"] {
++    for wrong in ["int[3]", "", "R.", "R.0", "a.b.c"] {
+--- a/src/syntax.rs
++++ b/src/syntax.rs
+@@ -61,0 +62 @@
++    Sint(Expr),
+--- a/src/timing/io.rs
++++ b/src/timing/io.rs
+@@ -73 +73,2 @@
+-                    || (control.is_none() && matches!(s.ty, Type::Bit | Type::Uint(_))))
++                    || (control.is_none()
++                        && matches!(s.ty, Type::Bit | Type::Uint(_) | Type::Sint(_))))
