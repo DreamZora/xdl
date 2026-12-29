@@ -102,6 +102,55 @@ impl<W: Write> Write for Array<W> {
     }
 }
 
+// Buffered V1 sends fields first. A trace contains only complete rows already
+// encoded by the CLI, never user-provided JSON. Capture hashes their original
+// newline framing before we join them into the final array.
+struct ReplyFormat {
+    depth: usize,
+    trace: Option<Vec<u8>>,
+}
+
+impl serde_json::ser::Formatter for ReplyFormat {
+    fn begin_object<W: ?Sized + Write>(&mut self, writer: &mut W) -> io::Result<()> {
+        self.depth += 1;
+        writer.write_all(b"{")
+    }
+
+    fn end_object<W: ?Sized + Write>(&mut self, writer: &mut W) -> io::Result<()> {
+        self.depth -= 1;
+        if self.depth == 0 {
+            if let Some(mut rows) = self.trace.take() {
+                writer.write_all(b",\"trace\":[")?;
+                if !rows.is_empty() {
+                    assert_eq!(rows.pop(), Some(b'\n'));
+                    for c in &mut rows {
+                        if *c == b'\n' {
+                            *c = b',';
+                        }
+                    }
+                    writer.write_all(&rows)?;
+                }
+                writer.write_all(b"]")?;
+            }
+        }
+        writer.write_all(b"}")
+    }
+}
+
+pub(super) fn buffered(
+    out: &mut impl Write,
+    fields: &impl serde::Serialize,
+    trace: Option<Vec<u8>>,
+) -> io::Result<()> {
+    let mut writer = BufWriter::with_capacity(1024, out);
+    let format = ReplyFormat { depth: 0, trace };
+    fields.serialize(&mut serde_json::Serializer::with_formatter(
+        &mut writer,
+        format,
+    ))?;
+    writer.flush()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -6,7 +6,7 @@ use crate::{extensions, source_key, vectors, Files};
 pub use bundle::replay;
 use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::{json, value::RawValue, Value};
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
@@ -278,13 +278,13 @@ impl<'a> Snapshot<'a> {
         })
     }
 
-    fn execute<W: Write>(
+    fn execute<'p, W: Write>(
         &self,
-        project: &mut Project,
+        project: &'p mut Project,
         req: &Request,
         mut artifacts: serde_json::Map<String, Value>,
         begin: impl FnOnce() -> W,
-    ) -> xdl::Result<Value> {
+    ) -> xdl::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
             return Err(err.clone());
         }
@@ -293,7 +293,7 @@ impl<'a> Snapshot<'a> {
             .iter()
             .map(|(p, t)| (p.as_str(), t.as_str()))
             .collect();
-        let build = project.build_with_libraries(
+        let build = project.build_with_libraries_ref(
             &self.sources,
             &req.top,
             &req.params,
@@ -312,7 +312,7 @@ impl<'a> Snapshot<'a> {
                 } else {
                     Files::artifact(
                         self.sources.len() == 1,
-                        &build,
+                        build,
                         target,
                         !req.no_source_comments,
                         false,
@@ -369,12 +369,31 @@ impl<'a> Snapshot<'a> {
             }
             e
         })?;
-        let mut reply = json!({"version":VERSION,"ok":true,"top":build.top,
-            "rebuilt":build.rebuilt,"reused":build.reused,"timing_rebound":build.timing_rebound,
-            "plan_reused":plan_reused});
-        reply["artifacts"] = Value::Object(artifacts);
-        Ok(reply)
+        Ok(Success {
+            artifacts,
+            ok: true,
+            plan_reused,
+            rebuilt: &build.rebuilt,
+            reused: &build.reused,
+            timing_rebound: build.timing_rebound,
+            top: &build.top,
+            version: VERSION,
+        })
     }
+}
+
+// Keep the V1 wire order without turning the borrowed snapshot into a second
+// object tree. No reference survives the current reply.
+#[derive(Serialize)]
+struct Success<'a> {
+    artifacts: serde_json::Map<String, Value>,
+    ok: bool,
+    plan_reused: bool,
+    rebuilt: &'a [String],
+    reused: &'a [String],
+    timing_rebound: bool,
+    top: &'a str,
+    version: u32,
 }
 
 fn location(file: &str, at: Span) -> Value {
@@ -440,36 +459,12 @@ fn diagnostic(req: &Request, error: Error) -> Value {
     reply
 }
 
-#[derive(Serialize)]
-struct Reply {
-    #[serde(flatten)]
-    fields: Value,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    trace: Option<Box<RawValue>>,
-}
-
-// Reuse the CLI encoder, including its successful prefix on failure. Reframe
-// complete lines without allocating a JSON tree for every observed pin.
-fn trace_array(mut bytes: Vec<u8>) -> Box<RawValue> {
-    if !bytes.is_empty() {
-        debug_assert_eq!(bytes.last(), Some(&b'\n'));
-        bytes.pop();
-        for byte in &mut bytes {
-            if *byte == b'\n' {
-                *byte = b',';
-            }
-        }
-    }
-    bytes.insert(0, b'[');
-    bytes.push(b']');
-    RawValue::from_string(String::from_utf8(bytes).expect("encoded UTF-8")).expect("encoded JSON")
-}
-
 fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Result<bool> {
     let mut writer = Some(out);
     let mut live = None;
     let mut trace = None;
     let fields = (|| {
+        let project = project; // Move the exclusive borrow into this one-shot request.
         let mut req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
@@ -581,17 +576,20 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             }
             reply
         })
-    })()
-    .unwrap_or_else(|reply| reply);
-    let success = fields["ok"] == true;
+    })();
+    let success = fields.is_ok();
     if let Some(array) = live {
-        array.finish(&fields)?;
-    } else {
-        let reply = Reply {
-            fields,
-            trace: trace.map(trace_array),
+        let value = match fields {
+            Ok(reply) => serde_json::to_value(reply)?,
+            Err(diagnostic) => diagnostic,
         };
-        serde_json::to_writer(writer.expect("buffered response"), &reply)?;
+        array.finish(&value)?;
+    } else {
+        let out = writer.expect("buffered response");
+        match fields {
+            Ok(reply) => stream::buffered(out, &reply, trace)?,
+            Err(diagnostic) => stream::buffered(out, &diagnostic, trace)?,
+        }
     }
     Ok(success)
 }
