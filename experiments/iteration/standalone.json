@@ -1,27 +1,32 @@
 {
   "modules": [
-    "binary_to_gray",
-    "broadcast",
-    "cut_ready",
-    "delay",
-    "extend",
-    "fifo",
-    "gray_to_binary",
-    "join",
-    "magnitude",
-    "mask_merge",
-    "merge",
-    "multi_read",
-    "mux",
-    "narrow",
-    "one_hot_decode",
-    "pop_count",
-    "priority_encoder",
-    "round_even",
-    "select_range",
-    "skid",
-    "stored",
-    "sync_fifo"
+    "std.bits.mask_merge",
+    "std.bits.select_range",
+    "std.coding.binary_to_gray",
+    "std.coding.gray_to_binary",
+    "std.coding.mux",
+    "std.coding.one_hot_decode",
+    "std.coding.pop_count",
+    "std.coding.priority_encoder",
+    "std.flow.broadcast",
+    "std.flow.cut_ready",
+    "std.flow.join",
+    "std.flow.merge",
+    "std.flow.skid",
+    "std.flow.stored",
+    "std.memory.multi_read",
+    "std.numeric.extend",
+    "std.numeric.magnitude",
+    "std.numeric.narrow",
+    "std.numeric.round_even",
+    "std.queues.delay",
+    "std.queues.fifo",
+    "std.queues.sync_fifo",
+    "std.stream.broadcast",
+    "std.stream.fifo",
+    "std.stream.merge",
+    "std.stream.pipeline",
+    "std.stream.slot"
   ],
   "designs": {
     "Field": {
@@ -164,6 +169,31 @@
         "readings": 16
       },
       "observations_per_path": 25,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "dispatch": {
+      "ports": {
+        "service_ready": 1,
+        "maintenance_ready": 1,
+        "apply_valid": 1,
+        "apply_data": 10,
+        "audit_valid": 1,
+        "audit_data": 10,
+        "from_maintenance": 1,
+        "used": 2
+      },
+      "observations_per_path": 17,
       "raw": [
         "gates",
         "rtlil",
