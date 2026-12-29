@@ -8,6 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from ..stage74 import digest
+from ..stage82delivery import read
 from ..stage74.report import require
 from ..stage88release.prepare import run, save
 from ..stage88stream.ram import TABLES
@@ -113,8 +114,21 @@ def collect(root):
         return dict(programs=PROGRAMS, source=digest(SOURCE), map=sha256(maps[0]).hexdigest(), rows=records)
 
 
+def seed(root):
+    # Keep one unmodified reference map so offline review can reconstruct
+    # all mutations with exactly the path spelling and key order used.
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder / ARGS[0]).write_bytes(SOURCE.read_bytes())
+        raw = subprocess.check_output([binary(root, "A"), *ARGS, "--emit", "netmap"],
+                                      cwd=folder, timeout=15)
+        require(sha256(raw).hexdigest() == read(root / "rows.json.gz")["map"], "changed fixture")
+        save(root / "seed.json.gz", json.loads(raw))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     root = cli.parse_args().root.resolve()
     save(root / "rows.json.gz", collect(root))
+    seed(root)
