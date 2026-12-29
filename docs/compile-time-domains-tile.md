@@ -10,7 +10,7 @@
 
 验收时分别传入同一组矩阵和物理尺寸。原式额外接受两个分块数，派生版和局部函数版只接受前七个参数。独立判据按行、列坐标切片，查最后一个切片实有多少成员，再从实际 `engine.mesh` 的已绑定特化读出 HR、HC 进行对照。检查 `engine.store` 的 D 是否等于写入总数，另看 W、N 超出验证点的延迟组件是否仍正常工作。
 
-预检工具最初直接读取 IR 顶层的 `constraints`，迁移版移除四条约束后该字段不再出现。改查公开签名 `signature.constraints` 后，原式有四项，两种迁移版均为空。没有跳过约束检查。见[修正](../experiments/compile_time/domains/tile/__main__.py) `e9cb4b39`。
+预检工具最初直接读取 IR 顶层的 `constraints`，迁移版移除四条约束后该字段不再出现。改查公开签名 `signature.constraints` 后，原式有四项，两种迁移版均为空。见[修正](../experiments/compile_time/domains/tile/__main__.py) `e9cb4b39`。
 
 [实测结果](../experiments/compile_time/domains/tile/results.json)用 `26f2e6d7` 的同一份 release 程序运行三版顶层。每版 171,342 拍，逐拍核对所有输出。每次提交最后一个地址前故意停顿七拍，再从各银行乱序读回全部字。独立参考逐项核对每组 2,100 个 INT32 和软件还原的 24,576 个字节，包括间隙。两个输入流水配置分别为 (W,N)=(90,2)、(122,4)，均收到 `N_UNVERIFIED_PARAMS` 后继续执行。
 
@@ -23,7 +23,7 @@
 
 ## 改名时先看调用点
 
-在两档小任务的局部函数版中，只将结果库 `image.xdl` 的 `row_data` 改为 `stripe`，同一输入位宽仍使旧调用在 `engine.xdl:63:13` 报 `E_PORT`。诊断同时指出 `engine.store`、子模块的特化参数和声明位置。调用方也改名后，双 RTL 都接上了 `.stripe`，旧映射被 `E_STALE_MAP` 拒绝。按原样撤回两份源码，四路导出和 `netmap` 与编辑前逐字节一致。正确改名和撤回后各重放 265、531 拍，全部符合独立预期。
+在两档小任务的局部函数版中，只将结果库 `image.xdl` 的 `row_data` 改为 `stripe`，输入位宽未变，但旧调用仍在 `engine.xdl:63:13` 报 `E_PORT`。诊断同时指出 `engine.store`、子模块的特化参数和声明位置。调用方也改名后，双 RTL 都接上了 `.stripe`，旧映射被 `E_STALE_MAP` 拒绝。按原样撤回两份源码，四路导出和 `netmap` 与编辑前逐字节一致。正确改名和撤回后各重放 265、531 拍，全部符合独立预期。
 
 ## 复测
 
