@@ -21,6 +21,7 @@
 
 ```sh
 python3 -m experiments.f62verify.report --released
+python3 -m experiments.f62verify.initial
 python3 -m unittest discover -s experiments/f62verify -t .
 ```
 
