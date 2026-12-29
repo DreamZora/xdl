@@ -1,0 +1,1032 @@
+{
+  "cases": [
+    {
+      "cycles": 32,
+      "params": {
+        "BYTES": 23,
+        "WORD_BITS": 32
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 3
+    },
+    {
+      "cycles": 16,
+      "params": {
+        "BYTES": 6,
+        "WORD_BITS": 24
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 6,
+              "depth": 3,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 6,
+              "depth": 3,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 6,
+              "depth": 3,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 2
+    },
+    {
+      "cycles": 8,
+      "params": {
+        "BYTES": 1,
+        "WORD_BITS": 64
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "rtlil": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "sv": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "v": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "rtlil": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "sv": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "v": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "rtlil": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "sv": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            },
+            "v": {
+              "combinational": 1,
+              "depth": 1,
+              "flops": 1
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 1
+    },
+    {
+      "cycles": 128,
+      "params": {
+        "BYTES": 16,
+        "WORD_BITS": 8
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 17,
+              "depth": 5,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 17,
+              "depth": 5,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 17,
+              "depth": 5,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 10,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 5
+    },
+    {
+      "cycles": 64,
+      "params": {
+        "BYTES": 39,
+        "WORD_BITS": 40
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 10,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 10,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 10,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 6,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 4
+    },
+    {
+      "cycles": 64,
+      "params": {
+        "BYTES": 56,
+        "WORD_BITS": 56
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 4
+    },
+    {
+      "cycles": 64,
+      "params": {
+        "BYTES": 17,
+        "WORD_BITS": 16
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 4
+    },
+    {
+      "cycles": 32,
+      "params": {
+        "BYTES": 20,
+        "WORD_BITS": 32
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 9,
+              "depth": 5,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 3
+    },
+    {
+      "cycles": 64,
+      "params": {
+        "BYTES": 32,
+        "WORD_BITS": 32
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 8,
+              "depth": 4,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 4
+    },
+    {
+      "cycles": 64,
+      "params": {
+        "BYTES": 33,
+        "WORD_BITS": 32
+      },
+      "variants": {
+        "derived": {
+          "same_as": "inline"
+        },
+        "inline": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        },
+        "manual": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 17
+        },
+        "named": {
+          "same_as": "inline"
+        },
+        "packed": {
+          "same_as": "record"
+        },
+        "policy": {
+          "same_as": "manual"
+        },
+        "record": {
+          "costs": {
+            "gates": {
+              "combinational": 7,
+              "depth": 4,
+              "flops": 2
+            },
+            "rtlil": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "sv": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            },
+            "v": {
+              "combinational": 7,
+              "depth": 3,
+              "flops": 2
+            }
+          },
+          "nodes": 16
+        }
+      },
+      "width": 4
+    }
+  ],
+  "diagnostics": {
+    "bad_bus": {
+      "code": "E_DIV",
+      "message": "expected exact division, got 31 / 8. Use $floor_div or $ceil_div to round explicitly in fragment {\"BYTES\": 23, \"WORD_BITS\": 31}",
+      "primary": {
+        "column": 46,
+        "end_column": 47,
+        "file": "fragment.xdl",
+        "line": 2
+      }
+    },
+    "private": {
+      "code": "E_PARAM",
+      "message": "cannot override derived constant WORD_BYTES; pass its input parameters instead in fragment {\"BYTES\": 23, \"WORD_BITS\": 32}",
+      "primary": {
+        "column": 23,
+        "end_column": 33,
+        "file": "fragment.xdl",
+        "line": 2
+      }
+    },
+    "stale": {
+      "code": "E_PARAM",
+      "message": "cannot override derived constant TOTAL; pass its input parameters instead in fragment {\"BYTES\": 32, \"WORD_BITS\": 32}",
+      "primary": {
+        "column": 23,
+        "end_column": 28,
+        "file": "fragment.xdl",
+        "line": 4
+      }
+    },
+    "wrong_arm": {
+      "code": "E_DIV",
+      "message": "expected exact division, got 23 / 4. Use $floor_div or $ceil_div to round explicitly in last_index(n=23, size=4) called at 3:30 in fragment {\"BYTES\": 23, \"WORD_BITS\": 32}",
+      "primary": {
+        "column": 38,
+        "end_column": 39,
+        "file": "fragment.xdl",
+        "line": 10
+      }
+    }
+  },
+  "mismatches": {
+    "order": {
+      "actual": 0,
+      "expected": 1,
+      "phase": "after",
+      "sample": 2,
+      "signal": "complete"
+    },
+    "partial": {
+      "actual": 1,
+      "expected": 0,
+      "phase": "after",
+      "sample": 22,
+      "signal": "complete"
+    }
+  }
+}
