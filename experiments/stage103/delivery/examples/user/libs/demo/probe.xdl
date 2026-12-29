@@ -1,0 +1,3 @@
+module probe(in a: bit, out z: bit) {
+    drive z = a
+}

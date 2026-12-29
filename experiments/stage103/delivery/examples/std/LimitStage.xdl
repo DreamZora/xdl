@@ -1,0 +1,20 @@
+import std.flow
+import std.numeric
+
+// Clip a signed 9-bit word and store the overflow flag with the payload.
+// Mask the last stored word when the slot is empty.
+module LimitStage(
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[9], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[11], out clipped: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst limit = numeric.narrow[W = 9, N = 8](data_in = data_in)
+        inst slot = flow.stored[W = 9](clk = clk, rst = rst, valid_in = valid_in,
+            data_in = cat(limit.clipped, limit.saturated), ready_out = ready_out)
+        inst widen = numeric.extend[W = 8, E = 3](data_in = slice(slot.data_out, 7, 0))
+        drive ready_in = slot.ready_in
+        drive valid_out = slot.valid_out
+        drive data_out = slot.valid_out ? widen.sign_ext : 0
+        drive clipped = slot.valid_out & bit_at(slot.data_out, 8)
+    }
+}

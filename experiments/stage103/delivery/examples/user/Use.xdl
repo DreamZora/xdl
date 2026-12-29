@@ -1,0 +1,6 @@
+import demo.logic
+
+module Use(in a: bit, out z: bit) {
+    inst p = logic.probe(a = a)
+    drive z = p.z
+}
