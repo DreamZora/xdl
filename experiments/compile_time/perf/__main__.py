@@ -25,7 +25,10 @@ def diagnostic(edit, d, modern):
         require(d["code"] == "E_DIV" and token == "/" and d["params"] == {"N": value}
                 and f"{value} / 4" in d["message"], d)
         if modern:
-            require("partition" in d["message"] and "groups" in d["message"], d)
+            moved = int(edit["name"] == "shift_fault")
+            calls = (f"partition(value={value}, stride=4) called at {6+moved}:16",
+                     f"groups(quantity={value}) called at {1+moved}:48")
+            require(all(site in d["message"] for site in calls), d)
     require("array.xdl:8:18" in d["message"], d)
 
 
