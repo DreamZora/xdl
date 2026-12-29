@@ -1,0 +1,14 @@
+{
+  "diff": {
+    "start_ns": 1798559043726174376,
+    "end_ns": 1798559050050453990,
+    "read": ["task.md", "draft.xdl", "old.xdl"],
+    "commands": ["./xdl diff old.xdl draft.xdl --json"]
+  },
+  "ir": {
+    "start_ns": 1798559050411087131,
+    "end_ns": 1798559056026331703,
+    "read": ["task.md", "draft.xdl", "old.xdl"],
+    "commands": ["./xdl old.xdl --emit ir", "./xdl draft.xdl --emit ir"]
+  }
+}

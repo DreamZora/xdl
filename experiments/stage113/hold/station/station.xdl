@@ -1,0 +1,10 @@
+module station[W: pos = 5](
+    in clk: clock, in rst: bit, in reading: uint[W],
+    out sample: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg last: uint[W] = 0
+        next last = reading
+        drive sample = last
+    }
+}

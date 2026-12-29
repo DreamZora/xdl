@@ -1,0 +1,494 @@
+{
+  "base": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1310,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1544,
+          "ff": 4,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1100,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1100,
+          "ff": 4,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1822,
+          "ff": 16,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1548,
+          "ff": 16,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1172,
+          "ff": 16,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1172,
+          "ff": 16,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 3371,
+          "ff": 52,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1578,
+          "ff": 52,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1189,
+          "ff": 52,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1189,
+          "ff": 52,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 17
+    }
+  ],
+  "draft": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 905,
+          "ff": 3,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1373,
+          "ff": 3,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 682,
+          "ff": 3,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 682,
+          "ff": 3,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "draft.xdl:16:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 1} (end column 27)",
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 2471,
+          "ff": 11,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1385,
+          "ff": 11,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 724,
+          "ff": 11,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 724,
+          "ff": 11,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "draft.xdl:16:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 5} (end column 27)",
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 7164,
+          "ff": 35,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1434,
+          "ff": 35,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 734,
+          "ff": 35,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 734,
+          "ff": 35,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "draft.xdl:16:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 17} (end column 27)",
+      "width": 17
+    }
+  ],
+  "extra": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1497,
+          "ff": 5,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1731,
+          "ff": 5,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1227,
+          "ff": 5,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1227,
+          "ff": 5,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "extra.xdl:15:28: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 1} (end column 34)",
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 2009,
+          "ff": 21,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1735,
+          "ff": 21,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1305,
+          "ff": 21,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1305,
+          "ff": 21,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "extra.xdl:15:28: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 5} (end column 34)",
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 3560,
+          "ff": 69,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1767,
+          "ff": 69,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1324,
+          "ff": 69,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1324,
+          "ff": 69,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "extra.xdl:15:28: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 17} (end column 34)",
+      "width": 17
+    }
+  ],
+  "old": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 758,
+          "ff": 3,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1109,
+          "ff": 3,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 601,
+          "ff": 3,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 601,
+          "ff": 3,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "old.xdl:14:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 1} (end column 27)",
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1791,
+          "ff": 11,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1117,
+          "ff": 11,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 637,
+          "ff": 11,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 637,
+          "ff": 11,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "old.xdl:14:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 5} (end column 27)",
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 4897,
+          "ff": 35,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1151,
+          "ff": 35,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 645,
+          "ff": 35,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 645,
+          "ff": 35,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "old.xdl:14:23: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=1 inputs={\"granted\":1,\"rst\":0,\"status\":1,\"token\":0} in badge {\"W\": 17} (end column 27)",
+      "width": 17
+    }
+  ],
+  "rename": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1310,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1544,
+          "ff": 4,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1100,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1100,
+          "ff": 4,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1822,
+          "ff": 16,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1548,
+          "ff": 16,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1172,
+          "ff": 16,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1172,
+          "ff": 16,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 3371,
+          "ff": 52,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1578,
+          "ff": 52,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1189,
+          "ff": 52,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1189,
+          "ff": 52,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "width": 17
+    }
+  ],
+  "rewire": [
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1310,
+          "ff": 3,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1544,
+          "ff": 3,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1100,
+          "ff": 3,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1100,
+          "ff": 3,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "rewire.xdl:14:21: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 1} (end column 27)",
+      "width": 1
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 1822,
+          "ff": 11,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1548,
+          "ff": 11,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1172,
+          "ff": 11,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1172,
+          "ff": 11,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "rewire.xdl:14:21: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 5} (end column 27)",
+      "width": 5
+    },
+    {
+      "costs": {
+        "gates": {
+          "bytes": 3371,
+          "ff": 35,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1578,
+          "ff": 35,
+          "logic": 0
+        },
+        "sv": {
+          "bytes": 1189,
+          "ff": 35,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1189,
+          "ff": 35,
+          "logic": 0
+        }
+      },
+      "cycles": 67,
+      "first_error": "rewire.xdl:14:21: E_MISMATCH: sample 2 phase=after signal=b expected=1 actual=0 inputs={\"east\":1,\"good\":1,\"north\":1,\"rst\":0,\"west\":0} in publish {\"W\": 17} (end column 27)",
+      "width": 17
+    }
+  ]
+}

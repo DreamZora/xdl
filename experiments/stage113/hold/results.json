@@ -1,0 +1,692 @@
+{
+  "edits": {
+    "diff": {
+      "added": 4,
+      "attempts": 1,
+      "removed": 2,
+      "results": [
+        {
+          "costs": {
+            "gates": {
+              "bytes": 1066,
+              "ff": 5,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1651,
+              "ff": 5,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 781,
+              "ff": 5,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 781,
+              "ff": 5,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 5
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 3
+          },
+          "width": 1
+        },
+        {
+          "costs": {
+            "gates": {
+              "bytes": 2637,
+              "ff": 17,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1663,
+              "ff": 17,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 823,
+              "ff": 17,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 823,
+              "ff": 17,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 17
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 11
+          },
+          "width": 5
+        },
+        {
+          "costs": {
+            "gates": {
+              "bytes": 7342,
+              "ff": 53,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1712,
+              "ff": 53,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 833,
+              "ff": 53,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 833,
+              "ff": 53,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 53
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 35
+          },
+          "width": 17
+        }
+      ]
+    },
+    "ir": {
+      "added": 4,
+      "attempts": 1,
+      "removed": 2,
+      "results": [
+        {
+          "costs": {
+            "gates": {
+              "bytes": 1051,
+              "ff": 5,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1636,
+              "ff": 5,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 761,
+              "ff": 5,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 761,
+              "ff": 5,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 5
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 3
+          },
+          "width": 1
+        },
+        {
+          "costs": {
+            "gates": {
+              "bytes": 2622,
+              "ff": 17,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1648,
+              "ff": 17,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 803,
+              "ff": 17,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 803,
+              "ff": 17,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 17
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 11
+          },
+          "width": 5
+        },
+        {
+          "costs": {
+            "gates": {
+              "bytes": 7327,
+              "ff": 53,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1697,
+              "ff": 53,
+              "logic": 0
+            },
+            "sv": {
+              "bytes": 813,
+              "ff": 53,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 813,
+              "ff": 53,
+              "logic": 0
+            }
+          },
+          "cycles": 67,
+          "new": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 2,
+              "issue": 2
+            },
+            "register_bits": 53
+          },
+          "old": {
+            "instances": 0,
+            "latency": {
+              "board": 1,
+              "grant": 1,
+              "issue": 1
+            },
+            "register_bits": 35
+          },
+          "width": 17
+        }
+      ]
+    }
+  },
+  "stations": [
+    {
+      "extra": {
+        "changes": [
+          [
+            "publish.b",
+            "driver"
+          ],
+          [
+            "publish.b",
+            "latency"
+          ],
+          [
+            "publish.repeat_y",
+            "instance"
+          ],
+          [
+            "publish.repeat_y.W",
+            "parameter"
+          ],
+          [
+            "publish.repeat_y.clk",
+            "port"
+          ],
+          [
+            "publish.repeat_y.default",
+            "clock"
+          ],
+          [
+            "publish.repeat_y.last",
+            "register"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "connection"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "port"
+          ],
+          [
+            "publish.repeat_y.rst",
+            "port"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "driver"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "port"
+          ]
+        ],
+        "new": {
+          "instances": 4,
+          "latency": {
+            "a": 1,
+            "b": 2,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 5
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 4
+        }
+      },
+      "rename": {
+        "changes": [],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 4
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 4
+        }
+      },
+      "resized": {
+        "instances": 3,
+        "latency": {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "valid": 1
+        },
+        "register_bits": 7
+      },
+      "rewire": {
+        "changes": [
+          [
+            "publish.y.reading",
+            "connection"
+          ]
+        ],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 4
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 4
+        }
+      },
+      "width": 1
+    },
+    {
+      "extra": {
+        "changes": [
+          [
+            "publish.b",
+            "driver"
+          ],
+          [
+            "publish.b",
+            "latency"
+          ],
+          [
+            "publish.repeat_y",
+            "instance"
+          ],
+          [
+            "publish.repeat_y.W",
+            "parameter"
+          ],
+          [
+            "publish.repeat_y.clk",
+            "port"
+          ],
+          [
+            "publish.repeat_y.default",
+            "clock"
+          ],
+          [
+            "publish.repeat_y.last",
+            "register"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "connection"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "port"
+          ],
+          [
+            "publish.repeat_y.rst",
+            "port"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "driver"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "port"
+          ]
+        ],
+        "new": {
+          "instances": 4,
+          "latency": {
+            "a": 1,
+            "b": 2,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 21
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 16
+        }
+      },
+      "rename": {
+        "changes": [],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 16
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 16
+        }
+      },
+      "resized": {
+        "instances": 3,
+        "latency": {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "valid": 1
+        },
+        "register_bits": 19
+      },
+      "rewire": {
+        "changes": [
+          [
+            "publish.y.reading",
+            "connection"
+          ]
+        ],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 16
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 16
+        }
+      },
+      "width": 5
+    },
+    {
+      "extra": {
+        "changes": [
+          [
+            "publish.b",
+            "driver"
+          ],
+          [
+            "publish.b",
+            "latency"
+          ],
+          [
+            "publish.repeat_y",
+            "instance"
+          ],
+          [
+            "publish.repeat_y.W",
+            "parameter"
+          ],
+          [
+            "publish.repeat_y.clk",
+            "port"
+          ],
+          [
+            "publish.repeat_y.default",
+            "clock"
+          ],
+          [
+            "publish.repeat_y.last",
+            "register"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "connection"
+          ],
+          [
+            "publish.repeat_y.reading",
+            "port"
+          ],
+          [
+            "publish.repeat_y.rst",
+            "port"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "driver"
+          ],
+          [
+            "publish.repeat_y.sample",
+            "port"
+          ]
+        ],
+        "new": {
+          "instances": 4,
+          "latency": {
+            "a": 1,
+            "b": 2,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 69
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 52
+        }
+      },
+      "rename": {
+        "changes": [],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 52
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 52
+        }
+      },
+      "resized": {
+        "instances": 3,
+        "latency": {
+          "a": 1,
+          "b": 1,
+          "c": 1,
+          "valid": 1
+        },
+        "register_bits": 55
+      },
+      "rewire": {
+        "changes": [
+          [
+            "publish.y.reading",
+            "connection"
+          ]
+        ],
+        "new": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 52
+        },
+        "old": {
+          "instances": 3,
+          "latency": {
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "valid": 1
+          },
+          "register_bits": 52
+        }
+      },
+      "width": 17
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+module publish[W: pos = 5](
+    in clk: clock, in rst: bit,
+    in west: uint[W], in east: uint[W], in north: uint[W],
+    in good: bit,
+    out a: uint[W], out b: uint[W], out c: uint[W], out valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg ready: bit = 0
+        inst x = station[W=W](clk=clk, rst=rst, reading=west)
+        inst y = station[W=W](clk=clk, rst=rst, reading=east)
+        inst z = station[W=W](clk=clk, rst=rst, reading=north)
+        next ready = good
+        drive a = x.sample
+        drive b = y.sample
+        drive c = z.sample
+        drive valid = ready
+    }
+}

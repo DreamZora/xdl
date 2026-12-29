@@ -1,0 +1,19 @@
+module badge[W: pos = 5](
+    in clk: clock, in rst: bit,
+    in token: uint[W], in granted: bit, in status: uint[W],
+    out issue: uint[W], out grant: bit, out board: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg original: uint[W] = 0
+        reg pass: bit = 0
+        reg shade: uint[W] = 0
+        reg security: uint[W] = 0
+        next original = token
+        next pass = granted
+        next shade = token
+        next security = original
+        drive issue = security
+        drive grant = pass
+        drive board = shade
+    }
+}
