@@ -1,0 +1,22 @@
+{
+  "fresh": 16,
+  "orc": {
+    "convert_W1": 4,
+    "convert_W129": "E_TARGET",
+    "convert_W17": 100,
+    "convert_W2": 16,
+    "convert_W3": 64,
+    "convert_W4": 16,
+    "convert_W5": 32,
+    "convert_W6": 64,
+    "convert_W64": 147,
+    "convert_W65": 148,
+    "convert_W7": 128,
+    "convert_W8": 256,
+    "march_W5": 80,
+    "march_W8": 528,
+    "qam_W3": 64,
+    "qam_W4": 256
+  },
+  "requests": 80
+}
