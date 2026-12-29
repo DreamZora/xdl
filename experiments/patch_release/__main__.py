@@ -3,7 +3,8 @@ import argparse
 from pathlib import Path
 
 from .. import f54_fix, patch_matrix, patch_migration, patch_systems, verified_ram
-from ..f62verify.report import review as performance
+from ..f62verify.initial import HERE as INITIAL
+from ..independent_replay import report as timing
 from ..verified_system import audit as hx8k
 from ..release_bom import package_name, review as materials
 from ..stage72 import TARGET, digest, encode, require
@@ -45,15 +46,16 @@ def audit():
     processor = hx8k.review(read(hx8k.HERE / "results.json"), COMPILER)
     jit = matrix["hashes"]["jit"]
     experimental = f54_fix.audit_patch(COMPILER, jit)
-    perf_root = HERE.parent / "f62verify/results"
-    replay = performance(perf_root, COMPILER, jit)
-    perf = replay["current"]
+    replay = timing.complete()
+    replay["combined"].pop("points")  # Reconstructed on demand from every raw request.
+    manifests = [INITIAL / "manifest.json"] + [
+        timing.HERE / name / "manifest.json" for name in (*timing.BLOCKS, "control")]
     companion_file = materials.receipt_path(VERSION)
     bom = read(companion_file)
     require(bom["compiler"] == COMPILER and bom["kit"] == package["sha256"]
             and bom["revision"] == REV and bom["relinked"] is True, "wrong companion")
     sources = [HERE/"build.json", patch_matrix.HERE/"results.json", patch_systems.HERE/"results/summary.json",
-               migration_file, ram_file, hx8k.HERE/"results.json", perf_root/"manifest.json", companion_file,
+               migration_file, ram_file, hx8k.HERE/"results.json", *manifests, companion_file,
                f54_fix.HERE/"results-1.0.1.json.gz", f54_fix.HERE/"locks-1.0.1.json"]
     return dict(kit=package, platform=TARGET, files={PACKAGE: package["sha256"], COMPANION: bom["archive"]},
                 receipts={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sources},
@@ -61,8 +63,7 @@ def audit():
                 systems=dict(cases=systems["cases"], limits=systems["limits"], video=systems["video"]),
                 migration=migration, devices={"HX1K-TQ144": memory, "HX8K-CT256": processor},
                 experimental_only=experimental, engine_checks=replay["controls"],
-                performance={k: perf[k] for k in ("p95", "peaks", "long_slower", "requests", "observations")},
-                comparison=replay["comparison"])
+                performance=replay)
 
 
 def index(report):

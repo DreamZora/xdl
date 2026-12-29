@@ -20,3 +20,22 @@ class Copies(TestCase):
                 self.assertEqual(path.stat().st_mode & 0o777, 0o755)
             with self.assertRaises(FileExistsError):
                 copies(root, base, base, root / "unused")
+
+
+class Replicate(TestCase):
+    def test_no_omission_or_control_in_the_three_blocks(self):
+        from .report import aggregate
+        with self.assertRaisesRegex(ValueError, "three independent"):
+            aggregate([{}, {}], [[], []])
+        with self.assertRaisesRegex(ValueError, "three independent"):
+            aggregate([{}, {}, {}, {}], [[], [], [], []])
+
+    def test_tail_at_rank_291_with_strict_cutoff(self):
+        from ..stage87decode.report import distribution
+        from ..stage87mixed.report import guard
+        arr = [999] * 15 + [105] + [80] * 290
+        self.assertEqual(distribution(arr)["p95"], 105)
+        self.assertFalse(guard(dict(base=98, repeat=100, fast=105))["risk"])
+        arr[15] += 1
+        self.assertEqual(distribution(arr)["p95"], 106)
+        self.assertTrue(guard(dict(base=98, repeat=100, fast=106))["risk"])

@@ -1,7 +1,7 @@
 """Audit the initial, independent-file and byte-identical control windows separately."""
 from pathlib import Path
 
-from ..f62verify import identities
+from ..f62verify import SEVEN, comparisons, identities
 from ..f62verify.initial import HERE as INITIAL, MANIFEST
 from ..f62verify.report import result, review
 from ..patch_release import COMPILER, digest, encode, require
@@ -10,6 +10,7 @@ from ..release_perf import BASE
 from ..stage83legacy import read
 
 HERE = Path(__file__).resolve().parent
+BLOCKS = ("release", "second", "third")
 
 
 def limits(one):
@@ -22,22 +23,38 @@ def limits(one):
                 long_range={k: [min(v), max(v)] for k, v in changes.items()})
 
 
+def aggregate(runs, rows):
+    require(len(runs) == len(rows) == 3, "three independent blocks required")
+    points = comparisons([r for block in rows for r in block])
+    require(len(points) == 70 and all(len(sample) == 3060 for sample in rows), "wrong coverage")
+    counts = {k: sum(k in item["p95"] for item in runs) for k in points}
+    tail = [k for k, v in points.items() if v["p95_risk"]]
+    peaks = [k for k, v in points.items() if v["peak_risk"]]
+    return dict(per_position=306, rank=291, counts={k: n for k, n in counts.items() if n},
+                multiple=[k for k, n in counts.items() if n > 1],
+                every=[k for k, n in counts.items() if n == 3], tail=tail, peaks=peaks,
+                original={k: points[k]["wall_p95_ns"] for k in SEVEN},
+                points=points)
+
+
 def complete(root=HERE):
     jit = read(MATRIX / "results.json")["hashes"]["jit"]
     require(digest((INITIAL / "manifest.json").read_bytes()) == MANIFEST, "initial measurement changed")
-    first = review(INITIAL, COMPILER, jit)["current"]
-    separate = review(root / "release", COMPILER, jit)
+    first = review(INITIAL, COMPILER, jit)
+    runs = [review(root / name, COMPILER, jit)["current"] for name in BLOCKS]
     mix = root / "control/mixed.json.gz"
     ids = dict(identities(COMPILER, jit), fast=BASE)
     require(read(root / "control/manifest.json") == dict(
         files={mix.name: digest(mix.read_bytes())}, programs=ids, version="same"), "wrong control")
     control = result(read(mix), ids)
-    actual = separate["current"]
-    ordered = [run["intervals"][str(core)] for run in (first, actual, control) for core in (10, 12)]
+    ordered = [run["intervals"][str(core)] for run in (first["current"], runs[0], control, *runs[1:])
+               for core in (10, 12)]
     require(all(a["end_ns"] < b["start_ns"] for a, b in zip(ordered, ordered[1:])), "overlap")
-    return dict(initial=limits(first), independent=limits(actual), identical=limits(control),
-                same_positions=sorted(set(first["p95"]) & set(actual["p95"])),
-                independent_comparison=separate["comparison"])
+    samples = [read(root / name / "mixed.json.gz")["samples"] for name in BLOCKS]
+    return dict(initial=limits(first["current"]), identical=limits(control),
+                controls=first["controls"], comparison=first["comparison"],
+                independent=dict(zip(BLOCKS, map(limits, runs), strict=True)),
+                combined=aggregate(runs, samples))
 
 
 if __name__ == "__main__":
