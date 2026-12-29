@@ -1,0 +1,34 @@
+module reservations(
+    in clk: clock, in rst_n: bit, in run: bit, in flush: bit,
+    in linked: bit, in authorized: bit, in book: bit, in tag: uint[6],
+    in arrive: bit,
+    out accepted: bit, out offered: bit, out checked_in: bit, out ticket: uint[6]
+) {
+    sync rising(clk) reset low(rst_n) {
+        reg busy: bit = 0
+        reg owner: uint[6] = 0
+        let active = !flush & run
+        let waiting = busy & !arrive
+        let take = active & book & !waiting
+        let check_in = active & arrive & busy
+        next busy = flush ? 0 : (take | (busy & !check_in))
+        next owner = flush ? 0 : (take ? tag : owner)
+        drive accepted = take
+        drive offered = busy
+        drive checked_in = check_in
+        drive ticket = busy ? owner : 0
+    }
+
+    verify rising(clk) before reset low(rst_n) enable(run) cancel(flush) require(linked) {
+        assume admission: authorized
+        assert loaded: owner == past(tag, 1) when past(accepted, 1)
+        assert occupied: busy when past(waiting, 1)
+        assert hold: stable(owner) when past(waiting, 1)
+        assert printed: ticket == owner when busy
+        assert response: checked_in when accepted within 2
+        cover stall: waiting
+    }
+    verify rising(clk) after reset low(rst_n) {
+        assert cleared: !busy when flush
+    }
+}

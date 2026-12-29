@@ -1,0 +1,16 @@
+module thermal(
+    in clk: clock, in rst: bit, in enabled: bit, in service: bit,
+    in temperature: uint[6], in armed: bit, in breaker: bit,
+    out hot: bit, out lamp: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg contact: bit = 0
+        next contact = service ? 0 : (enabled ? breaker : contact)
+        drive hot = temperature >= 41
+        drive lamp = contact
+    }
+
+    verify rising(clk) before reset high(rst) {
+        assert trip: lamp when hot within 1
+    }
+}
