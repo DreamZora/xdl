@@ -1,42 +1,17 @@
 //! Show expanded instance paths in the checked logical design. This report
 //! deliberately counts declarations, not inferred target primitives.
-use crate::{extensions, DesignArgs, Files};
+use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap};
 use std::process::ExitCode;
 use xdl::ir::{Design, Id, Op, ReadMode, Role, Type};
-use xdl::project::{Build, Project};
+use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl memory FILE [OPTIONS]
 Report logical banks, clocks, read latency, masks and shared write buses as JSON.
 Accepts -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR,
 --image NAME=FILE, --timing FILE, --extension DIR and --extension-lock FILE.
 No target mapping is implied. Compare mapped RAMs and registers separately.";
-
-fn elaborate(top: String, mut args: DesignArgs) -> Result<Build, String> {
-    let extensions = extensions::load(&args.package_dirs, &mut args.libraries)?;
-    if let Some(registry) = &extensions {
-        registry.check_sources(std::iter::once(&top).chain(&args.libs))?;
-        if let Some(lock) = &args.lock_file {
-            registry.check_lock(lock)?;
-        }
-    } else if args.lock_file.is_some() {
-        return Err("E_EXTENSION: expected --extension DIR".into());
-    }
-    args.libs.sort();
-    let files = Files {
-        top,
-        libs: args.libs,
-        libraries: args.libraries,
-        library_roots: args.library_roots,
-        timing: args.timing,
-        images: args.images,
-        extensions,
-        output: None,
-    };
-    let (build, _) = files.build(&mut Project::default(), &args.params, std::iter::empty())?;
-    Ok(build)
-}
 
 // Follow only exact aliases; two expressions computing the same bits may be
 // different buses. Shared wiring does not imply equal uninitialized contents.
@@ -152,12 +127,9 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
             return Err(format!("unexpected argument {arg}\n{HELP}"));
         }
     }
-    let build = elaborate(top, design)?;
+    let build = design.elaborate(top)?;
     let design = build
         .simulation_design()
         .map_err(|e| format!("{}: {}", e.code, e.message))?;
-    for notice in build.notices() {
-        eprintln!("{notice}");
-    }
     crate::deliver(report(&build, &design), None, std::iter::empty())
 }

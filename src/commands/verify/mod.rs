@@ -4,13 +4,13 @@ mod replay;
 mod sat;
 mod trials;
 
-use crate::{extensions, DesignArgs, Files};
+use crate::DesignArgs;
 use sat::Reference;
 use serde_json::{json, Value};
 use std::io::{self, Write};
 use std::process::ExitCode;
 use std::time::Duration;
-use xdl::project::{Build, Project};
+use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl verify SOURCE --spec FILE --yosys PATH [options]
        xdl verify OLD --equiv NEW --yosys PATH [options]
@@ -104,34 +104,6 @@ impl DiffOptions {
     }
 }
 
-fn elaborate(top: String, mut args: DesignArgs) -> Result<Build, String> {
-    let extensions = extensions::load(&args.package_dirs, &mut args.libraries)?;
-    if let Some(packages) = &extensions {
-        packages.check_sources(std::iter::once(&top).chain(&args.libs))?;
-        if let Some(lock) = &args.lock_file {
-            packages.check_lock(lock)?;
-        }
-    } else if args.lock_file.is_some() {
-        return Err("E_EXTENSION: expected --extension DIR".into());
-    }
-    args.libs.sort();
-    let files = Files {
-        top,
-        libs: args.libs,
-        libraries: args.libraries,
-        library_roots: args.library_roots,
-        timing: args.timing,
-        images: args.images,
-        extensions,
-        output: None,
-    };
-    let (build, _) = files.build(&mut Project::default(), &args.params, std::iter::empty())?;
-    for notice in build.notices() {
-        eprintln!("{notice}");
-    }
-    Ok(build)
-}
-
 fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Value, String> {
     let trial = matches!(first.as_str(), "score" | "stimulus");
     let replay = first == "replay";
@@ -172,13 +144,13 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         if options.yosys.is_none() {
             return Err("E_VERIFY: supply --yosys PATH to select Yosys explicitly".into());
         }
-        let old = elaborate(top, design.clone())?;
-        let new = elaborate(second, design)?;
+        let old = design.clone().elaborate(top)?;
+        let new = design.elaborate(second)?;
         let mut report = json!({});
         options.compare(&old, &new, &mut report)?;
         Ok(report["equivalence"].take())
     } else {
-        let build = elaborate(top, design)?;
+        let build = design.elaborate(top)?;
         if replay {
             replay::run(&build, &saved.ok_or("E_VERIFY: expected --report FILE")?)
         } else if trial {

@@ -5,11 +5,11 @@ mod objects;
 mod paths;
 
 use crate::commands::{physical, resources, verify};
-use crate::{extensions, DesignArgs, Files};
+use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::fmt::Write as _;
 use std::process::ExitCode;
-use xdl::project::{Build, Project};
+use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl diff OLD NEW [--json] [options] [--old options] [--new options]
 Compare logical hardware by default. Both sides accept
@@ -37,28 +37,8 @@ Replay common inputs: --sim FILE or --events FILE (use - for stdin).
 Observation, state, delay and transaction options may repeat. A matching trace
 does not prove equivalence. The changed flag always refers to structure.";
 
-pub(crate) fn elaborate(top: String, mut args: DesignArgs) -> Result<(Build, Value), String> {
-    let extensions = extensions::load(&args.package_dirs, &mut args.libraries)?;
-    if let Some(registry) = &extensions {
-        registry.check_sources(std::iter::once(&top).chain(&args.libs))?;
-        if let Some(lock) = &args.lock_file {
-            registry.check_lock(lock)?;
-        }
-    } else if args.lock_file.is_some() {
-        return Err("E_EXTENSION: expected --extension DIR".into());
-    }
-    args.libs.sort();
-    let files = Files {
-        top,
-        libs: args.libs,
-        libraries: args.libraries,
-        library_roots: args.library_roots,
-        timing: args.timing,
-        images: args.images,
-        extensions,
-        output: None,
-    };
-    let (build, _) = files.build(&mut Project::default(), &args.params, std::iter::empty())?;
+pub(crate) fn elaborate(top: String, args: DesignArgs) -> Result<(Build, Value), String> {
+    let (files, build) = args.snapshot(top)?;
     let summary = paths::analyze(&build).map_err(|e| files.diagnostic(e))?;
     Ok((build, summary))
 }

@@ -496,6 +496,41 @@ struct DesignArgs {
 }
 
 impl DesignArgs {
+    // Tools elaborate one snapshot. Multi-design comparisons retain the file
+    // context so each diagnostic can be attributed to the right input.
+    fn snapshot(mut self, top: String) -> Result<(Files, Build), String> {
+        let extensions = extensions::load(&self.package_dirs, &mut self.libraries)?;
+        if let Some(registry) = &extensions {
+            registry.check_sources(std::iter::once(&top).chain(&self.libs))?;
+            if let Some(lock) = &self.lock_file {
+                registry.check_lock(lock)?;
+            }
+        } else if self.lock_file.is_some() {
+            return Err("E_EXTENSION: expected --extension DIR".into());
+        }
+        self.libs.sort();
+        let files = Files {
+            top,
+            libs: self.libs,
+            libraries: self.libraries,
+            library_roots: self.library_roots,
+            timing: self.timing,
+            images: self.images,
+            extensions,
+            output: None,
+        };
+        let (build, _) = files.build(&mut Project::default(), &self.params, std::iter::empty())?;
+        Ok((files, build))
+    }
+
+    fn elaborate(self, top: String) -> Result<Build, String> {
+        let (_, build) = self.snapshot(top)?;
+        for notice in build.notices() {
+            eprintln!("{notice}");
+        }
+        Ok(build)
+    }
+
     fn option(
         &mut self,
         arg: &str,

@@ -4,14 +4,14 @@ mod graph;
 mod query;
 mod timeline;
 
-use crate::{read_source, DesignArgs, Files};
+use crate::{read_source, DesignArgs};
 pub(crate) use graph::Graph;
 use num_bigint::BigUint;
 pub(crate) use query::Options;
 use serde_json::{json, Value};
 use std::fmt::Write;
 use std::process::ExitCode;
-use xdl::project::{Build, Project};
+use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl trace TOP.xdl|IR.json [design options] [--netmap MAP.json]
        (--path [Top.instance.]SIGNAL --sample N [--phase before|after]
@@ -104,33 +104,6 @@ fn mismatch(input: &str) -> Result<Mismatch, String> {
         expected,
         actual,
     })
-}
-
-fn build(top: String, mut args: DesignArgs) -> Result<Build, String> {
-    let extensions = crate::extensions::load(&args.package_dirs, &mut args.libraries)?;
-    if let Some(registry) = &extensions {
-        registry.check_sources(std::iter::once(&top).chain(&args.libs))?;
-        if let Some(lock) = &args.lock_file {
-            registry.check_lock(lock)?;
-        }
-    } else if args.lock_file.is_some() {
-        return Err("E_EXTENSION: expected --extension DIR".into());
-    }
-    let files = Files {
-        top,
-        libs: args.libs,
-        libraries: args.libraries,
-        library_roots: args.library_roots,
-        timing: args.timing,
-        images: args.images,
-        extensions,
-        output: None,
-    };
-    let (build, _) = files.build(&mut Project::default(), &args.params, std::iter::empty())?;
-    for notice in build.notices() {
-        eprintln!("{notice}");
-    }
-    Ok(build)
 }
 
 fn render(result: &Value) -> String {
@@ -274,7 +247,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         .transpose()
         .map_err(|e| format!("E_STALE_MAP: {e}"))?;
     let result = if file.ends_with(".xdl") {
-        let build = build(file, design)?;
+        let build = design.elaborate(file)?;
         if let (Some(saved), Some(map)) = (saved, &netmap) {
             if !saved.direct() {
                 return Err("E_STALE_MAP: expected xdl-netmap-v1".into());
