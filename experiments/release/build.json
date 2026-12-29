@@ -1,0 +1,30 @@
+{
+  "f45": "a76205052cc301d5e78ac416f376a4bde3a495e99890b5da24aa4aaa06ee6ab6",
+  "features": [
+    "local-types",
+    "word-ops",
+    "full-product",
+    "native",
+    "reset-budgets"
+  ],
+  "lock": "7cd60445ad170a0b3a1d68a578ab8329c4c7c0154ccd3c7910b51a2576822021",
+  "package": {
+    "channel": "stable",
+    "commands": 35,
+    "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+    "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+    "files": 125,
+    "isolation": "014ad3c3d712210b09991be6879d7590b164b4840a4e984b34150fe08515ce2a",
+    "rejected": 8,
+    "sha256": "56d37aead98eb689a57c6aabadf69b443b2d4867350324d46d7e77f2479270d8",
+    "trial": "98016e277ef1fb74cdb247a2b44894bc8542cc3ba9905393b6d89cdb017ecfe9",
+    "version": "1.0.0"
+  },
+  "programs": {
+    "default": "ac1aa06cd767cf5d5a17018d5d3fd13d2cdc29b748084a7488e95243120b3fa7",
+    "orc": "9c78efc513818c678b00ca9d4669b882a0350ceab9f960ee01a8ecda3c395719",
+    "static": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2"
+  },
+  "release": "ad5f564fdd35b40d89dcfbdb6407db8491f6cbf07c08b8b938b25b2bbacf1e7f",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)"
+}
