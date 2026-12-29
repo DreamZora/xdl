@@ -1,0 +1,255 @@
+{
+  "events": {
+    "edited": {
+      "costs": {
+        "gates": {
+          "combinational": 12,
+          "depth": 8,
+          "flops": 0,
+          "muxes": 8
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 8,
+          "flops": 0,
+          "muxes": 8
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 8,
+          "flops": 0,
+          "muxes": 8
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 8,
+          "flops": 0,
+          "muxes": 8
+        }
+      },
+      "sites": {
+        "choose$gen$6": "prefer",
+        "choose$gen$7": "prefer",
+        "choose$gen$8": "prefer",
+        "choose$gen$9": "prefer"
+      },
+      "vectors": 1024
+    },
+    "invalid": {
+      "explicit": {
+        "code": "E_NAME",
+        "instance": "events.choose$gen$8",
+        "message": "unknown or unreadable value winner$gen$8 (source winner[8]) for choose$gen$8.first at prefer.xdl:1:18 binding events.choose$gen$8 to prefer (prefer.xdl:1:8) in events {}",
+        "primary": {
+          "column": 21,
+          "end_column": 27,
+          "file": "events.xdl",
+          "line": 10
+        }
+      },
+      "records": {
+        "code": "E_NAME",
+        "instance": "events.choose$gen$8",
+        "message": "unknown or unreadable value winner$gen$8 (source winner[8]) for choose$gen$8.first at prefer.xdl:1:18 binding events.choose$gen$8 to prefer (prefer.xdl:1:8) in events {}",
+        "primary": {
+          "column": 21,
+          "end_column": 27,
+          "file": "events.xdl",
+          "line": 14
+        }
+      }
+    },
+    "invalid_vector": {
+      "code": "E_VECTOR",
+      "event": {
+        "index": 2,
+        "kind": "sample"
+      },
+      "message": "sample 2: input codes=1024 does not fit 10 bits",
+      "secondary": {
+        "column": 1,
+        "end_column": 28,
+        "file": "bad.jsonl",
+        "line": 2
+      }
+    },
+    "original": {
+      "costs": {
+        "gates": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0,
+          "muxes": 8
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0,
+          "muxes": 8
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0,
+          "muxes": 8
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0,
+          "muxes": 8
+        }
+      },
+      "sites": {
+        "choose$gen$6": "prefer",
+        "choose$gen$7": "prefer",
+        "choose$gen$8": "prefer",
+        "choose$gen$9": "prefer"
+      },
+      "vectors": 1024
+    },
+    "rebuilt": [
+      "events"
+    ],
+    "reused": [
+      "prefer"
+    ],
+    "swap": {
+      "actual": 1,
+      "expected": 2,
+      "index": 7,
+      "inputs": {
+        "codes": 6
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "selected"
+    }
+  },
+  "samples": {
+    "edited": {
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "sites": {
+        "widen$gen$12": "extend$W$4",
+        "widen$gen$16": "extend$W$2",
+        "widen$gen$4": "extend$W$4"
+      },
+      "vectors": 1024
+    },
+    "invalid": {
+      "explicit": {
+        "code": "E_DUP",
+        "instance": "samples",
+        "message": "duplicate instance widen$gen$12",
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "samples.xdl",
+          "line": 13
+        }
+      },
+      "records": {
+        "code": "E_DUP",
+        "instance": "samples",
+        "message": "$index key 12 matches INPUTS.id[0] and INPUTS.id[1] in samples {}",
+        "primary": {
+          "column": 43,
+          "end_column": 45,
+          "file": "samples.xdl",
+          "line": 4
+        }
+      }
+    },
+    "invalid_vector": {
+      "code": "E_VECTOR",
+      "event": {
+        "index": 2,
+        "kind": "sample"
+      },
+      "message": "sample 2: input raw=1024 does not fit 10 bits",
+      "secondary": {
+        "column": 1,
+        "end_column": 26,
+        "file": "bad.jsonl",
+        "line": 2
+      }
+    },
+    "original": {
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "sites": {
+        "widen$gen$12": "extend$W$3",
+        "widen$gen$16": "extend$W$2",
+        "widen$gen$4": "extend$W$5"
+      },
+      "vectors": 1024
+    },
+    "rebuilt": [
+      "extend$W$4",
+      "samples"
+    ],
+    "reused": [
+      "extend$W$2"
+    ],
+    "swap": {
+      "actual": 1,
+      "expected": 8,
+      "index": 2,
+      "inputs": {
+        "raw": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "result"
+    }
+  }
+}

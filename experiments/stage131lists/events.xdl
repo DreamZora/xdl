@@ -1,0 +1,20 @@
+// Zero means idle. Each tree node prefers the first nonzero event.
+module events(in codes: uint[10], out selected: uint[2]) {
+    const TREE = [
+        {id=9, left=3, right=1},
+        {id=7, left=9, right=4},
+        {id=6, left=2, right=0},
+        {id=8, left=6, right=7}
+    ]
+    for i in 5 {
+        let winner[i] = slice(codes, 2*i + 1, 2*i)
+    }
+    for i in $len(TREE) {
+        inst choose[$at(TREE.id, i)] = prefer(
+            first = winner[$at(TREE.left, i)],
+            second = winner[$at(TREE.right, i)]
+        )
+        let winner[$at(TREE.id, i)] = choose[$at(TREE.id, i)].code
+    }
+    drive selected = winner[8]
+}

@@ -1,0 +1,3 @@
+module prefer(in first: uint[2], in second: uint[2], out code: uint[2]) {
+    drive code = first != 0 ? first : second
+}

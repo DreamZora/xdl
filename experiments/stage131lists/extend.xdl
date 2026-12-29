@@ -1,0 +1,3 @@
+module extend[W:pos=3](in value: uint[W], out word: uint[W+1]) {
+    drive word = cat(bit_at(value, W-1), value)
+}
