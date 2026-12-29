@@ -1,0 +1,35 @@
+import trial.coding
+import trial.numeric
+
+module scan[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in now: uint[W], in prior: uint[W], in zone: uint[W],
+    in error_in: sint[W], in threshold: uint[W],
+    out changed: uint[$uint_bits(W)], out first: uint[$uint_bits(W - 1)],
+    out present: bit, out amplitude: uint[W], out alarm: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg total_q: uint[$uint_bits(W)] = 0
+        reg index_q: uint[$uint_bits(W - 1)] = 0
+        reg present_q: bit = 0
+        reg value_q: uint[W] = 0
+        reg alarm_q: bit = 0
+        let delta = now ^ prior
+        let active = delta & zone
+        inst tally = coding.pop_count[W = W](data_in = delta)
+        inst pick = coding.priority_encoder[W = W](data_in = active)
+        inst absolute = numeric.magnitude[W = W](data_in = error_in)
+        let hit = pick.valid
+        let size = absolute.magnitude
+        next total_q = take ? tally.count : total_q
+        next index_q = take ? pick.index : index_q
+        next present_q = take ? hit : present_q
+        next value_q = take ? size : value_q
+        next alarm_q = take ? (hit & (size >= threshold)) : alarm_q
+        drive changed = total_q
+        drive first = index_q
+        drive present = present_q
+        drive amplitude = value_q
+        drive alarm = alarm_q
+    }
+}

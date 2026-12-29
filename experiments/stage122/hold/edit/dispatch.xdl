@@ -1,0 +1,22 @@
+module dispatch[W: pos = 5](
+    in clk: clock, in rst: bit, in take: bit,
+    in offers: uint[W], in busy: uint[W], in allowed: uint[W], in skew: sint[W],
+    in reported: uint[$uint_bits(W)], in claimed: uint[$uint_bits(W - 1)],
+    out available: uint[$uint_bits(W)], out route: uint[$uint_bits(W - 1)],
+    out distance: uint[W], out confirmed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg free_q: uint[$uint_bits(W)] = 0
+        reg route_q: uint[$uint_bits(W - 1)] = 0
+        reg span_q: uint[W] = 0
+        reg check_q: bit = 0
+        next free_q = take ? reported : free_q
+        next route_q = take ? claimed : route_q
+        next span_q = take ? as_uint(skew) : span_q
+        next check_q = take ? (reported != 0) : check_q
+        drive available = free_q
+        drive route = route_q
+        drive distance = span_q
+        drive confirmed = check_q
+    }
+}

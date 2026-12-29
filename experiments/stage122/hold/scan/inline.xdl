@@ -1,0 +1,40 @@
+module scan[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in now: uint[W], in prior: uint[W], in zone: uint[W],
+    in error_in: sint[W], in threshold: uint[W],
+    out changed: uint[$uint_bits(W)], out first: uint[$uint_bits(W - 1)],
+    out present: bit, out amplitude: uint[W], out alarm: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg total_q: uint[$uint_bits(W)] = 0
+        reg index_q: uint[$uint_bits(W - 1)] = 0
+        reg present_q: bit = 0
+        reg value_q: uint[W] = 0
+        reg alarm_q: bit = 0
+        let delta = now ^ prior
+        let active = delta & zone
+        for i in W {
+            let term[i]: uint[$uint_bits(W)] = bit_at(delta, i) ? 1 : 0
+            if i == 0 {
+                let counts[i] = term[i]
+                let choices[i]: uint[$uint_bits(W - 1)] = bit_at(active, W - 1) ? W - 1 : 0
+            } else {
+                let counts[i] = counts[i - 1] +% term[i]
+                let choices[i] = bit_at(active, W - 1 - i) ? W - 1 - i : choices[i - 1]
+            }
+        }
+        let hit = active != 0
+        let raw = as_uint(error_in)
+        let size = error_in < 0 ? (0 -% raw) : raw
+        next total_q = take ? counts[W - 1] : total_q
+        next index_q = take ? choices[W - 1] : index_q
+        next present_q = take ? hit : present_q
+        next value_q = take ? size : value_q
+        next alarm_q = take ? (hit & (size >= threshold)) : alarm_q
+        drive changed = total_q
+        drive first = index_q
+        drive present = present_q
+        drive amplitude = value_q
+        drive alarm = alarm_q
+    }
+}

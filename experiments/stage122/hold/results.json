@@ -1,0 +1,893 @@
+{
+  "baseline": "dispatch.xdl:17:27: E_MISMATCH: sample 3 phase=after signal=available expected=0 actual=1 inputs={\"allowed\":0,\"busy\":0,\"claimed\":0,\"offers\":0,\"reported\":1,\"rst\":0,\"skew\":0,\"take\":1} in dispatch {\"W\": 5} (end column 33)",
+  "inline": {
+    "edit": {
+      "hidden": {
+        "1": {
+          "cycles": 38,
+          "formats": {
+            "gates": {
+              "ff": 3,
+              "length": 6,
+              "logic": 8
+            },
+            "rtlil": {
+              "ff": 3,
+              "length": 6,
+              "logic": 8
+            },
+            "sv": {
+              "ff": 3,
+              "length": 6,
+              "logic": 8
+            },
+            "v": {
+              "ff": 3,
+              "length": 6,
+              "logic": 8
+            }
+          },
+          "notices": 0,
+          "state": 4
+        },
+        "2": {
+          "cycles": 253,
+          "formats": {
+            "gates": {
+              "ff": 6,
+              "length": 9,
+              "logic": 22
+            },
+            "rtlil": {
+              "ff": 6,
+              "length": 8,
+              "logic": 22
+            },
+            "sv": {
+              "ff": 6,
+              "length": 8,
+              "logic": 22
+            },
+            "v": {
+              "ff": 6,
+              "length": 8,
+              "logic": 22
+            }
+          },
+          "notices": 0,
+          "state": 6
+        },
+        "5": {
+          "cycles": 449,
+          "formats": {
+            "gates": {
+              "ff": 12,
+              "length": 15,
+              "logic": 73
+            },
+            "rtlil": {
+              "ff": 12,
+              "length": 14,
+              "logic": 70
+            },
+            "sv": {
+              "ff": 12,
+              "length": 14,
+              "logic": 70
+            },
+            "v": {
+              "ff": 12,
+              "length": 14,
+              "logic": 70
+            }
+          },
+          "notices": 0,
+          "state": 12
+        },
+        "8": {
+          "cycles": 1334,
+          "formats": {
+            "gates": {
+              "ff": 16,
+              "length": 19,
+              "logic": 131
+            },
+            "rtlil": {
+              "ff": 16,
+              "length": 19,
+              "logic": 119
+            },
+            "sv": {
+              "ff": 16,
+              "length": 19,
+              "logic": 119
+            },
+            "v": {
+              "ff": 16,
+              "length": 19,
+              "logic": 119
+            }
+          },
+          "notices": 0,
+          "state": 16
+        },
+        "13": {
+          "cycles": 500,
+          "formats": {
+            "gates": {
+              "ff": 22,
+              "length": 24,
+              "logic": 229
+            },
+            "rtlil": {
+              "ff": 22,
+              "length": 23,
+              "logic": 208
+            },
+            "sv": {
+              "ff": 22,
+              "length": 23,
+              "logic": 208
+            },
+            "v": {
+              "ff": 22,
+              "length": 23,
+              "logic": 208
+            }
+          },
+          "notices": 0,
+          "state": 22
+        },
+        "21": {
+          "cycles": 649,
+          "formats": {
+            "gates": {
+              "ff": 32,
+              "length": 34,
+              "logic": 426
+            },
+            "rtlil": {
+              "ff": 32,
+              "length": 28,
+              "logic": 365
+            },
+            "sv": {
+              "ff": 32,
+              "length": 28,
+              "logic": 365
+            },
+            "v": {
+              "ff": 32,
+              "length": 28,
+              "logic": 365
+            }
+          },
+          "notices": 0,
+          "state": 32
+        }
+      },
+      "public": [
+        {
+          "added": 23,
+          "diagnostic": "",
+          "exit": 0,
+          "ns": 10366525715,
+          "removed": 4,
+          "scope_ok": true
+        }
+      ],
+      "total_ns": 10366525715
+    },
+    "faults": {
+      "exclusive": {
+        "error": "scan.xdl:38:23: E_MISMATCH: sample 35 phase=after signal=alarm expected=1 actual=0 inputs={\"error_in\":7,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":1,\"zone\":1} in scan {\"W\": 3} (end column 30)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 9,
+            "logic": 33
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          }
+        }
+      },
+      "masked_count": {
+        "error": "scan.xdl:34:25: E_MISMATCH: sample 31 phase=after signal=changed expected=1 actual=0 inputs={\"error_in\":3,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":3,\"zone\":0} in scan {\"W\": 3} (end column 32)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 10,
+            "logic": 34
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "sv": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "v": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          }
+        }
+      },
+      "unsigned": {
+        "error": "scan.xdl:37:27: E_MISMATCH: sample 13 phase=after signal=amplitude expected=1 actual=7 inputs={\"error_in\":7,\"now\":0,\"prior\":0,\"rst\":0,\"take\":1,\"threshold\":1,\"zone\":3} in scan {\"W\": 3} (end column 34)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 6,
+            "logic": 26
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 37
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 37
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 37
+          }
+        }
+      },
+      "wrong_zone": {
+        "error": "scan.xdl:36:25: E_MISMATCH: sample 31 phase=after signal=present expected=0 actual=1 inputs={\"error_in\":3,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":3,\"zone\":0} in scan {\"W\": 3} (end column 34)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 10,
+            "logic": 34
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "sv": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "v": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          }
+        }
+      }
+    },
+    "hold": {
+      "1": {
+        "cycles": 32,
+        "formats": {
+          "gates": {
+            "ff": 4,
+            "length": 4,
+            "logic": 6
+          },
+          "rtlil": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          },
+          "sv": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          },
+          "v": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          }
+        },
+        "notices": 0,
+        "state": 5
+      },
+      "3": {
+        "cycles": 1926,
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 10,
+            "logic": 34
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "sv": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          },
+          "v": {
+            "ff": 9,
+            "length": 13,
+            "logic": 45
+          }
+        },
+        "notices": 0,
+        "state": 9
+      },
+      "4": {
+        "cycles": 371,
+        "formats": {
+          "gates": {
+            "ff": 11,
+            "length": 11,
+            "logic": 52
+          },
+          "rtlil": {
+            "ff": 11,
+            "length": 14,
+            "logic": 65
+          },
+          "sv": {
+            "ff": 11,
+            "length": 14,
+            "logic": 65
+          },
+          "v": {
+            "ff": 11,
+            "length": 14,
+            "logic": 65
+          }
+        },
+        "notices": 0,
+        "state": 11
+      },
+      "7": {
+        "cycles": 841,
+        "formats": {
+          "gates": {
+            "ff": 15,
+            "length": 15,
+            "logic": 108
+          },
+          "rtlil": {
+            "ff": 15,
+            "length": 18,
+            "logic": 128
+          },
+          "sv": {
+            "ff": 15,
+            "length": 18,
+            "logic": 128
+          },
+          "v": {
+            "ff": 15,
+            "length": 18,
+            "logic": 128
+          }
+        },
+        "notices": 0,
+        "state": 15
+      },
+      "17": {
+        "cycles": 575,
+        "formats": {
+          "gates": {
+            "ff": 29,
+            "length": 27,
+            "logic": 366
+          },
+          "rtlil": {
+            "ff": 29,
+            "length": 22,
+            "logic": 371
+          },
+          "sv": {
+            "ff": 29,
+            "length": 22,
+            "logic": 371
+          },
+          "v": {
+            "ff": 29,
+            "length": 22,
+            "logic": 371
+          }
+        },
+        "notices": 0,
+        "state": 29
+      },
+      "33": {
+        "cycles": 871,
+        "formats": {
+          "gates": {
+            "ff": 47,
+            "length": 44,
+            "logic": 829
+          },
+          "rtlil": {
+            "ff": 47,
+            "length": 34,
+            "logic": 775
+          },
+          "sv": {
+            "ff": 47,
+            "length": 34,
+            "logic": 775
+          },
+          "v": {
+            "ff": 47,
+            "length": 34,
+            "logic": 775
+          }
+        },
+        "notices": 0,
+        "state": 47
+      }
+    }
+  },
+  "trial": {
+    "edit": {
+      "hidden": {
+        "1": {
+          "cycles": 38,
+          "formats": {
+            "gates": {
+              "ff": 3,
+              "length": 7,
+              "logic": 8
+            },
+            "rtlil": {
+              "ff": 3,
+              "length": 7,
+              "logic": 8
+            },
+            "sv": {
+              "ff": 3,
+              "length": 7,
+              "logic": 8
+            },
+            "v": {
+              "ff": 3,
+              "length": 7,
+              "logic": 8
+            }
+          },
+          "notices": 0,
+          "state": 4
+        },
+        "2": {
+          "cycles": 253,
+          "formats": {
+            "gates": {
+              "ff": 6,
+              "length": 9,
+              "logic": 21
+            },
+            "rtlil": {
+              "ff": 6,
+              "length": 9,
+              "logic": 21
+            },
+            "sv": {
+              "ff": 6,
+              "length": 9,
+              "logic": 21
+            },
+            "v": {
+              "ff": 6,
+              "length": 9,
+              "logic": 21
+            }
+          },
+          "notices": 0,
+          "state": 6
+        },
+        "5": {
+          "cycles": 449,
+          "formats": {
+            "gates": {
+              "ff": 12,
+              "length": 16,
+              "logic": 73
+            },
+            "rtlil": {
+              "ff": 12,
+              "length": 15,
+              "logic": 72
+            },
+            "sv": {
+              "ff": 12,
+              "length": 15,
+              "logic": 72
+            },
+            "v": {
+              "ff": 12,
+              "length": 15,
+              "logic": 72
+            }
+          },
+          "notices": 0,
+          "state": 12
+        },
+        "8": {
+          "cycles": 1334,
+          "formats": {
+            "gates": {
+              "ff": 16,
+              "length": 17,
+              "logic": 127
+            },
+            "rtlil": {
+              "ff": 16,
+              "length": 17,
+              "logic": 122
+            },
+            "sv": {
+              "ff": 16,
+              "length": 17,
+              "logic": 122
+            },
+            "v": {
+              "ff": 16,
+              "length": 17,
+              "logic": 122
+            }
+          },
+          "notices": 0,
+          "state": 16
+        },
+        "13": {
+          "cycles": 500,
+          "formats": {
+            "gates": {
+              "ff": 22,
+              "length": 20,
+              "logic": 225
+            },
+            "rtlil": {
+              "ff": 22,
+              "length": 20,
+              "logic": 211
+            },
+            "sv": {
+              "ff": 22,
+              "length": 20,
+              "logic": 211
+            },
+            "v": {
+              "ff": 22,
+              "length": 20,
+              "logic": 211
+            }
+          },
+          "notices": 3,
+          "state": 22
+        },
+        "21": {
+          "cycles": 649,
+          "formats": {
+            "gates": {
+              "ff": 32,
+              "length": 25,
+              "logic": 404
+            },
+            "rtlil": {
+              "ff": 32,
+              "length": 23,
+              "logic": 368
+            },
+            "sv": {
+              "ff": 32,
+              "length": 23,
+              "logic": 368
+            },
+            "v": {
+              "ff": 32,
+              "length": 23,
+              "logic": 368
+            }
+          },
+          "notices": 3,
+          "state": 32
+        }
+      },
+      "public": [
+        {
+          "added": 15,
+          "diagnostic": "",
+          "exit": 0,
+          "ns": 7665535556,
+          "removed": 4,
+          "scope_ok": true
+        }
+      ],
+      "total_ns": 7665535556
+    },
+    "faults": {
+      "exclusive": {
+        "error": "scan.xdl:33:23: E_MISMATCH: sample 35 phase=after signal=alarm expected=1 actual=0 inputs={\"error_in\":7,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":1,\"zone\":1} in scan {\"W\": 3} (end column 30)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 8,
+            "logic": 32
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 11,
+            "logic": 43
+          },
+          "sv": {
+            "ff": 9,
+            "length": 11,
+            "logic": 43
+          },
+          "v": {
+            "ff": 9,
+            "length": 11,
+            "logic": 43
+          }
+        }
+      },
+      "masked_count": {
+        "error": "scan.xdl:29:25: E_MISMATCH: sample 31 phase=after signal=changed expected=1 actual=0 inputs={\"error_in\":3,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":3,\"zone\":0} in scan {\"W\": 3} (end column 32)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 9,
+            "logic": 33
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          }
+        }
+      },
+      "unsigned": {
+        "error": "scan.xdl:32:27: E_MISMATCH: sample 13 phase=after signal=amplitude expected=1 actual=7 inputs={\"error_in\":7,\"now\":0,\"prior\":0,\"rst\":0,\"take\":1,\"threshold\":1,\"zone\":3} in scan {\"W\": 3} (end column 34)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 6,
+            "logic": 28
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 39
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 39
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 39
+          }
+        }
+      },
+      "wrong_zone": {
+        "error": "scan.xdl:31:25: E_MISMATCH: sample 31 phase=after signal=present expected=0 actual=1 inputs={\"error_in\":3,\"now\":0,\"prior\":1,\"rst\":0,\"take\":1,\"threshold\":3,\"zone\":0} in scan {\"W\": 3} (end column 34)",
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 9,
+            "logic": 33
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          }
+        }
+      }
+    },
+    "hold": {
+      "1": {
+        "cycles": 32,
+        "formats": {
+          "gates": {
+            "ff": 4,
+            "length": 4,
+            "logic": 6
+          },
+          "rtlil": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          },
+          "sv": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          },
+          "v": {
+            "ff": 4,
+            "length": 8,
+            "logic": 11
+          }
+        },
+        "notices": 0,
+        "state": 5
+      },
+      "3": {
+        "cycles": 1926,
+        "formats": {
+          "gates": {
+            "ff": 9,
+            "length": 9,
+            "logic": 33
+          },
+          "rtlil": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "sv": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          },
+          "v": {
+            "ff": 9,
+            "length": 12,
+            "logic": 44
+          }
+        },
+        "notices": 0,
+        "state": 9
+      },
+      "4": {
+        "cycles": 371,
+        "formats": {
+          "gates": {
+            "ff": 11,
+            "length": 10,
+            "logic": 51
+          },
+          "rtlil": {
+            "ff": 11,
+            "length": 13,
+            "logic": 64
+          },
+          "sv": {
+            "ff": 11,
+            "length": 13,
+            "logic": 64
+          },
+          "v": {
+            "ff": 11,
+            "length": 13,
+            "logic": 64
+          }
+        },
+        "notices": 0,
+        "state": 11
+      },
+      "7": {
+        "cycles": 841,
+        "formats": {
+          "gates": {
+            "ff": 15,
+            "length": 12,
+            "logic": 106
+          },
+          "rtlil": {
+            "ff": 15,
+            "length": 17,
+            "logic": 125
+          },
+          "sv": {
+            "ff": 15,
+            "length": 17,
+            "logic": 125
+          },
+          "v": {
+            "ff": 15,
+            "length": 17,
+            "logic": 125
+          }
+        },
+        "notices": 0,
+        "state": 15
+      },
+      "17": {
+        "cycles": 575,
+        "formats": {
+          "gates": {
+            "ff": 29,
+            "length": 16,
+            "logic": 334
+          },
+          "rtlil": {
+            "ff": 29,
+            "length": 21,
+            "logic": 367
+          },
+          "sv": {
+            "ff": 29,
+            "length": 21,
+            "logic": 367
+          },
+          "v": {
+            "ff": 29,
+            "length": 21,
+            "logic": 367
+          }
+        },
+        "notices": 0,
+        "state": 29
+      },
+      "33": {
+        "cycles": 871,
+        "formats": {
+          "gates": {
+            "ff": 47,
+            "length": 20,
+            "logic": 730
+          },
+          "rtlil": {
+            "ff": 47,
+            "length": 24,
+            "logic": 759
+          },
+          "sv": {
+            "ff": 47,
+            "length": 24,
+            "logic": 759
+          },
+          "v": {
+            "ff": 47,
+            "length": 24,
+            "logic": 759
+          }
+        },
+        "notices": 3,
+        "state": 47
+      }
+    }
+  }
+}

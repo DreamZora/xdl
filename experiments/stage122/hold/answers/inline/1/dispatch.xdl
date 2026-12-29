@@ -1,0 +1,41 @@
+module dispatch[W: pos = 5](
+    in clk: clock, in rst: bit, in take: bit,
+    in offers: uint[W], in busy: uint[W], in allowed: uint[W], in skew: sint[W],
+    in reported: uint[$uint_bits(W)], in claimed: uint[$uint_bits(W - 1)],
+    out available: uint[$uint_bits(W)], out route: uint[$uint_bits(W - 1)],
+    out distance: uint[W], out confirmed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg free_q: uint[$uint_bits(W)] = 0
+        reg route_q: uint[$uint_bits(W - 1)] = 0
+        reg span_q: uint[W] = 0
+        reg check_q: bit = 0
+
+        let ones = (offers & 0) -% 1
+        let eligible = offers & allowed & (busy ^ ones)
+        for i in W {
+            let hit[i] = bit_at(eligible, W - 1 - i)
+            let increment[i]: uint[$uint_bits(W)] = hit[i] ? 1 : 0
+            let lane[i]: uint[$uint_bits(W - 1)] = W - 1 - i
+            if i == 0 {
+                let count[i] = increment[i]
+                let first[i] = hit[i] ? lane[i] : 0
+            } else {
+                let count[i] = count[i - 1] +% increment[i]
+                let first[i] = hit[i] ? lane[i] : first[i - 1]
+            }
+        }
+        let raw = as_uint(skew)
+        let magnitude = (skew < 0) ? ((raw & 0) -% raw) : raw
+        let matches = (count[W - 1] != 0) & (reported == count[W - 1]) & (claimed == first[W - 1])
+
+        next free_q = take ? count[W - 1] : free_q
+        next route_q = take ? first[W - 1] : route_q
+        next span_q = take ? magnitude : span_q
+        next check_q = take ? matches : check_q
+        drive available = free_q
+        drive route = route_q
+        drive distance = span_q
+        drive confirmed = check_q
+    }
+}

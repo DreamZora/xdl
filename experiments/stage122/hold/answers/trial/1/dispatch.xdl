@@ -1,0 +1,33 @@
+import trial.coding
+import trial.numeric
+
+module dispatch[W: pos = 5](
+    in clk: clock, in rst: bit, in take: bit,
+    in offers: uint[W], in busy: uint[W], in allowed: uint[W], in skew: sint[W],
+    in reported: uint[$uint_bits(W)], in claimed: uint[$uint_bits(W - 1)],
+    out available: uint[$uint_bits(W)], out route: uint[$uint_bits(W - 1)],
+    out distance: uint[W], out confirmed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg free_q: uint[$uint_bits(W)] = 0
+        reg route_q: uint[$uint_bits(W - 1)] = 0
+        reg span_q: uint[W] = 0
+        reg check_q: bit = 0
+
+        let idle = busy ^ ((offers & 0) -% 1)
+        let eligible = offers & idle & allowed
+        inst tally = coding.pop_count[W = W](data_in = eligible)
+        inst first = coding.priority_encoder[W = W](data_in = eligible)
+        inst span = numeric.magnitude[W = W](data_in = skew)
+        let correct = first.valid & (reported == tally.count) & (claimed == first.index)
+
+        next free_q = take ? tally.count : free_q
+        next route_q = take ? first.index : route_q
+        next span_q = take ? span.magnitude : span_q
+        next check_q = take ? correct : check_q
+        drive available = free_q
+        drive route = route_q
+        drive distance = span_q
+        drive confirmed = check_q
+    }
+}
