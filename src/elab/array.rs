@@ -22,6 +22,13 @@ impl Builder {
         let Value::Packed(mut value, layout) = self.expr(source, None)? else {
             return Err(expected());
         };
+        if self.payload(&layout) {
+            return Err(Error::new(
+                source.at,
+                "E_TYPE",
+                "a generic payload has no visible axes; index it in the caller",
+            ));
+        }
         let LayoutBody::Array { shape, element } = &layout.body else {
             return Err(expected());
         };

@@ -239,3 +239,29 @@ fn two_callers_can_use_the_same_type_name_with_different_layouts() {
         assert_eq!(after["b"], u32::from(distinct).into());
     }
 }
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn arrays_keep_their_axes_in_the_caller_but_not_in_a_generic_leaf() {
+    let top = "module app(in a: Word, out q: bit) {
+        array Word[3]: bit
+        inst x = route[T = Word](a = a)
+        let selected = x.data
+        drive q = selected[1]
+    }";
+    let leaf = "module route[T: type](in a: T, out data: T) { drive data = a }";
+    let mut project = Project::default();
+    let run = |project: &mut Project, body: &str| {
+        project
+            .build(&program(top, body), "app.xdl", &Values::new())
+            .map(|b| b.dump())
+    };
+    let expected = run(&mut project, leaf).unwrap();
+    for access in ["a[1]", "in_bounds(a, 1)"] {
+        let wrong = leaf.replace("drive data", &format!("let leak = {access} drive data"));
+        let e = run(&mut project, &wrong).unwrap_err();
+        assert_eq!(e.code, "E_TYPE");
+        assert!(e.message.contains("no visible axes"));
+        assert_eq!(run(&mut project, leaf).unwrap(), expected);
+    }
+}

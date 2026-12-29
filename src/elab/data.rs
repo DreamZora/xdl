@@ -224,7 +224,7 @@ impl Builder {
         self.declare(name)
     }
 
-    fn payload(&self, layout: &Layout) -> bool {
+    pub(super) fn payload(&self, layout: &Layout) -> bool {
         self.type_param
             .as_ref()
             .is_some_and(|name| self.types[name].as_ref() == layout)
