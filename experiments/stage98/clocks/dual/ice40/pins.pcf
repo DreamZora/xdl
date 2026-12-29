@@ -1,0 +1,5 @@
+set_io clk 21
+set_io rst_n 112
+set_io enable 113
+set_io d 114
+set_io q 87

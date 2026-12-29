@@ -1,0 +1,11 @@
+schema = 1
+name = "trial.hx1k_dual"
+version = "0.1.0"
+
+[files]
+mapper = "map.py"
+board = "pins.pcf"
+circuit = "dual_sample.v"
+
+[tools]
+map = "mapper"
