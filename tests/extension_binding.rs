@@ -68,6 +68,26 @@ impl Drop for Bank {
     }
 }
 
+#[test]
+fn a_physical_request_preserves_the_logical_rtl_diagnostic() {
+    let bank = Bank::new("target_error");
+    fs::write(
+        bank.0.join("Bank.xdl"),
+        include_str!("../examples/clocks/both.xdl"),
+    )
+    .unwrap();
+    let expected = bank.reject(&["--emit", "sv"], "Bank.xdl:4:10: E_TARGET:");
+    for request in [
+        ["--emit", "binding"],
+        ["--emit", "v"],
+        ["--emit", "sv"],
+        ["--events", "-"],
+    ] {
+        let actual = bank.reject(&["--device", "lab", request[0], request[1]], "E_TARGET");
+        assert_eq!(actual, expected);
+    }
+}
+
 #[cfg(not(feature = "full-product"))]
 #[test]
 fn the_original_package_requires_full_product() {

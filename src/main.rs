@@ -748,11 +748,7 @@ fn run() -> Result<ExitCode, String> {
         } else {
             target
         };
-        let packages = files
-            .extensions
-            .as_ref()
-            .ok_or("E_EXTENSION: missing packages")?;
-        let artifact = packages.bind(&build, &members, &device, &selected, dialect, comments)?;
+        let artifact = files.bind(&build, &members, &device, &selected, dialect, comments)?;
         if vectors.is_some() {
             eprintln!("xdl: checked bindings for {device}. Running XDL behavior models. Physical verification not run.");
         }

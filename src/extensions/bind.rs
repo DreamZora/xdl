@@ -1,7 +1,7 @@
 //! Resolve each specialization once. The interpreter always consumes its
 //! original XDL state machine; the optional physical view affects only RTL.
 use super::{contract, hash, schema, Registry};
-use crate::Members;
+use crate::{Files, Members};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use xdl::project::Build;
@@ -180,7 +180,9 @@ impl Registry {
         }
         Ok(result)
     }
+}
 
+impl Files {
     pub(crate) fn bind(
         &self,
         build: &Build,
@@ -190,11 +192,15 @@ impl Registry {
         target: &str,
         comments: bool,
     ) -> Result<Value, String> {
+        let registry = self
+            .extensions
+            .as_ref()
+            .ok_or("E_EXTENSION: missing packages")?;
         let ir = build.dump();
         let mapping = build
             .rtl_map(comments, false)
-            .map_err(|e| format!("{}: {}", e.code, e.message))?;
-        let mut plan = self.plan(members, &ir, &mapping, device, selected)?;
+            .map_err(|e| self.diagnostic(e))?;
+        let mut plan = registry.plan(members, &ir, &mapping, device, selected)?;
         if target == "simulate" {
             return Ok(Value::Null);
         }
@@ -202,7 +208,7 @@ impl Registry {
             return build
                 .rtl_with_cells(target, comments, &plan.cells)
                 .map(|rtl| Value::String(rtl.text))
-                .map_err(|e| format!("{}: {}", e.code, e.message));
+                .map_err(|e| self.diagnostic(e));
         }
         let mut checksums = BTreeMap::new();
         for (lang, field) in [("v", "rtl_line"), ("sv", "sv_line")] {
@@ -211,7 +217,7 @@ impl Registry {
                 .rtl_with_cell_locations(lang, comments, &plan.cells, |symbol, row| {
                     starts.insert(symbol.to_owned(), row);
                 })
-                .map_err(|e| format!("{}: {}", e.code, e.message))?;
+                .map_err(|e| self.diagnostic(e))?;
             checksums.insert(format!("bound.{lang}"), hash(&rtl.text));
             for (symbol, line) in &rtl.lines {
                 plan.definitions
@@ -228,7 +234,7 @@ impl Registry {
         }
         Ok(
             json!({"format":"xdl-cell-bindings-v1","device":device,"top":build.top,
-            "lock":self.lock,"sources":mapping["sources"],"definitions":plan.definitions,
+            "lock":registry.lock,"sources":mapping["sources"],"definitions":plan.definitions,
             "instances":plan.instances,"sha256":checksums,"simulation":"xdl",
             "physical_verification":"not_run"}),
         )
