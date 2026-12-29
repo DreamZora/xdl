@@ -1,0 +1,122 @@
+{
+  "formats": [
+    "v",
+    "sv",
+    "rtlil",
+    "gates"
+  ],
+  "per_format": {
+    "1": {
+      "samples": 27,
+      "lost": {
+        "merged": 6,
+        "changed": 7
+      },
+      "replay_errors": 0
+    },
+    "2": {
+      "samples": 729,
+      "lost": {
+        "merged": 288,
+        "changed": 209
+      },
+      "replay_errors": 0
+    },
+    "3": {
+      "samples": 19683,
+      "lost": {
+        "merged": 10422,
+        "changed": 5743
+      },
+      "replay_errors": 0
+    },
+    "7": {
+      "samples": 567,
+      "lost": {
+        "merged": 232,
+        "changed": 132
+      },
+      "replay_errors": 0
+    },
+    "8": {
+      "samples": 571,
+      "lost": {
+        "merged": 235,
+        "changed": 145
+      },
+      "replay_errors": 0
+    },
+    "9": {
+      "samples": 575,
+      "lost": {
+        "merged": 259,
+        "changed": 159
+      },
+      "replay_errors": 0
+    },
+    "13": {
+      "samples": 591,
+      "lost": {
+        "merged": 278,
+        "changed": 208
+      },
+      "replay_errors": 0
+    },
+    "31": {
+      "samples": 663,
+      "lost": {
+        "merged": 324,
+        "changed": 299
+      },
+      "replay_errors": 0
+    },
+    "32": {
+      "samples": 667,
+      "lost": {
+        "merged": 326,
+        "changed": 311
+      },
+      "replay_errors": 0
+    },
+    "33": {
+      "samples": 671,
+      "lost": {
+        "merged": 328,
+        "changed": 307
+      },
+      "replay_errors": 0
+    },
+    "63": {
+      "samples": 791,
+      "lost": {
+        "merged": 388,
+        "changed": 386
+      },
+      "replay_errors": 0
+    },
+    "64": {
+      "samples": 795,
+      "lost": {
+        "merged": 390,
+        "changed": 391
+      },
+      "replay_errors": 0
+    },
+    "65": {
+      "samples": 799,
+      "lost": {
+        "merged": 392,
+        "changed": 392
+      },
+      "replay_errors": 0
+    },
+    "129": {
+      "samples": 1055,
+      "lost": {
+        "merged": 520,
+        "changed": 521
+      },
+      "replay_errors": 0
+    }
+  }
+}
