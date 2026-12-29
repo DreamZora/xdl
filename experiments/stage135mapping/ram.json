@@ -1,0 +1,28 @@
+{
+  "format":"xdl-replay-v1",
+  "top":"Ram",
+  "inputs":{"clk":1,"rst":1,"re":1,"raddr":8,"we":1,"waddr":8,"wdata":16,"mask":16},
+  "outputs":{"q":16,"delayed":16},
+  "events":20,
+  "warmup":1,
+  "clocks":{"clk":"rising"},
+  "cells":{"SB_DFF":24,"SB_DFFE":32,"SB_DFFESR":33,"SB_DFFSR":32,"SB_LUT4":120,"SB_RAM40_4K":1},
+  "links":[
+    ["clk","cells.0.0.RCLK"],
+    ["clk","cells.0.0.WCLK"],
+    ["re","cells.0.0.RCLKE"],
+    ["raddr[0]","cells.0.0.RADDR[0]"],
+    ["raddr[1]","cells.0.0.RADDR[1]"],
+    ["raddr[2]","cells.0.0.RADDR[2]"],
+    ["raddr[3]","cells.0.0.RADDR[3]"],
+    ["raddr[4]","cells.0.0.RADDR[4]"],
+    ["raddr[5]","cells.0.0.RADDR[5]"],
+    ["raddr[6]","cells.0.0.RADDR[6]"],
+    ["raddr[7]","cells.0.0.RADDR[7]"]
+  ],
+  "model":{
+    "sources":["cells_sim.v"],
+    "files":{"cells_sim.v":"b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"},
+    "defines":["NO_ICE40_DEFAULT_ASSIGNMENTS"]
+  }
+}

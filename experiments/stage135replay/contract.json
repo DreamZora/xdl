@@ -1,0 +1,21 @@
+{
+  "format": "xdl-replay-v1",
+  "top": "Tagged",
+  "inputs": {"clk": 1, "rst": 1, "ce": 1, "d": 1, "tag": 1},
+  "outputs": {"tag_q": 1, "q": 1},
+  "cells": {"LabTagged": 1},
+  "clocks": {"clk": "rising"},
+  "events": 10,
+  "warmup": 0,
+  "links": [
+    ["clk", "pipe.physical.CK"], ["rst", "pipe.physical.CLR"],
+    ["ce", "pipe.physical.EN"], ["d", "pipe.physical.D"],
+    ["tag", "pipe.physical.TAG"], ["q", "pipe.physical.Q"],
+    ["tag_q", "pipe.physical.TAG_Q"]
+  ],
+  "model": {
+    "sources": ["LabTagged.v"],
+    "defines": [],
+    "files": {"LabTagged.v": "66848f611a2a553cee8746d133e775c9e2123adb2db1916b70f5bbcb3a191a4a"}
+  }
+}
