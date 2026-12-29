@@ -9,3 +9,26 @@
 - [七组规模](../stage72scale/)都要用各自安装重跑。原生工程与扩容组分别保留原项目、注错、切回和展开保护。N4b 的 99 套需完整 8,059 拍。155 套 R8 只测启动与交接。沿用 3 GiB、180 秒，保留超限拒绝。
 - [连续视频](../release_systems/stream.py)独立计算 2,048 帧的 30,720 个窗口，检查 107,429 拍。第 107,384 拍沿前改坏一次强度期望，要求首差准确、恢复后全量一致。
 - 负载、映射、产物、正常观察、故障定位或恢复变化须分别说明。不能用同版本自己生成的输出充当电路独立预期。开发试跑、旧版重跑和新版正式结果分开。
+
+## 从仓库根复测
+
+需要完整 Git 历史、Linux x86-64、Python 3.14 和 GNU time。离线复核使用下列命令。
+
+```sh
+python3 -m unittest discover -s experiments/patch_systems -t .
+python3 -m experiments.patch_systems
+```
+
+重建时 `old` 和 `new` 分别指向 [1.0.0](../release/README.md) 和 [1.0.1](../patchkit/README.md) 的构建输出目录。每个目录应有发行归档、`report.json`、`kit/xdl`。另从已核实的发行记录取 1.0.1 完整源码修订，传给 `revision`。旧版身份固定为原发布记录，不能用本地开发程序替代。每次用空目录，避免与其他重载任务争用资源。
+
+```sh
+set -eu
+out=$(mktemp -d)
+python3 -m experiments.patch_systems run --dist "$old" --out "$out/old"
+python3 -m experiments.patch_systems run --dist "$new" --revision "$revision" --out "$out/new"
+python3 -m experiments.patch_systems pair --old "$out/old" --new "$out/new" --archive "$out/results"
+```
+
+两次执行要使用同一套已提交的脚本。每组启动和结束时核对静态 ELF、程序摘要与归档内容。大规模回放与其余回放可同时占用两核。若失败，保留本次输出，按原上限另起整组。各层的 `complete.json` 只在全部通过后写入。汇总重新核对输入、首差和正确前缀、修复与重导出结果，还按原 1.0.0 记录检查完整系统、容量和视频。
+
+四种硬件输出、两份映射和 IR 都在常驻会话前后直接导出并逐字节比较摘要。V1 的构建和修复请求同时返回双 RTL、结构级 RTLIL、源码映射和 IR，与命令行逐项比较。JSON 对照将键排序，保留值的类型和数组顺序。N4b 的 `netmap` 单独就有 99,047,724 字节，超过 V1 测试客户端的单行读取上限。门级与网表映射只计入独立 CLI 导出。程序重放与制品一致性不增加外部综合或器件回放次数。
