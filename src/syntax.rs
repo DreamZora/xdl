@@ -52,6 +52,7 @@ pub enum ExprKind {
     Number(String), // decimal, separators removed
     Ref(String),
     Call(String, Vec<Expr>),
+    PackedWidth(Box<Type>),
     Not(Box<Expr>),
     Binary(String, Box<Expr>, Box<Expr>),
     Mux(Box<Expr>, Box<Expr>, Box<Expr>),

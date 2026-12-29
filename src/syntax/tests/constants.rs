@@ -85,3 +85,64 @@ fn static_guards_only_admit_comparisons_and_boolean_constant_calls() {
         assert_eq!(parse(&bad).unwrap_err().code, "E_CONST");
     }
 }
+
+#[test]
+fn packed_width_preserves_types_and_rejects_values() {
+    let src = "module T[const W=$packed_width(uint[$uint_bits(7)])](
+        out q:uint[W]) {drive q=$packed_width(bit)}";
+    let m = parse(src).unwrap();
+    let query = &m.derived[0].1;
+    assert_eq!(
+        &src[query.at.column - 1..query.at.end_column - 1],
+        "$packed_width"
+    );
+    let ExprKind::PackedWidth(ty) = &query.kind else {
+        panic!()
+    };
+    let Type::Uint(expr) = &**ty else { panic!() };
+    assert!(matches!(&expr.kind, ExprKind::Call(name, _) if name == "$uint_bits"));
+    let ExprKind::PackedWidth(ty) = &m.blocks[0].drives[0].1.kind else {
+        panic!()
+    };
+    assert!(matches!(**ty, Type::Bit));
+    for wrong in ["value", "clock", "reset", "3"] {
+        let text = format!("module T(in value:bit){{const W=$packed_width({wrong})}}");
+        let err = parse(&text).unwrap_err();
+        assert_eq!(err.code, "E_TYPE");
+        assert_eq!(&text[err.at.column - 1..err.at.end_column - 1], wrong);
+    }
+}
+
+#[cfg(feature = "named-data")]
+#[test]
+fn packed_width_can_refer_to_later_data_declarations() {
+    let src = "module T(out q:uint[$packed_width(Record)]) {
+        enum Mode { Read, Write }
+        struct Record { payload:uint[8], tag:Mode }
+        drive q=$packed_width(Mode)
+    }";
+    let m = parse(src).unwrap();
+    let Type::Uint(width) = &m.ports[0].ty else {
+        panic!()
+    };
+    let ExprKind::PackedWidth(ty) = &width.kind else {
+        panic!()
+    };
+    assert!(matches!(&**ty,Type::Named(name) if name.text == "Record"));
+}
+
+#[test]
+fn packed_width_bounds_recursion_and_tree_height() {
+    let query = |n| {
+        format!(
+            "$packed_width(uint[{}1{}])",
+            "$packed_width(uint[".repeat(n),
+            "])".repeat(n)
+        )
+    };
+    let design = |expr: String| format!("module T(out q:bit) {{drive q={expr}}}");
+    parse(&design(query(95))).unwrap();
+    for expr in [query(96), query(1024), query(95) + "+1"] {
+        assert_eq!(parse(&design(expr)).unwrap_err().code, "E_LIMIT");
+    }
+}

@@ -412,8 +412,25 @@ impl<'a> Parser<'a> {
         if allow_control && self.eat("reset") {
             return Ok(Type::Reset);
         }
+        if let Some((ty, _)) = self.data_type(0)? {
+            return Ok(ty);
+        }
+        let choices = if allow_control {
+            "clock, reset, bit or uint[width]"
+        } else {
+            "bit or uint[width]"
+        };
+        let error = self.expected("E_SYNTAX", choices);
+        #[cfg(feature = "named-data")]
+        let error = self.type_name_hint(error);
+        Err(error)
+    }
+
+    // A layout query can itself occur inside a width. Thread recursion
+    // depth into uint[...] and return its AST height to the enclosing call.
+    fn data_type(&mut self, depth: usize) -> Result<Option<(Type, usize)>> {
         if self.eat("bit") {
-            return Ok(Type::Bit);
+            return Ok(Some((Type::Bit, 0)));
         }
         #[cfg(feature = "named-data")]
         if self.here().identifier()
@@ -429,23 +446,15 @@ impl<'a> Parser<'a> {
                 })
                 .contains(self.here().text)
         {
-            return Ok(Type::Named(self.name()?));
+            return Ok(Some((Type::Named(self.name()?), 0)));
         }
         if !self.eat("uint") {
-            let choices = if allow_control {
-                "clock, reset, bit or uint[width]"
-            } else {
-                "bit or uint[width]"
-            };
-            let error = self.expected("E_SYNTAX", choices);
-            #[cfg(feature = "named-data")]
-            let error = self.type_name_hint(error);
-            return Err(error);
+            return Ok(None);
         }
         self.need("[")?;
-        let width = self.expr()?;
+        let (width, height) = self.expression(1, depth)?;
         self.need("]")?;
-        Ok(Type::Uint(width))
+        Ok(Some((Type::Uint(width), height)))
     }
 
     fn domain(&mut self, name: Name, named: bool) -> Result<Domain> {
@@ -774,14 +783,23 @@ impl<'a> Parser<'a> {
             }
             self.take();
             ExprKind::Number(token.text.replace('_', ""))
+        } else if self.eat("$packed_width") {
+            self.need("(")?;
+            let Some((ty, h)) = self.data_type(depth)? else {
+                return Err(self.expected("E_TYPE", "a packed data type in $packed_width"));
+            };
+            self.need(")")?;
+            height = h + 1;
+            ExprKind::PackedWidth(Box::new(ty))
         } else if token.identifier() || token.text.starts_with('$') {
             // Only documented calls may enter through '$'. Internal tags
             // such as the generated-index marker are not source functions.
             if token.text.starts_with('$') {
                 if !super::constant_builtin(token.text) {
-                    return Err(
-                        self.expected("E_CALL", "$uint_bits, $bits, $floor_div or $ceil_div")
-                    );
+                    return Err(self.expected(
+                        "E_CALL",
+                        "$uint_bits, $bits, $packed_width, $floor_div or $ceil_div",
+                    ));
                 }
                 if self.tokens[1].text != "(" {
                     return Err(self.expected("E_SYNTAX", "a compile-time function call"));
