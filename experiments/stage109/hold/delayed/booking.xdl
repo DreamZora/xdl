@@ -1,0 +1,20 @@
+module booking(
+    in clk: clock, in rst: bit, in book: bit, in permit: bit,
+    out admit: bit, out ticket: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg first: bit = 0
+        reg second: bit = 0
+        reg third: bit = 0
+        reg fourth: bit = 0
+        let waiting = first | second | third | fourth
+        let issued = waiting & (permit | fourth)
+        let accepted = book & (!waiting | issued)
+        next first = accepted
+        next second = first & !permit
+        next third = second & !permit
+        next fourth = third & !permit
+        drive admit = accepted
+        drive ticket = issued
+    }
+}

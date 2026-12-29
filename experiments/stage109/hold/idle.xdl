@@ -1,0 +1,7 @@
+module idle(in clk: clock, in rst: bit, in permit: bit, out admit: bit, out ticket: bit) {
+    sync rising(clk) reset high(rst) {
+        inst desk = booking(clk = clk, rst = rst, book = 0, permit = permit)
+        drive admit = desk.admit
+        drive ticket = desk.ticket
+    }
+}

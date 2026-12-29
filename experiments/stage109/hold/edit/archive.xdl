@@ -1,0 +1,13 @@
+module archive(
+    in clk: clock, in rst: bit, in record_in: bit, in busy: bit,
+    in commit_in: bit, in retry: bit, out seen: bit,
+    out accepted: bit, out saved: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg echo: bit = 0
+        next echo = record_in
+        drive seen = echo
+        drive accepted = record_in & !busy
+        drive saved = commit_in & !retry
+    }
+}

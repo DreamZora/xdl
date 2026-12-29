@@ -1,0 +1,7 @@
+module always_permit(in clk: clock, in rst: bit, in book: bit, out admit: bit, out ticket: bit) {
+    sync rising(clk) reset high(rst) {
+        inst desk = booking(clk = clk, rst = rst, book = book, permit = 1)
+        drive admit = desk.admit
+        drive ticket = desk.ticket
+    }
+}
