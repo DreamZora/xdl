@@ -31,10 +31,13 @@ impl Parser<'_> {
 
     pub(super) fn read_port(&mut self, name: Name) -> Result<ReadPort> {
         let mode = match self.here().text {
+            "read_disjoint" => ReadMode::Disjoint,
             "read_old" => ReadMode::Old,
             "read_new" => ReadMode::New,
             "read_now" => ReadMode::Now,
-            _ => return Err(self.expected("E_RAM", "read_old, read_new or read_now")),
+            _ => {
+                return Err(self.expected("E_RAM", "read_old, read_new, read_disjoint or read_now"))
+            }
         };
         let at = self.take().at;
         self.need("(")?;

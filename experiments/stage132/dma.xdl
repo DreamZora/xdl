@@ -1,0 +1,15 @@
+import trial.ports
+
+// A bus stores three byte lanes per row. A stalled output must also hold its byte selection.
+module dma[BANKS: pos = 1, POLICY: pos = 2](
+    in clk: clock, in rst: bit,
+    in we: bit, in wa: uint[2], in wd: uint[24], in mask: uint[24],
+    in re: bit, in ra: uint[2], in lane: uint[2], out q: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst fifo_rows = ports.wide_write[W = 8, N = 3, D = 3, BANKS = BANKS, POLICY = POLICY](
+            clk = clk, rst = rst, we = we, wa = wa, wd = wd,
+            mask = mask, re = re, ra = ra, lane = lane)
+        drive q = fifo_rows.q
+    }
+}

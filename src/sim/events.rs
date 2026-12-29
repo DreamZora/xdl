@@ -10,8 +10,8 @@ use std::collections::BTreeMap;
 /// None means that at least one output bit is not yet initialized.
 pub type Observed = BTreeMap<String, Option<BigUint>>;
 
-#[derive(Clone, Copy)]
-enum Action {
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Action {
     Hold,
     Reset,
     Capture,
@@ -85,7 +85,7 @@ pub struct EventInterpreter<'a> {
     settled: bool,
     regs: Vec<Register>,
     releases: Vec<(usize, Id)>,
-    memory_domains: Vec<Option<usize>>,
+    memory_domains: Vec<Option<(usize, usize)>>,
     observed: bool,
     // The last observation is also the stored output of a closed latch.
     slots: Vec<Option<BigUint>>,
@@ -151,16 +151,18 @@ impl<'a> EventInterpreter<'a> {
             }
             with_bank!(&mut circuit.bank, state => state.uninitialized(slot, signal.ty.width()));
         }
+        let mut clock_id = |name: &'a String| {
+            *indices.entry(name).or_insert_with(|| {
+                domains.push(&design.domains[name]);
+                domains.len() - 1
+            })
+        };
         let memory_domains = design
             .memories
             .iter()
             .map(|m| {
-                m.clocked().then(|| {
-                    *indices.entry(&m.domain).or_insert_with(|| {
-                        domains.push(&design.domains[&m.domain]);
-                        domains.len() - 1
-                    })
-                })
+                m.clocked()
+                    .then(|| (clock_id(&m.read.domain), clock_id(&m.domain)))
             })
             .collect();
         let slots = vec![None; circuit.outputs.len()];
@@ -253,11 +255,8 @@ impl<'a> EventInterpreter<'a> {
         let changed = with_bank!(&mut circuit.bank, state => {
             let memory_changed = state.commit_memories(
                 circuit.design, &circuit.program,
-                |i| match actions[self.memory_domains[i]?] {
-                    Action::Hold => None,
-                    Action::Reset => Some(true),
-                    Action::Capture => Some(false),
-                },
+                |i| self.memory_domains[i].map_or((Action::Hold, Action::Hold),
+                    |(r, w)| (actions[r], actions[w])),
             )?;
             // A synchronizer sampling the remote release on this same
             // instant must see the old value, including on release edge #2.

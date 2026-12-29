@@ -145,7 +145,13 @@ impl Writer<'_> {
                     // A combinational result may be consumed in a different
                     // domain. Only the array owner clocks the write port.
                     let memory = &d.memories[*index];
-                    self.memory(memory, nodes, &clocks[&memory.domain], &q);
+                    self.memory(
+                        memory,
+                        nodes,
+                        &clocks[&memory.domain],
+                        &clocks[&memory.read.domain],
+                        &q,
+                    );
                     continue;
                 }
                 Role::Let { bind } => self.connect(&q, &nodes[*bind].text),

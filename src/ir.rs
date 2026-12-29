@@ -63,7 +63,7 @@ impl Design {
     }
 }
 
-/// A checked memory with one clock for writes and any registered read.
+/// The declaration owns the write port. A disjoint read has its own edge.
 /// A channel may drive a combinational read from its receiving domain.
 /// A missing write port denotes a ROM.
 /// Words are stored in address order. No image means uninitialized RAM.
@@ -97,10 +97,13 @@ pub enum ReadMode {
     Old,
     New,
     Now,
+    /// Simultaneous active accesses to the same word are forbidden.
+    Disjoint,
 }
 
 #[derive(Debug, Clone)]
 pub struct ReadPort {
+    pub domain: String,
     pub name: String,
     pub at: Span,
     pub mode: ReadMode,

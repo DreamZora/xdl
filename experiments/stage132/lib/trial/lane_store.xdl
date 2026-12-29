@@ -1,0 +1,26 @@
+import std.memory
+
+// Split the logical row into BANKS independently stored groups of whole lanes.
+// Exact division keeps lane boundaries intact. Every group receives the same row.
+module lane_store[W: pos = 8, N: pos = 2, D: pos = 4, BANKS: pos = 1,
+                  POLICY: pos = 1, const A = $uint_bits(D - 1),
+                  const B = (N / BANKS) * W](
+    in clk: clock, in rst: bit, in we: bit, in wa: uint[A],
+    in wd: uint[N*W], in mask: uint[N*W], in re: bit, in ra: uint[A],
+    out q: uint[N*W]
+) where POLICY <= 2 {
+    sync rising(clk) reset high(rst) {
+        for i in BANKS {
+            inst group[i] = memory.multi_read[R = 1, W = B, D = D, POLICY = POLICY](
+                clk = clk, rst = rst, re = repeat(re, 1), raddr = ra, we = we,
+                waddr = wa, wdata = slice(wd, (i+1)*B-1, i*B),
+                mask = slice(mask, (i+1)*B-1, i*B))
+            if i == 0 {
+                let joined[i] = group[i].q
+            } else {
+                let joined[i] = cat(group[i].q, joined[i-1])
+            }
+        }
+        drive q = joined[BANKS-1]
+    }
+}

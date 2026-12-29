@@ -1,0 +1,16 @@
+import trial.ports
+
+module routing(
+    in clk: clock, in rst: bit,
+    in we: bit, in wa: uint[2], in wd: Route, in mask: uint[$packed_width(Route)],
+    in re: bit, in ra: uint[2], out q: Route,
+    out drop: bit
+) {
+    struct Route { valid: bit, port_id: uint[3], credit: sint[4] }
+    sync rising(clk) reset high(rst) {
+        inst table = ports.typed_table[T = Route, D = 3](
+            clk = clk, rst = rst, we = we, wa = wa, wd = wd, mask = mask, re = re, ra = ra)
+        drive q = table.q
+        drive drop = !table.q.valid | (table.q.credit < 0)
+    }
+}

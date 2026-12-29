@@ -168,6 +168,7 @@ impl<'a> Ports<'a> {
                         image: None,
                         initial: None,
                         read: ReadPort {
+                            domain: spec.destination.text.clone(),
                             name: g.name("head"),
                             at: rx.at,
                             mode: ReadMode::Now,

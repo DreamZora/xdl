@@ -1,0 +1,13 @@
+// The table never needs the caller's fields. A same-address read observes merged data.
+module typed_table[T: type, D: pos = 4, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit, in we: bit, in wa: uint[A],
+    in wd: T, in mask: uint[$packed_width(T)], in re: bit, in ra: uint[A],
+    out q: T
+) {
+    sync rising(clk) reset high(rst) {
+        ram entries: T depth D
+        port word = read_new(entries, ra, re)
+        write entries(wa, wd, we, mask)
+        drive q = word
+    }
+}

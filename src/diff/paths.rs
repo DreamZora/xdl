@@ -168,6 +168,7 @@ pub(super) fn analyze(build: &Build) -> xdl::Result<Value> {
         }
         if m.read.mode != ReadMode::Now {
             read += m.width as u128;
+            clocked.insert(&m.read.domain);
         }
         if m.write.is_some() || m.read.mode != ReadMode::Now {
             clocked.insert(&m.domain);

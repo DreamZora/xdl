@@ -1,0 +1,20 @@
+// Low address bit selects the lane; each read samples both lanes together.
+module dual_capture[W: pos = 8, D: pos = 256, const A = $uint_bits(D - 1)](
+    in wc: clock, in wrst: reset, in we: bit @store, in wa: uint[A+1] @store,
+    in wd: uint[W] @store, in mask: uint[W] @store,
+    in rc: clock, in rrst: reset, in re: bit @load, in ra: uint[A] @load,
+    out q: uint[2*W] @load
+) {
+    domain store = rising(wc) reset sync high(wrst)
+    domain load = rising(rc) reset sync high(rrst)
+    sync store {
+        ram pairs: uint[2*W] depth D
+        let empty: uint[W] = 0
+        let lanes = bit_at(wa, 0) ? cat(mask, empty) : cat(empty, mask)
+        write pairs(slice(wa, A, 1), cat(wd, wd), we, lanes)
+    }
+    sync load {
+        port pair = read_disjoint(pairs, ra, re)
+        drive q = pair
+    }
+}

@@ -178,6 +178,15 @@ impl Rtl {
             self.forwarded_read(d, m, &p, &format!("{edge} {clk}"), active.as_deref());
             return;
         }
+        let reader = &d.domains[&read.domain];
+        let clk = ident(&reader.clock);
+        let edge = if reader.edge == Edge::Rising {
+            "posedge"
+        } else {
+            "negedge"
+        };
+        let reset = reader.reset.as_deref().map(ident);
+        let active_high = reader.active_high;
         write!(self.text, "    always @({edge} {clk}) begin").unwrap();
         self.end_line(read.at);
         if let Some(pin) = &reset {

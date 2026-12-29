@@ -7,7 +7,7 @@ use std::sync::Arc;
 struct Bank<'a> {
     spec: &'a syntax::Memory,
     domain: &'a str,
-    width: usize,
+    word: Type,
     width_at: Span,
     depth: usize,
     initial: Option<Arc<[BigUint]>>,
@@ -20,7 +20,7 @@ impl Bank<'_> {
         Type::Uint((usize::BITS - (self.depth - 1).leading_zeros()).max(1) as usize)
     }
 
-    fn finish(&mut self, source: &str) -> Result<Memory> {
+    fn check(&self, deferred: bool) -> Result<()> {
         let name = &self.spec.name;
         let missing = |port| {
             Error::new(
@@ -29,30 +29,38 @@ impl Bank<'_> {
                 format!("missing {port} port for {}", name.text),
             )
         };
-        let read = self.read.take().ok_or_else(|| missing("read"))?;
+        if !deferred && self.read.is_none() {
+            return Err(missing("read"));
+        }
         if self.write.is_none() && !self.spec.read_only {
             return Err(missing("write"));
         }
-        Ok(Memory {
+        Ok(())
+    }
+
+    fn finish(self, source: &str) -> Memory {
+        let name = &self.spec.name;
+        Memory {
             source: Arc::from(source),
             name: name.text.clone(),
             at: name.at,
-            width: self.width,
+            width: self.word.width(),
             width_at: self.width_at,
             depth_at: self.spec.depth.at,
             depth: self.depth,
             domain: self.domain.to_owned(),
             init_at: self.spec.image.as_ref().map(|image| image.at),
             image: self.spec.image.as_ref().map(|image| image.text.clone()),
-            initial: self.initial.take(),
-            read,
-            write: self.write.take(),
-        })
+            initial: self.initial,
+            read: self.read.expect("checked read"),
+            write: self.write,
+        }
     }
 }
 
 #[derive(Default)]
 pub(super) struct Ports<'a> {
+    disjoint: BTreeSet<&'a str>,
     ids: BTreeMap<&'a str, usize>,
     banks: Vec<Bank<'a>>,
 }
@@ -61,6 +69,13 @@ impl<'a> Ports<'a> {
     pub(super) fn collect(b: &mut Builder, m: &'a Module) -> Result<Self> {
         let mut ports = Self::default();
         for block in &m.blocks {
+            for binding in &block.bindings {
+                if let Binding::Read(read) = binding {
+                    if read.mode == crate::ir::ReadMode::Disjoint {
+                        ports.disjoint.insert(&read.memory.text);
+                    }
+                }
+            }
             b.owner = block.domain.as_ref().map(|d| d.text.clone());
             for spec in &block.memories {
                 let owner = block.domain.as_ref().expect("sync block").text.as_str();
@@ -75,9 +90,19 @@ impl<'a> Ports<'a> {
                     .related(&b.design.source, domain.at));
                 }
                 b.declare(name)?;
-                let (syntax::Type::Uint(expr), Type::Uint(width)) = (&spec.ty, b.ty(&spec.ty)?)
-                else {
-                    return Err(Error::new(name.at, "E_RAM", "memory words must be uint"));
+                let word = b.ty(&spec.ty)?;
+                let width = word.width();
+                let width_at = match &spec.ty {
+                    syntax::Type::Uint(expr) | syntax::Type::Sint(expr) => expr.at,
+                    #[cfg(feature = "named-data")]
+                    syntax::Type::Named(t) => t.at,
+                    _ => {
+                        return Err(Error::new(
+                            name.at,
+                            "E_RAM",
+                            "memory words must be uint, sint or a named payload",
+                        ))
+                    }
                 };
                 let n = b.natural(&spec.depth)?;
                 let depth = n
@@ -101,8 +126,8 @@ impl<'a> Ports<'a> {
                 ports.banks.push(Bank {
                     spec,
                     domain: owner,
-                    width,
-                    width_at: expr.at,
+                    word,
+                    width_at,
                     depth,
                     initial,
                     read: None,
@@ -113,18 +138,31 @@ impl<'a> Ports<'a> {
         Ok(ports)
     }
 
-    fn lookup(&mut self, b: &Builder, name: &Name) -> Result<(usize, &mut Bank<'a>)> {
+    fn lookup(&mut self, name: &Name) -> Result<(usize, &mut Bank<'a>)> {
         let &i = self
             .ids
             .get(name.text.as_str())
             .ok_or_else(|| Error::new(name.at, "E_RAM", format!("unknown memory {}", name.text)))?;
         let bank = &mut self.banks[i];
-        b.check_domain(&name.text, Some(bank.domain), name.at)?;
         Ok((i, bank))
     }
 
     pub(super) fn read(&mut self, b: &mut Builder, port: &syntax::ReadPort) -> Result<()> {
-        let (index, bank) = self.lookup(b, &port.memory)?;
+        let (index, bank) = self.lookup(&port.memory)?;
+        let owner = b.owner.as_ref().expect("sync block");
+        if port.mode == crate::ir::ReadMode::Disjoint {
+            let reader = &b.design.domains[owner];
+            if bank.spec.read_only || reader.mode != ResetMode::Sync || reader.edge == Edge::Both {
+                return Err(Error::new(
+                    port.at,
+                    "E_RAM",
+                    "read_disjoint requires RAM and one read edge with synchronous or no reset",
+                )
+                .related(&b.design.source, bank.spec.name.at));
+            }
+        } else {
+            b.check_domain(&port.memory.text, Some(bank.domain), port.memory.at)?;
+        }
         if let Some(prev) = &bank.read {
             return Err(Error::new(
                 port.at,
@@ -145,6 +183,7 @@ impl<'a> Ports<'a> {
             .related(&b.design.source, port.at));
         }
         bank.read = Some(ReadPort {
+            domain: owner.clone(),
             name: port.name.text.clone(),
             at: port.at,
             mode: port.mode,
@@ -155,12 +194,15 @@ impl<'a> Ports<'a> {
                 .map(|e| b.operand(e, Type::Bit))
                 .transpose()?,
         });
-        b.signal(&port.name, Type::Uint(bank.width), Role::Memory { index })
+        #[cfg(feature = "named-data")]
+        b.tag(&port.name, &bank.spec.ty)?;
+        b.signal(&port.name, bank.word, Role::Memory { index })
     }
 
     pub(super) fn write(&mut self, b: &mut Builder, port: &syntax::WritePort) -> Result<()> {
-        let (_, bank) = self.lookup(b, &port.memory)?;
         let name = &port.memory;
+        let (_, bank) = self.lookup(name)?;
+        b.check_domain(&name.text, Some(bank.domain), name.at)?;
         if bank.spec.read_only {
             return Err(
                 Error::new(name.at, "E_RAM", format!("cannot write ROM {}", name.text))
@@ -175,30 +217,39 @@ impl<'a> Ports<'a> {
             )
             .related(&b.design.source, prev.at));
         }
-        let word = Type::Uint(bank.width);
         bank.write = Some(WritePort {
             at: name.at,
             address: b.operand(&port.address, bank.address())?,
-            data: b.operand(&port.data, word)?,
+            data: match &bank.spec.ty {
+                #[cfg(feature = "named-data")]
+                syntax::Type::Named(t) => b.packed_operand(&port.data, b.layout(t)?.as_ref())?,
+                _ => b.operand(&port.data, bank.word)?,
+            },
             enable: b.operand(&port.enable, Type::Bit)?,
-            mask: port.mask.as_ref().map(|e| b.operand(e, word)).transpose()?,
+            mask: port
+                .mask
+                .as_ref()
+                .map(|e| b.operand(e, Type::Uint(bank.word.width())))
+                .transpose()?,
         });
         Ok(())
     }
 
-    // Each domain has one sync block. Diagnose missing ports before a
-    // subsequent equation can obscure the error with an unknown name.
-    pub(super) fn finish_block(
-        &mut self,
-        design: &mut Design,
-        block: &syntax::Block,
-    ) -> Result<()> {
+    // Keep missing-port diagnostics ahead of any drives that use the port.
+    pub(super) fn check_block(&self, block: &syntax::Block) -> Result<()> {
         for spec in &block.memories {
-            let index = self.ids[spec.name.text.as_str()];
-            debug_assert_eq!(index, design.memories.len());
-            design
-                .memories
-                .push(self.banks[index].finish(&design.source)?);
+            let name = spec.name.text.as_str();
+            self.banks[self.ids[name]].check(self.disjoint.contains(name))?;
+        }
+        Ok(())
+    }
+
+    // A disjoint reader may be in a later block. Append banks in the
+    // declaration order used to allocate signal IDs and private FIFO banks.
+    pub(super) fn finish(self, design: &mut Design) -> Result<()> {
+        for bank in self.banks {
+            bank.check(false)?;
+            design.memories.push(bank.finish(&design.source));
         }
         Ok(())
     }

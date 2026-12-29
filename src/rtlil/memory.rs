@@ -1,4 +1,4 @@
-//! Single-clock 1R1W memories. Keep the array read combinational in both
+//! Independent 1R1W ports. Keep the array read combinational in both
 //! representations. The registered read policy belongs to the port outside it.
 use super::state::{flag, Clock};
 use super::{site, Sig, Writer};
@@ -41,7 +41,14 @@ impl Writer<'_> {
         self.port_op(at, Op::Mux(0, 1, 2), &[sel, high, low], low.width)
     }
 
-    pub(super) fn memory(&mut self, mem: &Memory, nodes: &[Sig], clk: &Clock, q: &Sig) {
+    pub(super) fn memory(
+        &mut self,
+        mem: &Memory,
+        nodes: &[Sig],
+        clk: &Clock,
+        read_clk: &Clock,
+        q: &Sig,
+    ) {
         let read = &mem.read;
         let ra = &nodes[read.address];
         let zero = Sig::constant(&BigUint::ZERO, mem.width);
@@ -135,7 +142,7 @@ impl Writer<'_> {
             value = self.merge_word(at, &same, &value, bus.data, &bus.enables);
         }
         let data = self.mux(at, enable, &value, q);
-        self.flop(at, clk, q, &data, &BigUint::ZERO);
+        self.flop(at, read_clk, q, &data, &BigUint::ZERO);
     }
 
     fn merge_word(&mut self, at: Span, same: &Sig, word: &Sig, data: &Sig, lanes: &Sig) -> Sig {

@@ -593,9 +593,7 @@ impl Builder {
             for write in &block.writes {
                 memories.write(self, write)?;
             }
-            if !block.memories.is_empty() {
-                memories.finish_block(&mut self.design, block)?;
-            }
+            memories.check_block(block)?;
             for endpoint in &block.endpoints {
                 channels.bind(self, endpoint)?;
             }
@@ -606,6 +604,7 @@ impl Builder {
                 self.assign(name, expr, false)?;
             }
         }
+        memories.finish(&mut self.design)?;
         if !m.channels.is_empty() {
             channels.finish(self)?;
         }
