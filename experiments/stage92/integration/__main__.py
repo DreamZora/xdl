@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from xdl_tools.project import digest
 from . import HERE, ROOT, BASE, POINTS
 from .check import (BOUNDARIES, FROZEN, LIBRARY, adopted, checkout, engines, entrypoints,
-                    equal, lock_upgrade, manifest, prepare, sources)
+                    equal, lock_upgrade, manifest, prepare, sources, switch_mask)
 
 ARCHIVE = HERE / 'results.json'
 ADOPTION = HERE / 'adoption.json'
@@ -72,6 +72,8 @@ def main():
             job = requests[POINTS[0]]
             report['direct_sources'] = sources(work, normal, job, live)
             equal(sources(work, jit, job, live), report['direct_sources'], 'JIT direct sources')
+            for exe, engine in ((normal, 'interpreter'), (jit, 'interpreter'), (jit, 'orc')):
+                switch_mask(work, exe, job, live, engine)
             equal(manifest(live), accepted, 'live source mutation')
         equal(ids, dict(compiler=digest(normal), jit=digest(jit)), 'binary changed')
     if args.write:

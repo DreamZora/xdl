@@ -185,6 +185,31 @@ def sources(work, exe, request, actual):
     return {str(Path(p).relative_to(actual)): expected_sources[p] for p in paths}
 
 
+def switch_mask(work, exe, request, actual, engine):
+    """Upgrade and undo an in-memory library edit under its actual absolute path."""
+    active = dict(request, library_roots=[str(actual)], engine=engine)
+    prior = work / 'frozen' / MASK
+    original = dict(active, overlays={str(actual / MASK): prior.read_text()})
+    sequence = [original, active, active, original]
+    cold = [v1(work, exe, [job])[0] for job in sequence[:2]]
+    warm = v1(work, exe, sequence)
+    order = names(POINTS[0])
+    trace = expected(list(rows(*POINTS[0])), engine)
+    changed = [order[1], order[3]]
+    require(cold[0]['artifacts']['ir'] != cold[1]['artifacts']['ir'], 'mask edit did not change IR')
+    for index, choice in enumerate((0, 1, 1, 0)):
+        answer = warm[index]
+        equal(answer['artifacts'], cold[choice]['artifacts'], 'mask edit artifacts')
+        equal(answer['trace'], trace, 'mask edit behavior')
+        equal(answer['trace'], cold[choice]['trace'], 'cold mask behavior')
+        equal(answer['artifacts']['netmap']['sources'][str(actual / MASK)],
+              digest((prior, actual / MASK)[choice]), 'mask edit provenance')
+        rebuilt = (order, changed, [], changed)[index]
+        equal(answer['rebuilt'], rebuilt, 'invalidated by mask edit')
+        equal(answer['reused'], [k for k in order if k not in rebuilt], 'mask siblings')
+        equal(answer['plan_reused'], index == 2, 'stale mask plan')
+
+
 def entrypoints(work, exe):
     """Same explicit root and key must give identical V1 reports and CLI traces."""
     groups = {f'std.{k}': f'candidate/std/{k}.xdl' for k in MEMBERS}
