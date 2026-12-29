@@ -52,3 +52,20 @@ python3 -m experiments.reset_review --compiler target/release/xdl --jobs 2 \
 ```
 
 短测核对工程、轨迹、故障与八份输出。完整复测另需 Yosys 和 Icarus；输出再次变化时，对不同的产物重新核对行为。
+
+## 第 103 阶段复验
+
+候选包 `candidate.json` 标注修订 `7348fd8b`。直接运行包中的 Linux x86-64 静态 `xdl`，关闭缓存与缓存交接两档的结果文件和[第 102 阶段记录](measurements/stage-102/soc/results.json)逐字节一致。两档均重建并运行两份固件，完成 253 字节 DMA、在途复位、完整存储扫描和外部 Verilog 联调。PicoRV32 各读到五字节，均写回 `0x44fc0de0` 和成功码 1。局部改动、跨包改名、首次故障位置与回退结果也一致。
+
+F22 短测的六组工程轨迹、两项注错及八份输出均匹配[重建记录](measurements/stage-102/soc/reset.json)。四种格式的综合前后检查沿用相同输出的 48 条回放。用[已准备的上游检出](../experiments/stage102/soc/README.md)在仓库根复验：
+
+```sh
+set -e
+compiler=target/stage103/final/kit/xdl
+python3 -m experiments.stage102.soc --compiler "$compiler" \
+    --uart target/stage102/verilog-uart --pico target/stage102/picorv32 \
+    > target/stage103/soc.json
+diff -u docs/measurements/stage-102/soc/results.json target/stage103/soc.json
+python3 -m experiments.reset_review --compiler "$compiler" --quick \
+    --compare docs/measurements/stage-102/soc/reset.json
+```
