@@ -1,0 +1,291 @@
+//! Build a closed, relocatable set of local packages. Inputs are data, not commands.
+mod boundaries;
+mod build;
+mod imports;
+mod manifest;
+mod targets;
+
+use manifest::{Closure, Unit, Workspace};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io::Read;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+type Paths = BTreeMap<String, PathBuf>;
+type Result<T> = std::result::Result<T, Error>;
+
+#[derive(Debug)]
+struct Error(Value);
+
+impl Error {
+    fn new(code: &'static str, message: impl Into<String>) -> Self {
+        Self(json!({"status":"failed", "code":code, "message":message.into()}))
+    }
+
+    fn at(code: &'static str, path: &Path, e: impl std::fmt::Display) -> Self {
+        Self::new(code, format!("{}: {e}", path.display()))
+    }
+
+    fn with(mut self, key: &str, value: impl Into<Value>) -> Self {
+        self.0[key] = value.into();
+        self
+    }
+}
+
+fn relative(base: &Path, path: &Path) -> String {
+    let count = base.iter().zip(path).take_while(|(a, b)| a == b).count();
+    let mut parts = vec![".."; base.iter().count() - count];
+    parts.extend(
+        path.iter()
+            .skip(count)
+            .map(|s| s.to_str().expect("UTF-8 project paths")),
+    );
+    if parts.is_empty() {
+        ".".into()
+    } else {
+        parts.join("/")
+    }
+}
+
+fn rebase(base: &Path, paths: &Paths) -> BTreeMap<String, String> {
+    paths
+        .iter()
+        .map(|(k, p)| (k.clone(), relative(base, p)))
+        .collect()
+}
+
+fn valid_version(version: &str) -> bool {
+    let mut parts = version.split('.');
+    parts.clone().count() == 3
+        && parts.all(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit()))
+}
+
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    let mut out = String::with_capacity(2 * bytes.len());
+    for b in bytes {
+        write!(&mut out, "{b:02x}").unwrap();
+    }
+    out
+}
+
+fn hash(bytes: &[u8]) -> String {
+    hex(&Sha256::digest(bytes))
+}
+
+fn digest(path: &Path) -> Result<String> {
+    let error = |e| Error::at("E_INPUT", path, e);
+    let mut file = fs::File::open(path).map_err(error)?;
+    let mut state = Sha256::new();
+    let mut buf = vec![0; 65536];
+    loop {
+        let n = file.read(&mut buf).map_err(error)?;
+        if n == 0 {
+            return Ok(hex(&state.finalize()));
+        }
+        state.update(&buf[..n]);
+    }
+}
+
+// xdl-lock-v1 and xdl-unit-v1 use canonical, sorted, ASCII JSON with a final LF.
+fn encoded(value: &Value) -> String {
+    use std::fmt::Write;
+    let text = serde_json::to_string_pretty(value).expect("JSON value");
+    let mut out = String::with_capacity(text.len() + 1);
+    for c in text.encode_utf16() {
+        if c < 127 {
+            out.push(c as u8 as char);
+        } else {
+            write!(out, "\\u{c:04x}").unwrap();
+        }
+    }
+    out.push('\n');
+    out
+}
+
+const EMITS: [&str; 5] = ["ir", "signature", "sv", "v", "timing"];
+
+#[derive(Default)]
+struct Options {
+    manifest: PathBuf,
+    extensions: Vec<PathBuf>,
+    inputs: bool,
+    locked: bool,
+    write_lock: bool,
+    cache: Option<PathBuf>,
+    events: bool,
+    print_notices: bool,
+    unit: Option<String>,
+    emit: Option<String>,
+}
+
+const HELP: &str = "Usage: xdl project MANIFEST [--extension DIR]... [--locked | --write-lock]
+                     [--unit NAME] [--cache DIR] [--events] [--emit ir|signature|sv|v|timing]
+       xdl project MANIFEST --inputs [--locked] [--extension DIR]...
+Inspect local inputs or build packages and replay all declared tests.
+A dependency or existing lock requires a matching lock. --write-lock replaces
+it only after a full successful build. --cache selects a trusted local directory.
+--events supplies explicit clock levels for every test in this build.";
+
+impl Options {
+    fn parse(mut args: impl Iterator<Item = String>) -> Result<Self> {
+        let mut opts = Self {
+            print_notices: true,
+            ..Self::default()
+        };
+        while let Some(arg) = args.next() {
+            let mut take = || {
+                args.next()
+                    .ok_or_else(|| Error::new("E_REQUEST", format!("missing value for {arg}")))
+            };
+            match arg.as_str() {
+                "--inputs" => opts.inputs = true,
+                "--extension" => opts.extensions.push(take()?.into()),
+                "--cache" if opts.cache.is_none() => opts.cache = Some(take()?.into()),
+                "--unit" if opts.unit.is_none() => opts.unit = Some(take()?),
+                "--events" => opts.events = true,
+                "--locked" => opts.locked = true,
+                "--write-lock" => opts.write_lock = true,
+                "--emit" if opts.emit.is_none() => {
+                    let emit = take()?;
+                    if !EMITS.contains(&emit.as_str()) {
+                        return Err(Error::new("E_REQUEST", format!("unknown --emit {emit}")));
+                    }
+                    opts.emit = Some(emit);
+                }
+                s if !s.starts_with('-') && opts.manifest.as_os_str().is_empty() => {
+                    opts.manifest = s.into()
+                }
+                _ => {
+                    return Err(Error::new(
+                        "E_REQUEST",
+                        format!("unexpected project argument {arg}"),
+                    ))
+                }
+            }
+        }
+        if opts.manifest.as_os_str().is_empty() {
+            return Err(Error::new("E_REQUEST", "expected project manifest"));
+        }
+        if opts.write_lock && (opts.locked || opts.unit.is_some()) {
+            return Err(Error::new(
+                "E_LOCK",
+                "--write-lock needs a complete unlocked build",
+            ));
+        }
+        if opts.inputs
+            && (opts.events
+                || opts.cache.is_some()
+                || opts.write_lock
+                || opts.unit.is_some()
+                || opts.emit.is_some())
+        {
+            return Err(Error::new(
+                "E_REQUEST",
+                "--inputs only accepts --locked and --extension",
+            ));
+        }
+        Ok(opts)
+    }
+}
+
+fn execute(opts: Options) -> Result<Value> {
+    let ws = Workspace::resolve(&opts.manifest, &opts.extensions)?;
+    let root = ws.root();
+    let lockfile = root.manifest.with_extension("lock");
+    let check = opts.locked
+        || !opts.inputs
+            && !opts.write_lock
+            && (!root.dependencies.is_empty()
+                || lockfile
+                    .try_exists()
+                    .map_err(|e| Error::at("E_LOCK", &lockfile, e))?);
+    let all = ws.closure(root);
+    let inputs = all.records(false);
+    let lock = all.lock(&inputs);
+    if check {
+        manifest::verify(&lockfile, &lock)?;
+    }
+    if opts.inputs {
+        return Ok(json!({"status":"not_run","inputs":inputs,"lock":lock,"design":all.design()}));
+    }
+    if opts.write_lock && ws.hashes.contains_key(&lockfile) {
+        return Err(Error::at("E_LOCK", &lockfile, "cannot replace an input"));
+    }
+    let selected = match &opts.unit {
+        Some(name) => ws
+            .units
+            .get(name)
+            .ok_or_else(|| Error::new("E_PACKAGE", format!("unknown unit {name}")))?,
+        None => root,
+    };
+    let mut report = build::build(&ws.closure(selected), &opts, &lock)?;
+    if opts.emit.is_none() {
+        report["design"] = ws.closure(selected).design();
+        report["inputs"] = inputs;
+        report["lock"] = lock;
+    }
+    Ok(report)
+}
+
+pub(crate) fn inputs(manifest: &Path, locked: bool) -> std::result::Result<Value, String> {
+    execute(Options {
+        manifest: manifest.into(),
+        inputs: true,
+        locked,
+        ..Options::default()
+    })
+    .map_err(|e| e.0.to_string())
+}
+
+pub(crate) fn run(args: impl Iterator<Item = String>) -> std::result::Result<ExitCode, String> {
+    let args: Vec<_> = args.collect();
+    if args.iter().any(|s| s == "--help" || s == "-h") {
+        println!("{HELP}");
+        return Ok(ExitCode::SUCCESS);
+    }
+    let reply = Options::parse(args.into_iter())
+        .map_err(|e| e.0.to_string())
+        .and_then(|opts| {
+            if opts.inputs && opts.extensions.is_empty() {
+                inputs(&opts.manifest, opts.locked)
+            } else {
+                execute(opts).map_err(|e| e.0.to_string())
+            }
+        });
+    match reply {
+        Ok(Value::String(text)) => print!("{text}"),
+        Ok(value) => println!("{value:#}"),
+        Err(error) => {
+            eprintln!("{error}");
+            return Ok(ExitCode::FAILURE);
+        }
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+/// Recheck an editor or assist overlay against the on-disk package graph.
+pub(crate) fn check_boundaries(manifest: &Path, ir: &Value) -> std::result::Result<(), String> {
+    Workspace::resolve(manifest, &[])
+        .and_then(|ws| boundaries::check(&ws.closure(ws.root()), ir))
+        .map_err(|e| e.0.to_string())
+}
+
+/// Do not resolve imports before overlays are applied, or fixable edits
+/// such as a currently unbound logical key would prevent opening the editor.
+pub(crate) fn editor_design(manifest: &Path) -> std::result::Result<Value, String> {
+    manifest::editor_design(manifest).map_err(|e| e.0.to_string())
+}
+
+/// Run the same lock, build and test checks for downstream native tools.
+pub(crate) fn build(manifest: &Path, events: bool) -> std::result::Result<Value, String> {
+    execute(Options {
+        manifest: manifest.to_owned(),
+        events,
+        ..Options::default()
+    })
+    .map_err(|e| e.0.to_string())
+}
