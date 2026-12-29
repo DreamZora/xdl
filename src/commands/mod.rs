@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    regmap => "Generate an XDL register bank, software bindings, address table and test vectors",
 }
