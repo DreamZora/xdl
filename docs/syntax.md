@@ -1,6 +1,6 @@
-# XDL 初始语法草案
+# XDL 语法与硬件行为
 
-**初选 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。存储端口、`channel`、`send` 和 `accept` 见[第三阶段规则](storage.md)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
+**开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。存储端口、`channel`、`send` 和 `accept` 见[第三阶段规则](storage.md)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
 
 **[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xdl"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
 
@@ -44,10 +44,16 @@ module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
 ```
 
 - **声明位置。** 参数列表先写公开的正整数参数，再逐个写 `const 名称 = 表达式`。派生量可为零，不能在调用、`-P` 或 V1 中覆盖。不能用派生量代替 `@verified` 中的公开参数。普通端口和 `where` 看不到模块体里的局部常量。
-- **函数。** 模块体开头的常量区可交错声明 `const` 和 `const fn`，随后才是记录、枚举、方向接口及硬件函数。编译期函数可被头部和较早函数调用。按位置传至少一个显式实参，局部 `let` 先定义后使用，最后一条为 `return`。不能捕获模块变量或递归调用。
+- **函数。** 模块体开头的常量区可交错声明 `const` 和 `const fn`，随后才是记录、枚举、数组、方向接口及硬件函数。编译期函数可被头部和较早函数调用。按位置传至少一个显式实参，局部 `let` 先定义后使用，最后一条为 `return`。不能捕获模块变量或递归调用。
 - **类型。** 形参和返回类型可写 `nat`、`pos` 或 `bool`。在 `const fn` 中比较自然数得到 `bool`，可取反、传给其他函数，或作为 `?:` 条件。静态 `if` 可直接使用布尔函数调用。函数体两臂都检查类型，只求选中臂的值。布尔结果不隐式转换成硬件 `bit` 或整数。
-- **布局。** `$packed_width(T)` 读取 `bit`、`uint[N]`、本模块记录或枚举的打包宽度，不读取信号。可用 `const W = $packed_width(Frame)` 参与端口和类型构造。让 Frame 字段反过来依赖 W 会报 `E_CONST_CYCLE`。公开参数的默认值求值时还没有本地记录布局；在闭合的 `const fn` 里需要传入实际宽度而非引用外部记录。
+- **布局。** `$packed_width(T)` 读取 `bit`、`uint[N]`、`sint[N]`、本地记录、枚举、数组或已绑定载荷的打包宽度，不读取信号。可用 `const W = $packed_width(Frame)` 参与端口和类型构造。让 Frame 字段反过来依赖 W 会报 `E_CONST_CYCLE`。公开参数的默认值求值时还没有本地记录布局；在闭合的 `const fn` 里需要传入实际宽度而非引用外部记录。
 - **命名与迁移。** `const fn = 1` 仍声明名为 fn 的常量。`nat`、`bool`、`type` 没有成为全局保留字。新代码用 `$uint_bits` 查数值所需位宽，不能把旧 `$bits` 改作类型或引脚查询。旧版 `1.0.1` 及第 103 阶段候选均早于这一组能力。
+
+## 编译期列表
+
+一组宽度决定多少段、如何切片时，在参数列表末尾写 `const WIDTHS = [5, 6, 5]`。此时 `$len(WIDTHS)` 为 3，`$sum(WIDTHS)` 为 16。第 i 段宽 `$at(WIDTHS, i)` 位，起始位为 `$offset(WIDTHS, i)`。下标从零开始；只有 `$offset` 还允许传入长度，表示结束边界。
+
+[列表](stage-121.md)只保存非负编译期整数，非空、一维、最多 65,536 项。元素按声明顺序求值，能引用先前参数。模块体也能定义列表，但普通端口引用的列表要在签名声明。不可用运行时信号索引列表；运行时按坐标读数用[定长数组](#定长硬件数组)。见[配置驱动的多段拆分](../experiments/stage121/unpack_pixel.xdl)。
 
 ## 开发版的参数约束与提示
 
@@ -108,26 +114,52 @@ for i in N {
 }
 ```
 
-`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中生成的是 `let`、`inst` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../experiments/stdlib/native/README.md)。
+`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中可以生成 `let`、`inst`、`connect` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../experiments/stdlib/native/README.md)。
 
 生成集合的索引和 `bit_at(x, i)` 的下标都必须在展开时确定。对 `uint[W]` 信号 x 按硬件输入 k 动态选位，用 `bit_at(shr(x, k), 0)`。已知的 k 达到或超过 W 时结果为零。要区分越界与选中零位，用[标准库的 select_range](../stdlib/README.md#从一字中读出动态位段)同时取得数据与有效信号。整字选路可用 [coding.mux](../stdlib/README.md#按编号选择一路)。有状态存储见[RAM 和 FIFO](storage.md)。
 
 生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
 
-用[逐维选字和静态转置](stage-105.md)处理紧排列向量与矩形阵列，每一维分别检查有效位。需要按载荷布局确定位宽时，用 `$packed_width(T)`；[受限类型参数](stage-107.md)仍是外部试验。
+### 定长硬件数组
+
+```xdl
+module lookup(in raw: uint[24], in row: uint[1], in col: uint[2],
+              out value: sint[4], out present: bit) {
+    array Grid[2, 3]: sint[4]
+    let cells = Grid(raw)
+    drive value = cells[row][col]
+    drive present = in_bounds(cells, row, col)
+}
+```
+
+数组在常量之后、接口之前声明。1～16 个正整数维度，元素为 `bit`、`uint[W]` 或 `sint[W]`。右侧维度连续，零坐标在最低位。跨模块检查名称、形状和元素类型。`Grid(raw)` 从同宽 `uint` 显式构造，`pack(cells)` 显式丢弃形状。数组本身不是 RAM，不自动产生寄存器或读周期。
+
+需给出每一维的坐标。静态越界报 `E_RANGE`；动态下标用 `uint`，越界时读零，用 `in_bounds` 区别有效零与非法坐标。例如第 0 行第 3 列无效，不指向下一行。见[选择器与未知位](stage-114.md)和[旧版显式对照](stage-105.md)。
+
+### 显式传入载荷类型
+
+```xdl
+module choose[T: type](in pick_b: bit, in a: T, in b: T, out data: T) {
+    drive data = pick_b ? b : a
+}
+```
+
+在声明了记录、枚举或数组的调用方写 `inst u = choose[T = Packet](pick_b = sel, a = first, b = second)`。实例只能显式绑定一个本地具名类型或向下转传类型形参。通用模块可以传递、寄存、按相等性比较及显式打包这个值，用 `T.zero` 表示全零位型，用 `$packed_width(T)` 查询宽度。不能按调用者的字段名、枚举成员或坐标拆解它。绑定类型不授予被调用模块对其他声明的可见性。
+
+顶层 `-P` 只接收数值。单纯改字宽仍用正整数参数。见[跨层级特化与恢复](stage-115.md)和[同一个槽保存整帧或单个读数](../examples/sampling/README.md)。
 
 ### 方向接口
 
 ```xdl
 module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
     interface Link { out valid: bit, out data: uint[W], in ready: bit }
-    drive dst.valid = src.valid
-    drive dst.data = src.data
-    drive src.ready = dst.ready
+    connect src -> dst
 }
 ```
 
-接口从 `source` 角度声明方向，`sink` 逐字段反转。字段限 bit、uint 或 sint。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`，实例接线也按字段显式绑定。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。可用[接线检查](stage-106.md)验证端点和中间量来源，用[属性工具](stage-109.md)检查有界响应。
+接口从 `source` 角度声明方向，`sink` 逐字段反转。字段限 bit、uint 或 sint。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`。逐脚实参和驱动仍可单独使用。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。可用[接线检查](stage-106.md)验证端点和中间量来源，用[属性工具](stage-109.md)检查有界响应。
+
+在组合块或 `sync` 的绑定区写 [`connect`](stage-116.md)，放在写口、`next` 和 `drive` 前。左端是本模块的 `sink` 或直接子实例的 `source`，右端相反。按字段名、方向、类型和位宽严格配对，不要求接口局部名或字段声明顺序相同。示例中 `valid` 和 `data` 向右，`ready` 向左。不能再重复驱动任一接收脚。需要变宽、重排、掩码时用显式逐脚转换。对同型通道用[来源与事务检查](stage-118.md)核对交付语义。
 
 ## 有符号硬件字
 

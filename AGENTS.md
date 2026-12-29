@@ -23,7 +23,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **持续验证独立运行。** 将无 Python 隔离测试列为长期架构验收项。变更运行时依赖、库加载或交付方式时，以及发布前，在不含 Python、`xdl_tools` 和源码仓库的隔离环境中，用候选 `xdl` 直接编译带库依赖的多文件工程，核对生成的 RTL、网表和逐拍仿真结果。[静态 ORC](docs/stage-7d3.md#静态单文件构建)用 `llvm-orc` 和 `+crt-static` 构建，运行 `python3 -m experiments.iteration.standalone "$jit" --static-orc`，在不挂载任何系统库的条件下检查实际 JIT、会话恢复与不支持的请求。
 
-**模块自包含，依赖显式。** 记录、枚举、方向接口、常量和纯函数在所属模块内完整定义。禁止通过头文件、声明片段拼接或前置声明共享这些定义。同目录、同库或同一工程不赋予其他模块隐式可见性。普通源码库的复用单位是模块，同库可显式例化私有模块，跨库只通过公开模块及具名端口连接。保留参数化、模块内局部定义与现有模块导入。
+**模块自包含，依赖显式。** 记录、枚举、数组、方向接口、常量和纯函数在所属模块内完整定义。显式传入载荷类型不等于导入声明；通用模块不能检查调用方的字段或数组坐标。禁止通过头文件、声明片段拼接或前置声明共享这些定义。同目录、同库或同一工程不赋予其他模块隐式可见性。普通源码库的复用单位是模块，同库可显式例化私有模块，跨库只通过公开模块及具名端口连接。保留参数化、模块内局部定义与现有模块导入。
 
 **按变化原因决定复用。** 两处实现相似时，先分别验证“必须一起改”和“只改其中一处”。独立变化的规则允许局部重复。确实需要共同维护的电路优先封装为模块。调整边界时核对接口分组和方向、外部端口顺序、实例与状态路径、硬件成本及增量失效范围。见[第 92 阶段反向试验](docs/stage-92-sharing.md#反向试验)。
 
@@ -52,10 +52,12 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-当前开发版按[第 104 至 112 阶段](docs/roadmap.md#第-104-至-112-阶段)验收。跨阶段改动复用[六类电路和独立运行](experiments/iteration/README.md#同一程序的合并验收)、[三类整机](experiments/iteration/systems/README.md)的入口。不要按程序显示的版本号替代候选修订。
+当前开发版按[第 113 至 124 阶段](docs/roadmap.md#第-113-至-124-阶段)验收。跨阶段改动复用[六类电路和独立运行](experiments/iteration/README.md#同一程序的合并验收)、[三类整机](experiments/iteration/systems/README.md)的入口。不要按程序显示的版本号替代候选修订。
 
-- **数值与布局。** 补码比较用 [`sint[W]`](docs/stage-104.md)，两个 `uint` 的 `smul` 仍返回 `uint`。修改类型时跑 `cargo test --locked --test signed_words` 和 `python3 -m unittest experiments.stage104tools.test_signed`，检查[混合版本 IR](docs/stage-104-tools.md)中每个定义的实际类型。矩形紧排数据[逐维选字](docs/stage-105.md)，逐维合并有效位；[受限类型绑定](docs/stage-107.md)仍是实验。
-- **接口与验证。** 同宽端点用[接线检查](docs/stage-106.md)的 `links` 和 `origin` 验来源；用[响应期限](docs/stage-109.md)核对沿前行为。把实际交付次序与握手属性分开验证，未触发和有界通过不能当作证明。
+- **数值与布局。** 补码比较用 [`sint[W]`](docs/stage-104.md)，两个 `uint` 的 `smul` 仍返回 `uint`。修改类型时跑 `cargo test --locked --test signed_words` 和 `python3 -m unittest experiments.stage104tools.test_signed`，检查[混合版本 IR](docs/stage-104-tools.md)中每个定义的实际类型。运行期定长数据用[具名数组](docs/stage-114.md)，配置用[编译期列表](docs/stage-121.md)，复用载荷用[显式类型形参](docs/stage-115.md)。改动时运行 `cargo test --locked --test arrays --test payload_types --test const_lists --test interface_connect`。
+- **接口与验证。** 同构端点用 [`connect`](docs/stage-116.md)；另用[接线检查](docs/stage-106.md)验来源，用[属性工具](docs/stage-118.md)核对历史、稳定性与事务顺序。不要把期限通过当作每笔都已交付。内部探针注明实际仿真器。
+- **比较修改。** 用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 核对声明状态、接线和路径。区分逻辑估算、实际综合和物理时序，固定延迟不明时保留未知。改差异或编辑器时跑 `cargo test --locked --test diff_cli --test diff_paths`，再用 `XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest experiments.stage124.test_impact experiments.stage124.language.test_language` 验未保存编辑和撤销。
+- **外部工程。** 用 [`xdl_tools rtl_ip`](docs/stage-120.md) 复核受信 RTL 的端口及实际行为，[寄存器表](docs/stage-123.md)改动要一起核对生成的软件访问与硬件副作用。可选工具不得成为普通工程的运行前提。
 - **仿真与时序。** [长轨迹](docs/stage-111.md)分别比较首次计划、重复回放和含 I/O 的等待，不按单个工程自动切换引擎。改 [RAM 包](docs/stage-112.md)要兼容单模块和混合层次 IR，核对锁、实际写沿与位流，区分内部建立估计和完整时序签核。
 
 [编译期计算](docs/compile-time.md)用 `/` 精确整除，取整用 `$floor_div`、`$ceil_div`。用 `$uint_bits(n)` 求非负整数的最小无符号宽度，`$packed_width(T)` 查类型布局。派生尺寸写在参数列表末尾的 `const`，不对外开放覆盖。同一规则有不同实参时用模块内 `const fn`，不把硬件 `fn` 当作常量函数。方法、名称和类型不跨模块隐式共享。改动时运行 `cargo test --locked --test constant_math --test constant_sessions --test derived_parameters --test const_functions --test packed_width`，核对热编辑后的实际参数、源码位置、预算与四种输出。
