@@ -1,0 +1,10 @@
+module frame_mark[K: pos = 4](
+    in take_b: bit, in a: Mark, in b: Mark,
+    in ta: uint[K], in tb: uint[K],
+    out chosen: Mark, out frame: uint[2 + K]
+) {
+    enum Mark { Start, Data, End }
+    let item: Mark = take_b ? b : a
+    drive chosen = item
+    drive frame = cat(pack(item), take_b ? tb : ta)
+}

@@ -1,0 +1,12 @@
+module Exchange(in a: uint[12], in b: uint[12], out lo: uint[12], out hi: uint[12]) {
+    struct Pair { upper: uint[5], lower: uint[3] }
+    let swap = slice(a, 11, 4) > slice(b, 11, 4)
+    let first = Pair(upper = slice(a, 11, 7), lower = slice(a, 6, 4))
+    let second = Pair(upper = slice(b, 11, 7), lower = slice(b, 6, 4))
+    let ta = slice(a, 3, 0)
+    let tb = slice(b, 3, 0)
+    inst smaller = frame_pair(take_b = swap, a = first, b = second, ta = ta, tb = tb)
+    inst larger = frame_pair(take_b = !swap, a = first, b = second, ta = ta, tb = tb)
+    drive lo = smaller.frame
+    drive hi = larger.frame
+}
