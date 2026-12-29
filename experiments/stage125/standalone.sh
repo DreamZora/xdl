@@ -1,0 +1,49 @@
+#!/bin/sh
+# Host-side acceptance only. Inside each empty namespace the only program is xdl.
+set -eu
+exe=${1:?expected a static xdl with ORC}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+src=examples/sampling
+mkdir "$work/input"
+cp "$src/typed/"*.xdl "$src/slot.xdl" "$src/short.jsonl" "$work/input/"
+cp stdlib/catalog.toml "$work/input/"
+cp -R stdlib/std "$work/input/"
+sed 's/Grid\[ROWS, COLS\]/Grid[COLS, ROWS]/' "$src/typed/pick.xdl" >"$work/input/swapped.xdl"
+
+run() {
+    bwrap --unshare-all --die-with-parent --clearenv --ro-bind "$exe" /xdl \
+        --ro-bind "$work/input" /design --chdir /design /xdl "$@"
+}
+reject() {
+    code=$1
+    shift
+    if run "$@" >"$work/out" 2>"$work/error"; then
+        echo "expected $code" >&2
+        exit 1
+    else
+        test "$?" = 1
+    fi
+    test ! -s "$work/out"
+    grep -q "$code" "$work/error"
+}
+
+run catalog list --catalog catalog.toml >"$work/list"
+grep -q '^std.memory (memory)  multi_read$' "$work/list"
+run catalog show std.queues.fifo --library-root . -P W=17 >"$work/show"
+grep -Fq 'data_in: uint[17]' "$work/show"
+run catalog select std.flow --library-root . --json >"$work/select"
+grep -Fq 'std.flow=std/flow.xdl' "$work/select"
+reject E_VISIBILITY catalog show std.memory.read_copy --library-root .
+reject E_CATALOG catalog list --std
+run catalog check --std --library-root .
+reject E_TYPE readout.xdl --lib slot.xdl --lib swapped.xdl --emit sv
+grep -Fq 'Grid' "$work/error"
+for format in v sv rtlil gates; do
+    run readout.xdl --lib slot.xdl --lib pick.xdl --emit "$format" >"$work/$format"
+    grep -Fq 'request_words' "$work/$format"
+done
+for engine in interpreter orc; do
+    run readout.xdl --lib slot.xdl --lib pick.xdl --sim short.jsonl --engine "$engine" >"$work/trace"
+    tail -1 "$work/trace" | grep -F "\"checked\":9,\"engine\":\"$engine\""
+done

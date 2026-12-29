@@ -27,7 +27,7 @@ SIZES = {"readout": [(2, 3, 4), (1, 1, 1), (3, 5, 7)], "queue": [(5,), (1,), (65
 def sources(top, typed):
     if top == "queue":
         return queue.files(typed)
-    folder = HERE / "sampling"
+    folder = OLD / "typed"
     return {"readout.xdl": ((folder if typed else OLD) / "readout.xdl").read_text(),
             "pick.xdl": ((folder if typed else OLD / "compact") / "pick.xdl").read_text(),
             "slot.xdl": (OLD / "slot.xdl").read_text()}

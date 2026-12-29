@@ -6,12 +6,12 @@
 
 [原选择器](../examples/sampling/compact/pick.xdl#L16)将 24 位输入恢复为 2 行、3 列、每项 4 位的数组。若改成 3 行 2 列，前两个列号都存在，[第 6 拍](../examples/sampling/short.jsonl#L6)首次读取 (0,2)。错误版本把该地址当成越界，沿后 `reply_value` 从 6 变为 0。
 
-[新顶层](../experiments/stage125/public/sampling/readout.xdl#L6)和[新叶模块](../experiments/stage125/public/sampling/pick.xdl#L5)在各自模块中完整声明 `Grid` 和 `Cursor`。坐标按记录字段读取，取消 `$at`、`$offset` 和手动切片；行列及符号解释在例化时比较。原本已有的泛型保持槽不变。
+[新顶层](../examples/sampling/typed/readout.xdl#L6)和[新叶模块](../examples/sampling/typed/pick.xdl#L5)在各自模块中完整声明 `Grid` 和 `Cursor`。坐标按记录字段读取，取消 `$at`、`$offset` 和手动切片；行列及符号解释在例化时比较。原本已有的泛型保持槽不变。
 
 | 单侧改动 | 实际结果 |
 | --- | --- |
 | 位串版只把叶的 `Grid[ROWS, COLS]` 换成 `Grid[COLS, ROWS]` | `E_MISMATCH`，第 6 拍沿后。解释、四种硬件输出综合前后均为 6 → 0 |
-| 具名版交换同一处维度 | `E_TYPE`，主位置 [readout.xdl:14:35](../experiments/stage125/public/sampling/readout.xdl#L14)，关联 [pick.xdl:8:13](../experiments/stage125/public/sampling/pick.xdl#L8)，两端分别为 [2,3] 和 [3,2] |
+| 具名版交换同一处维度 | `E_TYPE`，主位置 [readout.xdl:14:35](../examples/sampling/typed/readout.xdl#L14)，关联 [pick.xdl:8:13](../examples/sampling/typed/pick.xdl#L8)，两端分别为 [2,3] 和 [3,2] |
 | 仅把顶层 `Grid` 元素由 `sint[W]` 改成 `uint[W]` | 同一连接位置拒绝；轴都等于 [2,3]，但元素符号不同 |
 
 物理脚 `request_words` 仍是 24 位，`request_cursor` 仍是 3 位。若两端同步换序但外部引脚布局不变，类型匹配不能证明调用者排布正确，需保留独立坐标预期。
