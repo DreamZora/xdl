@@ -4,7 +4,7 @@ from dataclasses import replace
 import re
 
 from ..project import digest, resolve
-from .navigation import Index, instance_type
+from .navigation import Index, instance_type, type_arguments
 from .syntax import IDENT, symbols
 from .text import path_of
 
@@ -65,9 +65,10 @@ def _guard_project(server, index, paths):
 def _guard_unchecked(index, target, name):
     # A checked module may contain an unchecked branch or a zero-trip
     # loop. Do not leave matching references there after a preview.
-    if index.roles[target] not in ("module", "alias"):
+    role = index.roles[target]
+    if role not in ("module", "alias", "type"):
         return
-    module = index.roles[target] == "module"
+    module = role == "module"
     sources = index.files if module else (target.path,)
     for source in sources:
         if index.files[source]["kind"] != "module":
@@ -79,6 +80,12 @@ def _guard_unchecked(index, target, name):
             if not in_body or word.name != "inst":
                 continue
             _, qualifier, callee = instance_type(tokens, i+1)
+            if role == "type":
+                if callee not in index.targets:
+                    start = tokens.index(callee, i+2) + 1
+                    if any(arg.name == name for _, arg in type_arguments(tokens, start)):
+                        raise ValueError(f"unchecked potential type reference in {source}")
+                continue
             potential = callee if module else qualifier
             if potential and potential.name == name and potential not in index.targets:
                 raise ValueError(f"unchecked potential reference in {source}")
@@ -89,7 +96,7 @@ def _prepare(server, path, params):
         raise ValueError("rename requires workspaceEdit.documentChanges")
     index = Index(server, path, server.docs)
     site, target = index.find(path, params["position"])
-    if not target or index.roles[target] in ("import", "param"):
+    if not target or index.roles[target] not in ("module", "alias", "type", "const", "const_fn", "local"):
         raise ValueError("select a module, explicit import alias or local compile-time declaration")
     module = index.roles[target] == "module"
     if module and target.path in index.roots:

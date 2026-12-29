@@ -165,9 +165,8 @@ KINDS = {"library": 4, "import": 3, "export": 2, "private": 2,
 DECLARATIONS = {"fn": (12, "("), "struct": (23, "{"), "enum": (10, "{"), "interface": (11, "{")}
 
 
-def instance_type(tokens, i):
-    """Read the source spelling after inst name[index]... =, never infer an index value."""
-    cursor = i + 1
+def indices(tokens, cursor):
+    """Skip complete index expressions without trying to evaluate their values."""
     rank = 0
     while cursor < len(tokens) and tokens[cursor].name == "[":
         rank += 1
@@ -177,6 +176,12 @@ def instance_type(tokens, i):
             name = tokens[cursor].name
             cursor += 1
             depth += (name == "[") - (name == "]")
+    return rank, cursor
+
+
+def instance_type(tokens, i):
+    """Read the source spelling after inst name[index]... =, never infer an index value."""
+    rank, cursor = indices(tokens, i + 1)
     if cursor + 1 >= len(tokens) or tokens[cursor].name != "=":
         raise ValueError("unknown instance syntax")
     cursor += 1
@@ -231,6 +236,10 @@ def declarations(text, tokens):
         if tokens[i] in imports:
             kind = "import"
             symbol_kind = KINDS[kind]
+        elif depth == 0 and kind in ("[", ",") and names[i + 1:i + 3] == [":", "type"]:
+            kind, symbol_kind = "type_param", 26
+        elif depth == 1 and kind == "array" and following == "[":
+            symbol_kind = 18
         elif depth == 1 and kind in DECLARATIONS and following == DECLARATIONS[kind][1]:
             symbol_kind, _ = DECLARATIONS[kind]
             enters = kind
