@@ -1,0 +1,9 @@
+module PatchRegister[W: pos = 8](
+    in clk: clock, in rst: bit, in apply: bit,
+    in data: uint[W], in mask: uint[W],
+    out word: uint[W], out changed: bit
+) {
+    // Replace this placeholder. Preserve pins and parameter.
+    drive word = data
+    drive changed = 0
+}
