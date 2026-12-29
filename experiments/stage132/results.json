@@ -1,5 +1,6 @@
 {
   "isolated": {
+    "bank_edits": 4,
     "mixed_events": 8,
     "recovered": true,
     "typed_samples": 6

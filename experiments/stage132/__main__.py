@@ -163,6 +163,8 @@ def isolated(compiler):
             for ext in ("xdl", "jsonl"):
                 shutil.copy(HERE/f"{name}.{ext}", root)
         shutil.copy(HERE/"line_cache.xdl", root)
+        for name in ("arbitrated", "dual_port"):
+            shutil.copy(HERE/"physical"/f"{name}.xdl", root)
         shutil.copytree(HERE/"lib", root/"lib")
         shutil.copytree(STDLIB/"std", root/"stdlib/std")
         run = isolated_run(root, compiler)
@@ -178,7 +180,22 @@ def isolated(compiler):
         for fmt in ("sv", "v", "rtlil", "gates"):
             for top in ("routing", "dual_capture"):
                 require(run(f"{top}.xdl", *ROOTS, "--emit", fmt), (top, fmt))
+        for name, writers in (("arbitrated", 1), ("dual_port", 2)):
+            info = json.loads(run("memory", f"{name}.xdl"))
+            groups = info["shared_write_buses"]
+            require(len(groups) == writers and all(len(g) == 2 for g in groups), info)
+            require(info["ram_bits"] == writers * 8192, info)
         run("memory", "line_cache.xdl", *ROOTS, "-P", "BANKS=2", error="E_DIV")
+        edits = [json.dumps(dict(version=1, top="line_cache.xdl", library_roots=["lib", "stdlib"],
+                                 params=dict(BANKS=b), emit=["ir", "sv", "v", "rtlil", "gates"]))
+                 for b in (1, 3, 2, 1)]
+        result = run("--session-v1", data=("\n".join(edits) + "\n").encode(), status=1)
+        replies = list(map(json.loads, result.splitlines()))
+        require(replies[2]["diagnostic"]["code"] == "E_DIV", replies[2])
+        for i in (0, 1, 3):
+            cold = json.loads(run("--session-v1", data=(edits[i] + "\n").encode()))
+            require(replies[i]["artifacts"] == cold["artifacts"], ("edit", i))
+        require(replies[0]["artifacts"] == replies[3]["artifacts"], "bank recovery")
         cmd = ("dual_capture.xdl", "--events", "dual_capture.jsonl")
         recovered = run(*cmd)
         require(json.loads(recovered.splitlines()[-1])["checked"] == 8, recovered)
@@ -188,7 +205,7 @@ def isolated(compiler):
         run(*cmd, error="E_CDC")
         source.write_text(text)
         require(run(*cmd) == recovered, "reader recovery")
-        return dict(typed_samples=6, mixed_events=8, recovered=True)
+        return dict(typed_samples=6, mixed_events=8, bank_edits=4, recovered=True)
 
 
 def main(compiler):
