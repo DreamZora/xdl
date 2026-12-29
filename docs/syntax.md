@@ -20,14 +20,34 @@ Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md
 | 整除失败 | `13 / 4` | 在 `/` 处报 `E_DIV`，不截断 |
 | 13 字节里有几个完整的 4 字节字 | `$floor_div(13, 4)` | 3 |
 | 容纳 13 字节需要几个 4 字节字 | `$ceil_div(13, 4)` | 4，最后一个字只有 1 字节有效 |
-| 表示最大值 n 的无符号宽度 | `$bits(12_499_999)`、`$bits(0)` | 24 位、1 位 |
+| 表示最大值 n 的无符号宽度 | `$uint_bits(12_499_999)`、`$uint_bits(0)` | 24 位、1 位 |
 
-- **运算域。** 展开期值是任意精度的非负整数。`+`、`-`、`*`、`/` 只接受编译期操作数；减法结果不能为负，三种除法都拒绝零除数。`*` 与 `/` 优先级相同，从左到右计算。写 `CLK_HZ / (2 * BLINK_HZ)` 时不能省略括号。省略后会先除以 2 再乘闪烁频率。`//` 仍是行注释。
+- **运算域。** 展开期自然数用大整数精确计算，受[编译器资源限额](compile-time.md#成本诊断与兼容)约束。`+`、`-`、`*`、`/` 只接受编译期操作数；减法结果不能为负，三种除法都拒绝零除数。`*` 与 `/` 优先级相同，从左到右计算。写 `CLK_HZ / (2 * BLINK_HZ)` 时不能省略括号。省略后会先除以 2 再乘闪烁频率。`//` 仍是行注释。
 - **使用位置。** 参数默认值、子模块参数、`const`、`where` 比较两侧、位宽、存储深度、静态生成边界、静态索引及硬件表达式中的常量部分共用这些规则。结果可以为 0，但 `pos` 和位宽仍要求正值。未选中的静态分支不求值。`@verified` 只比较参数和字面量。约束中的求值失败仍由 `E_CONSTRAINT` 报告，子模块参数仍由 `E_CONST` 报告。
 - **硬件边界。** `data / 2` 中的 data 如果是输入端口或寄存器，编译器会拒绝。需要定宽逻辑时显式使用 `+%`、`+&`、`-%`、`umul`、`smul` 等运算。即使实参都是字面量，模块内的 `fn` 也仍是组合硬件函数，不能拿来计算位宽。
-- **名称。** `$` 必须和函数名连写。`$bits`、`$floor_div`、`$ceil_div` 是编译期内建函数，无需导入。未加前缀的 `bits`、`exact_div`、`floor_div`、`ceil_div` 均可作用户标识符。`floor_div` 和 `ceil_div` 没有无前缀的内建写法。
+- **名称。** `$` 必须和函数名连写。`$uint_bits`、`$packed_width`、`$floor_div`、`$ceil_div` 是编译期内建函数，无需导入。未加前缀的 `bits`、`exact_div`、`floor_div`、`ceil_div` 均可作用户标识符。`floor_div` 和 `ceil_div` 没有无前缀的内建写法。
 
-旧程序的 `bits(n)` 和 `exact_div(a,b)` 继续可用。模块内若有同名函数或具名数据类型，裸调用由该声明解析，包括出现在声明之前的调用。添加这种声明之前，先把旧内建调用改为 `$bits(n)` 和 `(a) / (b)`，在乘除链里替换整个调用时保留外层括号。普通信号和库简称不占用函数名。见[同名切换与回退](constant-math-session.md)和[完整验收](constant-math.md)。
+旧程序的 `$bits(n)` 始终保留原来的数值含义。`bits(n)` 和 `exact_div(a,b)` 继续可用。模块内若有同名函数或具名数据类型，裸调用由该声明解析，包括出现在声明之前的调用。添加这种声明之前，先把旧内建调用改为 `$uint_bits(n)` 和 `(a) / (b)`，在乘除链里替换整个调用时保留外层括号。普通信号和库简称不占用函数名。见[同名切换与回退](constant-math-session.md)和[完整验收](constant-math.md)。
+
+## 编译期函数与类型宽度
+
+[完整设计和验收](compile-time.md) · [可运行的字节对齐例](../examples/compile_time/frame.xdl)
+
+```xdl
+module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
+             const STRIDE = WORD_BITS / 8,
+             const TOTAL = $ceil_div(BYTES, STRIDE)](
+    out count: uint[$uint_bits(TOTAL)]
+) {
+    drive count = TOTAL
+}
+```
+
+- **声明位置。** 参数列表先写公开的正整数参数，再逐个写 `const 名称 = 表达式`。派生量可为零，不能在调用、`-P` 或 V1 中覆盖。不能用派生量代替 `@verified` 中的公开参数。普通端口和 `where` 看不到模块体里的局部常量。
+- **函数。** 模块体开头的常量区可交错声明 `const` 和 `const fn`，随后才是记录、枚举、方向接口及硬件函数。编译期函数可被头部和较早函数调用。按位置传至少一个显式实参，局部 `let` 先定义后使用，最后一条为 `return`。不能捕获模块变量或递归调用。
+- **类型。** 形参和返回类型可写 `nat`、`pos` 或 `bool`。在 `const fn` 中比较自然数得到 `bool`，可取反、传给其他函数，或作为 `?:` 条件。静态 `if` 可直接使用布尔函数调用。函数体两臂都检查类型，只求选中臂的值。布尔结果不隐式转换成硬件 `bit` 或整数。
+- **布局。** `$packed_width(T)` 读取 `bit`、`uint[N]`、本模块记录或枚举的打包宽度，不读取信号。可用 `const W = $packed_width(Frame)` 参与端口和类型构造。让 Frame 字段反过来依赖 W 会报 `E_CONST_CYCLE`。公开参数的默认值求值时还没有本地记录布局；在闭合的 `const fn` 里需要传入实际宽度而非引用外部记录。
+- **命名与迁移。** `const fn = 1` 仍声明名为 fn 的常量。`nat`、`bool`、`type` 没有成为全局保留字。新代码用 `$uint_bits` 查数值所需位宽，不能把旧 `$bits` 改作类型或引脚查询。旧版 `1.0.1` 及第 103 阶段候选均早于这一组能力。
 
 ## 开发版的参数约束与提示
 
@@ -112,7 +132,7 @@ module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
 `shl(x,k)` 左移，`shr(x,k)` 逻辑右移，`sar(x,k)` 按原符号位填充右移。x 为定宽 uint，结果同宽。k 是硬件 uint 或编译期自然数。完整距离达到字宽后全部填充。需要截取低位时调用方显式切片。`repeat(x,N)` 将硬件 bit 或 uint 拼接 N 份，N 必须是编译期正整数，结果为 uint。四个名字仍可作普通标识符。见[四轮验证及硬件取舍](stage-48.md)。
 
 ```xdl
-module Align[W: pos = 8](in data: uint[W], in distance: uint[$bits(W)],
+module Align[W: pos = 8](in data: uint[W], in distance: uint[$uint_bits(W)],
     in enable: bit, out aligned: uint[W]) {
     let mask = repeat(enable, W)
     drive aligned = sar(data, distance) & mask
@@ -145,7 +165,7 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[$bits(HALF - 1)] = 0
+        reg count: uint[$uint_bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 

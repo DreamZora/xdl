@@ -43,7 +43,7 @@ XDL 借鉴了 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 用参数描述一族�
 
 | 语言 | 计数器位宽 | 翻转或保持 |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$uint_bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
@@ -52,7 +52,7 @@ XDL 借鉴了 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 用参数描述一族�
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**`/`、`$bits` 都在编译期求值，不会生成硬件除法器。** `/` 要求整除，`$bits` 求表示一个非负整数所需的最小位宽。这里 `HALF` 是 12,500,000，计数器需要 24 位。
+**`/`、`$uint_bits` 都在编译期求值，不会生成硬件除法器。** `/` 要求整除，`$uint_bits` 求表示一个非负整数所需的最小位宽。这里 `HALF` 是 12,500,000，计数器需要 24 位。
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -61,7 +61,7 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[$bits(HALF - 1)] = 0
+        reg count: uint[$uint_bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -190,6 +190,7 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 ## 接下来做什么
 
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。
+- **按类型算位宽**：用[签名常量、`const fn` 和 `$packed_width`](docs/compile-time.md)给[记录补齐到整字节](examples/compile_time/frame.xdl)。
 - **组工程**：用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 接入[厂商或自定义原语包](docs/stage-55.md)。这两类依赖都不会从源码旁自动加载。
 - **接入编辑器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划，用[源码映射](docs/rtl-readability.md)追踪生成的信号。
 - **查看实测**：[四语言同题对照](docs/stage-94.md) · [编译与仿真性能](docs/stage-100.md) · [大型工程与候选复核](docs/stage-103.md)。

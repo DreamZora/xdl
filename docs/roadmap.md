@@ -2,6 +2,8 @@
 
 ## 第 103 阶段之后的开发版
 
+[F67 统一编译期计算](compile-time.md)已完成八项实施与评估。开发版采用不可覆盖的派生量、模块内 `const fn`、调用缓存与预算、`$uint_bits`、`$packed_width` 和布尔静态选择。[类型参数与受限构造](compile-time-types.md)保留为显式实验；[公共规则](compile-time-reuse.md)由共同上层传值或封装为普通模块。见[运行例](../examples/compile_time/frame.xdl)和[性能复核](compile-time-hold.md#同一份源码不再重复检查函数体)。
+
 [F66 编译期算术](constant-math.md)已通过四轮验证。新程序用 `CLK_HZ / (2 * BLINK_HZ)` 写精确分频，`$floor_div`、`$ceil_div` 处理显式取整。见[新旧语法与迁移](syntax.md#编译期运算)。本项晚于下方冻结候选，使用当前源码构建。
 
 ## 第 93 至 103 阶段

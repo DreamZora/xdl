@@ -2,7 +2,7 @@
 
 使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 `python3 -m xdl_tools catalog list --std` 列出公开接口。当前 5 个库键下有 13 个公开模块。
 
-**库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。计算位宽用 [`$bits`](../docs/syntax.md#编译期运算)。从旧版升级请先看[改名表](#组件改名与迁移)。
+**库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
 **位宽由调用方决定。** 满足结构条件的参数可以例化。在模块声明的验证范围外会收到 `NOTICE N_UNVERIFIED_PARAMS`，仍可编译、仿真和导出。下列范围对已知输入成立，时序模块从首次复位后使用。工具容量和目标后端限制仍适用。
 

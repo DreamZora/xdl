@@ -1,6 +1,6 @@
 # F66　让参数公式留在编译期
 
-**开发版采用精确除法 `/`，取整用 `$floor_div` 和 `$ceil_div`，计算位宽用 `$bits`。** 三个内建函数都不需要导入。把波特率、时钟频率、字节数和总线宽度写成参数后，可以直接从参数算出计数终值、最后一个有效地址和端口位宽。运算规则见[语法](syntax.md#编译期运算)。
+**精确除法写 `/`，取整用 `$floor_div` 和 `$ceil_div`，计算数值位宽用 `$uint_bits`。** [F67](compile-time.md) 保留 F66 的 `$bits(n)` 数值含义，另用 `$packed_width(T)` 查类型布局。把波特率、时钟频率、字节数和总线宽度写成参数后，可以直接从参数算出计数终值、最后一个有效地址和端口位宽。运算规则见[语法](syntax.md#编译期运算)。
 
 ## 先确定哪一侧允许多一拍
 
@@ -13,7 +13,7 @@
 ```xdl
 module Page[BYTES: pos = 13, WORD_BITS: pos = 32](
     in flag: bit, out inverted: bit,
-    out full_words: uint[$bits(BYTES)], out slots: uint[$bits(BYTES)]
+    out full_words: uint[$uint_bits(BYTES)], out slots: uint[$uint_bits(BYTES)]
 ) {
     const STRIDE = WORD_BITS / 8
     fn ceil_div(v: bit) -> bit { return !v }
@@ -31,7 +31,7 @@ module Page[BYTES: pos = 13, WORD_BITS: pos = 32](
 | --- | --- | --- |
 | `exact_div(A, B * C)` | `A / (B * C)` | 必须整除，保留整个分母 |
 | `exact_div(D, exact_div(A,B))` | `D / (A / B)` | 用括号保留内层除法的求值顺序 |
-| `bits(D - 1)` | `$bits(D - 1)` | 表示 0 到 D−1 所需位宽，D=1 仍为一位 |
+| `bits(D - 1)` 或 `$bits(D - 1)` | `$uint_bits(D - 1)` | 表示 0 到 D−1 所需位宽，D=1 仍为一位 |
 | `import std.bits as bit_ops` | 保留别名或改为 `import std.bits` | 改简称时同时把调用改为 `bits.mask_merge` 等，库键不变 |
 
 不要把旧内建调用批量替换成无括号的除法链。旧程序仍能使用原有调用；如果要新增 `fn bits` 或 `fn exact_div`，应先迁移原本指向内建的调用。同名声明在整个模块生效，包括模块头。详见[实测作用域](constant-math-session.md)。

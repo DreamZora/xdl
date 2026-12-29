@@ -1,0 +1,4 @@
+{"inputs":{"valid":0,"payload":0},"expect":{"data":0,"padding":3}}
+{"inputs":{"valid":1,"payload":5},"expect":{"data":4101,"padding":3}}
+{"inputs":{"valid":0,"payload":4095},"expect":{"data":4095,"padding":3}}
+{"inputs":{"valid":1,"payload":4095},"expect":{"data":8191,"padding":3}}

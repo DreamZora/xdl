@@ -43,7 +43,7 @@ XDL は、ひとつの記述からパラメータの異なる回路を生成す�
 
 | 言語 | カウンタのビット幅 | 反転または保持 |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$uint_bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
@@ -52,7 +52,7 @@ XDL は、ひとつの記述からパラメータの異なる回路を生成す�
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**`/` と `$bits` はコンパイル時に評価されるため、除算回路は生成されません。** `/` は割り切れる場合にのみ使えます。`$bits` は非負整数を表すのに必要な最小ビット幅を求めます。ここでは `HALF` が 12,500,000 となり、カウンタの幅は 24 ビットです。
+**`/` と `$uint_bits` はコンパイル時に評価されるため、除算回路は生成されません。** `/` は割り切れる場合にのみ使えます。`$uint_bits` は非負整数を表すのに必要な最小ビット幅を求めます。ここでは `HALF` が 12,500,000 となり、カウンタの幅は 24 ビットです。
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -61,7 +61,7 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[$bits(HALF - 1)] = 0
+        reg count: uint[$uint_bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -190,6 +190,7 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 ## 次のステップ
 
 - **回路を変更する**：[パラメータ化した加算器](examples/adder/next.xdl) · [クロックとリセット](docs/clocking.md) · [メモリとクロックドメイン間のデータ転送](docs/storage.md)
+- **型からビット幅を求める**：[派生定数、`const fn`、`$packed_width`](docs/compile-time.md) で[レコードをバイト境界に揃えます](examples/compile_time/frame.xdl)。
 - **プロジェクトを構成する**：`--library-root` で[ソースライブラリ](docs/logical-libraries.md)を、`--extension` で[ベンダー製または自作のプリミティブパッケージ](docs/stage-55.md)を指定します。どちらもソースと同じディレクトリに置いただけでは読み込まれません。
 - **エディタや AI と連携する**：[`--session-v1`](docs/development-validation.md#日常操作) でコンパイル結果とシミュレーションの実行計画を再利用し、[ソースマップ](docs/rtl-readability.md)で生成された信号の出所をたどれます。
 - **検証結果を読む**：[同じ回路を 4 言語で比較](docs/stage-94.md) · [コンパイルとシミュレーションの性能](docs/stage-100.md) · [大規模設計と候補版の検証](docs/stage-103.md)

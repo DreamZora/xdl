@@ -1,0 +1,25 @@
+module frame[W: pos = 12, ALIGN: pos = 8,
+    const SIZE = $packed_width(Item),
+    const PADDED = align_up(SIZE, ALIGN)
+](
+    in valid: bit, in payload: uint[W],
+    out data: uint[PADDED], out padding: uint[$uint_bits(ALIGN - 1)]
+) {
+    const fn align_up(n: pos, stride: pos) -> pos {
+        let groups = $ceil_div(n, stride)
+        return groups * stride
+    }
+    const fn aligned(n: pos, stride: pos) -> bool {
+        return align_up(n, stride) == n
+    }
+    struct Item { valid: bit, payload: uint[W] }
+    let item = Item(valid = valid, payload = payload)
+    if aligned(SIZE, ALIGN) {
+        let word = pack(item)
+    } else {
+        let zeros: uint[PADDED - SIZE] = 0
+        let word = cat(zeros, pack(item))
+    }
+    drive data = word
+    drive padding = PADDED - SIZE
+}

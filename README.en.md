@@ -43,7 +43,7 @@ All four designs use a rising-edge clock and an active-high synchronous reset. I
 
 | Language | Counter width | Toggle or hold |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$uint_bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
@@ -52,7 +52,7 @@ When `tick` is false, the last three examples rely on the register holding its v
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**XDL evaluates `/` and `$bits` at compile time. No hardware divider is generated.** Division must be exact. `$bits` gives the minimum width needed to represent a nonnegative integer. Here `HALF` is 12,500,000 and the counter needs 24 bits.
+**XDL evaluates `/` and `$uint_bits` at compile time. No hardware divider is generated.** Division must be exact. `$uint_bits` gives the minimum width needed to represent a nonnegative integer. Here `HALF` is 12,500,000 and the counter needs 24 bits.
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -61,7 +61,7 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[$bits(HALF - 1)] = 0
+        reg count: uint[$uint_bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -190,6 +190,7 @@ Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycle
 ## Where to go next
 
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
+- **Size a packed record:** Use [derived constants, `const fn` and `$packed_width`](docs/compile-time.md) to [pad a record to a byte boundary](examples/compile_time/frame.xdl).
 - **Build a project:** Pass [source library](docs/logical-libraries.md) roots with `--library-root` and [vendor or custom primitive packages](docs/stage-55.md) with `--extension`. XDL does not automatically search beside your source files.
 - **Connect an editor or AI agent:** Reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作). Follow generated signals back to the design with [source maps](docs/rtl-readability.md).
 - **Explore the results:** [Four languages on the same tasks](docs/stage-94.md) · [Compiler and simulator performance](docs/stage-100.md) · [System tests and candidate review](docs/stage-103.md).
