@@ -8,10 +8,20 @@ from tempfile import TemporaryDirectory
 
 from ..stage7d.engine_errors import complete, observations
 from ..stage72 import require
-from ..stage103.delivery import PUBLIC, SHIPPED
+from ..stage103.delivery import PUBLIC as LEGACY, SHIPPED
 from ..stage103.delivery.isolate import DESIGNS, playback, standard
 from ..stage111.cases import Workload
 
+# Export names are scoped: a short-name set loses both FIFOs and arbiters.
+PUBLIC = {
+    **LEGACY,
+    "std.coding": [*LEGACY["std.coding"], "binary_to_gray", "gray_to_binary", "pop_count", "priority_encoder"],
+    "std.flow": [*LEGACY["std.flow"], "broadcast", "join", "merge"],
+    "std.memory": ["multi_read"],
+    "std.numeric": [*LEGACY["std.numeric"], "magnitude"],
+    "std.stream": ["broadcast", "fifo", "merge", "pipeline", "slot"],
+}
+MEMBERS = {f"{key}.{name}" for key, exports in PUBLIC.items() for name in exports}
 CASES = {
     **DESIGNS,
     "position_log": (
@@ -30,6 +40,16 @@ CASES = {
              sample=8, consume=1, read_enable=2, addresses=6),
         dict(ready_a=1, ready_b=1, ready_sample=1, offered=1, count=4,
              index=3, write_request=1, readings=16),
+    ),
+    "dispatch": (
+        "dispatch", 9, {"stream"},
+        {"select": "merge", "buffer": "slot", "queue": "fifo", "path": "pipeline", "fork": "broadcast",
+         "buffer.buffer": "stage", **{f"path.lane$gen${i}": "stage" for i in range(2)},
+         **{f"queue.bank$gen${i}": "fifo_cell" for i in range(3)}},
+        dict(clk=1, rst=1, stop=2, service_data=10, service_valid=1,
+             maintenance_data=10, maintenance_valid=1, apply_ready=1, audit_ready=1),
+        dict(service_ready=1, maintenance_ready=1, apply_valid=1, apply_data=10,
+             audit_valid=1, audit_data=10, from_maintenance=1, used=2),
     ),
 }
 RUNTIME = ("libgcc_s.so.1", "libc.so.6", "libm.so.6", "ld-linux-x86-64.so.2")
@@ -84,39 +104,61 @@ def check_history(root, compiler):
                 recovered=json.loads(repaired)["plan_reused"])
 
 
-def check(compiler, *, static_orc=False):
+def examples():
+    files = {}
+    for top, (stem, *_) in CASES.items():
+        if top == "dispatch":
+            continue
+        for name in (f"{top}.xdl", f"{stem}.jsonl"):
+            path = f"examples/std/{name}"
+            files[path] = Path(SHIPPED.get(path, path)).read_bytes()
+    dispatch = Path("experiments/stage126/dispatch")
+    files["examples/std/dispatch.xdl"] = (dispatch / "dispatch.xdl").read_bytes().replace(
+        b"import trial.stream", b"import std.stream", 1)
+    files["examples/std/dispatch.jsonl"] = (dispatch / "short.jsonl").read_bytes()
+    return files
+
+
+def exercise(root, compiler, *, static_orc=False):
+    """Run the installed examples and replay their actual generated files."""
     if static_orc:
         headers = subprocess.check_output(["readelf", "-W", "-l", "-d", compiler], text=True)
         require("INTERP" not in headers and "(NEEDED)" not in headers,
                 "static ORC requires an ELF without an interpreter or shared libraries")
     report = {}
     orc = {}
-    expected = {name for group in PUBLIC.values() for name in group}
-    expected.update(("gray_to_binary", "binary_to_gray", "broadcast"))
-    expected.update(("join", "merge", "multi_read", "pop_count", "priority_encoder", "magnitude"))
     used = set()
-    with TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        shutil.copytree("stdlib/std", root / "stdlib/std")
-        (root / "examples/std").mkdir(parents=True)
-        run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME)
-        for top, (stem, _, _, paths, *_) in CASES.items():
-            for name in (f"{top}.xdl", f"{stem}.jsonl"):
-                path = f"examples/std/{name}"
-                shutil.copyfile(SHIPPED.get(path, path), root / path)
-            rows, artifacts = standard(root, run, top, designs=CASES)
-            if static_orc:
-                orc[top] = check_orc(run, top, stem, rows)
-            used.update(name for path, name in paths.items() if "." not in path)
-            report[top] = playback(top, rows, artifacts, designs=CASES)
+    run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME)
+    for top, (stem, _, imports, paths, *_) in CASES.items():
+        rows, artifacts = standard(root, run, top, designs=CASES)
         if static_orc:
-            orc["history"] = check_history(root, compiler)
-    if used != expected:
-        raise ValueError(f"unexpected or missing public modules: {used ^ expected}")
+            orc[top] = check_orc(run, top, stem, rows)
+        # standard() checks the imported roots and the instantiated paths.
+        # Every top-level call in these examples has a unique owner among its imports.
+        for path, name in paths.items():
+            if "." not in path:
+                hits = {f"std.{key}.{name}" for key in imports} & MEMBERS
+                require(len(hits) == 1, (top, path, name, hits))
+                used.update(hits)
+        report[top] = playback(top, rows, artifacts, designs=CASES)
+    if static_orc:
+        with TemporaryDirectory() as tmp:
+            orc["history"] = check_history(Path(tmp), compiler)
+    require(used == MEMBERS, f"unexpected or missing public modules: {used ^ MEMBERS}")
     result = dict(modules=sorted(used), designs=report)
     if static_orc:
         result["static_orc"] = orc
     return result
+
+
+def check(compiler, *, static_orc=False):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        shutil.copytree("stdlib/std", root / "stdlib/std")
+        (root / "examples/std").mkdir(parents=True)
+        for name, data in examples().items():
+            (root / name).write_bytes(data)
+        return exercise(root, compiler, static_orc=static_orc)
 
 
 if __name__ == "__main__":
