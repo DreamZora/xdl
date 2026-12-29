@@ -13,8 +13,8 @@ from . import HERE, PATCH
 from .build import confirm
 
 
-def verify(data):
-    results = check.verify(data["regular"], patch=PATCH)
+def verify(data, *, patch=PATCH):
+    results = check.verify(data["regular"], patch=patch)
     require(all(not item["risk"] for series in results.values() for item in series.values()),
             "dense graph memory regression")
     reference = json.loads(gzip.decompress((budget.HERE / "budget.json.gz").read_bytes()))
@@ -23,10 +23,10 @@ def verify(data):
     return results
 
 
-def collect(exe, root, out):
-    confirm(root)
+def collect(exe, root, out, *, patch=PATCH, validate=confirm):
+    validate(root)
     trial = binary(root)
-    regular = check.collect(out, exe, trial, patch=PATCH)
+    regular = check.collect(out, exe, trial, patch=patch)
     eviction = {}
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -37,7 +37,7 @@ def collect(exe, root, out):
                 expected = budget.replay(folder, tool, tops)
                 require(all(rows[k]["raw"] == expected[k]["raw"] for k in budget.STEPS), "V1 mismatch")
             eviction[str(width)] = dict(inputs=inputs, rows=rows)
-    confirm(root)
+    validate(root)
     return dict(regular=regular, eviction=eviction)
 
 
