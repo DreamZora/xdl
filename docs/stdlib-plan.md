@@ -6,11 +6,11 @@
 
 ## 当前收录范围
 
-开发版[标准库](../stdlib/README.md)现有 **5 个库键、16 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。三项私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
+开发版[标准库](../stdlib/README.md)现有 **6 个库键、22 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。本轮在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
 
-用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[六个独立调用工程](../experiments/iteration/standalone.py)覆盖全部 16 个。
+用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[七个独立调用工程](../experiments/iteration/standalone.py)覆盖全部 22 个。
 
-[原实验根](../experiments/stdlib/README.md)按[第 91 阶段口径](stage-91-library.md)有 45 个不同职责。第 92 阶段后有 39 个实验独有，其中 4 个通过[缓冲验收](stage-93-flow.md)，另 2 个通过[选字与译码验收](stage-97-components.md)。其中当时余下的 33 项包含两个格雷码转换；第 110 阶段改用按位宽展开的实现后，还剩 31 项未收录。`broadcast` 来自清单外的多路试验，不能从这 31 项再扣除。按任意位偏移读取的 `select_range` 没有写回口，单独计入，不抵消 `window` 的写回需求。
+[原实验根](../experiments/stdlib/README.md)按[第 91 阶段口径](stage-91-library.md)有 45 个不同职责。第 92 阶段后有 39 个实验独有，其中 4 个通过[缓冲验收](stage-93-flow.md)，另 2 个通过[选字与译码验收](stage-97-components.md)。其中当时余下的 33 项包含两个格雷码转换；第 110 阶段改用按位宽展开的实现后，当时还剩 31 项未收录。`broadcast` 来自清单外的多路试验，不从当时的 31 项扣除。按任意位偏移读取的 `select_range` 没有写回口，单独计入，不抵消 `window` 的写回需求。
 
 ## 第 108 至 110 阶段的库评估顺序
 

@@ -20,6 +20,17 @@ CASES = {
         dict(clk=1, rst=1, valid=1, code=8, offset=7, ready_binary=1, ready_gray=1),
         dict(ready=1, valid_binary=1, position=8, valid_gray=1, corrected=8),
     ),
+    "alert_log": (
+        "alert_log", 13, {"coding", "flow", "memory", "numeric"},
+        {"arb": "merge", "pair": "join", "total": "pop_count", "first": "priority_encoder",
+         "reading": "magnitude", "logbook": "multi_read",
+         **{f"logbook.{name}$gen${i}": module for i in (0, 1)
+            for name, module in (("copy", "read_copy"), ("bypass", "forward_mask"))}},
+        dict(clk=1, rst=1, valid_a=1, mask_a=8, valid_b=1, mask_b=8, valid_sample=1,
+             sample=8, consume=1, read_enable=2, addresses=6),
+        dict(ready_a=1, ready_b=1, ready_sample=1, offered=1, count=4,
+             index=3, write_request=1, readings=16),
+    ),
 }
 RUNTIME = ("libgcc_s.so.1", "libc.so.6", "libm.so.6", "ld-linux-x86-64.so.2")
 
@@ -48,7 +59,7 @@ def isolated_run(root, compiler, *, runtime=RUNTIME):
 def check_orc(run, top, stem, rows):
     cmd = (f"examples/std/{top}.xdl", "--library-root", "stdlib", "--engine", "orc",
            "--sim", f"examples/std/{stem}.jsonl")
-    if top == "conveyor":
+    if top in ("conveyor", "alert_log"):
         run(*cmd, error="E_TARGET: LLVM ORC does not support memory")
         return "E_TARGET"
     require(run(*cmd) == complete(observations(rows), "orc", "sim"),
@@ -82,6 +93,7 @@ def check(compiler, *, static_orc=False):
     orc = {}
     expected = {name for group in PUBLIC.values() for name in group}
     expected.update(("gray_to_binary", "binary_to_gray", "broadcast"))
+    expected.update(("join", "merge", "multi_read", "pop_count", "priority_encoder", "magnitude"))
     used = set()
     with TemporaryDirectory() as tmp:
         root = Path(tmp)

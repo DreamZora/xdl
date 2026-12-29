@@ -1,6 +1,6 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 `python3 -m xdl_tools catalog list --std` 列出公开接口。当前 5 个库键下有 16 个公开模块。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 `python3 -m xdl_tools catalog list --std` 列出公开接口。当前 6 个库键下有 22 个公开模块。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
@@ -11,6 +11,10 @@
 | [std.flow.stored](std/stored.xdl) | W 为正整数 | W=8 | W=1…16 |
 | [std.flow.skid](std/skid.xdl)、[cut_ready](std/cut_ready.xdl) | W 为正整数 | W=8 | W=1、8、17 |
 | [std.flow.broadcast](std/broadcast.xdl) | N、W 均为正整数 | N=2，W=8 | (N,W) 为 (1,1)、(2,1)、(2,8)、(2,14)、(2,17)、(3,15)、(5,85) |
+| [std.flow.join](std/join.xdl) | A、B 均为正整数 | A=8，B=8 | (A,B) 为 (1,1)、(3,5)、(8,8)、(9,5)、(65,64) |
+| [std.flow.merge](std/merge.xdl) | W 为正整数 | W=8 | W=1、3、8、17、129 |
+| [std.memory.multi_read](std/multi_read.xdl) | R、W、D 均为正整数，POLICY=1 或 2 | R=2，W=8，D=4，POLICY=1 | [八组配置](std/multi_read.xdl#L10-L17)涵盖 1～3 个读口，含两档 256×16 |
+| [std.coding.pop_count](std/pop_count.xdl)、[priority_encoder](std/priority_encoder.xdl)、[std.numeric.magnitude](std/magnitude.xdl) | W 为正整数 | W=8 | W=1…8、17、64、65、129 |
 | [std.queues.fifo](std/fifo.xdl)、[sync_fifo](std/sync_fifo.xdl) | W、D 均为正整数 | W=8，D=3 | W=1 或 8，D=1…3；W=17，D=3 |
 | [std.numeric.extend](std/extend.xdl) | W 和 E 均为正整数，E 可以大于 W | W=8，E=3 | (W,E) 为 (8,3)、(16,3) |
 | [std.numeric.narrow](std/narrow.xdl) | 1 ≤ N ≤ W | W=9，N=8 | (W,N) 为 (9,8)、(13,8) |
@@ -28,6 +32,15 @@
 - [round_even](../docs/stage-92-round.md) 把输入当成 W 位补码，除以 2 的 F 次方后取最近整数，恰好一半时取偶数。rounded 多留一位进位，宽 W−F+1。inexact 表示被舍位不全为零。纯组合加法和选择。需要饱和时按完整输出宽度另接 `narrow`。部分未知位可能使结果更保守。
 - [mask_merge](../docs/stage-92-mask.md) 按掩码逐位选择，1 取 replacement，0 取 prior。changed 表示至少一位改变。纯组合选择与归约，无写入。未知掩码保留两侧相同的已知位。W≤64 按位选择，超出后使用向量逻辑。映射后的 LUT 和带写使能寄存器的仿真模型可能改变含未知位的行为。需要查未知来源时先看原始输出。
 - [delay](../docs/stage-92-delay.md) 使用 N×(W+1) 位寄存器，上升沿同步高复位优先。advance=1 时全链前进，含本次输入沿在内第 N 个推进沿后可见，advance=0 时整链保持。空泡输出为零，会有组合屏蔽开销。没有 ready，末端未消费而继续前进会丢弃数据。按完整状态和中间节点宽度判断 ORC 适用性。
+
+## 配对、轮询与独立读口
+
+[告警记录器](../examples/std/README.md#两路告警配对与双读日志)把以下六个模块接在一起。流控和存储均为上升沿、同步高复位。复位沿不计交付，取消未交付项，不组合屏蔽沿前值。输入端在被接受之前须保持数据和有效信号。
+
+- **两路各取一项**用 `flow.join`。A 在高位、B 在低位，两个独立槽占 A+B+2 位状态。较晚一端被接受后的下一沿最早交付。弹出同沿可换入。
+- **两路选一路**用 `flow.merge`。空闲时两路 ready 跟随下游；同时有效时复位后先选 A，每次实际交付后另一端优先。受阻时锁住来源，`source_b` 指示是否选中 B。仅有 1 位状态、不存数据、无额外拍。两个流组件都组合反传 ready，不要构成环。见[停顿和面积代价](../docs/stage-117.md)。
+- **计数、编号和幅度**均为零拍组合逻辑。`coding.pop_count` 返回 `$uint_bits(W)` 位计数，整棵树有 W−1 个加法节点。`coding.priority_encoder` 取最低置位，空集和编号 0 用 `valid` 区分。`numeric.magnitude` 同时输出符号和 W 位无符号幅度，可表示最小负数的绝对值。见[未知位与树深对照](../docs/stage-122.md)。
+- **同拍读 R 个地址**用 `memory.multi_read`。一个掩码写口，R 份 W×D 存储，低位为读口 0，各路下一拍读出，关闭读使能时保持。POLICY=1 同址读旧，2 按掩码旁路读新并增加寄存器。越界读零、越界写忽略。复位清读出、阻止新写，不清表。不要读尚未写入的位后假定为零。见[双口示例](../experiments/stage119/read_pair.xdl)与[真实 RAM 复制成本](../docs/stage-119.md)。
 
 ## 将同一笔数据交付给多个接收端
 

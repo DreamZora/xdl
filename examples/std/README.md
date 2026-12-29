@@ -17,6 +17,16 @@ target/release/xdl examples/std/position_log.xdl --library-root stdlib --sim exa
 
 [十拍输入](position_log.jsonl)中第 2 拍输入位置 1，`offset=126` 的七位补码表示 −2。修正结果为 255，对应格雷码 128。第 3 拍低路先取走，第 4 拍不能重复领取。第 5 拍高路取走时同时换入下一项。第 8 拍同步复位取消待交付项。
 
+## 两路告警配对与双读日志
+
+[告警记录器](alert_log.xdl)将两路告警掩码用 `merge` 轮询合并，再用 `join` 把第 n 个掩码与第 n 个测量值配对。它统计同时置位的告警数，只向最低置位编号对应的地址写入幅度。全零掩码仍消费本次配对，但不写表。采样和读取在同一个时钟域。
+
+```sh
+target/release/xdl examples/std/alert_log.xdl --library-root stdlib --sim examples/std/alert_log.jsonl
+```
+
+[13 拍预期](alert_log.jsonl)中，第 2 拍两路同时请求，A 先被接受。第 3 拍收到八位补码 −128。第 4 拍停顿，输出保持掩码 9 对应的计数 2 和编号 0。第 5 拍写入 128，低读口在同址读取时取得新值。第 12 拍复位取消半对数据，清空读输出但保留存储内容；第 13 拍两口读回 3 和 9，`readings=2307`。只有非复位沿的 `write_request` 才表示实际写入。
+
 ## 历史试用库示例
 
 以下示例显式选择 `experiments/stdlib`，沿用实验时的名称。

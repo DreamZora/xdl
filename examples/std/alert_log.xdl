@@ -1,0 +1,40 @@
+import std.coding
+import std.flow
+import std.memory
+import std.numeric
+
+// Pair each selected alarm mask with one measurement, then log the magnitude
+// by the lowest active alarm number. The low three address bits select read port 0.
+module alert_log(
+    in clk: clock, in rst: bit, in valid_a: bit, in mask_a: uint[8],
+    in valid_b: bit, in mask_b: uint[8], in valid_sample: bit, in sample: sint[8],
+    in consume: bit, in read_enable: uint[2], in addresses: uint[6],
+    out ready_a: bit, out ready_b: bit, out ready_sample: bit,
+    out offered: bit, out count: uint[4], out index: uint[3], out write_request: bit,
+    out readings: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = flow.merge[W = 8](clk = clk, rst = rst,
+            valid_a = valid_a, data_a = mask_a, valid_b = valid_b, data_b = mask_b,
+            ready_out = pair.ready_a)
+        inst pair = flow.join[A = 8, B = 8](clk = clk, rst = rst,
+            valid_a = arb.valid_out, data_a = arb.data_out,
+            valid_b = valid_sample, data_b = as_uint(sample), ready_out = consume)
+        let mask = slice(pair.data_out, 15, 8)
+        inst total = coding.pop_count[W = 8](data_in = mask)
+        inst first = coding.priority_encoder[W = 8](data_in = mask)
+        inst reading = numeric.magnitude[W = 8](data_in = as_sint(slice(pair.data_out, 7, 0)))
+        let store = pair.valid_out & consume & first.valid
+        inst logbook = memory.multi_read[R = 2, W = 8, D = 8, POLICY = 2](
+            clk = clk, rst = rst, re = read_enable, raddr = addresses,
+            we = store, waddr = first.index, wdata = reading.magnitude, mask = 255)
+        drive ready_a = arb.ready_a
+        drive ready_b = arb.ready_b
+        drive ready_sample = pair.ready_b
+        drive offered = pair.valid_out
+        drive count = total.count
+        drive index = first.index
+        drive write_request = store
+        drive readings = logbook.q
+    }
+}

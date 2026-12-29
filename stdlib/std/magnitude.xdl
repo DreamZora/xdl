@@ -1,0 +1,25 @@
+// Abs(minimum) is 2^(W-1); the result is an unsigned word, not a signed one.
+module magnitude[W: pos = 8](
+    in data_in: sint[W], out magnitude: uint[W], out negative: bit
+)
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    let sign = data_in < 0
+    let raw = as_uint(data_in)
+    // Two's complement negation leaves the lowest set bit unchanged.
+    let digits[0] = slice(raw, 0, 0)
+    for i in W - 1 {
+        let lower[i] = slice(raw, i, 0) != 0
+        if i + 2 == W {
+            let part[i] = sign & !lower[i]
+        } else {
+            let part[i] = bit_at(raw, i + 1) ^ (sign & lower[i])
+        }
+        let digits[i + 1] = cat(part[i], digits[i])
+    }
+    drive magnitude = digits[W - 1]
+    drive negative = sign
+}

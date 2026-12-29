@@ -3,5 +3,7 @@ library coding {
     export one_hot_decode from "one_hot_decode.xdl"
     export binary_to_gray from "binary_to_gray.xdl"
     export gray_to_binary from "gray_to_binary.xdl"
+    export pop_count from "pop_count.xdl"
+    export priority_encoder from "priority_encoder.xdl"
     private index_valid from "index_valid.xdl"
 }

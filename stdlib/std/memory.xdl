@@ -1,0 +1,5 @@
+library memory {
+    export multi_read from "multi_read.xdl"
+    private read_copy from "read_copy.xdl"
+    private forward_mask from "forward_mask.xdl"
+}

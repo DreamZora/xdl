@@ -1,0 +1,39 @@
+// Complete binary tree: W leaves, W-1 adders and no padded empty branches.
+module pop_count[W: pos = 8](
+    in data_in: uint[W], out count: uint[$uint_bits(W)]
+)
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    const H = $uint_bits(2 * W - 1)
+    for i in W {
+        if $uint_bits(W + i) == H {
+            let total[W + i] = slice(data_in, i, i)
+        } else {
+            let total[W + i]: uint[2] = bit_at(data_in, i) ? 1 : 0
+        }
+    }
+    // A known majority fixes the carry even if one input is unknown.
+    for j in W - 1 {
+        let lhs[j] = total[2 * (W - 1 - j)]
+        let rhs[j] = total[2 * (W - 1 - j) + 1]
+        let carry[j][0]: bit = 0
+        for k in H - $uint_bits(W - 1 - j) {
+            let a[j][k] = bit_at(lhs[j], k)
+            let b[j][k] = bit_at(rhs[j], k)
+            let digit[j][k] = a[j][k] ^ b[j][k] ^ carry[j][k]
+            let carry[j][k + 1] = (a[j][k] & b[j][k]) |
+                                    ((a[j][k] | b[j][k]) & carry[j][k])
+            if k == 0 {
+                let sum[j][k] = repeat(digit[j][k], 1)
+            } else {
+                let sum[j][k] = cat(digit[j][k], sum[j][k - 1])
+            }
+        }
+        let total[W - 1 - j] = cat(carry[j][H - $uint_bits(W - 1 - j)],
+                                   sum[j][H - $uint_bits(W - 1 - j) - 1])
+    }
+    drive count = slice(total[1], $uint_bits(W) - 1, 0)
+}

@@ -1,0 +1,15 @@
+// Keep the selected write bits aligned with the last enabled read.
+module forward_mask[W: pos = 8](
+    in clk: clock, in rst: bit, in re: bit, in hit: bit,
+    in old_word: uint[W], in wdata: uint[W], in mask: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg chosen: uint[W] = 0
+        reg incoming: uint[W] = 0
+        let one: bit = 1
+        let ones = repeat(one, W)
+        next chosen = re ? (hit ? mask : 0) : chosen
+        next incoming = re ? wdata : incoming
+        drive q = (old_word & (chosen ^ ones)) | (chosen & incoming)
+    }
+}

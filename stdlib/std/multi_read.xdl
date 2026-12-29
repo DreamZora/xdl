@@ -1,0 +1,42 @@
+// R independent registered read ports and a single per-bit masked writer.
+// POLICY 1 reads the old word; 2 forwards only the written bits on collisions.
+module multi_read[R: pos = 2, W: pos = 8, D: pos = 4, POLICY: pos = 1,
+                  const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit,
+    in re: uint[R], in raddr: uint[R * A],
+    in we: bit, in waddr: uint[A], in wdata: uint[W], in mask: uint[W],
+    out q: uint[R * W]
+) where POLICY <= 2
+  @verified(R == 1, W == 1, D == 1)
+  @verified(R == 2, W == 3, D == 3)
+  @verified(R == 2, W == 8, D == 4)
+  @verified(R == 2, W == 8, D == 8, POLICY == 2)
+  @verified(R == 3, W == 6, D == 5, POLICY == 1)
+  @verified(R == 3, W == 5, D == 7)
+  @verified(R == 1, W == 16, D == 256)
+  @verified(R == 2, W == 16, D == 256) {
+    sync rising(clk) reset high(rst) {
+        for i in R {
+            let enable[i] = bit_at(re, i)
+            let addr[i] = slice(raddr, (i + 1) * A - 1, i * A)
+            inst copy[i] = read_copy[W = W, D = D](
+                clk = clk, rst = rst, re = enable[i], raddr = addr[i],
+                we = we, waddr = waddr, wdata = wdata, mask = mask)
+            if POLICY == 2 {
+                let hit[i] = we & (addr[i] == waddr) & (waddr <= D - 1)
+                inst bypass[i] = forward_mask[W = W](
+                    clk = clk, rst = rst, re = enable[i], hit = hit[i],
+                    old_word = copy[i].q, wdata = wdata, mask = mask)
+                let word[i] = bypass[i].q
+            } else {
+                let word[i] = copy[i].q
+            }
+            if i == 0 {
+                let joined[i] = word[i]
+            } else {
+                let joined[i] = cat(word[i], joined[i - 1])
+            }
+        }
+        drive q = joined[R - 1]
+    }
+}

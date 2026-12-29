@@ -7,10 +7,16 @@
     "extend",
     "fifo",
     "gray_to_binary",
+    "join",
+    "magnitude",
     "mask_merge",
+    "merge",
+    "multi_read",
     "mux",
     "narrow",
     "one_hot_decode",
+    "pop_count",
+    "priority_encoder",
     "round_even",
     "select_range",
     "skid",
@@ -133,6 +139,31 @@
         "corrected": 8
       },
       "observations_per_path": 19,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "alert_log": {
+      "ports": {
+        "ready_a": 1,
+        "ready_b": 1,
+        "ready_sample": 1,
+        "offered": 1,
+        "count": 4,
+        "index": 3,
+        "write_request": 1,
+        "readings": 16
+      },
+      "observations_per_path": 25,
       "raw": [
         "gates",
         "rtlil",

@@ -3,5 +3,6 @@
 "std.bits" = "../../stdlib/std/bits.xdl"
 "std.coding" = "../../stdlib/std/coding.xdl"
 "std.flow" = "../../stdlib/std/flow.xdl"
+"std.memory" = "../../stdlib/std/memory.xdl"
 "std.numeric" = "../../stdlib/std/numeric.xdl"
 "std.queues" = "../../stdlib/std/queues.xdl"

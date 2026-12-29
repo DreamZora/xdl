@@ -1,0 +1,26 @@
+// Round-robin merge. Hold each source valid and stable until its own handshake.
+// A stalled offer takes priority over new arrivals. No data storage or added cycle.
+module merge[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in ready_out: bit, out ready_a: bit, out ready_b: bit,
+    out valid_out: bit, out data_out: uint[W], out source_b: bit
+)
+  @verified(W == 1)
+  @verified(W == 3)
+  @verified(W == 8)
+  @verified(W == 17)
+  @verified(W == 129) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        let valid = valid_a | valid_b
+        let choose_b = valid_b & (!valid_a | prefer_b)
+        next prefer_b = valid ? (ready_out ? !choose_b : choose_b) : prefer_b
+
+        drive ready_a = ready_out & !choose_b
+        drive ready_b = ready_out & (choose_b | !valid_a)
+        drive valid_out = valid
+        drive data_out = valid ? (choose_b ? data_b : data_a) : 0
+        drive source_b = choose_b
+    }
+}
