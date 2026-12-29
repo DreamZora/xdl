@@ -111,3 +111,48 @@ fn word_identity_is_checked_in_both_directions_and_masks_remain_unsigned() {
         );
     }
 }
+
+#[cfg(feature = "named-data")]
+#[test]
+fn images_supply_raw_bits_not_enum_validity_or_unsigned_comparison() {
+    let source = "module thresholds(in clk:clock,in rst:bit,in addr:uint[2],
+        in update:bit,in replacement:sint[5],out bad:bit,out negative:bit) {
+        enum Kind { Hold, Pass, Block }
+        sync rising(clk) reset high(rst) {
+            rom codes: Kind depth 3 init CODES
+            ram bounds: sint[5] depth 3 init BOUNDS
+            port code = read_now(codes,addr)
+            port bound = read_new(bounds,addr,1)
+            write bounds(addr,replacement,update,16)
+            drive bad = !enum_valid(code)
+            drive negative = bound < 0
+        }
+    }";
+    let sources = BTreeMap::from([("t".into(), source.into())]);
+    let images = BTreeMap::from([
+        ("CODES".into(), "0\n3\n2".into()),
+        ("BOUNDS".into(), "1f\n0\nf".into()),
+    ]);
+    let b = Project::default()
+        .build_with_images(&sources, "t", &Values::new(), &[], &images)
+        .unwrap();
+    let mut sim = b.simulation_plan().unwrap().interpreter().unwrap();
+    for (rst, addr, update, bad, negative) in [
+        (1u32, 0u32, 0u32, 0u32, 0u32),
+        (0, 0, 0, 0, 1),
+        (0, 1, 0, 1, 0),
+        (0, 2, 1, 0, 1),
+        (0, 3, 1, 0, 0),
+        (0, 2, 0, 0, 1),
+    ] {
+        let row = Values::from([
+            ("rst".into(), rst.into()),
+            ("addr".into(), addr.into()),
+            ("update".into(), update.into()),
+            ("replacement".into(), 16u32.into()),
+        ]);
+        let after = sim.step(&row).unwrap().after;
+        assert_eq!(after["bad"], bad.into());
+        assert_eq!(after["negative"], negative.into());
+    }
+}
