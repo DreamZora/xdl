@@ -1,0 +1,10 @@
+import trial.coding
+
+module Readout(in words: uint[30], in index: uint[3],
+    out data_out: uint[6], out one_hot: uint[5], out valid: bit) {
+    inst lane = coding.mux[N = 5, W = 6](words = words, index = index)
+    inst lines = coding.one_hot_decode[N = 5](index = index)
+    drive data_out = lane.data_out
+    drive one_hot = lines.one_hot
+    drive valid = lane.valid
+}
