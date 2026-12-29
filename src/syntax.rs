@@ -7,6 +7,10 @@ mod parser;
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
+pub(crate) fn constant_builtin(name: &str) -> bool {
+    matches!(name, "$bits" | "$floor_div" | "$ceil_div")
+}
+
 #[derive(Debug, Clone)]
 pub struct Name {
     pub text: String,

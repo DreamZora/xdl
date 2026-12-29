@@ -15,7 +15,7 @@ impl Token<'_> {
     }
 
     pub fn expression_builtin(self) -> bool {
-        matches!(self.text, "bits" | "exact_div" | "bit_at" | "slice" | "cat")
+        matches!(self.text, "bit_at" | "slice" | "cat")
     }
 
     pub fn reserved(self) -> bool {
@@ -165,7 +165,9 @@ fn lex_until(
                     }
                     check_break(c, row + 1, column + 1 + offset)?;
                 }
-            } else if number || ch.is_ascii_alphabetic() || ch == '_' {
+            } else if number || ch.is_ascii_alphabetic() || ch == '_' || ch == '$' {
+                // Keep the sigil in the call's span. A prefixed token is
+                // never an identifier, even in a declaration or library key.
                 while chars
                     .next_if(|(_, c)| {
                         c.is_ascii_alphanumeric() || *c == '_' || (number && *c == '.')

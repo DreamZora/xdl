@@ -354,7 +354,7 @@ fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
         assert_eq!(token(src, import.name.at), local);
     }
 
-    for key in ["std.bits", "bits", "module", "foo.module"] {
+    for key in ["std.bit", "bit", "module", "foo.module"] {
         let src = format!("import {key}\nmodule Top(in x:bit) {{}}");
         for err in [
             header(&src).unwrap_err(),
@@ -369,12 +369,23 @@ fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
     }
     for src in [
         "import std.bits as bit module Top",
-        "import bits from \"bits.xdl\" module Top",
-        "library bits { export B from \"B.xdl\" }",
-        "library L { export bits from \"bits.xdl\" }",
+        "import bit from \"bits.xdl\" module Top",
+        "library bit { export B from \"B.xdl\" }",
+        "library L { export bit from \"bits.xdl\" }",
     ] {
         assert_eq!(header(src).unwrap_err().code, "E_NAME", "{src}");
     }
-    let src = "import std.bits as B module Top(in x:bit) {inst u=B.bits(x=x)}";
+    let src = "import std.bits as B module Top(in x:bit) {inst u=B.bit(x=x)}";
     assert_eq!(parse(src).unwrap_err().code, "E_NAME");
+
+    for key in ["std.bits", "bits", "exact_div"] {
+        let src = format!("import {key}\nmodule Top(in x:bit) {{}}");
+        let Header::Module { imports, .. } = header(&src).unwrap() else {
+            panic!("expected module header")
+        };
+        assert_eq!(imports[0].name.text, key.rsplit('.').next().unwrap());
+        parse(&src).unwrap();
+    }
+    header("library bits { export exact_div from \"exact_div.xdl\" }").unwrap();
+    parse("import bits from \"bits.xdl\" module Top(in x:bit) {inst u=bits.bits(x=x)}").unwrap();
 }

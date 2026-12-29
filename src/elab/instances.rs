@@ -23,9 +23,7 @@ impl fmt::Display for Expr {
             }
             ExprKind::Binary(op, a, b) => {
                 let operand = |e: &Expr| {
-                    if matches!(e.kind, ExprKind::Binary(..))
-                        && matches!(op.as_str(), "+" | "-" | "*")
-                    {
+                    if matches!(e.kind, ExprKind::Binary(..)) && super::expr::natural_operator(op) {
                         format!("({e})")
                     } else {
                         e.to_string()

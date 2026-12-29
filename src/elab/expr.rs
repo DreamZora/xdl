@@ -33,6 +33,11 @@ impl Builder {
         id
     }
 
+    fn constant_call(&self, name: &str) -> bool {
+        syntax::constant_builtin(name)
+            || (matches!(name, "bits" | "exact_div") && !self.callables.contains(name))
+    }
+
     // The same constant operations are legal inside a data expression and
     // in a width or parameter. Never resolve hardware or build IR here:
     // caller arguments are checked before entering any sync block.
@@ -71,22 +76,21 @@ impl Builder {
                 match op.as_str() {
                     "+" => Ok(x + y),
                     "*" => Ok(x * y),
+                    "/" => divide(x, y, Division::Exact, at),
                     _ if x >= y => Ok(x - y),
                     _ => Err(Error::new(at, "E_CONST", "negative elaboration value")),
                 }
             }
             ExprKind::Call(name, args) => match (name.as_str(), args.as_slice()) {
-                ("bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
-                ("exact_div", [x, y]) => {
-                    let (a, b) = (self.natural(x)?, self.natural(y)?);
-                    if b.is_zero() || !(&a % &b).is_zero() {
-                        return Err(Error::new(
-                            at,
-                            "E_DIV",
-                            format!("expected exact division, got {a} / {b}"),
-                        ));
-                    }
-                    Ok(a / b)
+                _ if self.callables.contains(name) => Err(nonconstant()),
+                ("$bits" | "bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
+                ("exact_div" | "$floor_div" | "$ceil_div", [x, y]) => {
+                    let mode = match name.as_str() {
+                        "$floor_div" => Division::Floor,
+                        "$ceil_div" => Division::Ceil,
+                        _ => Division::Exact,
+                    };
+                    divide(self.natural(x)?, self.natural(y)?, mode, at)
                 }
                 #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
@@ -95,8 +99,6 @@ impl Builder {
                 ("slice", [_, _, _]) | ("bit_at" | "cat", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "word-ops")]
                 ("shl" | "shr" | "sar" | "repeat", [_, _]) => Err(nonconstant()),
-                #[cfg(feature = "pure-functions")]
-                _ if self.functions.contains(name) => Err(nonconstant()),
                 _ => Err(invalid_call(at, name, args)),
             },
             _ => Err(nonconstant()),
@@ -184,7 +186,7 @@ impl Builder {
                 let (yes, no, ty) = self.pair(yes, no, hint, "?", at)?;
                 self.node(at, ty, Op::Mux(cond, yes, no))
             }
-            ExprKind::Call(f, _) if matches!(f.as_str(), "bits" | "exact_div") => {
+            ExprKind::Call(f, _) if self.constant_call(f) => {
                 return Ok(Value::Natural(self.natural(e)?, at));
             }
             ExprKind::Call(f, args) => return self.call(f, args, at),
@@ -304,8 +306,34 @@ impl Builder {
     }
 }
 
-fn natural_operator(op: &str) -> bool {
-    matches!(op, "+" | "-" | "*")
+pub(super) fn natural_operator(op: &str) -> bool {
+    matches!(op, "+" | "-" | "*" | "/")
+}
+
+enum Division {
+    Exact,
+    Floor,
+    Ceil,
+}
+
+fn divide(a: BigUint, b: BigUint, mode: Division, at: Span) -> Result<BigUint> {
+    if b.is_zero() {
+        return Err(Error::new(
+            at,
+            "E_DIV",
+            format!("division by zero: {a} / {b}"),
+        ));
+    }
+    match mode {
+        Division::Exact if !(&a % &b).is_zero() => Err(Error::new(
+            at,
+            "E_DIV",
+            format!("expected exact division, got {a} / {b}. Use $floor_div or $ceil_div to round explicitly"),
+        )),
+        Division::Exact | Division::Floor => Ok(a / b),
+        // Natural numbers are arbitrary precision; adding b - 1 cannot wrap.
+        Division::Ceil => Ok((a + &b - 1u8) / b),
+    }
 }
 
 fn invalid_call(at: Span, name: &str, args: &[Expr]) -> Error {

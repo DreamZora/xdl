@@ -39,11 +39,11 @@ fn reserved_words_are_not_names_in_expressions() {
         }
     }
     reject("module T(in x:uint[clock]){}", "E_SYNTAX", "clock");
-    for word in ["bits", "exact_div", "cat", "slice", "bit_at"] {
+    for word in ["$bits", "$floor_div", "$ceil_div", "cat", "slice", "bit_at"] {
         let text = format!("module T(out q:bit){{drive q={word}}}");
         reject(&text, "E_SYNTAX", word);
     }
-    // Contextual words and the five expression built-ins remain usable.
+    // Contextual words and the original five calls remain usable.
     let text = "module T(in timing:bit, in import:bit, out q:bit) {
         const W=bits(exact_div(6,2))
         let init=cat(import,timing)
@@ -231,6 +231,8 @@ fn expression_limits_include_the_boundary_before_rejecting_excess() {
             format!("{}x", "x|".repeat(n)),
             format!("{}x", "x?x:".repeat(n)),
             format!("{}x{}", "bits(".repeat(n), ")".repeat(n)),
+            format!("{}x{}", "$bits(".repeat(n), ")".repeat(n)),
+            format!("{}1", "1/".repeat(n)),
         ] {
             let text = format!("module T(in x:bit,out y:bit){{ drive y={expr} }}");
             let parsed = syntax::parse(&text);

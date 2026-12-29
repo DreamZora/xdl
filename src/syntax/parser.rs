@@ -711,7 +711,7 @@ impl<'a> Parser<'a> {
                 "&" => 4,
                 _ if self.here().comparison() => 5,
                 "+" | "-" | "+&" | "+%" | "-%" => 6,
-                "*" => 7,
+                "*" | "/" => 7,
                 _ => break,
             };
             if precedence < minimum {
@@ -763,7 +763,17 @@ impl<'a> Parser<'a> {
             }
             self.take();
             ExprKind::Number(token.text.replace('_', ""))
-        } else if token.identifier() {
+        } else if token.identifier() || token.text.starts_with('$') {
+            // Only documented calls may enter through '$'. Internal tags
+            // such as the generated-index marker are not source functions.
+            if token.text.starts_with('$') {
+                if !super::constant_builtin(token.text) {
+                    return Err(self.expected("E_CALL", "$bits, $floor_div or $ceil_div"));
+                }
+                if self.tokens[1].text != "(" {
+                    return Err(self.expected("E_SYNTAX", "a compile-time function call"));
+                }
+            }
             // There are no statement separators. Never consume the next
             // statement's keyword as the last operand of this expression.
             if token.reserved() && !(token.expression_builtin() && self.tokens[1].text == "(") {
@@ -771,7 +781,10 @@ impl<'a> Parser<'a> {
             }
             self.take();
             #[cfg(feature = "named-data")]
-            if self.here().text == "(" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
+            if token.identifier()
+                && self.here().text == "("
+                && self.tokens.get(2).is_some_and(|t| t.text == "=")
+            {
                 return self.constructor(token, depth);
             }
             #[cfg(feature = "static-generate")]

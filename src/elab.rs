@@ -44,6 +44,9 @@ pub(crate) struct Builder {
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
+    // A local callable owns its bare name throughout the module, including
+    // header expressions evaluated before function templates are built.
+    callables: BTreeSet<String>,
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
     owner: Option<String>,
@@ -125,6 +128,7 @@ impl Builder {
             images: Default::default(),
             names: BTreeMap::new(),
             constants: BTreeMap::new(),
+            callables: BTreeSet::new(),
             index: BTreeMap::new(),
             let_domains: BTreeMap::new(),
             pending: BTreeSet::new(),
@@ -132,6 +136,13 @@ impl Builder {
             #[cfg(feature = "pure-functions")]
             functions: Default::default(),
         };
+
+        #[cfg(feature = "pure-functions")]
+        b.callables
+            .extend(module.functions.iter().map(|f| f.name.text.clone()));
+        #[cfg(feature = "named-data")]
+        b.callables
+            .extend(module.data.iter().map(|d| d.name.text.clone()));
 
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
