@@ -1,0 +1,819 @@
+{
+  "mixed": {
+    "faults": {
+      "equal-width": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "mixed.other",
+        "message": "expected Flags with matching layout, got Mark for other.a at frame_flags.xdl:2:24 binding mixed.other to frame_flags$K$1 (frame_flags.xdl:1:8) in mixed {}",
+        "params": {
+          "K": 1
+        },
+        "primary": {
+          "column": 58,
+          "end_column": 59,
+          "file": "mixed.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "frame_flags.xdl",
+          "line": 2
+        }
+      },
+      "order": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "mixed.other",
+        "message": "expected Flags with matching layout, got Flags at Flags field 1 (fresh vs ok) for other.a at frame_flags.xdl:2:24 binding mixed.other to frame_flags$K$1 (frame_flags.xdl:1:8) in mixed {}",
+        "params": {
+          "K": 1
+        },
+        "primary": {
+          "column": 58,
+          "end_column": 59,
+          "file": "mixed.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "frame_flags.xdl",
+          "line": 2
+        }
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 7,
+          "depth": 1,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 1,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 7,
+          "depth": 1,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 7,
+          "depth": 1,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "definitions": 3,
+        "instances": 3,
+        "nodes": 40
+      },
+      "observations": 512,
+      "samples": 512
+    },
+    "unrelated": {
+      "all": {
+        "plan_reused": false,
+        "rebuilt": [
+          "frame_mark$K$1",
+          "frame_flags$K$1",
+          "mixed"
+        ],
+        "reused": []
+      },
+      "selected": {
+        "plan_reused": true,
+        "rebuilt": [],
+        "reused": [
+          "frame_mark$K$1",
+          "frame_flags$K$1",
+          "mixed"
+        ]
+      }
+    }
+  },
+  "not_native": "frame.xdl.in:1:17: E_SYNTAX: expected pos, got type (end column 21)",
+  "old_query": "frame_pair.xdl:4:39: E_CALL: expected $bits, $floor_div or $ceil_div, got $packed_width (end column 52)",
+  "override": "./derived/frame_pair.xdl:1:37: E_PARAM: cannot override derived constant SIZE; pass its input parameters instead in frame_pair {\"K\": 4} (end column 41)",
+  "resize": {
+    "plain": "frame_pair.xdl:9:19: E_TYPE: expected Uint(12), got Uint(13) in frame_pair {\"K\": 4} (end column 22)",
+    "samples": 1024,
+    "width": 13
+  },
+  "sort": {
+    "derived": {
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "graph": {
+        "definitions": 4,
+        "instances": 80,
+        "nodes": 337
+      },
+      "observations": 1299,
+      "samples": 650
+    },
+    "faults": {
+      "both-orders": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 3149607731,
+          "expected": 4294967295,
+          "index": 4,
+          "inputs": {
+            "keys_in": 61680,
+            "rst": 0,
+            "size_in": 4,
+            "tags_in": 4294923605,
+            "valid_in": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "keys_out"
+        },
+        "instance": "Sort8",
+        "message": "sample 4 phase=after signal=keys_out expected=4294967295 actual=3149607731 inputs={\"keys_in\":61680,\"rst\":0,\"size_in\":4,\"tags_in\":4294923605,\"valid_in\":1} in Sort8 {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 29,
+          "file": "Sort8.xdl",
+          "line": 135
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 255,
+          "file": "sim.jsonl",
+          "line": 4
+        }
+      },
+      "leaf-order": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "Sort8.cmp1_0.smaller",
+        "message": "expected Pair with matching layout, got Pair at Pair field 1 (lower vs upper) for smaller.a at frame_pair.xdl:2:24 binding Sort8.cmp1_0.smaller to frame_pair$K$4 (frame_pair.xdl:1:8) in Exchange {} in instance Sort8.cmp1_0 called from Sort8.xdl:58:14",
+        "params": {
+          "K": 4
+        },
+        "primary": {
+          "column": 50,
+          "end_column": 55,
+          "file": "Exchange.xdl",
+          "line": 8
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "frame_pair.xdl",
+          "line": 2
+        }
+      },
+      "padding": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1032976,
+          "expected": 1047601,
+          "index": 5,
+          "inputs": {
+            "keys_in": 0,
+            "rst": 0,
+            "size_in": 0,
+            "tags_in": 4294967295,
+            "valid_in": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "keys_out"
+        },
+        "instance": "Sort8",
+        "message": "sample 5 phase=after signal=keys_out expected=1047601 actual=1032976 inputs={\"keys_in\":0,\"rst\":0,\"size_in\":0,\"tags_in\":4294967295,\"valid_in\":1} in Sort8 {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 29,
+          "file": "Sort8.xdl",
+          "line": 135
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 262,
+          "file": "sim.jsonl",
+          "line": 5
+        }
+      },
+      "tag": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 19088743,
+          "index": 4,
+          "inputs": {
+            "keys_in": 61680,
+            "rst": 0,
+            "size_in": 4,
+            "tags_in": 4294923605,
+            "valid_in": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "tags_out"
+        },
+        "instance": "Sort8",
+        "message": "sample 4 phase=after signal=tags_out expected=19088743 actual=0 inputs={\"keys_in\":61680,\"rst\":0,\"size_in\":4,\"tags_in\":4294923605,\"valid_in\":1} in Sort8 {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 29,
+          "file": "Sort8.xdl",
+          "line": 136
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 255,
+          "file": "sim.jsonl",
+          "line": 4
+        }
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "graph": {
+        "definitions": 4,
+        "instances": 80,
+        "nodes": 337
+      },
+      "observations": 1299,
+      "samples": 650
+    },
+    "inline": {
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "graph": {
+        "definitions": 3,
+        "instances": 32,
+        "nodes": 307
+      },
+      "observations": 1299,
+      "samples": 650
+    },
+    "plain": {
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "graph": {
+        "definitions": 4,
+        "instances": 80,
+        "nodes": 337
+      },
+      "observations": 1299,
+      "samples": 650
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "graph": {
+        "definitions": 4,
+        "instances": 80,
+        "nodes": 337
+      },
+      "observations": 1299,
+      "samples": 650
+    }
+  },
+  "stream17": {
+    "derived": {
+      "costs": {
+        "gates": {
+          "combinational": 53,
+          "depth": 8,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "faults": {},
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 53,
+          "depth": 8,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "inline": {
+      "costs": {
+        "gates": {
+          "combinational": 53,
+          "depth": 8,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        }
+      },
+      "graph": {
+        "definitions": 1,
+        "instances": 0,
+        "nodes": 66
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "plain": {
+      "costs": {
+        "gates": {
+          "combinational": 53,
+          "depth": 8,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 53,
+          "depth": 8,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 6,
+          "flops": 22
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    }
+  },
+  "stream4": {
+    "derived": {
+      "costs": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "faults": {
+      "enum-name": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "stream.pick",
+        "message": "expected Kind with matching layout, got Mark for pick.a at frame_mark.xdl:2:24 binding stream.pick to frame_mark$K$4 (frame_mark.xdl:1:8) in stream {\"K\": 4}",
+        "params": {
+          "K": 4
+        },
+        "primary": {
+          "column": 60,
+          "end_column": 61,
+          "file": "stream.xdl",
+          "line": 16
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "frame_mark.xdl",
+          "line": 2
+        }
+      },
+      "enum-order": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "stream.pick",
+        "message": "expected Mark with matching layout, got Mark at Mark code 0 (Data vs Start) for pick.a at frame_mark.xdl:2:24 binding stream.pick to frame_mark$K$4 (frame_mark.xdl:1:8) in stream {\"K\": 4}",
+        "params": {
+          "K": 4
+        },
+        "primary": {
+          "column": 60,
+          "end_column": 61,
+          "file": "stream.xdl",
+          "line": 16
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "frame_mark.xdl",
+          "line": 2
+        }
+      },
+      "payload": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 55,
+          "expected": 63,
+          "index": 4,
+          "inputs": {
+            "a": 3,
+            "b": 3,
+            "ready": 1,
+            "req": 3,
+            "rst": 0,
+            "ta": 7,
+            "tb": 15
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "frame"
+        },
+        "instance": "stream",
+        "message": "sample 4 phase=after signal=frame expected=63 actual=55 inputs={\"a\":3,\"b\":3,\"ready\":1,\"req\":3,\"rst\":0,\"ta\":7,\"tb\":15} in stream {\"K\": 4}",
+        "params": {
+          "K": 4
+        },
+        "primary": {
+          "column": 23,
+          "end_column": 27,
+          "file": "stream.xdl",
+          "line": 26
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 201,
+          "file": "sim.jsonl",
+          "line": 4
+        }
+      },
+      "priority": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 2,
+          "index": 4,
+          "inputs": {
+            "a": 3,
+            "b": 3,
+            "ready": 1,
+            "req": 3,
+            "rst": 0,
+            "ta": 7,
+            "tb": 15
+          },
+          "kind": "sample",
+          "phase": "before",
+          "signal": "grant"
+        },
+        "instance": "stream",
+        "message": "sample 4 phase=before signal=grant expected=2 actual=1 inputs={\"a\":3,\"b\":3,\"ready\":1,\"req\":3,\"rst\":0,\"ta\":7,\"tb\":15} in stream {\"K\": 4}",
+        "params": {
+          "K": 4
+        },
+        "primary": {
+          "column": 28,
+          "end_column": 29,
+          "file": "stream.xdl",
+          "line": 24
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 201,
+          "file": "sim.jsonl",
+          "line": 4
+        }
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "inline": {
+      "costs": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        }
+      },
+      "graph": {
+        "definitions": 1,
+        "instances": 0,
+        "nodes": 66
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "plain": {
+      "costs": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 6,
+          "flops": 9
+        }
+      },
+      "graph": {
+        "definitions": 2,
+        "instances": 1,
+        "nodes": 74
+      },
+      "observations": 519,
+      "samples": 260
+    }
+  }
+}
