@@ -35,7 +35,7 @@ def selection(probes, index):
 
 
 def inputs(root, original):
-    from ..stage88generate.review import validate
+    from ..stage88generate.review import peaks, validate
 
     controls = root / "controls.json.gz"
     rss = root / "series/rss.json.gz"
@@ -45,5 +45,5 @@ def inputs(root, original):
     require(builds["A"] == STATIC and builds["B"] not in (STATIC, TRIAL), "wrong comparison")
     require(data["systems"] == original["systems"], "changed commands, files or replies")
     stamp = dict(controls=digest(controls), programs=builds, peak=digest(rss))
-    require(read(rss)["controls"] == stamp["controls"], "wrong peak series")
-    return data, stamp
+    independent = peaks(read(rss), stamp["controls"])
+    return data, stamp, independent["stops"]

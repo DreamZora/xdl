@@ -6,8 +6,8 @@ from pathlib import Path
 from ..stage74.report import require
 from ..stage82delivery import read
 from ..stage88release.prepare import save
-from ..stage88release.recheck import FIRST, HISTORY, baseline
-from ..stage88release.recheck.review import difference
+from ..stage88release.recheck import FIRST, HERE as RECHECK, HISTORY, baseline
+from ..stage88release.recheck.review import difference, inspect as recheck
 from ..stage88release.review import summarize
 from . import GENERATION, HERE, LIMIT, inputs, selection
 
@@ -43,15 +43,18 @@ def audit(root, stamp):
 
 def review(root, source):
     original, previous = baseline()
-    _, stamp = inputs(source, original)
+    prior = recheck(RECHECK / "results")
+    require(prior["denied"] == 1, "changed 88c preflight")
+    _, stamp, generation_stops = inputs(source, original)
     pair, preflights = audit(root, stamp)
     observed = summarize(pair, read(source / "series/rss.json.gz"), stamp["controls"])
     quiet = all(w["quiet"] for w in observed["windows"])
     stops = {f"{key}/{name}": v["stop"] for key, series in observed["decisions"].items()
              for name, v in series.items() if v["stop"]}
-    return dict(**stamp, history=HISTORY, history_stops=previous,
+    return dict(**stamp, history=HISTORY, history_stops=previous, prior_recheck=prior,
                 overlap=difference(previous, stops), preflights=preflights, quiet=quiet,
-                stops=stops, timing_eligible=quiet and not stops, observed=observed)
+                stops=stops, generation_stops=generation_stops,
+                timing_eligible=quiet and not stops and not generation_stops, observed=observed)
 
 
 def inspect(root, source, *, write=False):
@@ -60,7 +63,8 @@ def inspect(root, source, *, write=False):
     if write:
         save(target, report)
     require(read(target) == report, "stale review")
-    return {k: report[k] for k in ("programs", "preflights", "quiet", "stops", "timing_eligible")}
+    return {k: report[k] for k in ("programs", "preflights", "quiet", "stops", "generation_stops",
+                                   "timing_eligible")}
 
 
 if __name__ == "__main__":

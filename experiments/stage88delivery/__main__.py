@@ -19,7 +19,7 @@ from . import LIMIT, inputs, screen
 def collect(source, work):
     require(os.geteuid() != 0, "ordinary user required")
     original, _ = baseline()
-    data, stamp = inputs(source, original)
+    data, stamp, _ = inputs(source, original)
     work.mkdir(parents=True)
     output = work / "results"
     output.mkdir()
