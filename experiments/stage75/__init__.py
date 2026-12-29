@@ -7,13 +7,16 @@ import re
 import subprocess
 import sys
 
-from xdl_tools.catalog import STANDARD, bindings, select
+from xdl_tools.catalog import bindings, select
+
+from ..legacy_release import ROOT as V1
 
 from ..rtl_map.audit import require
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-STD = ROOT / "stdlib/std"
+STANDARD = V1 / "xdl_tools/catalog/std.toml"
+STD = V1 / "stdlib/std"
 SUITES = ("stage13", "stage22", "stage46a", "stage46b", "stage46c", "stage46d",
           "stage46e", "stage46g", "stage46h", "stage46i", "stage48e", "stage62flow")
 
@@ -59,7 +62,7 @@ def contracts(source=None):
 
 
 def check_catalog(compiler, kit_root=None):
-    cmd = [sys.executable, "-m", "xdl_tools", "catalog", "check", "--std",
+    cmd = [sys.executable, "-m", "xdl_tools", "catalog", "check", "--catalog", STANDARD,
            "--compiler", compiler, "--json"]
     result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=60))
     checked = {name: stamp for name, (_, stamp) in contracts().items()}
@@ -67,15 +70,15 @@ def check_catalog(compiler, kit_root=None):
     # The CLI returns source digests. Compare actual compiled signatures separately.
     mapping = bindings([STANDARD], [])
     if kit_root is not None:
-        mapping = {k: kit_root / path.resolve().relative_to(ROOT) for k, path in mapping.items()}
+        mapping = {k: kit_root / path.resolve().relative_to(V1) for k, path in mapping.items()}
     with select(compiler, mapping, []) as chosen:
         require(set(chosen.public) == set(checked), "different exports")
         result = {}
         files = sources()
         for name in sorted(checked):
             signature = chosen.signature(name)["signature"]
-            relative = files[name][0].relative_to(ROOT)
-            require(Path(signature["source"]).resolve() == (kit_root or ROOT) / relative,
+            relative = files[name][0].relative_to(V1)
+            require(Path(signature["source"]).resolve() == (kit_root or V1) / relative,
                     f"wrong implementation path for {name}")
             signature["source"] = str(relative)
             result[name] = fingerprint(signature)
