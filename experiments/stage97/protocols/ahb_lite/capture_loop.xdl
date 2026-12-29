@@ -1,0 +1,37 @@
+// AHB-Lite manager and read-only sensor. Expose both delivery boundaries.
+module capture_loop(
+    in clk: clock, in rst: bit,
+    in req_valid: bit, out req_ready: bit, in fetch: bit,
+    in addr: uint[32], in write_en: bit, in size_code: uint[2],
+    in strb: uint[4], in req_data: uint[32],
+    out rsp_valid: bit, in rsp_ready: bit, out rsp_error: bit, out rsp_data: uint[32],
+    in arrive: bit, in sample: uint[32],
+    out htrans: uint[2], out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out latest: uint[32], out pending: bit, out consumed: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst host = AhbBridge(
+            clk = clk, rst = rst, req_valid = req_valid, fetch = fetch,
+            addr = addr, write_en = write_en, size_code = size_code,
+            strb = strb, req_data = req_data, rsp_ready = rsp_ready,
+            hready = device.hready, hresp = device.hresp, hrdata = device.hrdata
+        )
+        inst device = sampler(
+            clk = clk, rst = rst, arrive = arrive, sample = sample,
+            htrans = host.htrans, hsize = host.hsize, haddr = host.haddr,
+            hwrite = host.hwrite, hprot = host.hprot,
+            hburst = host.hburst, hmastlock = host.hmastlock
+        )
+        drive req_ready = host.req_ready
+        drive rsp_valid = host.rsp_valid
+        drive rsp_error = host.rsp_error
+        drive rsp_data = host.rsp_data
+        drive htrans = host.htrans
+        drive hready = device.hready
+        drive hresp = device.hresp
+        drive hrdata = device.hrdata
+        drive latest = device.latest
+        drive pending = device.pending
+        drive consumed = device.consumed
+    }
+}

@@ -1,0 +1,36 @@
+import io.ahb_lite
+
+// 0x2000 consumes the latest sample. 0x2004 reports whether one is pending.
+module sampler(
+    in clk: clock, in rst: bit, in arrive: bit, in sample: uint[32],
+    in htrans: uint[2], in hsize: uint[3], in haddr: uint[32],
+    in hwrite: bit, in hprot: uint[4], in hburst: uint[3], in hmastlock: bit,
+    out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out latest: uint[32], out pending: bit, out consumed: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg value: uint[32] = 0
+        reg full: bit = 0
+        reg count: uint[8] = 0
+
+        let readable = ((haddr == 8192) | (haddr == 8196)) & !hwrite & (hsize == 2) & (hprot == 3)
+        inst bus = ahb_lite.single_target(
+            clk = clk, rst = rst, htrans = htrans, hsize = hsize, haddr = haddr,
+            hwrite = hwrite, hprot = hprot, hburst = hburst, hmastlock = hmastlock,
+            tag_in = slice(haddr, 2, 2), allow = readable,
+            wait_cycles = (slice(haddr, 31, 2) == 2048) ? 3 : 0
+        )
+        let status = bit_at(bus.tag, 0)
+        let pop = bus.read_fire & !status & full
+        let readback = full ? (status ? 1 : value) : 0
+        next value = arrive ? sample : value
+        next full = arrive | (full & !pop)
+        next count = pop ? count +% 1 : count
+        drive hready = bus.hready
+        drive hresp = bus.hresp
+        drive hrdata = bus.read_fire ? readback : 0
+        drive latest = value
+        drive pending = full
+        drive consumed = count
+    }
+}

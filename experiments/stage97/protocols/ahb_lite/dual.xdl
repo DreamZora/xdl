@@ -1,0 +1,33 @@
+import io.ahb_lite
+
+module dual(
+    in clk: clock, in rst: bit,
+    in htrans: uint[2], in hsize: uint[3], in haddr: uint[32],
+    in hwrite: bit, in hwdata: uint[32], in hprot: uint[4],
+    in hburst: uint[3], in hmastlock: bit,
+    out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out image0: uint[32], out image1: uint[32], out writes0: uint[8], out writes1: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        let mapped = (slice(haddr, 31, 11) == 2) & (slice(haddr, 9, 5) == 0) & !bit_at(haddr, 2)
+        inst bus = ahb_lite.single_target(
+            clk = clk, rst = rst, htrans = htrans, hsize = hsize, haddr = haddr,
+            hwrite = hwrite, hprot = hprot, hburst = hburst, hmastlock = hmastlock,
+            tag_in = slice(haddr, 10, 10), allow = mapped & !bit_at(haddr, 3),
+            wait_cycles = (mapped & bit_at(haddr, 4)) ? 2 : 0
+        )
+        let target = bit_at(bus.tag, 0)
+        inst left = AhbWord(clk = clk, rst = rst, commit = bus.write_fire & !target,
+                            lanes = bus.lanes, payload = hwdata)
+        inst right = AhbWord(clk = clk, rst = rst, commit = bus.write_fire & target,
+                             lanes = bus.lanes, payload = hwdata)
+        let selected = target ? right.image : left.image
+        drive hready = bus.hready
+        drive hresp = bus.hresp
+        drive hrdata = bus.read_fire ? selected : 0
+        drive image0 = left.image
+        drive image1 = right.image
+        drive writes0 = left.writes
+        drive writes1 = right.writes
+    }
+}
