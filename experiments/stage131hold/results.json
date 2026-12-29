@@ -1,0 +1,660 @@
+{
+  "edits": {
+    "candidate": {
+      "calibrate": {
+        "costs": {
+          "gates": {
+            "combinational": 12,
+            "depth": 3,
+            "flops": 20
+          },
+          "rtlil": {
+            "combinational": 12,
+            "depth": 3,
+            "flops": 20
+          },
+          "sv": {
+            "combinational": 12,
+            "depth": 3,
+            "flops": 20
+          },
+          "v": {
+            "combinational": 12,
+            "depth": 3,
+            "flops": 20
+          }
+        },
+        "observations": 1023,
+        "steps": 512,
+        "template_fault": {
+          "actual": 223,
+          "expected": 0,
+          "index": 4,
+          "phase": "after",
+          "signal": "view_a"
+        }
+      },
+      "changes": {
+        "gauge.xdl": {
+          "added": 2,
+          "removed": 2
+        },
+        "slot.xdl": {
+          "added": 5,
+          "removed": 3
+        }
+      },
+      "elapsed_ns": 7491378584,
+      "gauge": {
+        "costs": {
+          "gates": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          }
+        },
+        "observations": 104,
+        "steps": 104,
+        "template_fault": {
+          "code": "E_VECTOR",
+          "index": 2,
+          "value": 2047
+        }
+      },
+      "regrouped": {
+        "costs": {
+          "gates": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "rtlil": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "sv": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "v": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          }
+        },
+        "observations": 1023,
+        "steps": 512
+      }
+    },
+    "plain": {
+      "calibrate": {
+        "costs": {
+          "gates": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "rtlil": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "sv": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          },
+          "v": {
+            "combinational": 11,
+            "depth": 3,
+            "flops": 20
+          }
+        },
+        "observations": 1023,
+        "steps": 512,
+        "template_fault": {
+          "actual": 223,
+          "expected": 0,
+          "index": 4,
+          "phase": "after",
+          "signal": "view_a"
+        }
+      },
+      "changes": {
+        "calibrate.xdl": {
+          "added": 10,
+          "removed": 6
+        },
+        "gauge.xdl": {
+          "added": 2,
+          "removed": 2
+        }
+      },
+      "elapsed_ns": 11292180043,
+      "gauge": {
+        "costs": {
+          "gates": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 21,
+            "depth": 4,
+            "flops": 0
+          }
+        },
+        "observations": 104,
+        "steps": 104,
+        "template_fault": {
+          "code": "E_VECTOR",
+          "index": 2,
+          "value": 2047
+        }
+      }
+    }
+  },
+  "journal": {
+    "migrated": {
+      "edited": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 4,
+        "instances": {
+          "p14": {
+            "A": "Cmd",
+            "B": "Decision"
+          },
+          "p37": {
+            "A": "Cmd",
+            "B": "Ack"
+          },
+          "p51": {
+            "A": "WideCmd",
+            "B": "WideAck"
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      },
+      "faults": {
+        "category": {
+          "at": {
+            "column": 45,
+            "end_column": 51,
+            "file": "retain_pair.xdl",
+            "line": 1
+          },
+          "code": "E_CONSTRAINT",
+          "instance": "journal.p14",
+          "token": "struct"
+        },
+        "crossed": {
+          "actual": 65536,
+          "expected": 589824,
+          "index": 2,
+          "phase": "after",
+          "signal": "image"
+        },
+        "mixed": {
+          "at": {
+            "column": 66,
+            "end_column": 69,
+            "file": "journal.xdl",
+            "line": 21
+          },
+          "code": "E_TYPE",
+          "instance": "journal.p14",
+          "token": "c14"
+        },
+        "width": {
+          "at": {
+            "column": 3,
+            "end_column": 8,
+            "file": "retain_pair.xdl",
+            "line": 4
+          },
+          "code": "E_CONSTRAINT",
+          "instance": "journal.p14",
+          "token": "where"
+        }
+      },
+      "rebuilt": 2,
+      "reused": 2,
+      "start": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 3,
+        "instances": {
+          "p14": {
+            "A": "Cmd",
+            "B": "Ack"
+          },
+          "p37": {
+            "A": "Cmd",
+            "B": "Ack"
+          },
+          "p51": {
+            "A": "WideCmd",
+            "B": "WideAck"
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      }
+    },
+    "original": {
+      "edited": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 6,
+        "instances": {
+          "a14": {
+            "T": "Cmd"
+          },
+          "a37": {
+            "T": "Cmd"
+          },
+          "a51": {
+            "T": "WideCmd"
+          },
+          "b14": {
+            "T": "Decision"
+          },
+          "b37": {
+            "T": "Ack"
+          },
+          "b51": {
+            "T": "WideAck"
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      },
+      "faults": {
+        "crossed": {
+          "actual": 65536,
+          "expected": 589824,
+          "index": 2,
+          "phase": "after",
+          "signal": "image"
+        },
+        "mixed": {
+          "at": {
+            "column": 74,
+            "end_column": 77,
+            "file": "journal.xdl",
+            "line": 21
+          },
+          "code": "E_TYPE",
+          "instance": "journal.b14",
+          "token": "c14"
+        }
+      },
+      "rebuilt": 2,
+      "reused": 4,
+      "start": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 5,
+        "instances": {
+          "a14": {
+            "T": "Cmd"
+          },
+          "a37": {
+            "T": "Cmd"
+          },
+          "a51": {
+            "T": "WideCmd"
+          },
+          "b14": {
+            "T": "Ack"
+          },
+          "b37": {
+            "T": "Ack"
+          },
+          "b51": {
+            "T": "WideAck"
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      }
+    }
+  },
+  "mirror": {
+    "migrated": {
+      "edited": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          }
+        },
+        "definitions": 4,
+        "instances": {
+          "bank$gen$0": {
+            "W": 6
+          },
+          "bank$gen$1": {
+            "W": 8
+          },
+          "bank$gen$2": {
+            "W": 10
+          }
+        },
+        "observations": 805,
+        "state_bits": 24,
+        "steps": 403
+      },
+      "faults": {
+        "missing": {
+          "at": {
+            "column": 78,
+            "end_column": 80,
+            "file": "mirror.xdl",
+            "line": 3
+          },
+          "code": "E_RANGE",
+          "instance": "mirror",
+          "token": "14"
+        },
+        "outside": {
+          "at": {
+            "column": 62,
+            "end_column": 63,
+            "file": "mirror.xdl",
+            "line": 3
+          },
+          "code": "E_RANGE",
+          "instance": "mirror",
+          "token": "3"
+        },
+        "swapped": {
+          "actual": 0,
+          "expected": 589824,
+          "index": 2,
+          "phase": "after",
+          "signal": "image"
+        }
+      },
+      "rebuilt": 2,
+      "reused": 2,
+      "start": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 3,
+        "instances": {
+          "bank$gen$0": {
+            "W": 6
+          },
+          "bank$gen$1": {
+            "W": 10
+          },
+          "bank$gen$2": {
+            "W": 6
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      }
+    },
+    "original": {
+      "edited": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 24
+          }
+        },
+        "definitions": 4,
+        "instances": {
+          "bank$gen$0": {
+            "W": 6
+          },
+          "bank$gen$1": {
+            "W": 8
+          },
+          "bank$gen$2": {
+            "W": 10
+          }
+        },
+        "observations": 805,
+        "state_bits": 24,
+        "steps": 403
+      },
+      "faults": {
+        "missing": {
+          "actual": 0,
+          "expected": 589824,
+          "index": 2,
+          "phase": "after",
+          "signal": "image"
+        },
+        "outside": {
+          "at": {
+            "column": 54,
+            "end_column": 55,
+            "file": "mirror.xdl",
+            "line": 11
+          },
+          "code": "E_RANGE",
+          "instance": "mirror",
+          "token": "+"
+        },
+        "swapped": {
+          "actual": 0,
+          "expected": 589824,
+          "index": 2,
+          "phase": "after",
+          "signal": "image"
+        }
+      },
+      "rebuilt": 2,
+      "reused": 2,
+      "start": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 6,
+            "flops": 22
+          }
+        },
+        "definitions": 3,
+        "instances": {
+          "bank$gen$0": {
+            "W": 6
+          },
+          "bank$gen$1": {
+            "W": 10
+          },
+          "bank$gen$2": {
+            "W": 6
+          }
+        },
+        "observations": 793,
+        "state_bits": 22,
+        "steps": 397
+      }
+    }
+  }
+}

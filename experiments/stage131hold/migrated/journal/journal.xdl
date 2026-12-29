@@ -1,0 +1,31 @@
+module journal(
+    in clk: clock, in rst: bit, in we: bit, in zone: uint[6],
+    in c37: Cmd, in r37: Ack, in c51: WideCmd, in r51: WideAck,
+    in c14: Cmd, in r14: Ack,
+    out image: uint[22], out faults: uint[3]
+) {
+    struct Cmd { urgent: bit, arg: uint[2] }
+    struct Ack { fault: bit, tag: uint[2] }
+    struct WideCmd { urgent: bit, arg: uint[4] }
+    struct WideAck { fault: bit, tag: uint[4] }
+
+    sync rising(clk) reset high(rst) {
+        let w37 = we & (zone == 37)
+        let w51 = we & (zone == 51)
+        let w14 = we & (zone == 14)
+        inst p37 = retain_pair[A = Cmd, B = Ack](
+            clk = clk, rst = rst, take = w37, cmd = c37, reply = r37)
+        inst p51 = retain_pair[B = WideAck, A = WideCmd](
+            clk = clk, rst = rst, take = w51, cmd = c51, reply = r51)
+        inst p14 = retain_pair[A = Cmd, B = Ack](
+            clk = clk, rst = rst, take = w14, cmd = c14, reply = r14)
+        let pair37 = cat(pack(p37.saved_reply), pack(p37.saved_cmd))
+        let pair51 = cat(pack(p51.saved_reply), pack(p51.saved_cmd))
+        let pair14 = cat(pack(p14.saved_reply), pack(p14.saved_cmd))
+        let reply37 = p37.saved_reply
+        let reply51 = p51.saved_reply
+        let reply14 = p14.saved_reply
+        drive image = cat(pair14, cat(pair51, pair37))
+        drive faults = cat(reply14.fault, cat(reply51.fault, reply37.fault))
+    }
+}

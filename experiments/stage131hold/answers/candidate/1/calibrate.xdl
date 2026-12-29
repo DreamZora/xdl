@@ -1,0 +1,23 @@
+module calibrate(
+    in clk: clock, in rst: bit, in chosen: uint[2],
+    in program_both: bit, in tune_only: bit, in drop_pair: bit,
+    in alpha: Alpha, in fine: Fine, in limits: Limits, in curve: Curve,
+    out view_a: uint[8], out view_b: uint[12]
+) {
+    struct Alpha { mode: uint[2], gain: uint[3] }
+    struct Fine { minus: bit, delta: uint[2] }
+    struct Limits { guard: bit, bound: uint[6] }
+    struct Curve { bank: uint[3], shift: uint[2] }
+    sync rising(clk) reset high(rst) {
+        inst a = slot[A = Alpha, B = Fine](
+            clk = clk, rst = rst, enabled = bit_at(chosen, 0),
+            program_both = program_both, tune_only = tune_only, drop_pair = drop_pair,
+            body = alpha, trim = fine)
+        inst b = slot[A = Limits, B = Curve](
+            clk = clk, rst = rst, enabled = bit_at(chosen, 1),
+            program_both = program_both, tune_only = tune_only, drop_pair = drop_pair,
+            body = limits, trim = curve)
+        drive view_a = cat(pack(a.trim_q), pack(a.main_q))
+        drive view_b = cat(pack(b.trim_q), pack(b.main_q))
+    }
+}
