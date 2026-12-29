@@ -1,5 +1,6 @@
 """Score both edit arms against one integer oracle; never rewrite a submission."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from experiments.stage91.types.check import FORMATS, bits, equal, replay, run
+from experiments.stage91.types.check import FORMATS, bits, equal, run
 from .oracle import WIDTHS, ports, vectors
 
 HERE = Path(__file__).resolve().parent
@@ -35,8 +36,26 @@ def bench(work, a, b, rows):
     end
 endmodule
 """)
-    (work / "pins.txt").write_text("".join(bits(r["inputs"], ins) + "\n" for r in rows))
-    return [bits(r["expect"], outs) for r in rows]
+    return [(bits(r["inputs"], ins), bits(r["expect"], outs)) for r in rows]
+
+
+def replay(work, source, standard, samples):
+    run(work, "iverilog", "-g"+standard, "-s", "tb", "-o", "a.vvp", source, "tb.v")
+    # The four input buses occupy 3*(A+B) bits. Split the widest case for the 30 s vvp budget.
+    # Independent combinational inputs can be settled in separate runs.
+    size = 64 if len(samples[0][0]) > 3 * 128 else len(samples)
+
+    def batch(start):
+        chunk = samples[start:start+size]
+        with TemporaryDirectory(dir=work) as tmp:
+            (Path(tmp) / "pins.txt").write_text("".join(pins + "\n" for pins, _ in chunk))
+            actual = run(tmp, "vvp", work / "a.vvp").splitlines()
+        equal(len(actual), len(chunk), source)
+        for i, ((_, expected), output) in enumerate(zip(chunk, actual), start+1):
+            equal(output, expected, (source, i))
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(batch, range(0, len(samples), size)))
 
 
 def hardware(work, cli, expected, fmt):

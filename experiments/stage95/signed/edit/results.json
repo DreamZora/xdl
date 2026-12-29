@@ -1,0 +1,212 @@
+{
+  "sint": {
+    "first": {
+      "elapsed_ns": 6208177329,
+      "bytes": 646,
+      "added": 9,
+      "removed": 4,
+      "outside_region": false,
+      "extra": [],
+      "points": {
+        "3x2": {
+          "vectors": 512,
+          "template_first_difference": 1
+        }
+      },
+      "diagnostic": "limit_drive.xdl:9:5: E_SYNTAX: expected }, got let. Move let before drive at 8:5 (end column 8)"
+    },
+    "repair": {
+      "elapsed_ns": 4765997284,
+      "bytes": 664,
+      "added": 4,
+      "removed": 4,
+      "outside_region": false,
+      "extra": [],
+      "points": {
+        "3x2": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 127,
+            "sv": 127,
+            "rtlil": 127,
+            "gates": 84
+          }
+        },
+        "1x1": {
+          "vectors": 64,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 47,
+            "sv": 47,
+            "rtlil": 47,
+            "gates": 25
+          }
+        },
+        "1x2": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 70,
+            "sv": 70,
+            "rtlil": 70,
+            "gates": 45
+          }
+        },
+        "3x1": {
+          "vectors": 4096,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 94,
+            "sv": 94,
+            "rtlil": 94,
+            "gates": 61
+          }
+        },
+        "8x5": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 502,
+            "sv": 502,
+            "rtlil": 502,
+            "gates": 305
+          }
+        },
+        "64x1": {
+          "vectors": 384,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 1610,
+            "sv": 1610,
+            "rtlil": 1610,
+            "gates": 1098
+          }
+        },
+        "2x127": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 4199,
+            "sv": 4199,
+            "rtlil": 4199,
+            "gates": 2792
+          }
+        }
+      },
+      "diagnostic": null
+    }
+  },
+  "uint": {
+    "first": {
+      "elapsed_ns": 6629618795,
+      "bytes": 878,
+      "added": 12,
+      "removed": 4,
+      "outside_region": false,
+      "extra": [],
+      "points": {
+        "3x2": {
+          "vectors": 512,
+          "template_first_difference": 1
+        }
+      },
+      "diagnostic": "limit_drive.xdl:9:5: E_SYNTAX: expected }, got let. Move let before drive at 8:5 (end column 8)"
+    },
+    "repair": {
+      "elapsed_ns": 9709332979,
+      "bytes": 1286,
+      "added": 10,
+      "removed": 4,
+      "outside_region": false,
+      "extra": [],
+      "points": {
+        "3x2": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 135,
+            "sv": 135,
+            "rtlil": 135,
+            "gates": 90
+          }
+        },
+        "1x1": {
+          "vectors": 64,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 55,
+            "sv": 55,
+            "rtlil": 55,
+            "gates": 29
+          }
+        },
+        "1x2": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 78,
+            "sv": 78,
+            "rtlil": 78,
+            "gates": 51
+          }
+        },
+        "3x1": {
+          "vectors": 4096,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 102,
+            "sv": 102,
+            "rtlil": 102,
+            "gates": 67
+          }
+        },
+        "8x5": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 510,
+            "sv": 529,
+            "rtlil": 510,
+            "gates": 311
+          }
+        },
+        "64x1": {
+          "vectors": 384,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 1618,
+            "sv": 1618,
+            "rtlil": 1618,
+            "gates": 1104
+          }
+        },
+        "2x127": {
+          "vectors": 512,
+          "template_first_difference": 1,
+          "swapped_first_difference": 2,
+          "combinational": {
+            "v": 4207,
+            "sv": 4207,
+            "rtlil": 4207,
+            "gates": 2798
+          }
+        }
+      },
+      "diagnostic": null
+    }
+  }
+}
