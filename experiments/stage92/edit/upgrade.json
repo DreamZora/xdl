@@ -1,0 +1,74 @@
+{
+  "combined": {
+    "first_faults": {
+      "accept_bubble": 1041,
+      "advance_on_stall": 1043,
+      "ignore_mask": 1042,
+      "ignore_sign": 12,
+      "invert_changed": 4,
+      "invert_inexact": 4,
+      "ties_up": 7,
+      "two_stages": 3
+    },
+    "interface": "4bd228884461fe606bfc134bfab9bcbae1444e6569dcef130cd7d311fe9530f8",
+    "modules": {
+      "XDelay": "c4a5eb310df987679686e3e5fcd91d7b2efead6a5910c6d698707b31f26eb949",
+      "XMaskMerge": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+      "XRoundEven": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1"
+    },
+    "notices": [
+      "experiments/stage92/candidate/std/XDelay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.XDelay {\"N\": 3, \"W\": 10} at PatchPipe.pipe is outside declared verification coverage (W == 8, N == 2)"
+    ],
+    "shifted": 33,
+    "stages": 33,
+    "trace": "3ce0eaa4b411c613b8cf40e41b6ed4fd8e51bae7a1ad99db0f478bf340acd19f"
+  },
+  "frozen": {
+    "first_faults": {
+      "accept_bubble": 1041,
+      "advance_on_stall": 1043,
+      "ignore_mask": 1042,
+      "ignore_sign": 12,
+      "invert_changed": 4,
+      "invert_inexact": 4,
+      "ties_up": 7,
+      "two_stages": 3
+    },
+    "interface": "4bd228884461fe606bfc134bfab9bcbae1444e6569dcef130cd7d311fe9530f8",
+    "modules": {
+      "XDelay": "5f81322293f4010b0d3fbcd5b92116009400964e20db042c97ccabaa7a78dc14",
+      "XMaskMerge": "0183040e31afd0b83c2dbb3b256864315091318ff607f62a97d15d5a8f7254e0",
+      "XRoundEven": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1"
+    },
+    "notices": [
+      "experiments/stage92/candidate/std/XDelay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.XDelay {\"N\": 3, \"W\": 10} at PatchPipe.pipe is outside declared verification coverage (W == 8, N == 2)"
+    ],
+    "shifted": 44,
+    "stages": 33,
+    "trace": "3ce0eaa4b411c613b8cf40e41b6ed4fd8e51bae7a1ad99db0f478bf340acd19f"
+  },
+  "mask": {
+    "first_faults": {
+      "accept_bubble": 1041,
+      "advance_on_stall": 1043,
+      "ignore_mask": 1042,
+      "ignore_sign": 12,
+      "invert_changed": 4,
+      "invert_inexact": 4,
+      "ties_up": 7,
+      "two_stages": 3
+    },
+    "interface": "4bd228884461fe606bfc134bfab9bcbae1444e6569dcef130cd7d311fe9530f8",
+    "modules": {
+      "XDelay": "5f81322293f4010b0d3fbcd5b92116009400964e20db042c97ccabaa7a78dc14",
+      "XMaskMerge": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+      "XRoundEven": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1"
+    },
+    "notices": [
+      "experiments/stage92/candidate/std/XDelay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.XDelay {\"N\": 3, \"W\": 10} at PatchPipe.pipe is outside declared verification coverage (W == 8, N == 2)"
+    ],
+    "shifted": 44,
+    "stages": 33,
+    "trace": "3ce0eaa4b411c613b8cf40e41b6ed4fd8e51bae7a1ad99db0f478bf340acd19f"
+  }
+}

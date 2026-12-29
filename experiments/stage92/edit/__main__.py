@@ -101,15 +101,10 @@ def replay(work, exe, role, cases, frozen):
                 trace=digest(result.stdout), first_faults=failures)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/stage92/post/release/xdl"))
-    parser.add_argument("--library-root", type=Path, default=LIBRARY)
-    parser.add_argument("--report", type=Path)
-    args = parser.parse_args()
+def audit(compiler, library):
     archive = verify()
     cases = rows()
-    root = args.library_root.resolve(strict=True)
+    root = library.resolve(strict=True)
     frozen = root == LIBRARY.resolve()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -117,19 +112,29 @@ def main():
         mount.parent.mkdir(parents=True)
         mount.symlink_to(root, target_is_directory=True)
         (work / "stim.jsonl").write_text("".join(json.dumps(r)+"\n" for r in cases))
-        runs = {role: replay(work, args.compiler.resolve(), role, cases, frozen) for role in ROLES}
+        runs = {role: replay(work, compiler.resolve(), role, cases, frozen) for role in ROLES}
     for key in ("trace", "first_faults"):
         equal(runs["manual"][key], runs["usinglib"][key])
     modules = runs["usinglib"].pop("modules")
     equal(runs["manual"].pop("modules"), {})
-    report = dict(archive=archive, coverage=coverage(cases), frozen_library=frozen,
-                  modules=modules, replay=runs)
+    return dict(archive=archive, coverage=coverage(cases), frozen_library=frozen,
+                modules=modules, replay=runs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--library-root", type=Path, default=LIBRARY)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    report = audit(args.compiler, args.library_root)
+    frozen = report["frozen_library"]
     if args.report:
         args.report.write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
     elif frozen:
         equal(report, json.loads((HERE / "results.json").read_text()))
-    print("Frozen library" if frozen else "Replacement library replay", coverage(cases))
-    for role, run in runs.items():
+    print("Frozen library" if frozen else "Replacement library replay", report["coverage"])
+    for role, run in report["replay"].items():
         print(role, len(run["first_faults"]), "faults,", len(run["notices"]),
               "notices, historical compilation logs matched", run["compilation_log_matches"])
 

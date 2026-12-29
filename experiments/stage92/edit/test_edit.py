@@ -53,3 +53,22 @@ class Edit(unittest.TestCase):
                 for role in ROLES:
                     self.assertEqual(report["replay"][role][field],
                                      self.record["replay"]["manual"][field])
+
+    def test_both_replacements_preserve_the_boundary(self):
+        upgrade = json.loads((HERE / "upgrade.json").read_text())
+        delay = HERE.parent / "delay/optimization/std/XDelay.xdl"
+        combined = dict(self.new["modules"], XDelay=digest(delay.read_bytes()))
+        self.assertNotEqual(combined, self.new["modules"])
+        self.assertEqual(upgrade["frozen"]["modules"], self.record["modules"])
+        self.assertEqual(upgrade["mask"]["modules"], self.new["modules"])
+        self.assertEqual(upgrade["combined"]["modules"], combined)
+        original = self.record["replay"]["usinglib"]
+        for variant, record in upgrade.items():
+            self.assertEqual(record["stages"], 33)
+            self.assertEqual(record["shifted"], 33 if variant == "combined" else 44)
+            self.assertEqual(record["interface"], upgrade["frozen"]["interface"])
+            for field in ("trace", "notices"):
+                self.assertEqual(record[field], original[field])
+            self.assertEqual(record["first_faults"], {
+                k: failure["sample"] for k, failure in original["first_faults"].items()
+            })
