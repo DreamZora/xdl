@@ -2,6 +2,8 @@
 
 **1.0.1 正式交付 2 个库键、3 个组件和 20 个参数点。** [实验目录](../experiments/stdlib/std/README.md)用同样的导入语法，显式传入后可调用 45 个逻辑组件。其中 3 个与正式组件同名，42 个仅在实验目录提供。另两个入口复用了其中的实现。默认调用、行为样本和正式承诺分别计数。
 
+本页是 1.0.1 的冻结基线。[当前主分支](stage-91-parameters.md)已取消按这 20 点拒绝其他合法配置的做法。新增用法和兼容边界见[正式库说明](../stdlib/README.md)。
+
 ## 实测怎样区分
 
 用[已发布归档及两份程序的摘要](../experiments/patch_release/build.json)核对 1.0.1 静态包、解包文件、冻结修订 `1957cad3` 的正式库源码和同修订普通程序。仓库配套的 `xdl_tools catalog list/check` 负责列公开名、查成员与来源。再为每个公开名生成导入方，完整连接输入、输出和时钟，实例不传参数。核对 IR 里实际子模块、来源路径和默认值，分别生成 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL。最后由解释器核对[独立引脚预期](../experiments/stage91/library/probes.py)。[逐项记录](../experiments/stage91/library/results.json)包含默认值、声明中的 `where`、实际文件、输入及预期摘要、四种输出归一化后的合并摘要。

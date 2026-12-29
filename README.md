@@ -6,6 +6,8 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择
 
 **升级前请检查 [XExtend 和 XNarrow 的默认位宽及旧锁](docs/patch-migration.md)。** [正式标准库](stdlib/README.md)只含三个组件。试用组件移至 [experiments/stdlib](experiments/stdlib/README.md)，需显式选用。[性能报告](docs/f62-final.md)逐项列出等待时间。硬 RAM 采用 [HX1K 双块与双域](docs/verified-ram.md)和 [HX8K 固件启动](docs/verified-system.md)的原始可执行模型。另见[支持范围](experiments/patchkit/SUPPORT.md)、[复验命令](experiments/patch_release/README.md)、[路线图](docs/roadmap.md)及[旧版 1.0.0](docs/1.0.md)。
 
+**主分支已放宽标准库位宽。** 请配套构建当前 `xdl` 并传入 `--library-root stdlib`。例如 `XNarrow[W = 26, N = 8]` 现在可以使用，超出声明覆盖的配置会提示，硬件约束照常检查。详见[参数与提示](docs/stage-91-parameters.md)、[语言和标准库现状](docs/stage-91.md)。已发布的 1.0.1 保持原样。
+
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
 同修订的[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[开发版验收](docs/roadmap.md#开发版验收)单列编辑、仿真和网表验证，RC2 安装包保持原样。
