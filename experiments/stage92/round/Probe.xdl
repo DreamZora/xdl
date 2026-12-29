@@ -1,0 +1,20 @@
+// An unwritten word supplies X. Keep the write pin visible so this exercises
+// the same interface as an ordinary RAM. The probe never asserts store.
+module Probe[W: pos = 10, F: pos = 3, N: pos = 7](
+    in clk: clock, in rst: bit, in store: bit, in payload: uint[W], in holes: uint[W],
+    out observed: uint[W], out rounded: uint[W - F + 1], out inexact: bit,
+    out limited: uint[N], out clipped: bit
+) where F < W where N <= W - F + 1 {
+    sync rising(clk) reset high(rst) {
+        ram scratch: uint[W] depth 1
+        port untouched = read_now(scratch, 0)
+        let mixed = payload | (untouched & holes)
+        inst pair = Pair[W = W, F = F, N = N](data_in = mixed)
+        write scratch(0, payload, store)
+        drive observed = mixed
+        drive rounded = pair.rounded
+        drive inexact = pair.inexact
+        drive limited = pair.limited
+        drive clipped = pair.clipped
+    }
+}

@@ -1,0 +1,13 @@
+import std.numeric as Q
+
+module Pair[W: pos = 10, F: pos = 3, N: pos = 7](
+    in data_in: uint[W],
+    out rounded: uint[W - F + 1], out inexact: bit, out limited: uint[N], out clipped: bit
+) where F < W where N <= W - F + 1 {
+    inst shift = Q.XRoundEven[W = W, F = F](data_in = data_in)
+    inst limit = Q.XNarrow[W = W - F + 1, N = N](data_in = shift.rounded)
+    drive rounded = shift.rounded
+    drive inexact = shift.inexact
+    drive limited = limit.saturated
+    drive clipped = limit.clipped
+}
