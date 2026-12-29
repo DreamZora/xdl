@@ -27,7 +27,7 @@ REFERENCE = {"masked": "sv", "dual": "rtlil"}
 TOPS = {"masked": "Ram", "dual": "BufferedMeter"}
 
 
-def exports(root, design, compiler):
+def exports(root, design, compiler, reference_dir):
     work = root / design
     work.mkdir()
     if design == "masked":
@@ -49,8 +49,7 @@ def exports(root, design, compiler):
     ok = json.loads(run(cwd, *verify))
     require(ok["ok"] and ok["top"] == TOPS[design] and set(ok["verified"]) == {"map", *FORMATS},
             "wrong outputs verified")
-    ref = root / "reference" / design
-    old = ref / ("ram.sv" if design == "masked" else "map/design.il")
+    old = reference_dir / design / ("ram.sv" if design == "masked" else "map/design.il")
     fmt = REFERENCE[design]
     require(old.read_bytes() == (work / fmt / ("design." + fmt)).read_bytes(), "changed reference input")
 
@@ -264,7 +263,7 @@ def compare(root, compiler):
     rows, _ = stimulus()
     data["seed"] = 41
     for design, top in TOPS.items():
-        exports(root, design, compiler)
+        exports(root, design, compiler, root / "reference")
         formats = {}
         for fmt in FORMATS:
             work = root / design / fmt
