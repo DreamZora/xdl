@@ -1,0 +1,304 @@
+{
+  "handoff": {
+    "busy_polls": 109,
+    "cpu": {
+      "ack": 845,
+      "dma_words": 64,
+      "guards": 4,
+      "irq_enter": 754,
+      "mmio": 158,
+      "mret": 891,
+      "pairs": 64,
+      "push_at": [
+        5800,
+        5836,
+        5890,
+        5944,
+        7524
+      ],
+      "result_retire": 7569,
+      "result_write": 7566,
+      "resumed_pc": 2147483736,
+      "retired_to_result": 1237,
+      "signature_retire": 4621,
+      "source_stores": 4,
+      "start": 464,
+      "tx": "a5e00dfc44",
+      "watchdog_arm": 64,
+      "watchdog_reset": 129
+    },
+    "cpu_bytes": 28,
+    "dma": {
+      "ar": 16,
+      "aw": 16,
+      "b": 16,
+      "last_b": 752,
+      "last_store": 751,
+      "last_w": 750,
+      "r": 64,
+      "w": 64
+    },
+    "dma_bytes": 253,
+    "edits": {
+      "changed_files": [
+        1,
+        2
+      ],
+      "driver": "packages/devices/soc/devices/board_io.xdl",
+      "encoded_hex": "ffba57a61e",
+      "payload_error": "sample 5800 TX payload: expected 165, got 164",
+      "rollback": [
+        "source-graph",
+        "map",
+        "v",
+        "trace"
+      ],
+      "stale_binding": "packages/fabric/soc/fabric/dma_control.xdl:62:50: E_PORT: soc$devices$$board_io has no input tx_ready binding station.machine.control.peripheral to soc$devices$$board_io (packages/devices/soc/devices/board_io.xdl:4:8) in soc$fabric$$dma_control {} in instance station.machine.control called from packages/fabric/soc/fabric/dma_soc.xdl:256:14 (end column 58)",
+      "verilog_line": 1676,
+      "xdl_line": 56
+    },
+    "event_count": 24001,
+    "pins": {
+      "done": 15133,
+      "gpio": [
+        429,
+        461
+      ],
+      "starts": [
+        15013,
+        15973,
+        16933,
+        17893,
+        18853
+      ],
+      "watchdog": [
+        257,
+        259
+      ]
+    },
+    "ram_scan_words": 256,
+    "receiver": {
+      "bytes_hex": "a5e00dfc44",
+      "done": 15133,
+      "gpio": [
+        429,
+        461
+      ],
+      "monitor": [
+        "NODE read a5",
+        "NODE read e0",
+        "NODE read 0d",
+        "NODE read fc",
+        "NODE read 44",
+        "NODE store 00001004 44fc0de0",
+        "NODE store 00001008 00000001"
+      ],
+      "pico": "ef203c2b0a3fb793280f5114941416c425c5b461",
+      "revision": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+      "stalled_edges": 10,
+      "starts": [
+        15013,
+        15973,
+        16933,
+        17893,
+        18853
+      ],
+      "transfers": [
+        15941,
+        16901,
+        17861,
+        18821,
+        19781
+      ],
+      "watchdog": [
+        257,
+        259
+      ]
+    },
+    "report_reads": 64,
+    "restart": {
+      "accepted": 7,
+      "canceled": 1,
+      "destination_scan": 64,
+      "landed": 6,
+      "reset_event": 995,
+      "restart_retire_event": 1028
+    },
+    "rom_scan_words": 256,
+    "scale": {
+      "children": 22,
+      "clocks": [
+        "sys_clk",
+        "io_clk"
+      ],
+      "ir_memory_bits": {
+        "ram": 8224,
+        "rom": 8192
+      },
+      "ir_nodes": 6103,
+      "ir_register_bits": 3184,
+      "ir_signals": 1597,
+      "library_keys": [
+        "soc.devices",
+        "soc.fabric",
+        "soc.link",
+        "soc.processor"
+      ],
+      "max_depth": 3,
+      "specializations_including_root": 20,
+      "xdl_files": 24,
+      "xdl_lines": 1963
+    }
+  },
+  "off": {
+    "busy_polls": 196,
+    "cpu": {
+      "ack": 620,
+      "dma_words": 64,
+      "guards": 4,
+      "irq_enter": 565,
+      "mmio": 244,
+      "mret": 645,
+      "pairs": 64,
+      "push_at": [
+        4266,
+        4292,
+        4327,
+        4362,
+        7533
+      ],
+      "result_retire": 7557,
+      "result_write": 7555,
+      "resumed_pc": 2147483740,
+      "retired_to_result": 1491,
+      "signature_retire": 2947,
+      "source_stores": 1,
+      "start": 270,
+      "tx": "a5e00dfc44",
+      "watchdog_arm": 34,
+      "watchdog_reset": 99
+    },
+    "cpu_bytes": 16,
+    "dma": {
+      "ar": 16,
+      "aw": 16,
+      "b": 16,
+      "last_b": 558,
+      "last_store": 557,
+      "last_w": 556,
+      "r": 64,
+      "w": 64
+    },
+    "dma_bytes": 253,
+    "edits": {
+      "changed_files": [
+        1,
+        2
+      ],
+      "driver": "packages/devices/soc/devices/board_io.xdl",
+      "encoded_hex": "ffba57a61e",
+      "payload_error": "sample 4266 TX payload: expected 165, got 164",
+      "rollback": [
+        "source-graph",
+        "map",
+        "v",
+        "trace"
+      ],
+      "stale_binding": "packages/fabric/soc/fabric/dma_control.xdl:62:50: E_PORT: soc$devices$$board_io has no input tx_ready binding station.machine.control.peripheral to soc$devices$$board_io (packages/devices/soc/devices/board_io.xdl:4:8) in soc$fabric$$dma_control {} in instance station.machine.control called from packages/fabric/soc/fabric/dma_soc.xdl:226:14 (end column 58)",
+      "verilog_line": 1438,
+      "xdl_line": 56
+    },
+    "event_count": 24001,
+    "pins": {
+      "done": 15111,
+      "gpio": [
+        285,
+        313
+      ],
+      "starts": [
+        15013,
+        15973,
+        16933,
+        17893,
+        18853
+      ],
+      "watchdog": [
+        197,
+        199
+      ]
+    },
+    "ram_scan_words": 256,
+    "receiver": {
+      "bytes_hex": "a5e00dfc44",
+      "done": 15111,
+      "gpio": [
+        285,
+        313
+      ],
+      "monitor": [
+        "NODE read a5",
+        "NODE read e0",
+        "NODE read 0d",
+        "NODE read fc",
+        "NODE read 44",
+        "NODE store 00001004 44fc0de0",
+        "NODE store 00001008 00000001"
+      ],
+      "pico": "ef203c2b0a3fb793280f5114941416c425c5b461",
+      "revision": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+      "stalled_edges": 10,
+      "starts": [
+        15013,
+        15973,
+        16933,
+        17893,
+        18853
+      ],
+      "transfers": [
+        15941,
+        16901,
+        17861,
+        18821,
+        19781
+      ],
+      "watchdog": [
+        197,
+        199
+      ]
+    },
+    "report_reads": 64,
+    "restart": {
+      "accepted": 7,
+      "canceled": 1,
+      "destination_scan": 64,
+      "landed": 6,
+      "reset_event": 607,
+      "restart_retire_event": 618
+    },
+    "rom_scan_words": 256,
+    "scale": {
+      "children": 17,
+      "clocks": [
+        "sys_clk",
+        "io_clk"
+      ],
+      "ir_memory_bits": {
+        "ram": 8224,
+        "rom": 8192
+      },
+      "ir_nodes": 5053,
+      "ir_register_bits": 2349,
+      "ir_signals": 1370,
+      "library_keys": [
+        "soc.devices",
+        "soc.fabric",
+        "soc.link",
+        "soc.processor"
+      ],
+      "max_depth": 3,
+      "specializations_including_root": 18,
+      "xdl_files": 22,
+      "xdl_lines": 1765
+    }
+  }
+}

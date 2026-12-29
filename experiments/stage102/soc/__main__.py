@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 from ...mcu.audit import _equal
 from ...rv32.__main__ import run
+from .edits import project_edits
 from .evidence import MESSAGE, capture, inspect, interrupt_write
 from .project import ARGS, GROUPS, ROOTS, build, materialize
 from .receiver import receive
@@ -54,6 +55,7 @@ def replay(work, compiler, uart, pico):
         _equal("RTL vs interpreted pin transitions",
                {k: outside[k] for k in record["pins"]}, record["pins"])
         record["receiver"] = outside
+        record["edits"] = project_edits(compiler, probes, mode, rom, trace)
         result[mode] = record
     return result
 
