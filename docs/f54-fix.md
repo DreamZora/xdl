@@ -40,3 +40,9 @@ cmp "$work/locks.json" experiments/f54_fix/locks.json
 ```
 
 生产工程如需迁移，先在副本中明确替换目录、复核旧锁的差异，再生成新锁。切回时同时恢复库、工程与原锁。
+
+## 1.0.1 实包复验
+
+[1.0.1 回放归档](../experiments/f54_fix/results-1.0.1.json.gz)使用 `d01722c3` 的解包程序 `43575367` 和另建的 ORC 程序 `cabe2138`。正式工程包不含这两个组件，加载的库根依旧为仓库的 `experiments/stdlib`。控制组保留 1.0.0 发行时的未修复库。两个键各跑同样的 87 档、四种硬件输出与故障控制。[旧锁拒绝和恢复](../experiments/f54_fix/locks-1.0.1.json)使用同一份 1.0.1 正式程序重跑。除两份程序的摘要外，两轮结果逐字段一致。没有将实验组件计入正式兼容范围。
+
+在上面的完整复测命令中，`--compiler` 改为 1.0.1 的解包程序，`--orc` 指向配套构建，`--baseline` 保留 1.0.0 的库目录。在独立工作目录生成两份新记录，分别与 `results-1.0.1.json.gz` 和 `locks-1.0.1.json` 比对。在仓库根执行 `python3 -m unittest discover -s experiments/f54_fix -t .` 可核对两轮归档、错误程序和缺失配置等反例。
