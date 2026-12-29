@@ -1,0 +1,8 @@
+import demo.words
+module display(in clk: clock, in rst: bit, in addr: uint[2], out q: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        inst mem = Rom(clk = clk, rst = rst, addr = addr)
+        inst stage = words.tap({{stage}})
+        drive q = stage.q
+    }
+}

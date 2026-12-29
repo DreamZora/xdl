@@ -1,0 +1,14 @@
+{
+  "top": "display",
+  "views": {
+    "send": {
+      "side": "left", "definition": "Rom", "interface": "Line",
+      "pins": {"value": "q"}
+    },
+    "receive": {
+      "side": "right", "definition": "demo$words$$tap", "interface": "Line",
+      "pins": {"value": "value"}
+    }
+  },
+  "links": [["mem.send", "stage.receive"]]
+}
