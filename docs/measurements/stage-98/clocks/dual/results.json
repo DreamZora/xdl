@@ -1,0 +1,428 @@
+{
+  "device": {
+    "feedback": [
+      {
+        "driver": "d_SB_LUT4_I1_LC",
+        "endpoints": [
+          {
+            "cell": "d_SB_LUT4_I1_1_LC",
+            "delay": [
+              1.4359999895095825,
+              1.4359999895095825
+            ],
+            "event": "posedge clk$SB_IO_IN_$glb_clk",
+            "port": "I3"
+          }
+        ],
+        "event": "negedge clk$SB_IO_IN_$glb_clk",
+        "net": "down",
+        "port": "O",
+        "sources": [
+          "top.v:3.14-3.18"
+        ]
+      },
+      {
+        "driver": "d_SB_LUT4_I1_1_LC",
+        "endpoints": [
+          {
+            "cell": "d_SB_LUT4_I1_LC",
+            "delay": [
+              1.4359999895095825,
+              1.4359999895095825
+            ],
+            "event": "negedge clk$SB_IO_IN_$glb_clk",
+            "port": "I3"
+          }
+        ],
+        "event": "posedge clk$SB_IO_IN_$glb_clk",
+        "net": "up",
+        "port": "O",
+        "sources": [
+          "top.v:3.10-3.12"
+        ]
+      }
+    ],
+    "fmax_mhz": {
+      "clk$SB_IO_IN_$glb_clk": {
+        "achieved": 341.76348876953125,
+        "constraint": 25
+      }
+    },
+    "mapped": {
+      "SB_DFFE": 1,
+      "SB_DFFNE": 1,
+      "SB_LUT4": 4
+    },
+    "seed": 41,
+    "target": "hx1k-tq144",
+    "utilization": {
+      "ICESTORM_LC": {
+        "available": 1280,
+        "used": 6
+      },
+      "ICESTORM_PLL": {
+        "available": 1,
+        "used": 0
+      },
+      "ICESTORM_RAM": {
+        "available": 16,
+        "used": 0
+      },
+      "SB_GB": {
+        "available": 8,
+        "used": 1
+      },
+      "SB_IO": {
+        "available": 112,
+        "used": 5
+      },
+      "SB_WARMBOOT": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "worst_internal": {
+      "from": "negedge clk$SB_IO_IN_$glb_clk",
+      "path": [
+        {
+          "delay": 0.5400000214576721,
+          "from": {
+            "cell": "d_SB_LUT4_I1_LC",
+            "loc": [
+              12,
+              16
+            ],
+            "port": "O"
+          },
+          "to": {
+            "cell": "d_SB_LUT4_I1_LC",
+            "loc": [
+              12,
+              16
+            ],
+            "port": "O"
+          },
+          "type": "clk-to-q"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "d_SB_LUT4_I1_LC",
+            "loc": [
+              12,
+              16
+            ],
+            "port": "O"
+          },
+          "net": "down",
+          "sources": [
+            "top.v:3.14-3.18"
+          ],
+          "to": {
+            "cell": "d_SB_LUT4_I1_1_LC",
+            "loc": [
+              11,
+              16
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.33500000834465027,
+          "from": {
+            "cell": "d_SB_LUT4_I1_1_LC",
+            "loc": [
+              11,
+              16
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "d_SB_LUT4_I1_1_LC",
+            "loc": [
+              11,
+              16
+            ],
+            "port": "I3"
+          },
+          "type": "setup"
+        }
+      ],
+      "to": "posedge clk$SB_IO_IN_$glb_clk"
+    }
+  },
+  "initial_clk_0": {
+    "behavior.sv": {
+      "active": {
+        "EdgeSample": 1
+      },
+      "checked": 131,
+      "cold": "xx",
+      "differences": 0,
+      "first_error": null
+    },
+    "behavior.v": {
+      "active": {
+        "EdgeSample": 1
+      },
+      "checked": 131,
+      "cold": "xx",
+      "differences": 0,
+      "first_error": null
+    },
+    "decoded.v": {
+      "active": {
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "independent.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 12,
+      "first_error": {
+        "event": 63,
+        "expected": "1",
+        "inputs": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "observed": "0"
+      }
+    },
+    "interpreter": {
+      "checked": 131,
+      "engine": "interpreter",
+      "events": 131,
+      "status": "ok"
+    },
+    "mapped.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "SB_LUT4": 4,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "masked_reset.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 8,
+      "first_error": {
+        "event": 70,
+        "expected": "0",
+        "inputs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "observed": "1"
+      }
+    },
+    "routed.v": {
+      "active": {
+        "ICESTORM_LC": 6,
+        "SB_GB": 1,
+        "SB_IO": 5,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "top.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    }
+  },
+  "initial_clk_1": {
+    "behavior.sv": {
+      "active": {
+        "EdgeSample": 1
+      },
+      "checked": 131,
+      "cold": "xx",
+      "differences": 0,
+      "first_error": null
+    },
+    "behavior.v": {
+      "active": {
+        "EdgeSample": 1
+      },
+      "checked": 131,
+      "cold": "xx",
+      "differences": 0,
+      "first_error": null
+    },
+    "decoded.v": {
+      "active": {
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "independent.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 12,
+      "first_error": {
+        "event": 63,
+        "expected": "1",
+        "inputs": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "observed": "0"
+      }
+    },
+    "interpreter": {
+      "checked": 131,
+      "engine": "interpreter",
+      "events": 131,
+      "status": "ok"
+    },
+    "mapped.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "SB_LUT4": 4,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "masked_reset.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 8,
+      "first_error": {
+        "event": 70,
+        "expected": "0",
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": "1"
+      }
+    },
+    "routed.v": {
+      "active": {
+        "ICESTORM_LC": 6,
+        "SB_GB": 1,
+        "SB_IO": 5,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    },
+    "top.v": {
+      "active": {
+        "SB_DFFE": 1,
+        "SB_DFFNE": 1,
+        "dual_sample": 1
+      },
+      "checked": 129,
+      "cold": "00",
+      "differences": 0,
+      "first_error": null
+    }
+  },
+  "near_misses": {
+    "? sample : d": "E_DUAL: 6:30: expected enable ? d : held state",
+    "bit = 1": "E_DUAL: 5:27: expected a one-bit register with reset value 0",
+    "drive q = d": "E_DUAL: 7:19: expected q driven directly by the register",
+    "falling": "E_DUAL: 4:10: expected both(clk), synchronous active-low rst_n",
+    "high": "E_DUAL: 4:10: expected both(clk), synchronous active-low rst_n"
+  },
+  "proof": {
+    "decoded.v": {
+      "induction_length": 1,
+      "seq": 2
+    },
+    "mapped.v": {
+      "induction_length": 1,
+      "seq": 2
+    },
+    "masked_reset": {
+      "event": 5,
+      "expected": "0",
+      "inputs": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "observed": "1"
+    },
+    "witness": {
+      "checked": 5,
+      "engine": "interpreter",
+      "events": 5,
+      "status": "ok"
+    }
+  },
+  "rejected": {
+    "declaration": "bindings.reg: E_BIND: invalid edge, reset polarity or priority",
+    "gates": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge state has no synthesizable RTLIL mapping (end column 14)",
+    "ice40_binding": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)",
+    "ice40_sv": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)",
+    "ice40_v": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)",
+    "rtlil": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge state has no synthesizable RTLIL mapping (end column 14)",
+    "sv": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)",
+    "v": "examples/clocks/both.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
