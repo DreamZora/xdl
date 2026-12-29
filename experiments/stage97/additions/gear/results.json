@@ -1,0 +1,830 @@
+{
+  "errors": {
+    "unbound": "<gear>/packetizer.xdl:1:8: E_IMPORT: unbound library trial.streams. Supply --library trial.streams=FILE (end column 21)",
+    "zero_in": "<gear>/packetizer.xdl:4:19: E_PARAM: expected positive I, got 0 (default 3) in packetizer {} (end column 20)",
+    "zero_out": "<gear>/packetizer.xdl:4:31: E_PARAM: expected positive O, got 0 (default 8) in packetizer {\"I\": 3} (end column 32)",
+    "reset_data": "<work>/lib/trial/gearbox.xdl:19:22: E_RESET: reset used as data in trial$streams$$gearbox {\"I\": 3, \"O\": 8} in instance packetizer.packer called from <gear>/packetizer.xdl:11:14 (end column 25)"
+  },
+  "cases": {
+    "1-1": {
+      "params": {
+        "I": 1,
+        "O": 1
+      },
+      "counts": {
+        "accepted_bits": 608,
+        "delivered_bits": 605,
+        "cancelled_bits": 3,
+        "tails": 112,
+        "partial": 0,
+        "replace": 96,
+        "stalls": 188,
+        "peak_bits": 1
+      },
+      "samples": 903,
+      "698104c8": {
+        "v": {
+          "flops": 3,
+          "combinational": 18,
+          "depth": 7,
+          "ready_depth": 4
+        },
+        "sv": {
+          "flops": 3,
+          "combinational": 18,
+          "depth": 7,
+          "ready_depth": 4
+        },
+        "rtlil": {
+          "flops": 3,
+          "combinational": 18,
+          "depth": 7,
+          "ready_depth": 4
+        },
+        "gates": {
+          "flops": 3,
+          "combinational": 18,
+          "depth": 7,
+          "ready_depth": 4
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 3,
+          "combinational": 17,
+          "depth": 6,
+          "ready_depth": 2
+        },
+        "sv": {
+          "flops": 3,
+          "combinational": 17,
+          "depth": 6,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "flops": 3,
+          "combinational": 17,
+          "depth": 6,
+          "ready_depth": 2
+        },
+        "gates": {
+          "flops": 3,
+          "combinational": 17,
+          "depth": 6,
+          "ready_depth": 2
+        }
+      }
+    },
+    "1-8": {
+      "params": {
+        "I": 1,
+        "O": 8
+      },
+      "counts": {
+        "accepted_bits": 710,
+        "delivered_bits": 704,
+        "cancelled_bits": 6,
+        "tails": 119,
+        "partial": 111,
+        "replace": 107,
+        "stalls": 37,
+        "peak_bits": 8
+      },
+      "samples": 907,
+      "698104c8": {
+        "v": {
+          "flops": 13,
+          "combinational": 103,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "sv": {
+          "flops": 13,
+          "combinational": 103,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "rtlil": {
+          "flops": 13,
+          "combinational": 103,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "gates": {
+          "flops": 13,
+          "combinational": 118,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 13,
+          "combinational": 94,
+          "depth": 14,
+          "ready_depth": 2
+        },
+        "sv": {
+          "flops": 13,
+          "combinational": 94,
+          "depth": 14,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "flops": 13,
+          "combinational": 94,
+          "depth": 14,
+          "ready_depth": 2
+        },
+        "gates": {
+          "flops": 13,
+          "combinational": 103,
+          "depth": 13,
+          "ready_depth": 2
+        }
+      }
+    },
+    "8-1": {
+      "params": {
+        "I": 8,
+        "O": 1
+      },
+      "counts": {
+        "accepted_bits": 720,
+        "delivered_bits": 704,
+        "cancelled_bits": 16,
+        "tails": 14,
+        "partial": 0,
+        "replace": 13,
+        "stalls": 199,
+        "peak_bits": 8
+      },
+      "samples": 911,
+      "698104c8": {
+        "v": {
+          "flops": 13,
+          "combinational": 65,
+          "depth": 21,
+          "ready_depth": 9
+        },
+        "sv": {
+          "flops": 13,
+          "combinational": 65,
+          "depth": 21,
+          "ready_depth": 9
+        },
+        "rtlil": {
+          "flops": 13,
+          "combinational": 65,
+          "depth": 21,
+          "ready_depth": 9
+        },
+        "gates": {
+          "flops": 13,
+          "combinational": 68,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 13,
+          "combinational": 52,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "sv": {
+          "flops": 13,
+          "combinational": 52,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "flops": 13,
+          "combinational": 52,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "gates": {
+          "flops": 13,
+          "combinational": 60,
+          "depth": 13,
+          "ready_depth": 3
+        }
+      }
+    },
+    "3-8": {
+      "params": {
+        "I": 3,
+        "O": 8
+      },
+      "counts": {
+        "accepted_bits": 1989,
+        "delivered_bits": 1978,
+        "cancelled_bits": 11,
+        "tails": 116,
+        "partial": 108,
+        "replace": 101,
+        "stalls": 94,
+        "peak_bits": 10
+      },
+      "samples": 907,
+      "698104c8": {
+        "v": {
+          "flops": 15,
+          "combinational": 119,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "sv": {
+          "flops": 15,
+          "combinational": 119,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "rtlil": {
+          "flops": 15,
+          "combinational": 119,
+          "depth": 15,
+          "ready_depth": 4
+        },
+        "gates": {
+          "flops": 15,
+          "combinational": 133,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 15,
+          "combinational": 108,
+          "depth": 15,
+          "ready_depth": 2
+        },
+        "sv": {
+          "flops": 15,
+          "combinational": 108,
+          "depth": 15,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "flops": 15,
+          "combinational": 108,
+          "depth": 15,
+          "ready_depth": 2
+        },
+        "gates": {
+          "flops": 15,
+          "combinational": 116,
+          "depth": 13,
+          "ready_depth": 2
+        }
+      }
+    },
+    "8-3": {
+      "params": {
+        "I": 8,
+        "O": 3
+      },
+      "counts": {
+        "accepted_bits": 2112,
+        "delivered_bits": 2089,
+        "cancelled_bits": 23,
+        "tails": 44,
+        "partial": 31,
+        "replace": 43,
+        "stalls": 200,
+        "peak_bits": 10
+      },
+      "samples": 920,
+      "698104c8": {
+        "v": {
+          "flops": 15,
+          "combinational": 124,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "sv": {
+          "flops": 15,
+          "combinational": 124,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "rtlil": {
+          "flops": 15,
+          "combinational": 124,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "gates": {
+          "flops": 15,
+          "combinational": 132,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 15,
+          "combinational": 104,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "sv": {
+          "flops": 15,
+          "combinational": 104,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "flops": 15,
+          "combinational": 104,
+          "depth": 15,
+          "ready_depth": 3
+        },
+        "gates": {
+          "flops": 15,
+          "combinational": 112,
+          "depth": 13,
+          "ready_depth": 3
+        }
+      }
+    },
+    "5-7": {
+      "params": {
+        "I": 5,
+        "O": 7
+      },
+      "counts": {
+        "accepted_bits": 2945,
+        "delivered_bits": 2927,
+        "cancelled_bits": 18,
+        "tails": 107,
+        "partial": 101,
+        "replace": 99,
+        "stalls": 147,
+        "peak_bits": 11
+      },
+      "samples": 908,
+      "698104c8": {
+        "v": {
+          "flops": 16,
+          "combinational": 133,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "sv": {
+          "flops": 16,
+          "combinational": 133,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "rtlil": {
+          "flops": 16,
+          "combinational": 133,
+          "depth": 19,
+          "ready_depth": 8
+        },
+        "gates": {
+          "flops": 16,
+          "combinational": 139,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 16,
+          "combinational": 117,
+          "depth": 16,
+          "ready_depth": 2
+        },
+        "sv": {
+          "flops": 16,
+          "combinational": 117,
+          "depth": 16,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "flops": 16,
+          "combinational": 117,
+          "depth": 16,
+          "ready_depth": 2
+        },
+        "gates": {
+          "flops": 16,
+          "combinational": 120,
+          "depth": 13,
+          "ready_depth": 2
+        }
+      }
+    },
+    "17-5": {
+      "params": {
+        "I": 17,
+        "O": 5
+      },
+      "counts": {
+        "accepted_bits": 3570,
+        "delivered_bits": 3536,
+        "cancelled_bits": 34,
+        "tails": 35,
+        "partial": 30,
+        "replace": 34,
+        "stalls": 197,
+        "peak_bits": 21
+      },
+      "samples": 927,
+      "698104c8": {
+        "v": {
+          "flops": 27,
+          "combinational": 244,
+          "depth": 25,
+          "ready_depth": 11
+        },
+        "sv": {
+          "flops": 27,
+          "combinational": 244,
+          "depth": 25,
+          "ready_depth": 11
+        },
+        "rtlil": {
+          "flops": 27,
+          "combinational": 244,
+          "depth": 25,
+          "ready_depth": 11
+        },
+        "gates": {
+          "flops": 27,
+          "combinational": 245,
+          "depth": 15,
+          "ready_depth": 7
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 27,
+          "combinational": 204,
+          "depth": 19,
+          "ready_depth": 3
+        },
+        "sv": {
+          "flops": 27,
+          "combinational": 204,
+          "depth": 19,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "flops": 27,
+          "combinational": 204,
+          "depth": 19,
+          "ready_depth": 3
+        },
+        "gates": {
+          "flops": 27,
+          "combinational": 201,
+          "depth": 13,
+          "ready_depth": 3
+        }
+      }
+    },
+    "65-9": {
+      "params": {
+        "I": 65,
+        "O": 9
+      },
+      "counts": {
+        "accepted_bits": 6435,
+        "delivered_bits": 6320,
+        "cancelled_bits": 115,
+        "tails": 18,
+        "partial": 18,
+        "replace": 17,
+        "stalls": 195,
+        "peak_bits": 73
+      },
+      "samples": 917,
+      "698104c8": {
+        "v": {
+          "flops": 81,
+          "combinational": 835,
+          "depth": 29,
+          "ready_depth": 13
+        },
+        "sv": {
+          "flops": 81,
+          "combinational": 835,
+          "depth": 29,
+          "ready_depth": 13
+        },
+        "rtlil": {
+          "flops": 81,
+          "combinational": 835,
+          "depth": 29,
+          "ready_depth": 13
+        },
+        "gates": {
+          "flops": 81,
+          "combinational": 829,
+          "depth": 18,
+          "ready_depth": 8
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 81,
+          "combinational": 615,
+          "depth": 22,
+          "ready_depth": 3
+        },
+        "sv": {
+          "flops": 81,
+          "combinational": 615,
+          "depth": 22,
+          "ready_depth": 3
+        },
+        "rtlil": {
+          "flops": 81,
+          "combinational": 615,
+          "depth": 22,
+          "ready_depth": 3
+        },
+        "gates": {
+          "flops": 81,
+          "combinational": 606,
+          "depth": 16,
+          "ready_depth": 3
+        }
+      }
+    },
+    "7-65": {
+      "params": {
+        "I": 7,
+        "O": 65
+      },
+      "counts": {
+        "accepted_bits": 4830,
+        "delivered_bits": 4781,
+        "cancelled_bits": 49,
+        "tails": 122,
+        "partial": 122,
+        "replace": 111,
+        "stalls": 46,
+        "peak_bits": 70
+      },
+      "samples": 910,
+      "698104c8": {
+        "v": {
+          "flops": 79,
+          "combinational": 629,
+          "depth": 27,
+          "ready_depth": 12
+        },
+        "sv": {
+          "flops": 79,
+          "combinational": 629,
+          "depth": 27,
+          "ready_depth": 12
+        },
+        "rtlil": {
+          "flops": 79,
+          "combinational": 629,
+          "depth": 27,
+          "ready_depth": 12
+        },
+        "gates": {
+          "flops": 79,
+          "combinational": 620,
+          "depth": 18,
+          "ready_depth": 8
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 79,
+          "combinational": 614,
+          "depth": 24,
+          "ready_depth": 2
+        },
+        "sv": {
+          "flops": 79,
+          "combinational": 614,
+          "depth": 24,
+          "ready_depth": 2
+        },
+        "rtlil": {
+          "flops": 79,
+          "combinational": 614,
+          "depth": 24,
+          "ready_depth": 2
+        },
+        "gates": {
+          "flops": 79,
+          "combinational": 608,
+          "depth": 18,
+          "ready_depth": 2
+        }
+      }
+    },
+    "serial_loop": {
+      "params": {
+        "W": 8
+      },
+      "counts": {
+        "accepted_bits": 880,
+        "delivered_bits": 856,
+        "cancelled_bits": 24,
+        "tails": 24,
+        "partial": 0,
+        "replace": 0,
+        "stalls": 43,
+        "peak_bits": 16
+      },
+      "samples": 915,
+      "698104c8": {
+        "v": {
+          "flops": 26,
+          "combinational": 165,
+          "depth": 22,
+          "ready_depth": 13
+        },
+        "sv": {
+          "flops": 26,
+          "combinational": 165,
+          "depth": 22,
+          "ready_depth": 13
+        },
+        "rtlil": {
+          "flops": 26,
+          "combinational": 165,
+          "depth": 22,
+          "ready_depth": 13
+        },
+        "gates": {
+          "flops": 26,
+          "combinational": 183,
+          "depth": 22,
+          "ready_depth": 14
+        }
+      },
+      "selected": {
+        "v": {
+          "flops": 26,
+          "combinational": 143,
+          "depth": 16,
+          "ready_depth": 5
+        },
+        "sv": {
+          "flops": 26,
+          "combinational": 143,
+          "depth": 16,
+          "ready_depth": 5
+        },
+        "rtlil": {
+          "flops": 26,
+          "combinational": 143,
+          "depth": 16,
+          "ready_depth": 5
+        },
+        "gates": {
+          "flops": 26,
+          "combinational": 160,
+          "depth": 14,
+          "ready_depth": 5
+        }
+      }
+    }
+  },
+  "faults": {
+    "serial_grounded": {
+      "differences": {
+        "data_out": {
+          "first": 24,
+          "expected": "01110000",
+          "observed": "00000000",
+          "events": 298,
+          "bits": 1174
+        }
+      },
+      "mapped_cold": {
+        "v": {
+          "data_out": "00000000"
+        },
+        "sv": {
+          "data_out": "00000000"
+        },
+        "rtlil": {
+          "data_out": "00000000"
+        },
+        "gates": {
+          "data_out": "00000000"
+        }
+      }
+    },
+    "wrong_head": {
+      "differences": {
+        "data_out": {
+          "first": 12,
+          "expected": "00000100",
+          "observed": "00000010",
+          "events": 750,
+          "bits": 2604
+        }
+      },
+      "mapped_cold": {}
+    },
+    "tail_lost": {
+      "differences": {
+        "ready_in": {
+          "first": 4,
+          "expected": "0",
+          "observed": "1",
+          "events": 176,
+          "bits": 176
+        },
+        "valid_out": {
+          "first": 4,
+          "expected": "1",
+          "observed": "0",
+          "events": 616,
+          "bits": 616
+        },
+        "count_out": {
+          "first": 4,
+          "expected": "0011",
+          "observed": "0000",
+          "events": 732,
+          "bits": 1098
+        },
+        "last_out": {
+          "first": 4,
+          "expected": "1",
+          "observed": "0",
+          "events": 316,
+          "bits": 316
+        },
+        "data_out": {
+          "first": 12,
+          "expected": "00000100",
+          "observed": "00000000",
+          "events": 880,
+          "bits": 3080
+        }
+      },
+      "mapped_cold": {}
+    },
+    "early_pop": {
+      "differences": {
+        "ready_in": {
+          "first": 184,
+          "expected": "0",
+          "observed": "1",
+          "events": 135,
+          "bits": 135
+        },
+        "valid_out": {
+          "first": 184,
+          "expected": "1",
+          "observed": "0",
+          "events": 278,
+          "bits": 278
+        },
+        "data_out": {
+          "first": 184,
+          "expected": "11011000",
+          "observed": "00000000",
+          "events": 330,
+          "bits": 1174
+        },
+        "count_out": {
+          "first": 184,
+          "expected": "1000",
+          "observed": "0000",
+          "events": 324,
+          "bits": 446
+        },
+        "last_out": {
+          "first": 198,
+          "expected": "1",
+          "observed": "0",
+          "events": 112,
+          "bits": 112
+        }
+      },
+      "mapped_cold": {}
+    },
+    "lost_replace": {
+      "differences": {
+        "data_out": {
+          "first": 12,
+          "expected": "00000100",
+          "observed": "00000000",
+          "events": 530,
+          "bits": 936
+        }
+      },
+      "mapped_cold": {}
+    }
+  }
+}

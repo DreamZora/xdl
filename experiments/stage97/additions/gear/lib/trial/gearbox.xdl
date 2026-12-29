@@ -17,10 +17,18 @@ module gearbox[I: pos = 3, O: pos = 8](
 
         let full_word = used >= O
         let valid = full_word | ending
-        let final_word = ending & (used <= O)
+        let fits = used <= O
+        let final_word = ending & fits
         let pop = valid & ready_out
         let left = pop ? (full_word ? used -% O : 0) : used
-        let ready = (left < O) & (!ending | (final_word & pop))
+        // Room after a pop requires used - O < O. Precompute that
+        // threshold, keeping subtraction off the backpressure path.
+        if I <= O {
+            let room = !full_word | ready_out
+        } else {
+            let room = !full_word | ((used <= 2 * O - 1) & ready_out)
+        }
+        let ready = ending ? (fits & ready_out) : room
         let push = valid_in & ready
 
         // Bits above 'used' stay zero. Shift once on delivery and append
@@ -30,7 +38,9 @@ module gearbox[I: pos = 3, O: pos = 8](
             let appended = data_in
         } else {
             let pad: uint[O - 1] = 0
-            let appended = kept | shl(cat(pad, data_in), left)
+            // A push implies left < O.
+            let offset = slice(left, bits(O - 1) - 1, 0)
+            let appended = kept | shl(cat(pad, data_in), offset)
         }
         next buffer = push ? appended : kept
         next used = push ? left +% I : left
@@ -40,6 +50,6 @@ module gearbox[I: pos = 3, O: pos = 8](
         drive valid_out = valid
         drive data_out = valid ? slice(buffer, O - 1, 0) : 0
         drive count_out = valid ? (full_word ? O : slice(used, bits(O) - 1, 0)) : 0
-        drive last_out = valid & final_word
+        drive last_out = final_word
     }
 }
