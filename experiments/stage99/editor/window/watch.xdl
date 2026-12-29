@@ -1,0 +1,16 @@
+module watch[N: pos = 2](in clk: clock, in rst: bit, in samples: uint[3 * N], in valid: bit, out trip: bit) {
+    sync rising(clk) reset high(rst) {
+        reg latched: bit = 0
+        // limit is checked independently on each channel.
+        for i in N {
+            inst probe[i] = limit[W = 3](src.value = slice(samples, 3 * i + 2, 3 * i))
+            if i == 0 {
+                let any_high[i] = probe[i].hit
+            } else {
+                let any_high[i] = any_high[i - 1] | probe[i].hit
+            }
+        }
+        next latched = valid & any_high[N - 1]
+        drive trip = latched
+    }
+}

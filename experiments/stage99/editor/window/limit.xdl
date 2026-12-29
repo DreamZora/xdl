@@ -1,0 +1,7 @@
+module limit[W: pos = 3](sink src: Sample, out hit: bit) where W >= 3 {
+    struct Reading { level: uint[W] }
+    interface Sample { out value: uint[W] }
+    let check: Reading = Reading(level = src.value)
+    // limit : 数值下界
+    drive hit = check.level >= 5
+}
