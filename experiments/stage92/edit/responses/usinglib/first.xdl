@@ -1,0 +1,28 @@
+import std.numeric as Numeric
+import std.bits as Bits
+import std.queues as Queues
+
+module PatchPipe(
+    in clk:clock, in rst:bit, in advance:bit, in accept:bit,
+    in raw:uint[10], in old:uint[8], in mask:uint[8],
+    out valid:bit, out word:uint[8], out changed:bit, out inexact:bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst scale = Numeric.XRoundEven[W = 10, F = 3](data_in = raw)
+        inst patch = Bits.XMaskMerge[W = 8](
+            prior = old, replacement = scale.rounded, mask = mask
+        )
+
+        let payload = cat(cat(scale.inexact, patch.changed), patch.merged)
+        inst pipe = Queues.XDelay[W = 10, N = 3](
+            clk = clk, rst = rst, advance = advance,
+            valid_in = accept, data_in = payload
+        )
+
+        let result = pipe.valid_out ? pipe.data_out : 0
+        drive valid = pipe.valid_out
+        drive word = slice(result, 7, 0)
+        drive changed = bit_at(result, 8)
+        drive inexact = bit_at(result, 9)
+    }
+}

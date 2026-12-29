@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"advance":1,"accept_data":1,"raw":511,"old":255,"mask":0}}
+{"inputs":{"rst":0,"advance":1,"accept_data":1,"raw":511,"old":0,"mask":255}}
+{"inputs":{"rst":0,"advance":1,"accept_data":0,"raw":1,"old":0,"mask":255}}
+{"inputs":{"rst":0,"advance":1,"accept_data":0,"raw":0,"old":0,"mask":255}}

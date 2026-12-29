@@ -1,0 +1,55 @@
+module PatchPipe(  // xdl:target/stage92/manual/final.xdl:1:8
+    input wire clk,  // xdl:2:8
+    input wire rst,  // xdl:2:22
+    input wire advance,  // xdl:2:34
+    input wire accept_data,  // xdl:2:50
+    input wire [9:0] raw,  // xdl:3:8
+    input wire [7:0] old,  // xdl:3:25
+    input wire [7:0] mask,  // xdl:3:41
+    output wire valid,  // xdl:4:9
+    output wire [7:0] word,  // xdl:4:24
+    output wire changed,  // xdl:4:42
+    output wire inexact  // xdl:4:59
+);
+    reg [10:0] stage1;  // xdl:7:13
+    reg [10:0] stage2;  // xdl:8:13
+    reg [10:0] stage3;  // xdl:9:13
+    wire [7:0] quotient;  // xdl:12:13
+    wire [2:0] rem;  // xdl:13:13
+    wire up;  // xdl:14:13
+    wire [7:0] rounded;  // xdl:15:13
+    wire [7:0] merged;  // xdl:16:13
+    wire [1:0] flags;  // xdl:17:13
+    wire [10:0] token;  // xdl:18:13
+    wire quotient$bit = (raw >> 9);  // xdl:12:28
+    wire [6:0] quotient$slice = (raw >> 3);  // xdl:12:44
+    wire [2:0] rem$slice = (raw >> 0);  // xdl:13:19
+    wire up$bit = (quotient >> 0);  // xdl:14:44
+    wire [7:0] rounded$add = (quotient + 8'd1);  // xdl:15:37
+    wire valid$bit = (stage3 >> 10);  // xdl:23:23
+    wire [7:0] word$slice = (stage3 >> 2);  // xdl:24:22
+    wire changed$bit = (stage3 >> 1);  // xdl:25:25
+    wire inexact$bit = (stage3 >> 0);  // xdl:26:25
+    assign quotient = {quotient$bit, quotient$slice};  // xdl:12:24
+    assign rem = rem$slice;  // xdl:13:19
+    assign up = ((rem > 3'd4) | ((rem == 3'd4) & up$bit));  // xdl:14:28
+    assign rounded = (up ? rounded$add : quotient);  // xdl:15:26
+    assign merged = (old ^ ((old ^ rounded) & mask));  // xdl:16:26
+    assign flags = {(merged != old), (rem != 3'd0)};  // xdl:17:21
+    assign token = {accept_data, {merged, flags}};  // xdl:18:21
+    assign valid = valid$bit;  // xdl:23:23
+    assign word = word$slice;  // xdl:24:22
+    assign changed = changed$bit;  // xdl:25:25
+    assign inexact = inexact$bit;  // xdl:26:25
+    always @(posedge clk) begin  // xdl:6:10
+        if (rst) begin
+            stage1 <= 11'd0;  // xdl:7:32
+            stage2 <= 11'd0;  // xdl:8:32
+            stage3 <= 11'd0;  // xdl:9:32
+        end else begin
+            stage1 <= (advance ? (accept_data ? token : 11'd0) : stage1);  // xdl:20:31
+            stage2 <= (advance ? stage1 : stage2);  // xdl:21:31
+            stage3 <= (advance ? stage2 : stage3);  // xdl:22:31
+        end
+    end
+endmodule

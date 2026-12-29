@@ -1,0 +1,29 @@
+from pathlib import Path
+import json
+import random
+
+rng = random.Random(9240)
+zero = dict(valid=0, word=0, inexact=0, changed=0)
+stages = [zero] * 3
+def event(rst=0, advance=1, accept_data=1, raw=0, old=0, mask=255):
+    inputs = locals().copy()
+    if rst:
+        stages[:] = [zero] * 3
+    elif advance:
+        signed = raw if raw < 512 else raw - 1024
+        replace = round(signed / 8) % 256
+        word = (replace & mask) | (old & ~mask)
+        chunk = dict(valid=1,word=word,changed=int(word != old),inexact=int(signed % 8 != 0))
+        stages.pop()
+        stages.insert(0, chunk if accept_data else zero)
+    print(json.dumps(dict(inputs=inputs, expect=stages[-1])))
+event(1,0)
+for mask in (255, 170, 85, 0):
+    for raw in range(1024):
+        event(raw=raw,old=rng.randrange(256),mask=mask)
+for _ in range(3):
+    event(accept_data=0)
+for _ in range(3072):
+    event(int(rng.random() < 0.05),rng.randrange(2),rng.randrange(2),rng.randrange(1024), rng.randrange(256), rng.randrange(256))
+for _ in range(3):
+    event(accept_data=0)

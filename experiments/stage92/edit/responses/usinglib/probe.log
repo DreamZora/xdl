@@ -1,0 +1,1 @@
+target/stage92/usinglib/final.xdl:5:8: E_VECTOR: sample 1: unknown field `rst`, expected one of `inputs`, `before`, `expect` at line 1 column 6 (end column 17)

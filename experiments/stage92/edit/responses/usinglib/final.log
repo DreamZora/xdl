@@ -1,0 +1,104 @@
+module std$numeric$$XRoundEven$W$10$F$3(  // xdl:experiments/stage92/candidate/std/XRoundEven.xdl:3:8
+    input wire [9:0] data_in,  // xdl:4:8
+    output wire [7:0] rounded,  // xdl:4:30
+    output wire inexact  // xdl:4:60
+);
+    wire [6:0] whole;  // xdl:8:9
+    wire [7:0] wide;  // xdl:9:9
+    wire [2:0] fraction;  // xdl:10:9
+    wire guard;  // xdl:11:9
+    wire sticky;  // xdl:13:9
+    wire up;  // xdl:14:9
+    wire [6:0] whole$slice = (data_in >> 3);  // xdl:8:17
+    wire wide$bit = (data_in >> 9);  // xdl:9:20
+    wire [2:0] fraction$slice = (data_in >> 0);  // xdl:10:20
+    wire guard$bit = (data_in >> 2);  // xdl:11:17
+    wire [2:0] sticky$add = (fraction + fraction);  // xdl:13:28
+    wire up$bit = (whole >> 0);  // xdl:14:32
+    wire [7:0] rounded$add = (wide + 8'd1);  // xdl:15:31
+    assign whole = whole$slice;  // xdl:8:17
+    assign wide = {wide$bit, whole};  // xdl:9:16
+    assign fraction = fraction$slice;  // xdl:10:20
+    assign guard = guard$bit;  // xdl:11:17
+    assign sticky = (sticky$add != 3'd0);  // xdl:13:41
+    assign up = (guard & (sticky | up$bit));  // xdl:14:20
+    assign rounded = (up ? rounded$add : wide);  // xdl:15:24
+    assign inexact = (fraction != 3'd0);  // xdl:16:30
+endmodule
+module std$bits$$XMaskMerge$W$8(  // xdl:experiments/stage92/candidate/std/XMaskMerge.xdl:2:8
+    input wire [7:0] prior,  // xdl:3:8
+    input wire [7:0] replacement,  // xdl:3:27
+    input wire [7:0] mask,  // xdl:3:52
+    output wire [7:0] merged,  // xdl:4:9
+    output wire changed  // xdl:4:30
+);
+    wire [7:0] keep;  // xdl:9:9
+    wire [7:0] delta;  // xdl:10:9
+    wire [7:0] keep$sub = ((mask & 8'd0) - 8'd1);  // xdl:9:35
+    assign keep = (mask ^ keep$sub);  // xdl:9:21
+    assign delta = ((prior ^ replacement) & mask);  // xdl:10:39
+    assign merged = ((prior & (keep | replacement)) | (replacement & mask));  // xdl:11:51
+    assign changed = (delta != 8'd0);  // xdl:12:27
+endmodule
+module std$queues$$XDelay$W$10$N$3(  // xdl:experiments/stage92/candidate/std/XDelay.xdl:3:8
+    input wire clk,  // xdl:4:8
+    input wire rst,  // xdl:4:23
+    input wire advance,  // xdl:4:36
+    input wire valid_in,  // xdl:5:8
+    input wire [9:0] data_in,  // xdl:5:26
+    output wire valid_out,  // xdl:6:9
+    output wire [9:0] data_out  // xdl:6:29
+);
+    reg [32:0] stages;  // xdl:12:13
+    wire [43:0] shifted;  // xdl:13:13
+    wire valid;  // xdl:14:13
+    wire valid$bit = (stages >> 32);  // xdl:14:21
+    wire [32:0] stages$slice = (shifted >> 0);  // xdl:15:33
+    wire [9:0] data_out$slice = (stages >> 22);  // xdl:17:34
+    assign shifted = {stages, {valid_in, data_in}};  // xdl:13:23
+    assign valid = valid$bit;  // xdl:14:21
+    assign valid_out = valid;  // xdl:16:27
+    assign data_out = (valid ? data_out$slice : 10'd0);  // xdl:17:32
+    always @(posedge clk) begin  // xdl:11:10
+        if (rst) begin
+            stages <= 33'd0;  // xdl:12:35
+        end else begin
+            stages <= (advance ? stages$slice : stages);  // xdl:15:31
+        end
+    end
+endmodule
+module PatchPipe(  // xdl:target/stage92/usinglib/final.xdl:5:8
+    input wire clk,  // xdl:6:8
+    input wire rst,  // xdl:6:22
+    input wire advance,  // xdl:6:34
+    input wire accept_data,  // xdl:6:50
+    input wire [9:0] raw,  // xdl:7:8
+    input wire [7:0] old,  // xdl:7:25
+    input wire [7:0] mask,  // xdl:7:41
+    output wire valid,  // xdl:8:9
+    output wire [7:0] word,  // xdl:8:24
+    output wire changed,  // xdl:8:42
+    output wire inexact  // xdl:8:59
+);
+    wire [7:0] scale$rounded;  // xdl:11:14
+    wire scale$inexact;  // xdl:11:14
+    wire [7:0] patch$merged;  // xdl:12:14
+    wire patch$changed;  // xdl:12:14
+    wire pipe$valid_out;  // xdl:17:14
+    wire [9:0] pipe$data_out;  // xdl:17:14
+    wire [9:0] payload;  // xdl:16:13
+    wire [9:0] result;  // xdl:22:13
+    wire [7:0] word$slice = (result >> 0);  // xdl:24:22
+    wire changed$bit = (result >> 8);  // xdl:25:25
+    wire inexact$bit = (result >> 9);  // xdl:26:25
+    assign payload = {{scale$inexact, patch$changed}, patch$merged};  // xdl:16:23
+    assign result = (pipe$valid_out ? pipe$data_out : 10'd0);  // xdl:22:37
+    std$numeric$$XRoundEven$W$10$F$3 scale(.data_in(raw), .inexact(scale$inexact), .rounded(scale$rounded));  // xdl:11:14
+    std$bits$$XMaskMerge$W$8 patch(.mask(mask), .prior(old), .replacement(scale$rounded), .changed(patch$changed), .merged(patch$merged));  // xdl:12:14
+    std$queues$$XDelay$W$10$N$3 pipe(.clk(clk), .rst(rst), .advance(advance), .data_in(payload), .valid_in(accept_data), .data_out(pipe$data_out), .valid_out(pipe$valid_out));  // xdl:17:14
+    assign valid = pipe$valid_out;  // xdl:23:28
+    assign word = word$slice;  // xdl:24:22
+    assign changed = changed$bit;  // xdl:25:25
+    assign inexact = inexact$bit;  // xdl:26:25
+endmodule
+experiments/stage92/candidate/std/XDelay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.XDelay {"N": 3, "W": 10} at PatchPipe.pipe is outside declared verification coverage (W == 8, N == 2)

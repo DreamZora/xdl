@@ -1,0 +1,28 @@
+module PatchPipe(
+    in clk:clock, in rst:bit, in advance:bit, in accept:bit,
+    in raw:uint[10], in old:uint[8], in mask:uint[8],
+    out valid:bit, out word:uint[8], out changed:bit, out inexact:bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg stage1: uint[11] = 0
+        reg stage2: uint[11] = 0
+        reg stage3: uint[11] = 0
+
+        // Signed floor quotient and nonnegative remainder, also for raw < 0.
+        let quotient = cat(bit_at(raw, 9), slice(raw, 9, 3))
+        let rem = slice(raw, 2, 0)
+        let up = (rem > 4) | ((rem == 4) & bit_at(quotient, 0))
+        let rounded = up ? quotient +% 1 : quotient
+        let merged = old ^ ((old ^ rounded) & mask)
+        let flags = cat(merged != old, rem != 0)
+        let token = cat(accept, cat(merged, flags))
+
+        next stage1 = advance ? (accept ? token : 0) : stage1
+        next stage2 = advance ? stage1 : stage2
+        next stage3 = advance ? stage2 : stage3
+        drive valid = bit_at(stage3, 10)
+        drive word = slice(stage3, 9, 2)
+        drive changed = bit_at(stage3, 1)
+        drive inexact = bit_at(stage3, 0)
+    }
+}

@@ -1,0 +1,26 @@
+import json
+import random
+from pathlib import Path
+random_inputs = random.Random(11411)
+zero = {"changed":0,"inexact":0,"valid":0,"word":0}
+q=[zero]*3
+with Path(__file__).with_name("probe.jsonl").open("w") as out:
+    def emit(rst, advance, accept_data, raw, old, mask):
+        inputs = locals().copy()
+        if rst:
+            q[:]=[zero]*3
+        elif advance:
+            signed = raw if raw < 512 else raw - 1024
+            replacement = round(signed/8) & 255
+            word = (old & ~mask) | (replacement & mask)
+            flags = dict(valid=1,word=word,changed=int(word!=old),inexact=int(signed%8!=0))
+            q[:]=[flags if accept_data else zero]+q[:2]
+        print(json.dumps(dict(inputs=inputs,expect=q[-1])),file=out)
+    emit(1,0,1,511,7,255)
+    for mask in (255,0,0x55,0xaa):
+        for raw in range(1024):
+            emit(0,1,1,raw,random_inputs.randrange(256),mask)
+    for i in range(3):
+        emit(0,1,0,511,7,255)
+    for _ in range(10000):
+        emit(int(random_inputs.randrange(33)==0),random_inputs.randrange(2),random_inputs.randrange(2),random_inputs.randrange(1024),random_inputs.randrange(256),random_inputs.randrange(256))
