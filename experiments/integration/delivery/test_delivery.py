@@ -1,0 +1,61 @@
+from copy import deepcopy
+import unittest
+
+from ...stage82delivery import read
+from ...stage88repeat import OLD
+from .review import assess, primary, thirty
+
+
+def sample():
+    row = read(OLD / "2.json.gz")
+    row["runs"] = {key: [deepcopy(v) for _ in range(5) for v in items]
+                   for key, items in row["runs"].items() if key.endswith("/map")}
+    # Only the environment and exact command structure are retained.
+    for rows in row["runs"].values():
+        for index, turn in enumerate(rows):
+            for commands in turn["values"].values():
+                for v in commands.values():
+                    v.update(wait=0, wall=1_000_000, cpu_ns=900_000+index)
+    return row
+
+
+class Supplemental(unittest.TestCase):
+    def test_wait_limit_cannot_be_diluted(self):
+        row = sample()
+        self.assertTrue(assess(row, "map", 1)["quiet"])
+        turns = row["runs"]["n4b/map"]
+        self.assertEqual(primary(row)["runs"]["n4b/map"], turns[:6])
+        for index, turn in enumerate(turns):
+            turn["values"]["R"]["map"]["wait"] = 10_000 if index < 6 else 0
+        self.assertFalse(assess(row, "map", 1)["quiet"])
+        for index, turn in enumerate(turns):
+            turn["values"]["R"]["map"]["wait"] = 12_500 if index >= 6 else 0
+        self.assertFalse(assess(row, "map", 1)["quiet"])
+
+    def test_require_all_real_observations(self):
+        for variant in ("missing", "duplicate", "order", "affinity", "command"):
+            row = sample()
+            turns = row["runs"]["n4b/map"]
+            if variant == "missing":
+                turns.pop()
+            elif variant == "duplicate":
+                turns[-6:] = turns[:6]
+            elif variant == "order":
+                turns[-1]["order"] = "BAR"
+            elif variant == "affinity":
+                turns[-1]["values"]["B"]["v"]["private_core"] = False
+            else:
+                del turns[-1]["values"]["R"]["reordered"]
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                assess(row, "map", 1)
+
+    def test_nearest_rank_tail_and_both_directions(self):
+        values = [[100, 100, 100]]*26 + [[100, v, 100] for v in (95, 105, 110, 200)]
+        checked = thirty(values)
+        self.assertEqual(checked["p50_p95"]["B"], [100, 110])
+        self.assertEqual((checked["low"], checked["high"]), (1, 3))
+        self.assertFalse(checked["risk"] or checked["tail"])
+        self.assertTrue(thirty(values[:-2]+[[100, 111, 100]]*2)["tail"])
+        self.assertTrue(thirty([[100, 106, 100]]*30)["risk"])
+        with self.assertRaises(ValueError):
+            thirty(values[:6])
