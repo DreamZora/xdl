@@ -1,14 +1,50 @@
 """Recompute references for the pinned release without invoking the toolchain."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
 from xdl_tools.coverage import require
+from xdl_tools.project import encoded
+from ..stage75 import recheck
+from ..stage83mig import library, read
+from ..stage83mig.recover import FAILURE
 from . import HERE
 from .full import BASE, VERSION, check
 
 BUILD = HERE.parent / "release/build.json"
 ARCHIVE = HERE / "results.json"
+
+
+def suite_hashes(stamps):
+    """Rebuild raw suite digests, changing only declared compiler metadata."""
+    result = {}
+    for key in recheck.ALL:
+        reference = (library.HERE.parent / "stage78mask" / library.UPDATED[key]
+                     if key in library.UPDATED else recheck.archive(key))
+        row = read(reference)
+        if key in library.UPDATED:
+            row["tools"]["version"] = f"xdl {VERSION}"
+        if key == "round3.batches":
+            row["tools"]["xdl"] = f"xdl {VERSION}"
+        meta = row["binaries"] if key == "round3.batches" else row if "compiler" in row else row["tools"]
+        compiler = "xdl" if key in ("stage46e", "stage46i") else (
+            "interpreter" if key == "round3.batches" else "compiler")
+        require(compiler in meta, f"missing {key} compiler")
+        meta[compiler] = stamps["compiler"]
+        if key not in ("stage46e", "stage62flow"):
+            require("orc" in meta, f"missing {key} ORC")
+            meta["orc"] = stamps["orc"]
+        result[key] = sha256(encoded(row)).hexdigest()
+    return result
+
+
+def recovery(record, stamps):
+    first = read(HERE / "first-timeout.json")
+    require(first["programs"] == read(BUILD)["programs"] and first["initial"] == FAILURE,
+            "different initial run")
+    require(record == dict(initial=FAILURE, log=first["log"], suites=suite_hashes(stamps)),
+            "different first failure or incomplete replay")
 
 
 def review(data):
@@ -26,4 +62,8 @@ def review(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path, nargs="?", default=ARCHIVE)
-    print(review(json.loads(parser.parse_args().record.read_bytes())))
+    parser.add_argument("--recovery", type=Path, default=HERE / "timeout.json")
+    args = parser.parse_args()
+    stamps = review(read(args.record))
+    recovery(read(args.recovery), stamps)
+    print(stamps)
