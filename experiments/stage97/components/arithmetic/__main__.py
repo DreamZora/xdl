@@ -129,9 +129,12 @@ def max_intermediate(top, params, keep, label):
             return max(w, params["K"])
         rotate = w if "rotate" in keep else 2 * w
         patch = w + 1 if "window" in keep else w + params["N"]
-        return max(rotate, patch, params["K"], 64 + w if "shift" in keep else w)
+        barrel = 64 + w if "shift" in keep else w
+        return max(rotate, patch, params["K"], barrel)
     w = params["A"] + params["B"]
-    product = params["A"] + 64 if any(k.endswith("_product") for k in keep) else w
+    product = w
+    if any(k.endswith("_product") for k in keep):
+        product = max(w, params["A"] + 64, params["B"] + 63)
     if top == "filter_pair":
         return max(product, w + params["N"] if "shift_by" in keep else w)
     return max(product, w + 2 if {"add_carry", "sub_borrow"} & set(keep) else w + 1)
