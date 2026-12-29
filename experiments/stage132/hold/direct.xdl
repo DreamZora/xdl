@@ -1,0 +1,33 @@
+module recorder[D: pos = 8, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit,
+    in sample: bit, in slot: uint[A], in pair: uint[16], in lanes: uint[16],
+    in patch: bit, in byte_id: uint[A + 1], in value: uint[8], in bits_on: uint[8],
+    in play: bit, in offset: uint[A + 1], in inspect: bit, in probe: uint[A + 1],
+    out grant: uint[2], out stream: uint[8], out view: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg accepted: uint[2] = 0
+        reg upper: bit = 0
+        reg second: bit = 0
+        ram primary: uint[16] depth D
+        ram mirror: uint[16] depth D
+        let take = sample
+        let odd = bit_at(byte_id, 0)
+        let row = take ? slot : slice(byte_id, A, 1)
+        let data = take ? pair : cat(value, value)
+        let empty: uint[8] = 0
+        let mask = take ? lanes : (odd ? cat(bits_on, empty) : cat(empty, bits_on))
+        let store = sample | patch
+
+        port pair_a = read_old(primary, slice(offset, A, 1), play)
+        port pair_b = read_old(mirror, slice(probe, A, 1), inspect)
+        write primary(row, data, store, mask)
+        write mirror(row, data, store, mask)
+        next upper = play ? bit_at(offset, 0) : upper
+        next second = inspect ? bit_at(probe, 0) : second
+        next accepted = cat(patch & !take, take)
+        drive grant = accepted
+        drive stream = upper ? slice(pair_a, 15, 8) : slice(pair_a, 7, 0)
+        drive view = second ? slice(pair_b, 15, 8) : slice(pair_b, 7, 0)
+    }
+}

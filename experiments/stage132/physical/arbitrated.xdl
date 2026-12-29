@@ -19,6 +19,7 @@ module arbitrated[D: pos = 256, const A = $uint_bits(D - 1)](
         }
         let take_b = request[1] & (!request[0] | prefer_b)
         let take_a = request[0] & !take_b
+        let accepted = take_a | take_b
         let chosen = take_b ? lanes[1] : lanes[0]
         let bits = cat(repeat(bit_at(chosen, 1), 8), repeat(bit_at(chosen, 0), 8))
         let waddr = take_b ? index[1] : index[0]
@@ -27,8 +28,8 @@ module arbitrated[D: pos = 256, const A = $uint_bits(D - 1)](
         port b0 = read_old(b, index[1], !rst & bit_at(re, 1))
         let result_a = bit_at(valid, 0) ? a0 : 0
         let result_b = bit_at(valid, 1) ? b0 : 0
-        write a(waddr, wdata, take_a | take_b, bits)
-        write b(waddr, wdata, take_a | take_b, bits)
+        write a(waddr, wdata, accepted, bits)
+        write b(waddr, wdata, accepted, bits)
         next prefer_b = rst ? 0 : (take_a ? 1 : (take_b ? 0 : prefer_b))
         next valid = rst ? 0 : (valid | re)
         drive grant = cat(take_b, take_a)

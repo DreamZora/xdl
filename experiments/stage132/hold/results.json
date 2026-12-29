@@ -1,0 +1,1048 @@
+{
+  "answers": {
+    "packed": {
+      "added": 5,
+      "removed": 4,
+      "shapes": [
+        {
+          "counts": {
+            "cycles": 199,
+            "header_only": 28,
+            "holds": 37,
+            "reads": 59,
+            "same": 23
+          },
+          "generic": {
+            "gates": {
+              "combinational": 33,
+              "depth": 8,
+              "flops": 8
+            },
+            "rtlil": {
+              "combinational": 33,
+              "depth": 8,
+              "flops": 8
+            },
+            "sv": {
+              "combinational": 33,
+              "depth": 5,
+              "flops": 8
+            },
+            "v": {
+              "combinational": 33,
+              "depth": 5,
+              "flops": 8
+            }
+          },
+          "params": {
+            "D": 1,
+            "W": 1
+          }
+        },
+        {
+          "counts": {
+            "cycles": 207,
+            "header_only": 25,
+            "holds": 43,
+            "reads": 48,
+            "same": 15
+          },
+          "generic": {
+            "gates": {
+              "combinational": 163,
+              "depth": 10,
+              "flops": 54
+            },
+            "rtlil": {
+              "combinational": 159,
+              "depth": 11,
+              "flops": 54
+            },
+            "sv": {
+              "combinational": 161,
+              "depth": 8,
+              "flops": 54
+            },
+            "v": {
+              "combinational": 161,
+              "depth": 8,
+              "flops": 54
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_DFFE": 45,
+              "SB_DFFESR": 9,
+              "SB_LUT4": 96
+            },
+            "events": 414,
+            "packed_lc": 143,
+            "setup_ns": 3.416
+          },
+          "params": {
+            "D": 5,
+            "W": 6
+          }
+        },
+        {
+          "counts": {
+            "cycles": 213,
+            "header_only": 14,
+            "holds": 45,
+            "reads": 63,
+            "same": 9
+          },
+          "generic": {
+            "gates": {
+              "combinational": 340,
+              "depth": 7,
+              "flops": 144
+            },
+            "rtlil": {
+              "combinational": 340,
+              "depth": 7,
+              "flops": 144
+            },
+            "sv": {
+              "combinational": 342,
+              "depth": 6,
+              "flops": 144
+            },
+            "v": {
+              "combinational": 342,
+              "depth": 6,
+              "flops": 144
+            }
+          },
+          "params": {
+            "D": 8,
+            "W": 13
+          }
+        }
+      ],
+      "wrong_type": "accepted"
+    },
+    "typed": {
+      "added": 7,
+      "removed": 4,
+      "shapes": [
+        {
+          "counts": {
+            "cycles": 199,
+            "header_only": 28,
+            "holds": 37,
+            "reads": 59,
+            "same": 23
+          },
+          "generic": {
+            "gates": {
+              "combinational": 33,
+              "depth": 8,
+              "flops": 8
+            },
+            "rtlil": {
+              "combinational": 33,
+              "depth": 8,
+              "flops": 8
+            },
+            "sv": {
+              "combinational": 33,
+              "depth": 5,
+              "flops": 8
+            },
+            "v": {
+              "combinational": 33,
+              "depth": 5,
+              "flops": 8
+            }
+          },
+          "params": {
+            "D": 1,
+            "W": 1
+          }
+        },
+        {
+          "counts": {
+            "cycles": 207,
+            "header_only": 25,
+            "holds": 43,
+            "reads": 48,
+            "same": 15
+          },
+          "generic": {
+            "gates": {
+              "combinational": 163,
+              "depth": 10,
+              "flops": 54
+            },
+            "rtlil": {
+              "combinational": 159,
+              "depth": 11,
+              "flops": 54
+            },
+            "sv": {
+              "combinational": 161,
+              "depth": 8,
+              "flops": 54
+            },
+            "v": {
+              "combinational": 161,
+              "depth": 8,
+              "flops": 54
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_DFFE": 45,
+              "SB_DFFESR": 9,
+              "SB_LUT4": 95
+            },
+            "events": 414,
+            "packed_lc": 142,
+            "setup_ns": 3.71
+          },
+          "params": {
+            "D": 5,
+            "W": 6
+          }
+        },
+        {
+          "counts": {
+            "cycles": 213,
+            "header_only": 14,
+            "holds": 45,
+            "reads": 63,
+            "same": 9
+          },
+          "generic": {
+            "gates": {
+              "combinational": 340,
+              "depth": 7,
+              "flops": 144
+            },
+            "rtlil": {
+              "combinational": 340,
+              "depth": 7,
+              "flops": 144
+            },
+            "sv": {
+              "combinational": 342,
+              "depth": 6,
+              "flops": 144
+            },
+            "v": {
+              "combinational": 342,
+              "depth": 6,
+              "flops": 144
+            }
+          },
+          "params": {
+            "D": 8,
+            "W": 13
+          }
+        }
+      ],
+      "wrong_type": "tickets.xdl:16:26: E_TYPE: expected Ticket with matching layout, got Unrelated in tickets {\"D\": 5, \"W\": 6} (end column 32)"
+    }
+  },
+  "original": {
+    "after_reset": {
+      "answer": {
+        "bits": 1331,
+        "events": 383,
+        "expected": "100000100",
+        "first": 14,
+        "observed": "000000101"
+      }
+    },
+    "cold": {
+      "answer": {
+        "bits": 1334,
+        "events": 384,
+        "expected": "xxxxxxxxx",
+        "first": 1,
+        "observed": "000xxxxxx"
+      }
+    }
+  },
+  "recorder": {
+    "direct": {
+      "disabled": {
+        "counts": {
+          "collisions": 108,
+          "contested": 106,
+          "cycles": 1158,
+          "masked_off_bytes": 184,
+          "partial_bytes": 151,
+          "patches": 90,
+          "reads": 1404,
+          "reset_drop": 3,
+          "same_word_contested": 73,
+          "samples": 456,
+          "single_hold": 196
+        },
+        "hx8k": {
+          "clock_MHz": 179.565,
+          "critical_ns": {
+            "input": 6.534,
+            "internal": 5.569,
+            "output": 8.358
+          },
+          "mapped": {
+            "SB_DFF": 40,
+            "SB_DFFE": 32,
+            "SB_DFFESR": 2,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 124,
+            "SB_RAM40_4K": 1
+          },
+          "packed_lc": 145,
+          "readers": {
+            "stream": "ram40_8_21"
+          },
+          "sites": [
+            "X8/Y21/ram"
+          ],
+          "writes": 439,
+          "writes_at_reset": 1
+        },
+        "state": {
+          "array_bits": 8192,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 32,
+          "registers": 4
+        }
+      },
+      "large": {
+        "counts": {
+          "collisions": 108,
+          "contested": 106,
+          "cycles": 1158,
+          "masked_off_bytes": 184,
+          "partial_bytes": 151,
+          "patches": 90,
+          "reads": 1404,
+          "reset_drop": 3,
+          "same_word_contested": 73,
+          "samples": 456,
+          "single_hold": 196
+        },
+        "hx8k": {
+          "clock_MHz": 204.499,
+          "critical_ns": {
+            "input": 6.897,
+            "internal": 4.89,
+            "output": 8.56
+          },
+          "mapped": {
+            "SB_DFF": 40,
+            "SB_DFFE": 64,
+            "SB_DFFESR": 4,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 172,
+            "SB_RAM40_4K": 2
+          },
+          "packed_lc": 211,
+          "readers": {
+            "stream": "ram40_8_19",
+            "view": "ram40_8_21"
+          },
+          "sites": [
+            "X8/Y21/ram",
+            "X8/Y19/ram"
+          ],
+          "writes": 878,
+          "writes_at_reset": 2
+        },
+        "state": {
+          "array_bits": 8192,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 32,
+          "registers": 4
+        }
+      },
+      "mutations": {
+        "cursor": {
+          "cycle": 10,
+          "generic": {
+            "gates": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "view": {
+              "bits": 2022,
+              "events": 519,
+              "expected": "00101010",
+              "first": 20,
+              "observed": "00111001"
+            }
+          }
+        },
+        "lost_hold": {
+          "cycle": 11,
+          "generic": {
+            "gates": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "view": {
+              "bits": 1070,
+              "events": 262,
+              "expected": "00101010",
+              "first": 22,
+              "observed": "01000011"
+            }
+          }
+        },
+        "mask": {
+          "cycle": 11,
+          "generic": {
+            "gates": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 1456,
+              "events": 461,
+              "expected": "00101001",
+              "first": 22,
+              "observed": "01010001"
+            },
+            "view": {
+              "bits": 1411,
+              "events": 419,
+              "expected": "00101001",
+              "first": 24,
+              "observed": "01010001"
+            }
+          }
+        },
+        "patch_lane": {
+          "cycle": 12,
+          "generic": {
+            "gates": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 939,
+              "events": 299,
+              "expected": "00110101",
+              "first": 24,
+              "observed": "10111000"
+            },
+            "view": {
+              "bits": 940,
+              "events": 339,
+              "expected": "00101001",
+              "first": 24,
+              "observed": "00100101"
+            }
+          }
+        },
+        "priority": {
+          "cycle": 12,
+          "generic": {
+            "gates": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "grant": {
+              "bits": 380,
+              "events": 190,
+              "expected": "01",
+              "first": 24,
+              "observed": "10"
+            },
+            "stream": {
+              "bits": 1316,
+              "events": 375,
+              "expected": "01111111",
+              "first": 30,
+              "observed": "10110000"
+            },
+            "view": {
+              "bits": 1025,
+              "events": 317,
+              "expected": "00110101",
+              "first": 26,
+              "observed": "00000110"
+            }
+          }
+        },
+        "read_new": {
+          "cycle": 10,
+          "generic": {
+            "gates": {
+              "combinational": 593,
+              "depth": 7,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 593,
+              "depth": 7,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 597,
+              "depth": 7,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 597,
+              "depth": 7,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 786,
+              "events": 228,
+              "expected": "00111001",
+              "first": 20,
+              "observed": "10111000"
+            },
+            "view": {
+              "bits": 702,
+              "events": 256,
+              "expected": "00101010",
+              "first": 20,
+              "observed": "00101001"
+            }
+          }
+        }
+      },
+      "small": {
+        "counts": {
+          "collisions": 118,
+          "contested": 95,
+          "cycles": 414,
+          "masked_off_bytes": 175,
+          "partial_bytes": 153,
+          "patches": 93,
+          "reads": 403,
+          "reset_drop": 5,
+          "same_word_contested": 68,
+          "samples": 216,
+          "single_hold": 189
+        },
+        "generic": {
+          "gates": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          },
+          "rtlil": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          },
+          "sv": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          },
+          "v": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          }
+        },
+        "state": {
+          "array_bits": 256,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 32,
+          "registers": 4
+        }
+      }
+    },
+    "library": {
+      "disabled": {
+        "counts": {
+          "collisions": 108,
+          "contested": 106,
+          "cycles": 1158,
+          "masked_off_bytes": 184,
+          "partial_bytes": 151,
+          "patches": 90,
+          "reads": 1404,
+          "reset_drop": 3,
+          "same_word_contested": 73,
+          "samples": 456,
+          "single_hold": 196
+        },
+        "hx8k": {
+          "clock_MHz": 212.721,
+          "critical_ns": {
+            "input": 5.872,
+            "internal": 4.701,
+            "output": 8.217
+          },
+          "mapped": {
+            "SB_DFF": 40,
+            "SB_DFFE": 32,
+            "SB_DFFESR": 2,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 124,
+            "SB_RAM40_4K": 1
+          },
+          "packed_lc": 145,
+          "readers": {
+            "stream": "ram40_8_21"
+          },
+          "sites": [
+            "X8/Y21/ram"
+          ],
+          "writes": 439,
+          "writes_at_reset": 1
+        },
+        "state": {
+          "array_bits": 8192,
+          "arrays": 2,
+          "definitions": 5,
+          "read_bits": 32,
+          "registers": 4
+        }
+      },
+      "large": {
+        "counts": {
+          "collisions": 108,
+          "contested": 106,
+          "cycles": 1158,
+          "masked_off_bytes": 184,
+          "partial_bytes": 151,
+          "patches": 90,
+          "reads": 1404,
+          "reset_drop": 3,
+          "same_word_contested": 73,
+          "samples": 456,
+          "single_hold": 196
+        },
+        "hx8k": {
+          "clock_MHz": 200.642,
+          "critical_ns": {
+            "input": 6.89,
+            "internal": 4.984,
+            "output": 8.504
+          },
+          "mapped": {
+            "SB_DFF": 40,
+            "SB_DFFE": 64,
+            "SB_DFFESR": 4,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 172,
+            "SB_RAM40_4K": 2
+          },
+          "packed_lc": 211,
+          "readers": {
+            "stream": "ram40_8_19",
+            "view": "ram40_8_21"
+          },
+          "sites": [
+            "X8/Y21/ram",
+            "X8/Y19/ram"
+          ],
+          "writes": 878,
+          "writes_at_reset": 2
+        },
+        "state": {
+          "array_bits": 8192,
+          "arrays": 2,
+          "definitions": 5,
+          "read_bits": 32,
+          "registers": 4
+        }
+      },
+      "mutations": {
+        "cursor": {
+          "cycle": 10,
+          "generic": {
+            "gates": {
+              "combinational": 359,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 343,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "view": {
+              "bits": 2022,
+              "events": 519,
+              "expected": "00101010",
+              "first": 20,
+              "observed": "00111001"
+            }
+          }
+        },
+        "lost_hold": {
+          "cycle": 11,
+          "generic": {
+            "gates": {
+              "combinational": 472,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 456,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "view": {
+              "bits": 1070,
+              "events": 262,
+              "expected": "00101010",
+              "first": 22,
+              "observed": "01000011"
+            }
+          }
+        },
+        "mask": {
+          "cycle": 11,
+          "generic": {
+            "gates": {
+              "combinational": 471,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 1456,
+              "events": 461,
+              "expected": "00101001",
+              "first": 22,
+              "observed": "01010001"
+            },
+            "view": {
+              "bits": 1411,
+              "events": 419,
+              "expected": "00101001",
+              "first": 24,
+              "observed": "01010001"
+            }
+          }
+        },
+        "patch_lane": {
+          "cycle": 12,
+          "generic": {
+            "gates": {
+              "combinational": 471,
+              "depth": 5,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 455,
+              "depth": 5,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 939,
+              "events": 299,
+              "expected": "00110101",
+              "first": 24,
+              "observed": "10111000"
+            },
+            "view": {
+              "bits": 940,
+              "events": 339,
+              "expected": "00101001",
+              "first": 24,
+              "observed": "00100101"
+            }
+          }
+        },
+        "priority": {
+          "cycle": 12,
+          "generic": {
+            "gates": {
+              "combinational": 473,
+              "depth": 7,
+              "flops": 164
+            },
+            "rtlil": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            },
+            "sv": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            },
+            "v": {
+              "combinational": 457,
+              "depth": 7,
+              "flops": 164
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "grant": {
+              "bits": 380,
+              "events": 190,
+              "expected": "01",
+              "first": 24,
+              "observed": "10"
+            },
+            "stream": {
+              "bits": 1316,
+              "events": 375,
+              "expected": "01111111",
+              "first": 30,
+              "observed": "10110000"
+            },
+            "view": {
+              "bits": 1025,
+              "events": 317,
+              "expected": "00110101",
+              "first": 26,
+              "observed": "00000110"
+            }
+          }
+        },
+        "read_new": {
+          "cycle": 10,
+          "generic": {
+            "gates": {
+              "combinational": 651,
+              "depth": 8,
+              "flops": 228
+            },
+            "rtlil": {
+              "combinational": 635,
+              "depth": 8,
+              "flops": 228
+            },
+            "sv": {
+              "combinational": 635,
+              "depth": 8,
+              "flops": 228
+            },
+            "v": {
+              "combinational": 635,
+              "depth": 8,
+              "flops": 228
+            }
+          },
+          "phase": "after",
+          "pins": {
+            "stream": {
+              "bits": 786,
+              "events": 228,
+              "expected": "00111001",
+              "first": 20,
+              "observed": "10111000"
+            },
+            "view": {
+              "bits": 702,
+              "events": 256,
+              "expected": "00101010",
+              "first": 20,
+              "observed": "00101001"
+            }
+          }
+        }
+      },
+      "small": {
+        "counts": {
+          "collisions": 118,
+          "contested": 95,
+          "cycles": 414,
+          "masked_off_bytes": 175,
+          "partial_bytes": 153,
+          "patches": 93,
+          "reads": 403,
+          "reset_drop": 5,
+          "same_word_contested": 68,
+          "samples": 216,
+          "single_hold": 189
+        },
+        "generic": {
+          "gates": {
+            "combinational": 471,
+            "depth": 5,
+            "flops": 164
+          },
+          "rtlil": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          },
+          "sv": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          },
+          "v": {
+            "combinational": 455,
+            "depth": 5,
+            "flops": 164
+          }
+        },
+        "state": {
+          "array_bits": 256,
+          "arrays": 2,
+          "definitions": 5,
+          "read_bits": 32,
+          "registers": 4
+        }
+      }
+    }
+  }
+}

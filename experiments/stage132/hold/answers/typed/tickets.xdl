@@ -1,0 +1,18 @@
+module tickets[W: pos = 6, D: pos = 5](
+    in clk: clock, in rst: bit,
+    in issue: bit, in idx: uint[bits(D - 1)], in packet: Ticket,
+    in header: bit, in lanes: uint[W],
+    in fetch: bit, in hold: bit, in addr: uint[bits(D - 1)],
+    out answer: Ticket
+) {
+    struct Ticket { valid: bit, line: uint[2], amount: uint[W] }
+    sync rising(clk) reset high(rst) {
+        ram slots: Ticket depth D
+        let hi: uint[3] = header ? 7 : 0
+        let mask = cat(hi, lanes)
+        let re = fetch & !hold
+        port item = read_new(slots, addr, re)
+        write slots(idx, packet, issue, mask)
+        drive answer = item
+    }
+}
