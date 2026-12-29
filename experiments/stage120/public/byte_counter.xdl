@@ -1,0 +1,12 @@
+module byte_counter[N: pos = 9](
+    in clk: clock, in rst: bit, in enable: bit, in framed: bit,
+    in body: uint[N - 1], in overhead: uint[N - 1],
+    out total: uint[N]
+) where N > 1 {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[N] = 0
+        let amount = body +& (framed ? overhead : 0)
+        next count = enable ? count +% amount : count
+        drive total = count
+    }
+}

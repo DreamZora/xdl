@@ -1,0 +1,10 @@
+module impulse_filter[W: pos = 8](
+    in left: sint[W], in center: sint[W], in right: sint[W],
+    out filtered: sint[W], out replaced: bit
+) {
+    let lo = left < right ? left : right
+    let hi = left < right ? right : left
+    let median = center < lo ? lo : (center > hi ? hi : center)
+    drive filtered = median
+    drive replaced = center != median
+}

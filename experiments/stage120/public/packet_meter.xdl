@@ -1,0 +1,15 @@
+module packet_meter[W: pos = 8](
+    in clk: clock, in rst: bit, in valid: bit, in pause: bit,
+    in framed: bit, in payload: uint[W], in header: uint[W],
+    out ready: bit, out bytes_seen: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        let available = !pause
+        inst u = byte_counter[N=W + 1](
+            clk=clk, rst=rst, enable=valid & available, framed=framed,
+            body=payload, overhead=header
+        )
+        drive ready = available
+        drive bytes_seen = u.total
+    }
+}
