@@ -1,0 +1,291 @@
+{
+  "calibrator": {
+    "rejections": {
+      "ambiguous_root": "calibrator.xdl:1:8: E_LIBRARY: ambiguous library sensor.scaling, found [\"lib/1/sensor/scaling.xdl\", \"lib/2/sensor/scaling.xdl\"] (end column 22)",
+      "conflicting_cells": "E_EXTENSION: conflicting extension panel.cells: ./cells/1, ./cells/2",
+      "missing_cells": "calibrator.xdl:3:8: E_IMPORT: unbound library panel.cells.flags, tried {\"lib/1/panel/cells/flags.xdl\", \"protocol/panel/cells/flags.xdl\"} (end column 25)",
+      "missing_protocol": "calibrator.xdl:2:8: E_IMPORT: unbound library io.apb, tried {\"lib/1/io/apb.xdl\"} (end column 14)",
+      "missing_rom": "calibrator.xdl:14:42: E_IMAGE: missing memory image LEVELS in calibrator {} (end column 48)",
+      "model_only": "lock/cells.lock: E_LOCK: extension declarations, content or lock encoding changed",
+      "overwrite_lock": "Choose a fresh LOCK directory",
+      "private_call": "calibrator.xdl:18:23: E_VISIBILITY: scaling does not export adjust (end column 37)",
+      "shadow_directory": "output extra/sensor would block library candidate extra/sensor/scaling.xdl",
+      "stale_extension": "lock/cells.lock: E_LOCK: extension declarations, content or lock encoding changed",
+      "stale_rom": "lock/levels.hex levels.hex differ: char 2, line 1",
+      "stale_source": "lock/sources.json out/sources.json differ: char 165, line 9"
+    },
+    "restored": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates",
+      "netmap",
+      "panel.v",
+      "panel.sv",
+      "panel.binding",
+      "sim",
+      "lock"
+    ],
+    "versions": {
+      "1+1": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "panel.cells.flags": "cells/1/flags.xdl",
+          "sensor.scaling": "lib/1/sensor/scaling.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v1",
+          "phases_per_format": 163,
+          "pins": [
+            "too_hot",
+            "low_supply"
+          ]
+        },
+        "sample_26": {
+          "offset": 255,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "offset": 5,
+          "prdata": 6,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 82
+      },
+      "1+2": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "panel.cells.flags": "cells/2/flags.xdl",
+          "sensor.scaling": "lib/1/sensor/scaling.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v2",
+          "phases_per_format": 163,
+          "pins": [
+            "too_hot",
+            "low_supply"
+          ]
+        },
+        "sample_26": {
+          "offset": 5,
+          "prdata": 6,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "offset": 5,
+          "prdata": 6,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 82
+      },
+      "2+1": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "panel.cells.flags": "cells/1/flags.xdl",
+          "sensor.scaling": "lib/2/sensor/scaling.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v1",
+          "phases_per_format": 163,
+          "pins": [
+            "too_hot",
+            "low_supply"
+          ]
+        },
+        "sample_26": {
+          "offset": 255,
+          "prdata": 2,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "offset": 5,
+          "prdata": 252,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 82
+      },
+      "2+2": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "panel.cells.flags": "cells/2/flags.xdl",
+          "sensor.scaling": "lib/2/sensor/scaling.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v2",
+          "phases_per_format": 163,
+          "pins": [
+            "too_hot",
+            "low_supply"
+          ]
+        },
+        "sample_26": {
+          "offset": 5,
+          "prdata": 252,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "offset": 5,
+          "prdata": 252,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 82
+      }
+    }
+  },
+  "ledger": {
+    "rejections": {
+      "ambiguous_root": "ledger.xdl:2:8: E_LIBRARY: ambiguous library meter.tariff, found [\"lib/1/meter/tariff.xdl\", \"lib/2/meter/tariff.xdl\"] (end column 20)",
+      "conflicting_cells": "E_EXTENSION: conflicting extension panel.cells: ./cells/1, ./cells/2",
+      "missing_cells": "ledger.xdl:3:8: E_IMPORT: unbound library panel.cells.flags, tried {\"lib/1/panel/cells/flags.xdl\", \"protocol/panel/cells/flags.xdl\"} (end column 25)",
+      "missing_protocol": "ledger.xdl:1:8: E_IMPORT: unbound library io.apb, tried {\"lib/1/io/apb.xdl\"} (end column 14)",
+      "model_only": "lock/cells.lock: E_LOCK: extension declarations, content or lock encoding changed",
+      "overwrite_lock": "Choose a fresh LOCK directory",
+      "shadow_directory": "output extra/meter would block library candidate extra/meter/tariff.xdl",
+      "stale_extension": "lock/cells.lock: E_LOCK: extension declarations, content or lock encoding changed",
+      "stale_source": "lock/sources.json out/sources.json differ: char 345, line 18"
+    },
+    "restored": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates",
+      "netmap",
+      "panel.v",
+      "panel.sv",
+      "panel.binding",
+      "sim",
+      "lock"
+    ],
+    "versions": {
+      "1+1": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "meter.tariff": "lib/1/meter/tariff.xdl",
+          "panel.cells.flags": "cells/1/flags.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v1",
+          "phases_per_format": 97,
+          "pins": [
+            "crc_bad",
+            "length_bad"
+          ]
+        },
+        "sample_26": {
+          "billed_bytes": 14,
+          "packets": 3,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "billed_bytes": 8,
+          "packets": 2,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 49
+      },
+      "1+2": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "meter.tariff": "lib/1/meter/tariff.xdl",
+          "panel.cells.flags": "cells/2/flags.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v2",
+          "phases_per_format": 97,
+          "pins": [
+            "crc_bad",
+            "length_bad"
+          ]
+        },
+        "sample_26": {
+          "billed_bytes": 3,
+          "packets": 1,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "billed_bytes": 3,
+          "packets": 1,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 1
+        },
+        "samples": 49
+      },
+      "2+1": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "meter.tariff": "lib/2/meter/tariff.xdl",
+          "panel.cells.flags": "cells/1/flags.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v1",
+          "phases_per_format": 97,
+          "pins": [
+            "crc_bad",
+            "length_bad"
+          ]
+        },
+        "sample_26": {
+          "billed_bytes": 20,
+          "packets": 3,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "billed_bytes": 12,
+          "packets": 2,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "samples": 49
+      },
+      "2+2": {
+        "bindings": {
+          "io.apb": "protocol/io/apb.xdl",
+          "meter.tariff": "lib/2/meter/tariff.xdl",
+          "panel.cells.flags": "cells/2/flags.xdl"
+        },
+        "hardware": {
+          "cell": "alarm_v2",
+          "phases_per_format": 97,
+          "pins": [
+            "crc_bad",
+            "length_bad"
+          ]
+        },
+        "sample_26": {
+          "billed_bytes": 4,
+          "packets": 1,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 0
+        },
+        "sample_7": {
+          "billed_bytes": 4,
+          "packets": 1,
+          "prdata": 0,
+          "pready": 1,
+          "pslverr": 1
+        },
+        "samples": 49
+      }
+    }
+  }
+}
