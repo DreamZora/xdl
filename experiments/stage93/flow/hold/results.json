@@ -1,0 +1,271 @@
+{
+  "skid": {
+    "samples": 284,
+    "first_punch": 2,
+    "accepted": 148,
+    "punched": 147,
+    "canceled_tickets": [
+      900
+    ],
+    "output_stalls": 116,
+    "idle": 19,
+    "bypassed": 95,
+    "full_exchange": 0,
+    "full_reject": 52,
+    "other_exchange": 0,
+    "patterns": 128,
+    "notices": 0,
+    "faults": {
+      "drop_on_jam": {
+        "sample": 4,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 19,
+        "diagnostic": "30:28-36"
+      },
+      "double_punch": {
+        "sample": 4,
+        "phase": "after",
+        "signal": "advance",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 20,
+        "diagnostic": "33:25-30"
+      },
+      "early_ack": {
+        "sample": 4,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 30,
+        "diagnostic": "30:37-38"
+      },
+      "wrong_ticket": {
+        "sample": 12,
+        "phase": "after",
+        "signal": "last_ticket",
+        "expected": 800,
+        "actual": 801,
+        "changed_line": 26,
+        "diagnostic": "34:29-32"
+      },
+      "live_preview": {
+        "sample": 12,
+        "phase": "before",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 102528,
+        "changed_line": 32,
+        "diagnostic": "32:59-60"
+      }
+    },
+    "restored": true
+  },
+  "cut_ready": {
+    "samples": 283,
+    "first_punch": 3,
+    "accepted": 149,
+    "punched": 147,
+    "canceled_tickets": [
+      900,
+      901
+    ],
+    "output_stalls": 118,
+    "idle": 16,
+    "bypassed": 0,
+    "full_exchange": 0,
+    "full_reject": 52,
+    "other_exchange": 92,
+    "patterns": 128,
+    "notices": 0,
+    "faults": {
+      "drop_on_jam": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 19,
+        "diagnostic": "30:28-36"
+      },
+      "double_punch": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "advance",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 20,
+        "diagnostic": "33:25-30"
+      },
+      "early_ack": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 30,
+        "diagnostic": "30:37-38"
+      },
+      "wrong_ticket": {
+        "sample": 3,
+        "phase": "after",
+        "signal": "last_ticket",
+        "expected": 701,
+        "actual": 1021,
+        "changed_line": 26,
+        "diagnostic": "34:29-32"
+      },
+      "live_preview": {
+        "sample": 12,
+        "phase": "before",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 102657,
+        "changed_line": 32,
+        "diagnostic": "32:59-60"
+      }
+    },
+    "restored": true
+  },
+  "fifo": {
+    "samples": 270,
+    "first_punch": 3,
+    "accepted": 152,
+    "punched": 147,
+    "canceled_tickets": [
+      900,
+      901,
+      902,
+      903,
+      904
+    ],
+    "output_stalls": 113,
+    "idle": 8,
+    "bypassed": 0,
+    "full_exchange": 133,
+    "full_reject": 0,
+    "other_exchange": 3,
+    "patterns": 128,
+    "notices": 1,
+    "faults": {
+      "drop_on_jam": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 102528,
+        "changed_line": 19,
+        "diagnostic": "32:32-40"
+      },
+      "double_punch": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "advance",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 20,
+        "diagnostic": "33:25-30"
+      },
+      "early_ack": {
+        "sample": 8,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 30,
+        "diagnostic": "30:37-38"
+      },
+      "wrong_ticket": {
+        "sample": 3,
+        "phase": "after",
+        "signal": "last_ticket",
+        "expected": 701,
+        "actual": 1021,
+        "changed_line": 26,
+        "diagnostic": "34:29-32"
+      },
+      "live_preview": {
+        "sample": 12,
+        "phase": "before",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 103042,
+        "changed_line": 32,
+        "diagnostic": "32:59-60"
+      }
+    },
+    "restored": true
+  },
+  "sync_fifo": {
+    "samples": 270,
+    "first_punch": 3,
+    "accepted": 152,
+    "punched": 147,
+    "canceled_tickets": [
+      900,
+      901,
+      902,
+      903,
+      904
+    ],
+    "output_stalls": 113,
+    "idle": 8,
+    "bypassed": 0,
+    "full_exchange": 133,
+    "full_reject": 0,
+    "other_exchange": 3,
+    "patterns": 128,
+    "notices": 1,
+    "faults": {
+      "drop_on_jam": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 102528,
+        "changed_line": 19,
+        "diagnostic": "32:32-40"
+      },
+      "double_punch": {
+        "sample": 5,
+        "phase": "after",
+        "signal": "advance",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 20,
+        "diagnostic": "33:25-30"
+      },
+      "early_ack": {
+        "sample": 8,
+        "phase": "after",
+        "signal": "ready",
+        "expected": 0,
+        "actual": 1,
+        "changed_line": 30,
+        "diagnostic": "30:37-38"
+      },
+      "wrong_ticket": {
+        "sample": 3,
+        "phase": "after",
+        "signal": "last_ticket",
+        "expected": 701,
+        "actual": 1021,
+        "changed_line": 26,
+        "diagnostic": "34:29-32"
+      },
+      "live_preview": {
+        "sample": 12,
+        "phase": "before",
+        "signal": "head_word",
+        "expected": 102400,
+        "actual": 103042,
+        "changed_line": 32,
+        "diagnostic": "32:59-60"
+      }
+    },
+    "restored": true
+  }
+}
