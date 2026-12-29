@@ -35,7 +35,7 @@ def _writes(samples):
     return first, selected[first-1][0], selected[first][0], selected[first+63][0], selected[-1][0]
 
 
-def _control(samples):
+def _control(samples, tx_count):
     """The single-slot target accepts AW/W together and responds on the next edge."""
     pending = None
     done = pad = start = ack = 0
@@ -84,13 +84,12 @@ def _control(samples):
                 pushes.append(n)
             if addr == RESULT:
                 done, result = 1, n
-    if pending or armed is None or not done or len(pushes) != len(TX):
+    if pending or armed is None or not done or len(pushes) != tx_count:
         raise ValueError("incomplete peripheral execution")
     return commands, dict(watchdog_arm=armed, watchdog_reset=expiry, push_at=pushes, result_write=result)
 
 
-def _events(samples, commands):
-    rom = image()
+def _events(samples, commands, rom):
     state, regs, pc = cpu.RESET.copy(), [0]*32, BASE
     setup, event = [], []
     fresh = True
@@ -152,11 +151,11 @@ def _events(samples, commands):
                        result_retire=result, retired_to_result=retired, mmio=used)
 
 
-def audit(samples):
-    """Check both boots, DMA writes and the complete successful firmware path."""
+def audit(samples, *, rom=None, tx=TX, report_reads=()):
+    """Check both boots, the unchanged DMA program and its reporting suffix."""
     stores, clean, first, finish, signature = _writes(samples)
-    commands, timing = _control(samples)
-    events, retirement = _events(samples, commands)
+    commands, timing = _control(samples, len(tx))
+    events, retirement = _events(samples, commands, image() if rom is None else rom)
     boot = [("R", WATCHDOG, 0), ("W", WATCHDOG, 0xa5), ("R", WATCHDOG, 1),
             ("W", WATCHDOG, 0), ("W", GPIO, 3), ("R", GPIO, 7), ("W", GPIO, 0),
             ("W", SRC, FIRST), ("R", DST, base.GUARD)]
@@ -164,7 +163,10 @@ def audit(samples):
     stop = events.index(("W", EXIT, 1)) + 1
     program = cpu.workload.check(events[len(boot):stop], "quiet")
     tail = events[stop:]
-    for byte in TX:
+    for addr, word in report_reads:
+        _equal("report read", tail[:1], [("R", addr, word)])
+        tail = tail[1:]
+    for byte in tx:
         while tail and tail[0] == ("R", UART, 0):
             tail = tail[1:]
         _equal("ready then byte", tail[:2], [("R", UART, 1), ("W", UART, byte)])
@@ -185,7 +187,7 @@ def audit(samples):
             status = 2 if p["irq"] else int(start < n < finish+2)
             _equal(f"sample {n} status snapshot", samples[n+1]["cfg_rdata"], status)
     return timing | retirement | dict(source_stores=stores, start=start, ack=ack, dma_words=64,
-                                     pairs=program["pairs"], guards=program["guards"], tx=TX.hex())
+                                     pairs=program["pairs"], guards=program["guards"], tx=tx.hex())
 
 
 def counterexamples(samples):
