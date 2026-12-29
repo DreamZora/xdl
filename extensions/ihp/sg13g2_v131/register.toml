@@ -1,0 +1,11 @@
+schema = 1
+kind = "primitive"
+name = "sg13g2-register"
+version = "1.0.0"
+
+[config]
+cell = "sg13g2_dfrbpq_1"
+clock = "CLK"
+data = "D"
+output = "Q"
+inactive = { RESET_B = "1" }
