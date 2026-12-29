@@ -92,6 +92,7 @@ fn complete_changes_capture_offline_replay_and_stale_baseline() {
         assert_eq!(candidate["bits"][group]["count"], bits);
     }
     assert_eq!(candidate["introduced"]["first"]["sample"], 1);
+    assert_eq!(candidate["bits"]["introduced"]["first"]["sample"], 1);
     let fixed = patch("fix", 0);
     assert_eq!(fixed["candidate"]["differences"], 0);
     assert_eq!(

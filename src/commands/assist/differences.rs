@@ -237,17 +237,38 @@ pub(super) fn compare(
     let mut resolved = Count::default();
     let mut remaining = Count::default();
     let mut introduced = Count::default();
+    let mut fixed_bits = Count::default();
+    let mut common_bits = Count::default();
+    let mut new_bits = Count::default();
+    let mut unknown = 0;
+    // Traverse each version in its own sample, phase and pin order. A new
+    // bit error can precede every mismatch in the original trace.
     for d in old {
-        if !after.contains_key(&d.key()) {
+        let now = after.get(&d.key());
+        if now.is_none() {
             resolved.add(d);
+        }
+        let b = now.map_or(Some(&BigUint::ZERO), |v| v.bits.as_ref());
+        if let (Some(a), Some(b)) = (&d.bits, b) {
+            fixed_bits.bits(d, a ^ (a & b));
+        } else {
+            unknown += 1;
         }
     }
     for d in new {
-        if let Some(was) = before.get(&d.key()) {
+        let previous = before.get(&d.key());
+        if let Some(was) = previous {
             remaining.add(d);
             changed += usize::from(was.actual != d.actual);
         } else {
             introduced.add(d);
+            unknown += usize::from(d.bits.is_none());
+        }
+        let a = previous.map_or(Some(&BigUint::ZERO), |v| v.bits.as_ref());
+        if let (Some(a), Some(b)) = (a, &d.bits) {
+            let common = a & b;
+            new_bits.bits(d, b ^ &common);
+            common_bits.bits(d, common);
         }
     }
     summary["resolved"] = resolved.report();
@@ -270,29 +291,6 @@ pub(super) fn compare(
         .collect();
     summary["resolved_witnesses"] = json!(fixed);
 
-    let mut resolved = Count::default();
-    let mut remaining = Count::default();
-    let mut introduced = Count::default();
-    let mut unknown = 0;
-    for d in old
-        .iter()
-        .chain(new.iter().filter(|d| !before.contains_key(&d.key())))
-    {
-        let a = before
-            .get(&d.key())
-            .map_or(Some(&BigUint::ZERO), |v| v.bits.as_ref());
-        let b = after
-            .get(&d.key())
-            .map_or(Some(&BigUint::ZERO), |v| v.bits.as_ref());
-        let (Some(a), Some(b)) = (a, b) else {
-            unknown += 1;
-            continue;
-        };
-        let common = a & b;
-        resolved.bits(d, a ^ &common);
-        introduced.bits(d, b ^ &common);
-        remaining.bits(d, common);
-    }
-    summary["bits"] = json!({"resolved":resolved.report(),"remaining":remaining.report(),
-        "introduced":introduced.report(),"unknown_observations":unknown});
+    summary["bits"] = json!({"resolved":fixed_bits.report(),"remaining":common_bits.report(),
+        "introduced":new_bits.report(),"unknown_observations":unknown});
 }
