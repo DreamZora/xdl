@@ -1,0 +1,7 @@
+{"inputs":{"src_valid":1,"src_data":15521730,"mode":0,"dst_ready":0},"expect":{"src_ready":0,"dst_valid":1,"dst_data":2}}
+{"inputs":{"src_valid":1,"src_data":15521730,"mode":0,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":2}}
+{"inputs":{"src_valid":1,"src_data":2889474,"mode":1,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":12}}
+{"inputs":{"src_valid":1,"src_data":2889474,"mode":2,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":9}}
+{"inputs":{"src_valid":1,"src_data":2889474,"mode":3,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":16}}
+{"inputs":{"src_valid":1,"src_data":16570306,"mode":0,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":16}}
+{"inputs":{"src_valid":0,"src_data":16570306,"mode":0,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":0,"dst_data":0}}
