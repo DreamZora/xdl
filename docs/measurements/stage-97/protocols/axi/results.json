@@ -1,0 +1,588 @@
+{
+  "bridge": {
+    "candidate": {
+      "gates": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 438,
+        "paths": 0,
+        "registers": 217
+      },
+      "rtlil": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 438,
+        "paths": 0,
+        "registers": 217
+      },
+      "sv": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 454,
+        "paths": 0,
+        "registers": 219
+      },
+      "v": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 454,
+        "paths": 0,
+        "registers": 219
+      }
+    },
+    "events": {
+      "apb": {
+        "cancelled": 2,
+        "errors": 2,
+        "longest_stall": 9,
+        "reads": 24,
+        "setups": 49,
+        "stalls": 44,
+        "writes": 23
+      },
+      "axi": {
+        "cancelled": {
+          "read": 0,
+          "write": 8
+        },
+        "first_valid_order": {
+          "aw_first": 6,
+          "together": 16,
+          "w_first": 5
+        },
+        "handshake_order": {
+          "aw_first": 6,
+          "together": 16,
+          "w_first": 5
+        },
+        "handshakes": {
+          "ar": 24,
+          "aw": 28,
+          "b": 21,
+          "r": 24,
+          "w": 28
+        },
+        "longest_stall": {
+          "ar": 8,
+          "aw": 7,
+          "b": 3,
+          "r": 7,
+          "w": 7
+        },
+        "resets": 9,
+        "responses": {
+          "b": {
+            "00": 20,
+            "01": 0,
+            "10": 1,
+            "11": 0
+          },
+          "r": {
+            "00": 23,
+            "01": 0,
+            "10": 1,
+            "11": 0
+          }
+        },
+        "samples": 349,
+        "stalls": {
+          "ar": 8,
+          "aw": 7,
+          "b": 24,
+          "r": 9,
+          "w": 7
+        }
+      },
+      "effects": {
+        "clears": 1,
+        "masks": 16,
+        "writes": 21
+      },
+      "samples": 349
+    },
+    "original": {
+      "gates": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 438,
+        "paths": 0,
+        "registers": 217
+      },
+      "rtlil": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 438,
+        "paths": 0,
+        "registers": 217
+      },
+      "sv": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 454,
+        "paths": 0,
+        "registers": 219
+      },
+      "v": {
+        "axi_input_bits": 111,
+        "axi_output_bits": 41,
+        "cells": 454,
+        "paths": 0,
+        "registers": 219
+      }
+    },
+    "rejections": {
+      "ambiguous": "apb_bridge.xdl:1:8: E_LIBRARY: ambiguous library io.axi_lite, found [\"lib/io/axi_lite.xdl\", \"v1/io/axi_lite.xdl\"] (end column 19)",
+      "free_blocked": "apb_bridge.xdl:59:29: E_MISMATCH: sample 11 phase=after signal=awready expected=0 actual=1",
+      "missing": "apb_bridge.xdl:1:8: E_IMPORT: unbound library io.axi_lite. Supply --library io.axi_lite=FILE (end column 19)",
+      "policy": "lib/io/inbox.xdl:14:3: E_CONSTRAINT: FIRST <= 2 failed (3 <= 2) in io$axi_lite$$inbox {\"FIRST\": 3} at apb_bridge.box (apb_bridge.xdl:37:14) (end column 8)",
+      "rollback": "apb_bridge.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for apb_bridge (changed input \"v1/io/inbox.xdl\") (end column 18)",
+      "swallow": "apb_bridge.xdl:66:27: E_MISMATCH: sample 56 phase=after signal=rresp expected=2 actual=0",
+      "upgrade": "apb_bridge.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for apb_bridge (changed input \"lib/io/inbox.xdl\") (end column 18)"
+    },
+    "write_first": {
+      "hardware": {
+        "gates": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "cells": 438,
+          "paths": 0,
+          "registers": 217
+        },
+        "rtlil": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "cells": 438,
+          "paths": 0,
+          "registers": 217
+        },
+        "sv": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "cells": 454,
+          "paths": 0,
+          "registers": 219
+        },
+        "v": {
+          "axi_input_bits": 111,
+          "axi_output_bits": 41,
+          "cells": 454,
+          "paths": 0,
+          "registers": 219
+        }
+      },
+      "samples": 12
+    }
+  },
+  "fabric": {
+    "candidate": {
+      "gates": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1206,
+        "paths": 0,
+        "registers": 336
+      },
+      "rtlil": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      },
+      "sv": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      },
+      "v": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      }
+    },
+    "events": {
+      "competition": {
+        "max_gap": 10,
+        "max_wait": 31,
+        "order": [
+          "m0R",
+          "m1R",
+          "m0W",
+          "m1W",
+          "m0R",
+          "m1R",
+          "m0W",
+          "m1W",
+          "m0R",
+          "m1R",
+          "m0W",
+          "m1W"
+        ],
+        "rr_bound": 40,
+        "waits": [
+          1,
+          11,
+          21,
+          31,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      "ports": {
+        "m0": {
+          "cancelled": {
+            "read": 1,
+            "write": 2
+          },
+          "first_valid_order": {
+            "aw_first": 2,
+            "together": 10,
+            "w_first": 1
+          },
+          "handshake_order": {
+            "aw_first": 2,
+            "together": 10,
+            "w_first": 1
+          },
+          "handshakes": {
+            "ar": 11,
+            "aw": 14,
+            "b": 12,
+            "r": 10,
+            "w": 13
+          },
+          "longest_stall": {
+            "ar": 39,
+            "aw": 39,
+            "b": 2,
+            "r": 2,
+            "w": 39
+          },
+          "resets": 6,
+          "responses": {
+            "b": {
+              "00": 7,
+              "01": 0,
+              "10": 2,
+              "11": 3
+            },
+            "r": {
+              "00": 4,
+              "01": 0,
+              "10": 2,
+              "11": 4
+            }
+          },
+          "samples": 310,
+          "stalls": {
+            "ar": 49,
+            "aw": 69,
+            "b": 12,
+            "r": 7,
+            "w": 69
+          }
+        },
+        "m1": {
+          "cancelled": {
+            "read": 0,
+            "write": 1
+          },
+          "first_valid_order": {
+            "aw_first": 1,
+            "together": 10,
+            "w_first": 1
+          },
+          "handshake_order": {
+            "aw_first": 1,
+            "together": 10,
+            "w_first": 1
+          },
+          "handshakes": {
+            "ar": 10,
+            "aw": 12,
+            "b": 12,
+            "r": 10,
+            "w": 13
+          },
+          "longest_stall": {
+            "ar": 39,
+            "aw": 40,
+            "b": 2,
+            "r": 5,
+            "w": 40
+          },
+          "resets": 6,
+          "responses": {
+            "b": {
+              "00": 6,
+              "01": 0,
+              "10": 2,
+              "11": 4
+            },
+            "r": {
+              "00": 4,
+              "01": 0,
+              "10": 2,
+              "11": 4
+            }
+          },
+          "samples": 310,
+          "stalls": {
+            "ar": 59,
+            "aw": 79,
+            "b": 10,
+            "r": 11,
+            "w": 79
+          }
+        },
+        "s0": {
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "first_valid_order": {
+            "aw_first": 0,
+            "together": 2,
+            "w_first": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 2,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 2,
+            "aw": 2,
+            "b": 2,
+            "r": 2,
+            "w": 2
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 0
+          },
+          "resets": 6,
+          "responses": {
+            "b": {
+              "00": 1,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 1,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            }
+          },
+          "samples": 310,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 0
+          }
+        },
+        "s1": {
+          "cancelled": {
+            "read": 0,
+            "write": 0
+          },
+          "first_valid_order": {
+            "aw_first": 0,
+            "together": 2,
+            "w_first": 0
+          },
+          "handshake_order": {
+            "aw_first": 0,
+            "together": 2,
+            "w_first": 0
+          },
+          "handshakes": {
+            "ar": 2,
+            "aw": 2,
+            "b": 2,
+            "r": 2,
+            "w": 2
+          },
+          "longest_stall": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 0
+          },
+          "resets": 6,
+          "responses": {
+            "b": {
+              "00": 1,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "r": {
+              "00": 1,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            }
+          },
+          "samples": 310,
+          "stalls": {
+            "ar": 0,
+            "aw": 0,
+            "b": 0,
+            "r": 0,
+            "w": 0
+          }
+        },
+        "s2": {
+          "cancelled": {
+            "read": 0,
+            "write": 1
+          },
+          "first_valid_order": {
+            "aw_first": 0,
+            "together": 13,
+            "w_first": 0
+          },
+          "handshake_order": {
+            "aw_first": 6,
+            "together": 2,
+            "w_first": 5
+          },
+          "handshakes": {
+            "ar": 9,
+            "aw": 14,
+            "b": 13,
+            "r": 9,
+            "w": 13
+          },
+          "longest_stall": {
+            "ar": 2,
+            "aw": 2,
+            "b": 0,
+            "r": 0,
+            "w": 2
+          },
+          "resets": 6,
+          "responses": {
+            "b": {
+              "00": 11,
+              "01": 0,
+              "10": 2,
+              "11": 0
+            },
+            "r": {
+              "00": 6,
+              "01": 0,
+              "10": 3,
+              "11": 0
+            }
+          },
+          "samples": 310,
+          "stalls": {
+            "ar": 14,
+            "aw": 10,
+            "b": 0,
+            "r": 0,
+            "w": 14
+          }
+        }
+      },
+      "samples": 310
+    },
+    "original": {
+      "gates": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1206,
+        "paths": 0,
+        "registers": 336
+      },
+      "rtlil": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      },
+      "sv": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      },
+      "v": {
+        "axi_input_bits": 345,
+        "axi_output_bits": 415,
+        "cells": 1307,
+        "paths": 0,
+        "registers": 336
+      }
+    },
+    "rejections": {
+      "ambiguous": "dual_fabric.xdl:1:8: E_LIBRARY: ambiguous library io.axi_lite, found [\"lib/io/axi_lite.xdl\", \"v1/io/axi_lite.xdl\"] (end column 19)",
+      "free_blocked": "dual_fabric.xdl:226:33: E_MISMATCH: sample 30 phase=after signal=m0_awready expected=0 actual=1",
+      "missing": "dual_fabric.xdl:1:8: E_IMPORT: unbound library io.axi_lite. Supply --library io.axi_lite=FILE (end column 19)",
+      "policy": "lib/io/inbox.xdl:14:3: E_CONSTRAINT: FIRST <= 2 failed (3 <= 2) in io$axi_lite$$inbox {\"FIRST\": 3} at dual_fabric.box0 (dual_fabric.xdl:121:14) (end column 8)",
+      "rollback": "dual_fabric.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for dual_fabric (changed input \"v1/io/inbox.xdl\") (end column 19)",
+      "swallow": "dual_fabric.xdl:233:31: E_MISMATCH: sample 17 phase=after signal=m0_rresp expected=2 actual=0",
+      "upgrade": "dual_fabric.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for dual_fabric (changed input \"lib/io/inbox.xdl\") (end column 19)"
+    },
+    "write_first": {
+      "hardware": {
+        "gates": {
+          "axi_input_bits": 345,
+          "axi_output_bits": 415,
+          "cells": 1206,
+          "paths": 0,
+          "registers": 336
+        },
+        "rtlil": {
+          "axi_input_bits": 345,
+          "axi_output_bits": 415,
+          "cells": 1307,
+          "paths": 0,
+          "registers": 336
+        },
+        "sv": {
+          "axi_input_bits": 345,
+          "axi_output_bits": 415,
+          "cells": 1307,
+          "paths": 0,
+          "registers": 336
+        },
+        "v": {
+          "axi_input_bits": 345,
+          "axi_output_bits": 415,
+          "cells": 1307,
+          "paths": 0,
+          "registers": 336
+        }
+      },
+      "samples": 16
+    }
+  },
+  "tools": [
+    "xdl 1.0.1",
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  ]
+}
