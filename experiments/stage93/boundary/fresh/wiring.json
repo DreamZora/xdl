@@ -1,0 +1,43 @@
+{
+  "top": "inspection",
+  "instances": {
+    "inspection.left": "plant$quality$$first_fault",
+    "inspection.right": "plant$quality$$first_fault"
+  },
+  "complete": ["inspection", "inspection.left", "inspection.right"],
+  "checks": {
+    "inspection.clk": ["input", 1],
+    "inspection.rst": ["input", 1],
+    "inspection.ack_all": ["input", 1],
+    "inspection.east.code": ["input", 4],
+    "inspection.east.target": ["input", 4],
+    "inspection.east.inspect": ["input", 1],
+    "inspection.east.ack": ["input", 1],
+    "inspection.east.pending": ["drive", 1, "left.item.pending"],
+    "inspection.east.saved": ["drive", 4, "left.item.saved"],
+    "inspection.west.code": ["input", 4],
+    "inspection.west.target": ["input", 4],
+    "inspection.west.inspect": ["input", 1],
+    "inspection.west.ack": ["input", 1],
+    "inspection.west.pending": ["drive", 1, "right.item.pending"],
+    "inspection.west.saved": ["drive", 4, "right.item.saved"],
+    "inspection.east_ack": ["bind", 1, ["|", "east.ack", "ack_all"]],
+    "inspection.west_ack": ["bind", 1, ["|", "west.ack", "ack_all"]],
+    "inspection.left.clk": ["input", 1, "clk"],
+    "inspection.left.rst": ["input", 1, "rst"],
+    "inspection.left.item.code": ["input", 4, "east.code"],
+    "inspection.left.item.target": ["input", 4, "east.target"],
+    "inspection.left.item.inspect": ["input", 1, "east.inspect"],
+    "inspection.left.item.ack": ["input", 1, "east_ack"],
+    "inspection.left.item.pending": ["output", 1],
+    "inspection.left.item.saved": ["output", 4],
+    "inspection.right.clk": ["input", 1, "clk"],
+    "inspection.right.rst": ["input", 1, "rst"],
+    "inspection.right.item.code": ["input", 4, "west.code"],
+    "inspection.right.item.target": ["input", 4, "west.target"],
+    "inspection.right.item.inspect": ["input", 1, "west.inspect"],
+    "inspection.right.item.ack": ["input", 1, "west_ack"],
+    "inspection.right.item.pending": ["output", 1],
+    "inspection.right.item.saved": ["output", 4]
+  }
+}
