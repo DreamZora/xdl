@@ -1,0 +1,12 @@
+# Check the path boundaries again after packing, placement and routing.
+select -assert-count 1 t:ICESTORM_DSP
+select -assert-count 34 t:SB_IO
+select -set regs t:ICESTORM_LC r:DFF_ENABLE=1'b1 %i
+select -assert-count 32 @regs
+select -assert-count 32 @regs r:ASYNC_SR=1'b0 %i r:NEG_CLK=1'b0 %i r:LUT_INIT=16'd2 %i
+select -set launch t:ICESTORM_DSP %x %x:+[O] @regs %i
+select -set capture t:ICESTORM_DSP %x %x:+[I0] @regs %i
+select -assert-count 16 @launch
+select -assert-count 16 @capture
+select -assert-count 32 @launch @capture
+stat

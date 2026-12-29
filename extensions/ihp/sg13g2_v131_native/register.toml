@@ -1,0 +1,21 @@
+schema = 1
+kind = "primitive"
+name = "sg13g2-register"
+version = "1.0.0"
+
+[config]
+cell = "sg13g2_dfrbpq_1"
+clock = "CLK"
+data = "D"
+output = "Q"
+inactive = { RESET_B = "1" }
+inverter = { cell = "sg13g2_inv_1", input = "A", output = "Y" }
+buffer = { cell = "sg13g2_buf_1", input = "A", output = "X" }
+high_clear = [
+  { cell = "sg13g2_nor2b_1", reset = "A", data = "B_N", output = "Y" },
+  { cell = "sg13g2_nor2b_2", reset = "A", data = "B_N", output = "Y" },
+]
+low_clear = [
+  { cell = "sg13g2_and2_1", reset = "A", data = "B", output = "X" },
+  { cell = "sg13g2_and2_2", reset = "A", data = "B", output = "X" },
+]

@@ -1,0 +1,122 @@
+schema = 2
+name = "ice40.ram"
+version = "2.0.0"
+
+[files]
+profile = "hx1k.toml"
+audit = "audit.sv"
+timing = "timing.sv"
+
+[[tasks.map.steps]]
+tool = "xdl"
+args = [
+    "mapping", "${input.source}", "--image", "DATA=${input.image}",
+    "--target", "${file.profile}", "--require", "ram",
+    "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map"
+]
+parameters = true
+libraries = true
+outputs = ["map/mapped.json", "map/mapped.v", "map/ir.json", "map/report.json"]
+
+[tasks.inspect.sha256]
+model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+
+# Record connections before hierarchy supplies default inputs.
+# Keep the original ports for replay. Split only the copy used to count bits.
+[[tasks.inspect.steps]]
+tool = "yosys"
+args = ["-qe", ".*", "-f", "json", "${input.netlist}", "-p", """
+select -assert-count 1 t:SB_RAM40_4K*;
+select -assert-count 1 t:SB_RAM40_4K r:READ_MODE %i r:WRITE_MODE %i;
+dump -o ram.il t:SB_RAM40_4K;
+hierarchy -auto-top;
+check -assert;
+rename -top ram_dut;
+rename -hide t:SB_RAM40_4K;
+rename -enumerate -pattern memory% t:SB_RAM40_4K;
+write_verilog -noattr mapped.v;
+splitnets -ports;
+select -assert-count 17 t:SB_RAM40_4K %co1:+SB_RAM40_4K[RDATA];
+select -assert-count 2 t:SB_RAM40_4K %ci1:+SB_RAM40_4K[RCLK];
+select -assert-count 2 t:SB_RAM40_4K %ci1:+SB_RAM40_4K[WCLK];
+select -set clocks t:SB_RAM40_4K %ci1:+SB_RAM40_4K[RCLK] t:SB_RAM40_4K %ci1:+SB_RAM40_4K[WCLK] %u t:SB_RAM40_4K %d;
+select -assert-count 1 @clocks;
+select -assert-count 1 @clocks i:* %i
+"""]
+outputs = ["mapped.v", "ram.il"]
+[tasks.inspect.steps.contains]
+"ram.il" = [
+    'connect \RCLK ', 'connect \WCLK ', 'connect \RDATA ',
+    'connect \MASK ', 'connect \RADDR ', 'connect \WADDR ', 'connect \WDATA ',
+    'connect \RE ', 'connect \WE ', 'connect \RCLKE ', 'connect \WCLKE ',
+    'parameter \INIT_0 ', 'parameter \INIT_1 ', 'parameter \INIT_2 ', 'parameter \INIT_3 ',
+    'parameter \INIT_4 ', 'parameter \INIT_5 ', 'parameter \INIT_6 ', 'parameter \INIT_7 ',
+    'parameter \INIT_8 ', 'parameter \INIT_9 ', 'parameter \INIT_A ', 'parameter \INIT_B ',
+    'parameter \INIT_C ', 'parameter \INIT_D ', 'parameter \INIT_E ', 'parameter \INIT_F '
+]
+
+[[tasks.inspect.steps]]
+tool = "iverilog"
+args = ["-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "ram_audit", "-o", "audit.vvp",
+        "mapped.v", "${input.model}", "${file.audit}"]
+outputs = ["audit.vvp"]
+
+[[tasks.inspect.steps]]
+tool = "vvp"
+args = ["-N", "audit.vvp", "+image=${input.image}"]
+stdout = "inspection.json"
+contains = { "inspection.json" = ['"status":"inspected"'] }
+
+[tasks.timing.defaults]
+seed = 41
+
+[tasks.timing.sha256]
+model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+table = "a336e731d8f02d4d34f124b0522c026868e8540038984980a1517f1505ef5a01"
+
+[[tasks.timing.steps]]
+tool = "nextpnr"
+args = [
+    "--hx1k", "--package", "tq144", "--seed", "${param.seed}",
+    "--json", "${input.netlist}", "--pcf", "${input.pcf}", "--sdc", "${input.sdc}",
+    "--report", "report.json", "--write", "routed.json", "--sdf", "design.sdf",
+    "--asc", "design.asc", "--detailed-timing-report", "--log", "route.log"
+]
+outputs = ["report.json", "routed.json", "design.sdf", "design.asc", "route.log"]
+contains = { "route.log" = ["constraining clock net", "Critical path report for clock", "Max frequency for clock"] }
+
+[[tasks.timing.steps]]
+tool = "icepack"
+args = ["design.asc", "design.bin"]
+outputs = ["design.bin"]
+
+[[tasks.timing.steps]]
+tool = "icepack"
+args = ["-u", "design.bin", "decoded.asc"]
+outputs = ["decoded.asc"]
+
+[[tasks.timing.steps]]
+tool = "yosys"
+args = ["-qp", """
+read_json routed.json;
+select -assert-count 1 t:ICESTORM_RAM;
+tee -o ram.txt printattrs t:ICESTORM_RAM;
+rename top ram_dut;
+rename -hide t:ICESTORM_RAM;
+rename -enumerate -pattern memory% t:ICESTORM_RAM;
+write_verilog -noattr routed.v
+"""]
+outputs = ["ram.txt", "routed.v"]
+
+[[tasks.timing.steps]]
+tool = "iverilog"
+args = ["-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-DROUTED", "-s", "ram_audit",
+        "-o", "audit.vvp", "routed.v", "${input.model}", "${file.audit}", "${file.timing}"]
+outputs = ["audit.vvp"]
+
+[[tasks.timing.steps]]
+tool = "vvp"
+args = ["-N", "audit.vvp", "+image=${input.image}", "+table=${input.table}"]
+outputs = ["arcs.csv"]
+stdout = "coverage.json"
+contains = { "coverage.json" = ['"status":"incomplete"'] }

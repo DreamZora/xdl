@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    clock_model => "Prepare and verify a digital multiplied clock and its OpenSTA pin view.",
 }

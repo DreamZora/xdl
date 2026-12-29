@@ -1,0 +1,17 @@
+schema = 1
+kind = "device"
+name = "ihp-sg13g2"
+version = "1.0.0"
+
+[config]
+revision = "e73adb4045731ddec21634146d536380057f6a26"
+corners = ["fast_1p32V_m40C", "typ_1p20V_25C", "slow_1p08V_125C"]
+map_corner = "typ_1p20V_25C"
+time_unit = "ns"
+capacitance_unit = "pF"
+classify_inactive_ports = false
+
+[config.models]
+fast_1p32V_m40C = { library = "sg13g2_stdcell_fast_1p32V_m40C", sha256 = "f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701" }
+typ_1p20V_25C = { library = "sg13g2_stdcell_typ_1p20V_25C", sha256 = "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396" }
+slow_1p08V_125C = { library = "sg13g2_stdcell_slow_1p08V_125C", sha256 = "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3" }

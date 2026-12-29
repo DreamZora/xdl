@@ -1,0 +1,33 @@
+schema = 2
+name = "ihp.sg13g2"
+version = "1.2.0"
+
+[files]
+target = "target.toml"
+device = "device.toml"
+register = "register.toml"
+opensta = "opensta.toml"
+
+[[tasks.timing.steps]]
+tool = "xdl"
+args = ["timing", "${input.source}", "--target", "${file.target}",
+        "--timing", "${input.clock}", "--timing", "${input.ports}",
+        "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",
+        "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--sta", "${tool.sta}", "--out", "sta"]
+outputs = ["sta/report.json"]
+
+[[tasks.clockpaths.steps]]
+tool = "xdl"
+args = ["clockpaths", "${input.source}", "--target", "${file.target}",
+        "--timing", "${input.clock}", "--relation", "${input.relation}",
+        "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",
+        "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--sta", "${tool.sta}", "--out", "sta"]
+outputs = ["sta/report.json"]
+
+[[tasks.dual.steps]]
+tool = "xdl"
+args = ["timing", "${input.source}", "--target", "${file.target}", "--lib", "${input.lib}",
+        "--timing", "${input.budgets}", "--relation", "${input.relation}",
+        "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",
+        "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--sta", "${tool.sta}", "--out", "sta"]
+outputs = ["sta/report.json"]

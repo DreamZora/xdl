@@ -1,0 +1,11 @@
+version = 1
+target = "ice40-hx1k-tq144"
+synth = "synth_ice40"
+options = ["-device", "hx"]
+
+[capabilities.ram]
+options = []
+cell = "SB_RAM40_4K"
+output = "RDATA"
+modes = ["read_old"]
+shapes = [[16, 256]]

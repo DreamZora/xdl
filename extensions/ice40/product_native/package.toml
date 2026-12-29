@@ -1,0 +1,90 @@
+schema = 2
+name = "ice40.product"
+version = "2.0.0"
+
+[files]
+profile = "up5k.toml"
+external = "external.toml"
+registered = "registered.ys"
+routed = "routed.ys"
+probe = "probe.xdl"
+
+[[tasks.map.steps]]
+tool = "xdl"
+parameters = true
+args = [
+  "mapping", "${input.source}", "--target", "${file.profile}", "--require", "product",
+  "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
+]
+outputs = ["map/mapped.json", "map/mapped.v", "map/report.json"]
+
+[[tasks.external.steps]]
+tool = "xdl"
+parameters = true
+args = [
+  "mapping", "${input.source}", "--target", "${file.external}", "--require", "product",
+  "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
+]
+outputs = ["map/mapped.json", "map/mapped.v", "map/report.json"]
+
+[tasks.place]
+alias = "iceproduct"
+defaults = { seed = 41 }
+
+[[tasks.place.steps]]
+tool = "yosys"
+args = ["-Q", "-f", "json", "${input.netlist}", "-s", "${file.registered}"]
+stdout = "registered.log"
+
+# 50 MHz is also the signed bypass limit (DS-02008-2.4, table 4.17).
+[[tasks.place.steps]]
+tool = "nextpnr"
+args = [
+  "--up5k", "--package", "sg48", "--seed", "${param.seed}", "--freq", "50",
+  "--json", "${input.netlist}", "--write", "routed.json", "--asc", "test.asc",
+  "--report", "report.json", "--sdf", "timing.sdf", "--detailed-timing-report",
+  "--log", "route.log",
+]
+outputs = ["routed.json", "test.asc", "report.json", "timing.sdf", "route.log"]
+[tasks.place.steps.contains]
+"timing.sdf" = ["(IOPATH A_0 O_0 ", "(IOPATH B_0 O_0 ", "(IOPATH A_7 O_15 ", "(IOPATH B_7 O_15 "]
+"route.log" = ["Max frequency for clock", "PASS at 50.00 MHz"]
+
+[[tasks.place.steps]]
+tool = "yosys"
+args = ["-Q", "-f", "json", "routed.json", "-s", "${file.routed}"]
+stdout = "routed.log"
+
+# Qualify a supplied tool build. The architecture self-test alone does not
+# exercise combinational DSP paths; route a signed product as a second check.
+[[tasks.build.steps]]
+tool = "nextpnr"
+args = ["--up5k", "--package", "sg48", "--test", "--log", "device.log"]
+outputs = ["device.log"]
+contains = { "device.log" = ["Checking connectivity data", "Program finished normally"] }
+
+[[tasks.build.steps]]
+tool = "xdl"
+args = [
+  "mapping", "${file.probe}", "--target", "${file.profile}", "--require", "product",
+  "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
+]
+outputs = ["map/mapped.json", "map/report.json"]
+
+[[tasks.build.steps]]
+tool = "nextpnr"
+args = [
+  "--up5k", "--package", "sg48", "--seed", "41", "--freq", "50",
+  "--json", "map/mapped.json", "--write", "routed.json", "--asc", "test.asc",
+  "--report", "report.json", "--sdf", "timing.sdf", "--detailed-timing-report",
+  "--log", "route.log",
+]
+outputs = ["routed.json", "test.asc", "report.json", "timing.sdf", "route.log"]
+[tasks.build.steps.contains]
+"timing.sdf" = ["(IOPATH A_0 O_0 ", "(IOPATH B_0 O_0 ", "(IOPATH A_15 O_15 ", "(IOPATH B_15 O_15 "]
+"route.log" = ["Max frequency for clock", "PASS at 50.00 MHz"]
+
+[[tasks.build.steps]]
+tool = "yosys"
+args = ["-Q", "-f", "json", "routed.json", "-s", "${file.routed}"]
+stdout = "routed.log"

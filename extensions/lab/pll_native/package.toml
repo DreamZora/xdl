@@ -1,0 +1,36 @@
+schema = 2
+name = "lab.pll"
+version = "1.0.0"
+
+[files]
+model = "LabPll.sv"
+primitive = "primitive.toml"
+
+[[tasks.verify.steps]]
+tool = "xdl"
+args = ["clock_model", "${input.project}", "--primitive", "${file.primitive}", "--out", "clock"]
+outputs = ["clock/source.v", "clock/sink.v", "clock/wrapper.v", "clock/test.sv",
+           "clock/pins.v", "clock/pins.lib", "clock/clocks.sdc", "clock/clocks.tcl", "clock/design.json"]
+
+[[tasks.verify.steps]]
+tool = "iverilog"
+args = ["-g2012", "-s", "ClockTest", "-o", "run.vvp", "clock/source.v", "clock/sink.v",
+        "clock/wrapper.v", "${file.model}", "clock/test.sv"]
+outputs = ["run.vvp"]
+
+[[tasks.verify.steps]]
+tool = "vvp"
+args = ["-N", "run.vvp"]
+stdout = "clock/events.log"
+
+[[tasks.verify.steps]]
+tool = "sta"
+env = { XDL_TASK_CLOCK = "clock" }
+args = ["-no_init", "-no_splash", "-exit", "clock/clocks.tcl"]
+stdout = "clock/clocks.log"
+outputs = ["clock/actual.sdc"]
+
+[[tasks.verify.steps]]
+tool = "xdl"
+args = ["clock_model", "${input.project}", "--primitive", "${file.primitive}", "--verify", "clock"]
+stdout = "results.json"
