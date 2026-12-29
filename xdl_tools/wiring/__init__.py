@@ -71,7 +71,7 @@ def layout(spec, origin):
 
 def read_contract(path: Path):
     spec = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
-    keys = {"top", "instances", "checks", "complete", "layouts"}
+    keys = {"top", "instances", "checks", "complete", "layouts", "links"}
     require(isinstance(spec, dict) and spec.keys() <= keys, path, f"allowed keys {sorted(keys)}")
     layouts = {}
     require(isinstance(spec.get("layouts", {}), dict), path, "expected layouts object")

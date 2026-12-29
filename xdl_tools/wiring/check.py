@@ -1,5 +1,6 @@
 """Check declared endpoints and driver trees against current XDL compiler exports."""
 from hashlib import sha256
+from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -130,10 +131,73 @@ class Project:
         # An instance output at the call site points back to the actual formal.
         return self.describe(*self.endpoint(f"{scope}.{ref}"))
 
-    def compare(self, scope, index, want, where, refs):
+    def interface(self, scope, port, *, upstream):
+        """Resolve one side of a connection as observed in the calling module."""
+        child, _, local = internal(port).rpartition(".")
+        require("." not in child and local and not port.startswith("."), port,
+                "expected a local interface or a direct child's interface")
+        path = f"{scope}.{child}" if child else scope
+        unit, _ = self.unit(path)
+        # At the containing boundary, a sink supplies data to this scope.
+        provides = upstream if child else not upstream
+        role = "source" if provides else "sink"
+        fields = {}
+        for key, meta in unit.get("interface_pins", {}).items():
+            name, _, member = meta["path"].partition(".")
+            if local != name:
+                continue
+            where = self.describe(path, key)
+            require(meta["role"] == role, where, f"expected {role}, got {meta['role']}")
+            signal = unit["signals"][key]
+            sends = signal["direction"] == ("output" if child else "input")
+            if child and sends:
+                self.check(display(f"{path}.{meta['path']}"), ["output", signal["width"]], (path, key))
+            fields[member] = (sends, signal["type"], signal["width"])
+        require(fields, display(f"{scope}.{port}"), "missing interface at " + location(unit, unit["at"]))
+        return fields
+
+    def linked(self, links):
+        """Turn an explicit interface pair into checks for both directions."""
+        for label, pairs in links.items():
+            scope = internal(label)
+            self.unit(scope)
+            require(isinstance(pairs, list) and pairs, label, "expected nonempty interface pairs")
+            for i, pair in enumerate(pairs):
+                where = f"links/{label}/{i}"
+                require(isinstance(pair, list) and len(pair) == 2, where, "expected [from, to]")
+                left, right = pair
+                first = self.interface(scope, left, upstream=True)
+                second = self.interface(scope, right, upstream=False)
+                if first.keys() != second.keys():
+                    extra = sorted(first.keys() ^ second.keys())[0]
+                    found, missing = (left, right) if extra in first else (right, left)
+                    raise ValueError(f"{where}: {self.ref(scope, f'{found}.{extra}')} "
+                                     f"has no matching field on {missing}")
+                for field, (sends, kind, width) in first.items():
+                    a, b = f"{left}.{field}", f"{right}.{field}"
+                    if second[field] != (not sends, kind, width):
+                        raise ValueError(f"{where}: incompatible direction or type: "
+                                         f"{self.ref(scope, a)} {first[field]}, "
+                                         f"{self.ref(scope, b)} {second[field]}")
+                    source, target = (a, b) if sends else (b, a)
+                    role = "input" if target.count(".") == 2 else "drive"
+                    yield display(f"{scope}.{target}"), [role, width, ["origin", source]]
+
+    def compare(self, scope, index, want, where, refs, through=None):
         unit, _ = self.unit(scope)
         node = unit["nodes"][index]
         here = f"{where}, expression at {location(unit, node['at'])}"
+        if through is not None and node["op"] == "ref":
+            name = node["signal"]
+            signal = unit["signals"][name]
+            if signal["role"] == "wire":
+                # Retain this hop in its own map entry. The outer map still
+                # references the actual intermediate, not its transitive roots.
+                refs.append(name)
+                alias = display(f"{scope}.{name}")
+                through[alias] = self.check(f"{here} via {alias}", ["bind", signal["width"], want],
+                                            (scope, name), through=through)
+                return
         if isinstance(want, list) and want and want[0] in ("field", "mask"):
             mask = want[0] == "mask"
             require(len(want) == (2 if mask else 3) and isinstance(want[1], str)
@@ -172,9 +236,9 @@ class Project:
                     and len(want) == len(head) + len(node["args"]), here,
                     f"expected {want!r}, got {head} (arity {len(node['args'])})")
             for child, expr in zip(node["args"], want[len(head):]):
-                self.compare(scope, child, expr, where, refs)
+                self.compare(scope, child, expr, where, refs, through)
 
-    def check(self, target, rule, endpoint=None):
+    def check(self, target, rule, endpoint=None, *, through=None):
         path, name = endpoint or self.endpoint(target)
         unit, mapped = self.unit(path)
         signal = unit["signals"].get(name)
@@ -229,7 +293,12 @@ class Project:
             if driver is not None:
                 require(owner["nodes"][driver]["at"] == position, where,
                         f"inconsistent expression position {report['expression']}")
-                self.compare(scope, driver, expected[0], where, refs)
+                want = expected[0]
+                if through is None and isinstance(want, list) and want[:1] == ["origin"]:
+                    require(len(want) == 2, where, "expected [origin, expression]")
+                    want = want[1]
+                    through = report["through"] = {}
+                self.compare(scope, driver, want, where, refs, through)
             require(binding["references"] == refs, where,
                     f"expected references {refs}, got {binding['references']} in RTL map")
             report["references"] = [self.ref(scope, ref) for ref in refs]
@@ -239,10 +308,12 @@ class Project:
 def verify(spec, layouts, ir, mapping):
     project = Project(ir, mapping, layouts)
     require(spec.get("top") == project.top, "top", f"expected {spec.get('top')}, got {project.top}")
-    instances, checks, complete = (spec.get("instances", {}), spec.get("checks"),
+    instances, checks, complete = (spec.get("instances", {}), spec.get("checks", {}),
                                    spec.get("complete", []))
-    require(isinstance(instances, dict) and isinstance(checks, dict) and checks
-            and isinstance(complete, list), project.top, "expected instances, nonempty checks, complete list")
+    links = spec.get("links", {})
+    require(isinstance(instances, dict) and isinstance(checks, dict) and isinstance(links, dict)
+            and (checks or links) and isinstance(complete, list), project.top,
+            "expected instances, nonempty checks or links, complete list")
     declared = set()
     for item, wanted in instances.items():
         path = internal(item)
@@ -252,10 +323,11 @@ def verify(spec, layouts, ir, mapping):
         got = mapping["paths"][path]
         require(got == wanted, item, f"expected {wanted}, got {got} at {location(unit, unit['at'])}")
     endpoints = {}
-    for target in checks:
+    for target, rule in chain(checks.items(), project.linked(links)):
         key = project.endpoint(target)
-        require(key not in endpoints, target, f"also specified by {endpoints.get(key)}")
-        endpoints[key] = target
+        if key in endpoints:
+            raise ValueError(f"{target}: also specified by {endpoints[key][0]}")
+        endpoints[key] = (target, rule)
     for item in complete:
         path = internal(item)
         require(path in declared or path == project.top, item, "missing instance contract")
@@ -269,5 +341,5 @@ def verify(spec, layouts, ir, mapping):
               for key, f in project.fields.items()}
     return dict(top=project.top, sources=mapping["sources"], instances=instances,
                 complete=complete, fields=fields,
-                checked={name: project.check(name, checks[name], key)
-                         for key, name in endpoints.items()})
+                checked={name: project.check(name, rule, key)
+                         for key, (name, rule) in endpoints.items()})

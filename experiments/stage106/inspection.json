@@ -1,0 +1,7 @@
+{
+  "top": "inspection",
+  "checks": {
+    "inspection.left.item.ack": ["input", 1, ["origin", ["|", "east.ack", "ack_all"]]],
+    "inspection.right.item.ack": ["input", 1, ["origin", ["|", "west.ack", "ack_all"]]]
+  }
+}
