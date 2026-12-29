@@ -2,6 +2,17 @@
 # Optional parallel schedule for stage77matrix. Run inside the clean candidate clone.
 set -eu
 dist=$(realpath -e "$1")
+# Refuse an in-progress package before starting the costly rebuild in parallel.
+for input in kit/xdl trial.tar.gz xdl-linux-x86_64.tar.gz report.json; do
+    if ! test -s "$dist/$input"; then
+        echo "incomplete delivery: missing or empty $dist/$input" >&2
+        exit 2
+    fi
+done
+if ! test -x "$dist/kit/xdl"; then
+    echo "installed compiler is not executable: $dist/kit/xdl" >&2
+    exit 2
+fi
 mkdir "$2"
 base=$(realpath -e "$2")
 rev=$(git rev-parse HEAD)

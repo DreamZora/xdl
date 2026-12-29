@@ -1,3 +1,6 @@
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 from .acceptance import HERE, REPORT, audit, read
@@ -13,6 +16,26 @@ class Receipt(unittest.TestCase):
         self.assertEqual(len(summary["language"]), 11)
         self.assertEqual(len(summary["timing_and_memory"]), 4)
         self.assertEqual(summary["edits"], list("ABCD"))
+
+    def test_incomplete_kit_cannot_start_parallel_rebuild(self):
+        launcher = HERE.parent / "stage83systems/matrix.sh"
+        with TemporaryDirectory() as name:
+            dist = Path(name)
+            (dist / "kit").mkdir()
+            out = dist / "matrix"
+            for path in ("kit/xdl", "trial.tar.gz", "xdl-linux-x86_64.tar.gz", "report.json"):
+                failure = subprocess.run(["sh", launcher, dist, out], cwd=dist,
+                                         capture_output=True, text=True)
+                self.assertEqual(failure.returncode, 2)
+                self.assertIn("incomplete delivery:", failure.stderr)
+                self.assertIn(path, failure.stderr)
+                self.assertFalse(out.exists())
+                (dist / path).write_bytes(b"partial")
+            failure = subprocess.run(["sh", launcher, dist, out], cwd=dist,
+                                     capture_output=True, text=True)
+            self.assertEqual(failure.returncode, 2)
+            self.assertIn("not executable", failure.stderr)
+            self.assertFalse(out.exists())
 
     def test_partial_smoke_and_controls(self):
         self.data["quick"]["fpga"]["quick"] = False

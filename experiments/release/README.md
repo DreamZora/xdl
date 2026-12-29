@@ -20,6 +20,7 @@ export CARGO_NET_OFFLINE=true
 rev=$(python3 -c 'import json; print(json.load(open("experiments/release/build.json"))["package"]["commit"])')
 work=$PWD/target/rebuild-1.0
 mkdir "$work"
+launcher=$PWD/experiments/stage83systems/matrix.sh
 for slot in one two
 do
     sh experiments/stage77/check.sh build "$work/$slot" "$rev"
@@ -27,11 +28,13 @@ done
 python3 -m experiments.release.build "$work" "$rev" | cmp - experiments/release/build.json
 (
     cd "$work/two/tree"
-    sh experiments/stage83systems/matrix.sh "$work/one/dist" "$work/matrix"
+    sh "$launcher" "$work/one/dist" "$work/matrix"
 )
 ```
 
 核验两条构建路径、独立的内包回执、实际安装树和四种程序替换错误。六配置矩阵从干净副本另建普通版、兼容版、两种转发、ORC 与组合版，跑全部测试、默认忽略的十项和 Clippy。安装后另跑全部 Python 模块。用 `python3 -m experiments.release.acceptance --matrix "$work/matrix/results.json"` 对照本次核心记录和重建结果。配置测试脚本的工作目录和编译器路径不可共用。
+
+首次在工程包仍写入时并发启动矩阵，安装侧的 `cp` 报告 `one/dist/kit/xdl: No such file or directory`，未运行任何安装侧测试。包完成后在原干净安装检出中按同一命令重新复制、运行六组 Python、比对文件并检查工作区。源码与别名侧独立执行。以三路日志共同核验为准，首次调度失败不计入通过。上面的入口已加提前检查，缺程序、包或报告时在创建工作目录前退出。冻结源码及其测试仍从原检出运行。
 
 ## 功能、性能与配套材料
 
