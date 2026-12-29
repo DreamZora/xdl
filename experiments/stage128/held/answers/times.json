@@ -1,0 +1,15 @@
+{
+  "read": ["task.md", "old.xdl", "draft.xdl", "public.jsonl"],
+  "native": {
+    "start_ns": 1798563681179606105,
+    "end_ns": 1798563692051433678,
+    "commands": ["./xdl diff old.xdl draft.xdl --sim public.jsonl --json --transaction commit:receipt,chute"],
+    "answer": "首笔错写是第 2 笔交易：原版在样本 6 写入 (4, 2)，草稿在样本 9 写入 (9, 3)。样本 6 同时接收和前移时，草稿将新货直接送到出口，旧货反而留在暂存槽，颠倒了顺序。"
+  },
+  "sim": {
+    "start_ns": 1798563686593805794,
+    "end_ns": 1798563697020386275,
+    "commands": ["./xdl diff old.xdl draft.xdl --json", "./xdl old.xdl --sim public.jsonl", "./xdl draft.xdl --sim public.jsonl"],
+    "answer": "首差是第 2 笔交易：原版在样本 6 写入 (4, 2)，草稿在样本 9 错写 (9, 3)。样本 6 同时接收和前移时，草稿让新货直达出口，旧货滞留暂存槽，导致顺序颠倒。"
+  }
+}
