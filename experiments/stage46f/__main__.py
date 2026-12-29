@@ -6,9 +6,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-from xdl_tools.catalog import STANDARD, bindings, select
+from experiments.legacy_release import ROOT as V1, source as v1_source
+from xdl_tools.catalog import bindings, select
 from xdl_tools.project import digest
-from .evidence import CALLERS, HERE, require, signature_hash, trace, verify
+from .evidence import CALLERS, CATALOG, HERE, require, signature_hash, trace, verify
 
 
 def run(*command):
@@ -16,12 +17,12 @@ def run(*command):
 
 
 def inventory(compiler):
-    mapping = bindings([STANDARD], [])
+    mapping = bindings([CATALOG], [])
     files, signatures = {}, {}
     with select(compiler, mapping, []) as chosen:
         for src in chosen.graph.values():
             if src.path != chosen.probe:
-                path = src.path.relative_to(Path.cwd()).as_posix()
+                path = src.path.relative_to(V1).as_posix()
                 files[path] = dict(**src.metadata(), sha256=src.sha256)
         for name in sorted(chosen.public):
             result = chosen.signature(name)
@@ -32,24 +33,25 @@ def inventory(compiler):
             direct = json.loads(run(compiler, sig["source"], "--lib", mapping[key], "--emit", "signature"))
             original = chosen.groups[key]["name"]+"$$"+module
             require(direct["module"] == original and direct == dict(sig, module=original), name)
-            sig["source"] = Path(sig["source"]).relative_to(Path.cwd()).as_posix()
+            sig["source"] = Path(sig["source"]).relative_to(V1).as_posix()
             signatures[name] = dict(interface=sig, sha256=signature_hash(sig))
-    return dict(files=files, signatures=signatures, map=digest(STANDARD))
+    return dict(files=files, signatures=signatures, map=digest(CATALOG))
 
 
 def callers(compiler, files):
     targets = {path: meta["key"]+"."+meta["name"] for path, meta in files.items()
                if meta["kind"] == "module"}
     for root, groups in CALLERS.items():
-        path = root+".xdl"
+        path = v1_source(root+".xdl")
         keys = sorted("std."+key for key in groups)
-        flags = json.loads(run(sys.executable, "-m", "xdl_tools", "catalog", "select", "--std",
+        flags = json.loads(run(sys.executable, "-m", "xdl_tools", "catalog", "select", "--catalog", CATALOG,
                                "--compiler", compiler, "--json", *keys))
         require(flags[::2] == ["--library"]*len(keys)
                 and [arg.split("=", 1)[0] for arg in flags[1::2]] == keys, flags)
         cmd = [compiler, path, *flags]
         ir = json.loads(run(*cmd, "--emit", "ir"))
-        modules = {targets[d["source"]] for d in ir["definitions"].values() if d["source"] != path}
+        sources = [Path(d["source"]).resolve() for d in ir["definitions"].values()]
+        modules = {targets[p.relative_to(V1).as_posix()] for p in sources if p != path}
         row = dict(keys=keys, source=digest(path), modules=sorted(modules))
         if root.startswith("examples/std/"):
             field, vectors = trace(root)

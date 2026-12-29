@@ -2,10 +2,12 @@
 import json
 from pathlib import Path
 
-from xdl_tools.catalog import STANDARD, bindings
+from experiments.legacy_release import ROOT as V1, source as v1_source
+from xdl_tools.catalog import bindings
 from xdl_tools.project import digest
 from ..stage13 import library
 
+CATALOG = V1 / "xdl_tools/catalog/std.toml"
 HERE = Path(__file__).resolve().parent
 COUNTS = dict(arb=1, bits=2, cdc=1, coding=8, control=5, crossing=3, flow=2,
               math=6, memory=3, numeric=3, product=2, queues=5, storage=1, words=3)
@@ -30,8 +32,8 @@ CALLERS = {
 
 def trace(caller):
     if caller.endswith("/LevelMonitor"):
-        return "events", Path("examples/clocks/level.jsonl")
-    return "samples", Path(caller+".jsonl")
+        return "events", V1 / "examples/clocks/level.jsonl"
+    return "samples", v1_source(caller+".jsonl")
 
 
 def require(condition, reason):
@@ -41,22 +43,22 @@ def require(condition, reason):
 
 def verify(report, *, rc1=False):
     def source(path):
-        return library(Path(path), "rc1" if rc1 else False)
+        return library(V1 / path, "rc1" if rc1 else False)
 
     files = report["files"]
     public = report["signatures"]
-    groups = bindings([STANDARD], [])
+    groups = bindings([CATALOG], [])
     # Only the regression enumerates files. The catalog takes explicit keys.
-    inventory = {p.as_posix() for folder in ("stdlib/std", "stdlib/trial")
-                 for p in Path(folder).rglob("*.xdl")}
-    require(set(files) == inventory and report["map"] == digest(STANDARD), "incomplete source inventory")
+    inventory = {p.relative_to(V1).as_posix() for folder in ("stdlib/std", "stdlib/trial")
+                 for p in (V1 / folder).rglob("*.xdl")}
+    require(set(files) == inventory and report["map"] == digest(CATALOG), "incomplete source inventory")
     require(set(groups) == {"std."+k for k in COUNTS}, "incomplete logical keys")
     modules, hidden = {}, set()
     for path, row in files.items():
         require(row["sha256"] == digest(source(path)), f"{path}: changed source")
         key = row["key"]
         require(key in groups, f"unknown owner {key}")
-        index = groups[key].relative_to(Path.cwd()).as_posix()
+        index = groups[key].relative_to(V1).as_posix()
         require(row["library"] == files[index]["name"], f"{path}: wrong owner")
         if path == index:
             require(row["kind"] == "library" and row["public"], f"{path}: expected library")
@@ -88,7 +90,7 @@ def verify(report, *, rc1=False):
     require(set(report["callers"]) == set(CALLERS), "missing caller")
     for root, keys in CALLERS.items():
         row = report["callers"][root]
-        require(row["source"] == digest(root+".xdl"), f"{root}: changed caller")
+        require(row["source"] == digest(v1_source(root+".xdl")), f"{root}: changed caller")
         wanted = {"std."+key for key in keys}
         require(row["keys"] == sorted(wanted), f"{root}: wrong keys")
         require({m.rsplit(".", 1)[0] for m in row["modules"]} == wanted

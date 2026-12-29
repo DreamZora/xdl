@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from xdl_tools.catalog import bindings, select
+from .evidence import CATALOG
 from xdl_tools.project import ProjectError, build, digest
 
 XDL = Path(os.getenv("XDL_COMPILER", "target/release/xdl"))
@@ -134,6 +135,14 @@ class Catalog(unittest.TestCase):
         self.assertEqual(before, {p: digest(p) for p in self.root.parent.rglob("*") if p.is_file()})
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_shipped_components_require_no_experimental_catalog(self):
+        result = json.loads(self.cli("check", "--std", "--json"))
+        self.assertEqual(set(result["checked"]), {
+            "std.flow.XStored", "std.numeric.XExtend", "std.numeric.XNarrow"})
+        for key in ("std.coding", "std.bits"):
+            self.assertEqual(self.cli("select", "--std", key, failure=True)["code"], "E_LIBRARY")
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_reserved_segment_visibility_and_negative_cli_cases(self):
         out = self.cli("list", "std.bits", "--catalog", self.map)
         self.assertIn("Cell", out)
@@ -142,11 +151,11 @@ class Catalog(unittest.TestCase):
         for command, code in [
             (("list",), "E_CATALOG"),
             (("select", "--std", "absent"), "E_LIBRARY"),
-            (("select", "--std", "std.bits", "std.bits"), "E_LIBRARY"),
-            (("list", "--std", "--catalog", self.map), "E_LIBRARY"),
+            (("select", "--std", "std.flow", "std.flow"), "E_LIBRARY"),
+            (("list", "--catalog", CATALOG, "--catalog", self.map), "E_LIBRARY"),
             (("show", "--catalog", self.map, "std.bits.Helper"), "E_VISIBILITY"),
-            (("show", "--std", "std.coding.XPad64"), "E_VISIBILITY"),
-            (("show", "--std", "std.coding.XPopCount", "-P", "W=65"), "E_SIGNATURE"),
+            (("show", "--catalog", CATALOG, "std.coding.XPad64"), "E_VISIBILITY"),
+            (("show", "--catalog", CATALOG, "std.coding.XPopCount", "-P", "W=65"), "E_SIGNATURE"),
         ]:
             failure = self.cli(*command, failure=True)
             self.assertEqual(failure["code"], code, failure)
