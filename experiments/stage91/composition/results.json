@@ -1,0 +1,224 @@
+{
+  "cli_source_graph_with_params": "--emit source-graph accepts only source files and -o",
+  "compilers": {
+    "default": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+    "published": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
+  },
+  "positive": {
+    "base": {
+      "artifacts": "355bf25cb7320ff471e53115b9b06da0b3c2fb7c5277f5246a45d613cc8539e2",
+      "definitions": 5,
+      "n": 3,
+      "paths": 9,
+      "samples": 15,
+      "trace": "751a06967a8bd5f993bd02726b4c2f013e6a4d68b992fcd996a9dd5df05b8d4b",
+      "w": 3
+    },
+    "interface_name": {
+      "artifacts": "2bd17797080a4a9c860f01517d7cbf99cc3a1e32a88057f1567a3b3a6fcd657d",
+      "definitions": 5,
+      "n": 3,
+      "paths": 9,
+      "samples": 15,
+      "trace": "751a06967a8bd5f993bd02726b4c2f013e6a4d68b992fcd996a9dd5df05b8d4b",
+      "w": 3
+    },
+    "reverse": {
+      "artifacts": "355bf25cb7320ff471e53115b9b06da0b3c2fb7c5277f5246a45d613cc8539e2",
+      "definitions": 5,
+      "n": 3,
+      "paths": 9,
+      "samples": 15,
+      "trace": "751a06967a8bd5f993bd02726b4c2f013e6a4d68b992fcd996a9dd5df05b8d4b",
+      "w": 3
+    },
+    "same_width_error": {
+      "artifacts": "21685a793cb3582f4ebfc6e8074bedf884045c763ad4dff948843bc0aefda8a3",
+      "definitions": 5,
+      "first_mismatch": {
+        "actual": {
+          "dst_data": 0,
+          "dst_valid": 0,
+          "mirror_data": 10,
+          "src_ready": 0
+        },
+        "expected": {
+          "dst_data": 0,
+          "dst_valid": 0,
+          "mirror_data": 13,
+          "src_ready": 0
+        },
+        "sample": 3
+      },
+      "n": 3,
+      "paths": 9,
+      "samples": 15,
+      "trace": "f77d4e38c207ad5091a29780a9fe2d212b7250d460f099bb13e14d942b8b4ee6",
+      "w": 3
+    },
+    "single": {
+      "artifacts": "05fed550a770a65f041218c0b2c21bce0c208e2a5a0cf1b43a04c8345dce0cf1",
+      "definitions": 5,
+      "n": 1,
+      "paths": 5,
+      "samples": 15,
+      "trace": "5773ca97a0e1fe9fdb2aa030a95d2bea4cef835719fd09118e653fededc27d98",
+      "w": 1
+    },
+    "wide": {
+      "artifacts": "dfba8eb32ee646ad734fda406d62016f4f6cda333a83970c5f798a200ee980ec",
+      "definitions": 5,
+      "n": 4,
+      "paths": 11,
+      "samples": 15,
+      "trace": "86d06256644809ceeaafccb47d909452a7abf308edbb0086d89b50cadf06cb40",
+      "w": 33
+    }
+  },
+  "rejected": {
+    "collision": {
+      "code": "E_LIBRARY",
+      "instance": null,
+      "message": "ambiguous library parts.regbank, found [\"other/parts/regbank.xdl\", \"storage/parts/regbank.xdl\"]",
+      "primary": "blocks/demo/Stage.xdl:1:8",
+      "secondary": null,
+      "token": "parts.regbank"
+    },
+    "different_layout": {
+      "code": "E_TYPE",
+      "instance": "Top.u$gen$0.bank",
+      "message": "expected Word with matching layout, got Word at Word field 1 (data vs valid) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+      "primary": "blocks/demo/Stage.xdl:7:15",
+      "secondary": "storage/parts/Register.xdl:1:68",
+      "token": "Word"
+    },
+    "different_name": {
+      "code": "E_TYPE",
+      "instance": "Top.u$gen$0.bank",
+      "message": "expected Packet with matching layout, got Word for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+      "primary": "blocks/demo/Stage.xdl:7:15",
+      "secondary": "storage/parts/Register.xdl:1:68",
+      "token": "Word"
+    },
+    "flat_port": {
+      "code": "E_PORT",
+      "instance": "Top.u$gen$0",
+      "message": "demo$pipe$$Stage$W$3 has no input a_valid binding Top.u$gen$0 to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in Top {\"N\": 3, \"W\": 3}",
+      "primary": "Top.xdl:14:30",
+      "secondary": "blocks/demo/Stage.xdl:2:8",
+      "token": "a_valid"
+    },
+    "foreign_function": {
+      "code": "E_CALL",
+      "instance": "Top.u$gen$0",
+      "message": "unknown function or wrong arity: choose/3 in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+      "primary": "blocks/demo/Stage.xdl:8:20",
+      "secondary": "Top.xdl:13:18",
+      "token": "choose"
+    },
+    "generated_state": {
+      "code": "E_SYNTAX",
+      "instance": "Top",
+      "message": "expected }, got reg",
+      "primary": "Top.xdl:8:22",
+      "secondary": null,
+      "token": "reg"
+    },
+    "missing_local_record": {
+      "code": "E_SYNTAX",
+      "instance": "Top.u$gen$0",
+      "message": "expected bit or uint[width], got Word at Top.u$gen$0 (Top.xdl:13:18)",
+      "primary": "blocks/demo/Stage.xdl:8:15",
+      "secondary": "Top.xdl:13:18",
+      "token": "Word"
+    },
+    "missing_root": {
+      "code": "E_IMPORT",
+      "instance": null,
+      "message": "unbound library parts.regbank, tried {\"blocks/parts/regbank.xdl\"}",
+      "primary": "blocks/demo/Stage.xdl:1:8",
+      "secondary": null,
+      "token": "parts.regbank"
+    },
+    "private_member": {
+      "code": "E_VISIBILITY",
+      "instance": "Top.u$gen$0.bank",
+      "message": "R does not export Register at Top.u$gen$0 (Top.xdl:13:18)",
+      "primary": "blocks/demo/Stage.xdl:6:19",
+      "secondary": "Top.xdl:13:18",
+      "token": "R.Register"
+    },
+    "qualified_record": {
+      "code": "E_SYNTAX",
+      "instance": "Top.u$gen$0",
+      "message": "expected bit or uint[width], got R at Top.u$gen$0 (Top.xdl:13:18)",
+      "primary": "blocks/demo/Stage.xdl:8:15",
+      "secondary": "Top.xdl:13:18",
+      "token": "R"
+    },
+    "record_field": {
+      "code": "E_INTERFACE",
+      "instance": "Top.u$gen$0",
+      "message": "expected bit or uint[width], got Word at Top.u$gen$0 (Top.xdl:13:18)",
+      "primary": "blocks/demo/Stage.xdl:4:31",
+      "secondary": "Top.xdl:13:18",
+      "token": "Word"
+    },
+    "self_loop": {
+      "code": "E_COMB_LOOP",
+      "instance": "Top",
+      "message": "combinational loop (reads from) -> Top.u$gen$0.a_ready (Top.xdl:13:18) -> Top.u$gen$0.a_ready (blocks/demo/Stage.xdl:2:54) -> Top.u$gen$0.b_ready (blocks/demo/Stage.xdl:2:69) -> Top.u$gen$0.b_ready (Top.xdl:14:52) -> Top.back$gen$0 (Top.xdl:12:24) -> Top.u$gen$0.a_ready (Top.xdl:13:18)",
+      "primary": "Top.xdl:13:18",
+      "secondary": "blocks/demo/Stage.xdl:2:54",
+      "token": "u"
+    },
+    "type_order": {
+      "code": "E_SYNTAX",
+      "instance": "Top.u$gen$0",
+      "message": "expected }, got struct at Top.u$gen$0 (Top.xdl:13:18)",
+      "primary": "blocks/demo/Stage.xdl:4:5",
+      "secondary": "Top.xdl:13:18",
+      "token": "struct"
+    },
+    "whole_port": {
+      "code": "E_PORT",
+      "instance": "Top.u$gen$0",
+      "message": "demo$pipe$$Stage$W$3 has no input a binding Top.u$gen$0 to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in Top {\"N\": 3, \"W\": 3}",
+      "primary": "Top.xdl:14:17",
+      "secondary": "blocks/demo/Stage.xdl:2:8",
+      "token": "a"
+    },
+    "width_mismatch": {
+      "code": "E_TYPE",
+      "instance": "Top.u$gen$0",
+      "message": "expected Uint(4), got Uint(3) for u$gen$0.a.data at blocks/demo/Stage.xdl:2:54 binding Top.u$gen$0 to demo$pipe$$Stage$W$4 (blocks/demo/Stage.xdl:2:8) in Top {\"N\": 3, \"W\": 3}",
+      "primary": "Top.xdl:14:24",
+      "secondary": "blocks/demo/Stage.xdl:2:54",
+      "token": "d"
+    },
+    "wrong_direction": {
+      "code": "E_PORT",
+      "instance": "Top.u$gen$0",
+      "message": "demo$pipe$$Stage$W$3 has no input a.ready binding Top.u$gen$0 to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in Top {\"N\": 3, \"W\": 3}",
+      "primary": "Top.xdl:14:61",
+      "secondary": "blocks/demo/Stage.xdl:2:8",
+      "token": "a.ready"
+    },
+    "zero": {
+      "code": "E_PARAM",
+      "instance": "Top",
+      "message": "expected positive N, got 0 (default 3) in Top {}",
+      "primary": "Top.xdl:2:12",
+      "secondary": null,
+      "token": "N"
+    }
+  },
+  "restored": 17,
+  "sources": {
+    "Top.xdl": "60d5d73f0af63e920f71274b8d33ef4243dfeee53373e3611d02487ce7a21712",
+    "blocks/demo/Stage.xdl": "d42fb3a41dde480ce61e383c053e004bd996f6475daf7dd86ed523fd4e99fe91",
+    "blocks/demo/pipe.xdl": "59e1bc093e981153e50fa02a7fbc8723d2cf6020a04f4c9d5b3c4d7f5579eb4e",
+    "storage/parts/Register.xdl": "0d3eb126f5a6822509f93a461d26d5b99b778d9fed9eb6dd3bbdac099333fe6a",
+    "storage/parts/regbank.xdl": "b5901eac521160dbb32ef1b7c50ba12a97e1bbd7a9c5b805efeb040d9cc5bfaa"
+  }
+}

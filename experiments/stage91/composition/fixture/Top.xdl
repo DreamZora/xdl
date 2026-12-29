@@ -1,0 +1,23 @@
+import demo.pipe as P
+module Top[N:pos=3,W:pos=3](
+    in clk:clock, in rst:bit, sink src:Link, source dst:Link,
+    out mirror_data:uint[W+1]
+) {
+    interface Link { out data:uint[W], out valid:bit, in ready:bit }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            if i==0 { let d[i]=src.data let v[i]=src.valid }
+            else { let d[i]=u[i-1].b.data let v[i]=u[i-1].b.valid }
+            if i==N-1 { let back[i]=dst.ready }
+            else { let back[i]=u[i+1].a.ready }
+            inst u[i]=P.Stage[W=W](clk=clk, rst=rst,
+                a.data=d[i], a.valid=v[i], b.ready=back[i])
+        }
+        inst mirror=P.Stage[W=W+1](clk=clk, rst=rst,
+            a.data=cat(src.valid,src.data), a.valid=src.valid, b.ready=dst.ready)
+        drive src.ready=u[0].a.ready
+        drive dst.valid=u[N-1].b.valid
+        drive dst.data=u[N-1].b.data
+        drive mirror_data=mirror.b.data
+    }
+}

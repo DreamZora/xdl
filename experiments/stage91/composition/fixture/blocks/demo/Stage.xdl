@@ -1,0 +1,13 @@
+import parts.regbank as R
+module Stage[W:pos=3](in clk:clock, in rst:bit, sink a:Link, source b:Link) {
+    struct Word { valid:bit, data:uint[W] }
+    interface Link { out data:uint[W], out valid:bit, in ready:bit }
+    sync rising(clk) reset high(rst) {
+        inst bank=R.Register[W=W](clk=clk, rst=rst, load=b.ready,
+            d=Word(valid=a.valid,data=a.data))
+        let r:Word=bank.q
+        drive b.valid=r.valid
+        drive b.data=r.data
+        drive a.ready=b.ready
+    }
+}

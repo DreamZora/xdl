@@ -1,0 +1,9 @@
+module Register[W:pos=3](in clk:clock, in rst:bit, in load:bit, in d:Word, out q:Word) {
+    struct Word { valid:bit, data:uint[W] }
+    fn choose(enable:bit, fresh:Word, old:Word) -> Word { return enable ? fresh : old }
+    sync rising(clk) reset high(rst) {
+        reg saved:Word=Word(valid=0,data=0)
+        next saved=choose(load,d,saved)
+        drive q=saved
+    }
+}
