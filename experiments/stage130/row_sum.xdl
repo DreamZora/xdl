@@ -1,0 +1,13 @@
+import trial.arrays
+
+module row_sum[N: pos = 3, W: pos = 4](
+    in samples: Grid, in repair: uint[W], in column: uint[$uint_bits(N - 1)],
+    out total: uint[W + $uint_bits(2 * N - 1) - 1]
+) {
+    array Grid[2,N]: uint[W]
+    array Terms[N]: uint[W]
+    let row = array_slice(Terms, samples, 1, 0)
+    let fixed = array_set(row, column, repair)
+    inst tree = arrays.sum_tree[N = N, W = W](terms = fixed)
+    drive total = tree.total
+}

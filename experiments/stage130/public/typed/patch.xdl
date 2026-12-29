@@ -1,0 +1,7 @@
+module patch[T: type](
+    in prior: Bank, in ai: uint[2], in a: T, in bi: uint[2], in b: T,
+    out planned: Bank
+) {
+    array Bank[3]: T
+    drive planned = array_set(array_set(prior, ai, a), bi, b)
+}

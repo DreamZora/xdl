@@ -1,0 +1,10 @@
+module patch[W: pos = 3](
+    in prior: Bank, in ai: uint[2], in a: uint[W + 1], in bi: uint[2], in b: uint[W + 1],
+    out planned: Bank
+) {
+    array Bank[3]: uint[W + 1]
+    for i in 3 {
+        let updated[i] = bi == i ? b : (ai == i ? a : prior[i])
+    }
+    drive planned = Bank(cat(updated[2], cat(updated[1], updated[0])))
+}

@@ -1,0 +1,19 @@
+module window[W: pos = 3](
+    in first: Row, in middle: Row, in last: Row, in repair: Pixel,
+    out columns: Columns, out crop: Crop, out stripe: Stripe
+) {
+    struct Pixel { saturated: bit, level: uint[W] }
+    array Row[4]: uint[W + 1]
+    array Columns[4,3]: uint[W + 1]
+    array Crop[2,3]: uint[W + 1]
+    array Stripe[3]: uint[W + 1]
+
+    let fixed = Row(cat(cat(middle[3], pack(repair)), cat(middle[1], middle[0])))
+    for c in 4 {
+        let col[c] = cat(last[c], cat(fixed[c], first[c]))
+    }
+    drive columns = Columns(cat(cat(col[3], col[2]), cat(col[1], col[0])))
+    drive crop = Crop(cat(cat(last[3], cat(last[2], last[1])),
+                          cat(fixed[3], cat(fixed[2], fixed[1]))))
+    drive stripe = Stripe(cat(first[3], cat(first[2], first[1])))
+}
