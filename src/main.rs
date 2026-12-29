@@ -655,7 +655,7 @@ fn run() -> Result<ExitCode, String> {
         match arg.as_str() {
             "--help" | "-h" => {
                 println!("{USAGE}");
-                for (name, description) in commands::TOOLS {
+                for (name, description, _) in commands::TOOLS {
                     println!("  {name:14} {description}");
                 }
                 return Ok(ExitCode::SUCCESS);
