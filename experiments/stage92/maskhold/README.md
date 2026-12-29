@@ -9,3 +9,26 @@
 [封存摘要](seal.json)在取得候选路径前固定。设计者只用给定端口与公开语法资料，先建立普通 XDL 对照及独立逐位参考。参考按字符串逐位选择，从输入握手和状态产生预期，不从被测实现推导。候选只替换组合计算，接口和状态机不变。保留输入、位宽、修订点、故障源、首差预期及覆盖量的 SHA-256。揭示时必须逐项重算相同。
 
 比较普通写法和候选的解释器完整逐拍行为、六处注错首差及修复。正常电路用 Verilog、SystemVerilog、结构级和门级 RTLIL 各自重放综合前后行为。检查复位和每个写槽位的寄存器使能。分别记录综合后触发器和组合单元，逻辑深度用同一口径。不能从一次综合推断器件频率或跨工程收益。
+
+## 揭示与重建
+
+[实测报告](../../../docs/stage-92-maskhold.md)区分独立的 73 位与追加的 32、61 位。重建使用两份固定的 Git 输入。封存摘要来自 `5f5fe6a3`，组件文件和 `std.bits` 索引来自 `4cb40083`。仅取指定的两个文件放入临时根，主试验用裸名及显式 `--lib`，逻辑导入试验改用限定名及 `--library-root`。
+
+从仓库根运行以下命令。离线核验需要完整 Git 历史和 Python 3.11+，会复算模型、输入、首差、各次观测摘要与使能检查计数。
+
+```sh
+python3 -m experiments.stage92.maskhold
+python3 -m unittest discover -s experiments/stage92/maskhold -t .
+```
+
+真实回放另需两份 XDL 程序、Icarus 12、Yosys 0.52 和 ABC。使用有写入权限的工作树及全新输出文件。本机先执行 `source target/p38/env.sh`。长测试每个进程独立建立工作目录。
+
+```sh
+python3 -m experiments.stage92.maskhold \
+    --compiler target/stage92/post/release/xdl \
+    --orc target/stage92/postorc/release/xdl \
+    --jobs 3 --out target/maskhold-repeat.json
+cmp experiments/stage92/maskhold/results.json target/maskhold-repeat.json
+```
+
+程序、工具及输入版本相同时可逐字节比较。源码变异用真实文件保存和修复，V1 每次等待上一行回复。初查曾用相对路径试送覆盖请求，被 `E_REQUEST` 拒绝，未计作故障检出。封存前普通写法草稿还遇到保留标识符和域复位当数据的问题，已改用普通局部名、在复位拍撤下握手。封存后没有改变主试验的源码、向量或注错位置。
