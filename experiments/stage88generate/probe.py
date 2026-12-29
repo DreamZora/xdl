@@ -44,7 +44,7 @@ def instrument(tree, role):
 
 
 def collect(root):
-    results = {}
+    read(root / "controls.json.gz")
     scratch = root / "probes"
     scratch.mkdir()
     for role in "AB":
@@ -52,6 +52,12 @@ def collect(root):
         extract(tree, role)
         instrument(tree, role)
         compile_tree(tree)
+    sample(root)
+
+
+def sample(root):
+    results = {}
+    scratch = root / "probes"
     systems = read(root / "controls.json.gz")["systems"]
     for role in "AB":
         exe = binary(scratch, role)
