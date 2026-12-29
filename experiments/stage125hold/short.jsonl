@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"src_valid":0,"src_item":0,"dst_ready":0},"expect":{"src_ready":1,"dst_valid":0,"dst_item":0,"alert":0}}
+{"inputs":{"rst":0,"src_valid":1,"src_item":96,"dst_ready":0},"before":{"src_ready":1,"dst_valid":0,"dst_item":0,"alert":0},"expect":{"src_ready":0,"dst_valid":1,"dst_item":96,"alert":1}}
+{"inputs":{"rst":0,"src_valid":1,"src_item":32,"dst_ready":0},"before":{"src_ready":0,"dst_valid":1,"dst_item":96,"alert":1},"expect":{"src_ready":0,"dst_valid":1,"dst_item":96,"alert":1}}
+{"inputs":{"rst":0,"src_valid":1,"src_item":32,"dst_ready":1},"before":{"src_ready":1,"dst_valid":1,"dst_item":96,"alert":1},"expect":{"src_ready":1,"dst_valid":1,"dst_item":32,"alert":0}}

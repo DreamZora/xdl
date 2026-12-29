@@ -1,0 +1,402 @@
+{
+  "lanes": [
+    {
+      "accepted": 176,
+      "delivered": 172,
+      "cancelled": 4,
+      "blocked": 197
+    },
+    {
+      "accepted": 186,
+      "delivered": 182,
+      "cancelled": 4,
+      "blocked": 198
+    }
+  ],
+  "bits": {
+    "stock": {
+      "cycles": 421,
+      "costs": {
+        "sv": {
+          "bytes": 3016,
+          "ff": 38,
+          "logic": 40
+        },
+        "v": {
+          "bytes": 3038,
+          "ff": 38,
+          "logic": 40
+        },
+        "rtlil": {
+          "bytes": 4814,
+          "ff": 38,
+          "logic": 40
+        },
+        "gates": {
+          "bytes": 12202,
+          "ff": 38,
+          "logic": 40
+        }
+      },
+      "faults": {
+        "swap": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 2,
+            "expected": 1,
+            "index": 1,
+            "inputs": {
+              "e_note": 2,
+              "e_ready": 0,
+              "east_item": 128202,
+              "east_valid": 1,
+              "rst": 1,
+              "w_note": 1,
+              "w_ready": 1,
+              "west_item": 4012,
+              "west_valid": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "west_note"
+          },
+          "instance": "depot",
+          "message": "sample 1 phase=after signal=west_note expected=1 actual=2 inputs={\"e_note\":2,\"e_ready\":0,\"east_item\":128202,\"east_valid\":1,\"rst\":1,\"w_note\":1,\"w_ready\":1,\"west_item\":4012,\"west_valid\":1} in depot {}",
+          "params": {},
+          "primary": {
+            "column": 27,
+            "end_column": 28,
+            "file": "depot.xdl",
+            "line": 13
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 283,
+            "file": "rows.jsonl",
+            "line": 1
+          }
+        }
+      },
+      "pins": [
+        "clk",
+        "rst",
+        "west_valid",
+        "west_item",
+        "west_ready",
+        "west_note",
+        "east_valid",
+        "east_item",
+        "east_ready",
+        "east_note",
+        "w_valid",
+        "w_item",
+        "w_ready",
+        "w_note",
+        "e_valid",
+        "e_item",
+        "e_ready",
+        "e_note"
+      ]
+    },
+    "initial": {
+      "cycles": 162,
+      "costs": {
+        "sv": {
+          "bytes": 1255,
+          "ff": 8,
+          "logic": 9
+        },
+        "v": {
+          "bytes": 1275,
+          "ff": 8,
+          "logic": 9
+        },
+        "rtlil": {
+          "bytes": 2583,
+          "ff": 8,
+          "logic": 9
+        },
+        "gates": {
+          "bytes": 5030,
+          "ff": 8,
+          "logic": 9
+        }
+      }
+    },
+    "final": {
+      "cycles": 631,
+      "costs": {
+        "sv": {
+          "bytes": 1396,
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1503,
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3545,
+          "ff": 10,
+          "logic": 15
+        },
+        "gates": {
+          "bytes": 7149,
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "misplaced_flag": "E_MISMATCH: sample 81 phase=after signal=alert expected=0 actual=1"
+    },
+    "errors": [],
+    "changes": {
+      "files": [
+        "report.xdl",
+        "save.xdl"
+      ],
+      "added": 6,
+      "removed": 4
+    }
+  },
+  "typed": {
+    "stock": {
+      "cycles": 421,
+      "costs": {
+        "sv": {
+          "bytes": 3088,
+          "ff": 38,
+          "logic": 40
+        },
+        "v": {
+          "bytes": 3110,
+          "ff": 38,
+          "logic": 40
+        },
+        "rtlil": {
+          "bytes": 4886,
+          "ff": 38,
+          "logic": 40
+        },
+        "gates": {
+          "bytes": 12274,
+          "ff": 38,
+          "logic": 40
+        }
+      },
+      "faults": {
+        "shape": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "depot",
+          "message": "connect x.b.item (Move) to p.a.item (Move) requires identical layouts at Move.cells ([2, 3] of Uint(2) vs [3, 2] of Uint(2))",
+          "params": {},
+          "primary": {
+            "column": 26,
+            "end_column": 27,
+            "file": "depot.xdl",
+            "line": 19
+          },
+          "secondary": {
+            "column": 28,
+            "end_column": 32,
+            "file": "terminal.xdl",
+            "line": 6
+          }
+        },
+        "order": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "depot",
+          "message": "connect x.b.item (Move) to p.a.item (Move) requires identical layouts at Move field 1 (tag vs route)",
+          "params": {},
+          "primary": {
+            "column": 26,
+            "end_column": 27,
+            "file": "depot.xdl",
+            "line": 19
+          },
+          "secondary": {
+            "column": 28,
+            "end_column": 32,
+            "file": "terminal.xdl",
+            "line": 6
+          }
+        },
+        "enum": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "depot",
+          "message": "connect x.b.item (Move) to p.a.item (Move) requires identical layouts at Move.route code 0 (Shelf vs Truck)",
+          "params": {},
+          "primary": {
+            "column": 26,
+            "end_column": 27,
+            "file": "depot.xdl",
+            "line": 19
+          },
+          "secondary": {
+            "column": 28,
+            "end_column": 32,
+            "file": "terminal.xdl",
+            "line": 6
+          }
+        },
+        "reverse": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "depot",
+          "message": "connect west.note (Feedback) to x.a.note (Feedback) requires identical layouts at Feedback field 1 (zone vs deny)",
+          "params": {},
+          "primary": {
+            "column": 27,
+            "end_column": 28,
+            "file": "depot.xdl",
+            "line": 17
+          },
+          "secondary": {
+            "column": 25,
+            "end_column": 29,
+            "file": "rack.xdl",
+            "line": 3
+          }
+        },
+        "raw": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "depot",
+          "message": "connect x.b.item (Move) to p.a.item (raw) requires identical layouts",
+          "params": {},
+          "primary": {
+            "column": 26,
+            "end_column": 27,
+            "file": "depot.xdl",
+            "line": 19
+          },
+          "secondary": {
+            "column": 28,
+            "end_column": 32,
+            "file": "terminal.xdl",
+            "line": 6
+          }
+        },
+        "swap": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 2,
+            "expected": 1,
+            "index": 1,
+            "inputs": {
+              "e_note": 2,
+              "e_ready": 0,
+              "east_item": 128202,
+              "east_valid": 1,
+              "rst": 1,
+              "w_note": 1,
+              "w_ready": 1,
+              "west_item": 4012,
+              "west_valid": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "west_note"
+          },
+          "instance": "depot",
+          "message": "sample 1 phase=after signal=west_note expected=1 actual=2 inputs={\"e_note\":2,\"e_ready\":0,\"east_item\":128202,\"east_valid\":1,\"rst\":1,\"w_note\":1,\"w_ready\":1,\"west_item\":4012,\"west_valid\":1} in depot {}",
+          "params": {},
+          "primary": {
+            "column": 27,
+            "end_column": 28,
+            "file": "depot.xdl",
+            "line": 17
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 283,
+            "file": "rows.jsonl",
+            "line": 1
+          }
+        }
+      },
+      "pins": [
+        "clk",
+        "rst",
+        "west_valid",
+        "west_item",
+        "west_ready",
+        "west_note",
+        "east_valid",
+        "east_item",
+        "east_ready",
+        "east_note",
+        "w_valid",
+        "w_item",
+        "w_ready",
+        "w_note",
+        "e_valid",
+        "e_item",
+        "e_ready",
+        "e_note"
+      ]
+    },
+    "initial": {
+      "cycles": 162,
+      "costs": {
+        "sv": {
+          "bytes": 1305,
+          "ff": 8,
+          "logic": 9
+        },
+        "v": {
+          "bytes": 1325,
+          "ff": 8,
+          "logic": 9
+        },
+        "rtlil": {
+          "bytes": 2633,
+          "ff": 8,
+          "logic": 9
+        },
+        "gates": {
+          "bytes": 5080,
+          "ff": 8,
+          "logic": 9
+        }
+      }
+    },
+    "final": {
+      "cycles": 631,
+      "costs": {
+        "sv": {
+          "bytes": 1446,
+          "ff": 10,
+          "logic": 15
+        },
+        "v": {
+          "bytes": 1553,
+          "ff": 10,
+          "logic": 15
+        },
+        "rtlil": {
+          "bytes": 3595,
+          "ff": 10,
+          "logic": 15
+        },
+        "gates": {
+          "bytes": 7199,
+          "ff": 10,
+          "logic": 15
+        }
+      },
+      "misplaced_flag": "E_MISMATCH: sample 81 phase=after signal=alert expected=0 actual=1"
+    },
+    "errors": [],
+    "changes": {
+      "files": [
+        "report.xdl"
+      ],
+      "added": 4,
+      "removed": 2
+    }
+  }
+}
