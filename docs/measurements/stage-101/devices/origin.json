@@ -1,0 +1,624 @@
+{
+  "compiler": "xdl 1.0.1",
+  "gates": {
+    "deleted": "$xdl$c2",
+    "mapped": {
+      "y": {
+        "cell": "y_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      }
+    },
+    "merged": "$xdl$c0",
+    "replay": {
+      "expected": [
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "lut_fault": [
+        "10",
+        "11",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "swapped": [
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "11",
+        "01",
+        "10",
+        "00"
+      ]
+    },
+    "routed": {
+      "y": {
+        "cell": "y_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y12/lc5"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y13/lc6"
+      }
+    },
+    "shared_gate": "$xdl$c0",
+    "sites": {
+      "left": {
+        "node": "$xdl$c0",
+        "output_line": 26,
+        "source": {
+          "column": 18,
+          "end_column": 19,
+          "line": 5
+        }
+      },
+      "right": {
+        "node": "$xdl$c1",
+        "output_line": 37,
+        "source": {
+          "column": 19,
+          "end_column": 20,
+          "line": 6
+        }
+      },
+      "unused": {
+        "node": "$xdl$c2",
+        "output_line": 48,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 7
+        }
+      },
+      "y": {
+        "node": "$xdl$c3",
+        "output_line": 59,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 8
+        }
+      },
+      "z": {
+        "node": "$xdl$c4",
+        "output_line": 70,
+        "source": {
+          "column": 21,
+          "end_column": 22,
+          "line": 9
+        }
+      }
+    }
+  },
+  "rtlil": {
+    "deleted": "$xdl$c2",
+    "mapped": {
+      "y": {
+        "cell": "y_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      }
+    },
+    "merged": "$xdl$c0",
+    "replay": {
+      "expected": [
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "lut_fault": [
+        "10",
+        "11",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "swapped": [
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "11",
+        "01",
+        "10",
+        "00"
+      ]
+    },
+    "routed": {
+      "y": {
+        "cell": "y_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y12/lc5"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y13/lc6"
+      }
+    },
+    "shared_gate": "$auto$simplemap.cc:83:simplemap_bitop$78",
+    "sites": {
+      "left": {
+        "node": "$xdl$c0",
+        "output_line": 24,
+        "source": {
+          "column": 18,
+          "end_column": 19,
+          "line": 5
+        }
+      },
+      "right": {
+        "node": "$xdl$c1",
+        "output_line": 37,
+        "source": {
+          "column": 19,
+          "end_column": 20,
+          "line": 6
+        }
+      },
+      "unused": {
+        "node": "$xdl$c2",
+        "output_line": 50,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 7
+        }
+      },
+      "y": {
+        "node": "$xdl$c3",
+        "output_line": 63,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 8
+        }
+      },
+      "z": {
+        "node": "$xdl$c4",
+        "output_line": 76,
+        "source": {
+          "column": 21,
+          "end_column": 22,
+          "line": 9
+        }
+      }
+    }
+  },
+  "sv": {
+    "deleted": "$xor$dut.sv:11$3",
+    "mapped": {
+      "y": {
+        "cell": "y_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      }
+    },
+    "merged": "$and$dut.sv:10$2",
+    "replay": {
+      "expected": [
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "lut_fault": [
+        "10",
+        "11",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "swapped": [
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "11",
+        "01",
+        "10",
+        "00"
+      ]
+    },
+    "routed": {
+      "y": {
+        "cell": "y_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y12/lc5"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y13/lc6"
+      }
+    },
+    "shared_gate": "$auto$simplemap.cc:83:simplemap_bitop$83",
+    "sites": {
+      "left": {
+        "node": "$and$dut.sv:9$1",
+        "output_line": 9,
+        "source": {
+          "column": 18,
+          "end_column": 19,
+          "line": 5
+        }
+      },
+      "right": {
+        "node": "$and$dut.sv:10$2",
+        "output_line": 10,
+        "source": {
+          "column": 19,
+          "end_column": 20,
+          "line": 6
+        }
+      },
+      "unused": {
+        "node": "$xor$dut.sv:11$3",
+        "output_line": 11,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 7
+        }
+      },
+      "y": {
+        "node": "$xor$dut.sv:12$4",
+        "output_line": 12,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 8
+        }
+      },
+      "z": {
+        "node": "$xor$dut.sv:13$5",
+        "output_line": 13,
+        "source": {
+          "column": 21,
+          "end_column": 22,
+          "line": 9
+        }
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "v": {
+    "deleted": "$xor$dut.v:14$3",
+    "mapped": {
+      "y": {
+        "cell": "y_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100"
+      }
+    },
+    "merged": "$and$dut.v:12$1",
+    "replay": {
+      "expected": [
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "lut_fault": [
+        "10",
+        "11",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "00",
+        "01",
+        "10",
+        "11",
+        "11",
+        "10",
+        "01",
+        "00"
+      ],
+      "swapped": [
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "00",
+        "10",
+        "01",
+        "11",
+        "11",
+        "01",
+        "10",
+        "00"
+      ]
+    },
+    "routed": {
+      "y": {
+        "cell": "y_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "c",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y12/lc5"
+      },
+      "z": {
+        "cell": "z_SB_LUT4_O_LC",
+        "inputs": [
+          "0",
+          "d",
+          "b",
+          "a"
+        ],
+        "lut": "0011110011001100",
+        "site": "X1/Y13/lc6"
+      }
+    },
+    "shared_gate": "$auto$simplemap.cc:83:simplemap_bitop$83",
+    "sites": {
+      "left": {
+        "node": "$and$dut.v:12$1",
+        "output_line": 12,
+        "source": {
+          "column": 18,
+          "end_column": 19,
+          "line": 5
+        }
+      },
+      "right": {
+        "node": "$and$dut.v:13$2",
+        "output_line": 13,
+        "source": {
+          "column": 19,
+          "end_column": 20,
+          "line": 6
+        }
+      },
+      "unused": {
+        "node": "$xor$dut.v:14$3",
+        "output_line": 14,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 7
+        }
+      },
+      "y": {
+        "node": "$xor$dut.v:15$4",
+        "output_line": 15,
+        "source": {
+          "column": 20,
+          "end_column": 21,
+          "line": 8
+        }
+      },
+      "z": {
+        "node": "$xor$dut.v:16$5",
+        "output_line": 16,
+        "source": {
+          "column": 21,
+          "end_column": 22,
+          "line": 9
+        }
+      }
+    }
+  }
+}
