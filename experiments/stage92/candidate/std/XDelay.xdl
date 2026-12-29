@@ -1,0 +1,19 @@
+// N stages counting enabled edges. advance=0 freezes all stages.
+// Each enabled edge shifts a token or a bubble, even if valid_out=1.
+module XDelay[W: pos = 8, N: pos = 2](
+    in clk: clock, in rst: bit, in advance: bit,
+    in valid_in: bit, in data_in: uint[W],
+    out valid_out: bit, out data_out: uint[W]
+)
+  @verified(W == 8, N == 2) {
+    const FRAME = W + 1
+    const TOTAL = FRAME * N
+    sync rising(clk) reset high(rst) {
+        reg stages: uint[TOTAL] = 0
+        let shifted = cat(stages, cat(valid_in, data_in))
+        let valid = bit_at(stages, TOTAL - 1)
+        next stages = advance ? slice(shifted, TOTAL - 1, 0) : stages
+        drive valid_out = valid
+        drive data_out = valid ? slice(stages, TOTAL - 2, TOTAL - FRAME) : 0
+    }
+}

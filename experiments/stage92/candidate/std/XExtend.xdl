@@ -1,0 +1,11 @@
+// E counts extra bits. Both outputs represent the same input bit pattern.
+module XExtend[W: pos = 8, E: pos = 3](
+    in data_in: uint[W], out zero_ext: uint[W + E], out sign_ext: uint[W + E]
+)
+  @verified(W == 8, E == 3)
+  @verified(W == 16, E == 3) {
+    let zeros: uint[E] = 0
+    let fill = bit_at(data_in, W - 1) ? zeros -% 1 : zeros
+    drive zero_ext = cat(zeros, data_in)
+    drive sign_ext = cat(fill, data_in)
+}

@@ -1,0 +1,17 @@
+// Two's-complement round-to-nearest, ties to even. Extend before adding the
+// carry, e.g. the largest positive input can round to +2^(W - F - 1).
+module XRoundEven[W: pos = 10, F: pos = 3](
+    in data_in: uint[W], out rounded: uint[W - F + 1], out inexact: bit
+) where F < W
+  @verified(W == 10, F == 3)
+  @verified(W == 34, F == 8) {
+    let whole = slice(data_in, W - 1, F)
+    let wide = cat(bit_at(data_in, W - 1), whole)
+    let fraction = slice(data_in, F - 1, 0)
+    let guard = bit_at(data_in, F - 1)
+    // Doubling at width F discards only the guard, including when F = 1.
+    let sticky = (fraction +% fraction) != 0
+    let up = guard & (sticky | bit_at(whole, 0))
+    drive rounded = up ? wide +% 1 : wide
+    drive inexact = fraction != 0
+}

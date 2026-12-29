@@ -1,0 +1,13 @@
+// Replace selected bits. The caller chooses whether and when to commit the word.
+module XMaskMerge[W: pos = 8](
+    in prior: uint[W], in replacement: uint[W], in mask: uint[W],
+    out merged: uint[W], out changed: bit
+)
+  @verified(W == 8)
+  @verified(W == 32) {
+    // Equal inputs stay known even if the mask bit is unknown.
+    let keep = mask ^ ((mask & 0) -% 1)
+    let delta = (prior ^ replacement) & mask
+    drive merged = (prior & (keep | replacement)) | (replacement & mask)
+    drive changed = delta != 0
+}
