@@ -1,6 +1,7 @@
 """Check endpoint identity independently of width, connection order and field order."""
 
 from copy import deepcopy
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -88,3 +89,15 @@ class InterfaceWiring(unittest.TestCase):
                       "Grid.cell_value[1][0]": ["bind", 1, "d"]}
             report = verify(dict(top="Grid", checks=checks), {}, *exports(COMPILER, source))
             self.assertIn("Grid.cell_value[1][0]", report["checked"]["Grid.q"]["references"][0])
+
+    def test_reject_changed_binding_even_if_width_matches(self):
+        self.mapping = deepcopy(self.mapping)
+        mirror = self.mapping["definitions"]["Top"]["instances"]["mirror"]
+        mirror["pins"]["b_ready"]["references"] = ["src_valid"]
+        with self.assertRaisesRegex(ValueError, "expected references .*dst_ready.*got .*src_valid"):
+            self.check()
+
+    def test_edits_and_recovery_against_cycles_and_both_rtl_formats(self):
+        from .__main__ import replay
+
+        self.assertEqual(replay(COMPILER), json.loads((HERE / "results.json").read_text()))

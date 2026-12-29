@@ -1,0 +1,8 @@
+{
+  "top": "UartTx",
+  "checks": {
+    "UartTx.queue.valid_in": ["input", 1, "valid_in"],
+    "UartTx.queue.ready_out": ["input", 1, "take"],
+    "UartTx.ready_in": ["drive", 1, "queue.ready_in"]
+  }
+}

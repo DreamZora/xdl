@@ -1,0 +1,146 @@
+{
+  "pipeline": {
+    "samples": 15,
+    "endpoints": 16,
+    "edits": [
+      {
+        "change": [
+          "b.ready=dst.ready",
+          "b.ready=src.valid"
+        ],
+        "rejection": [
+          "Top.mirror.b.ready",
+          "17:76-81",
+          "Top.dst.ready",
+          "Top.src.valid"
+        ],
+        "first_difference": "3 phase=after signal=mirror_data expected=13 actual=10",
+        "restored": true
+      },
+      {
+        "change": [
+          "b.ready=back[i]",
+          "b.ready=v[i]"
+        ],
+        "rejection": [
+          "Top.u[1].b.ready",
+          "14:52-53",
+          "Top.back[1]",
+          "Top.v[1]"
+        ],
+        "first_difference": "3 phase=before signal=src_ready expected=0 actual=1",
+        "restored": true
+      },
+      {
+        "change": [
+          "a.valid=v[i]",
+          "a.valid=src.valid"
+        ],
+        "rejection": [
+          "Top.u[1].a.valid",
+          "14:42-47",
+          "Top.v[1]",
+          "Top.src.valid"
+        ],
+        "first_difference": "2 phase=after signal=dst_valid expected=0 actual=1",
+        "restored": true
+      },
+      {
+        "change": [
+          "a.data=d[i], a.valid=v[i], b.ready=back[i]",
+          "b.ready=back[i], a.valid=v[i], a.data=d[i]"
+        ],
+        "rejection": null,
+        "first_difference": null,
+        "restored": true
+      },
+      {
+        "change": [
+          "out data:uint[W], out valid:bit, in ready:bit",
+          "in ready:bit, out valid:bit, out data:uint[W]"
+        ],
+        "rejection": null,
+        "first_difference": null,
+        "restored": true
+      }
+    ]
+  },
+  "uart": {
+    "samples": 33,
+    "endpoints": 3,
+    "edits": [
+      {
+        "change": [
+          "ready_out = take",
+          "ready_out = finish"
+        ],
+        "rejection": [
+          "UartTx.queue.ready_out",
+          "20:66-72",
+          "UartTx.take",
+          "UartTx.finish"
+        ],
+        "first_difference": "3 phase=after signal=ready_in expected=1 actual=0",
+        "restored": true
+      },
+      {
+        "change": [
+          "valid_in = valid_in",
+          "valid_in = take"
+        ],
+        "rejection": [
+          "UartTx.queue.valid_in",
+          "19:68-72",
+          "UartTx.valid_in",
+          "UartTx.take"
+        ],
+        "first_difference": null,
+        "restored": true
+      },
+      {
+        "change": [
+          "phase == DIV - 1",
+          "phase == DIV - 2"
+        ],
+        "rejection": null,
+        "first_difference": "21 phase=after signal=tx expected=0 actual=1",
+        "restored": true
+      }
+    ]
+  },
+  "route": {
+    "samples": 2,
+    "endpoints": 2,
+    "edits": [
+      {
+        "change": [
+          "d=right",
+          "d=left"
+        ],
+        "rejection": [
+          "Route.saved.d",
+          "5:64-68",
+          "Route.right",
+          "Route.left"
+        ],
+        "first_difference": "2 phase=after signal=q expected=14 actual=9",
+        "restored": true
+      },
+      {
+        "change": [
+          "load=1, d=right",
+          "d=right, load=1"
+        ],
+        "rejection": null,
+        "first_difference": null,
+        "restored": true
+      }
+    ],
+    "alternate": "left",
+    "verified": [
+      "map",
+      "sv",
+      "v"
+    ]
+  }
+}

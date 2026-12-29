@@ -1,0 +1,8 @@
+import parts.regbank as R
+module Route(in clk:clock, in rst:bit, in left:Word, in right:Word, out q:Word) {
+    struct Word { valid:bit, data:uint[3] }
+    sync rising(clk) reset high(rst) {
+        inst saved=R.Register[W=3](clk=clk, rst=rst, load=1, d=right)
+        drive q=saved.q
+    }
+}
