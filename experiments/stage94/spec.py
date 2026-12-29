@@ -145,9 +145,9 @@ def cdc():
                 history = [deque([(0, 0)] * 2, maxlen=2) for _ in ticks]
             before = observe()
             if rst_n:
-                if src:
+                if src and ticks[0] >= 2:
                     history[0].append((ticks[1], received))
-                if dst:
+                if dst and ticks[1] >= 2:
                     history[1].append((ticks[0], sent))
                 ticks[0] += src
                 ticks[1] += dst
