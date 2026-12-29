@@ -1,0 +1,15 @@
+module tagged_word[Tag: type, W: pos = 1](
+    in clk: clock, in rst: bit, in enable: bit,
+    in tag: Tag, in data: uint[W],
+    out saved_tag: Tag, out saved: uint[W], out is_zero: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg label_q: Tag = Tag.zero
+        reg data_q: uint[W] = 0
+        next label_q = enable ? tag : label_q
+        next data_q = enable ? data : data_q
+        drive saved_tag = label_q
+        drive saved = data_q
+        drive is_zero = data_q == 0
+    }
+}

@@ -1,0 +1,20 @@
+module route[W: pos = 1](
+    in clk: clock, in rst: bit, in grant: bit, in mark: bit,
+    in flow: Class, in credits: uint[W], in paused: bit,
+    out grant_class: Class, out remaining: uint[W],
+    out mark_class: Class, out stopped: bit, out allowed: bit
+) {
+    enum Class { Local, Bulk, Fast }
+    sync rising(clk) reset high(rst) {
+        inst grant_slot = tagged_word[Value = uint[W], Tag = Class](
+            clk = clk, rst = rst, enable = grant, tag = flow, data = credits)
+        inst pause_slot = tagged_word[Value = bit, Tag = Class](
+            clk = clk, rst = rst, enable = mark, tag = flow, data = paused)
+        let same = grant_slot.saved_tag == pause_slot.saved_tag
+        drive grant_class = grant_slot.saved_tag
+        drive remaining = grant_slot.saved
+        drive mark_class = pause_slot.saved_tag
+        drive stopped = pause_slot.saved
+        drive allowed = enum_valid(grant_slot.saved_tag) & !grant_slot.is_zero & (!same | pause_slot.is_zero)
+    }
+}
