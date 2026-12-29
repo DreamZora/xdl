@@ -1,0 +1,28 @@
+import std.queues
+
+// Historical two-lane contract. B carries lane 0 of each assembled pair.
+module pair_group[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in offered: uint[2], in samples: uint[2 * W], in consuming: uint[2],
+    out allowed: uint[2],
+    out group_valid: bit, out group_data: uint[2 * W], out group_ready: bit,
+    out available: uint[2], out copies: uint[4 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst gather = queues.XJoin2[A = W, B = W](
+            clk = clk, rst = rst, valid_a = bit_at(offered, 1), valid_b = bit_at(offered, 0),
+            data_a = slice(samples, 2 * W - 1, W), data_b = slice(samples, W - 1, 0),
+            ready_out = fanout.ready_in)
+        inst fanout = queues.XFork2[W = 2 * W](
+            clk = clk, rst = rst, valid_in = gather.valid_out,
+            data_in = gather.data_out, ready_a = bit_at(consuming, 1),
+            ready_b = bit_at(consuming, 0))
+
+        drive allowed = cat(gather.ready_a, gather.ready_b)
+        drive group_valid = gather.valid_out
+        drive group_data = gather.data_out
+        drive group_ready = fanout.ready_in
+        drive available = cat(fanout.valid_a, fanout.valid_b)
+        drive copies = cat(fanout.data_a, fanout.data_b)
+    }
+}

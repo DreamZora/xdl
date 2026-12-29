@@ -1,0 +1,34 @@
+// One slot per lane. A whole group can depart and refill on the same edge.
+// Lane i occupies W bits starting at W*i. No bypass.
+module rendezvous[N: pos = 3, W: pos = 5](
+    in clk: clock, in rst: bit,
+    in valid_in: uint[N], in data_in: uint[N * W], in ready_out: bit,
+    out ready_in: uint[N], out valid_out: bit, out data_out: uint[N * W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: uint[N] = 0
+        reg saved: uint[N * W] = 0
+        let one: bit = 1
+        let lanes = repeat(one, N)
+        let valid = full == lanes
+        let pop = valid & ready_out
+        let free = pop ? lanes : (full ^ lanes)
+        let load = valid_in & free
+
+        for i in N {
+            let incoming[i] = slice(data_in, W * (i + 1) - 1, W * i)
+            let held[i] = slice(saved, W * (i + 1) - 1, W * i)
+            let item[i] = bit_at(load, i) ? incoming[i] : held[i]
+            if i == 0 {
+                let bundle[i] = item[i]
+            } else {
+                let bundle[i] = cat(item[i], bundle[i - 1])
+            }
+        }
+        next full = pop ? valid_in : (full | valid_in)
+        next saved = bundle[N - 1]
+        drive ready_in = free
+        drive valid_out = valid
+        drive data_out = valid ? saved : 0
+    }
+}
