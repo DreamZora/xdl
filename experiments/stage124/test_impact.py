@@ -124,6 +124,23 @@ class Impact(LspClient):
         self.assertFalse(list(self.root.iterdir()))
         self.shutdown()
 
+    def test_repin_after_repairing_a_closed_dependency(self):
+        pin = self.begin()
+        dependency = self.root / "activity.xdl"
+        original = dependency.read_text()
+        dependency.write_text(original.replace("data !=", "ghost !="))
+        self.change(self.uri, 2, {"text": ORIGINAL})
+        error, = self.diagnostics(dependency.as_uri())
+        self.assertEqual(error["code"], "E_NAME")
+        self.assertEqual(self.diagnostics(self.uri, 2), [])
+        self.stale(2, pin)
+        dependency.write_text(original)
+        report = self.diff(2, self.baseline(2))
+        self.assertEqual(report["status"], "ok")
+        self.assertEqual(report["diagnostics"], [])
+        self.assertFalse(report["diff"]["changed"])
+        self.shutdown()
+
     def test_transitive_project_and_timing_origins(self):
         shutil.copytree(HERE.parent / "logical_project/workspace", self.root, dirs_exist_ok=True)
         self.start("--project", self.root / "xdl.toml", "--compiler-session", "persistent")

@@ -122,6 +122,13 @@ class Server:
             params["version"] = self.docs[path].version
         send(method="textDocument/publishDiagnostics", params=params)
 
+    def diagnostic(self, target, diagnostic, related):
+        if related:
+            source, span = related
+            location = {"uri": self.uri(source), "range": span}
+            diagnostic["relatedInformation"] = [{"location": location, "message": "Related source"}]
+        return target, diagnostic
+
     def refresh(self, path):
         workspace = Workspace(self.project, self.docs, self.libraries)
         groups = workspace.groups()
@@ -137,17 +144,14 @@ class Server:
             if not new:
                 continue
             notices = []
-            impact = None
-            if self.baseline and root == self.baseline.root:
-                self.baseline.live = impact = {}
+            impact = {} if self.baseline and root == self.baseline.root else None
             issue = workspace.check(self.session, root, new, notices=notices, impact=impact)
-            for target, diagnostic, related in ([issue] if issue else notices):
-                if related:
-                    source, span = related
-                    location = {"uri": self.uri(source), "range": span}
-                    diagnostic["relatedInformation"] = [{"location": location, "message": "Related source"}]
-                self.issues.setdefault(root, []).append((target, diagnostic))
-                affected.add(target)
+            items = [self.diagnostic(*item) for item in ([issue] if issue else notices)]
+            if items:
+                self.issues[root] = items
+                affected.update(p for p, _ in items)
+            if impact is not None:
+                self.baseline.live = impact, items
         self.groups = groups
         # Include teardown in the time to the first diagnostic. Other LSP
         # requests (e.g. rename) close their snapshot in handle().
