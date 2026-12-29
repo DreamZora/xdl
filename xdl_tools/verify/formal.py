@@ -7,6 +7,8 @@ import re
 import subprocess
 import tempfile
 
+from ..ir import SIGNATURE_FORMATS, hierarchy
+
 
 READ = {"sv": "read_verilog -sv", "v": "read_verilog",
         "rtlil": "read_rtlil", "gates": "read_rtlil"}
@@ -53,11 +55,12 @@ def interface(command):
     for name in [module, *inputs, *outputs]:
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) or name.startswith("xdl_"):
             raise ValueError(f"unsupported identifier {name!r}")
-    if (not inputs or not outputs or sig["format"] != "xdl-signature-v1"
+    if (not inputs or not outputs or sig["format"] not in SIGNATURE_FORMATS
             or module in {"Reference", "Monitor", "XdlCheck"}):
         raise ValueError("need a distinct XDL module with inputs and outputs")
     ir = json.loads(run([*command, "--emit", "ir"]))
-    for unit in ir.get("definitions", {module: ir}).values():
+    _, definitions = hierarchy(ir)
+    for unit in definitions.values():
         if unit.get("latch") or unit.get("memories") or len(unit["domains"]) > 1:
             raise ValueError("latches, memories and multiple domains are unsupported")
         for domain in unit["domains"].values():

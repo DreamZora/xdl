@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
+from .. import ir
 from ..observe import temporal
 from ..observe.points import _masked
 from ..verify import formal, trials
@@ -43,12 +44,12 @@ def snapshot(command, params):
     # The source inventory includes imported implementations and declarations.
     inventory = decode(formal.run([*command, "--emit", "sources"]))
     signature = decode(formal.run([*command, *params, "--emit", "signature"]))
-    if inventory["format"] != "xdl-sources-v1" or signature["format"] != "xdl-signature-v1":
+    if inventory["format"] != "xdl-sources-v1" or signature["format"] not in ir.SIGNATURE_FORMATS:
         raise ValueError("unexpected compiler format")
     files = {item["path"]: item["sha256"] for item in inventory["files"]}
     tools = [Path(__file__).with_name("__main__.py"), __file__, monitor.__file__,
              temporal.__file__, Path(temporal.__file__).with_name("points.py"),
-             formal.__file__, trials.__file__]
+             formal.__file__, trials.__file__, ir.__file__]
     revision = dict(compiler=file_digest(command[0]), sources=files, inventory=digest(inventory),
                     signature=digest(signature), arguments=[*command[1:], *params],
                     checker=digest([file_digest(path) for path in tools]))

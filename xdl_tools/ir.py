@@ -4,3 +4,16 @@
 MODULE_FORMATS = ("xdl-ir-v1", "xdl-ir-v2")
 PROJECT_FORMATS = ("xdl-project-v1", "xdl-project-v2")
 SIGNATURE_FORMATS = ("xdl-signature-v1", "xdl-signature-v2")
+
+
+def hierarchy(ir):
+    """Read a standalone module or a project's table without rewriting its types."""
+    if ir["format"] in MODULE_FORMATS:
+        return ir["module"], {ir["module"]: ir}
+    if ir["format"] not in PROJECT_FORMATS:
+        raise ValueError("unsupported IR format")
+    definitions = ir["definitions"]
+    for name, unit in definitions.items():
+        if unit["format"] not in MODULE_FORMATS:
+            raise ValueError(f"unsupported IR format in {name}")
+    return ir["top"], definitions
