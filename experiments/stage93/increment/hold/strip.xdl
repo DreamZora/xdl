@@ -1,0 +1,19 @@
+module strip(
+    in clk: clock, in rst: bit, in write_en: bit, in column: uint[4],
+    in phase: uint[4], in level: uint[4], out pins: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        for i in 16 {
+            inst led[i] = lamp(
+                clk = clk, rst = rst, load = write_en & (column == i),
+                phase = phase, level = level
+            )
+            if i == 0 {
+                let lamps[i] = led[i].lit
+            } else {
+                let lamps[i] = cat(led[i].lit, lamps[i - 1])
+            }
+        }
+        drive pins = lamps[15]
+    }
+}

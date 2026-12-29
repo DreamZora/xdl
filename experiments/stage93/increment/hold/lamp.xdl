@@ -1,0 +1,10 @@
+module lamp(
+    in clk: clock, in rst: bit, in load: bit,
+    in phase: uint[4], in level: uint[4], out lit: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg duty: uint[4] = 0
+        next duty = load ? level : duty
+        drive lit = phase < duty
+    }
+}

@@ -1,0 +1,25 @@
+module top[STEP: pos = 1](
+    in clk: clock, in rst: bit, in write_en: bit, in column: uint[4],
+    in levels: uint[32],
+    out row0: uint[16], out row1: uint[16], out row2: uint[16], out row3: uint[16],
+    out row4: uint[16], out row5: uint[16], out row6: uint[16], out row7: uint[16]
+) where STEP <= 15 {
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[4] = 0
+        for r in 8 {
+            inst band[r] = strip(
+                clk = clk, rst = rst, write_en = write_en, column = column,
+                phase = phase, level = slice(levels, r * 4 + 3, r * 4)
+            )
+        }
+        next phase = phase +% STEP
+        drive row0 = band[0].pins
+        drive row1 = band[1].pins
+        drive row2 = band[2].pins
+        drive row3 = band[3].pins
+        drive row4 = band[4].pins
+        drive row5 = band[5].pins
+        drive row6 = band[6].pins
+        drive row7 = band[7].pins
+    }
+}
