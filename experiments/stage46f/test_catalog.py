@@ -54,7 +54,9 @@ class Catalog(unittest.TestCase):
             with self.assertRaises(ProjectError):
                 bindings([self.map], [pair])
         for table in ('[libraries]\n"bad=k"="x.xdl"', '[libraries]\na.b="b.xdl"',
-                      '[libraries]\nx="/not-relative.xdl"', '[other]'):
+                      '[libraries]\nx="/not-relative.xdl"', '[other]',
+                      '[libraries]\na="a.xdl"\n[samples]\n"other.cell"={T="bit"}',
+                      '[libraries]\na="a.xdl"\n[samples]\n"a.cell"={}'):
             self.map.write_text(table)
             with self.assertRaises(ProjectError):
                 bindings([self.map], [])
@@ -153,7 +155,9 @@ module User(in x:uint[8],out q:uint[8]) {{
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_shipped_components_require_no_experimental_catalog(self):
         result = json.loads(self.cli("check", "--std", "--json"))
-        self.assertEqual(set(result["checked"]), {
+        typed = {"std.stream." + name for name in ("slot", "fifo", "pipeline", "merge", "broadcast")}
+        self.assertEqual(result["samples"], {member: {"T": "uint[8]"} for member in typed})
+        self.assertEqual(set(result["checked"]), typed | {
             "std.flow.stored", "std.numeric.extend", "std.numeric.narrow",
             "std.bits.mask_merge", "std.bits.select_range",
             "std.numeric.round_even", "std.queues.delay",
@@ -173,7 +177,8 @@ module User(in x:uint[8],out q:uint[8]) {{
             index = Path("stdlib").joinpath(*key.split(".")).with_suffix(".xdl")
             self.assertEqual(Path(group["source"]), index.resolve())
             for name, export in group["exports"].items():
-                path = index.with_name(name + ".xdl")
+                directory = index.with_suffix("") if key == "std.stream" else index.parent
+                path = directory / (name + ".xdl")
                 self.assertEqual(Path(export["source"]), path.resolve())
                 self.assertEqual(result["checked"][f"{key}.{name}"], digest(path))
         self.assertEqual(self.cli("show", "--std", "std.flow.XStored", failure=True)["code"],
@@ -182,6 +187,31 @@ module User(in x:uint[8],out q:uint[8]) {{
                          "E_VISIBILITY")
         for key in ("std.storage", "std.words"):
             self.assertEqual(self.cli("select", "--std", key, failure=True)["code"], "E_LIBRARY")
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_type_samples_belong_to_a_member_and_explicit_types_take_priority(self):
+        self.impl.write_text("module Cell[A:type,B:type](in a:A,in b:B,out q:A){drive q=a}")
+        source = self.map.read_text() + '[samples]\n"std.bits.Cell" = { A = "uint[8]", B = "bit" }\n'
+        self.map.write_text(source)
+        with self.selected("std.bits", "other.bits") as chosen:
+            data = chosen.signature("std.bits.Cell", types=["A=sint[17]"])
+            self.assertEqual(data["sample"], {"B": "bit"})
+            self.assertEqual(data["signature"]["outputs"]["q"]["type"], "sint[17]")
+            self.assertNotIn("sample", chosen.signature("other.bits.Cell"))
+        cmd = ("show", "std.bits.Cell", "--catalog", self.map)
+        self.assertIn("  sample A=uint[8], B=bit", self.cli(*cmd))
+        self.assertIn("  type A=sint[17]", self.cli(*cmd, "--type", "A=sint[17]"))
+        self.assertNotIn("sample", json.loads(self.cli(*cmd, "--json", "--type", "A=bit",
+                                                        "--type", "B=uint[2]")))
+        self.assertEqual(self.cli(*cmd, "--type", "A=uint[0]", failure=True)["code"], "E_SIGNATURE")
+        self.assertEqual(self.cli(*cmd, "--type", "A=bit", "--type", "A=bit",
+                                  failure=True)["code"], "E_CATALOG")
+        for name in ("Helper", "Missing"):
+            self.map.write_text(source + f'"std.bits.{name}" = {{ A = "uint[8]" }}\n')
+            self.assertEqual(self.cli("check", "std.bits", "--catalog", self.map, failure=True)["code"],
+                             "E_CATALOG")
+            self.assertNotIn("samples", json.loads(self.cli("check", "other.bits", "--catalog", self.map,
+                                                            "--json")))
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_reserved_segment_visibility_and_negative_cli_cases(self):
