@@ -4,9 +4,9 @@
 
 ## 同一判据下能做什么
 
-[规格与故障](../experiments/stage94/README.md)先于参赛实现冻结在 `a74c98ab`。[独立输入和预期](../experiments/stage94/spec.py)为 `526313a6`，开始实现前于 `8007db50` 修正启动观察时间。四位作者隔离实现，固定数据布局、吞吐、状态职责和延迟，同时可用各语言的库和生成方式。没有再复制一套等价实现当第二组样本。各语言依赖、许可、离线构建和首稿见对应列首。XDL 编译器基线为 `728c782b`，搭配该修订的六组件库和历史调用例；六题本身无标准库导入。
+[规格与故障](../experiments/stage94/README.md)先于参赛实现冻结在 `a74c98ab`。[独立输入和预期](../experiments/stage94/spec.py)为 `526313a6`，按冻结的两沿释放合同在 `8007db50` 修正启动观察时间。四份实现由独立的 AI 作者分别编写，固定数据布局、吞吐、状态职责和延迟，同时可用各语言的库和生成方式。没有再复制一套等价实现当第二组样本。各语言依赖、许可、离线构建和首稿见对应列首。XDL 编译器基线为 `728c782b`，搭配该修订的六组件库和历史调用例；六题本身无标准库导入。
 
-下表各格均通过 SystemVerilog、通用综合网表和 iCE40 映射模型。数字为**通用触发器位数 / HX8K 的 SB_LUT4 数**，来自不同视图，不能相加。处理器题仅统计外设实现。每一档的引脚轨迹、四语言首差、Fmax 估计、关键路径时间和裕量计数见[原始结果](measurements/stage-94/baseline.json)，复测命令在[公共入口](../experiments/stage94/README.md#复测完整矩阵)。
+下表各格均通过 SystemVerilog、通用综合网表和 iCE40 映射模型。数字为**通用触发器位数 / HX8K 的 SB_LUT4 数**，来自不同视图，不能相加。处理器题仅统计外设实现。每档的轨迹步数、四语言首差、Fmax 估计、关键路径时间和裕量见[原始结果](measurements/stage-94/baseline.json)，复测命令在[公共入口](../experiments/stage94/README.md#复测完整矩阵)。
 
 | 规格和步数 | [XDL](../experiments/stage94/xdl/README.md) `4a5e4b75` | [Chisel](../experiments/stage94/chisel/README.md) `b85f9cdf` | [SpinalHDL](../experiments/stage94/spinal/README.md) `7b955907` | [Veryl](../experiments/stage94/veryl/README.md) `64914718` |
 |---|---|---|---|---|

@@ -27,6 +27,7 @@
 python3 -m experiments.stage94 target/stage94/baseline
 python3 -m experiments.stage94.hold_tail > target/stage94/holding.json
 python3 -m experiments.stage94 target/stage94/candidate --compiler target/release/xdl
+python3 -m experiments.stage94.review target/stage94/candidate/report.json
 ```
 
 每次联合复测从源码重新生成四种实现。候选只替换 XDL 程序，包括共同 CPU、原生解释和四种导出。两组均传入原题的库根，六题未导入库。每个输出根的 `report.json` 包含 4×12 档和[故障与恢复](README-faults.md)。[处理器与固件](cpu/README.md)只统计实时联调，不与独立总线轨迹相加。CLI 失败或任何断言不满足时中止，只有所有语言完成才生成总表。首次故障与比较结果见[第 94 阶段报告](../../docs/stage-94.md)。

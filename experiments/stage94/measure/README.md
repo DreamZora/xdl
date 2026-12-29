@@ -4,6 +4,7 @@
 
 ```sh
 taskset -c 10,12 python3 -m experiments.stage94.measure target/stage94/window
+python3 -m experiments.stage94.measure.summary target/stage94/window/samples.csv
 ```
 
 - 顺序执行，每轮轮换语言起点，不并发。JVM 的 `ActiveProcessorCount`、firtool 的线程数及 Veryl 的 `RAYON_NUM_THREADS` 均为 2。记录逻辑核亲和性所用的命令和 1 分钟负载，固定核不意味着隔离系统后台任务。
