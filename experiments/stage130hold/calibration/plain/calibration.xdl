@@ -1,0 +1,25 @@
+module calibration(
+    in a: Cell, in b: Cell, in c: Cell, in d: Cell, in e: Cell, in f: Cell,
+    in value: Cell, in bank: uint[2], in tap: uint[2], in blank: bit,
+    out prior: uint[30], out patched: uint[30], out scan: uint[30],
+    out window: uint[10], out trim: uint[4], out alarm: bit
+) {
+    struct Cell { alarm: bit, trim: uint[4] }
+    let row0 = bank == 0
+    let row1 = bank == 1
+    let row2 = bank == 2
+    let left = tap == 0
+    let right = tap == 1
+    let aa = row0 & left ? value : a
+    let bb = row0 & right ? value : b
+    let cc = row1 & left ? value : c
+    let dd = blank ? Cell(alarm = 0, trim = 0) : (row1 & right ? value : d)
+    let ee = row2 & left ? value : e
+    let ff = row2 & right ? value : f
+    drive prior = cat(cat(pack(f), pack(e)), cat(cat(pack(d), pack(c)), cat(pack(b), pack(a))))
+    drive patched = cat(cat(pack(ff), pack(ee)), cat(cat(pack(dd), pack(cc)), cat(pack(bb), pack(aa))))
+    drive scan = cat(cat(pack(ff), cat(pack(dd), pack(bb))), cat(pack(ee), cat(pack(cc), pack(aa))))
+    drive window = cat(pack(ff), pack(dd))
+    drive trim = dd.trim
+    drive alarm = dd.alarm
+}

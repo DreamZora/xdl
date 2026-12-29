@@ -1,0 +1,1 @@
+使用具名数组和原生操作完成构造、坐标替换、取子矩形和转置。语法：array Grid[3, 4]: uint[5]，多个形状分别声明；array_of(Grid, a, b, ...) 按行优先，第一个元素在最低位。array_set(g, r, c, v) 返回替换一项后的同型数组，动态越界时返回原表。array_slice(Part, g, 1, 0) 以坐标 (1,0) 为起点，结果形状由目标类型 Part 决定。array_permute(Transposed, g, 1, 0) 把源的第 1 轴作为输出第 0 轴，源第 0 轴作为输出第 1 轴。pack(g) 返回等宽 uint。
