@@ -18,6 +18,26 @@ SUMMARY = "verification.json"
 INDEX = "SHA256SUMS"
 
 
+def library_scope(catalog):
+    stable = {k: v["scope"] for k, v in catalog.items() if v["decision"] == "retain"}
+    trial = [k for k, v in catalog.items() if v["decision"] == "trial" and not v["scope"]]
+    require(stable == {
+        "std.flow.XStored": [dict(W=w) for w in range(1, 17)],
+        "std.numeric.XExtend": [dict(W=w, E=3) for w in (8, 16)],
+        "std.numeric.XNarrow": [dict(W=w, N=8) for w in (9, 13)],
+    } and len(trial) == 42 and len(catalog) == 45, "unexpected 1.0 library scope")
+    return dict(stable=stable, trial=len(trial))
+
+
+def first_attempts(meta, mcu, routed):
+    require(mcu["compiler_sha256"] == routed["compiler"] == meta["compiler"]
+            and mcu["runner_revision"] == meta["commit"] and mcu["quick"] is False
+            and mcu["accepted"] is False and mcu["exit"] == 1 and mcu["subtest"] == "irq"
+            and mcu["timeout_seconds"] == 30 and routed["complete"] is False
+            and routed["stage"] == "routed/modified" and routed["timeout_seconds"] == 120,
+            "wrong timeout history")
+
+
 def audit_release():
     info = read(HERE / "build.json")
     meta = info["package"]
@@ -29,10 +49,16 @@ def audit_release():
     checks["python"] = matrix["installed_python"]
     checks["aliases"] = matrix["aliases"]
     checks["migration"] = migration.review(read(migration.HERE / "results.json"), info)
-    library.review(read(library.ARCHIVE))
-    tools.verify(read(tools.HERE / "results.json"), sha)
+    stamps = library.review(read(library.ARCHIVE))
+    library.recovery(read(library.HERE / "timeout.json"), stamps)
+    checks["library"] = library_scope(read(library.HERE / "catalog.json")["components"])
+    project = tools.verify(read(tools.HERE / "results.json"), sha)
+    checks["tools"] = dict(lsp=len(project["lsp"]), reports=sorted(project["observations"]))
+    first_attempts(meta, read(systems.HERE / "first-attempt.json"), read(tools.HERE / "timeout.json"))
     folder = systems.HERE / "results"
-    require(systems.audit(folder) == read(folder / "summary.json"), "system evidence")
+    summary = systems.audit(folder)
+    require(summary == read(folder / "summary.json"), "system evidence")
+    checks["systems"] = dict(layers=list(systems.LAYERS), reports=len(summary["reports"]))
     timings = perf.review(perf.HERE / "results")
     keys = ("requests", "observations", "p95_or_peak", "slower", "repeated", "not_faster")
     checks["performance"] = dict(engines=timings["engine_replies"],
@@ -43,6 +69,8 @@ def audit_release():
     require(companion["revision"] == meta["commit"] and companion["compiler"] == sha
             and companion["kit"] == meta["sha256"] and companion["relinked"] is True, "companion")
     receipts = [HERE / "build.json", REPORT, HERE / "matrix.json", library.ARCHIVE,
+                library.HERE / "first-timeout.json", library.HERE / "timeout.json",
+                systems.HERE / "first-attempt.json", tools.HERE / "timeout.json",
                 migration.HERE / "results.json", tools.HERE / "results.json", folder / "summary.json",
                 perf.HERE / "results/manifest.json", materials.HERE / "receipt.json"]
     return dict(version=meta["version"], commit=meta["commit"], channel=meta["channel"],

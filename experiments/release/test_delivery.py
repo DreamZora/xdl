@@ -3,12 +3,29 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from .__main__ import INDEX, KIT, MATERIALS, SUMMARY, sums, verify_assets
+from .__main__ import (INDEX, KIT, MATERIALS, SUMMARY, first_attempts, library,
+                       library_scope, sums, systems, tools, verify_assets)
 from .acceptance import HERE, read
 from ..stage72 import digest, encode
 
 
 class Attachments(unittest.TestCase):
+    def test_parameters_cannot_silently_expand_or_disappear(self):
+        catalog = read(library.HERE / "catalog.json")["components"]
+        self.assertEqual(library_scope(catalog)["trial"], 42)
+        catalog["std.flow.XStored"]["scope"].pop()
+        with self.assertRaisesRegex(ValueError, "library scope"):
+            library_scope(catalog)
+
+    def test_failed_attempts_stay_separate_from_the_successful_replays(self):
+        meta = read(HERE / "build.json")["package"]
+        mcu = read(systems.HERE / "first-attempt.json")
+        routed = read(tools.HERE / "timeout.json")
+        first_attempts(meta, mcu, routed)
+        for a, b in [(dict(mcu, accepted=True), routed), (mcu, dict(routed, complete=True))]:
+            with self.assertRaisesRegex(ValueError, "timeout history"):
+                first_attempts(meta, a, b)
+
     def fixture(self, root):
         meta = read(HERE / "build.json")["package"]
         report = dict(compiler=meta["compiler"], archives={KIT: meta["sha256"], MATERIALS: "1"*64})
