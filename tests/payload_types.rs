@@ -175,3 +175,67 @@ fn only_an_explicit_named_payload_may_cross_the_boundary() {
         "E_PARAM"
     );
 }
+
+#[test]
+fn two_callers_can_use_the_same_type_name_with_different_layouts() {
+    let top = "module panel(in x:bit,out a:bit,out b:bit) {
+        inst one=left(x=x)
+        inst two=right(x=x)
+        drive a=one.q
+        drive b=two.q
+    }";
+    let client = |module: &str, fields: &str| {
+        format!(
+            "import service.select
+        module {module}(in x:bit,out q:bit) {{
+            struct Item {{ {fields} }}
+            inst u=select.choose[T=Item](take_b=0, a=Item(a=x,b=0), b=Item(a=1,b=1))
+            drive q=bit_at(pack(u.data),0)
+        }}"
+        )
+    };
+    let mut files = Files::from([
+        ("panel.xdl".into(), top.into()),
+        ("left.xdl".into(), client("left", "a:bit,b:bit")),
+        ("right.xdl".into(), client("right", "b:bit,a:bit")),
+        (
+            "service/select.xdl".into(),
+            r#"library select { export choose from "choose.xdl" }"#.into(),
+        ),
+        ("service/choose.xdl".into(), CHOOSE.into()),
+    ]);
+    let roots = Files::from([("service.select".into(), "service/select.xdl".into())]);
+    let check = |project: &mut Project, files: &Files| {
+        project
+            .build_with_libraries(
+                files,
+                "panel.xdl",
+                &Values::new(),
+                &[],
+                &Files::new(),
+                &roots,
+            )
+            .unwrap()
+    };
+    let mut project = Project::default();
+    for (fields, distinct) in [
+        ("b:bit,a:bit", true),
+        ("a:bit,b:bit", false),
+        ("b:bit,a:bit", true),
+    ] {
+        files.insert("right.xdl".into(), client("right", fields));
+        let result = check(&mut project, &files);
+        let lhs = &result.definitions["left"].design.instances[0].definition;
+        let rhs = &result.definitions["right"].design.instances[0].definition;
+        assert_eq!(lhs != rhs, distinct);
+        assert_eq!(result.dump(), check(&mut Project::default(), &files).dump());
+        let model = result.simulation_design().unwrap();
+        let after = Interpreter::new(&model)
+            .unwrap()
+            .step(&Values::from([("x".into(), 1u32.into())]))
+            .unwrap()
+            .after;
+        assert_eq!(after["a"], 0u32.into());
+        assert_eq!(after["b"], u32::from(distinct).into());
+    }
+}
