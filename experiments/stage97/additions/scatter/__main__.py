@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[2] / "stdlib"
 FAULTS = {
     "partial_group": ("rendezvous", "full == lanes", "full != 0"),
-    "repeat_copy": ("broadcast", "push ? lanes : waiting", "push ? lanes : pending"),
+    "repeat_copy": ("broadcast", "repeat(push, N) | waiting", "repeat(push, N) | pending"),
     "lose_copy": ("broadcast", "waiting == 0", "!bit_at(waiting, 0)"),
     "no_replace": ("broadcast", "waiting == 0", "pending == 0"),
     "lane_swap": ("sample_group", "data_in = samples",

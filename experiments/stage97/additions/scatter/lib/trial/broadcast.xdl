@@ -21,7 +21,7 @@ module broadcast[N: pos = 3, W: pos = 15](
                 let copies[i] = cat(item[i], copies[i - 1])
             }
         }
-        next pending = push ? lanes : waiting
+        next pending = repeat(push, N) | waiting
         next saved = push ? data_in : saved
         drive ready_in = ready
         drive valid_out = pending
