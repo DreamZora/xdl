@@ -1,0 +1,16 @@
+// A single elastic slot. The caller owns the layout and the payload type.
+module slot[T: type](
+    in clk: clock, in rst: bit, in offer: bit, in data_in: T, in take: bit,
+    out ready: bit, out valid: bit, out data_out: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg stored: T = T.zero
+        let advance = !full | take
+        next full = advance ? offer : full
+        next stored = advance ? (offer ? data_in : T.zero) : stored
+        drive ready = advance
+        drive valid = full
+        drive data_out = stored
+    }
+}

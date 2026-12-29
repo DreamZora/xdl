@@ -1,0 +1,122 @@
+[
+  {
+    "rows": 1,
+    "cols": 1,
+    "width": 1,
+    "samples": 257,
+    "register_bits": [
+      4,
+      3
+    ],
+    "synthesis": {
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+      "command": "read_verilog -sv dut.sv; hierarchy -check -auto-top; synth -flatten -noabc; check -assert; scc -expect 0; write_json cells.json; write_verilog -noattr mapped.v",
+      "old": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 4,
+          "latch_bits": 0,
+          "comb_cells": 11,
+          "comb_levels": 3
+        },
+        "warnings": []
+      },
+      "new": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 3,
+          "latch_bits": 0,
+          "comb_cells": 9,
+          "comb_levels": 3
+        },
+        "warnings": []
+      },
+      "delta": {
+        "flop_bits": -1,
+        "latch_bits": 0,
+        "comb_cells": -2,
+        "comb_levels": 0
+      }
+    }
+  },
+  {
+    "rows": 2,
+    "cols": 3,
+    "width": 4,
+    "samples": 257,
+    "register_bits": [
+      28,
+      6
+    ],
+    "synthesis": {
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+      "command": "read_verilog -sv dut.sv; hierarchy -check -auto-top; synth -flatten -noabc; check -assert; scc -expect 0; write_json cells.json; write_verilog -noattr mapped.v",
+      "old": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 28,
+          "latch_bits": 0,
+          "comb_cells": 56,
+          "comb_levels": 3
+        },
+        "warnings": []
+      },
+      "new": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 6,
+          "latch_bits": 0,
+          "comb_cells": 33,
+          "comb_levels": 4
+        },
+        "warnings": []
+      },
+      "delta": {
+        "flop_bits": -22,
+        "latch_bits": 0,
+        "comb_cells": -23,
+        "comb_levels": 1
+      }
+    }
+  },
+  {
+    "rows": 3,
+    "cols": 5,
+    "width": 7,
+    "samples": 257,
+    "register_bits": [
+      111,
+      9
+    ],
+    "synthesis": {
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+      "command": "read_verilog -sv dut.sv; hierarchy -check -auto-top; synth -flatten -noabc; check -assert; scc -expect 0; write_json cells.json; write_verilog -noattr mapped.v",
+      "old": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 111,
+          "latch_bits": 0,
+          "comb_cells": 266,
+          "comb_levels": 5
+        },
+        "warnings": []
+      },
+      "new": {
+        "top": "readout",
+        "metrics": {
+          "flop_bits": 9,
+          "latch_bits": 0,
+          "comb_cells": 163,
+          "comb_levels": 6
+        },
+        "warnings": []
+      },
+      "delta": {
+        "flop_bits": -102,
+        "latch_bits": 0,
+        "comb_cells": -103,
+        "comb_levels": 1
+      }
+    }
+  }
+]

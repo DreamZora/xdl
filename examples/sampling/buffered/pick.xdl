@@ -1,0 +1,28 @@
+module pick[ROWS: pos = 2, COLS: pos = 3, W: pos = 4,
+            const AXES = [$uint_bits(COLS - 1), $uint_bits(ROWS - 1)]](
+    in clk: clock, in rst: bit, sink src: Frame, source dst: Reply
+) {
+    array Grid[ROWS, COLS]: sint[W]
+    struct Snapshot {
+        bank: Grid, row: uint[$at(AXES, 1)], col: uint[$at(AXES, 0)]
+    }
+    interface Frame {
+        out words: uint[ROWS * COLS * W], out cursor: uint[$sum(AXES)],
+        out valid: bit, in ready: bit
+    }
+    interface Reply { out value: sint[W], out hit: bit, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        let col = slice(src.cursor, $at(AXES, 0) - 1, 0)
+        let row = slice(src.cursor, $sum(AXES) - 1, $offset(AXES, 1))
+        let image = Snapshot(bank = Grid(src.words), row = row, col = col)
+        inst stage = slot[T = Snapshot](clk = clk, rst = rst, offer = src.valid,
+            data_in = image, take = dst.ready)
+        let result = stage.data_out
+        let bank = result.bank
+        drive src.ready = stage.ready
+        drive dst.valid = stage.valid
+        drive dst.hit = stage.valid & in_bounds(bank, result.row, result.col)
+        drive dst.value = bank[result.row][result.col]
+    }
+}

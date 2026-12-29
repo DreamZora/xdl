@@ -1,0 +1,26 @@
+module pick[ROWS: pos = 2, COLS: pos = 3, W: pos = 4,
+            const AXES = [$uint_bits(COLS - 1), $uint_bits(ROWS - 1)]](
+    in clk: clock, in rst: bit, sink src: Frame, source dst: Reply
+) {
+    array Grid[ROWS, COLS]: sint[W]
+    struct Reading { hit: bit, value: sint[W] }
+    interface Frame {
+        out words: uint[ROWS * COLS * W], out cursor: uint[$sum(AXES)],
+        out valid: bit, in ready: bit
+    }
+    interface Reply { out value: sint[W], out hit: bit, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        let col = slice(src.cursor, $at(AXES, 0) - 1, 0)
+        let row = slice(src.cursor, $sum(AXES) - 1, $offset(AXES, 1))
+        let bank = Grid(src.words)
+        let reading = Reading(hit = in_bounds(bank, row, col), value = bank[row][col])
+        inst stage = slot[T = Reading](clk = clk, rst = rst, offer = src.valid,
+            data_in = reading, take = dst.ready)
+        let result = stage.data_out
+        drive src.ready = stage.ready
+        drive dst.valid = stage.valid
+        drive dst.hit = result.hit
+        drive dst.value = result.value
+    }
+}
