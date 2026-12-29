@@ -1,0 +1,15 @@
+module slot[A: type(struct), B: type(struct)](
+    in clk: clock, in rst: bit, in enabled: bit,
+    in program_both: bit, in tune_only: bit, in drop_pair: bit,
+    in body: A, in trim: B, out main_q: A, out trim_q: B
+) {
+    sync rising(clk) reset high(rst) {
+        reg main: A = A.zero
+        reg adjust: B = B.zero
+        let take = enabled & program_both
+        next main = take ? body : main
+        next adjust = take ? trim : adjust
+        drive main_q = main
+        drive trim_q = adjust
+    }
+}

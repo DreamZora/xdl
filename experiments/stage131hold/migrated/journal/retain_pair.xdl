@@ -1,0 +1,13 @@
+module retain_pair[A: type(struct), B: type(struct)](
+    in clk: clock, in rst: bit, in take: bit,
+    in cmd: A, in reply: B, out saved_cmd: A, out saved_reply: B
+) where $packed_width(A) == $packed_width(B) {
+    sync rising(clk) reset high(rst) {
+        reg command: A = A.zero
+        reg response: B = B.zero
+        next command = take ? cmd : command
+        next response = take ? reply : response
+        drive saved_cmd = command
+        drive saved_reply = response
+    }
+}

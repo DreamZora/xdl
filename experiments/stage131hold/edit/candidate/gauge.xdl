@@ -1,0 +1,19 @@
+module gauge[
+    const ROWS = [{id = 2, width = 2}, {id = 5, width = 2}, {id = 6, width = 3}],
+    const ORDER = [$index(ROWS.id, 2), $index(ROWS.id, 6), $index(ROWS.id, 5)],
+    const BUS = $gather(ROWS, ORDER),
+    const BITS = $sum(BUS.width)
+](
+    in code: uint[3], in marks: uint[BITS], out lit: uint[BITS]
+) {
+    for i in $len(BUS) {
+        let field[i] = slice(marks, $offset(BUS.width, i + 1) - 1, $offset(BUS.width, i))
+        let selected[i] = (code == $at(BUS.id, i)) ? field[i] : 0
+        if i == 0 {
+            let acc[i] = selected[i]
+        } else {
+            let acc[i] = cat(selected[i], acc[i - 1])
+        }
+    }
+    drive lit = acc[$len(BUS) - 1]
+}

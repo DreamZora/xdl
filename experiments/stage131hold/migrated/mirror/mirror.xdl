@@ -1,0 +1,28 @@
+module mirror[
+    const ROWS = [{id = 14, width = 3}, {id = 37, width = 3}, {id = 51, width = 5}],
+    const ORDER = [$index(ROWS.id, 37), $index(ROWS.id, 51), $index(ROWS.id, 14)],
+    const BUS = $gather(ROWS, ORDER),
+    const WIDTHS = $map(BUS.width, twice),
+    const BITS = $sum(WIDTHS)
+](
+    in clk: clock, in rst: bit, in we: bit, in zone: uint[6],
+    in words: uint[BITS], out image: uint[BITS]
+) {
+    const fn twice(n: pos) -> pos {
+        return 2 * n
+    }
+    sync rising(clk) reset high(rst) {
+        for i in $len(BUS) {
+            let update[i] = we & (zone == $at(BUS.id, i))
+            let pair[i] = slice(words, $offset(WIDTHS, i + 1) - 1, $offset(WIDTHS, i))
+            inst bank[i] = cell_pair[W = $at(WIDTHS, i)](
+                clk = clk, rst = rst, take = update[i], d = pair[i])
+            if i == 0 {
+                let acc[i] = bank[i].q
+            } else {
+                let acc[i] = cat(bank[i].q, acc[i - 1])
+            }
+        }
+        drive image = acc[$len(BUS) - 1]
+    }
+}

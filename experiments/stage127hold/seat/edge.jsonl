@@ -1,0 +1,7 @@
+{"inputs":{"rst_n":0,"run":0,"flush":0,"linked":0,"authorized":1,"book":0,"tag":0,"arrive":0}}
+{"inputs":{"rst_n":1,"run":1,"flush":0,"linked":1,"authorized":1,"book":1,"tag":53,"arrive":0}}
+{"inputs":{"rst_n":1,"run":0,"flush":0,"linked":0,"authorized":0,"book":1,"tag":26,"arrive":1}}
+{"inputs":{"rst_n":1,"run":1,"flush":0,"linked":1,"authorized":1,"book":1,"tag":14,"arrive":0}}
+{"inputs":{"rst_n":1,"run":0,"flush":0,"linked":0,"authorized":0,"book":1,"tag":26,"arrive":1}}
+{"inputs":{"rst_n":1,"run":1,"flush":0,"linked":1,"authorized":1,"book":0,"tag":0,"arrive":1}}
+{"inputs":{"rst_n":1,"run":0,"flush":1,"linked":0,"authorized":0,"book":1,"tag":0,"arrive":1}}
