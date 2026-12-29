@@ -8,6 +8,9 @@ from tempfile import TemporaryDirectory
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage78lang.replay import require
 from experiments.stage92.mask.replay import FORMATS
+from experiments.stage107.__main__ import expected
+from .audio.traffic import workload as monitor
+from .dispatch.traffic import workload as dispatch
 
 HERE = Path(__file__).resolve().parent
 
@@ -32,6 +35,23 @@ def verify(work, compiler, root, static_orc):
             require(summary == dict(engine=engine, status="ok", checked=samples, samples=samples), summary)
             print(top, summary)
 
+    if static_orc:
+        base = ("dispatch.xdl", "--library-root", ".")
+        run(*base, "-P", "W=124", "--sim", "-", "--engine", "orc",
+            data=(HERE / "dispatch/short.jsonl").read_bytes(), error="E_TARGET")
+        for top, params, rows in (
+            ("dispatch", [], dispatch(10, 3, 2)[2]),
+            ("dispatch", ["-P", "W=65", "-P", "D=5", "-P", "N=3"], dispatch(70, 5, 3)[2]),
+            ("monitor", [], monitor(8, 3, 2)[2]),
+        ):
+            data = "".join(json.dumps(row) + "\n" for row in rows).encode()
+            result = run(top + ".xdl", "--library-root", ".", *params, "--engine", "orc", "--sim", "-",
+                         data=data)
+            want = expected(rows)
+            want[-1]["engine"] = "orc"
+            require(list(map(json.loads, result.splitlines())) == want, (top, params))
+            print(top, params, want[-1])
+
     camera = HERE / "imaging"
     for source in (camera / "typed").glob("*.xdl"):
         copyfile(source, work / source.name)
@@ -42,6 +62,8 @@ def verify(work, compiler, root, static_orc):
     pick.write_text(good.replace("Grid[ROWS, COLS]", "Grid[COLS, ROWS]"))
     run(*scan, "--emit", "gates", error="E_TYPE")
     pick.write_text(good)
+    if static_orc:
+        run(*scan, "--events", "pixel.jsonl", "--engine", "orc", error="E_TARGET")
     summary = json.loads(run(*scan, "--events", "pixel.jsonl").splitlines()[-1])
     require(summary == dict(engine="interpreter", status="ok", checked=19, events=19), summary)
     print("scan", summary)
