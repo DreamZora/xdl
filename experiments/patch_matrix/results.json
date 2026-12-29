@@ -11,14 +11,14 @@
     "reset-budgets": 7,
     "word-ops": 4
   },
-  "details": "42890029ea277a98b362c5b0dd4d09b3764cfae8aa5816ac1235c4dcc2822714",
+  "details": "728f71e8b196a387f2d434c15c1dcf30ec3b0eceacc47b5c78e9a072e0bfd429",
   "hashes": {
-    "combined": "e01d79b71868b218c85813812ae51e65145488da737db91538bf37b0111d56a4",
-    "default": "4af3233de0f507e2d26c543d20eb93b2e88a8c40bf55ee6bd9b20551618f2471",
-    "forward": "9c29c9ea2f2adc8f143ef9a2b36212041526bf2c47df852d4a22ee86fcf77530",
-    "jit": "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66",
-    "legacy": "1d47cea54ec314e50f09683f4e3f39a60083bd63bf9acfdf5778873852a7f85c",
-    "word": "c8c3e420651f461b8f703122b64d131c687488b9618ef601767fe847532c9073"
+    "combined": "731a0d71121da28d34b7cfafcd9fe17fbafc1e90ae75617acb47c60b3e735838",
+    "default": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+    "forward": "b41d29d608af87f4d8044a680f96d50f0a98e46113921e4d12bbacf5d8ef5be7",
+    "jit": "5030c046b8f8c4a9c8b5b0986095d9719f8a136894a6ff91c539be5a43549145",
+    "legacy": "989076098c9ef178d93cdacfddf0bd91defe21e2075f65ace899b40e7b610105",
+    "word": "28eb7e686ca52eb8af9e08b03c93b4dc611f74a4c7ae3ac05daf661b91c4e809"
   },
   "lock": "daeb1e27049834a04051a80a083c2155c2b10dddde90bf38a20387e5f9592cc8",
   "product": {
@@ -34,41 +34,41 @@
     "combined": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 523,
+      "passed": 524,
       "rerun": 10
     },
     "default": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 504,
+      "passed": 505,
       "rerun": 10
     },
     "forward": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 504,
+      "passed": 505,
       "rerun": 10
     },
     "jit": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 523,
+      "passed": 524,
       "rerun": 10
     },
     "legacy": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 460,
+      "passed": 461,
       "rerun": 10
     },
     "word": {
       "clippy": "ok",
       "ignored": 10,
-      "passed": 504,
+      "passed": 505,
       "rerun": 10
     }
   },
-  "revision": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
+  "revision": "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69",
   "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
   "tools": {
     "iverilog": "Icarus Verilog version 12.0 (stable) ()",
