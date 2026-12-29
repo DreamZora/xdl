@@ -60,3 +60,16 @@ cmp "$d/edits.json" target/flow-edits.json
 [接口测试](links/__main__.py)要求启用第 116 阶段连接的编译器。两种接线同为 33 FF、84 个组合单元、8 级；交换左右两源均能通过类型检查，但第 1 拍复位沿后的 `left_ready` 就会出现首差，不能依靠类型验证源端身份。[增量测试](edits.py)逐项比较新进程与常驻会话，两个叶模块分别局部改动再撤销，检查旧映射失效、错误修复和未覆盖参数的通知。两条命令均可加 `--library-root stdlib` 切换到收录版本，编辑报告中的来源键和对应位置也随之切换。
 
 完整的端对端示例另见[双源压缩与短尾](frames/README.md)、[异步队列和日志](cdc/README.md)。后者需要与异步释放时钟域相符的复位语义，不能直接例化同步版组件。
+
+## 比较替换前后的逻辑图
+
+从仓库根运行第 113 阶段的命令，将库根按两侧分开传入。旧工程使用当时的三项试用组件，新工程按冻结输入使用本轮试用组件和标准广播。
+
+```sh
+target/release/xdl diff experiments/stage108/dispatch.xdl experiments/stage117/dispatch.xdl \
+  --json --old --library-root experiments/stage97/components/lib \
+  --library-root experiments/stage108/lib --new --library-root experiments/stage117/lib \
+  --library-root stdlib
+```
+
+新版 `logic_ops` 增加四个，`register_bits` 保持 33。两个版本的 `data_log` 延迟都为 `null`：下游可停顿，不能把两处寄存器当成固定两拍交付。与[通用综合](results.json)核对时要区分逻辑图上的字级操作和综合后展开的单比特组合单元。
