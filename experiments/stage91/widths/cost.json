@@ -1,0 +1,415 @@
+{
+  "files": {
+    "XExtend/current": "0460ec6547a4b76c70fd29604f4e6ea9bf1c9ec76e44a54d96e0284bf700a21f",
+    "XExtend/std": "2034309aa53e47b53566abb59e0c0266f997d38de4ad35411a7ed7fce661ab73",
+    "XExtend/trial": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+    "XNarrow/current": "f102c9e4e12e6bad887c8c8a47f4ce82c56a8a319d036b085dafcc01e97e95e0",
+    "XNarrow/std": "a92586e804cb383417165fb83b37764c815b1522772b4a0fc66cf4c664fcf9cc",
+    "XNarrow/trial": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+    "XStored/current": "21be0a832dae72a7ecfcfa631db4f584ed68870998e3b9c85acbd9d47e188aa7",
+    "XStored/std": "00d46e6293813d569015a84d4f9556c17924719a3d97b4550c880a107cf3bf65",
+    "XStored/trial": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+  },
+  "formats": [
+    "sv",
+    "v",
+    "rtlil",
+    "gates"
+  ],
+  "records": {
+    "XExtend_W16_E3": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 291,
+      "oracle": "d493f4586aca73e700225db56a7fdf636c205c844785bc1451670363cd109e48",
+      "reference": "std"
+    },
+    "XExtend_W1_E1": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 3,
+      "oracle": "93b9731c38d55150ac57722374906a18a0dc64a63714d280e078e491850215e6",
+      "reference": "trial"
+    },
+    "XExtend_W1_E7": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 3,
+      "oracle": "c933f4d7214c964331cee160022e2c3e40aab5ce96f67816c8958856b6ff58fb",
+      "reference": null
+    },
+    "XExtend_W3_E6": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 27,
+      "oracle": "5334a93fc21b50e3c1838e65b1272d2c01b558bdd0bb6f27517a6fb22d01f665",
+      "reference": null
+    },
+    "XExtend_W8_E3": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 6561,
+      "oracle": "e2d5c3f70378269dfa2fb17f40ae6885f8656e78d2dd90ec37d986e55198a043",
+      "reference": "std"
+    },
+    "XExtend_W8_E65": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 6561,
+      "oracle": "d7cfd4b251ccd977760a8943e0635aa24e400eb34b1e998c27631d1959373fb4",
+      "reference": null
+    },
+    "XExtend_W8_E8": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 6561,
+      "oracle": "db918bbca83c3c97dad35c428f1ac57e7851e2a6dfaadaa569651e4335d87c4e",
+      "reference": "trial"
+    },
+    "XNarrow_W10_N8": {
+      "cost": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 0
+      },
+      "levels": 280,
+      "oracle": "df43fac5fc5196ebaafea60d8734ebff3e41a0b7a4b20e641ce9449bda206cee",
+      "reference": "trial"
+    },
+    "XNarrow_W129_N128": {
+      "cost": {
+        "combinational": 130,
+        "depth": 2,
+        "flops": 0
+      },
+      "levels": 518,
+      "oracle": "d628a07d9a76599d5064ff3cf6820f91ff0aac711a5aa79d86cbb4e6f4777557",
+      "reference": "trial"
+    },
+    "XNarrow_W13_N8": {
+      "cost": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 0
+      },
+      "levels": 286,
+      "oracle": "11ce3777b26ca9bf74a5139f70c144578b5179a364f26e698bd53e7b4fc6f5b9",
+      "reference": "std"
+    },
+    "XNarrow_W1_N1": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 4,
+      "oracle": "28bfa8c5cab5ed35efd89409e34e2bfb9f5f56c28061d0f7a75e94661cf0111a",
+      "reference": null
+    },
+    "XNarrow_W26_N8": {
+      "cost": {
+        "combinational": 64,
+        "depth": 8,
+        "flops": 0
+      },
+      "levels": 312,
+      "oracle": "376297a80fe72ea5a646a14dee5708d2e9bb278b0e388fed30f0180e8755a023",
+      "reference": "trial"
+    },
+    "XNarrow_W27_N8": {
+      "cost": {
+        "combinational": 67,
+        "depth": 8,
+        "flops": 0
+      },
+      "levels": 314,
+      "oracle": "9b28492f2d258d77806c05a229bd699100f5da812a8ed30ea0bc4b0931b31a2c",
+      "reference": "trial"
+    },
+    "XNarrow_W2_N1": {
+      "cost": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "levels": 16,
+      "oracle": "253eb5599e8ad7f792751beb2a2424432993d6ac04d12092e469c494a8a5ecd8",
+      "reference": null
+    },
+    "XNarrow_W3_N2": {
+      "cost": {
+        "combinational": 4,
+        "depth": 2,
+        "flops": 0
+      },
+      "levels": 64,
+      "oracle": "5651145606d844cecf7609f4f210ca420f9a5f6fba3f505418275785a87cacd3",
+      "reference": "trial"
+    },
+    "XNarrow_W4_N1": {
+      "cost": {
+        "combinational": 11,
+        "depth": 4,
+        "flops": 0
+      },
+      "levels": 256,
+      "oracle": "aff0770a152d61d1b9cf330fe1751639b6dad8b6e90e9c80de2db6743ebc7d5c",
+      "reference": null
+    },
+    "XNarrow_W4_N2": {
+      "cost": {
+        "combinational": 10,
+        "depth": 5,
+        "flops": 0
+      },
+      "levels": 256,
+      "oracle": "947dd78f7441696a92b37e5fbf1621534d51c278fe939b310cd7d0cb40c0d6f1",
+      "reference": "trial"
+    },
+    "XNarrow_W4_N4": {
+      "cost": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "levels": 256,
+      "oracle": "ddffa8acb7ba0e4a58b2e044b79014ec805cadd187cd8ff3e43ac54dde5538bf",
+      "reference": null
+    },
+    "XNarrow_W9_N8": {
+      "cost": {
+        "combinational": 10,
+        "depth": 2,
+        "flops": 0
+      },
+      "levels": 19685,
+      "oracle": "dfd18d57f4611b9b6b26316a0db557ce3cb99151bad3f17eecc5f5904fab4311",
+      "reference": "std"
+    },
+    "XStored_W1": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 2,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "ee0dedd22e76c88c54ab14449bec04c8d3decfa52b9836a7a44f58a5c38c9870",
+      "reference": "std"
+    },
+    "XStored_W10": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 11,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "09013cc056e74a8d8cbc6cf4c05a488c7a19d241a211d228a9273c33fd045954",
+      "reference": "std"
+    },
+    "XStored_W11": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 12,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "7ac89586878bbcf038ba7ca1407acb9eada6ae53ed0a2d4fdc7112e7d0276fac",
+      "reference": "std"
+    },
+    "XStored_W12": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 13,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "4bfd1d5b7a262601998e0ba3cef1e607d3e57e1053323d33fd47ac6b5108fb70",
+      "reference": "std"
+    },
+    "XStored_W13": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 14,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "19be9b40a186541b42436e6b6236f4bf28281ebdb2d7949b315294d17d2a2e71",
+      "reference": "std"
+    },
+    "XStored_W14": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 15,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "a93d8d83b0262712ed2337a07853b59059aaea0cf5d776ba23f78d38f56c1859",
+      "reference": "std"
+    },
+    "XStored_W15": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 16,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "550955901db4f989c5c456d7dbcbb88b77cf8a9ec8f985940220282e0f0afd94",
+      "reference": "std"
+    },
+    "XStored_W16": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 17,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "6755d900dfb1bf016144475227a3a455ff3360ec79f238a5bd3cd82a73d50a64",
+      "reference": "std"
+    },
+    "XStored_W17": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 18,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "03c997b11e3d7314165ede04917fb69a88f216ee2230d898539f414017efb7f9",
+      "reference": "trial"
+    },
+    "XStored_W2": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 3,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "ec78b076235f1b2647930686afaa222eaf23a23af4e2bb021b7bccb3244f0c95",
+      "reference": "std"
+    },
+    "XStored_W3": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 4,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "51772bf38ab8bd7e8ece828f7e496f0834268328203d639b77d47704e098951b",
+      "reference": "std"
+    },
+    "XStored_W4": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 5,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "79898d6e8d151a42d60aceff2657fcb6bc4857674b7665de475eefb10ee7b362",
+      "reference": "std"
+    },
+    "XStored_W5": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 6,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "f66eb4c6970bd0978ee5296f81d29aae8d76a2bf2b16b64ff765cfa54ec6a81b",
+      "reference": "std"
+    },
+    "XStored_W6": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 7,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "96a7196158f5d57ca6f176da9cbf3b4bdfd61b9afe46aa5462ebd42f7717a9f7",
+      "reference": "std"
+    },
+    "XStored_W65": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 66,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "9649382363e755145774e00f42e9e0bbcec245ddd6c2633f3d7687a7b9ce67e6",
+      "reference": "trial"
+    },
+    "XStored_W7": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 8,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "bd1d6fdf36991baf9a170d546725c9ba2784b3b1eae73d9d4b67342b82287d1c",
+      "reference": "std"
+    },
+    "XStored_W8": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 9,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "54526028d328ea027a3e4e9eb70245e29924f007f3d4324e6fb0f4e0647e821b",
+      "reference": "std"
+    },
+    "XStored_W9": {
+      "cost": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 10,
+        "ready_depth": 1
+      },
+      "levels": 14,
+      "oracle": "6cc0270a016c116f44c88d8fc5aacfd42d943deffdc10b8b4646f4e650ab2482",
+      "reference": "std"
+    }
+  },
+  "tools": {
+    "baseline": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+    "candidate": "5666d15f5f2ba15842fc53ed58b2eae889a1b2907c684ab6748cb89234bdb44f",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
