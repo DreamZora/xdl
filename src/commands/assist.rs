@@ -1,0 +1,371 @@
+//! Replay the complete set of checked observations, and optionally a source
+//! draft, against one immutable set of expectations.
+mod differences;
+mod lookup;
+
+use super::trace::{Graph, Options};
+use crate::session::v1::{self, digest};
+use crate::{read_source, source_key, DesignArgs};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+use std::process::ExitCode;
+use xdl::project::Project;
+
+const FORMAT: &str = "xdl-assist-v1";
+const HELP: &str =
+    "Usage: xdl assist TOP.xdl [--lib FILE] [--library KEY=FILE] [--library-root DIR]
+       [-P NAME=VALUE] [--image NAME=FILE] [--timing FILE]
+       [--sim FILE | --events FILE] [--replace SOURCE=DRAFT]... [--baseline REPORT]
+       [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
+       [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
+Supply a signal path or a checked JSONL stimulus. Reports are JSON; paths and captures
+refer to the original design. --replace replays the same inputs without writing sources.
+Exit: 0 query or all expectations met, 1 remaining differences, 2 invalid request.";
+
+fn error(code: &str, message: impl std::fmt::Display) -> Value {
+    json!({"code":code, "message":message.to_string()})
+}
+
+fn invalid(message: impl std::fmt::Display) -> Value {
+    error("E_ASSIST", message)
+}
+
+fn stale(message: &str) -> Value {
+    error("E_STALE", message)
+}
+
+fn io_error(e: std::io::Error) -> Value {
+    error("E_IO", e)
+}
+
+struct Config {
+    request: Value,
+    events: bool,
+    path: Option<String>,
+    sample: usize,
+    phase: String,
+    bit: Option<usize>,
+    history: usize,
+    limit: usize,
+    witnesses: usize,
+    changes: Vec<(String, String)>,
+    capture: Option<String>,
+    baseline: Option<String>,
+}
+
+impl Config {
+    fn parse(top: String, mut args: impl Iterator<Item = String>) -> Result<Self, String> {
+        let mut design = DesignArgs::default();
+        let mut cfg = Self {
+            request: Value::Null,
+            events: false,
+            path: None,
+            sample: 1,
+            phase: "after".into(),
+            bit: None,
+            history: 1,
+            limit: 192,
+            witnesses: 12,
+            changes: Vec::new(),
+            capture: None,
+            baseline: None,
+        };
+        let mut seen = BTreeSet::new();
+        let mut stimulus = None;
+        while let Some(arg) = args.next() {
+            let mut take = || {
+                args.next()
+                    .ok_or_else(|| format!("missing value after {arg}"))
+            };
+            if !matches!(arg.as_str(), "--extension" | "--extension-lock")
+                && design.option(&arg, &mut take)?
+            {
+                continue;
+            }
+            let key = match arg.as_str() {
+                "--sample" | "--event" => "sample",
+                "--sim" | "--events" => "stimulus",
+                s => s,
+            };
+            if key != "--replace" && !seen.insert(key.to_owned()) {
+                return Err(format!("duplicate or conflicting option {arg}"));
+            }
+            let mut number = || {
+                take()?
+                    .parse::<usize>()
+                    .map_err(|_| format!("expected an integer after {arg}"))
+            };
+            match arg.as_str() {
+                "--sim" | "--events" => {
+                    cfg.events = arg == "--events";
+                    stimulus = Some(take()?);
+                }
+                "--baseline" => cfg.baseline = Some(take()?),
+                "--capture" => cfg.capture = Some(take()?),
+                "--replace" => {
+                    let item = take()?;
+                    let (source, draft) = item
+                        .split_once('=')
+                        .filter(|(s, d)| !s.is_empty() && !d.is_empty())
+                        .ok_or("expected SOURCE=DRAFT after --replace")?;
+                    cfg.changes.push((source.into(), draft.into()));
+                }
+                "--path" => cfg.path = Some(take()?),
+                "--sample" | "--event" => cfg.sample = number()?,
+                "--phase" => cfg.phase = take()?,
+                "--bit" => cfg.bit = Some(number()?),
+                "--limit" => cfg.limit = number()?,
+                "--history" => cfg.history = number()?,
+                "--witnesses" => cfg.witnesses = number()?,
+                _ => return Err(format!("unknown option {arg}")),
+            }
+        }
+        if cfg.sample == 0
+            || !matches!(cfg.phase.as_str(), "before" | "after")
+            || cfg.history > 32
+            || !(1..=4096).contains(&cfg.limit)
+            || !(1..=32).contains(&cfg.witnesses)
+        {
+            return Err("expected a positive sample, before/after phase, history 0..32, limit 1..4096 and witnesses 1..32".into());
+        }
+        if cfg.path.is_none()
+            && ["sample", "--phase", "--bit"]
+                .iter()
+                .any(|k| seen.contains(*k))
+        {
+            return Err("sample, phase and bit require --path".into());
+        }
+        if stimulus.is_none()
+            && (cfg.path.is_none() || !cfg.changes.is_empty() || cfg.capture.is_some())
+        {
+            return Err(
+                "supply --path or a checked stimulus; replacements and capture require a stimulus"
+                    .into(),
+            );
+        }
+        let params: BTreeMap<_, Value> = design
+            .params
+            .into_iter()
+            .map(|(k, v)| {
+                (
+                    k,
+                    Value::Number(v.to_string().parse().expect("unsigned decimal")),
+                )
+            })
+            .collect();
+        cfg.request = json!({"version":1,"top":top, "libs":design.libs, "libraries":design.libraries,
+            "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":params,"emit":["ir"]});
+        if let Some(file) = stimulus {
+            cfg.request[if cfg.events { "events" } else { "sim" }] = Value::String(file);
+        }
+        Ok(cfg)
+    }
+
+    fn query(&self) -> Options<'_> {
+        Options {
+            history: self.history,
+            limit: self.limit,
+            ..Default::default()
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct Baseline {
+    format: String,
+    snapshot: String,
+}
+
+// xdl may be the only executable in a mount namespace without /proc.
+fn compiler_identity() -> Result<String, Value> {
+    let executable = std::env::current_exe()
+        .or_else(|e| {
+            std::env::args_os()
+                .next()
+                .map(PathBuf::from)
+                .filter(|p| p.is_absolute())
+                .ok_or(e)
+        })
+        .map_err(io_error)?;
+    fs::read(executable).map(digest).map_err(io_error)
+}
+
+fn file_hashes(sources: &Value) -> BTreeMap<String, String> {
+    sources["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| {
+            (
+                f["path"].as_str().unwrap().to_owned(),
+                f["sha256"].as_str().unwrap().to_owned(),
+            )
+        })
+        .collect()
+}
+
+fn overlays(cfg: &Config, planned: &mut BTreeMap<String, String>) -> Result<(Value, Value), Value> {
+    let mut originals = BTreeMap::new();
+    for file in planned.keys() {
+        originals.insert(fs::canonicalize(file).map_err(io_error)?, file.clone());
+    }
+    let mut replacements = BTreeMap::new();
+    let mut changes = BTreeMap::new();
+    for (source, draft) in &cfg.changes {
+        let canonical = fs::canonicalize(source).map_err(io_error)?;
+        let original = originals.remove(&canonical).ok_or_else(|| {
+            invalid(format!(
+                "{source}: each replacement must select a different project source"
+            ))
+        })?;
+        let path = source_key(&std::path::absolute(&original).map_err(io_error)?);
+        let text = read_source(draft).map_err(invalid)?;
+        let hash = digest(&text);
+        planned.insert(original, hash.clone());
+        changes.insert(path.clone(), hash);
+        replacements.insert(path, text);
+    }
+    Ok((json!(replacements), json!(changes)))
+}
+
+fn capture(path: &str, bundle: &Value) -> Result<(), Value> {
+    let bytes = bundle.to_string();
+    v1::reproduce(bytes.as_bytes(), false).map_err(|mut e| e["diagnostic"].take())?;
+    let mut opts = fs::OpenOptions::new();
+    opts.create_new(true).write(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut file = opts
+        .open(path)
+        .map_err(|e| error("E_IO", format!("{path}: {e}")))?;
+    if let Err(e) = writeln!(file, "{bytes}") {
+        drop(file);
+        let _ = fs::remove_file(path);
+        return Err(io_error(e));
+    }
+    Ok(())
+}
+
+fn assess(cfg: Config) -> Result<Value, Value> {
+    let mut project = Project::default();
+    let mut report = json!({"format":FORMAT,"compiler":compiler_identity()?});
+    let mut request = cfg.request.clone();
+    request["capture"] = json!(cfg.capture.is_some());
+    let mut dependencies = json!({});
+    let original = v1::inspect(&mut project, &request, |sources, images, timing, text| {
+        let mut inputs = json!({});
+        for (name, data) in images {
+            let item = json!({"path":cfg.request["images"][name],"sha256":digest(data)});
+            report["images"][name] = item.clone();
+            inputs["images"][name] = item;
+        }
+        for (file, data) in timing {
+            inputs["timing"][file] = json!(digest(data));
+        }
+        if let Some(text) = text {
+            report["stimulus"] = json!(digest(text));
+            inputs["stimulus"] = report["stimulus"].clone();
+        }
+        let context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
+            "compiler":report["compiler"],"cwd":std::env::current_dir().map_err(io_error)?});
+        report["snapshot"] = json!(digest(context.to_string()));
+        if let Some(path) = &cfg.baseline {
+            let previous: Baseline =
+                serde_json::from_str(&read_source(path).map_err(invalid)?).map_err(invalid)?;
+            if previous.format != FORMAT || previous.snapshot != report["snapshot"] {
+                return Err(stale(
+                    "previous report has different build or replay inputs",
+                ));
+            }
+        }
+        if text.is_some_and(|t| !(1..=100_000).contains(&t.lines().count())) {
+            return Err(invalid("expected 1..100000 samples or events"));
+        }
+        dependencies = inputs;
+        Ok(())
+    })?;
+    report["sources"] = original.sources.clone();
+    let graph = Graph::new(
+        &original.ir,
+        None,
+        cfg.events.then_some(original.rows.as_slice()),
+    )
+    .map_err(invalid)?;
+    if let Some(path) = &cfg.path {
+        report["query"] = lookup::signal(&cfg, &original, &graph, path).map_err(invalid)?;
+    }
+    if original.rows.is_empty() {
+        return Ok(report);
+    }
+    let old = differences::summarize(&cfg, &original, &graph, &mut report["simulation"])?;
+    if !original.diagnostic.is_null() {
+        report["diagnostic"] = original.diagnostic.clone();
+    }
+    if !cfg.changes.is_empty() {
+        let mut planned = file_hashes(&original.sources);
+        let (replacements, changes) = overlays(&cfg, &mut planned)?;
+        request["overlays"] = replacements;
+        request["capture"] = json!(false);
+        let candidate = v1::inspect(&mut project, &request, |sources, images, timing, text| {
+            if file_hashes(sources) != planned
+                || json!(text.map(digest)) != dependencies["stimulus"]
+                || images
+                    .iter()
+                    .any(|(name, data)| dependencies["images"][name]["sha256"] != digest(data))
+                || timing
+                    .iter()
+                    .any(|(path, data)| dependencies["timing"][path] != digest(data))
+            {
+                return Err(stale(
+                    "replacement changed the source inventory or replay inputs",
+                ));
+            }
+            Ok(())
+        })?;
+        let graph = Graph::new(
+            &candidate.ir,
+            None,
+            cfg.events.then_some(candidate.rows.as_slice()),
+        )
+        .map_err(invalid)?;
+        let mut summary = json!({"overlays":changes});
+        let new = differences::summarize(&cfg, &candidate, &graph, &mut summary)?;
+        differences::compare(&old, &new, &report["simulation"]["witnesses"], &mut summary);
+        report["candidate"] = summary;
+    }
+    if let Some(path) = &cfg.capture {
+        if let Some(bundle) = &original.bundle {
+            capture(path, bundle)?;
+        }
+        report["reproduced"] = json!(original.bundle.is_some());
+    }
+    Ok(report)
+}
+
+pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
+    let top = args.next();
+    if matches!(top.as_deref(), Some("--help" | "-h")) {
+        println!("{HELP}");
+        return Ok(ExitCode::SUCCESS);
+    }
+    let parsed = top
+        .ok_or_else(|| "expected a top file".to_owned())
+        .and_then(|top| Config::parse(top, args));
+    let (report, status) = match parsed.map_err(invalid).and_then(assess) {
+        Ok(report) => {
+            let checked = report.get("candidate").unwrap_or(&report["simulation"]);
+            let failed = checked["differences"].as_u64().is_some_and(|n| n > 0);
+            (report, ExitCode::from(u8::from(failed)))
+        }
+        Err(e) => (json!({"format":FORMAT,"diagnostic":e}), ExitCode::from(2)),
+    };
+    println!("{report}");
+    Ok(status)
+}

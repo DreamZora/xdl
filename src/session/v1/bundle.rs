@@ -12,7 +12,7 @@ use xdl::project::Project;
 const COMPILER: &str = concat!("xdl ", env!("CARGO_PKG_VERSION"));
 const COMMAND: [&str; 2] = ["xdl", "--session-v1"];
 
-pub(super) fn digest(bytes: impl AsRef<[u8]>) -> String {
+pub(crate) fn digest(bytes: impl AsRef<[u8]>) -> String {
     hex(&Sha256::digest(bytes))
 }
 
@@ -97,7 +97,7 @@ pub(super) fn capture(
     bundle
 }
 
-fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
+pub(crate) fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     let invalid = |msg: &str| failure("E_BUNDLE", msg);
     if bytes.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
         return Err(invalid("expected a bundle object"));
@@ -177,9 +177,13 @@ fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
     }
     let mut trace = None;
     let error = snapshot
-        .execute(&mut Project::default(), &req, Default::default(), || {
-            trace.insert(super::stream::Prefix::default())
-        })
+        .execute(
+            &mut Project::default(),
+            &req,
+            Default::default(),
+            crate::vectors::Expectations::Check,
+            || trace.insert(super::stream::Prefix::default()),
+        )
         .err()
         .ok_or_else(|| invalid("expected an error, got success"))?;
     let actual = diagnostic(&req, error);

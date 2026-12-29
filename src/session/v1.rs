@@ -4,6 +4,7 @@ mod stream;
 use super::{images, libraries, parameters};
 use crate::{extensions, source_key, vectors, Files};
 pub use bundle::replay;
+pub(crate) use bundle::{digest, reproduce};
 use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, Value};
@@ -11,6 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use vectors::Expectations;
 use xdl::{project::Project, Error, Span};
 
 const VERSION: u32 = 1;
@@ -245,6 +247,60 @@ struct Snapshot<'a> {
 }
 
 impl<'a> Snapshot<'a> {
+    fn read(req: &'a Request) -> Result<Self, Value> {
+        let mut check_import = req.import_check();
+        let mut selected = BTreeSet::new();
+        let snapshot = Snapshot::load(
+            req,
+            |name, caller, at| {
+                req.overlay(name)
+                    .and_then(|buffer| {
+                        if buffer.is_some() {
+                            Ok(true)
+                        } else {
+                            libraries::probe(name)
+                        }
+                    })
+                    .map_err(|e| {
+                        let mut reply = failure("E_IO", &format!("{name}: {e}"));
+                        reply["diagnostic"]["primary"] = location(caller, at);
+                        reply
+                    })
+            },
+            |kind, name| {
+                let constraint = matches!(kind, Input::Timing);
+                let io_error = |e: io::Error| {
+                    let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
+                    let mut reply = failure(code, &format!("{name}: {e}"));
+                    reply["diagnostic"]["primary"] =
+                        json!({"file":name,"line":1,"column":1,"end_column":1});
+                    if let Input::Import(parent, at) = kind {
+                        reply["diagnostic"]["secondary"] = location(parent, at);
+                    }
+                    reply
+                };
+                check_import(&kind, name).map_err(|e| failure("E_REQUEST", &e))?;
+                if matches!(kind, Input::Source | Input::Import(..)) {
+                    if let Some(buffer) = req.overlay(name).map_err(io_error)? {
+                        return Ok(buffer.clone());
+                    }
+                }
+                // A saved manifest must be unambiguous without the original filesystem.
+                if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
+                    return Err(failure(
+                        "E_REQUEST",
+                        &format!("duplicate timing file {name}"),
+                    ));
+                }
+                std::fs::read_to_string(name).map_err(io_error)
+            },
+        )?;
+        if snapshot.sources.len() == 1 + req.libs.len() {
+            crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
+        }
+        Ok(snapshot)
+    }
+
     fn load<E>(
         req: &'a Request,
         exists: impl FnMut(&str, &str, Span) -> Result<bool, E>,
@@ -283,6 +339,7 @@ impl<'a> Snapshot<'a> {
         project: &'p mut Project,
         req: &Request,
         mut artifacts: BTreeMap<String, Artifact>,
+        expectations: Expectations,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
@@ -332,7 +389,7 @@ impl<'a> Snapshot<'a> {
                     vectors::orc::<true>(plan, events, text.as_bytes(), &mut out, false)?;
                 } else {
                     plan_reused = plan.has_program(events);
-                    vectors::planned_to(plan, events, text, bytes)?;
+                    vectors::planned_to(plan, events, text, bytes, expectations)?;
                 }
             }
             Ok(())
@@ -495,56 +552,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
                 .check_sources(req.sources())
                 .map_err(|e| failure("E_EXTENSION", &e))?;
         }
-        let mut check_import = req.import_check();
-        let mut selected = BTreeSet::new();
-        let snapshot = Snapshot::load(
-            &req,
-            |name, caller, at| {
-                req.overlay(name)
-                    .and_then(|buffer| {
-                        if buffer.is_some() {
-                            Ok(true)
-                        } else {
-                            libraries::probe(name)
-                        }
-                    })
-                    .map_err(|e| {
-                        let mut reply = failure("E_IO", &format!("{name}: {e}"));
-                        reply["diagnostic"]["primary"] = location(caller, at);
-                        reply
-                    })
-            },
-            |kind, name| {
-                let constraint = matches!(kind, Input::Timing);
-                let io_error = |e: io::Error| {
-                    let code = if constraint { "E_TIMING_FILE" } else { "E_IO" };
-                    let mut reply = failure(code, &format!("{name}: {e}"));
-                    reply["diagnostic"]["primary"] =
-                        json!({"file":name,"line":1,"column":1,"end_column":1});
-                    if let Input::Import(parent, at) = kind {
-                        reply["diagnostic"]["secondary"] = location(parent, at);
-                    }
-                    reply
-                };
-                check_import(&kind, name).map_err(|e| failure("E_REQUEST", &e))?;
-                if matches!(kind, Input::Source | Input::Import(..)) {
-                    if let Some(buffer) = req.overlay(name).map_err(io_error)? {
-                        return Ok(buffer.clone());
-                    }
-                }
-                // A saved manifest must be unambiguous without the original filesystem.
-                if constraint && !selected.insert(std::fs::canonicalize(name).map_err(io_error)?) {
-                    return Err(failure(
-                        "E_REQUEST",
-                        &format!("duplicate timing file {name}"),
-                    ));
-                }
-                std::fs::read_to_string(name).map_err(io_error)
-            },
-        )?;
-        if snapshot.sources.len() == 1 + req.libs.len() {
-            crate::check_source_aliases(&snapshot.sources).map_err(|e| failure("E_REQUEST", &e))?;
-        }
+        let snapshot = Snapshot::read(&req)?;
         // Validate before touching the incremental project or starting a trace.
         // Reuse the exact graph that was checked if it was also requested.
         let mut artifacts = BTreeMap::new();
@@ -567,14 +575,14 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             }
         }
         let result = if req.stream_trace {
-            snapshot.execute(project, &req, artifacts, || {
+            snapshot.execute(project, &req, artifacts, Expectations::Check, || {
                 live.insert(stream::Array::new(
                     writer.take().expect("first trace"),
                     req.capture,
                 ))
             })
         } else {
-            snapshot.execute(project, &req, artifacts, || {
+            snapshot.execute(project, &req, artifacts, Expectations::Check, || {
                 trace.insert(Vec::with_capacity(256))
             })
         };
@@ -628,4 +636,98 @@ pub fn run() -> io::Result<ExitCode> {
         }
     }
     Ok(status)
+}
+
+/// A single immutable load for the checked prefix, complete replay and bundle.
+/// No user-facing V1 request can disable expectation checks.
+pub(crate) struct Inspection {
+    pub sources: Value,
+    pub ir: Value,
+    pub rows: Vec<Value>,
+    pub trace: Vec<Value>,
+    pub diagnostic: Value,
+    pub bundle: Option<Value>,
+}
+
+pub(crate) fn inspect(
+    project: &mut Project,
+    payload: &Value,
+    validate: impl FnOnce(&Value, &Texts, &Texts, Option<&str>) -> Result<(), Value>,
+) -> Result<Inspection, Value> {
+    let line = payload.to_string();
+    let request_error = |e: String| failure("E_REQUEST", &e)["diagnostic"].take();
+    let req = Request::parse(line.as_bytes()).map_err(request_error)?;
+    req.check_image_paths().map_err(request_error)?;
+    let snapshot = Snapshot::read(&req).map_err(|mut e| e["diagnostic"].take())?;
+    let error = |e| diagnostic(&req, e)["diagnostic"].take();
+    if let Some(e) = &snapshot.selection.error {
+        return Err(error(e.clone()));
+    }
+    let sources = snapshot
+        .selection
+        .inventory(&snapshot.sources, "sources")
+        .map_err(error)?;
+    validate(
+        &sources,
+        &snapshot.images,
+        &snapshot.timing,
+        snapshot.stimulus.as_deref(),
+    )?;
+
+    let mut checked = Vec::new();
+    let mut trace = Vec::new();
+    let (mut result, diagnostic) =
+        match snapshot.execute(project, &req, BTreeMap::new(), Expectations::Check, || {
+            &mut checked
+        }) {
+            Ok(reply) => {
+                trace = std::mem::take(&mut checked);
+                (reply, Value::Null)
+            }
+            Err(e) if e.code == "E_MISMATCH" => {
+                let reply = snapshot
+                    .execute(
+                        project,
+                        &req,
+                        BTreeMap::new(),
+                        Expectations::Observe,
+                        || &mut trace,
+                    )
+                    .map_err(error)?;
+                if !trace.starts_with(&checked) {
+                    return Err(request_error(
+                        "checked and full replay prefixes differ".into(),
+                    ));
+                }
+                (reply, error(e))
+            }
+            Err(e) => return Err(error(e)),
+        };
+    let Some(Artifact::Data(ir)) = result.artifacts.remove("ir") else {
+        return Err(request_error("inspection requires IR".into()));
+    };
+    let decode = |text: &str| {
+        text.lines()
+            .map(|line| serde_json::from_str(line).map_err(|e| request_error(e.to_string())))
+            .collect::<Result<Vec<Value>, Value>>()
+    };
+    let rows = decode(snapshot.stimulus.as_deref().unwrap_or_default())?;
+    let trace = decode(std::str::from_utf8(&trace).expect("encoded JSONL"))?;
+    let bundle = (req.capture && !diagnostic.is_null()).then(|| {
+        bundle::capture(
+            &req,
+            line.as_bytes(),
+            snapshot,
+            &diagnostic,
+            Some(digest(&checked)),
+        )
+    });
+    Ok(Inspection {
+        sources,
+        ir,
+        rows,
+        trace,
+        diagnostic,
+        bundle,
+    })
 }

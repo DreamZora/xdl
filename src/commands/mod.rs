@@ -22,5 +22,6 @@ macro_rules! commands {
 }
 
 commands! {
+    assist => "Compare complete checked replays with unsaved source changes",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
 }

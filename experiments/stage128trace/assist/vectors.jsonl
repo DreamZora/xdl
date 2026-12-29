@@ -1,0 +1,4 @@
+{"inputs":{"a":0,"b":0},"expect":{"left":0,"right":0}}
+{"inputs":{"a":2,"b":6},"expect":{"left":2,"right":6}}
+{"inputs":{"a":3,"b":4},"expect":{"left":3,"right":4}}
+{"inputs":{"a":8,"b":9},"expect":{"left":8,"right":9}}

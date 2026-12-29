@@ -1,0 +1,224 @@
+//! Run the public native CLI. The source draft and stimulus are user inputs;
+//! no precompiled design or generated stimulus is required.
+use serde_json::{json, Value};
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+
+struct Work(PathBuf);
+impl Work {
+    fn new(name: &str) -> Self {
+        let root = std::env::temp_dir().join(format!("xdl assist {name} {}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        Self(root)
+    }
+    fn write(&self, file: &str, data: &str) -> String {
+        let path = self.0.join(file);
+        fs::write(&path, data).unwrap();
+        path.to_str().unwrap().to_owned()
+    }
+}
+impl Drop for Work {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+
+fn cli(status: i32, args: &[&str]) -> Value {
+    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .args(args)
+        .output()
+        .unwrap();
+    assert_eq!(
+        out.status.code(),
+        Some(status),
+        "{}\n{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let result: Value = serde_json::from_slice(&out.stdout).unwrap();
+    if args[0] == "assist" {
+        assert_eq!(result["format"], "xdl-assist-v1");
+    }
+    result
+}
+
+#[test]
+fn complete_changes_capture_offline_replay_and_stale_baseline() {
+    let temp = Work::new("changes");
+    let root = "experiments/stage128trace/assist";
+    let top_text = fs::read_to_string(format!("{root}/top.xdl")).unwrap();
+    let top = temp.write("top.xdl", &top_text);
+    let vectors = format!("{root}/vectors.jsonl");
+    let bundle = temp.0.join("failure.json");
+    let bundle = bundle.to_str().unwrap();
+    let base = ["assist", &top, "--sim", &vectors];
+    let report = cli(1, &[base.as_slice(), &["--capture", bundle]].concat());
+    let old = &report["simulation"];
+    assert_eq!(old["differences"], 6);
+    assert_eq!(old["observations"], 8);
+    assert_eq!(
+        old["first"],
+        json!({"sample":2,"phase":"after","signal":"left","bits":"0x4","expected":2,"actual":6})
+    );
+    assert_eq!(report["reproduced"], true);
+    let baseline = temp.write("baseline.json", &report.to_string());
+    let patch = |file: &str, status| {
+        cli(
+            status,
+            &[
+                base.as_slice(),
+                &[
+                    "--baseline",
+                    &baseline,
+                    "--replace",
+                    &format!("{top}={root}/{file}.xdl"),
+                ],
+            ]
+            .concat(),
+        )
+    };
+    let partial = patch("partial", 1);
+    assert_eq!(partial["simulation"], *old);
+    let candidate = &partial["candidate"];
+    assert_eq!(candidate["differences"], 3);
+    assert_eq!(candidate["changed_but_wrong"], 2);
+    for (group, pins, bits) in [
+        ("resolved", 4, 7),
+        ("remaining", 2, 3),
+        ("introduced", 1, 2),
+    ] {
+        assert_eq!(candidate[group]["count"], pins);
+        assert_eq!(candidate["bits"][group]["count"], bits);
+    }
+    assert_eq!(candidate["introduced"]["first"]["sample"], 1);
+    let fixed = patch("fix", 0);
+    assert_eq!(fixed["candidate"]["differences"], 0);
+    assert_eq!(
+        fixed["candidate"]["resolved_witnesses"],
+        json!([0, 1, 2, 3, 4, 5])
+    );
+    let exists = cli(2, &[base.as_slice(), &["--capture", &top]].concat());
+    assert_eq!(exists["diagnostic"]["code"], "E_IO");
+    assert_eq!(fs::read_to_string(&top).unwrap(), top_text);
+    temp.write("top.xdl", &format!("{top_text}\n"));
+    assert_eq!(patch("fix", 2)["diagnostic"]["code"], "E_STALE");
+    assert_eq!(
+        cli(1, &["--replay-bundle", bundle, "--verify-files"])["diagnostic"]["code"],
+        "E_STALE"
+    );
+    fs::remove_file(&top).unwrap();
+    assert_eq!(
+        cli(0, &["--replay-bundle", bundle])["diagnostic"],
+        report["diagnostic"]
+    );
+}
+
+#[test]
+fn query_follows_shared_private_state_and_imports() {
+    let work = Work::new("library");
+    let source = include_str!("../examples/imports/AlarmPanel.xdl").replace(
+        r#"import Alerts from "alerts.xdl""#,
+        "import events.alerts as Alerts",
+    );
+    let top = work.write("panel.xdl", &source);
+    let result = cli(
+        0,
+        &[
+            "assist",
+            &top,
+            "--library",
+            "events.alerts=examples/imports/alerts.xdl",
+            "-P",
+            "W=9",
+            "--path",
+            "AlarmPanel.supply.flags.held",
+            "--sample",
+            "3",
+            "--bit",
+            "7",
+        ],
+    );
+    let query = &result["query"];
+    assert_eq!(query["parameters"]["W"], 9);
+    assert_eq!(query["source"]["library"], "Alerts");
+    assert_eq!(query["source"]["public"], false);
+    assert_eq!(
+        query["other_instances"],
+        json!(["AlarmPanel.heat.flags.held"])
+    );
+    assert_eq!(query["matching_imports"][0]["library"], "Alerts");
+    let outputs = query["possible_outputs"].as_array().unwrap();
+    assert!(!outputs.is_empty());
+    assert!(outputs
+        .iter()
+        .all(|o| o["bits"] == "0x80" && o["path"] == "AlarmPanel.power_pending"));
+}
+
+#[test]
+fn both_phases_are_counted_and_invalid_late_rows_never_pass() {
+    let work = Work::new("phases");
+    let vectors=concat!(
+        "{\"inputs\":{\"rst\":1,\"enable\":0,\"clear\":0},\"expect\":{\"value\":0}}\n",
+        "{\"inputs\":{\"rst\":0,\"enable\":1,\"clear\":0},\"before\":{\"value\":2},\"expect\":{\"value\":3}}\n");
+    let path = work.write("run.jsonl", vectors);
+    let args = [
+        "assist",
+        "examples/counter/next.xdl",
+        "--sim",
+        &path,
+        "--witnesses",
+        "1",
+        "--limit",
+        "1",
+    ];
+    let result = cli(1, &args);
+    let sim = &result["simulation"];
+    assert_eq!(sim["first"]["phase"], "before");
+    assert_eq!(sim["observations"], 3);
+    assert_eq!(sim["differences"], 2);
+    assert_eq!(sim["omitted_groups"], 1);
+    assert_eq!(sim["witnesses"][0]["stops"], json!(["limit"]));
+    work.write(
+        "run.jsonl",
+        &format!("{vectors}{}\n", r#"{"inputs":{},"inputs":{}}"#),
+    );
+    let error = cli(2, &args);
+    assert_eq!(error["diagnostic"]["code"], "E_VECTOR");
+    assert_eq!(error["diagnostic"]["event"]["index"], 3);
+}
+
+#[test]
+fn events_keep_null_separate_from_wrong_bits_and_follow_the_last_edge() {
+    let work = Work::new("events");
+    let path = work.write(
+        "events.jsonl",
+        r#"{"inputs":{"clk":0,"rst_n":1,"enable":1,"d":1},"expect":{"q":0}}
+{"inputs":{"clk":1,"rst_n":1,"enable":1,"d":1},"expect":{"q":0}}
+{"inputs":{"clk":1,"rst_n":1,"enable":1,"d":0},"expect":{"q":1}}
+{"inputs":{"clk":0,"rst_n":0,"enable":1,"d":1},"expect":{"q":1}}
+{"inputs":{"clk":1,"rst_n":0,"enable":1,"d":1},"expect":{"q":0}}
+"#,
+    );
+    let top = "examples/clocks/rising.xdl";
+    let result = cli(
+        1,
+        &[
+            "assist",
+            top,
+            "--events",
+            &path,
+            "--event",
+            "3",
+            "--path",
+            "q",
+            "--replace",
+            &format!("{top}={top}"),
+        ],
+    );
+    assert_eq!(result["simulation"]["projected_unknown"], 1);
+    assert_eq!(result["simulation"]["first"]["bits"], Value::Null);
+    assert_eq!(result["query"]["rows"][1]["update"]["event"], 2);
+    assert_eq!(result["candidate"]["bits"]["unknown_observations"], 1);
+    assert_eq!(result["candidate"]["bits"]["remaining"]["count"], 1);
+}
