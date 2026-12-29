@@ -1,0 +1,38 @@
+{
+  "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "lsp": [
+    "experiments.stage90editor.test_capture.Capture.test_bad_private_image_and_close",
+    "experiments.stage90editor.test_capture.Capture.test_cannot_borrow_sibling_directory",
+    "experiments.stage90editor.test_capture.Capture.test_cannot_borrow_sibling_image",
+    "experiments.stage90editor.test_packages.Packages.test_explicit_pin_shadows_only_local_candidates",
+    "experiments.stage90editor.test_packages.Packages.test_low_cannot_borrow_high_root",
+    "experiments.stage90editor.test_packages.Packages.test_memory_only_candidate_conflicts_in_unpinned_scope",
+    "experiments.stage90editor.test_packages.Packages.test_only_directories_at_all_levels",
+    "experiments.stage90editor.test_packages.Packages.test_pinned_leaf_edit_blocks_rename_until_restored",
+    "experiments.stage90editor.test_packages.Packages.test_same_key_different_origins_even_with_identical_bytes",
+    "experiments.stage90editor.test_packages.Packages.test_shared_index_via_independent_roots",
+    "experiments.stage90editor.test_packages.Packages.test_unsaved_leaf_diagnostic_and_repair",
+    "experiments.stage90editor.test_reuse.Reuse.test_change_root_and_navigate",
+    "experiments.stage90editor.test_reuse.Reuse.test_cross_file_navigation_and_rename",
+    "experiments.stage90editor.test_reuse.Reuse.test_direct_sources_and_timing",
+    "experiments.stage90editor.test_reuse.Reuse.test_package_scopes_and_lock",
+    "experiments.stage90editor.test_reuse.Reuse.test_private_images",
+    "experiments.stage90editor.test_transport.Lifetime.test_only_requested_checks_share_a_process_and_shutdown_reaps_it",
+    "experiments.stage90editor.test_transport.Transport.test_bad_navigation_artifacts_are_not_reused",
+    "experiments.stage90editor.test_transport.Transport.test_bad_response_drops_session_and_next_check_recovers",
+    "experiments.stage90editor.test_transport.Transport.test_long_bidirectional_requests_preserve_line_boundaries",
+    "experiments.stage90editor.test_transport.Transport.test_process_killed_between_edits",
+    "experiments.stage90editor.test_transport.Transport.test_timeout_while_reading_and_while_writing"
+  ],
+  "observations": {
+    "clocks": "4a982d3c691343195aa986023abb58f32dcfe0350d8d9845491bad9237c33bef",
+    "debug": "ddd4b1de32c4a251fe9b6900c377218f281f7e2508d6655809b819fb43f500c5",
+    "hx1k": "a3ef8f87d212ab797d418186cdc88dd04ab34c2e2fa234044498bc7b2fb35017",
+    "mapped": "9558c29bee9eab8b5b940945d84d5efb9648bd7565fcc54773cf9e9b01ebd07f",
+    "project": "6c6ba13bb81e3f24b6cecbaa8a7dfb5fa542a941d17323c5f1d5d8da799b870c",
+    "routed": "3d40971f9fa6114eeb576e571e92ce58af7d042bd7708b2292dc64d48cd22cc7",
+    "workspace": "2cd143967d8d560bca230c50fb1b2e91444d262385d90864abc0fc8149c0483c"
+  },
+  "routed_evidence": "f4e6dd087105ed2a120bf7ebd44cc7c861f1613b39067a1909464d3fad55675f",
+  "source_tools": "12f9cdc6722a19aeb01603b23bd3ae4d89cdc9bb3f5ab89f1474e4cbc5339d04"
+}
