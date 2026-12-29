@@ -1,0 +1,337 @@
+{
+  "cases": {
+    "delay": {
+      "hardware": {
+        "gates": {
+          "cones": "218a9fdf250979d1728df518f096aecadf105479700d754c13437d7d76db6ee8",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 171,
+          "lut4": 60,
+          "lut_depth": 6
+        },
+        "rtlil": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        },
+        "sv": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        },
+        "v": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        }
+      },
+      "notices": [
+        "align"
+      ],
+      "source": "282baf50bf9e637c19ac13e353054cdba1523cf5c92c2358d1845685556e80fb"
+    },
+    "direct": {
+      "hardware": {
+        "gates": {
+          "cones": "218a9fdf250979d1728df518f096aecadf105479700d754c13437d7d76db6ee8",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 171,
+          "lut4": 58,
+          "lut_depth": 6
+        },
+        "rtlil": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        },
+        "sv": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        },
+        "v": {
+          "cones": "a75f17c84136a77265f89c3410cd932556ff69686e8960cf782993721ad6c217",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 174,
+          "lut4": 56,
+          "lut_depth": 6
+        }
+      },
+      "notices": [],
+      "source": "abfb70886ba5c08c84fd529930d2ef882979fed404ff8464085b6de74b197ade"
+    },
+    "equal_bits": {
+      "hardware": {
+        "gates": {
+          "cones": "4cb61910a71ae542a9069e821219a13ffe400c4e00aa513fcd247386cf8786d4",
+          "depth": 16,
+          "ff_bits": 45,
+          "generic": 184,
+          "lut4": 56,
+          "lut_depth": 6
+        },
+        "rtlil": {
+          "cones": "ca14c0544d047bc6aab38c148b2c08f94af425e012d0ceca13cf62f44f6a8039",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 187,
+          "lut4": 55,
+          "lut_depth": 6
+        },
+        "sv": {
+          "cones": "ca14c0544d047bc6aab38c148b2c08f94af425e012d0ceca13cf62f44f6a8039",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 187,
+          "lut4": 55,
+          "lut_depth": 6
+        },
+        "v": {
+          "cones": "ca14c0544d047bc6aab38c148b2c08f94af425e012d0ceca13cf62f44f6a8039",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 187,
+          "lut4": 55,
+          "lut_depth": 6
+        }
+      },
+      "notices": [],
+      "source": "8e1b816b71910ff24d045b944bd879df960e4c6717a143bea27f70a49c89a354"
+    },
+    "equal_bits_and_delta": {
+      "hardware": {
+        "gates": {
+          "cones": "4978a98d15b4cbbaeb2d6156e71415c74f74fd11e6d5f6844e8805b1c9210cb4",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 197,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "rtlil": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "sv": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "v": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        }
+      },
+      "notices": [],
+      "source": "422db623fe1fa939baa1dac0a6e95d6f272aa73f93c9fae9f9ff714443297348"
+    },
+    "library": {
+      "hardware": {
+        "gates": {
+          "cones": "c17254b75f31c17ef4f8b7210bf80231578dd1901a72dd5b8bf7e1351c24763e",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 191,
+          "lut4": 56,
+          "lut_depth": 5
+        },
+        "rtlil": {
+          "cones": "1c31b0e3c58e2ef9e6cbe58938e151d93d40ad828644d126da339b34514ff94a",
+          "depth": 12,
+          "ff_bits": 45,
+          "generic": 193,
+          "lut4": 57,
+          "lut_depth": 5
+        },
+        "sv": {
+          "cones": "1c31b0e3c58e2ef9e6cbe58938e151d93d40ad828644d126da339b34514ff94a",
+          "depth": 12,
+          "ff_bits": 45,
+          "generic": 193,
+          "lut4": 53,
+          "lut_depth": 5
+        },
+        "v": {
+          "cones": "1c31b0e3c58e2ef9e6cbe58938e151d93d40ad828644d126da339b34514ff94a",
+          "depth": 12,
+          "ff_bits": 45,
+          "generic": 193,
+          "lut4": 53,
+          "lut_depth": 5
+        }
+      },
+      "notices": [
+        "scale",
+        "patch",
+        "align"
+      ],
+      "source": "b41bb0712a0564e5665f76a3a30bd77009aa5ae61cd732d4fa2d901d07c05b8f"
+    },
+    "mask": {
+      "hardware": {
+        "gates": {
+          "cones": "4978a98d15b4cbbaeb2d6156e71415c74f74fd11e6d5f6844e8805b1c9210cb4",
+          "depth": 14,
+          "ff_bits": 45,
+          "generic": 197,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "rtlil": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "sv": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        },
+        "v": {
+          "cones": "6e4cf77445695b5b657bdb17fa4678a4a7ec72007d6a19819fc8172013c6a625",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 200,
+          "lut4": 55,
+          "lut_depth": 5
+        }
+      },
+      "notices": [
+        "patch"
+      ],
+      "source": "a504ad3e2ccb8f404d5237a633ab825510223ac7fe925c1f1695fb34b63ad02e"
+    },
+    "round": {
+      "hardware": {
+        "gates": {
+          "cones": "15d680c46be68ffd8881819179400e316f1f57b0f350dfbd3593e1b20cc222ad",
+          "depth": 15,
+          "ff_bits": 45,
+          "generic": 165,
+          "lut4": 53,
+          "lut_depth": 5
+        },
+        "rtlil": {
+          "cones": "0769866897f1cd8d8ceebdae7cc4367f547a499f899f1efc0989302a0d788b97",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 167,
+          "lut4": 52,
+          "lut_depth": 5
+        },
+        "sv": {
+          "cones": "0769866897f1cd8d8ceebdae7cc4367f547a499f899f1efc0989302a0d788b97",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 167,
+          "lut4": 52,
+          "lut_depth": 5
+        },
+        "v": {
+          "cones": "0769866897f1cd8d8ceebdae7cc4367f547a499f899f1efc0989302a0d788b97",
+          "depth": 13,
+          "ff_bits": 45,
+          "generic": 167,
+          "lut4": 52,
+          "lut_depth": 5
+        }
+      },
+      "notices": [
+        "scale"
+      ],
+      "source": "378f7728fb87b6f9abf2f4ad770a13bd0d240496bde494a9fecd20284b737b0c"
+    }
+  },
+  "range_diagnostic": "E_CONSTRAINT",
+  "samples": 10456,
+  "tools": {
+    "compiler": "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "verified_faults": {
+    "free_run": {
+      "got": {
+        "done": 1,
+        "report": 9984
+      },
+      "phase": "after",
+      "sample": 4,
+      "wanted": {
+        "done": 0,
+        "report": 0
+      }
+    },
+    "half_up": {
+      "got": {
+        "done": 1,
+        "report": 9985
+      },
+      "phase": "after",
+      "sample": 5,
+      "wanted": {
+        "done": 1,
+        "report": 9984
+      }
+    },
+    "mask_bit": {
+      "got": {
+        "done": 1,
+        "report": 9985
+      },
+      "phase": "after",
+      "sample": 5,
+      "wanted": {
+        "done": 1,
+        "report": 9984
+      }
+    },
+    "short": {
+      "got": {
+        "done": 1,
+        "report": 9984
+      },
+      "phase": "after",
+      "sample": 4,
+      "wanted": {
+        "done": 0,
+        "report": 0
+      }
+    }
+  }
+}
