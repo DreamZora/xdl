@@ -1,0 +1,9 @@
+import std.bits as bit_ops
+
+module Field[W: pos = 8, N: pos = 3, K: pos = 3](
+    in data: uint[W], in offset: uint[K], out value: uint[N], out valid: bit
+) {
+    inst read_bits = bit_ops.select_range[W = W, N = N, K = K](data = data, offset = offset)
+    drive value = read_bits.value
+    drive valid = read_bits.valid
+}
