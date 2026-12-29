@@ -13,3 +13,23 @@
 3. 将标志改为有序记录，比较明确的两位寄存器和从记录查出的打包宽度。分别查外部端口顺序、实际状态路径、两位总宽以及字段交换后的可观察错误。不能由总宽相等推断两字段含义相同。
 
 每个正常配置分别核对解释、映射、Verilog、SystemVerilog、字级与门级 RTLIL 的综合前后行为。记录通用触发器、组合单元、错误诊断和首次失配。新增容量或延迟判为失败。拒绝用例不计正常硬件回放。时钟频率与器件面积不由通用综合推断。
+
+## 短测和全量复核
+
+令每拍 32 位、总长度 32 字节。第三拍接受下标 7，会同时置 complete 和 tail。第四拍在下标 8 停顿，保持两位；第五拍接收该无效下标后清零。这条路径只用到单个开发版 `xdl` 及显式输入。
+
+```sh
+x=target/release/xdl
+d=experiments/compile_time/domains/fragment
+"$x" "$d/derived/fragment.xdl" -P BYTES=32 --sim "$d/short.jsonl"
+"$x" "$d/policy/fragment.xdl" -P BYTES=32 --sim "$d/short.jsonl"
+```
+
+[完整对照](fragment/__main__.py)按组比较。原 `inline` 对照仅换 `$uint_bits` 的 `named` 和移到签名的 `derived`。旧版 `manual` 用两个预计算数是否相等作为静态条件，对照含编译期函数的 `policy`。最后，`record` 中的显式 `uint[2]` 对照 `packed` 中的 `uint[$packed_width(Marks)]`。后三种控制写法由原文件唯一匹配的源码替换产生。每组都保留原有硬件表达式和具名绑定。
+
+用 Linux、Python 3.11+、Icarus 和 Yosys，从仓库根执行。下列命令假定 `old` 是从 `5b30046c` 构建的程序的路径。每份设计都要检查全部原始轨迹、地址位宽、特化参数、寄存器路径、综合代价与映射。各个子任务独立运行，不共用上次生成的文件。
+
+```sh
+python3 -m experiments.compile_time.domains.fragment.original "$old"
+python3 -m experiments.compile_time.domains.fragment "$old" "$x" > target/fragment.json
+```
