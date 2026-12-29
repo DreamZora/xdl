@@ -46,3 +46,14 @@
 图像工程另从 3×5×2 变为 5×3×2，再恢复。两者输入都是 30 位。首次构建 8 个定义，每次切换只复用 2 个边界判断定义，重建其余 6 个，不复用旧执行计划。两次均与同配置的冷构建对照签名、IR、四种输出、网表映射和轨迹。这里检查失效范围，未作速度排名。
 
 [复测](../experiments/stage105/README.md#调用和复测)使用 `b9e43c1a` 默认 release、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。[公开工程与二态测量](../experiments/stage105/__main__.py)为 `86d1f051`，四态为 `d5a5edd0`。二态有 16 档共 6,453 组判据，分别运行各写法合计 42 份设计、19,190 组输入。每份均比较首次与热请求的解释和产物、四种硬件输出各自综合前后行为。不同写法和路径的重复重放不增加独立题数。
+
+## 有符号类型候选的兼容复测
+
+用 `b2a5c61f` 的默认 release 替换 `b9e43c1a`，保持字宽、样本、库根和外部工具不变。两份结果逐项一致：[二态记录](../experiments/stage105/results.json)中的展开量、坐标、四种输出的面积与深度、七个首错和换形复用范围未变；[含 X 的记录](../experiments/stage105/unknown/results.json)中，三种写法的超额未知数及首个损失位置也未变。这项复测覆盖原来的 `uint` 布局，不把有符号数值解释引入紧排接口。
+
+按[复测命令](../experiments/stage105/README.md#调用和复测)分别生成 `target/layout.json`、`target/partial.json` 后，可在仓库根比较：
+
+```sh
+diff -u experiments/stage105/results.json target/layout.json
+diff -u experiments/stage105/unknown/results.json target/partial.json
+```
