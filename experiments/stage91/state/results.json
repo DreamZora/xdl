@@ -1,0 +1,491 @@
+{
+  "designs": [
+    {
+      "events": 8,
+      "fixture_sha256": "3adc6426a63acc6fe9cc6929aa94a16121574584bd068a1832463a36f26e316d",
+      "interpreter": 4,
+      "module": "EdgeSample",
+      "name": "rising",
+      "orc": 4,
+      "orc_events": "case.xdl:1:8: E_TARGET: ORC does not support explicit clock events (end column 18)",
+      "orc_without_feature": "case.xdl:1:8: E_TARGET: ORC requires a build with --features llvm-orc (end column 18)",
+      "replayed": {
+        "gates": "44cf9ac2c2ae4c2cdf95893ecc55f882faa4d217c4825444616538aa681cd478",
+        "rtlil": "9137104b08afc2192bddf97ee478d3ed5421b6473555a3ca73edf88bf6419b5f",
+        "sv": "255889afda353263bbcd65fc88e5b41978f620e2c1032359603518266f31b1a9",
+        "v": "255889afda353263bbcd65fc88e5b41978f620e2c1032359603518266f31b1a9"
+      }
+    },
+    {
+      "events": 8,
+      "fixture_sha256": "c8cdcfb80317e835aeacd235f1901aec4e6afa23ba8de6b8147732e0aa09b136",
+      "interpreter": 4,
+      "module": "EdgeSample",
+      "name": "falling",
+      "orc": 4,
+      "replayed": {
+        "gates": "8ebbdf4ab0581fa9e4584b9230ef11cdfc5508967779e11de6960c7bf0620e74",
+        "rtlil": "24647b46d9ae1e4ac50520836892ab579bb0f64a2d27f4b36e6ad43f246a5416",
+        "sv": "5d6823add48c5723a43b0bf8776a792c74dedbe90f114b28cea6316d66c2a8ec",
+        "v": "5d6823add48c5723a43b0bf8776a792c74dedbe90f114b28cea6316d66c2a8ec"
+      }
+    },
+    {
+      "events": 8,
+      "fixture_sha256": "5e008e0aa4943bc96441a2f20aacba03f6c59a5661e85bca7ed0353b53b4cca4",
+      "gates": "case.xdl:4:10: E_TARGET: dual-edge state has no synthesizable RTLIL mapping (end column 14)",
+      "interpreter": "case.xdl:4:10: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 14)",
+      "module": "EdgeSample",
+      "name": "both",
+      "orc": "case.xdl:4:10: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 14)",
+      "replayed": {
+        "sv-behavioral": "ec500eb61770fac0630476984dcee20747e6686e6eb13531c4f7535ae0ba85fc",
+        "v-behavioral": "ec500eb61770fac0630476984dcee20747e6686e6eb13531c4f7535ae0ba85fc"
+      },
+      "rtlil": "case.xdl:4:10: E_TARGET: dual-edge state has no synthesizable RTLIL mapping (end column 14)",
+      "sv": "case.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)",
+      "v": "case.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)"
+    },
+    {
+      "events": 6,
+      "fixture_sha256": "5772d72fed1247bd5d16465f9dbeed1aa3f331f79be73132cbe7dbf1f15f6010",
+      "interpreter": "case.xdl:2:11: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 15)",
+      "module": "Transparent",
+      "name": "high",
+      "orc": "case.xdl:2:11: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 15)",
+      "replayed": {
+        "gates": "ef136edee7e09c5cde5a0c214441a30ca40812e7f66c1c78d545d2aa88f7ec98",
+        "rtlil": "673ea36c303fbc2d991b5f302c9ac3ae60fbc1ef730da29d6605f2f9effd6386",
+        "sv": "66930334f46859a45d2e9731b3c324fe99cc170136bde9f254dc4c1664934ee5",
+        "v": "66930334f46859a45d2e9731b3c324fe99cc170136bde9f254dc4c1664934ee5"
+      }
+    },
+    {
+      "events": 6,
+      "fixture_sha256": "2248053c3f13359620689ed61397a0b81b69937c9479e6ec30a349b35280db5b",
+      "interpreter": "case.xdl:2:11: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 14)",
+      "module": "Transparent",
+      "name": "low",
+      "orc": "case.xdl:2:11: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 14)",
+      "replayed": {
+        "gates": "f8fcbe30be930d42af912949ceced976b19f0563c2b38fa2a6b6ff46cca51f15",
+        "rtlil": "755cbfe0ae68e41d9a97832f4de3a7fd81fd5966bd03e838dfc85cf3ec119398",
+        "sv": "6e31933f09770136ac2fbe411647ebccbc82a7cef85a7a1087312b1330ace759",
+        "v": "6e31933f09770136ac2fbe411647ebccbc82a7cef85a7a1087312b1330ace759"
+      }
+    },
+    {
+      "events": 5,
+      "fixture_sha256": "8c4358373a6cd310a8ce2fe1102691eaad0032bcbedb26aabab1fdca7f0d4d17",
+      "interpreter": "case.xdl:6:17: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 23)",
+      "module": "TwoPhases",
+      "name": "phases",
+      "orc": "case.xdl:6:17: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 23)",
+      "replayed": {
+        "gates": "d625a697e79d0f3d95fb0c800cf7a2389d94d675bbff8ea5f80e282ae8462a04",
+        "rtlil": "0da65212dcf0770df4ebda0faeb7e3d16b0c2177acb4f2f42ea4826de138def7",
+        "sv": "8703710f5796e26a4f17a69f3e1dc4c07a464a13257a812dabd448cd95c4e655",
+        "v": "8703710f5796e26a4f17a69f3e1dc4c07a464a13257a812dabd448cd95c4e655"
+      }
+    },
+    {
+      "events": 9,
+      "fixture_sha256": "679c46d6d7fb668161f1ba26eb383373da819349d11a5674237cb8760d7664cd",
+      "interpreter": "case.xdl:2:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+      "module": "AsyncSample",
+      "name": "async",
+      "orc": "case.xdl:2:19: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 25)",
+      "replayed": {
+        "gates": "9f5f17491b140c10280303c6b13af9019aa69d25f17def62344c80649fd5e708",
+        "rtlil": "a33f8fcf7ef122627bb420b95301c3159e2e05efaf538bfe2d7b2036bcab6368",
+        "sv": "78eedb18204afa225a2a9aec4255d5fbe2362f6681f1b6ddb8568438242016a6",
+        "v": "78eedb18204afa225a2a9aec4255d5fbe2362f6681f1b6ddb8568438242016a6"
+      }
+    },
+    {
+      "events": 9,
+      "fixture_sha256": "e8d5a5418a977dbf5bb5f2d7be07857666441c031bf3b7b81e71864e6d827b13",
+      "interpreter": "case.xdl:2:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+      "module": "AsyncSample",
+      "name": "async_sync",
+      "orc": "case.xdl:2:19: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 25)",
+      "replayed": {
+        "gates": "cce15b71024d99ac2e793ec091d18d7e58ad4677bbfff870131402e0849c145b",
+        "rtlil": "2620058f9577bb77027b4f6c08697f62f90ca20abb2302a9b706fcb0381bd2d0",
+        "sv": "0cdb1c29ddb0a296d8378bef88f32f347efefb29f4771069a594a38bc4ec58d5",
+        "v": "0cdb1c29ddb0a296d8378bef88f32f347efefb29f4771069a594a38bc4ec58d5"
+      }
+    },
+    {
+      "events": 59,
+      "fixture_sha256": "2c5bcc8977a28a931fa2e3fbc8755dfc2dc2765eeb2d017174066567715b3b48",
+      "interpreter": "case.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+      "module": "LevelBridge",
+      "name": "level",
+      "orc": "case.xdl:6:18: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 24)",
+      "replayed": {
+        "gates": "552702566a450daeeb43e69e9ba3f0e26c878237e51fb871b0a350891b8bf1c5",
+        "rtlil": "ef167d16036986eae9e035e6072e94701d34669f40693ffb19d583e2a59b3615",
+        "sv": "b5116494b1ab8fe998d47dcea5cc5bdcf4435674ee0909f40770e199e196636e",
+        "v": "b5116494b1ab8fe998d47dcea5cc5bdcf4435674ee0909f40770e199e196636e"
+      }
+    },
+    {
+      "events": 25,
+      "fixture_sha256": "b6e966cc10897679ba433e1781920ef9da1681a59cc2f41333c1d74731536155",
+      "interpreter": "case.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+      "module": "EventBridge",
+      "name": "event",
+      "orc": "case.xdl:6:18: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 24)",
+      "replayed": {
+        "gates": "a4cc9cefc2a513681033d40338a4e9f4ba83ac8d53150aaa2994b15186823afa",
+        "rtlil": "392d7da1af2398d3cef3232bce0a49b887c99c1ec8ddcba5c8ab57c3c080b20e",
+        "sv": "c8d15b87aae774c6fafb57ffd5b5cc6d441c6a80afe0a3a87e4de2e4b75af1df",
+        "v": "cccb3f436aa4c144c4b0a94f5321eb356ac178c82632f05e79bd8a38174baf5a"
+      }
+    },
+    {
+      "events": 25,
+      "fixture_sha256": "880c4db5f51624316350260a79ef2854537b8743b92afbc3d7c0ea3cc8f5cc69",
+      "interpreter": "case.xdl:6:18: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 24)",
+      "module": "AsyncFifo",
+      "name": "async_fifo",
+      "orc": "case.xdl:8:13: E_TARGET: LLVM ORC does not support memory link$slots. Use the interpreter (end column 17)",
+      "replayed": {
+        "gates": "47b2c04829d705947ea29b04edc5dbe35b229265c38221c123e941a318a98193",
+        "rtlil": "a50d53a2f1f6b2df12caa479107cc5744ec8d463e73bedd7a6767010a4cf0b31",
+        "sv": "2a8e465ba8313791b0ddcc75f3f80285dd56d501d2a08768dba23b851a5c3bf1",
+        "v": "fc131577424dbb5141c72212b7afa601546fa67dd6f683ad3f737d10ddd56b8b"
+      }
+    },
+    {
+      "events": 17,
+      "fixture_sha256": "d401630bf13d5f761997e5f5606203a24113b08addd7d095d21cd8e6b47e8d8c",
+      "interpreter": 3,
+      "module": "Ram",
+      "name": "read_old",
+      "orc": "case.xdl:9:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "4697c31811c59b2d64a15b6bcbf288e38ddb76e9e52c3df75f7bd6e266a35bf0",
+        "rtlil": "10d3eb15c3ffd211302d02adb2692b53fd2a427c21bf58e518b5ef1efa8ec5ba",
+        "sv": "4934e3938888187cefa528b1081371c6ad0d9512602270b6ccfb4012d0082899",
+        "v": "4934e3938888187cefa528b1081371c6ad0d9512602270b6ccfb4012d0082899"
+      }
+    },
+    {
+      "events": 17,
+      "fixture_sha256": "4ca2d0bee75d90b91cc29befdcd87926e683f8b0c589b4b74a5d01078d873354",
+      "interpreter": 3,
+      "module": "Ram",
+      "name": "read_new",
+      "orc": "case.xdl:9:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "c1986d9eed74c8e8265244464f58df719e58bf36adeca3e1c055419e793f8f78",
+        "rtlil": "ca2fa4c4411dffaef4476862c844d3000bec5230b8ae34dcfffd64969c982b55",
+        "sv": "67f1df13eb96187ad03aa6e977aa32063556115ddbec3b9088b4efb532d6de43",
+        "v": "67f1df13eb96187ad03aa6e977aa32063556115ddbec3b9088b4efb532d6de43"
+      }
+    },
+    {
+      "events": 17,
+      "fixture_sha256": "ede952018b1e3b66b43190b971249174d1956e6139c5b31f80f7cd80d591558d",
+      "interpreter": 3,
+      "module": "Ram",
+      "name": "read_now",
+      "orc": "case.xdl:9:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "b3d39af46ad51e75759f159eefb85099475d66cfdfa3153cd574be63bb21d0fe",
+        "rtlil": "9757e59f84377919bf64dd2248f5149a4ff35ad933947a3a4ea1d4673d937d35",
+        "sv": "9a1b456a70c853a90df4e7299ee712870da022c7faa6fc237726b0f5521d4715",
+        "v": "9a1b456a70c853a90df4e7299ee712870da022c7faa6fc237726b0f5521d4715"
+      },
+      "unknown_before": "case.xdl:6:9: E_UNINITIALIZED: sample 2: unknown bits on output q, use --events to observe uninitialized data (end column 10)"
+    },
+    {
+      "events": 11,
+      "fixture_sha256": "4d383f88d5f25ca2dbe36434b20afea3cc163fc921fd87f4dd1444bc863a8a08",
+      "interpreter": "case.xdl:8:19: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 25)",
+      "module": "Ram",
+      "name": "released_ram",
+      "orc": "case.xdl:10:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "84611b99eed2e0986bbb1784f84bbda03c6377a0a582af30f0a2065fb70f5cdf",
+        "rtlil": "d33153dfa851a2399686dd143e99331409d39acc7c90c725c8e8c8906fc8a24b",
+        "sv": "889dcdf245ff820dcda689e60b21a39202924693a0a0d1a479284e6d6fa27358",
+        "v": "889dcdf245ff820dcda689e60b21a39202924693a0a0d1a479284e6d6fa27358"
+      }
+    },
+    {
+      "events": 5,
+      "fixture_sha256": "d3f93004e4b235e8d88b608e992a8f2b9ba56dcf7b3a5497817f2e2e7d034b49",
+      "interpreter": 5,
+      "module": "Rom",
+      "name": "rom",
+      "orc": "case.xdl:3:13: E_TARGET: LLVM ORC does not support memory table. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "abc3bdfd51d6bfee5d9f645a113254219c5b080488091f4fdca435898a7c4d17",
+        "rtlil": "3814fa1dcef7d29f205ed8e389bdd8e0d130bee5c13bb3d80d5a329a7b7d10b7",
+        "sv": "45583d5edf02526c1d821ad5b4c05de4eaed30c71e6d7c172e9fbfb9bd3319a8",
+        "v": "45583d5edf02526c1d821ad5b4c05de4eaed30c71e6d7c172e9fbfb9bd3319a8"
+      }
+    },
+    {
+      "events": 19,
+      "fixture_sha256": "5fc348bc3ec9b502be283e6fe578707a1ecdc2653df78621440699ea1a899151",
+      "interpreter": 9,
+      "module": "Fifo",
+      "name": "fifo",
+      "orc": "case.xdl:11:13: E_TARGET: LLVM ORC does not support memory cells. Use the interpreter (end column 18)",
+      "replayed": {
+        "gates": "ac622e00c11d936263eb172d75d2dc58594450fa376f0d972a77e32c396db5fa",
+        "rtlil": "b9237862bd7c719ade10569461cf9e08573fb614cced6c8324ca68b4248bb0dc",
+        "sv": "c9341f088a244353b3a0ae718a46655a8ba08001e6cbe5dab3566ecdcd8a6c09",
+        "v": "2bee0aa63b5ed7ad3461045204b96d91264b510e90a0fcc10eabf5c4593b88c6"
+      }
+    }
+  ],
+  "identity": {
+    "default": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+    "jit": "5030c046b8f8c4a9c8b5b0986095d9719f8a136894a6ff91c539be5a43549145",
+    "published": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+    "revision": "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69"
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "rejected_ir": {
+    "async_depth_3": "case.xdl:8:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 3 in AsyncFifo {\"D\": 3, \"W\": 8} (end column 34)",
+    "ram_both": "case.xdl:9:13: E_RAM: memory requires a single active edge without direct asynchronous reset in Ram {\"D\": 5, \"W\": 8} (end column 18)",
+    "ram_direct": "case.xdl:10:13: E_RAM: memory requires a single active edge without direct asynchronous reset in Ram {\"D\": 5, \"W\": 8} (end column 18)",
+    "ram_registered": "case.xdl:10:13: E_RAM: async_sync storage requires a combinational read_now port in Ram {\"D\": 5, \"W\": 8} (end column 18)",
+    "raw_cdc": "case.xdl:16:23: E_CDC: held belongs to src, accessed from dst in LevelBridge {} (end column 27)",
+    "rom_no_image": "case.xdl:3:41: E_IMAGE: missing memory image CODE in Rom {} (end column 45)",
+    "shared_direct_reset": "case.xdl:7:51: E_RESET: incompatible sharing of reset rst_n in AsyncFifo {\"D\": 4, \"W\": 8} (end column 56)",
+    "two_reads": "case.xdl:11:23: E_RAM: duplicate read port for cells in Ram {\"D\": 5, \"W\": 8} (end column 31)",
+    "two_writes": "case.xdl:12:15: E_RAM: duplicate write port for cells in Ram {\"D\": 5, \"W\": 8} (end column 20)"
+  },
+  "timing": {
+    "async_budget": "case.xdlt:1:76: E_TIMING_TARGET: rst_dst_n: asynchronous assertion requires separate recovery/removal checks (end column 85)",
+    "comment": {
+      "clock_bindings": [],
+      "clock_relations": "unverified",
+      "clocks": [],
+      "exceptions": [],
+      "format": "xdl-timing-v1",
+      "instance": "LevelBridge",
+      "io_budgets": [],
+      "level": "L0",
+      "module": "LevelBridge",
+      "parameters": {},
+      "requirements": [],
+      "scenario": "default",
+      "source": "case.xdl",
+      "sta": "not_run",
+      "unconstrained_clocks": [
+        "clk_src",
+        "clk_dst"
+      ],
+      "unconstrained_io": [
+        "rst_src",
+        "rst_dst_n",
+        "data_in",
+        "held_out",
+        "seen_out"
+      ]
+    },
+    "conflict": "case.xdlt:2:5: E_TIMING_CONFLICT: Blink.clk: 20ns (50000000Hz, rise 0ns, fall 10ns) at case.xdl:2:19 conflicts with 25ns (40000000Hz, rise 0ns, fall 25/2ns) at case.xdlt:2:5 (parameters {\"BLINK_HZ\": 1, \"CLK_HZ\": 50000000}) (end column 10)",
+    "dual": {
+      "clock_bindings": [],
+      "clock_relations": "unverified",
+      "clocks": [
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 27,
+            "end_column": 34,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "20",
+          "frequency_hz": "25000000",
+          "period_ns": "40",
+          "port": "clk_dst",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 48,
+              "end_column": 53,
+              "file": "case.xdlt",
+              "kind": "file",
+              "line": 1
+            }
+          ]
+        },
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 8,
+            "end_column": 15,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "10",
+          "frequency_hz": "50000000",
+          "period_ns": "20",
+          "port": "clk_src",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 26,
+              "end_column": 31,
+              "file": "case.xdlt",
+              "kind": "file",
+              "line": 1
+            }
+          ]
+        }
+      ],
+      "exceptions": [],
+      "format": "xdl-timing-v1",
+      "instance": "LevelBridge",
+      "io_budgets": [],
+      "level": "L0",
+      "module": "LevelBridge",
+      "parameters": {},
+      "requirements": [],
+      "scenario": "default",
+      "source": "case.xdl",
+      "sta": "not_run",
+      "unconstrained_clocks": [],
+      "unconstrained_io": [
+        "rst_src",
+        "rst_dst_n",
+        "data_in",
+        "held_out",
+        "seen_out"
+      ]
+    },
+    "merged": {
+      "clock_bindings": [],
+      "clock_relations": "unverified",
+      "clocks": [
+        {
+          "bit": 0,
+          "declared_at": {
+            "column": 8,
+            "end_column": 11,
+            "line": 2
+          },
+          "default_waveform": true,
+          "direction": "input",
+          "fall_ns": "10",
+          "frequency_hz": "50000000",
+          "period_ns": "20",
+          "port": "clk",
+          "rise_ns": "0",
+          "sources": [
+            {
+              "column": 19,
+              "end_column": 20,
+              "file": "case.xdl",
+              "kind": "attribute",
+              "line": 2
+            },
+            {
+              "column": 12,
+              "end_column": 17,
+              "file": "case.xdl",
+              "kind": "module",
+              "line": 5
+            },
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "case.xdlt",
+              "kind": "file",
+              "line": 2
+            }
+          ]
+        }
+      ],
+      "exceptions": [],
+      "format": "xdl-timing-v1",
+      "instance": "Blink",
+      "io_budgets": [
+        {
+          "clock": "clk",
+          "direction": "output",
+          "edge": "falling",
+          "max_ns": "8",
+          "min_ns": "0",
+          "port": "led",
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 11,
+              "file": "case.xdlt",
+              "kind": "file",
+              "line": 5
+            }
+          ],
+          "width": 1
+        },
+        {
+          "active_high": true,
+          "clock": "clk",
+          "clocked_memories": 0,
+          "direction": "input",
+          "edge": "rising",
+          "max_ns": "1/5",
+          "min_ns": "-1/1000",
+          "port": "rst",
+          "register_bits": 26,
+          "reset": true,
+          "sources": [
+            {
+              "column": 5,
+              "end_column": 10,
+              "file": "case.xdlt",
+              "kind": "file",
+              "line": 4
+            }
+          ],
+          "width": 1
+        }
+      ],
+      "level": "L0",
+      "module": "Blink",
+      "parameters": {
+        "BLINK_HZ": 1,
+        "CLK_HZ": 50000000
+      },
+      "requirements": [
+        {
+          "defined_at": {
+            "column": 14,
+            "end_column": 20,
+            "line": 1
+          },
+          "expected_hz": "50000000",
+          "kind": "frequency_equal",
+          "operand": "CLK_HZ",
+          "port": "clk",
+          "source": {
+            "column": 5,
+            "end_column": 12,
+            "file": "case.xdlt",
+            "kind": "file",
+            "line": 3
+          }
+        }
+      ],
+      "scenario": "default",
+      "source": "case.xdl",
+      "sta": "not_run",
+      "unconstrained_clocks": [],
+      "unconstrained_io": []
+    },
+    "reset_edge": "case.xdlt:4:32: E_TIMING_TARGET: rst: expected reset budget relative to rising(clk) (end column 35)"
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
