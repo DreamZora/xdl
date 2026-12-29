@@ -79,3 +79,18 @@ class Direction(unittest.TestCase):
         self.assertEqual(direction([equal]*4), "equivalent")
         self.assertEqual(direction([fast]*3+[slow]), "uncertain")
         self.assertEqual(direction([slow]*3+[few]), "uncertain")
+
+
+class InputIdentity(unittest.TestCase):
+    def test_same_semantics_but_distinct_builds(self):
+        from ...stage82delivery import read
+        from . import HERE, validate
+
+        for name, production in (("results", False), ("production", True)):
+            data = read(HERE / name / "controls.json.gz")
+            validate(data, production=production)
+            with self.assertRaises(ValueError):
+                validate(data, production=not production)
+            data["systems"]["r8"]["replies"]["netmap"]["both"][2] += " "
+            with self.assertRaises(ValueError):
+                validate(data, production=production)
