@@ -65,11 +65,14 @@ fn reserved_words_are_not_names_in_expressions() {
 #[test]
 fn invalid_types_and_domain_annotations_recommend_legal_options() {
     for (text, names) in [
-        ("module T(in x:bad){}", "clock, reset, bit or uint"),
-        ("module T(out x:bad){}", "bit or uint"),
+        (
+            "module T(in x:bad){}",
+            "clock, reset, bit, uint[width] or sint[width]",
+        ),
+        ("module T(out x:bad){}", "bit, uint[width] or sint[width]"),
         (
             "module T(in c:clock){domain d=rising(c) reset none sync d {reg r:bad}}",
-            "bit or uint",
+            "bit, uint[width] or sint[width]",
         ),
     ] {
         let e = reject(text, "E_SYNTAX", "bad");
