@@ -97,6 +97,21 @@ class LinkCheck(unittest.TestCase):
 
 @unittest.skipUnless(XDL.is_file(), "build xdl or set XDL")
 class DriverOrigins(unittest.TestCase):
+    def test_generated_alias_chain_does_not_consume_the_python_stack(self):
+        spec = {"top": "chain", "checks": {"chain.done": ["drive", 1, ["origin", "start"]]}}
+        with TemporaryDirectory() as tmp:
+            top = Path(tmp) / "chain.xdl"
+            top.write_text("""module chain(in start:bit, in other:bit, out done:bit) {
+                let tmp[0] = start
+                for i in 600 { if i>0 { let tmp[i] = tmp[i-1] } }
+                drive done = tmp[599]
+            }""")
+            report = verify(spec, {}, *exports(XDL, top))
+            self.assertEqual(len(report["checked"]["chain.done"]["through"]), 600)
+            top.write_text(top.read_text().replace("= start", "= other"))
+            with self.assertRaisesRegex(ValueError, r"via chain.tmp\[0\].*expected chain.start.*got chain.other"):
+                verify(spec, {}, *exports(XDL, top))
+
     def test_port_coverage_does_not_certify_an_alias(self):
         from subprocess import run
 

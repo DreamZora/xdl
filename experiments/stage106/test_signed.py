@@ -40,3 +40,19 @@ class SignedWiring(unittest.TestCase):
             self.assertEqual(ir["format"], "xdl-ir-v2")
             spec = dict(top="direct", checks={"direct.y": ["drive", 1, "x"]})
             self.assertIn("direct.y", verify(spec, {}, ir, mapping)["checked"])
+
+    def test_equal_width_conversion_needs_an_explicit_field_rule(self):
+        with TemporaryDirectory() as tmp:
+            top = Path(tmp) / "bridge.xdl"
+            top.write_text("""module bridge(sink a:A, source b:B) {
+                interface A { out level:sint[4] }
+                interface B { out level:uint[4] }
+                drive b.level = as_uint(a.level)
+            }""")
+            ir, mapping = exports(XDL, top)
+            spec = dict(top="bridge", links={"bridge": [["a", "b"]]})
+            with self.assertRaisesRegex(ValueError, r"incompatible direction or type.*sint\[4\].*uint\[4\]"):
+                verify(spec, {}, ir, mapping)
+            explicit = {"bridge.b.level": ["drive", 4, ["slice", 3, 0, "a.level"]]}
+            checked = verify(dict(top="bridge", checks=explicit), {}, ir, mapping)["checked"]
+            self.assertIn("bridge.a.level", checked["bridge.b.level"]["references"][0])

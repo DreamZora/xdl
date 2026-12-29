@@ -183,20 +183,37 @@ class Project:
                     role = "input" if target.count(".") == 2 else "drive"
                     yield display(f"{scope}.{target}"), [role, width, ["origin", source]]
 
-    def compare(self, scope, index, want, where, refs, through=None):
+    def origin(self, scope, index, want, where, refs):
+        """Check each layer of let bindings without using a Python frame per wire."""
+        unit, _ = self.unit(scope)
+        pending = []
+        self.compare(scope, index, want, where, refs, pending)
+        through = {}
+        # No acyclic local path can visit more wires than the module has signals.
+        for _ in unit["signals"]:
+            if not pending:
+                return through
+            layer, pending = pending, []
+            for name, expr, at in layer:
+                alias = display(f"{scope}.{name}")
+                rule = ["bind", unit["signals"][name]["width"], expr]
+                site = f"{where}, expression at {location(unit, at)} via {alias}"
+                through[alias] = self.check(site, rule, (scope, name), pending=pending)
+        require(not pending, where, "cycle in local bindings")
+        return through
+
+    def compare(self, scope, index, want, where, refs, pending=None):
         unit, _ = self.unit(scope)
         node = unit["nodes"][index]
         here = f"{where}, expression at {location(unit, node['at'])}"
-        if through is not None and node["op"] == "ref":
+        if pending is not None and node["op"] == "ref":
             name = node["signal"]
             signal = unit["signals"][name]
             if signal["role"] == "wire":
                 # Retain this hop in its own map entry. The outer map still
                 # references the actual intermediate, not its transitive roots.
                 refs.append(name)
-                alias = display(f"{scope}.{name}")
-                through[alias] = self.check(f"{here} via {alias}", ["bind", signal["width"], want],
-                                            (scope, name), through=through)
+                pending.append((name, want, node["at"]))
                 return
         if isinstance(want, list) and want and want[0] in ("field", "mask"):
             mask = want[0] == "mask"
@@ -236,9 +253,9 @@ class Project:
                     and len(want) == len(head) + len(node["args"]), here,
                     f"expected {want!r}, got {head} (arity {len(node['args'])})")
             for child, expr in zip(node["args"], want[len(head):]):
-                self.compare(scope, child, expr, where, refs, through)
+                self.compare(scope, child, expr, where, refs, pending)
 
-    def check(self, target, rule, endpoint=None, *, through=None):
+    def check(self, target, rule, endpoint=None, *, pending=None):
         path, name = endpoint or self.endpoint(target)
         unit, mapped = self.unit(path)
         signal = unit["signals"].get(name)
@@ -294,11 +311,11 @@ class Project:
                 require(owner["nodes"][driver]["at"] == position, where,
                         f"inconsistent expression position {report['expression']}")
                 want = expected[0]
-                if through is None and isinstance(want, list) and want[:1] == ["origin"]:
+                if pending is None and isinstance(want, list) and want[:1] == ["origin"]:
                     require(len(want) == 2, where, "expected [origin, expression]")
-                    want = want[1]
-                    through = report["through"] = {}
-                self.compare(scope, driver, want, where, refs, through)
+                    report["through"] = self.origin(scope, driver, want[1], where, refs)
+                else:
+                    self.compare(scope, driver, want, where, refs, pending)
             require(binding["references"] == refs, where,
                     f"expected references {refs}, got {binding['references']} in RTL map")
             report["references"] = [self.ref(scope, ref) for ref in refs]
