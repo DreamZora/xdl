@@ -8,7 +8,7 @@ RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保�
 
 开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[后续顺序与实测](docs/roadmap.md#rc2-后的执行顺序)单列编辑、仿真和网表验证，RC2 安装包保持原样。
 
-连续修改工程、反复更换激励或核验网表时，可[构建并试用联合程序](experiments/stage86combined/README.md#从仓库根试用)。使用现有 `--session-v1` 和 `--verify-map`，同一份静态程序即可运行。[验证范围](docs/stage-86combined.md)列出已测工程和仍需复验的性能项。
+从当前源码运行 `cargo build --release --locked` 即可使用开发版。用 `target/release/xdl --session-v1` 连续编辑或重放，用 `--emit netmap` 与 `--verify-map` 导出及核对四格式映射。两条路径共用一个程序，无需套用试验补丁。详见[操作示例与验收范围](docs/development-validation.md)。
 
 可直接复制[独立帧校验工程](examples/stage81/README.md)体验离线构建、普通用户库换根和自定义器件包。位宽转换的[兼容范围](docs/stage-80.md)仅限四个参数点。另有[双时钟采集和带停顿的配置表](docs/stage-82.md)可对照首次实现、修改和硬件成本。
 
