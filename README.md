@@ -1,8 +1,8 @@
 # XDL
 
-XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
+XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0)** 提供 Linux x86-64 静态程序、标准库、用户库与扩展示例。仅向现有私有仓库成员发行，见[使用范围](RIGHTS.md)。解包后从 START.md 开始，也可[从源码构建](#rust-快速开始)。[兼容清单](experiments/release/LIBRARIES.md)、[支持范围](experiments/release/SUPPORT.md)、[升级与回退](experiments/release/CHANGES.md)和[路线图](docs/roadmap.md#10-正式发行执行顺序)分别列出边界和复测要求。
+**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0)** 提供 Linux x86-64 静态程序、标准库、用户库与扩展示例。仅向现有私有仓库成员发行，见[使用范围](RIGHTS.md)。见[下载与验收](docs/1.0.md)。解包后从 START.md 开始，也可[从源码构建](#rust-快速开始)。[兼容清单](experiments/release/LIBRARIES.md)、[支持范围](experiments/release/SUPPORT.md)、[升级与回退](experiments/release/CHANGES.md)和[路线图](docs/roadmap.md#10-正式发行执行顺序)分别列出边界和复测要求。
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
