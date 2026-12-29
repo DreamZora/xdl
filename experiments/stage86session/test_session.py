@@ -44,3 +44,12 @@ class Session(unittest.TestCase):
             self.assertEqual(set(window["systems"]), {"r6c", "n4b"})
             for report in window["systems"].values():
                 self.assertEqual(len(report["steps"]), 11)
+
+    def test_extra_work_on_failed_edits(self):
+        from .miss import verify as misses
+        data = load(HERE, "miss.json.gz")
+        self.assertEqual(len(list(misses(data))), 4)
+        rows = data["windows"]["10"]["n4b"]
+        next(r for r in rows if r[0] == "error")[5] = 0
+        with self.assertRaisesRegex(ValueError, "unexpected error work"):
+            list(misses(data))

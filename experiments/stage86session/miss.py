@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import signal
+from shutil import copytree, copy2
 from statistics import median
 from tempfile import TemporaryDirectory
 
@@ -68,7 +69,6 @@ def replay(folder, exe, name):
 def collect(tree, folder):
     confirm(tree)
     folder.mkdir(parents=True)
-    from shutil import copytree, copy2
     for name in ("Cargo.toml", "Cargo.lock", "build.rs"):
         copy2(tree / name, folder / name)
     for name in ("src", "examples"):
@@ -94,8 +94,10 @@ def collect(tree, folder):
 
 def verify(data):
     build = json.loads((HERE / "build.json").read_bytes())
-    require(data["baseline"] == build["compiler"] != data["probe"] and
-            data["source"] != build["changed"]["src/project.rs"], "wrong probe")
+    require(data["baseline"] == build["compiler"] and
+            data["probe"] == "875b041191ddd165a6f3020c9b4afa1bdeafe87ee775d37e937e4e5f4a2b9e13" and
+            data["source"] == "5f7b4922f79c982bb4d850602a9a0f05be0b904a3c599edd1f390dfa6b5e40c3",
+            "wrong probe")
     require(set(data["windows"]) == set(map(str, CPUS)), "missing cpu")
     for cpu, systems in data["windows"].items():
         old = json.loads(gzip.decompress((HERE / f"results/cpu{cpu}.json.gz").read_bytes()))
@@ -112,7 +114,8 @@ def verify(data):
                 if hit:
                     require(visited > 0 and count == transfer == 0, "hit reentered walk")
                 if step == "error":
-                    require(visited > 0 and count <= (13 if name == "r6c" else 31), "unexpected error work")
+                    require((visited, count) == {"r6c": (9, 1), "n4b": (17, 2)}[name],
+                            "unexpected error work")
             errors = [r for r in rows if r[0] == "error"]
             require(len(errors) == ROUNDS, "wrong coverage")
             yield cpu, name, [median(r[i] for r in errors) for i in range(3, 7)]
