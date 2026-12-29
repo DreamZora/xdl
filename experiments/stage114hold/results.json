@@ -1,0 +1,160 @@
+{
+  "inventory": {
+    "plain": {
+      "samples": 3008,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        }
+      }
+    },
+    "array": {
+      "samples": 3008,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 125,
+          "depth": 5
+        }
+      },
+      "faults": {
+        "axes": {
+          "code": "E_MISMATCH",
+          "line": 7,
+          "column": 27,
+          "index": 2,
+          "phase": "after",
+          "signal": "amount",
+          "expected": 24,
+          "actual": 29
+        },
+        "corner": {
+          "code": "E_RANGE",
+          "line": 8,
+          "column": 40
+        },
+        "shape": {
+          "code": "E_TYPE",
+          "line": 4,
+          "column": 35
+        },
+        "missing_bounds": {
+          "code": "E_MISMATCH",
+          "line": 5,
+          "column": 24,
+          "index": 4,
+          "phase": "after",
+          "signal": "hit",
+          "expected": 0,
+          "actual": 1
+        },
+        "encoding": {
+          "code": "E_MISMATCH",
+          "line": 6,
+          "column": 28,
+          "index": 1,
+          "phase": "after",
+          "signal": "deficit",
+          "expected": 1,
+          "actual": 0
+        }
+      }
+    }
+  },
+  "thermometry": {
+    "plain": {
+      "samples": 8192,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 93,
+          "depth": 10
+        }
+      },
+      "drafts": 1,
+      "added": 10,
+      "removed": 4
+    },
+    "array": {
+      "samples": 8192,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 12
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 93,
+          "depth": 10
+        }
+      },
+      "drafts": 1,
+      "added": 8,
+      "removed": 4
+    }
+  },
+  "starter": {
+    "index": 6,
+    "signal": "reading",
+    "expected": 7,
+    "actual": 8
+  }
+}
