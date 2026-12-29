@@ -5,6 +5,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
+import tarfile
+from io import BytesIO
 
 from ..stage74 import digest
 from ..stage74.report import require
@@ -24,7 +27,13 @@ def fingerprint(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def sources():
+def sources(revision=None):
+    if revision is not None:
+        archive = subprocess.check_output(
+            ["git", "archive", revision, "xdl_tools", "experiments/stage90editor"], cwd=ROOT)
+        with tarfile.open(fileobj=BytesIO(archive)) as tar:
+            return fingerprint({f.name: sha256(tar.extractfile(f).read()).hexdigest()
+                                for f in tar if f.isfile() and f.name.endswith(".py")})
     out = {}
     for folder in (ROOT / "xdl_tools", HERE.parent / "stage90editor"):
         for path in sorted(folder.rglob("*.py")):
@@ -70,18 +79,18 @@ def lsp_names():
     return sorted(wanted)
 
 
-def summary(compiler, evidence, cases, records):
+def summary(compiler, evidence, cases, records, *, revision=None):
     reference = expected(compiler, evidence)
     require(records.keys() == reference.keys(), "missing observation")
     for name, value in reference.items():
         require(fingerprint(records[name]) == fingerprint(value), name + " replay differs")
     require(lsp_names() == cases and len(cases) == 22, "missing or duplicate LSP checks")
-    return dict(compiler=compiler, source_tools=sources(), routed_evidence=evidence,
+    return dict(compiler=compiler, source_tools=sources(revision), routed_evidence=evidence,
                 lsp=cases, observations={k: fingerprint(v) for k, v in records.items()})
 
 
-def verify(report, compiler):
+def verify(report, compiler, *, revision=None):
     evidence = report["routed_evidence"]
-    result = summary(compiler, evidence, report["lsp"], expected(compiler, evidence))
+    result = summary(compiler, evidence, report["lsp"], expected(compiler, evidence), revision=revision)
     require(report == result, "changed binary, tools or result")
     return result

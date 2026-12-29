@@ -53,7 +53,7 @@ def audit_release():
     stamps = library.review(read(library.ARCHIVE))
     library.recovery(read(library.HERE / "timeout.json"), stamps)
     checks["library"] = library_scope(read(library.HERE / "catalog.json")["components"])
-    project = tools.verify(read(tools.HERE / "results.json"), sha)
+    project = tools.verify(read(tools.HERE / "results.json"), sha, revision=meta["commit"])
     checks["tools"] = dict(lsp=len(project["lsp"]), reports=sorted(project["observations"]))
     first_attempts(meta, read(systems.HERE / "first-attempt.json"), read(tools.HERE / "timeout.json"))
     folder = systems.HERE / "results"

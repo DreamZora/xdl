@@ -74,7 +74,8 @@ if __name__ == "__main__":
     if args.check:
         if args.compiler or args.bundle or args.libs:
             parser.error("offline verification only accepts --expect and optional --out")
-        report = verify(read((args.out or HERE) / "results.json"), args.expect)
+        revision = None if args.out else read(HERE.parent / "release/build.json")["package"]["commit"]
+        report = verify(read((args.out or HERE) / "results.json"), args.expect, revision=revision)
     else:
         if not all((args.compiler, args.out, args.libs, args.bundle)):
             parser.error("supply --compiler --out --libs --bundle")
