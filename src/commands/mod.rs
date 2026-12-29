@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
 }
