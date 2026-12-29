@@ -1,59 +1,10 @@
 //! The legacy declaration, line map and generated XDL are separate contracts.
 use serde_json::{json, Value};
-use std::fs;
-use std::path::PathBuf;
-use std::process::{Command, Output};
+mod table_cli;
+use table_cli::Work;
 
 const AUDIO: &str = include_str!("../experiments/stage47c/AudioMode.json");
 const QUEUE: &str = include_str!("../experiments/stage47c/QueueOp.json");
-
-struct Work(PathBuf);
-
-impl Work {
-    fn new(case: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl enums {case} {}", std::process::id()));
-        fs::create_dir(&path).unwrap();
-        Self(path)
-    }
-    fn write(&self, path: &str, content: &str) {
-        fs::write(self.0.join(path), content).unwrap();
-    }
-    fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
-            .env_clear()
-            .current_dir(&self.0)
-            .args(args)
-            .output()
-            .unwrap()
-    }
-    fn ok(&self, args: &[&str]) -> String {
-        let out = self.run(args);
-        assert!(out.status.success(), "{args:?}: {out:?}");
-        String::from_utf8(out.stdout).unwrap()
-    }
-    fn simulate(&self, file: &str, count: usize) {
-        let trace = self.ok(&[file, "--sim", "vectors"]);
-        let summary: Value = serde_json::from_str(trace.lines().last().unwrap()).unwrap();
-        assert_eq!(summary["status"], "ok");
-        assert_eq!(summary["samples"], count);
-        assert_eq!(summary["checked"], count);
-    }
-    fn reject(&self, args: &[&str], diagnostic: &str) {
-        let out = self.run(args);
-        assert_eq!(out.status.code(), Some(1), "{args:?}: {out:?}");
-        assert!(out.stdout.is_empty());
-        assert!(
-            String::from_utf8_lossy(&out.stderr).contains(diagnostic),
-            "{diagnostic}: {out:?}"
-        );
-    }
-}
-
-impl Drop for Work {
-    fn drop(&mut self) {
-        fs::remove_dir_all(&self.0).unwrap();
-    }
-}
 
 #[test]
 fn both_modes_decode_all_queue_events_and_reject_stale_products() {
