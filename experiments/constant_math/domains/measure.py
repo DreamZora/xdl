@@ -1,4 +1,4 @@
-"""Compare precomputed parameters and constant arithmetic on the same compiler."""
+"""Compare two spellings on one compiler, or two compilers on the same source."""
 from contextlib import ExitStack
 from itertools import permutations
 import json
@@ -38,23 +38,25 @@ def prepare(work, pair, kind):
     return samples
 
 
-def measure(exe, pair):
+def measure(exe, pair, *, baseline=None):
     with TemporaryDirectory() as tmp:
         packets, paths, stats = {}, {}, {}
         for label in ORDERS[0]:
             path = Path(tmp) / label
             path.mkdir()
             paths[label] = path
-            packets[label] = prepare(path, pair, label)
+            # With an older compiler, replay identical compatible inputs.
+            packets[label] = prepare(path, pair, label if baseline is None else "explicit")
             stats[label] = {k: [] for k in (*PHASES, "peak_kib")}
         for order in ORDERS * 17:
             with ExitStack() as processes:
                 for label in order:
+                    tool = exe if baseline is None or label == "derived" else baseline
                     for phase in PHASES:
                         request, wanted = packets[label][int(phase == "change")]
                         start = perf_counter_ns()
                         if phase == "open":
-                            proc = processes.enter_context(session(paths[label], exe, faults=False))
+                            proc = processes.enter_context(session(paths[label], tool, faults=False))
                         proc.stdin.write(request)
                         proc.stdin.flush()
                         if not select([proc.stdout], [], [], 10)[0]:
@@ -77,9 +79,16 @@ def measure(exe, pair):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: python3 -m experiments.constant_math.domains.measure NEW_XDL [OLD_XDL]")
     exe = Path(sys.argv[1]).resolve(strict=True)
+    baseline = Path(sys.argv[2]).resolve(strict=True) if len(sys.argv) == 3 else None
     out = dict(affinity=sorted(os.sched_getaffinity(0)), initial_load=os.getloadavg()[0])
-    out["uart"] = measure(exe, list(uart.cases())[:2])
-    out["page"] = measure(exe, list(bank.cases())[-2:])
+    out["uart"] = measure(exe, list(uart.cases())[:2], baseline=baseline)
+    out["page"] = measure(exe, list(bank.cases())[-2:], baseline=baseline)
     out["final_load"] = os.getloadavg()[0]
+    if baseline is not None:
+        for key in ("uart", "page"):
+            out[key]["candidate"] = out[key].pop("derived")
+            out[key]["baseline"] = out[key].pop("explicit")
     print(json.dumps(out))

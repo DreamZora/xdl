@@ -86,3 +86,26 @@ diff -u experiments/constant_math/domains/results.json "$work/domains.json"
 taskset -c 9 python3 -m experiments.constant_math.domains.measure "$new" > "$work/window1.json"
 taskset -c 14 python3 -m experiments.constant_math.domains.measure "$new" > "$work/window2.json"
 ```
+
+## 同一源码更换编译器
+
+另取两份相同的旧版调用作为参照，第三份只换开发版可执行文件。两版输入、独立预期、检查和阶段顺序完全相同。第一列为旧版，第二列为同版重复，第三列为候选。以下列出首次含启动和切换参数后的整段反馈时间 P50 / P95（µs）。[CPU 10](../experiments/constant_math/domains/compiler10.json) 与 [CPU 12](../experiments/constant_math/domains/compiler12.json) 各 102 组，保留重复与恢复请求。
+
+| 操作 / CPU | 基线 | 同版重复 | 候选 |
+| --- | ---: | ---: | ---: |
+| UART 首次 / 10 | 884.376 / 932.261 | 883.779 / 936.989 | 896.202 / 973.598 |
+| UART 首次 / 12 | 879.537 / 908.466 | 878.219 / 928.404 | 892.040 / 950.004 |
+| UART 改参 / 10 | 268.354 / 279.284 | 267.106 / 281.639 | 268.805 / 277.421 |
+| UART 改参 / 12 | 266.375 / 280.557 | 266.736 / 279.875 | 268.489 / 280.136 |
+| RAM 首次 / 10 | 793.986 / 831.401 | 793.099 / 834.336 | 809.115 / 833.085 |
+| RAM 首次 / 12 | 781.999 / 826.762 | 780.956 / 809.059 | 795.108 / 813.798 |
+| RAM 改参 / 10 | 132.418 / 139.993 | 132.214 / 141.135 | 132.965 / 143.630 |
+| RAM 改参 / 12 | 132.924 / 150.763 | 132.935 / 141.435 | 133.806 / 139.422 |
+
+同窗两个旧版 P95 取较大值，16 个时间位置均未超过 5% 风险线。等待增幅最大的是 UART 首次运行，两窗分别多 36.609 和 21.600 µs（+3.91% 和 +2.33%）。四组峰值均不超过 6,008 KiB，所有回复与重建范围符合预期。本项只比较版本变化；新写法与旧写法的成本见上表。
+
+```sh
+for cpu in 10 12; do
+    taskset -c "$cpu" python3 -m experiments.constant_math.domains.measure "$new" "$old" > "$work/compiler$cpu.json"
+done
+```
