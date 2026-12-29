@@ -6,7 +6,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择
 
 **升级前请检查 [XExtend 和 XNarrow 的默认位宽及旧锁](docs/patch-migration.md)。** 1.0.1 发行包中的标准库含三个组件。试用组件移至 [experiments/stdlib](experiments/stdlib/README.md)，需显式选用。[性能报告](docs/f62-final.md)逐项列出等待时间。硬 RAM 采用 [HX1K 双块与双域](docs/verified-ram.md)和 [HX8K 固件启动](docs/verified-system.md)的原始可执行模型。另见[支持范围](experiments/patchkit/SUPPORT.md)、[复验命令](experiments/patch_release/README.md)、[路线图](docs/roadmap.md)及[旧版 1.0.0](docs/1.0.md)。
 
-**[开发版](docs/stage-92.md)** 配套的[标准库](stdlib/README.md)已增至 6 个组件，新增有符号舍入、逐位掩码合并和使能延迟。使用当前 `xdl` 并传入 `--library-root stdlib`，例如 `XNarrow[W = 26, N = 8]`。超出声明覆盖只提示，结构约束照常检查，见[参数规则](docs/stage-91-parameters.md)。升级 `std.numeric` 后请刷新工程锁。可选构建工具提供[跨文件声明复用](docs/stage-92-declarations.md)与[同宽错接检查](docs/stage-92-wiring.md)。
+**[开发版](docs/stage-92.md)** 配套的[标准库](stdlib/README.md)已增至 6 个组件，新增有符号舍入、逐位掩码合并和使能延迟。使用当前 `xdl` 并传入 `--library-root stdlib`，例如 `XNarrow[W = 26, N = 8]`。超出声明覆盖只提示，结构约束照常检查，见[参数规则](docs/stage-91-parameters.md)。升级 `std.numeric` 后请刷新工程锁。复用电路可通过[源码库](docs/logical-libraries.md)显式例化模块。另可用[同宽错接检查](docs/stage-92-wiring.md)核对信号来源。
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 

@@ -6,15 +6,13 @@
 
 | 需求 | 已提供 | 边界 |
 | --- | --- | --- |
-| 多个模块共用记录、枚举、接口和纯函数 | [声明展开](stage-92-declarations.md)从显式库根读取一份定义，编译前检查声明组与每个使用方，保存来源行和摘要 | 属于可选构建工具。普通 XDL 的库仍只导出模块。跳过工程检查并编译旧产物无法发现共享定义已改 |
+| 多个模块维护相似的接口或计算 | 记录、枚举、方向接口和纯函数保留在各模块内。需要共同演化的逻辑可[封装为模块](stage-92-wrappers.md)并显式例化 | 库只导出模块。已放弃原生共享声明，`#use` 从正式工具移除，仅保留[历史实验](stage-92-declarations.md) |
 | 找出同宽数据或控制信号接错 | [接线检查](stage-92-wiring.md)按工程清单比对端口方向、位宽、来源和生成下标，报告使用和定义位置 | 需要独立写出意图。没有列入清单的连接，以及分频、优先级和时序等行为仍要单独验证 |
 | 复用组合与时序部件 | [正式库](../stdlib/README.md)从 2 个键、3 个组件扩充到 4 个键、6 个组件，提供[组合示例](../examples/std/Blend.xdl) | 每个模块独立定义参数关系与已验证配置。没有新增按库名判断的编译器分支 |
 
 ```sh
 cargo build --release --locked --bin xdl
 x=target/release/xdl
-python3 -m xdl_tools expand examples/shared/Capture.xdl.in --library-root examples/shared/lib \
-  --compiler "$x" -o target/shared/Capture.xdl
 d=experiments/stage91/composition/fixture
 python3 -m xdl_tools wiring check experiments/stage92/wiring/pipeline.json \
   "$d/Top.xdl" --library-root "$d/blocks" --library-root "$d/storage" -P W=3 -P N=3 --compiler "$x"
@@ -22,7 +20,9 @@ python3 -m xdl_tools catalog check --std --compiler "$x"
 "$x" examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
-**共享的价值在一处改动能否到达所有使用者。** [普通模块封装](stage-92-wrappers.md)可以减少重复，但要保留层次和旧调试路径时仍会重复部分定义。[两个工程的五个模板](stage-92-sharing.md)生成与对应手写版逐字节相同的 XDL。6 组参数、15 个编辑状态、60 次硬件回放通过。区间函数只改一端时，3 位全输入有 288/4,096 组命中结果错误。接口重排会改变双 RTL 的按位置端口顺序。模板能检查依赖和过期产物，无法建立跨文件类型身份。原生共享应由一个 Rust 公共前端解析可见性、参数和依赖，编译与仿真使用同一结果。
+**先区分规则是否应当一起变化。** [两个工程的五个实验模板](stage-92-sharing.md)生成了与手写版逐字节相同的 XDL。6 组参数、15 个编辑状态、60 次硬件回放通过。[反向试验](stage-92-sharing.md#反向试验)发现，要求传感器和地址窗同时包含上限时，单改传感器会错 288/4,096 组。如果只有传感器应该包含上限，统一修改也会错 288 组。两种编辑的顶层签名相同，模板检查无法判断意图。
+
+**模块边界由工程选择。** 规则相同的两个模块各自例化一个私有组合模块，10,816 组输入的结果和通用综合成本与局部写法相同。另一组流水线改按字段接线后保留了实例层次和寄存器路径，但丢失中间接口分组。需要该检查时可保留局部接口声明。接口重排会改变双 RTL 的按位置端口顺序。
 
 **接线证据和行为证据互补。** 三个工程的 6 处同宽错接均通过原有编译，接线工具全部检出，仿真暴露 5 处。UART 队列输入错接在 33 拍短测中没有暴露。分频条件偏一不改接线，第 21 拍才有行为差异。三种合法重排及逐次恢复通过。工具不靠信号名猜测握手关系。
 
@@ -60,6 +60,7 @@ x=target/release/xdl
 jit=target/stage92/finalorc/release/xdl
 python3 -m experiments.stage92.integration --compiler "$x" --jit "$jit" --library-root stdlib
 python3 -m experiments.stage92.sharing --compiler "$x"
+python3 -m experiments.stage92.sharing.ownership --compiler "$x"
 python3 -m experiments.stage92.wiring --compiler "$x"
 python3 -m experiments.stage92.hold.replay --library-root stdlib
 python3 -m experiments.stage92.edit.upgrade --library-root stdlib
@@ -67,4 +68,4 @@ python3 -m unittest discover -s experiments/stage92 -t .
 python3 -m experiments.stage34 --jobs 6
 ```
 
-普通程序摘要前缀 `b2cb48346dbc`，选装 ORC 为 `2bffdfcef4dd`。默认全目标通过 525 项，启用 ORC 通过 545 项，重复覆盖不相加。另跑原有 10 项留出检查和新增 1 项外部实参验证。第五阶段 52 项、双 RTL 补充、[源码映射](stage-rtl-map.md)、[网表短测](stage-8a.md)均通过。第 92 阶段 Python 单测 70 项。首次合并复测发现标准目录测试仍预期三项，以及首编日志末行整理时的并发读写，已修正目录断言并在稳定文件集上重跑。最终合并回归覆盖 836 个测试模块、3,482 项，全部通过。
+第 92 阶段归档时，普通程序摘要前缀 `b2cb48346dbc`，选装 ORC 为 `2bffdfcef4dd`。默认全目标通过 525 项，启用 ORC 通过 545 项，重复覆盖不相加。另跑原有 10 项留出检查和新增 1 项外部实参验证。第五阶段 52 项、双 RTL 补充、[源码映射](stage-rtl-map.md)、[网表短测](stage-8a.md)均通过。第 92 阶段 Python 单测 70 项。首次合并复测发现标准目录测试仍预期三项，以及首编日志末行整理时的并发读写，已修正目录断言并在稳定文件集上重跑。最终合并回归覆盖 836 个测试模块、3,482 项，全部通过。
