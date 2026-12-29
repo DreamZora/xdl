@@ -25,3 +25,7 @@ python3 -m experiments.stage86first --check target/first-time
 ```
 
 离线复算用 `python3 -m experiments.stage86first.check` 和 `python3 -m experiments.stage86first --check`。在完整 RC2 源码里应用同一补丁，执行 86e 的 Rust 测试、格式、Clippy、无默认特性编译及第五阶段命令。交错计时与硬件复测分开运行。
+
+## 两部分改动的对照
+
+`python3 -m experiments.stage86first.work` 复核四份调试程序共 184 次请求。重建用 `python3 -m experiments.stage86first.work --old target/session-first --new target/first --out target/first-probes`，旧目录由[上轮命令](../stage86session/README.md#从仓库根构建)创建。沿用解码与查环源码，只在源码索引结束、开始计算未变定义处拼合两种实现。记录实际进入全量索引、使用新表、命中、重用同一表和转入摘要的符号。对照全部完整回复摘要和成功时的转入次序，不从调试程序推断时间。
