@@ -7,7 +7,6 @@ from pathlib import Path
 from statistics import median
 from unittest.mock import patch
 
-from ...stage74 import digest
 from ...stage74.report import require
 from ...stage79a import ORDERS
 from ...stage82delivery import read
@@ -15,7 +14,7 @@ from ...stage83perf.report import environment
 from ...stage88release import groups, review as original
 from ...stage88release.prepare import save
 from ...stage88repeat.review import decide
-from . import HERE, peaks, validate
+from . import HERE, peak_archive
 
 BLOCKS = {"map": 5, "netmap": 1}
 KEYS = {mode: {k: v for k, v in original.KEYS.items() if v == mode} for mode in BLOCKS}
@@ -87,15 +86,12 @@ def summarize(pair, mode, rss):
 
 
 def review(root):
-    path, series = root / "controls.json.gz", root / "series"
-    controls = read(path)
-    validate(controls)
-    rss = read(series / "rss.json.gz")
-    stamp = dict(controls=digest(path), peak=digest(series / "rss.json.gz"),
-                 programs=controls["build"]["programs"])
-    memory = peaks(rss, stamp["controls"])
-    require(memory == read(series / "peaks.json.gz"), "wrong peaks")
-    result = dict(**stamp, memory_stops=memory["stops"], paths={})
+    old, _, historical = peak_archive(HERE / "results", production=False)
+    stamp, rss, memory = peak_archive(root)
+    require(old["programs"]["B"] != stamp["programs"]["B"], "mixed development versions")
+    series = root / "series"
+    result = dict(**stamp, memory_stops=memory["stops"], paths={},
+                  historical=dict(**old, memory_stops=historical["stops"]))
     seen = []
     for mode in BLOCKS:
         folder = series / mode
@@ -132,7 +128,7 @@ def inspect(root, *, write=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("work", type=Path, default=HERE / "results", nargs="?")
+    cli.add_argument("work", type=Path, default=HERE / "production", nargs="?")
     cli.add_argument("--save", action="store_true")
     args = cli.parse_args()
     print(json.dumps(inspect(args.work, write=args.save), indent=2))

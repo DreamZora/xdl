@@ -10,18 +10,14 @@ from ...stage82delivery import read
 from ...stage88release import __main__ as sampler
 from ...stage88release.prepare import confirm, save
 from ...stage88repeat import LIMIT
-from . import identity, peaks, validate
+from . import identity, peak_archive
 from .review import BLOCKS, assess
 
 
 def collect(root, mode):
     data = read(root / "controls.json.gz")
-    validate(data)
     series = root / "series"
-    stamp = dict(controls=digest(root / "controls.json.gz"), peak=digest(series / "rss.json.gz"),
-                 programs=data["build"]["programs"])
-    require(peaks(read(series / "rss.json.gz"), stamp["controls"]) == read(series / "peaks.json.gz"),
-            "independent peaks differ")
+    stamp, _, _ = peak_archive(root)
     folder = series / mode
     folder.mkdir()
     original = sampler.rounds

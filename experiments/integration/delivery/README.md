@@ -10,15 +10,23 @@
 4. 原六轮为正式判据。三工程共 30 项，沿用原[配对、等效和停止线](../../stage88release/README.md#新测量的停止线)。四格式交付、原图、重排和仅旧追踪表要求加速，生成与截断查回退。双 RTL 交付、map 生成、原图和重排都要求等效。墙钟与 CPU 分算。六个 B/√(AR) 中第 2～5 小值均须严格位于 (0.95, 1.05) 才满足等效范围。各项同版噪声上限 1.10，沿用原中位比、两窗重复 P95 和独立峰值判据。
 5. 双 RTL 补充观测另报每窗全部 30 轮的配对比中位数、每身份 P50 和最近秩 P95、低于或等于 0.95 及高于或等于 1.05 的轮数。同版噪声、中位回退与重复 P95 越线也须单列并停止推荐。补充结果不能冲销原六轮、替代低干扰要求或抵消任一未定项。
 
+## 构建更换与历史记录
+
+[首份开发版](../build.json) `9ffbb5b2` 在混合重放中触发首次请求复查，网表交付在正式计时前暂停。[原控制与 378 项峰值](results/)保留。改用[更新后的开发版](../production.json)重新对照全部工程、独立峰值和正式时间，结果另放在 `production/`。运行前登记的指标、样本数、环境筛查和停止线不变，旧程序的测量不计入新程序。离线复核逐一绑定两份构建记录。
+
+### 新程序计时前的方向登记
+
+修订 `61333101` 调整了发行配置，可能同时影响未改变算法的双 RTL 命令。原六轮等效与停止判据原样保留，另对所有分项按四格式的[同一加速线](../../stage88release/review.py)判断方向。两窗墙钟和 CPU 必须分别满足同版噪声 ≤1.10、中位比小于 1/max(1.05, 噪声)、至少五轮快于两个基线、对两个基线的配对比中位数均小于 1，才标为加速。两窗两种时间同时按镜像的严格条件越过上界、至少五轮慢于两个基线且与两基线的比值中位数均大于 1，才认定稳定回退。其余未满足原等效的分项保留未定。环境未通过时不据此认定低干扰结果。独立报告方向不更改原等效判定，也不豁免噪声、回退或尾部风险。
+
 ## 从仓库根运行
 
 使用 [Linux x86-64 原拓扑与核心调度](../../stage88repeat/README.md#从仓库根复测)、Python 3.14、原静态构建工具、GNU time 和[工程镜像工具](../../stage74/README.md)。先在空目录完成[双程序构建](../build.py)。准备步骤只读两棵源码与静态程序，用相对文件名重新生成所有工程输入，随后在 CPU 2 测独立峰值。两次正式计时彼此错开，并避开其他构建、回放和性能测试。
 
 ```sh
 set -eu
-work=target/integration-delivery
-python3 -m experiments.integration.build target/integration
-taskset -c 2 python3 -m experiments.integration.delivery.prepare target/integration "$work"
+work=target/production-delivery
+python3 -m experiments.integration.build target/production --production
+taskset -c 2 python3 -m experiments.integration.delivery.prepare target/production "$work"
 python3 -m experiments.integration.delivery "$work" map
 python3 -m experiments.integration.delivery "$work" netmap
 python3 -m experiments.integration.delivery.review "$work" --save
