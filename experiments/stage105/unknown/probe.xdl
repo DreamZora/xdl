@@ -1,0 +1,23 @@
+// Keep the clock low. Each selected input bit then comes from an uninitialised register.
+module probe[R: pos = 3, C: pos = 5, W: pos = 2, const D = R * C * W,
+    const I = $uint_bits(R - 1), const J = $uint_bits(C - 1)](
+    in clk: clock, in rst: bit,
+    in words: uint[D], in row: uint[I], in col: uint[J],
+    in words_x: uint[D], in row_x: uint[I], in col_x: uint[J],
+    out value: uint[W], out valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg cells: uint[D] = 0
+        reg y: uint[I] = 0
+        reg x: uint[J] = 0
+        inst dut = pick_2d[R = R, C = C, W = W](
+            words = words | (words_x & cells),
+            row = row | (row_x & y),
+            col = col | (col_x & x))
+        next cells = cells
+        next y = y
+        next x = x
+        drive value = dut.value
+        drive valid = dut.valid
+    }
+}

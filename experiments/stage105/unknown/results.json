@@ -1,0 +1,896 @@
+{
+  "1/1/1": {
+    "inputs": 27,
+    "partial": 19,
+    "expected_valid": {
+      "1": 3,
+      "0": 15,
+      "x": 9
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    }
+  },
+  "1/3/1": {
+    "inputs": 729,
+    "partial": 665,
+    "expected_valid": {
+      "1": 135,
+      "0": 297,
+      "x": 297
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 60
+        },
+        "v": {
+          "valid": 54,
+          "value": 60
+        },
+        "v.mapped": {
+          "value": 24
+        },
+        "sv": {
+          "valid": 54,
+          "value": 60
+        },
+        "sv.mapped": {
+          "value": 24
+        },
+        "rtlil": {
+          "valid": 54,
+          "value": 60
+        },
+        "rtlil.mapped": {
+          "value": 24
+        },
+        "gates": {
+          "value": 24
+        },
+        "gates.mapped": {
+          "value": 24
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "001",
+            "0",
+            "1x"
+          ],
+          "expected": "0",
+          "observed": "x"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 6
+        },
+        "v": {
+          "valid": 54,
+          "value": 6
+        },
+        "v.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "sv": {
+          "valid": 54,
+          "value": 6
+        },
+        "sv.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "rtlil": {
+          "valid": 54,
+          "value": 6
+        },
+        "rtlil.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "gates": {
+          "valid": 27,
+          "value": 6
+        },
+        "gates.mapped": {
+          "valid": 27,
+          "value": 6
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "011",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        }
+      }
+    }
+  },
+  "3/1/1": {
+    "inputs": 729,
+    "partial": 665,
+    "expected_valid": {
+      "1": 135,
+      "0": 297,
+      "x": 297
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 46
+        },
+        "v": {
+          "valid": 54,
+          "value": 46
+        },
+        "v.mapped": {},
+        "sv": {
+          "valid": 54,
+          "value": 46
+        },
+        "sv.mapped": {},
+        "rtlil": {
+          "valid": 54,
+          "value": 46
+        },
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000",
+            "0x",
+            "0"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "001",
+            "1x",
+            "0"
+          ],
+          "expected": "0",
+          "observed": "x"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 6
+        },
+        "v": {
+          "valid": 54,
+          "value": 6
+        },
+        "v.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "sv": {
+          "valid": 54,
+          "value": 6
+        },
+        "sv.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "rtlil": {
+          "valid": 54,
+          "value": 6
+        },
+        "rtlil.mapped": {
+          "valid": 27,
+          "value": 6
+        },
+        "gates": {
+          "valid": 27,
+          "value": 6
+        },
+        "gates.mapped": {
+          "valid": 27,
+          "value": 6
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000",
+            "0x",
+            "0"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "011",
+            "0x",
+            "0"
+          ],
+          "expected": "1",
+          "observed": "x"
+        }
+      }
+    }
+  },
+  "2/3/1": {
+    "inputs": 19683,
+    "partial": 19171,
+    "expected_valid": {
+      "1": 10935,
+      "0": 2187,
+      "x": 6561
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 6561,
+          "value": 2071
+        },
+        "v": {
+          "valid": 6561,
+          "value": 2071
+        },
+        "v.mapped": {
+          "value": 604
+        },
+        "sv": {
+          "valid": 6561,
+          "value": 2071
+        },
+        "sv.mapped": {
+          "value": 604
+        },
+        "rtlil": {
+          "valid": 6561,
+          "value": 2071
+        },
+        "rtlil.mapped": {
+          "value": 604
+        },
+        "gates": {
+          "value": 604
+        },
+        "gates.mapped": {
+          "value": 604
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "000001",
+            "0",
+            "1x"
+          ],
+          "expected": "0",
+          "observed": "x"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 6561,
+          "value": 585
+        },
+        "v": {
+          "valid": 6561,
+          "value": 585
+        },
+        "v.mapped": {
+          "valid": 2187,
+          "value": 342
+        },
+        "sv": {
+          "valid": 6561,
+          "value": 585
+        },
+        "sv.mapped": {
+          "valid": 2187,
+          "value": 342
+        },
+        "rtlil": {
+          "valid": 6561,
+          "value": 585
+        },
+        "rtlil.mapped": {
+          "valid": 2187,
+          "value": 342
+        },
+        "gates": {
+          "valid": 2187,
+          "value": 585
+        },
+        "gates.mapped": {
+          "valid": 2187,
+          "value": 585
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "000011",
+            "0",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        }
+      }
+    }
+  },
+  "4/2/2": {
+    "inputs": 135,
+    "partial": 111,
+    "expected_valid": {
+      "1": 135
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 95,
+          "value": 32
+        },
+        "v": {
+          "valid": 95,
+          "value": 32
+        },
+        "v.mapped": {},
+        "sv": {
+          "valid": 95,
+          "value": 32
+        },
+        "sv.mapped": {},
+        "rtlil": {
+          "valid": 95,
+          "value": 32
+        },
+        "rtlil.mapped": {},
+        "gates": {
+          "valid": 30,
+          "value": 13
+        },
+        "gates.mapped": {
+          "valid": 30,
+          "value": 13
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "0000000000000000",
+            "00",
+            "x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "1111111111111111",
+            "00",
+            "x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 95,
+          "value": 29
+        },
+        "v": {
+          "valid": 95,
+          "value": 29
+        },
+        "v.mapped": {
+          "valid": 45,
+          "value": 23
+        },
+        "sv": {
+          "valid": 95,
+          "value": 29
+        },
+        "sv.mapped": {
+          "valid": 45,
+          "value": 23
+        },
+        "rtlil": {
+          "valid": 95,
+          "value": 29
+        },
+        "rtlil.mapped": {
+          "valid": 45,
+          "value": 23
+        },
+        "gates": {
+          "valid": 60,
+          "value": 29
+        },
+        "gates.mapped": {
+          "valid": 60,
+          "value": 29
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "0000000000000000",
+            "00",
+            "x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "1111111111111111",
+            "00",
+            "x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    }
+  },
+  "3/5/2": {
+    "inputs": 1215,
+    "partial": 1119,
+    "expected_valid": {
+      "1": 275,
+      "0": 335,
+      "x": 605
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 280,
+          "value": 195
+        },
+        "v": {
+          "valid": 280,
+          "value": 195
+        },
+        "v.mapped": {
+          "value": 39
+        },
+        "sv": {
+          "valid": 280,
+          "value": 195
+        },
+        "sv.mapped": {
+          "value": 39
+        },
+        "rtlil": {
+          "valid": 280,
+          "value": 195
+        },
+        "rtlil.mapped": {
+          "value": 39
+        },
+        "gates": {
+          "valid": 155,
+          "value": 115
+        },
+        "gates.mapped": {
+          "valid": 155,
+          "value": 115
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000000000000000000000000000",
+            "00",
+            "00x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "111111111111111111111111111111",
+            "00",
+            "00x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 280,
+          "value": 61
+        },
+        "v": {
+          "valid": 280,
+          "value": 61
+        },
+        "v.mapped": {
+          "valid": 75,
+          "value": 61
+        },
+        "sv": {
+          "valid": 280,
+          "value": 61
+        },
+        "sv.mapped": {
+          "valid": 75,
+          "value": 61
+        },
+        "rtlil": {
+          "valid": 280,
+          "value": 61
+        },
+        "rtlil.mapped": {
+          "valid": 75,
+          "value": 61
+        },
+        "gates": {
+          "valid": 115,
+          "value": 61
+        },
+        "gates.mapped": {
+          "valid": 115,
+          "value": 61
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000000000000000000000000000",
+            "00",
+            "00x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "111111111111111111111111111111",
+            "00",
+            "00x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    }
+  },
+  "5/3/2": {
+    "inputs": 1215,
+    "partial": 1119,
+    "expected_valid": {
+      "1": 275,
+      "0": 335,
+      "x": 605
+    },
+    "mux": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "first_loss": {}
+    },
+    "range": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 280,
+          "value": 194
+        },
+        "v": {
+          "valid": 280,
+          "value": 194
+        },
+        "v.mapped": {
+          "valid": 115,
+          "value": 110
+        },
+        "sv": {
+          "valid": 280,
+          "value": 194
+        },
+        "sv.mapped": {
+          "valid": 115,
+          "value": 110
+        },
+        "rtlil": {
+          "valid": 280,
+          "value": 194
+        },
+        "rtlil.mapped": {
+          "valid": 115,
+          "value": 110
+        },
+        "gates": {
+          "valid": 165,
+          "value": 120
+        },
+        "gates.mapped": {
+          "valid": 165,
+          "value": 120
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000000000000000000000000000",
+            "000",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "111111111111111111111111111111",
+            "000",
+            "0x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    },
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 280,
+          "value": 57
+        },
+        "v": {
+          "valid": 280,
+          "value": 57
+        },
+        "v.mapped": {
+          "valid": 75,
+          "value": 57
+        },
+        "sv": {
+          "valid": 280,
+          "value": 57
+        },
+        "sv.mapped": {
+          "valid": 75,
+          "value": 57
+        },
+        "rtlil": {
+          "valid": 280,
+          "value": 57
+        },
+        "rtlil.mapped": {
+          "valid": 75,
+          "value": 57
+        },
+        "gates": {
+          "valid": 115,
+          "value": 57
+        },
+        "gates.mapped": {
+          "valid": 115,
+          "value": 57
+        }
+      },
+      "first_loss": {
+        "valid": {
+          "path": "interpreter",
+          "inputs": [
+            "000000000000000000000000000000",
+            "000",
+            "0x"
+          ],
+          "expected": "1",
+          "observed": "x"
+        },
+        "value": {
+          "path": "interpreter",
+          "inputs": [
+            "111111111111111111111111111111",
+            "000",
+            "0x"
+          ],
+          "expected": "11",
+          "observed": "xx"
+        }
+      }
+    }
+  }
+}
