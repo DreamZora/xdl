@@ -1,4 +1,4 @@
-"""Interleaved V1 turnaround for the two plotter sources on one executable."""
+"""Compare two plotter sources or replay the new source on two compilers."""
 
 import argparse
 from itertools import permutations
@@ -36,12 +36,12 @@ def packets(work):
                 restore=request(PLOT[0].params, sim="0.jsonl"))
 
 
-def measure(compiler, work):
+def measure(compiler, work, baseline=None):
     sources = {}
     for arm in ROUNDS[0]:
         folder = work/arm
         folder.mkdir()
-        name = "old" if arm == "control" else arm
+        name = "new" if baseline or arm == "new" else "old"
         (folder/"plot.xdl").write_bytes((HERE/"plot"/f"{name}.xdl").read_bytes())
         sources[arm] = packets(folder)
     raw = {arm: {key: [] for key in (*requests, "peak_kib")} for arm, requests in sources.items()}
@@ -49,8 +49,9 @@ def measure(compiler, work):
     expected = dict(replay=trace(PLOT[1]), restore=trace(PLOT[0]))
     for order in ROUNDS:
         for arm in order:
+            exe = compiler if baseline is None or arm == "new" else baseline
             started = perf_counter_ns()
-            with session(compiler, work/arm, "error") as proc:
+            with session(exe, work/arm, "error") as proc:
                 for key, request in sources[arm].items():
                     start = started if key == "open" else perf_counter_ns()
                     row, ns, peak = exchange(proc, request, start)
@@ -89,11 +90,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--compiler", type=Path, help="Collect a new window on Linux")
+    parser.add_argument("--baseline", type=Path, help="Compare compilers on identical new source")
     args = parser.parse_args()
+    if args.baseline and not args.compiler:
+        parser.error("supply both --compiler and --baseline")
     if args.compiler:
         report = dict(cpu=sorted(os.sched_getaffinity(0)), start=os.getloadavg()[0])
         with TemporaryDirectory() as tmp:
-            report["samples"] = measure(args.compiler.resolve(strict=True), Path(tmp))
+            base = args.baseline.resolve(strict=True) if args.baseline else None
+            if base:
+                report["compare"] = "same source, different executables"
+            report["samples"] = measure(args.compiler.resolve(strict=True), Path(tmp), base)
         report["end"] = os.getloadavg()[0]
         with args.file.open("x") as dest:
             print(json.dumps(report), file=dest)

@@ -87,3 +87,30 @@ for cpu in 6 10; do
   taskset -c "$cpu" python3 -m experiments.compile_time.hold.diagnostics "$candidate" > "$out/diag$cpu.json"
 done
 ```
+
+## 同一份源码不再重复检查函数体
+
+前面的分解发现，同一程序从没有函数声明到保留三个函数但不调用，错误路径就已变慢。初版在每次 V1 请求重新生成已检查的指令。现在由同一份不可变源码持有成功检查的函数指令。源码或库作用域变化时换掉该对象。函数的实参、求值结果和预算仍限于本次构建，不把失败或旧位置带给下一次请求。
+
+用 `26f2e6d7` 为基线，`02b79c42` 为优化版。按同一方法、同一份新版点阵源码、三进程六种轮序各取 102 组。下表为 P95 等待，单位 µs，原版取同窗两份的较大值。每条请求核对实际产物、诊断或轨迹。
+
+| 操作 | [CPU 6](../experiments/compile_time/hold/plan6.json) | [CPU 10](../experiments/compile_time/hold/plan10.json) |
+| --- | ---: | ---: |
+| 新进程首次四格式 | 976.733 → 1,001.910 | 988.555 → 994.146 |
+| 改参数四格式 | 191.810 → 173.365 | 183.885 → 176.892 |
+| 换激励回放 | 142.367 → 131.787 | 153.268 → 137.779 |
+| MODE=3 首次错误 | 52.708 → 47.619 | 55.404 → 50.735 |
+| 恢复参数 | 157.766 → 146.495 | 154.941 → 155.091 |
+
+保留这项优化。两窗的非法参数诊断分别减少 5.089 和 4.669 µs。初次构建尚无可复用指令，分别多 25.177 和 5.591 µs，均未超过 5% 线。切换参数、报错、恢复后结果均与预期一致。单次进程的峰值 P95 从 6,064、6,068 KiB 变为 6,060、6,052 KiB。
+
+**换写法仍有代价。** 固定优化后的编译器，再比较原内联公式与新写法。MODE=3 是唯一在[窗口 6](../experiments/compile_time/hold/usage6.json)和[窗口 10](../experiments/compile_time/hold/usage10.json)都超线的用户操作。原写法在 `where` 即可拒绝，新版先检查派生项和布局，等待为 45.295 → 50.625 µs（+5.330，+11.77%）及 43.281 → 49.142 µs（+5.861，+13.54%），首错与恢复都正确。不能把同一源码的提速外推成换写法必然提速。保留先求依赖的语义，避免在多个错误同时存在时跳过非法常量。
+
+按[上面的构建命令](compile-time-perf.md#复测)另建 `02b79c42` 并将其路径赋给 `plan`。加第二份编译器时，old 和 control 使用冻结程序，new 使用优化版，三者都读新源码；不加时比较两种写法。
+
+```sh
+for cpu in 6 10; do
+  taskset -c "$cpu" python3 -m experiments.compile_time.hold.timing "$out/plan$cpu.json" --compiler "$plan" --baseline "$candidate"
+  taskset -c "$cpu" python3 -m experiments.compile_time.hold.timing "$out/usage$cpu.json" --compiler "$plan"
+done
+```
