@@ -167,6 +167,10 @@ pub enum Generate {
 #[cfg(feature = "static-generate")]
 pub(crate) const INDEXED: &str = "$indexed";
 
+/// A coordinate read after a field path, distinct from an indexed instance.
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+pub(crate) const ARRAY_READ: &str = "$array_read";
+
 #[derive(Debug, Clone)]
 pub enum Protocol {
     EventBridge,

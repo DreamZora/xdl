@@ -140,7 +140,13 @@ impl Builder {
             return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
         };
         #[cfg(feature = "named-data")]
-        if self.is_array(&args[0]) {
+        if !name.contains('.')
+            && self
+                .design
+                .layouts
+                .get(name)
+                .is_some_and(|l| matches!(l.body, crate::ir::LayoutBody::Array { .. }))
+        {
             return self
                 .array_access(&args[0], indices, false, at)
                 .map(expr::Value::Hardware);

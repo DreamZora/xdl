@@ -444,6 +444,10 @@ impl Builder {
             #[cfg(feature = "pure-functions")]
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            (syntax::ARRAY_READ, [source, indices @ ..]) => {
+                self.array_access(source, indices, false, at)?
+            }
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
             ("in_bounds", [source, indices @ ..]) => {
                 self.array_access(source, indices, true, at)?
             }

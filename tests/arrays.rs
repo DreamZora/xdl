@@ -144,3 +144,29 @@ fn scalar_and_generated_names_and_local_callables_stay_legal() {
     }";
     compile("t", text, &Values::new()).unwrap();
 }
+
+#[test]
+fn direct_fields_do_not_alias_generated_names() {
+    let source = "module pick(in v:Label,out q:bit){
+        array Flags[4]:bit
+        struct Label { flags:Flags }
+        drive q=v.flags[3]
+    }";
+    let d = compile("pick", source, &Values::new()).unwrap();
+    let mut sim = Interpreter::new(&d).unwrap();
+    for word in 0..16u8 {
+        let out = sim
+            .step(&Values::from([("v".into(), word.into())]))
+            .unwrap()
+            .after;
+        assert_eq!(out["q"], (word >> 3).into());
+    }
+    reject(
+        "module pick(in v:Flags,out q:bit){
+        array Flags[2]:bit
+        for i in 2 { let v[i]:bit=1 }
+        drive q=v[0]
+    }",
+        "E_DUP",
+    );
+}

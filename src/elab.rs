@@ -564,6 +564,8 @@ impl Builder {
         if !m.channels.is_empty() {
             channels.finish(self)?;
         }
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        self.check_array_names()?;
         if !self.pending.is_empty() {
             return Err(Error::new(
                 m.blocks.last().map_or(m.end, |b| b.end),
