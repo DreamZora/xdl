@@ -1,0 +1,192 @@
+module Trial (
+    clk_src: input 'src clock,
+    clk_dst: input 'dst clock,
+    rst_n: input '_ reset_async_low,
+    va: input 'src logic,
+    a_data: input 'src logic<8>,
+    a_tag: input 'src logic<6>,
+    a_error: input 'src logic,
+    a_last: input 'src logic,
+    vb: input 'src logic,
+    b_data: input 'src logic<8>,
+    b_tag: input 'src logic<6>,
+    b_error: input 'src logic,
+    b_last: input 'src logic,
+    stop: input 'src logic,
+    ra: output 'src logic,
+    rb: output 'src logic,
+    take: input 'dst logic,
+    valid: output 'dst logic,
+    data: output 'dst logic<8>,
+    tag: output 'dst logic<6>,
+    error: output 'dst logic,
+    last: output 'dst logic,
+) {
+    struct Entry {
+        data: logic<8>,
+        tag: logic<6>,
+        error: logic,
+        last: logic,
+    }
+
+    var src_up: 'src logic<2>;
+    var dst_up: 'dst logic<2>;
+    var dst_seen: 'src logic<2>;
+    var src_seen: 'dst logic<2>;
+    var wr_gray: 'src logic<2>;
+    var rd_gray: 'dst logic<2>;
+    var rd_meta: 'src logic<2>;
+    var rd_sync: 'src logic<2>;
+    var wr_meta: 'dst logic<2>;
+    var wr_sync: 'dst logic<2>;
+    var slot0: 'src Entry;
+    var slot1: 'src Entry;
+
+    // Only reset, first-stage synchronizer inputs and the two stable slots cross.
+    var src_rst: 'src reset_async_low;
+    var dst_rst: 'dst reset_async_low;
+    var dst_up_in: 'src logic;
+    var src_up_in: 'dst logic;
+    var rd_in: 'src logic<2>;
+    var wr_in: 'dst logic<2>;
+    var slot0_in: 'dst Entry;
+    var slot1_in: 'dst Entry;
+    unsafe (cdc) {
+        assign src_rst = rst_n;
+        assign dst_rst = rst_n;
+        assign dst_up_in = dst_up[1];
+        assign src_up_in = src_up[1];
+        assign rd_in = rd_gray;
+        assign wr_in = wr_gray;
+        assign slot0_in = slot0;
+        assign slot1_in = slot1;
+    }
+
+    var buf_a: 'src Entry;
+    var buf_b: 'src Entry;
+    var pipe: 'src Entry;
+    var full_a: 'src logic;
+    var full_b: 'src logic;
+    var prefer_b: 'src logic;
+    var pipe_full: 'src logic;
+
+    // Two-bit Gray sequence 00,01,11,10: opposite positions differ in both bits.
+    let wr_addr: 'src logic = ^wr_gray;
+    let wr_ready: 'src logic = dst_seen[1] && wr_gray != ~rd_sync;
+    let write: 'src logic = pipe_full && wr_ready;
+    let pick_b: 'src logic = full_b && (!full_a || prefer_b);
+    let pending: 'src logic = full_a || full_b;
+    let load: 'src logic = pending && !stop && (!pipe_full || wr_ready);
+    assign ra = !full_a || (load && !pick_b);
+    assign rb = !full_b || (load && pick_b);
+
+    always_ff (clk_src, src_rst) {
+        if_reset {
+            src_up = '0;
+            dst_seen = '0;
+            rd_meta = '0;
+            rd_sync = '0;
+            wr_gray = '0;
+            full_a = 0;
+            full_b = 0;
+            prefer_b = 0;
+            pipe_full = 0;
+            buf_a = '0;
+            buf_b = '0;
+            pipe = '0;
+            slot0 = '0;
+            slot1 = '0;
+        } else {
+            src_up = {src_up[0], 1'b1};
+            if src_up[1] {
+                dst_seen = {dst_seen[0], dst_up_in};
+                rd_meta = rd_in;
+                rd_sync = rd_meta;
+
+                if ra {
+                    full_a = va;
+                    if va {
+                        buf_a.data = a_data;
+                        buf_a.tag = a_tag;
+                        buf_a.error = a_error;
+                        buf_a.last = a_last;
+                    }
+                }
+                if rb {
+                    full_b = vb;
+                    if vb {
+                        buf_b.data = b_data;
+                        buf_b.tag = b_tag;
+                        buf_b.error = b_error;
+                        buf_b.last = b_last;
+                    }
+                }
+                if pending {
+                    prefer_b = if load ? !pick_b : pick_b;
+                }
+                if load {
+                    pipe = if pick_b ? buf_b : buf_a;
+                    pipe_full = 1;
+                } else if write {
+                    pipe_full = 0;
+                }
+                if write {
+                    if wr_addr {
+                        slot1 = pipe;
+                    } else {
+                        slot0 = pipe;
+                    }
+                    wr_gray = {wr_gray[0], ~wr_gray[1]};
+                }
+            }
+        }
+    }
+
+    var head: 'dst Entry;
+    var tail: 'dst Entry;
+    var used: 'dst logic<2>;
+    let rd_addr: 'dst logic = ^rd_gray;
+    let front: 'dst Entry = if rd_addr ? slot1_in : slot0_in;
+    let available: 'dst logic = src_seen[1] && rd_gray != wr_sync;
+    let pop: 'dst logic = valid && take;
+    let push: 'dst logic = available && (used != 2 || pop);
+    let retained: 'dst logic<2> = used - pop;
+    assign valid = used != 0;
+    assign data = if valid ? head.data : '0;
+    assign tag = if valid ? head.tag : '0;
+    assign error = if valid ? head.error : '0;
+    assign last = if valid ? head.last : '0;
+
+    always_ff (clk_dst, dst_rst) {
+        if_reset {
+            dst_up = '0;
+            src_seen = '0;
+            wr_meta = '0;
+            wr_sync = '0;
+            rd_gray = '0;
+            used = '0;
+            head = '0;
+            tail = '0;
+        } else {
+            dst_up = {dst_up[0], 1'b1};
+            if dst_up[1] {
+                src_seen = {src_seen[0], src_up_in};
+                wr_meta = wr_in;
+                wr_sync = wr_meta;
+
+                used = retained + push;
+                if push {
+                    rd_gray = {rd_gray[0], ~rd_gray[1]};
+                }
+                if pop && used == 2 {
+                    head = tail;
+                } else if push && retained == 0 {
+                    head = front;
+                }
+                if push && retained == 1 {
+                    tail = front;
+                }
+            }
+        }
+    }
+}
