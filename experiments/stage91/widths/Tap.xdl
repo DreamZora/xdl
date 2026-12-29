@@ -1,0 +1,7 @@
+module Tap[W: pos = 4, N: pos = 1](in data_in: uint[W], out q: uint[N])
+    where N <= W
+    @verified(W == 4, N >= 1, N <= 2)
+    @verified(W == 31, N == 9)
+{
+    drive q = slice(data_in, N - 1, 0)
+}

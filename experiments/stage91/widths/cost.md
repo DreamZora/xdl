@@ -1,6 +1,6 @@
 # 参数化标准库的逐位与综合对照
 
-[正式源码](../../../stdlib/std/)改动见 `ad0f7a13`。[归档](cost.json)使用程序 `5666d15f`，独立基线为 1.0.1 发行包内程序 `a6eafa8a`。两边都按逐位预期核对解释执行和四种实际输出综合前后共九条路径。每个参数点比较 Verilog、SystemVerilog、字级和门级 RTLIL 的综合单元、深度、触发器和适用的 ready 路径，四种结果全部相等才记录一份。计数来自 Yosys 0.52 的 `synth -flatten -noabc`，Icarus 12.0 回放。没有测器件映射、频率或 ORC。
+[正式源码](../../../stdlib/std/)改动见 `ad0f7a13`。[归档](cost.json)使用程序 `665d8a11`，独立基线为 1.0.1 发行包内程序 `a6eafa8a`。两边都按逐位预期核对解释执行和四种实际输出综合前后共九条路径。每个参数点比较 Verilog、SystemVerilog、字级和门级 RTLIL 的综合单元、深度、触发器和适用的 ready 路径，四种结果全部相等才记录一份。计数来自 Yosys 0.52 的 `synth -flatten -noabc`，Icarus 12.0 回放。没有测器件映射、频率或 ORC。
 
 37 组参数共 42,506 条输入或事件，包含已知与部分未知。每种输入只计一次。1.0.1 正式库的 20 组和同修订下实验库的 10 组共 35,383 条，在对应原程序和源码上逐组复核，综合成本全部保持。另 7 组没有旧实现可比。新程序只有在原 20 组之外才发出一条 `N_UNVERIFIED_PARAMS`。本次抽样未扩大声明覆盖范围。
 
@@ -16,7 +16,7 @@
 从仓库根复测需完整 Git 历史及 `v1.0.1` 标签。离线测试核对来源、向量、反例与归档，完整回放另需上述工具和发布包内的程序。基线另放时可传 `--baseline`。复测会报告工具身份变化，候选程序更新后仍逐项复核实际行为与成本。
 
 ```sh
-python3 -m unittest experiments.stage91.widths.cost_test
+python3 -m unittest experiments.stage91.widths.test_cost
 source target/p38/env.sh
-python3 -m experiments.stage91.widths.cost --compiler target/stage91/current/release/xdl
+python3 -m experiments.stage91.widths.cost --compiler target/release/xdl
 ```

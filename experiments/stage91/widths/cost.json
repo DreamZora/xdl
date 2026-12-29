@@ -408,7 +408,7 @@
   },
   "tools": {
     "baseline": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
-    "candidate": "5666d15f5f2ba15842fc53ed58b2eae889a1b2907c684ab6748cb89234bdb44f",
+    "candidate": "665d8a113b1c71ef988eb7d75f81fde9f7f0fb46b40ec4e7d70d7abc9e4d197e",
     "iverilog": "Icarus Verilog version 12.0 (stable) ()",
     "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
   }
