@@ -59,3 +59,23 @@ class Supplemental(unittest.TestCase):
         self.assertTrue(thirty([[100, 106, 100]]*30)["risk"])
         with self.assertRaises(ValueError):
             thirty(values[:6])
+
+
+class Direction(unittest.TestCase):
+    def test_require_all_windows_and_both_clocks(self):
+        from ...stage88release.review import metric
+        from .review import direction
+
+        def measured(case):
+            return metric(case), case
+
+        equal = measured([[100, 100, 100]]*6)
+        fast = measured([[100, 92, 100]]*6)
+        slow = measured([[100, 111, 100]]*6)
+        few = measured([[100, 111, 100]]*4 + [[100, 100, 100]]*2)
+        self.assertEqual(direction([fast]*4), "faster")
+        self.assertFalse(fast[0]["equivalent"])
+        self.assertEqual(direction([slow]*4), "slower")
+        self.assertEqual(direction([equal]*4), "equivalent")
+        self.assertEqual(direction([fast]*3+[slow]), "uncertain")
+        self.assertEqual(direction([slow]*3+[few]), "uncertain")

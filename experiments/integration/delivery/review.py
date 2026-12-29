@@ -59,20 +59,38 @@ def thirty(values):
                 tail=p["B"][1] > max(p["A"][1], p["R"][1]) * max(1.10, noise))
 
 
+def direction(observations):
+    """Keep the original equivalence decision separate from a consistent change in speed."""
+    require(len(observations) == 4, "expected two metrics in two windows")
+    if all(m["faster"] for m, _ in observations):
+        return "faster"
+    if all(m["equivalent"] for m, _ in observations):
+        return "equivalent"
+    if all(m["noise"] <= 1.10 and m["ratio"] > max(1.05, m["noise"])
+           and min(m["references"]) > 1 and sum(b > max(a, r) for a, b, r in values) >= 5
+           for m, values in observations):
+        return "slower"
+    return "uncertain"
+
+
 def summarize(pair, mode, rss):
     env = [assess(row, mode, i) for i, row in enumerate(pair)]
     subset = dict(rss, runs={k: rss["runs"][k] for k in KEYS[mode]})
     with patch.object(original, "KEYS", KEYS[mode]):
         result = original.summarize(list(map(primary, pair)), subset, rss["controls"])
-    stops, extra = {}, {}
+    stops, extra, directions = {}, {}, {}
     for key, tests in result["decisions"].items():
         for name, item in tests.items():
             reasons = item["stop"].copy()
             label = f"{key}/{name}"
+            phases = groups(mode)[name]
+            directions[label] = direction([
+                (w["results"][key][name][field], matrix(r["runs"][key][:6], phases, field))
+                for w, r in zip(result["windows"], pair) for field in original.METRICS
+            ])
             if mode == "map":
                 extra[label] = {}
                 for field in original.METRICS:
-                    phases = groups(mode)[name]
                     both = [thirty(matrix(r["runs"][key], phases, field)) for r in pair]
                     extra[label][field] = both
                     if any(v["risk"] for v in both):
@@ -82,7 +100,7 @@ def summarize(pair, mode, rss):
             if reasons:
                 stops[label] = reasons
     return dict(quiet=all(w["quiet"] for w in env), environment=env, original=result,
-                supplemental=extra, stops=stops)
+                supplemental=extra, stops=stops, directions=directions)
 
 
 def review(root):
@@ -122,7 +140,8 @@ def inspect(root, *, write=False):
         save(target, report)
     require(read(target) == report, "stale summary")
     return dict(memory=report["memory_stops"], **{
-        mode: dict(selected=v["selected"], passed=v["passed"], stops=[g["stops"] for g in v["groups"]])
+        mode: dict(selected=v["selected"], passed=v["passed"], stops=[g["stops"] for g in v["groups"]],
+                   directions=v["groups"][v["selected"]-1]["directions"] if v["selected"] else None)
         for mode, v in report["paths"].items()})
 
 
