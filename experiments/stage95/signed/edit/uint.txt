@@ -1,0 +1,1 @@
+本题用 uint 显式处理所有补码位型。smul(uint[A],uint[B]) 得 uint[A+B]，uint 比较始终按无符号数排序，输出到 code 无须转换。

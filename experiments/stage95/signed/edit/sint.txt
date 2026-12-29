@@ -1,0 +1,1 @@
+本题用 sint 保留所有补码数的符号。smul(sint[A],sint[B]) 得 sint[A+B]，sint 比较始终按补码数排序，输出到 code 用 as_uint(x) 同宽转换。

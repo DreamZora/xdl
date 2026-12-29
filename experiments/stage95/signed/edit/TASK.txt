@@ -1,0 +1,8 @@
+为组合模块 limit_drive 加可编程限幅。保留参数、端口及直到 drive raw = full 为止的源码，只改其后到右花括号前的内容。只写 let 和 drive，沿用模板的类型体系，几项输出都必须驱动一次。A、B 均为正数，可不同，也可取 1。
+
+reading 和 gain 是 A、B 位补码。full 是 smul 算出的 A+B 位补码全积。minimum、maximum、raw、command 也按 A+B 位补码解释。无论边界如何，raw 始终等于 full。
+- minimum <= maximum 时，fault=0。将 full 限制在闭区间 [minimum, maximum] 得到 command；只有当 full 严格越界时 clipped=1，否则为 0。
+- minimum > maximum 时，fault=1，command=0，clipped=0。
+- code 始终是 command 的原始 A+B 位无符号编码，不取绝对值。
+
+XDL 速查：let 名 = 表达式，先定义后使用；drive 输出名 = 表达式。比较两边同型，< <= > >= == != 返回 bit。! 为逻辑非，& | ^ 可对 bit 做与、或、异或。c ? a : b 要求条件是 bit，两支同型。0 可由同型分支或目标定宽。bit_at(x,i) 取第 i 位为 bit，最低位编号 0，索引是静态自然数表达式。禁止外部库、生成器和额外模块。
