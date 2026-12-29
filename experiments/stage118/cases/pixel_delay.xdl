@@ -1,0 +1,21 @@
+// The corrected optical sample and its strobe must stay aligned.
+module pixel_delay(
+    in clk: clock, in rst: bit, in clear: bit,
+    in good: bit, in code: uint[5],
+    out pixel: uint[5], out valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg seen: bit = 0
+        reg active: bit = 0
+        reg captured: uint[5] = 0
+        reg aligned: uint[5] = 0
+
+        next seen = !clear & good
+        next active = !clear & seen
+        next captured = (!clear & good) ? code : 0
+        next aligned = clear ? 0 : captured
+
+        drive pixel = active ? aligned : 0
+        drive valid = active
+    }
+}

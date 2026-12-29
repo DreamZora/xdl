@@ -1,0 +1,30 @@
+// Two dispatch tickets. When full the oldest may leave on the same
+// edge that a new ticket takes its slot. clear cancels both slots.
+module dispatch(
+    in clk: clock, in rst: bit, in clear: bit,
+    in issue: bit, in issue_id: uint[4], in grant: bit,
+    out accepted: bit, out offered: bit, out retired: bit, out retire_id: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg rp: bit = 0
+        reg wp: bit = 0
+        reg count: uint[2] = 0
+        reg left: uint[4] = 0
+        reg right: uint[4] = 0
+        let live = !clear & (count != 0)
+        let pull = live & grant
+        let push = !clear & issue & ((count != 2) | pull)
+        let front = rp ? right : left
+
+        next rp = clear ? 0 : rp ^ pull
+        next wp = clear ? 0 : wp ^ push
+        next count = clear ? 0 : (push == pull ? count : (push ? count +% 1 : count -% 1))
+        next left = (push & !wp) ? issue_id : left
+        next right = (push & wp) ? issue_id : right
+
+        drive accepted = push
+        drive offered = live
+        drive retired = pull
+        drive retire_id = live ? front : 0
+    }
+}

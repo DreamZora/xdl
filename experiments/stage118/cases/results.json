@@ -1,0 +1,572 @@
+{
+  "optical": {
+    "ports": {
+      "pixel": 5,
+      "valid": 1
+    },
+    "observations_per_path": 8209,
+    "raw": [
+      "gates",
+      "rtlil",
+      "sv",
+      "v"
+    ],
+    "synthesized": [
+      "gates",
+      "rtlil",
+      "sv",
+      "v"
+    ]
+  },
+  "dispatch": {
+    "ports": {
+      "accepted": 1,
+      "offered": 1,
+      "retire_id": 4,
+      "retired": 1
+    },
+    "observations_per_path": 2903,
+    "raw": [
+      "gates",
+      "rtlil",
+      "sv",
+      "v"
+    ],
+    "synthesized": [
+      "gates",
+      "rtlil",
+      "sv",
+      "v"
+    ]
+  },
+  "delay": {
+    "status": "sampled",
+    "first": null,
+    "triggered": 2054,
+    "checked": 2050,
+    "cancelled": 4,
+    "pending": []
+  },
+  "mark": {
+    "status": "sampled",
+    "first": null,
+    "triggered": 4102,
+    "checked": 4096
+  },
+  "order": {
+    "status": "sampled",
+    "first": null,
+    "accepted": 726,
+    "delivered": 722,
+    "cancelled": 4,
+    "peak": 2,
+    "pending": []
+  },
+  "hold": {
+    "status": "sampled",
+    "first": null,
+    "triggered": 483,
+    "checked": 481,
+    "cancelled": 2,
+    "pending": []
+  },
+  "refill": {
+    "status": "covered",
+    "hits": 240,
+    "first_hit": 15,
+    "first": null
+  },
+  "prefixes": {
+    "no_pixel": {
+      "status": "not_triggered",
+      "first": null,
+      "triggered": 0,
+      "checked": 0,
+      "cancelled": 0,
+      "pending": []
+    },
+    "waiting_pixel": {
+      "status": "pending",
+      "first": null,
+      "triggered": 1,
+      "checked": 0,
+      "cancelled": 0,
+      "pending": [
+        2
+      ]
+    },
+    "rolling": {
+      "status": "sampled",
+      "first": null,
+      "triggered": 3,
+      "checked": 1
+    },
+    "idle": {
+      "status": "not_triggered",
+      "first": null,
+      "accepted": 0,
+      "delivered": 0,
+      "cancelled": 0,
+      "peak": 0,
+      "pending": []
+    },
+    "stall": {
+      "status": "pending",
+      "first": null,
+      "triggered": 1,
+      "checked": 0,
+      "cancelled": 0,
+      "pending": [
+        3
+      ]
+    },
+    "remaining": {
+      "status": "pending",
+      "first": null,
+      "accepted": 2,
+      "delivered": 1,
+      "cancelled": 0,
+      "peak": 2,
+      "pending": [
+        9
+      ]
+    },
+    "no_refill": {
+      "status": "not_triggered",
+      "hits": 0,
+      "first_hit": null,
+      "first": null
+    }
+  },
+  "deadline_only": {
+    "status": "sampled",
+    "first": null,
+    "triggered": 2,
+    "fulfilled": 2,
+    "cancelled": 0,
+    "premise_lost": 0,
+    "pending": []
+  },
+  "first": {
+    "skip": {
+      "sample": 4,
+      "triggered_at": 2,
+      "phase": "before",
+      "signal": "pixel",
+      "expected": 3,
+      "actual": 10,
+      "reason": "past"
+    },
+    "swapped": {
+      "sample": 4,
+      "triggered_at": 2,
+      "phase": "before",
+      "signal": "retire_id",
+      "expected": 3,
+      "actual": 9,
+      "reason": "order"
+    },
+    "noisy": {
+      "sample": 4,
+      "triggered_at": 3,
+      "phase": "before",
+      "signal": "retire_id",
+      "expected": 9,
+      "actual": 3,
+      "reason": "stable"
+    },
+    "lost": {
+      "sample": 6,
+      "triggered_at": 3,
+      "phase": "before",
+      "signal": "retire_id",
+      "expected": 9,
+      "actual": null,
+      "reason": "deadline"
+    }
+  },
+  "formal": {
+    "delay": {
+      "sv": {
+        "correct": "proved",
+        "inputs": [
+          {
+            "clear": 1,
+            "code": 0,
+            "good": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "code": 16,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 9,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 16,
+            "good": 1,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 2,
+          "phase": "before",
+          "signal": "pixel",
+          "expected": 16,
+          "actual": 9,
+          "reason": "past"
+        },
+        "source": "pixel_delay.aligned",
+        "restored": "pending"
+      },
+      "v": {
+        "correct": "proved",
+        "inputs": [
+          {
+            "clear": 1,
+            "code": 0,
+            "good": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "code": 16,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 9,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 16,
+            "good": 1,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 2,
+          "phase": "before",
+          "signal": "pixel",
+          "expected": 16,
+          "actual": 9,
+          "reason": "past"
+        },
+        "source": "pixel_delay.aligned",
+        "restored": "pending"
+      },
+      "rtlil": {
+        "correct": "proved",
+        "inputs": [
+          {
+            "clear": 0,
+            "code": 0,
+            "good": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "code": 10,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 1,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 14,
+            "good": 0,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 2,
+          "phase": "before",
+          "signal": "pixel",
+          "expected": 10,
+          "actual": 1,
+          "reason": "past"
+        },
+        "source": "pixel_delay.aligned",
+        "restored": "pending"
+      },
+      "gates": {
+        "correct": "proved",
+        "inputs": [
+          {
+            "clear": 0,
+            "code": 0,
+            "good": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "code": 10,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 5,
+            "good": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "code": 24,
+            "good": 1,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 2,
+          "phase": "before",
+          "signal": "pixel",
+          "expected": 10,
+          "actual": 5,
+          "reason": "past"
+        },
+        "source": "pixel_delay.aligned",
+        "restored": "pending"
+      }
+    },
+    "hold": {
+      "sv": {
+        "correct": "bounded",
+        "inputs": [
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 0,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 15,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 1,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 4,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 1,
+            "issue_id": 0,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 0,
+            "issue_id": 9,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 8,
+          "triggered_at": 7,
+          "phase": "before",
+          "signal": "retire_id",
+          "expected": 9,
+          "actual": 0,
+          "reason": "stable"
+        },
+        "source": "dispatch.retire_id",
+        "restored": "sampled"
+      },
+      "v": {
+        "correct": "bounded",
+        "inputs": [
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 0,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 1,
+            "issue_id": 5,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 1,
+            "issue_id": 6,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 3,
+          "phase": "before",
+          "signal": "retire_id",
+          "expected": 5,
+          "actual": 6,
+          "reason": "stable"
+        },
+        "source": "dispatch.retire_id",
+        "restored": "pending"
+      },
+      "rtlil": {
+        "correct": "bounded",
+        "inputs": [
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 3,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 1,
+            "issue_id": 3,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 3,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 3,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 6,
+          "triggered_at": 5,
+          "phase": "before",
+          "signal": "retire_id",
+          "expected": 0,
+          "actual": 3,
+          "reason": "stable"
+        },
+        "source": "dispatch.retire_id",
+        "restored": "sampled"
+      },
+      "gates": {
+        "correct": "bounded",
+        "inputs": [
+          {
+            "clear": 1,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 0,
+            "rst": 1
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 1,
+            "issue_id": 0,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 0,
+            "issue": 1,
+            "issue_id": 1,
+            "rst": 0
+          },
+          {
+            "clear": 0,
+            "grant": 1,
+            "issue": 0,
+            "issue_id": 9,
+            "rst": 0
+          }
+        ],
+        "first": {
+          "sample": 4,
+          "triggered_at": 3,
+          "phase": "before",
+          "signal": "retire_id",
+          "expected": 1,
+          "actual": 0,
+          "reason": "stable"
+        },
+        "source": "dispatch.retire_id",
+        "restored": "sampled"
+      }
+    }
+  }
+}
