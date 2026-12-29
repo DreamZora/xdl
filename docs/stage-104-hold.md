@@ -2,7 +2,7 @@
 
 **有符号候选首次迁移通过。** 校准子模块把两项补码量相加，父模块接收多一位的结果，保存跨拍历史并比较阈值。把修正量误传成相同位宽的无符号值，编译器在父模块实参处拒绝。两份独立修改首稿也都通过，生成硬件的成本则有区别。
 
-[预登记](../experiments/iteration/README.md) `77f902d1`，开发基线 `b9e43c1a`，冻结候选 `b2a5c61f`。详细输入、故障、独立整数参考和修改题在冻结前隔离，揭示与两份首稿见 `5bf638a7`。下述任务现在只能用作回归。见[复跑命令](../experiments/stage104hold/README.md#复跑)与[分档结果](../experiments/stage104hold/results.json)。
+[预登记](../experiments/iteration/README.md) `77f902d1`，开发基线 `b9e43c1a`，冻结候选 `b2a5c61f`。详细输入、故障、独立整数参考和修改题在冻结前隔离，揭示与两份首稿见 `1b0c05f7`。下述任务现在只能用作回归。见[复跑命令](../experiments/stage104hold/README.md#复跑)与[分档结果](../experiments/stage104hold/results.json)。
 
 ## 先检查从负数跨到零
 

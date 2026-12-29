@@ -2,7 +2,7 @@
 
 **三种错误需要不同的检查。** 3×5 的座次表转置后仍然有 60 位，必须核对坐标与输出值。把同宽的两个岗位接反，需要写明预期来源。人员记录与班次枚举即使都是 4 位，也可在类型检查时拒绝混用。
 
-[预登记](../experiments/iteration/README.md) `77f902d1` 先于布局 `8356f5be`、接线 `cbf13dcd` 和类型绑定器 `13857336` 的冻结。独立出题者在查阅这些实现前分别保存了[题面](../experiments/iteration/shape/sealed/tasks.md)和[独立预期](../experiments/iteration/shape/sealed/oracle.py)。布局候选提交时间比详细输入文件的保存时间早 16 秒；此前的登记仅覆盖场景和判据摘要。三项都在取得冻结修订后才接入。本轮使用开发基线 `b9e43c1a` 的默认 release 解释器和编译器。收卷后在 `9e78c0fb` 公开材料。
+[预登记](../experiments/iteration/README.md) `77f902d1` 先于布局 `8356f5be`、接线 `cbf13dcd` 和类型绑定器 `13857336` 的冻结。独立出题者在查阅这些实现前分别保存了[题面](../experiments/iteration/shape/sealed/tasks.md)和[独立预期](../experiments/iteration/shape/sealed/oracle.py)。布局候选提交时间比详细输入文件的保存时间早 16 秒；此前的登记仅覆盖场景和判据摘要。三项都在取得冻结修订后才接入。本轮使用开发基线 `b9e43c1a` 的默认 release 解释器和编译器。收卷后在 `7ce8f494` 公开材料。
 
 ## 第三轮：分别核对坐标、来源和载荷身份
 

@@ -9,7 +9,7 @@
 
 ## 复测
 
-工具变更见 `924f2daa`、`4997dd48`、`5da0a09b`。用开发候选 `b2a5c61f` 的默认 release 验证。需要 Python 3.11+，在仓库根运行：
+工具变更见 `924f2daa`、`4997dd48`、`b80baecd`。用开发候选 `b2a5c61f` 的默认 release 验证。需要 Python 3.11+，在仓库根运行：
 
 ```sh
 cargo build --release --locked --bin xdl

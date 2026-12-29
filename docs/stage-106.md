@@ -59,7 +59,7 @@ python3 -m xdl_tools wiring check experiments/stage106/inspection.json \
 
 ## 故障与硬件对照
 
-[双通道判据](../experiments/stage106/ports/README.md)为 `d22ada18`，工具冻结于 `cbf13dcd`，[逐项结果](../experiments/stage106/ports/results.json)为 `a91ac498`。编译器基线 `b9e43c1a`，有符号候选亦复现同一份结果。下表区分编译错误、工程意图和行为首差。
+[双通道判据](../experiments/stage106/ports/README.md)为 `d22ada18`，工具冻结于 `cbf13dcd`，[逐项结果](../experiments/stage106/ports/results.json)为 `75d85f3d`。编译器基线 `b9e43c1a`，有符号候选亦复现同一份结果。下表区分编译错误、工程意图和行为首差。
 
 | 改动 | 最先定位的位置 | 与直连预期的首差 |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ python3 -m xdl_tools wiring check experiments/stage106/inspection.json \
 
 [岗位交接与去皮称重](stage-105-107-hold.md)独立验证的是 `origin`。前者 512 组，调换两个中间量的来源后，直接检查仍通过，新检查追到第 5 行的错误来源。第 3 组的当值人员编号应为 0、实得 1。后者两份独立首稿各通过 128 组，硬件相同，不能由单次修改判断效率。`links` 的依据是前述公开工程，两项功能均留在可选工具层。
 
-在公开压测中，`cbf13dcd` 递归追查 600 个连续别名时耗尽了 Python 调用栈。`1ebd4842` 改为逐层核对，保留各层直接引用与位置。[链式回归](../experiments/stage106/test_links.py)检查全部 600 层，再改动第一个绑定，错误定位到 `tmp[0]`。用[有符号候选](stage-104.md) `b2a5c61f` 复核 11 个测试、双通道与双时钟报告，以及独立迁移的三份工程和六份修改。结果与归档一致，复跑不计为新作答。
+在公开压测中，`cbf13dcd` 递归追查 600 个连续别名时耗尽了 Python 调用栈。`8ec14ffa` 改为逐层核对，保留各层直接引用与位置。[链式回归](../experiments/stage106/test_links.py)检查全部 600 层，再改动第一个绑定，错误定位到 `tmp[0]`。用[有符号候选](stage-104.md) `b2a5c61f` 复核 11 个测试、双通道与双时钟报告，以及独立迁移的三份工程和六份修改。结果与归档一致，复跑不计为新作答。
 
 ## 复测
 
