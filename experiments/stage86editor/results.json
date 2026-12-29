@@ -1,0 +1,1405 @@
+{
+  "checks": {
+    "86e": "ea2131c8e47f52119bcdc9b12d7d3efe995a80a9fd4227a9b6830d332c70eb07",
+    "86f": "ea2131c8e47f52119bcdc9b12d7d3efe995a80a9fd4227a9b6830d332c70eb07",
+    "rc2": "ea2131c8e47f52119bcdc9b12d7d3efe995a80a9fd4227a9b6830d332c70eb07"
+  },
+  "programs": {
+    "86e": "f09eac1ea88f093caface50cbc6ab5ed1c844c21cd286590ea072cc9f4054bc0",
+    "86f": "1e31f43ea739fcf2e6eea2cd45b25b5cda7b32a001c3ed351375e23ef5d14c8d",
+    "rc2": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+  },
+  "shared": {
+    "history": [
+      {
+        "artifacts": {
+          "ir": "514997ce53fcb6d6f1b1c4183dc1d65d0a80b16750d179148ab17574c25b3d42",
+          "netmap": "90fa86e3031f2d6bf7972fa6393d93bb4221d4e39a5e0b4c2659796482d7288b",
+          "source-graph": "8f95f420ff0a277fa4bff911e014809b71a9b534c1b05ded91d8d8a3c8ad5c7d",
+          "sv": "dbbe62a1924623ebd63d038132bb23e9c413267416f100aba0e496d2f24d5226",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "826fd00c8f4805265c9f0eecc1d5b3396cfc973ec81fdb6c4b9829c7c3153f53"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "basic$ops$$Add",
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "common$pack$$Join",
+            "PipeAdd"
+          ],
+          "reused": [],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054"
+        },
+        "live": "74cdf4546e494cff6c4f4a096a30b55ddecf8ad50fe8f81dede12700a5214839",
+        "name": "initial",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 1
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": null,
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c"
+        },
+        "saved": "74cdf4546e494cff6c4f4a096a30b55ddecf8ad50fe8f81dede12700a5214839",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      },
+      {
+        "artifacts": {
+          "ir": "514997ce53fcb6d6f1b1c4183dc1d65d0a80b16750d179148ab17574c25b3d42",
+          "netmap": "90fa86e3031f2d6bf7972fa6393d93bb4221d4e39a5e0b4c2659796482d7288b",
+          "source-graph": "8f95f420ff0a277fa4bff911e014809b71a9b534c1b05ded91d8d8a3c8ad5c7d",
+          "sv": "dbbe62a1924623ebd63d038132bb23e9c413267416f100aba0e496d2f24d5226",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "826fd00c8f4805265c9f0eecc1d5b3396cfc973ec81fdb6c4b9829c7c3153f53"
+        },
+        "cache": {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": [
+            "basic$ops$$Add",
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "common$pack$$Join",
+            "PipeAdd"
+          ],
+          "timing_rebound": false
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054"
+        },
+        "live": "73402d98872e81bd1b84565b71c9f15bf8d2b675edefdab7dc7bdf6a203fe780",
+        "name": "repeat",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 2
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": null,
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c"
+        },
+        "saved": "74cdf4546e494cff6c4f4a096a30b55ddecf8ad50fe8f81dede12700a5214839",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      },
+      {
+        "error": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "PipeAdd.narrow.op.add.cell",
+          "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 36,
+            "end_column": 43,
+            "file": "lib/Leaf.xdl",
+            "line": 4
+          },
+          "secondary": {
+            "column": 30,
+            "end_column": 31,
+            "file": "normal/Add.xdl",
+            "line": 1
+          }
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "b231d5c992492625e42c172354c3edad6b8bc9d25f8779f1889c856fb1730f8f"
+        },
+        "live": "932e8d9649988fa8f8f3c72ed5e1365b2f93287c636368a26c873e248624fb24",
+        "name": "missing",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [
+              {
+                "code": "E_NAME",
+                "data": {
+                  "instance": "PipeAdd.narrow.op.add.cell",
+                  "params": {}
+                },
+                "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+                "range": {
+                  "end": {
+                    "character": 42,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 35,
+                    "line": 3
+                  }
+                },
+                "relatedInformation": [
+                  {
+                    "location": {
+                      "range": {
+                        "end": {
+                          "character": 30,
+                          "line": 0
+                        },
+                        "start": {
+                          "character": 29,
+                          "line": 0
+                        }
+                      },
+                      "uri": "normal/Add.xdl"
+                    },
+                    "message": "Related source"
+                  }
+                ],
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "lib/Leaf.xdl",
+            "version": 3
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_NAME",
+            "event": null,
+            "instance": "Upper.op.add.cell",
+            "message": "unknown or unreadable value missing for cell.b at ../normal/Add.xdl:1:30 binding Upper.op.add.cell to basic$ops$$Add (../normal/Add.xdl:1:8) in common$math$$Leaf {} in instance Upper.op.add called from ../lib/Sum.xdl:2:10",
+            "params": {},
+            "primary": {
+              "column": 36,
+              "end_column": 43,
+              "file": "../lib/Leaf.xdl",
+              "line": 4
+            },
+            "secondary": {
+              "column": 30,
+              "end_column": 31,
+              "file": "../normal/Add.xdl",
+              "line": 1
+            }
+          }
+        },
+        "saved": "932e8d9649988fa8f8f3c72ed5e1365b2f93287c636368a26c873e248624fb24"
+      },
+      {
+        "error": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "PipeAdd.narrow.op.add.cell",
+          "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 36,
+            "end_column": 43,
+            "file": "lib/Leaf.xdl",
+            "line": 5
+          },
+          "secondary": {
+            "column": 30,
+            "end_column": 31,
+            "file": "normal/Add.xdl",
+            "line": 1
+          }
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "4b3bb121a081ae0b49b19dd825a28ffd3741895c843868d1021e41e0fc9375b5"
+        },
+        "live": "4aac6edab4af2c1bd1c3ac11a3ba49893875d03368bed40ad71f63b3a3fd6747",
+        "name": "moved_error",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [
+              {
+                "code": "E_NAME",
+                "data": {
+                  "instance": "PipeAdd.narrow.op.add.cell",
+                  "params": {}
+                },
+                "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+                "range": {
+                  "end": {
+                    "character": 42,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 35,
+                    "line": 4
+                  }
+                },
+                "relatedInformation": [
+                  {
+                    "location": {
+                      "range": {
+                        "end": {
+                          "character": 30,
+                          "line": 0
+                        },
+                        "start": {
+                          "character": 29,
+                          "line": 0
+                        }
+                      },
+                      "uri": "normal/Add.xdl"
+                    },
+                    "message": "Related source"
+                  }
+                ],
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "lib/Leaf.xdl",
+            "version": 4
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_NAME",
+            "event": null,
+            "instance": "Upper.op.add.cell",
+            "message": "unknown or unreadable value missing for cell.b at ../normal/Add.xdl:1:30 binding Upper.op.add.cell to basic$ops$$Add (../normal/Add.xdl:1:8) in common$math$$Leaf {} in instance Upper.op.add called from ../lib/Sum.xdl:2:10",
+            "params": {},
+            "primary": {
+              "column": 36,
+              "end_column": 43,
+              "file": "../lib/Leaf.xdl",
+              "line": 5
+            },
+            "secondary": {
+              "column": 30,
+              "end_column": 31,
+              "file": "../normal/Add.xdl",
+              "line": 1
+            }
+          }
+        },
+        "saved": "4aac6edab4af2c1bd1c3ac11a3ba49893875d03368bed40ad71f63b3a3fd6747"
+      },
+      {
+        "artifacts": {
+          "ir": "8be2975619f0c8f8f07c9b427542ea2f426d5416908e6c403a7545449d5392a0",
+          "netmap": "a4addea82a291b0faec0ba4b3135a984b903207dcd112f152e1bf4004fa18d75",
+          "source-graph": "c2b9f7287b3c7c5311375d9d7764e0640edba90418e80002a649dc5c9dd7381d",
+          "sv": "279107f57255a44a834f167484966eea0ab9c634d1f5b5f66bb1901a292c7a07",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "4fcbc14dfa13bb863ac1ee077ebb94e18b1ea0ba02901be962b522a338c9e6b9"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "92dc67707eb2e366c5f1550dfcf66550a093d74426bbe25e278ac359feb65d25"
+        },
+        "live": "51f8b2d1982881ef7e02ecdcccb0106f27ecb9ef013e1972af0e4e0b395c5247",
+        "name": "increment",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 5
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "33c9aac1e0bc713e93c5f832633115afc335ce6d099c2f64572fcf1f0099b940"
+        },
+        "saved": "1ec397f6c6d180b0dfb47237359efb8d7f832254d758d98ee9248f6bce631e50",
+        "trace": "1dbddffd47f3fbfbe30de3afda6379631293d5fc2c1e5acab119fd502d223e61"
+      },
+      {
+        "error": {
+          "code": "E_COMB_LOOP",
+          "event": null,
+          "instance": "PipeAdd.narrow.op.add",
+          "message": "combinational loop (reads from) -> PipeAdd.narrow.op.add.cell.wide (lib/Leaf.xdl:4:10) -> PipeAdd.narrow.op.add.cell.wide (normal/Add.xdl:1:46) -> PipeAdd.narrow.op.add.cell.a (normal/Add.xdl:1:15) -> PipeAdd.narrow.op.add.cell.a (lib/Leaf.xdl:4:29) -> PipeAdd.narrow.op.add.cell.wide (lib/Leaf.xdl:4:10) in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 10,
+            "end_column": 14,
+            "file": "lib/Leaf.xdl",
+            "line": 4
+          },
+          "secondary": {
+            "column": 46,
+            "end_column": 50,
+            "file": "normal/Add.xdl",
+            "line": 1
+          }
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "8de30419f75bf246950f17063d4b859eb62e2433f0eba3d89edc81539c2e06a3"
+        },
+        "live": "e5a023c8349fd8ed918359ace53b3a06457cf2a5b49ad260059cb1204398823c",
+        "name": "loop",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [
+              {
+                "code": "E_COMB_LOOP",
+                "data": {
+                  "instance": "PipeAdd.narrow.op.add",
+                  "params": {}
+                },
+                "message": "combinational loop (reads from) -> PipeAdd.narrow.op.add.cell.wide (lib/Leaf.xdl:4:10) -> PipeAdd.narrow.op.add.cell.wide (normal/Add.xdl:1:46) -> PipeAdd.narrow.op.add.cell.a (normal/Add.xdl:1:15) -> PipeAdd.narrow.op.add.cell.a (lib/Leaf.xdl:4:29) -> PipeAdd.narrow.op.add.cell.wide (lib/Leaf.xdl:4:10) in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 3
+                  }
+                },
+                "relatedInformation": [
+                  {
+                    "location": {
+                      "range": {
+                        "end": {
+                          "character": 49,
+                          "line": 0
+                        },
+                        "start": {
+                          "character": 45,
+                          "line": 0
+                        }
+                      },
+                      "uri": "normal/Add.xdl"
+                    },
+                    "message": "Related source"
+                  }
+                ],
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "lib/Leaf.xdl",
+            "version": 6
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_COMB_LOOP",
+            "event": null,
+            "instance": "Upper.op.add",
+            "message": "combinational loop (reads from) -> Upper.op.add.cell.wide (../lib/Leaf.xdl:4:10) -> Upper.op.add.cell.wide (../normal/Add.xdl:1:46) -> Upper.op.add.cell.a (../normal/Add.xdl:1:15) -> Upper.op.add.cell.a (../lib/Leaf.xdl:4:29) -> Upper.op.add.cell.wide (../lib/Leaf.xdl:4:10) in instance Upper.op.add called from ../lib/Sum.xdl:2:10",
+            "params": {},
+            "primary": {
+              "column": 10,
+              "end_column": 14,
+              "file": "../lib/Leaf.xdl",
+              "line": 4
+            },
+            "secondary": {
+              "column": 46,
+              "end_column": 50,
+              "file": "../normal/Add.xdl",
+              "line": 1
+            }
+          }
+        },
+        "saved": "e5a023c8349fd8ed918359ace53b3a06457cf2a5b49ad260059cb1204398823c"
+      },
+      {
+        "artifacts": {
+          "ir": "a20db0de467e4f1291805d37c1ded7f7a1fdd2334f1e12cfd7c76fe948bf5c5a",
+          "netmap": "5e3bb14c6c0b1de37520d97186df099665692aba5637c1a4a937fc7a09424fa5",
+          "source-graph": "df0bcd34001624f51a82a1a535c99298f35a3ffd39f7b64658b8e8c57920eca4",
+          "sv": "0ae91a4cf7aac0c03deb68f7381397d09850d3e7622008f368de24644fde7f48",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "0280b1010fd96d7fcfb1aaecdc29006eb08e8ec68072c266655875e33215eec7"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "25d8e6a0aec27929d7bdb6d999de34fe4688fbe25f7a62909fd7504e8cd65a44"
+        },
+        "live": "d7e91d9f4634bace2d04cefacf3fc4bf07d80f10ac8005f2a5487c995f0ba222",
+        "name": "invert_msb",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 7
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "843eec27e4f23063356631538e1fd831ddcdd3517afb98bdb5d455e1ff810a12"
+        },
+        "saved": "358c57cbc72c9927b623983886531f9ab680e1e1146a2083b24d8689bcc78ff7",
+        "trace": "f5a85c7733ca1e93ead2de522e3658f208e48292fd98e165d01e7384222d1ffe"
+      },
+      {
+        "artifacts": {
+          "ir": "168eb95851dbab01c2ee9919135c5598ba7ce20e2a80c6b9b425aae823d3ac43",
+          "netmap": "4e0c0d007542742f07368da02af9915f6176ef0a95d70a0e08547d80c5fbca99",
+          "source-graph": "d7e92862558dbdb764a613665a46d983cf7bfa9c54a2465d16e1973786eddd2f",
+          "sv": "7c0752ed1d49439bb2281954c94a9da1651bdee90c3e9ac62c2cc56b4e8b8f0f",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "07e2e39bbb50b67186192798cfc802cbb02bdc88ad4f81e11fefbcbd3eb7afe4"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "ff7126e239827345b4fef7cbfbe2509258950c7506dcba37d93d5daaae464b5b"
+        },
+        "live": "9b88775cbc0eb978e534c7da5a80c989fd93bbeb4e5801cc5ce9233e4d1dee21",
+        "name": "wrong_scope",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [
+              {
+                "code": "E_IMPORT",
+                "data": {
+                  "instance": null,
+                  "params": {}
+                },
+                "message": "high/xdl.toml [libraries] \u2014 unbound library common.pack",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 0
+                  }
+                },
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "lib/Leaf.xdl",
+            "version": 8
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_IMPORT",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": "Upper.xdl: --emit sources failed: ../lib/Leaf.xdl:1:8: E_IMPORT: unbound library common.pack. Supply --library common.pack=FILE (end column 19)"
+        },
+        "saved": "b53f89af9c1062a9cbb78f30435ba3d1259960f2a10692584cf9d3f12e4b8d4a",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      },
+      {
+        "artifacts": {
+          "ir": "a20db0de467e4f1291805d37c1ded7f7a1fdd2334f1e12cfd7c76fe948bf5c5a",
+          "netmap": "5e3bb14c6c0b1de37520d97186df099665692aba5637c1a4a937fc7a09424fa5",
+          "source-graph": "df0bcd34001624f51a82a1a535c99298f35a3ffd39f7b64658b8e8c57920eca4",
+          "sv": "0ae91a4cf7aac0c03deb68f7381397d09850d3e7622008f368de24644fde7f48",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "0280b1010fd96d7fcfb1aaecdc29006eb08e8ec68072c266655875e33215eec7"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "25d8e6a0aec27929d7bdb6d999de34fe4688fbe25f7a62909fd7504e8cd65a44"
+        },
+        "live": "d7e91d9f4634bace2d04cefacf3fc4bf07d80f10ac8005f2a5487c995f0ba222",
+        "name": "scope_repair",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 1
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 9
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "843eec27e4f23063356631538e1fd831ddcdd3517afb98bdb5d455e1ff810a12"
+        },
+        "saved": "358c57cbc72c9927b623983886531f9ab680e1e1146a2083b24d8689bcc78ff7",
+        "trace": "f5a85c7733ca1e93ead2de522e3658f208e48292fd98e165d01e7384222d1ffe"
+      },
+      {
+        "error": {
+          "code": "E_TIMING_TARGET",
+          "event": null,
+          "instance": "PipeAdd",
+          "message": "expected a data output port, got PipeAdd.missing",
+          "params": {},
+          "primary": {
+            "column": 12,
+            "end_column": 19,
+            "file": "io.xdlt",
+            "line": 5
+          },
+          "secondary": null
+        },
+        "inputs": {
+          "io.xdlt": "277f7ecf310d1dfa127c095027a7870325ffdfce68e0384d241d81aa55841384",
+          "lib/Leaf.xdl": "25d8e6a0aec27929d7bdb6d999de34fe4688fbe25f7a62909fd7504e8cd65a44"
+        },
+        "live": "86e0022056ac56e1c14609e58befc1b4c34541103a5f8e78b496a0ad2324454e",
+        "name": "timing",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [
+              {
+                "code": "E_TIMING_TARGET",
+                "data": {
+                  "instance": "PipeAdd",
+                  "params": {}
+                },
+                "message": "expected a data output port, got PipeAdd.missing",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 4
+                  }
+                },
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "io.xdlt",
+            "version": 2
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 9
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_TIMING_TARGET",
+            "event": null,
+            "instance": "PipeAdd",
+            "message": "expected a data output port, got PipeAdd.missing",
+            "params": {},
+            "primary": {
+              "column": 12,
+              "end_column": 19,
+              "file": "io.xdlt",
+              "line": 5
+            },
+            "secondary": null
+          }
+        },
+        "saved": "86e0022056ac56e1c14609e58befc1b4c34541103a5f8e78b496a0ad2324454e"
+      },
+      {
+        "error": {
+          "code": "E_NAME",
+          "event": null,
+          "instance": "PipeAdd.narrow.op.add.cell",
+          "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+          "params": {},
+          "primary": {
+            "column": 36,
+            "end_column": 43,
+            "file": "lib/Leaf.xdl",
+            "line": 4
+          },
+          "secondary": {
+            "column": 30,
+            "end_column": 31,
+            "file": "normal/Add.xdl",
+            "line": 1
+          }
+        },
+        "inputs": {
+          "io.xdlt": "277f7ecf310d1dfa127c095027a7870325ffdfce68e0384d241d81aa55841384",
+          "lib/Leaf.xdl": "b231d5c992492625e42c172354c3edad6b8bc9d25f8779f1889c856fb1730f8f"
+        },
+        "live": "932e8d9649988fa8f8f3c72ed5e1365b2f93287c636368a26c873e248624fb24",
+        "name": "both",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 2
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [
+              {
+                "code": "E_NAME",
+                "data": {
+                  "instance": "PipeAdd.narrow.op.add.cell",
+                  "params": {}
+                },
+                "message": "unknown or unreadable value missing for cell.b at normal/Add.xdl:1:30 binding PipeAdd.narrow.op.add.cell to basic$ops$$Add (normal/Add.xdl:1:8) in common$math$$Leaf {} in instance PipeAdd.narrow.op.add called from lib/Sum.xdl:2:10",
+                "range": {
+                  "end": {
+                    "character": 42,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 35,
+                    "line": 3
+                  }
+                },
+                "relatedInformation": [
+                  {
+                    "location": {
+                      "range": {
+                        "end": {
+                          "character": 30,
+                          "line": 0
+                        },
+                        "start": {
+                          "character": 29,
+                          "line": 0
+                        }
+                      },
+                      "uri": "normal/Add.xdl"
+                    },
+                    "message": "Related source"
+                  }
+                ],
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "lib/Leaf.xdl",
+            "version": 10
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_NAME",
+            "event": null,
+            "instance": "Upper.op.add.cell",
+            "message": "unknown or unreadable value missing for cell.b at ../normal/Add.xdl:1:30 binding Upper.op.add.cell to basic$ops$$Add (../normal/Add.xdl:1:8) in common$math$$Leaf {} in instance Upper.op.add called from ../lib/Sum.xdl:2:10",
+            "params": {},
+            "primary": {
+              "column": 36,
+              "end_column": 43,
+              "file": "../lib/Leaf.xdl",
+              "line": 4
+            },
+            "secondary": {
+              "column": 30,
+              "end_column": 31,
+              "file": "../normal/Add.xdl",
+              "line": 1
+            }
+          }
+        },
+        "saved": "932e8d9649988fa8f8f3c72ed5e1365b2f93287c636368a26c873e248624fb24"
+      },
+      {
+        "error": {
+          "code": "E_TIMING_TARGET",
+          "event": null,
+          "instance": "PipeAdd",
+          "message": "expected a data output port, got PipeAdd.missing",
+          "params": {},
+          "primary": {
+            "column": 12,
+            "end_column": 19,
+            "file": "io.xdlt",
+            "line": 5
+          },
+          "secondary": null
+        },
+        "inputs": {
+          "io.xdlt": "277f7ecf310d1dfa127c095027a7870325ffdfce68e0384d241d81aa55841384",
+          "lib/Leaf.xdl": "92dc67707eb2e366c5f1550dfcf66550a093d74426bbe25e278ac359feb65d25"
+        },
+        "live": "86e0022056ac56e1c14609e58befc1b4c34541103a5f8e78b496a0ad2324454e",
+        "name": "repair_leaf",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [
+              {
+                "code": "E_TIMING_TARGET",
+                "data": {
+                  "instance": "PipeAdd",
+                  "params": {}
+                },
+                "message": "expected a data output port, got PipeAdd.missing",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 4
+                  }
+                },
+                "severity": 1,
+                "source": "xdl"
+              }
+            ],
+            "uri": "io.xdlt",
+            "version": 2
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 11
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+          "rejection": {
+            "code": "E_TIMING_TARGET",
+            "event": null,
+            "instance": "PipeAdd",
+            "message": "expected a data output port, got PipeAdd.missing",
+            "params": {},
+            "primary": {
+              "column": 12,
+              "end_column": 19,
+              "file": "io.xdlt",
+              "line": 5
+            },
+            "secondary": null
+          }
+        },
+        "saved": "86e0022056ac56e1c14609e58befc1b4c34541103a5f8e78b496a0ad2324454e"
+      },
+      {
+        "artifacts": {
+          "ir": "8be2975619f0c8f8f07c9b427542ea2f426d5416908e6c403a7545449d5392a0",
+          "netmap": "bc7bff29b4c06b8e9138391fd5084adb2968c66ab34fa0aa7c086d26c75d704a",
+          "source-graph": "c2b9f7287b3c7c5311375d9d7764e0640edba90418e80002a649dc5c9dd7381d",
+          "sv": "279107f57255a44a834f167484966eea0ab9c634d1f5b5f66bb1901a292c7a07",
+          "timing": "6ae3896ab095588a4cb4636a10724b7fa4d2d44b378638be76f4638468ce6249",
+          "v": "4fcbc14dfa13bb863ac1ee077ebb94e18b1ea0ba02901be962b522a338c9e6b9"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "6f63b84e279bb79838a39e6df4b7f76c58fcd05c3f1692cb3cac24db7f309421",
+          "lib/Leaf.xdl": "92dc67707eb2e366c5f1550dfcf66550a093d74426bbe25e278ac359feb65d25"
+        },
+        "live": "f35fad9352f260e43a5e67c88f35ae6068caf7915ecda89fc3bddc27c4c59c74",
+        "name": "repair_timing",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 3
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 11
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "33c9aac1e0bc713e93c5f832633115afc335ce6d099c2f64572fcf1f0099b940"
+        },
+        "saved": "37c5f2acf293ddea74159867aac7717121202147ec32bd786a47e732552a21bf",
+        "trace": "1dbddffd47f3fbfbe30de3afda6379631293d5fc2c1e5acab119fd502d223e61"
+      },
+      {
+        "artifacts": {
+          "ir": "83435d2d5063127a90e2590be91deca4961408c12cbaf6f600ba9b43662ac7fd",
+          "netmap": "709b1d4aaded447dab8ab759c264af7bd6704545a69515cf5fbcd62613bfbdc9",
+          "source-graph": "bcb94879cf62f1412ea72ad8309cc90dfedf68779145b28fefa7fbea53f31b57",
+          "sv": "0271add1905263fae3ba614de5e90fc87fda6ab032db9b3496764b31c40ba9de",
+          "timing": "6ae3896ab095588a4cb4636a10724b7fa4d2d44b378638be76f4638468ce6249",
+          "v": "a85a4768dfd80d2145d09ba604cd6e78d6349c226ab0e77f52ec46188701395b"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "6f63b84e279bb79838a39e6df4b7f76c58fcd05c3f1692cb3cac24db7f309421",
+          "lib/Leaf.xdl": "3a02c433500f6b1a3528c45bf610f2c84f22c69f89ceda65e41152780c098613"
+        },
+        "live": "6d7a61e5c126c77f502b347d9a64ed8dd5371829fb499402159f8a1835d1f176",
+        "name": "move_source",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 3
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 12
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "000594277dd983f5711300eb241cc0886dba12906de171777fabfb5b6ae510a2"
+        },
+        "saved": "30de06ba4118fca8377240900a784257b51fcd4ad40a598ba497003d44cba298",
+        "trace": "1dbddffd47f3fbfbe30de3afda6379631293d5fc2c1e5acab119fd502d223e61"
+      },
+      {
+        "artifacts": {
+          "ir": "8be2975619f0c8f8f07c9b427542ea2f426d5416908e6c403a7545449d5392a0",
+          "netmap": "bc7bff29b4c06b8e9138391fd5084adb2968c66ab34fa0aa7c086d26c75d704a",
+          "source-graph": "c2b9f7287b3c7c5311375d9d7764e0640edba90418e80002a649dc5c9dd7381d",
+          "sv": "279107f57255a44a834f167484966eea0ab9c634d1f5b5f66bb1901a292c7a07",
+          "timing": "6ae3896ab095588a4cb4636a10724b7fa4d2d44b378638be76f4638468ce6249",
+          "v": "4fcbc14dfa13bb863ac1ee077ebb94e18b1ea0ba02901be962b522a338c9e6b9"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "6f63b84e279bb79838a39e6df4b7f76c58fcd05c3f1692cb3cac24db7f309421",
+          "lib/Leaf.xdl": "92dc67707eb2e366c5f1550dfcf66550a093d74426bbe25e278ac359feb65d25"
+        },
+        "live": "f35fad9352f260e43a5e67c88f35ae6068caf7915ecda89fc3bddc27c4c59c74",
+        "name": "undo_move",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 3
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 13
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": "E_LOCK",
+          "lock": "33c9aac1e0bc713e93c5f832633115afc335ce6d099c2f64572fcf1f0099b940"
+        },
+        "saved": "37c5f2acf293ddea74159867aac7717121202147ec32bd786a47e732552a21bf",
+        "trace": "1dbddffd47f3fbfbe30de3afda6379631293d5fc2c1e5acab119fd502d223e61"
+      },
+      {
+        "artifacts": {
+          "ir": "514997ce53fcb6d6f1b1c4183dc1d65d0a80b16750d179148ab17574c25b3d42",
+          "netmap": "0c7138225b56def60ebbc648ea49382e633c36e05e81055e7f4483db2eb0a89d",
+          "source-graph": "8f95f420ff0a277fa4bff911e014809b71a9b534c1b05ded91d8d8a3c8ad5c7d",
+          "sv": "dbbe62a1924623ebd63d038132bb23e9c413267416f100aba0e496d2f24d5226",
+          "timing": "6ae3896ab095588a4cb4636a10724b7fa4d2d44b378638be76f4638468ce6249",
+          "v": "826fd00c8f4805265c9f0eecc1d5b3396cfc973ec81fdb6c4b9829c7c3153f53"
+        },
+        "cache": {
+          "plan_reused": false,
+          "rebuilt": [
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "PipeAdd"
+          ],
+          "reused": [
+            "basic$ops$$Add",
+            "common$pack$$Join"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "6f63b84e279bb79838a39e6df4b7f76c58fcd05c3f1692cb3cac24db7f309421",
+          "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054"
+        },
+        "live": "471a09b0c386c52975ac33ae7d712b1b7ae7986a60fb15313f645448c93d4f37",
+        "name": "undo_leaf",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 3
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 14
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": null,
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c"
+        },
+        "saved": "4d592e9c3e0c22948a855ce03a21384359f81a15acb0120d5da109d2143f946e",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      },
+      {
+        "artifacts": {
+          "ir": "514997ce53fcb6d6f1b1c4183dc1d65d0a80b16750d179148ab17574c25b3d42",
+          "netmap": "90fa86e3031f2d6bf7972fa6393d93bb4221d4e39a5e0b4c2659796482d7288b",
+          "source-graph": "8f95f420ff0a277fa4bff911e014809b71a9b534c1b05ded91d8d8a3c8ad5c7d",
+          "sv": "dbbe62a1924623ebd63d038132bb23e9c413267416f100aba0e496d2f24d5226",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "826fd00c8f4805265c9f0eecc1d5b3396cfc973ec81fdb6c4b9829c7c3153f53"
+        },
+        "cache": {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": [
+            "basic$ops$$Add",
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "common$pack$$Join",
+            "PipeAdd"
+          ],
+          "timing_rebound": true
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054"
+        },
+        "live": "d55edadb6b09e6faf74996926a3dfa03b6b4381e4f0d34565a7f33f4a3fc1946",
+        "name": "undo_timing",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 4
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 14
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": null,
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c"
+        },
+        "saved": "74cdf4546e494cff6c4f4a096a30b55ddecf8ad50fe8f81dede12700a5214839",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      },
+      {
+        "artifacts": {
+          "ir": "514997ce53fcb6d6f1b1c4183dc1d65d0a80b16750d179148ab17574c25b3d42",
+          "netmap": "90fa86e3031f2d6bf7972fa6393d93bb4221d4e39a5e0b4c2659796482d7288b",
+          "source-graph": "8f95f420ff0a277fa4bff911e014809b71a9b534c1b05ded91d8d8a3c8ad5c7d",
+          "sv": "dbbe62a1924623ebd63d038132bb23e9c413267416f100aba0e496d2f24d5226",
+          "timing": "97f74aa57b6f58dc7260ab41864b63adabb44c577635624823b9b8f0bb2f8a7e",
+          "v": "826fd00c8f4805265c9f0eecc1d5b3396cfc973ec81fdb6c4b9829c7c3153f53"
+        },
+        "cache": {
+          "plan_reused": true,
+          "rebuilt": [],
+          "reused": [
+            "basic$ops$$Add",
+            "common$math$$Leaf",
+            "common$math$$Sum",
+            "Lower",
+            "Upper",
+            "common$pack$$Join",
+            "PipeAdd"
+          ],
+          "timing_rebound": false
+        },
+        "inputs": {
+          "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+          "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054"
+        },
+        "live": "73402d98872e81bd1b84565b71c9f15bf8d2b675edefdab7dc7bdf6a203fe780",
+        "name": "repeat_original",
+        "notices": {
+          "PipeAdd.xdl": {
+            "diagnostics": [],
+            "uri": "PipeAdd.xdl",
+            "version": 1
+          },
+          "io.xdlt": {
+            "diagnostics": [],
+            "uri": "io.xdlt",
+            "version": 4
+          },
+          "lib/Leaf.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Leaf.xdl",
+            "version": 15
+          },
+          "lib/Sum.xdl": {
+            "diagnostics": [],
+            "uri": "lib/Sum.xdl",
+            "version": 1
+          }
+        },
+        "project": {
+          "guard": null,
+          "lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c"
+        },
+        "saved": "74cdf4546e494cff6c4f4a096a30b55ddecf8ad50fe8f81dede12700a5214839",
+        "trace": "a61008d9b889f18232d5b2a5e1c952dc7254f142d39b114ccf171984013aa988"
+      }
+    ],
+    "request": {
+      "emit": [
+        "sv",
+        "v",
+        "timing",
+        "source-graph",
+        "ir",
+        "netmap"
+      ],
+      "events": "events.jsonl",
+      "images": {},
+      "libraries": {
+        "basic.ops": "normal/ops.xdl",
+        "common.math": "lib/math.xdl",
+        "common.pack": "lib/pack.xdl"
+      },
+      "libs": [
+        "high/Upper.xdl",
+        "low/Lower.xdl"
+      ],
+      "timing": [
+        "io.xdlt"
+      ],
+      "top": "PipeAdd.xdl",
+      "version": 1
+    },
+    "sources": {
+      "PipeAdd.xdl": "bfb663e1477e712b4320047f5536915f24681e71b82e3f7c9eb863f3b80efe83",
+      "alternate/Add.xdl": "fbd91caea2f0d7730cf3c1d0cfd2c5995df8f43ae20c7ec19a146e1c24cb96fe",
+      "alternate/ops.xdl": "96ec41fb5f1f5d8618f154178f7f42545b579d0243ae99f89f7ee03a601674a3",
+      "high/Upper.xdl": "0b03f758af313d941203e6cef26c3a198350d98014a849aa4ea0b901af7c04f0",
+      "high/xdl.toml": "c4f73092d85abc10b3e885f7c238a07dd53c316a1d895d70fc668657709e5488",
+      "io.xdlt": "f77633c58aea29fedb0bf3ebbf0463174cfdb0e26310455adf985d3d3585f5c5",
+      "lib/Join.xdl": "e3efa1a420c897b632f38c702aaf4441322c2fb5101e34d286ab3a8984b5c4fb",
+      "lib/Leaf.xdl": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054",
+      "lib/Spare.xdl": "39263296d98b7240c7ee82f925e28cb2d0ba00a4f6b43d7737da36d157911507",
+      "lib/Sum.xdl": "eb67d612a952b0705ff43d8ce7b51f379aba494d13d06d5955768902bc0b742f",
+      "lib/math.xdl": "7a18a093e75fb0b94a45a204797715611725f855cc606ac6e0c7020c2e7e77ee",
+      "lib/pack.xdl": "8d724821002b1c3a48be2d6c939d7620c7d8d9fa356ecc4c1fe2b516f3134237",
+      "low/Lower.xdl": "37f678867217062197dba0027a81f325fd20e85e79b6362ca7ce71fe54da1be6",
+      "low/xdl.toml": "6e8599bd36abf47f4ab8db3ff996182f866ceda9ce02ca716cf40992ef3faeb8",
+      "normal/Add.xdl": "8b4b882f98338658d0e04459ff0e6a8162f517126b96cae44360de9c7ca37a83",
+      "normal/ops.xdl": "96ec41fb5f1f5d8618f154178f7f42545b579d0243ae99f89f7ee03a601674a3",
+      "xdl.lock": "ab0892f71b551f07f62614231983f54d180ef1c8104c09fb0ad0f3ae1132697c",
+      "xdl.toml": "71e39efd2df0755ceb9fe358af44dcdc90e80a3447295450950ed93517fa15e2"
+    },
+    "tools": "d8922735b007514b90d97378b4ff8a2ee3693d40f5c3cd10134ac1cde87844f1"
+  }
+}
