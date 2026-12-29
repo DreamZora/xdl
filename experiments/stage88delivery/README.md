@@ -9,3 +9,21 @@
 3. 启动后每秒监测整机负载、工具及同核线程，保留所有样本，不根据耗时或主机活动再选时间。每窗沿用 [83 的低干扰定义](../stage83perf/report.py)，除开跑条件外，测量中负载也须严格低于 8，未见被监测工具，同核线程各段占用低于 10%，每项每身份的累计调度等待占比低于 1%。任一窗未满足时，整组只作共享主机观察。私有调度组不保证独占物理核。
 4. 每窗每工程每条路径的三种身份跑完六种排列，共 756 个独立进程。四格式分别生成 SV、V、两级 RTLIL 和 netmap，再核验原图、合法重排、只换过期表、末字节截断的门级文件。双 RTL 分别生成 SV、V 和 map，再核验原图、重排。交付只合计同轮生成及原图核验。计时含进程启动、写出与退出，文件摘要另查。每次失败都要核对退出码和完整回执。
 5. [88c 判据](../stage88release/README.md#新测量的停止线)与[复算代码](../stage88release/review.py)保持不变。30 项中，四格式交付、原图、重排和仅旧表要求加速，生成和截断单列回退，双 RTL 四项要求等效。墙钟和 CPU 分开，两窗各判同版噪声、等效范围、收益与回退。保留单窗 P95 信号，重复越线即停。合并判断使用 88d 单独启动的 GNU time 峰值。分段生成另有自己的内存目标，独立于本表。只要出现停止项、环境未通过或缺少一窗，不推荐采纳。即使全过，仍只作为每窗六轮的探索结果。
+
+## 从仓库根复测
+
+先按[生成试验](../stage88generate/README.md)准备两个静态程序、功能数据及 GNU time 独立峰值。使用原 Linux x86-64 主机拓扑、Python 3.14、Rust 1.99.0、readelf 和独立的新目录。原构建目录只读，计时期间不要运行其他本工程的编译和回放。沿用[程序路径](../stage88release/build.py)与每窗前后输入校验。
+
+```sh
+source=target/p88d
+work=target/p88delivery
+python3 -m experiments.stage88delivery "$source" "$work"
+python3 -m experiments.stage88delivery.review "$work/results" --source "$source" --save
+```
+
+`probe-I-J.json.gz` 为第 I 窗的第 J 次开跑前观测，`I.json.gz` 为整窗数据。复核要求预检次序、最终预检与原始窗口一一对应。若采集失败，保留失败记录，不补挑或覆盖旧结果。复核使用与本组计时程序相同的 [88d 峰值](../stage88generate/)进行判断。历史组和本组的停止项、重合项、相同原因分列。
+
+```sh
+python3 -m experiments.stage88delivery.review
+python3 -m unittest discover -s experiments/stage88delivery -t .
+```
