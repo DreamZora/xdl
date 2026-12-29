@@ -138,8 +138,12 @@ class Catalog(unittest.TestCase):
     def test_shipped_components_require_no_experimental_catalog(self):
         result = json.loads(self.cli("check", "--std", "--json"))
         self.assertEqual(set(result["checked"]), {
-            "std.flow.XStored", "std.numeric.XExtend", "std.numeric.XNarrow"})
-        for key in ("std.coding", "std.bits"):
+            "std.flow.XStored", "std.numeric.XExtend", "std.numeric.XNarrow",
+            "std.bits.XMaskMerge", "std.numeric.XRoundEven", "std.queues.XDelay"})
+        for key, fingerprint in result["checked"].items():
+            name = key.rsplit(".", 1)[1]
+            self.assertEqual(fingerprint, digest(Path("stdlib/std") / (name + ".xdl")))
+        for key in ("std.coding", "std.words"):
             self.assertEqual(self.cli("select", "--std", key, failure=True)["code"], "E_LIBRARY")
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
