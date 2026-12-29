@@ -1,0 +1,20 @@
+module rgb_luma(
+    in clk: clock, in rst: bit, in refresh: uint[3],
+    in ri: uint[3], in gi: uint[3], in bi: uint[3],
+    in paint: bit, in index: uint[3], in word: uint[6], in lanes: uint[6],
+    out rgb: uint[18], out luma: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram red_lut: uint[6] depth 5
+        ram green_lut: uint[6] depth 5
+        ram blue_lut: uint[6] depth 5
+        port red = read_old(red_lut, ri, bit_at(refresh, 0))
+        port green = read_old(green_lut, gi, bit_at(refresh, 1))
+        port blue = read_old(blue_lut, bi, bit_at(refresh, 2))
+        write red_lut(index, word, paint, lanes)
+        write green_lut(index, word, paint, lanes)
+        write blue_lut(index, word, paint, lanes)
+        drive rgb = cat(red, cat(green, blue))
+        drive luma = (red +& green) +& (green +& blue)
+    }
+}

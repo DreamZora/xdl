@@ -1,0 +1,21 @@
+import trial.memory
+
+// Look up three independent indices before applying a palette change.
+// Luma is unscaled R + 2G + B, with a separate hold per color.
+module rgb_luma(
+    in clk: clock, in rst: bit, in refresh: uint[3],
+    in ri: uint[3], in gi: uint[3], in bi: uint[3],
+    in paint: bit, in index: uint[3], in word: uint[6], in lanes: uint[6],
+    out rgb: uint[18], out luma: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst palette = memory.multi_read[R = 3, W = 6, D = 5, POLICY = 1](
+            clk = clk, rst = rst, re = refresh, raddr = cat(bi, cat(gi, ri)),
+            we = paint, waddr = index, wdata = word, mask = lanes)
+        let red = slice(palette.q, 5, 0)
+        let green = slice(palette.q, 11, 6)
+        let blue = slice(palette.q, 17, 12)
+        drive rgb = cat(red, cat(green, blue))
+        drive luma = (red +& green) +& (green +& blue)
+    }
+}

@@ -1,0 +1,131 @@
+{
+  "operand_fetch": {
+    "collisions": 115,
+    "cycles": 276,
+    "direct": {
+      "gates": {
+        "combinational": 336,
+        "depth": 11,
+        "flops": 81
+      },
+      "rtlil": {
+        "combinational": 354,
+        "depth": 15,
+        "flops": 81
+      },
+      "sv": {
+        "combinational": 358,
+        "depth": 15,
+        "flops": 81
+      },
+      "v": {
+        "combinational": 358,
+        "depth": 15,
+        "flops": 81
+      }
+    },
+    "faults": {
+      "reversed_sources": [
+        10,
+        "after",
+        "lhs",
+        20,
+        34
+      ],
+      "unmasked": [
+        10,
+        "after",
+        "lhs",
+        20,
+        244
+      ]
+    },
+    "forwarding_flops": 24,
+    "library": {
+      "gates": {
+        "combinational": 362,
+        "depth": 14,
+        "flops": 105
+      },
+      "rtlil": {
+        "combinational": 380,
+        "depth": 18,
+        "flops": 105
+      },
+      "sv": {
+        "combinational": 380,
+        "depth": 18,
+        "flops": 105
+      },
+      "v": {
+        "combinational": 380,
+        "depth": 18,
+        "flops": 105
+      }
+    }
+  },
+  "rgb_luma": {
+    "collisions": 60,
+    "cycles": 272,
+    "direct": {
+      "gates": {
+        "combinational": 215,
+        "depth": 10,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      }
+    },
+    "faults": {
+      "reversed_colors": [
+        7,
+        "after",
+        "rgb",
+        4755,
+        78465
+      ],
+      "unmasked": [
+        8,
+        "after",
+        "rgb",
+        5075,
+        8147
+      ]
+    },
+    "library": {
+      "gates": {
+        "combinational": 215,
+        "depth": 10,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 216,
+        "depth": 11,
+        "flops": 48
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+import trial.memory
+
+// Accepted writeback precedes source reads. An idle issue slot holds the last result.
+module operand_fetch(
+    in clk: clock, in rst: bit, in issue: bit, in subtract: bit,
+    in rs1: uint[3], in rs2: uint[3],
+    in retire: bit, in rd: uint[3], in word: uint[8], in lanes: uint[8],
+    out lhs: uint[8], out rhs: uint[8], out result: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg sub: bit = 0
+        inst file = memory.multi_read[R = 2, W = 8, D = 8, POLICY = 2](
+            clk = clk, rst = rst, re = repeat(issue, 2), raddr = cat(rs2, rs1),
+            we = retire, waddr = rd, wdata = word, mask = lanes)
+        let a = slice(file.q, 7, 0)
+        let b = slice(file.q, 15, 8)
+        next sub = issue ? subtract : sub
+        drive lhs = a
+        drive rhs = b
+        drive result = sub ? a -% b : a +% b
+    }
+}

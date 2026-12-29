@@ -1,0 +1,20 @@
+module operand_fetch(
+    in clk: clock, in rst: bit, in issue: bit, in subtract: bit,
+    in rs1: uint[3], in rs2: uint[3],
+    in retire: bit, in rd: uint[3], in word: uint[8], in lanes: uint[8],
+    out lhs: uint[8], out rhs: uint[8], out result: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg sub: bit = 0
+        ram first: uint[8] depth 8
+        ram second: uint[8] depth 8
+        port a = read_new(first, rs1, issue)
+        port b = read_new(second, rs2, issue)
+        write first(rd, word, retire, lanes)
+        write second(rd, word, retire, lanes)
+        next sub = issue ? subtract : sub
+        drive lhs = a
+        drive rhs = b
+        drive result = sub ? a -% b : a +% b
+    }
+}
