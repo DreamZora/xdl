@@ -1,0 +1,46 @@
+{
+  "direct": {
+    "sv": {
+      "flops": 330,
+      "combinational": 6413,
+      "depth": 26
+    },
+    "v": {
+      "flops": 330,
+      "combinational": 6413,
+      "depth": 26
+    },
+    "rtlil": {
+      "flops": 330,
+      "combinational": 6413,
+      "depth": 26
+    },
+    "gates": {
+      "flops": 330,
+      "combinational": 4333,
+      "depth": 69
+    }
+  },
+  "record": {
+    "sv": {
+      "flops": 330,
+      "combinational": 6358,
+      "depth": 26
+    },
+    "v": {
+      "flops": 330,
+      "combinational": 6358,
+      "depth": 26
+    },
+    "rtlil": {
+      "flops": 330,
+      "combinational": 6358,
+      "depth": 26
+    },
+    "gates": {
+      "flops": 330,
+      "combinational": 4329,
+      "depth": 69
+    }
+  }
+}
