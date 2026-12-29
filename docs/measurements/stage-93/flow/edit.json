@@ -1,0 +1,102 @@
+{
+  "attempts": {
+    "manual/final": {
+      "definitions": [
+        "conveyor"
+      ],
+      "lines": 53
+    },
+    "manual/first": {
+      "definitions": [
+        "conveyor"
+      ],
+      "lines": 53
+    },
+    "usinglib/final": {
+      "definitions": [
+        "conveyor",
+        "std$flow$$cut_ready$W$8",
+        "std$flow$$skid$W$8",
+        "std$queues$$fifo$W$8$D$2",
+        "std$queues$$fifo_pair$W$8",
+        "std$queues$$sync_fifo$W$8$D$3"
+      ],
+      "lines": 30
+    },
+    "usinglib/first": {
+      "definitions": [
+        "conveyor",
+        "std$flow$$cut_ready$W$8",
+        "std$flow$$skid$W$8",
+        "std$queues$$fifo$W$8$D$2",
+        "std$queues$$fifo_pair$W$8",
+        "std$queues$$sync_fifo$W$8$D$3"
+      ],
+      "lines": 30
+    }
+  },
+  "counts": {
+    "accepted": 1143,
+    "cancelled": 116,
+    "delivered": 1027
+  },
+  "edges": 2126,
+  "manual": {
+    "costs": {
+      "gates": {
+        "combinational": 166,
+        "depth": 10,
+        "flops": 85,
+        "ready_depth": null
+      },
+      "rtlil": {
+        "combinational": 174,
+        "depth": 10,
+        "flops": 86,
+        "ready_depth": null
+      },
+      "sv": {
+        "combinational": 151,
+        "depth": 9,
+        "flops": 86,
+        "ready_depth": null
+      },
+      "v": {
+        "combinational": 151,
+        "depth": 9,
+        "flops": 86,
+        "ready_depth": null
+      }
+    },
+    "seconds": 75
+  },
+  "usinglib": {
+    "costs": {
+      "gates": {
+        "combinational": 195,
+        "depth": 11,
+        "flops": 83,
+        "ready_depth": null
+      },
+      "rtlil": {
+        "combinational": 191,
+        "depth": 11,
+        "flops": 83,
+        "ready_depth": null
+      },
+      "sv": {
+        "combinational": 168,
+        "depth": 11,
+        "flops": 83,
+        "ready_depth": null
+      },
+      "v": {
+        "combinational": 168,
+        "depth": 11,
+        "flops": 83,
+        "ready_depth": null
+      }
+    },
+    "seconds": 71
+  }
+}

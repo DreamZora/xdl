@@ -102,5 +102,5 @@ def evaluate(exe, library):
                 report["attempts"][key] = dict(
                     lines=sum(bool(s.strip()) and not s.lstrip().startswith("//")
                               for s in path.read_text().splitlines()),
-                    definitions=sorted(ir["definitions"]))
+                    definitions=sorted(ir["definitions"]) if ir["format"] == "xdl-project-v1" else [ir["module"]])
     return report

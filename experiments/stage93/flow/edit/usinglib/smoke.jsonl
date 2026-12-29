@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"valid_in":1,"data_in":19,"ready_out":0},"expect":{"ready_in":1,"valid_out":0,"data_out":0,"hops":4,"counts":0}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":42,"ready_out":0},"expect":{"ready_in":1,"valid_out":0,"data_out":0,"hops":6,"counts":0}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":0},"expect":{"ready_in":1,"valid_out":0,"data_out":0,"hops":1,"counts":4}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":0},"expect":{"ready_in":1,"valid_out":1,"data_out":42,"hops":0,"counts":1}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":0},"expect":{"ready_in":1,"valid_out":1,"data_out":42,"hops":0,"counts":1}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":1},"expect":{"ready_in":1,"valid_out":0,"data_out":0,"hops":0,"counts":0}}

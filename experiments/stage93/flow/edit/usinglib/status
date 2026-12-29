@@ -1,0 +1,4 @@
+first: 0
+final: 0
+smoke: 0
+首稿通过 SV 编译，终稿沿用首稿，无中间修改。终稿另用 --sim smoke.jsonl 检查复位时的 hops、三次转移、出口暂停与排空。
