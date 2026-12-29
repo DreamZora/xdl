@@ -121,6 +121,27 @@ pub(crate) fn validate_flat(top: &Interface, flat: &Value) -> Result<(), String>
     }) {
         return Err("E_VERIFY: missing or invalid clock pin".into());
     }
+    let check_bits = |bits: &Value, clock_pin: bool| {
+        for bit in bits.as_array().ok_or("E_VERIFY: malformed net")? {
+            if !clock_pin && clock.is_some_and(|clk| &clk[0] == bit) {
+                return Err("E_VERIFY: clock used as data".to_string());
+            }
+            if bit == "x" || bit == "z" {
+                return Err("E_VERIFY: undefined bit in two-state model".to_string());
+            }
+        }
+        Ok(())
+    };
+    // Constants or clock aliases on outputs need not occur on a cell.
+    for port in module["ports"]
+        .as_object()
+        .ok_or("E_VERIFY: missing ports")?
+        .values()
+    {
+        if port["direction"] == "output" {
+            check_bits(&port["bits"], false)?;
+        }
+    }
     let cells = module["cells"]
         .as_object()
         .ok_or("E_VERIFY: missing flattened cells")?;
@@ -136,7 +157,7 @@ pub(crate) fn validate_flat(top: &Interface, flat: &Value) -> Result<(), String>
                 "allconst",
                 "allseq",
                 "tribuf",
-                "tribufif",
+                "shiftx",
                 "initstate",
                 "check",
                 "cover",
@@ -170,14 +191,7 @@ pub(crate) fn validate_flat(top: &Interface, flat: &Value) -> Result<(), String>
             }
         }
         for (key, bits) in connections {
-            for bit in bits.as_array().ok_or("E_VERIFY: malformed net")? {
-                if Some(key.as_str()) != pin && clock.is_some_and(|clk| &clk[0] == bit) {
-                    return Err("E_VERIFY: clock used as data".into());
-                }
-                if bit == "x" || bit == "z" {
-                    return Err("E_VERIFY: undefined bit in two-state model".into());
-                }
-            }
+            check_bits(bits, Some(key.as_str()) == pin)?;
         }
     }
     Ok(())
@@ -345,17 +359,9 @@ impl Work {
         if !status.success() {
             let stderr = self.read("stderr")?;
             let log = if stderr.is_empty() { &stdout } else { &stderr };
-            return Err(format!(
-                "E_TOOL: {tool} {status}: {}",
-                log.lines()
-                    .rev()
-                    .take(8)
-                    .collect::<Vec<_>>()
-                    .into_iter()
-                    .rev()
-                    .collect::<Vec<_>>()
-                    .join("\n")
-            ));
+            let mut last: Vec<_> = log.lines().rev().take(8).collect();
+            last.reverse();
+            return Err(format!("E_TOOL: {tool} {status}: {}", last.join("\n")));
         }
         Ok(stdout)
     }
@@ -378,4 +384,52 @@ pub(crate) fn values(pins: &Values) -> Value {
             (name.clone(), Value::Number(number))
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAT: &str = "SAT proof finished - model found: FAIL!\n";
+    const UNSAT: &str = "SAT proof finished - no model found: SUCCESS!\n";
+
+    #[test]
+    fn verdicts_must_be_unique_and_decisive() {
+        assert_eq!(proved(SAT), Ok(false));
+        assert_eq!(proved(UNSAT), Ok(true));
+        for log in ["", "SAT proof finished - UNKNOWN", &format!("{SAT}{UNSAT}")] {
+            assert!(proved(log).unwrap_err().starts_with("E_UNKNOWN:"));
+        }
+        for log in [
+            "Interrupted SAT solver: TIMEOUT!",
+            "SAT solving finished - timeout!",
+        ] {
+            assert!(proved(log).unwrap_err().starts_with("E_TIMEOUT:"));
+        }
+    }
+
+    #[test]
+    fn the_reset_edge_is_not_a_failure_or_a_replay_input_clock() {
+        let top = Interface {
+            name: "Test".into(),
+            inputs: BTreeMap::from([("clk".into(), 1), ("reset".into(), 1)]),
+            outputs: BTreeMap::from([("out".into(), 1)]),
+            clock: Some("clk".into()),
+            reset: Some("reset".into()),
+        };
+        let table="1 \\clk 0 0 0\n1 \\reset 1 1 1\n1 \\xdl_hit 1 1 1\n2 \\clk 0 0 0\n2 \\reset 0 0 0\n2 \\xdl_hit 1 1 1\n";
+        let parse = |rows: &str| model(&format!("{SAT}{rows}"), &top, 2, "xdl_hit");
+        let frames = parse(table).unwrap().unwrap();
+        assert_eq!(frames.len(), 2);
+        assert_eq!(values(&frames[0]), serde_json::json!({"reset":1}));
+        for invalid in [
+            table.repeat(2),
+            table.replace("2 \\clk 0 0 0", ""),
+            table.replace("1 \\reset 1 1 1", "1 \\reset 0 0 0"),
+            table.replace("2 \\xdl_hit 1 1 1", "2 \\xdl_hit 0 0 0"),
+            table.replace("2 \\reset 0 0 0", "2 \\reset 0 0 x"),
+        ] {
+            assert!(parse(&invalid).is_err(), "{invalid}");
+        }
+    }
 }
