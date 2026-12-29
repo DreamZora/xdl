@@ -3,6 +3,7 @@ from itertools import permutations
 import json
 import os
 from pathlib import Path
+from select import select
 import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
@@ -10,6 +11,7 @@ from time import perf_counter_ns
 from ...conv.edits.session import memory_kib, session
 from ...stage7d.long_session import encode
 from ...stage78lang import require
+from ...stage87counter.__main__ import stats
 from ...stage102.tensor.project import build, FORMATS
 from ...stage102.tensor.reference import JOBS, trace
 from .design import ROOTS, TOP, materialize, parameters, source
@@ -53,12 +55,17 @@ def collect(exe, job, version, delivery):
                 start = perf_counter_ns()
                 with session(work, exe) as proc:
                     for action, packet in packets[label]:
-                        if action != "first":
+                        if action == "first":
+                            cpu = wait = 0
+                        else:
+                            cpu, wait = stats(proc.pid)
                             start = perf_counter_ns()
                         proc.stdin.write(packet)
                         proc.stdin.flush()
+                        require(select([proc.stdout], [], [], 15)[0], "V1 timeout")
                         raw = proc.stdout.readline()
                         elapsed = perf_counter_ns() - start
+                        done, waited = stats(proc.pid)
                         reply = json.loads(raw)
                         require(reply["ok"] and reply["artifacts"] == artifacts and
                                 reply["trace"] == expected, (label, action))
@@ -67,7 +74,7 @@ def collect(exe, job, version, delivery):
                                 reply["plan_reused"] == (action == "repeat") and
                                 (len(rebuilt) == 8 if action == "first" else
                                  rebuilt == ([] if action == "repeat" else ["engine"])), action)
-                        data[label][action].append(elapsed)
+                        data[label][action].append([elapsed, done - cpu, waited - wait])
                     data[label]["peak_kib"].append(memory_kib(proc)["peak"])
         return data
 
@@ -76,7 +83,7 @@ def main():
     exe = Path(sys.argv[1]).resolve(strict=True)
     cpus = sorted(os.sched_getaffinity(0))
     require(len(cpus) == 1, "pin one CPU with taskset")
-    out = dict(cpu=cpus[0], initial_load=os.getloadavg()[0])
+    out = dict(cpu=cpus[0], initial_load=os.getloadavg()[0], units=['wall_ns', 'cpu_ns', 'wait_ns'])
     for group in ("editing", "delivery"):
         out[group] = {
             name: {kind: collect(exe, JOBS[name], kind, group == "delivery")
