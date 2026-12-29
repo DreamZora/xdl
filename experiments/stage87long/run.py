@@ -13,7 +13,7 @@ from ..stage87decode import STATIC, sha
 from . import hashes, packet, schedule
 
 
-def memory(pid):
+def memory(pid, *, details=False):
     root = Path(f"/proc/{pid}")
 
     def read_fields(path, match):
@@ -26,7 +26,8 @@ def memory(pid):
 
     sizes = read_fields(root/"smaps_rollup", ("Private_Clean", "Private_Dirty", "Rss", "Pss"))
     high = read_fields(root/"status", ("VmHWM",))
-    return dict(pid=pid, start=int((root/"stat").read_text().rsplit(")", 1)[1].split()[19]),
+    split = dict(clean=sizes["Private_Clean"], dirty=sizes["Private_Dirty"]) if details else {}
+    return dict(**split, pid=pid, start=int((root/"stat").read_text().rsplit(")", 1)[1].split()[19]),
                 private=sizes["Private_Clean"]+sizes["Private_Dirty"], rss=sizes["Rss"],
                 pss=sizes["Pss"], peak=high["VmHWM"], fds=len(list((root/"fd").iterdir())))
 
