@@ -6,6 +6,7 @@ import re
 import subprocess
 
 from . import require
+from ..ir import MODULE_FORMATS, PROJECT_FORMATS
 
 
 def exports(compiler, top, libs=(), params=(), images=(), *, libraries=(), library_roots=(),
@@ -70,13 +71,15 @@ ROLES = {"input": ("input", "input"), "output": ("output", "output"),
 
 class Project:
     def __init__(self, ir, mapping, layouts):
-        if ir["format"] == "xdl-ir-v1":
-            ir = {"top": ir["module"], "definitions": {ir["module"]: ir}, "format": "xdl-project-v1"}
-        require(ir["format"] == "xdl-project-v1" and mapping["format"] == "xdl-rtl-map-v1",
-                "exports", "expected v1 project IR and RTL map")
-        self.top = ir["top"]
+        if ir["format"] in MODULE_FORMATS:
+            self.top = ir["module"]
+            self.definitions = {self.top: ir}
+        else:
+            require(ir["format"] in PROJECT_FORMATS, "exports", "unsupported project IR")
+            self.top = ir["top"]
+            self.definitions = ir["definitions"]
+        require(mapping["format"] == "xdl-rtl-map-v1", "exports", "expected v1 RTL map")
         require(self.top == mapping["top"], self.top, "inconsistent top")
-        self.definitions = ir["definitions"]
         self.mapping = mapping
         self.fields = {f"{name}.{pin}": f for name, group in layouts.items()
                        for pin, f in group.items()}

@@ -96,19 +96,27 @@ def generate(name, fields, *, types=None):
     if types is None:
         types = {pin: kind(field.width) for pin, field in fields.items()}
     require(types.keys() == fields.keys(), name, "expected one type per field")
-    word = kind(next(iter(fields.values())).word_width)
-    if word == "bit":
-        word = next(iter(types.values()))
+    first_type = next(iter(types.values()))
+    width = next(iter(fields.values())).word_width
+    word = kind(width)
+    if word == "bit" and first_type != "bit":
+        word = "uint[1]"
     ports = [f"in raw_word: {word}", f"out packed_word: {word}"]
-    body = [f"    drive packed_word = {_packed(list(fields))}"]
+    packed = _packed(list(fields))
+    if len(types) == 1 and first_type == f"sint[{width}]":
+        packed = f"as_uint({packed})"
+    body = [f"    drive packed_word = {packed}"]
     for field in fields.values():
         pin, size, low = field.name, field.width, field.low
         typ = types[pin]
-        require(typ in (kind(size), f"uint[{size}]"), field.origin, "field type and width differ")
+        require(typ in (kind(size), f"uint[{size}]", f"sint[{size}]"), field.origin,
+                "field type and width differ")
         ports += [f"in value_{pin}: {typ}", f"out read_{pin}: {typ}",
                   f"out mask_{pin}: {word}"]
         extract = (f"bit_at(raw_word, {low})" if typ == "bit"
                    else f"slice(raw_word, {field.high}, {low})")
+        if typ == f"sint[{size}]":
+            extract = f"as_sint({extract})"
         body += [f"    // {json.dumps(field.origin)} [{field.high}:{low}]",
                  f"    drive read_{pin} = {extract}", f"    drive mask_{pin} = {field.mask}"]
     return f"module Layout_{name}(\n    " + ",\n    ".join(ports) + "\n) {\n" + "\n".join(body) + "\n}\n"
