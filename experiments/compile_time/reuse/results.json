@@ -1,0 +1,2300 @@
+{
+  "1/1/1": {
+    "explicit": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl",
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 19
+      }
+    },
+    "local": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl",
+          "lib/blocks/decoder.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [
+          "lib/blocks/decoder.xdl",
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 19
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 19
+      }
+    },
+    "module": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          }
+        },
+        "definitions": 4,
+        "edits": [
+          "common/blocks/bound.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 4,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [
+          "common/blocks/bound.xdl"
+        ],
+        "samples": 19
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 4,
+        "edits": [],
+        "instances": 4,
+        "rebuilt": 4,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 19
+      }
+    },
+    "owner": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 13,
+            "depth": 4,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 19
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 3
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 5,
+            "flops": 3
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "after",
+            "sample": 1,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 19
+      }
+    }
+  },
+  "6/15/3": {
+    "explicit": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl",
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 87
+      }
+    },
+    "local": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl",
+          "lib/blocks/decoder.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [
+          "lib/blocks/decoder.xdl",
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 87
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 87
+      }
+    },
+    "module": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "common/blocks/bound.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [
+          "common/blocks/bound.xdl"
+        ],
+        "samples": 87
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [],
+        "instances": 4,
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 87
+      }
+    },
+    "owner": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 34,
+            "depth": 7,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 87
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 33,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 8,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 18,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 87
+      }
+    }
+  },
+  "7/10/4": {
+    "explicit": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl",
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 1,
+        "rebuilt_paths": [
+          "observer"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 1,
+        "rebuilt_paths": [
+          "observer"
+        ],
+        "repin": [],
+        "samples": 45
+      }
+    },
+    "local": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl",
+          "lib/blocks/decoder.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [
+          "lib/blocks/decoder.xdl",
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 45
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 45
+      }
+    },
+    "module": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "common/blocks/bound.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [
+          "common/blocks/bound.xdl"
+        ],
+        "samples": 45
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [],
+        "instances": 4,
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 45
+      }
+    },
+    "owner": {
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 1,
+        "rebuilt_paths": [
+          "observer"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 45
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 28,
+            "depth": 5,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 0,
+          "first": null
+        },
+        "rebuilt": 1,
+        "rebuilt_paths": [
+          "observer"
+        ],
+        "repin": [],
+        "samples": 45
+      }
+    }
+  },
+  "8/12/4": {
+    "explicit": {
+      "isolated": {
+        "decoder.xdl": [
+          "decoder.xdl"
+        ],
+        "timer.xdl": [
+          "timer.xdl"
+        ]
+      },
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 36,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl",
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "rejected": {
+        "no_root": {
+          "at": {
+            "column": 8,
+            "end_column": 23,
+            "file": "observer.xdl",
+            "line": 1
+          },
+          "code": "E_IMPORT",
+          "instance": null,
+          "plan_reused": true,
+          "token": "blocks.sampling"
+        },
+        "stale_capacity": {
+          "at": {
+            "column": 3,
+            "end_column": 8,
+            "file": "observer.xdl",
+            "line": 11
+          },
+          "code": "E_CONSTRAINT",
+          "instance": "observer",
+          "plan_reused": true,
+          "token": "where"
+        },
+        "stale_period": {
+          "at": {
+            "column": 3,
+            "end_column": 8,
+            "file": "observer.xdl",
+            "line": 10
+          },
+          "code": "E_CONSTRAINT",
+          "instance": "observer",
+          "plan_reused": true,
+          "token": "where"
+        }
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 92
+      }
+    },
+    "local": {
+      "isolated": {
+        "decoder.xdl": [
+          "decoder.xdl"
+        ],
+        "timer.xdl": [
+          "timer.xdl"
+        ]
+      },
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 36,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl",
+          "lib/blocks/decoder.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [
+          "lib/blocks/decoder.xdl",
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 92
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "rejected": {
+        "no_root": {
+          "at": {
+            "column": 8,
+            "end_column": 23,
+            "file": "observer.xdl",
+            "line": 1
+          },
+          "code": "E_IMPORT",
+          "instance": null,
+          "plan_reused": true,
+          "token": "blocks.sampling"
+        },
+        "read_child_function": {
+          "at": {
+            "column": 43,
+            "end_column": 51,
+            "file": "observer.xdl",
+            "line": 11
+          },
+          "code": "E_CONST",
+          "instance": "observer.cadence",
+          "plan_reused": true,
+          "token": "boundary"
+        },
+        "zero_quantum": {
+          "at": {
+            "column": 31,
+            "end_column": 38,
+            "file": "lib/blocks/timer.xdl",
+            "line": 6
+          },
+          "code": "E_PARAM",
+          "instance": "observer.cadence",
+          "plan_reused": true,
+          "token": "quantum"
+        }
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 92
+      }
+    },
+    "module": {
+      "isolated": {
+        "decoder.xdl": [
+          "common/blocks/bound.xdl",
+          "common/blocks/compare.xdl",
+          "decoder.xdl"
+        ],
+        "timer.xdl": [
+          "common/blocks/bound.xdl",
+          "common/blocks/compare.xdl",
+          "timer.xdl"
+        ]
+      },
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 36,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "common/blocks/bound.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [
+          "common/blocks/bound.xdl"
+        ],
+        "samples": 92
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [],
+        "instances": 4,
+        "rebuilt": 5,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check",
+          "observer.region",
+          "observer.region.check"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "rejected": {
+        "missing_transitive": {
+          "at": {
+            "column": 8,
+            "end_column": 22,
+            "file": "lib/blocks/decoder.xdl",
+            "line": 1
+          },
+          "code": "E_IMPORT",
+          "instance": null,
+          "plan_reused": true,
+          "token": "blocks.compare"
+        },
+        "no_root": {
+          "at": {
+            "column": 8,
+            "end_column": 23,
+            "file": "observer.xdl",
+            "line": 1
+          },
+          "code": "E_IMPORT",
+          "instance": null,
+          "plan_reused": true,
+          "token": "blocks.sampling"
+        },
+        "read_library_function": {
+          "at": {
+            "column": 50,
+            "end_column": 58,
+            "file": "lib/blocks/decoder.xdl",
+            "line": 6
+          },
+          "code": "E_CONST",
+          "instance": "observer.region.check",
+          "plan_reused": true,
+          "token": "boundary"
+        },
+        "signal_as_width": {
+          "at": {
+            "column": 23,
+            "end_column": 27,
+            "file": "lib/blocks/decoder.xdl",
+            "line": 7
+          },
+          "code": "E_CONST",
+          "instance": "observer.region",
+          "plan_reused": true,
+          "token": "last"
+        }
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 5,
+        "edits": [
+          "lib/blocks/timer.xdl"
+        ],
+        "instances": 4,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.cadence.check"
+        ],
+        "repin": [
+          "lib/blocks/timer.xdl"
+        ],
+        "samples": 92
+      }
+    },
+    "owner": {
+      "isolated": {
+        "decoder.xdl": [
+          "decoder.xdl"
+        ],
+        "timer.xdl": [
+          "timer.xdl"
+        ]
+      },
+      "joint": {
+        "cost": {
+          "gates": {
+            "combinational": 36,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 29,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 0,
+            "expected": 1,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "original": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [],
+        "instances": 2,
+        "rebuilt": 3,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence",
+          "observer.region"
+        ],
+        "repin": [],
+        "samples": 92
+      },
+      "rejected": {
+        "no_root": {
+          "at": {
+            "column": 8,
+            "end_column": 23,
+            "file": "observer.xdl",
+            "line": 1
+          },
+          "code": "E_IMPORT",
+          "instance": null,
+          "plan_reused": true,
+          "token": "blocks.sampling"
+        },
+        "override": {
+          "at": {
+            "column": 11,
+            "end_column": 17,
+            "file": "observer.xdl",
+            "line": 5
+          },
+          "code": "E_PARAM",
+          "instance": "observer",
+          "plan_reused": true,
+          "token": "PERIOD"
+        },
+        "read_parent_function": {
+          "at": {
+            "column": 27,
+            "end_column": 35,
+            "file": "lib/blocks/timer.xdl",
+            "line": 6
+          },
+          "code": "E_CALL",
+          "instance": "observer.cadence",
+          "plan_reused": true,
+          "token": "boundary"
+        }
+      },
+      "timer": {
+        "cost": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 32,
+            "depth": 6,
+            "flops": 5
+          }
+        },
+        "definitions": 3,
+        "edits": [
+          "observer.xdl"
+        ],
+        "instances": 2,
+        "other_intent": {
+          "count": 9,
+          "first": {
+            "actual": 1,
+            "expected": 0,
+            "phase": "before",
+            "sample": 14,
+            "signal": "final_word"
+          }
+        },
+        "rebuilt": 2,
+        "rebuilt_paths": [
+          "observer",
+          "observer.cadence"
+        ],
+        "repin": [],
+        "samples": 92
+      }
+    }
+  }
+}
