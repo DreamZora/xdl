@@ -1,0 +1,98 @@
+{
+  "samples": 1024,
+  "coverage": {
+    "degenerate": 166,
+    "cw": 429,
+    "ccw": 429
+  },
+  "plain": {
+    "combinational": {
+      "v": 85,
+      "sv": 85,
+      "rtlil": 85,
+      "gates": 63
+    },
+    "faults": {
+      "unsigned": {
+        "sample": 2,
+        "inputs": {
+          "ax": 4,
+          "ay": 4,
+          "bx": 2,
+          "by": 3
+        },
+        "pin": "xy",
+        "expected": 4,
+        "actual": 12
+      },
+      "wrong_axis": {
+        "sample": 17,
+        "inputs": {
+          "ax": 4,
+          "ay": 5,
+          "bx": 2,
+          "by": 2
+        },
+        "pin": "yx",
+        "expected": 6,
+        "actual": 8
+      },
+      "tie": {
+        "sample": 1,
+        "inputs": {
+          "ax": 4,
+          "ay": 4,
+          "bx": 2,
+          "by": 2
+        },
+        "pin": "ccw",
+        "expected": 0,
+        "actual": 1
+      }
+    }
+  },
+  "typed": {
+    "combinational": {
+      "v": 85,
+      "sv": 85,
+      "rtlil": 85,
+      "gates": 63
+    },
+    "faults": {
+      "unsigned": {
+        "code": "E_TYPE",
+        "at": {
+          "column": 18,
+          "end_column": 20,
+          "file": "orientation.xdl",
+          "line": 5
+        },
+        "message": "product operands must be uint in orientation {}"
+      },
+      "wrong_axis": {
+        "sample": 17,
+        "inputs": {
+          "ax": 4,
+          "ay": 5,
+          "bx": 2,
+          "by": 2
+        },
+        "pin": "yx",
+        "expected": 6,
+        "actual": 8
+      },
+      "tie": {
+        "sample": 1,
+        "inputs": {
+          "ax": 4,
+          "ay": 4,
+          "bx": 2,
+          "by": 2
+        },
+        "pin": "ccw",
+        "expected": 0,
+        "actual": 1
+      }
+    }
+  }
+}

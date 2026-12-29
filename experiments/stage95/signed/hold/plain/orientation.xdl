@@ -1,0 +1,13 @@
+module orientation(
+    in ax: uint[3], in ay: uint[3], in bx: uint[2], in by: uint[2],
+    out xy: uint[5], out yx: uint[5], out ccw: bit, out cw: bit
+) {
+    let p = smul(ax, by)
+    let q = smul(ay, bx)
+    let p_order = p ^ 16
+    let q_order = q ^ 16
+    drive xy = p
+    drive yx = q
+    drive ccw = p_order > q_order
+    drive cw = p_order < q_order
+}
