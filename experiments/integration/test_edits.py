@@ -16,6 +16,19 @@ class Edits(unittest.TestCase):
         self.assertTrue(result["n4b_within_noise"])
         self.assertEqual(sum(len(s["gains"]) for s in result["edits"]), 24)
 
+    def test_release_profile_is_tied_to_its_program(self):
+        data = json.loads(gzip.decompress((HERE / "production-edits.json.gz").read_bytes()))
+        result = review(data, production=True)
+        self.assertTrue(result["edit_pass"])
+        self.assertTrue(result["n4b_within_noise"])
+        self.assertCountEqual(
+            [(e["cpu"], e["system"]) for e in result["edits"]],
+            [(cpu, system) for cpu in (10, 12) for system in ("n4b", "r6c")],
+        )
+        for rows, production in ((self.data, True), (data, False)):
+            with self.assertRaises(ValueError):
+                review(rows, production=production)
+
     def test_reject_old_program(self):
         self.data[1]["programs"]["B"] = self.data[1]["programs"]["A"]
         with self.assertRaisesRegex(ValueError, "wrong binary"):
