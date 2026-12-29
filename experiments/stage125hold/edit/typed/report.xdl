@@ -1,0 +1,9 @@
+module report(in clk: clock, in rst: bit, sink src: Port, source dst: Port) {
+    struct Entry { tag: uint[2], value: uint[5] }
+    interface Port { out valid: bit, out item: Entry, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst buffer = save[T = Entry](clk = clk, rst = rst)
+        connect src -> buffer.a
+        connect buffer.b -> dst
+    }
+}

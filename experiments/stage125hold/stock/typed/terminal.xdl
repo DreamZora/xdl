@@ -1,0 +1,8 @@
+module terminal(sink a: Parcel, source b: Parcel) {
+    array Slots[2, 3]: uint[2]
+    enum Route { Shelf, Truck, Return }
+    struct Move { tag: uint[4], route: Route, cells: Slots }
+    struct Feedback { zone: uint[2], deny: bit }
+    interface Parcel { out item: Move, out valid: bit, in ready: bit, in note: Feedback }
+    connect a -> b
+}

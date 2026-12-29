@@ -1,0 +1,16 @@
+module rack[T: type](in clk: clock, in rst: bit, sink a: Belt, source b: Belt) {
+    struct Feedback { zone: uint[2], deny: bit }
+    interface Belt { in note: Feedback, out item: T, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg held: T = T.zero
+        let open_slot = !occupied | b.ready
+        next occupied = open_slot ? a.valid : occupied
+        next held = open_slot ? (a.valid ? a.item : T.zero) : held
+        drive b.valid = occupied
+        drive b.item = held
+        drive a.note = b.note
+        drive a.ready = open_slot
+    }
+}

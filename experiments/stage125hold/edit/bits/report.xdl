@@ -1,0 +1,8 @@
+module report(in clk: clock, in rst: bit, sink src: Port, source dst: Port) {
+    interface Port { out valid: bit, out item: uint[7], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst buffer = save(clk = clk, rst = rst)
+        connect src -> buffer.a
+        connect buffer.b -> dst
+    }
+}

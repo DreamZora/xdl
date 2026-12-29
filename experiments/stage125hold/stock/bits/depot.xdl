@@ -1,0 +1,20 @@
+module depot(
+    in clk: clock, in rst: bit,
+    sink west: MovePort, sink east: MovePort,
+    source w: MovePort, source e: MovePort
+) {
+    interface MovePort { out valid: bit, out item: uint[18], in ready: bit, in note: uint[3] }
+
+    sync rising(clk) reset high(rst) {
+        inst x = rack(clk = clk, rst = rst)
+        inst y = rack(clk = clk, rst = rst)
+        inst p = terminal()
+        inst q = terminal()
+        connect west -> x.a
+        connect east -> y.a
+        connect x.b -> p.a
+        connect y.b -> q.a
+        connect p.b -> w
+        connect q.b -> e
+    }
+}

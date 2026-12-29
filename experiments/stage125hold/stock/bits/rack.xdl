@@ -1,0 +1,15 @@
+module rack(in clk: clock, in rst: bit, sink a: Belt, source b: Belt) {
+    interface Belt { in note: uint[3], out item: uint[18], out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg held: uint[18] = 0
+        let open_slot = !occupied | b.ready
+        next occupied = open_slot ? a.valid : occupied
+        next held = open_slot ? (a.valid ? a.item : 0) : held
+        drive b.valid = occupied
+        drive b.item = held
+        drive a.note = b.note
+        drive a.ready = open_slot
+    }
+}

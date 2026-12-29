@@ -1,0 +1,4 @@
+module terminal(sink a: Parcel, source b: Parcel) {
+    interface Parcel { out item: uint[18], out valid: bit, in ready: bit, in note: uint[3] }
+    connect a -> b
+}

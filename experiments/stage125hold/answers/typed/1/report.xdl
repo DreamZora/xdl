@@ -1,0 +1,11 @@
+module report(in clk: clock, in rst: bit, sink src: Port, source dst: Port, out alert: bit) {
+    struct Entry { tag: uint[3], fault: bit, value: uint[5] }
+    interface Port { out valid: bit, out item: Entry, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst buffer = save[T = Entry](clk = clk, rst = rst)
+        connect src -> buffer.a
+        connect buffer.b -> dst
+        let item = buffer.b.item
+        drive alert = buffer.b.valid & item.fault & (item.tag != 0)
+    }
+}

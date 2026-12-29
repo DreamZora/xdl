@@ -1,0 +1,24 @@
+module depot(
+    in clk: clock, in rst: bit,
+    sink west: MovePort, sink east: MovePort,
+    source w: MovePort, source e: MovePort
+) {
+    array Slots[2, 3]: uint[2]
+    enum Route { Shelf, Truck, Return }
+    struct Move { tag: uint[4], route: Route, cells: Slots }
+    struct Feedback { zone: uint[2], deny: bit }
+    interface MovePort { out valid: bit, out item: Move, in ready: bit, in note: Feedback }
+
+    sync rising(clk) reset high(rst) {
+        inst x = rack[T = Move](clk = clk, rst = rst)
+        inst y = rack[T = Move](clk = clk, rst = rst)
+        inst p = terminal()
+        inst q = terminal()
+        connect west -> x.a
+        connect east -> y.a
+        connect x.b -> p.a
+        connect y.b -> q.a
+        connect p.b -> w
+        connect q.b -> e
+    }
+}

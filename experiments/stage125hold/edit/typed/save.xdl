@@ -1,0 +1,13 @@
+module save[T: type](in clk: clock, in rst: bit, sink a: Link, source b: Link) {
+    interface Link { out valid: bit, out item: T, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg saved: T = T.zero
+        let advance = !full | b.ready
+        next full = advance ? a.valid : full
+        next saved = advance ? (a.valid ? a.item : T.zero) : saved
+        drive a.ready = advance
+        drive b.valid = full
+        drive b.item = saved
+    }
+}

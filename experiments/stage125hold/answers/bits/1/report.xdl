@@ -1,0 +1,10 @@
+module report(in clk: clock, in rst: bit, sink src: Port, source dst: Port, out alert: bit) {
+    interface Port { out valid: bit, out item: uint[9], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst buffer = save(clk = clk, rst = rst)
+        connect src -> buffer.a
+        connect buffer.b -> dst
+        let item = buffer.b.item
+        drive alert = buffer.b.valid & bit_at(item, 5) & (slice(item, 8, 6) != 0)
+    }
+}
