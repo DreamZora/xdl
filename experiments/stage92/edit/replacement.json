@@ -1,0 +1,155 @@
+{
+  "archive": {
+    "manual": {
+      "end": 1798526905,
+      "renamed": 3,
+      "seconds": 51,
+      "self_test_samples": 14100,
+      "start": 1798526854
+    },
+    "usinglib": {
+      "end": 1798526910,
+      "renamed": 2,
+      "seconds": 51,
+      "self_test_samples": 7175,
+      "start": 1798526859
+    }
+  },
+  "coverage": {
+    "accepted": 2448,
+    "bubbles": 181,
+    "distinct_full_mask": 1021,
+    "distinct_raw": 1024,
+    "resets": 7,
+    "samples": 3116,
+    "stalls": 480
+  },
+  "frozen_library": false,
+  "modules": {
+    "XDelay": "5f81322293f4010b0d3fbcd5b92116009400964e20db042c97ccabaa7a78dc14",
+    "XMaskMerge": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+    "XRoundEven": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1"
+  },
+  "replay": {
+    "manual": {
+      "compilation_log_matches": {
+        "final": true,
+        "first": true,
+        "second": true
+      },
+      "first_faults": {
+        "accept_bubble": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "valid",
+          "sample": 1041
+        },
+        "advance_on_stall": {
+          "actual": 138,
+          "expected": 160,
+          "pin": "word",
+          "sample": 1043
+        },
+        "ignore_mask": {
+          "actual": 0,
+          "expected": 160,
+          "pin": "word",
+          "sample": 1042
+        },
+        "ignore_sign": {
+          "actual": 0,
+          "expected": 192,
+          "pin": "word",
+          "sample": 12
+        },
+        "invert_changed": {
+          "actual": 0,
+          "expected": 1,
+          "pin": "changed",
+          "sample": 4
+        },
+        "invert_inexact": {
+          "actual": 0,
+          "expected": 1,
+          "pin": "inexact",
+          "sample": 4
+        },
+        "ties_up": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "word",
+          "sample": 7
+        },
+        "two_stages": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "valid",
+          "sample": 3
+        }
+      },
+      "notices": [],
+      "trace": "3ce0eaa4b411c613b8cf40e41b6ed4fd8e51bae7a1ad99db0f478bf340acd19f"
+    },
+    "usinglib": {
+      "compilation_log_matches": {
+        "final": false,
+        "first": true,
+        "second": false
+      },
+      "first_faults": {
+        "accept_bubble": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "valid",
+          "sample": 1041
+        },
+        "advance_on_stall": {
+          "actual": 138,
+          "expected": 160,
+          "pin": "word",
+          "sample": 1043
+        },
+        "ignore_mask": {
+          "actual": 0,
+          "expected": 160,
+          "pin": "word",
+          "sample": 1042
+        },
+        "ignore_sign": {
+          "actual": 0,
+          "expected": 192,
+          "pin": "word",
+          "sample": 12
+        },
+        "invert_changed": {
+          "actual": 0,
+          "expected": 1,
+          "pin": "changed",
+          "sample": 4
+        },
+        "invert_inexact": {
+          "actual": 0,
+          "expected": 1,
+          "pin": "inexact",
+          "sample": 4
+        },
+        "ties_up": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "word",
+          "sample": 7
+        },
+        "two_stages": {
+          "actual": 1,
+          "expected": 0,
+          "pin": "valid",
+          "sample": 3
+        }
+      },
+      "notices": [
+        "experiments/stage92/candidate/std/XDelay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.XDelay {\"N\": 3, \"W\": 10} at PatchPipe.pipe is outside declared verification coverage (W == 8, N == 2)"
+      ],
+      "trace": "3ce0eaa4b411c613b8cf40e41b6ed4fd8e51bae7a1ad99db0f478bf340acd19f"
+    }
+  }
+}
