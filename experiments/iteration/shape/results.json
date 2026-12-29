@@ -1,0 +1,617 @@
+{
+  "seats": {
+    "plain": {
+      "samples": 512,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 104,
+          "depth": 10
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 104,
+          "depth": 10
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 104,
+          "depth": 10
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 101,
+          "depth": 10
+        }
+      },
+      "paths": {
+        "seat": "seat"
+      }
+    },
+    "view": {
+      "samples": 512,
+      "hardware": {
+        "sv": {
+          "flops": 0,
+          "combinational": 90,
+          "depth": 5
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 90,
+          "depth": 5
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 90,
+          "depth": 5
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 90,
+          "depth": 5
+        }
+      },
+      "paths": {
+        "seat": "seat",
+        "seat.found": "pick_2d$R$3$C$5$W$4",
+        "seat.found.lane": "std$coding$$mux$N$5$W$4",
+        "seat.found.lane.check": "std$coding$$index_valid$N$5",
+        "seat.found.stripe": "std$coding$$mux$N$3$W$20",
+        "seat.found.stripe.check": "std$coding$$index_valid$N$3"
+      }
+    },
+    "swapped": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 6,
+        "expected": 2,
+        "index": 2,
+        "inputs": {
+          "board": 1147797409030816545,
+          "col": 1,
+          "row": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "person"
+      },
+      "instance": "seat",
+      "message": "sample 2 phase=after signal=person expected=2 actual=6 inputs={\"board\":1147797409030816545,\"col\":1,\"row\":0} in seat {}",
+      "params": {},
+      "primary": {
+        "column": 26,
+        "end_column": 31,
+        "file": "seat.xdl",
+        "line": 7
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 87,
+        "file": "rows.jsonl",
+        "line": 2
+      }
+    }
+  },
+  "routing": {
+    "original": {
+      "direct": "accepted",
+      "origin": "accepted",
+      "observed": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "handoff": "handoff",
+          "handoff.route": "relay"
+        }
+      }
+    },
+    "named_reorder": {
+      "direct": "accepted",
+      "origin": "accepted",
+      "observed": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 8,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "handoff": "handoff",
+          "handoff.route": "relay"
+        }
+      }
+    },
+    "miswire": {
+      "direct": "accepted",
+      "origin": "E_WIRING: experiments/iteration/shape/roster/origin.json: handoff.route.current declared at experiments/iteration/shape/roster/relay.xdl:2:8-15, expression at handoff.xdl:7:34-41 via handoff.primary declared at handoff.xdl:5:9-16, expression at handoff.xdl:5:19-25: expected handoff.active (handoff.xdl:2:8-14), got handoff.relief (handoff.xdl:2:28-34)",
+      "observed": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 3,
+          "inputs": {
+            "active": 0,
+            "relief": 1,
+            "reserve": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "now"
+        },
+        "instance": "handoff",
+        "message": "sample 3 phase=after signal=now expected=0 actual=1 inputs={\"active\":0,\"relief\":1,\"reserve\":0} in handoff {}",
+        "params": {},
+        "primary": {
+          "column": 23,
+          "end_column": 27,
+          "file": "handoff.xdl",
+          "line": 8
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 76,
+          "file": "rows.jsonl",
+          "line": 3
+        }
+      }
+    }
+  },
+  "badges": {
+    "Person": {
+      "plain": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "badge_person": "badge_person"
+        }
+      },
+      "bound": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "badge_person": "badge_person"
+        }
+      }
+    },
+    "Shift": {
+      "plain": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "badge_shift": "badge_shift"
+        }
+      },
+      "bound": {
+        "samples": 512,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 4,
+            "depth": 1
+          }
+        },
+        "paths": {
+          "badge_shift": "badge_shift"
+        }
+      }
+    },
+    "wrong": {
+      "code": "E_TYPE",
+      "event": null,
+      "instance": "badge_shift",
+      "message": "expected two values with the same named layout in badge_shift {}",
+      "params": {},
+      "primary": {
+        "column": 25,
+        "end_column": 26,
+        "file": "badge_shift.xdl",
+        "line": 7
+      },
+      "secondary": null
+    }
+  },
+  "edits": {
+    "bins-old": {
+      "changed": [
+        "bins.xdl"
+      ],
+      "added": 5,
+      "removed": 3,
+      "seconds": 16.693,
+      "circuit": {
+        "samples": 56,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 25,
+            "depth": 5
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 25,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 25,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 24,
+            "depth": 5
+          }
+        },
+        "paths": {
+          "bins": "bins"
+        }
+      }
+    },
+    "bins-new": {
+      "changed": [
+        "bins.xdl"
+      ],
+      "added": 5,
+      "removed": 5,
+      "seconds": 16.699,
+      "circuit": {
+        "samples": 56,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 20,
+            "depth": 3
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 20,
+            "depth": 3
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 20,
+            "depth": 3
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 20,
+            "depth": 3
+          }
+        },
+        "paths": {
+          "bins": "bins",
+          "bins.found": "pick_2d$R$2$C$3$W$3",
+          "bins.found.lane": "std$coding$$mux$N$3$W$3",
+          "bins.found.lane.check": "std$coding$$index_valid$N$3",
+          "bins.found.stripe": "std$coding$$mux$N$2$W$9",
+          "bins.found.stripe.check": "std$coding$$index_valid$N$2"
+        }
+      }
+    },
+    "filters-old": {
+      "changed": [
+        "filters_event.xdl",
+        "filters_tag.xdl"
+      ],
+      "added": 4,
+      "removed": 4,
+      "seconds": 15.007,
+      "Event": {
+        "samples": 256,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          }
+        },
+        "paths": {
+          "filters_event": "filters_event"
+        }
+      },
+      "Tag": {
+        "samples": 256,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          }
+        },
+        "paths": {
+          "filters_tag": "filters_tag"
+        }
+      }
+    },
+    "filters-new": {
+      "changed": [
+        "filters.xdl.in"
+      ],
+      "added": 2,
+      "removed": 2,
+      "seconds": 15.902,
+      "Event": {
+        "samples": 256,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          }
+        },
+        "paths": {
+          "filters_event": "filters_event"
+        }
+      },
+      "Tag": {
+        "samples": 256,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 5,
+            "depth": 3
+          }
+        },
+        "paths": {
+          "filters_tag": "filters_tag"
+        }
+      }
+    },
+    "scales-old": {
+      "changed": [
+        "scales.xdl"
+      ],
+      "added": 4,
+      "removed": 4,
+      "seconds": 14.808,
+      "start": "accepted",
+      "end": "accepted",
+      "circuit": {
+        "samples": 128,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 14,
+            "depth": 6
+          }
+        },
+        "paths": {
+          "scales": "scales",
+          "scales.unit": "weigh"
+        }
+      }
+    },
+    "scales-new": {
+      "changed": [
+        "scales.xdl"
+      ],
+      "added": 4,
+      "removed": 4,
+      "seconds": 14.75,
+      "start": "E_WIRING: experiments/iteration/shape/starters/origin.json: scales.unit.gross declared at experiments/iteration/shape/starters/weigh.xdl:1:17-22, expression at experiments/iteration/shape/starters/scales.xdl:4:31-32 via scales.a declared at experiments/iteration/shape/starters/scales.xdl:2:9-10, expression at experiments/iteration/shape/starters/scales.xdl:2:13-17: expected scales.load (experiments/iteration/shape/starters/scales.xdl:1:18-22), got scales.tare (experiments/iteration/shape/starters/scales.xdl:1:36-40)",
+      "end": "accepted",
+      "circuit": {
+        "samples": 128,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 17,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 14,
+            "depth": 6
+          }
+        },
+        "paths": {
+          "scales": "scales",
+          "scales.unit": "weigh"
+        }
+      }
+    }
+  }
+}
