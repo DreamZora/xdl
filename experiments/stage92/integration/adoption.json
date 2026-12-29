@@ -1,0 +1,320 @@
+{
+  "checks": {
+    "baseline": "601edc18d7797ce8086a593086b0c197fa95315d7f978517cdc372470e66e1eb",
+    "caller": "8121098b022b7947297c861f8807ddb61f6966a81097984aca5e3170aa3fd54e",
+    "candidate": "9f303f4dceeea6708ce8f74a0f3ecb0e37155fffada9639334aeaa9d38876f74",
+    "direct_sources": {
+      "std/XDelay.xdl": "5f81322293f4010b0d3fbcd5b92116009400964e20db042c97ccabaa7a78dc14",
+      "std/XExtend.xdl": "0460ec6547a4b76c70fd29604f4e6ea9bf1c9ec76e44a54d96e0284bf700a21f",
+      "std/XMaskMerge.xdl": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+      "std/XNarrow.xdl": "f102c9e4e12e6bad887c8c8a47f4ce82c56a8a319d036b085dafcc01e97e95e0",
+      "std/XRoundEven.xdl": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1",
+      "std/bits.xdl": "d859ed9f7ec67b8ee367ee6bb0d2e9d046a14d4d801a65adef0297a76c7b81c8",
+      "std/numeric.xdl": "1719bfc2e4cb0d9fa228b7341d20a7ae32de9149b2e1ec14092af66818278f58",
+      "std/queues.xdl": "28e69f74bfb19f6e03d81b1790201e25e4ee4454116914ac8e23c6a02d063f26"
+    },
+    "engines": {
+      "errors": [
+        {
+          "at": {
+            "column": 3,
+            "end_column": 8,
+            "file": "Blend.xdl",
+            "line": 12
+          },
+          "code": "E_CONSTRAINT",
+          "event": null
+        },
+        {
+          "at": {
+            "column": 39,
+            "end_column": 40,
+            "file": "Blend.xdl",
+            "line": 6
+          },
+          "code": "E_PARAM",
+          "event": null
+        },
+        {
+          "at": {
+            "column": 32,
+            "end_column": 41,
+            "file": "Blend.xdl",
+            "line": 23
+          },
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 1,
+            "expected": 0,
+            "index": 8,
+            "inputs": {
+              "advance": 1,
+              "data_in": 5,
+              "mask": 24,
+              "prior": 207,
+              "rst": 0,
+              "valid_in": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "valid_out"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "code": "E_TARGET",
+          "instance": "Blend",
+          "message": "ORC requires a build with --features llvm-orc"
+        },
+        {
+          "code": "E_TARGET",
+          "instance": "Blend.rnd",
+          "message": "LLVM ORC supports values up to 128 bits, got 129 bits"
+        },
+        {
+          "code": "E_TARGET",
+          "instance": "Blend.pipe",
+          "message": "LLVM ORC supports values up to 128 bits, got 130 bits"
+        },
+        {
+          "code": "E_TARGET",
+          "instance": "Blend.pipe",
+          "message": "LLVM ORC supports values up to 128 bits, got 132 bits"
+        }
+      ],
+      "points": [
+        {
+          "artifacts": "df059ce1d0d0b3aaed816740eb53d68947dfb1ff4db28eda1ffcec5fb0918e2b",
+          "notices": [],
+          "params": [
+            10,
+            3,
+            2
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "40cacc25b29f262f16eb7ba0c3f44a142504f1806ed86325bfbe04159c60b4d4"
+        },
+        {
+          "artifacts": "38ac4aaea3309252d5458896a82e4d4de8643f11eedecc8a597e58e5279eae14",
+          "notices": [
+            "Blend.pipe"
+          ],
+          "params": [
+            10,
+            3,
+            1
+          ],
+          "reused": [
+            "std$numeric$$XRoundEven$W$10$F$3",
+            "std$bits$$XMaskMerge$W$8"
+          ],
+          "samples": 64,
+          "samples_hash": "fc79dc48e3675c6c3e62ec73a47df03d12430722d4a2533bf123d65176735be2"
+        },
+        {
+          "artifacts": "5d9a128c2c008f6cb06decfa559f6cac18313517354565a284cc529e403ea11f",
+          "notices": [
+            "Blend.pipe"
+          ],
+          "params": [
+            10,
+            3,
+            4
+          ],
+          "reused": [
+            "std$numeric$$XRoundEven$W$10$F$3",
+            "std$bits$$XMaskMerge$W$8"
+          ],
+          "samples": 64,
+          "samples_hash": "51b2cf1d615120af0901cfcd4deeda62e85fce6ff68ffc369008b1caaafb7d04"
+        },
+        {
+          "artifacts": "5a204c2dd3f5650298a1b168d38fc912795e041698348958e274fbfb46758f0a",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            11,
+            3,
+            4
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "c157008de586954a8d63ab7ad9e62f4d9bad1e17d83a6f30d4a2db526868f01b"
+        },
+        {
+          "artifacts": "49e77c814101ec73e0ce9b5a9dbfa72473ead5169384a100e276ea3c70fc2e6f",
+          "notices": [
+            "Blend.rnd",
+            "Blend.pipe"
+          ],
+          "params": [
+            11,
+            4,
+            4
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "e5236d8527cd72459ca975d3e04e6827ea1dec1ce13cc040cdb24f93cafe1098"
+        },
+        {
+          "artifacts": "03f7a868e1bc9a94c7c09a4d804c83d548d9711fc13edc0f0d562aa123519648",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            2,
+            1,
+            1
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "88d8626de39ecfc1a33f4646c04f60ddcc0b88df92896efb7e1e8a53d5060e27"
+        },
+        {
+          "artifacts": "d21a1f3972eef39cd02ecdba88a594fb26208d20402aaf082c4a5ff4fc169fdd",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            65,
+            3,
+            1
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "0f410a0db30f52e7a248d220b859573db3c1888eb2566fc487ed87340d0c7187"
+        },
+        {
+          "artifacts": "3afcc8d4de34bc439414b9d20428d0228fd99c21c9b481304ffdc198a08798fe",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            66,
+            3,
+            1
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "260948cfb57b8099fa4ef5bdbbcf69fa4200f4be52fd39dc9cdf00f7498eed1a"
+        },
+        {
+          "artifacts": "92ae0a7d3a64e1e5a5a385c6dba3c4f1d966cb0943dc7da88e76b028c278fab2",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            67,
+            3,
+            1
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "ae2a8eaed9a270aa92eb1fb4f475f42c18bcb03bfb383934e4d20bc6db80b8da"
+        },
+        {
+          "artifacts": "df059ce1d0d0b3aaed816740eb53d68947dfb1ff4db28eda1ffcec5fb0918e2b",
+          "notices": [],
+          "params": [
+            10,
+            3,
+            2
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "40cacc25b29f262f16eb7ba0c3f44a142504f1806ed86325bfbe04159c60b4d4"
+        }
+      ],
+      "wide_trace": "8d59f83b36bf049b53b08b00ac2f85ff055198963591ee179ce438ed733b093c"
+    },
+    "imports": {
+      "modes": [
+        "root",
+        "map",
+        "lib"
+      ],
+      "rejected": [
+        "E_IMPORT",
+        "E_LIBRARY",
+        "E_LIBRARY"
+      ],
+      "signature": "603521a363692430eea8ce431ad08513f56e728c3a4e1d1849fd7f221acf9744"
+    },
+    "migration": {
+      "after": {
+        "definitions": [
+          "LimitStage",
+          "std$flow$$XStored$W$9",
+          "std$numeric$$XExtend$W$8$E$3",
+          "std$numeric$$XNarrow$W$9$N$8"
+        ],
+        "imports": [
+          "stdlib/std/XExtend.xdl",
+          "stdlib/std/XNarrow.xdl",
+          "stdlib/std/XRoundEven.xdl",
+          "stdlib/std/XStored.xdl",
+          "stdlib/std/flow.xdl",
+          "stdlib/std/numeric.xdl"
+        ],
+        "key": "0eda22a1073ff899c90e893eae087413e5742de139c162e877345845db7c9ab5",
+        "lock": "e47e11a2e4f75af2abdc9bc917861ffba4e6a8cdfafa671ac51b45fdb39e5a7d",
+        "outputs": {
+          "gates": "11740a20f4a811b22d6a52de85d418b15b6936605b762cf36049908a255ef43c",
+          "ir": "cc1502421b527ea1359369b16383656fa344f7881b96bcdf467b4edd81391772",
+          "netmap": "b64b64429e95b0483c30de1b2255ee96bc52fc344976cb01ffea43aa0c4e7d59",
+          "rtlil": "de84078e510f3e7f6d98f570513f9db47ff835676b562dbe08b3ddc7172c13dc",
+          "signature": "d6cd509e39e772531195934c690de638e93fd281662f58f75b4d49c8c58cd849",
+          "sv": "19d2b83c69d1589c3536e4eba80467a0f47b6eda2de19a5ba5aed1ec13ec3554",
+          "v": "059dd2500971317e3d272131116ac6b5e4e98ff8caa9ddc86714b5a3f188e83d"
+        },
+        "trace": "2ad35cc0c9e4d5f062ce4c649514b9792cb9085f9e0ca81e28a5115f56f33fea"
+      },
+      "before": {
+        "definitions": [
+          "LimitStage",
+          "std$flow$$XStored$W$9",
+          "std$numeric$$XExtend$W$8$E$3",
+          "std$numeric$$XNarrow$W$9$N$8"
+        ],
+        "imports": [
+          "stdlib/std/XExtend.xdl",
+          "stdlib/std/XNarrow.xdl",
+          "stdlib/std/XStored.xdl",
+          "stdlib/std/flow.xdl",
+          "stdlib/std/numeric.xdl"
+        ],
+        "key": "ed07d095d984f99a6a0539c0f13050dbfa932ea1d9e66893c90c7bcb567c5e92",
+        "lock": "5ca18dfc52012038701332586d4d08111f9e05595f9e9c05e50a1a414974e61c",
+        "outputs": {
+          "gates": "11740a20f4a811b22d6a52de85d418b15b6936605b762cf36049908a255ef43c",
+          "ir": "cc1502421b527ea1359369b16383656fa344f7881b96bcdf467b4edd81391772",
+          "netmap": "b64b64429e95b0483c30de1b2255ee96bc52fc344976cb01ffea43aa0c4e7d59",
+          "rtlil": "de84078e510f3e7f6d98f570513f9db47ff835676b562dbe08b3ddc7172c13dc",
+          "signature": "d6cd509e39e772531195934c690de638e93fd281662f58f75b4d49c8c58cd849",
+          "sv": "19d2b83c69d1589c3536e4eba80467a0f47b6eda2de19a5ba5aed1ec13ec3554",
+          "v": "059dd2500971317e3d272131116ac6b5e4e98ff8caa9ddc86714b5a3f188e83d"
+        },
+        "trace": "2ad35cc0c9e4d5f062ce4c649514b9792cb9085f9e0ca81e28a5115f56f33fea"
+      },
+      "rollback": true,
+      "stale_rejections": 8
+    }
+  },
+  "programs": {
+    "compiler": "00b635c7377456d1f60cf5eb4f1c92d12ba8362fc500e88d394e96273db26f8c",
+    "jit": "cbbf94199f31afe22304d16f7471f1aaec265cc36d274122d7ac7eaa4bede2d7"
+  }
+}

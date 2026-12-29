@@ -4,11 +4,12 @@ import unittest
 from fractions import Fraction
 
 from . import HERE, POINTS, WIDE, expected, mutate, pins, rows
+from .check import BOUNDARIES
 
 
 class OracleTests(unittest.TestCase):
     def test_signed_quotients_and_selected_bits(self):
-        for w, f, _ in (*POINTS, WIDE):
+        for w, f, _ in (*POINTS, *BOUNDARIES, WIDE):
             for sample in rows(w, f, 1):
                 ins = sample['inputs']
                 x = ins['data_in']
@@ -23,7 +24,7 @@ class OracleTests(unittest.TestCase):
                                       merged=merged, changed=int(merged != ins['prior'])))
 
     def test_enable_reset_and_bubbles(self):
-        for point in (*POINTS, WIDE):
+        for point in (*POINTS, *BOUNDARIES, WIDE):
             sequence = list(rows(*point))
             sent = []
             lost = held = delivered = bubbles = 0
@@ -49,6 +50,50 @@ class OracleTests(unittest.TestCase):
 
 
 class AuditTests(unittest.TestCase):
+    def test_adopted_mask_and_shift_boundary(self):
+        from xdl_tools.project import digest
+        from .check import LIBRARY, MASK, OPTIMIZED, fingerprint, uncovered
+
+        old, new = [json.loads((HERE / name).read_text())['checks']
+                    for name in ('results.json', 'adoption.json')]
+        self.assertEqual(new['direct_sources'][MASK], digest(OPTIMIZED))
+        self.assertNotEqual(new['direct_sources'][MASK], digest(LIBRARY / MASK))
+        for path, sha in new['direct_sources'].items():
+            if path != MASK:
+                self.assertEqual(sha, digest(LIBRARY / path))
+        for key in ('imports', 'caller', 'candidate', 'baseline'):
+            self.assertEqual(new[key], old[key])
+        run = new['engines']
+        self.assertEqual(run['limits'][:2], old['engines']['limits'])
+        self.assertEqual(run['errors'], old['engines']['errors'])
+        self.assertEqual(run['wide_trace'], old['engines']['wide_trace'])
+        for row, width in zip(run['limits'][2:], (130, 132), strict=True):
+            self.assertEqual((row['code'], row['instance']), ('E_TARGET', 'Blend.pipe'))
+            self.assertIn(f'got {width} bits', row['message'])
+        for point, data in zip((*POINTS, *BOUNDARIES, POINTS[0]), run['points'], strict=True):
+            self.assertEqual(data['params'], list(point))
+            self.assertEqual(data['notices'], uncovered(point))
+            self.assertEqual(data['samples_hash'], fingerprint(expected(list(rows(*point)), 'interpreter')[:-1]))
+        for data, prior in zip(run['points'], old['engines']['points'][:-1]):
+            self.assertEqual(data['samples_hash'], prior['samples_hash'])
+            self.assertNotEqual(data['artifacts'], prior['artifacts'])
+
+    def test_port_size_change_requires_matching_netmap(self):
+        from copy import deepcopy
+        from .__main__ import compare
+
+        old, new = [json.loads((HERE / name).read_text()) for name in ('results.json', 'adoption.json')]
+        checks = deepcopy(old['checks'])
+        checks['migration'] = deepcopy(new['checks']['migration'])
+        compare(old, checks, new['programs'], new)
+        for side in ('before', 'after'):
+            outputs = checks['migration'][side]['outputs']
+            old_outputs = old['checks']['migration'][side]['outputs']
+            self.assertEqual({k for k in outputs if outputs[k] != old_outputs[k]}, {'sv', 'netmap'})
+            outputs['netmap'] = old_outputs['netmap']
+        with self.assertRaises(ValueError):
+            compare(old, checks, new['programs'], new)
+
     def test_keys_across_compiler_rebuilds(self):
         from .__main__ import behavior
 
