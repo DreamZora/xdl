@@ -43,7 +43,9 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 ## 当前入口
 
-[1.0.0-rc.1](docs/stage-77.md) 的交付范围见[反馈复核](docs/feedback-rc1.md)和[标准库合同](docs/stage-75.md)。做[工程预览与候选验收](docs/release-checklist.md)时按[分层检查](experiments/stage77/README.md)核对解包后实际执行的程序摘要。跨构建、历史归档、受控拒绝和可选环境的结果分别报告。改绑定位置时同时验证逻辑 connections 和物理 bound_connections。做大规模回放和计时前注意其他并发构建，保留超时与相同预算的复跑。
+[第 103 阶段本地候选](docs/stage-103.md)与[私有发行版 1.0.1](docs/1.0.1.md)的程序版本号相同。用包内修订和[签收记录](docs/stage-103-delivery.md)区分。升级或回退按[迁移指南](docs/stage-103-delivery-upgrade.md)一起切换调用方、库根和锁。改正式组件先运行 `python3 -m xdl_tools catalog check --std --compiler target/release/xdl`，再用新根跑[调用与硬件复验](docs/stdlib-plan.md#如何从清单选到可用实现)。历史用例使用各自冻结的源码和目录，不能把旧结果当成新根的验收。
+
+做[工程预览与候选验收](docs/release-checklist.md)时按[分层检查](experiments/stage77/README.md)核对解包后实际执行的程序摘要。跨构建、历史归档、受控拒绝和可选环境的结果分别报告。改绑定位置时同时验证逻辑 connections 和物理 bound_connections。做大规模回放和计时前注意其他并发构建，保留超时与相同预算的复跑。
 
 改[接收侧恢复策略](docs/stage-67.md)要按外部实际副作用判断，保留结果未决的操作。改[单端口写入对照](docs/stage-68.md)要同时核对接受、实际有效沿与落地，不凭最终读回认定无重复。运行 `sh experiments/stage67/recheck.sh target/release/xdl`，见[依赖](docs/stage-68.md#从仓库根复测)。核对[常量输出](docs/stage-67area.md)时单列首次复位前的未知值、未用输入及动态缺失。
 
