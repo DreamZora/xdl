@@ -72,9 +72,9 @@ class ImportBuilds(DesignCase):
 
     def test_sibling_library_switch_and_implicit_samples(self):
         directory = shutil.copytree(REFERENCE.parent / "imports", self.work / "examples/imports")
-        stdlib = REFERENCE.parents[1] / "stdlib"
-        shutil.copytree(stdlib / "trial", self.work / "stdlib/trial")
-        shutil.copyfile(stdlib / "trial.xdl", self.work / "stdlib/trial.xdl")
+        stdlib = REFERENCE.parents[1] / "experiments/stdlib"
+        shutil.copytree(stdlib / "trial", self.work / "experiments/stdlib/trial")
+        shutil.copyfile(stdlib / "trial.xdl", self.work / "experiments/stdlib/trial.xdl")
         self.path = directory / "xdl.toml"
         for name, count in [("Widen", 4), ("AlarmPanel", 8), ("AudioMeter", 10), ("Widen", 4)]:
             with self.subTest(name=name):
@@ -84,7 +84,7 @@ class ImportBuilds(DesignCase):
                 result = self.compare(set() if revisiting else {"@root"}, write_lock=True)
                 self.assertEqual(result.report["units"]["@root"]["traces"]["short"]["samples"], count)
                 lock = json.loads((directory / "xdl.lock").read_bytes())
-                self.assertIn("../../stdlib/trial.xdl", lock["imports"])
+                self.assertIn("../../experiments/stdlib/trial.xdl", lock["imports"])
                 if name == "AudioMeter":
                     definitions = result.artifacts["ir"]["definitions"]
                     modules = {v["module"] for v in definitions.values()}

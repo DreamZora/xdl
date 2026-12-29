@@ -1,4 +1,4 @@
-import Trial from "../../../stdlib/trial.xdl"
+import Trial from "../../../experiments/stdlib/trial.xdl"
 
 module Channel[W: pos = 10, N: pos = 8](
     in clk: clock, in rst: bit, in valid_in: bit, in sample_in: uint[W], in ready_out: bit,

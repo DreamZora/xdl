@@ -1,4 +1,4 @@
-import Trial from "../../../../stdlib/trial.xdl"
+import Trial from "../../../../experiments/stdlib/trial.xdl"
 
 module Clip[W: pos = 10, N: pos = 8](
     in sample_in: uint[W], out record: uint[N + 1]

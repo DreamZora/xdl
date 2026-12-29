@@ -1,4 +1,4 @@
-import Trial from "../../stdlib/trial.xdl"
+import Trial from "../../experiments/stdlib/trial.xdl"
 
 module Widen(in sample_in: uint[8], out sample_out: uint[16]) {
     inst ext = Trial.XExtend[W = 8, E = 8](data_in = sample_in)
