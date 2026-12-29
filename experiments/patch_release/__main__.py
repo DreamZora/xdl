@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from .. import f54_fix, patch_matrix, patch_systems, verified_ram
+from .. import f54_fix, patch_matrix, patch_migration, patch_systems, verified_ram
 from ..f62verify.report import review as performance
 from ..verified_system import audit as hx8k
 from ..release_bom import package_name, review as materials
@@ -30,11 +30,18 @@ def audit():
             and all(g["complete"] is True and g["exit"] == 0 and g["tests"] > 0 and
                     g["modules"] == len(names[i::6]) for i, g in enumerate(static["groups"]))
             and sum(g["tests"] for g in static["groups"]) == static["tests"], "incomplete suite")
+    migration_file = patch_migration.HERE / "results.json"
+    migration_record = read(migration_file)
+    migration = patch_migration.review(migration_record)
+    require(migration["compiler"] == COMPILER and migration_record["kits"][VERSION]["commit"] == REV,
+            "wrong migration target")
     systems = patch_systems.audit()
     require(systems == read(patch_systems.HERE / "results/summary.json") and
             all(package[k] == v for k, v in systems["new"].items()), "different system kit")
     ram_file = verified_ram.HERE / "results-1.0.1.json"
-    verified_ram.audit(read(ram_file), COMPILER, version=VERSION)
+    ram = read(ram_file)
+    verified_ram.audit(ram, COMPILER, version=VERSION)
+    memory = dict(dialect=ram["dialect"], mask=ram["masked"]["extra"], dual=ram["dual"]["interpreter"])
     processor = hx8k.review(read(hx8k.HERE / "results.json"), COMPILER)
     jit = matrix["hashes"]["jit"]
     experimental = f54_fix.audit_patch(COMPILER, jit)
@@ -46,13 +53,13 @@ def audit():
     require(bom["compiler"] == COMPILER and bom["kit"] == package["sha256"]
             and bom["revision"] == REV and bom["relinked"] is True, "wrong companion")
     sources = [HERE/"build.json", patch_matrix.HERE/"results.json", patch_systems.HERE/"results/summary.json",
-               ram_file, hx8k.HERE/"results.json", perf_root/"manifest.json", companion_file,
+               migration_file, ram_file, hx8k.HERE/"results.json", perf_root/"manifest.json", companion_file,
                f54_fix.HERE/"results-1.0.1.json.gz", f54_fix.HERE/"locks-1.0.1.json"]
     return dict(kit=package, platform=TARGET, files={PACKAGE: package["sha256"], COMPANION: bom["archive"]},
                 receipts={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sources},
                 python=static, rust=matrix["profiles"], aliases=matrix["aliases"], jit=jit,
                 systems=dict(cases=systems["cases"], limits=systems["limits"], video=systems["video"]),
-                devices={"HX1K-TQ144": ram_file.name, "HX8K-CT256": processor},
+                migration=migration, devices={"HX1K-TQ144": memory, "HX8K-CT256": processor},
                 experimental_only=experimental, engine_checks=replay["controls"],
                 performance={k: perf[k] for k in ("p95", "peaks", "long_slower", "requests", "observations")},
                 comparison=replay["comparison"])
