@@ -1,0 +1,327 @@
+{
+  "command_bank": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 17,
+          "depth": 4,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        }
+      },
+      "definitions": 5,
+      "edits": {
+        "rename_operation": {
+          "files": [
+            "capture_opcode.xdl",
+            "choose_opcode.xdl",
+            "command_bank.xdl"
+          ],
+          "rebuilt": 3,
+          "reused": 2
+        },
+        "wrong_lane": {
+          "actual": 0,
+          "expected": 1,
+          "index": 20,
+          "inputs": {
+            "cmd_a": 0,
+            "cmd_b": 1,
+            "enables": 1,
+            "port_a": 0,
+            "port_b": 0,
+            "rst": 0,
+            "swap": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "right"
+        },
+        "wrong_type": {
+          "code": "E_TYPE",
+          "source": {
+            "column": 32,
+            "end_column": 38,
+            "file": "command_bank.xdl",
+            "line": 15
+          }
+        }
+      },
+      "files": 5,
+      "observations": 8195,
+      "steps": 4098
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 17,
+          "depth": 4,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 3,
+          "flops": 6
+        }
+      },
+      "definitions": 5,
+      "edits": {
+        "rename_operation": {
+          "files": [
+            "command_bank.xdl"
+          ],
+          "rebuilt": 3,
+          "reused": 2
+        },
+        "wrong_lane": {
+          "actual": 0,
+          "expected": 1,
+          "index": 20,
+          "inputs": {
+            "cmd_a": 0,
+            "cmd_b": 1,
+            "enables": 1,
+            "port_a": 0,
+            "port_b": 0,
+            "rst": 0,
+            "swap": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "right"
+        },
+        "wrong_type": {
+          "code": "E_TYPE",
+          "source": {
+            "column": 32,
+            "end_column": 38,
+            "file": "command_bank.xdl",
+            "line": 15
+          }
+        }
+      },
+      "files": 3,
+      "observations": 8195,
+      "steps": 4098
+    }
+  },
+  "sample_log3": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        }
+      },
+      "definitions": 3,
+      "edits": {
+        "unsigned_reading": {
+          "actual": 0,
+          "expected": 1,
+          "index": 20,
+          "inputs": {
+            "backup": 4,
+            "prefer_backup": 1,
+            "primary": 0,
+            "rst": 0,
+            "tick": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "negative"
+        }
+      },
+      "files": 3,
+      "observations": 2051,
+      "steps": 1026
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 3,
+          "flops": 4
+        }
+      },
+      "definitions": 3,
+      "edits": {
+        "unsigned_reading": {
+          "actual": 0,
+          "expected": 1,
+          "index": 20,
+          "inputs": {
+            "backup": 4,
+            "prefer_backup": 1,
+            "primary": 0,
+            "rst": 0,
+            "tick": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "negative"
+        }
+      },
+      "files": 3,
+      "observations": 2051,
+      "steps": 1026
+    }
+  },
+  "sample_log4": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        }
+      },
+      "definitions": 3,
+      "edits": {
+        "files_to_widen": [
+          "capture_frame.xdl",
+          "choose_frame.xdl",
+          "sample_log.xdl"
+        ],
+        "one_file_only": "E_TYPE",
+        "rebuilt": 3,
+        "unsigned_reading": {
+          "actual": 0,
+          "expected": 1,
+          "index": 36,
+          "inputs": {
+            "backup": 8,
+            "prefer_backup": 1,
+            "primary": 0,
+            "rst": 0,
+            "tick": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "negative"
+        }
+      },
+      "files": 3,
+      "observations": 8195,
+      "steps": 4098
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 7,
+          "depth": 3,
+          "flops": 5
+        }
+      },
+      "definitions": 3,
+      "edits": {
+        "files_to_widen": [
+          "sample_log.xdl"
+        ],
+        "rebuilt": 3,
+        "unsigned_reading": {
+          "actual": 0,
+          "expected": 1,
+          "index": 36,
+          "inputs": {
+            "backup": 8,
+            "prefer_backup": 1,
+            "primary": 0,
+            "rst": 0,
+            "tick": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "negative"
+        }
+      },
+      "files": 3,
+      "observations": 8195,
+      "steps": 4098
+    }
+  }
+}
