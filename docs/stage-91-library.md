@@ -4,7 +4,7 @@
 
 ## 实测怎样区分
 
-用[已发布归档及两份程序的摘要](../experiments/patch_release/build.json)核对 1.0.1 静态包、解包文件、当前仓库的正式库源码和同修订普通程序。仓库配套的 `xdl_tools catalog list/check` 负责列公开名、查成员与来源。再为每个公开名生成导入方，完整连接输入、输出和时钟，实例不传参数。核对 IR 里实际子模块、来源路径和默认值，分别生成 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL。最后由解释器核对[独立引脚预期](../experiments/stage91/library/probes.py)。[逐项记录](../experiments/stage91/library/results.json)包含默认值、声明中的 `where`、实际文件、输入及预期摘要、四种输出归一化后的合并摘要。
+用[已发布归档及两份程序的摘要](../experiments/patch_release/build.json)核对 1.0.1 静态包、解包文件、冻结修订 `1957cad3` 的正式库源码和同修订普通程序。仓库配套的 `xdl_tools catalog list/check` 负责列公开名、查成员与来源。再为每个公开名生成导入方，完整连接输入、输出和时钟，实例不传参数。核对 IR 里实际子模块、来源路径和默认值，分别生成 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL。最后由解释器核对[独立引脚预期](../experiments/stage91/library/probes.py)。[逐项记录](../experiments/stage91/library/results.json)包含默认值、声明中的 `where`、实际文件、输入及预期摘要、四种输出归一化后的合并摘要。
 
 | 分别传入的入口 | 键数 | 清单、公开与私有文件合计 | 默认导入并展开 | 解释器样本与事件 |
 | --- | ---: | ---: | ---: | ---: |
@@ -71,7 +71,7 @@
 python3 -m experiments.stage91.library
 python3 -m unittest experiments.stage91.library.test_audit
 python3 -m experiments.stage91.library \
-  --kit target/v101/revised/published-download/kit --default target/release/xdl
+  --kit target/v101/revised/published-download/kit --default target/v101/revised/matrix/default/release/xdl
 ```
 
 默认与[归档](../experiments/stage91/library/results.json)逐项比较。加 `--out target/stage91-library.json` 可将同一基线的新测结果单独保存。脚本和归档见提交 `da82d5fa`。

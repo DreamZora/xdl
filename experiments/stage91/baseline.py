@@ -67,7 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--published", type=Path,
                         default=ROOT / "target/v101/revised/published-download/kit/xdl")
-    parser.add_argument("--default", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--default", type=Path, default=ROOT / "target/v101/revised/matrix/default/release/xdl")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     release = json.loads((ROOT / "experiments/patch_release/build.json").read_text())

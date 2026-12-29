@@ -168,7 +168,7 @@ def audit(exe):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--published", default="target/v101/revised/published-download/kit/xdl")
-    parser.add_argument("--default", default="target/release/xdl")
+    parser.add_argument("--default", default="target/v101/revised/matrix/default/release/xdl")
     parser.add_argument("--save", action="store_true")
     args = parser.parse_args()
     programs = {k: Path(getattr(args, k)).resolve() for k in ("published", "default")}

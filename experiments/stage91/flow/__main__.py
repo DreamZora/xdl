@@ -156,7 +156,7 @@ def audit(compiler, stable):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kit", type=Path, default=ROOT / "target/v101/revised/published-download/kit")
-    ap.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    ap.add_argument("--compiler", type=Path, default=ROOT / "target/v101/revised/matrix/default/release/xdl")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
     kit, local = args.kit.resolve(), args.compiler.resolve()

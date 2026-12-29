@@ -14,7 +14,7 @@ from .replay import replay, require, run
 ARCHIVE = Path(__file__).with_name("results.json")
 DEFAULTS = {
     "published": ROOT / "target/v101/revised/published-download/kit/xdl",
-    "default": ROOT / "target/release/xdl",
+    "default": ROOT / "target/v101/revised/matrix/default/release/xdl",
     "jit": ROOT / "target/v101/revised/matrix/jit/release/xdl",
 }
 

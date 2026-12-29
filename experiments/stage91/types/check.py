@@ -215,7 +215,7 @@ def measure():
     results = {}
     for name, path, digest in (
         ("published", "target/v101/revised/published-download/kit/xdl", release["package"]["compiler"]),
-        ("default", "target/release/xdl", matrix["hashes"]["default"]),
+        ("default", "target/v101/revised/matrix/default/release/xdl", matrix["hashes"]["default"]),
     ):
         exe = ROOT / path
         ids[name] = identity(exe, digest)

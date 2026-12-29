@@ -197,7 +197,7 @@ def collect(exe, standard, work, probes, tree):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kit", type=Path)
-    parser.add_argument("--default", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--default", type=Path, default=ROOT / "target/v101/revised/matrix/default/release/xdl")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if not args.kit:

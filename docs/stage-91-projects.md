@@ -37,7 +37,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage91/projects -t .
 python3 -m experiments.stage91.projects --compiler "$kit/xdl" --out target/projects-kit.json
-python3 -m experiments.stage91.projects --compiler target/release/xdl --out target/projects-local.json
+python3 -m experiments.stage91.projects --compiler target/v101/revised/matrix/default/release/xdl --out target/projects-local.json
 diff -u experiments/stage91/projects/results.json target/projects-kit.json
 diff -u -I compiler_sha256 target/projects-kit.json target/projects-local.json
 ```
