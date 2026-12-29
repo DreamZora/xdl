@@ -117,9 +117,9 @@
       "release": "ad5f564fdd35b40d89dcfbdb6407db8491f6cbf07c08b8b938b25b2bbacf1e7f"
     },
     "1.0.1": {
-      "commit": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
-      "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
-      "release": "7a60b9deedc58df4c71103ce3a1b7583eeb9863c3c4d863e03e12a8d90af8ac7"
+      "commit": "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69",
+      "compiler": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+      "release": "d665145acdd05915ca16b1205ec8160f190b83f5b0908d3a51ea54a641fb3749"
     }
   },
   "locks": {
@@ -162,7 +162,7 @@
       }
     },
     "new": {
-      "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+      "compiler": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
       "imports": [
         "stdlib/std/XExtend.xdl",
         "stdlib/std/XNarrow.xdl",
@@ -170,7 +170,7 @@
         "stdlib/std/flow.xdl",
         "stdlib/std/numeric.xdl"
       ],
-      "key": "5af39f9c09b8b9e45c190100da982095993bf0d4c832cac2a873c87f9cc0d974",
+      "key": "df949180df0c62a26083531d775c45aa0964a7f0ab216c40037fa370b99b2313",
       "lock": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
       "outputs": {
         "ir": "fb6d4ee4a8eaf312b68df6d52707eb8e7fcfc6c4d78f17b338e2afe62c3db325",

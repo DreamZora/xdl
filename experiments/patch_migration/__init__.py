@@ -6,11 +6,11 @@ from ..stage83systems import read
 
 HERE = Path(__file__).resolve().parent
 RELEASE = {"1.0.0": "ad5f564fdd35b40d89dcfbdb6407db8491f6cbf07c08b8b938b25b2bbacf1e7f",
-           "1.0.1": "7a60b9deedc58df4c71103ce3a1b7583eeb9863c3c4d863e03e12a8d90af8ac7"}
+           "1.0.1": "d665145acdd05915ca16b1205ec8160f190b83f5b0908d3a51ea54a641fb3749"}
 POINTS = {"XStored": [{"W": i} for i in range(1, 17)],
           "XExtend": [{"W": i, "E": 3} for i in (8, 16)],
           "XNarrow": [{"W": i, "N": 8} for i in (9, 13)]}
-STAMP = "1234a2644f8fb03fc4d27c3697520441522ab6974cae39a52808c7c60d004482"
+STAMP = "46d914de30c449d8e8b831ac59af834774d1082cc93ea56bbfe440e3d42ea97d"
 
 
 def vectors(name, width):
