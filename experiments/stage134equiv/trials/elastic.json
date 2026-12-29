@@ -1,0 +1,32 @@
+{
+  "monitor": {
+    "when": {"previous.before.valid_out":1, "previous.inputs.ready_out":0, "previous.inputs.rst":0},
+    "check": {"valid_out":1, "data_out":"previous.before.data_out"}
+  },
+  "coverage": {
+    "fill": {"before.valid_out":0, "inputs.rst":0, "inputs.valid_in":1},
+    "stall": {"before.valid_out":1, "inputs.rst":0, "inputs.ready_out":0},
+    "reset_occupied": {"before.valid_out":1, "inputs.rst":1}
+  },
+  "frames": [
+    {
+      "inputs": {"rst":1, "valid_in":0, "data_in":0, "ready_out":0},
+      "after":  {"ready_in":1, "valid_out":0, "data_out":0}
+    },
+    {
+      "inputs": {"rst":0, "valid_in":1, "data_in":5, "ready_out":0},
+      "before": {"ready_in":1, "valid_out":0, "data_out":0},
+      "after":  {"ready_in":0, "valid_out":1, "data_out":5}
+    },
+    {
+      "inputs": {"rst":0, "valid_in":1, "data_in":7, "ready_out":0},
+      "before": {"ready_in":0, "valid_out":1, "data_out":5},
+      "after":  {"ready_in":0, "valid_out":1, "data_out":5}
+    },
+    {
+      "inputs": {"rst":1, "valid_in":1, "data_in":9, "ready_out":0},
+      "before": {"ready_in":0, "valid_out":1, "data_out":5},
+      "after":  {"ready_in":1, "valid_out":0, "data_out":0}
+    }
+  ]
+}

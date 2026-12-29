@@ -1,0 +1,9 @@
+{"inputs":{"rst":1,"valid_in":0,"data_in":0,"ready_out":0},"expect":{"valid_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":3,"ready_out":0},"before":{"valid_out":0},"expect":{"valid_out":1,"data_out":3},"trigger":0,"drain":{"credit":1,"debit":0,"premise":1}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":7,"ready_out":0},"before":{"valid_out":1,"data_out":3},"expect":{"valid_out":1,"data_out":3},"trigger":0,"drain":{"credit":0,"debit":0,"premise":1}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":7,"ready_out":1},"before":{"valid_out":1,"data_out":3},"expect":{"valid_out":1,"data_out":7},"trigger":1,"drain":{"credit":1,"debit":1,"premise":1}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":8,"ready_out":1},"before":{"valid_out":1,"data_out":7},"expect":{"valid_out":1,"data_out":8},"trigger":1,"drain":{"credit":1,"debit":1,"premise":1}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":0},"before":{"valid_out":1,"data_out":8},"expect":{"valid_out":1,"data_out":8},"trigger":0,"drain":{"credit":0,"debit":0,"premise":1}}
+{"inputs":{"rst":0,"valid_in":0,"data_in":0,"ready_out":1},"before":{"valid_out":1,"data_out":8},"expect":{"valid_out":0},"trigger":1,"drain":{"credit":0,"debit":1,"premise":1}}
+{"inputs":{"rst":0,"valid_in":1,"data_in":9,"ready_out":1},"before":{"valid_out":0},"expect":{"valid_out":1,"data_out":9},"trigger":0,"drain":{"credit":1,"debit":0,"premise":1}}
+{"inputs":{"rst":1,"valid_in":0,"data_in":0,"ready_out":1},"before":{"valid_out":1,"data_out":9},"expect":{"valid_out":0},"trigger":1}

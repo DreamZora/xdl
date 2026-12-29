@@ -25,9 +25,12 @@ macro_rules! commands {
 
 commands! {
     assist => "Compare complete checked replays with unsaved source changes",
+    contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
+    properties => "Check sampled properties, observe internal signals and replay SAT witnesses.",
     regmap => "Generate an XDL register bank, software bindings, address table and test vectors",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
+    verify => "Compare hardware with a reference; generate and score deterministic trials.",
     wiring => "Check endpoint intent and generate field layouts",
 }
