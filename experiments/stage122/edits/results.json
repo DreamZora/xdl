@@ -1,0 +1,302 @@
+{
+  "first": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "repeat": {
+    "rebuilt": [],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "plan_reused": true,
+    "notices": 0,
+    "inputs": 18
+  },
+  "width_1": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$1",
+      "trial$coding$$priority_encoder$W$1",
+      "trial$numeric$$magnitude$W$1",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 2
+  },
+  "width_17": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$17",
+      "trial$coding$$priority_encoder$W$17",
+      "trial$numeric$$magnitude$W$17",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 36
+  },
+  "width_64": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$64",
+      "trial$coding$$priority_encoder$W$64",
+      "trial$numeric$$magnitude$W$64",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 130
+  },
+  "width_65": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$65",
+      "trial$coding$$priority_encoder$W$65",
+      "trial$numeric$$magnitude$W$65",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 132
+  },
+  "width_66": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$66",
+      "trial$coding$$priority_encoder$W$66",
+      "trial$numeric$$magnitude$W$66",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 3,
+    "inputs": 134
+  },
+  "width_129": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$129",
+      "trial$coding$$priority_encoder$W$129",
+      "trial$numeric$$magnitude$W$129",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 260
+  },
+  "restore_width": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "zero": {
+    "code": "E_PARAM",
+    "at": {
+      "column": 14,
+      "end_column": 15,
+      "file": "probe.xdl",
+      "line": 4
+    }
+  },
+  "missing": {
+    "code": "E_IMPORT",
+    "at": {
+      "column": 8,
+      "end_column": 20,
+      "file": "probe.xdl",
+      "line": 1
+    }
+  },
+  "wrong_sign": {
+    "code": "E_TYPE",
+    "at": {
+      "column": 56,
+      "end_column": 61,
+      "file": "probe.xdl",
+      "line": 11
+    }
+  },
+  "wrong_width": {
+    "code": "E_TYPE",
+    "at": {
+      "column": 62,
+      "end_column": 67,
+      "file": "probe.xdl",
+      "line": 10
+    }
+  },
+  "restore_errors": {
+    "rebuilt": [],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "plan_reused": true,
+    "notices": 0,
+    "inputs": 18
+  },
+  "wrong_source": {
+    "code": "E_MISMATCH",
+    "at": {
+      "column": 24,
+      "end_column": 29,
+      "file": "probe.xdl",
+      "line": 13
+    },
+    "first": {
+      "actual": 7,
+      "expected": 0,
+      "index": 1,
+      "inputs": {
+        "delta": 128,
+        "lanes": 0
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "first"
+    }
+  },
+  "restore_source": {
+    "rebuilt": [
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "change_root": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "restore_root": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "edit_tally": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "undo_tally": {
+    "rebuilt": [
+      "trial$coding$$pop_count$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$priority_encoder$W$8",
+      "trial$numeric$$magnitude$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "edit_pick": {
+    "rebuilt": [
+      "trial$coding$$priority_encoder$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$numeric$$magnitude$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "undo_pick": {
+    "rebuilt": [
+      "trial$coding$$priority_encoder$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$numeric$$magnitude$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "edit_abs_word": {
+    "rebuilt": [
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "undo_abs_word": {
+    "rebuilt": [
+      "trial$numeric$$magnitude$W$8",
+      "probe"
+    ],
+    "reused": [
+      "trial$coding$$pop_count$W$8",
+      "trial$coding$$priority_encoder$W$8"
+    ],
+    "plan_reused": false,
+    "notices": 0,
+    "inputs": 18
+  },
+  "orc": {
+    "1": 2,
+    "8": 18,
+    "64": 130,
+    "65": 132,
+    "66": 134,
+    "129": "E_TARGET"
+  }
+}

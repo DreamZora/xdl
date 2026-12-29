@@ -1,0 +1,17 @@
+import trial.coding
+import trial.numeric
+
+module probe[W: pos = 8](
+    in lanes: uint[W], in delta: sint[W],
+    out active: uint[$uint_bits(W)], out first: uint[$uint_bits(W - 1)],
+    out found: bit, out distance: uint[W], out negative: bit
+) {
+    inst tally = coding.pop_count[W = W](data_in = lanes)
+    inst pick = coding.priority_encoder[W = W](data_in = lanes)
+    inst abs_word = numeric.magnitude[W = W](data_in = delta)
+    drive active = tally.count
+    drive first = pick.index
+    drive found = pick.valid
+    drive distance = abs_word.magnitude
+    drive negative = abs_word.negative
+}
