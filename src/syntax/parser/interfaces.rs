@@ -111,18 +111,15 @@ impl Parser<'_> {
                 ));
             }
             self.need(":")?;
-            if !matches!(self.here().text, "bit" | "uint" | "sint") {
-                return Err(self.expected("E_INTERFACE", "bit, uint[width] or sint[width]"));
-            }
-            let location = self.here().at;
-            let ty = self.ty(false)?;
-            if !matches!(ty, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
-                return Err(Error::new(
-                    location,
-                    "E_INTERFACE",
-                    "expected bit, uint[width] or sint[width]; unpack named fields explicitly",
-                ));
-            }
+            // An endpoint groups data pins, never clocks, resets or other endpoints.
+            let Some((ty, _)) = self.data_type(0)? else {
+                let expected = if cfg!(feature = "named-data") {
+                    "bit, uint[width], sint[width] or a local data type"
+                } else {
+                    "bit, uint[width] or sint[width]"
+                };
+                return Err(self.expected("E_INTERFACE", expected));
+            };
             fields.push(Port {
                 name: field,
                 input,

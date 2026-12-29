@@ -25,6 +25,8 @@ struct End<'a> {
     port: &'a Name,
     instance: Option<String>,
     fields: &'a Fields<'a>,
+    #[cfg(feature = "named-data")]
+    design: &'a Design,
 }
 
 impl End<'_> {
@@ -38,11 +40,11 @@ impl End<'_> {
 
 impl Builder {
     fn link_end<'a>(
-        &self,
+        &'a self,
         endpoint: &'a InterfaceEnd,
         upstream: bool,
         calls: &BTreeMap<&str, usize>,
-        children: &BTreeMap<String, (&str, &Design)>,
+        children: &BTreeMap<String, (&str, &'a Design)>,
         tables: &'a BTreeMap<&str, Groups<'a>>,
     ) -> Result<End<'a>> {
         let port = &endpoint.port;
@@ -93,6 +95,10 @@ impl Builder {
         }
         Ok(End {
             port,
+            #[cfg(feature = "named-data")]
+            design: instance
+                .as_ref()
+                .map_or(&self.design, |site| children[site].1),
             instance,
             fields,
         })
@@ -188,6 +194,32 @@ impl Builder {
                                 left.path, lhs.ty, right.path, rhs.ty
                             ),
                         ));
+                    }
+                    // Named data has a uint carrier. Equal physical types do
+                    // not imply equal shapes, enum codes or nested fields.
+                    #[cfg(feature = "named-data")]
+                    {
+                        let l = a.design.layouts.get(&lhs.name);
+                        let r = b.design.layouts.get(&rhs.name);
+                        if l != r {
+                            let detail = match (l, r) {
+                                (Some(x), Some(y)) => super::data::layout_detail(x, y),
+                                _ => String::new(),
+                            };
+                            return Err(Error::new(
+                                b.port.at,
+                                "E_TYPE",
+                                format!(
+                                    "connect {} ({}) to {} ({}) requires identical layouts{}",
+                                    a.wire(&left.path),
+                                    l.map_or("raw", |x| &x.name),
+                                    b.wire(&right.path),
+                                    r.map_or("raw", |x| &x.name),
+                                    detail
+                                ),
+                            )
+                            .related(&b.design.source, right.field_at));
+                        }
                     }
                     let (src, source, dst, target) = if forward {
                         (&a, left, &b, right)

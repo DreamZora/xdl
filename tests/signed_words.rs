@@ -145,14 +145,13 @@ fn named_types_and_cast_names_do_not_break_legacy_modules() {
     }",
         "E_NAME",
     );
-    reject(
-        "module T(sink a:Link,out y:uint[3]){
+    let named_field = "module T(sink a:Link,out y:uint[3]){
         struct sint{field:uint[3]}
         interface Link{out field:sint}
         drive y=a.field
-    }",
-        "E_INTERFACE",
-    );
+    }";
+    reject(named_field, "E_TYPE");
+    design(&named_field.replace("y=a.field", "y=a.field.field"));
 }
 
 #[cfg(feature = "native")]

@@ -630,7 +630,7 @@ impl Builder {
 
     fn destination(&mut self, _name: &Name, expr: &Expr, ty: Type) -> Result<Id> {
         #[cfg(feature = "named-data")]
-        if let Some(layout) = self.design.layouts.get(&_name.text).cloned() {
+        if let Some(layout) = self.signal_layout(&_name.text).cloned() {
             return self.packed_operand(expr, &layout);
         }
         self.operand(expr, ty)

@@ -18,7 +18,7 @@ pub(super) fn need_pack(at: Span, layout: &Layout) -> Error {
 
 // Distinct modules may declare the same name with different layouts. Report
 // only the first differing declaration, not every field shifted by that edit.
-fn layout_detail(left: &Layout, right: &Layout) -> String {
+pub(super) fn layout_detail(left: &Layout, right: &Layout) -> String {
     fn field_type(field: &Field) -> String {
         match (&field.nested, field.ty) {
             (Some(layout), _) => layout.name.clone(),
@@ -445,6 +445,17 @@ impl Builder {
         ))
     }
 
+    // The IR uses physical names such as "u.a_item". Source paths use
+    // "u.a.item". Resolve via the signal index, never by splitting underscores.
+    pub(super) fn signal_layout(&self, name: &str) -> Option<&SharedLayout> {
+        let key = if name.contains('.') {
+            &self.design.signals[*self.index.get(name)?].name
+        } else {
+            name
+        };
+        self.design.layouts.get(key)
+    }
+
     pub(super) fn data_reference(&mut self, path: &str, at: Span) -> Result<Option<Value>> {
         if let Some((name, label)) = path.split_once('.') {
             if let Some(layout) = self.types.get(name).cloned() {
@@ -467,7 +478,7 @@ impl Builder {
         // Instance outputs have one more path component than local signals.
         let mut prefix = path;
         loop {
-            if let Some(layout) = self.design.layouts.get(prefix).cloned() {
+            if let Some(layout) = self.signal_layout(prefix).cloned() {
                 let mut id = self.reference(prefix, at)?;
                 let mut current = Some(layout);
                 for field in path[prefix.len()..].split('.').skip(1) {

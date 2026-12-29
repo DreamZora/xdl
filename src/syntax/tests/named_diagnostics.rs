@@ -62,7 +62,8 @@ fn stage91_mutations_keep_their_original_source_token() {
         message.contains("before interface") && message.contains("fn"),
         "{message}"
     );
-    let bad_field = parse(&stage.replace("out data:uint[W]", "out data:Word")).unwrap_err();
+    parse(&stage.replace("out data:uint[W]", "out data:Word")).unwrap();
+    let bad_field = parse(&stage.replace("out data:uint[W]", "out data:Missing")).unwrap_err();
     assert_eq!(bad_field.code, "E_INTERFACE");
     assert!(!bad_field.message.contains("this module"));
 

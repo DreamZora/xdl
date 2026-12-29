@@ -452,7 +452,7 @@ impl Builder {
                     self.owner = Some(domains[domain].clone());
                 }
                 #[cfg(feature = "named-data")]
-                let input = match child.layouts.get(p) {
+                let input = match child.layouts.get(&port.name) {
                     Some(layout) => self.packed_operand(expr, layout),
                     None => self.operand(expr, port.ty),
                 };
