@@ -30,6 +30,7 @@ module XMux[N: pos = 4, W: pos = 8](
     let r2 = slice(cat(z, r1), TOP, W)
     let c = bit_at(sel, 1) ? r2 : b
     let d = bit_at(sel, 0) ? slice(cat(z, c), TOP, W) : c
+    inst check = XIndexValid[N = N](index = index)
     drive data_out = slice(d, W - 1, 0)
-    drive valid = sel <= (N - 1)
+    drive valid = check.valid
 }

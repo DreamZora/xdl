@@ -9,4 +9,5 @@ library Coding {
     export XReduce from "../std/XReduce.xdl"
     private XPad64 from "../std/XPad64.xdl"
     private XCount8 from "XCount8.xdl"
+    private XIndexValid from "../std/XIndexValid.xdl"
 }

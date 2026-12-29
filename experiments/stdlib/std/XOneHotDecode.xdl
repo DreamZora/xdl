@@ -10,6 +10,7 @@ module XOneHotDecode[N: pos = 8](
     let d = bit_at(addr.padded, 3) ? cat(c, c & 0) : cat(c & 0, c)
     let e = bit_at(addr.padded, 4) ? cat(d, d & 0) : cat(d & 0, d)
     let f = bit_at(addr.padded, 5) ? cat(e, e & 0) : cat(e & 0, e)
+    inst check = XIndexValid[N = N](index = index)
     drive one_hot = slice(f, N - 1, 0)
-    drive valid = addr.padded < N
+    drive valid = check.valid
 }
