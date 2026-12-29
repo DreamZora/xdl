@@ -1,0 +1,28 @@
+import std.coding
+import std.flow
+
+// Two readers share one corrected position. All pins use the same clock.
+module position_log(
+    in clk: clock, in rst: bit,
+    in valid: bit, in code: uint[8], in offset: sint[7],
+    in ready_binary: bit, in ready_gray: bit,
+    out ready: bit,
+    out valid_binary: bit, out position: uint[8],
+    out valid_gray: bit, out corrected: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst input_word = coding.gray_to_binary[W = 8](gray = code)
+        let delta = offset +& 0
+        let adjusted = input_word.binary +% as_uint(delta)
+        inst readers = flow.broadcast[N = 2, W = 8](
+            clk = clk, rst = rst, valid_in = valid, data_in = adjusted,
+            ready_out = cat(ready_gray, ready_binary))
+        inst output_code = coding.binary_to_gray[W = 8](
+            binary = slice(readers.data_out, 15, 8))
+        drive ready = readers.ready_in
+        drive valid_binary = bit_at(readers.valid_out, 0)
+        drive position = slice(readers.data_out, 7, 0)
+        drive valid_gray = bit_at(readers.valid_out, 1)
+        drive corrected = output_code.gray
+    }
+}

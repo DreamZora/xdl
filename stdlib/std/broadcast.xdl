@@ -1,0 +1,37 @@
+// One word shared by N consumers. Each sees valid until its own handshake.
+// Replace the word only after every outstanding copy has been delivered.
+module broadcast[N: pos = 2, W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[W], in ready_out: uint[N],
+    out ready_in: bit, out valid_out: uint[N], out data_out: uint[N * W]
+)
+  @verified(N == 1, W == 1)
+  @verified(N == 2, W == 1)
+  @verified(N == 2, W == 8)
+  @verified(N == 2, W == 14)
+  @verified(N == 2, W == 17)
+  @verified(N == 3, W == 15)
+  @verified(N == 5, W == 85) {
+    sync rising(clk) reset high(rst) {
+        reg pending: uint[N] = 0
+        reg saved: uint[W] = 0
+        let one: bit = 1
+        let lanes = repeat(one, N)
+        let waiting = pending & (ready_out ^ lanes)
+        let ready = waiting == 0
+        let push = valid_in & ready
+        for i in N {
+            let item[i] = bit_at(pending, i) ? saved : 0
+            if i == 0 {
+                let copies[i] = item[i]
+            } else {
+                let copies[i] = cat(item[i], copies[i - 1])
+            }
+        }
+        next pending = repeat(push, N) | waiting
+        next saved = push ? data_in : saved
+        drive ready_in = ready
+        drive valid_out = pending
+        drive data_out = copies[N - 1]
+    }
+}

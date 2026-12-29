@@ -1,6 +1,6 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 `python3 -m xdl_tools catalog list --std` 列出公开接口。当前 5 个库键下有 13 个公开模块。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 `python3 -m xdl_tools catalog list --std` 列出公开接口。当前 5 个库键下有 16 个公开模块。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
@@ -10,13 +10,15 @@
 | --- | --- | --- | --- |
 | [std.flow.stored](std/stored.xdl) | W 为正整数 | W=8 | W=1…16 |
 | [std.flow.skid](std/skid.xdl)、[cut_ready](std/cut_ready.xdl) | W 为正整数 | W=8 | W=1、8、17 |
+| [std.flow.broadcast](std/broadcast.xdl) | N、W 均为正整数 | N=2，W=8 | (N,W) 为 (1,1)、(2,1)、(2,8)、(2,14)、(2,17)、(3,15)、(5,85) |
 | [std.queues.fifo](std/fifo.xdl)、[sync_fifo](std/sync_fifo.xdl) | W、D 均为正整数 | W=8，D=3 | W=1 或 8，D=1…3；W=17，D=3 |
 | [std.numeric.extend](std/extend.xdl) | W 和 E 均为正整数，E 可以大于 W | W=8，E=3 | (W,E) 为 (8,3)、(16,3) |
 | [std.numeric.narrow](std/narrow.xdl) | 1 ≤ N ≤ W | W=9，N=8 | (W,N) 为 (9,8)、(13,8) |
 | [std.numeric.round_even](std/round_even.xdl) | 1 ≤ F < W | W=10，F=3 | (W,F) 为 (10,3)、(34,8) |
 | [std.coding.mux](std/mux.xdl) | N、W 均为正整数 | N=4，W=8 | (N,W) 为 (1,1)、(3,2)、(4,8)、(16,8)、(17,6) |
 | [std.coding.one_hot_decode](std/one_hot_decode.xdl) | N 为正整数 | N=8 | N=1、3、4、8、64、65 |
-| [std.bits.select_range](std/select_range.xdl) | W、K 为正整数，1 ≤ N ≤ W | W=8，N=3，K=bits(W−1) | (W,N,K) 为 (8,3,3) |
+| [std.coding.binary_to_gray](std/binary_to_gray.xdl)、[gray_to_binary](std/gray_to_binary.xdl) | W 为正整数 | W=8 | W=1…8、17、64、65、129 |
+| [std.bits.select_range](std/select_range.xdl) | W、K 为正整数，1 ≤ N ≤ W | W=8，N=3，`K=$uint_bits(W−1)` | (W,N,K) 为 (8,3,3) |
 | [std.bits.mask_merge](std/mask_merge.xdl) | W 为正整数 | W=8 | W=8、32 |
 | [std.queues.delay](std/delay.xdl) | W、N 为正整数 | W=8，N=2 | (W,N) 为 (8,2) |
 
@@ -27,9 +29,21 @@
 - [mask_merge](../docs/stage-92-mask.md) 按掩码逐位选择，1 取 replacement，0 取 prior。changed 表示至少一位改变。纯组合选择与归约，无写入。未知掩码保留两侧相同的已知位。W≤64 按位选择，超出后使用向量逻辑。映射后的 LUT 和带写使能寄存器的仿真模型可能改变含未知位的行为。需要查未知来源时先看原始输出。
 - [delay](../docs/stage-92-delay.md) 使用 N×(W+1) 位寄存器，上升沿同步高复位优先。advance=1 时全链前进，含本次输入沿在内第 N 个推进沿后可见，advance=0 时整链保持。空泡输出为零，会有组合屏蔽开销。没有 ready，末端未消费而继续前进会丢弃数据。按完整状态和中间节点宽度判断 ORC 适用性。
 
+## 将同一笔数据交付给多个接收端
+
+导入 `std.flow`，例化 `flow.broadcast[N = 2, W = 8]`。一个 W 位词配 N 个待确认位。每路独立握手，第 i 路占 `data_out` 从 i×W 起的 W 位，无效时读零。第 0 路占最低位。接收端已经取走的副本不会再出现，慢端会阻止下一词进入。
+
+上升沿同步高复位，复位沿取消所有待交付副本，不组合屏蔽沿前输出。无直通，最早下一沿交付。最后一个接收端取走旧词的同沿可接收新词；`ready_out` 到 `ready_in` 是组合路径，不能接成环。要求立即屏蔽时注意[额外归零逻辑](../docs/stage-108-hold.md)。
+
+## 转换格雷码
+
+导入 `std.coding`。`coding.binary_to_gray[W = W](binary = word)` 的输出是 `gray`，`coding.gray_to_binary[W = W](gray = code)` 的输出是 `binary`。两者均为 W 位纯组合电路，W=1 时直通，无状态和额外周期。编码用 W−1 次异或，解码按跨度倍增的前缀树展开，8 位时用 17 个异或、3 级。与串行链相比，前缀树可以用更多逻辑换取更短的路径。详见[硬件对照](../docs/stage-110.md)。
+
+这两个模块都不是跨时钟域同步器。[位置读出例](../examples/std/position_log.xdl)在同一时钟域内解码、修正位置、分给两个接收端，再为其中一端编码。
+
 ## 按编号选择一路
 
-`import std.coding` 后用 `coding.mux[N = 3, W = 2](words = word, index = i)` 选择三路两位数据，最低两位为第零路。需要同一编号的独热使能时用 `coding.one_hot_decode[N = 3](index = i)`。两者都是组合逻辑，输入下标宽度 `bits(N - 1)`，即使 N=1 也至少一位。拒绝无效请求时看 `valid`，不要靠数据是否全零猜测。
+`import std.coding` 后用 `coding.mux[N = 3, W = 2](words = word, index = i)` 选择三路两位数据，最低两位为第零路。需要同一编号的独热使能时用 `coding.one_hot_decode[N = 3](index = i)`。两者都是组合逻辑，输入下标宽度 `$uint_bits(N - 1)`，即使 N=1 也至少一位。拒绝无效请求时看 `valid`，不要靠数据是否全零猜测。
 
 对三路输入，编号 0、1、2 分别产生 001、010、100。编号 3 无效，`data_out` 和 `one_hot` 都为零。编号为 0X 时一定有效，1X 则有效性未知。见[完整接线](../experiments/stage103/delivery/examples/std/readout.xdl)与[选择树成本](../docs/stage-97-components.md)。
 
@@ -49,16 +63,17 @@ module field_read(in word: uint[13], in start: uint[4], out code: uint[3], out o
 
 ## 选择流控组件
 
-按上升沿前的 valid 和 ready 同时为真登记一次传输。同步高复位沿清空队列，取消在途项，不计交付。以下四项的无效输出载荷为零。见[三种槽的同输入对照](../experiments/stage93/flow/compare_slots.xdl)、[四级连接](../experiments/stage93/flow/edit/usinglib/first.xdl)和[逐拍对照](../experiments/stage93/flow/README.md)。
+按上升沿前的 valid 和 ready 同时为真登记一次传输。同步高复位沿清空队列，取消在途项，不计交付。下列组件的无效输出载荷为零。见[三种槽的同输入对照](../experiments/stage93/flow/compare_slots.xdl)、[四级连接](../experiments/stage93/flow/edit/usinglib/first.xdl)和[逐拍对照](../experiments/stage93/flow/README.md)。
 
 | 需求 | 选择 | 时序与代价 |
 | --- | --- | --- |
+| 同一词由 N 路分别确认 | `flow.broadcast` | 一槽，W+N 位状态。慢端会阻塞下次换入 |
 | 空时当拍交付，阻塞才暂存 | `flow.skid` | 一槽，W+1 位状态，数据和 valid 有直通路径 |
 | 前向、反向都切断组合路径 | `flow.cut_ready` | 两槽，2×(W+1) 位状态。与 skid 一样，满时弹出要到下一拍才接受新项 |
 | 满时也能同拍换入 | `queues.fifo` | D 槽，空时不直通。深度 2 用两组寄存器，其余用组合读 RAM、双指针和计数器 |
 | 需要同步读口 | `queues.sync_fifo` | D 槽，预取计入容量，读写同址取新值。同步读输出与指针需要状态，浅队列可能更贵 |
 
-两个队列都组合反传 ready，输出 `used: uint[bits(D)]`。同步读不保证综合为块 RAM。仅需一槽、无需直通且需要满槽换入时用 `flow.stored`。
+两个队列都组合反传 ready，输出 `used: uint[$uint_bits(D)]`。同步读不保证综合为块 RAM。仅需一槽、无需直通且需要满槽换入时用 `flow.stored`。
 
 ## 编译示例
 

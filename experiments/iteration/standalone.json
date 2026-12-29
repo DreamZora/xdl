@@ -1,0 +1,150 @@
+{
+  "modules": [
+    "binary_to_gray",
+    "broadcast",
+    "cut_ready",
+    "delay",
+    "extend",
+    "fifo",
+    "gray_to_binary",
+    "mask_merge",
+    "mux",
+    "narrow",
+    "one_hot_decode",
+    "round_even",
+    "select_range",
+    "skid",
+    "stored",
+    "sync_fifo"
+  ],
+  "designs": {
+    "Field": {
+      "ports": {
+        "value": 3,
+        "valid": 1
+      },
+      "observations_per_path": 7,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "readout": {
+      "ports": {
+        "data_out": 2,
+        "one_hot": 3,
+        "word_valid": 1,
+        "line_valid": 1
+      },
+      "observations_per_path": 4,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "conveyor": {
+      "ports": {
+        "ready_in": 1,
+        "valid_out": 1,
+        "data_out": 8,
+        "hops": 3,
+        "counts": 4
+      },
+      "observations_per_path": 39,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "LimitStage": {
+      "ports": {
+        "ready_in": 1,
+        "valid_out": 1,
+        "data_out": 11,
+        "clipped": 1
+      },
+      "observations_per_path": 19,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "Blend": {
+      "ports": {
+        "rounded": 8,
+        "inexact": 1,
+        "merged": 8,
+        "changed": 1,
+        "valid_out": 1,
+        "data_out": 8
+      },
+      "observations_per_path": 11,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "position_log": {
+      "ports": {
+        "ready": 1,
+        "valid_binary": 1,
+        "position": 8,
+        "valid_gray": 1,
+        "corrected": 8
+      },
+      "observations_per_path": 19,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    }
+  }
+}

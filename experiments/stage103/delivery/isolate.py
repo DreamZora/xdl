@@ -35,9 +35,9 @@ DESIGNS = {
 }
 
 
-def playback(top, rows, artifacts):
+def playback(top, rows, artifacts, *, designs=DESIGNS):
     """Replay the exact bytes from the namespace, not a host recompilation."""
-    inputs, outputs = DESIGNS[top][-2:]
+    inputs, outputs = designs[top][-2:]
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         (work / "bench.v").write_text(testbench(inputs, outputs, top, rows))
@@ -55,8 +55,8 @@ def playback(top, rows, artifacts):
     return dict(ports=outputs, observations_per_path=len(wanted), raw=sorted(artifacts), synthesized=sorted(artifacts))
 
 
-def standard(root, run, top):
-    stem, count, imports, paths, inputs, outputs = DESIGNS[top]
+def standard(root, run, top, *, designs=DESIGNS):
+    stem, count, imports, paths, inputs, outputs = designs[top]
     src = f"examples/std/{top}.xdl"
     sim = f"examples/std/{stem}.jsonl"
     args = (src, *ROOT)

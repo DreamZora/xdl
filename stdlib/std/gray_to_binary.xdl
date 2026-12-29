@@ -1,0 +1,19 @@
+// Inclusive prefix XOR from the MSB. Each step doubles the covered span.
+module gray_to_binary[W: pos = 8](in gray: uint[W], out binary: uint[W])
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    const K = $uint_bits(W - 1)
+    let one: uint[K] = 1
+    for i in K {
+        if i == 0 {
+            let prior[i] = gray
+        } else {
+            let prior[i] = stage[i - 1]
+        }
+        let stage[i] = prior[i] ^ shr(prior[i], shl(one, i))
+    }
+    drive binary = stage[K - 1]
+}

@@ -158,6 +158,7 @@ module User(in x:uint[8],out q:uint[8]) {{
             "std.bits.mask_merge", "std.bits.select_range",
             "std.numeric.round_even", "std.queues.delay",
             "std.coding.mux", "std.coding.one_hot_decode",
+            "std.coding.binary_to_gray", "std.coding.gray_to_binary", "std.flow.broadcast",
             "std.flow.skid", "std.flow.cut_ready", "std.queues.fifo", "std.queues.sync_fifo"})
         for private in ("fifo_pair", "fifo_ring"):
             err = self.cli("show", "--std", "std.queues."+private, failure=True)

@@ -7,6 +7,16 @@ cargo build --release --locked --bin xdl
 target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
+## 一个位置，两路独立读取
+
+[位置读出器](position_log.xdl)把 8 位格雷码解为位置，加上 7 位有符号偏移后按 256 回绕。用 `+& 0` 将偏移符号扩展到 8 位，`as_uint` 保留位型。广播槽向两端各交付一次：低路直接读位置，高路读修正后的格雷码。两路同一时钟，不能靠格雷码转换跨域。
+
+```sh
+target/release/xdl examples/std/position_log.xdl --library-root stdlib --sim examples/std/position_log.jsonl
+```
+
+[十拍输入](position_log.jsonl)中第 2 拍输入位置 1，`offset=126` 的七位补码表示 −2。修正结果为 255，对应格雷码 128。第 3 拍低路先取走，第 4 拍不能重复领取。第 5 拍高路取走时同时换入下一项。第 8 拍同步复位取消待交付项。
+
 ## 历史试用库示例
 
 以下示例显式选择 `experiments/stdlib`，沿用实验时的名称。

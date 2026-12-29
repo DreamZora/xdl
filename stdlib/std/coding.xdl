@@ -1,5 +1,7 @@
 library coding {
     export mux from "mux.xdl"
     export one_hot_decode from "one_hot_decode.xdl"
+    export binary_to_gray from "binary_to_gray.xdl"
+    export gray_to_binary from "gray_to_binary.xdl"
     private index_valid from "index_valid.xdl"
 }
