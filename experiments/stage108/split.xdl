@@ -1,0 +1,19 @@
+import trial.flow
+
+module split[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W],
+    in ready_a: bit, in ready_b: bit,
+    out ready_in: bit, out valid_a: bit, out data_a: uint[W],
+    out valid_b: bit, out data_b: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst fanout = flow.broadcast[N = 2, W = W](
+            clk = clk, rst = rst, valid_in = valid_in, data_in = data_in,
+            ready_out = cat(ready_b, ready_a))
+        drive ready_in = fanout.ready_in
+        drive valid_a = bit_at(fanout.valid_out, 0)
+        drive data_a = slice(fanout.data_out, W - 1, 0)
+        drive valid_b = bit_at(fanout.valid_out, 1)
+        drive data_b = slice(fanout.data_out, 2 * W - 1, W)
+    }
+}
