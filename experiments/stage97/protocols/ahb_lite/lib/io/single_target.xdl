@@ -9,14 +9,17 @@ module single_target[T: pos = 1, D: pos = 2](
     out hready: bit, out hresp: bit,
     out tag: uint[T], out lanes: uint[4], out read_fire: bit, out write_fire: bit
 ) {
+    const IDLE = 0
+    const PASS = 1
+    const REJECT = 2
+    const ERROR_END = 3
+
     sync rising(clk) reset high(rst) {
-        reg active: bit = 0
+        reg phase: uint[2] = IDLE
         reg selected: uint[T] = 0
         reg writing: bit = 0
         reg mask: uint[4] = 0
-        reg denied: bit = 0
         reg remaining: uint[D] = 0
-        reg last_error: bit = 0
 
         let lane = slice(haddr, 1, 0)
         let byte_access = hsize == 0
@@ -33,25 +36,25 @@ module single_target[T: pos = 1, D: pos = 2](
         let lane3 = word | upper | (byte_access & (lane == 3))
 
         let stalled = remaining != 0
-        let error = active & !stalled & denied
-        let first = error & !last_error
+        let first = !stalled & (phase == REJECT)
+        let error = first | (phase == ERROR_END)
         let ready = !stalled & !first
         let take = ready & (htrans == 2)
-        let finish = active & ready
+        let finish = ready & (phase == PASS)
 
-        next active = ready ? take : active
+        // The last ERROR beat can launch another address.
+        next phase = take ? ((allow & normal) ? PASS : REJECT)
+                   : first ? ERROR_END : ready ? IDLE : phase
         next selected = take ? tag_in : selected
         next writing = take ? hwrite : writing
         next mask = take ? cat(cat(lane3, lane2), cat(lane1, lane0)) : mask
-        next denied = take ? (!allow | !normal) : denied
         next remaining = take ? wait_cycles : stalled ? remaining -% 1 : 0
-        next last_error = first
 
         drive hready = ready
         drive hresp = error
         drive tag = selected
         drive lanes = mask
-        drive read_fire = finish & !writing & !denied
-        drive write_fire = finish & writing & !denied
+        drive read_fire = finish & !writing
+        drive write_fire = finish & writing
     }
 }
