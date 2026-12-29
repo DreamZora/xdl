@@ -10,9 +10,7 @@ const TOP: &str = "experiments/constant_math/session/top.xdl";
 const TAG: &str = "experiments/constant_math/session/tag.xdl";
 const TEXT: &str = include_str!("../experiments/constant_math/session/tag.xdl");
 const MASK: &str = "std$bits$$mask_merge$W$8";
-const FUNCTIONS: &str = "fn bits(x:uint[8]) -> uint[8] { return x +% 1 }
-    fn exact_div(x:uint[8], y:uint[8]) -> uint[8] { return x +% y }
-    ";
+const USER: &str = include_str!("../experiments/constant_math/session/named/tag.xdl");
 
 fn request(engine: &str, n: u32, edit: &str) -> Value {
     json!({
@@ -88,14 +86,13 @@ fn success(reply: &Value, engine: &str, text: &str, mask: u8, tag: [u8; 3]) {
 }
 
 fn edits(engine: &str) {
-    let user = TEXT.replace("let fixed", &format!("{FUNCTIONS}let fixed"));
-    let bad_call = user.replace("fn bits", "const T = bits(P)\n    fn bits");
-    let bad_div = user.replace("$bits(P)", "P / 3");
-    let bad_input = user.replace("$bits(P)", "$ceil_div(data, 2)");
+    let bad_call = USER.replace("fn bits", "const T = bits(P)\n    fn bits");
+    let bad_div = USER.replace("$bits(P)", "P / 3");
+    let bad_input = USER.replace("$bits(P)", "$ceil_div(data, 2)");
     let base = request(engine, 13, TEXT);
     let mut unbound = base.clone();
     unbound["library_roots"] = json!([]);
-    let edited = request(engine, 13, &user);
+    let edited = request(engine, 13, USER);
     let requests = [
         base.clone(),
         base.clone(),
@@ -105,7 +102,7 @@ fn edits(engine: &str) {
         request(engine, 13, &bad_input),
         unbound,
         edited,
-        request(engine, 29, &user),
+        request(engine, 29, USER),
         request(engine, 29, TEXT),
         base,
     ];
@@ -137,9 +134,9 @@ fn edits(engine: &str) {
     for (i, source, mask, tag) in [
         (0, TEXT, 3, [3, 3, 2]),
         (1, TEXT, 3, [3, 3, 2]),
-        (2, &user, 3, [3, 5, 6]),
-        (7, &user, 3, [3, 5, 6]),
-        (8, &user, 7, [4, 9, 10]),
+        (2, USER, 3, [3, 5, 6]),
+        (7, USER, 3, [3, 5, 6]),
+        (8, USER, 7, [4, 9, 10]),
         (9, TEXT, 7, [4, 4, 4]),
         (10, TEXT, 3, [3, 3, 2]),
     ] {

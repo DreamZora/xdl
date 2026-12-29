@@ -1,0 +1,8 @@
+module tag[P: pos = 4](in data: uint[8], out value: uint[32]) {
+    fn bits(x:uint[8]) -> uint[8] { return x +% 1 }
+    fn exact_div(x:uint[8], y:uint[8]) -> uint[8] { return x +% y }
+    let fixed: uint[8] = $bits(P)
+    let plain: uint[8] = bits(P)
+    let pair: uint[8] = exact_div(P, 2)
+    drive value = cat(cat(data, fixed), cat(plain, pair))
+}
