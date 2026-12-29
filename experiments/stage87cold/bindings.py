@@ -37,8 +37,12 @@ def steps(case, size):
 
 def collect(build, base, record=HERE):
     programs = dict(base=base, fast=build / "fast", repeat=build / "original")
+    return collect_programs(programs, expected_tools=tools(record))
+
+
+def collect_programs(programs, *, expected_tools):
     identity = {k: digest(v) for k, v in programs.items()}
-    require(identity == {k: tools(record)[k] for k in LABELS}, "programs")
+    require(identity == {k: expected_tools[k] for k in LABELS}, "programs")
     data = dict(tools=identity, samples=[])
     with TemporaryDirectory() as temp:
         folder = Path(temp)
@@ -59,8 +63,10 @@ def collect(build, base, record=HERE):
     return data
 
 
-def review(data, record=HERE):
-    require(data["tools"] == {k: tools(record)[k] for k in LABELS}, "programs")
+def review(data, record=HERE, *, expected_tools=None):
+    if expected_tools is None:
+        expected_tools = tools(record)
+    require(data["tools"] == {k: expected_tools[k] for k in LABELS}, "programs")
     case = fixture("pipe")
     inputs = {size: {k: dict(size=len(req), req=sha(req), reply=sha(reply))
                      for k, req, reply in steps(case, size)} for size in SIZES}

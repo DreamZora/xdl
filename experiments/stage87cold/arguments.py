@@ -50,8 +50,8 @@ def run(programs):
     return responses[0]
 
 
-def verify(data):
-    ids = tools(SECOND)
+def verify(data, *, expected_tools=None):
+    ids = tools(SECOND) if expected_tools is None else expected_tools
     require(data["programs"] == {"rc2": ids["base"], "candidate": ids["fast"]}, "program")
     edges.verify(data)
     old = read(edges.OUTPUT)
