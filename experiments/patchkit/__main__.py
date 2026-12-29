@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 
-from ..stage18.__main__ import static_flags
+from ..stage18.__main__ import static_environment
 from ..stage72 import TARGET, dependencies, digest, encode, install, require
 from . import PACKAGE, VERSION, compose, inputs, verify
 from .isolate import audit
@@ -24,8 +24,7 @@ def build(rev, out):
                                        "build.rs", "src", "examples/*.rs"])
         with tarfile.open(fileobj=io.BytesIO(src)) as tar:
             tar.extractall(root, filter="data")
-        env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"), RUSTFLAGS=static_flags(root, VERSION))
-        env.pop("CARGO_ENCODED_RUSTFLAGS", None)
+        env = dict(static_environment(root, VERSION), CARGO_TARGET_DIR=str(root / "target"))
         with chdir(root):
             deps = dependencies()
             subprocess.run(["cargo", "build", "--locked", "--offline", "--release", "--bin", "xdl",

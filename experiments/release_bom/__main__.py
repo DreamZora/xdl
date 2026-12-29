@@ -22,16 +22,14 @@ HERE = Path(__file__).resolve().parent
 
 
 def rebuild(work, tree, expected, version):
-    from ..stage18.__main__ import static_flags
+    from ..stage18.__main__ import static_environment
     driver = tree / "bin/cc"
     driver.parent.mkdir()
     shutil.copyfile(HERE / "capture.py", driver)
     driver.chmod(0o755)
-    env = dict(os.environ, CARGO_TARGET_DIR=str(tree / "target"), XDL_REAL_CC=shutil.which("cc"),
+    env = dict(static_environment(tree, version), CARGO_TARGET_DIR=str(tree / "target"), XDL_REAL_CC=shutil.which("cc"),
                PATH=f'{driver.parent}:{os.environ["PATH"]}', XDL_SYSROOT=str(sysroot()),
                XDL_MAP=str(work / "link.map"), XDL_OBJECTS=str(work / "objects"))
-    env.pop("CARGO_ENCODED_RUSTFLAGS", None)
-    env["RUSTFLAGS"] = static_flags(tree, version)
     with (work / "cargo.jsonl").open("xb") as log:
         subprocess.run(["cargo", "build", "--offline", "--locked", "--release", "--bin", "xdl",
                         "--target", TARGET, "-j2", "--message-format=json"],
