@@ -1,0 +1,98 @@
+# XDL
+
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md)
+
+**XDL is a standalone hardware description language for parameterized circuits.** One executable, `xdl`, checks and simulates your design and emits synthesizable RTL or a generic gate-level netlist.
+
+[Language reference](docs/syntax.md) · [Standard library](stdlib/README.md) · [Examples](examples/) · [Roadmap](docs/roadmap.md) · [Download 1.0.1](docs/1.0.1.md)
+
+## Why XDL?
+
+XDL aims to shorten the time between an edit and a verified result for engineers and AI agents. Even a small change, like doubling an LED’s blink rate, raises two questions: **On which clock edge does the LED toggle? Which line of source produced that RTL?**
+
+XDL borrows the idea of describing a family of circuits with parameters from [Chisel and SpinalHDL](docs/hdl-lessons.md). You specify widths, clock edges and state updates directly in the HDL. The compiler and simulator share one hardware model. After an edit, replay the same inputs, find the first signal that differs from what you expected, and trace it back to the source.
+
+## Blink an LED
+
+Divide a **50 MHz** input clock to blink an LED at **2 Hz**. One full blink takes 25,000,000 cycles: 250 ms on and 250 ms off. The LED toggles every **12,500,000** rising edges.
+
+![After reset the LED turns on at 250 and 750 ms and off at 500 and 1000 ms](examples/blink/cycle.svg)
+
+Here's the [Blink module](examples/blink/next.xdl) with the default value of `BLINK_HZ` set to `2`:
+
+```xdl
+module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
+    in clk: clock, in rst: bit, out led: bit
+) {
+    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+
+    sync rising(clk) reset high(rst) {
+        reg count: uint[bits(HALF - 1)] = 0
+        reg lit: bit = 0
+        let tick = count == HALF - 1
+
+        next count = tick ? 0 : count +% 1
+        next lit = tick ? !lit : lit
+        drive led = lit
+    }
+}
+```
+
+`tick` tells the LED when to toggle. The only clock is `clk`. Both `next` equations read the values just before the rising edge, then update their registers together. `drive` connects the current value of `lit` to the output pin without adding another cycle.
+
+## Generate RTL and netlists
+
+Build from the repository root with Rust and Cargo. Once built, `xdl` can compile and simulate ordinary XDL designs without Scala, Python or an external simulator.
+
+The example file defaults to 1 Hz. Pass the parameters above with `-P` to try this design without editing the file:
+
+```sh
+cargo build --release --locked --bin xdl
+target/release/xdl examples/blink/next.xdl \
+  -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
+```
+
+The counter needs 24 bits to count from 0 through 12,499,999. In the generated SystemVerilog, the comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/next.xdl#L12), column 25 of the XDL source.
+
+```systemverilog
+lit <= (tick ? (!lit) : lit);  // xdl:12:25
+```
+
+Use `--emit v` for Verilog-2001, `--emit rtlil` for word-level RTLIL or `--emit gates` for generic gate-level RTLIL. For block RAM inference, choose RTL or word-level RTLIL. Gate-level output [expands memories into flip-flops and gates](docs/stage-101-devices.md).
+
+### Run a full blink without a board
+
+```sh
+target/release/xdl examples/blink/next.xdl \
+  -P CLK_HZ=12 -P BLINK_HZ=2 --sim examples/blink/cycle.jsonl
+```
+
+For a quick simulation, lower just the input clock parameter to 12 Hz. The blink rate stays at 2 Hz, so the LED toggles every three cycles. The [seven-cycle test](examples/blink/cycle.jsonl) resets the circuit on the first rising edge. The LED turns on at edge 4 and off at edge 7. Look for `"checked":7` and `"status":"ok"` on the last line.
+
+Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. Rather than silently rounding and changing the blink rate, `exact_div` reports `E_DIV` on [line 4](examples/blink/next.xdl#L4).
+
+## One LED, four ways
+
+All four designs use a rising-edge clock and an active-high synchronous reset. In simulation at 50 MHz, each turned the LED on at rising edge **12,500,000** after reset and off at edge **25,000,000**. Select a language to see the full module.
+
+| Language | Counter width | Toggle or hold |
+| --- | --- | --- |
+| [XDL](examples/blink/next.xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [SystemVerilog](examples/blink/compare/Blink.sv) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
+| [Chisel](examples/blink/compare/Chisel.scala) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
+| [SpinalHDL](examples/blink/compare/SpinalHDL.scala) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
+
+The last three implementations rely on the register holding its value when `tick` is false. In XDL, both outcomes appear in the same `next` equation. One line shows every way `lit` can change outside reset.
+
+## Where to go next
+
+- **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
+- **Build a project:** Pass [source library](docs/logical-libraries.md) roots with `--library-root` and [vendor or custom primitive packages](docs/stage-55.md) with `--extension`. XDL does not automatically search beside your source files.
+- **Connect an editor or AI agent:** Reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作). Follow generated signals back to the design with [source maps](docs/rtl-readability.md).
+- **Explore the results:** [Four languages on the same tasks](docs/stage-94.md) · [Compiler and simulator performance](docs/stage-100.md) · [System tests and candidate review](docs/stage-103.md).
+
+## Versions and access
+
+The seven-cycle example uses the current source tree. The [private 1.0.1 release](docs/1.0.1.md) ships a static Linux x86-64 binary and a five-cycle smoke test. The development branch uses lowercase names for standard library components. Follow the [migration guide](docs/stage-103-delivery-upgrade.md) to update callers, library roots and lockfiles together.
+
+All rights reserved for XDL's own materials. Internal use is limited to current members of the private repository. See [usage terms and third-party notices](RIGHTS.md).
