@@ -36,7 +36,7 @@ def split_stages(root):
     vec.write_text(text.replace("[0; 11]", f"[0; {len(PHASES)}]"))
 
 
-def build(out):
+def build(out, changes=HERE):
     out.mkdir(parents=True)
     root = out / "tree"
     rev = COMMITS["test"]
@@ -47,7 +47,7 @@ def build(out):
     old, driver, default = [p.read_text() for p in (vectors, session, project)]
     decimal = replace_once(old, ORIGINAL, DECIMAL)
     info = dict(commit=rev, rustc=subprocess.check_output(["rustc", "-V"], text=True).strip(),
-                patch=digest(HERE / "reuse.patch"), builds={})
+                patch=digest(changes / "reuse.patch"), builds={})
 
     def compile_one(label):
         flags = f"-C target-feature=+crt-static --remap-path-prefix={root}=."
@@ -63,7 +63,7 @@ def build(out):
 
     compile_one("original")
     require(digest(out / "original") == STATIC, "static rebuild differs from RC2")
-    subprocess.run(["git", "apply", str(HERE / "reuse.patch")], cwd=root, check=True)
+    subprocess.run(["git", "apply", str(changes / "reuse.patch")], cwd=root, check=True)
     reuse = project.read_text()
     require(default != reuse, "patch not applied")
     vectors.write_text(decimal)
@@ -83,4 +83,6 @@ def build(out):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
-    build(cli.parse_args().out.resolve())
+    cli.add_argument("--bounded", action="store_true")
+    args = cli.parse_args()
+    build(args.out.resolve(), HERE / "bounded" if args.bounded else HERE)

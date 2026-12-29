@@ -1,0 +1,68 @@
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -52,4 +52,15 @@
+ pub struct Project {
+     previous: Option<Build>,
++    replay: ReplayArgs,
++}
++
++// Repeated requests must never retain an extra copy of an unbounded key map.
++// The root design already has the full effective parameter list.
++#[derive(Debug, Default)]
++enum ReplayArgs {
++    #[default]
++    Ineligible,
++    Defaults,
++    AllExplicit,
+ }
+
+@@ -417,4 +428,35 @@
+         let start = profile.as_ref().map(|_| Instant::now());
+         let old = self.previous.as_ref();
++        // The caller already read and checked the entire input snapshot.
++        // Do not index or traverse the same graph again for a fresh replay.
++        // Unsorted or duplicate constraint lists can always use the normal path.
++        if let Some(hit) = old.filter(|b| {
++            let same_args = match self.replay {
++                ReplayArgs::Ineligible => false,
++                ReplayArgs::Defaults => params.is_empty(),
++                ReplayArgs::AllExplicit => b.root().design.parameters == *params,
++            };
++            same_args
++                && sources.libraries.is_empty()
++                && b.sources[&b.top].path == top_path
++                && b.sources.len() + b.library_files.len() == sources.files.len()
++                && b.images.as_ref() == images
++                && b.external
++                    .iter()
++                    .map(|(p, t)| (p.as_str(), t.as_str()))
++                    .eq(files.iter().copied())
++                && b.source_files()
++                    .all(|(p, t)| sources.files.get(p).is_some_and(|text| text == t))
++        }) {
++            let mut result = hit.clone();
++            result.timing_rebound = false;
++            result.rebuilt.clear();
++            result.reused.clone_from(&hit.order);
++            if let (Some(times), Some(start)) = (profile, start) {
++                times.hardware = start.elapsed();
++                times.timing = Duration::ZERO;
++            }
++            return Ok(result);
++        }
+         let mut next = Build {
+             images: old
+@@ -475,4 +517,13 @@
+                     .collect(),
+             )
++        };
++        self.replay = if !sources.libraries.is_empty() {
++            ReplayArgs::Ineligible
++        } else if params.is_empty() {
++            ReplayArgs::Defaults
++        } else if result.root().design.parameters == *params {
++            ReplayArgs::AllExplicit
++        } else {
++            ReplayArgs::Ineligible
+         };
+         self.previous = Some(result.clone());
