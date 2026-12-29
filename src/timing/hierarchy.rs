@@ -112,6 +112,7 @@ impl<'a> Layout<'a> {
                     .module
                     .params
                     .iter()
+                    .chain(&self.module.derived)
                     .chain(&self.module.constants)
                     .find(|(n, _)| n.text == hz.text)
                     .map(|(n, _)| n.at);

@@ -81,7 +81,14 @@ impl Builder {
                         "expected a parameter comparison",
                     ));
                 };
-                let left = self.natural(lhs).map_err(|_| {
+                let ExprKind::Ref(name) = &lhs.kind else {
+                    return Err(Error::new(
+                        lhs.at,
+                        "E_VERIFIED",
+                        "expected a declared module parameter",
+                    ));
+                };
+                let left = self.design.parameters.get(name).ok_or_else(|| {
                     Error::new(
                         lhs.at,
                         "E_VERIFIED",
@@ -89,7 +96,7 @@ impl Builder {
                     )
                 })?;
                 let right = self.natural(rhs)?;
-                matches &= compare(op, &left, &right);
+                matches &= compare(op, left, &right);
             }
             covered |= matches;
         }

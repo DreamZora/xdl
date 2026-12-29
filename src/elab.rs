@@ -83,7 +83,7 @@ impl Builder {
         Ok(())
     }
 
-    fn ty(&mut self, ty: &syntax::Type) -> Result<Type> {
+    fn ty(&self, ty: &syntax::Type) -> Result<Type> {
         Ok(match ty {
             syntax::Type::Uint(expr) => {
                 let w = self.natural(expr)?;
@@ -184,6 +184,13 @@ impl Builder {
                 .insert(name.text.clone(), value.clone());
         }
         if let Some(extra) = overrides.keys().find(|k| !self.constants.contains_key(*k)) {
+            if let Some((name, _)) = m.derived.iter().find(|(n, _)| n.text == *extra) {
+                return Err(Error::new(
+                    name.at,
+                    "E_PARAM",
+                    format!("cannot override derived constant {extra}; pass its input parameters instead"),
+                ));
+            }
             return Err(Error::new(
                 m.name.at,
                 "E_PARAM",
@@ -202,6 +209,7 @@ impl Builder {
     }
 
     fn interface(&mut self, m: &Module) -> Result<()> {
+        self.define_constants(&m.derived)?;
         for constraint in &m.constraints {
             self.constraint(constraint)?;
         }
@@ -230,7 +238,7 @@ impl Builder {
                 }
                 header_types.insert(&p.name.text, self.ty(&p.ty)?);
             }
-            self.local_constants(m)?;
+            self.define_constants(&m.constants)?;
         }
         #[cfg(feature = "named-data")]
         if !m.data.is_empty() {
@@ -277,7 +285,7 @@ impl Builder {
             }
         }
         if !grouped {
-            self.local_constants(m)?;
+            self.define_constants(&m.constants)?;
         }
         #[cfg(feature = "pure-functions")]
         if !m.functions.is_empty() {
@@ -298,8 +306,8 @@ impl Builder {
         self.index.insert(path, index);
     }
 
-    fn local_constants(&mut self, m: &Module) -> Result<()> {
-        for (name, expr) in &m.constants {
+    fn define_constants(&mut self, items: &[(Name, Expr)]) -> Result<()> {
+        for (name, expr) in items {
             self.declare(name)?;
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);

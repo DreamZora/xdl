@@ -83,7 +83,7 @@ impl Builder {
             }
             ExprKind::Call(name, args) => match (name.as_str(), args.as_slice()) {
                 _ if self.callables.contains(name) => Err(nonconstant()),
-                ("$bits" | "bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
+                ("$uint_bits" | "$bits" | "bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
                 ("exact_div" | "$floor_div" | "$ceil_div", [x, y]) => {
                     let mode = match name.as_str() {
                         "$floor_div" => Division::Floor,

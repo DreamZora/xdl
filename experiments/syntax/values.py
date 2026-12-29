@@ -77,7 +77,7 @@ def binary(op, a, b):
 
 
 ARITY = {
-    "bits": 1, "$bits": 1, "exact_div": 2, "$floor_div": 2, "$ceil_div": 2,
+    "bits": 1, "$bits": 1, "$uint_bits": 1, "exact_div": 2, "$floor_div": 2, "$ceil_div": 2,
     "cat": 2, "slice": 3, "bit_at": 2,
 }
 
@@ -87,7 +87,7 @@ def builtin(fn, args):
     if len(args) != ARITY.get(name):
         fn.error("E_CALL", f"unknown function or incorrect argument count ({len(args)})")
     a = args[0]
-    if name in ("bits", "$bits"):
+    if name in ("bits", "$bits", "$uint_bits"):
         return Integer(max(1, natural(a, fn).bit_length()), fn)
     if name in ("exact_div", "$floor_div", "$ceil_div"):
         return divide(fn, a, args[1])

@@ -232,6 +232,7 @@ impl Scope<'_> {
                         .module
                         .params
                         .iter()
+                        .chain(&self.module.derived)
                         .chain(&self.module.constants)
                         .find(|(name, _)| name.text == hz.text)
                         .map(|(name, _)| name.at);
