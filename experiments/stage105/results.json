@@ -1,0 +1,1791 @@
+{
+  "matrix": {
+    "pick_2d_R1_C1_W1": {
+      "samples": 52,
+      "designs": {
+        "mux": {
+          "nodes": 41,
+          "definitions": 3,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              5,
+              2
+            ],
+            "sv": [
+              5,
+              2
+            ],
+            "rtlil": [
+              5,
+              2
+            ],
+            "gates": [
+              5,
+              2
+            ]
+          }
+        },
+        "range": {
+          "nodes": 46,
+          "definitions": 2,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              5,
+              2
+            ],
+            "sv": [
+              5,
+              2
+            ],
+            "rtlil": [
+              5,
+              2
+            ],
+            "gates": [
+              7,
+              4
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 22,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              5,
+              2
+            ],
+            "sv": [
+              5,
+              2
+            ],
+            "rtlil": [
+              5,
+              2
+            ],
+            "gates": [
+              5,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "pick_2d_R1_C3_W3": {
+      "samples": 104,
+      "designs": {
+        "mux": {
+          "nodes": 160,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              22,
+              3
+            ],
+            "sv": [
+              22,
+              3
+            ],
+            "rtlil": [
+              22,
+              3
+            ],
+            "gates": [
+              22,
+              3
+            ]
+          }
+        },
+        "range": {
+          "nodes": 144,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              65,
+              8
+            ],
+            "sv": [
+              65,
+              8
+            ],
+            "rtlil": [
+              65,
+              8
+            ],
+            "gates": [
+              64,
+              8
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 38,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              20,
+              5
+            ],
+            "sv": [
+              20,
+              5
+            ],
+            "rtlil": [
+              20,
+              5
+            ],
+            "gates": [
+              22,
+              5
+            ]
+          }
+        }
+      }
+    },
+    "pick_2d_R2_C3_W1": {
+      "samples": 640,
+      "designs": {
+        "mux": {
+          "nodes": 130,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              8,
+              3
+            ],
+            "sv": [
+              8,
+              3
+            ],
+            "rtlil": [
+              8,
+              3
+            ],
+            "gates": [
+              8,
+              3
+            ]
+          }
+        },
+        "range": {
+          "nodes": 126,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              14,
+              5
+            ],
+            "sv": [
+              14,
+              5
+            ],
+            "rtlil": [
+              14,
+              5
+            ],
+            "gates": [
+              14,
+              5
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 68,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              14,
+              6
+            ],
+            "sv": [
+              14,
+              6
+            ],
+            "rtlil": [
+              14,
+              6
+            ],
+            "gates": [
+              16,
+              6
+            ]
+          }
+        }
+      }
+    },
+    "pick_2d_R3_C5_W7": {
+      "samples": 800,
+      "designs": {
+        "mux": {
+          "nodes": 328,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              153,
+              5
+            ],
+            "sv": [
+              153,
+              5
+            ],
+            "rtlil": [
+              153,
+              5
+            ],
+            "gates": [
+              153,
+              5
+            ]
+          }
+        },
+        "range": {
+          "nodes": 270,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              739,
+              14
+            ],
+            "sv": [
+              741,
+              14
+            ],
+            "rtlil": [
+              741,
+              14
+            ],
+            "gates": [
+              773,
+              16
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 146,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              147,
+              10
+            ],
+            "sv": [
+              147,
+              10
+            ],
+            "rtlil": [
+              147,
+              10
+            ],
+            "gates": [
+              150,
+              10
+            ]
+          }
+        }
+      }
+    },
+    "pick_2d_R5_C3_W2": {
+      "samples": 800,
+      "designs": {
+        "mux": {
+          "nodes": 262,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              48,
+              5
+            ],
+            "sv": [
+              48,
+              5
+            ],
+            "rtlil": [
+              48,
+              5
+            ],
+            "gates": [
+              48,
+              5
+            ]
+          }
+        },
+        "range": {
+          "nodes": 196,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              113,
+              11
+            ],
+            "sv": [
+              113,
+              11
+            ],
+            "rtlil": [
+              113,
+              11
+            ],
+            "gates": [
+              108,
+              11
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 158,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              61,
+              9
+            ],
+            "sv": [
+              61,
+              9
+            ],
+            "rtlil": [
+              61,
+              9
+            ],
+            "gates": [
+              64,
+              9
+            ]
+          }
+        }
+      }
+    },
+    "pick_2d_R3_C1_W65": {
+      "samples": 104,
+      "designs": {
+        "mux": {
+          "nodes": 226,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              264,
+              3
+            ],
+            "sv": [
+              264,
+              3
+            ],
+            "rtlil": [
+              264,
+              3
+            ],
+            "gates": [
+              264,
+              3
+            ]
+          }
+        },
+        "range": {
+          "nodes": 250,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              852,
+              8
+            ],
+            "sv": [
+              852,
+              8
+            ],
+            "rtlil": [
+              852,
+              8
+            ],
+            "gates": [
+              921,
+              9
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 50,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              398,
+              4
+            ],
+            "sv": [
+              398,
+              4
+            ],
+            "rtlil": [
+              398,
+              4
+            ],
+            "gates": [
+              400,
+              5
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R1_C1_W1": {
+      "samples": 13,
+      "designs": {
+        "lanes": {
+          "nodes": 5,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 4,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R1_C3_W3": {
+      "samples": 13,
+      "designs": {
+        "lanes": {
+          "nodes": 17,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            },
+            "0,1": {
+              "name": "lane$gen$0$1",
+              "words_lsb": 3,
+              "columns_lsb": 3,
+              "line": {
+                "v": 6,
+                "sv": 6,
+                "rtlil": 10,
+                "gates": 10
+              }
+            },
+            "0,2": {
+              "name": "lane$gen$0$2",
+              "words_lsb": 6,
+              "columns_lsb": 6,
+              "line": {
+                "v": 7,
+                "sv": 7,
+                "rtlil": 12,
+                "gates": 12
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 14,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R2_C3_W1": {
+      "samples": 80,
+      "designs": {
+        "lanes": {
+          "nodes": 32,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            },
+            "0,1": {
+              "name": "lane$gen$0$1",
+              "words_lsb": 1,
+              "columns_lsb": 2,
+              "line": {
+                "v": 6,
+                "sv": 6,
+                "rtlil": 10,
+                "gates": 10
+              }
+            },
+            "0,2": {
+              "name": "lane$gen$0$2",
+              "words_lsb": 2,
+              "columns_lsb": 4,
+              "line": {
+                "v": 7,
+                "sv": 7,
+                "rtlil": 12,
+                "gates": 12
+              }
+            },
+            "1,0": {
+              "name": "lane$gen$1$0",
+              "words_lsb": 3,
+              "columns_lsb": 1,
+              "line": {
+                "v": 8,
+                "sv": 8,
+                "rtlil": 14,
+                "gates": 14
+              }
+            },
+            "1,1": {
+              "name": "lane$gen$1$1",
+              "words_lsb": 4,
+              "columns_lsb": 3,
+              "line": {
+                "v": 9,
+                "sv": 9,
+                "rtlil": 16,
+                "gates": 16
+              }
+            },
+            "1,2": {
+              "name": "lane$gen$1$2",
+              "words_lsb": 5,
+              "columns_lsb": 5,
+              "line": {
+                "v": 10,
+                "sv": 10,
+                "rtlil": 18,
+                "gates": 18
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 29,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R3_C5_W7": {
+      "samples": 25,
+      "designs": {
+        "lanes": {
+          "nodes": 79,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            },
+            "0,1": {
+              "name": "lane$gen$0$1",
+              "words_lsb": 7,
+              "columns_lsb": 21,
+              "line": {
+                "v": 6,
+                "sv": 6,
+                "rtlil": 10,
+                "gates": 10
+              }
+            },
+            "0,2": {
+              "name": "lane$gen$0$2",
+              "words_lsb": 14,
+              "columns_lsb": 42,
+              "line": {
+                "v": 7,
+                "sv": 7,
+                "rtlil": 12,
+                "gates": 12
+              }
+            },
+            "0,3": {
+              "name": "lane$gen$0$3",
+              "words_lsb": 21,
+              "columns_lsb": 63,
+              "line": {
+                "v": 8,
+                "sv": 8,
+                "rtlil": 14,
+                "gates": 14
+              }
+            },
+            "0,4": {
+              "name": "lane$gen$0$4",
+              "words_lsb": 28,
+              "columns_lsb": 84,
+              "line": {
+                "v": 9,
+                "sv": 9,
+                "rtlil": 16,
+                "gates": 16
+              }
+            },
+            "1,0": {
+              "name": "lane$gen$1$0",
+              "words_lsb": 35,
+              "columns_lsb": 7,
+              "line": {
+                "v": 10,
+                "sv": 10,
+                "rtlil": 18,
+                "gates": 18
+              }
+            },
+            "1,1": {
+              "name": "lane$gen$1$1",
+              "words_lsb": 42,
+              "columns_lsb": 28,
+              "line": {
+                "v": 11,
+                "sv": 11,
+                "rtlil": 20,
+                "gates": 20
+              }
+            },
+            "1,2": {
+              "name": "lane$gen$1$2",
+              "words_lsb": 49,
+              "columns_lsb": 49,
+              "line": {
+                "v": 12,
+                "sv": 12,
+                "rtlil": 22,
+                "gates": 22
+              }
+            },
+            "1,3": {
+              "name": "lane$gen$1$3",
+              "words_lsb": 56,
+              "columns_lsb": 70,
+              "line": {
+                "v": 13,
+                "sv": 13,
+                "rtlil": 24,
+                "gates": 24
+              }
+            },
+            "1,4": {
+              "name": "lane$gen$1$4",
+              "words_lsb": 63,
+              "columns_lsb": 91,
+              "line": {
+                "v": 14,
+                "sv": 14,
+                "rtlil": 26,
+                "gates": 26
+              }
+            },
+            "2,0": {
+              "name": "lane$gen$2$0",
+              "words_lsb": 70,
+              "columns_lsb": 14,
+              "line": {
+                "v": 15,
+                "sv": 15,
+                "rtlil": 28,
+                "gates": 28
+              }
+            },
+            "2,1": {
+              "name": "lane$gen$2$1",
+              "words_lsb": 77,
+              "columns_lsb": 35,
+              "line": {
+                "v": 16,
+                "sv": 16,
+                "rtlil": 30,
+                "gates": 30
+              }
+            },
+            "2,2": {
+              "name": "lane$gen$2$2",
+              "words_lsb": 84,
+              "columns_lsb": 56,
+              "line": {
+                "v": 17,
+                "sv": 17,
+                "rtlil": 32,
+                "gates": 32
+              }
+            },
+            "2,3": {
+              "name": "lane$gen$2$3",
+              "words_lsb": 91,
+              "columns_lsb": 77,
+              "line": {
+                "v": 18,
+                "sv": 18,
+                "rtlil": 34,
+                "gates": 34
+              }
+            },
+            "2,4": {
+              "name": "lane$gen$2$4",
+              "words_lsb": 98,
+              "columns_lsb": 98,
+              "line": {
+                "v": 19,
+                "sv": 19,
+                "rtlil": 36,
+                "gates": 36
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 74,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R5_C3_W2": {
+      "samples": 25,
+      "designs": {
+        "lanes": {
+          "nodes": 77,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            },
+            "0,1": {
+              "name": "lane$gen$0$1",
+              "words_lsb": 2,
+              "columns_lsb": 10,
+              "line": {
+                "v": 6,
+                "sv": 6,
+                "rtlil": 10,
+                "gates": 10
+              }
+            },
+            "0,2": {
+              "name": "lane$gen$0$2",
+              "words_lsb": 4,
+              "columns_lsb": 20,
+              "line": {
+                "v": 7,
+                "sv": 7,
+                "rtlil": 12,
+                "gates": 12
+              }
+            },
+            "1,0": {
+              "name": "lane$gen$1$0",
+              "words_lsb": 6,
+              "columns_lsb": 2,
+              "line": {
+                "v": 8,
+                "sv": 8,
+                "rtlil": 14,
+                "gates": 14
+              }
+            },
+            "1,1": {
+              "name": "lane$gen$1$1",
+              "words_lsb": 8,
+              "columns_lsb": 12,
+              "line": {
+                "v": 9,
+                "sv": 9,
+                "rtlil": 16,
+                "gates": 16
+              }
+            },
+            "1,2": {
+              "name": "lane$gen$1$2",
+              "words_lsb": 10,
+              "columns_lsb": 22,
+              "line": {
+                "v": 10,
+                "sv": 10,
+                "rtlil": 18,
+                "gates": 18
+              }
+            },
+            "2,0": {
+              "name": "lane$gen$2$0",
+              "words_lsb": 12,
+              "columns_lsb": 4,
+              "line": {
+                "v": 11,
+                "sv": 11,
+                "rtlil": 20,
+                "gates": 20
+              }
+            },
+            "2,1": {
+              "name": "lane$gen$2$1",
+              "words_lsb": 14,
+              "columns_lsb": 14,
+              "line": {
+                "v": 12,
+                "sv": 12,
+                "rtlil": 22,
+                "gates": 22
+              }
+            },
+            "2,2": {
+              "name": "lane$gen$2$2",
+              "words_lsb": 16,
+              "columns_lsb": 24,
+              "line": {
+                "v": 13,
+                "sv": 13,
+                "rtlil": 24,
+                "gates": 24
+              }
+            },
+            "3,0": {
+              "name": "lane$gen$3$0",
+              "words_lsb": 18,
+              "columns_lsb": 6,
+              "line": {
+                "v": 14,
+                "sv": 14,
+                "rtlil": 26,
+                "gates": 26
+              }
+            },
+            "3,1": {
+              "name": "lane$gen$3$1",
+              "words_lsb": 20,
+              "columns_lsb": 16,
+              "line": {
+                "v": 15,
+                "sv": 15,
+                "rtlil": 28,
+                "gates": 28
+              }
+            },
+            "3,2": {
+              "name": "lane$gen$3$2",
+              "words_lsb": 22,
+              "columns_lsb": 26,
+              "line": {
+                "v": 16,
+                "sv": 16,
+                "rtlil": 30,
+                "gates": 30
+              }
+            },
+            "4,0": {
+              "name": "lane$gen$4$0",
+              "words_lsb": 24,
+              "columns_lsb": 8,
+              "line": {
+                "v": 17,
+                "sv": 17,
+                "rtlil": 32,
+                "gates": 32
+              }
+            },
+            "4,1": {
+              "name": "lane$gen$4$1",
+              "words_lsb": 26,
+              "columns_lsb": 18,
+              "line": {
+                "v": 18,
+                "sv": 18,
+                "rtlil": 34,
+                "gates": 34
+              }
+            },
+            "4,2": {
+              "name": "lane$gen$4$2",
+              "words_lsb": 28,
+              "columns_lsb": 28,
+              "line": {
+                "v": 19,
+                "sv": 19,
+                "rtlil": 36,
+                "gates": 36
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 74,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "transpose_R3_C1_W65": {
+      "samples": 13,
+      "designs": {
+        "lanes": {
+          "nodes": 15,
+          "definitions": 1,
+          "instances": 0,
+          "pins": {
+            "0,0": {
+              "name": "lane$gen$0$0",
+              "words_lsb": 0,
+              "columns_lsb": 0,
+              "line": {
+                "v": 5,
+                "sv": 5,
+                "rtlil": 8,
+                "gates": 8
+              }
+            },
+            "1,0": {
+              "name": "lane$gen$1$0",
+              "words_lsb": 65,
+              "columns_lsb": 65,
+              "line": {
+                "v": 6,
+                "sv": 6,
+                "rtlil": 10,
+                "gates": 10
+              }
+            },
+            "2,0": {
+              "name": "lane$gen$2$0",
+              "words_lsb": 130,
+              "columns_lsb": 130,
+              "line": {
+                "v": 7,
+                "sv": 7,
+                "rtlil": 12,
+                "gates": 12
+              }
+            }
+          },
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        },
+        "flat": {
+          "nodes": 14,
+          "definitions": 1,
+          "instances": 0,
+          "area_depth": {
+            "v": [
+              0,
+              0
+            ],
+            "sv": [
+              0,
+              0
+            ],
+            "rtlil": [
+              0,
+              0
+            ],
+            "gates": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "profiles_R3_C5_W7": {
+      "samples": 800,
+      "designs": {
+        "mux": {
+          "nodes": 462,
+          "definitions": 8,
+          "instances": 11,
+          "area_depth": {
+            "v": [
+              533,
+              12
+            ],
+            "sv": [
+              533,
+              12
+            ],
+            "rtlil": [
+              533,
+              12
+            ],
+            "gates": [
+              363,
+              11
+            ]
+          }
+        },
+        "range": {
+          "nodes": 404,
+          "definitions": 6,
+          "instances": 9,
+          "area_depth": {
+            "v": [
+              1119,
+              14
+            ],
+            "sv": [
+              1119,
+              14
+            ],
+            "rtlil": [
+              1119,
+              14
+            ],
+            "gates": [
+              983,
+              16
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 280,
+          "definitions": 4,
+          "instances": 7,
+          "area_depth": {
+            "v": [
+              527,
+              12
+            ],
+            "sv": [
+              527,
+              12
+            ],
+            "rtlil": [
+              527,
+              12
+            ],
+            "gates": [
+              360,
+              11
+            ]
+          }
+        }
+      }
+    },
+    "profiles_R1_C3_W3": {
+      "samples": 104,
+      "designs": {
+        "mux": {
+          "nodes": 206,
+          "definitions": 8,
+          "instances": 9,
+          "area_depth": {
+            "v": [
+              22,
+              3
+            ],
+            "sv": [
+              22,
+              3
+            ],
+            "rtlil": [
+              22,
+              3
+            ],
+            "gates": [
+              22,
+              3
+            ]
+          }
+        },
+        "range": {
+          "nodes": 190,
+          "definitions": 6,
+          "instances": 7,
+          "area_depth": {
+            "v": [
+              65,
+              8
+            ],
+            "sv": [
+              65,
+              8
+            ],
+            "rtlil": [
+              65,
+              8
+            ],
+            "gates": [
+              64,
+              8
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 84,
+          "definitions": 4,
+          "instances": 5,
+          "area_depth": {
+            "v": [
+              20,
+              5
+            ],
+            "sv": [
+              20,
+              5
+            ],
+            "rtlil": [
+              20,
+              5
+            ],
+            "gates": [
+              22,
+              5
+            ]
+          }
+        }
+      }
+    },
+    "interrupts_R5_C3": {
+      "samples": 1600,
+      "designs": {
+        "mux": {
+          "nodes": 321,
+          "definitions": 7,
+          "instances": 6,
+          "area_depth": {
+            "v": [
+              29,
+              6
+            ],
+            "sv": [
+              29,
+              6
+            ],
+            "rtlil": [
+              29,
+              6
+            ],
+            "gates": [
+              29,
+              6
+            ]
+          }
+        },
+        "range": {
+          "nodes": 249,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              69,
+              12
+            ],
+            "sv": [
+              69,
+              12
+            ],
+            "rtlil": [
+              69,
+              12
+            ],
+            "gates": [
+              63,
+              11
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 247,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              45,
+              11
+            ],
+            "sv": [
+              45,
+              11
+            ],
+            "rtlil": [
+              45,
+              11
+            ],
+            "gates": [
+              46,
+              10
+            ]
+          }
+        }
+      }
+    },
+    "interrupts_R2_C3": {
+      "samples": 1280,
+      "designs": {
+        "mux": {
+          "nodes": 174,
+          "definitions": 7,
+          "instances": 6,
+          "area_depth": {
+            "v": [
+              10,
+              4
+            ],
+            "sv": [
+              10,
+              4
+            ],
+            "rtlil": [
+              10,
+              4
+            ],
+            "gates": [
+              10,
+              4
+            ]
+          }
+        },
+        "range": {
+          "nodes": 170,
+          "definitions": 5,
+          "instances": 4,
+          "area_depth": {
+            "v": [
+              16,
+              6
+            ],
+            "sv": [
+              16,
+              6
+            ],
+            "rtlil": [
+              16,
+              6
+            ],
+            "gates": [
+              16,
+              6
+            ]
+          }
+        },
+        "explicit": {
+          "nodes": 112,
+          "definitions": 3,
+          "instances": 2,
+          "area_depth": {
+            "v": [
+              16,
+              7
+            ],
+            "sv": [
+              16,
+              7
+            ],
+            "rtlil": [
+              16,
+              7
+            ],
+            "gates": [
+              18,
+              7
+            ]
+          }
+        }
+      }
+    }
+  },
+  "edits": {
+    "mutations": {
+      "missing_column": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "transpose",
+        "message": "unknown or unreadable value lane$gen$1$5 (source lane[1][5]) in transpose {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 40,
+          "end_column": 44,
+          "file": "transpose.xdl",
+          "line": 15
+        },
+        "secondary": null
+      },
+      "dynamic_coordinate": {
+        "code": "E_CONST",
+        "event": null,
+        "instance": "transpose",
+        "message": "expected a compile-time natural number, got signal words in transpose {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 48,
+          "end_column": 53,
+          "file": "transpose.xdl",
+          "line": 15
+        },
+        "secondary": null
+      },
+      "duplicate_column": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 204522252,
+          "expected": 12,
+          "index": 8,
+          "inputs": {
+            "words": 3072
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "columns"
+        },
+        "instance": "transpose",
+        "message": "sample 8 phase=after signal=columns expected=12 actual=204522252 inputs={\"words\":3072} in transpose {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 21,
+          "end_column": 24,
+          "file": "transpose.xdl",
+          "line": 24
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 50,
+          "file": "stim.jsonl",
+          "line": 8
+        }
+      },
+      "repeat_head": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 209715,
+          "expected": 3,
+          "index": 65,
+          "inputs": {
+            "col": 0,
+            "row": 0,
+            "words": 3
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "sums"
+        },
+        "instance": "profiles",
+        "message": "sample 65 phase=after signal=sums expected=3 actual=209715 inputs={\"col\":0,\"row\":0,\"words\":3} in profiles {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 18,
+          "end_column": 24,
+          "file": "profiles.xdl",
+          "line": 20
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 79,
+          "file": "stim.jsonl",
+          "line": 65
+        }
+      },
+      "drop_tail": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 419430,
+          "expected": 629145,
+          "index": 33,
+          "inputs": {
+            "col": 0,
+            "row": 0,
+            "words": 1073741823
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "sums"
+        },
+        "instance": "profiles",
+        "message": "sample 33 phase=after signal=sums expected=629145 actual=419430 inputs={\"col\":0,\"row\":0,\"words\":1073741823} in profiles {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 18,
+          "end_column": 24,
+          "file": "profiles.xdl",
+          "line": 20
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 93,
+          "file": "stim.jsonl",
+          "line": 33
+        }
+      },
+      "invalid_column": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 6,
+          "inputs": {
+            "col": 5,
+            "row": 0,
+            "words": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "valid"
+        },
+        "instance": "pick_2d",
+        "message": "sample 6 phase=after signal=valid expected=0 actual=1 inputs={\"col\":5,\"row\":0,\"words\":0} in pick_2d {\"C\": 5, \"R\": 3, \"W\": 2}",
+        "params": {
+          "C": 5,
+          "R": 3,
+          "W": 2
+        },
+        "primary": {
+          "column": 26,
+          "end_column": 31,
+          "file": "pick_2d.xdl",
+          "line": 12
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 70,
+          "file": "stim.jsonl",
+          "line": 6
+        }
+      },
+      "no_transpose": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 2,
+          "expected": 8,
+          "index": 193,
+          "inputs": {
+            "ack": 0,
+            "device": 0,
+            "priority_id": 0,
+            "requests": 2
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "by_priority"
+        },
+        "instance": "interrupts",
+        "message": "sample 193 phase=after signal=by_priority expected=8 actual=2 inputs={\"ack\":0,\"device\":0,\"priority_id\":0,\"requests\":2} in interrupts {\"C\": 5, \"R\": 3}",
+        "params": {
+          "C": 5,
+          "R": 3
+        },
+        "primary": {
+          "column": 25,
+          "end_column": 33,
+          "file": "interrupts.xdl",
+          "line": 11
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 108,
+          "file": "stim.jsonl",
+          "line": 193
+        }
+      }
+    },
+    "resize": [
+      {
+        "rebuilt": [
+          "std$coding$$index_valid$N$3",
+          "std$coding$$mux$N$3$W$10",
+          "std$coding$$index_valid$N$5",
+          "std$coding$$mux$N$5$W$2",
+          "pick_2d$R$3$C$5$W$2",
+          "transpose$R$3$C$5$W$2",
+          "sum_tree$N$3$W$2",
+          "profiles"
+        ],
+        "reused": []
+      },
+      {
+        "rebuilt": [
+          "std$coding$$mux$N$5$W$6",
+          "std$coding$$mux$N$3$W$2",
+          "pick_2d$R$5$C$3$W$2",
+          "transpose$R$5$C$3$W$2",
+          "sum_tree$N$5$W$2",
+          "profiles"
+        ],
+        "reused": [
+          "std$coding$$index_valid$N$5",
+          "std$coding$$index_valid$N$3"
+        ]
+      },
+      {
+        "rebuilt": [
+          "std$coding$$mux$N$3$W$10",
+          "std$coding$$mux$N$5$W$2",
+          "pick_2d$R$3$C$5$W$2",
+          "transpose$R$3$C$5$W$2",
+          "sum_tree$N$3$W$2",
+          "profiles"
+        ],
+        "reused": [
+          "std$coding$$index_valid$N$3",
+          "std$coding$$index_valid$N$5"
+        ]
+      }
+    ]
+  }
+}

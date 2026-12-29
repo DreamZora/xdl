@@ -1,0 +1,21 @@
+// Column sums of an unsigned image tile. Preserve both the pixel and its valid bit.
+module profiles[R: pos = 3, C: pos = 5, W: pos = 7, const SW = W + $uint_bits(R - 1)](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit, out sums: uint[C * SW]
+) {
+    inst pixel = pick_2d[R = R, C = C, W = W](words = words, row = row, col = col)
+    inst by_col = transpose[R = R, C = C, W = W](words = words)
+    for c in C {
+        let samples[c] = slice(by_col.columns, (c + 1)*R*W - 1, c*R*W)
+        inst fold[c] = sum_tree[N = R, W = W](words = samples[c])
+        if c == 0 {
+            let result[c] = fold[c].total
+        } else {
+            let result[c] = cat(fold[c].total, result[c - 1])
+        }
+    }
+    drive value = pixel.value
+    drive valid = pixel.valid
+    drive sums = result[C - 1]
+}

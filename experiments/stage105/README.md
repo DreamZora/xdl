@@ -16,3 +16,24 @@ target/release/xdl experiments/stage105/pick_2d.xdl --library-root stdlib \
 {"inputs":{"words":228,"row":0,"col":0},"expect":{"value":0,"valid":1}}
 JSON
 ```
+
+## 调用和复测
+
+[图像列和](profiles.xdl)把每个像素列交给[平衡加法树](../stage96/sum_tree.xdl)，另读一个动态坐标。第零列的精确和从 `sums` 的最低位开始，每列 `W + $uint_bits(R - 1)` 位。[中断按优先级重排](interrupts.xdl)把按设备紧排的请求按优先级分组，只有确认有效的在位请求才输出清除使能。两者都无状态，未加入时钟、寄存或隐式流水。
+
+```sh
+s=experiments/stage105
+target/release/xdl "$s/profiles.xdl" --library-root stdlib \
+  --lib "$s/pick_2d.xdl" --lib "$s/transpose.xdl" --lib experiments/stage96/sum_tree.xdl --emit sv
+target/release/xdl "$s/interrupts.xdl" --library-root stdlib \
+  --lib "$s/pick_2d.xdl" --lib "$s/transpose.xdl" --emit netmap
+```
+
+`N_UNVERIFIED_PARAMS` 标出下层组件尚未声明的参数覆盖，不阻止合法例化。两组测试均从仓库根运行，需默认 release、Python 3.11+、Yosys 和 Icarus。
+
+```sh
+python3 -m experiments.stage105 --compiler target/release/xdl > target/layout.json
+python3 -m experiments.stage105.unknown --compiler target/release/xdl > target/partial.json
+```
+
+[二态结果](results.json)中每档分别记录输入数、各写法共享特化的 IR 节点总数、定义数、展开后的子实例数以及四格式的 `[组合单元数, 最长链级数]`。`pins` 由 IR 切片和 `netmap` 取得，记录各坐标在两端的低位和四份输出中的信号声明行。另见[四态判据](unknown/README.md)和[采用决定](../../docs/stage-105.md)。

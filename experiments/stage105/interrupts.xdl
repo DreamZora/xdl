@@ -1,0 +1,14 @@
+// Device-major interrupt requests. Route pending devices by priority class.
+// An invalid acknowledge must never clear a request in a neighboring class.
+module interrupts[R: pos = 5, C: pos = 3](
+    in requests: uint[R * C], in device: uint[$uint_bits(R - 1)],
+    in priority_id: uint[$uint_bits(C - 1)], in ack: bit,
+    out by_priority: uint[R * C], out valid: bit, out clear: bit
+) {
+    inst grouped = transpose[R = R, C = C, W = 1](words = requests)
+    inst current = pick_2d[R = R, C = C, W = 1](
+        words = requests, row = device, col = priority_id)
+    drive by_priority = grouped.columns
+    drive valid = current.valid
+    drive clear = current.valid & ack & bit_at(current.value, 0)
+}

@@ -1,0 +1,19 @@
+// Flat output index -> input word. Unlike lane[r][c], this does not check each axis.
+module transpose[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W], out columns: uint[R * C * W]
+) {
+    const fn source_index(index: nat, rows: pos, cols: pos) -> nat {
+        let col = $floor_div(index, rows)
+        let row = index - col * rows
+        return row * cols + col
+    }
+    for i in R*C {
+        let word[i] = slice(words, (source_index(i,R,C)+1)*W - 1, source_index(i,R,C)*W)
+        if i == 0 {
+            let packed[i] = word[i]
+        } else {
+            let packed[i] = cat(word[i], packed[i - 1])
+        }
+    }
+    drive columns = packed[R*C - 1]
+}
