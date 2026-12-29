@@ -34,3 +34,10 @@ python3 -m unittest discover -s experiments/release_perf -t .
 ## 首次计划的附加诊断
 
 正式混合回放两窗的 ALU 首次两行请求均高于 5% 尾部线。另在 CPU 10、12 各跑 102 轮流水、ALU、显式事件，三程序按原六种顺序轮转，每次新建 V1 进程。各轮交替先直发或先等待标准输入。每个进程只做源码、首次两行、同两行直接复用，查看各自的 P95、配对 CPU 差异、调度等待和两次仿真请求的次缺页增量。预期逐字节重建。这里只探查差异所在的时段，既不修改原判，也不能确定哪一份机器码导致差异。
+
+诊断复核用 `python3 -m experiments.release_perf.diagnose`。重新生成请在完成原始回放的另一个工作目录中使用以下命令，复查传该目录。原始用时和补测分别报告。
+
+```sh
+python3 -m experiments.release_perf.cold "$work/cold.json.gz" "$base" "$release" "$llvm"
+python3 -m experiments.release_perf.diagnose "$work"
+```
