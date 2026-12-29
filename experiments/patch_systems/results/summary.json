@@ -57,9 +57,9 @@
   },
   "new": {
     "channel": "stable",
-    "commit": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
-    "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
-    "sha256": "66253c185165d717d390023eda06a037475340cbf0b63d217c3217c56aee7602",
+    "commit": "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69",
+    "compiler": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+    "sha256": "708fcb5f8327958378b92d55ea05920671bb9c9f695ff6cd2440e8241f89101c",
     "version": "1.0.1"
   },
   "old": {
@@ -70,7 +70,7 @@
     "version": "1.0.0"
   },
   "reports": {
-    "new": "6575360fa438ef2c3d38f7c6c78a357a6f7b5811f5edebb292f59036485af8e5",
+    "new": "ba0c2966191eae20545d6e1136cfa9743f622ae393088dc93e01ef84d402f356",
     "old": "48dc5c86940926cc39fe9914baf375219f53f8ab4aefadaf47182d97903c9753"
   },
   "steps": [
