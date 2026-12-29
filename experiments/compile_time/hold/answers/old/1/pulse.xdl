@@ -1,0 +1,14 @@
+module pulse[ON_MS: pos = 3, PERIOD_MS: pos = 10, HZ: pos = 1200](
+    in clk: clock, in rst: reset, in tick: uint[$bits($ceil_div(PERIOD_MS * HZ, 1000))],
+    out stamp: uint[$bits($ceil_div(PERIOD_MS * HZ, 1000)) + 2]
+) where ON_MS <= PERIOD_MS {
+    const ACTIVE = $ceil_div(ON_MS * HZ, 1000)
+    const TOTAL = $ceil_div(PERIOD_MS * HZ, 1000)
+    const W = $bits(TOTAL)
+    struct Status { on_flag: bit, done: bit, index: uint[W] }
+    sync rising(clk) reset high(rst) {
+        reg held: Status = Status(on_flag = 0, done = 0, index = 0)
+        next held = Status(on_flag = tick < ACTIVE, done = tick >= TOTAL, index = tick)
+        drive stamp = pack(held)
+    }
+}
