@@ -1,0 +1,37 @@
+import transit.queue
+
+module sampler[BINS: pos = 4, D: pos = 4, T: pos = 8](
+    in clk: clock, in tx_clk: clock, in rst_n: reset,
+    in clear: bit @src, in offer: bit @src, out space: bit @src,
+    in seq_in: uint[16] @src, in data_in: uint[8] @src,
+    in take: bit @tx, out present: bit @tx, out payload: uint[24 + T] @tx
+) where BINS <= 256 where bits(BINS - 1) < bits(BINS) {
+    domain src = rising(clk) reset async_sync low(rst_n)
+    domain tx = falling(tx_clk) reset async_sync low(rst_n)
+    sync src {
+        let key = slice(data_in, bits(BINS - 1) - 1, 0)
+        let sending = offer & !clear
+        for i in BINS {
+            inst bin[i] = bucket[T = T](
+                clk = clk, rst_n = rst_n, clear = clear,
+                hit = key == i, push = sending & fifo.space
+            )
+            if i == 0 {
+                let total[i] = bin[i].prior
+            } else {
+                let total[i] = total[i - 1] | bin[i].prior
+            }
+        }
+        // Sample the old count on exactly the edge that accepts this byte.
+        let record = cat(seq_in, cat(total[BINS - 1], data_in))
+        inst fifo = queue.crossing[W = 24 + T, D = D](
+            wr_clk = clk, rd_clk = tx_clk, rst_n = rst_n,
+            offer = sending, data_in = record, take = take
+        )
+        drive space = fifo.space & !clear
+    }
+    sync tx {
+        drive present = fifo.present
+        drive payload = fifo.data_out
+    }
+}

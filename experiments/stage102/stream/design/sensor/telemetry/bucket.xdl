@@ -1,0 +1,11 @@
+module bucket[T: pos = 8](
+    in clk: clock, in rst_n: reset, in clear: bit @src,
+    in hit: bit @src, in push: bit @src, out prior: uint[T] @src
+) {
+    domain src = rising(clk) reset async_sync low(rst_n)
+    sync src {
+        reg count: uint[T] = 0
+        next count = clear ? 0 : (hit & push ? count +% 1 : count)
+        drive prior = hit ? count : 0
+    }
+}

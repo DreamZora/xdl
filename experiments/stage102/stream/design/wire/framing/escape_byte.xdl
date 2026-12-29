@@ -1,0 +1,5 @@
+module escape_byte(in octet: uint[8], in suffix: bit, out value: uint[8], out last: bit) {
+    let special = (octet == 125) | (octet == 126)
+    drive value = suffix ? octet ^ 32 : (special ? 125 : octet)
+    drive last = suffix | !special
+}

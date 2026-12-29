@@ -1,0 +1,41 @@
+module encoder[T: pos = 8](
+    in clk: clock, in rst_n: reset, in clear: bit @tx,
+    in has_a: bit @tx, in record_a: uint[24 + T] @tx, out take_a: bit @tx,
+    in has_b: bit @tx, in record_b: uint[24 + T] @tx, out take_b: bit @tx,
+    in ready: bit @tx, out present: bit @tx, out last: bit @tx,
+    out from_b: bit @tx, out seq_out: uint[16] @tx, out value: uint[8] @tx,
+    out prior: uint[T] @tx, out sent: uint[16] @tx
+) {
+    domain tx = falling(clk) reset async_sync low(rst_n)
+    sync tx {
+        reg full: bit = 0
+        reg prefer_b: bit = 0
+        reg held: uint[24 + T] = 0
+        reg suffix: bit = 0
+        reg completed: uint[16] = 0
+
+        let load = !full & !clear & (has_a | has_b)
+        let choose_b = has_b & (!has_a | prefer_b)
+        let visible = full & !clear
+        let transfer = visible & ready
+        inst enc = escape_byte(octet = slice(held, 7, 0), suffix = suffix)
+        let finish = transfer & enc.last
+
+        // Preserve a pending suffix across local accounting resets.
+        next full = load | (full & !finish)
+        next prefer_b = load ? !choose_b : prefer_b
+        next held = load ? (choose_b ? record_b : record_a) : held
+        next suffix = transfer ? !enc.last : suffix
+        next completed = clear ? 0 : (finish ? completed +% 1 : completed)
+
+        drive take_a = load & !choose_b
+        drive take_b = load & choose_b
+        drive present = visible
+        drive last = visible & enc.last
+        drive from_b = visible & !prefer_b
+        drive seq_out = visible ? slice(held, 23 + T, 8 + T) : 0
+        drive value = visible ? enc.value : 0
+        drive prior = visible ? slice(held, 7 + T, 8) : 0
+        drive sent = completed
+    }
+}

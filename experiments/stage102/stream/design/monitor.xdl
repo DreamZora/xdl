@@ -1,0 +1,45 @@
+import telemetry.capture
+import framing.codec
+
+module monitor[BINS: pos = 4, D: pos = 4, TAG: pos = 8](
+    in clk_a: clock, in clk_b: clock, in clk_tx: clock, in rst_n: reset,
+    in clear_a: bit @a, in clear_b: bit @b, in clear_tx: bit @tx,
+    in valid_a: bit @a, in seq_a: uint[16] @a, in data_a: uint[8] @a, out ready_a: bit @a,
+    in valid_b: bit @b, in seq_b: uint[16] @b, in data_b: uint[8] @b, out ready_b: bit @b,
+    in ready_tx: bit @tx, out valid_tx: bit @tx, out source_tx: bit @tx,
+    out last_tx: bit @tx, out data_tx: uint[8] @tx, out seq_tx: uint[16] @tx,
+    out prior_tx: uint[TAG] @tx, out sent_tx: uint[16] @tx
+) {
+    domain a = rising(clk_a) reset async_sync low(rst_n)
+    domain b = rising(clk_b) reset async_sync low(rst_n)
+    domain tx = falling(clk_tx) reset async_sync low(rst_n)
+    sync a {
+        inst left = capture.sampler[BINS = BINS, D = D, T = TAG](
+            clk = clk_a, tx_clk = clk_tx, rst_n = rst_n,
+            clear = clear_a, offer = valid_a, seq_in = seq_a, data_in = data_a, take = wire_out.take_a
+        )
+        drive ready_a = left.space
+    }
+    sync b {
+        inst right = capture.sampler[BINS = BINS, D = D, T = TAG](
+            clk = clk_b, tx_clk = clk_tx, rst_n = rst_n,
+            clear = clear_b, offer = valid_b, seq_in = seq_b, data_in = data_b, take = wire_out.take_b
+        )
+        drive ready_b = right.space
+    }
+    sync tx {
+        inst wire_out = codec.encoder[T = TAG](
+            clk = clk_tx, rst_n = rst_n, clear = clear_tx,
+            has_a = left.present, record_a = left.payload,
+            has_b = right.present, record_b = right.payload,
+            ready = ready_tx
+        )
+        drive valid_tx = wire_out.present
+        drive source_tx = wire_out.from_b
+        drive last_tx = wire_out.last
+        drive data_tx = wire_out.value
+        drive seq_tx = wire_out.seq_out
+        drive prior_tx = wire_out.prior
+        drive sent_tx = wire_out.sent
+    }
+}

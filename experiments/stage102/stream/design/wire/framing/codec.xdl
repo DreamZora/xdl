@@ -1,0 +1,4 @@
+library codec {
+    export encoder from "encoder.xdl"
+    private escape_byte from "escape_byte.xdl"
+}

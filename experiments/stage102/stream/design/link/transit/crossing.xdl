@@ -1,0 +1,19 @@
+// Only the common cold reset may discard outstanding records.
+module crossing[W: pos = 32, D: pos = 4](
+    in wr_clk: clock, in rd_clk: clock, in rst_n: reset,
+    in offer: bit @wr, in data_in: uint[W] @wr, out space: bit @wr,
+    in take: bit @rd, out present: bit @rd, out data_out: uint[W] @rd
+) {
+    domain wr = rising(wr_clk) reset async_sync low(rst_n)
+    domain rd = falling(rd_clk) reset async_sync low(rst_n)
+    channel records: async_fifo[W, D] from wr to rd
+    sync wr {
+        send records(offer, data_in)
+        drive space = records.ready
+    }
+    sync rd {
+        accept records(take)
+        drive present = records.valid
+        drive data_out = records.data
+    }
+}
