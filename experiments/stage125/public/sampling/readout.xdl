@@ -1,0 +1,17 @@
+// Preserve shape and signedness at the frame boundary.
+module readout[ROWS: pos = 2, COLS: pos = 3, W: pos = 4](
+    in clk: clock, in rst: bit, sink request: Frame, source reply: Reply
+) {
+    array Grid[ROWS, COLS]: sint[W]
+    struct Cursor { row: uint[$uint_bits(ROWS - 1)], col: uint[$uint_bits(COLS - 1)] }
+    interface Frame {
+        out words: Grid, out cursor: Cursor, out valid: bit, in ready: bit
+    }
+    interface Reply { out value: sint[W], out hit: bit, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst sample = pick[ROWS = ROWS, COLS = COLS, W = W](clk = clk, rst = rst)
+        connect request -> sample.src
+        connect sample.dst -> reply
+    }
+}
