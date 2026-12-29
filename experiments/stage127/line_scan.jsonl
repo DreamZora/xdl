@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"run":0,"flush":0,"good":0,"code":0}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":1,"code":5}}
+{"inputs":{"rst":0,"run":0,"flush":0,"good":1,"code":11}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":1,"code":12}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":1,"code":7}}
+{"inputs":{"rst":0,"run":0,"flush":0,"good":1,"code":25}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":0,"code":8}}
+{"inputs":{"rst":0,"run":0,"flush":1,"good":1,"code":30}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":1,"code":4}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":0,"code":0}}
+{"inputs":{"rst":0,"run":1,"flush":0,"good":0,"code":0}}

@@ -9,6 +9,7 @@ mod header;
 mod interfaces;
 mod memory;
 mod timing;
+mod verification;
 pub use header::{header, module_name};
 pub use timing::parse_timing;
 
@@ -300,6 +301,10 @@ impl<'a> Parser<'a> {
         } else {
             blocks.push(self.block(None, false)?);
         }
+        let mut verification = Vec::new();
+        while self.eat("verify") {
+            verification.push(self.verification()?);
+        }
         let end = self.here().at;
         self.need("}")?;
         if !self.here().text.is_empty() {
@@ -352,6 +357,7 @@ impl<'a> Parser<'a> {
             channels,
             latch,
             blocks,
+            verification,
             end,
         })
     }

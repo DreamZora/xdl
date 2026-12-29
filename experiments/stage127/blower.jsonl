@@ -1,0 +1,13 @@
+{"inputs":{"rst":1,"tick":0,"stop":0,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":0,"tick":0,"stop":0,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":0,"tick":1,"stop":1,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":0,"tick":0,"stop":1,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":1,"tick":0,"stop":0,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":1}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":0}}
+{"inputs":{"rst":0,"tick":1,"stop":0,"power":1,"hot":0}}

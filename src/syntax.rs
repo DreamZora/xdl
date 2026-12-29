@@ -332,6 +332,42 @@ pub struct ConstFunction {
     pub result: Expr,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Phase {
+    Before,
+    After,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum PropertyKind {
+    Assert,
+    Assume,
+    Cover,
+}
+
+#[derive(Debug, Clone)]
+pub struct Property {
+    pub name: Name,
+    pub kind: PropertyKind,
+    pub predicate: Expr,
+    pub when: Option<Expr>,
+    pub within: Option<Expr>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Verification {
+    pub edge: Name,
+    pub clock: Name,
+    pub phase: Phase,
+    pub reset: Option<(bool, Name)>,
+    pub enable: Option<Expr>,
+    pub cancel: Option<Expr>,
+    pub require: Option<Expr>,
+    pub rules: Vec<Property>,
+}
+
 #[derive(Debug, Clone)]
 pub struct Module {
     /// A required named payload layout, bound explicitly at the instance.
@@ -364,6 +400,7 @@ pub struct Module {
     pub channels: Vec<Channel>,
     pub latch: Option<Latch>,
     pub blocks: Vec<Block>,
+    pub verification: Vec<Verification>,
     pub end: Span,
 }
 

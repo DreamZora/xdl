@@ -18,14 +18,14 @@ use xdl::project::{Build, Project};
 use xdl::SavedMap;
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|verification|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
        xdl catalog list|show|check|select [--catalog FILE] [--library KEY=FILE] [--json]
        xdl diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
-       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--engine interpreter|orc] [--batch-size N]
-       xdl FILE [OPTIONS] --events EVENTS.jsonl [--known-bits] [--batch-size N]
+       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--verify | --probe TOP.PATH] [--engine interpreter|orc] [--batch-size N]
+       xdl FILE [OPTIONS] --events EVENTS.jsonl [--verify | --probe TOP.PATH] [--known-bits] [--batch-size N]
        xdl FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
@@ -49,6 +49,9 @@ roots. Ambiguous keys fail. An explicit --library for the key overrides roots.
 --image binds init NAME to one hex word per line, in address order.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
+--emit verification prints the checked verification IR separately from the hardware.
+--verify runs in-design properties on input-only vectors, writing one JSON report.
+--probe adds a signal to the replay outputs; repeat for multiple full instance paths.
 --verify-map checks a saved map against the current project and options.
 --verify-sv, --verify-v, --verify-rtlil and --verify-gates also compare files.
 --session-v1 reads one complete request per line, e.g.
@@ -139,6 +142,12 @@ fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String
     }
     let mut check = import_guard(std::iter::empty());
     sources.keys().try_for_each(|path| check(path))
+}
+
+#[derive(Default)]
+struct Observation {
+    verify: bool,
+    probes: Vec<String>,
 }
 
 struct Files {
@@ -317,6 +326,7 @@ impl Files {
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),
+            "verification" => build.verification_ir(),
             "map" => build.rtl_map(comments, simulation)?,
             "netmap" => build.netmap(comments)?,
             _ => Value::String(build.rtl(target, comments, simulation)?),
@@ -363,6 +373,7 @@ impl Files {
         (events, file): (bool, String),
         known_bits: bool,
         batch: NonZeroUsize,
+        observation: Observation,
     ) -> Result<ExitCode, String> {
         let (reader, interactive): (Box<dyn io::BufRead>, bool) = if file == "-" {
             (Box::new(io::stdin().lock()), true)
@@ -372,14 +383,39 @@ impl Files {
             let interactive = orc && !input.metadata().is_ok_and(|m| m.is_file());
             (Box::new(io::BufReader::new(input)), interactive)
         };
+        if observation.verify {
+            let report =
+                vectors::verify(build, reader, events, orc).map_err(|e| self.diagnostic(e))?;
+            let code = match report["status"].as_str() {
+                Some("failed" | "assumption_failed") => ExitCode::FAILURE,
+                Some("unknown" | "truncated") => ExitCode::from(2),
+                _ => ExitCode::SUCCESS,
+            };
+            writeln!(io::stdout().lock(), "{report}").map_err(|e| format!("E_IO: {e}"))?;
+            return Ok(code);
+        }
+        let probed = if observation.probes.is_empty() {
+            None
+        } else {
+            Some(
+                build
+                    .probed_simulation_plan(&observation.probes)
+                    .map_err(|e| self.diagnostic(e))?,
+            )
+        };
         let mut stdout = vectors::Trace::new(io::stdout().lock(), batch);
         if orc {
-            let plan = build.simulation_plan().map_err(|e| self.diagnostic(e))?;
+            let plan = match &probed {
+                Some(plan) => plan,
+                None => build.simulation_plan().map_err(|e| self.diagnostic(e))?,
+            };
             vectors::orc::<false>(plan, events, reader, &mut stdout, interactive)
         } else {
             let root = &build.root().design;
             let expanded;
-            let graph = if root.instances.is_empty() {
+            let graph = if let Some(plan) = &probed {
+                plan.design()
+            } else if root.instances.is_empty() {
                 root
             } else {
                 expanded = build.simulation_design().map_err(|e| self.diagnostic(e))?;
@@ -544,6 +580,7 @@ fn run() -> Result<ExitCode, String> {
     let mut out = None;
     let mut target = None;
     let mut verify = BTreeMap::new();
+    let mut observation = Observation::default();
     let mut vectors = None;
     let mut engine = None;
     let mut batch = None;
@@ -573,6 +610,8 @@ fn run() -> Result<ExitCode, String> {
             }
             "-o" | "--output" => out = Some(take()?),
             "--emit" if target.is_none() => target = Some(take()?),
+            "--verify" if !observation.verify => observation.verify = true,
+            "--probe" => observation.probes.push(take()?),
             "--verify-map" | "--verify-sv" | "--verify-v" | "--verify-rtlil" | "--verify-gates" => {
                 let kind = arg.trim_start_matches("--verify-").to_owned();
                 if verify.insert(kind, take()?).is_some() {
@@ -632,6 +671,14 @@ fn run() -> Result<ExitCode, String> {
         images,
     } = design;
     let orc = vectors::select_engine(engine.as_deref(), vectors.is_some())?;
+    if (observation.verify || !observation.probes.is_empty()) && vectors.is_none() {
+        return Err("--verify and --probe require --sim or --events".into());
+    }
+    if observation.verify && (!observation.probes.is_empty() || known_bits || batch.is_some()) {
+        return Err(
+            "--verify cannot be combined with --probe, --known-bits or --batch-size".into(),
+        );
+    }
     if known_bits && (!matches!(&vectors, Some((true, _))) || orc) {
         return Err("--known-bits requires --events with the interpreter".into());
     }
@@ -742,10 +789,14 @@ fn run() -> Result<ExitCode, String> {
         );
     }
     let target = target.as_deref().unwrap_or("sv");
-    if matches!(target, "ir" | "signature" | "timing" | "netmap") && sim_rtl {
+    if matches!(
+        target,
+        "ir" | "verification" | "signature" | "timing" | "netmap"
+    ) && sim_rtl
+    {
         return Err("--sim-rtl requires an RTL target".into());
     }
-    if matches!(target, "ir" | "signature" | "timing") && !comments {
+    if matches!(target, "ir" | "verification" | "signature" | "timing") && !comments {
         return Err("--no-source-comments requires an RTL target".into());
     }
     // Unused entries are deliberately absent from the loaded source graph.
@@ -829,6 +880,7 @@ fn run() -> Result<ExitCode, String> {
                 mode,
                 known_bits,
                 batch.unwrap_or(NonZeroUsize::MIN),
+                observation,
             )
             .map(completed);
     }

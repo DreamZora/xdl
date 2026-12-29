@@ -32,6 +32,16 @@ impl Clock {
     /// Use one history per domain. Supply the same complete input map that
     /// passed the interpreter's validation for the current event.
     pub fn advance(&mut self, domain: &Domain, inputs: &Values) -> Result<Action> {
+        Ok(self.advance_with_edge(domain, inputs)?.1)
+    }
+
+    // Asynchronous reset can be active with the clock stopped. Monitors
+    // invalidate history then, but should only count real sampling edges.
+    pub(crate) fn advance_with_edge(
+        &mut self,
+        domain: &Domain,
+        inputs: &Values,
+    ) -> Result<(bool, Action)> {
         let high = inputs[&domain.clock].is_one();
         let triggered = self.last.replace(high).is_some_and(|old| old != high)
             && match domain.edge {
@@ -47,10 +57,10 @@ impl Clock {
             if domain.mode == ResetMode::AsyncSync {
                 self.release = Some(2);
             }
-            return Ok(Action::Reset);
+            return Ok((triggered, Action::Reset));
         }
         if !triggered {
-            return Ok(Action::Hold);
+            return Ok((false, Action::Hold));
         }
         if domain.mode == ResetMode::AsyncSync {
             let remaining = self.release.as_mut().ok_or_else(|| {
@@ -67,10 +77,10 @@ impl Clock {
             })?;
             if *remaining != 0 {
                 *remaining -= 1;
-                return Ok(Action::Reset);
+                return Ok((triggered, Action::Reset));
             }
         }
-        Ok(Action::Capture)
+        Ok((true, Action::Capture))
     }
 }
 
