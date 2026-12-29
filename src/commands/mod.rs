@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    physical => "Check physical comparison inputs for xdl diff --target.",
 }

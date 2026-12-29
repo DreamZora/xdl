@@ -1,0 +1,17 @@
+{"inputs":{"rst":1,"refresh":1,"index":0,"offer":1,"slot":0,"sample":57005,"freeze":0},"expect":{"current":0,"published":0}}
+{"inputs":{"rst":0,"refresh":1,"index":0,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":23185,"published":0},"before":{"current":0,"published":0}}
+{"inputs":{"rst":0,"refresh":1,"index":254,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":21795,"published":30681},"before":{"current":23185,"published":0}}
+{"inputs":{"rst":0,"refresh":1,"index":255,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":62298,"published":32690},"before":{"current":21795,"published":30681}}
+{"inputs":{"rst":0,"refresh":0,"index":0,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":62298,"published":35575},"before":{"current":62298,"published":32690}}
+{"inputs":{"rst":0,"refresh":0,"index":39,"offer":1,"slot":83,"sample":4660,"freeze":0},"expect":{"current":62298,"published":35575},"before":{"current":62298,"published":35575}}
+{"inputs":{"rst":0,"refresh":1,"index":83,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":4660,"published":35575},"before":{"current":62298,"published":35575}}
+{"inputs":{"rst":0,"refresh":1,"index":39,"offer":1,"slot":83,"sample":17185,"freeze":1},"expect":{"current":4660,"published":6958},"before":{"current":4660,"published":35575}}
+{"inputs":{"rst":0,"refresh":1,"index":39,"offer":0,"slot":0,"sample":0,"freeze":1},"expect":{"current":4660,"published":6958},"before":{"current":4660,"published":6958}}
+{"inputs":{"rst":0,"refresh":1,"index":39,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":29938,"published":6958},"before":{"current":4660,"published":6958}}
+{"inputs":{"rst":0,"refresh":1,"index":83,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":4660,"published":20107},"before":{"current":29938,"published":6958}}
+{"inputs":{"rst":0,"refresh":1,"index":83,"offer":1,"slot":83,"sample":65535,"freeze":0},"expect":{"current":4660,"published":6958},"before":{"current":4660,"published":20107}}
+{"inputs":{"rst":0,"refresh":1,"index":83,"offer":1,"slot":83,"sample":32768,"freeze":0},"expect":{"current":65535,"published":6958},"before":{"current":4660,"published":6958}}
+{"inputs":{"rst":0,"refresh":0,"index":83,"offer":1,"slot":83,"sample":0,"freeze":1},"expect":{"current":65535,"published":32768},"before":{"current":65535,"published":6958}}
+{"inputs":{"rst":0,"refresh":1,"index":83,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":32768,"published":32768},"before":{"current":65535,"published":32768}}
+{"inputs":{"rst":0,"refresh":0,"index":0,"offer":0,"slot":0,"sample":0,"freeze":0},"expect":{"current":32768,"published":49152},"before":{"current":32768,"published":32768}}
+{"inputs":{"rst":0,"refresh":0,"index":255,"offer":0,"slot":0,"sample":0,"freeze":1},"expect":{"current":32768,"published":49152},"before":{"current":32768,"published":49152}}
