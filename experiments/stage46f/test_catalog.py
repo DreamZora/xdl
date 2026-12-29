@@ -141,6 +141,7 @@ class Catalog(unittest.TestCase):
             "std.flow.stored", "std.numeric.extend", "std.numeric.narrow",
             "std.bits.mask_merge", "std.bits.select_range",
             "std.numeric.round_even", "std.queues.delay",
+            "std.coding.mux", "std.coding.one_hot_decode",
             "std.flow.skid", "std.flow.cut_ready", "std.queues.fifo", "std.queues.sync_fifo"})
         for private in ("fifo_pair", "fifo_ring"):
             err = self.cli("show", "--std", "std.queues."+private, failure=True)
@@ -158,7 +159,9 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(result["checked"][f"{key}.{name}"], digest(path))
         self.assertEqual(self.cli("show", "--std", "std.flow.XStored", failure=True)["code"],
                          "E_VISIBILITY")
-        for key in ("std.coding", "std.words"):
+        self.assertEqual(self.cli("show", "--std", "std.coding.index_valid", failure=True)["code"],
+                         "E_VISIBILITY")
+        for key in ("std.storage", "std.words"):
             self.assertEqual(self.cli("select", "--std", key, failure=True)["code"], "E_LIBRARY")
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")

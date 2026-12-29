@@ -1,0 +1,26 @@
+// Packed words, lane zero at the low end. Unused codes select zero.
+// The shift at each stage is a fixed number of complete words.
+module mux[N: pos = 4, W: pos = 8](
+    in words: uint[N * W], in index: uint[bits(N - 1)],
+    out data_out: uint[W], out valid: bit
+)
+  @verified(N == 1, W == 1)
+  @verified(N == 3, W == 2)
+  @verified(N == 4, W == 8)
+  @verified(N == 16, W == 8)
+  @verified(N == 17, W == 6) {
+    const K = bits(N - 1)
+    let stride: uint[bits(N * W)] = W
+    for i in K {
+        if i == 0 {
+            let prior[i] = words
+        } else {
+            let prior[i] = stage[i - 1]
+        }
+        let distance[i] = shl(stride, i)
+        let stage[i] = bit_at(index, i) ? shr(prior[i], distance[i]) : prior[i]
+    }
+    inst check = index_valid[N = N](index = index)
+    drive data_out = slice(stage[K - 1], W - 1, 0)
+    drive valid = check.valid
+}
