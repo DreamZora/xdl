@@ -1,16 +1,25 @@
-// Index zero selects the low bit. Unused indices select nothing, including N=1, index=1.
+// Index zero selects bit zero. Unused codes shift the one out of the word.
 module one_hot_decode[N: pos = 8](
     in index: uint[bits(N - 1)], out one_hot: uint[N], out valid: bit
-) where N <= 64 {
-    inst addr = pad64[W = bits(N - 1)](data_in = index)
-    let z = bit_at(index, 0) & 0
-    let a = bit_at(addr.padded, 0) ? cat(!z, z) : cat(z, !z)
-    let b = bit_at(addr.padded, 1) ? cat(a, a & 0) : cat(a & 0, a)
-    let c = bit_at(addr.padded, 2) ? cat(b, b & 0) : cat(b & 0, b)
-    let d = bit_at(addr.padded, 3) ? cat(c, c & 0) : cat(c & 0, c)
-    let e = bit_at(addr.padded, 4) ? cat(d, d & 0) : cat(d & 0, d)
-    let f = bit_at(addr.padded, 5) ? cat(e, e & 0) : cat(e & 0, e)
+)
+  @verified(N == 1)
+  @verified(N == 3)
+  @verified(N == 4)
+  @verified(N == 8)
+  @verified(N == 64)
+  @verified(N == 65) {
+    const K = bits(N - 1)
+    let unit: uint[K] = 1
+    for i in K {
+        if i == 0 {
+            let prior[i]: uint[N] = 1
+        } else {
+            let prior[i] = stage[i - 1]
+        }
+        let distance[i] = shl(unit, i)
+        let stage[i] = bit_at(index, i) ? shl(prior[i], distance[i]) : prior[i]
+    }
     inst check = index_valid[N = N](index = index)
-    drive one_hot = slice(f, N - 1, 0)
+    drive one_hot = stage[K - 1]
     drive valid = check.valid
 }

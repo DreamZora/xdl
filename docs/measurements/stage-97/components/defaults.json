@@ -1,0 +1,876 @@
+{
+  "add_carry": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 58,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 58,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "key": "trial.math",
+    "old": "XAddCarry"
+  },
+  "async_queue": {
+    "baseline": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 76,
+      "params": {
+        "D": 4,
+        "W": 8
+      },
+      "samples": 1278
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 76,
+      "params": {
+        "D": 4,
+        "W": 8
+      },
+      "samples": 1278
+    },
+    "key": "trial.crossing",
+    "old": "XAsyncFifo"
+  },
+  "bank_split": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 46,
+      "params": {
+        "H": 4,
+        "L": 4
+      },
+      "samples": 16
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 46,
+      "params": {
+        "H": 4,
+        "L": 4
+      },
+      "samples": 16
+    },
+    "key": "trial.memory",
+    "old": "XBankSplit"
+  },
+  "binary_to_gray": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 12,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 7,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 12,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 7,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XBinaryToGray"
+  },
+  "bounded_counter": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 42,
+      "params": {
+        "LIMIT": 15
+      },
+      "samples": 1216
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 42,
+      "params": {
+        "LIMIT": 15
+      },
+      "samples": 1216
+    },
+    "key": "trial.control",
+    "old": "XBoundedCounter"
+  },
+  "edges": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {},
+      "samples": 256
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {},
+      "samples": 256
+    },
+    "key": "trial.control",
+    "old": "XEdges"
+  },
+  "event_sync": {
+    "baseline": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 47,
+      "params": {},
+      "samples": 924
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 47,
+      "params": {},
+      "samples": 924
+    },
+    "key": "trial.crossing",
+    "old": "XEventBridge"
+  },
+  "first_one": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 18,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 59,
+        "depth": 14,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 18,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 59,
+        "depth": 14,
+        "flops": 0
+      }
+    },
+    "key": "trial.bits",
+    "old": "XFirstOne"
+  },
+  "fork2": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 49,
+      "params": {
+        "W": 8
+      },
+      "samples": 400
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 49,
+      "params": {
+        "W": 8
+      },
+      "samples": 400
+    },
+    "key": "trial.queues",
+    "old": "XFork2"
+  },
+  "gray_to_binary": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 57,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 17,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 57,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 17,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XGrayToBinary"
+  },
+  "join2": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 56,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 400
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 56,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 400
+    },
+    "key": "trial.queues",
+    "old": "XJoin2"
+  },
+  "level_sync": {
+    "baseline": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 11,
+      "params": {},
+      "samples": 59
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 11,
+      "params": {},
+      "samples": 59
+    },
+    "key": "trial.cdc",
+    "old": "XLevelSync"
+  },
+  "magnitude": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "W": 8
+      },
+      "samples": 256
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "W": 8
+      },
+      "samples": 256
+    },
+    "key": "trial.math",
+    "old": "XMagnitude"
+  },
+  "masked_read_new": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "D": 8,
+        "W": 8
+      },
+      "samples": 274
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "D": 8,
+        "W": 8
+      },
+      "samples": 274
+    },
+    "key": "trial.memory",
+    "old": "XMaskedReadNew"
+  },
+  "masked_read_old": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "D": 8,
+        "W": 8
+      },
+      "samples": 274
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 14,
+      "params": {
+        "D": 8,
+        "W": 8
+      },
+      "samples": 274
+    },
+    "key": "trial.memory",
+    "old": "XMaskedReadOld"
+  },
+  "modulo": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 27,
+      "params": {
+        "N": 8
+      },
+      "samples": 176
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 27,
+      "params": {
+        "N": 8
+      },
+      "samples": 176
+    },
+    "key": "trial.control",
+    "old": "XModulo"
+  },
+  "mux": {
+    "baseline": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 129,
+      "params": {
+        "N": 4,
+        "W": 8
+      },
+      "samples": 264,
+      "sv": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 124,
+      "params": {
+        "N": 4,
+        "W": 8
+      },
+      "samples": 264,
+      "sv": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XMux"
+  },
+  "one_hot_decode": {
+    "baseline": {
+      "definitions": 4,
+      "events": false,
+      "nodes": 153,
+      "params": {
+        "N": 8
+      },
+      "samples": 8,
+      "sv": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 132,
+      "params": {
+        "N": 8
+      },
+      "samples": 8,
+      "sv": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XOneHotDecode"
+  },
+  "one_hot_encode": {
+    "baseline": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 147,
+      "params": {
+        "N": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 25,
+        "depth": 7,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 147,
+      "params": {
+        "N": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 25,
+        "depth": 7,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XOneHotEncode"
+  },
+  "pop_count": {
+    "baseline": {
+      "definitions": 4,
+      "events": false,
+      "nodes": 90,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 26,
+        "depth": 11,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 4,
+      "events": false,
+      "nodes": 90,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 26,
+        "depth": 11,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XPopCount"
+  },
+  "pulse_stretch": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 21,
+      "params": {
+        "LENGTH": 3
+      },
+      "samples": 120
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 21,
+      "params": {
+        "LENGTH": 3
+      },
+      "samples": 120
+    },
+    "key": "trial.control",
+    "old": "XPulseStretch"
+  },
+  "reduce": {
+    "baseline": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 71,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 30,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 71,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 30,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XReduce"
+  },
+  "reset_ready": {
+    "baseline": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 13,
+      "params": {
+        "N": 1
+      },
+      "samples": 16
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": true,
+      "nodes": 13,
+      "params": {
+        "N": 1
+      },
+      "samples": 16
+    },
+    "key": "trial.crossing",
+    "old": "XResetReady"
+  },
+  "rotate": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 126,
+      "params": {
+        "K": 4,
+        "W": 8
+      },
+      "samples": 61
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 126,
+      "params": {
+        "K": 4,
+        "W": 8
+      },
+      "samples": 61
+    },
+    "key": "trial.words",
+    "old": "XRotate"
+  },
+  "round_robin": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 41,
+      "params": {
+        "W": 8
+      },
+      "samples": 219
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 41,
+      "params": {
+        "W": 8
+      },
+      "samples": 219
+    },
+    "key": "trial.arb",
+    "old": "XRoundRobin"
+  },
+  "shift": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 153,
+      "params": {
+        "W": 8
+      },
+      "samples": 8192
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 153,
+      "params": {
+        "W": 8
+      },
+      "samples": 8192
+    },
+    "key": "trial.math",
+    "old": "XShift"
+  },
+  "shift_by": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {
+        "N": 1,
+        "W": 8
+      },
+      "samples": 512
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {
+        "N": 1,
+        "W": 8
+      },
+      "samples": 512
+    },
+    "key": "trial.math",
+    "old": "XShiftBy"
+  },
+  "signed_order": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 25,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "key": "trial.math",
+    "old": "XSignedOrder"
+  },
+  "signed_product": {
+    "baseline": {
+      "definitions": 7,
+      "events": false,
+      "nodes": 246,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 61
+    },
+    "candidate": {
+      "definitions": 7,
+      "events": false,
+      "nodes": 246,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 61
+    },
+    "key": "trial.product",
+    "old": "XSignedProduct"
+  },
+  "sticky_bits": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 17,
+      "params": {
+        "W": 8
+      },
+      "samples": 768
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 17,
+      "params": {
+        "W": 8
+      },
+      "samples": 768
+    },
+    "key": "trial.control",
+    "old": "XStickyBits"
+  },
+  "sub_borrow": {
+    "baseline": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 78,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 78,
+      "params": {
+        "W": 8
+      },
+      "samples": 226
+    },
+    "key": "trial.math",
+    "old": "XSubBorrow"
+  },
+  "unsigned_product": {
+    "baseline": {
+      "definitions": 6,
+      "events": false,
+      "nodes": 221,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 61
+    },
+    "candidate": {
+      "definitions": 6,
+      "events": false,
+      "nodes": 221,
+      "params": {
+        "A": 8,
+        "B": 8
+      },
+      "samples": 61
+    },
+    "key": "trial.product",
+    "old": "XUnsignedProduct"
+  },
+  "wide_shift": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 71,
+      "params": {
+        "K": 4,
+        "W": 8
+      },
+      "samples": 121
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 71,
+      "params": {
+        "K": 4,
+        "W": 8
+      },
+      "samples": 121
+    },
+    "key": "trial.words",
+    "old": "XWideShift"
+  },
+  "window": {
+    "baseline": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 122,
+      "params": {
+        "K": 4,
+        "N": 1,
+        "W": 8
+      },
+      "samples": 181
+    },
+    "candidate": {
+      "definitions": 2,
+      "events": false,
+      "nodes": 122,
+      "params": {
+        "K": 4,
+        "N": 1,
+        "W": 8
+      },
+      "samples": 181
+    },
+    "key": "trial.words",
+    "old": "XWindow"
+  },
+  "zero_count": {
+    "baseline": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 182,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 72,
+        "depth": 19,
+        "flops": 0
+      }
+    },
+    "candidate": {
+      "definitions": 3,
+      "events": false,
+      "nodes": 182,
+      "params": {
+        "W": 8
+      },
+      "samples": 256,
+      "sv": {
+        "combinational": 72,
+        "depth": 19,
+        "flops": 0
+      }
+    },
+    "key": "trial.coding",
+    "old": "XZeroCount"
+  }
+}

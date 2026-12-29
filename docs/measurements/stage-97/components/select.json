@@ -1,0 +1,2831 @@
+{
+  "Decode-1": {
+    "cost": {
+      "gates": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 2,
+    "nodes": 35,
+    "orc": "ok",
+    "rows": 3,
+    "widest": 1
+  },
+  "Decode-10": {
+    "cost": {
+      "gates": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 6,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 10
+  },
+  "Decode-11": {
+    "cost": {
+      "gates": {
+        "combinational": 27,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 28,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 28,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 28,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 5,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 11
+  },
+  "Decode-12": {
+    "cost": {
+      "gates": {
+        "combinational": 27,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 27,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 27,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 27,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 4,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 12
+  },
+  "Decode-129": {
+    "cost": {
+      "gates": {
+        "combinational": 390,
+        "depth": 8,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 390,
+        "depth": 8,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 390,
+        "depth": 8,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 390,
+        "depth": 8,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 127,
+    "known": 256,
+    "nodes": 582,
+    "orc": "E_TARGET",
+    "rows": 6561,
+    "widest": 129
+  },
+  "Decode-13": {
+    "cost": {
+      "gates": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 13
+  },
+  "Decode-14": {
+    "cost": {
+      "gates": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 2,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 14
+  },
+  "Decode-15": {
+    "cost": {
+      "gates": {
+        "combinational": 30,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 32,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 32,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 32,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 15
+  },
+  "Decode-16": {
+    "cost": {
+      "gates": {
+        "combinational": 29,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 29,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 29,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 29,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 16
+  },
+  "Decode-17": {
+    "cost": {
+      "gates": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 15,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 17
+  },
+  "Decode-18": {
+    "cost": {
+      "gates": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 51,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 14,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 18
+  },
+  "Decode-19": {
+    "cost": {
+      "gates": {
+        "combinational": 52,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 53,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 53,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 53,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 13,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 19
+  },
+  "Decode-2": {
+    "cost": {
+      "gates": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 2,
+    "nodes": 36,
+    "orc": "ok",
+    "rows": 3,
+    "widest": 2
+  },
+  "Decode-20": {
+    "cost": {
+      "gates": {
+        "combinational": 52,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 52,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 52,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 52,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 12,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 20
+  },
+  "Decode-21": {
+    "cost": {
+      "gates": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 11,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 21
+  },
+  "Decode-22": {
+    "cost": {
+      "gates": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 10,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 22
+  },
+  "Decode-23": {
+    "cost": {
+      "gates": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 57,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 57,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 57,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 9,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 23
+  },
+  "Decode-24": {
+    "cost": {
+      "gates": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 55,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 8,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 24
+  },
+  "Decode-25": {
+    "cost": {
+      "gates": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 7,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 25
+  },
+  "Decode-26": {
+    "cost": {
+      "gates": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 59,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 6,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 26
+  },
+  "Decode-27": {
+    "cost": {
+      "gates": {
+        "combinational": 60,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 5,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 27
+  },
+  "Decode-28": {
+    "cost": {
+      "gates": {
+        "combinational": 60,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 60,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 60,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 60,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 4,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 28
+  },
+  "Decode-29": {
+    "cost": {
+      "gates": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 29
+  },
+  "Decode-3": {
+    "cost": {
+      "gates": {
+        "combinational": 6,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 6,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 6,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 6,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "faults": {
+      "force": "Decode.xdl:9:19: E_MISMATCH: sample 4 phase=after signal=valid expected=0 actual=1 inputs={\"index\":3} in Decode {\"N\": 3} (end column 20)",
+      "swap": "Decode.xdl:8:26: E_MISMATCH: sample 2 phase=after signal=one_hot expected=1 actual=4 inputs={\"index\":0} in Decode {\"N\": 3} (end column 33)"
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 4,
+    "nodes": 78,
+    "orc": "ok",
+    "rows": 9,
+    "widest": 3
+  },
+  "Decode-30": {
+    "cost": {
+      "gates": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 63,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 2,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 30
+  },
+  "Decode-31": {
+    "cost": {
+      "gates": {
+        "combinational": 62,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 65,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 65,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 65,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 31
+  },
+  "Decode-32": {
+    "cost": {
+      "gates": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 61,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 32,
+    "nodes": 276,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 32
+  },
+  "Decode-33": {
+    "cost": {
+      "gates": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 31,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 33
+  },
+  "Decode-34": {
+    "cost": {
+      "gates": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 100,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 30,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 34
+  },
+  "Decode-35": {
+    "cost": {
+      "gates": {
+        "combinational": 101,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 102,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 102,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 102,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 29,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 35
+  },
+  "Decode-36": {
+    "cost": {
+      "gates": {
+        "combinational": 101,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 101,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 101,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 101,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 28,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 36
+  },
+  "Decode-37": {
+    "cost": {
+      "gates": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 27,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 37
+  },
+  "Decode-38": {
+    "cost": {
+      "gates": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 26,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 38
+  },
+  "Decode-39": {
+    "cost": {
+      "gates": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 106,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 106,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 106,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 25,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 39
+  },
+  "Decode-4": {
+    "cost": {
+      "gates": {
+        "combinational": 5,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 5,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 5,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 5,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 4,
+    "nodes": 78,
+    "orc": "ok",
+    "rows": 9,
+    "widest": 4
+  },
+  "Decode-40": {
+    "cost": {
+      "gates": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 104,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 24,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 40
+  },
+  "Decode-41": {
+    "cost": {
+      "gates": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 23,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 41
+  },
+  "Decode-42": {
+    "cost": {
+      "gates": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 108,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 22,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 42
+  },
+  "Decode-43": {
+    "cost": {
+      "gates": {
+        "combinational": 109,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 110,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 110,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 110,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 21,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 43
+  },
+  "Decode-44": {
+    "cost": {
+      "gates": {
+        "combinational": 109,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 109,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 109,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 109,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 20,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 44
+  },
+  "Decode-45": {
+    "cost": {
+      "gates": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 19,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 45
+  },
+  "Decode-46": {
+    "cost": {
+      "gates": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 112,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 18,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 46
+  },
+  "Decode-47": {
+    "cost": {
+      "gates": {
+        "combinational": 111,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 114,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 114,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 114,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 17,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 47
+  },
+  "Decode-48": {
+    "cost": {
+      "gates": {
+        "combinational": 111,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 111,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 111,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 111,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 16,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 48
+  },
+  "Decode-49": {
+    "cost": {
+      "gates": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 15,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 49
+  },
+  "Decode-5": {
+    "cost": {
+      "gates": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 8,
+    "nodes": 132,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 5
+  },
+  "Decode-50": {
+    "cost": {
+      "gates": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 14,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 50
+  },
+  "Decode-51": {
+    "cost": {
+      "gates": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 118,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 118,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 118,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 13,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 51
+  },
+  "Decode-52": {
+    "cost": {
+      "gates": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 12,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 52
+  },
+  "Decode-53": {
+    "cost": {
+      "gates": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 11,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 53
+  },
+  "Decode-54": {
+    "cost": {
+      "gates": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 10,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 54
+  },
+  "Decode-55": {
+    "cost": {
+      "gates": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 122,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 122,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 122,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 9,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 55
+  },
+  "Decode-56": {
+    "cost": {
+      "gates": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 120,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 8,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 56
+  },
+  "Decode-57": {
+    "cost": {
+      "gates": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 7,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 57
+  },
+  "Decode-58": {
+    "cost": {
+      "gates": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 124,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 6,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 58
+  },
+  "Decode-59": {
+    "cost": {
+      "gates": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 126,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 126,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 126,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 5,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 59
+  },
+  "Decode-6": {
+    "cost": {
+      "gates": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 2,
+    "known": 8,
+    "nodes": 132,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 6
+  },
+  "Decode-60": {
+    "cost": {
+      "gates": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 4,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 60
+  },
+  "Decode-61": {
+    "cost": {
+      "gates": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 61
+  },
+  "Decode-62": {
+    "cost": {
+      "gates": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 128,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 2,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 62
+  },
+  "Decode-63": {
+    "cost": {
+      "gates": {
+        "combinational": 126,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 130,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 130,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 130,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 63
+  },
+  "Decode-64": {
+    "cost": {
+      "gates": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 125,
+        "depth": 6,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 64,
+    "nodes": 366,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 64
+  },
+  "Decode-65": {
+    "cost": {
+      "gates": {
+        "combinational": 197,
+        "depth": 7,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 197,
+        "depth": 7,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 197,
+        "depth": 7,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 197,
+        "depth": 7,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 63,
+    "known": 128,
+    "nodes": 468,
+    "orc": "ok",
+    "rows": 2187,
+    "widest": 65
+  },
+  "Decode-7": {
+    "cost": {
+      "gates": {
+        "combinational": 14,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 15,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 15,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 15,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 1,
+    "known": 8,
+    "nodes": 132,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 7
+  },
+  "Decode-8": {
+    "cost": {
+      "gates": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 13,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 8,
+    "nodes": 132,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 8
+  },
+  "Decode-9": {
+    "cost": {
+      "gates": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 26,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 7,
+    "known": 16,
+    "nodes": 198,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 9
+  },
+  "Select-10x5": {
+    "cost": {
+      "gates": {
+        "combinational": 58,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 58,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 58,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 58,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 18,
+    "known": 48,
+    "nodes": 248,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 50
+  },
+  "Select-11x5": {
+    "cost": {
+      "gates": {
+        "combinational": 64,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 64,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 64,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 64,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 15,
+    "known": 48,
+    "nodes": 248,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 55
+  },
+  "Select-12x5": {
+    "cost": {
+      "gates": {
+        "combinational": 62,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 62,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 62,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 62,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 12,
+    "known": 48,
+    "nodes": 248,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 60
+  },
+  "Select-13x5": {
+    "cost": {
+      "gates": {
+        "combinational": 74,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 74,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 74,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 74,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 9,
+    "known": 48,
+    "nodes": 272,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 65
+  },
+  "Select-14x5": {
+    "cost": {
+      "gates": {
+        "combinational": 73,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 73,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 73,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 73,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 6,
+    "known": 48,
+    "nodes": 272,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 70
+  },
+  "Select-15x5": {
+    "cost": {
+      "gates": {
+        "combinational": 79,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 79,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 79,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 79,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 48,
+    "nodes": 272,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 75
+  },
+  "Select-16x5": {
+    "cost": {
+      "gates": {
+        "combinational": 75,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 75,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 75,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 75,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 48,
+    "nodes": 272,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 80
+  },
+  "Select-16x65": {
+    "cost": {
+      "gates": {
+        "combinational": 975,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 975,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 975,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 975,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 48,
+    "nodes": 368,
+    "orc": "E_TARGET",
+    "rows": 48,
+    "widest": 1040
+  },
+  "Select-16x8": {
+    "cost": {
+      "gates": {
+        "combinational": 120,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 120,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 120,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 120,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 48,
+    "nodes": 288,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 128
+  },
+  "Select-17x6": {
+    "cost": {
+      "gates": {
+        "combinational": 125,
+        "depth": 5,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 125,
+        "depth": 5,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 125,
+        "depth": 5,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 125,
+        "depth": 5,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 45,
+    "known": 96,
+    "nodes": 338,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 102
+  },
+  "Select-1x1": {
+    "cost": {
+      "gates": {
+        "combinational": 2,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 2,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 2,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 2,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 2,
+    "known": 4,
+    "nodes": 37,
+    "orc": "ok",
+    "rows": 9,
+    "widest": 1
+  },
+  "Select-1x5": {
+    "cost": {
+      "gates": {
+        "combinational": 6,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 6,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 6,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 6,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 32,
+    "known": 64,
+    "nodes": 50,
+    "orc": "ok",
+    "rows": 729,
+    "widest": 5
+  },
+  "Select-2x16": {
+    "cost": {
+      "gates": {
+        "combinational": 16,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 16,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 16,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 16,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 6,
+    "nodes": 66,
+    "orc": "ok",
+    "rows": 9,
+    "widest": 32
+  },
+  "Select-2x5": {
+    "cost": {
+      "gates": {
+        "combinational": 5,
+        "depth": 1,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 5,
+        "depth": 1,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 5,
+        "depth": 1,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 5,
+        "depth": 1,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 6,
+    "nodes": 56,
+    "orc": "ok",
+    "rows": 9,
+    "widest": 10
+  },
+  "Select-3x2": {
+    "cost": {
+      "gates": {
+        "combinational": 8,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 8,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 8,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 8,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "faults": {
+      "force": "Select.xdl:9:19: E_MISMATCH: sample 4 phase=after signal=valid expected=0 actual=1 inputs={\"index\":3,\"words\":50} in Select {\"N\": 3, \"W\": 2} (end column 20)",
+      "swap": "Select.xdl:8:27: E_MISMATCH: sample 2 phase=after signal=data_out expected=2 actual=3 inputs={\"index\":0,\"words\":50} in Select {\"N\": 3, \"W\": 2} (end column 35)"
+    },
+    "interpreter": "ok",
+    "invalid": 64,
+    "known": 256,
+    "nodes": 92,
+    "orc": "ok",
+    "rows": 6561,
+    "widest": 6
+  },
+  "Select-3x5": {
+    "cost": {
+      "gates": {
+        "combinational": 17,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 17,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 17,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 17,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 12,
+    "nodes": 104,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 15
+  },
+  "Select-3x65": {
+    "cost": {
+      "gates": {
+        "combinational": 197,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 197,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 197,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 197,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 12,
+    "nodes": 152,
+    "orc": "E_TARGET",
+    "rows": 12,
+    "widest": 195
+  },
+  "Select-4x24": {
+    "cost": {
+      "gates": {
+        "combinational": 72,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 72,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 72,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 72,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 12,
+    "nodes": 140,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 96
+  },
+  "Select-4x5": {
+    "cost": {
+      "gates": {
+        "combinational": 15,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 15,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 15,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 15,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 12,
+    "nodes": 116,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 20
+  },
+  "Select-4x8": {
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 12,
+    "nodes": 124,
+    "orc": "ok",
+    "rows": 27,
+    "widest": 32
+  },
+  "Select-5x5": {
+    "cost": {
+      "gates": {
+        "combinational": 33,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 33,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 33,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 33,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 9,
+    "known": 24,
+    "nodes": 170,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 25
+  },
+  "Select-6x5": {
+    "cost": {
+      "gates": {
+        "combinational": 32,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 32,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 32,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 32,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 6,
+    "known": 24,
+    "nodes": 170,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 30
+  },
+  "Select-7x5": {
+    "cost": {
+      "gates": {
+        "combinational": 38,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 38,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 38,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 38,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 3,
+    "known": 24,
+    "nodes": 188,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 35
+  },
+  "Select-8x5": {
+    "cost": {
+      "gates": {
+        "combinational": 35,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 35,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 35,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 35,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 0,
+    "known": 24,
+    "nodes": 188,
+    "orc": "ok",
+    "rows": 81,
+    "widest": 40
+  },
+  "Select-9x5": {
+    "cost": {
+      "gates": {
+        "combinational": 59,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 59,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 59,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 59,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "interpreter": "ok",
+    "invalid": 21,
+    "known": 48,
+    "nodes": 248,
+    "orc": "ok",
+    "rows": 243,
+    "widest": 45
+  }
+}
