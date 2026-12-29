@@ -45,6 +45,19 @@ class Receipt(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong-version"):
             audit(self.data, self.info)
 
+    def test_mixed_smoke_runner_and_binary(self):
+        quick = self.data["quick"]
+        for case in ("mcu", "npu"):
+            with self.subTest(case):
+                revision = quick[case]["runner_revision"]
+                quick[case]["runner_revision"] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "smoke runner"):
+                    audit(self.data, self.info)
+                quick[case]["runner_revision"] = revision
+        quick["npu"]["tools"]["xdl"]["version"] = "xdl 1.0.0-rc.2"
+        with self.assertRaisesRegex(ValueError, "smoke runner"):
+            audit(self.data, self.info)
+
     def test_other_version_and_replaced_program(self):
         self.info["package"]["channel"] = "release-candidate"
         with self.assertRaisesRegex(ValueError, "channel"):

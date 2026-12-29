@@ -9,6 +9,7 @@ from ..stage83build import verify_quick
 from ..stage83systems import check_edits, compare, read
 from .build import HERE, RC
 
+
 def smoke_command(work):
     return ["-m", "experiments.r7.run", "--compiler", f"{work}/dist/kit/xdl",
             "--json", f"{work}/mcu-short/short.json", "--quick"]
@@ -48,8 +49,11 @@ def audit(data, info):
             f'default {old["default"][:12]} rejected at --version',
             f'default {programs["orc"][:12]} rejected at E_TARGET',
             f'orc {programs["default"][:12]} rejected at E_TARGET'], "wrong-version controls")
-    require(data["quick"]["mcu"]["runs"]["short"]["args"] == smoke_command("$INSTALL"), "wrong command")
-    verify_quick(meta, **data["quick"], version="1.0.0")
+    quick = data["quick"]
+    require(quick["mcu"]["runs"]["short"]["args"] == smoke_command("$INSTALL"), "wrong command")
+    require(all(quick[k]["runner_revision"] == meta["commit"] for k in ("mcu", "npu"))
+            and quick["npu"]["tools"]["xdl"] == binary, "wrong smoke runner or tool")
+    verify_quick(meta, **quick, version="1.0.0")
     lang = data["language"]
     ref = read(ARCHIVE / "language.json.gz")
     identity = dict(ref["identity"], commit=meta["commit"], version=binary["version"], receipt=info["f45"],
