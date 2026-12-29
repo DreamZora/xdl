@@ -4,9 +4,9 @@ from pathlib import Path
 
 from ...stage87mixed.__main__ import CPUS, schedule
 from ...stage87startup import MODES
+from .. import RECEIPT as BUILD
 
 HERE = Path(__file__).resolve().parent
-BUILD = HERE.parent / "build.json"
 
 
 def paired():
