@@ -1,0 +1,1470 @@
+{
+  "1/1/1": {
+    "inputs": 9,
+    "partial": 5,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 3,
+          "depth": 2
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 2,
+          "depth": 1
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 3,
+          "depth": 2
+        }
+      }
+    }
+  },
+  "3/1/2": {
+    "inputs": 243,
+    "partial": 211,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 6
+        },
+        "v": {
+          "valid": 54,
+          "value": 6
+        },
+        "v.mapped": {
+          "valid": 27,
+          "value": 3
+        },
+        "sv": {
+          "valid": 54,
+          "value": 6
+        },
+        "sv.mapped": {
+          "valid": 27,
+          "value": 3
+        },
+        "rtlil": {
+          "valid": 54,
+          "value": 6
+        },
+        "rtlil.mapped": {
+          "valid": 27,
+          "value": 3
+        },
+        "gates": {
+          "valid": 27,
+          "value": 3
+        },
+        "gates.mapped": {
+          "valid": 27,
+          "value": 3
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 8,
+          "depth": 4
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 8,
+          "depth": 4
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 8,
+          "depth": 4
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 9,
+          "depth": 4
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 6,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 6,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 6,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 6,
+          "depth": 3
+        }
+      }
+    }
+  },
+  "3/2/3": {
+    "inputs": 729,
+    "partial": 665,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 270,
+          "value": 75
+        },
+        "v": {
+          "valid": 270,
+          "value": 75
+        },
+        "v.mapped": {
+          "valid": 108,
+          "value": 57
+        },
+        "sv": {
+          "valid": 270,
+          "value": 75
+        },
+        "sv.mapped": {
+          "valid": 108,
+          "value": 57
+        },
+        "rtlil": {
+          "valid": 270,
+          "value": 75
+        },
+        "rtlil.mapped": {
+          "valid": 108,
+          "value": 57
+        },
+        "gates": {
+          "valid": 108,
+          "value": 57
+        },
+        "gates.mapped": {
+          "valid": 108,
+          "value": 57
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 8
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 8
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 8
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 16,
+          "depth": 4
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 16
+        },
+        "v": {
+          "value": 16
+        },
+        "v.mapped": {
+          "value": 16
+        },
+        "sv": {
+          "value": 16
+        },
+        "sv.mapped": {
+          "value": 16
+        },
+        "rtlil": {
+          "value": 16
+        },
+        "rtlil.mapped": {
+          "value": 16
+        },
+        "gates": {
+          "value": 16
+        },
+        "gates.mapped": {
+          "value": 16
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 4
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 4
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 4
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 4
+        }
+      }
+    }
+  },
+  "3/3/2": {
+    "inputs": 243,
+    "partial": 211,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 54,
+          "value": 72
+        },
+        "v": {
+          "valid": 54,
+          "value": 72
+        },
+        "v.mapped": {
+          "value": 30
+        },
+        "sv": {
+          "valid": 54,
+          "value": 72
+        },
+        "sv.mapped": {
+          "value": 30
+        },
+        "rtlil": {
+          "valid": 54,
+          "value": 72
+        },
+        "rtlil.mapped": {
+          "value": 30
+        },
+        "gates": {
+          "valid": 27,
+          "value": 54
+        },
+        "gates.mapped": {
+          "valid": 27,
+          "value": 54
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 12,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 12,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 12,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 13,
+          "depth": 3
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 30
+        },
+        "v": {
+          "value": 30
+        },
+        "v.mapped": {
+          "value": 30
+        },
+        "sv": {
+          "value": 30
+        },
+        "sv.mapped": {
+          "value": 30
+        },
+        "rtlil": {
+          "value": 30
+        },
+        "rtlil.mapped": {
+          "value": 30
+        },
+        "gates": {
+          "value": 30
+        },
+        "gates.mapped": {
+          "value": 30
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 11,
+          "depth": 3
+        }
+      }
+    }
+  },
+  "5/2/3": {
+    "inputs": 6561,
+    "partial": 6305,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "valid": 2430,
+          "value": 775
+        },
+        "v": {
+          "valid": 2430,
+          "value": 775
+        },
+        "v.mapped": {
+          "valid": 729,
+          "value": 193
+        },
+        "sv": {
+          "valid": 2430,
+          "value": 775
+        },
+        "sv.mapped": {
+          "valid": 729,
+          "value": 193
+        },
+        "rtlil": {
+          "valid": 2430,
+          "value": 775
+        },
+        "rtlil.mapped": {
+          "valid": 729,
+          "value": 193
+        },
+        "gates": {
+          "valid": 972,
+          "value": 244
+        },
+        "gates.mapped": {
+          "valid": 972,
+          "value": 244
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 6
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 18,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 20,
+          "depth": 5
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 92
+        },
+        "v": {
+          "value": 92
+        },
+        "v.mapped": {},
+        "sv": {
+          "value": 92
+        },
+        "sv.mapped": {},
+        "rtlil": {
+          "value": 92
+        },
+        "rtlil.mapped": {},
+        "gates": {
+          "value": 92
+        },
+        "gates.mapped": {
+          "value": 92
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 9,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 9,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 9,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 13,
+          "depth": 4
+        }
+      }
+    }
+  },
+  "8/3/3": {
+    "inputs": 218,
+    "partial": 102,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 18,
+          "valid": 37
+        },
+        "v": {
+          "value": 18,
+          "valid": 37
+        },
+        "v.mapped": {
+          "valid": 13,
+          "value": 9
+        },
+        "sv": {
+          "value": 18,
+          "valid": 37
+        },
+        "sv.mapped": {
+          "valid": 13,
+          "value": 9
+        },
+        "rtlil": {
+          "value": 18,
+          "valid": 37
+        },
+        "rtlil.mapped": {
+          "valid": 13,
+          "value": 9
+        },
+        "gates": {
+          "value": 12,
+          "valid": 19
+        },
+        "gates.mapped": {
+          "value": 12,
+          "valid": 19
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 27,
+          "depth": 7
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 27,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 27,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 28,
+          "depth": 5
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 7
+        },
+        "v": {
+          "value": 7
+        },
+        "v.mapped": {
+          "value": 7
+        },
+        "sv": {
+          "value": 7
+        },
+        "sv.mapped": {
+          "value": 7
+        },
+        "rtlil": {
+          "value": 7
+        },
+        "rtlil.mapped": {
+          "value": 7
+        },
+        "gates": {
+          "value": 7
+        },
+        "gates.mapped": {
+          "value": 7
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 22,
+          "depth": 4
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 22,
+          "depth": 4
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 22,
+          "depth": 4
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 22,
+          "depth": 4
+        }
+      }
+    }
+  },
+  "13/4/2": {
+    "inputs": 211,
+    "partial": 101,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 10,
+          "depth": 2
+        }
+      }
+    }
+  },
+  "17/9/7": {
+    "inputs": 234,
+    "partial": 107,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 19,
+          "valid": 80
+        },
+        "v": {
+          "value": 19,
+          "valid": 80
+        },
+        "v.mapped": {
+          "value": 15,
+          "valid": 38
+        },
+        "sv": {
+          "value": 19,
+          "valid": 80
+        },
+        "sv.mapped": {
+          "value": 15,
+          "valid": 38
+        },
+        "rtlil": {
+          "value": 19,
+          "valid": 80
+        },
+        "rtlil.mapped": {
+          "value": 15,
+          "valid": 38
+        },
+        "gates": {
+          "value": 16,
+          "valid": 39
+        },
+        "gates.mapped": {
+          "value": 16,
+          "valid": 39
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 110,
+          "depth": 8
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 110,
+          "depth": 8
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 110,
+          "depth": 8
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 103,
+          "depth": 7
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 6
+        },
+        "v": {
+          "value": 6
+        },
+        "v.mapped": {
+          "value": 6
+        },
+        "sv": {
+          "value": 6
+        },
+        "sv.mapped": {
+          "value": 6
+        },
+        "rtlil": {
+          "value": 6
+        },
+        "rtlil.mapped": {
+          "value": 6
+        },
+        "gates": {
+          "value": 6
+        },
+        "gates.mapped": {
+          "value": 6
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 96,
+          "depth": 7
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 96,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 96,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 96,
+          "depth": 7
+        }
+      }
+    }
+  },
+  "64/7/6": {
+    "inputs": 221,
+    "partial": 106,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 20,
+          "valid": 62
+        },
+        "v": {
+          "value": 20,
+          "valid": 62
+        },
+        "v.mapped": {
+          "valid": 6,
+          "value": 4
+        },
+        "sv": {
+          "value": 20,
+          "valid": 62
+        },
+        "sv.mapped": {
+          "valid": 6,
+          "value": 4
+        },
+        "rtlil": {
+          "value": 20,
+          "valid": 62
+        },
+        "rtlil.mapped": {
+          "valid": 6,
+          "value": 4
+        },
+        "gates": {
+          "value": 9,
+          "valid": 28
+        },
+        "gates.mapped": {
+          "value": 9,
+          "valid": 28
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 254,
+          "depth": 9
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 254,
+          "depth": 9
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 254,
+          "depth": 9
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 256,
+          "depth": 7
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 3
+        },
+        "v": {
+          "value": 3
+        },
+        "v.mapped": {
+          "value": 3
+        },
+        "sv": {
+          "value": 3
+        },
+        "sv.mapped": {
+          "value": 3
+        },
+        "rtlil": {
+          "value": 3
+        },
+        "rtlil.mapped": {
+          "value": 3
+        },
+        "gates": {
+          "value": 3
+        },
+        "gates.mapped": {
+          "value": 3
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 245,
+          "depth": 7
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 245,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 245,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 245,
+          "depth": 7
+        }
+      }
+    }
+  },
+  "65/2/7": {
+    "inputs": 225,
+    "partial": 107,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 9,
+          "valid": 67
+        },
+        "v": {
+          "value": 9,
+          "valid": 67
+        },
+        "v.mapped": {
+          "valid": 3
+        },
+        "sv": {
+          "value": 9,
+          "valid": 67
+        },
+        "sv.mapped": {
+          "valid": 3
+        },
+        "rtlil": {
+          "value": 9,
+          "valid": 67
+        },
+        "rtlil.mapped": {
+          "valid": 3
+        },
+        "gates": {
+          "value": 1,
+          "valid": 21
+        },
+        "gates.mapped": {
+          "value": 1,
+          "valid": 21
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 148,
+          "depth": 8
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 148,
+          "depth": 8
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 148,
+          "depth": 8
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 156,
+          "depth": 8
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 129,
+          "depth": 7
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 129,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 129,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 137,
+          "depth": 8
+        }
+      }
+    }
+  },
+  "128/65/8": {
+    "inputs": 229,
+    "partial": 108,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 45,
+          "valid": 66
+        },
+        "v": {
+          "value": 45,
+          "valid": 66
+        },
+        "v.mapped": {
+          "value": 25,
+          "valid": 11
+        },
+        "sv": {
+          "value": 45,
+          "valid": 66
+        },
+        "sv.mapped": {
+          "value": 25,
+          "valid": 11
+        },
+        "rtlil": {
+          "value": 45,
+          "valid": 66
+        },
+        "rtlil.mapped": {
+          "value": 25,
+          "valid": 11
+        },
+        "gates": {
+          "value": 27,
+          "valid": 16
+        },
+        "gates.mapped": {
+          "value": 27,
+          "valid": 16
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 977,
+          "depth": 9
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 977,
+          "depth": 9
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 977,
+          "depth": 9
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 985,
+          "depth": 9
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 15
+        },
+        "v": {
+          "value": 15
+        },
+        "v.mapped": {
+          "value": 15
+        },
+        "sv": {
+          "value": 15
+        },
+        "sv.mapped": {
+          "value": 15
+        },
+        "rtlil": {
+          "value": 15
+        },
+        "rtlil.mapped": {
+          "value": 15
+        },
+        "gates": {
+          "value": 15
+        },
+        "gates.mapped": {
+          "value": 15
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 965,
+          "depth": 9
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 965,
+          "depth": 9
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 965,
+          "depth": 9
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 965,
+          "depth": 9
+        }
+      }
+    }
+  },
+  "129/9/9": {
+    "inputs": 239,
+    "partial": 109,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 13,
+          "valid": 71
+        },
+        "v": {
+          "value": 13,
+          "valid": 71
+        },
+        "v.mapped": {
+          "valid": 11,
+          "value": 2
+        },
+        "sv": {
+          "value": 13,
+          "valid": 71
+        },
+        "sv.mapped": {
+          "valid": 11,
+          "value": 2
+        },
+        "rtlil": {
+          "value": 13,
+          "valid": 71
+        },
+        "rtlil.mapped": {
+          "valid": 11,
+          "value": 2
+        },
+        "gates": {
+          "value": 6,
+          "valid": 15
+        },
+        "gates.mapped": {
+          "value": 6,
+          "valid": 15
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 576,
+          "depth": 10
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 576,
+          "depth": 10
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 576,
+          "depth": 10
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 575,
+          "depth": 10
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 562,
+          "depth": 10
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 562,
+          "depth": 10
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 562,
+          "depth": 10
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 562,
+          "depth": 10
+        }
+      }
+    }
+  },
+  "129/129/1": {
+    "inputs": 207,
+    "partial": 101,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 38
+        },
+        "v": {
+          "value": 38
+        },
+        "v.mapped": {},
+        "sv": {
+          "value": 38
+        },
+        "sv.mapped": {},
+        "rtlil": {
+          "value": 38
+        },
+        "rtlil.mapped": {},
+        "gates": {
+          "value": 38
+        },
+        "gates.mapped": {
+          "value": 38
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 259,
+          "depth": 2
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 38
+        },
+        "v": {
+          "value": 38
+        },
+        "v.mapped": {},
+        "sv": {
+          "value": 38
+        },
+        "sv.mapped": {},
+        "rtlil": {
+          "value": 38
+        },
+        "rtlil.mapped": {},
+        "gates": {
+          "value": 38
+        },
+        "gates.mapped": {
+          "value": 38
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 130,
+          "depth": 1
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 259,
+          "depth": 2
+        }
+      }
+    }
+  },
+  "8/1/129": {
+    "inputs": 356,
+    "partial": 229,
+    "explicit": {
+      "extra_unknown_rows": {
+        "interpreter": {
+          "value": 3,
+          "valid": 103
+        },
+        "v": {
+          "value": 3,
+          "valid": 103
+        },
+        "v.mapped": {
+          "valid": 46
+        },
+        "sv": {
+          "value": 3,
+          "valid": 103
+        },
+        "sv.mapped": {
+          "valid": 46
+        },
+        "rtlil": {
+          "value": 3,
+          "valid": 103
+        },
+        "rtlil.mapped": {
+          "valid": 46
+        },
+        "gates": {
+          "value": 1,
+          "valid": 47
+        },
+        "gates.mapped": {
+          "value": 1,
+          "valid": 47
+        }
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 641,
+          "depth": 19
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 641,
+          "depth": 19
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 641,
+          "depth": 19
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 363,
+          "depth": 10
+        }
+      }
+    },
+    "Field": {
+      "extra_unknown_rows": {
+        "interpreter": {},
+        "v": {},
+        "v.mapped": {},
+        "sv": {},
+        "sv.mapped": {},
+        "rtlil": {},
+        "rtlil.mapped": {},
+        "gates": {},
+        "gates.mapped": {}
+      },
+      "area": {
+        "v": {
+          "flops": 0,
+          "combinational": 259,
+          "depth": 126
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 259,
+          "depth": 126
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 259,
+          "depth": 126
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 260,
+          "depth": 126
+        }
+      }
+    }
+  }
+}
