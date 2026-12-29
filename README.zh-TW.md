@@ -176,6 +176,8 @@ lit <= (tick ? (!lit) : lit);  // xdl:12:25
 
 改用 `--emit v` 可輸出 Verilog-2001，`--emit rtlil` 輸出字組層級的 RTLIL，`--emit gates` 輸出通用閘級 RTLIL。需要讓合成工具推導出區塊 RAM 時，請選 RTL 或字組層級的 RTLIL。閘級輸出會把記憶體[展開成正反器和邏輯閘](docs/stage-101-devices.md)。
 
+在 Linux x86-64 上需要 JIT 加速時，可[將 LLVM ORC 靜態連結至 `xdl`](docs/stage-7d3.md#静态单文件构建)。執行時加上 `--engine orc`，目標機器無須安裝 LLVM。
+
 ### 不用開發板，模擬一次完整的亮滅週期
 
 ```sh

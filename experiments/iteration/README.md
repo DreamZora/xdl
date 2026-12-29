@@ -32,7 +32,7 @@ cmp experiments/iteration/standalone.json target/iteration/standalone.json
 
 ### 静态 ORC 单文件验收
 
-在上述主机依赖之外需要 `readelf`。将 `jit` 指向[静态构建](../../docs/stage-7d3.md)的实际可执行文件：
+在上述主机依赖之外需要 `readelf`。将 `jit` 指向[静态构建](../../docs/stage-7d3.md#静态单文件构建)的实际可执行文件：
 
 ```sh
 jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl

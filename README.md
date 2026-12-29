@@ -176,6 +176,8 @@ lit <= (tick ? (!lit) : lit);  // xdl:12:25
 
 换用 `--emit v` 输出 Verilog-2001，`--emit rtlil` 输出字级 RTLIL，`--emit gates` 输出通用门级 RTLIL。需要推断块 RAM 时，选 RTL 或字级 RTLIL，门级输出会把存储器[展开成触发器和逻辑门](docs/stage-101-devices.md)。
 
+Linux x86-64 上如需 JIT 加速，可[把 LLVM ORC 静态链接进 `xdl`](docs/stage-7d3.md#静态单文件构建)。运行时加 `--engine orc`，目标机器无需安装 LLVM。
+
 ### 不用板卡，跑完一次亮灭
 
 ```sh

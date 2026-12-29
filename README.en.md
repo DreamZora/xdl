@@ -176,6 +176,8 @@ lit <= (tick ? (!lit) : lit);  // xdl:12:25
 
 Use `--emit v` for Verilog-2001, `--emit rtlil` for word-level RTLIL or `--emit gates` for generic gate-level RTLIL. For block RAM inference, choose RTL or word-level RTLIL. Gate-level output [expands memories into flip-flops and gates](docs/stage-101-devices.md).
 
+For JIT simulation on Linux x86-64, [link LLVM ORC statically into `xdl`](docs/stage-7d3.md#静态单文件构建). Run with `--engine orc` without installing LLVM on the target machine.
+
 ### Run a full blink without a board
 
 ```sh

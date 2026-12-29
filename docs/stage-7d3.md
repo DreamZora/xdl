@@ -4,11 +4,47 @@
 
 ## 使用
 
-默认构建不查找 LLVM。可选构建限定 Linux x86-64、共享版 LLVM 21，必要时用 `LLVM_CONFIG=/path/to/llvm-config-21` 指定工具。运行机器的动态加载器也必须能找到同一套共享库。下面两次请求都从初态开始，第二次 `plan_reused` 为 `true`。普通命令每次启动新进程，无法跨进程复用代码。
+默认构建只带解释器，构建和运行都不需要 LLVM。要在另一台 Linux x86-64 机器上直接运行 JIT，推荐静态构建。两种 ORC 构建都在同一个 `xdl` 进程内工作，默认仍走解释器，显式传 `--engine orc` 才编译本机代码。选用场景见[长轨迹与首次编译成本](stage-111.md)。
+
+### 静态单文件构建
+
+在 Linux x86-64 GNU 构建机准备 Rust、LLVM 21 开发包、GNU C/C++ 静态库和 LLVM 所需的系统静态库。用 `LLVM_CONFIG` 指向相应的 `llvm-config`。从仓库根运行：
 
 ```sh
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/orc
+LLVM_CONFIG=llvm-config-21 RUSTFLAGS="-C target-feature=+crt-static" \
+  CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --locked --release \
+  --features llvm-orc --bin xdl --target x86_64-unknown-linux-gnu \
+  --target-dir target/static-orc
+bin=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+"$bin" examples/blink/compare/Blink.xdl -P CLK_HZ=12 \
+  --sim examples/blink/cycle.jsonl --engine orc
+```
+
+末行应含 `"checked":7` 和 `"engine":"orc"`。部署时只需这个 `xdl`、工程输入和显式依赖，不用安装 LLVM、C++ 运行库或动态加载器。显式指定 `--target` 将静态参数限制在目标程序，避免影响构建机上运行的过程宏。不要省略 `+crt-static`，它同时控制 Rust 运行库和 LLVM 的链接方式。
+
+[构建脚本](../build.rs)按 `llvm-config-21 --link-static --libs --system-libs orcjit x86codegen irreader passes` 指定的顺序链接组件和依赖。Ubuntu 本次还需要 `libz.a`、`libzstd.a` 和 `libxml2.a`，只有对应的 `.so` 不够。若提示找不到 `-lzstd`，可安装 `libzstd-dev`，或在无管理员权限时用以下命令准备本地库目录，再执行上面的构建命令：
+
+```sh
+mkdir -p target/static-orc/deps
+(cd target/static-orc/deps && apt-get download libzstd-dev:amd64 &&
+  dpkg-deb -x libzstd-dev_*.deb extracted)
+export LIBRARY_PATH="$PWD/target/static-orc/deps/extracted/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}"
+```
+
+### 动态构建
+
+构建机和运行机可提供匹配的 LLVM 21 共享库时，保留原有方式：
+
+```sh
+LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/orc
 bin=target/orc/release/xdl
+```
+
+### 选择引擎与复用计划
+
+沿用上面所选的 `bin`。下面两次会话请求都从初态开始，第二次 `plan_reused` 为 `true`。普通命令每次启动新进程，无法跨进程复用代码。
+
+```sh
 "$bin" examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
 "$bin" --session-v1 <<'JSON'
 {"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl","engine":"orc"}
@@ -20,6 +56,14 @@ JSON
 - `--events`、多时钟、异步复位、双沿、锁存器、未知值传播仍由事件解释器处理。显式 ORC 请求遇到不支持的图、事件模式或未启用功能的二进制时报告 `E_TARGET`。LLVM 编译失败报告 `E_ORC`。没有隐式回退。成功尾行写明实际引擎。
 - 文件和 V1 快照按最多 1,024 行分段送入同一个循环，宽接口按输入和两份输出占用的槽数下调。标准输入及命名管道只读一行就执行。`--batch-size` 仍只控制 CLI 写出。交互请求保留默认的逐行刷新。
 - 批内先比较已接受的前缀，再处理随后发现的输入错误。沿前、沿后按顺序核对，各相位按端口声明顺序选首错。失败只交付正确前缀。`capture` 生成的[错误包](stage-7d2e.md#捕获并复现一个首错)携带原引擎，重放 ORC 仿真错误需相应构建。
+
+## 静态交付验收
+
+修订 `73c00ad6`，Rust 1.99.0、LLVM 21.1.8、Linux x86-64 GNU。去除符号后为 49,936,496 字节。用[空环境验收](../experiments/iteration/README.md#静态-orc-单文件验收)检查 ELF 没有 `INTERP` 或 `NEEDED`，再在无系统库、LLVM、Python、网络和仓库的环境中运行：
+
+- 16 个标准组件的六个工程都通过解释与四种输出检查。主机侧对隔离生成的文件执行综合前后回放。五个适用工程用 ORC 核对 37 拍；含 RAM 的工程明确拒绝 ORC。
+- 常驻程序复用 1,024 实例的计划，完整核对 16,384 拍。故意改坏第 1,025 拍后保留正确前缀，下一次请求命中原计划并从初态恢复。
+- 首版能跑 Blink，但 512 路 128 位输出连续清零时，优化器生成的 `memset` 无法解析，导致 `E_ORC`。现将静态链接的 [`memset`、`memcpy`、`memmove`](../src/sim/orc/native/static_runtime.rs) 直接注册到每个 LLJIT，避免依赖进程动态符号。原例在空环境中通过；[大输出回归](../tests/orc_semantics.rs)同时验证两种链接方式。
 
 ## 执行模型
 
