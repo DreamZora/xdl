@@ -17,3 +17,61 @@
 [额外库键反例](bindings.json)在 1,024 个键开始越线。首版停止，不运行无插桩正式计时。原始读数中的 9 次下降也保留，逐点报告，另查全过程已观察到的最大值。不得把清空后的下降解释成释放量。
 
 第二版 [bounded](bounded/reuse.patch) 不保存额外参数或库键表。用枚举记住上次调用的三种情况。没有逻辑绑定且无参数覆盖时，下次也必须没有覆盖。没有逻辑绑定且所有参数都显式提供时，下一次显式参数表须与上一次已保存的根模块完整参数表完全相等。其他情形一律走原构建，仍支持部分覆盖和显式库绑定。顶层、全部源码、镜像、约束仍逐一核对，不改复用以外的构建规则。保留 87b 原十进制转换。按前述判据复跑全部 96 步、5 档内存反例和分段定位。若任一功能或内存反例未过，保留失败并停止。正式计时只验这份第二版，旧样本和程序分别核对身份。
+
+## 从仓库根复核
+
+离线使用 Python 3.14。前两条分别审查首版和第二版内存反例，分段探针同样分两版。96 步首版见[原对照](../../docs/stage-87edges.md)，第二版再核对 20 次参数过渡。正式计时只看第二版。
+
+```sh
+python3 -m experiments.stage87cold.bindings
+python3 -m experiments.stage87cold.bindings --bounded
+python3 -m experiments.stage87cold.probe
+python3 -m experiments.stage87cold.probe --bounded
+python3 -m experiments.stage87cold.edges
+python3 -m experiments.stage87cold.arguments
+python3 -m experiments.stage87cold.report
+python3 -m unittest discover -s experiments/stage87cold -t .
+python3 -m unittest discover -s experiments/stage87mixed -t .
+```
+
+重新采集需 Linux x86-64、可绑核窗口、完整 Git、Rust 1.99、Cargo 离线依赖和 [83 静态实包和 LLVM 版](../stage83build/README.md)。用新的空目录。每版构建先核对静态原版与实包摘要，再生成无插桩组合试验和三个插桩程序。未启用 LLVM 的五份临时程序都不用于交付。只要 Rust 编译器、依赖或生成的程序摘要变化，已有测量不能作为这些程序的验收。
+
+```sh
+work="$PWD/target/87d-repeat"
+mkdir "$work"
+base="$PWD/target/p83build/one/dist/kit/xdl"
+llvm="$PWD/target/p83build/one/jit/release/xdl"
+python3 -m experiments.stage87cold.build "$work/first"
+python3 -m experiments.stage87cold.build "$work/new" --bounded
+cmp "$work/first/builds.json" experiments/stage87cold/builds.json
+cmp "$work/new/builds.json" experiments/stage87cold/bounded/builds.json
+python3 -m experiments.stage87cold.bindings "$work/key1.json" --build "$work/first" --base "$base"
+python3 -m experiments.stage87cold.bindings "$work/key2.json" --build "$work/new" --base "$base" --bounded
+python3 -m experiments.stage87cold.probe "$work/probe1.json.gz" --build "$work/first"
+python3 -m experiments.stage87cold.probe "$work/probe2.json.gz" --build "$work/new" --bounded
+python3 -m experiments.stage87cold.edges --rc2 "$base" --candidate "$work/first/fast"
+python3 -m experiments.stage87cold.arguments "$work/edits.json.gz" --programs "$base" "$work/new/fast"
+python3 -m experiments.stage87cold "$work/new" "$base" "$llvm" --check
+```
+
+两版的 Rust 单测还需要补齐下列测试输入。验证构建目录中最后留下的无插桩试验源码。对合并前的改动只核对 project.rs 的 rustfmt。为复用原解码源码摘要，vectors.rs 保留了 87b 十进制转换的一行长表达式，整棵隔离目录执行 `cargo fmt --check` 会提示该处换行。仓库中真实 Rust 源码未变。
+
+```sh
+for variant in first new
+do
+  tree="$work/$variant/tree"
+  git archive 4332b874 experiments/hierarchy_probe experiments/stage6b/fixtures \
+    experiments/round3/scaling experiments/stage44b experiments/stage44c/fixture \
+    experiments/stage63scope | tar -C "$tree" -xf -
+  (cd "$tree" && rustfmt --check --edition 2021 src/project.rs &&
+    cargo test --locked --all-targets --offline -j 6 &&
+    cargo clippy --locked --all-targets --offline -j 4 -- -D warnings) || exit 1
+done
+```
+
+正式采集需另行安排两个连续窗口，CPU 10 和 12，避免并行编译及其他计时。采集器先保存启动检查。用 `--check` 只做控制回复，对新目录使用 `--out` 会再次执行相同的控制检查，然后开始计时。原 87c 入口仍要求 87b 十进制转换试验程序，87d 按预登记显式传入自己的整套程序身份。
+
+```sh
+python3 -m experiments.stage87cold "$work/new" "$base" "$llvm" --out "$work/windows"
+python3 -m experiments.stage87cold.report "$work/windows"
+```
