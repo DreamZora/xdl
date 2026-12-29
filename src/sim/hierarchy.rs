@@ -33,6 +33,13 @@ impl Build {
         if let Some(plan) = cache.get() {
             return Ok(plan);
         }
+        // No flattening is needed for an instance-free graph. Keep only its
+        // immutable IR alive in the plan, avoiding a definition/cache cycle.
+        if definition.design.instances.is_empty() {
+            return Ok(
+                cache.get_or_init(|| Box::new(SimulationPlan::shared(definition.graph.clone())))
+            );
+        }
         // Top and child exports can share a definition but have different
         // symbols in expansion diagnostics. Only cache successful expansions.
         // Only an original definition can identify the source of an inlined

@@ -65,14 +65,14 @@ impl SimulationPlan {
     }
 
     fn compile_orc(&self) -> Result<Compiled> {
-        check_width(&self.design)?;
+        check_width(self.design())?;
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
-        let sim = super::Interpreter::create(&self.design, Some(&self.steps), "ORC")?;
+        let sim = super::Interpreter::create(self.design(), Some(&self.steps), "ORC")?;
         let start = Instant::now();
         let ir = lower::lower(&sim);
         let lower_ns = start.elapsed().as_nanos() as u64;
-        let kernel =
-            native::compile(&ir).map_err(|message| Error::new(self.design.at, "E_ORC", message))?;
+        let kernel = native::compile(&ir)
+            .map_err(|message| Error::new(self.design().at, "E_ORC", message))?;
         Ok(Compiled {
             kernel,
             lower_ns,
@@ -87,11 +87,11 @@ impl SimulationPlan {
             .get_or_init(|| self.compile_orc())
             .as_ref()
             .map_err(Clone::clone)?;
-        let inputs = storage(&self.design, false)
+        let inputs = storage(self.design(), false)
             .take_while(|s| matches!(s.role, Role::Input))
             .collect();
         let outputs = self
-            .design
+            .design()
             .signals
             .iter()
             .filter(|s| matches!(s.role, Role::Output { .. }))
@@ -188,7 +188,7 @@ impl<'a> Orc<'a> {
             (&self.inputs, "input")
         };
         validate_ports(
-            &self.plan.design,
+            self.plan.design(),
             ports.iter().copied(),
             label,
             values,
@@ -208,7 +208,7 @@ impl<'a> Orc<'a> {
     fn check_plan(&self, batch: &OrcInputs<'_>) -> Result<()> {
         if !std::ptr::eq(self.plan, batch.plan) {
             return Err(Error::new(
-                self.plan.design.at,
+                self.plan.design().at,
                 "E_VECTOR",
                 "ORC batch belongs to a different simulation plan",
             ));
@@ -220,7 +220,7 @@ impl<'a> Orc<'a> {
         self.check_plan(batch)?;
         self.validate(inputs, false)?;
         if batch.is_empty() {
-            if let Some(d) = self.plan.design.domains.values().next() {
+            if let Some(d) = self.plan.design().domains.values().next() {
                 let pin = d.reset.as_ref().expect("validated synchronous reset");
                 batch.first_active = inputs[pin].is_one() == d.active_high;
                 if !self.initialized {
@@ -252,7 +252,7 @@ impl<'a> Orc<'a> {
     fn check_nonempty(&self, batch: &OrcInputs<'_>) -> Result<()> {
         if batch.is_empty() {
             return Err(Error::new(
-                self.plan.design.at,
+                self.plan.design().at,
                 "E_VECTOR",
                 "empty ORC input batch",
             ));
@@ -264,14 +264,14 @@ impl<'a> Orc<'a> {
     pub fn replay(&mut self, batch: &OrcInputs<'_>) -> Result<OrcTrace> {
         self.check_plan(batch)?;
         self.check_nonempty(batch)?;
-        let domain = self.plan.design.domains.values().next();
+        let domain = self.plan.design().domains.values().next();
         if let Some(d) = domain {
             // A batch prepared on a running model may be used on a fresh one.
             if !self.initialized {
                 first_reset(d, batch.first_active)?;
             }
         }
-        let too_large = || Error::new(self.plan.design.at, "E_VECTOR", "ORC trace too large");
+        let too_large = || Error::new(self.plan.design().at, "E_VECTOR", "ORC trace too large");
         let width = self.outputs.len();
         let size = batch
             .rows

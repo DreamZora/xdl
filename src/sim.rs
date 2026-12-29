@@ -2,9 +2,11 @@
 //! Inputs and registers occupy slots beyond the expression array. Reference
 //! aliases used for next state snapshot their source before simultaneous commit.
 use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal, Type};
+use crate::project::DefinitionIr;
 use crate::{Error, Result};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive};
+use std::sync::Arc;
 use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
@@ -53,7 +55,7 @@ type ProgramCache = OnceLock<Result<Program>>;
 /// from implicit steps, so each mode compiles at most once independently.
 #[derive(Debug)]
 pub struct SimulationPlan {
-    design: Design,
+    graph: Arc<DefinitionIr>,
     steps: ProgramCache,
     events: ProgramCache,
     #[cfg(feature = "llvm-orc")]
@@ -62,8 +64,12 @@ pub struct SimulationPlan {
 
 impl SimulationPlan {
     fn new(design: Design) -> Self {
+        Self::shared(Arc::new(DefinitionIr { design }))
+    }
+
+    fn shared(graph: Arc<DefinitionIr>) -> Self {
         Self {
-            design,
+            graph,
             steps: OnceLock::new(),
             events: OnceLock::new(),
             #[cfg(feature = "llvm-orc")]
@@ -72,7 +78,7 @@ impl SimulationPlan {
     }
 
     pub fn design(&self) -> &Design {
-        &self.design
+        &self.graph.design
     }
 
     /// Whether a replay in this mode would reuse compiled instructions.
@@ -88,12 +94,12 @@ impl SimulationPlan {
 
     /// Fresh state, including reset history, even after a cache hit.
     pub fn interpreter(&self) -> Result<Interpreter<'_>> {
-        Interpreter::create(&self.design, Some(&self.steps), "interpreter")
+        Interpreter::create(self.design(), Some(&self.steps), "interpreter")
     }
 
     /// Fresh clock history, unknown bits and synchronizers.
     pub fn event_interpreter(&self) -> Result<EventInterpreter<'_>> {
-        EventInterpreter::create(&self.design, Some(&self.events))
+        EventInterpreter::create(self.design(), Some(&self.events))
     }
 }
 

@@ -67,12 +67,27 @@ enum ReplayArgs {
     AllExplicit,
 }
 
+/// The immutable graph shared between an elaborated definition and its
+/// single-module simulation plan. It does not hold the plan cache itself.
+#[derive(Debug)]
+pub struct DefinitionIr {
+    pub design: crate::ir::Design,
+}
+
+impl std::ops::Deref for Definition {
+    type Target = DefinitionIr;
+
+    fn deref(&self) -> &Self::Target {
+        &self.graph
+    }
+}
+
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
     #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
-    pub design: crate::ir::Design,
+    pub(crate) graph: Arc<DefinitionIr>,
     pub(crate) constants: Params,
     pub(crate) forward: bool,
     /// Local and transitive users of a shared synchronous-release chain.
@@ -927,7 +942,7 @@ impl Walk<'_> {
             Arc::new(Definition {
                 #[cfg(feature = "static-generate")]
                 expanded: frame.expanded,
-                design,
+                graph: Arc::new(DefinitionIr { design }),
                 constants,
                 forward,
                 release_domains,

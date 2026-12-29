@@ -268,3 +268,28 @@ fn sixty_four_independent_lanes_agree_with_a_single_connected_bank() {
         }
     }
 }
+
+#[test]
+fn simulation_borrows_only_flat_graphs_and_owned_copies_stay_independent() {
+    let mut project = Project::default();
+    let build = project
+        .build(&sources(), "top", &Default::default())
+        .unwrap();
+    let child = &build.root().design.instances[3].definition;
+    let original = &build.definitions[child].design;
+    let child_plan = build.specialization_plan(child).unwrap();
+    assert!(ptr::eq(child_plan.design(), original));
+    let flat = build.simulation_plan().unwrap();
+    assert!(!ptr::eq(flat.design(), &build.root().design));
+    assert!(flat.design().instances.is_empty());
+
+    let files = BTreeMap::from([("counter".to_owned(), COUNTER.to_owned())]);
+    let top = project
+        .build(&files, "counter", &Default::default())
+        .unwrap();
+    let plan = top.simulation_plan().unwrap();
+    assert!(ptr::eq(plan.design(), &top.root().design));
+    let mut copy = top.simulation_design().unwrap();
+    copy.nodes.clear();
+    assert!(!plan.design().nodes.is_empty());
+}
