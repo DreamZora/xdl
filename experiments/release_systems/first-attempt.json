@@ -1,0 +1,43 @@
+{
+  "accepted": false,
+  "compiler_sha256": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "error": "subprocess.TimeoutExpired: Command '('yosys', '-q', '-p', 'read_verilog -sv dut.sv; hierarchy -check -top Mcu; proc; check -assert; write_json hierarchy.json; synth -top Mcu -flatten -noabc; check -assert; scc -expect 0; write_json cells.json; write_verilog -noattr netlist.v')' timed out after 30 seconds",
+  "exit": 1,
+  "first_cpus": [
+    8,
+    9
+  ],
+  "group_status": "cancelled_after_subtest_failure",
+  "jobs": 4,
+  "logs": {
+    "irq.log": "0f0ff8519d4148ce9c57c9009481cf16a9c18bdb64fcb3613b45dc6101189ac6",
+    "irq.rss": "3d352dc68572aaed521ce060c984fb4db587a15edabc6b678642987b9a0f37ba",
+    "start.json": "af82694a1cc544020ddf6649ee04371f56a729a18a18fd8691b8a9c4da23d7c4"
+  },
+  "previous": [
+    "local: 767 samples, 6 children, 5 paths",
+    "mtime: 429 samples, 0 children, 5 paths",
+    "msip: 211 samples, 0 children, 5 paths",
+    "irq1: 207 samples, 0 children, 5 paths",
+    "irq4: 245 samples, 0 children, 5 paths",
+    "irq32: 357 samples, 0 children, 5 paths"
+  ],
+  "quick": false,
+  "retry_cpus": [
+    0,
+    8,
+    9,
+    10,
+    12
+  ],
+  "runner_revision": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+  "stage": "interrupts.check_system/axi_lite.replay.synth",
+  "static_verified": true,
+  "subtest": "irq",
+  "suite": "mcu",
+  "timeout_seconds": 30,
+  "yosys": {
+    "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+    "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}
