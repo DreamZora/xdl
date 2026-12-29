@@ -1,6 +1,8 @@
 """Check the independent trace and artifact comparisons without invoking EDA tools."""
+from copy import deepcopy
 import unittest
 
+from . import HERE, REFERENCE, read, validate, validate_case
 from .replay import SESSION, fingerprint, observations, same_artifacts
 from ..stage72 import digest
 
@@ -38,3 +40,16 @@ class Checks(unittest.TestCase):
         del received["map"]
         with self.assertRaisesRegex(ValueError, "missing"):
             same_artifacts(received, outputs)
+
+    def test_reject_lost_prefix_and_stale_repair(self):
+        baseline = read(HERE/"results/old.json.gz")
+        self.assertEqual(validate(baseline)["r8"]["rows"], 24001)
+        reference = read(REFERENCE/"projects.json.gz")["systems"]["cases"]["r8"]
+        for step, key, bad in (("first", "plan_reused", True), ("repeat", "trace_sha256", "changed"),
+                               ("fault", "trace_sha256", "truncated"), ("repair", "plan_reused", False),
+                               ("repair", "artifact_sha256", "stale")):
+            with self.subTest(step=step, key=key):
+                case = deepcopy(baseline["cases"]["r8"])
+                case["steps"][step][key] = bad
+                with self.assertRaisesRegex(ValueError, "r8"):
+                    validate_case(case, "r8", reference)
