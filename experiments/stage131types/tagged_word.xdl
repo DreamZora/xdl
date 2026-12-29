@@ -1,0 +1,17 @@
+// Capture the tag and its scalar value on the same edge. Zero tests the
+// numeric value, not an enum code, packet layout or arbitrary packed object.
+module tagged_word[Tag: type, Value: type(word)](
+    in clk: clock, in rst: bit, in enable: bit,
+    in tag: Tag, in data: Value,
+    out saved_tag: Tag, out saved: Value, out is_zero: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg label_q: Tag = Tag.zero
+        reg data_q: Value = Value.zero
+        next label_q = enable ? tag : label_q
+        next data_q = enable ? data : data_q
+        drive saved_tag = label_q
+        drive saved = data_q
+        drive is_zero = data_q == Value.zero
+    }
+}

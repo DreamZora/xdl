@@ -1,0 +1,14 @@
+module tilt[W: pos = 5](
+    in clk: clock, in rst: bit, in update: bit, in source_id: Axis, in angle: sint[W],
+    out axis: Axis, out reading: sint[W], out negative: bit, out level: bit
+) {
+    struct Axis { index: uint[2], calibrated: bit }
+    sync rising(clk) reset high(rst) {
+        inst sample = tagged_word[Tag = Axis, Value = sint[W]](
+            clk = clk, rst = rst, enable = update, tag = source_id, data = angle)
+        drive axis = sample.saved_tag
+        drive reading = sample.saved
+        drive negative = sample.saved < 0
+        drive level = sample.is_zero & sample.saved_tag.calibrated
+    }
+}
