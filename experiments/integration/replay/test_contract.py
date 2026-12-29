@@ -53,3 +53,11 @@ class Contract(unittest.TestCase):
         data["controls"]["locks"]["image"]["forward"] = "accepted"
         with self.assertRaises(ValueError):
             review_controls(data)
+
+    def test_neither_program_accepts_the_other_archive(self):
+        for production, folder in ((False, HERE / "production"), (True, HERE)):
+            with self.subTest(production=production), self.assertRaisesRegex(ValueError, "^program$"):
+                review_controls(read(folder / "controls.json.gz"), production)
+        checked = review_controls(read(HERE / "production/controls.json.gz"), True)
+        self.assertEqual(sum(map(len, checked["points"].values())), 25)
+        self.assertEqual(checked["risks"], [])
