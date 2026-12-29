@@ -25,9 +25,11 @@ macro_rules! commands {
 
 commands! {
     assist => "Compare complete checked replays with unsaved source changes",
+    bind => "deliver logical and physical RTL with optional model verification",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
     expand => "Expand a bounded XDL template and check its source map",
+    extensions => "inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target.",
     memory => "Report logical storage, port clocks, masks and shared write buses",
     process => "run or replay an explicitly authorized tool in a fresh directory",

@@ -1,0 +1,3 @@
+module Mask[W: pos = 4, M: pos = 2](in x: uint[W], out y: uint[W]) {
+    drive y = x ^ M
+}

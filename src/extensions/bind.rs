@@ -4,6 +4,7 @@ use super::{contract, hash, schema, Registry};
 use crate::{Files, Members};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 use xdl::project::Build;
 use xdl::rtl::CellInstance;
 
@@ -180,9 +181,57 @@ impl Registry {
         }
         Ok(result)
     }
+
+    pub(crate) fn binding_model(
+        &self,
+        key: &str,
+        entry: &Value,
+        external: &mut BTreeMap<String, String>,
+    ) -> Result<(PathBuf, String), String> {
+        if let Some(id) = entry["model"].as_str() {
+            let (owner, _) = key.rsplit_once('.').expect("selected package key");
+            let package = &self.packages[owner];
+            let path = &package.files[id];
+            return Ok((path.clone(), package.hashes[path].clone()));
+        }
+        let path = external
+            .remove(key)
+            .ok_or_else(|| format!("E_MODEL: {key}: missing --model {key}=FILE"))?;
+        let absolute =
+            std::fs::canonicalize(&path).map_err(|e| format!("E_MODEL: {key}: {path}: {e}"))?;
+        let hash = entry["model_sha256"]
+            .as_str()
+            .expect("validated model digest");
+        Ok((absolute, hash.to_owned()))
+    }
+}
+
+pub(crate) struct BindingBundle {
+    pub(crate) report: Value,
+    pub(crate) rtl: BTreeMap<String, String>,
+    pub(crate) mapping: Value,
 }
 
 impl Files {
+    fn select_bindings(
+        &self,
+        build: &Build,
+        members: &Members,
+        device: &str,
+        selected: &BTreeSet<String>,
+        comments: bool,
+    ) -> Result<(Plan, Value), String> {
+        let registry = self
+            .extensions
+            .as_ref()
+            .ok_or("E_EXTENSION: missing packages")?;
+        let mapping = build
+            .rtl_map(comments, false)
+            .map_err(|e| self.diagnostic(e))?;
+        let plan = registry.plan(members, &build.dump(), &mapping, device, selected)?;
+        Ok((plan, mapping))
+    }
+
     pub(crate) fn bind(
         &self,
         build: &Build,
@@ -192,24 +241,35 @@ impl Files {
         target: &str,
         comments: bool,
     ) -> Result<Value, String> {
-        let registry = self
-            .extensions
-            .as_ref()
-            .ok_or("E_EXTENSION: missing packages")?;
-        let ir = build.dump();
-        let mapping = build
-            .rtl_map(comments, false)
-            .map_err(|e| self.diagnostic(e))?;
-        let mut plan = registry.plan(members, &ir, &mapping, device, selected)?;
+        if target == "binding" {
+            return Ok(self
+                .binding_bundle(build, members, device, selected, comments)?
+                .report);
+        }
+        let (plan, _) = self.select_bindings(build, members, device, selected, comments)?;
         if target == "simulate" {
             return Ok(Value::Null);
         }
-        if target != "binding" {
-            return build
-                .rtl_with_cells(target, comments, &plan.cells)
-                .map(|rtl| Value::String(rtl.text))
-                .map_err(|e| self.diagnostic(e));
-        }
+        build
+            .rtl_with_cells(target, comments, &plan.cells)
+            .map(|rtl| Value::String(rtl.text))
+            .map_err(|e| self.diagnostic(e))
+    }
+
+    // The CLI bundle and --emit binding must use identical physical renders
+    // for the pin coordinates, checksums and files delivered to Icarus.
+    pub(crate) fn binding_bundle(
+        &self,
+        build: &Build,
+        members: &Members,
+        device: &str,
+        selected: &BTreeSet<String>,
+        comments: bool,
+    ) -> Result<BindingBundle, String> {
+        let (mut plan, mapping) =
+            self.select_bindings(build, members, device, selected, comments)?;
+        let registry = self.extensions.as_ref().expect("selected registry");
+        let mut outputs = BTreeMap::new();
         let mut checksums = BTreeMap::new();
         for (lang, field) in [("v", "rtl_line"), ("sv", "sv_line")] {
             let mut starts = BTreeMap::new();
@@ -219,6 +279,7 @@ impl Files {
                 })
                 .map_err(|e| self.diagnostic(e))?;
             checksums.insert(format!("bound.{lang}"), hash(&rtl.text));
+            outputs.insert(format!("bound.{lang}"), rtl.text);
             for (symbol, line) in &rtl.lines {
                 plan.definitions
                     .get_mut(symbol)
@@ -232,11 +293,14 @@ impl Files {
                 bound_connections(site, path, &mapping, &starts, lang)?;
             }
         }
-        Ok(
-            json!({"format":"xdl-cell-bindings-v1","device":device,"top":build.top,
+        let report = json!({"format":"xdl-cell-bindings-v1","device":device,"top":build.top,
             "lock":registry.lock,"sources":mapping["sources"],"definitions":plan.definitions,
             "instances":plan.instances,"sha256":checksums,"simulation":"xdl",
-            "physical_verification":"not_run"}),
-        )
+            "physical_verification":"not_run"});
+        Ok(BindingBundle {
+            report,
+            rtl: outputs,
+            mapping,
+        })
     }
 }
