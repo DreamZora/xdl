@@ -1,0 +1,22 @@
+module crossbar(
+    in words: uint[35], in indices: uint[9],
+    out picked: uint[21], out hit: uint[3]
+) {
+    let word0 = slice(words, 6, 0)
+    let word1 = slice(words, 13, 7)
+    let word2 = slice(words, 20, 14)
+    let word3 = slice(words, 27, 21)
+    let word4 = slice(words, 34, 28)
+
+    let a = slice(indices, 2, 0)
+    let b = slice(indices, 5, 3)
+    let c = slice(indices, 8, 6)
+    let first = a == 0 ? word0 : a == 1 ? word1 : a == 2 ? word2 :
+                a == 3 ? word3 : a == 4 ? word4 : 0
+    let second = b == 0 ? word0 : b == 1 ? word1 : b == 2 ? word2 :
+                 b == 3 ? word3 : b == 4 ? word4 : 0
+    let third = c == 0 ? word0 : c == 1 ? word1 : c == 2 ? word2 :
+                c == 3 ? word3 : c == 4 ? word4 : 0
+    drive picked = cat(third, cat(second, first))
+    drive hit = cat(c < 5, cat(b < 5, a < 5))
+}

@@ -1,0 +1,17 @@
+module pipeline(
+    in clk: clock, in rst: bit, in flush: bit, in stop: uint[3],
+    sink src: Link, source dst: Link
+) {
+    interface Link { out data: uint[8], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst u0 = slot[W = 8](clk = clk, rst = rst, flush = flush, stop = bit_at(stop, 0),
+            src.data = src.data, src.valid = src.valid, dst.ready = u1.src.ready)
+        inst u1 = slot[W = 8](clk = clk, rst = rst, flush = flush, stop = bit_at(stop, 1),
+            src.data = u0.dst.data, src.valid = u0.dst.valid, dst.ready = u2.src.ready)
+        inst u2 = slot[W = 8](clk = clk, rst = rst, flush = flush, stop = bit_at(stop, 2),
+            src.data = u1.dst.data, src.valid = u1.dst.valid, dst.ready = dst.ready)
+        drive src.ready = u0.src.ready
+        drive dst.data = u2.dst.data
+        drive dst.valid = u2.dst.valid
+    }
+}

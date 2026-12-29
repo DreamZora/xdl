@@ -1,0 +1,13 @@
+module sum_tree(in words: uint[15], out total: uint[6]) {
+    let word0 = slice(words, 2, 0)
+    let word1 = slice(words, 5, 3)
+    let word2 = slice(words, 8, 6)
+    let word3 = slice(words, 11, 9)
+    let word4 = slice(words, 14, 12)
+
+    let pair01 = word0 +& word1
+    let pair23 = word2 +& word3
+    let first_four = pair01 +& pair23
+    let pad: uint[2] = 0
+    drive total = first_four +& cat(pad, word4)
+}
