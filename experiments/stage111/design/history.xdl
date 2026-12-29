@@ -1,0 +1,19 @@
+// Lane 0 is the least significant bit. Each lane advances independently.
+module history[W: pos = 32, D: pos = 32](
+    in clk: clock, in rst: bit, in advance: uint[W], in data: uint[W],
+    out delayed: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        for lane in W {
+            for j in D {
+                if j == 0 { let x[lane][j] = bit_at(data, lane) }
+                else { let x[lane][j] = cell[lane][j - 1].stored }
+                inst cell[lane][j] = hold_bit(clk = clk, rst = rst,
+                    en = bit_at(advance, lane), din = x[lane][j])
+            }
+            if lane == 0 { let p[lane] = repeat(cell[lane][D - 1].stored, 1) }
+            else { let p[lane] = cat(cell[lane][D - 1].stored, p[lane - 1]) }
+        }
+        drive delayed = p[W - 1]
+    }
+}

@@ -1,0 +1,7 @@
+module hold_bit(in clk: clock, in rst: bit, in en: bit, in din: bit, out stored: bit) {
+    sync rising(clk) reset high(rst) {
+        reg value: bit = 0
+        next value = en ? din : value
+        drive stored = value
+    }
+}
