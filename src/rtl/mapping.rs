@@ -138,7 +138,7 @@ fn section<'a, T>(object: &'a Map<String, Value>, key: &'static str, part: T) ->
 }
 
 impl Build {
-    fn origins(&self, symbol: &str) -> Value {
+    pub(super) fn origins(&self, symbol: &str) -> Value {
         let mut physical = self.output_design(symbol);
         // Domain metadata describes the reset arriving at the flops. RAM
         // additionally samples the public assertion pin on its write edge.
@@ -543,7 +543,13 @@ impl Build {
 }
 
 impl super::Rtl {
-    fn record(self, d: &Design, def: &mut Value, target: &str, preceding: usize) -> usize {
+    pub(super) fn record(
+        self,
+        d: &Design,
+        def: &mut Value,
+        target: &str,
+        preceding: usize,
+    ) -> usize {
         let signals: BTreeMap<_, _> = d.signals.iter().map(|s| (s.name.as_str(), s)).collect();
         let mut line = preceding + 1;
         let mut line_start = 0;

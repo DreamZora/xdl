@@ -1,6 +1,6 @@
 //! Direct RTL output for one checked hardware definition, including its child instances.
 mod cells;
-pub use cells::{CellInstance, CellRtl};
+pub use cells::{CellInstance, CellRtl, InstanceRtl};
 mod clocks;
 mod mapping;
 mod memory;
