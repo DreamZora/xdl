@@ -1,0 +1,118 @@
+{
+  "n5": {
+    "ir": {
+      "depth": 4,
+      "files": 15,
+      "instances": 130,
+      "libraries": {
+        "std.queues": "stdlib/std/queues.xdl",
+        "tensor.compute": "grid/tensor/compute.xdl",
+        "tensor.results": "spill/tensor/results.xdl"
+      },
+      "modules": {
+        "engine": 1,
+        "std$queues$$delay": 1,
+        "tensor$compute$$column": 7,
+        "tensor$compute$$mac": 56,
+        "tensor$compute$$panel": 1,
+        "tensor$compute$$product": 56,
+        "tensor$results$$bank": 8,
+        "tensor$results$$image": 1
+      },
+      "nodes": 2578,
+      "registers": 2316,
+      "signals": 1433,
+      "specializations": 8,
+      "storage_bits": 70400,
+      "user_files": 9,
+      "user_lines": 197
+    },
+    "params": {
+      "B": 8,
+      "C": 7,
+      "K": 1375,
+      "M": 84,
+      "N": 25,
+      "P": 4,
+      "U": 1,
+      "X": 4,
+      "Y": 11
+    },
+    "simulation": {
+      "accepts": 60500,
+      "active_terms": 2887500,
+      "complete_outputs": 2100,
+      "final_stalls": 7,
+      "final_write": 66034,
+      "notices": [
+        "stdlib/std/delay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.delay {\"N\": 4, \"W\": 122} at engine.pipe is outside declared verification coverage (W == 8, N == 2)"
+      ],
+      "partial_slots": 3388000,
+      "samples": 66309,
+      "scans": 275,
+      "software_layout": {
+        "bytes": 24576,
+        "crc32": "3d870ff3"
+      },
+      "writes": 275
+    }
+  },
+  "n5_narrow": {
+    "ir": {
+      "depth": 4,
+      "files": 15,
+      "instances": 71,
+      "libraries": {
+        "std.queues": "stdlib/std/queues.xdl",
+        "tensor.compute": "grid/tensor/compute.xdl",
+        "tensor.results": "spill/tensor/results.xdl"
+      },
+      "modules": {
+        "engine": 1,
+        "std$queues$$delay": 1,
+        "tensor$compute$$column": 5,
+        "tensor$compute$$mac": 30,
+        "tensor$compute$$panel": 1,
+        "tensor$compute$$product": 30,
+        "tensor$results$$bank": 3,
+        "tensor$results$$image": 1
+      },
+      "nodes": 1462,
+      "registers": 1175,
+      "signals": 807,
+      "specializations": 8,
+      "storage_bits": 67200,
+      "user_files": 9,
+      "user_lines": 197
+    },
+    "params": {
+      "B": 3,
+      "C": 5,
+      "K": 1375,
+      "M": 84,
+      "N": 25,
+      "P": 2,
+      "U": 2,
+      "X": 5,
+      "Y": 14
+    },
+    "simulation": {
+      "accepts": 96250,
+      "active_terms": 2887500,
+      "complete_outputs": 2100,
+      "final_stalls": 7,
+      "final_write": 104683,
+      "notices": [
+        "stdlib/std/delay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.delay {\"N\": 2, \"W\": 90} at engine.pipe is outside declared verification coverage (W == 8, N == 2)"
+      ],
+      "partial_slots": 2887500,
+      "samples": 105033,
+      "scans": 350,
+      "software_layout": {
+        "bytes": 24576,
+        "crc32": "3d870ff3"
+      },
+      "writes": 350
+    }
+  }
+}

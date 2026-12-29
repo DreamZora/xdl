@@ -1,0 +1,200 @@
+{
+  "narrow": {
+    "edits": {
+      "extra_tile": "engine.xdl:16:20: E_CONSTRAINT: (X - 1) * C < N failed (15 < 13) in engine {\"B\": 3, \"C\": 5, \"K\": 23, \"M\": 11, \"N\": 13, \"P\": 2, \"U\": 2, \"X\": 4, \"Y\": 2} (end column 25)",
+      "faults": {
+        "early_done": {
+          "actual": "1",
+          "bit": 0,
+          "expected": "0",
+          "line": 66,
+          "phase": "after",
+          "pin": "finished",
+          "sample": 232,
+          "scan": 0,
+          "source": "engine.xdl"
+        },
+        "skip_last": {
+          "actual": "x",
+          "bit": 0,
+          "expected": "1",
+          "line": 56,
+          "phase": "before",
+          "pin": "read_data",
+          "sample": 253,
+          "scan": 25,
+          "source": "engine.xdl"
+        },
+        "swap_activations": {
+          "actual": "0",
+          "bit": 1,
+          "expected": "1",
+          "line": 7,
+          "phase": "after",
+          "pin": "partial",
+          "sample": 4,
+          "scan": 0,
+          "source": "grid/tensor/column.xdl"
+        }
+      },
+      "local_substitution": 265,
+      "missing_root": "engine.xdl:2:8: E_IMPORT: unbound library tensor.results, tried {\"grid/tensor/results.xdl\", \"stdlib/tensor/results.xdl\"} (end column 22)",
+      "renamed_port": 265,
+      "rollback": 265,
+      "stale_interface": "engine.xdl:7:8: E_STALE_MAP: RTL map mismatch in sources for engine (changed input \"engine.xdl\") (end column 14)",
+      "stale_leaf": "engine.xdl:7:8: E_STALE_MAP: RTL map mismatch in sources for engine (changed input \"grid/tensor/product.xdl\") (end column 14)",
+      "unmigrated_port": "engine.xdl:57:13: E_PORT: tensor$results$$image$B$3$U$2$D$26 has no input row_data binding engine.store to tensor$results$$image$B$3$U$2$D$26 (spill/tensor/image.xdl:1:8) in engine {\"B\": 3, \"C\": 5, \"K\": 23, \"M\": 11, \"N\": 13, \"P\": 2, \"U\": 2, \"X\": 3, \"Y\": 2} (end column 21)"
+    },
+    "ir": {
+      "depth": 4,
+      "files": 15,
+      "instances": 71,
+      "libraries": {
+        "std.queues": "stdlib/std/queues.xdl",
+        "tensor.compute": "grid/tensor/compute.xdl",
+        "tensor.results": "spill/tensor/results.xdl"
+      },
+      "modules": {
+        "engine": 1,
+        "std$queues$$delay": 1,
+        "tensor$compute$$column": 5,
+        "tensor$compute$$mac": 30,
+        "tensor$compute$$panel": 1,
+        "tensor$compute$$product": 30,
+        "tensor$results$$bank": 3,
+        "tensor$results$$image": 1
+      },
+      "nodes": 1471,
+      "registers": 1161,
+      "signals": 807,
+      "specializations": 8,
+      "storage_bits": 4992,
+      "user_files": 9,
+      "user_lines": 197
+    },
+    "params": {
+      "B": 3,
+      "C": 5,
+      "K": 23,
+      "M": 11,
+      "N": 13,
+      "P": 2,
+      "U": 2,
+      "X": 3,
+      "Y": 2
+    },
+    "simulation": {
+      "accepts": 138,
+      "active_terms": 3289,
+      "complete_outputs": 143,
+      "final_stalls": 7,
+      "final_write": 239,
+      "notices": [
+        "stdlib/std/delay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.delay {\"N\": 2, \"W\": 90} at engine.pipe is outside declared verification coverage (W == 8, N == 2)"
+      ],
+      "partial_slots": 4140,
+      "samples": 265,
+      "scans": 26,
+      "writes": 26
+    }
+  },
+  "wide": {
+    "edits": {
+      "extra_tile": "engine.xdl:16:20: E_CONSTRAINT: (X - 1) * C < N failed (21 < 17) in engine {\"B\": 8, \"C\": 7, \"K\": 31, \"M\": 19, \"N\": 17, \"P\": 4, \"U\": 1, \"X\": 4, \"Y\": 3} (end column 25)",
+      "faults": {
+        "early_done": {
+          "actual": "1",
+          "bit": 0,
+          "expected": "0",
+          "line": 66,
+          "phase": "after",
+          "pin": "finished",
+          "sample": 473,
+          "scan": 0,
+          "source": "engine.xdl"
+        },
+        "skip_last": {
+          "actual": "x",
+          "bit": 0,
+          "expected": "1",
+          "line": 56,
+          "phase": "before",
+          "pin": "read_data",
+          "sample": 515,
+          "scan": 50,
+          "source": "engine.xdl"
+        },
+        "swap_activations": {
+          "actual": "0",
+          "bit": 1,
+          "expected": "1",
+          "line": 7,
+          "phase": "after",
+          "pin": "partial",
+          "sample": 6,
+          "scan": 0,
+          "source": "grid/tensor/column.xdl"
+        }
+      },
+      "local_substitution": 531,
+      "missing_root": "engine.xdl:2:8: E_IMPORT: unbound library tensor.results, tried {\"grid/tensor/results.xdl\", \"stdlib/tensor/results.xdl\"} (end column 22)",
+      "renamed_port": 531,
+      "rollback": 531,
+      "stale_interface": "engine.xdl:7:8: E_STALE_MAP: RTL map mismatch in sources for engine (changed input \"engine.xdl\") (end column 14)",
+      "stale_leaf": "engine.xdl:7:8: E_STALE_MAP: RTL map mismatch in sources for engine (changed input \"grid/tensor/product.xdl\") (end column 14)",
+      "unmigrated_port": "engine.xdl:57:13: E_PORT: tensor$results$$image$B$8$U$1$D$51 has no input row_data binding engine.store to tensor$results$$image$B$8$U$1$D$51 (spill/tensor/image.xdl:1:8) in engine {\"B\": 8, \"C\": 7, \"K\": 31, \"M\": 19, \"N\": 17, \"P\": 4, \"U\": 1, \"X\": 3, \"Y\": 3} (end column 21)"
+    },
+    "ir": {
+      "depth": 4,
+      "files": 15,
+      "instances": 130,
+      "libraries": {
+        "std.queues": "stdlib/std/queues.xdl",
+        "tensor.compute": "grid/tensor/compute.xdl",
+        "tensor.results": "spill/tensor/results.xdl"
+      },
+      "modules": {
+        "engine": 1,
+        "std$queues$$delay": 1,
+        "tensor$compute$$column": 7,
+        "tensor$compute$$mac": 56,
+        "tensor$compute$$panel": 1,
+        "tensor$compute$$product": 56,
+        "tensor$results$$bank": 8,
+        "tensor$results$$image": 1
+      },
+      "nodes": 2584,
+      "registers": 2305,
+      "signals": 1433,
+      "specializations": 8,
+      "storage_bits": 13056,
+      "user_files": 9,
+      "user_lines": 197
+    },
+    "params": {
+      "B": 8,
+      "C": 7,
+      "K": 31,
+      "M": 19,
+      "N": 17,
+      "P": 4,
+      "U": 1,
+      "X": 3,
+      "Y": 3
+    },
+    "simulation": {
+      "accepts": 279,
+      "active_terms": 10013,
+      "complete_outputs": 323,
+      "final_stalls": 7,
+      "final_write": 480,
+      "notices": [
+        "stdlib/std/delay.xdl:8:15: NOTICE N_UNVERIFIED_PARAMS: std.queues.delay {\"N\": 4, \"W\": 122} at engine.pipe is outside declared verification coverage (W == 8, N == 2)"
+      ],
+      "partial_slots": 15624,
+      "samples": 531,
+      "scans": 51,
+      "writes": 51
+    }
+  }
+}

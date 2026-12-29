@@ -44,6 +44,7 @@ class Shape:
 
 JOBS = {"narrow": Shape(11, 23, 13, 3, 2, 5, 2),
         "wide": Shape(19, 31, 17, 8, 1, 7, 4),
+        "n5_narrow": Shape(84, 1375, 25, 3, 2, 5, 2),
         "n5": Shape(84, 1375, 25, 8, 1, 7, 4)}
 
 

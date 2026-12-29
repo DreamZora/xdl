@@ -17,3 +17,23 @@
 ## 补充同题对照
 
 两份小任务的矩阵本身不同，不能从两次完成拍号推算换阵列的收益。保留以上三组输入与判据，另将同一 N5 负载切到 6×5、3 银行、每字 2 行、P=2，使用同一份 XDL、未重排的原始图像和权重。此时 84 和 25 恰能分块，与 8×7 的两维尾部作对照。两边分别检查全部部分和、INT32 和量化后的字节，比较握手数、有效乘积占比、完成拍号和逻辑存储。拍数含预登记的气泡、重启和阻塞，不外推器件频率。
+
+## 复测
+
+需要 Python 3.10+ 作为独立审计程序。XDL 编译和仿真在临时工程内单独运行，`PATH` 为空。从仓库根执行：
+
+```sh
+cargo build --release --locked --bin xdl
+xdl=target/release/xdl
+p=experiments/stage102/tensor/design
+"$xdl" "$p/engine.xdl" --library-root "$p/grid" --library-root "$p/spill" \
+  --library-root stdlib --emit sv
+python3 -m experiments.stage102.tensor --compiler "$xdl" --suite small
+python3 -m experiments.stage102.tensor --compiler "$xdl" --suite hardware
+python3 -m experiments.stage102.tensor --compiler "$xdl" --suite n5
+```
+
+- `small` 包含两档的独立参考、逐拍解释、四种输出及映射、隔离编辑、注错与回退。用 `-P M=19 -P K=31 -P N=17 -P B=8 -P U=1 -P C=7 -P P=4 -P X=3 -P Y=3` 可将上面的编译命令切到宽阵列。
+- `hardware` 只复跑两档小任务的硬件对照，另需 Icarus 和 Yosys，计入外部综合与逐位网表回放的等待。
+- `n5` 只跑同题两档的解释与软件布局，预先按 [N5](../../n5/README.md#复测) 准备 `target/n5` 下对应上游树和 `trace/trace.bin`。无需编译上游 RTL。原始输入未准备好会直接失败。
+- 省略 `--suite` 执行全部三项。标准输出为 JSON，用重定向保存。每次运行都从原始输入独立产生期望，不读取上次运行的结果。

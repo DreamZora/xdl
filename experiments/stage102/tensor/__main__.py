@@ -14,7 +14,8 @@ from .reference import JOBS, trace
 def replay(compiler, suite):
     report = {}
     for name, job in JOBS.items():
-        if (name == "n5" and suite in ("small", "hardware")) or (name != "n5" and suite == "n5"):
+        n5 = name.startswith("n5")
+        if (n5 and suite in ("small", "hardware")) or (not n5 and suite == "n5"):
             continue
         case = trace(job)
         with TemporaryDirectory() as tmp:
@@ -22,8 +23,8 @@ def replay(compiler, suite):
             args = prepare(directory, compiler, job)
             stats = dict(params=job.params, ir=census(directory, args, job, case))
             if suite != "hardware":
-                stats["simulation"] = simulate(directory, args, job, case, compare_image=name == "n5")
-            if name != "n5":
+                stats["simulation"] = simulate(directory, args, job, case, compare_image=n5)
+            if not n5:
                 paths = export(directory, args)
                 if suite != "hardware":
                     stats["edits"] = edits(directory, args, job, case, paths)
