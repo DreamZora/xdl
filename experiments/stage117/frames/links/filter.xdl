@@ -1,0 +1,12 @@
+// Discard is part of the offer: hold it stable when a valid item is blocked.
+// A rejected item consumes one input, even when the next stage is full.
+module filter[W: pos = 5](
+    in discard: bit, sink src: Payload, source dst: Payload, out filtered: bit
+) {
+    interface Payload { out valid: bit, out data: uint[W], out last: bit, in ready: bit }
+    drive src.ready = discard | dst.ready
+    drive dst.valid = src.valid & !discard
+    drive dst.data = src.data
+    drive dst.last = src.last
+    drive filtered = src.valid & discard
+}

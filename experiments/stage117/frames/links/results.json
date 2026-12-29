@@ -1,0 +1,189 @@
+{
+  "code_frames_W3_O7_N2": {
+    "samples": 397,
+    "faults": {
+      "lost_tail": [
+        2,
+        "after",
+        "filtered",
+        0,
+        1
+      ],
+      "ignore_stop": [
+        97,
+        "after",
+        "taken",
+        0,
+        1
+      ],
+      "no_withdrawal": [
+        9,
+        "before",
+        "valid",
+        0,
+        1
+      ]
+    },
+    "cost": {
+      "sv": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 51,
+        "combinational": 200,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    }
+  },
+  "code_frames_W3_O7_N1": {
+    "samples": 374,
+    "cost": {
+      "sv": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "v": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "rtlil": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "gates": {
+        "flops": 39,
+        "combinational": 181,
+        "depth": 13,
+        "ack_depth": [
+          9,
+          9
+        ]
+      }
+    }
+  },
+  "code_frames_W1_O8_N2": {
+    "samples": 365,
+    "cost": {
+      "sv": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 52,
+        "combinational": 192,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    }
+  },
+  "code_frames_W6_O3_N3": {
+    "samples": 568,
+    "cost": {
+      "sv": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "v": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "rtlil": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "gates": {
+        "flops": 50,
+        "combinational": 208,
+        "depth": 15,
+        "ack_depth": [
+          14,
+          14
+        ]
+      }
+    }
+  }
+}

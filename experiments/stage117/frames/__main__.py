@@ -54,8 +54,9 @@ def command(exe, root, case):
     return cmd
 
 
-def check(work, exe, case, root, change=None):
-    top = (HERE / TOP).read_text()
+def check(work, exe, case, root, change=None, *, links=False):
+    folder = HERE / "links" if links else HERE
+    top = (folder / TOP).read_text()
     if change:
         old, new, fault = change
         top = edit(top, old, new)
@@ -63,6 +64,8 @@ def check(work, exe, case, root, change=None):
         fault = None
     (work / TOP).write_text(adapt(top, root))
     cmd = command(exe, root, case)
+    if links:
+        cmd.extend(("--lib", folder / "filter.xdl", "--lib", folder / "repack.xdl"))
     expected = 0 if root == LEGACY else {3: 0, 1: 1, 6: 2}[case.params["W"]]
 
     def run(*args):

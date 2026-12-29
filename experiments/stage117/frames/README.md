@@ -45,3 +45,19 @@ cmp experiments/stage117/frames/results.json target/code-frames.json
 Yosys `synth -flatten -noabc` 后从 `take_data` 到两个 `taken` 位的组合深度相等，增加流水级不切断反压。新旧触发器、总深度和反压深度均相同。两个临时单因素对照均重放完整引脚：合并器不对无效数据归零时少 W 个单元；仅使空闲时 B 端 ready 为低时少 1 个单元。这解释了新合同的 W+1 个额外组合单元。本工程只在请求有效时观察确认，不能把这些变体直接换给需要特定空闲电平的调用者。此处不推断器件 LUT 或频率。
 
 默认档注入六个错误，解释器和四种硬件综合前后均在相同的首差停止。错接 B 的来源在第 26 拍沿后改变 `data`；丢弃被抑制的末项在第 2 拍沿后误报 `filtered`；配对前推送与把短尾当满字分别在第 5 拍沿后改变 `valid` 和 `count`；忽略暂停在第 97 拍沿后改变 `taken`；取消失效在第 9 拍沿前仍有 `valid`。恢复后重新核对整条轨迹。
+
+## 使用方向接口串联过滤、变宽与流水
+
+[成组接线版](links/code_frames.xdl)用第 116 阶段的 `connect` 直接连接两处接口。可单独复用的[组合过滤器](links/filter.xdl)让被丢弃的输入直接完成握手，不等下游恢复；未被丢弃的项按下游就绪反压。生产者须保持被阻塞的数据、有效位、丢弃条件和尾标。是否允许丢弃尾项由调用方决定，拼帧器对尾项强制保留。[变宽适配器](links/repack.xdl)把每个输出节拍的尾标、有效长度和数据打成一个完整的流水项。两端口协议不同，因此不能只用一条 `connect` 越过变宽器。
+
+```sh
+d=experiments/stage117/frames
+"$xdl" "$d/links/code_frames.xdl" --lib "$d/links/filter.xdl" --lib "$d/links/repack.xdl" \
+  --lib experiments/stage96/slot.xdl --lib experiments/stage96/pipeline.xdl \
+  --library-root experiments/stage117/lib --library-root experiments/stage97/additions/gear/lib \
+  --sim "$d/demo.jsonl"
+python3 -m experiments.stage117.frames.links "$xdl" > target/frames-linked.json
+cmp "$d/links/results.json" target/frames-linked.json
+```
+
+[对照](links/results.json)复用相同四档 1,704 拍，不增加独立样本数。四种格式的触发器、组合单元、最长组合深度和反压级数与直接接线版逐项相等。保尾、忽略停顿与撤帧三处故障在两版都落在相同首差拍、引脚和阶段。该方式减少跨层绑定，不会消除反压组合路径。

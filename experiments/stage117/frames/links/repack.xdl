@@ -1,0 +1,18 @@
+import trial.streams
+
+// Accept an I-bit payload with a frame marker. Emit {last, count, data}
+// together so the pipeline cannot advance any one field independently.
+module repack[I: pos = 5, O: pos = 7, const C = $uint_bits(O)](
+    in clk: clock, in rst: bit, sink src: Payload, source dst: Beat
+) {
+    interface Payload { out valid: bit, out data: uint[I], out last: bit, in ready: bit }
+    interface Beat { out valid: bit, out data: uint[1 + C + O], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst packer = streams.gearbox[I = I, O = O](
+            clk = clk, rst = rst, valid_in = src.valid, data_in = src.data,
+            last_in = src.last, ready_out = dst.ready)
+        drive src.ready = packer.ready_in
+        drive dst.valid = packer.valid_out
+        drive dst.data = cat(packer.last_out, cat(packer.count_out, packer.data_out))
+    }
+}
