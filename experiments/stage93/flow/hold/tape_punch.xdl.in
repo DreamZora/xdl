@@ -1,0 +1,38 @@
+import std.$family
+
+module tape_punch(
+    in clk: clock, in rst: bit,
+    in offer: bit, in ticket: uint[10], in pattern: uint[7],
+    in permit: bit, in jam: bit,
+    out ready: bit, out waiting: bit, out head_word: uint[17],
+    out advance: bit, out last_ticket: uint[10], out punches: uint[8],
+    out position: uint[6]$used_port
+) {
+    sync rising(clk) reset high(rst) {
+        reg fired: bit = 0
+        reg tag: uint[10] = 0
+        reg holes: uint[8] = 0
+        reg column: uint[6] = 0
+
+        let gate = permit & !jam
+        inst feed = $family.$stage[W = 17$depth](clk = clk, rst = rst,
+            valid_in = offer, data_in = cat(ticket, pattern), ready_out = gate)
+        let strike = feed.valid_out & gate
+        let marks = slice(feed.data_out, 6, 0)
+        let low = bit_at(marks, 0) ^ bit_at(marks, 1) ^ bit_at(marks, 2)
+        let high_bits = bit_at(marks, 3) ^ bit_at(marks, 4) ^ bit_at(marks, 5) ^ bit_at(marks, 6)
+
+        next fired = strike
+        next tag = strike ? slice(feed.data_out, 16, 7) : tag
+        next holes = strike ? cat(!(low ^ high_bits), marks) : holes
+        next column = strike ? column +% 1 : column
+
+        drive ready = feed.ready_in
+        drive waiting = feed.valid_out
+        drive head_word = feed.data_out
+        drive advance = fired
+        drive last_ticket = tag
+        drive punches = holes
+        drive position = column$used_drive
+    }
+}
