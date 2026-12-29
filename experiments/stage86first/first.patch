@@ -1,0 +1,252 @@
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -53,0 +54,14 @@
++    // Only the project owns the bounded cross-edit cache. No old Build
++    // snapshot can keep it alive after a successful replacement.
++    cones: connections::Summaries,
++    replay: ReplayArgs,
++}
++
++// Repeated requests must never retain an extra copy of an unbounded key map.
++// The root design already has the full effective parameter list.
++#[derive(Debug, Default)]
++enum ReplayArgs {
++    #[default]
++    Ineligible,
++    Defaults,
++    AllExplicit,
+@@ -88,0 +103 @@
++    plain: bool,
+@@ -98,0 +114,8 @@
++// Same module headers and paths let a normal edit reuse the index comparison.
++// Anything that might change lookup or diagnostic order uses the full index.
++enum Revision {
++    Identical,
++    Edited(BTreeMap<String, Arc<Source>>),
++    Reindex,
++}
++
+@@ -99,0 +123,37 @@
++    fn compare_sources(&self, files: &BTreeMap<String, String>) -> Revision {
++        if self.sources.len() + self.library_files.len() != files.len() {
++            return Revision::Reindex;
++        }
++        let mut edits = None;
++        for (name, source) in &self.sources {
++            let Some(text) = files.get(&source.path) else {
++                return Revision::Reindex;
++            };
++            if *text == source.text {
++                continue;
++            }
++            if !self.plain
++                || !imports::ordinary(text)
++                || !syntax::module_name(text).is_ok_and(|header| header.text == *name)
++            {
++                return Revision::Reindex;
++            }
++            let current = edits.get_or_insert_with(|| self.sources.clone());
++            *current.get_mut(name).unwrap() = Arc::new(Source {
++                path: source.path.clone(),
++                text: text.clone(),
++                scope: imports::Scope::default(),
++                module: OnceLock::new(),
++                rtl_path: OnceLock::new(),
++            });
++        }
++        if self
++            .library_files
++            .iter()
++            .any(|(p, t)| files.get(p) != Some(t))
++        {
++            return Revision::Reindex;
++        }
++        edits.map_or(Revision::Identical, Revision::Edited)
++    }
++
+@@ -183 +243,2 @@
+-        let mut index = if has_imports(sources) {
++        self.plain = !has_imports(sources);
++        let mut index = if !self.plain {
+@@ -418,0 +480,30 @@
++        let eligible = old.filter(|b| {
++            !matches!(self.replay, ReplayArgs::Ineligible)
++                && sources.libraries.is_empty()
++                && b.sources[&b.top].path == top_path
++        });
++        let revision = eligible.map_or(Revision::Reindex, |b| b.compare_sources(sources.files));
++        let same_images = old.filter(|b| b.images.as_ref() == images);
++        if let Some(hit) = eligible.filter(|b| {
++            matches!(revision, Revision::Identical)
++                && same_images.is_some()
++                && match self.replay {
++                    ReplayArgs::Ineligible => false,
++                    ReplayArgs::Defaults => params.is_empty(),
++                    ReplayArgs::AllExplicit => b.root().design.parameters == *params,
++                }
++                && b.external
++                    .iter()
++                    .map(|(p, t)| (p.as_str(), t.as_str()))
++                    .eq(files.iter().copied())
++        }) {
++            let mut result = hit.clone();
++            result.timing_rebound = false;
++            result.rebuilt.clear();
++            result.reused.clone_from(&hit.order);
++            if let (Some(times), Some(start)) = (profile, start) {
++                times.hardware = start.elapsed();
++                times.timing = Duration::ZERO;
++            }
++            return Ok(result);
++        }
+@@ -420,3 +511 @@
+-            images: old
+-                .filter(|b| b.images.as_ref() == images)
+-                .map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
++            images: same_images.map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
+@@ -425 +514,14 @@
+-        next.index(sources.files, top_path, old, sources.libraries)?;
++        match (eligible, revision) {
++            (Some(b), Revision::Edited(sources)) => {
++                next.sources = sources;
++                next.plain = true;
++                next.top.clone_from(&b.top);
++            }
++            (Some(b), Revision::Identical) => {
++                next.sources.clone_from(&b.sources);
++                next.library_files = Arc::clone(&b.library_files);
++                next.plain = b.plain;
++                next.top.clone_from(&b.top);
++            }
++            _ => next.index(sources.files, top_path, old, sources.libraries)?,
++        }
+@@ -431,0 +534,2 @@
++            prior: &self.cones,
++            transferred: 0,
+@@ -437,0 +542,4 @@
++        // Include late siblings even if the last cycle check was nested.
++        if !walk.next.rebuilt.is_empty() || old.is_none_or(|b| b.top != walk.next.top) {
++            walk.transfer();
++        }
+@@ -477,0 +586,15 @@
++        self.replay = if !sources.libraries.is_empty() {
++            ReplayArgs::Ineligible
++        } else if params.is_empty() {
++            ReplayArgs::Defaults
++        } else if result.root().design.parameters == *params {
++            ReplayArgs::AllExplicit
++        } else {
++            ReplayArgs::Ineligible
++        };
++        // Keep the last good table intact until both checks succeed.
++        // Importing an unchanged top skipped even copying that table.
++        if !result.rebuilt.is_empty() || old.is_none_or(|b| b.top != result.top) {
++            connections::bound(&mut walk.cones, &result);
++            self.cones = walk.cones;
++        }
+@@ -509 +632,3 @@
+-    cones: BTreeMap<String, connections::Summary>,
++    prior: &'a connections::Summaries,
++    transferred: usize,
++    cones: connections::Summaries,
+@@ -607,0 +733,15 @@
++    // Visit each reused definition only once, and only after a forward
++    // reference needs its summary or a successful traversal is complete.
++    fn transfer(&mut self) {
++        let Some(old) = self.old else { return };
++        for key in &self.next.reused[self.transferred..] {
++            if let Some(summary) = self.prior.get(key) {
++                let def = &self.next.definitions[key];
++                if Arc::ptr_eq(def, &old.definitions[key]) {
++                    self.cones.insert(key.clone(), Arc::clone(summary));
++                }
++            }
++        }
++        self.transferred = self.next.reused.len();
++    }
++
+@@ -721,0 +862 @@
++            self.transfer();
+--- a/src/project/connections.rs
++++ b/src/project/connections.rs
+@@ -7,0 +8 @@
++use std::sync::Arc;
+@@ -26,0 +28 @@
++#[derive(Debug)]
+@@ -34 +36 @@
+-#[derive(Default)]
++#[derive(Debug, Default)]
+@@ -39,0 +42,30 @@
++pub(super) type Summaries = BTreeMap<String, Arc<Summary>>;
++
++// Estimate retained payload, not the allocator's resident pages. Charge
++// map entries for their keys, values and a share of node overhead. Never
++// trim the working graph or a diagnostic to fit this optional cache.
++const BUDGET: usize = 256 * 1024;
++
++pub(super) fn bound(summaries: &mut Summaries, build: &Build) {
++    let mut remaining = BUDGET;
++    for key in &build.order {
++        if let Some(summary) = summaries.get(key) {
++            let charge = summary.weight.saturating_add(key.capacity());
++            // A cycle route through a cached parent needs every child.
++            // Children have already been admitted or dropped in postorder.
++            if charge <= remaining
++                && build.definitions[key]
++                    .design
++                    .instances
++                    .iter()
++                    .all(|call| summaries.contains_key(&call.definition))
++            {
++                remaining -= charge;
++            } else {
++                summaries.remove(key);
++            }
++        }
++    }
++}
++
++#[derive(Debug)]
+@@ -40,0 +73 @@
++    weight: usize,
+@@ -72 +105 @@
+-    fn build(d: &Design, summaries: &BTreeMap<String, Summary>) -> Self {
++    fn build(d: &Design, summaries: &Summaries) -> Self {
+@@ -149,0 +183,5 @@
++        let mut weight =
++            256usize.saturating_add(self.pins.capacity().saturating_mul(size_of::<Pin>()));
++        for pin in &self.pins {
++            weight = weight.saturating_add(pin.name.capacity());
++        }
+@@ -160,0 +199,3 @@
++                    weight = weight
++                        .saturating_add(96)
++                        .saturating_add(self.pins[id].name.len());
+@@ -164,0 +206,8 @@
++            weight = weight
++                .saturating_add(160)
++                .saturating_add(self.pins[output].name.len())
++                .saturating_add(
++                    cone.steps
++                        .capacity()
++                        .saturating_mul(size_of::<(Id, usize)>()),
++                );
+@@ -167,0 +217 @@
++            weight,
+@@ -178 +228 @@
+-    summaries: &mut BTreeMap<String, Summary>,
++    summaries: &mut Summaries,
+@@ -202 +252 @@
+-            summaries.insert(name.to_string(), summary);
++            summaries.insert(name.to_string(), Arc::new(summary));
+--- a/src/vectors.rs
++++ b/src/vectors.rs
+@@ -66 +66,7 @@
+-                        T::from(raw.parse::<BigUint>().map_err(de::Error::custom)?)
++                        if raw.len() <= 19 {
++                            T::from(BigUint::from(
++                                raw.parse::<u64>().map_err(de::Error::custom)?,
++                            ))
++                        } else {
++                            T::from(raw.parse::<BigUint>().map_err(de::Error::custom)?)
++                        }
