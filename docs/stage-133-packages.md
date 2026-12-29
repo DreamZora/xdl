@@ -21,7 +21,9 @@ set -- "$@" --locked "$run/packages.lock" --trust --input "source=$example/mask.
     --tool "iverilog=$(command -v iverilog)" --tool "vvp=$(command -v vvp)"
 ```
 
-`--write-lock` 只新建，不能与 `--locked` 或 `--run` 并用。不带任务时输出的是包锁。运行任务须给出 `--run`、`--trust` 和一个不存在的 `--out` 目录。`--locked` 可选；需要固定包内容时应在审阅过的包上先制锁。运行成功后标准输出与 `--out` 下的 `task.json` 内容相同。`xdl-task-v1` 记录所选任务、闭包锁、工具路径、输入与摘要、参数、各步实际参数和声明产物的摘要。程序失败时将原因写到标准错误，修复后可以复用原输出路径。
+`--write-lock` 只新建，不能与 `--locked` 或 `--run` 并用。不带任务时输出的是包锁。首次运行须给出 `--run`、`--trust` 和一个不存在的 `--out` 目录。`--locked` 可选；需要固定包内容时应在审阅过的包上先制锁。运行成功后标准输出与 `--out` 下的 `task.json` 内容相同。`xdl-task-v1` 记录所选任务、闭包锁、工具路径与摘要、输入与摘要、参数、各步实际参数和声明产物的摘要。程序失败时将原因写到标准错误，修复后可以复用原输出路径。
+
+要检验已有交付，保留原命令、输入和目录，加 `--check`。程序从**当前审阅过的包**读取命令，核对旧记录和文件，在同级临时目录重建并比较。成功返回 `verified: true`，不覆盖原件。换过工具、任务、参数或数据，以及记录含重复键或产物被替换，均会失败。旧记录缺少工具摘要时，用新目录重新建立基线。
 
 ## 一个清单只用一种任务合同
 
@@ -53,6 +55,11 @@ expect = "${file.truth}"
 | `${input.source}` | 调用者 `--input source=FILE`。普通文件参数按调用者的工作目录解析 |
 | `${tool.yosys}` | 调用者 `--tool yosys=PROGRAM`，例如把同一工具交给 `xdl mapping` |
 | `${param.seed}` | 调用者 `--param seed=41`，可在任务 `defaults` 表给非负整数缺省值 |
+| `${param.top}` | 任务声明 `identifiers = { top = "tb" }`，调用者用 `--param top=bench` 改顶层。标识符仅可单独占用一个参数，不能选取 XDL 子命令 |
+
+任务可在 `optional_inputs` 中把输入名映射到包内文件 ID。例如[布线包](../extensions/ice40/product_native/package.toml)的 `target = "default_target"` 表示未传 `--input target=FILE` 时读取包锁覆盖的默认工程，而不搜索本机目录。
+
+含进程地址的 Icarus 中间产物、记录耗时的日志等不可逐字节复现。包可以用 `transient` 明列这类已声明产物。`--check` 仍核对其原件与原记录，但不要求新进程重建的字节相同。至少须有一件可复现的产物，例如[两种方言的输出轨迹](stage-135-packages.md#保留冷启动差异)。
 
 `tool = "xdl"` 调用同一程序，不接受替换，不能转调 `extensions` 或 `process`。需要转发用户工程参数或模块时，在相应的 `xdl` 步骤分别声明 `parameters = true` 和 `libraries = true`，用户即可重复传 `-P NAME=VALUE` 和 `--lib FILE`。任务级 `data = true` 允许 `--data FILE` 按文件名复制额外激励，例如 `$readmemh` 的数据；不得与其他数据或声明产物重名。
 

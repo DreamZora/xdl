@@ -30,7 +30,9 @@ io+=(--locked "$w/io.lock" --trust
 "${io[@]}" --run ice40.io:replay_sv --input "expected=$p/expected-sv.txt" --out "$w/sv"
 ```
 
-测试台顶层为 `tb`。可重复用 `--data FILE` 按基本文件名放入仿真目录。比较完整标准输出，包括最后的换行。上例在冷启动及第一沿分别读到 `0,0` 和 `x,x`，两边随后均读到 `1,0`。将预期互换，首差在第 1 行。若设计要求上电为零，必须用独立的零值预期，而不能将含 X 的回放记为通过。两种模式的差别见[原模型分析](stage-53io.md)。
+测试台顶层默认 `tb`；用 `--param top=bench` 选择实际顶层，不影响包内探针。可重复用 `--data FILE` 按基本文件名放入仿真目录。比较完整标准输出，包括最后的换行。上例在冷启动及第一沿分别读到 `0,0` 和 `x,x`，两边随后均读到 `1,0`。将预期互换，首差在第 1 行。若设计要求上电为零，必须用独立的零值预期，而不能将含 X 的回放记为通过。两种模式的差别见[原模型分析](stage-53io.md)。
+
+在 [I/O 包 1.1.0](../extensions/ice40/io_native/package.toml) 中实测自定义顶层 `capture$first`，两种方言都能运行，给 shell 的参数须用单引号保护 `$`。替换 `run.log` 后加 `--check` 得到 `E_STALE_TASK`，恢复原件后重建通过。[乘法包 2.1.0](../experiments/stage135packages/product/README.md)也支持重建，并允许按工程指定周期和寄存器位置。切换到这些包时应重新制锁。
 
 ## 在同一工程中查锁定、停钟和时钟对象
 
