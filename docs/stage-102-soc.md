@@ -37,3 +37,18 @@
 | 交接 | 24 / 1,963 | 22 / 20 | 6,103 / 1,597 | 3,184 |
 
 按实际可达的非调试工程统计，含四份索引，四个独立库根为 `soc.processor`、`soc.fabric`、`soc.devices`、`soc.link` 各供一个库。最大深度为三层子实例。两域共 8,224 位 RAM（含四槽队列）、8,192 位 ROM，另列 IR 中角色为 `register` 的状态，不折算为器件触发器。XDL 行数包含从原工程生成的代码；新增维护入口为[工程组装](../experiments/stage102/soc/project.py)、[校验和循环](../experiments/stage102/soc/report.S)、接收固件和 MMIO 适配器。最大通过配置是完整缓存交接档，外部 RTL 另有两个依赖。此处未做多核共享缓存或更大阵列的容量推断。
+
+## F22：停钟、半帧和写入重启的历史回归
+
+另用[原固件及六组边界](stage-17-reset.md)复查两种复位的区别。向[旧记录](../experiments/reset_review/results.json)执行 `--compare` 首次失败在 `exports`。逐行对照历史程序输出，只有两档 SV 变化：关闭缓存改 6 行、交接改 11 行，均为 [F64](language-feedback.md#f64-子模块实参在-systemverilog-中失去位宽上下文) 增加的子模块实参定宽转换（`8896eae0`）。例如 `(pair & full)` 变成 `1'(pair & full)`。其余六份输出不变。
+
+[当前程序重建回放](measurements/stage-102/soc/reset.json)核对了 28,627 个解释事件、两次故障和四种输出综合前后共 48 条轨迹（229,016 个硬件事件）。工程、行为、注错和硬件对照结果均与旧记录一致。暖重启后保留已交接的串口字节，外部复位清队列并取消半帧。三组写前缀为 40、36、32 字节。正常测试先稳定复位再送时钟。另将两钟和复位合在一次阻塞赋值的调度反例仍有六条路径在事件 738 多写，提前一个事件断言均吻合。不要用存在调度竞争的写法判定存储语义。
+
+```sh
+python3 -m experiments.reset_review --compiler target/release/xdl --quick \
+    --compare docs/measurements/stage-102/soc/reset.json
+python3 -m experiments.reset_review --compiler target/release/xdl --jobs 2 \
+    --save target/reset-102.json
+```
+
+短测核对工程、轨迹、故障与八份输出。完整复测另需 Yosys 和 Icarus；输出再次变化时，对不同的产物重新核对行为。
