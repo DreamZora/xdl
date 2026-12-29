@@ -215,6 +215,11 @@ impl Build {
         &self.definitions[&self.top]
     }
 
+    /// Exact external constraint paths and text in build order, including comments.
+    pub fn timing_files(&self) -> &[(String, String)] {
+        &self.external
+    }
+
     pub fn source_files(&self) -> impl Iterator<Item = (&str, &str)> {
         self.sources
             .values()

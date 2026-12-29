@@ -1,5 +1,6 @@
 //! Compare two independently elaborated logical projects. Metrics are structural,
 //! not synthesis results, equivalence claims or physical timing estimates.
+mod behavior;
 mod objects;
 mod paths;
 
@@ -13,9 +14,20 @@ const HELP: &str = "Usage: xdl diff OLD NEW [--json] [options] [--old options] [
 Compare logical hardware, not source text or placed cells. Both sides accept
 -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR, --image NAME=FILE,
 --timing FILE, --extension DIR and --extension-lock FILE. Options before the
-first --old or --new apply to both designs. Exit 0 on any successful comparison.";
+first --old or --new apply to both designs. Exit 0 on any successful comparison.
+Replay common inputs: --sim FILE or --events FILE (use - for stdin).
+  --observe PIN                    restrict raw comparison to selected outputs
+  --state PATH                     also sample a signal relative to the top
+  --delay PIN=N                    compare after edges with new shifted by N
+  --transaction VALID[&READY]:DATA[,TAG]  compare accepted payloads in order
+  --clock CLK                      choose a clock for delay/transaction checks
+  --capture FILE                   save a difference or simulation error (new file)
+  --replay-bundle FILE             rerun saved inputs with OLD fixed and NEW edited
+  xdl diff --replay-bundle FILE [--json]  reproduce offline without project files
+Observation, state, delay and transaction options may repeat. A matching trace
+does not prove equivalence. The changed flag always refers to structure.";
 
-fn elaborate(top: String, mut args: DesignArgs) -> Result<(Build, Value), String> {
+pub(crate) fn elaborate(top: String, mut args: DesignArgs) -> Result<(Build, Value), String> {
     let extensions = extensions::load(&args.package_dirs, &mut args.libraries)?;
     if let Some(registry) = &extensions {
         registry.check_sources(std::iter::once(&top).chain(&args.libs))?;
@@ -47,11 +59,21 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
+    if old == "--replay-bundle" {
+        let file = args.next().ok_or(HELP)?;
+        let machine = match args.next().as_deref() {
+            None => false,
+            Some("--json") if args.next().is_none() => true,
+            _ => return Err(HELP.into()),
+        };
+        return deliver(behavior::replay(&file)?, machine);
+    }
     let new = args.next().filter(|s| !s.starts_with('-')).ok_or(HELP)?;
     let mut common = DesignArgs::default();
     let mut sections = [None, None];
     let mut side = None;
     let mut machine = false;
+    let mut behavior = behavior::DiffOptions::default();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--json" if !machine => machine = true,
@@ -63,7 +85,7 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 side = Some(idx);
             }
             _ => {
-                let take = || {
+                let mut take = || {
                     args.next()
                         .ok_or_else(|| format!("missing argument after {arg}"))
                 };
@@ -72,17 +94,47 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 } else {
                     &mut common
                 };
-                if !inputs.option(&arg, take)? {
+                if !behavior.option(&arg, &mut take)? && !inputs.option(&arg, take)? {
                     return Err(format!("unexpected argument {arg}\n{HELP}"));
                 }
             }
         }
     }
     let [before, after] = sections;
-    let (a, left) = elaborate(old, before.unwrap_or_else(|| common.clone()))
-        .map_err(|e| format!("old: {e}"))?;
-    let (b, right) = elaborate(new, after.unwrap_or(common)).map_err(|e| format!("new: {e}"))?;
-    let changes = objects::compare(&a, &b, &left, &right);
+    let before = before.unwrap_or_else(|| common.clone());
+    let after = after.unwrap_or(common);
+    behavior.bind([&before, &after])?;
+    let (a, left) = elaborate(old, before).map_err(|e| format!("old: {e}"))?;
+    let (b, right) = elaborate(new, after).map_err(|e| format!("new: {e}"))?;
+    let mut report = structural(&a, &b, left, right);
+    behavior.compare(&a, &b, &mut report)?;
+    for (name, build) in [("old", a), ("new", b)] {
+        for notice in build.notices() {
+            eprintln!("{name}: {notice}");
+        }
+    }
+    deliver(report, machine)
+}
+
+/// Compare immutable in-memory builds (editor buffers or an offline bundle).
+pub(crate) fn compare(a: &Build, b: &Build) -> Result<Value, String> {
+    let analyze = |build: &Build| {
+        paths::analyze(build).map_err(|e| {
+            format!(
+                "{}:{}:{}: {}: {}",
+                e.source.as_deref().unwrap_or(&build.root().design.source),
+                e.at.line,
+                e.at.column,
+                e.code,
+                e.message
+            )
+        })
+    };
+    Ok(structural(a, b, analyze(a)?, analyze(b)?))
+}
+
+fn structural(a: &Build, b: &Build, left: Value, right: Value) -> Value {
+    let changes = objects::compare(a, b, &left, &right);
     let mut warnings = vec![];
     // No naming heuristics: call attention to any non-uniform shift among
     // outputs whose register distance was known in both snapshots.
@@ -106,17 +158,24 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         }));
     }
     let changed = !changes.is_empty() || left["metrics"] != right["metrics"];
-    let report = json!({"format":"xdl-diff-v1","changed":changed,
-                        "old":left,"new":right,"changes":changes,"warnings":warnings});
-    for (name, build) in [("old", a), ("new", b)] {
-        for notice in build.notices() {
-            eprintln!("{name}: {notice}");
-        }
-    }
+    json!({"format":"xdl-diff-v1","changed":changed,
+                        "old":left,"new":right,"changes":changes,"warnings":warnings})
+}
+
+fn deliver(report: Value, machine: bool) -> Result<ExitCode, String> {
     let result = if machine {
         report
     } else {
-        Value::String(render(&report))
+        let mut out = render(&report);
+        if let Some(behavior) = report.get("behavior") {
+            behavior::render(&mut out, behavior);
+        }
+        for key in ["synthesis", "equivalence", "physical"] {
+            if let Some(evidence) = report.get(key) {
+                writeln!(out, "{key}: {evidence}").unwrap();
+            }
+        }
+        Value::String(out)
     };
     crate::deliver(result, None, std::iter::empty())
 }
