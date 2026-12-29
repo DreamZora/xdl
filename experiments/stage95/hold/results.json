@@ -1,0 +1,337 @@
+{
+  "tools": {
+    "compiler": "xdl 1.0.1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+  },
+  "cases": {
+    "loom": {
+      "direct": {
+        "samples": 1698,
+        "accepted": 497,
+        "legal_zero": 362,
+        "rejected": 1171,
+        "faults": {
+          "adjacent": "22:25: sample 2 phase=after signal=preview expected=23 actual=0",
+          "zero_idle": "24:24: sample 4 phase=after signal=stroke expected=1 actual=0",
+          "no_pause": "23:23: sample 6 phase=after signal=hooks expected=0 actual=31"
+        },
+        "caller_lines": 25,
+        "nodes": 73,
+        "hardware": {
+          "sv": {
+            "flops": 30,
+            "combinational": 110,
+            "depth": 11
+          },
+          "v": {
+            "flops": 30,
+            "combinational": 110,
+            "depth": 11
+          },
+          "rtlil": {
+            "flops": 30,
+            "combinational": 110,
+            "depth": 11
+          },
+          "gates": {
+            "flops": 30,
+            "combinational": 104,
+            "depth": 7
+          }
+        }
+      },
+      "reuse": {
+        "samples": 1698,
+        "accepted": 497,
+        "legal_zero": 362,
+        "rejected": 1171,
+        "faults": {
+          "adjacent": "25:25: sample 2 phase=after signal=preview expected=23 actual=0",
+          "zero_idle": "27:24: sample 4 phase=after signal=stroke expected=1 actual=0",
+          "no_pause": "26:23: sample 6 phase=after signal=hooks expected=0 actual=31"
+        },
+        "caller_lines": 27,
+        "nodes": 150,
+        "hardware": {
+          "sv": {
+            "flops": 30,
+            "combinational": 96,
+            "depth": 7
+          },
+          "v": {
+            "flops": 30,
+            "combinational": 96,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 30,
+            "combinational": 96,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 30,
+            "combinational": 96,
+            "depth": 7
+          }
+        }
+      }
+    },
+    "reader_5": {
+      "direct": {
+        "samples": 2570,
+        "accepted": 20,
+        "legal_zero": 4,
+        "rejected": 1270,
+        "faults": {},
+        "caller_lines": 14,
+        "nodes": 48,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 72,
+            "depth": 13
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 72,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 72,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 69,
+            "depth": 15
+          }
+        }
+      },
+      "reuse": {
+        "samples": 2570,
+        "accepted": 20,
+        "legal_zero": 4,
+        "rejected": 1270,
+        "faults": {},
+        "caller_lines": 13,
+        "nodes": 138,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 70,
+            "depth": 13
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 70,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 70,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 70,
+            "depth": 14
+          }
+        }
+      }
+    },
+    "reader_17": {
+      "direct": {
+        "samples": 2690,
+        "accepted": 260,
+        "legal_zero": 52,
+        "rejected": 1150,
+        "faults": {},
+        "caller_lines": 14,
+        "nodes": 60,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 117,
+            "depth": 17
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 117,
+            "depth": 17
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 117,
+            "depth": 17
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 112,
+            "depth": 15
+          }
+        }
+      },
+      "reuse": {
+        "samples": 2690,
+        "accepted": 260,
+        "legal_zero": 52,
+        "rejected": 1150,
+        "faults": {},
+        "caller_lines": 13,
+        "nodes": 150,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 109,
+            "depth": 12
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 109,
+            "depth": 12
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 109,
+            "depth": 12
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 109,
+            "depth": 13
+          }
+        }
+      }
+    },
+    "reader_67": {
+      "direct": {
+        "samples": 3190,
+        "accepted": 1260,
+        "legal_zero": 252,
+        "rejected": 650,
+        "faults": {},
+        "caller_lines": 14,
+        "nodes": 68,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 278,
+            "depth": 15
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 278,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 278,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 280,
+            "depth": 15
+          }
+        }
+      },
+      "reuse": {
+        "samples": 3190,
+        "accepted": 1260,
+        "legal_zero": 252,
+        "rejected": 650,
+        "faults": {},
+        "caller_lines": 13,
+        "nodes": 158,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 273,
+            "depth": 12
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 273,
+            "depth": 12
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 273,
+            "depth": 12
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 273,
+            "depth": 12
+          }
+        }
+      }
+    },
+    "reader_128": {
+      "direct": {
+        "samples": 3800,
+        "accepted": 2480,
+        "legal_zero": 496,
+        "rejected": 40,
+        "faults": {},
+        "caller_lines": 14,
+        "nodes": 68,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 460,
+            "depth": 14
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 460,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 460,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 466,
+            "depth": 16
+          }
+        }
+      },
+      "reuse": {
+        "samples": 3800,
+        "accepted": 2480,
+        "legal_zero": 496,
+        "rejected": 40,
+        "faults": {},
+        "caller_lines": 13,
+        "nodes": 158,
+        "hardware": {
+          "sv": {
+            "flops": 0,
+            "combinational": 456,
+            "depth": 12
+          },
+          "v": {
+            "flops": 0,
+            "combinational": 456,
+            "depth": 12
+          },
+          "rtlil": {
+            "flops": 0,
+            "combinational": 456,
+            "depth": 12
+          },
+          "gates": {
+            "flops": 0,
+            "combinational": 456,
+            "depth": 12
+          }
+        }
+      }
+    }
+  }
+}
