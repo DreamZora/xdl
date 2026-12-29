@@ -20,7 +20,7 @@ def shape(work, args, job, version):
     if version != "original":
         del public["X"], public["Y"]
     require(top["parameters"] == top["signature"]["parameters"] == public, public)
-    require(len(top["constraints"]) == (4 if version == "original" else 0), version)
+    require(len(top["signature"]["constraints"]) == (4 if version == "original" else 0), version)
 
     def child(name):
         return defs[top["instances"][name]["definition"]]["parameters"]
