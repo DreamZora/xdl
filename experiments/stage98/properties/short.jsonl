@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"req":0,"a":0,"b":0,"ro":0},"expect":{"grant":0,"vo":0,"dout":0}}
+{"inputs":{"rst":0,"req":3,"a":1,"b":6,"ro":0},"before":{"grant":1,"vo":0,"dout":0},"expect":{"grant":0,"vo":1,"dout":1}}
+{"inputs":{"rst":0,"req":3,"a":4,"b":2,"ro":0},"before":{"grant":0,"vo":1,"dout":1},"expect":{"grant":0,"vo":1,"dout":1}}
+{"inputs":{"rst":0,"req":3,"a":7,"b":3,"ro":1},"before":{"grant":2,"vo":1,"dout":1},"expect":{"grant":1,"vo":1,"dout":3}}
+{"inputs":{"rst":0,"req":0,"a":0,"b":0,"ro":1},"before":{"grant":0,"vo":1,"dout":3},"expect":{"grant":0,"vo":0,"dout":3}}
+{"inputs":{"rst":0,"req":0,"a":0,"b":0,"ro":1},"before":{"grant":0,"vo":0,"dout":3},"expect":{"grant":0,"vo":0,"dout":3}}
+{"inputs":{"rst":0,"req":1,"a":5,"b":2,"ro":1},"before":{"grant":1,"vo":0,"dout":3},"expect":{"grant":1,"vo":1,"dout":5}}
+{"inputs":{"rst":0,"req":0,"a":3,"b":6,"ro":0},"before":{"grant":0,"vo":1,"dout":5},"expect":{"grant":0,"vo":1,"dout":5}}
+{"inputs":{"rst":1,"req":3,"a":6,"b":3,"ro":1},"before":{"grant":2,"vo":1,"dout":5},"expect":{"grant":1,"vo":0,"dout":0}}
+{"inputs":{"rst":0,"req":3,"a":2,"b":6,"ro":1},"before":{"grant":1,"vo":0,"dout":0},"expect":{"grant":2,"vo":1,"dout":2}}
+{"inputs":{"rst":0,"req":0,"a":0,"b":0,"ro":1},"before":{"grant":0,"vo":1,"dout":2},"expect":{"grant":0,"vo":0,"dout":2}}

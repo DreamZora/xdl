@@ -1,6 +1,6 @@
 """Reusable two-state checks. Only observed pins enter these monitors."""
 
-from collections import Counter
+from collections import Counter, deque
 
 from xdl_tools.observe import Difference, Drain, Stream
 
@@ -72,3 +72,27 @@ def admission(p):
 
 def enqueue(p):
     return p.inputs["vi"] & p.observed["ri"]
+
+
+def attribution(trace, *, lanes, capacity):
+    """Predict order from observed admissions, without assuming an arbitration policy."""
+    queue = deque()
+    delivered = cancelled = 0
+    for p in trace:
+        if p.phase != "before":
+            continue
+        if p.reset:
+            cancelled += len(queue)
+            queue.clear()
+            continue
+        if p.observed["vo"] and p.inputs["ro"]:
+            if not queue:
+                raise Difference(p.sample, p.phase, "vo", 0, 1, "unmatched")
+            p.expect("attribution", "dout", queue.popleft())
+            delivered += 1
+        grant = p.observed["grant"]
+        if grant:
+            if grant.bit_count() != 1 or len(queue) == capacity:
+                raise Difference(p.sample, p.phase, "grant", "one available slot", grant, "capacity")
+            queue.append(p.inputs[lanes[grant.bit_length() - 1]])
+    return dict(delivered=delivered, cancelled=cancelled, pending=len(queue))

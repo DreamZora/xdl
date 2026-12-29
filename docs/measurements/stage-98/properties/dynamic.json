@@ -1,0 +1,1062 @@
+{
+  "edits": {
+    "clean": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": {
+        "checked": 1036
+      },
+      "ownership": {
+        "coverage": {
+          "cancelled": 16,
+          "delivered": 423,
+          "pending": 0
+        }
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "coverage": 2071
+      },
+      "wiring": 9
+    },
+    "double": {
+      "balance": {
+        "actual": 2,
+        "expected": "0..1",
+        "field": "pending",
+        "phase": "after",
+        "rule": "overflow",
+        "sample": 2
+      },
+      "deadline": {
+        "actual": 2,
+        "expected": "0..1",
+        "field": "pending",
+        "phase": "after",
+        "rule": "overflow",
+        "sample": 2
+      },
+      "grants": {
+        "actual": 3,
+        "expected": "one-hot or zero",
+        "field": "grant",
+        "phase": "before",
+        "rule": "mutex",
+        "sample": 2
+      },
+      "native": "Merge.xdl:19:32: E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=3 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 33)",
+      "ownership": {
+        "actual": 3,
+        "expected": "one available slot",
+        "field": "grant",
+        "phase": "before",
+        "rule": "capacity",
+        "sample": 2
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "actual": 3,
+        "expected": 1,
+        "field": "grant",
+        "phase": "before",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": 9
+    },
+    "duplicate": {
+      "balance": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "after",
+        "rule": "occupancy",
+        "sample": 5
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": "0..0",
+        "field": "debit",
+        "phase": "before",
+        "rule": "balance",
+        "sample": 6
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": "Merge.xdl:22:28: E_MISMATCH: sample 5 phase=after signal=vo expected=0 actual=1 inputs={\"a\":0,\"b\":0,\"req\":0,\"ro\":1,\"rst\":0} in Merge {} (end column 29)",
+      "ownership": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "before",
+        "rule": "unmatched",
+        "sample": 6
+      },
+      "stream": {
+        "actual": 5,
+        "expected": 4,
+        "field": "dout",
+        "phase": "after",
+        "rule": "hold",
+        "sample": 26
+      },
+      "transaction": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 5
+      },
+      "wiring": 9
+    },
+    "early": {
+      "balance": {
+        "actual": 1,
+        "expected": "0..0",
+        "field": "debit",
+        "phase": "before",
+        "rule": "balance",
+        "sample": 7
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": "0..0",
+        "field": "debit",
+        "phase": "before",
+        "rule": "balance",
+        "sample": 7
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": "Merge.xdl:20:35: E_MISMATCH: sample 2 phase=before signal=vo expected=0 actual=1 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 36)",
+      "ownership": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "before",
+        "rule": "unmatched",
+        "sample": 7
+      },
+      "stream": {
+        "actual": 1,
+        "expected": 0,
+        "field": "dout",
+        "phase": "after",
+        "rule": "hold",
+        "sample": 2
+      },
+      "transaction": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "before",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": 9
+    },
+    "inverted": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": {
+        "checked": 1036
+      },
+      "ownership": {
+        "coverage": {
+          "cancelled": 16,
+          "delivered": 423,
+          "pending": 0
+        }
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "coverage": 2071
+      },
+      "updated_contract": 9,
+      "wiring": "Merge.payload declared at Merge.xdl:13:13-20, expression at Merge.xdl:13:23-24: expected 'choose_b', got ['!'] (arity 1)"
+    },
+    "late": {
+      "balance": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "after",
+        "rule": "occupancy",
+        "sample": 2
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": "0..0",
+        "field": "debit",
+        "phase": "before",
+        "rule": "balance",
+        "sample": 6
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": "Merge.xdl:22:20: E_MISMATCH: sample 2 phase=after signal=vo expected=1 actual=0 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 27)",
+      "ownership": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "before",
+        "rule": "unmatched",
+        "sample": 6
+      },
+      "stream": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "after",
+        "rule": "hold",
+        "sample": 26
+      },
+      "transaction": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": 9
+    },
+    "lost": {
+      "balance": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "after",
+        "rule": "occupancy",
+        "sample": 4
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": 0,
+        "field": "pending",
+        "phase": "after",
+        "rule": "drain",
+        "sample": 5
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 78,
+            "1": 79
+          },
+          "locks": {},
+          "winners": {
+            "0": 262,
+            "1": 255
+          }
+        }
+      },
+      "native": "Merge.xdl:20:25: E_MISMATCH: sample 4 phase=after signal=vo expected=1 actual=0 inputs={\"a\":7,\"b\":3,\"req\":3,\"ro\":1,\"rst\":0} in Merge {} (end column 34)",
+      "ownership": {
+        "actual": 1,
+        "expected": "one available slot",
+        "field": "grant",
+        "phase": "before",
+        "rule": "capacity",
+        "sample": 7
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 7,
+          "delivered": 313,
+          "stalls": 308
+        }
+      },
+      "transaction": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 4
+      },
+      "wiring": "Merge.slot.valid_in declared at lib/std/stored.xdl:3:36-44, expression at Merge.xdl:15:32-33: expected 'pending', got ['&'] (arity 2)"
+    },
+    "orphan": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "actual": 2,
+        "expected": "subset of 1",
+        "field": "grant",
+        "phase": "before",
+        "rule": "source",
+        "sample": 7
+      },
+      "native": "Merge.xdl:19:32: E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=2 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 33)",
+      "ownership": {
+        "actual": 1,
+        "expected": 6,
+        "field": "dout",
+        "phase": "before",
+        "rule": "attribution",
+        "sample": 4
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "actual": 2,
+        "expected": 1,
+        "field": "grant",
+        "phase": "before",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": 9
+    },
+    "reset": {
+      "balance": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "after",
+        "rule": "occupancy",
+        "sample": 1
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": "0..0",
+        "field": "debit",
+        "phase": "before",
+        "rule": "balance",
+        "sample": 4
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 73,
+            "1": 60
+          },
+          "locks": {},
+          "winners": {
+            "0": 222,
+            "1": 206
+          }
+        }
+      },
+      "native": "Merge.xdl:20:25: E_MISMATCH: sample 1 phase=after signal=vo expected=0 actual=1 inputs={\"a\":0,\"b\":0,\"req\":0,\"ro\":0,\"rst\":1} in Merge {} (end column 34)",
+      "ownership": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "before",
+        "rule": "unmatched",
+        "sample": 4
+      },
+      "stream": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "after",
+        "rule": "cancel",
+        "sample": 1
+      },
+      "transaction": {
+        "actual": 1,
+        "expected": 0,
+        "field": "vo",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 1
+      },
+      "wiring": 9
+    },
+    "restored": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": {
+        "checked": 1036
+      },
+      "ownership": {
+        "coverage": {
+          "cancelled": 16,
+          "delivered": 423,
+          "pending": 0
+        }
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "coverage": 2071
+      },
+      "wiring": 9
+    },
+    "rotate": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 72,
+            "1": 66
+          },
+          "locks": {},
+          "winners": {
+            "0": 222,
+            "1": 217
+          }
+        }
+      },
+      "native": "Merge.xdl:19:32: E_MISMATCH: sample 4 phase=before signal=grant expected=2 actual=1 inputs={\"a\":7,\"b\":3,\"req\":3,\"ro\":1,\"rst\":0} in Merge {} (end column 33)",
+      "ownership": {
+        "coverage": {
+          "cancelled": 16,
+          "delivered": 423,
+          "pending": 0
+        }
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "actual": 1,
+        "expected": 2,
+        "field": "grant",
+        "phase": "before",
+        "rule": "transaction",
+        "sample": 4
+      },
+      "wiring": 9
+    },
+    "stall": {
+      "balance": {
+        "actual": 2,
+        "expected": "0..1",
+        "field": "pending",
+        "phase": "after",
+        "rule": "overflow",
+        "sample": 3
+      },
+      "deadline": {
+        "actual": 2,
+        "expected": "0..1",
+        "field": "pending",
+        "phase": "after",
+        "rule": "overflow",
+        "sample": 3
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 110,
+            "1": 119
+          },
+          "locks": {},
+          "winners": {
+            "0": 369,
+            "1": 374
+          }
+        }
+      },
+      "native": "Merge.xdl:19:32: E_MISMATCH: sample 2 phase=after signal=grant expected=0 actual=2 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 33)",
+      "ownership": {
+        "actual": 2,
+        "expected": "one available slot",
+        "field": "grant",
+        "phase": "before",
+        "rule": "capacity",
+        "sample": 3
+      },
+      "stream": {
+        "actual": 2,
+        "expected": 1,
+        "field": "dout",
+        "phase": "after",
+        "rule": "hold",
+        "sample": 3
+      },
+      "transaction": {
+        "actual": 2,
+        "expected": 0,
+        "field": "grant",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": "Merge.slot.ready_out declared at lib/std/stored.xdl:3:75-84, expression at Merge.xdl:15:64-71: expected Merge.ro (Merge.xdl:4:83-85), got Merge.pending (Merge.xdl:12:13-20)"
+    },
+    "swap": {
+      "balance": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "deadline": {
+        "coverage": {
+          "attempts": 125,
+          "bound": 1,
+          "breaks": 0,
+          "cancelled": 16,
+          "credited": 439,
+          "debited": 423,
+          "drains": 125,
+          "peak_wait": 1,
+          "pending": 0,
+          "premise_absent": 715,
+          "replacements": 298,
+          "status": "observed",
+          "wait": 0
+        }
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": "Merge.xdl:21:27: E_MISMATCH: sample 2 phase=after signal=dout expected=1 actual=6 inputs={\"a\":1,\"b\":6,\"req\":3,\"ro\":0,\"rst\":0} in Merge {} (end column 35)",
+      "ownership": {
+        "actual": 6,
+        "expected": 1,
+        "field": "dout",
+        "phase": "before",
+        "rule": "attribution",
+        "sample": 4
+      },
+      "stream": {
+        "coverage": {
+          "cancelled_holds": 9,
+          "delivered": 423,
+          "stalls": 417
+        }
+      },
+      "transaction": {
+        "actual": 6,
+        "expected": 1,
+        "field": "dout",
+        "phase": "after",
+        "rule": "transaction",
+        "sample": 2
+      },
+      "wiring": "Merge.payload declared at Merge.xdl:13:13-20, expression at Merge.xdl:13:34-35: expected Merge.b (Merge.xdl:4:68-69), got Merge.a (Merge.xdl:4:53-54)"
+    },
+    "timeout": {
+      "balance": {
+        "actual": 1,
+        "expected": 0,
+        "field": "pending",
+        "phase": "after",
+        "rule": "drain",
+        "sample": 5
+      },
+      "deadline": {
+        "actual": 1,
+        "expected": 0,
+        "field": "pending",
+        "phase": "after",
+        "rule": "drain",
+        "sample": 5
+      },
+      "grants": {
+        "coverage": {
+          "contested": {
+            "0": 75,
+            "1": 63
+          },
+          "locks": {},
+          "winners": {
+            "0": 225,
+            "1": 214
+          }
+        }
+      },
+      "native": "Merge.xdl:20:35: E_MISMATCH: sample 5 phase=before signal=vo expected=1 actual=0 inputs={\"a\":0,\"b\":0,\"req\":0,\"ro\":1,\"rst\":0} in Merge {} (end column 36)",
+      "ownership": {
+        "actual": 1,
+        "expected": "one available slot",
+        "field": "grant",
+        "phase": "before",
+        "rule": "capacity",
+        "sample": 7
+      },
+      "stream": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "before",
+        "rule": "hold",
+        "sample": 22
+      },
+      "transaction": {
+        "actual": 0,
+        "expected": 1,
+        "field": "vo",
+        "phase": "before",
+        "rule": "transaction",
+        "sample": 5
+      },
+      "wiring": 9
+    }
+  },
+  "prefixes": {
+    "1": {
+      "breaks": 0,
+      "pending": 0,
+      "status": "untriggered",
+      "wait": 0
+    },
+    "2": {
+      "breaks": 0,
+      "pending": 1,
+      "status": "pending",
+      "wait": 0
+    },
+    "3": {
+      "breaks": 0,
+      "pending": 1,
+      "status": "premise_absent",
+      "wait": 0
+    },
+    "5": {
+      "breaks": 0,
+      "pending": 0,
+      "status": "observed",
+      "wait": 0
+    },
+    "9": {
+      "breaks": 0,
+      "pending": 0,
+      "status": "cancelled",
+      "wait": 0
+    }
+  },
+  "probes": {
+    "reset_binding": "Merge.xdl:14:61: E_RESET: slot.rst must bind directly to rst, got rst & !(ro) binding Merge.slot to std$flow$$stored$W$3 (lib/std/stored.xdl:2:8) in Merge {} (end column 62)",
+    "reset_data": "Merge.xdl:16:25: E_RESET: reset used as data in Merge {} (end column 28)",
+    "syntax": "Merge.xdl:20:9: E_SYNTAX: expected }, got assert (end column 15)"
+  },
+  "samples": 1036,
+  "stage94": {
+    "arb0": {
+      "grants": {
+        "contested": {
+          "0": 38,
+          "1": 39
+        },
+        "locks": {
+          "0": 42,
+          "1": 43
+        },
+        "winners": {
+          "0": 60,
+          "1": 56
+        }
+      },
+      "points": 511,
+      "unlocked": {
+        "actual": 1,
+        "expected": 2,
+        "field": "grant",
+        "phase": "before",
+        "rule": "grant.hold",
+        "sample": 3
+      }
+    },
+    "arb1": {
+      "grants": {
+        "contested": {
+          "0": 25,
+          "1": 26,
+          "2": 26,
+          "3": 24,
+          "4": 26
+        },
+        "locks": {
+          "0": 13,
+          "1": 12,
+          "2": 29,
+          "3": 26,
+          "4": 13
+        },
+        "winners": {
+          "0": 27,
+          "1": 26,
+          "2": 26,
+          "3": 24,
+          "4": 26
+        }
+      },
+      "points": 511,
+      "unlocked": {
+        "actual": 1,
+        "expected": 2,
+        "field": "grant",
+        "phase": "before",
+        "rule": "grant.hold",
+        "sample": 3
+      }
+    },
+    "fifo0": {
+      "drain": {
+        "attempts": 51,
+        "bound": 2,
+        "breaks": 39,
+        "cancelled": 1,
+        "credited": 110,
+        "debited": 109,
+        "drains": 12,
+        "peak_wait": 2,
+        "pending": 0,
+        "premise_absent": 151,
+        "replacements": 57,
+        "status": "observed",
+        "wait": 0
+      },
+      "points": 511,
+      "prefixes": {
+        "7": {
+          "breaks": 0,
+          "pending": 1,
+          "status": "incomplete",
+          "wait": 1
+        },
+        "8": {
+          "breaks": 1,
+          "pending": 1,
+          "status": "premise_absent",
+          "wait": 0
+        }
+      },
+      "stream": {
+        "cancelled_holds": 0,
+        "delivered": 109,
+        "stalls": 94
+      }
+    },
+    "fifo1": {
+      "drain": {
+        "attempts": 53,
+        "bound": 3,
+        "breaks": 50,
+        "cancelled": 3,
+        "credited": 111,
+        "debited": 108,
+        "drains": 3,
+        "peak_wait": 2,
+        "pending": 0,
+        "premise_absent": 164,
+        "replacements": 53,
+        "status": "observed",
+        "wait": 0
+      },
+      "points": 511,
+      "stream": {
+        "cancelled_holds": 1,
+        "delivered": 108,
+        "stalls": 111
+      }
+    },
+    "fifo2": {
+      "drain": {
+        "attempts": 20,
+        "bound": 3,
+        "breaks": 16,
+        "cancelled": 3,
+        "credited": 119,
+        "debited": 116,
+        "drains": 4,
+        "peak_wait": 3,
+        "pending": 0,
+        "premise_absent": 200,
+        "replacements": 90,
+        "status": "observed",
+        "wait": 0
+      },
+      "points": 511,
+      "stream": {
+        "cancelled_holds": 1,
+        "delivered": 116,
+        "stalls": 110
+      }
+    }
+  }
+}
