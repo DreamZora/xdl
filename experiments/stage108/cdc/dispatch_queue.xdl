@@ -1,0 +1,37 @@
+import trial.crossing
+
+module dispatch_queue(
+    in tx_clk: clock, in rx_clk: clock, in rst_n: reset,
+    in issue: bit @tx, in command: uint[8] @tx, in restart_tx: bit @tx,
+    in enable: bit @rx, in restart_rx: bit @rx,
+    out ready: bit @tx, out sent: uint[8] @tx,
+    out pending: bit @rx, out next_code: uint[8] @rx, out commit: bit @rx,
+    out completed: uint[8] @rx, out applied: uint[8] @rx
+) {
+    domain tx = rising(tx_clk) reset async_sync low(rst_n)
+    domain rx = rising(rx_clk) reset async_sync low(rst_n)
+
+    sync tx {
+        reg count_tx: uint[8] = 0
+        inst orders = crossing.async_queue[W = 8, D = 4](
+            clk_src = tx_clk, clk_dst = rx_clk, rst_n = rst_n,
+            valid_in = issue & !restart_tx, data_in = command,
+            ready_out = enable & !restart_rx)
+        let room = orders.ready_in & !restart_tx
+        next count_tx = restart_tx ? 0 : ((issue & room) ? count_tx +% 1 : count_tx)
+        drive ready = room
+        drive sent = count_tx
+    }
+    sync rx {
+        reg count_rx: uint[8] = 0
+        reg last_code: uint[8] = 0
+        let fire = orders.valid_out & enable & !restart_rx
+        next count_rx = restart_rx ? 0 : (fire ? count_rx +% 1 : count_rx)
+        next last_code = fire ? orders.data_out : last_code
+        drive pending = orders.valid_out
+        drive next_code = orders.data_out
+        drive commit = fire
+        drive completed = count_rx
+        drive applied = last_code
+    }
+}

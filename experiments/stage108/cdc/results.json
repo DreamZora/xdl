@@ -1,0 +1,56 @@
+{
+  "events": 886,
+  "tx_restarts": 9,
+  "rx_restarts": 11,
+  "accepted": 88,
+  "applied": 85,
+  "cancelled": [
+    66,
+    77,
+    88
+  ],
+  "simultaneous": 70,
+  "concurrent_transfer": 20,
+  "first": {
+    "admit_during_restart": [
+      25,
+      "ready",
+      1,
+      0
+    ],
+    "pop_during_restart": [
+      40,
+      "next_code",
+      22,
+      33
+    ],
+    "undo_command": [
+      40,
+      "applied",
+      11,
+      0
+    ]
+  },
+  "cost": {
+    "sv": {
+      "flops": 86,
+      "combinational": 132,
+      "depth": 9
+    },
+    "v": {
+      "flops": 86,
+      "combinational": 132,
+      "depth": 9
+    },
+    "rtlil": {
+      "flops": 86,
+      "combinational": 132,
+      "depth": 9
+    },
+    "gates": {
+      "flops": 86,
+      "combinational": 129,
+      "depth": 9
+    }
+  }
+}
