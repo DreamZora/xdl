@@ -1,0 +1,85 @@
+{
+  "Lane32": {
+    "cost": {
+      "gates": {
+        "combinational": 311,
+        "depth": 9,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 311,
+        "depth": 9,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 311,
+        "depth": 9,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 311,
+        "depth": 9,
+        "flops": 0
+      }
+    },
+    "fault": "sample 82 phase=after signal=load expected=0 actual=1 inputs={\"offset\":1,\"size\":0,\"store_data\":305419897,\"unsigned_load\":0,\"word\":1} in Lane32 {} (end column 23)",
+    "graph": {
+      "Lane32": {
+        "bytes": "trial$coding$$mux$N$2$W$8",
+        "halves": "trial$coding$$mux$N$2$W$16",
+        "lane": "trial$coding$$one_hot_decode$N$4"
+      },
+      "trial$coding$$index_valid$N$2": {},
+      "trial$coding$$index_valid$N$4": {},
+      "trial$coding$$mux$N$2$W$16": {
+        "check": "trial$coding$$index_valid$N$2"
+      },
+      "trial$coding$$mux$N$2$W$8": {
+        "check": "trial$coding$$index_valid$N$2"
+      },
+      "trial$coding$$one_hot_decode$N$4": {
+        "check": "trial$coding$$index_valid$N$4"
+      }
+    },
+    "lines": 29,
+    "samples": 320
+  },
+  "priority": {
+    "cost": {
+      "gates": {
+        "combinational": 46,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 52,
+        "depth": 15,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 52,
+        "depth": 15,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 52,
+        "depth": 15,
+        "flops": 0
+      }
+    },
+    "fault": "sample 33 phase=after signal=valid expected=0 actual=1 inputs={\"enabled\":0,\"pending\":1} in priority {\"W\": 5} (end column 29)",
+    "graph": {
+      "priority": {
+        "number": "trial$coding$$one_hot_encode$N$5",
+        "rank": "trial$bits$$first_one$W$5"
+      },
+      "trial$bits$$first_one$W$5": {},
+      "trial$coding$$one_hot_encode$N$5": {
+        "word": "trial$coding$$pad64$W$5"
+      },
+      "trial$coding$$pad64$W$5": {}
+    },
+    "lines": 13,
+    "samples": 1024
+  }
+}

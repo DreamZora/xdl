@@ -1,0 +1,13 @@
+import trial.bits as bit_ops
+import trial.coding
+
+// Read pending flags; the lowest enabled index wins. No acknowledgement or state.
+module priority[W: pos = 5](in pending: uint[W], in enabled: uint[W],
+    out valid: bit, out multiple: bit, out choice: uint[bits(W - 1)], out grant: uint[W]) where W <= 64 {
+    inst rank = bit_ops.first_one[W = W](req = pending & enabled)
+    inst number = coding.one_hot_encode[N = W](one_hot = rank.selected)
+    drive valid = rank.valid
+    drive multiple = rank.multiple
+    drive choice = number.index
+    drive grant = rank.selected
+}
