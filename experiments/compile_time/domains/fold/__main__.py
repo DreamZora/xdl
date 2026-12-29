@@ -38,9 +38,15 @@ def edits(work, exe):
     file = work / FILE
     file.write_text(TYPED)
     (work / "short.jsonl").write_bytes((ORIGINAL / "short.jsonl").read_bytes())
-    broken = encode([0, 1, 2], 4, 0, 1, 1, True, broken=0, padding=1)
+    # Moving both tags with their values leaves the minimum unchanged. Only
+    # checking channel numbers against slot positions exposes this swap.
+    broken = encode([2, 7, 12], 4, 0, 1, 1, True, padding=1)
+    first, second, third = broken["inputs"]["src_data"].to_bytes(3, "little")
+    broken["inputs"]["src_data"] = int.from_bytes([second, first, third], "little")
+    broken["expect"]["dst_data"] = 16
     (work / "broken.jsonl").write_text(json.dumps(broken) + "\n")
     req = dict(version=1, top=FILE, sim="short.jsonl", emit=["signature", "ir", "netmap", *FORMATS])
+    cold(exe, work, dict(req, params=dict(LAYOUT=2), sim="broken.jsonl"))
     initial = cold(exe, work, req)
     report = {}
     with Popen([exe, "--session-v1"], cwd=work, stdin=PIPE, stdout=PIPE, text=True) as live:
@@ -64,7 +70,7 @@ def edits(work, exe):
             if error == "E_MISMATCH":
                 event = diag["event"]
                 require((event["signal"], event["index"], event["phase"]) == ("dst_data", 1, "after"), event)
-                expected = (2, 4) if name == "reordered_record" else (16, 0)
+                expected = (2, 4) if name == "reordered_record" else (16, 2)
                 require((event["expected"], event["actual"]) == expected, event)
             file.write_text(TYPED)
             recovered = hot(live, req)

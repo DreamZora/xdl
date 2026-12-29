@@ -1,0 +1,599 @@
+{
+  "cases": {
+    "original/1/1": {
+      "costs": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "outputs": 2,
+      "pins": 1,
+      "samples": 32
+    },
+    "original/16/8": {
+      "costs": {
+        "gates": {
+          "combinational": 968,
+          "depth": 122,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        }
+      },
+      "outputs": 9,
+      "pins": 128,
+      "samples": 768
+    },
+    "original/3/2": {
+      "costs": {
+        "gates": {
+          "combinational": 41,
+          "depth": 14,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        }
+      },
+      "outputs": 3,
+      "pins": 6,
+      "samples": 1024
+    },
+    "original/3/4": {
+      "costs": {
+        "gates": {
+          "combinational": 77,
+          "depth": 16,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "outputs": 5,
+      "pins": 12,
+      "samples": 566
+    },
+    "original/5/13": {
+      "costs": {
+        "gates": {
+          "combinational": 445,
+          "depth": 38,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        }
+      },
+      "outputs": 14,
+      "pins": 65,
+      "samples": 592
+    },
+    "raw/1/1": {
+      "costs": {
+        "gates": {
+          "combinational": 7,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "outputs": 2,
+      "pins": 1,
+      "samples": 32
+    },
+    "raw/16/8": {
+      "costs": {
+        "gates": {
+          "combinational": 968,
+          "depth": 122,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1341,
+          "depth": 198,
+          "flops": 0
+        }
+      },
+      "outputs": 9,
+      "pins": 128,
+      "samples": 768
+    },
+    "raw/3/2": {
+      "costs": {
+        "gates": {
+          "combinational": 41,
+          "depth": 14,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 21,
+          "flops": 0
+        }
+      },
+      "outputs": 3,
+      "pins": 6,
+      "samples": 1024
+    },
+    "raw/3/4": {
+      "costs": {
+        "gates": {
+          "combinational": 77,
+          "depth": 16,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 101,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "outputs": 5,
+      "pins": 12,
+      "samples": 566
+    },
+    "raw/5/13": {
+      "costs": {
+        "gates": {
+          "combinational": 445,
+          "depth": 38,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 603,
+          "depth": 71,
+          "flops": 0
+        }
+      },
+      "outputs": 14,
+      "pins": 65,
+      "samples": 592
+    },
+    "tagged/1/1": {
+      "costs": {
+        "gates": {
+          "combinational": 9,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 8,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 8,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 8,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "outputs": 2,
+      "pins": 8,
+      "samples": 48
+    },
+    "tagged/16/8": {
+      "costs": {
+        "gates": {
+          "combinational": 1080,
+          "depth": 122,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1455,
+          "depth": 198,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1455,
+          "depth": 198,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1455,
+          "depth": 198,
+          "flops": 0
+        }
+      },
+      "outputs": 9,
+      "pins": 256,
+      "samples": 1024
+    },
+    "tagged/3/2": {
+      "costs": {
+        "gates": {
+          "combinational": 52,
+          "depth": 14,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 66,
+          "depth": 21,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 66,
+          "depth": 21,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 66,
+          "depth": 21,
+          "flops": 0
+        }
+      },
+      "outputs": 3,
+      "pins": 24,
+      "samples": 1072
+    },
+    "tagged/3/4": {
+      "costs": {
+        "gates": {
+          "combinational": 88,
+          "depth": 16,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 114,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "outputs": 5,
+      "pins": 24,
+      "samples": 608
+    },
+    "tagged/5/13": {
+      "costs": {
+        "gates": {
+          "combinational": 470,
+          "depth": 38,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 630,
+          "depth": 71,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 630,
+          "depth": 71,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 630,
+          "depth": 71,
+          "flops": 0
+        }
+      },
+      "outputs": 14,
+      "pins": 80,
+      "samples": 672
+    }
+  },
+  "edits": {
+    "bad_layout": {
+      "at": {
+        "column": 17,
+        "end_column": 22,
+        "file": "BlockFold.xdl",
+        "line": 7
+      },
+      "code": "E_CONSTRAINT",
+      "event": null,
+      "plan_reused": true,
+      "token": "where"
+    },
+    "dynamic_layout": {
+      "at": {
+        "column": 19,
+        "end_column": 23,
+        "file": "BlockFold.xdl",
+        "line": 32
+      },
+      "code": "E_CONST",
+      "event": null,
+      "plan_reused": true,
+      "token": "mode"
+    },
+    "empty": {
+      "at": {
+        "column": 18,
+        "end_column": 19,
+        "file": "BlockFold.xdl",
+        "line": 3
+      },
+      "code": "E_PARAM",
+      "event": null,
+      "plan_reused": true,
+      "token": "N"
+    },
+    "reordered_record": {
+      "at": {
+        "column": 32,
+        "end_column": 33,
+        "file": "BlockFold.xdl",
+        "line": 32
+      },
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 4,
+        "expected": 2,
+        "index": 1,
+        "inputs": {
+          "dst_ready": 1,
+          "mode": 0,
+          "src_data": 3186,
+          "src_valid": 1
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "dst_data"
+      },
+      "plan_reused": false,
+      "token": "?"
+    },
+    "skip_channel_check": {
+      "at": {
+        "column": 32,
+        "end_column": 33,
+        "file": "BlockFold.xdl",
+        "line": 48
+      },
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 2,
+        "expected": 16,
+        "index": 1,
+        "inputs": {
+          "dst_ready": 1,
+          "mode": 0,
+          "src_data": 15516375,
+          "src_valid": 1
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "dst_data"
+      },
+      "plan_reused": false,
+      "token": "?"
+    },
+    "slot_override": {
+      "at": {
+        "column": 24,
+        "end_column": 28,
+        "file": "BlockFold.xdl",
+        "line": 5
+      },
+      "code": "E_PARAM",
+      "event": null,
+      "plan_reused": true,
+      "token": "SLOT"
+    },
+    "stale_width": {
+      "at": {
+        "column": 32,
+        "end_column": 33,
+        "file": "BlockFold.xdl",
+        "line": 32
+      },
+      "code": "E_TYPE",
+      "event": null,
+      "plan_reused": true,
+      "token": "?"
+    },
+    "tag_override": {
+      "at": {
+        "column": 24,
+        "end_column": 27,
+        "file": "BlockFold.xdl",
+        "line": 4
+      },
+      "code": "E_PARAM",
+      "event": null,
+      "plan_reused": true,
+      "token": "TAG"
+    },
+    "too_many": {
+      "at": {
+        "column": 3,
+        "end_column": 8,
+        "file": "BlockFold.xdl",
+        "line": 7
+      },
+      "code": "E_CONSTRAINT",
+      "event": null,
+      "plan_reused": true,
+      "token": "where"
+    }
+  },
+  "reordered": {
+    "costs": {
+      "gates": {
+        "combinational": 77,
+        "depth": 16,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      }
+    },
+    "outputs": 5,
+    "pins": 12,
+    "samples": 566
+  },
+  "widened": {
+    "costs": {
+      "gates": {
+        "combinational": 77,
+        "depth": 16,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 101,
+        "depth": 25,
+        "flops": 0
+      }
+    },
+    "outputs": 6,
+    "pins": 12,
+    "samples": 566
+  }
+}
