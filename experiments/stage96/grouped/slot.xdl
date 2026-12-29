@@ -1,0 +1,16 @@
+module slot[W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: bit,
+    in d: Word, out ready_in: bit, out q: Word, in ready_out: bit
+) {
+    struct Word { valid: bit, data: uint[W] }
+    sync rising(clk) reset high(rst) {
+        reg held: Word = Word(valid = 0, data = 0)
+        let open = !flush & !stop & (!held.valid | ready_out)
+        let load = open & d.valid
+        let empty = Word(valid = 0, data = 0)
+        let fresh = Word(valid = 1, data = d.data)
+        next held = flush ? empty : load ? fresh : ready_out ? empty : held
+        drive ready_in = open
+        drive q = Word(valid = held.valid & !flush, data = held.data)
+    }
+}

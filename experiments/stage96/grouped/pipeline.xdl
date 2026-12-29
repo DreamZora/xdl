@@ -1,0 +1,21 @@
+module pipeline[N: pos = 3, W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: uint[N],
+    sink src: Link, source dst: Link
+) {
+    struct Word { valid: bit, data: uint[W] }
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            if i == 0 { let d[i] = Word(valid = src.valid, data = src.data) }
+            else { let d[i] = u[i - 1].q }
+            if i == N - 1 { let back[i] = dst.ready }
+            else { let back[i] = u[i + 1].ready_in }
+            inst u[i] = slot[W = W](clk = clk, rst = rst, flush = flush,
+                stop = bit_at(stop, i), d = d[i], ready_out = back[i])
+        }
+        let last = u[N - 1].q
+        drive src.ready = u[0].ready_in
+        drive dst.data = last.data
+        drive dst.valid = last.valid
+    }
+}
