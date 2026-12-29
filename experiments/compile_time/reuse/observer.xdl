@@ -1,0 +1,20 @@
+import blocks.sampling
+import blocks.address
+
+module observer[T: pos = 8, A: pos = 12, Q: pos = 4](
+    in clk: clock, in rst: bit, in advance: bit,
+    in request: bit, in addr: uint[$uint_bits(A + Q)],
+    out phase: uint[$uint_bits(T + Q)], out pulse: bit,
+    out permit: bit, out final_word: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst cadence = sampling.timer[N = T, Q = Q](
+            clk = clk, rst = rst, advance = advance)
+        inst region = address.decoder[N = A, Q = Q](
+            request = request, addr = addr)
+        drive phase = cadence.phase
+        drive pulse = cadence.pulse
+        drive permit = region.permit
+        drive final_word = region.final_word
+    }
+}

@@ -1,0 +1,9 @@
+import blocks.compare
+
+module decoder[N: pos = 12, Q: pos = 4, const W = $uint_bits(N + Q)](
+    in request: bit, in addr: uint[W], out permit: bit, out final_word: bit
+) {
+    inst check = compare.bound[N = N, Q = Q, W = W](value = addr)
+    drive permit = request & check.within
+    drive final_word = request & check.last
+}

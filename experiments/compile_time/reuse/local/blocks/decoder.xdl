@@ -1,0 +1,10 @@
+module decoder[N: pos = 12, Q: pos = 4, const W = $uint_bits(N + Q)](
+    in request: bit, in addr: uint[W], out permit: bit, out final_word: bit
+) {
+    const LIMIT = boundary(N, Q)
+    const fn boundary(n: pos, quantum: pos) -> pos {
+        return $ceil_div(n, quantum) * quantum
+    }
+    drive permit = request & (addr < LIMIT)
+    drive final_word = request & (addr == LIMIT - 1)
+}

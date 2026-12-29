@@ -1,0 +1,10 @@
+module bound[N: pos = 8, Q: pos = 4, W: pos = 4,
+    const LIMIT = boundary(N, Q)](
+    in value: uint[W], out within: bit, out last: bit
+) where W >= $uint_bits(LIMIT) {
+    const fn boundary(n: pos, quantum: pos) -> pos {
+        return $ceil_div(n, quantum) * quantum
+    }
+    drive within = value < LIMIT
+    drive last = value == LIMIT - 1
+}

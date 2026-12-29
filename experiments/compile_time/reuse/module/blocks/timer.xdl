@@ -1,0 +1,16 @@
+import blocks.compare
+
+module timer[N: pos = 8, Q: pos = 4, const W = $uint_bits(N + Q)](
+    in clk: clock, in rst: bit, in advance: bit,
+    out phase: uint[W], out pulse: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg current: uint[W] = 0
+        reg emitted: bit = 0
+        inst check = compare.bound[N = N, Q = Q, W = W](value = current)
+        next current = advance ? (check.last ? 0 : current +% 1) : current
+        next emitted = advance & check.last
+        drive phase = current
+        drive pulse = emitted
+    }
+}

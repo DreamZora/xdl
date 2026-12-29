@@ -1,0 +1,18 @@
+module timer[N: pos = 8, Q: pos = 4, const W = $uint_bits(N + Q)](
+    in clk: clock, in rst: bit, in advance: bit,
+    out phase: uint[W], out pulse: bit
+) {
+    const LIMIT = boundary(N, Q)
+    const fn boundary(n: pos, quantum: pos) -> pos {
+        return $ceil_div(n, quantum) * quantum
+    }
+    sync rising(clk) reset high(rst) {
+        reg current: uint[W] = 0
+        reg emitted: bit = 0
+        let last = current == LIMIT - 1
+        next current = advance ? (last ? 0 : current +% 1) : current
+        next emitted = advance & last
+        drive phase = current
+        drive pulse = emitted
+    }
+}
