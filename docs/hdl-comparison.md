@@ -1,5 +1,7 @@
 # XDL、Chisel、SpinalHDL 与 Veryl 同题对照
 
+[开发版复评](hdl-review.md)分开报告冷构建、常驻改参和重启 CLI 的等待时间，并对照硬件代价与独立修改结果。下文保留原题和判据。
+
 **[第 94 阶段 24 格共同功能对照](stage-94.md)和[第 103 阶段候选复测](stage-94.md#第-103-阶段候选复测)已完成。** [机械编辑计时](stage-94.md#机械修改的等待时间)与[独立修改题](stage-103-transfer.md)分列。[候选结论](stage-103.md)汇总各差距的处置。以一次修改到首次通过独立验收的总时间为主指标，同时保留失败率、依赖、硬件质量和长期维护成本。现有 [Chisel](studies/chisel.md)、[SpinalHDL](studies/spinalhdl.md) 与 [Veryl](studies/veryl.md) 调研可帮助选题，不能用来填测量值。
 
 ## 开始前固定什么
