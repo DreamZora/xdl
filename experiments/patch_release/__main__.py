@@ -48,7 +48,9 @@ def audit():
     experimental = f54_fix.audit_patch(COMPILER, jit)
     replay = timing.complete()
     replay["combined"].pop("points")  # Reconstructed on demand from every raw request.
-    manifests = [INITIAL / "manifest.json"] + [
+    replay["final"].pop("points")
+    manifests = [INITIAL / "manifest.json", timing.HERE / "writes.json"] + [
+        timing.HERE / "fixed" / name / "manifest.json" for name in timing.BLOCKS] + [
         timing.HERE / name / "manifest.json" for name in (*timing.BLOCKS, "control")]
     companion_file = materials.receipt_path(VERSION)
     bom = read(companion_file)

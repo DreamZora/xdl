@@ -9,8 +9,8 @@ from ..stage72 import digest, encode, require
 from ..stage83systems import read
 
 HERE = Path(__file__).resolve().parent
-REV = "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871"
-COMPILER = "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f"
+REV = "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69"
+COMPILER = "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
 ISOLATION = "8f96cedbb6168139ffd4f7e6f2c07c4970ee283bdae21e6e5a3bc4fb6f6cf4e1"
 
 

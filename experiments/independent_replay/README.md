@@ -18,3 +18,19 @@
 python3 -m experiments.independent_replay "$out" "$base" "$kit/xdl" "$jit"
 python3 -m experiments.independent_replay.repeat "$out" "$base" "$kit/xdl" "$jit"
 ```
+
+## 修复短回复后的验收
+
+修订 `1957cad3` 直接修正短回复提前写出。保留前述全部试验，前一版的三个独立程序复验结果放在本目录的 `release`、`second`、`third`，新修订统一放在 `fixed/` 下。新旧各三组同一协议，CPU 10、12 各三次。使用同一份开发版基线文件制作三份独立路径。新修订沿用每组 102 次、累计 306 次的统计，保留全部位置和单窗结果。旧版初测与负对照只作诊断，不与其他测量混合。测试中不启用跟踪。每组用同修订的独立 LLVM 构建做功能核对。原始计时条件和位置见[采集说明](../f62verify/README.md)。
+
+```sh
+python3 -m experiments.independent_replay.fixed "$new_out" "$base" "$newkit/xdl" "$newjit"
+python3 -m experiments.independent_replay.report
+python3 -m experiments.independent_replay.writes
+```
+
+另在 Linux 上使用 `strace` 核对源码、首次两行、复用两行、故障及修复两行的实际输出分段。这组诊断去掉了长请求，逐字节核对黄金回复。大故障前缀可写多次，不能破坏每个回复的行边界。旧二进制与当前修订各来自其实际工程包。
+
+```sh
+python3 -m experiments.independent_replay.writes "$base" "$oldkit/xdl" "$newkit/xdl"
+```

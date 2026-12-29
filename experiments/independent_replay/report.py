@@ -2,8 +2,9 @@
 from pathlib import Path
 
 from ..f62verify import SEVEN, comparisons, identities
-from ..f62verify.initial import HERE as INITIAL, MANIFEST
+from ..f62verify.initial import HERE as INITIAL, MANIFEST, COMPILER as PRE, ORC
 from ..f62verify.report import result, review
+from . import writes
 from ..patch_release import COMPILER, digest, encode, require
 from ..patch_matrix import HERE as MATRIX
 from ..release_perf import BASE
@@ -40,21 +41,26 @@ def aggregate(runs, rows):
 def complete(root=HERE):
     jit = read(MATRIX / "results.json")["hashes"]["jit"]
     require(digest((INITIAL / "manifest.json").read_bytes()) == MANIFEST, "initial measurement changed")
-    first = review(INITIAL, COMPILER, jit)
-    runs = [review(root / name, COMPILER, jit)["current"] for name in BLOCKS]
+    first = review(INITIAL, PRE, ORC)
+    runs = [review(root / name, PRE, ORC)["current"] for name in BLOCKS]
+    fixed = [review(root / "fixed" / name, COMPILER, jit)["current"] for name in BLOCKS]
+    writes.audit(read(root / "writes.json"))
     mix = root / "control/mixed.json.gz"
-    ids = dict(identities(COMPILER, jit), fast=BASE)
+    ids = dict(identities(PRE, ORC), fast=BASE)
     require(read(root / "control/manifest.json") == dict(
         files={mix.name: digest(mix.read_bytes())}, programs=ids, version="same"), "wrong control")
     control = result(read(mix), ids)
-    ordered = [run["intervals"][str(core)] for run in (first["current"], runs[0], control, *runs[1:])
+    ordered = [run["intervals"][str(core)] for run in (first["current"], runs[0], control, *runs[1:], *fixed)
                for core in (10, 12)]
     require(all(a["end_ns"] < b["start_ns"] for a, b in zip(ordered, ordered[1:])), "overlap")
     samples = [read(root / name / "mixed.json.gz")["samples"] for name in BLOCKS]
+    fixed_rows = [read(root / "fixed" / name / "mixed.json.gz")["samples"] for name in BLOCKS]
     return dict(initial=limits(first["current"]), identical=limits(control),
                 controls=first["controls"], comparison=first["comparison"],
                 independent=dict(zip(BLOCKS, map(limits, runs), strict=True)),
-                combined=aggregate(runs, samples))
+                combined=aggregate(runs, samples),
+                fixed=dict(zip(BLOCKS, map(limits, fixed), strict=True)),
+                final=aggregate(fixed, fixed_rows))
 
 
 if __name__ == "__main__":

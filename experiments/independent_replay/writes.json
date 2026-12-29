@@ -1,0 +1,339 @@
+{
+  "cases": {
+    "alu": {
+      "before": {
+        "cold": [
+          304,
+          1
+        ],
+        "error": [
+          539,
+          52249,
+          2,
+          1
+        ],
+        "repair": [
+          303,
+          1
+        ],
+        "reuse": [
+          303,
+          1
+        ],
+        "source": [
+          126,
+          1
+        ]
+      },
+      "reference": {
+        "cold": [
+          305
+        ],
+        "error": [
+          538,
+          52251,
+          2
+        ],
+        "repair": [
+          304
+        ],
+        "reuse": [
+          304
+        ],
+        "source": [
+          127
+        ]
+      },
+      "release": {
+        "cold": [
+          305
+        ],
+        "error": [
+          539,
+          52249,
+          3
+        ],
+        "repair": [
+          304
+        ],
+        "reuse": [
+          304
+        ],
+        "source": [
+          127
+        ]
+      },
+      "request": "35154791e1cf3e8e7c5ec127f56027a5e5c9ed2adcdb002758a0957a6dcdbbdc",
+      "response": "b746ff9b7bbbb159afefb5c2d551fd373d109399eeda4a7c6b085fba548435e9"
+    },
+    "event": {
+      "before": {
+        "cold": [
+          309,
+          1
+        ],
+        "error": [
+          545,
+          53399,
+          2,
+          1
+        ],
+        "repair": [
+          308,
+          1
+        ],
+        "reuse": [
+          308,
+          1
+        ],
+        "source": [
+          132,
+          1
+        ]
+      },
+      "reference": {
+        "cold": [
+          310
+        ],
+        "error": [
+          544,
+          53401,
+          2
+        ],
+        "repair": [
+          309
+        ],
+        "reuse": [
+          309
+        ],
+        "source": [
+          133
+        ]
+      },
+      "release": {
+        "cold": [
+          310
+        ],
+        "error": [
+          545,
+          53399,
+          3
+        ],
+        "repair": [
+          309
+        ],
+        "reuse": [
+          309
+        ],
+        "source": [
+          133
+        ]
+      },
+      "request": "c7c5fbce525f667f0c7e9cfbdb0537cf26689e3580c2ed2d346c1d56475260ed",
+      "response": "489a2574d21d66dddb1dbdc381f06a673a90aed4a0ca4096072165a85034aebb"
+    },
+    "held": {
+      "before": {
+        "cold": [
+          309,
+          1
+        ],
+        "error": [
+          543,
+          53347,
+          2,
+          1
+        ],
+        "repair": [
+          308,
+          1
+        ],
+        "reuse": [
+          308,
+          1
+        ],
+        "source": [
+          132,
+          1
+        ]
+      },
+      "reference": {
+        "cold": [
+          310
+        ],
+        "error": [
+          542,
+          53349,
+          2
+        ],
+        "repair": [
+          309
+        ],
+        "reuse": [
+          309
+        ],
+        "source": [
+          133
+        ]
+      },
+      "release": {
+        "cold": [
+          310
+        ],
+        "error": [
+          543,
+          53347,
+          3
+        ],
+        "repair": [
+          309
+        ],
+        "reuse": [
+          309
+        ],
+        "source": [
+          133
+        ]
+      },
+      "request": "46f93789035b75e6599ab83102e8572291dcd59cf3535d737c5405521e5ff8b4",
+      "response": "03669a11649f8f0cfb22ab3a034a4e37280736b569a0258ea5ecc29f9e02a6b9"
+    },
+    "mixed": {
+      "before": {
+        "cold": [
+          595,
+          1
+        ],
+        "error": [
+          863,
+          323502,
+          2,
+          1
+        ],
+        "repair": [
+          594,
+          1
+        ],
+        "reuse": [
+          594,
+          1
+        ],
+        "source": [
+          170,
+          1
+        ]
+      },
+      "reference": {
+        "cold": [
+          596
+        ],
+        "error": [
+          862,
+          323504,
+          2
+        ],
+        "repair": [
+          595
+        ],
+        "reuse": [
+          595
+        ],
+        "source": [
+          171
+        ]
+      },
+      "release": {
+        "cold": [
+          596
+        ],
+        "error": [
+          863,
+          323502,
+          3
+        ],
+        "repair": [
+          595
+        ],
+        "reuse": [
+          595
+        ],
+        "source": [
+          171
+        ]
+      },
+      "request": "66bdff73a3374d952e51557096605cd28d690d07311d3a9dfcb23b981e874975",
+      "response": "c29abecffe4d003dd6f46ae5a892d66a168701c81e0b674dbf14c1a7e5407520"
+    },
+    "pipe": {
+      "before": {
+        "cold": [
+          358,
+          1
+        ],
+        "error": [
+          534,
+          94584,
+          2,
+          1
+        ],
+        "repair": [
+          357,
+          1
+        ],
+        "reuse": [
+          357,
+          1
+        ],
+        "source": [
+          132,
+          1
+        ]
+      },
+      "reference": {
+        "cold": [
+          359
+        ],
+        "error": [
+          533,
+          94586,
+          2
+        ],
+        "repair": [
+          358
+        ],
+        "reuse": [
+          358
+        ],
+        "source": [
+          133
+        ]
+      },
+      "release": {
+        "cold": [
+          359
+        ],
+        "error": [
+          534,
+          94584,
+          3
+        ],
+        "repair": [
+          358
+        ],
+        "reuse": [
+          358
+        ],
+        "source": [
+          133
+        ]
+      },
+      "request": "07d16048a0bcf87597dd8f4e6f2b69466c702edfcf5382971de8f46ec181939a",
+      "response": "fb872d3c3a5306e4965a0e6596aa0eb113e7239bee0d1019fa87ccc3e6c943bc"
+    }
+  },
+  "programs": {
+    "before": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+    "reference": "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09",
+    "release": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
+  }
+}
