@@ -49,3 +49,7 @@ for key in ("bus0", "bus1"):
     assert program(key).image == Path(f"target/stage94/cpu/{key}.bin").read_bytes()
 PY
 ```
+
+## 外部仿真器对端口方向的影响
+
+首次接入 Veryl 的 `input var logic` 时，Icarus 12.0 对直接连接的 `req`、`wr`、`addr`、`wd` 报 `input port … is coerced to inout`。bus0 第 0 拍沿后地址从 `80000000` 变成 `800000xx`，引脚单测的变量驱动没有这个问题。可用修正前的 `617e524a:experiments/stage94/cpu/bench.sv` 复现。现将四个值以无状态组合变量传给所有语言，保持同拍、相同端口和位宽。继续检查 CPU 原始引脚和实际握手，不能遮去低字节的未知位。

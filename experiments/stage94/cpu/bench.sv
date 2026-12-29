@@ -18,8 +18,18 @@ module cpu_bench #(parameter WORDS = 1, CYCLES = 1);
     wire req_ready = req_valid && (fetch || result_access || ack);
 
     Core32 core(.*);
-    Trial device(.clk(clk), .rst(rst), .req(req), .wr(write_en), .addr(addr[7:0]),
-                 .wd(wdata[7:0]), .allow(allow), .ack(ack), .err(err),
+    // Icarus 12 coerces some input var logic ports connected to wires to
+    // inout. Drive the same four pins through combinational variables.
+    logic req_pin, wr_pin;
+    logic [7:0] addr_pin, wd_pin;
+    always @* begin
+        req_pin = req;
+        wr_pin = write_en;
+        addr_pin = addr[7:0];
+        wd_pin = wdata[7:0];
+    end
+    Trial device(.clk(clk), .rst(rst), .req(req_pin), .wr(wr_pin), .addr(addr_pin),
+                 .wd(wd_pin), .allow(allow), .ack(ack), .err(err),
                  .rd(read_byte), .irq(irq));
 
     // Only real transfers can update memory or provide an answer to the CPU.
