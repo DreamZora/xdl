@@ -1,0 +1,810 @@
+{
+  "bytes": {
+    "base": 4342936,
+    "merged": 4381856,
+    "solo": 4382344
+  },
+  "controls": {
+    "cdc": {
+      "all": {
+        "bytes": 50721,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "check": {
+        "bytes": 127,
+        "rebuilt": [
+          "Trial"
+        ],
+        "reused": [],
+        "rows": 0
+      },
+      "error": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 1025,
+          "inputs": {
+            "clk_dst": 0,
+            "clk_src": 0,
+            "ro": 1,
+            "rst_n": 1,
+            "vi": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "ri"
+        },
+        "instance": "Trial",
+        "message": "event 1025 signal=ri expected=1 actual=0 inputs={\"clk_dst\":0,\"clk_src\":0,\"ro\":1,\"rst_n\":1,\"vi\":1} in Trial {}",
+        "params": {},
+        "primary": {
+          "column": 25,
+          "end_column": 30,
+          "file": "cdc.xdl",
+          "line": 10
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 86,
+          "file": "bad",
+          "line": 1025
+        }
+      },
+      "first": {
+        "bytes": 272,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      },
+      "four": {
+        "bytes": 27649,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "long": {
+        "bytes": 118906,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 3072
+      },
+      "map": {
+        "bytes": 23199,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "repair": {
+        "bytes": 271,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      },
+      "reuse": {
+        "bytes": 271,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      }
+    },
+    "mac": {
+      "all": {
+        "bytes": 208063,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "check": {
+        "bytes": 127,
+        "rebuilt": [
+          "Trial"
+        ],
+        "reused": [],
+        "rows": 0
+      },
+      "error": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 1025,
+          "inputs": {
+            "bias": 366118,
+            "en": 1,
+            "rst": 1,
+            "vi": 1,
+            "xa": 105,
+            "xb": 45
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "dout"
+        },
+        "instance": "Trial",
+        "message": "sample 1025 phase=after signal=dout expected=1 actual=0 inputs={\"bias\":366118,\"en\":1,\"rst\":1,\"vi\":1,\"xa\":105,\"xb\":45} in Trial {\"L\": 2, \"S\": 4, \"W\": 9}",
+        "params": {
+          "L": 2,
+          "S": 4,
+          "W": 9
+        },
+        "primary": {
+          "column": 22,
+          "end_column": 27,
+          "file": "mac.xdl",
+          "line": 22
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 122,
+          "file": "bad",
+          "line": 1025
+        }
+      },
+      "first": {
+        "bytes": 320,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      },
+      "four": {
+        "bytes": 108759,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "long": {
+        "bytes": 298732,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 4096
+      },
+      "map": {
+        "bytes": 99431,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 0
+      },
+      "repair": {
+        "bytes": 319,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      },
+      "reuse": {
+        "bytes": 319,
+        "rebuilt": [],
+        "reused": [
+          "Trial"
+        ],
+        "rows": 2
+      }
+    },
+    "pair": {
+      "all": {
+        "bytes": 99041,
+        "rebuilt": [],
+        "reused": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "rows": 0
+      },
+      "check": {
+        "bytes": 177,
+        "rebuilt": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "reused": [],
+        "rows": 0
+      },
+      "error": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Pair.narrow.counter",
+        "message": "unknown or unreadable value missing in Counter {\"W\": 8} in instance Pair.narrow.counter called from Lane.xdl:5:14",
+        "params": {
+          "W": 8
+        },
+        "primary": {
+          "column": 44,
+          "end_column": 51,
+          "file": "Counter.xdl",
+          "line": 7
+        },
+        "secondary": {
+          "column": 14,
+          "end_column": 21,
+          "file": "Lane.xdl",
+          "line": 5
+        }
+      },
+      "first": {
+        "bytes": 2137,
+        "rebuilt": [],
+        "reused": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "rows": 32
+      },
+      "four": {
+        "bytes": 48810,
+        "rebuilt": [],
+        "reused": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "rows": 0
+      },
+      "leaf": {
+        "bytes": 2180,
+        "rebuilt": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "reused": [],
+        "rows": 32
+      },
+      "map": {
+        "bytes": 50408,
+        "rebuilt": [],
+        "reused": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "rows": 0
+      },
+      "repair": {
+        "bytes": 2136,
+        "rebuilt": [],
+        "reused": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "rows": 32
+      },
+      "restore": {
+        "bytes": 2135,
+        "rebuilt": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Pair"
+        ],
+        "reused": [
+          "Counter$W$16",
+          "Lane$W$16"
+        ],
+        "rows": 32
+      },
+      "undo": {
+        "bytes": 2136,
+        "rebuilt": [
+          "Counter$W$8",
+          "Lane$W$8",
+          "Counter$W$16",
+          "Lane$W$16",
+          "Pair"
+        ],
+        "reused": [],
+        "rows": 32
+      },
+      "width": {
+        "bytes": 2137,
+        "rebuilt": [
+          "Counter$W$32",
+          "Lane$W$32",
+          "Pair"
+        ],
+        "reused": [
+          "Counter$W$16",
+          "Lane$W$16"
+        ],
+        "rows": 32
+      }
+    }
+  },
+  "cpus": [
+    10,
+    12
+  ],
+  "kernel": "7.0.0-48-generic",
+  "python": "3.14.4",
+  "rounds": 102,
+  "windows": {
+    "1": {
+      "end": 1798534138327898415,
+      "kernel": [
+        {
+          "arithmetic": "u64",
+          "build_ns": 177213,
+          "capture": "slots",
+          "check_ns": 392075,
+          "decode_ns": 7006105,
+          "encode_ns": 3426129,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1410307,
+          "model_ns": 29135,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 128081,
+          "capture": "slots",
+          "check_ns": 245551,
+          "decode_ns": 6509174,
+          "encode_ns": 3425767,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1110794,
+          "model_ns": 21841,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 123683,
+          "capture": "slots",
+          "check_ns": 239269,
+          "decode_ns": 6499595,
+          "encode_ns": 3497994,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1088843,
+          "model_ns": 23274,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 122720,
+          "capture": "slots",
+          "check_ns": 232076,
+          "decode_ns": 6385221,
+          "encode_ns": 3493404,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1077171,
+          "model_ns": 21801,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 135725,
+          "capture": "slots",
+          "check_ns": 234771,
+          "decode_ns": 6474719,
+          "encode_ns": 3401953,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1073995,
+          "model_ns": 22262,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 121989,
+          "capture": "slots",
+          "check_ns": 228739,
+          "decode_ns": 6396752,
+          "encode_ns": 3421239,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1069207,
+          "model_ns": 22202,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 123091,
+          "capture": "slots",
+          "check_ns": 252795,
+          "decode_ns": 6455423,
+          "encode_ns": 3437960,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1112086,
+          "model_ns": 21370,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        }
+      ],
+      "loads": {
+        "1": 8.11328125,
+        "2": 8.11328125,
+        "3": 7.86376953125,
+        "4": 7.86376953125,
+        "5": 7.86376953125,
+        "6": 7.86376953125,
+        "7": 7.86376953125,
+        "8": 7.86376953125,
+        "9": 7.86376953125,
+        "10": 7.86376953125,
+        "11": 7.86376953125,
+        "12": 7.86376953125,
+        "13": 7.86376953125,
+        "14": 7.86376953125,
+        "15": 7.86376953125,
+        "16": 7.86376953125,
+        "17": 7.86376953125,
+        "18": 7.86376953125,
+        "19": 7.86376953125,
+        "20": 7.86376953125,
+        "21": 7.86376953125,
+        "22": 7.63427734375,
+        "23": 7.63427734375,
+        "24": 7.63427734375,
+        "25": 7.63427734375,
+        "26": 7.63427734375,
+        "27": 7.63427734375,
+        "28": 7.63427734375,
+        "29": 7.63427734375,
+        "30": 7.63427734375,
+        "31": 7.63427734375,
+        "32": 7.63427734375,
+        "33": 7.63427734375,
+        "34": 7.63427734375,
+        "35": 7.63427734375,
+        "36": 7.63427734375,
+        "37": 7.63427734375,
+        "38": 7.63427734375,
+        "39": 7.63427734375,
+        "40": 7.5029296875,
+        "41": 7.5029296875,
+        "42": 7.5029296875,
+        "43": 7.5029296875,
+        "44": 7.5029296875,
+        "45": 7.5029296875,
+        "46": 7.5029296875,
+        "47": 7.5029296875,
+        "48": 7.5029296875,
+        "49": 7.5029296875,
+        "50": 7.5029296875,
+        "51": 7.5029296875,
+        "52": 7.5029296875,
+        "53": 7.5029296875,
+        "54": 7.5029296875,
+        "55": 7.5029296875,
+        "56": 7.5029296875,
+        "57": 7.5029296875,
+        "58": 7.5029296875,
+        "59": 7.30224609375,
+        "60": 7.30224609375,
+        "61": 7.30224609375,
+        "62": 7.30224609375,
+        "63": 7.30224609375,
+        "64": 7.30224609375,
+        "65": 7.30224609375,
+        "66": 7.30224609375,
+        "67": 7.30224609375,
+        "68": 7.30224609375,
+        "69": 7.30224609375,
+        "70": 7.30224609375,
+        "71": 7.30224609375,
+        "72": 7.30224609375,
+        "73": 7.30224609375,
+        "74": 7.30224609375,
+        "75": 7.30224609375,
+        "76": 7.30224609375,
+        "77": 7.30224609375,
+        "78": 7.27783203125,
+        "79": 7.27783203125,
+        "80": 7.27783203125,
+        "81": 7.27783203125,
+        "82": 7.27783203125,
+        "83": 7.27783203125,
+        "84": 7.27783203125,
+        "85": 7.27783203125,
+        "86": 7.27783203125,
+        "87": 7.27783203125,
+        "88": 7.27783203125,
+        "89": 7.27783203125,
+        "90": 7.27783203125,
+        "91": 7.27783203125,
+        "92": 7.27783203125,
+        "93": 7.27783203125,
+        "94": 7.27783203125,
+        "95": 7.27783203125,
+        "96": 7.01513671875,
+        "97": 7.01513671875,
+        "98": 7.01513671875,
+        "99": 7.01513671875,
+        "100": 7.01513671875,
+        "101": 7.01513671875,
+        "102": 7.01513671875
+      },
+      "start": 1798534111091847650
+    },
+    "2": {
+      "end": 1798534165373786597,
+      "kernel": [
+        {
+          "arithmetic": "u64",
+          "build_ns": 179717,
+          "capture": "slots",
+          "check_ns": 538600,
+          "decode_ns": 7224967,
+          "encode_ns": 3486913,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1684220,
+          "model_ns": 24195,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 148138,
+          "capture": "slots",
+          "check_ns": 244048,
+          "decode_ns": 6570318,
+          "encode_ns": 3434465,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1098922,
+          "model_ns": 26730,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 129544,
+          "capture": "slots",
+          "check_ns": 276819,
+          "decode_ns": 6814486,
+          "encode_ns": 3877947,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1153094,
+          "model_ns": 21821,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 133240,
+          "capture": "slots",
+          "check_ns": 269165,
+          "decode_ns": 6465111,
+          "encode_ns": 3408085,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1148635,
+          "model_ns": 23654,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 152617,
+          "capture": "slots",
+          "check_ns": 318728,
+          "decode_ns": 6581068,
+          "encode_ns": 3522008,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1179263,
+          "model_ns": 23194,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 145473,
+          "capture": "slots",
+          "check_ns": 340218,
+          "decode_ns": 6653154,
+          "encode_ns": 3455213,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1229477,
+          "model_ns": 23344,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        },
+        {
+          "arithmetic": "u64",
+          "build_ns": 155562,
+          "capture": "slots",
+          "check_ns": 361839,
+          "decode_ns": 6650699,
+          "encode_ns": 3376856,
+          "encoded_bytes": 298595,
+          "instructions": 23,
+          "instrumented": false,
+          "kernel_ns": 1239296,
+          "model_ns": 23714,
+          "nodes": 46,
+          "samples": 4096,
+          "slots": 31
+        }
+      ],
+      "loads": {
+        "1": 7.01513671875,
+        "2": 7.01513671875,
+        "3": 7.01513671875,
+        "4": 7.01513671875,
+        "5": 7.01513671875,
+        "6": 7.01513671875,
+        "7": 7.01513671875,
+        "8": 7.01513671875,
+        "9": 7.01513671875,
+        "10": 7.01513671875,
+        "11": 7.01513671875,
+        "12": 7.01513671875,
+        "13": 7.013671875,
+        "14": 7.013671875,
+        "15": 7.013671875,
+        "16": 7.013671875,
+        "17": 7.013671875,
+        "18": 7.013671875,
+        "19": 7.013671875,
+        "20": 7.013671875,
+        "21": 7.013671875,
+        "22": 7.013671875,
+        "23": 7.013671875,
+        "24": 7.013671875,
+        "25": 7.013671875,
+        "26": 7.013671875,
+        "27": 7.013671875,
+        "28": 7.013671875,
+        "29": 7.013671875,
+        "30": 7.013671875,
+        "31": 7.013671875,
+        "32": 6.93212890625,
+        "33": 6.93212890625,
+        "34": 6.93212890625,
+        "35": 6.93212890625,
+        "36": 6.93212890625,
+        "37": 6.93212890625,
+        "38": 6.93212890625,
+        "39": 6.93212890625,
+        "40": 6.93212890625,
+        "41": 6.93212890625,
+        "42": 6.93212890625,
+        "43": 6.93212890625,
+        "44": 6.93212890625,
+        "45": 6.93212890625,
+        "46": 6.93212890625,
+        "47": 6.93212890625,
+        "48": 6.93212890625,
+        "49": 6.93212890625,
+        "50": 6.857421875,
+        "51": 6.857421875,
+        "52": 6.857421875,
+        "53": 6.857421875,
+        "54": 6.857421875,
+        "55": 6.857421875,
+        "56": 6.857421875,
+        "57": 6.857421875,
+        "58": 6.857421875,
+        "59": 6.857421875,
+        "60": 6.857421875,
+        "61": 6.857421875,
+        "62": 6.857421875,
+        "63": 6.857421875,
+        "64": 6.857421875,
+        "65": 6.857421875,
+        "66": 6.857421875,
+        "67": 6.857421875,
+        "68": 6.857421875,
+        "69": 6.78857421875,
+        "70": 6.78857421875,
+        "71": 6.78857421875,
+        "72": 6.78857421875,
+        "73": 6.78857421875,
+        "74": 6.78857421875,
+        "75": 6.78857421875,
+        "76": 6.78857421875,
+        "77": 6.78857421875,
+        "78": 6.78857421875,
+        "79": 6.78857421875,
+        "80": 6.78857421875,
+        "81": 6.78857421875,
+        "82": 6.78857421875,
+        "83": 6.78857421875,
+        "84": 6.78857421875,
+        "85": 6.78857421875,
+        "86": 6.78857421875,
+        "87": 6.78857421875,
+        "88": 6.64501953125,
+        "89": 6.64501953125,
+        "90": 6.64501953125,
+        "91": 6.64501953125,
+        "92": 6.64501953125,
+        "93": 6.64501953125,
+        "94": 6.64501953125,
+        "95": 6.64501953125,
+        "96": 6.64501953125,
+        "97": 6.64501953125,
+        "98": 6.64501953125,
+        "99": 6.64501953125,
+        "100": 6.64501953125,
+        "101": 6.64501953125,
+        "102": 6.64501953125
+      },
+      "start": 1798534138452827767
+    }
+  }
+}
