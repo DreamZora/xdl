@@ -1,0 +1,1862 @@
+{
+  "compiler": "00b635c7377456d1f60cf5eb4f1c92d12ba8362fc500e88d394e96273db26f8c",
+  "module": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527",
+  "submissions": {
+    "manual": {
+      "caller_lines": 18,
+      "cases": {
+        "65": {
+          "events": 1292,
+          "hardware": {
+            "gates": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 586,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 650,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 326,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 717,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "rtlil": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 586,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 650,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 326,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 717,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "sv": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 586,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 716,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 392,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 717,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "v": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 586,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 716,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 392,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 717,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            }
+          },
+          "ir": "11f01310d6e632d556716cbf26f6b0fd852cd8d4734f765caa5f2e75764ed492",
+          "notice": false,
+          "source": {
+            "changed": 4,
+            "delta": 14,
+            "keep": 11,
+            "merged": 13,
+            "receipt": 8,
+            "stored": 7,
+            "word": 4
+          }
+        },
+        "8": {
+          "events": 722,
+          "hardware": {
+            "gates": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 73,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 80,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 41,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 90,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "rtlil": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 73,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 80,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 41,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 90,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "sv": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 73,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 89,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 90,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "v": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 73,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 89,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 90,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            }
+          },
+          "ir": "3846c01e7f9af0d99d7b1ade2da47b770b9cc7731636093b0a7e19a20450af97",
+          "notice": false,
+          "source": {
+            "changed": 4,
+            "delta": 14,
+            "keep": 11,
+            "merged": 13,
+            "receipt": 8,
+            "stored": 7,
+            "word": 4
+          }
+        }
+      },
+      "revisions": [
+        "bd8ab41e",
+        "70d5f511"
+      ],
+      "source": "b7fe30b43c9f30e3b1278f0a6cafdc30586cedfb951c4086efdaee9c1d1e83bd"
+    },
+    "reuse": {
+      "caller_lines": 16,
+      "cases": {
+        "65": {
+          "events": 1292,
+          "hardware": {
+            "gates": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 521,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 585,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 326,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 652,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "rtlil": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 521,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 585,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 326,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 652,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "sv": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 521,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 651,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 392,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 652,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            },
+            "v": {
+              "binary_proofs": 6,
+              "direct": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 260,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 391,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 521,
+                    "depth": 9,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 651,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 392,
+                    "depth": 11,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 652,
+                    "depth": 10,
+                    "flops": 66
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "b5f048893f417164e499f868ed0527b23c57dfaf4d9bfaacb1647c67d5d1b981"
+                  }
+                }
+              }
+            }
+          },
+          "ir": "de27425a127b01acf508cae6266a333f1d083f7509ca96af1244a07fc6c71614",
+          "notice": true,
+          "source": {
+            "changed": 6,
+            "mask": 12,
+            "prior": 12,
+            "receipt": 10,
+            "replacement": 12,
+            "stored": 9,
+            "word": 6
+          }
+        },
+        "8": {
+          "events": 722,
+          "hardware": {
+            "gates": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 33,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 40,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 41,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "rtlil": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 33,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 40,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 41,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "sv": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 33,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            },
+            "v": {
+              "binary_proofs": 6,
+              "direct": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44",
+              "stages": {
+                "abc": {
+                  "costs": {
+                    "combinational": 32,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "abc_unmap": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "generic": {
+                  "costs": {
+                    "combinational": 33,
+                    "depth": 5,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 280,
+                    "first": {
+                      "actual": {
+                        "changed": "x",
+                        "word": "10101010"
+                      },
+                      "event": 8,
+                      "expected": {
+                        "changed": "x",
+                        "word": "1x1x1x1x"
+                      },
+                      "pins": {
+                        "apply": "1",
+                        "clk": "1",
+                        "data": "11111111",
+                        "mask": "xxxxxxxx",
+                        "rst": "0"
+                      }
+                    },
+                    "pins": {
+                      "changed": 30,
+                      "word": 270
+                    },
+                    "trace": "4ceae8f149b885bca8a384266be46d8164e526e5c44e6b5667e2837ac7c1cdef"
+                  }
+                },
+                "no_enable": {
+                  "costs": {
+                    "combinational": 49,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "no_enable_abc": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 7,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                },
+                "unmap": {
+                  "costs": {
+                    "combinational": 50,
+                    "depth": 6,
+                    "flops": 9
+                  },
+                  "differences": {
+                    "events": 0,
+                    "first": null,
+                    "pins": {
+                      "changed": 0,
+                      "word": 0
+                    },
+                    "trace": "8caa7c3a63a89fc6b990917146de44c042f20572a454bf4135804f25e9200c44"
+                  }
+                }
+              }
+            }
+          },
+          "ir": "262c67a68fa60aa69223465f31d8f1c51d47f43ff2619e10ffcda7d99fbb5f5f",
+          "notice": false,
+          "source": {
+            "changed": 6,
+            "mask": 12,
+            "prior": 12,
+            "receipt": 10,
+            "replacement": 12,
+            "stored": 9,
+            "word": 6
+          }
+        }
+      },
+      "revisions": [
+        "4a4c4c64",
+        "6424f47a"
+      ],
+      "source": "a5bfd98317f1cc36755d9d4774ca415ff73035729b1bf8b6efbf0071f714ee82"
+    }
+  },
+  "vectors": {
+    "65": "bfb86df0d40e8321724ff46571a58dc42502a0b7ccc01012a5453a3c382b36ff",
+    "8": "d17024ff7098938ebd53d071e461b5ba6753db65418dc81dd46aad242d1c3f1d"
+  }
+}
