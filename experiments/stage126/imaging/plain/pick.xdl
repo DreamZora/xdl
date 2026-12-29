@@ -1,0 +1,14 @@
+module pick[ROWS: pos = 2, COLS: pos = 3, W: pos = 4](
+    sink src: Link, in consume: bit, in row: uint[$uint_bits(ROWS - 1)],
+    in col: uint[$uint_bits(COLS - 1)],
+    out hit: bit, out value: sint[W], out negative: bit
+) {
+    array Grid[ROWS, COLS]: sint[W]
+    interface Link { out data: uint[ROWS * COLS * W], out valid: bit, in ready: bit }
+    let image = Grid(src.data)
+    let pixel = image[row][col]
+    drive src.ready = consume
+    drive hit = src.valid & in_bounds(image, row, col)
+    drive value = pixel
+    drive negative = pixel < 0
+}

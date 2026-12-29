@@ -1,0 +1,38 @@
+// Same physical pins. The cursor alone interprets the packed tile.
+module scan[ROWS: pos = 2, COLS: pos = 3, W: pos = 4, D: pos = 4](
+    in camera: clock, in display: clock, in rst: reset,
+    sink src: Link @tx, in pause: bit @tx, out room: bit @tx,
+    in consume: bit @rx, in row: uint[$uint_bits(ROWS - 1)] @rx,
+    in col: uint[$uint_bits(COLS - 1)] @rx,
+    out present: bit @rx, out valid: bit @rx, out tile: uint[ROWS * COLS * W] @rx,
+    out hit: bit @rx, out value: sint[W] @rx, out negative: bit @rx
+) {
+    interface Link { out data: uint[ROWS * COLS * W], out valid: bit, in ready: bit }
+    domain tx = rising(camera) reset async_sync high(rst)
+    domain rx = rising(display) reset async_sync high(rst)
+    channel link: async_fifo[ROWS * COLS * W, D] from tx to rx
+
+    sync tx {
+        reg awake: bit = 0
+        inst capture = async_slot[B = ROWS * COLS * W](
+            clk = camera, rst = rst, stop = !awake | pause, dst.ready = link.ready)
+        connect src -> capture.src
+        send link(capture.dst.valid, capture.dst.data)
+        next awake = 1
+        drive room = link.ready
+    }
+    sync rx {
+        inst show = async_slot[B = ROWS * COLS * W](
+            clk = display, rst = rst, stop = 0, src.valid = link.valid, src.data = link.data)
+        inst cursor = pick[ROWS = ROWS, COLS = COLS, W = W](
+            row = row, col = col, consume = consume)
+        connect show.dst -> cursor.src
+        accept link(show.src.ready)
+        drive present = link.valid
+        drive valid = show.dst.valid
+        drive tile = show.dst.data
+        drive hit = cursor.hit
+        drive value = cursor.value
+        drive negative = cursor.negative
+    }
+}

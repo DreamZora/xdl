@@ -1,0 +1,19 @@
+// Bit-level baseline with a width parameter and the same local reset policy.
+module async_slot[B: pos = 24](
+    in clk: clock, in rst: reset, in stop: bit @local,
+    sink src: Link @local, source dst: Link @local
+) {
+    interface Link { out data: uint[B], out valid: bit, in ready: bit }
+    domain local = rising(clk) reset async_sync high(rst)
+    sync local {
+        reg full: bit = 0
+        reg held: uint[B] = 0
+        let ready = !stop & (!full | dst.ready)
+        let push = ready & src.valid
+        next full = push | (full & !dst.ready)
+        next held = push ? src.data : held
+        drive src.ready = ready
+        drive dst.valid = full
+        drive dst.data = full ? held : 0
+    }
+}

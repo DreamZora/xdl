@@ -1,0 +1,18 @@
+import trial.stream
+
+// Replay either clock's active samples independently with the synchronous library.
+module local_flow[ROWS: pos = 2, COLS: pos = 3, W: pos = 4, SIDE: pos = 1](
+    in clk: clock, in rst: bit, in pause: uint[1], sink src: Link, source dst: Link
+) where SIDE <= 2 {
+    array Grid[ROWS, COLS]: sint[W]
+    interface Link { out data: Grid, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        if SIDE == 1 {
+            inst unit = stream.pipeline[T = Grid, N = 1](clk = clk, rst = rst, stop = pause)
+        } else {
+            inst unit = stream.slot[T = Grid](clk = clk, rst = rst)
+        }
+        connect src -> unit.src
+        connect unit.dst -> dst
+    }
+}
