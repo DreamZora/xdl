@@ -1,0 +1,11 @@
+module frame_pair[K: pos = 4, const SIZE = widened($packed_width(Pair), K)](
+    in take_b: bit, in a: Pair, in b: Pair,
+    in ta: uint[K], in tb: uint[K],
+    out chosen: Pair, out frame: uint[SIZE]
+) {
+    const fn widened(payload: pos, extra: pos) -> pos { return payload + extra }
+    struct Pair { upper: uint[5], lower: uint[3] }
+    let item: Pair = take_b ? b : a
+    drive chosen = item
+    drive frame = cat(pack(item), take_b ? tb : ta)
+}

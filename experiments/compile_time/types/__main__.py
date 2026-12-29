@@ -11,7 +11,7 @@ from experiments.stage92.mask.clients import pack, testbench
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
 from experiments.stage96.runner import session
 from . import HERE, PLAIN, flow, sorter_files, sorting
-from .specialize import render
+from .specialize import SOURCE, render
 from .edits import check_edits, propagation
 
 LAYOUTS = {
@@ -60,6 +60,8 @@ def prepare(work, name, variant):
         leaf = f"frame_{kind.lower()}.xdl"
         if variant == "generic":
             files[leaf] = render(kind)
+        elif variant == "derived":
+            files[leaf] = (HERE / "derived" / leaf).read_text()
         else:
             text = (PLAIN / leaf).read_text()
             if variant == "query":
@@ -136,9 +138,20 @@ def main():
     report = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
+        raw = call(work, exe, SOURCE, "--emit", "signature", fails=True)
+        require("E_SYNTAX" in raw, raw)
+        report["not_native"] = raw.split(str(SOURCE))[-1]
+        (work / "frame_pair.xdl").write_text(render())
+        legacy = call(work, old, "frame_pair.xdl", "--emit", "signature", fails=True)
+        require("E_CALL" in legacy and "$packed_width" in legacy, legacy)
+        report["old_query"] = legacy
+        invalid = call(work, exe, HERE / "derived/frame_pair.xdl", "-P", "SIZE=9",
+                       "--emit", "signature", fails=True)
+        require("E_PARAM" in invalid and "SIZE" in invalid, invalid)
+        report["override"] = invalid.replace(str(HERE), ".")
         for name in ("sort", "stream4", "stream17", "mixed"):
             result = report[name] = {}
-            variants = ["generic"] if name == "mixed" else ["inline", "plain", "query", "generic"]
+            variants = ["generic"] if name == "mixed" else ["inline", "plain", "query", "derived", "generic"]
             for variant in variants:
                 out, sig, exports = run(work, exe, name, variant, old)
                 if variant == "inline":
@@ -146,7 +159,7 @@ def main():
                 if variant == "plain":
                     plain = exports
                     require(expected == sig, (name, variant, "external signature changed"))
-                if name != "mixed" and variant in ("query", "generic"):
+                if name != "mixed" and variant in ("query", "derived", "generic"):
                     require(sig == expected and exports == plain, (name, variant, "different outputs"))
                 result[variant] = out
             _, req, *_ = prepare(work, name, "generic")

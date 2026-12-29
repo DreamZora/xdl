@@ -1,0 +1,11 @@
+module frame_mark[K: pos = 4, const SIZE = widened($packed_width(Mark), K)](
+    in take_b: bit, in a: Mark, in b: Mark,
+    in ta: uint[K], in tb: uint[K],
+    out chosen: Mark, out frame: uint[SIZE]
+) {
+    const fn widened(payload: pos, extra: pos) -> pos { return payload + extra }
+    enum Mark { Start, Data, End }
+    let item: Mark = take_b ? b : a
+    drive chosen = item
+    drive frame = cat(pack(item), take_b ? tb : ta)
+}
