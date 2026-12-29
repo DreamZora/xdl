@@ -33,3 +33,19 @@ class PrivatePatch(TestCase):
             (dest / INDEX).write_bytes(index({"files": {COMPANION: "0" * 64}}))
             with self.assertRaisesRegex(ValueError, "metadata"):
                 verify_files(dest, report)
+
+
+class FinalPerformance(TestCase):
+    def test_no_individual_risk_or_unresolved_long_position_in_any_final_run(self):
+        from .__main__ import timing
+        report = read(HERE / SUMMARY)
+        for name in timing.BLOCKS:
+            r = report["performance"]["fixed"][name]
+            self.assertEqual((r["requests"], r["observations"]), (21420, 88381368))
+            for field in ("tail", "peaks", "long_slower", "long_not_faster"):
+                self.assertFalse(r[field], (name, field))
+        combined = report["performance"]["final"]
+        self.assertEqual((combined["per_position"], combined["rank"]), (306, 291))
+        self.assertEqual(set(combined["original"]), set(timing.SEVEN))
+        self.assertFalse(combined["tail"] or combined["peaks"] or combined["counts"])
+        self.assertEqual(report["performance"]["controls_per_run"], [229]*3)

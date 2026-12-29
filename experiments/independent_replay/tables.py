@@ -1,6 +1,7 @@
 """Render the per-operation appendix from audited samples. No timing is performed here."""
 from .report import BLOCKS, complete
 from ..f62verify import SEVEN
+from ..f62verify.report import released
 from ..stage87mixed import CASES
 from ..stage87mixed.__main__ import CPUS, KEYS
 
@@ -24,6 +25,7 @@ def pair(v):
 
 
 def table(report):
+    prior = released()["points"]
     old = report["combined"]
     new = report["final"]
     yield "## 原七项与管道修复前的三项"
@@ -33,10 +35,9 @@ def table(report):
     yield "| CPU | 操作 | 1.0.0 | 修复前 | 1.0.1 |"
     yield "| ---: | --- | ---: | ---: | ---: |"
     for k in dict.fromkeys([*SEVEN, *old["tail"], *new["tail"]]):
-        values = [report["pre_flush_comparison"]["seven"].get(k, {}).get("1.0.0"),
+        values = [prior[k]["wall_p95_ns"],
                   old["points"][k]["wall_p95_ns"], new["points"][k]["wall_p95_ns"]]
-        cells = ["见旧归档" if v is None else
-                 f"**{pair(v)}**" if v["fast"]*100 > base(v)*105 else pair(v) for v in values]
+        cells = [f"**{pair(v)}**" if v["fast"]*100 > base(v)*105 else pair(v) for v in values]
         yield f"| {label(k)} | " + " | ".join(cells) + " |"
     yield ""
     yield "## 每次独立测量中超过 5% 的位置"
