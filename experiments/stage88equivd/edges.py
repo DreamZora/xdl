@@ -69,6 +69,12 @@ def exercise(program, root):
                     rows[fmt]["cells"] > 0 and rows[fmt]["wires"] > 0, fmt)
         words = table["memories"]["cells"]["gates"]["words"]
         require([w["name"] for w in words] == [f"xdl$cells${i}" for i in range(5)], "RAM words")
+        gates = invoke(*args, "--emit", "gates", *extra)
+        require(sha256(gates).hexdigest() == tree["outputs"]["gates"]["sha256"], "gate hash")
+        lines = gates.decode().splitlines()
+        for word in words:
+            require(lines[word["line"] - 1].strip() == "wire width 8 \\" + word["name"],
+                    "incorrect emitted word or line")
         modes["plain" if plain else "comments"] = dict(
             rows=rows, words=words, bytes=len(raw), sha256=sha256(raw).hexdigest())
         maps.append(tree)
