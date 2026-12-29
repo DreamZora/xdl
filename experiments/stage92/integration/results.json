@@ -1,0 +1,252 @@
+{
+  "checks": {
+    "baseline": "601edc18d7797ce8086a593086b0c197fa95315d7f978517cdc372470e66e1eb",
+    "caller": "8121098b022b7947297c861f8807ddb61f6966a81097984aca5e3170aa3fd54e",
+    "candidate": "9f303f4dceeea6708ce8f74a0f3ecb0e37155fffada9639334aeaa9d38876f74",
+    "engines": {
+      "errors": [
+        {
+          "at": {
+            "column": 3,
+            "end_column": 8,
+            "file": "Blend.xdl",
+            "line": 12
+          },
+          "code": "E_CONSTRAINT",
+          "event": null
+        },
+        {
+          "at": {
+            "column": 39,
+            "end_column": 40,
+            "file": "Blend.xdl",
+            "line": 6
+          },
+          "code": "E_PARAM",
+          "event": null
+        },
+        {
+          "at": {
+            "column": 32,
+            "end_column": 41,
+            "file": "Blend.xdl",
+            "line": 23
+          },
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 1,
+            "expected": 0,
+            "index": 8,
+            "inputs": {
+              "advance": 1,
+              "data_in": 5,
+              "mask": 24,
+              "prior": 207,
+              "rst": 0,
+              "valid_in": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "valid_out"
+          }
+        }
+      ],
+      "limits": [
+        {
+          "code": "E_TARGET",
+          "instance": "Blend",
+          "message": "ORC requires a build with --features llvm-orc"
+        },
+        {
+          "code": "E_TARGET",
+          "instance": "Blend.rnd",
+          "message": "LLVM ORC supports values up to 128 bits, got 129 bits"
+        }
+      ],
+      "points": [
+        {
+          "artifacts": "fae12e728f39315153c22b891a1c6478eaa911983bf0ef5964c1cea92eeaf6fc",
+          "notices": [],
+          "params": [
+            10,
+            3,
+            2
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "40cacc25b29f262f16eb7ba0c3f44a142504f1806ed86325bfbe04159c60b4d4"
+        },
+        {
+          "artifacts": "0271b792c22d335e202be4b14a79e0b513c4ddeee6e931fa5b05b70fe07f444c",
+          "notices": [
+            "Blend.pipe"
+          ],
+          "params": [
+            10,
+            3,
+            1
+          ],
+          "reused": [
+            "std$numeric$$XRoundEven$W$10$F$3",
+            "std$bits$$XMaskMerge$W$8"
+          ],
+          "samples": 64,
+          "samples_hash": "fc79dc48e3675c6c3e62ec73a47df03d12430722d4a2533bf123d65176735be2"
+        },
+        {
+          "artifacts": "fa671c045f899a71352b1190ae44c2376f84d90e6c21e9a0bce01be3f894499a",
+          "notices": [
+            "Blend.pipe"
+          ],
+          "params": [
+            10,
+            3,
+            4
+          ],
+          "reused": [
+            "std$numeric$$XRoundEven$W$10$F$3",
+            "std$bits$$XMaskMerge$W$8"
+          ],
+          "samples": 64,
+          "samples_hash": "51b2cf1d615120af0901cfcd4deeda62e85fce6ff68ffc369008b1caaafb7d04"
+        },
+        {
+          "artifacts": "e72ca147816c15e64f2e189262f5c7d76b76d65ac2e95c89124f694b05adcfc0",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            11,
+            3,
+            4
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "c157008de586954a8d63ab7ad9e62f4d9bad1e17d83a6f30d4a2db526868f01b"
+        },
+        {
+          "artifacts": "11be5d9e0e2e23978febdc4761441f31cd6198d0b59e252c6e59ecb601bbf0cb",
+          "notices": [
+            "Blend.rnd",
+            "Blend.pipe"
+          ],
+          "params": [
+            11,
+            4,
+            4
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "e5236d8527cd72459ca975d3e04e6827ea1dec1ce13cc040cdb24f93cafe1098"
+        },
+        {
+          "artifacts": "91ec0813aef21940b14e95818c3fc5d0deba85baa03d8666318496c8c1716238",
+          "notices": [
+            "Blend.rnd",
+            "Blend.mix",
+            "Blend.pipe"
+          ],
+          "params": [
+            2,
+            1,
+            1
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "88d8626de39ecfc1a33f4646c04f60ddcc0b88df92896efb7e1e8a53d5060e27"
+        },
+        {
+          "artifacts": "fae12e728f39315153c22b891a1c6478eaa911983bf0ef5964c1cea92eeaf6fc",
+          "notices": [],
+          "params": [
+            10,
+            3,
+            2
+          ],
+          "reused": [],
+          "samples": 64,
+          "samples_hash": "40cacc25b29f262f16eb7ba0c3f44a142504f1806ed86325bfbe04159c60b4d4"
+        }
+      ],
+      "wide_trace": "8d59f83b36bf049b53b08b00ac2f85ff055198963591ee179ce438ed733b093c"
+    },
+    "imports": {
+      "modes": [
+        "root",
+        "map",
+        "lib"
+      ],
+      "rejected": [
+        "E_IMPORT",
+        "E_LIBRARY",
+        "E_LIBRARY"
+      ],
+      "signature": "603521a363692430eea8ce431ad08513f56e728c3a4e1d1849fd7f221acf9744"
+    },
+    "migration": {
+      "after": {
+        "definitions": [
+          "LimitStage",
+          "std$flow$$XStored$W$9",
+          "std$numeric$$XExtend$W$8$E$3",
+          "std$numeric$$XNarrow$W$9$N$8"
+        ],
+        "imports": [
+          "stdlib/std/XExtend.xdl",
+          "stdlib/std/XNarrow.xdl",
+          "stdlib/std/XRoundEven.xdl",
+          "stdlib/std/XStored.xdl",
+          "stdlib/std/flow.xdl",
+          "stdlib/std/numeric.xdl"
+        ],
+        "key": "ea909112473de759076a2b73d4f632b9d2611b0fd941669fc72512dad5a7544e",
+        "lock": "e47e11a2e4f75af2abdc9bc917861ffba4e6a8cdfafa671ac51b45fdb39e5a7d",
+        "outputs": {
+          "gates": "11740a20f4a811b22d6a52de85d418b15b6936605b762cf36049908a255ef43c",
+          "ir": "cc1502421b527ea1359369b16383656fa344f7881b96bcdf467b4edd81391772",
+          "netmap": "16866e584e5382974ff86ca716af657982743ca00d92dc8076195658bfffdbba",
+          "rtlil": "de84078e510f3e7f6d98f570513f9db47ff835676b562dbe08b3ddc7172c13dc",
+          "signature": "d6cd509e39e772531195934c690de638e93fd281662f58f75b4d49c8c58cd849",
+          "sv": "6aeda3e6b1fec4a630c4838dcb6d455d2fe95f22b1f89f5bdcf29f469955c7cf",
+          "v": "059dd2500971317e3d272131116ac6b5e4e98ff8caa9ddc86714b5a3f188e83d"
+        },
+        "trace": "2ad35cc0c9e4d5f062ce4c649514b9792cb9085f9e0ca81e28a5115f56f33fea"
+      },
+      "before": {
+        "definitions": [
+          "LimitStage",
+          "std$flow$$XStored$W$9",
+          "std$numeric$$XExtend$W$8$E$3",
+          "std$numeric$$XNarrow$W$9$N$8"
+        ],
+        "imports": [
+          "stdlib/std/XExtend.xdl",
+          "stdlib/std/XNarrow.xdl",
+          "stdlib/std/XStored.xdl",
+          "stdlib/std/flow.xdl",
+          "stdlib/std/numeric.xdl"
+        ],
+        "key": "8560e2b5eef27fd96e051e4649d34c87a7944b065f00982411d792e765b756e4",
+        "lock": "5ca18dfc52012038701332586d4d08111f9e05595f9e9c05e50a1a414974e61c",
+        "outputs": {
+          "gates": "11740a20f4a811b22d6a52de85d418b15b6936605b762cf36049908a255ef43c",
+          "ir": "cc1502421b527ea1359369b16383656fa344f7881b96bcdf467b4edd81391772",
+          "netmap": "16866e584e5382974ff86ca716af657982743ca00d92dc8076195658bfffdbba",
+          "rtlil": "de84078e510f3e7f6d98f570513f9db47ff835676b562dbe08b3ddc7172c13dc",
+          "signature": "d6cd509e39e772531195934c690de638e93fd281662f58f75b4d49c8c58cd849",
+          "sv": "6aeda3e6b1fec4a630c4838dcb6d455d2fe95f22b1f89f5bdcf29f469955c7cf",
+          "v": "059dd2500971317e3d272131116ac6b5e4e98ff8caa9ddc86714b5a3f188e83d"
+        },
+        "trace": "2ad35cc0c9e4d5f062ce4c649514b9792cb9085f9e0ca81e28a5115f56f33fea"
+      },
+      "rollback": true,
+      "stale_rejections": 8
+    }
+  },
+  "programs": {
+    "compiler": "665d8a113b1c71ef988eb7d75f81fde9f7f0fb46b40ec4e7d70d7abc9e4d197e",
+    "jit": "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d"
+  }
+}

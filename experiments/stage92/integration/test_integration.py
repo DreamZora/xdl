@@ -45,3 +45,36 @@ class OracleTests(unittest.TestCase):
             self.assertIsNone(expected(sequence, 'interpreter')[0]['before'])
         src = (HERE / 'Blend.xdl').read_text()
         self.assertNotEqual(mutate(src), src)
+
+
+class AuditTests(unittest.TestCase):
+    def test_locked_comparisons(self):
+        import json
+        from xdl_tools.project import digest
+        from . import BASE
+        from .check import FROZEN, fingerprint, uncovered
+
+        archive = json.loads((HERE / 'results.json').read_text())
+        self.assertNotEqual(archive['programs']['compiler'], archive['programs']['jit'])
+        report = archive['checks']
+        self.assertEqual((report['baseline'], report['candidate']), (BASE, FROZEN))
+        self.assertEqual(report['caller'], digest(HERE / 'Blend.xdl'))
+        old, new = (report['migration'][name] for name in ('before', 'after'))
+        self.assertEqual(new['outputs'], old['outputs'])
+        self.assertEqual(new['trace'], old['trace'])
+        self.assertNotEqual(new['lock'], old['lock'])
+        self.assertNotEqual(new['key'], old['key'])
+        self.assertEqual(set(new['imports']) - set(old['imports']), {'stdlib/std/XRoundEven.xdl'})
+        self.assertEqual(report['migration']['stale_rejections'], 8)
+        self.assertTrue(report['migration']['rollback'])
+        self.assertEqual(report['imports']['rejected'], ['E_IMPORT', 'E_LIBRARY', 'E_LIBRARY'])
+        run = report['engines']
+        self.assertEqual([v['code'] for v in run['limits']], ['E_TARGET'] * 2)
+        self.assertEqual([v['code'] for v in run['errors']], ['E_CONSTRAINT', 'E_PARAM', 'E_MISMATCH'])
+        self.assertEqual(run['errors'][-1]['event']['index'], 8)
+        self.assertEqual([len(s['reused']) for s in run['points']], [0, 2, 2, 0, 0, 0, 0])
+        for point, row in zip((*POINTS, POINTS[0]), run['points'], strict=True):
+            self.assertEqual(row['samples_hash'], fingerprint(expected(list(rows(*point)), 'interpreter')[:-1]))
+            self.assertEqual(row['notices'], uncovered(point))
+            self.assertEqual(row['params'], list(point))
+        self.assertEqual(run['wide_trace'], fingerprint(expected(list(rows(*WIDE)), 'interpreter')))
