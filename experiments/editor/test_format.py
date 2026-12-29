@@ -34,6 +34,16 @@ class Layout(unittest.TestCase):
         self.assertEqual(format_text(source), expected)
         self.assertEqual(format_text(expected), expected)
 
+    def test_constant_calls_are_one_token(self):
+        raw = ("const W=$bits($ceil_div(N,8)-1)\r\n"
+               "const H=N/(2*$floor_div(N,4))// $bits stays here\r\n")
+        expected = ("const W = $bits($ceil_div(N, 8) - 1)\r\n"
+                    "const H = N / (2 * $floor_div(N, 4)) // $bits stays here\r\n")
+        self.assertEqual(format_text(raw), expected)
+        self.assertEqual(format_text(expected), expected)
+        # Never turn an invalid separated sigil into a valid call.
+        self.assertEqual(format_text("let x=$ bits(1)"), "let x = $ bits(1)")
+
     def test_examples(self):
         paths = sorted(p for p in Path("examples").rglob("*.xdl")
                        if p.name not in {"step.xdl", "clocked.xdl"})
