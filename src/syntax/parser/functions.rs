@@ -48,6 +48,33 @@ impl Parser<'_> {
         Ok(kind)
     }
 
+    // A list is not an ordinary scalar operand. Keep the element expressions
+    // intact so layout dependencies and per-specialization errors retain spans.
+    pub(super) fn const_initializer(&mut self) -> Result<Expr> {
+        let at = self.here().at;
+        if !self.eat("[") {
+            return self.expr();
+        }
+        let mut values = Vec::new();
+        loop {
+            if self.here().text == "]" {
+                return Err(self.expected("E_SYNTAX", "a constant list element"));
+            }
+            if values.len() == 65536 {
+                return Err(self.expected("E_LIMIT", "at most 65536 constant list elements"));
+            }
+            values.push(self.expr()?);
+            if !self.eat(",") {
+                break;
+            }
+        }
+        self.need("]")?;
+        Ok(Expr {
+            at,
+            kind: ExprKind::Call(crate::syntax::LIST_LITERAL.into(), values),
+        })
+    }
+
     pub(super) fn constants(&mut self) -> Result<Vec<(Name, Expr)>> {
         let mut constants = vec![];
         while self.eat("const") {
@@ -75,7 +102,7 @@ impl Parser<'_> {
             } else {
                 let name = self.name()?;
                 self.need("=")?;
-                constants.push((name, self.expr()?));
+                constants.push((name, self.const_initializer()?));
             }
         }
         Ok(constants)

@@ -145,7 +145,7 @@ impl Builder {
                 "name conflicts with data type",
             ));
         }
-        if self.constants.contains_key(&name.text) {
+        if self.constants.contains_key(&name.text) || self.lists.contains_key(&name.text) {
             return Err(Error::new(
                 name.at,
                 "E_DUP",

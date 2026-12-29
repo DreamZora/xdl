@@ -11,6 +11,7 @@ mod functions;
 pub(crate) mod generate;
 mod instances;
 mod layout_order;
+mod lists;
 mod memory;
 #[cfg(feature = "word-ops")]
 mod word_ops;
@@ -46,6 +47,7 @@ pub(crate) struct Builder {
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
+    lists: BTreeMap<String, lists::List>,
     // A local callable owns its bare name throughout the module, including
     // header expressions evaluated before function templates are built.
     callables: BTreeSet<String>,
@@ -163,6 +165,7 @@ impl Builder {
             images: Default::default(),
             names: BTreeMap::new(),
             constants: BTreeMap::new(),
+            lists: BTreeMap::new(),
             callables: BTreeSet::new(),
             program: None,
             meter: Default::default(),
@@ -252,8 +255,13 @@ impl Builder {
         // Computing a layout can require body constants. Keep their values
         // out of the public header scope, even for nested width expressions.
         let mut body_constants = Vec::new();
+        let mut body_lists = Vec::new();
         if ordered {
             for (name, _) in &m.constants {
+                if let Some(pair) = self.lists.remove_entry(&name.text) {
+                    body_lists.push(pair);
+                    continue;
+                }
                 body_constants.push(
                     self.constants
                         .remove_entry(&name.text)
@@ -293,6 +301,7 @@ impl Builder {
             }
             if ordered {
                 self.constants.extend(body_constants);
+                self.lists.extend(body_lists);
             } else {
                 self.define_constants(&m.constants)?;
             }
@@ -366,6 +375,12 @@ impl Builder {
     fn define_constants(&mut self, items: &[(Name, Expr)]) -> Result<()> {
         for (name, expr) in items {
             self.declare(name)?;
+            if let syntax::ExprKind::Call(tag, entries) = &expr.kind {
+                if tag == syntax::LIST_LITERAL {
+                    self.define_list(name, entries)?;
+                    continue;
+                }
+            }
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }

@@ -7,8 +7,15 @@ mod parser;
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
+// Only a const initializer can create this internal tag, never a source call.
+pub(crate) const LIST_LITERAL: &str = "$list";
+
+pub(crate) fn list_builtin(name: &str) -> bool {
+    matches!(name, "$len" | "$at" | "$sum" | "$offset")
+}
+
 pub(crate) fn constant_builtin(name: &str) -> bool {
-    matches!(name, "$uint_bits" | "$bits" | "$floor_div" | "$ceil_div")
+    list_builtin(name) || matches!(name, "$uint_bits" | "$bits" | "$floor_div" | "$ceil_div")
 }
 
 #[derive(Debug, Clone)]

@@ -2,7 +2,7 @@
 //! Validate every declaration once and flatten nested expressions before use.
 mod check;
 mod limits;
-pub(super) use limits::literal;
+pub(super) use limits::{display, literal};
 
 use super::*;
 use crate::syntax::{ConstType, ExprKind};

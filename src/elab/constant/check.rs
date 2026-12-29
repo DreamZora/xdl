@@ -208,6 +208,8 @@ impl<'a> Body<'a> {
                         kind(self.expr(arg)?, *want == Bool, arg.at)?;
                     }
                     (Call(id), target.output)
+                } else if syntax::list_builtin(name) {
+                    return Err(Error::new(at, "E_CONST", "const fn cannot capture a constant list; pass the projected number instead"));
                 } else if self.names.contains(name)
                     || matches!(
                         name.as_str(),

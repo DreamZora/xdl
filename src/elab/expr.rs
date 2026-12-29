@@ -88,6 +88,7 @@ impl Builder {
                     format!("{name} is a named variant, use the enum type for this destination"),
                 ))
             }
+            ExprKind::Ref(name) if self.lists.contains_key(name) => Err(lists::need_scalar(name, at)),
             ExprKind::Ref(name) => self.constants.get(name).cloned().ok_or_else(|| {
                 if self.index.contains_key(name) {
                     Error::new(
@@ -103,6 +104,9 @@ impl Builder {
                 let (x, y) = (self.natural(a)?, self.natural(b)?);
                 self.meter
                     .arithmetic(constant::Arithmetic::from_token(op).unwrap(), x, y, at)
+            }
+            ExprKind::Call(name, args) if syntax::list_builtin(name) => {
+                self.query_list(name, args, at)
             }
             ExprKind::Call(name, args) if self.const_id(name).is_some() => {
                 self.const_invoke(self.const_id(name).unwrap(), args, at, false)
@@ -200,6 +204,9 @@ impl Builder {
             ExprKind::Ref(name) => {
                 if let Some(n) = self.constants.get(name) {
                     return Ok(Value::Natural(n.clone(), at));
+                }
+                if self.lists.contains_key(name) {
+                    return Err(lists::need_scalar(name, at));
                 }
                 #[cfg(feature = "named-data")]
                 if !self.types.is_empty() || !self.design.layouts.is_empty() {

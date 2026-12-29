@@ -176,8 +176,11 @@ impl<'a> Parser<'a> {
                     self.need("pos")?;
                 }
                 self.need("=")?;
-                let entries = if is_const { &mut derived } else { &mut params };
-                entries.push((param, self.expr()?));
+                if is_const {
+                    derived.push((param, self.const_initializer()?));
+                } else {
+                    params.push((param, self.expr()?));
+                }
                 if !self.eat(",") {
                     break;
                 }
@@ -843,7 +846,7 @@ impl<'a> Parser<'a> {
                 if !super::constant_builtin(token.text) {
                     return Err(self.expected(
                         "E_CALL",
-                        "$uint_bits, $bits, $packed_width, $floor_div or $ceil_div",
+                        "$uint_bits, $bits, $packed_width, $floor_div, $ceil_div, $len, $at, $sum or $offset",
                     ));
                 }
                 if self.tokens[1].text != "(" {
