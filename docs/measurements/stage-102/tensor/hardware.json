@@ -1,0 +1,151 @@
+{
+  "narrow": {
+    "hardware": {
+      "gates": {
+        "bytes": 1978262,
+        "cells": {
+          "$_AND_": 2648,
+          "$_DFFE_PP_": 4992,
+          "$_MUX_": 9358,
+          "$_NOT_": 474,
+          "$_OR_": 62,
+          "$_SDFFE_PP0P_": 976,
+          "$_SDFF_PP0_": 185,
+          "$_XOR_": 5021
+        },
+        "flops": 6153,
+        "mapped_cells": 23716,
+        "mapped_samples": 265,
+        "raw_samples": 265
+      },
+      "rtlil": {
+        "bytes": 54110,
+        "cells": {
+          "$_AND_": 9515,
+          "$_DFFE_PP_": 4992,
+          "$_MUX_": 7234,
+          "$_NOT_": 74,
+          "$_OR_": 3563,
+          "$_SDFFE_PP0P_": 976,
+          "$_SDFF_PP0_": 185,
+          "$_XOR_": 6131
+        },
+        "flops": 6153,
+        "mapped_cells": 32670,
+        "mapped_samples": 265,
+        "raw_samples": 265
+      },
+      "sv": {
+        "bytes": 15484,
+        "cells": {
+          "$_AND_": 9527,
+          "$_DFFE_PP_": 4992,
+          "$_MUX_": 7234,
+          "$_NOT_": 74,
+          "$_OR_": 3565,
+          "$_SDFFE_PP0P_": 976,
+          "$_SDFF_PP0_": 185,
+          "$_XOR_": 6143
+        },
+        "flops": 6153,
+        "mapped_cells": 32696,
+        "mapped_samples": 265,
+        "raw_samples": 265
+      },
+      "v": {
+        "bytes": 20256,
+        "cells": {
+          "$_AND_": 9515,
+          "$_DFFE_PP_": 4992,
+          "$_MUX_": 7234,
+          "$_NOT_": 74,
+          "$_OR_": 3563,
+          "$_SDFFE_PP0P_": 976,
+          "$_SDFF_PP0_": 185,
+          "$_XOR_": 6131
+        },
+        "flops": 6153,
+        "mapped_cells": 32670,
+        "mapped_samples": 265,
+        "raw_samples": 265
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "wide": {
+    "hardware": {
+      "gates": {
+        "bytes": 2478715,
+        "cells": {
+          "$_AND_": 4711,
+          "$_DFFE_PP_": 13056,
+          "$_MUX_": 21441,
+          "$_NOT_": 868,
+          "$_OR_": 99,
+          "$_SDFFE_PP0P_": 1810,
+          "$_SDFF_PP0_": 495,
+          "$_XOR_": 9365
+        },
+        "flops": 15361,
+        "mapped_cells": 51845,
+        "mapped_samples": 531,
+        "raw_samples": 531
+      },
+      "rtlil": {
+        "bytes": 66223,
+        "cells": {
+          "$_AND_": 17744,
+          "$_DFFE_PP_": 13056,
+          "$_MUX_": 17107,
+          "$_NOT_": 95,
+          "$_OR_": 6636,
+          "$_SDFFE_PP0P_": 1810,
+          "$_SDFF_PP0_": 495,
+          "$_XOR_": 11437
+        },
+        "flops": 15361,
+        "mapped_cells": 68380,
+        "mapped_samples": 531,
+        "raw_samples": 531
+      },
+      "sv": {
+        "bytes": 19175,
+        "cells": {
+          "$_AND_": 17757,
+          "$_DFFE_PP_": 13056,
+          "$_MUX_": 17107,
+          "$_NOT_": 95,
+          "$_OR_": 6640,
+          "$_SDFFE_PP0P_": 1810,
+          "$_SDFF_PP0_": 495,
+          "$_XOR_": 11452
+        },
+        "flops": 15361,
+        "mapped_cells": 68412,
+        "mapped_samples": 531,
+        "raw_samples": 531
+      },
+      "v": {
+        "bytes": 25579,
+        "cells": {
+          "$_AND_": 17744,
+          "$_DFFE_PP_": 13056,
+          "$_MUX_": 17107,
+          "$_NOT_": 95,
+          "$_OR_": 6636,
+          "$_SDFFE_PP0P_": 1810,
+          "$_SDFF_PP0_": 495,
+          "$_XOR_": 11437
+        },
+        "flops": 15361,
+        "mapped_cells": 68380,
+        "mapped_samples": 531,
+        "raw_samples": 531
+      }
+    }
+  }
+}

@@ -21,8 +21,10 @@ def replay(compiler, suite):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             args = prepare(directory, compiler, job)
-            stats = dict(params=job.params, ir=census(directory, args, job, case))
+            stats = {}
             if suite != "hardware":
+                stats["params"] = job.params
+                stats["ir"] = census(directory, args, job, case)
                 stats["simulation"] = simulate(directory, args, job, case, compare_image=n5)
             if not n5:
                 paths = export(directory, args)
