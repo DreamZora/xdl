@@ -1,7 +1,6 @@
 mod channels;
 #[cfg(feature = "named-data")]
 mod data;
-#[cfg(feature = "pure-functions")]
 mod functions;
 #[cfg(feature = "static-generate")]
 mod generate;
@@ -52,6 +51,7 @@ struct Parser<'a> {
     // them into Module. No second symbol table or speculative parsing.
     #[cfg(feature = "named-data")]
     data: Vec<super::DataDecl>,
+    const_functions: Vec<super::ConstFunction>,
     #[cfg(feature = "pure-functions")]
     functions: Vec<super::Function>,
     #[cfg(all(feature = "named-data", feature = "pure-functions"))]
@@ -67,6 +67,7 @@ impl<'a> Parser<'a> {
             type_names: Default::default(),
             #[cfg(feature = "named-data")]
             data: Vec::new(),
+            const_functions: Vec::new(),
             #[cfg(feature = "pure-functions")]
             functions: Vec::new(),
             #[cfg(all(feature = "named-data", feature = "pure-functions"))]
@@ -202,7 +203,7 @@ impl<'a> Parser<'a> {
             verified.push(self.verified_group()?);
         }
         self.need("{")?;
-        let constants = self.equations("const")?;
+        let constants = self.constants()?;
         #[cfg(feature = "named-data")]
         self.data_types()?;
         #[cfg(feature = "interfaces")]
@@ -294,6 +295,7 @@ impl<'a> Parser<'a> {
             constraints,
             verified,
             constants,
+            const_functions: self.const_functions,
             #[cfg(feature = "pure-functions")]
             functions: self.functions,
             timing,

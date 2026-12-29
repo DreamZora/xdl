@@ -282,6 +282,22 @@ pub struct Function {
     pub result: Expr,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConstType {
+    Nat,
+    Pos,
+    Bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct ConstFunction {
+    pub name: Name,
+    pub inputs: Vec<(Name, ConstType)>,
+    pub output: ConstType,
+    pub locals: Vec<(Name, Expr)>,
+    pub result: Expr,
+}
+
 #[derive(Debug, Clone)]
 pub struct Module {
     #[cfg(feature = "named-data")]
@@ -301,6 +317,7 @@ pub struct Module {
     /// of parameter-to-literal comparisons, separate from mandatory constraints.
     pub verified: Vec<Vec<Expr>>,
     pub constants: Vec<(Name, Expr)>,
+    pub const_functions: Vec<ConstFunction>,
     #[cfg(feature = "pure-functions")]
     pub functions: Vec<Function>,
     pub timing: Vec<Timing>,

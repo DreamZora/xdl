@@ -1,5 +1,5 @@
 use super::{check_depth, Binding, Error, Expr, ExprKind, Parser, Result, Token};
-use crate::syntax::{Generate, INDEXED};
+use crate::syntax::{ConstType, Generate, INDEXED};
 
 const NESTING: usize = 16;
 
@@ -26,12 +26,21 @@ impl Parser<'_> {
             Generate::For(index, count, body(self)?)
         } else {
             let guard = self.expr()?;
-            if !matches!(&guard.kind,ExprKind::Binary(op,_,_) if matches!(op.as_str(), "=="|"!="|"<"|"<="|">"|">="))
-            {
+            let boolean = match &guard.kind {
+                ExprKind::Binary(op, _, _) => {
+                    matches!(op.as_str(), "==" | "!=" | "<" | "<=" | ">" | ">=")
+                }
+                ExprKind::Call(name, _) => self
+                    .const_functions
+                    .iter()
+                    .any(|f| f.name.text == *name && f.output == ConstType::Bool),
+                _ => false,
+            };
+            if !boolean {
                 return Err(Error::new(
                     guard.at,
                     "E_CONST",
-                    "static if needs a comparison of natural numbers",
+                    "static if needs a comparison of natural numbers or a bool const fn call",
                 ));
             }
             let yes = body(self)?;
