@@ -1,0 +1,1175 @@
+{
+  "cases": {
+    "frame-explicit-1": {
+      "caller": "d0bc1af9a3ba09b1d9184ee2f388c5fadcab908498216f5003bd458ef045e4a1",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 0,
+      "notice": false,
+      "orc": 400,
+      "params": {
+        "N": 1
+      },
+      "state_bits": 28,
+      "vectors": "0bc4ae8e50d130b3bd0c6c05c452a783f745d3e456a925f12f8faee3d2d2f5fe"
+    },
+    "frame-explicit-2": {
+      "caller": "d0bc1af9a3ba09b1d9184ee2f388c5fadcab908498216f5003bd458ef045e4a1",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 0,
+      "notice": false,
+      "orc": 400,
+      "params": {
+        "N": 2
+      },
+      "state_bits": 28,
+      "vectors": "1d88b839c002899039b38318e26d9bc858fd8394e6193f85835dc286c12e0e32"
+    },
+    "frame-explicit-3": {
+      "caller": "d0bc1af9a3ba09b1d9184ee2f388c5fadcab908498216f5003bd458ef045e4a1",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 0,
+      "notice": false,
+      "orc": 400,
+      "params": {
+        "N": 3
+      },
+      "state_bits": 28,
+      "vectors": "32e642c1f4ad3c714da066e3db59b5d50aff99b27f99c7571fb0da68225435e0"
+    },
+    "frame-explicit-4": {
+      "caller": "d0bc1af9a3ba09b1d9184ee2f388c5fadcab908498216f5003bd458ef045e4a1",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 0,
+      "notice": false,
+      "orc": 400,
+      "params": {
+        "N": 4
+      },
+      "state_bits": 28,
+      "vectors": "3f572309b7bf6ecd0c454f1ad77b7579ab1b4b7a8f9ae70043f7b159bd5addd6"
+    },
+    "frame-generated-1": {
+      "caller": "7b9dd560b5537e4200094c67cd19f1d8e4f3c9a955629ef6d1e2b91ec053547a",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 1,
+      "mapped": [
+        "delay$gen$0"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 1
+      },
+      "state_bits": 10,
+      "vectors": "0bc4ae8e50d130b3bd0c6c05c452a783f745d3e456a925f12f8faee3d2d2f5fe"
+    },
+    "frame-generated-2": {
+      "caller": "7b9dd560b5537e4200094c67cd19f1d8e4f3c9a955629ef6d1e2b91ec053547a",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 2,
+      "mapped": [
+        "delay$gen$0",
+        "delay$gen$1"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 2
+      },
+      "state_bits": 16,
+      "vectors": "1d88b839c002899039b38318e26d9bc858fd8394e6193f85835dc286c12e0e32"
+    },
+    "frame-generated-3": {
+      "caller": "7b9dd560b5537e4200094c67cd19f1d8e4f3c9a955629ef6d1e2b91ec053547a",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 25,
+          "depth": 4,
+          "flops": 22
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 3,
+      "mapped": [
+        "delay$gen$0",
+        "delay$gen$1",
+        "delay$gen$2"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 3
+      },
+      "state_bits": 22,
+      "vectors": "32e642c1f4ad3c714da066e3db59b5d50aff99b27f99c7571fb0da68225435e0"
+    },
+    "frame-generated-4": {
+      "caller": "7b9dd560b5537e4200094c67cd19f1d8e4f3c9a955629ef6d1e2b91ec053547a",
+      "caller_lines": 28,
+      "costs": {
+        "gates": {
+          "combinational": 30,
+          "depth": 4,
+          "flops": 28
+        },
+        "rtlil": {
+          "combinational": 30,
+          "depth": 4,
+          "flops": 28
+        },
+        "sv": {
+          "combinational": 30,
+          "depth": 4,
+          "flops": 28
+        },
+        "v": {
+          "combinational": 30,
+          "depth": 4,
+          "flops": 28
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 4,
+      "mapped": [
+        "delay$gen$0",
+        "delay$gen$1",
+        "delay$gen$2",
+        "delay$gen$3"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 4
+      },
+      "state_bits": 28,
+      "vectors": "3f572309b7bf6ecd0c454f1ad77b7579ab1b4b7a8f9ae70043f7b159bd5addd6"
+    },
+    "frame-packed-1": {
+      "caller": "b3120d0eaa64a6abb2a784af4b25a499786cfb9650527c3b566d329bedbd5649",
+      "caller_lines": 19,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 10
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 3,
+        "delivered": 181,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 1,
+      "mapped": [
+        "delay"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 1
+      },
+      "state_bits": 10,
+      "vectors": "0bc4ae8e50d130b3bd0c6c05c452a783f745d3e456a925f12f8faee3d2d2f5fe"
+    },
+    "frame-packed-2": {
+      "caller": "b3120d0eaa64a6abb2a784af4b25a499786cfb9650527c3b566d329bedbd5649",
+      "caller_lines": 19,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 169,
+        "bubbles": 42,
+        "cancelled": 6,
+        "delivered": 179,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 1,
+      "mapped": [
+        "delay"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 2
+      },
+      "state_bits": 16,
+      "vectors": "1d88b839c002899039b38318e26d9bc858fd8394e6193f85835dc286c12e0e32"
+    },
+    "frame-packed-3": {
+      "caller": "b3120d0eaa64a6abb2a784af4b25a499786cfb9650527c3b566d329bedbd5649",
+      "caller_lines": 19,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 22
+        }
+      },
+      "counts": {
+        "accepted": 185,
+        "blocked": 168,
+        "bubbles": 43,
+        "cancelled": 9,
+        "delivered": 176,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 1,
+      "mapped": [
+        "delay"
+      ],
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 3
+      },
+      "state_bits": 22,
+      "vectors": "32e642c1f4ad3c714da066e3db59b5d50aff99b27f99c7571fb0da68225435e0"
+    },
+    "frame-packed-4": {
+      "caller": "b3120d0eaa64a6abb2a784af4b25a499786cfb9650527c3b566d329bedbd5649",
+      "caller_lines": 19,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "rtlil": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "sv": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        },
+        "v": {
+          "combinational": 15,
+          "depth": 4,
+          "flops": 28
+        }
+      },
+      "counts": {
+        "accepted": 184,
+        "blocked": 168,
+        "bubbles": 44,
+        "cancelled": 11,
+        "delivered": 173,
+        "reset_stalled": 1,
+        "wraps": 4
+      },
+      "deps": {},
+      "events": 1600,
+      "instances": 1,
+      "mapped": [
+        "delay"
+      ],
+      "mutation": {
+        "message": "E_MISMATCH: sample 7 phase=after signal=tag expected=16 actual=1",
+        "pins": {
+          "ready_in": {
+            "bits": 147,
+            "events": 147,
+            "expected": "0",
+            "first": 150,
+            "observed": "1"
+          },
+          "tag": {
+            "bits": 3284,
+            "events": 1408,
+            "expected": "10000",
+            "first": 26,
+            "observed": "00001"
+          },
+          "valid_out": {
+            "bits": 300,
+            "events": 300,
+            "expected": "1",
+            "first": 150,
+            "observed": "0"
+          }
+        }
+      },
+      "notice": true,
+      "orc": 400,
+      "params": {
+        "N": 4
+      },
+      "state_bits": 28,
+      "vectors": "3f572309b7bf6ecd0c454f1ad77b7579ab1b4b7a8f9ae70043f7b159bd5addd6"
+    },
+    "probe-1-1": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 2
+        }
+      },
+      "counts": {
+        "accepted": 40,
+        "cancelled": 0,
+        "stalls": 16,
+        "visible": 40
+      },
+      "deps": {},
+      "events": 512,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 256,
+      "params": {
+        "N": 1,
+        "W": 1
+      },
+      "state_bits": 2,
+      "vectors": "2a3da24216991c045dd4fec645d672e27d80467d041e31132179b5378b6405aa"
+    },
+    "probe-1-2": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        }
+      },
+      "counts": {
+        "accepted": 288,
+        "cancelled": 64,
+        "stalls": 64,
+        "visible": 224
+      },
+      "deps": {},
+      "events": 3072,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 1536,
+      "params": {
+        "N": 2,
+        "W": 1
+      },
+      "state_bits": 4,
+      "vectors": "3610cd5cad406d256dc8b16b561e539bf510271a0c8b903b8f5215a927da38d2"
+    },
+    "probe-1-3": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        }
+      },
+      "counts": {
+        "accepted": 1664,
+        "cancelled": 512,
+        "stalls": 256,
+        "visible": 1152
+      },
+      "deps": {},
+      "events": 16384,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 8192,
+      "params": {
+        "N": 3,
+        "W": 1
+      },
+      "state_bits": 6,
+      "vectors": "e65a839894f5e6ba94b73408440b37580e04ca08d01a3218545bafcd7a122ca4"
+    },
+    "probe-3-5": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 1,
+          "flops": 20
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 1,
+          "flops": 20
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 1,
+          "flops": 20
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 1,
+          "flops": 20
+        }
+      },
+      "counts": {
+        "accepted": 9,
+        "cancelled": 4,
+        "stalls": 6,
+        "visible": 5
+      },
+      "deps": {},
+      "events": 44,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": 22,
+      "params": {
+        "N": 5,
+        "W": 3
+      },
+      "state_bits": 20,
+      "vectors": "a58357ca9f2757dfb3e6732038d1e0bd560de6036c4d9627fc0f8e057b6c8c88"
+    },
+    "probe-65-2": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 132
+        },
+        "rtlil": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 132
+        },
+        "sv": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 132
+        },
+        "v": {
+          "combinational": 65,
+          "depth": 1,
+          "flops": 132
+        }
+      },
+      "counts": {
+        "accepted": 68,
+        "cancelled": 1,
+        "stalls": 46,
+        "visible": 67
+      },
+      "deps": {},
+      "events": 236,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "notice": true,
+      "orc": "E_TARGET: 132 > 128",
+      "params": {
+        "N": 2,
+        "W": 65
+      },
+      "state_bits": 132,
+      "vectors": "0d0cb408d6ac22a93962639c7672fd23d43d0acf3315acc6f279afdad5481ee0"
+    },
+    "probe-8-2": {
+      "caller": "6e321701faef0c9c064bb1ba243dfe223f261a5b077d32cb49d58ca3cc9142ae",
+      "caller_lines": 12,
+      "costs": {
+        "gates": {
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18
+        },
+        "rtlil": {
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18
+        },
+        "sv": {
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18
+        },
+        "v": {
+          "combinational": 8,
+          "depth": 1,
+          "flops": 18
+        }
+      },
+      "counts": {
+        "accepted": 11,
+        "cancelled": 1,
+        "stalls": 8,
+        "visible": 10
+      },
+      "deps": {},
+      "events": 46,
+      "instances": 1,
+      "mapped": [
+        "line"
+      ],
+      "mutation": {
+        "message": "E_MISMATCH: sample 4 phase=after signal=valid_out expected=0 actual=1",
+        "pins": {
+          "data_out": {
+            "bits": 72,
+            "events": 16,
+            "expected": "00000000",
+            "first": 8,
+            "observed": "00000001"
+          },
+          "valid_out": {
+            "bits": 4,
+            "events": 4,
+            "expected": "0",
+            "first": 8,
+            "observed": "1"
+          }
+        }
+      },
+      "notice": false,
+      "orc": 23,
+      "params": {
+        "N": 2,
+        "W": 8
+      },
+      "state_bits": 18,
+      "vectors": "8914db855dcc7c212b5b4c5dca535fc7c5fe1f064683b2be38b207cf16834e4c"
+    },
+    "sort-direct": {
+      "caller": "ecd298ed1511401821924feabf1a054e7b2d9e8ec4afbf87daa7f59ebcadab6a",
+      "caller_lines": 114,
+      "costs": {
+        "gates": {
+          "combinational": 1128,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1615,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1613,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1613,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "counts": {
+        "accepted": 613,
+        "binary_patterns": 511,
+        "bubbles": 35,
+        "delivered": 611,
+        "flushed": 2,
+        "full_rate": 514,
+        "lengths": {
+          "0": 16,
+          "1": 10,
+          "2": 15,
+          "3": 17,
+          "4": 25,
+          "5": 41,
+          "6": 78,
+          "7": 143,
+          "8": 268
+        }
+      },
+      "deps": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0"
+      },
+      "events": 1300,
+      "instances": 33,
+      "mapped": [
+        "length"
+      ],
+      "notice": true,
+      "orc": 650,
+      "params": {},
+      "state_bits": 303,
+      "vectors": "5cc1d4fc067232ff758e0aff84a0b3eeaddf7d6b5f2a01513e744420f8d51fcc"
+    },
+    "sort-explicit": {
+      "caller": "d690c575e4b3ade2c79650f6283b2eb9dfca77c6d8bda9db77a85c0c9d49a465",
+      "caller_lines": 121,
+      "costs": {
+        "gates": {
+          "combinational": 1124,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1611,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1609,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "counts": {
+        "accepted": 613,
+        "binary_patterns": 511,
+        "bubbles": 35,
+        "delivered": 611,
+        "flushed": 2,
+        "full_rate": 514,
+        "lengths": {
+          "0": 16,
+          "1": 10,
+          "2": 15,
+          "3": 17,
+          "4": 25,
+          "5": 41,
+          "6": 78,
+          "7": 143,
+          "8": 268
+        }
+      },
+      "deps": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0"
+      },
+      "events": 1300,
+      "instances": 32,
+      "notice": false,
+      "orc": 650,
+      "params": {},
+      "state_bits": 303,
+      "vectors": "5cc1d4fc067232ff758e0aff84a0b3eeaddf7d6b5f2a01513e744420f8d51fcc"
+    },
+    "sort-mask": {
+      "caller": "038996f952155b5ca10b92f388d87a4ad1ee34723852422b56bac09eadf393ca",
+      "caller_lines": 122,
+      "costs": {
+        "gates": {
+          "combinational": 1116,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1595,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1593,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1593,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "counts": {
+        "accepted": 613,
+        "binary_patterns": 511,
+        "bubbles": 35,
+        "delivered": 611,
+        "flushed": 2,
+        "full_rate": 514,
+        "lengths": {
+          "0": 16,
+          "1": 10,
+          "2": 15,
+          "3": 17,
+          "4": 25,
+          "5": 41,
+          "6": 78,
+          "7": 143,
+          "8": 268
+        }
+      },
+      "deps": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0"
+      },
+      "events": 1300,
+      "instances": 32,
+      "notice": false,
+      "orc": 650,
+      "params": {},
+      "state_bits": 303,
+      "vectors": "5cc1d4fc067232ff758e0aff84a0b3eeaddf7d6b5f2a01513e744420f8d51fcc"
+    },
+    "sort-packed": {
+      "caller": "1156d640248d8e708f0837aad8dbaae28ab66a5bf78ad63b9c749f57a80837f6",
+      "caller_lines": 114,
+      "costs": {
+        "gates": {
+          "combinational": 1116,
+          "depth": 15,
+          "flops": 264
+        },
+        "rtlil": {
+          "combinational": 1595,
+          "depth": 25,
+          "flops": 264
+        },
+        "sv": {
+          "combinational": 1593,
+          "depth": 25,
+          "flops": 264
+        },
+        "v": {
+          "combinational": 1593,
+          "depth": 25,
+          "flops": 264
+        }
+      },
+      "counts": {
+        "accepted": 613,
+        "binary_patterns": 511,
+        "bubbles": 35,
+        "delivered": 611,
+        "flushed": 2,
+        "full_rate": 514,
+        "lengths": {
+          "0": 16,
+          "1": 10,
+          "2": 15,
+          "3": 17,
+          "4": 25,
+          "5": 41,
+          "6": 78,
+          "7": 143,
+          "8": 268
+        }
+      },
+      "deps": {
+        "Exchange.xdl": "13ac3bb0997b40424d0e33402e8419e552cf30d162decfcd782dcfb096d47971",
+        "Record.xdl": "c8b8a997dc418e1e156d61bff09cd8f2337ac110acb3eec02511e0db585e4cb0"
+      },
+      "events": 1300,
+      "instances": 33,
+      "mapped": [
+        "length"
+      ],
+      "mutation": {
+        "message": "E_MISMATCH: sample 3 phase=after signal=valid_out expected=0 actual=1",
+        "pins": {
+          "keys_out": {
+            "bits": 1394,
+            "events": 154,
+            "expected": "11111111111111111111111111111111",
+            "first": 8,
+            "observed": "00000000000011111111111111111111"
+          },
+          "size_out": {
+            "bits": 448,
+            "events": 240,
+            "expected": "0000",
+            "first": 6,
+            "observed": "1000"
+          },
+          "tags_out": {
+            "bits": 2360,
+            "events": 234,
+            "expected": "00000001001000110100010101100111",
+            "first": 8,
+            "observed": "00000000000000110100010101100111"
+          },
+          "valid_out": {
+            "bits": 118,
+            "events": 118,
+            "expected": "0",
+            "first": 6,
+            "observed": "1"
+          }
+        }
+      },
+      "notice": true,
+      "orc": 650,
+      "params": {},
+      "state_bits": 303,
+      "vectors": "5cc1d4fc067232ff758e0aff84a0b3eeaddf7d6b5f2a01513e744420f8d51fcc"
+    }
+  },
+  "compilers": [
+    "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d",
+    "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d"
+  ],
+  "errors": {
+    "advance": "Probe.xdl:8:76: E_TYPE: expected Bit, got Uint(8) for line.advance at <root>/std/XDelay.xdl:4:36 binding DelayProbe.line to std$queues$$XDelay$W$8$N$2 (<root>/std/XDelay.xdl:3:8) in DelayProbe {\"N\": 2, \"W\": 8} (end column 83)",
+    "depth": "<root>/std/XDelay.xdl:3:27: E_PARAM: expected positive N, got 0 (default 2) in std$queues$$XDelay {\"W\": 8} at DelayProbe.line (Probe.xdl:8:14) (end column 28)",
+    "unbound": "Probe.xdl:1:8: E_IMPORT: unbound library std.queues. Supply --library std.queues=FILE (end column 18)",
+    "width": "<root>/std/XDelay.xdl:3:15: E_PARAM: expected positive W, got 0 (default 8) in std$queues$$XDelay {} at DelayProbe.line (Probe.xdl:8:14) (end column 16)"
+  },
+  "formats": [
+    "sv",
+    "v",
+    "rtlil",
+    "gates"
+  ],
+  "library": "5f81322293f4010b0d3fbcd5b92116009400964e20db042c97ccabaa7a78dc14"
+}

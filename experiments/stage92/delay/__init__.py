@@ -97,7 +97,7 @@ def replace(text, old, new):
     return text.replace(old, new)
 
 
-def sideband(source):
+def sideband(source, simplify):
     """Align packet lengths with the original three sorting stages, leaving the network intact."""
     for i in (1, 2, 3):
         source = replace(source, f"        reg valid{i}: bit = 0\n        reg size{i}: uint[4] = 0\n", "")
@@ -109,14 +109,26 @@ def sideband(source):
         let size3 = length.data_out
 
         // Layer 1,""")
+    source = "import std.queues as Q\n" + source
+    if not simplify:
+        return source
     # A bubble already has size zero. Preserve valid_out for genuine empty packets.
     source = replace(source, "drive size_out = valid3 ? size3 : 0", "drive size_out = size3")
     for i in range(8):
         source = replace(source, f"valid3 & (size3 > {i})", f"size3 > {i}")
-    return "import std.queues as Q\n" + source
+    return source
 
 
-def sorter(packed):
+def explicit_mask(source):
+    """Price the same shared zero-on-bubble mask without using the library."""
+    source = replace(source, "        let out0 =", "        let visible = valid3 ? size3 : 0\n        let out0 =")
+    source = replace(source, "drive size_out = valid3 ? size3 : 0", "drive size_out = visible")
+    for i in range(8):
+        source = replace(source, f"valid3 & (size3 > {i})", f"visible > {i}")
+    return source
+
+
+def sorter(form):
     packets, counts = sort.suite()
     rows = []
     for i, (pins, after, before) in enumerate(packets):
@@ -125,7 +137,12 @@ def sorter(packed):
             rows.append((dict(clk=clk, **pins), bits))
     source, *deps = (ROOT / name for name in sort.SOURCES)
     text = source.read_text()
-    return Case("sort-packed" if packed else "sort-explicit", "Sort8", sideband(text) if packed else text,
+    packed = form in ("direct", "packed")
+    if packed:
+        text = sideband(text, form == "packed")
+    elif form == "mask":
+        text = explicit_mask(text)
+    return Case(f"sort-{form}", "Sort8", text,
                 dict(clk=1, **sort.INPUTS), sort.OUTPUTS, {}, rows, counts, packed, tuple(deps))
 
 
@@ -135,5 +152,5 @@ def cases():
     for depth in range(1, 5):
         for form in ("explicit", "packed", "generated"):
             yield frame(form, depth)
-    yield sorter(False)
-    yield sorter(True)
+    for form in ("explicit", "direct", "mask", "packed"):
+        yield sorter(form)
