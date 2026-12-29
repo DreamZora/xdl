@@ -1,4 +1,6 @@
 # The same opt-in mapping format is available for any collection of XDL libraries.
 [libraries]
+"std.bits" = "../../stdlib/std/bits.xdl"
 "std.flow" = "../../stdlib/std/flow.xdl"
 "std.numeric" = "../../stdlib/std/numeric.xdl"
+"std.queues" = "../../stdlib/std/queues.xdl"

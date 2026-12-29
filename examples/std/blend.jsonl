@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"advance":1,"valid_in":0,"data_in":0,"prior":0,"mask":0}}
+{"inputs":{"rst":0,"advance":1,"valid_in":1,"data_in":1020,"prior":160,"mask":15}}
+{"inputs":{"rst":0,"advance":0,"valid_in":1,"data_in":12,"prior":166,"mask":15}}
+{"inputs":{"rst":0,"advance":1,"valid_in":1,"data_in":12,"prior":166,"mask":15}}
+{"inputs":{"rst":0,"advance":1,"valid_in":0,"data_in":20,"prior":0,"mask":255}}
+{"inputs":{"rst":0,"advance":1,"valid_in":0,"data_in":0,"prior":0,"mask":255}}

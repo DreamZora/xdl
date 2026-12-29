@@ -1,0 +1,41 @@
+// Replace selected bits. The caller chooses whether and when to commit the word.
+module XMaskMerge[W: pos = 8](
+    in prior: uint[W], in replacement: uint[W], in mask: uint[W],
+    out merged: uint[W], out changed: bit
+)
+  @verified(W == 8)
+  @verified(W == 32) {
+    // A bounded tree spells the per-bit mux directly, with no serial join.
+    if W <= 64 {
+        for i in 8 {
+            if i * 8 < W {
+                for j in 8 {
+                    if i * 8 + j < W {
+                        let lane[i][j] = bit_at(mask, i * 8 + j) ?
+                            bit_at(replacement, i * 8 + j) : bit_at(prior, i * 8 + j)
+                    } else {
+                        let lane[i][j]: bit = 0
+                    }
+                }
+                for j in 4 {
+                    let pair[i][j] = cat(lane[i][j * 2 + 1], lane[i][j * 2])
+                }
+                let octet[i] = cat(cat(pair[i][3], pair[i][2]), cat(pair[i][1], pair[i][0]))
+            } else {
+                let octet[i]: uint[8] = 0
+            }
+        }
+        for i in 4 {
+            let half[i] = cat(octet[i * 2 + 1], octet[i * 2])
+        }
+        let padded = cat(cat(half[3], half[2]), cat(half[1], half[0]))
+        let result = slice(padded, W - 1, 0)
+    } else {
+        // Vector fallback bounds elaboration cost. Preserve equal bits on X.
+        let keep = mask ^ ((mask & 0) -% 1)
+        let result = (prior & (keep | replacement)) | (replacement & mask)
+    }
+    let delta = (prior ^ replacement) & mask
+    drive merged = result
+    drive changed = delta != 0
+}

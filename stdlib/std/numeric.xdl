@@ -1,4 +1,5 @@
 library Numeric {
     export XExtend from "XExtend.xdl"
     export XNarrow from "XNarrow.xdl"
+    export XRoundEven from "XRoundEven.xdl"
 }
