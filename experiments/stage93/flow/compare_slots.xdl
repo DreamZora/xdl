@@ -1,0 +1,29 @@
+import std.flow
+
+// Drive all three interfaces with the same waveforms. Acceptance differs:
+// when B is blocked keep B on the bus, otherwise offer a second identical B.
+module compare_slots(
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[8], in ready_out: bit,
+    out stored_ready: bit, out stored_valid: bit, out stored_data: uint[8],
+    out skid_ready: bit, out skid_valid: bit, out skid_data: uint[8],
+    out cut_ready: bit, out cut_valid: bit, out cut_data: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst held = flow.stored[W = 8](clk = clk, rst = rst,
+            valid_in = valid_in, data_in = data_in, ready_out = ready_out)
+        inst bypass = flow.skid[W = 8](clk = clk, rst = rst,
+            valid_in = valid_in, data_in = data_in, ready_out = ready_out)
+        inst pair = flow.cut_ready[W = 8](clk = clk, rst = rst,
+            valid_in = valid_in, data_in = data_in, ready_out = ready_out)
+
+        drive stored_ready = held.ready_in
+        drive stored_valid = held.valid_out
+        drive stored_data = held.data_out
+        drive skid_ready = bypass.ready_in
+        drive skid_valid = bypass.valid_out
+        drive skid_data = bypass.data_out
+        drive cut_ready = pair.ready_in
+        drive cut_valid = pair.valid_out
+        drive cut_data = pair.data_out
+    }
+}
