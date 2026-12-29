@@ -23,3 +23,5 @@ python3 -m experiments.stage101.devices.origin --compiler "$x" --work "$p/origin
 ```
 
 在每个工作目录查看 `results.json`。双域采集、掩码存储的交付文件分别在 `hx/dual`、`hx/masked`。掩码存储的 SV 和双域采集的字级 RTLIL 由原验收入口重建，逐字节核对输入后复用相同的映射，布线结果分别位于 `hx/reference/masked`、`hx/reference/dual/seed41`。其余布线输出位于各设计下的格式目录。完整来源统计使用这次构建生成的同一组文件，需要保留工作目录。另见[物理实现、故障与边界](../../../docs/stage-101-devices.md)。
+
+[候选复核](candidate.py)重建双域映射时使用当前显式包和新生成的锁。第 101 阶段的旧工作目录须保留当时的 [1.1.0 锁](ram-1.1.0.lock)，只用于核对历史来源。1.1.1 修复单模块时序输入后，仍须逐字节核对实际的双域 RTLIL、IR、来源表、综合前后网表；不能用更新锁文件代替硬件复核。

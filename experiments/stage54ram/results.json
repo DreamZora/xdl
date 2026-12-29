@@ -19,12 +19,12 @@
           "arcs.py": "e0dfcfd84dc1386b9fab26bdabc7c630b0c75190732c7c6da6cb1c59a687621e",
           "audit.py": "e48133d4902796bcd01e4b016699c7989d9f618579bb4a7cac52faab1acc68ad",
           "hx1k.toml": "994aeb6a80409a394468a6bdffee48975a22089cdcf4e4eb7630198a1778e792",
-          "package.toml": "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401",
+          "package.toml": "6d4c42ffd35e4973b01ebe468d71bfff6c7d48bd6111d0fe65668063a59ff432",
           "paths.py": "7eb6b65e592f2cb3cd889696acc622416d34112037ad628523deb45544017d3f",
-          "timing.py": "59092e63b548d03efdae9c9eed9577f40f93e1299f89ae49c0ad4325d625bbea"
+          "timing.py": "b646a5e6805051ac899cd1726493b86ee499df1ba05620d1d393f5a7a105f2a2"
         },
         "path": "vendor files/memory",
-        "version": "1.1.0"
+        "version": "1.1.1"
       }
     },
     "roots": {

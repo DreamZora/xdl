@@ -18,7 +18,7 @@ def read(path):
 def validate(out, seed, lock, *, tight=False):
     report = read(out/"coverage.json")
     package = report["extension"]["packages"]["ice40.ram"]
-    require(package["version"] == "1.1.0" and package["files"] == lock["packages"]["ice40.ram"]["files"],
+    require(package["version"] == "1.1.1" and package["files"] == lock["packages"]["ice40.ram"]["files"],
             "wrong package")
     require(report["artifacts"] == {p.name: digest(p) for p in out.iterdir() if p.name != "coverage.json"},
             "artifact mismatch")

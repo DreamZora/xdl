@@ -12,6 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from xdl_tools.extensions import resolve
+from xdl_tools.ir import hierarchy
 from xdl_tools.mapping.__main__ import build, compare, compile_design, executable, require
 from xdl_tools.project.manifest import digest, encoded
 
@@ -33,12 +34,13 @@ FILES = {
 
 def intent(ir, timing):
     """Accept only primary rising clocks and budgets tied to the declared domain."""
-    top = ir["definitions"][ir["top"]]
-    require(timing["module"] == ir["top"] and timing["sta"] == "not_run"
+    name, definitions = hierarchy(ir)
+    top = definitions[name]
+    require(timing["module"] == name and timing["sta"] == "not_run"
             and not any(timing[key] for key in ("unconstrained_clocks", "unconstrained_io",
                                                "exceptions", "requirements")),
             "incomplete or unsupported timing constraints")
-    for unit in ir["definitions"].values():
+    for unit in definitions.values():
         require(not unit["latch"] and all(d["edge"] == "rising" and
                 (not d["reset"] or d["reset"]["mode"] == "sync") for d in unit["domains"].values()),
                 "expected rising edges and synchronous resets")

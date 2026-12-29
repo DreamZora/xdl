@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from xdl_tools.coverage import require
 from ...stage33b.__main__ import digest, run
 from ...stage39b.flow import pinout
-from ...stage64ram.__main__ import DESIGN, TIMING, encode, interpret
+from ...stage64ram.__main__ import DESIGN, TIMING, encode, host, interpret
+from ...stage66 import ARCHIVE as RAM_ARCHIVE
 from ...stage66replay import stimulus
 from ...stage66route import PCF, PERIODS, PACKAGE, sdc
 from ...verified_system.__main__ import prepare
@@ -19,6 +20,21 @@ ARCHIVE = Path("docs/measurements/stage-101/devices")
 
 def same(new, old):
     require(new.read_bytes() == old.read_bytes(), f"different {old}: rerun this physical flow")
+
+
+def compare_ram(compiler, dual, prior):
+    """Verify the archived lock and remap through the currently locked extension."""
+    cmd = host(dual, PACKAGE, compiler)
+    locked = dual / "ram.lock"
+    archived = prior / "ram.lock"
+    current = memory.load(locked)["packages"]["ice40.ram"]
+    require(current["files"] == memory.load(RAM_ARCHIVE)["package"], "unknown RAM package")
+    if archived.read_bytes() != locked.read_bytes():
+        same(archived, Path(__file__).with_name("ram-1.1.0.lock"))
+    mapped = dual / "map"
+    run(Path.cwd(), *cmd, "ice40.ram:map", "--", *DESIGN, "--compiler", compiler, "--out", mapped)
+    for name in ("design.il", "ir.json", "sources.json", "raw.json", "mapped.json", "mapped.v"):
+        same(mapped / name, prior / "map" / name)
 
 
 def compare(work, kit, hx, board, origin):
@@ -54,10 +70,10 @@ def compare(work, kit, hx, board, origin):
     same(PCF, prior / "seed41/design.pcf")
     require(sdc(PERIODS) == (prior / "seed41/design.sdc").read_text(), "clock periods changed")
     run(Path.cwd(), compiler, *DESIGN, "--timing", TIMING, "--emit", "timing", "-o", dual / "timing.json")
-    run(Path.cwd(), compiler, "--extension", PACKAGE, "--emit", "extension-lock", "-o", dual / "ram.lock")
+    compare_ram(compiler, dual, prior)
     rows, _ = stimulus()
     (dual / "logical.jsonl").write_text(encode(rows))
-    for name in ("timing.json", "ram.lock", "logical.jsonl"):
+    for name in ("timing.json", "logical.jsonl"):
         same(dual / name, prior / name)
     print("dual", interpret(dual, rows, compiler))
 

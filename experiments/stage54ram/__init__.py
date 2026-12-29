@@ -39,7 +39,7 @@ def install(out):
     root = out/"local workspace"
     host = root/"private host"/"xdl_tools"
     host.mkdir(parents=True)
-    for file in ("__init__.py", "__main__.py"):
+    for file in ("__init__.py", "__main__.py", "ir.py", "notices.py"):
         copyfile(ROOT/"xdl_tools"/file, host/file)
     for name in ("project", "extensions", "mapping"):
         copytree(ROOT/"xdl_tools"/name, host/name, ignore=ignore_patterns("__pycache__"))
