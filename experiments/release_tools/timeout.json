@@ -1,0 +1,23 @@
+{
+  "affinity": [
+    1,
+    2,
+    3
+  ],
+  "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "complete": false,
+  "error": "TimeoutExpired",
+  "input": "experiments/stage82t3/route.tcl",
+  "sha256": {
+    "debug.stdout": "e1834f5fb3575a58918a3917d9770cc769b72c6e4e5d8016451fc3c95937271c",
+    "hx1k/results.json": "a8a04d2464023bbadb2be63cb005931b7099f26b0a1b37e8c73e33c65754699b",
+    "mapped/results.json": "c52f79095022d704984942dde571b3e1ce1d9ef955623066fef357a965650c44",
+    "project/results.json": "2d285cead068b63223afea5d5d706170f3278b616c05baf89a70e8fd3b3a8234",
+    "routed.log": "2517f74522a8199f921114ad040060db2f876e189ff8a3d5d8bded0aaa8fbf34",
+    "routed/initial/route.log": "cd29afc480b2538aaf582d1a651a249d21d38866e52b7c78ff1dc22e221c9264",
+    "workspace.stdout": "39553cd9f7e9f70cb73dabaa2ed4ef553595ca5c0d6a7021d4cc0ada9fd16a59"
+  },
+  "stage": "routed/modified",
+  "timeout_seconds": 120,
+  "tool": "openroad"
+}
