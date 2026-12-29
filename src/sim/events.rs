@@ -12,22 +12,26 @@ pub type Observed = BTreeMap<String, Option<BigUint>>;
 /// Per-bit known masks and canonical unsigned values for every output.
 pub type ObservedBits = BTreeMap<String, Bits<BigUint>>;
 
-#[derive(Clone, Copy)]
-enum Action {
+/// Effective action for this domain at one event, including reset release.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Action {
     Hold,
     Reset,
     Capture,
 }
 
+/// Per-domain clock and reset history for monitors of a validated event stream.
 #[derive(Default, Clone, Copy)]
-struct Clock {
+pub struct Clock {
     last: Option<bool>,
     // Unseen assertion, or 0..2 destination edges still held in reset.
     release: Option<u8>,
 }
 
 impl Clock {
-    fn advance(&mut self, domain: &Domain, inputs: &Values) -> Result<Action> {
+    /// Use one history per domain. Supply the same complete input map that
+    /// passed the interpreter's validation for the current event.
+    pub fn advance(&mut self, domain: &Domain, inputs: &Values) -> Result<Action> {
         let high = inputs[&domain.clock].is_one();
         let triggered = self.last.replace(high).is_some_and(|old| old != high)
             && match domain.edge {
