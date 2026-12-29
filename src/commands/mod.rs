@@ -22,6 +22,8 @@ macro_rules! commands {
 }
 
 commands! {
+    assist => "Compare complete checked replays with unsaved source changes",
+    trace => "Trace bit dependencies through hierarchy and adjacent samples",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
     regmap => "Generate an XDL register bank, software bindings, address table and test vectors",
     wiring => "Check endpoint intent and generate field layouts",

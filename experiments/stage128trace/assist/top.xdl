@@ -1,0 +1,4 @@
+module Pair(in a: uint[4], in b: uint[4], out left: uint[4], out right: uint[4]) {
+    drive left = b
+    drive right = a
+}
