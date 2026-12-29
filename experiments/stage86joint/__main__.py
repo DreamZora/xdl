@@ -45,8 +45,8 @@ def check_serial(exe, root, baseline):
     return dict(sequence=sequence, lsp=modes, hardware=hardware), cases
 
 
-def identity(root, version):
-    info = json.loads((HERE / VERSIONS[version]).read_bytes())
+def identity(root, version, *, manifest=None):
+    info = json.loads((manifest or HERE / VERSIONS[version]).read_bytes())
     require(info == json.loads((root / "joint.json").read_bytes()) and
             digest(binary(root)) == info["compiler"] and source(root) == info["sources"] and
             digest(root / "src/project.rs") == info["project"], "wrong combined binary or sources")
@@ -58,8 +58,8 @@ def proofs(parts):
             for name, entries in parts.items()}
 
 
-def run(root, revision, baseline):
-    info = identity(root, revision)
+def run(root, revision, baseline, *, manifest=None):
+    info = identity(root, revision, manifest=manifest)
     trial = binary(root)
     require(digest(baseline) == RC2 and serial.tools() == serial.UNIT_TRAVERSAL, "wrong tools")
     expected = reference()
@@ -75,17 +75,18 @@ def run(root, revision, baseline):
     expected["serial"] = keys.expected_serial(expected["serial"], cases, info["compiler"])
     for k, value in observed.items():
         require(value == expected["serial"][k], f"joint multi-package {k}")
-    require(identity(root, revision) == info and digest(baseline) == RC2
+    require(identity(root, revision, manifest=manifest) == info and digest(baseline) == RC2
             and serial.tools() == serial.UNIT_TRAVERSAL, "tools changed")
     return dict(build=info, cases=cases, rc2=RC2, tools=serial.UNIT_TRAVERSAL,
                 checks=proofs(dict(systems=systems, serial=observed, cross=cross)))
 
 
-def verify(results):
-    require(results.keys() == VERSIONS.keys(), "missing combination")
+def verify(results, *, manifests=None):
+    manifests = manifests if manifests is not None else {k: HERE / n for k, n in VERSIONS.items()}
+    require(manifests and results.keys() == manifests.keys(), "missing combination")
     expected = reference()
-    for revision, name in VERSIONS.items():
-        build = json.loads((HERE / name).read_bytes())
+    for revision, path in manifests.items():
+        build = json.loads(path.read_bytes())
         cases = results[revision]["cases"]
         adjusted = keys.expected_serial(expected["serial"], cases, build["compiler"])
         ref = proofs(dict(expected, serial=adjusted))
