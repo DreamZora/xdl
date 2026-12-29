@@ -79,11 +79,12 @@ def topology(case, art):
         registers = {"control.a.running": 1, "control.b.running": 1}
     equal(inventory(art["ir"])["registers"], registers, "state ownership")
     fields = link_count(art, case.name, links)
-    equal(fields, len(links) * (3 if case.name == "pipeline" else len(pins[4:]) // 2), "field coverage")
+    width = 3 if case.name == "pipeline" else (5 if "left_tripped" in case.outputs else 4)
+    equal(fields, len(links) * width, "field coverage")
     return graph, pins, dict(registers=registers, fields=fields, links=len(links))
 
 
-def mismatch(work, exe, req, text, original):
+def mismatch(work, exe, req, text, original, case, graph):
     """Cross both control endpoints; the trip wires still belong to the actual devices."""
     swapped = text.replace("left -> a.cmd", "right -> a.cmd").replace("right -> b.cmd", "left -> b.cmd")
     req_alt = dict(req, overlays={str(work / req["top"]): swapped})
@@ -95,9 +96,12 @@ def mismatch(work, exe, req, text, original):
     diag = failure["diagnostic"]
     equal(diag["code"], "E_MISMATCH", "first wrong trip response")
     event = diag["event"]
+    first = (30, "before", "right_blocked", 1, 0)
     equal((event["index"], event["phase"], event["signal"], event["expected"], event["actual"]),
-          (30, "before", "right_blocked", 1, 0), "first differing pin")
+          first, "first differing pin")
     art = changed["artifacts"]
+    for fmt in FORMATS:
+        hardware(work, SimpleNamespace(GRAPH=graph), case, fmt, art[fmt], first, case.state_bits)
     equal(link_count(art, "control", [["right", "a.cmd"], ["left", "b.cmd"]]), 8, "swapped")
     try:
         link_count(art, "control", PAIR)
@@ -106,10 +110,6 @@ def mismatch(work, exe, req, text, original):
             raise
         return dict(rejected=str(e), first=diag["event"])
     raise ValueError("accepted crossed control endpoints")
-
-
-def add_status(text):
-    return text.replace("in active: bit, in blocked: bit", "in active: bit, in blocked: bit, in tripped: bit")
 
 
 def compare(work, exe, case):
@@ -130,7 +130,7 @@ def compare(work, exe, case):
         text = (folder / req["top"]).read_text()
         top_file = work / req["top"]
         if status:
-            text = add_status(text)
+            text = text.replace("in blocked: bit", "in blocked: bit, in tripped: bit")
             if label == "explicit":
                 top_file.write_text(text)
                 missing, = session(work, exe, [req])
@@ -166,7 +166,7 @@ def compare(work, exe, case):
             equal(wires, result["wires"], "endpoints and state")
             equal(costs, result["costs"], "hardware")
             if top == "control" and not status:
-                result["swap"] = mismatch(work, exe, req, text, cold)
+                result["swap"] = mismatch(work, exe, req, text, cold, case, graph)
     return result
 
 
