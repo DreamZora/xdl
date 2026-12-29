@@ -1,0 +1,19 @@
+module queue[W: pos = 5](in clk: clock, in rst: bit, sink src: Dispatch,
+                          source dst: Dispatch, out send_now: bit, out negative: bit) {
+    enum Opcode { Hold, Arm, Send }
+    struct Label { origin: uint[3], op: Opcode }
+    struct Job { tag: Label, delta: sint[W] }
+    enum Decision { Hold, Take, Drop }
+    struct Receipt { mode: Decision, ticket: uint[2] }
+    interface Dispatch { out data: Job, out valid: bit, in status: Receipt }
+
+    sync rising(clk) reset high(rst) {
+        inst stage = slot[T = Job](clk = clk, rst = rst)
+        connect src -> stage.src
+        connect stage.dst -> dst
+        let item = stage.dst.data
+        let feedback = dst.status
+        drive send_now = stage.dst.valid & (item.tag.op == Opcode.Send) & (feedback.mode == Decision.Take)
+        drive negative = item.delta < 0
+    }
+}

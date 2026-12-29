@@ -1,0 +1,19 @@
+module slot[T: type](in clk: clock, in rst: bit, sink src: Dispatch,
+                     source dst: Dispatch) {
+    enum Decision { Hold, Take, Drop }
+    struct Receipt { mode: Decision, ticket: uint[2] }
+    interface Dispatch { out data: T, out valid: bit, in status: Receipt }
+
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: T = T.zero
+        let feedback = dst.status
+        let advance = !full | (feedback.mode == Decision.Take) | (feedback.mode == Decision.Drop)
+        let grant = advance ? Decision.Take : Decision.Hold
+        next full = advance ? src.valid : full
+        next held = advance ? (src.valid ? src.data : T.zero) : held
+        drive src.status = Receipt(mode = grant, ticket = feedback.ticket)
+        drive dst.valid = full
+        drive dst.data = held
+    }
+}

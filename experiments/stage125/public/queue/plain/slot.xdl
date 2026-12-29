@@ -1,0 +1,17 @@
+module slot[B: pos = 10](in clk: clock, in rst: bit, sink src: Dispatch,
+                         source dst: Dispatch) {
+    interface Dispatch { out data: uint[B], out valid: bit, in status: uint[4] }
+
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[B] = 0
+        let command = slice(dst.status, 3, 2)
+        let advance = !full | (command == 1) | (command == 2)
+        let grant: uint[2] = advance ? 1 : 0
+        next full = advance ? src.valid : full
+        next held = advance ? (src.valid ? src.data : 0) : held
+        drive src.status = cat(grant, slice(dst.status, 1, 0))
+        drive dst.valid = full
+        drive dst.data = held
+    }
+}

@@ -1,0 +1,14 @@
+module queue[W: pos = 5](in clk: clock, in rst: bit, sink src: Dispatch,
+                          source dst: Dispatch, out send_now: bit, out negative: bit) {
+    interface Dispatch { out data: uint[W + 5], out valid: bit, in status: uint[4] }
+
+    sync rising(clk) reset high(rst) {
+        inst stage = slot[B = W + 5](clk = clk, rst = rst)
+        connect src -> stage.src
+        connect stage.dst -> dst
+        let action = slice(stage.dst.data, W + 1, W)
+        let mode = slice(dst.status, 3, 2)
+        drive send_now = stage.dst.valid & (action == 2) & (mode == 1)
+        drive negative = bit_at(stage.dst.data, W - 1)
+    }
+}
