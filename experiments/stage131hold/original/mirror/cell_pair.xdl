@@ -1,0 +1,9 @@
+module cell_pair[W: pos = 2](
+    in clk: clock, in rst: bit, in take: bit, in d: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        next saved = take ? d : saved
+        drive q = saved
+    }
+}

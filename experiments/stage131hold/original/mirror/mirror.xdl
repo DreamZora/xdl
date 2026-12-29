@@ -1,0 +1,23 @@
+module mirror[
+    const IDS = [37, 51, 14],
+    const WIDTHS = [3, 5, 3],
+    const BITS = 2 * $sum(WIDTHS)
+](
+    in clk: clock, in rst: bit, in we: bit, in zone: uint[6],
+    in words: uint[BITS], out image: uint[BITS]
+) where $len(IDS) == $len(WIDTHS) {
+    sync rising(clk) reset high(rst) {
+        for i in $len(IDS) {
+            let update[i] = we & (zone == $at(IDS, i))
+            let pair[i] = slice(words, 2 * $offset(WIDTHS, i + 1) - 1, 2 * $offset(WIDTHS, i))
+            inst bank[i] = cell_pair[W = 2 * $at(WIDTHS, i)](
+                clk = clk, rst = rst, take = update[i], d = pair[i])
+            if i == 0 {
+                let acc[i] = bank[i].q
+            } else {
+                let acc[i] = cat(bank[i].q, acc[i - 1])
+            }
+        }
+        drive image = acc[$len(IDS) - 1]
+    }
+}

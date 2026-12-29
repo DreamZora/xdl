@@ -1,0 +1,18 @@
+module gauge[
+    const IDS = [2, 6, 5],
+    const WIDTHS = [2, 3, 2],
+    const BITS = $sum(WIDTHS)
+](
+    in code: uint[3], in marks: uint[BITS], out lit: uint[BITS]
+) where $len(IDS) == $len(WIDTHS) {
+    for i in $len(IDS) {
+        let field[i] = slice(marks, $offset(WIDTHS, i + 1) - 1, $offset(WIDTHS, i))
+        let selected[i] = (code == $at(IDS, i)) ? field[i] : 0
+        if i == 0 {
+            let acc[i] = selected[i]
+        } else {
+            let acc[i] = cat(selected[i], acc[i - 1])
+        }
+    }
+    drive lit = acc[$len(IDS) - 1]
+}

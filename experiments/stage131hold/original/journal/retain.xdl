@@ -1,0 +1,9 @@
+module retain[T: type](
+    in clk: clock, in rst: bit, in take: bit, in d: T, out q: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: T = T.zero
+        next saved = take ? d : saved
+        drive q = saved
+    }
+}
