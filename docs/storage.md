@@ -1,10 +1,13 @@
 # 第三阶段验收记录 · RAM、有限队列与跨时钟交付
 
-**Python 原型已完成。** Rust 迁移进度见 [8b 存储验收](stage-8b.md)与 [8c 多钟通道验收](stage-8c.md)。[实施计划](studies/README.md#推荐实施次序和验收)要求按真实握手验收，并检查综合后的存储结构。本轮在 `next` 上增加存储端口与两种跨域协议。[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
+**开发版用同一个 `xdl` 编译、回放和检查存储结构。** 从[镜像与仿真](#rust-存储与镜像)开始，按[读写端口与冲突](#ram-端口与冲突)选择同址行为。第 132 阶段增加了[类型化存储与独立读写时钟](stage-132.md)。原始单钟与跨域验收分别见 [8b](stage-8b.md) 和 [8c](stage-8c.md)。
+
+[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
 
 | 需求 | 可运行示例 | 接口保证 |
 | --- | --- | --- |
 | 同域随机访问 | [Ram](../examples/storage/ram.xdl) | 一读一写，读延迟与同址冲突显式选择，可按位写入 |
+| 独立读写时钟 | [按字节写、按双字节读](../experiments/stage132/dual_capture.xdl) | 每端独立复位，读延迟一个读沿。工程必须保证无同址碰撞 |
 | 同域顺序传输 | [Fifo](../examples/storage/fifo.xdl) | 任意正深度，满时可同时出入，空时无旁路 |
 | 跨域观察稳定电平 | [LevelBridge](../examples/clocks/level.xdl) | 两级同步，允许漏掉短脉冲 |
 | 跨域交付事件 | [EventBridge](../examples/storage/event.xdl) | 无载荷，一次最多一件在途，消费后返回确认 |
@@ -12,20 +15,16 @@
 
 ## 复现
 
-在仓库根运行。前两条只需 Python 3.10+。外部验收使用 Python 3.14.4、Icarus Verilog 12.0 和 Yosys 0.52，`iverilog`、`vvp`、`yosys` 需在 PATH 中。
+从仓库根运行。第二条的两个时钟各控制一个端口。`xdl memory` 给出实例路径、声明容量、读写域、读延迟、掩码与共享写总线。它不推断实际硬块数。
 
 ```sh
-python3 -m experiments.syntax examples/storage/fifo.xdl -P D=5 -P W=17
-python3 -m experiments.syntax examples/storage/async_fifo.xdl -P D=8 --emit ir
-python3 -m unittest discover -s experiments/syntax -t .
-python3 -m experiments.syntax.check_ram
-python3 -m experiments.syntax.check_fifo
-python3 -m experiments.syntax.check_channels
-python3 -m experiments.syntax.check_storage_netlists
-python3 -m experiments.syntax.probes
+xdl examples/storage/fifo.xdl -P D=5 -P W=17 --emit sv
+xdl memory experiments/stage132/dual_capture.xdl
+xdl experiments/stage132/dual_capture.xdl --events experiments/stage132/dual_capture.jsonl
+xdl examples/storage/async_fifo.xdl -P D=8 --emit ir
 ```
 
-把第二条改为 `-P D=3` 会在通道声明处收到 `E_CHANNEL`。同深度的同步 FIFO 可以使用。`W` 是字宽，`D` 是字数。具名域、复位与沿的含义见[时钟规则](clocking.md)。
+第三条将 `0xAB`、`0xCD` 分两拍写入第 17 行的低、高字节。第 8 个事件同时触发读写沿，但写掩码为零，读到 `0xCDAB`（52,651）。把最后一条改为 `-P D=3` 会在通道声明处收到 `E_CHANNEL`。同深度的同步 FIFO 可以使用。`W` 是字宽，`D` 是字数。具名域、复位与沿的含义见[时钟规则](clocking.md)。
 
 ## Rust 存储与镜像
 
@@ -48,17 +47,17 @@ port value = read_now(table, addr)
 
 - 沿用下节的端口规则。`rom` 必须绑定镜像，恰好一读、禁止写。`ram` 可追加 `init DATA`，仍须一读一写。`rom` 和 `init` 只在声明的相应位置有特殊含义。文件路径属于构建输入。多个镜像分别传 `--image 名称=路径`，同一镜像可由多处声明引用。
 - [镜像](../examples/storage/rom.hex)是 UTF-8 文本，从地址 0 顺序排列，每个非空数据行写一个无符号十六进制字，允许空白和 `//` 注释。不可用 `0x`、下划线、未知数字或稀疏地址。字数必须等于深度，值必须装得进字宽。错误定位到文件行和 `init` 引用。缺少绑定时直接定位到引用。
-- 每个实例从镜像取得自己的初值。无镜像 RAM 上电未知，显式全零镜像上电全已知。复位阻止写入、清同步读结果、保留数组。组合读仍取当前地址。三种读模式均支持单上升沿或单下降沿、同步复位或无复位。无复位使用 `domain d = falling(clk) reset none`、数据口标 `@d`、主体写 `sync d`。
+- 每个实例从镜像取得自己的初值。无镜像 RAM 上电未知，显式全零镜像上电全已知。复位阻止写入、清同步读结果、保留数组。组合读仍取当前地址。各域可独立选择上升沿或下降沿、同步复位或无复位。无复位使用 `domain d = falling(clk) reset none`、数据口标 `@d`、主体写 `sync d`。
 - [R8](stage-r8.md) 扩展了 Rust 的 `read_now`，允许所在单沿域采用 `async_sync`。有写口时，外部复位断言与本域释放链任一有效都会禁止写入，包括断言与写沿同一事件。外部撤销后的前两个有效沿仍不写，第三沿才能写。组合 ROM 单独使用时不产生释放链，也不要求先断言复位。双沿存储、直接异步复位存储及 `async_sync` 下的注册读均报 `E_RAM`。
 - 观察未知位用 `--events --known-bits`。上例首个 `after` 是 `{"q":{"known":255,"value":10}}`。`known` 的 1 表示已知，未知位置的 `value` 固定填零。`expect` 仍用整口数值或 `null`，后者表示至少一位未知。`--sim` 需要首拍同步复位并拒绝可见未知位。含存储的设计显式选 ORC 会收到 `E_TARGET`。
 
 [8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python。Rust 已支持下文的事件桥、异步 FIFO 和多时钟层次，见 [8c 复测](stage-8c.md#复测结果)。
 
-[跨映射写入实测](stage-68.md)使用 `xdl_tools.replay.writes.compare_writes` 比较整字写入和实际接收沿。复位前接受的写入可能到下一沿才在硬块生效。用例同时核对分配的物理引脚和可见读值。延迟来自具体映射，不能由物理写入拍数改变 XDL 的端口合同。
+[原生回放 `xdl replay writes`](stage-135-replay.md#从接受验证到实际写沿) 比较逻辑接受和实际写入，支持整字及掩码片段。[早期跨映射实测](stage-68.md)记录了当时使用的 Python 接口。复位前接受的写入可能到下一沿才在硬块生效。用例同时核对分配的物理引脚和可见读值。延迟来自具体映射，不能由物理写入拍数改变 XDL 的端口合同。
 
 ## RAM 端口与冲突
 
-在单一上升沿或下降沿的 `sync` 块内，寄存器与电平同步器之后声明 RAM。`port` 可和 `let`、`inst` 交错，引用须先定义。`write` 位于这些绑定之后、状态方程之前。每块 RAM 恰好一个读端口和一个写端口，两端同域。缺失或重复端口、双沿存储和零深度报 `E_RAM`。
+在单一上升沿或下降沿的 `sync` 块内，寄存器与电平同步器之后声明 RAM。`port` 可和 `let`、`inst` 交错，引用须先定义。`write` 位于这些绑定之后、状态方程之前。每条 `ram` 声明恰好一个读端口和一个写端口。写口必须在声明域，只有 `read_disjoint` 允许另选读域。缺失或重复端口、双沿存储和零深度报 `E_RAM`。
 
 ```text
 ram cells: uint[W] depth D
@@ -67,17 +66,45 @@ write cells(waddr, wdata, we, mask)
 drive q = result
 ```
 
-地址类型为 `uint[bits(D - 1)]`，深度 1 仍有一位地址。读写使能为 `bit`，写数据和可省略的掩码为 `uint[W]`。写使能为 1 时在有效沿提交，掩码中的 1 覆盖相应位，其余位保留。省略掩码即整字写。已知地址越界时忽略写入，实际发起的读返回零。
+地址类型为 `uint[$uint_bits(D - 1)]`，深度 1 仍有一位地址。读写使能为 `bit`。`ram` 和 `rom` 的字可为 `bit`、`uint`、`sint`、本模块记录、枚举、数组或显式绑定的类型形参。写数据与读口保留声明类型。可选掩码始终为 `uint[字宽]`，即使[数据为 `bit`](../experiments/stage132/flags.xdl) 也用 `uint[1]`。写使能为 1 时在有效沿提交，掩码中的 1 覆盖相应位，其余位保留。省略掩码即整字写。已知地址越界时忽略写入，实际发起的读返回零。
 
 | 读表达式 | 延迟 | 同址且读写均有效时 |
 | --- | ---: | --- |
 | `read_old(cells, raddr, re)` | 1 拍 | 在有效沿采样写入前的字 |
 | `read_new(cells, raddr, re)` | 1 拍 | 在有效沿采样掩码合并后的字，未写位沿用旧值 |
+| `read_disjoint(cells, raddr, re)` | 1 个读沿 | 禁止同一事件内有效读与实际写命中同一字；不提供旁路或仲裁 |
 | `read_now(cells, raddr)` | 0 拍 | 组合读，沿前可见旧值，沿后可见更新值 |
 
-前两种读在 `re=0` 时保持输出。有复位时，复位优先，清零读寄存器并禁止写入。`read_now` 没有使能和输出寄存器，复位期间仍能读数组。**复位保留数组内容。** 未写过的位在四态 RTL 仿真里保持未知，软件不能假设它们为零。当前验收的地址、掩码与控制输入取确定值，未定义完整的 X/Z 传播规则。
+三种同步读在 `re=0` 时保持输出。复位优先：读域复位清零读寄存器，写域复位禁止写入。`read_now` 没有使能和输出寄存器，复位期间仍能读数组。**复位保留数组内容。** 未写过的位在四态 RTL 仿真里保持未知，软件不能假设它们为零。当前验收的地址、掩码与控制输入取确定值，未定义完整的 X/Z 传播规则。
 
-例如旧字为 `0xA5`，写入 `0x3C`，掩码为 `0x0F`。同址读取时 `read_old` 给出 `0xA5`，`read_new` 给出 `0xAC`。直接转发写数据会错误地把高四位改成 3。
+**按类型存储，按位掩码。** 下例把一位有效标记和七位补码保存在同一个字。低四位可以独立更新，输出仍为 `Item`，不是 `uint[8]`。
+
+```xdl
+module table(in clk: clock, in rst: bit, in we: bit, in d: Item,
+             in mask: uint[8], out q: Item) {
+    struct Item { valid: bit, sample: sint[7] }
+    sync rising(clk) reset high(rst) {
+        ram rows: Item depth 2
+        port word = read_new(rows, 0, 1)
+        write rows(0, d, we, mask)
+        drive q = word
+    }
+}
+```
+
+保存为 `table.xdl`。先整字写 `0xA5`，再用掩码 `0x0F` 写 `0x3C`。第二次同址读取，`read_new` 得到 `0xAC`，保留原有效位与高三位数据。若用 `read_old`，两次读取将依次得到未初始化值和 `0xA5`，用 `--events` 观察。
+
+```sh
+xdl table.xdl --sim - <<'JSON'
+{"inputs":{"rst":1,"we":0,"d":0,"mask":0},"expect":{"q":0}}
+{"inputs":{"rst":0,"we":1,"d":165,"mask":255},"expect":{"q":165}}
+{"inputs":{"rst":0,"we":1,"d":60,"mask":15},"expect":{"q":172}}
+JSON
+```
+
+**独立读写时钟。** 在写域声明 RAM 和写口，在读域写 `port word = read_disjoint(rows, addr, re)`。两个域都要求单沿、同步复位或无复位，也可使用同一个域。若同一事件内读写沿都有效、同址且至少写入一位，解释器在提交前报 `E_RAM_COLLISION`。关读、关写、全零掩码或任一端复位时不触发冲突。该规则不检查物理时钟之间的最小间隔；跨域读写仍需由工程协议保证地址所有权及器件要求的安全窗口。
+
+**位宽和端口数。** [双钟采集器](../experiments/stage132/dual_capture.xdl)利用掩码只写一条字节通道，读取完整字；[系数表](../experiments/stage132/coefficients.xdl)一次写一对系数，读端仅在发起读时锁存奇偶选择位。需要多个并发写者时显式组织分银行、复制或仲裁，见[同拍双写与轮转仲裁的代价](../experiments/stage132/physical/README.md)。轮转只接受一笔，未获准的写者必须保留请求。
 
 **目标映射**　相同延迟与读值可能对应不同硬件。在 [iCE40 对照](stage-36c.md)里，带逐位掩码的 `read_new` 默认双 RTL 展开为触发器。项目可[显式旁路](stage-36a.md)，或按[试验构建](stage-36d.md#复跑)选择 `experimental-ram-forwarding`。该开关只改带掩码的同步读新值双 RTL，新增 2W+1 位寄存器与沿后组合逻辑，默认关闭。实际容量和时序需复核目标映射。初值验证见 [HX1K 位流](stage-36a.md)与 [ECP5 调色板](stage-36b.md)。
 
@@ -129,6 +156,19 @@ sync dst {
 [双钟测试台](../experiments/syntax/check_channels.py)先在两个有效沿之前采样握手，再一起推进同时触发的时钟。每次重新启动清空参考队列。检查停钟时复位、打断释放、对端未启动、两级往返、恰好填满、阻塞 32 次、停写排空和错误边沿。连续流的源周期、目的周期、目的相位依次取 `(2,5,0)`、`(5,2,1)`、`(5,7,0)`、`(4,6,1)`。每组交付 `64 × D` 项，以 50,000 个调度步为限，之后继续检查空队列。事件桥按单槽计。
 
 ## 硬件图与实测
+
+以下保留第三阶段 Python 原型的复测命令及原始测量。从仓库根运行，前两条只需 Python 3.10+。外部验收使用 Python 3.14.4、Icarus Verilog 12.0 和 Yosys 0.52，`iverilog`、`vvp`、`yosys` 需在 PATH 中。
+
+```sh
+python3 -m experiments.syntax examples/storage/fifo.xdl -P D=5 -P W=17
+python3 -m experiments.syntax examples/storage/async_fifo.xdl -P D=8 --emit ir
+python3 -m unittest discover -s experiments/syntax -t .
+python3 -m experiments.syntax.check_ram
+python3 -m experiments.syntax.check_fifo
+python3 -m experiments.syntax.check_channels
+python3 -m experiments.syntax.check_storage_netlists
+python3 -m experiments.syntax.probes
+```
 
 [存储节点](../experiments/syntax/memory.py)和[通道节点](../experiments/syntax/channels.py)都经[图校验](../experiments/syntax/verify_ir.py)。`--emit ir` 的 `memories` 记录域、字宽、深度、地址宽度、读模式与延迟、使能、写数据和掩码。`channels` 记录两域、协议、端点输入、深度、同步级数、复位策略以及适用时的载荷和指针宽度。表达式编号索引 `nodes`，读口和通道输出出现在 `signals`。两个 RTL 输出器分别负责[存储](../experiments/syntax/sv_memory.py)与[通道](../experiments/syntax/sv_channels.py)。第一阶段二态测试求值器没有这些存储和事件语义。
 
