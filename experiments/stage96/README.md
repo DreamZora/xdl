@@ -11,3 +11,36 @@
 每题用一档手写展开和按坐标生成的外部脚本对照，按硬件结构和所需编辑数分别评价。流水另将相同更新规则写成显式表达式、纯函数和局部具名数据选择，保留唯一更新点。复测接口方向、平铺次序、各级寄存器和实例坐标、定义共享及缓存命中前后产物。失配报告首拍和引脚。沿用[第 93 阶段的接线判据](../../docs/stage-92-wiring.md)，合法重排单验。参数为正整数，非法零、超限、重复绑定或驱动、运行期下标、错方向和跨域均应拒绝。合法零次展开不得求值未执行的绑定。
 
 解释仿真与双 RTL、两级 RTLIL 综合前后按相同激励检查。记录通用综合后组合单元、触发器和最长组合级数，区分静态展开量、生成文本与手写来源。功能验证允许并发，耗时不作排名。出现故障先固定最小输入、诊断与修复前后差异。
+
+## 改配置
+
+从仓库根执行。上层工程可直接用 `inst u = sum_tree[N = 3, W = 3](words = data)`，传入 `--lib experiments/stage96/sum_tree.xdl`。以下三个顶层只依赖普通 XDL，流水另传单级文件。
+
+```sh
+x=target/release/xdl
+d=experiments/stage96
+"$x" "$d/sum_tree.xdl" -P N=3 -P W=3 --sim - <<'END'
+{"inputs":{"words":511},"expect":{"total":21}}
+END
+"$x" "$d/crossbar.xdl" -P N=3 -P M=5 -P W=17 -P L=2 -P K=2 --emit sv
+"$x" "$d/pipeline.xdl" --lib "$d/slot.xdl" -P N=5 -P W=17 --emit v
+```
+
+- [加法树](sum_tree.xdl)由最后一个非叶节点向根归约，N 非二次幂时无需补项。适合可交换的精确加法，不把有优先级的归约按同样方式重排。
+- [交叉选择](crossbar.xdl)是 M 个独立的 N 选 1。L 只改输入字次序，不倒转字内比特。M 个索引均从低位打包，越界请查 `hit`。输入可以被多个输出选中，不执行仲裁。
+- [流水](pipeline.xdl)的 [单级](slot.xdl)无直通。第 i 级只在 stop[i]=0 时接收，已持有的项仍能送出。复位沿不计握手，沿后清空；flush 另在沿前屏蔽就绪和有效。空级输出 0。反向就绪随级数形成组合路径。批量接线的另一种写法见[按方向分组](grouped/pipeline.xdl)及其[配套槽](grouped/slot.xdl)，两文件一起使用。
+
+## 重放
+
+Python 3.10+ 用于独立参考和外部生成对照。短测用 `python3 -m experiments.stage96 --quick`。完整命令另需 Icarus 和 Yosys。已有[公开输入与结果](../../docs/stage-96.md)和[独立修改题](edit/README.md)，后者分开运行。
+
+```sh
+python3 -m experiments.stage96 --compiler target/release/xdl > target/stage96-full.json
+diff -u docs/measurements/stage-96/results.json target/stage96-full.json
+python3 -m experiments.stage96.edit --compiler target/release/xdl > target/stage96-edit.json
+diff -u experiments/stage96/edit/results.json target/stage96-edit.json
+python3 -m experiments.stage96.comparison --compiler target/release/xdl > target/stage96-delta.json
+diff -u docs/measurements/stage-96/comparison.json target/stage96-delta.json
+```
+
+固定结果按原工具版本比较；使用其他构建时，先按诊断、事件和硬件路径查差异。首次选择器可在 `e4f5192e` 修订用 [runner.suite](runner.py) 重放，取 `crossbar_` 各项的 `designs.native` 对照[初版结果](../../docs/measurements/stage-96/one-hot.json)。
