@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 from ..verify.formal import READ, Unknown
-from . import Cover, Ordered, Past, Response, Stable, replay
+from . import AssertPin, Cover, Ordered, Past, Response, Stable, replay
 from .formal import check
 
 
@@ -19,18 +19,23 @@ def property_from(args):
         raise ValueError("--enable requires --response")
     if args.within is not None and not (args.response or args.ordered):
         raise ValueError("--within requires --response or --ordered")
-    if args.trigger and not (args.response or args.past):
-        raise ValueError("--trigger requires --response or --past")
+    if args.equals is not None and args.assert_pin is None:
+        raise ValueError("--equals requires --assert")
+    if args.trigger and not (args.response or args.past or args.assert_pin):
+        raise ValueError("--trigger requires --response, --assert or --past")
     if args.cycles is not None and not args.past:
         raise ValueError("--cycles requires --past")
-    if args.cancel is not None and not (args.stable or args.past or args.ordered):
-        raise ValueError("--cancel requires --stable, --past or --ordered")
+    if args.cancel is not None and not (args.stable or args.past or args.ordered or args.assert_pin):
+        raise ValueError("--cancel requires --stable, --assert, --past or --ordered")
     if (args.accept or args.deliver) and not args.ordered:
         raise ValueError("--accept and --deliver require --ordered")
     if args.response is not None:
         if not args.trigger or args.within is None:
             raise ValueError("--response requires --trigger and --within")
         return Response(tuple(args.trigger), args.response, args.within, args.reset, args.enable)
+    if args.assert_pin is not None:
+        return AssertPin(args.assert_pin, equals=1 if args.equals is None else args.equals,
+                         trigger=args.trigger or (), reset=args.reset, cancel=args.cancel)
     if args.cover:
         return Cover(args.cover, args.reset)
     if args.stable:
@@ -54,6 +59,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source")
     rules = parser.add_mutually_exclusive_group()
+    rules.add_argument("--assert", dest="assert_pin", metavar="PIN",
+                       help="require PIN to equal a constant on each selected edge")
     rules.add_argument("--response", help="require a response 1..N edges after each trigger")
     rules.add_argument("--stable", nargs="+", metavar="PIN",
                        help="VALID READY FIELD...: retain a stalled offer on the next edge")
@@ -64,6 +71,7 @@ def main():
     rules.add_argument("--cover", nargs="+", metavar="PIN",
                        help="count edges where all listed bits are high")
     parser.add_argument("--trigger", action="append", help="one-bit pin; repeat for conjunction")
+    parser.add_argument("--equals", type=int, help="nonnegative bit pattern for --assert (default 1)")
     parser.add_argument("--within", type=int, help="response deadline (optional for --ordered)")
     parser.add_argument("--cycles", type=int, help="distance for --past (default 1)")
     parser.add_argument("--accept", nargs="+", metavar="PIN", help="all high to enqueue")

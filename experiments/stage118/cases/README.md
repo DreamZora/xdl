@@ -42,16 +42,7 @@ python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
 派工约束可直接作用于输入记录。下例把前六拍写入临时文件，不复制任何设计代码：
 
 ```sh
-tmp=$(mktemp)
-python3 - <<'PY' >"$tmp"
-import json
-from itertools import islice
-from experiments.stage118.cases.oracle import tickets
-for row in islice(tickets(), 6):
-    print(json.dumps({"inputs": row}))
-PY
 python3 -m xdl_tools properties experiments/stage118/cases/dispatch.xdl \
   --ordered issue_id retire_id --accept accepted --deliver retired --within 3 \
-  --cancel clear --probe dispatch.count --sim "$tmp"
-rm "$tmp"
+  --cancel clear --probe dispatch.count --sim experiments/stage118/tickets.jsonl
 ```

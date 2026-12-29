@@ -5,9 +5,9 @@ import json
 from ..trace import Graph
 from ..verify.formal import run
 from ..verify.trials import simulate
-from .history import Cover, Ordered, Past, Stable, bind
+from .history import AssertPin, Cover, Ordered, Past, Stable, bind
 
-__all__ = ["Cover", "Ordered", "Past", "Response", "Stable", "replay"]
+__all__ = ["AssertPin", "Cover", "Ordered", "Past", "Response", "Stable", "replay"]
 
 
 @dataclass(frozen=True)

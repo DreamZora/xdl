@@ -90,6 +90,39 @@ class Cover:
                     first_hit=first_hit, first=None)
 
 
+@dataclass(frozen=True)
+class AssertPin:
+    """A same-edge implication: while all trigger pins are high, check a bit pattern."""
+    signal: str
+    equals: int = 1
+    trigger: tuple[str, ...] = ()
+    reset: str = "rst"
+    cancel: str | None = None
+
+    def __post_init__(self):
+        if type(self.equals) is not int or self.equals < 0:
+            raise ValueError("expected a nonnegative bit pattern")
+        if self.trigger != ():
+            object.__setattr__(self, "trigger", names(self.trigger))
+
+    def bind(self, command):
+        top = bind(command, self.reset, bits=self.trigger, fields=(self.signal,), cancel=self.cancel)
+        if self.equals.bit_length() > (top.data | top.outputs)[self.signal]:
+            raise ValueError(f"expected value does not fit {self.signal}")
+        return top
+
+    def check(self, frames):
+        checked = 0
+        first = None
+        for step, pins in samples(frames, self.reset, self.cancel):
+            if pins and all(pins[pin] for pin in self.trigger):
+                checked += 1
+                if pins[self.signal] != self.equals:
+                    first = failure(step, step, self.signal, self.equals, pins[self.signal], "assert")
+                    break
+        return dict(status=verdict(first, checked, checked, False), checked=checked, first=first)
+
+
 def history(rule, frames):
     saved = deque()
     triggered = checked = cancelled = 0

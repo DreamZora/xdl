@@ -1,10 +1,10 @@
-"""Check response or sampled history on an external copy of an XDL output."""
+"""Check pin assertions, response or history on a separate hardware copy."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..verify.formal import READ, model, proved, run, validate_flat
-from . import Past, Response, Stable, replay
+from . import AssertPin, Past, Response, Stable, replay
 
 
 def monitor(top, rule):
@@ -17,7 +17,7 @@ def monitor(top, rule):
     connections = ", ".join(f".{k}({k})" for k in top.inputs | top.outputs)
     lines.append(f"{top.name} xdl_dut({connections});")
     head = "\n".join(lines)
-    if isinstance(rule, (Past, Stable)):
+    if isinstance(rule, (AssertPin, Past, Stable)):
         return head + history_monitor(top, rule)
     enabled = f"!{rule.reset}"
     if rule.enable:
@@ -38,7 +38,7 @@ endmodule
 
 
 def history_monitor(top, rule):
-    """Shift a parallel validity bit so a reset discards only unobserved samples."""
+    """Compare on the selected edge or shift sample and validity in parallel."""
     enabled = f"!{rule.reset}"
     if rule.cancel:
         enabled += f" && !{rule.cancel}"
@@ -47,6 +47,14 @@ def history_monitor(top, rule):
     else:
         trigger = " && ".join(rule.trigger) or "1'b1"
     data = top.data | top.outputs
+    if isinstance(rule, AssertPin):
+        width = data[rule.signal]
+        return f"""
+    assign xdl_hit = {enabled} && {trigger};
+    assign xdl_checked = xdl_hit;
+    assign xdl_failed = xdl_hit && ({rule.signal} != {width}'d{rule.equals});
+endmodule
+"""
     width = sum(data[key] for key in rule.sources)
     source = ", ".join(rule.sources)
     target = ", ".join(rule.targets)
@@ -71,12 +79,14 @@ def check(command, rule, *, target="sv", depth=8, yosys="yosys"):
     """Find a reachable witness or separately try proving the universal window."""
     if target not in READ or type(depth) is not int or depth < 2:
         raise ValueError("expected a hardware target and depth >= 2")
-    if isinstance(rule, Response):
+    if isinstance(rule, AssertPin):
+        history = 0
+    elif isinstance(rule, Response):
         history = rule.within
     elif isinstance(rule, (Past, Stable)):
         history = rule.cycles
     else:
-        raise ValueError("formal checks require Response, Past or Stable")
+        raise ValueError("formal checks require AssertPin, Response, Past or Stable")
     top = rule.bind(command)
     report = dict(module=top.name, target=target, depth=depth, phase="before")
     options = ["--no-source-comments"] if target in ("sv", "v") else []
