@@ -11,8 +11,9 @@ class Models(unittest.TestCase):
         self.meta = load(HERE.parent / "release/build.json")["package"]
 
     def test_original_compiler_and_evidence(self):
-        self.assertEqual(self.record["version"], "xdl " + self.meta["version"])
-        audit(self.record, self.meta["compiler"])
+        audit(self.record, self.meta["compiler"], version=self.meta["version"])
+        with self.assertRaisesRegex(ValueError, "different version"):
+            audit(self.record, self.meta["compiler"], version="0.0.0")
         with self.assertRaisesRegex(ValueError, "different compiler"):
             audit(self.record, "0"*64)
 

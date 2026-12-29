@@ -107,7 +107,7 @@ def dual(work, compiler):
 def rebuild(out, compiler):
     out.mkdir(parents=True)
     sha = digest(compiler)
-    version = subprocess.check_output([compiler, "--version"], text=True).strip()
+    version = subprocess.check_output([compiler, "--version"], text=True, timeout=20).strip()
     base, model, versions = tools(out, resolve(MANIFEST))
     versions["sha256"]["cells_sim"] = digest(model)
     require(versions == old("stage39b")["tools"], "different cells or tools")
@@ -118,7 +118,6 @@ def rebuild(out, compiler):
             "program or model changed")
     data = dict(device="hx1k-tq144", dialect=NATIVE, tools=versions, compiler=sha, version=version,
                 masked=b, dual=a)
-    (out / "results.json").write_text(json.dumps(data, sort_keys=True, indent=2)+"\n")
     print("masked", b["extra"]["cycles"], "cycles", b["cold"]["trace"])
     return data
 
@@ -131,3 +130,4 @@ if __name__ == "__main__":
     args = cli.parse_args()
     result = rebuild(args.out.resolve(), args.compiler.resolve(strict=True))
     audit(result, digest(args.compiler), exact=args.compare)
+    (args.out / "results.json").write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")

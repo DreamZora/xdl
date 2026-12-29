@@ -53,9 +53,11 @@ def raw_read(rows, writes, trace, recovered):
                 raw_differences=differences, trace=sha256(trace.encode()).hexdigest())
 
 
-def audit(data, compiler, *, exact=True):
+def audit(data, compiler, *, version=None, exact=True):
     """Check coverage against the older independent trials and the selected compiler."""
     require(data["compiler"] == compiler, "different compiler")
+    if version is not None:
+        require(data["version"] == "xdl " + version, "different version")
     require(data["device"] == "hx1k-tq144" and data["dialect"] == "verilog-2005"
             and data["tools"] == old("stage39b")["tools"], "device or toolchain")
     ram = data["masked"]
