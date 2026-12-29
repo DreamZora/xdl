@@ -1,0 +1,49 @@
+"""Current trial library on the static 1.0.0 executable and its optional LLVM build."""
+import json
+import unittest
+
+from . import HERE, audit, read
+
+
+class Coding(unittest.TestCase):
+    def setUp(self):
+        self.report = read(HERE / "results.json.gz")
+        self.programs = json.loads((HERE.parent / "release/build.json").read_bytes())["programs"]
+
+    def check(self):
+        return audit(self.report, HERE.parent / "stdlib", self.programs["static"], self.programs["orc"])
+
+    def test_both_catalogs(self):
+        summaries = self.check()
+        self.assertEqual(set(summaries), {"std.coding", "native.coding"})
+        for key, row in summaries.items():
+            self.assertEqual(row, dict(hardware=344, rows=37932, recovered=19146, smaller=254, shorter=137))
+            cases = self.report["runs"][key]["cases"]
+            self.assertEqual(len(cases), 87)
+            self.assertEqual(sum(r["known"] for r in cases.values()), 3692)
+            self.assertEqual(sum(r["known"] for r in cases.values() if r["orc"] == "checked"), 3596)
+            self.assertEqual(sum(r["invalid"] for r in cases.values()), 855)
+
+    def test_bad_valid_trace_or_unobserved_output(self):
+        case = self.report["runs"]["std.coding"]["cases"]["Decode-3"]
+        case["events"]["lost"]["valid"] = {"bits": 1}
+        with self.assertRaisesRegex(ValueError, "Decode-3"):
+            self.check()
+        case["events"]["lost"].clear()
+        del case["hardware"]["sv"]
+        with self.assertRaisesRegex(ValueError, "Decode-3"):
+            self.check()
+
+    def test_cost_growth_cannot_be_averaged_away(self):
+        case = self.report["runs"]["native.coding"]["cases"]["Select-3x2"]
+        case["hardware"]["v"]["cost"]["combinational"] += 10
+        with self.assertRaisesRegex(ValueError, "Select-3x2"):
+            self.check()
+
+    def test_mask_controls(self):
+        old = self.report["masks"]
+        self.assertEqual(sum(r["events"] for m in old.values() for r in m.values()), 28776)
+        self.assertEqual(sum(r["lost"] for m in old.values() for r in m.values()), 16684)
+        old["XMux"]["3"]["lost"] = 0
+        with self.assertRaisesRegex(ValueError, "masks"):
+            self.check()
