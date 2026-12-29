@@ -1,0 +1,455 @@
+{
+  "edits": {
+    "uint": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "Signed is a named value, use pack to obtain uint[5] in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 35,
+          "end_column": 42,
+          "file": "threshold.xdl",
+          "line": 14
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "raw_limit": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "expected Signed instead of a raw value in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 35,
+          "end_column": 40,
+          "file": "threshold.xdl",
+          "line": 17
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "literal": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "expected Signed instead of a raw value in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 35,
+          "end_column": 36,
+          "file": "threshold.xdl",
+          "line": 17
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "compare": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "expected two values with the same named layout in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 26,
+          "end_column": 27,
+          "file": "threshold.xdl",
+          "line": 17
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "unpack": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "Signed is a named value, use pack to obtain uint[5] in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 18,
+          "end_column": 24,
+          "file": "threshold.xdl",
+          "line": 15
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "unsigned": {
+      "diagnostic": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 1,
+          "inputs": {
+            "gain": 1,
+            "limit": 0,
+            "sample": 7
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "above"
+        },
+        "instance": "threshold",
+        "message": "sample 1 phase=after signal=above expected=0 actual=1 inputs={\"gain\":1,\"limit\":0,\"sample\":7} in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 32,
+          "end_column": 33,
+          "file": "threshold.xdl",
+          "line": 17
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 87,
+          "file": "short.jsonl",
+          "line": 1
+        }
+      },
+      "rebuilt": [
+        "threshold"
+      ],
+      "reused": [
+        "multiply$W$3"
+      ],
+      "plan_reused": false
+    },
+    "other_type": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "expected Signed with matching layout, got Magnitude in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 30,
+          "end_column": 37,
+          "file": "threshold.xdl",
+          "line": 14
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "field": {
+      "diagnostic": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "threshold",
+        "message": "expected Signed with matching layout, got Signed at Signed field 1 (raw vs payload) in threshold {\"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 30,
+          "end_column": 37,
+          "file": "threshold.xdl",
+          "line": 14
+        },
+        "secondary": null
+      },
+      "rebuilt": [],
+      "reused": [
+        "multiply$W$3",
+        "threshold"
+      ],
+      "plan_reused": true
+    },
+    "rename": [
+      "multiply$W$3",
+      "threshold"
+    ]
+  },
+  "widths": {
+    "1": {
+      "samples": 64,
+      "plain": {
+        "v": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 16,
+          "depth": 9
+        }
+      },
+      "record": {
+        "v": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 30,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 16,
+          "depth": 9
+        }
+      }
+    },
+    "3": {
+      "samples": 1024,
+      "plain": {
+        "v": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 17
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 17
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 17
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 37,
+          "depth": 14
+        }
+      },
+      "record": {
+        "v": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 16
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 16
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 60,
+          "depth": 16
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 37,
+          "depth": 14
+        }
+      }
+    },
+    "17": {
+      "samples": 196,
+      "plain": {
+        "v": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 31
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 31
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 31
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 213,
+          "depth": 19
+        }
+      },
+      "record": {
+        "v": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 30
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 30
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 317,
+          "depth": 30
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 213,
+          "depth": 19
+        }
+      }
+    },
+    "65": {
+      "samples": 196,
+      "plain": {
+        "v": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 41
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 41
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 41
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 833,
+          "depth": 24
+        }
+      },
+      "record": {
+        "v": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 40
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 40
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 1223,
+          "depth": 40
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 833,
+          "depth": 24
+        }
+      }
+    },
+    "129": {
+      "samples": 196,
+      "plain": {
+        "v": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 46
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 46
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 46
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 1663,
+          "depth": 27
+        }
+      },
+      "record": {
+        "v": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 45
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 45
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 2436,
+          "depth": 45
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 1663,
+          "depth": 27
+        }
+      }
+    }
+  }
+}
