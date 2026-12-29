@@ -442,7 +442,7 @@ fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
 #[cfg(test)]
 fn planned(plan: &SimulationPlan, events: bool, text: &str, trace: &mut Vec<u8>) -> Result<()> {
     trace.clear();
-    planned_to(plan, events, text, trace, Expectations::Check)
+    planned_to(plan, events, text, trace)
 }
 
 /// Full replay keeps validating *all* expected outputs, including those after
@@ -454,6 +454,15 @@ pub(crate) enum Expectations {
 }
 
 pub fn planned_to(
+    plan: &SimulationPlan,
+    events: bool,
+    text: &str,
+    trace: impl Write,
+) -> Result<()> {
+    planned_with_expectations(plan, events, text, trace, Expectations::Check)
+}
+
+pub(crate) fn planned_with_expectations(
     plan: &SimulationPlan,
     events: bool,
     text: &str,
