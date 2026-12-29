@@ -1,0 +1,85 @@
+"""Check the recorded program, cold controls, failed edits, and independent pin traces."""
+from copy import deepcopy
+import unittest
+
+from xdl_tools.project import digest
+from . import ARCHIVE, check_edits, check_joint, check_long, read, review
+
+
+class Projects(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.record = read(ARCHIVE)
+        cls.compiler = cls.record["build"]["programs"]["B"]
+
+    def test_archive(self):
+        self.assertEqual(digest(ARCHIVE), "8fa8348918ea4eee2cb1dd5a2cae1c4c5e7717e45910b14c4c1064eab929ace4")
+        result = review(self.record)
+        self.assertEqual(result["joint"], dict(cross=96, hardware=24))
+        self.assertEqual(result["edits"], dict(accepted=11, stale_lock=12, E_NAME=3, E_COMB_LOOP=1,
+                                               E_IMPORT=1, E_TIMING_TARGET=2))
+        self.assertEqual(result["dense"]["risks"], [])
+        self.assertEqual(result["dense"]["budget_steps"], 27)
+        session = result["session"]
+        self.assertEqual(session["requests"], 2225)
+        self.assertEqual(session["observations"], 59015)
+        self.assertEqual(session["plan_hits"], 1010)
+        self.assertEqual(session["outcomes"], dict(sources=102, simulation=1819,
+                                                  E_NAME=102, E_MISMATCH=101, E_VECTOR=101))
+        self.assertEqual(len(session["paired"]["risks"]), 20)
+        self.assertEqual(session["isolated"]["risks"], [])
+        self.assertEqual(session["isolated"]["dirty_kib"], [4388, 4764])
+
+    def test_wrong_binary_or_editor(self):
+        for key in ("build", "tools"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "wrong build or tools"):
+                review({**self.record, key: None})
+
+    def test_changed_hot_or_cold_stream(self):
+        for mode in ("hot", "cold"):
+            data = deepcopy(self.record["edits"])
+            data["revision"]["batch"][mode] = data["revision"]["edits"][mode]
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "batch or overlay"):
+                check_edits(data)
+        for name in ("rollback", "nested"):
+            data = deepcopy(self.record["edits"])
+            data[name].pop()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "streams"):
+                check_edits(data)
+
+    def test_failed_update_changes_lock(self):
+        data = deepcopy(self.record["edits"])
+        data["locks"]["restored"] = data["locks"]["stale"]["expected"]
+        with self.assertRaisesRegex(ValueError, "changed lock"):
+            check_edits(data)
+
+    def test_wrong_editor_result(self):
+        with self.assertRaisesRegex(ValueError, "PipeAdd"):
+            check_edits(dict(self.record["edits"], editor=""))
+
+    def test_cross_compiler_key_reused(self):
+        data = deepcopy(self.record["joint"])
+        rows = data["cases"]["modified"]["rows"]
+        rows[1]["units"]["tx"]["key"] = rows[0]["units"]["tx"]["key"]
+        with self.assertRaisesRegex(ValueError, "unit key mismatch"):
+            check_joint(data, self.compiler)
+
+    def test_disabled_service_uses_modified_trace(self):
+        data = deepcopy(self.record["joint"])
+        hw = data["hardware"]
+        hw["disabled"]["outputs"]["sv"]["trace"] = hw["modified"]["outputs"]["sv"]["trace"]
+        with self.assertRaisesRegex(ValueError, "hardware traces"):
+            check_joint(data, self.compiler)
+
+    def test_cold_reply_replaced_by_hot(self):
+        data = deepcopy(self.record["session"])
+        hashes = next(row["hashes"] for row in data["paired"] if row["step"] == "same")
+        hashes[-1] = hashes[-2]
+        with self.assertRaisesRegex(ValueError, "session inputs or replies"):
+            check_long(data, self.compiler)
+
+    def test_session_restarted(self):
+        data = deepcopy(self.record["session"])
+        data["isolated"]["samples"][-1]["memory"]["start"] += 1
+        with self.assertRaisesRegex(ValueError, "restarted session"):
+            check_long(data, self.compiler)

@@ -35,17 +35,29 @@ def check_long(data, compiler):
     paired, copy = data["paired"], data["isolated"]
     require(copy["compiler"] == compiler and copy["source"] != copy["copy"], "isolated file")
     result = dict(paired=trend(paired), isolated=trend(copy["samples"], split=True))
+    for group in result.values():
+        group["max_growth_pct"] = max(c["growth_pct"] for c in group["changes"].values())
+    dirty = [row["memory"]["dirty"] for row in copy["samples"]]
+    result["isolated"]["dirty_kib"] = [min(dirty), max(dirty)]
     counts = Counter()
+    observations = plan_hits = 0
     for (i, step), row, other in zip(long.schedule(), paired, copy["samples"], strict=True):
         packet = long.packet(i, step)
         expected = long.hashes(*packet)
         require(row["hashes"] == expected and other["reply"] == expected[2],
                 ("session inputs or replies", i, step.name))
+        reply = decode(packet[2])
         if step.fault:
-            counts[decode(packet[2])["diagnostic"]["code"]] += 1
+            counts[reply["diagnostic"]["code"]] += 1
+            observations += len(reply.get("trace", []))
+        elif step.source_only:
+            counts["sources"] += 1
         else:
-            counts["sources" if step.source_only else "simulation"] += 1
-    return dict(result, requests=len(paired), outcomes=dict(counts))
+            counts["simulation"] += 1
+            observations += len(reply["trace"]) - 1
+            plan_hits += reply["plan_reused"]
+    return dict(result, requests=len(paired), outcomes=dict(counts), observations=observations,
+                plan_hits=plan_hits)
 
 
 def check_joint(data, compiler):

@@ -10,3 +10,23 @@
 - [15 档宽图和 27 步预算](../../stage86bounded/README.md)沿用原始输入与判据。A、同版重复 R 和 B 的进程峰值逐档报告，B 超过同档两份原版较大值的 1.10 倍则保留风险。对照相同预算和顺序下的程序回复，不从无插桩版本推断内部构造次数或实际淘汰顺序。
 
 原有的代码探针、独立作答和硬件记录只提供背景与核对依据。这里不计时，不评估 ORC、器件实现、STA 或发布条件。
+
+## 从仓库根复核
+
+以下用 Python 3.14 离线复算[记录](results.json.gz)，不启动编译器或仿真器。第一条命令分别列出宽图和长会话的内存风险。测试还会调换冷热回复、遗漏子树、破坏锁、跨程序复用缓存键或替换硬件轨迹，检查这些差异能否被拒绝。
+
+```sh
+python3 -m experiments.integration.projects
+python3 -m unittest discover -s experiments/integration/projects -t .
+```
+
+实跑用 Linux x86-64、可读的 procfs、可执行的临时目录、readelf、Rust 1.99、离线 Cargo 依赖、Icarus 12.0（含 vvp）与 Yosys 0.52。先按[统一入口](../build.py)构建一次，也可直接用已有的同一对静态程序及源码目录。为归档选择不存在的文件。逻辑 CPU 可按主机调整。
+
+```sh
+python3 -m experiments.integration.build target/projects-build
+taskset -c 22-25 python3 -m experiments.integration.projects \
+  --work target/projects-build --out target/projects-new.json.gz
+python3 -m experiments.integration.projects --out target/projects-new.json.gz
+```
+
+采集前后检查两棵源码树、工具链、两个程序和 Python 工具。归档按步骤保留热建与冷建回复的摘要。批量编辑按整条有序字节流取摘要，PipeAdd 和跨系统任务按已有报告格式去掉临时目录等环境差异后记录摘要。长会话另外保留请求、文件集和两份回复的指纹、每次进程采样及副本的文件身份。宽图保留完整回复及逐步读数。SerialPort 保留切换记录、硬件映射、输出与轨迹摘要和单元数。重跑时按同样的功能判据与内存阈值复核，PID、inode 及页数可变。具体结果见[工程验证](../../../docs/project-validation.md)。
