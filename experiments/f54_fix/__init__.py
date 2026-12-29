@@ -68,3 +68,20 @@ def audit(report, root, compiler, orc):
         require(row == {k: previous[k] for k in ("errors", "private", "faults", "cases")},
                 key + " differs from the independently checked direct implementation")
     return summaries
+
+
+def audit_patch(compiler_sha, orc_sha):
+    """Accept only the 1.0.1 program pair and unchanged F54 behavior across the two releases."""
+    data = read(HERE / "results-1.0.1.json.gz")
+    prior = read(HERE / "results.json.gz")
+    prior_locks = json.loads((HERE / "locks.json").read_bytes())
+    locks = json.loads((HERE / "locks-1.0.1.json").read_bytes())
+    old = json.loads((HERE.parent / "release/build.json").read_bytes())["programs"]
+    require(prior["compiler"] == prior_locks["compiler"] == old["static"] and
+            prior["orc"] == old["orc"] and
+            not {compiler_sha, orc_sha}.intersection(old.values()), "wrong patch baseline")
+    summary = audit(data, HERE.parent / "stdlib", compiler_sha, orc_sha)
+    require(data == dict(prior, compiler=compiler_sha, orc=orc_sha), "changed replay")
+    require(locks == dict(prior_locks, compiler=compiler_sha) and locks["source"] == data["source"],
+            "changed dependencies or recovery")
+    return summary

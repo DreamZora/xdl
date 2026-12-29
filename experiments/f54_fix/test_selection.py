@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from . import HERE, audit, read
+from . import HERE, audit, audit_patch, read
 
 
 class Coding(unittest.TestCase):
@@ -68,3 +68,19 @@ class Coding(unittest.TestCase):
                 "private": dict(changed=member + ["sha256"], modes=modes),
                 "downgrade": dict(changed=changed, modes=modes),
             })
+
+
+class Patch(unittest.TestCase):
+    compiler = "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f"
+    orc = "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66"
+
+    def test_replay_and_locks_match_the_prior_controls(self):
+        summary = audit_patch(self.compiler, self.orc)
+        self.assertEqual(summary["std.coding"], summary["native.coding"])
+        self.assertEqual(summary["std.coding"]["recovered"], 19146)
+
+    def test_wrong_build_or_engine(self):
+        for pair in ((self.orc, self.compiler), (self.compiler, self.compiler),
+                     (read(HERE / "results.json.gz")["compiler"], self.orc)):
+            with self.subTest(pair), self.assertRaises(ValueError):
+                audit_patch(*pair)
