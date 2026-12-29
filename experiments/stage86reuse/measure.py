@@ -50,6 +50,11 @@ def measure(compiler, work, cpu, patch=PATCH, *, changes=CHANGES):
         require(digest(patch) == info["patch"] and
                 {p: digest(work/p) for p in changes} == info["changed"], "wrong sources")
 
+    return measure_programs(tools, ids, info, cpu, verify)
+
+
+def measure_programs(tools, ids, info, cpu, verify):
+    """Apply the same schedule to either a frozen patch or a pair of real revisions."""
     verify()
     old = os.sched_getaffinity(0)
     previous = signal.signal(signal.SIGALRM, timeout)

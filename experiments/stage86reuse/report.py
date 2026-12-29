@@ -84,11 +84,15 @@ def audit(data, baseline, design, cpu):
 
 
 def summarize(windows, patch=PATCH):
+    info = json.loads(patch.with_name("build.json").read_bytes())
+    require(info["patch"] == digest(patch) and info["commit"] == COMMIT, "wrong source or reference")
+    return summarize_programs(windows, info, info["compiler"])
+
+
+def summarize_programs(windows, info, compiler):
     old = HERE.parent / "stage86phases/first/samples.json.gz"
     reference = json.loads(gzip.decompress(old.read_bytes()))
-    info = json.loads(patch.with_name("build.json").read_bytes())
-    require(info["patch"] == digest(patch) and info["commit"] == COMMIT and
-            reference["compilers"]["rc2"] == RC2, "wrong source or reference")
+    require(reference["compilers"]["rc2"] == RC2, "wrong source or reference")
     results = []
     designs = {name: Design(name) for name in SYSTEMS}
     end = None
@@ -101,7 +105,7 @@ def summarize(windows, patch=PATCH):
                 "wrong measurement window")
         end = datetime.fromisoformat(host["end"])
         require(end > start and window["build"] == info and window["programs"] ==
-                dict(A=RC2, R=RC2, B=info["compiler"]) and set(window["systems"]) == set(SYSTEMS),
+                dict(A=RC2, R=RC2, B=compiler) and set(window["systems"]) == set(SYSTEMS),
                 "wrong binary or systems")
         systems = {n: audit(window["systems"][n], reference["systems"][n], designs[n], cpu)
                    for n in SYSTEMS}

@@ -1,0 +1,21 @@
+# 开发版联合验收
+
+一次冻结两个实际修订。用 `git archive` 从已发布为本地候选的 RC2 与待核验的开发版分别取源码。不依赖旧试验补丁，程序、整树和工具链按[构建记录](build.json)复核。需要 Linux x86-64、Rust 1.99.0、Python 3.14、完整 Git 历史、Cargo 离线依赖和 readelf。编译器不依赖 Python。使用者直接 `cargo build --release --locked` 即可得到普通开发版，无需做下列试验。
+
+```sh
+python3 -m experiments.integration.build target/integration
+cmp target/integration/build.json experiments/integration/build.json
+```
+
+## 计时前约定
+
+- 先核对[多包、撤销、硬件及长会话](projects/)、[四格式实际回放](hardware/)、[大库表与首差](replay/)和[三工程独立内存峰值](delivery/)。正式测量按编辑、混合重放、网表交付串行执行。在本机绑定逻辑 CPU 10 与 12。功能回归与正式测量错开。原始样本全部保留，历史失败记录不随此次验收改写。
+- 编辑沿用[原有判据](../stage86first/README.md#计时前登记)，A、R 是 RC2 的独立进程，B 使用上面的开发版。每窗、每工程分别做 102 轮 11 步。以 24 项有效修改逐项判定，44 项 P95 和四组进程峰值不得超过两份原版较大者 10%。另对 N4b 首错的墙钟和进程 CPU 分别核对同版波动，保留同一故障在 R6c 的结果。不能用一组的收益抵消其他组的失败。
+- 以真实程序和实测行为决定是否采用。发生错算、错绑、漏报、文件受损或可复现的性能回退，先修复并重新核验相关路径。同版噪声、门槛未达到及新行为回退分别记录。没有足够证据的性能结论不写成已达标，不对数字回放之外的器件时序作承诺。
+
+编辑重新采集使用新文件，离线复核省略两个参数。其余复核方法见上面的各组说明。
+
+```sh
+python3 -m experiments.integration.edits --work target/integration --out target/integration/edits.json.gz
+python3 -m experiments.integration.edits
+```
