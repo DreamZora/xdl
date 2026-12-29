@@ -13,7 +13,7 @@ from ..project import ProjectError, digest
 from ..project.manifest import library_flags, library_options, validate_library_key
 from ..project.sources import source_graph
 
-STANDARD = Path(__file__).with_name("std.toml")
+STANDARD = Path(__file__).resolve().parents[2] / "stdlib/catalog.toml"
 
 
 def bindings(catalogs, libraries):

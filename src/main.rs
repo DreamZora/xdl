@@ -1,3 +1,4 @@
+mod catalog;
 mod diff;
 mod extensions;
 mod session;
@@ -17,6 +18,7 @@ use xdl::SavedMap;
 
 const USAGE: &str =
     "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+       xdl catalog list|show|check|select [--catalog FILE] [--library KEY=FILE] [--json]
        xdl diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
@@ -505,14 +507,18 @@ impl DesignArgs {
 
 fn run() -> Result<ExitCode, String> {
     let mut args = env::args().skip(1).peekable();
-    // An existing source literally called "diff" remains usable with normal flags.
-    if args.peek().is_some_and(|a| a == "diff")
-        && env::args().nth(2).map_or_else(
-            || !Path::new("diff").is_file(),
+    // Files named after subcommands remain valid positional inputs.
+    if let Some(command @ ("catalog" | "diff")) = args.peek().map(String::as_str) {
+        let dispatch = env::args().nth(2).map_or_else(
+            || !Path::new(command).is_file(),
             |next| !next.starts_with('-') || matches!(next.as_str(), "--help" | "-h"),
-        )
-    {
-        return diff::run(args.skip(1));
+        );
+        if dispatch {
+            return match command {
+                "catalog" => catalog::run(args.skip(1)),
+                _ => diff::run(args.skip(1)),
+            };
+        }
     }
     if args.peek().is_some_and(|a| a == "--session-v1") {
         if args.count() != 1 {
