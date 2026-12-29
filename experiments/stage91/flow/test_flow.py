@@ -4,10 +4,13 @@ import unittest
 
 from . import KINDS, reference, witness, workload
 from .__main__ import REPORT, ROOT, sha
+from ...legacy_patch import release_tree
 
 
 class FlowAudit(unittest.TestCase):
     def test_archived_contracts(self):
+        with release_tree() as tree:
+            stored = sha(tree / "stdlib/std/XStored.xdl")
         data = json.loads(REPORT.read_text())
         self.assertEqual(set(data["cases"]), {"1", "8"})
         for width in (1, 8):
@@ -17,8 +20,8 @@ class FlowAudit(unittest.TestCase):
             self.assertEqual(archive["interface"]["outputs"]["data_out"]["width"], width)
             for name, (_, slots, bypass) in KINDS.items():
                 item = archive["cases"][name]
-                root = ROOT if name == "XStored" else ROOT / "experiments"
-                self.assertEqual(item["source"], sha(root / "stdlib/std" / f"{name}.xdl"))
+                source = stored if name == "XStored" else sha(ROOT / "experiments/stdlib/std" / f"{name}.xdl")
+                self.assertEqual(item["source"], source)
                 rows = reference(name, workload(width, name))
                 self.assertEqual(item["edges"], len(rows))
                 raw = "".join(json.dumps(row) + "\n" for row in rows)

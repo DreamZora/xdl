@@ -8,6 +8,8 @@ import re
 import subprocess
 import tempfile
 
+from ...legacy_patch import release_tree
+
 SAMPLE = """ahb axi_lite conv dma dsp fft interconnect interrupts irq_scale mac
 mac_frames mcu n4a n4b n5 noc r7 r8 rle rle_fifo rv32 sortnet tiny_tpu uart video window""".split()
 SOURCES = dict(slot='noc/Slot', uart='fifo2/next', rle='storage/fifo',
@@ -213,7 +215,7 @@ def caller(compiler, work, name, path, libs):
     return metrics
 
 
-def replay(compiler, work, name):
+def replay(compiler, work, name, tree):
     src = (Path('examples') / (SOURCES[name] + '.xdl')).read_text()
     if name == 'rle':
         trial = Path(TRIAL, 'trial/XFifo.xdl').read_text()
@@ -228,6 +230,8 @@ def replay(compiler, work, name):
         path = work / 'test.xdl'
         path.write_text(text)
         cmd = [compiler, str(path)]
+        if root == 'stdlib':
+            root = tree / root
         libs = ['--library-root', root] if root else []
         if name == 'pair' and tag == 'original':
             libs = ['--lib', 'examples/fft/Narrow8.xdl']
@@ -259,9 +263,9 @@ def main():
     args = parser.parse_args()
     result = dict(scan=scan(), compiler_sha256=hashlib.sha256(args.compiler.read_bytes()).hexdigest(),
                   yosys=subprocess.check_output(['yosys', '--version'], text=True).strip())
-    with tempfile.TemporaryDirectory() as work:
+    with tempfile.TemporaryDirectory() as work, release_tree() as tree:
         for name in SOURCES:
-            result[name] = replay(args.compiler, Path(work), name)
+            result[name] = replay(args.compiler, Path(work), name, tree)
     output = json.dumps(result, indent=2, sort_keys=True) + '\n'
     if args.out:
         args.out.write_text(output)

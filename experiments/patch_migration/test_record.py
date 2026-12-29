@@ -1,6 +1,7 @@
 from unittest import TestCase
 
-from . import HERE, read, review
+from . import HERE, digest, read, review
+from ..legacy_patch import REVISION, release_tree
 
 
 class Migration(TestCase):
@@ -9,6 +10,15 @@ class Migration(TestCase):
 
     def test_complete(self):
         self.assertEqual(review(self.data)["samples_per_install"], 178)
+
+    def test_historical_library_sources(self):
+        self.assertEqual(REVISION, self.data["kits"]["1.0.1"]["commit"])
+        with release_tree(catalog=True) as tree:
+            self.assertTrue((tree / "xdl_tools/catalog/std.toml").is_file())
+            for key, stamp in self.data["catalogs"]["standard"]["checked"].items():
+                module = key.rsplit(".", 1)[1]
+                self.assertEqual(digest((tree / f"stdlib/std/{module}.xdl").read_bytes()), stamp)
+        self.assertFalse(tree.exists())
 
     def test_wrong_selection(self):
         self.data["catalogs"]["standard"] = self.data["catalogs"]["experiment"]

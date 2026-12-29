@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from ...patch_migration import POINTS
+from ...legacy_patch import release_tree
 from ...patch_release import COMPILER, digest, encode, require
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +23,11 @@ def inventory():
 
 
 def review(data=None):
+    with release_tree() as tree:
+        return _review(data, tree)
+
+
+def _review(data, tree):
     report = json.loads(REPORT.read_bytes()) if data is None else data
     views = report["views"]
     require(report["compilers"] == COMPILERS and set(views) == {"standard", "grouped", "trial", "native"},
@@ -36,7 +42,7 @@ def review(data=None):
     require(len(canonical) == len(grouped), "ambiguous short names")
     distinct = set()
     for view, rows in views.items():
-        root = ROOT / "stdlib" if view == "standard" else EXPERIMENT
+        root = tree / "stdlib" if view == "standard" else EXPERIMENT
         require(rows["keys"] == sorted({k.rsplit(".", 1)[0] for k in rows["calls"]}), view)
         for source, stamp in rows["files"].items():
             path = (root / source).resolve()

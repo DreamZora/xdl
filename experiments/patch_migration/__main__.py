@@ -7,10 +7,11 @@ import sys
 from tempfile import TemporaryDirectory
 
 from . import POINTS, RELEASE, digest, encode, read, require, review, samples, vectors
+from ..legacy_patch import release_tree
 
 
-def call(*args, error=None, stdin=None):
-    p = subprocess.run(args, capture_output=True, input=stdin, timeout=60)
+def call(*args, error=None, stdin=None, cwd=None):
+    p = subprocess.run(args, capture_output=True, input=stdin, timeout=60, cwd=cwd)
     if error:
         require(p.returncode == 1 and error in p.stderr.decode() and not p.stdout, str(p))
         return error
@@ -86,8 +87,9 @@ def defaults(old, new):
 
 def catalogs(kit):
     cli = [sys.executable, "-m", "xdl_tools", "catalog", "check", "--compiler", kit / "xdl", "--json"]
-    std = json.loads(call(*cli, "--std"))
-    trial = json.loads(call(*cli, "--catalog", "experiments/stdlib/catalog.toml"))
+    with release_tree(catalog=True) as tree:
+        std = json.loads(call(*cli, "--std", cwd=tree))
+        trial = json.loads(call(*cli, "--catalog", Path("experiments/stdlib/catalog.toml").resolve(), cwd=tree))
     official = {f"std.{group}.{name}": digest((kit / "stdlib/std" / (name + ".xdl")).read_bytes())
                 for group, names in (("flow", ["XStored"]), ("numeric", ["XExtend", "XNarrow"]))
                 for name in names}

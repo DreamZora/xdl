@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from ...patch_migration import vectors
+from ...legacy_patch import release_tree
 from ...patch_migration.trials import wrapper
 from ...patch_release import PACKAGE, REV, verify
 from . import (BUILD, COMPILERS, EXPERIMENT, FORMATS, POINTS, REPORT, ROOT, digest, encode,
@@ -21,8 +22,8 @@ VIEWS = {
 }
 
 
-def run(*cmd, fail=False):
-    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=30)
+def run(*cmd, fail=False, cwd=ROOT):
+    result = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=30)
     require(result.returncode == int(fail) and bool(result.stderr) == fail
             and bool(result.stdout) != fail, (cmd, result.returncode, result.stderr[:512]))
     return result.stderr.decode() if fail else result.stdout
@@ -33,11 +34,11 @@ def rejection(*cmd):
     return re.search(r"\bE_[A-Z_]+\b", diagnostic)[0]
 
 
-def identify(kit, compilers):
+def identify(kit, compilers, tree):
     files = verify((kit.parent / PACKAGE).read_bytes(), BUILD["package"]["sha256"], REV)
     require(all((kit / name).read_bytes() == blob for name, blob in files.items()), "kit differs from archive")
     shipped = {k for k in files if k.startswith("stdlib/")}
-    for folder in (kit, ROOT):
+    for folder in (kit, tree):
         sources = {str(p.relative_to(folder)) for p in (folder / "stdlib").rglob("*.xdl")}
         require(sources == shipped and all((folder / k).read_bytes() == files[k] for k in shipped),
                 f"wrong installed sources {folder}")
@@ -46,10 +47,10 @@ def identify(kit, compilers):
         require(run(exe, "--version").strip() == b"xdl 1.0.1", exe)
 
 
-def catalog(exe, view):
+def catalog(exe, view, tree):
     def call(action, *extra, fail=False):
         return json.loads(run(sys.executable, "-m", "xdl_tools", "catalog", action,
-                              "--compiler", exe, "--json", *VIEWS[view], *extra, fail=fail))
+                              "--compiler", exe, "--json", *VIEWS[view], *extra, fail=fail, cwd=tree))
     listed, checked = call("list"), call("check")
     names = {key + "." + name: info["sha256"] for key, entry in listed.items()
              for name, info in entry["exports"].items()}
@@ -59,7 +60,7 @@ def catalog(exe, view):
         conflict = call("check", *VIEWS["grouped"], fail=True)
         marker = "duplicate" if view == "standard" else "already belongs"
         require(conflict["code"] == "E_LIBRARY" and marker in conflict["message"], conflict)
-    base = ROOT / "stdlib" if view == "standard" else EXPERIMENT
+    base = tree / "stdlib" if view == "standard" else EXPERIMENT
     files = {}
     for entry in listed.values():
         path = Path(entry["source"])
@@ -125,7 +126,7 @@ def examples(exe, canonical):
     return sites
 
 
-def collect(exe, standard, work, probes):
+def collect(exe, standard, work, probes, tree):
     from ...release_std.boundaries import drive
     from .probes import EVENTS
 
@@ -138,13 +139,13 @@ def collect(exe, standard, work, probes):
     require(canonical.keys() == probes.keys(), "missing independent oracle")
     for view in VIEWS:
         root = standard if view == "standard" else EXPERIMENT
-        listed, files = catalog(exe, view)
+        listed, files = catalog(exe, view, tree)
         calls = {}
         for key, entry in listed.items():
             for name, info in entry["exports"].items():
                 public = key + "." + name
                 path = Path(info["source"]).resolve()
-                relative = path.relative_to(ROOT / "stdlib" if view == "standard" else root)
+                relative = path.relative_to(tree / "stdlib" if view == "standard" else root)
                 source = root / relative
                 text = wrapper(key, name, source.read_text())
                 caller.write_text(text)
@@ -206,14 +207,14 @@ def main():
         return
     kit = args.kit.resolve()
     compilers = dict(static=kit / "xdl", default=args.default.resolve())
-    identify(kit, compilers)
-    from .probes import defaults
-
     results = []
-    probes = defaults()
-    for exe in compilers.values():
-        with TemporaryDirectory() as tmp:
-            results.append(collect(exe, kit / "stdlib", Path(tmp), probes))
+    with release_tree(catalog=True) as tree:
+        identify(kit, compilers, tree)
+        from .probes import defaults
+        probes = defaults()
+        for exe in compilers.values():
+            with TemporaryDirectory() as tmp:
+                results.append(collect(exe, kit / "stdlib", Path(tmp), probes, tree))
     require(results[0] == results[1], "compiler disagreement")
     data = dict(compilers=COMPILERS, **results[0])
     summary = review(data)

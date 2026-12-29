@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 from . import KINDS, reference, workload, witness
+from ...legacy_patch import release_tree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -160,8 +161,9 @@ def main():
     args = ap.parse_args()
     kit, local = args.kit.resolve(), args.compiler.resolve()
     cases = audit(kit / "xdl", kit / "stdlib")
-    if audit(local, ROOT / "stdlib") != cases:
-        raise ValueError("release and ordinary build disagree")
+    with release_tree() as tree:
+        if audit(local, tree / "stdlib") != cases:
+            raise ValueError("release and ordinary build disagree")
     report = dict(kit=sha(kit / "xdl"), ordinary=sha(local), cases=cases,
                   yosys=run(ROOT, "yosys", "-V").strip(),
                   iverilog=run(ROOT, "iverilog", "-V").splitlines()[0])
