@@ -1,0 +1,42 @@
+import std.flow
+import std.queues
+
+module observatory(
+    in clk: clock, in rst: bit, in stop: uint[2],
+    sink alpha: Sight, sink beta: Sight, sink epoch: Stamp,
+    source archive: Record, source screen: Record, out used: uint[2]
+) {
+    const H = 8 + 5
+    const T = 7 + 2
+    const W = T + H
+    interface Sight { out data: uint[H], out valid: bit, in ready: bit }
+    interface Stamp { out data: uint[T], out valid: bit, in ready: bit }
+    interface Record { out data: uint[W], out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst x = flow.stored[W = H](clk = clk, rst = rst, valid_in = alpha.valid,
+            data_in = alpha.data, ready_out = arb.ready_a)
+        inst y = flow.stored[W = H](clk = clk, rst = rst, valid_in = beta.valid,
+            data_in = beta.data, ready_out = arb.ready_b)
+        inst z = flow.stored[W = T](clk = clk, rst = rst, valid_in = epoch.valid,
+            data_in = epoch.data, ready_out = line.ready_in & arb.valid_out)
+        inst arb = flow.merge[W = H](clk = clk, rst = rst,
+            valid_a = x.valid_out, data_a = x.data_out, valid_b = y.valid_out, data_b = y.data_out,
+            ready_out = line.ready_in & z.valid_out)
+        inst line = queues.fifo[W = W, D = 3](clk = clk, rst = rst, valid_in = arb.valid_out & z.valid_out,
+            data_in = cat(z.data_out, arb.data_out), ready_out = waiters.src.ready)
+        inst waiters = pipeline[W = W, N = 2](clk = clk, rst = rst, stop = stop, flush = 0,
+            src.valid = line.valid_out, src.data = line.data_out, dst.ready = copies.ready_in)
+        inst copies = flow.broadcast[W = W, N = 2](clk = clk, rst = rst,
+            valid_in = waiters.dst.valid, data_in = waiters.dst.data,
+            ready_out = cat(screen.ready, archive.ready))
+        drive alpha.ready = x.ready_in
+        drive beta.ready = y.ready_in
+        drive epoch.ready = z.ready_in
+        drive archive.data = slice(copies.data_out, W - 1, 0)
+        drive archive.valid = bit_at(copies.valid_out, 0)
+        drive screen.data = slice(copies.data_out, W * 2 - 1, W)
+        drive screen.valid = bit_at(copies.valid_out, 1)
+        drive used = line.used
+    }
+}

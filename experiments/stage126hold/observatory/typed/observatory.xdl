@@ -1,0 +1,38 @@
+import trial.stream
+
+module observatory(
+    in clk: clock, in rst: bit, in stop: uint[2],
+    sink alpha: Sight, sink beta: Sight, sink epoch: Stamp,
+    source archive: Record, source screen: Record, out used: uint[2]
+) {
+    struct Hit { serial: uint[8], intensity: uint[5] }
+    struct Tick { orbit: uint[7], phase: uint[2] }
+    struct Pair { stamp: Tick, hit: Hit }
+    interface Sight { out data: Hit, out valid: bit, in ready: bit }
+    interface Stamp { out data: Tick, out valid: bit, in ready: bit }
+    interface Record { out data: Pair, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst x = stream.slot[T = Hit](clk = clk, rst = rst)
+        inst y = stream.slot[T = Hit](clk = clk, rst = rst)
+        inst z = stream.slot[T = Tick](clk = clk, rst = rst)
+        inst arb = stream.merge[T = Hit](clk = clk, rst = rst)
+        inst match = timestamp()
+        inst line = stream.fifo[T = Pair, D = 3](clk = clk, rst = rst)
+        inst waiters = stream.pipeline[T = Pair, N = 2](clk = clk, rst = rst, stop = stop)
+        inst copies = stream.broadcast[T = Pair](clk = clk, rst = rst)
+        connect alpha -> x.src
+        connect beta -> y.src
+        connect epoch -> z.src
+        connect x.dst -> arb.a
+        connect y.dst -> arb.b
+        connect arb.dst -> match.hit
+        connect z.dst -> match.stamp
+        connect match.dst -> line.src
+        connect line.dst -> waiters.src
+        connect waiters.dst -> copies.src
+        connect copies.a -> archive
+        connect copies.b -> screen
+        drive used = line.used
+    }
+}
