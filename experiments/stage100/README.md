@@ -16,7 +16,7 @@
 
 ## 从仓库根复跑
 
-Linux 上需 Rust、Cargo 的锁定依赖、Python 3.11+、GNU taskset。基线与合并版取 `728c782b` 与 `01bb0902`。单项版从基线仅替换映射、V1 两个文件。先执行 `check` 两轮核对完整回复、CLI 1 行与 256 行批次、首错前缀和旧图拒绝。再在独占窗口中运行 `measure`。每组文件自动重建，不覆盖旧结果。ORC 的命令见[引擎实测](orc/README.md)。
+Linux 上需 Rust、Cargo 的锁定依赖、Python 3.11+、util-linux 的 taskset。基线与合并版取 `728c782b` 与 `01bb0902`。单项版从基线仅替换映射、V1 两个文件。先执行 `check` 两轮核对完整回复、CLI 1 行与 256 行批次、首错前缀和旧图拒绝。再在独占窗口中运行 `measure`。每组文件自动重建，不覆盖旧结果。ORC 的命令见[引擎实测](orc/README.md)。
 
 ```sh
 d=target/measure100
