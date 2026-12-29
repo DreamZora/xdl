@@ -13,6 +13,75 @@ from experiments.stage95.signed.review import storage
 HERE = Path(__file__).resolve().parent
 
 
+def check_comb(work, cmd, top, inputs, outputs, rows):
+    check.trace(work, cmd, rows)
+    check.bench(work, top, inputs, outputs, rows)
+    area = {}
+    for fmt, suffix in FORMATS.items():
+        name = top + suffix
+        (work / name).write_text(run(work, *cmd, "--emit", fmt))
+        if fmt in ("rtlil", "gates"):
+            run(work, "yosys", "-qp", f"read_rtlil {name}; write_verilog -noattr raw.v")
+            check.replay(work, "raw.v", len(rows))
+        area[fmt] = check.combinational(work, top, fmt, name, len(rows))["cells"]
+    return area
+
+
+def order(work, compiler, w):
+    inputs = dict(a=w, b=w, k=8)
+    outputs = dict(minimum=w, maximum=w, delta=w, shifted=w, repeated=2*w,
+                   positive=1, negative=1, nonpositive=1, nonnegative=1)
+    size = 1 << w
+    bound = size // 2
+    values = range(-bound, bound) if w <= 3 else (-bound, -bound+1, -1, 0, 1, bound-1)
+    shifts = range(256) if w <= 3 else sorted({0, 1, 63, 64, 127, 128, w-1, w, w+1, 255})
+    rows = []
+    for a, b, k in product(values, values, shifts):
+        pins = dict(a=a % size, b=b % size, k=k)
+        expected = dict(minimum=min(a, b) % size, maximum=max(a, b) % size,
+                        delta=(a-b) % size, shifted=(a << k) % size, repeated=(a % size)*(size+1),
+                        positive=int(a > 0), negative=int(a < 0), nonpositive=int(a <= 0),
+                        nonnegative=int(a >= 0))
+        rows.append((pins, None, expected))
+    cmd = [compiler, HERE / "order.xdl", "-P", f"W={w}"]
+    graph = json.loads(run(work, *cmd, "--emit", "ir"))
+    equal(graph["format"], "xdl-ir-v2", "order")
+    area = check_comb(work, cmd, "order", inputs, outputs, rows)
+    return dict(width=w, vectors=len(rows), cells=area)
+
+
+def compare_zero(work, compiler):
+    # An unwritten RAM supplies all unknown bits. Both operands are three bits.
+    source = (check.HERE / "typed/Memory.xdl").read_text()
+    samples = [dict(clk=0, rst=0, store=0, payload=v, holes=h, limit=0)
+               for v, h in product(range(8), repeat=2) if not v & h]
+    raw = "".join(json.dumps(dict(inputs=s)) + "\n" for s in samples)
+    answers = {}
+    for greater, le in (("mixed > 0", "mixed <= 0"), ("0 < mixed", "0 >= mixed")):
+        text = source.replace("mixed > limit", greater).replace("mixed <= limit", le)
+        (work / "Memory.xdl").write_text(text)
+        output = run(work, compiler, "Memory.xdl", "--events", "-", "--known-bits", stdin=raw)
+        lines = [json.loads(s) for s in output.splitlines()]
+        equal(lines.pop()["events"], len(samples), greater)
+        answers[greater] = [line["after"] for line in lines]
+    differences = []
+    for i, sample in enumerate(samples):
+        a, b = (rows[i] for rows in answers.values())
+        values = {signed(sample["payload"] | (x & sample["holes"]), 3) for x in range(8)}
+        for name, truth in (("bigger", {int(x > 0) for x in values}),
+                            ("less_equal", {int(x <= 0) for x in values})):
+            for pin in (a[name], b[name]):
+                if pin["known"]:
+                    equal({pin["value"]}, truth, sample)
+            # The uninitialized sign in x00 participates in both terms of
+            # !sign & nonzero; this one mathematically fixed case may lose precision.
+            if len(truth) == 1 and values != {-4, 0}:
+                equal(a[name]["known"], 1, (sample, name))
+            if a[name] != b[name]:
+                differences.append(dict(sample=sample, pin=name, right=a[name], left=b[name]))
+    return dict(cases=len(samples), differences=differences)
+
+
 def scale_vectors(w, f, n):
     width = 2 * w + 2
     inputs = dict(a=w, b=w, bias=width-1)
@@ -37,7 +106,6 @@ def scale(work, compiler, w, f, n):
     cmd = [compiler, source, "--library-root", ROOT / "stdlib",
            "-P", f"W={w}", "-P", f"F={f}", "-P", f"N={n}"]
     inputs, outputs, rows = scale_vectors(w, f, n)
-    check.trace(work, cmd, rows)
     sig = json.loads(run(work, *cmd, "--emit", "signature"))
     equal(sig["format"], "xdl-signature-v2", source)
     for port, width in (inputs | outputs).items():
@@ -49,15 +117,7 @@ def scale(work, compiler, w, f, n):
     for symbol, definition in graph["definitions"].items():
         version = 2 if symbol == graph["top"] else 1
         equal(definition["format"], f"xdl-ir-v{version}", symbol)
-    check.bench(work, "scale", inputs, outputs, rows)
-    area = {}
-    for fmt, suffix in FORMATS.items():
-        name = "scale" + suffix
-        (work / name).write_text(run(work, *cmd, "--emit", fmt))
-        if fmt in ("rtlil", "gates"):
-            run(work, "yosys", "-qp", f"read_rtlil {name}; write_verilog -noattr raw.v")
-            check.replay(work, "raw.v", len(rows))
-        area[fmt] = check.combinational(work, "scale", fmt, name, len(rows))["cells"]
+    area = check_comb(work, cmd, "scale", inputs, outputs, rows)
 
     # The signed one-bit alphabet {-1, 0} has no negative product.
     fault = None
@@ -112,6 +172,9 @@ def main():
                       edits=faults.edits(work), mac_faults=faults.mac_faults(work))
         storage.check(work)
         report["storage_edges"] = len(list(storage.rows()))
+        report["zero_order"] = compare_zero(work, candidate)
+        equal(report["zero_order"]["differences"], [], "signed order around zero")
+        report["order"] = [order(work, candidate, w) for w in (1, 3, 65, 129)]
         report["scale"] = [scale(work, candidate, *point)
                            for point in ((1, 1, 1), (3, 3, 3), (3, 3, 6))]
         report.update(check.measure())

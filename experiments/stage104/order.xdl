@@ -1,0 +1,16 @@
+module order[W: pos = 3](
+    in a: sint[W], in b: sint[W], in k: uint[8],
+    out minimum: sint[W], out maximum: sint[W],
+    out delta: sint[W], out shifted: sint[W], out repeated: uint[2 * W],
+    out positive: bit, out negative: bit, out nonpositive: bit, out nonnegative: bit
+) {
+    drive minimum = a <= b ? a : b
+    drive maximum = a >= b ? a : b
+    drive delta = a -% b
+    drive shifted = shl(a, k)
+    drive repeated = repeat(a, 2)
+    drive positive = 0 < a
+    drive negative = 0 > a
+    drive nonpositive = 0 >= a
+    drive nonnegative = 0 <= a
+}

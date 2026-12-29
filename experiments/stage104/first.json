@@ -1,0 +1,271 @@
+{
+  "cases": 27,
+  "differences": [
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 1,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 1,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 2,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 2,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 3,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 4,
+        "holes": 3,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 5,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 5,
+        "holes": 2,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 6,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "bigger",
+      "right": {
+        "known": 1,
+        "value": 0
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    },
+    {
+      "sample": {
+        "clk": 0,
+        "rst": 0,
+        "store": 0,
+        "payload": 6,
+        "holes": 1,
+        "limit": 0
+      },
+      "pin": "less_equal",
+      "right": {
+        "known": 1,
+        "value": 1
+      },
+      "left": {
+        "known": 0,
+        "value": 0
+      }
+    }
+  ]
+}
