@@ -1,0 +1,953 @@
+{
+  "baseline": "728c782b",
+  "cases": {
+    "LampBank": {
+      "faults": {
+        "async_queue": [
+          109,
+          "next_pattern",
+          132,
+          133
+        ],
+        "event_sync": [
+          191,
+          "pending",
+          1,
+          0
+        ],
+        "reset_ready": [
+          68,
+          "active",
+          0,
+          1
+        ]
+      },
+      "inline": {
+        "cost": {
+          "gates": {
+            "combinational": 85,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [],
+            "synchronizers": 20
+          },
+          "rtlil": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "sv": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "v": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          }
+        },
+        "paths": {
+          "LampBank": "LampBank"
+        }
+      },
+      "inputs": {
+        "application": {
+          "held_for_start": 2,
+          "joint_delivery": 48
+        },
+        "bridge": {
+          "accepted": 290,
+          "blocked_input": 2013,
+          "blocked_output": 458,
+          "both_transfers": 0,
+          "cancelled": 2,
+          "delivered": 288,
+          "reset_with_edges": 1,
+          "simultaneous": 3142
+        },
+        "events": 37447,
+        "fifo": {
+          "accepted": 1543,
+          "blocked_input": 4919,
+          "blocked_output": 1393,
+          "both_transfers": 170,
+          "cancelled": 4,
+          "delivered": 1539,
+          "reset_with_edges": 1,
+          "simultaneous": 3142
+        }
+      },
+      "legacy": {
+        "cost": {
+          "gates": {
+            "combinational": 85,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [],
+            "synchronizers": 20
+          },
+          "rtlil": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "sv": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "v": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          }
+        },
+        "paths": {
+          "LampBank": "LampBank",
+          "LampBank.commands": "std$crossing$$XAsyncFifo$W$8$D$2",
+          "LampBank.presses_in": "std$crossing$$XEventBridge",
+          "LampBank.warm": "std$crossing$$XResetReady$N$7"
+        }
+      },
+      "refused": [
+        "lib/trial/async_queue.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 8-bit words, got 3 in trial$crossing$$async_queue {\"D\": 2, \"W\": 8} in instance LampBank.commands called from LampBank.xdl:17:14 (end column 34)",
+        "LampBank.xdl:27:74: E_RESET: warm.rst_n requires reset async_sync high(rst_n) on its enclosing domain binding LampBank.warm to trial$crossing$$reset_ready$N$7 (lib/trial/reset_ready.xdl:3:8) in LampBank {} (end column 79)",
+        "lib/trial/async_queue.xdl:11:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in trial$crossing$$async_queue {\"D\": 2, \"W\": 8} in instance LampBank.commands called from LampBank.xdl:17:14 (end column 17)",
+        "lib/trial/event_sync.xdl:10:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in trial$crossing$$event_sync {} in instance LampBank.presses_in called from LampBank.xdl:28:14 (end column 17)"
+      ],
+      "trial": {
+        "cost": {
+          "gates": {
+            "combinational": 85,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [],
+            "synchronizers": 20
+          },
+          "rtlil": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "sv": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          },
+          "v": {
+            "combinational": 87,
+            "depth": 8,
+            "flops": 63,
+            "memory_depths": [
+              2
+            ],
+            "synchronizers": 20
+          }
+        },
+        "paths": {
+          "LampBank": "LampBank",
+          "LampBank.commands": "trial$crossing$$async_queue$W$8$D$2",
+          "LampBank.presses_in": "trial$crossing$$event_sync",
+          "LampBank.warm": "trial$crossing$$reset_ready$N$7"
+        }
+      }
+    },
+    "LevelBridge": {
+      "faults": {
+        "invert": [
+          6,
+          "held_out",
+          1,
+          0
+        ]
+      },
+      "inline": {
+        "cost": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          }
+        },
+        "paths": {
+          "LevelBridge": "LevelBridge"
+        }
+      },
+      "inputs": {
+        "events": 59
+      },
+      "legacy": {
+        "cost": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          }
+        },
+        "paths": {
+          "LevelBridge": "LevelBridge",
+          "LevelBridge.flag": "std$cdc$$XLevelSync"
+        }
+      },
+      "refused": [
+        "lib/trial/level_sync.xdl:17:26: E_CDC: held belongs to src, accessed from dst in trial$cdc$$level_sync {} in instance LevelBridge.flag called from LevelBridge.xdl:12:14 (end column 30)"
+      ],
+      "trial": {
+        "cost": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 5
+          }
+        },
+        "paths": {
+          "LevelBridge": "LevelBridge",
+          "LevelBridge.flag": "trial$cdc$$level_sync"
+        }
+      }
+    },
+    "LineTap": {
+      "faults": {
+        "boundary": [
+          5,
+          "after",
+          "hit",
+          "1",
+          "0"
+        ],
+        "mask": [
+          4,
+          "after",
+          "previous",
+          "x0x0x1x1",
+          "10101101"
+        ],
+        "policy": [
+          3,
+          "after",
+          "previous",
+          "xxxxxxxx",
+          "x0x0x1x1"
+        ]
+      },
+      "inline": {
+        "cost": {
+          "gates": {
+            "combinational": 175,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 162,
+            "depth": 14,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "sv": {
+            "combinational": 162,
+            "depth": 14,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "v": {
+            "combinational": 162,
+            "depth": 14,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          }
+        },
+        "paths": {
+          "LineTap": "LineTap"
+        }
+      },
+      "inputs": {
+        "collisions": 744,
+        "held": 523,
+        "invalid_read": 72,
+        "invalid_write": 35,
+        "partial": 3,
+        "partial_collisions": 731,
+        "reset": 9,
+        "samples": 1594,
+        "unknown": 10,
+        "updates": 744,
+        "write_while_held": 0
+      },
+      "legacy": {
+        "cost": {
+          "gates": {
+            "combinational": 175,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "sv": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "v": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          }
+        },
+        "paths": {
+          "LineTap": "LineTap",
+          "LineTap.col": "std$memory$$XBankSplit$L$5$H$2",
+          "LineTap.edge": "std$memory$$XMaskedReadOld$W$8$D$2",
+          "LineTap.line": "std$memory$$XMaskedReadOld$W$8$D$5"
+        }
+      },
+      "refused": [
+        "lib/trial/masked_read_old.xdl:12:39: E_TYPE: expected Uint(8), got Bit in trial$memory$$masked_read_old {\"D\": 5, \"W\": 8} in instance LineTap.line called from LineTap.xdl:14:14 (end column 41)"
+      ],
+      "trial": {
+        "cost": {
+          "gates": {
+            "combinational": 175,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "sv": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          },
+          "v": {
+            "combinational": 158,
+            "depth": 11,
+            "flops": 74,
+            "memory_depths": [
+              2,
+              5
+            ]
+          }
+        },
+        "paths": {
+          "LineTap": "LineTap",
+          "LineTap.col": "trial$memory$$bank_split$L$5$H$2",
+          "LineTap.edge": "trial$memory$$masked_read_old$W$8$D$2",
+          "LineTap.line": "trial$memory$$masked_read_old$W$8$D$5"
+        }
+      }
+    },
+    "RouteLookup": {
+      "faults": {
+        "boundary": [
+          5,
+          "after",
+          "hit",
+          "1",
+          "0"
+        ],
+        "mask": [
+          3,
+          "after",
+          "route",
+          "x0x1x0x0x1x1",
+          "101110101101"
+        ],
+        "policy": [
+          3,
+          "after",
+          "route",
+          "x0x1x0x0x1x1",
+          "xxxxxxxxxxxx"
+        ]
+      },
+      "inline": {
+        "cost": {
+          "gates": {
+            "combinational": 284,
+            "depth": 12,
+            "flops": 86,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 278,
+            "depth": 11,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "sv": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "v": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          }
+        },
+        "paths": {
+          "RouteLookup": "RouteLookup"
+        }
+      },
+      "inputs": {
+        "collisions": 8220,
+        "different_banks": 39,
+        "different_rows": 106,
+        "held": 659,
+        "invalid_read": 227,
+        "invalid_write": 246,
+        "partial": 2,
+        "partial_collisions": 8210,
+        "reset": 9,
+        "samples": 9498,
+        "unknown": 2,
+        "updates": 8596,
+        "write_while_held": 194
+      },
+      "legacy": {
+        "cost": {
+          "gates": {
+            "combinational": 284,
+            "depth": 12,
+            "flops": 86,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 278,
+            "depth": 11,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "sv": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "v": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          }
+        },
+        "paths": {
+          "RouteLookup": "RouteLookup",
+          "RouteLookup.base": "std$memory$$XMaskedReadNew$W$12$D$1",
+          "RouteLookup.paths": "std$memory$$XMaskedReadNew$W$12$D$4",
+          "RouteLookup.rd": "std$memory$$XBankSplit$L$1$H$4",
+          "RouteLookup.wr": "std$memory$$XBankSplit$L$1$H$4"
+        }
+      },
+      "refused": [
+        "lib/trial/masked_read_new.xdl:12:39: E_TYPE: expected Uint(12), got Bit in trial$memory$$masked_read_new {\"D\": 1, \"W\": 12} in instance RouteLookup.base called from RouteLookup.xdl:15:14 (end column 41)"
+      ],
+      "trial": {
+        "cost": {
+          "gates": {
+            "combinational": 284,
+            "depth": 12,
+            "flops": 86,
+            "memory_depths": []
+          },
+          "rtlil": {
+            "combinational": 278,
+            "depth": 11,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "sv": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          },
+          "v": {
+            "combinational": 268,
+            "depth": 8,
+            "flops": 86,
+            "memory_depths": [
+              1,
+              4
+            ]
+          }
+        },
+        "paths": {
+          "RouteLookup": "RouteLookup",
+          "RouteLookup.base": "trial$memory$$masked_read_new$W$12$D$1",
+          "RouteLookup.paths": "trial$memory$$masked_read_new$W$12$D$4",
+          "RouteLookup.rd": "trial$memory$$bank_split$L$1$H$4",
+          "RouteLookup.wr": "trial$memory$$bank_split$L$1$H$4"
+        }
+      }
+    },
+    "SensorHub": {
+      "faults": {
+        "async_queue": [
+          176,
+          "reading",
+          582,
+          583
+        ],
+        "event_sync": [
+          179,
+          "pending",
+          1,
+          0
+        ],
+        "reset_ready": [
+          18,
+          "active",
+          0,
+          1
+        ]
+      },
+      "inline": {
+        "cost": {
+          "gates": {
+            "combinational": 156,
+            "depth": 18,
+            "flops": 106,
+            "memory_depths": [],
+            "synchronizers": 24
+          },
+          "rtlil": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "sv": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "v": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          }
+        },
+        "paths": {
+          "SensorHub": "SensorHub"
+        }
+      },
+      "inputs": {
+        "application": {
+          "held_for_start": 0,
+          "joint_delivery": 128
+        },
+        "bridge": {
+          "accepted": 291,
+          "blocked_input": 2002,
+          "blocked_output": 458,
+          "both_transfers": 0,
+          "cancelled": 3,
+          "delivered": 288,
+          "reset_with_edges": 1,
+          "simultaneous": 2007
+        },
+        "events": 23500,
+        "fifo": {
+          "accepted": 1546,
+          "blocked_input": 2442,
+          "blocked_output": 1447,
+          "both_transfers": 449,
+          "cancelled": 6,
+          "delivered": 1540,
+          "reset_with_edges": 1,
+          "simultaneous": 2007
+        }
+      },
+      "legacy": {
+        "cost": {
+          "gates": {
+            "combinational": 156,
+            "depth": 18,
+            "flops": 106,
+            "memory_depths": [],
+            "synchronizers": 24
+          },
+          "rtlil": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "sv": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "v": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          }
+        },
+        "paths": {
+          "SensorHub": "SensorHub",
+          "SensorHub.alerts": "std$crossing$$XEventBridge",
+          "SensorHub.log": "std$crossing$$XAsyncFifo$W$12$D$4",
+          "SensorHub.warm": "std$crossing$$XResetReady$N$3"
+        }
+      },
+      "refused": [
+        "lib/trial/async_queue.xdl:11:33: E_CHANNEL: expected power-of-two async_fifo depth >= 2 fitting 12-bit words, got 3 in trial$crossing$$async_queue {\"D\": 4, \"W\": 12} in instance SensorHub.log called from SensorHub.xdl:17:14 (end column 34)",
+        "SensorHub.xdl:16:75: E_RESET: warm.rst_n requires reset async_sync high(rst_n) on its enclosing domain binding SensorHub.warm to trial$crossing$$reset_ready$N$3 (lib/trial/reset_ready.xdl:3:8) in SensorHub {} (end column 80)",
+        "lib/trial/async_queue.xdl:11:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in trial$crossing$$async_queue {\"D\": 4, \"W\": 12} in instance SensorHub.log called from SensorHub.xdl:17:14 (end column 17)",
+        "lib/trial/event_sync.xdl:10:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in trial$crossing$$event_sync {} in instance SensorHub.alerts called from SensorHub.xdl:20:14 (end column 17)"
+      ],
+      "trial": {
+        "cost": {
+          "gates": {
+            "combinational": 156,
+            "depth": 18,
+            "flops": 106,
+            "memory_depths": [],
+            "synchronizers": 24
+          },
+          "rtlil": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "sv": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          },
+          "v": {
+            "combinational": 192,
+            "depth": 17,
+            "flops": 106,
+            "memory_depths": [
+              4
+            ],
+            "synchronizers": 24
+          }
+        },
+        "paths": {
+          "SensorHub": "SensorHub",
+          "SensorHub.alerts": "trial$crossing$$event_sync",
+          "SensorHub.log": "trial$crossing$$async_queue$W$12$D$4",
+          "SensorHub.warm": "trial$crossing$$reset_ready$N$3"
+        }
+      }
+    }
+  },
+  "forwarding": {
+    "cost": {
+      "gates": {
+        "combinational": 116,
+        "depth": 6,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 117,
+        "depth": 6,
+        "flops": 48
+      }
+    },
+    "invalid_forward": [
+      15,
+      "after",
+      "q",
+      "00000000",
+      "11111111"
+    ],
+    "samples": 114
+  },
+  "hx1k": {
+    "Forward": {
+      "gates": {
+        "cold_cycles": 619,
+        "cold_first": [
+          2,
+          "after",
+          "q",
+          "xxxxxxxxxxxxxxxx",
+          "0000000000000000"
+        ],
+        "cold_observations": 518,
+        "initialized_cycles": 875,
+        "mode": "read_new",
+        "sb_dff": 4144,
+        "sb_lut4": 8088,
+        "sb_ram": 0
+      },
+      "rtlil": {
+        "cold_cycles": 619,
+        "cold_first": null,
+        "cold_observations": 0,
+        "initialized_cycles": 875,
+        "mode": "read_new",
+        "sb_dff": 105,
+        "sb_lut4": 116,
+        "sb_ram": 1
+      }
+    },
+    "masked_read_new": {
+      "gates": {
+        "cold_cycles": 619,
+        "cold_first": [
+          2,
+          "after",
+          "q",
+          "xxxxxxxxxxxxxxxx",
+          "0000000000000000"
+        ],
+        "cold_observations": 518,
+        "initialized_cycles": 875,
+        "mode": "read_new",
+        "sb_dff": 4112,
+        "sb_lut4": 8013,
+        "sb_ram": 0
+      },
+      "rtlil": {
+        "cold_cycles": 619,
+        "cold_first": [
+          2,
+          "after",
+          "q",
+          "xxxxxxxxxxxxxxxx",
+          "0000000000000000"
+        ],
+        "cold_observations": 518,
+        "initialized_cycles": 875,
+        "mode": "read_new",
+        "sb_dff": 4112,
+        "sb_lut4": 8023,
+        "sb_ram": 0
+      }
+    },
+    "masked_read_old": {
+      "gates": {
+        "cold_cycles": 619,
+        "cold_first": [
+          2,
+          "after",
+          "q",
+          "xxxxxxxxxxxxxxxx",
+          "0000000000000000"
+        ],
+        "cold_observations": 518,
+        "initialized_cycles": 875,
+        "mode": "read_old",
+        "sb_dff": 4112,
+        "sb_lut4": 8058,
+        "sb_ram": 0
+      },
+      "rtlil": {
+        "cold_cycles": 619,
+        "cold_first": null,
+        "cold_observations": 0,
+        "initialized_cycles": 875,
+        "mode": "read_old",
+        "sb_dff": 73,
+        "sb_lut4": 60,
+        "sb_ram": 1
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "orc": "xdl 1.0.1",
+    "xdl": "xdl 1.0.1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "units": {
+    "decoders": {
+      "interpreter": 1548,
+      "orc": 1548
+    },
+    "release_events": {
+      "1": 26,
+      "16": 116,
+      "2": 32,
+      "3": 38,
+      "7": 62
+    }
+  }
+}

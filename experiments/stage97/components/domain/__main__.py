@@ -17,9 +17,10 @@ from experiments.stage46e.oracle import Calendar
 from experiments.stage46i.__main__ import mistakes
 from experiments.stage46i.oracle import generate
 
-from .hardware import hardware
+from .hardware import forwarding, hardware
 from .project import BASE, CROSSINGS, LEVEL, NAMES, TABLES, archive, export, prepare
 from .ram import probe
+from .units import units
 
 
 def stimuli(c):
@@ -120,14 +121,18 @@ def projects(compiler):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--model", type=Path, required=True)
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     model = args.model.resolve(strict=True)
-    tools = dict(xdl=version(compiler, "--version"), yosys=version("yosys", "-V"),
+    orc = args.orc.resolve(strict=True)
+    tools = dict(xdl=version(compiler, "--version"), orc=version(orc, "--version"),
+                 yosys=version("yosys", "-V"),
                  iverilog=version("iverilog", "-V"))
-    result = dict(baseline=BASE, tools=tools, cases=projects(compiler), hx1k=probe(compiler, model))
+    result = dict(baseline=BASE, tools=tools, units=units(compiler, orc), cases=projects(compiler),
+                  forwarding=forwarding(compiler), hx1k=probe(compiler, model))
     args.json.write_text(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 
 

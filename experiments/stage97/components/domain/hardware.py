@@ -1,13 +1,18 @@
 """Replay each fresh output, then verify its storage or synchronizer structure."""
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from experiments.rtl_map.audit import require
+from experiments.stage5.runner import edit
 from experiments.stage6b import runner as level
-from experiments.stage7a.runner import check_hierarchy, check_ports
+from experiments.stage7a.runner import check_hierarchy, check_ports, invoke, success
 from experiments.stage8a.clocks_check import check_clock
 from experiments.stage8b.hardware.audit import shape
 from experiments.stage8b.hardware.runner import replay as replay_table
+from experiments.stage8b.simulation.runner import events
+from experiments.stage8b.storage.oracle import Case
 from experiments.stage8c import bench
 from experiments.stage8c.hardware import FILES, replay as replay_channels
 from experiments.stage8c.structure import check_store
@@ -16,6 +21,7 @@ from experiments.stage46e.hardware import mapped
 from experiments.syntax.verify_rtl import check_language, run, yosys_read
 
 from .project import CROSSINGS, LEVEL, TABLES, names
+from .ram import HERE, LIB
 
 
 def synthesize(work, top, fmt):
@@ -118,3 +124,32 @@ def hardware(work, c, mode, rows, first):
                 result["synchronizers"] = mapped(net[c.top], c, mode != "inline")
         stats[fmt] = result
     return stats
+
+
+def forwarding(compiler):
+    """Separate the invalid-address guard from the valid same-address bypass."""
+    ram = Case("read_new", 8, 3)
+    rows = ram.rows()
+    top = SimpleNamespace(name="Forward", top="Forward", ports=ram.ports)
+    source = (HERE / "Forward.xdl").read_text()
+    # This case drives a full write and read at the unused address code.
+    bad = next(i for i, r in enumerate(rows, 1) if r["inputs"]["raddr"] == ram.depth)
+    expected = (bad, "after", "q", "00000000", "11111111")
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        cmd = [compiler, "Forward.xdl", "--library-root", LIB, "-P", "W=8", "-P", "D=3"]
+        costs = {}
+        for failure in (None, expected):
+            text = edit(source, " & (raddr <= D - 1)", "") if failure else source
+            (work / cmd[1]).write_text(text)
+            events(work, cmd, rows, ram.ports[1], expected=failure)
+            for fmt, path in FILES.items():
+                success(invoke(work, cmd, "--emit", fmt, "-o", path))
+                original = synthesize(work, top.name, fmt)
+                replay_table(work, top, rows, original, failure)
+                if not failure:
+                    net = json.loads((work / "mapped.json").read_text())["modules"]
+                    costs[fmt] = logic(net[top.name])
+        (work / cmd[1]).write_text(source)
+        events(work, cmd, rows[:bad], ram.ports[1])
+    return dict(samples=len(rows), invalid_forward=expected, cost=costs)

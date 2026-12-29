@@ -12,12 +12,14 @@
 
 ## 从仓库根复测
 
-需要包含 `728c782b` 与历史样例的完整 Git 历史、Python 3.12+、Icarus、Yosys 及其 ABC 和原始数字模型。编译与解释仿真本身用单个 `xdl`。结果见[第 97 阶段记录](../../../../docs/stage-97-components-domain.md)。
+需要包含 `728c782b` 与历史样例的完整 Git 历史、Python 3.12+、Icarus、Yosys 及其 ABC 和原始数字模型，另建带 LLVM 21 的 ORC 程序。编译与解释仿真本身用单个 `xdl`。结果见[第 97 阶段记录](../../../../docs/stage-97-components-domain.md)。
 
 ```sh
 d=experiments/stage97/components
 target/release/xdl "$d/domain/Forward.xdl" --library-root "$d/lib" --emit rtlil -o target/forward.il
+cargo build --release --locked --features llvm-orc --bin xdl --target-dir target/domain-orc
 python3 -m experiments.stage97.components.domain --compiler target/release/xdl \
+  --orc target/domain-orc/release/xdl \
   --model "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --json target/domain.json
 cmp target/domain.json "$d/domain/results.json"
 ```
