@@ -1,10 +1,10 @@
 # R 路并行读，共用一次掩码写
 
-[例化示例](bank.xdl)导入 `trial.memory`。从仓库根运行：
+[双读示例](read_pair.xdl)导入正式库 `std.memory`。从仓库根运行：
 
 ```sh
 d=experiments/stage119
-target/release/xdl "$d/bank.xdl" --library-root "$d/lib" -P POLICY=2 --emit rtlil
+target/release/xdl "$d/read_pair.xdl" --library-root stdlib --sim "$d/read_pair.jsonl"
 ```
 
 - `memory.multi_read[R = 2, W = 8, D = 4, POLICY = 1]` 由 R 个深 D、宽 W 的独立副本组成。地址宽 A=`$uint_bits(D - 1)`，正整数 R、W、D；A 由 D 推导。第 i 路使能 `re[i]`、地址 `raddr[(i+1)A-1:iA]`、读数 `q[(i+1)W-1:iW]`，这里下标是位号，零路放低位。每个启用的读在同一上升沿采样，沿后独立更新，停读保持前一个结果。
@@ -14,7 +14,7 @@ target/release/xdl "$d/bank.xdl" --library-root "$d/lib" -P POLICY=2 --emit rtli
 
 ## 用同一组引脚在两种结构间选择
 
-- [bank](bank.xdl) 导入[复制式多读表](lib/trial/multi_read.xdl)。增加一路读口就增加一次独立的同步读，写入广播给所有读副本。字级 RTLIL 在 HX8K 上的真实映射和延迟见[器件回放](device/README.md)。
+- [bank](bank.xdl) 保留冻结时的 `trial.memory` 和[复制式多读表](lib/trial/multi_read.xdl)。增加一路读口就增加一次独立的同步读，写入广播给所有读副本。字级 RTLIL 在 HX8K 上的真实映射和延迟见[器件回放](device/README.md)。
 - [registers](registers.xdl) 保留一份触发器表，每路独立译码。为了在复位沿保留表内容，`rst` 作为普通控制引脚进入无复位域，只让输出清零并禁止写入。引脚行为一致，但域合同不同，不能直接替换父模块中要求复位域匹配的子实例。使用 `--events --known-bits` 检查上电与首次写满之前的位。
 - [dual_client](dual_client.xdl) 给两个写者共享一个写槽。请求者保持请求、地址、数据和掩码直至沿前获得授权；每个非复位沿最多接受一笔，同址与异址都仲裁。两端持续竞争时，优先尚未被服务的一端。复位沿不接受业务，丢弃本轮请求并恢复 A 优先。没有在仲裁器内排队。
 - [unsafe_clock](unsafe_clock.xdl) 故意将另一时钟域的控制直接接到写使能。新设计须先在两个域间完成完整命令的交接，例如使用[异步 FIFO](../../examples/storage/async_fifo.xdl)，再在目的域仲裁。
@@ -34,4 +34,18 @@ cmp experiments/stage119/clients/results.json "$out/clients.json"
 
 [逐位预期](oracle.py)只维护一张表。先观察复位禁止写入后的未知位，再检查按位写、停读时写同一地址、改变读口编号、越界和复位后重新读遍全部行。每条轨迹交给两个 XDL 实现的解释器和四种硬件输出；硬件首个沿前状态没有采样，之后每拍分别核对沿前和沿后。新工程选型见[实测和取舍](../../docs/stage-119.md)。
 
-检查已经提供 `std.memory` 的正式目录时，在第一条 Python 命令加 `--library-root stdlib`，第二条加 `--standard stdlib`。这会只在测试副本中换导入键和根，保留试用源码和独立预期。大表的[HX8K 复测入口](device/README.md#从仓库根复测)另需 nextpnr-ice40 和 IceStorm。
+## 正式库复验
+
+从仓库根运行。前两项使用上面的工具；大表的[HX8K 验证](device/README.md#从仓库根复测)另需 nextpnr-ice40 和 IceStorm。测试只在临时副本中换导入键和根，原始输入与独立判据保持一致。
+
+```sh
+set -e
+xdl=target/release/xdl
+out=$(mktemp -d)
+python3 -m experiments.stage119 --compiler "$xdl" --library-root stdlib > "$out/tables.json"
+cmp experiments/stage119/results.json "$out/tables.json"
+python3 -m experiments.stage119.clients --compiler "$xdl" --standard stdlib > "$out/clients.json"
+cmp experiments/stage119/clients/results.json "$out/clients.json"
+python3 -m experiments.stage119.device --compiler "$xdl" --standard stdlib --out "$out/device"
+cmp experiments/stage119/device/results.json "$out/device/results.json"
+```

@@ -1,0 +1,18 @@
+import std.memory
+
+// Two independent read enables. Port A is always the least significant lane.
+module read_pair[W: pos = 8, D: pos = 4, POLICY: pos = 2,
+                 const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit,
+    in en_a: bit, in addr_a: uint[A], out value_a: uint[W],
+    in en_b: bit, in addr_b: uint[A], out value_b: uint[W],
+    in we: bit, in waddr: uint[A], in wdata: uint[W], in mask: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst table = memory.multi_read[R = 2, W = W, D = D, POLICY = POLICY](
+            clk = clk, rst = rst, re = cat(en_b, en_a), raddr = cat(addr_b, addr_a),
+            we = we, waddr = waddr, wdata = wdata, mask = mask)
+        drive value_a = slice(table.q, W - 1, 0)
+        drive value_b = slice(table.q, 2 * W - 1, W)
+    }
+}
