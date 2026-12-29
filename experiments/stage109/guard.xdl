@@ -1,0 +1,10 @@
+// Two enabled stages from a threshold trip to the isolation output.
+module guard(in clk: clock, in rst: bit, in run: bit, in trip: bit, out closed: bit) {
+    sync rising(clk) reset high(rst) {
+        reg sensed: bit = 0
+        reg isolated: bit = 0
+        next sensed = run ? trip : sensed
+        next isolated = run ? sensed : isolated
+        drive closed = isolated
+    }
+}

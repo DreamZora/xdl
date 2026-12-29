@@ -1,0 +1,862 @@
+{
+  "guard": {
+    "status": "sampled",
+    "first": null,
+    "triggered": 4,
+    "fulfilled": 2,
+    "cancelled": 1,
+    "premise_lost": 1,
+    "pending": []
+  },
+  "split": {
+    "1": {
+      "samples": 269,
+      "per_lane": {
+        "status": "sampled",
+        "first": null,
+        "triggered": 84,
+        "fulfilled": 83,
+        "cancelled": 1,
+        "premise_lost": 0,
+        "pending": []
+      }
+    },
+    "8": {
+      "samples": 269,
+      "per_lane": {
+        "status": "sampled",
+        "first": null,
+        "triggered": 84,
+        "fulfilled": 83,
+        "cancelled": 1,
+        "premise_lost": 0,
+        "pending": []
+      }
+    },
+    "17": {
+      "samples": 269,
+      "per_lane": {
+        "status": "sampled",
+        "first": null,
+        "triggered": 84,
+        "fulfilled": 83,
+        "cancelled": 1,
+        "premise_lost": 0,
+        "pending": []
+      }
+    }
+  },
+  "formal": {
+    "sv": {
+      "guard": "proved",
+      "accept_a": "proved",
+      "accept_b": "proved",
+      "shallow": "bounded",
+      "no_opportunity": "unobserved",
+      "late_trip": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 6,
+          "sample": 8,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "&",
+          "file": "guard.xdl",
+          "column": 33,
+          "end_column": 34,
+          "line": 10
+        },
+        "path": "guard.isolated",
+        "restored": "sampled"
+      },
+      "lost_accept": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 3,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "sampled"
+      },
+      "missing_premise": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 4,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "ref",
+          "file": "experiments/stage109/guard.xdl",
+          "column": 24,
+          "end_column": 32,
+          "line": 8
+        },
+        "path": "guard.isolated",
+        "restored": "unobserved"
+      },
+      "request_not_accepted": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 3,
+          "sample": 4,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      }
+    },
+    "v": {
+      "guard": "proved",
+      "accept_a": "proved",
+      "accept_b": "proved",
+      "shallow": "bounded",
+      "no_opportunity": "unobserved",
+      "late_trip": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 6,
+          "sample": 8,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "&",
+          "file": "guard.xdl",
+          "column": 33,
+          "end_column": 34,
+          "line": 10
+        },
+        "path": "guard.isolated",
+        "restored": "sampled"
+      },
+      "lost_accept": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 3,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "sampled"
+      },
+      "missing_premise": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 4,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "ref",
+          "file": "experiments/stage109/guard.xdl",
+          "column": 24,
+          "end_column": 32,
+          "line": 8
+        },
+        "path": "guard.isolated",
+        "restored": "unobserved"
+      },
+      "request_not_accepted": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 3,
+          "sample": 4,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      }
+    },
+    "rtlil": {
+      "guard": "proved",
+      "accept_a": "proved",
+      "accept_b": "proved",
+      "shallow": "bounded",
+      "no_opportunity": "unobserved",
+      "late_trip": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 1,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 6,
+          "sample": 8,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "&",
+          "file": "guard.xdl",
+          "column": 33,
+          "end_column": 34,
+          "line": 10
+        },
+        "path": "guard.isolated",
+        "restored": "sampled"
+      },
+      "lost_accept": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 3,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      },
+      "missing_premise": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 4,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "ref",
+          "file": "experiments/stage109/guard.xdl",
+          "column": 24,
+          "end_column": 32,
+          "line": 8
+        },
+        "path": "guard.isolated",
+        "restored": "unobserved"
+      },
+      "request_not_accepted": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 3,
+          "sample": 4,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      }
+    },
+    "gates": {
+      "guard": "proved",
+      "accept_a": "proved",
+      "accept_b": "proved",
+      "shallow": "bounded",
+      "no_opportunity": "unobserved",
+      "late_trip": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 5,
+          "sample": 7,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "&",
+          "file": "guard.xdl",
+          "column": 33,
+          "end_column": 34,
+          "line": 10
+        },
+        "path": "guard.isolated",
+        "restored": "sampled"
+      },
+      "lost_accept": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 3,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      },
+      "missing_premise": {
+        "inputs": [
+          {
+            "rst": 1,
+            "run": 1,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 1
+          },
+          {
+            "rst": 0,
+            "run": 0,
+            "trip": 0
+          },
+          {
+            "rst": 0,
+            "run": 1,
+            "trip": 0
+          }
+        ],
+        "first": {
+          "triggered_at": 2,
+          "sample": 4,
+          "phase": "before",
+          "signal": "closed",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "ref",
+          "file": "experiments/stage109/guard.xdl",
+          "column": 24,
+          "end_column": 32,
+          "line": 8
+        },
+        "path": "guard.isolated",
+        "restored": "unobserved"
+      },
+      "request_not_accepted": {
+        "inputs": [
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 0,
+            "rst": 1,
+            "valid_in": 0
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 1,
+            "ready_b": 0,
+            "rst": 0,
+            "valid_in": 1
+          },
+          {
+            "data_in": 0,
+            "ready_a": 0,
+            "ready_b": 1,
+            "rst": 0,
+            "valid_in": 1
+          }
+        ],
+        "first": {
+          "triggered_at": 3,
+          "sample": 4,
+          "phase": "before",
+          "signal": "valid_a",
+          "expected": 1,
+          "actual": 0
+        },
+        "driver": {
+          "kind": "drive",
+          "op": "bit_at",
+          "file": "experiments/stage108/split.xdl",
+          "column": 25,
+          "end_column": 31,
+          "line": 14
+        },
+        "path": "split.fanout.pending",
+        "restored": "pending"
+      }
+    }
+  }
+}
