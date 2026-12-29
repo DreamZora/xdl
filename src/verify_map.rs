@@ -98,10 +98,20 @@ pub(crate) fn pack(mut row: Value, table: &str) -> Option<Value> {
 }
 
 fn parse(text: &str) -> Result<Value> {
+    parse_region(text, Region::Root)
+}
+
+/// Read JSON data without map-specific compaction. Reject duplicate keys,
+/// including those spelled with different escapes in nested objects.
+pub fn strict_json(text: &str) -> Result<Value> {
+    parse_region(text, Region::Other)
+}
+
+fn parse_region(text: &str, region: Region) -> Result<Value> {
     // Validate the complete input first. A syntax error anywhere in the file
     // takes precedence over duplicate keys, depth and map freshness.
     let raw: &RawValue = serde_json::from_str(text)?;
-    decode(&mut raw.get(), 0, Region::Root)
+    decode(&mut raw.get(), 0, region)
 }
 
 // Only descend through already validated delimiters. Scalar spelling, escapes
@@ -225,6 +235,16 @@ fn positioned(start: &str, offset: usize, message: &str) -> Error {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ordinary_documents_never_pack_rows() {
+        let text = r#"{"definitions":{"X":{"netlists":{"gates":{"cells":{"a":1}}}}}}"#;
+        assert_eq!(
+            strict_json(text).unwrap(),
+            serde_json::from_str::<Value>(text).unwrap()
+        );
+        assert!(strict_json(r#"{"checks":{"a":1,"\u0061":2}}"#).is_err());
+    }
 
     #[test]
     fn literal_keys_and_large_numbers_are_distinct() {
