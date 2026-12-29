@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    ranges => "check finite input domains and witness overflows on checked IR",
 }
