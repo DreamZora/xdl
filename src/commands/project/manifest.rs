@@ -276,7 +276,8 @@ impl Loader {
             }
             let resolved = targets::resolve(&path, &selection)?;
             target = resolved.lock;
-            target_files = resolved.files;
+            target_files.extend(resolved.files.keys().cloned());
+            self.ws.hashes.extend(resolved.files);
             libs.extend(resolved.libs);
         }
         for p in std::iter::once(&source)
@@ -472,8 +473,19 @@ impl Closure<'_> {
             .filter(|p| *p != &root.source)
             .collect();
         let manifests: Vec<_> = self.units.iter().map(|u| &u.manifest).collect();
-        let scopes:Vec<_>=self.units.iter().map(|u|json!({"top":u.source,"libs":u.libs,
-            "library_roots":u.roots,"libraries":u.libraries,"images":u.images,"dependencies":u.dependencies.iter().map(|k|&self.ws.units[k].source).collect::<Vec<_>>()})).collect();
+        let scopes: Vec<_> = self
+            .units
+            .iter()
+            .map(|unit| {
+                let dependencies: Vec<_> = unit
+                    .dependencies
+                    .iter()
+                    .map(|name| &self.ws.units[name].source)
+                    .collect();
+                json!({"top":unit.source,"libs":unit.libs,"library_roots":unit.roots,
+                "libraries":unit.libraries,"images":unit.images,"dependencies":dependencies})
+            })
+            .collect();
         json!({"top":root.source,"module":root.top,"params":root.params,"libs":libs,
             "timing":root.timing,"tests":root.tests,"libraries":self.libraries(),"images":self.images(),
             "library_roots":root.roots,"local_libs":root.libs,"target_files":root.target_files,"scopes":scopes,

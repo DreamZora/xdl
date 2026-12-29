@@ -11,7 +11,7 @@ const ROLES: [&str; 3] = ["device", "primitive", "toolchain"];
 
 pub(super) struct Target {
     pub(super) lock: Value,
-    pub(super) files: Vec<PathBuf>,
+    pub(super) files: BTreeMap<PathBuf, String>,
     pub(super) libs: Vec<PathBuf>,
 }
 
@@ -52,7 +52,7 @@ fn input(manifest: &Path, raw: &str) -> Result<PathBuf> {
     }
     let path = manifest.with_file_name(raw);
     let file = path.canonicalize().map_err(|e| invalid(&path, e))?;
-    if !file.is_file() {
+    if !file.is_file() || file.to_str().is_none() {
         return Err(invalid(&path, "not a package file"));
     }
     Ok(file)
@@ -74,7 +74,7 @@ struct Loader {
     active: BTreeSet<PathBuf>,
     loaded: BTreeMap<PathBuf, String>,
     packages: BTreeMap<String, Value>,
-    files: BTreeSet<PathBuf>,
+    files: BTreeMap<PathBuf, String>,
     libs: Vec<PathBuf>,
 }
 
@@ -82,6 +82,9 @@ impl Loader {
     fn load(&mut self, base: &Path, path: PathBuf) -> Result<String> {
         if let Some(name) = self.loaded.get(&path) {
             return Ok(name.clone());
+        }
+        if self.active.len() >= 128 {
+            return Err(invalid(&path, "target dependency depth limit"));
         }
         if !self.active.insert(path.clone()) {
             return Err(invalid(&path, "target package cycle"));
@@ -133,11 +136,12 @@ impl Loader {
         let mut files = BTreeMap::new();
         for (key, raw) in pkg.files {
             let file = input(&path, &raw)?;
+            let checksum = digest(&file)?;
             files.insert(
                 key.clone(),
-                json!({"path": relative(base, &file), "sha256": digest(&file)?}),
+                json!({"path": relative(base, &file), "sha256": checksum}),
             );
-            self.files.insert(file.clone());
+            self.files.insert(file.clone(), checksum);
             paths.insert(key, file);
         }
         // Lock order is by file ID even if libs is declared in a different order.
@@ -157,13 +161,14 @@ impl Loader {
             self.libs.push(file);
         }
 
+        let checksum = hash(text.as_bytes());
         let record = json!({
-            "path": relative(base, &path), "sha256": hash(text.as_bytes()),
+            "path": relative(base, &path), "sha256": checksum,
             "kind": pkg.kind, "version": pkg.version, "config": pkg.config,
             "files": files, "libs": libs, "requires": requires,
         });
         self.packages.insert(pkg.name.clone(), record);
-        self.files.insert(path.clone());
+        self.files.insert(path.clone(), checksum);
         self.active.remove(&path);
         self.loaded.insert(path, pkg.name.clone());
         Ok(pkg.name)
@@ -193,7 +198,7 @@ pub(super) fn resolve(manifest: &Path, selection: &BTreeMap<String, String>) -> 
     }
     Ok(Target {
         lock: json!({"schema": 1, "selected": selected, "packages": loader.packages}),
-        files: loader.files.into_iter().collect(),
+        files: loader.files,
         libs: loader.libs,
     })
 }

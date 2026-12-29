@@ -4,7 +4,7 @@ use super::*;
 use std::io::Write;
 use xdl::project::Project;
 
-fn diagnostic(unit: &Unit, test: Option<&str>, error: xdl::Error) -> Error {
+fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xdl::Error) -> Error {
     let mut location = json!(error.at);
     let source = error
         .source
@@ -18,11 +18,17 @@ fn diagnostic(unit: &Unit, test: Option<&str>, error: xdl::Error) -> Error {
     if let Some((file, span)) = context.secondary {
         second = json!(span);
         second["file"] = file.into();
-    } else if let (Some(name), Some(line)) = (
+    } else if let (Some((name, text)), Some(line)) = (
         test,
         context.event.as_ref().and_then(|v| v["index"].as_u64()),
     ) {
-        second = json!({"file":relative(unit.base(),&unit.tests[name]),"line":line,"column":1});
+        let width = text
+            .lines()
+            .nth(line as usize - 1)
+            .unwrap_or_default()
+            .chars()
+            .count();
+        second = json!({"file":relative(unit.base(),&unit.tests[name]),"line":line,"column":1,"end_column":width+1});
     }
     let mut params = json!(unit.params);
     if let Some(bindings) = context.parameters {
@@ -35,7 +41,7 @@ fn diagnostic(unit: &Unit, test: Option<&str>, error: xdl::Error) -> Error {
     Error::new(error.code, error.message)
         .with("diagnostic", data)
         .with("unit", unit.name.clone())
-        .with("test", json!(test))
+        .with("test", json!(test.map(|(name, _)| name)))
 }
 
 fn replay(
@@ -49,7 +55,7 @@ fn replay(
     build
         .simulation_plan()
         .and_then(|plan| crate::vectors::planned_to(plan, events, text, &mut output))
-        .map_err(|e| diagnostic(unit, Some(name), e))?;
+        .map_err(|e| diagnostic(unit, Some((name, text)), e))?;
     let rows: Vec<Value> = serde_json::Deserializer::from_slice(&output)
         .into_iter()
         .collect::<std::result::Result<_, _>>()
@@ -142,7 +148,10 @@ fn cached(path: &Path, key: &str, unit: &Closure<'_>) -> Result<Option<Value>> {
     };
     let mut entry: Value =
         serde_json::from_slice(&raw).map_err(|e| Error::at("E_CACHE", path, e))?;
-    let value = entry["result"].take();
+    let value = entry
+        .get_mut("result")
+        .ok_or_else(|| Error::at("E_CACHE", path, "missing cached unit result"))?
+        .take();
     if entry["sha256"] != checksum(key, &value)
         || !value["notices"].is_array()
         || !value["traces"].is_object()
