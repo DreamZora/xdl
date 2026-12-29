@@ -1,0 +1,7 @@
+{"inputs":{"data":0,"offset":0},"expect":{"value":0,"valid":1}}
+{"inputs":{"data":231,"offset":0},"expect":{"value":7,"valid":1}}
+{"inputs":{"data":229,"offset":1},"expect":{"value":2,"valid":1}}
+{"inputs":{"data":229,"offset":4},"expect":{"value":6,"valid":1}}
+{"inputs":{"data":229,"offset":5},"expect":{"value":7,"valid":1}}
+{"inputs":{"data":229,"offset":6},"expect":{"value":0,"valid":0}}
+{"inputs":{"data":229,"offset":7},"expect":{"value":0,"valid":0}}
