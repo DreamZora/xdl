@@ -68,3 +68,47 @@ class Gate(unittest.TestCase):
                     (root / "2.json.gz").unlink()
                     save(root / "2.json.gz", {**row, field: value})
                     audit(root, stamp)
+
+
+class Records(unittest.TestCase):
+    def test_frozen_delivery(self):
+        from . import GENERATION, HERE
+        from .review import inspect
+
+        root = HERE / "results"
+        report = inspect(root, GENERATION)
+        self.assertEqual([len(w) for w in report["preflights"]], [1, 1])
+        self.assertTrue(all(p[0]["ready"] for p in report["preflights"]))
+        self.assertFalse(report["quiet"])
+        self.assertFalse(report["timing_eligible"])
+        self.assertEqual(report["generation_stops"], [])
+        self.assertEqual(set(report["stops"]), {
+            "n4b/map/emit", "r6c/map/reordered", "r8/map/emit", "r8/map/verify", "r8/map/reordered",
+        })
+        checked = read(root / "review.json.gz")
+        self.assertEqual(len(checked["history_stops"]), 26)
+        self.assertEqual(checked["prior_recheck"]["denied"], 1)
+        self.assertEqual(len(checked["overlap"]["first_only"]), 21)
+        self.assertEqual(checked["overlap"]["repeat_only"], [])
+        self.assertEqual(len(checked["overlap"]["shared_reasons"]), 5)
+        for window in checked["observed"]["windows"]:
+            self.assertGreater(window["max_wait_fraction"], .01)
+            self.assertLess(window["peak_load"], 8)
+            self.assertEqual(window["tools"], [])
+            for key, groups in window["results"].items():
+                for metric in ("wall", "cpu_ns"):
+                    expected = "faster" if key.endswith("/netmap") else "equivalent"
+                    self.assertTrue(groups["delivery"][metric][expected])
+
+    def test_no_extra_probes_even_after_second_window(self):
+        from . import GENERATION, HERE, inputs
+        from ..stage88release.recheck import baseline
+        import shutil
+
+        _, stamp, _ = inputs(GENERATION, baseline()[0])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "archive"
+            shutil.copytree(HERE / "results", root)
+            save(root / "probe-2-3.json.gz", survey())
+            with self.assertRaisesRegex(ValueError, "extra or incomplete"):
+                audit(root, stamp)
