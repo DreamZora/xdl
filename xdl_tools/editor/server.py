@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 from .diagnostics import Workspace
+from .impact import DIFF, PIN, hardware
 from .navigation import navigate
 from .rename import Stale, rename
 from .session import CompilerSession
@@ -21,11 +22,13 @@ CAPABILITIES = {
     "documentSymbolProvider": True,
     "definitionProvider": True,
     "referencesProvider": True,
+    "experimental": {"xdlHardwareDiff": {"pin": PIN, "compare": DIFF}},
 }
 FORMATTING = {"textDocument/formatting", "textDocument/rangeFormatting"}
 NAVIGATION = {"textDocument/definition", "textDocument/references"}
 RENAME = {"textDocument/prepareRename", "textDocument/rename"}
-REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", *FORMATTING, *NAVIGATION, *RENAME}
+REQUESTS = {"initialize", "shutdown", "textDocument/documentSymbol", PIN, DIFF,
+            *FORMATTING, *NAVIGATION, *RENAME}
 NOTICES = {"initialized", "textDocument/didOpen", "textDocument/didChange", "textDocument/didClose"}
 
 
@@ -107,6 +110,7 @@ class Server:
         self.issues = {}
         self.versioned = self.transactional = False
         self.prepared = None
+        self.baseline = None
         self.initialized = self.shutdown = False
 
     def uri(self, path):
@@ -133,7 +137,10 @@ class Server:
             if not new:
                 continue
             notices = []
-            issue = workspace.check(self.session, root, new, notices=notices)
+            impact = None
+            if self.baseline and root == self.baseline.root:
+                self.baseline.live = impact = {}
+            issue = workspace.check(self.session, root, new, notices=notices, impact=impact)
             for target, diagnostic, related in ([issue] if issue else notices):
                 if related:
                     source, span = related
@@ -173,12 +180,16 @@ class Server:
         if not doc or doc.uri != uri:
             raise ValueError("document is not open")
         if method == "textDocument/didClose":
+            if self.baseline and path in self.baseline.members:
+                self.baseline = None
             del self.docs[path]
             self.publish(path, [], uri)
             self.refresh(path)
         elif method == "textDocument/didChange":
             self.docs[path] = doc.changed(item["version"], params["contentChanges"])
             self.refresh(path)
+        elif method in (PIN, DIFF):
+            return hardware(self, method, path, params)
         elif method in RENAME:
             return rename(self, method, path, params, LIMIT)
         elif method in NAVIGATION:

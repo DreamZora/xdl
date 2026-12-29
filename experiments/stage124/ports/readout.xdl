@@ -1,0 +1,14 @@
+module readout[W: pos = 3](
+    in clk: clock, in rst: bit,
+    in first: uint[W], in second: uint[W],
+    out left: uint[W], out right: uint[W], out busy: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst a = sample_stage[W = W](clk = clk, rst = rst, din = first)
+        inst b = sample_stage[W = W](clk = clk, rst = rst, din = second)
+        inst marker = activity[W = W](data = first)
+        drive left = a.q
+        drive right = b.q
+        drive busy = marker.busy
+    }
+}

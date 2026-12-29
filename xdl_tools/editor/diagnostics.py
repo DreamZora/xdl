@@ -111,7 +111,7 @@ class Workspace:
             seen[key] = path
 
     def check(self, session: CompilerSession, root: Path, members: set[Path], *, require_module=None,
-              navigation=None, notices=None):
+              navigation=None, notices=None, impact=None):
         project = self.project if self.project and root == self.project.source else None
         try:
             if project and self.images:
@@ -134,7 +134,8 @@ class Workspace:
                             names[path] = str(buffers / name)
                         else:
                             names[path] = str(path)
-                    elif (imports or (project and self.images) or navigation is not None) and path.suffix == ".xdl":
+                    elif (imports or (project and self.images) or navigation is not None
+                          or impact is not None) and path.suffix == ".xdl":
                         # Keep nested ../ references relative to the declaring file.
                         names[path] = str(path)
                         if path in self.docs:
@@ -172,6 +173,13 @@ class Workspace:
                 reply = session.run(scratch, request)
                 result = self._diagnostic(reply, project, root, names, request["top"],
                                           require_module=require_module, navigation=navigation)
+                if impact is not None and not result:
+                    # Capture the actual edit, not a later check that would hit
+                    # the cache even for a module rebuilt by this notification.
+                    impact.update(rebuilt=reply["rebuilt"], reused=reply["reused"],
+                                  timingRebound=reply["timing_rebound"],
+                                  libraries=request.get("libraries", {}),
+                                  roots=request.get("library_roots", []))
                 # Only the actual linked design determines verification coverage.
                 # Import and image probes can use unrelated default parameters.
                 if result is None and notices is not None:

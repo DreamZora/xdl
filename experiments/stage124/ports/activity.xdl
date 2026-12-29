@@ -1,0 +1,3 @@
+module activity[W: pos = 3](in data: uint[W], out busy: bit) {
+    drive busy = data != 0
+}

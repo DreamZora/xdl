@@ -1,0 +1,7 @@
+version = 1
+top = "readout"
+source = "readout.xdl"
+libs = ["sample_stage.xdl", "activity.xdl"]
+
+[params]
+W = 7
