@@ -3,14 +3,14 @@
 from dataclasses import dataclass
 from itertools import product
 import json
-from pathlib import Path
 from random import Random
 from types import SimpleNamespace
 
+from ..legacy_release import ROOT as V1
 from ..stage6b.cases import CASES
 from ..syntax.check_fifo import vectors as queue_vectors
 
-LIB = Path(__file__).resolve().parents[2] / "stdlib"
+LIB = V1 / "stdlib"
 SITES = {"limit": "XNarrow$W$10$N$8", "slot": "XStored$W$9", "widen": "XExtend$W$8$E$2"}
 
 # Each mutation runs against the first (default) specialization of its component.

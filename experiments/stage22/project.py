@@ -6,7 +6,7 @@ from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest
 from ..stage13 import library
-from ..syntax.verify_rtl import ROOT
+from ..legacy_release import source as fixture
 from .cases import EXAMPLES, FAULTS, GROUPS, IMPORTS, LIB, NEW, REF
 
 NAMES = dict(bits="Bits", numeric="Numeric", flow="Flow", storage="Storage",
@@ -61,7 +61,7 @@ def prepare(work, binary, case, variant, *, rc1=False):
             cmd.extend(["-P", f"{key}={value}"])
     for path in inputs:
         (work / path).parent.mkdir(parents=True, exist_ok=True)
-        (work / path).write_bytes(library(ROOT / path, "rc1" if rc1 else False).read_bytes())
+        (work / path).write_bytes(library(fixture(path), "rc1" if rc1 else False).read_bytes())
     fault = None
     if variant == "fault":
         path, old, new, fault = FAULTS[case.name]
@@ -165,9 +165,9 @@ def boundaries(work, binary, cases, *, rc1=False):
         # Exercise installed defaults without parameter overrides.
         base = cmd[:cmd.index("-P")] if "-P" in cmd else cmd
         if case.name == "LevelMonitor":
-            mode, path, count = "--events", ROOT / "examples/clocks/level.jsonl", 59
+            mode, path, count = "--events", fixture("examples/clocks/level.jsonl"), 59
         else:
-            mode, path = "--sim", ROOT / EXAMPLES / (case.name + ".jsonl")
+            mode, path = "--sim", fixture(EXAMPLES) / (case.name + ".jsonl")
             count = dict(MaskedPick=4, Quantize=6, GrantPair=10, StoredFifo=10)[case.name]
         summary = json.loads(success(invoke(work, base, mode, path)).splitlines()[-1])
         require(summary["checked"] == count, f"incomplete example {case.key}")
@@ -184,7 +184,7 @@ def boundaries(work, binary, cases, *, rc1=False):
     # All seven original files are now present. Mixing their two owners is
     # an input error, even if no additional instance is requested.
     trial = LIB.parent / "trial.xdl"
-    (work / trial).write_bytes((ROOT / trial).read_bytes())
+    (work / trial).write_bytes(fixture(trial).read_bytes())
     path = work / pick[1]
     original = path.read_text()
     path.write_text('import Trial from "../../stdlib/trial.xdl"\n' + original)

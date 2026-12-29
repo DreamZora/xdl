@@ -9,7 +9,7 @@ from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..stage13 import MASK_BEFORE
-from ..syntax.verify_rtl import ROOT
+from ..legacy_release import ROOT as V1
 from .cases import EXAMPLES, FAULTS, TRIAL, meter, panel, plans, widen
 from .replay import FORMATS, install, paths
 
@@ -17,7 +17,7 @@ from .replay import FORMATS, install, paths
 class Contracts(unittest.TestCase):
     def test_examples(self):
         for case in (widen(), panel(4), meter(10, 8)):
-            path = ROOT / EXAMPLES / (case.name + ".jsonl")
+            path = V1 / EXAMPLES / (case.name + ".jsonl")
             self.assertEqual(path.read_text().splitlines(),
                              vectors_text(case.design).splitlines()[:case.short])
 

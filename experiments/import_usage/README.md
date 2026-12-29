@@ -11,6 +11,8 @@
 
 ## 复测
 
+当前 [AudioMeter](../../examples/imports/AudioMeter.xdl) 和另两份示例通过相对路径显式导入 [Trial](../stdlib/trial.xdl)。下面的历史回放从 1.0.0 固定修订提取对应的示例与原库，保留当时的相对路径、锁与来源摘要。复核时请保留 Git 历史。
+
 [最小例与两类库的直接用法](../../docs/import-usage.md)只需 Rust 工具。以下回归从仓库根运行，需 Python 3.11+。短测运行解释器、两种工作目录、来源清单、四输出文件和映射核对、拒绝及移动恢复。完整硬件复测另需 Icarus 和 Yosys。可选 ORC 在 Linux x86-64 按 [LLVM 21 构建条件](../../docs/stage-7d3.md)准备。
 
 ```sh

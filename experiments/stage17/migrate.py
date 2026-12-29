@@ -3,7 +3,7 @@ from copy import deepcopy
 from difflib import SequenceMatcher
 
 from ..narrow_fix import library
-from ..syntax.verify_rtl import ROOT
+from ..legacy_release import ROOT as V1
 from . import HERE
 
 # Files to replace, files retired, explicit dependencies added.
@@ -34,7 +34,7 @@ def replace(top, work, case, *, historical=False):
     library_lines = 0
     for name in libraries:
         path = work / f"{name}.xdl"
-        text = library(ROOT / "stdlib" / "trial" / path.name, historical).read_text()
+        text = library(V1 / "stdlib" / "trial" / path.name, historical).read_text()
         path.write_text(text)
         library_lines += len(text.splitlines())
 

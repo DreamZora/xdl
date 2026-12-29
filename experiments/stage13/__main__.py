@@ -7,6 +7,7 @@ from pathlib import Path
 from platform import python_version
 
 from ..narrow_fix import BEFORE
+from ..syntax.verify_rtl import ROOT
 from . import MASK_BEFORE, library
 from ..stage7d.measure import digest, version
 from .cases import LIB
@@ -54,7 +55,8 @@ def main():
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    if args.json and args.json.resolve() in {binary, orc, BEFORE, MASK_BEFORE, *(LIB / p for p in inventory())}:
+    protected = {base / p for p in inventory() for base in (LIB, ROOT / "experiments/stdlib")}
+    if args.json and args.json.resolve() in {binary, orc, BEFORE, MASK_BEFORE, *protected}:
         parser.error("use a separate output file")
     report = run(binary, orc, args.quick, args.historical)
     if args.json:

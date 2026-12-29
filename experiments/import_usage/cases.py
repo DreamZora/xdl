@@ -6,7 +6,7 @@ from random import Random
 from types import SimpleNamespace
 
 from ..baselines.runner import interface
-from ..syntax.verify_rtl import ROOT
+from ..legacy_release import ROOT as V1
 
 EXAMPLES = Path("examples/imports")
 TRIAL = Path("stdlib/trial.xdl")
@@ -133,7 +133,7 @@ class Case:
 def panel(w):
     kind = f"Alerts$$Channel$W${w}"
     graph = {"AlarmPanel": {"supply": kind, "heat": kind}, **alert_graph(w)}
-    ports = SimpleNamespace(SOURCES=[ROOT / EXAMPLES / "AlarmPanel.xdl"],
+    ports = SimpleNamespace(SOURCES=[V1 / EXAMPLES / "AlarmPanel.xdl"],
                             INPUTS=dict(rst=1, power=w, ack_power=w, thermal=w, ack_thermal=w),
                             OUTPUTS=dict(power_pending=w, thermal_pending=w))
     return Case("AlarmPanel", dict(W=w), graph, 2*w, interface(ports, list(alarm(w))), 8)
@@ -152,7 +152,7 @@ def meter(w, n):
     graph = {"AudioMeter": dict(audio=audio_kind, meter="Alerts$$Channel$W$2"),
              audio_kind: dict(clip=clip, slot=slot), clip: dict(limit=limit),
              slot: {}, limit: {}, **alert_graph(2)}
-    ports = SimpleNamespace(SOURCES=[ROOT / EXAMPLES / "AudioMeter.xdl"],
+    ports = SimpleNamespace(SOURCES=[V1 / EXAMPLES / "AudioMeter.xdl"],
                             INPUTS=dict(rst=1, valid_in=1, sample_in=w, ready_out=1, ack=2),
                             OUTPUTS=dict(ready_in=1, valid_out=1, sample_out=n, clipped=1, pending=2))
     return Case("AudioMeter", dict(W=w, N=n), graph, n+4, interface(ports, list(audio(w, n))), 10)

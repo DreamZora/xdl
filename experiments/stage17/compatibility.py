@@ -11,7 +11,8 @@ from .. import fft
 from ..conv.audit import digest
 from ..narrow_fix import HERE as FIX, library
 from ..stage7a.runner import invoke, success
-from ..syntax.verify_rtl import ROOT, run, write_dut
+from ..legacy_release import ROOT as V1
+from ..syntax.verify_rtl import run, write_dut
 from . import HERE, SAMPLES, TARGETS, original
 from .check import sources
 from .migrate import replace
@@ -55,12 +56,12 @@ def fft_cost(compiler, *, historical=False):
     case = interface(fft, fft.suite()[0])
     counts = {}
     for extend, narrow in ((False, False), (True, False), (False, True), (True, True)):
-        cmd = [compiler, ROOT / "examples/fft/Fft4.xdl"]
+        cmd = [compiler, V1 / "examples/fft/Fft4.xdl"]
         for enabled, name, lib in ((extend, "Butterfly8", "XExtend"), (narrow, "Narrow8", "XNarrow")):
-            directory = HERE / "trial" if enabled else ROOT / "examples/fft"
+            directory = HERE / "trial" if enabled else V1 / "examples/fft"
             cmd.extend(("--lib", directory / f"{name}.xdl"))
             if enabled:
-                cmd.extend(("--lib", library(ROOT / "stdlib/trial" / f"{lib}.xdl", historical)))
+                cmd.extend(("--lib", library(V1 / "stdlib/trial" / f"{lib}.xdl", historical)))
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
             write_dut(work, success(invoke(work, cmd, "--emit", "sv")), "sv")

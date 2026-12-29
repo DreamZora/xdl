@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from ..legacy_release import ROOT as V1
 from ..stage7d.measure import digest, version
 from ..syntax.verify_rtl import ROOT
 from .cases import plans
@@ -11,7 +12,7 @@ from .replay import files, inventory, negatives, relocation, smoke, trial
 
 
 def run(compiler, orc, quick):
-    inputs = {p: digest(ROOT / p) for p in files()}
+    inputs = {p: digest(V1 / p) for p in files()}
     tools = dict(compiler=digest(compiler), version=version(compiler, "--version"))
     if orc:
         tools["orc"] = digest(orc)
@@ -27,7 +28,7 @@ def run(compiler, orc, quick):
             raise RuntimeError(f"{key}: {exc}") from exc
     if tools["compiler"] != digest(compiler) or orc and tools["orc"] != digest(orc):
         raise ValueError("compiler changed during replay")
-    if inputs != {p: digest(ROOT / p) for p in files()}:
+    if inputs != {p: digest(V1 / p) for p in files()}:
         raise ValueError("library or example changed during replay")
     return report
 
@@ -41,7 +42,8 @@ def main():
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    if args.json and args.json.resolve() in {binary, orc, *(ROOT / p for p in files())}:
+    protected = {base / p for p in files() for base in (V1, ROOT, ROOT / "experiments")}
+    if args.json and args.json.resolve() in {binary, orc, *protected}:
         parser.error("choose a separate report path")
     result = run(binary, orc, args.quick)
     if args.json:

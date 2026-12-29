@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.round4 import repair
 from xdl_tools.assist import assess, Diagnostic, digest
+from ..legacy_release import ROOT as V1
 from . import fixture
 
 
@@ -72,9 +73,9 @@ def repairs(compiler, work, task):
 
 def logical_project(work):
     design = work/"examples/imports"
-    shutil.copytree(ROOT/"examples/imports", design)
-    shutil.copytree(ROOT/"stdlib/trial", work/"stdlib/trial")
-    shutil.copy(ROOT/"stdlib/trial.xdl", work/"stdlib/trial.xdl")
+    shutil.copytree(V1/"examples/imports", design)
+    shutil.copytree(V1/"stdlib/trial", work/"stdlib/trial")
+    shutil.copy(V1/"stdlib/trial.xdl", work/"stdlib/trial.xdl")
     top = design/"AudioMeter.xdl"
     top.write_text(top.read_text().replace('import Samples from "samples.xdl"', "import audio.dsp as Sd")
                    .replace('import Alerts from "alerts.xdl"', "import events.notices as Alarm")

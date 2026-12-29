@@ -7,6 +7,7 @@ from pathlib import Path
 from platform import python_version
 from tempfile import TemporaryDirectory
 
+from ..legacy_release import source
 from ..stage7d.measure import digest, version
 from ..stage13 import MASK_BEFORE, library
 from ..syntax.verify_rtl import ROOT
@@ -22,8 +23,8 @@ def inventory(rc1=False):
     # have separate regressions and cannot change these original six inputs.
     files.update(LIB / (key + ".xdl") for key in GROUPS)
     for folder in (EXAMPLES, REF):
-        files.update(p.relative_to(ROOT) for p in (ROOT / folder).iterdir() if p.suffix in (".xdl", ".jsonl"))
-    return {str(p): digest(library(ROOT / p, "rc1" if rc1 else False)) for p in files}
+        files.update(folder / p.name for p in source(folder).iterdir() if p.suffix in (".xdl", ".jsonl"))
+    return {str(p): digest(library(source(p), "rc1" if rc1 else False)) for p in files}
 
 
 def run(binary, orc=None, quick=False, rc1=False):
@@ -58,8 +59,10 @@ def main():
     binary = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
     archives = {Path(__file__).resolve().with_name("results.json"), MASK_BEFORE.parents[1] / "after22.json"}
-    if args.json and (args.json.resolve() in {binary, orc, MASK_BEFORE, *archives, *(ROOT / p for p in inventory())}
-                      or args.json.resolve().is_relative_to(ROOT / LIB)):
+    protected = {base / p for p in inventory() for base in (ROOT, ROOT / "experiments")}
+    if args.json and (args.json.resolve() in {binary, orc, MASK_BEFORE, *archives, *protected}
+                      or any(args.json.resolve().is_relative_to(base / LIB)
+                             for base in (ROOT, ROOT / "experiments"))):
         parser.error("use a separate output file")
     report = run(binary, orc, args.quick, rc1=args.rc1)
     if args.json:

@@ -12,20 +12,20 @@ from ..stage6a.oracle import _check, _samples, vectors_text
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest
 from ..stage8a.tracking import _locations
-from ..syntax.verify_rtl import ROOT
+from ..legacy_release import ROOT as V1
 from .cases import COMPONENTS, EXAMPLES, FAULTS, MODULES, TRIAL, meter, panel, widen
 
 
 def files():
-    return {TRIAL, *MODULES.values(), *(p.relative_to(ROOT) for p in (ROOT / EXAMPLES).glob("*.xdl")),
-            *(p.relative_to(ROOT) for p in (ROOT / EXAMPLES).glob("*.jsonl"))}
+    return {TRIAL, *MODULES.values(), *(p.relative_to(V1) for p in (V1 / EXAMPLES).glob("*.xdl")),
+            *(p.relative_to(V1) for p in (V1 / EXAMPLES).glob("*.jsonl"))}
 
 
 def install(work):
     for path in files():
         target = work / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((ROOT / path).read_bytes())
+        target.write_bytes((V1 / path).read_bytes())
 
 
 def inventory(binary):

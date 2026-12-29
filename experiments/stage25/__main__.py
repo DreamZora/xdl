@@ -11,6 +11,7 @@ import tempfile
 
 from xdl_tools.verify.formal import CHECKS, READ, interface, run, verify
 from xdl_tools.verify.trials import score, simulate, stimulus
+from ..legacy_release import ROOT as V1
 from ..stage13 import MASK_BEFORE
 from .models import CASES
 
@@ -171,7 +172,7 @@ def check(args):
     with tempfile.TemporaryDirectory(prefix="stage25-") as tmp:
         work = Path(tmp).resolve()
         for folder in ("examples/imports", "stdlib"):
-            shutil.copytree(ROOT / folder, work / folder)
+            shutil.copytree(V1 / folder, work / folder)
         if saved is not None:
             mask = "stdlib/trial/XMaskMerge.xdl"
             # A relocated witness still binds the exact source used by its proof.
