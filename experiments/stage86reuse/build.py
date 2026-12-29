@@ -14,7 +14,7 @@ from ..stage86phases.build import binary
 from . import HERE, CHANGES, PATCH
 
 
-def build(root, patch=PATCH):
+def build(root, patch=PATCH, *, changes=CHANGES):
     target = (HERE.parents[1] / "target").resolve()
     require(target in root.parents, "use a fresh subdirectory of target/")
     root.mkdir(parents=True)
@@ -28,7 +28,7 @@ def build(root, patch=PATCH):
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
     subprocess.run(["cargo", "build", "--offline", "--release", "--locked", "--bin", "xdl",
                     "--target", TARGET, "-j4"], cwd=root, env=env, check=True)
-    info = dict(commit=COMMIT, patch=digest(patch), changed={p: digest(root/p) for p in CHANGES},
+    info = dict(commit=COMMIT, patch=digest(patch), changed={p: digest(root/p) for p in changes},
                 compiler=digest(binary(root)), rustc=subprocess.check_output(["rustc", "-Vv"], text=True))
     (root / "build.json").write_bytes(encode(info))
     print(info)

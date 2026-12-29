@@ -7,7 +7,7 @@ from pathlib import Path
 from xdl_tools.coverage import require
 from ..stage72 import encode
 from ..stage86edits import sha, wire
-from . import CPUS, PATCH
+from . import CHANGES, CPUS, PATCH
 from .measure import measure
 from .report import summarize
 
@@ -25,7 +25,7 @@ def verify(root, write=False, patch=PATCH):
     return report
 
 
-def main(patch=PATCH):
+def main(patch=PATCH, *, changes=CHANGES):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", nargs="?", type=Path, const=patch.parent/"results")
     cli.add_argument("--compiler", type=Path)
@@ -37,7 +37,7 @@ def main(patch=PATCH):
     elif not args.check and args.compiler and args.work and args.out:
         args.out.mkdir(parents=True)
         for cpu in CPUS:
-            data = measure(args.compiler.resolve(), args.work.resolve(), cpu, patch)
+            data = measure(args.compiler.resolve(), args.work.resolve(), cpu, patch, changes=changes)
             (args.out / f"cpu{cpu}.json.gz").write_bytes(gzip.compress(wire(data), mtime=0))
         report = verify(args.out, write=True, patch=patch)
     else:

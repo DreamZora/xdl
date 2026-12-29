@@ -40,7 +40,7 @@ def collect(folder, design, tools, cpu, guard):
     return dict(grouping=grouping, manifest=design.manifest(), outputs=outputs, replies=replies, rows=rows)
 
 
-def measure(compiler, work, cpu, patch=PATCH):
+def measure(compiler, work, cpu, patch=PATCH, *, changes=CHANGES):
     tools = dict(A=compiler, R=compiler, B=binary(work))
     info = json.loads(patch.with_name("build.json").read_bytes())
     ids = dict(A=RC2, R=RC2, B=info["compiler"])
@@ -48,7 +48,7 @@ def measure(compiler, work, cpu, patch=PATCH):
     def verify():
         require({k: digest(v) for k, v in tools.items()} == ids, "wrong program")
         require(digest(patch) == info["patch"] and
-                {p: digest(work/p) for p in CHANGES} == info["changed"], "wrong sources")
+                {p: digest(work/p) for p in changes} == info["changed"], "wrong sources")
 
     verify()
     old = os.sched_getaffinity(0)

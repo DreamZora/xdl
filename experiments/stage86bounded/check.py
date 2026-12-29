@@ -17,8 +17,8 @@ from ..stage86scoped import continuous
 from . import PATCH, HERE
 
 
-def verify(data):
-    identity = compilers(PATCH)
+def verify(data, *, patch=PATCH):
+    identity = compilers(patch)
     require(data["edges"] == dict(json.loads(RESULTS.read_bytes()), compilers=identity),
             "changed lock, graph or diagnostic")
     prior = json.loads((count.HERE / "counts.json").read_bytes())
@@ -38,14 +38,14 @@ def verify(data):
     return summaries
 
 
-def collect(root, exe, trial):
+def collect(root, exe, trial, *, patch=PATCH):
     root.mkdir(parents=True)
     signal.signal(signal.SIGALRM, timeout)
     with TemporaryDirectory() as tmp:
-        edges = run(dict(rc2=exe, candidate=trial), Path(tmp), PATCH)
+        edges = run(dict(rc2=exe, candidate=trial), Path(tmp), patch)
     data = dict(edges=edges, fanout=fanout.collect(exe, trial), continuous=continuous.collect(exe, trial),
                 counts={})
-    probe = count.compile_probe(root / "probe", True, PATCH)
+    probe = count.compile_probe(root / "probe", True, patch)
     for name in SYSTEMS:
         with TemporaryDirectory() as tmp:
             data["counts"][name] = count.record(probe, Path(tmp) / "work", Design(name), repeat=True)
