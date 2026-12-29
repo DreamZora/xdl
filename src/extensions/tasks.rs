@@ -12,6 +12,12 @@ pub(crate) struct Task {
     #[serde(default)]
     pub defaults: BTreeMap<String, u64>,
     #[serde(default)]
+    pub identifiers: BTreeMap<String, String>,
+    #[serde(default)]
+    pub optional_inputs: BTreeMap<String, String>,
+    #[serde(default)]
+    pub transient: BTreeSet<String>,
+    #[serde(default)]
     pub data: bool,
     #[serde(default)]
     pub sha256: BTreeMap<String, String>,
@@ -45,6 +51,16 @@ impl Step {
 
 fn tool_id(name: &str) -> bool {
     identifier(&name.replace('-', "_")) && !name.starts_with('-')
+}
+
+// A simple Verilog identifier occupies exactly one argv element. In particular,
+// an embedded '$' must never be interpreted as part of an EDA command string.
+pub(crate) fn simple_identifier(value: &str) -> bool {
+    let mut chars = value.bytes();
+    chars
+        .next()
+        .is_some_and(|c| c == b'_' || c.is_ascii_alphabetic())
+        && chars.all(|c| c == b'_' || c == b'$' || c.is_ascii_alphanumeric())
 }
 
 pub(crate) fn local_name(name: &str) -> bool {
@@ -123,8 +139,16 @@ impl Task {
                 );
             }
             if step.tool == "xdl" {
+                if self
+                    .identifiers
+                    .keys()
+                    .any(|id| step.args[0].contains(&format!("${{param.{id}}}")))
+                {
+                    return Err("an identifier cannot select an XDL operation".into());
+                }
                 for arg in step.args.windows(2) {
                     if matches!(arg[0].as_str(), "-o" | "--out")
+                        && arg[1] != "."
                         && !arg[1].split('/').all(local_name)
                     {
                         return Err(format!("XDL output must be local to the task: {}", arg[1]));
@@ -161,6 +185,11 @@ impl Task {
                         }
                         "tool" if tool_id(id) => {}
                         "param" if identifier(id) => {
+                            if self.identifiers.contains_key(id)
+                                && arg != &format!("${{param.{id}}}")
+                            {
+                                return Err(format!("pass param.{id} as a separate argument"));
+                            }
                             params.insert(id.to_owned());
                         }
                         _ => {
@@ -186,6 +215,19 @@ impl Task {
                     ));
                 }
             }
+        }
+        for (id, value) in &self.identifiers {
+            if !params.contains(id) || self.defaults.contains_key(id) || !simple_identifier(value) {
+                return Err(format!("invalid, duplicate or unused identifiers.{id}"));
+            }
+        }
+        for (id, file) in &self.optional_inputs {
+            if !inputs.contains(id) || !files.contains_key(file) {
+                return Err(format!("invalid or unused optional_inputs.{id}"));
+            }
+        }
+        if self.transient.iter().any(|p| !outputs.contains(p)) {
+            return Err("transient entries must be declared outputs".into());
         }
         for (id, digest) in &self.sha256 {
             if !inputs.contains(id)

@@ -266,3 +266,99 @@ args=["${input.source}", "--sim", "memory.hex"]
     assert_eq!(fs::read_to_string(p.0.join("memory.hex")).unwrap(), "01\n");
     assert!(!p.0.join("artifacts").exists());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn task_rebuild_reads_only_declared_inputs_and_does_not_replace_delivered_files() {
+    let p = Case::new("rebuild");
+    let recipe = r#"schema=2
+name="lab.mask"
+version="2.1.0"
+[files]
+source="mask.xdl"
+[tasks.emit]
+optional_inputs={design="source"}
+identifiers={format="v"}
+[[tasks.emit.steps]]
+tool="xdl"
+args=["${input.design}","--emit","${param.format}"]
+stdout="result"
+"#;
+    p.write(
+        "recipe/mask.xdl",
+        include_str!("../experiments/stage133packages/mask.xdl"),
+    );
+    p.write("recipe/package.toml", recipe);
+    let emit = ["--run", "lab.mask:emit", "--trust", "--out", "delivery"];
+    let check = [&emit[..], &["--check"]].concat();
+    p.reject(&check, "expected an existing directory");
+    for invalid in [
+        "format=--help",
+        "format=1name",
+        "format=a:bad",
+        "format=a.b",
+        "format=a b",
+    ] {
+        p.reject(&[&emit[..], &["--param", invalid]].concat(), "E_PARAM");
+    }
+    let task = p.ok("recipe", &emit);
+    assert_eq!(task["params"]["format"], "v");
+    assert!(task["inputs"]["design"]["path"]
+        .as_str()
+        .unwrap()
+        .ends_with("recipe/mask.xdl"));
+    let receipt = p.0.join("delivery/task.json");
+    let original = fs::read(&receipt).unwrap();
+    let duplicate = task.to_string().replacen("{", r#"{"task":"wrong", "#, 1);
+    p.write("delivery/task.json", &duplicate);
+    p.reject(&check, "E_STALE_TASK");
+    fs::write(&receipt, &original).unwrap();
+    let result = p.0.join("delivery/result");
+    let contents = fs::read(&result).unwrap();
+    p.reject(
+        &[&check[..], &["--param", "format=sv"]].concat(),
+        "E_STALE_TASK",
+    );
+    p.reject(
+        &[&check[..], &["--input", "design=my mask.xdl"]].concat(),
+        "E_STALE_TASK",
+    );
+    p.write("delivery/result", "modified");
+    p.reject(&check, "changed output");
+    // A replaced receipt that agrees with the edited file must still fail
+    // after a fresh build, without overwriting the evidence.
+    use sha2::{Digest, Sha256};
+    let mut replaced = task.clone();
+    let sha = Sha256::digest("modified")
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>();
+    replaced["steps"][0]["outputs"]["result"] = Value::String(sha);
+    p.write("delivery/task.json", &replaced.to_string());
+    p.reject(&check, "rebuilt output differs");
+    assert_eq!(fs::read_to_string(&result).unwrap(), "modified");
+    fs::write(result, contents).unwrap();
+    fs::write(&receipt, &original).unwrap();
+    assert_eq!(p.ok("recipe", &check)["verified"], true);
+    assert_eq!(fs::read(receipt).unwrap(), original);
+    for (from, to) in [
+        (
+            "identifiers={format=\"v\"}",
+            "identifiers={format=\"2bad\"}",
+        ),
+        (
+            "optional_inputs={design=\"source\"}",
+            "optional_inputs={design=\"missing\"}",
+        ),
+        (
+            "identifiers={format=\"v\"}",
+            "identifiers={format=\"v\"}\ndefaults={format=1}",
+        ),
+        ("${input.design}", "${param.format}"),
+        ("${param.format}", "prefix ${param.format}"),
+        ("[tasks.emit]", "[tasks.emit]\ntransient=[\"absent\"]"),
+    ] {
+        p.write("recipe/package.toml", &recipe.replace(from, to));
+        p.reject(&[], "E_EXTENSION");
+    }
+}

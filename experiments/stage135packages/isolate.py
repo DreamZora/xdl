@@ -66,18 +66,26 @@ def task(xdl, work, tools, folder, *names):
     for name in names:
         command.extend(["--tool", f"{name}={tools[name]}"])
 
-    def run(name, directory, *, error=None, data=None, **inputs):
+    def run(name, directory, *, error=None, data=None, params=(), check=False, **inputs):
         args = ["--run", name, "--out", directory]
+        if check:
+            args.append("--check")
+        for item in params:
+            args.extend(["--param", item])
         if data:
             args.extend(["--data", data])
         for key, value in inputs.items():
             args.extend(["--input", f"{key}={value}"])
         result = invoke(command, *args, error=error)
         if error:
-            if directory.exists():
+            if not check and directory.exists():
                 raise AssertionError(f"{name} left stale output")
-        elif result != json.loads((directory / "task.json").read_text()):
-            raise AssertionError(f"{name} inconsistent task receipt")
+        else:
+            receipt = json.loads((directory / "task.json").read_text())
+            if check:
+                receipt["verified"] = True
+            if result != receipt:
+                raise AssertionError(f"{name} inconsistent task receipt")
         return result
     return run
 
@@ -97,6 +105,23 @@ def io_check(xdl, work, tools):
         if report["task"] != ("ice40.io:replay" if dialect == "v" else name):
             raise AssertionError(report["task"])
         outputs[dialect] = (out / "run.log").read_text().splitlines()
+
+        alt = source / "custom.v"
+        alt.write_text((source / "tb.v").read_text().replace("module tb;", "module capture$first;"))
+        custom = {**design, "bench": alt, "expected": source / f"expected-{dialect}.txt"}
+        repeat = work / f"custom-{dialect}"
+        run(name, repeat, **custom, params=["top=bad top"], error="E_PARAM")
+        run(name, repeat, **custom, params=["top=tb"], error="tb")
+        custom["params"] = ["top=capture$first"]
+        result = run(name, repeat, **custom)
+        if result["steps"][2]["args"][3] != "capture$first" or result["steps"][0]["args"][3] != "io_probe":
+            raise AssertionError("the top override must only select the user's simulation")
+        log = repeat / "run.log"
+        original = log.read_bytes()
+        log.write_bytes(original + b"extra sample\n")
+        run(name, repeat, **custom, check=True, error="E_STALE_TASK")
+        log.write_bytes(original)
+        run(name, repeat, **custom, check=True)
     return outputs
 
 

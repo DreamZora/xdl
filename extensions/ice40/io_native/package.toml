@@ -1,6 +1,6 @@
 schema = 2
 name = "ice40.io"
-version = "1.0.0"
+version = "1.1.0"
 
 [files]
 probe = "pin.v"
@@ -11,6 +11,9 @@ cold_sv = "cold-sv.txt"
 [tasks.replay]
 alias = "iceio"
 data = true
+identifiers = { top = "tb" }
+# Icarus embeds process-local symbols in compiled VVP images.
+transient = ["probe.vvp", "run.vvp"]
 
 [tasks.replay.sha256]
 model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
@@ -29,7 +32,7 @@ expect = "${file.cold_v}"
 
 [[tasks.replay.steps]]
 tool = "iverilog"
-args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "tb", "-o", "run.vvp",
+args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "${param.top}", "-o", "run.vvp",
         "${input.netlist}", "${input.model}", "${input.bench}"]
 outputs = ["run.vvp"]
 
@@ -41,6 +44,9 @@ expect = "${input.expected}"
 
 [tasks.replay_sv]
 data = true
+identifiers = { top = "tb" }
+# Icarus embeds process-local symbols in compiled VVP images.
+transient = ["probe.vvp", "run.vvp"]
 
 [tasks.replay_sv.sha256]
 model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
@@ -59,7 +65,7 @@ expect = "${file.cold_sv}"
 
 [[tasks.replay_sv.steps]]
 tool = "iverilog"
-args = ["-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "tb", "-o", "run.vvp",
+args = ["-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "${param.top}", "-o", "run.vvp",
         "${input.netlist}", "${input.model}", "${input.bench}"]
 outputs = ["run.vvp"]
 
