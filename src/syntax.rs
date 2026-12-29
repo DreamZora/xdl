@@ -4,6 +4,7 @@ use crate::{ir::ResetMode, Span};
 
 mod lexer;
 mod parser;
+pub use lexer::{lex, Token};
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 

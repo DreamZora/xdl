@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    editor => "fmt [FILE|-] [--check|--write] | lsp [--project xdl.toml]",
 }

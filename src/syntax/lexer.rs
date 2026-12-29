@@ -1,7 +1,7 @@
 use crate::{Error, Result, Span};
 
 #[derive(Clone, Copy, Debug)]
-pub(super) struct Token<'s> {
+pub struct Token<'s> {
     pub text: &'s str,
     pub at: Span,
 }
@@ -73,7 +73,7 @@ impl Token<'_> {
     }
 }
 
-pub(super) fn lex(source: &str) -> Result<Vec<Token<'_>>> {
+pub fn lex(source: &str) -> Result<Vec<Token<'_>>> {
     lex_until(source, |_| false)
 }
 
