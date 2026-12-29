@@ -8,3 +8,21 @@
 - 原 88d 主机上当前普通账号作用域仅委派 memory、pids 控制器，无法直接划出 cpuset 独占分区。沿用[私有调度组](../stage82cores/README.md)，限制本采集器和子进程。每次回收前核对组身份与亲和性。两个窗口分别固定在逻辑 CPU 10、12，监测线程对调，同核线程分别为 26、28。不改其他任务、调速器或系统配置。
 - 参照[第 82 阶段](../stage82cores/README.md)最多三组完整双窗。每窗只做一次 15 秒预检，测量期间继续按秒记录环境。只按[原环境条件](../stage83perf/report.py)取**首个两窗均合格的整组**，随即停止。具体要求为预检与运行时一分钟负载均严格低于 8、未见[监测清单](../stage78perf/__init__.py)中的工具、预检所测核与运行期同核线程各段占用严格低于 10%、每个工程每项每身份的累计调度等待占比严格低于 1%。正式计时与其他阶段错开。完整记录包括所有不合格窗口，禁止拼窗或按配对速度、离散、尾部与结论选择样本。三组均未达标时只报告共享主机观察。程序、输入、输出、监测或执行异常立即停止。
 - 保留[88d 同一判据](../stage88release/README.md#新测量的停止线)。每个工程分别看整套交付、map 生成、原图核验与重排核验。墙钟和 CPU 各取六个 B/√(AR)，第 2～5 小值均须严格在 (0.95, 1.05) 内，同版噪声须 ≤1.10。按原线复核回退，单窗 P95 留下信号，双窗重复触发停止。沿用同一程序、同一输入的原独立峰值，不计作新增。保留五项与其他项的重复原因、新增原因和尾部信号，环境和任一分项的停止都不由其他结果抵消。
+
+## 从仓库根复测
+
+沿用 [88d 的程序和输入准备](../stage88generate/README.md)。主机要求 Linux x86-64、逻辑核 10/26 和 12/28、核心调度支持、Python 3.14、readelf 与原工具链。使用原有准备目录时保留其内容。新建目录时，在两份程序及功能回执符合原摘要后，将[原独立峰值记录](../stage88generate/results/series/rss.json.gz)放到该准备目录的 `series/rss.json.gz`。新测的峰值另存，不能冒充原记录。采集器只在新工作目录内修改输入副本，原目录与归档只读。
+
+```sh
+src=target/p88d
+work=target/p88repeat
+python3 -m experiments.stage88repeat "$src" "$work"
+python3 -m experiments.stage88repeat.review "$work/results" --save
+```
+
+原始文件名 `G-I.json.gz` 表示第 G 组第 I 窗。复算要求同一组的两窗完整。仅依据环境判定组数，合格后继续采集、缺少必要窗口、命令数或亲和性不符、重复使用历史预检或双 RTL 样本均拒绝。复算逐条调用[原 88c 判定](../stage88release/review.py)，仅限制到双 RTL 工程键。离线运行无需编译器。
+
+```sh
+python3 -m experiments.stage88repeat.review
+python3 -m unittest discover -s experiments/stage88repeat -t .
+```
