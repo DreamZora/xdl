@@ -58,6 +58,33 @@ class SharedTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "E_SHARE"):
             self.publish()
 
+    @unittest.skipUnless(COMPILER.is_file(), "build release xdl for source-map checks")
+    def test_substituted_paths_and_corrupt_origin(self):
+        self.publish()
+        original = self.mapping.read_bytes()
+        report = json.loads(original)
+        report["spans"][3]["use"] = 999
+        self.mapping.write_text(json.dumps(report))
+        for check in (lambda: origin(self.output, 4, root=self.root), self.publish):
+            with self.assertRaisesRegex(ValueError, "E_STALE"):
+                check()
+        self.mapping.write_bytes(original)
+        outside = self.root / "other.xdld"
+        self.word.rename(outside)
+        self.word.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "E_STALE"):
+            origin(self.output, 6, root=self.root)
+
+    @unittest.skipUnless(COMPILER.is_file(), "build release xdl for long native names")
+    def test_native_names_are_not_template_axes(self):
+        width, word = "P" * 64, "T" * 64
+        for path in (self.word, self.choose, self.input):
+            text = path.read_text().replace("Word", word).replace("W", width)
+            path.write_text(text)
+        result = self.publish()
+        self.assertIn("struct " + word, result.text)
+        self.assertIn("uint[" + width + "]", result.text)
+
     def test_declarations_only(self):
         genuine = self.word.read_text()
         for extra in ["#use demo.choose", "drive q = a", "sync rising(clk) {}",

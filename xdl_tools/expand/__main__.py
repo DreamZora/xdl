@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 
+from ..topology.source import check_map
 from . import expand
 from .expr import decimal
 from .declarations import WORD
@@ -105,6 +106,8 @@ def guard(output, sidecar, generated):
         if not output.exists() or not sidecar.exists():
             raise ValueError("E_OUTPUT: incomplete generated pair")
         old = json.loads(sidecar.read_bytes())
+        if isinstance(old, dict):
+            check_map(old)
         if not (isinstance(old, dict) and old.get("version") == 1 and old.get("file") == output.name
                 and old.get("sha256") == sha256(output.read_bytes()).hexdigest()
                 and isinstance(old.get("templates"), dict)

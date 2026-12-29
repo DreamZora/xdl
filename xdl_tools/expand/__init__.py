@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from ..topology import repeat
+from ..topology.source import map_digest
 from .declarations import Shared, resolve
 from .expr import NAME, decimal, expression, number, value
 
@@ -36,6 +37,7 @@ class Expansion:
                 for d in self.shared.values()
             ]
             report["templates"].update({d.source: d.digest for d in self.shared.values()})
+            report["map_sha256"] = map_digest(report)
         return json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n"
 
 

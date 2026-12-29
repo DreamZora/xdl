@@ -4,13 +4,13 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-from .expr import NAME
+NAME = r"[A-Za-z_][A-Za-z_0-9]*"
 
 DIRECTIVE = re.compile(rf"#use\s+({NAME}(?:\.{NAME})*)(?:\[\s*({NAME}(?:\s*,\s*{NAME})*)\s*\])?")
 # Structural guard only. The compiler checks the actual declaration grammar,
 # names, types, function bodies and elaboration of each use.
 HEADER = re.compile(rf"(struct|enum|interface|fn)\s+({NAME})\b")
-WORD = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
+WORD = re.compile(NAME)
 
 
 @dataclass(frozen=True)
