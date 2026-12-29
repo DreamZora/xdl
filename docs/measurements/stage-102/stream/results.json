@@ -1,0 +1,570 @@
+{
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "large": {
+    "faults": {
+      "count_prefix": {
+        "first": "monitor.xdl:43:34: E_MISMATCH: event 32 signal=sent_tx expected=0 actual=1 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":1,\"rst_n\":1,\"seq_a\":6,\"seq_b\":6,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 64, \"D\": 16, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:29"
+      },
+      "drop_suffix": {
+        "first": "monitor.xdl:39:34: E_MISMATCH: event 37 signal=last_tx expected=1 actual=0 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":0,\"clk_b\":0,\"clk_tx\":1,\"data_a\":64,\"data_b\":65,\"ready_tx\":0,\"rst_n\":1,\"seq_a\":8,\"seq_b\":8,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 64, \"D\": 16, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:28"
+      },
+      "ignore_stall": {
+        "first": "monitor.xdl:39:34: E_MISMATCH: event 29 signal=last_tx expected=0 actual=1 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":0,\"rst_n\":1,\"seq_a\":5,\"seq_b\":5,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 64, \"D\": 16, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:20"
+      },
+      "wrong_source": {
+        "first": "monitor.xdl:40:34: E_MISMATCH: event 32 signal=data_tx expected=94 actual=93 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":1,\"rst_n\":1,\"seq_a\":6,\"seq_b\":6,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 64, \"D\": 16, \"TAG\": 8} (end column 39)",
+        "injected": "monitor.xdl:33"
+      }
+    },
+    "local": {
+      "accepted_a": 1684,
+      "accepted_b": 1682,
+      "bins_observed_a": 64,
+      "bins_observed_b": 64,
+      "bins_written_a": 64,
+      "bins_written_b": 64,
+      "bytes": 3369,
+      "cancelled_a": 16,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 16,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1668,
+      "delivered_b": 1666,
+      "empty_polls": 64,
+      "events": 24576,
+      "full_blocks_a": 1184,
+      "full_blocks_b": 999,
+      "prefixes": 35,
+      "prior_max_a": 255,
+      "prior_max_b": 255,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3981,
+      "stalled_after_prefix": 7,
+      "stalls": 286,
+      "wins_contested_a": 1667,
+      "wins_contested_b": 1667
+    },
+    "local_outputs": {
+      "gates": {
+        "cells": 9010,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 9280,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 9280,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 9280,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "long": {
+      "actual": {
+        "accepted_a": 50174,
+        "accepted_b": 50173,
+        "bytes": 101098,
+        "delivered_a": 50158,
+        "delivered_b": 50157
+      },
+      "events": 786432,
+      "replay_with_checker_s": 6.089,
+      "samples_kib": {
+        "4096": {
+          "VmHWM": 7124,
+          "VmRSS": 7124
+        },
+        "393216": {
+          "VmHWM": 7196,
+          "VmRSS": 7196
+        },
+        "782336": {
+          "VmHWM": 7196,
+          "VmRSS": 7196
+        }
+      }
+    },
+    "missing": "sensor/telemetry/sampler.xdl:1:8: E_IMPORT: unbound library transit.queue, tried {\"sensor/transit/queue.xdl\", \"wire/transit/queue.xdl\"} (end column 21)",
+    "mixed": "monitor.xdl:33:51: E_TYPE: expected Uint(32), got Uint(33) for wire_out.record_a at wire/framing/encoder.xdl:3:27 binding monitor.wire_out to framing$codec$$encoder$T$8 (wire/framing/encoder.xdl:1:8) in monitor {\"BINS\": 64, \"D\": 16, \"TAG\": 8} (end column 58)",
+    "outputs": {
+      "gates": {
+        "cells": 9002,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 9272,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 9272,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 9272,
+        "ff": 2189,
+        "max_pin_load": 1047,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "rollback": {
+      "ok": true,
+      "top": "monitor",
+      "verified": [
+        "map",
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "shape": {
+      "clocks": 3,
+      "definitions": 6,
+      "depth": 2,
+      "files": 9,
+      "lines": 169,
+      "memory_bits": 1024,
+      "nodes": 3644,
+      "path_bytes": 3084,
+      "paths": 134,
+      "register_bits": 1163,
+      "roots": 3,
+      "signals": 1312
+    },
+    "short": {
+      "accepted_a": 1689,
+      "accepted_b": 1687,
+      "bins_observed_a": 64,
+      "bins_observed_b": 64,
+      "bins_written_a": 64,
+      "bins_written_b": 64,
+      "bytes": 3369,
+      "cancelled_a": 16,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 16,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1673,
+      "delivered_b": 1671,
+      "empty_polls": 64,
+      "events": 24576,
+      "full_blocks_a": 1173,
+      "full_blocks_b": 999,
+      "prefixes": 25,
+      "prior_max_a": 255,
+      "prior_max_b": 255,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3981,
+      "stalled_after_prefix": 5,
+      "stalls": 276,
+      "wins_contested_a": 1672,
+      "wins_contested_b": 1672
+    },
+    "stale": "monitor.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for monitor (changed input \"wire/framing/escape_byte.xdl\") (end column 15)",
+    "wide": {
+      "accepted_a": 1689,
+      "accepted_b": 1687,
+      "bins_observed_a": 64,
+      "bins_observed_b": 64,
+      "bins_written_a": 64,
+      "bins_written_b": 64,
+      "bytes": 3369,
+      "cancelled_a": 16,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 16,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1673,
+      "delivered_b": 1671,
+      "empty_polls": 64,
+      "events": 24576,
+      "full_blocks_a": 1173,
+      "full_blocks_b": 999,
+      "prefixes": 25,
+      "prior_max_a": 370,
+      "prior_max_b": 372,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3981,
+      "stalled_after_prefix": 5,
+      "stalls": 276,
+      "wins_contested_a": 1672,
+      "wins_contested_b": 1672
+    },
+    "wide_outputs": {
+      "gates": {
+        "cells": 9835,
+        "ff": 2350,
+        "max_pin_load": 1127,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 10361,
+        "ff": 2350,
+        "max_pin_load": 1127,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 10361,
+        "ff": 2350,
+        "max_pin_load": 1127,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 10361,
+        "ff": 2350,
+        "max_pin_load": 1127,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "wide_shape": {
+      "clocks": 3,
+      "definitions": 6,
+      "depth": 2,
+      "files": 9,
+      "lines": 169,
+      "memory_bits": 1056,
+      "nodes": 3644,
+      "path_bytes": 3084,
+      "paths": 134,
+      "register_bits": 1292,
+      "roots": 3,
+      "signals": 1312
+    }
+  },
+  "python": "3.14.4",
+  "quick": false,
+  "small": {
+    "faults": {
+      "count_prefix": {
+        "first": "monitor.xdl:43:34: E_MISMATCH: event 32 signal=sent_tx expected=0 actual=1 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":1,\"rst_n\":1,\"seq_a\":5,\"seq_b\":5,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 4, \"D\": 4, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:29"
+      },
+      "drop_suffix": {
+        "first": "monitor.xdl:39:34: E_MISMATCH: event 37 signal=last_tx expected=1 actual=0 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":0,\"clk_b\":0,\"clk_tx\":1,\"data_a\":64,\"data_b\":65,\"ready_tx\":0,\"rst_n\":1,\"seq_a\":6,\"seq_b\":5,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 4, \"D\": 4, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:28"
+      },
+      "ignore_stall": {
+        "first": "monitor.xdl:39:34: E_MISMATCH: event 29 signal=last_tx expected=0 actual=1 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":0,\"rst_n\":1,\"seq_a\":5,\"seq_b\":5,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 4, \"D\": 4, \"TAG\": 8} (end column 38)",
+        "injected": "wire/framing/encoder.xdl:20"
+      },
+      "wrong_source": {
+        "first": "monitor.xdl:40:34: E_MISMATCH: event 32 signal=data_tx expected=94 actual=93 inputs={\"clear_a\":0,\"clear_b\":0,\"clear_tx\":0,\"clk_a\":1,\"clk_b\":1,\"clk_tx\":0,\"data_a\":64,\"data_b\":65,\"ready_tx\":1,\"rst_n\":1,\"seq_a\":5,\"seq_b\":5,\"valid_a\":1,\"valid_b\":1} in monitor {\"BINS\": 4, \"D\": 4, \"TAG\": 8} (end column 39)",
+        "injected": "monitor.xdl:33"
+      }
+    },
+    "local": {
+      "accepted_a": 1683,
+      "accepted_b": 1666,
+      "bins_observed_a": 4,
+      "bins_observed_b": 4,
+      "bins_written_a": 4,
+      "bins_written_b": 4,
+      "bytes": 3375,
+      "cancelled_a": 4,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 4,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1679,
+      "delivered_b": 1662,
+      "empty_polls": 37,
+      "events": 24576,
+      "full_blocks_a": 1157,
+      "full_blocks_b": 1015,
+      "prefixes": 34,
+      "prior_max_a": 255,
+      "prior_max_b": 255,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3932,
+      "stalled_after_prefix": 5,
+      "stalls": 284,
+      "wins_contested_a": 1627,
+      "wins_contested_b": 1626
+    },
+    "local_outputs": {
+      "gates": {
+        "cells": 1278,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 1300,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 1300,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 1300,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "long": {
+      "actual": {
+        "accepted_a": 50551,
+        "accepted_b": 49796,
+        "bytes": 101121,
+        "delivered_a": 50547,
+        "delivered_b": 49792
+      },
+      "events": 786432,
+      "replay_with_checker_s": 9.663,
+      "samples_kib": {
+        "4096": {
+          "VmHWM": 6088,
+          "VmRSS": 6088
+        },
+        "393216": {
+          "VmHWM": 6188,
+          "VmRSS": 6188
+        },
+        "782336": {
+          "VmHWM": 6188,
+          "VmRSS": 6188
+        }
+      }
+    },
+    "missing": "sensor/telemetry/sampler.xdl:1:8: E_IMPORT: unbound library transit.queue, tried {\"sensor/transit/queue.xdl\", \"wire/transit/queue.xdl\"} (end column 21)",
+    "mixed": "monitor.xdl:33:51: E_TYPE: expected Uint(32), got Uint(33) for wire_out.record_a at wire/framing/encoder.xdl:3:27 binding monitor.wire_out to framing$codec$$encoder$T$8 (wire/framing/encoder.xdl:1:8) in monitor {\"BINS\": 4, \"D\": 4, \"TAG\": 8} (end column 58)",
+    "outputs": {
+      "gates": {
+        "cells": 1270,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 1292,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 1292,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 1292,
+        "ff": 429,
+        "max_pin_load": 175,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "rollback": {
+      "ok": true,
+      "top": "monitor",
+      "verified": [
+        "map",
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "shape": {
+      "clocks": 3,
+      "definitions": 6,
+      "depth": 2,
+      "files": 9,
+      "lines": 169,
+      "memory_bits": 256,
+      "nodes": 524,
+      "path_bytes": 276,
+      "paths": 14,
+      "register_bits": 171,
+      "roots": 3,
+      "signals": 232
+    },
+    "short": {
+      "accepted_a": 1687,
+      "accepted_b": 1668,
+      "bins_observed_a": 4,
+      "bins_observed_b": 4,
+      "bins_written_a": 4,
+      "bins_written_b": 4,
+      "bytes": 3371,
+      "cancelled_a": 4,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 4,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1683,
+      "delivered_b": 1664,
+      "empty_polls": 38,
+      "events": 24576,
+      "full_blocks_a": 1154,
+      "full_blocks_b": 1015,
+      "prefixes": 24,
+      "prior_max_a": 255,
+      "prior_max_b": 255,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3932,
+      "stalled_after_prefix": 5,
+      "stalls": 281,
+      "wins_contested_a": 1630,
+      "wins_contested_b": 1630
+    },
+    "stale": "monitor.xdl:4:8: E_STALE_MAP: RTL map mismatch in sources for monitor (changed input \"wire/framing/escape_byte.xdl\") (end column 15)",
+    "wide": {
+      "accepted_a": 1687,
+      "accepted_b": 1668,
+      "bins_observed_a": 4,
+      "bins_observed_b": 4,
+      "bins_written_a": 4,
+      "bins_written_b": 4,
+      "bytes": 3371,
+      "cancelled_a": 4,
+      "cancelled_after_prefix": 1,
+      "cancelled_b": 4,
+      "clear_after_prefix": 3,
+      "clear_with_peer_stopped": 4,
+      "clears_a": 2,
+      "clears_b": 2,
+      "clears_tx": 4,
+      "delivered_11_a": 5,
+      "delivered_11_b": 5,
+      "delivered_a": 1683,
+      "delivered_b": 1664,
+      "empty_polls": 38,
+      "events": 24576,
+      "full_blocks_a": 1154,
+      "full_blocks_b": 1015,
+      "prefixes": 24,
+      "prior_max_a": 456,
+      "prior_max_b": 456,
+      "rounds": 8192,
+      "sent_wraps": 0,
+      "simultaneous": 3932,
+      "stalled_after_prefix": 5,
+      "stalls": 281,
+      "wins_contested_a": 1630,
+      "wins_contested_b": 1630
+    },
+    "wide_outputs": {
+      "gates": {
+        "cells": 1335,
+        "ff": 446,
+        "max_pin_load": 183,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "rtlil": {
+        "cells": 1373,
+        "ff": 446,
+        "max_pin_load": 183,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "sv": {
+        "cells": 1373,
+        "ff": 446,
+        "max_pin_load": 183,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      },
+      "v": {
+        "cells": 1373,
+        "ff": 446,
+        "max_pin_load": 183,
+        "raw_events": 24576,
+        "synthesized_events": 24576
+      }
+    },
+    "wide_shape": {
+      "clocks": 3,
+      "definitions": 6,
+      "depth": 2,
+      "files": 9,
+      "lines": 169,
+      "memory_bits": 264,
+      "nodes": 524,
+      "path_bytes": 276,
+      "paths": 14,
+      "register_bits": 180,
+      "roots": 3,
+      "signals": 232
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
