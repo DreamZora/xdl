@@ -1,0 +1,25 @@
+module calibration(
+    in a: Cell, in b: Cell, in c: Cell, in d: Cell, in e: Cell, in f: Cell,
+    in value: Cell, in bank: uint[2], in tap: uint[2], in blank: bit,
+    out prior: uint[30], out patched: uint[30], out scan: uint[30],
+    out window: uint[10], out trim: uint[4], out alarm: bit
+) {
+    struct Cell { alarm: bit, trim: uint[4] }
+    array Grid[3, 2]: Cell
+    array Scan[2, 3]: Cell
+    array Window[2, 1]: Cell
+
+    let grid = array_of(Grid, a, b, c, d, e, f)
+    let written = array_set(grid, bank, tap, value)
+    let cleared = array_set(written, 1, 1, Cell(alarm = 0, trim = 0))
+    let final_map = blank ? cleared : written
+    let columns = array_permute(Scan, final_map, 1, 0)
+    let pair = array_slice(Window, final_map, 1, 1)
+    let center = final_map[1][1]
+    drive prior = pack(grid)
+    drive patched = pack(final_map)
+    drive scan = pack(columns)
+    drive window = pack(pair)
+    drive trim = center.trim
+    drive alarm = center.alarm
+}

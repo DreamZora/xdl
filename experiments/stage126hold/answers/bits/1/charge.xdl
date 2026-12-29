@@ -1,0 +1,38 @@
+import std.flow
+import std.queues
+
+module charge(
+    in clk: clock, in rst: bit, in stop: uint[2],
+    sink fast: Link, sink slow: Link, source billing: Link, source upkeep: Link,
+    out used: uint[2], out alert: bit
+) {
+    // Bits [10:7]: pole. Bit 6: hot. Bits [5:0]: energy.
+    const W = 11
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst x = flow.stored[W = W](clk = clk, rst = rst, valid_in = fast.valid,
+            data_in = fast.data, ready_out = arb.ready_a)
+        inst y = flow.stored[W = W](clk = clk, rst = rst, valid_in = slow.valid,
+            data_in = slow.data, ready_out = arb.ready_b)
+        inst arb = flow.merge[W = W](clk = clk, rst = rst,
+            valid_a = x.valid_out, data_a = x.data_out, valid_b = y.valid_out, data_b = y.data_out,
+            ready_out = line.ready_in)
+        inst line = queues.fifo[W = W, D = 2](clk = clk, rst = rst,
+            valid_in = arb.valid_out, data_in = arb.data_out, ready_out = waiters.src.ready)
+        inst waiters = pipeline[W = W, N = 2](clk = clk, rst = rst, stop = stop, flush = 0,
+            src.valid = line.valid_out, src.data = line.data_out, dst.ready = copies.ready_in)
+        inst copies = flow.broadcast[W = W, N = 2](clk = clk, rst = rst,
+            valid_in = waiters.dst.valid, data_in = waiters.dst.data,
+            ready_out = cat(upkeep.ready, billing.ready))
+        drive fast.ready = x.ready_in
+        drive slow.ready = y.ready_in
+        drive billing.data = slice(copies.data_out, W - 1, 0)
+        drive billing.valid = bit_at(copies.valid_out, 0)
+        drive upkeep.data = slice(copies.data_out, W * 2 - 1, W)
+        drive upkeep.valid = bit_at(copies.valid_out, 1)
+        drive used = line.used
+        drive alert = bit_at(copies.valid_out, 1) & bit_at(copies.data_out, W + 6)
+            & (slice(copies.data_out, W + 5, W) >= 33)
+    }
+}

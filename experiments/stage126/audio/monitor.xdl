@@ -1,0 +1,27 @@
+import trial.stream
+
+// A bursty sampler and a calibration source feed both a meter and a recorder.
+module monitor[W: pos = 8, D: pos = 3, N: pos = 2](
+    in clk: clock, in rst: bit, in stop: uint[N],
+    sink sample: Word, sink reference: Word, source meter: Word, source record: Word,
+    out negative: bit, out used: uint[$uint_bits(D)]
+) {
+    interface Word { out data: sint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst burst = stream.fifo[T = sint[W], D = D](clk = clk, rst = rst)
+        inst trim = stream.slot[T = sint[W]](clk = clk, rst = rst)
+        inst choose = stream.merge[T = sint[W]](clk = clk, rst = rst)
+        inst align = stream.pipeline[T = sint[W], N = N](clk = clk, rst = rst, stop = stop)
+        inst copies = stream.broadcast[T = sint[W]](clk = clk, rst = rst)
+        connect sample -> burst.src
+        connect reference -> trim.src
+        connect burst.dst -> choose.a
+        connect trim.dst -> choose.b
+        connect choose.dst -> align.src
+        connect align.dst -> copies.src
+        connect copies.a -> meter
+        connect copies.b -> record
+        drive negative = copies.a.valid & (copies.a.data < 0)
+        drive used = burst.used
+    }
+}

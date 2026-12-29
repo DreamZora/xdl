@@ -1,0 +1,29 @@
+import trial.stream
+
+module charge(
+    in clk: clock, in rst: bit, in stop: uint[2],
+    sink fast: Link, sink slow: Link, source billing: Link, source upkeep: Link,
+    out used: uint[2]
+) {
+    struct Invoice { pole: uint[3], energy: uint[5] }
+    interface Link { out data: Invoice, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst x = stream.slot[T = Invoice](clk = clk, rst = rst)
+        inst y = stream.slot[T = Invoice](clk = clk, rst = rst)
+        inst arb = stream.merge[T = Invoice](clk = clk, rst = rst)
+        inst line = stream.fifo[T = Invoice, D = 2](clk = clk, rst = rst)
+        inst waiters = stream.pipeline[T = Invoice, N = 2](clk = clk, rst = rst, stop = stop)
+        inst copies = stream.broadcast[T = Invoice](clk = clk, rst = rst)
+        connect fast -> x.src
+        connect slow -> y.src
+        connect x.dst -> arb.a
+        connect y.dst -> arb.b
+        connect arb.dst -> line.src
+        connect line.dst -> waiters.src
+        connect waiters.dst -> copies.src
+        connect copies.a -> billing
+        connect copies.b -> upkeep
+        drive used = line.used
+    }
+}

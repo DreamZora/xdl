@@ -1,0 +1,481 @@
+{
+  "observatory": {
+    "cycles": 620,
+    "transfers": {
+      "issued": 247,
+      "fifo_exchange": 146,
+      "broadcast_exchange": 187,
+      "sources": {
+        "alpha": {
+          "accepted": 129,
+          "issued": 124,
+          "cancelled": 5,
+          "stalled": 351
+        },
+        "beta": {
+          "accepted": 128,
+          "issued": 123,
+          "cancelled": 5,
+          "stalled": 366
+        },
+        "epoch": {
+          "accepted": 251,
+          "issued": 247,
+          "cancelled": 4,
+          "stalled": 164
+        }
+      },
+      "readers": {
+        "archive": {
+          "delivered": 219,
+          "cancelled": 28,
+          "stalled": 162
+        },
+        "screen": {
+          "delivered": 219,
+          "cancelled": 28,
+          "stalled": 188
+        }
+      },
+      "drained_per_reader": 20
+    },
+    "bits": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "alpha_data",
+        "alpha_valid",
+        "alpha_ready",
+        "beta_data",
+        "beta_valid",
+        "beta_ready",
+        "epoch_data",
+        "epoch_valid",
+        "epoch_ready",
+        "archive_data",
+        "archive_valid",
+        "archive_ready",
+        "screen_data",
+        "screen_valid",
+        "screen_ready",
+        "used"
+      ],
+      "faults": {
+        "order": {
+          "index": 6,
+          "phase": "after",
+          "signal": "archive_data",
+          "expected": 1445297,
+          "actual": 363953
+        },
+        "source": {
+          "index": 2,
+          "phase": "after",
+          "signal": "alpha_ready",
+          "expected": 1,
+          "actual": 0
+        },
+        "pause": {
+          "index": 16,
+          "phase": "before",
+          "signal": "alpha_ready",
+          "expected": 1,
+          "actual": 0
+        }
+      },
+      "notices": [
+        "std.flow.merge",
+        "std.queues.fifo",
+        "std.flow.broadcast"
+      ],
+      "costs": {
+        "sv": {
+          "flops": 183,
+          "combinational": 283,
+          "depth": 14
+        },
+        "v": {
+          "flops": 183,
+          "combinational": 283,
+          "depth": 14
+        },
+        "rtlil": {
+          "flops": 183,
+          "combinational": 283,
+          "depth": 14
+        },
+        "gates": {
+          "flops": 181,
+          "combinational": 277,
+          "depth": 13
+        }
+      }
+    },
+    "typed": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "alpha_data",
+        "alpha_valid",
+        "alpha_ready",
+        "beta_data",
+        "beta_valid",
+        "beta_ready",
+        "epoch_data",
+        "epoch_valid",
+        "epoch_ready",
+        "archive_data",
+        "archive_valid",
+        "archive_ready",
+        "screen_data",
+        "screen_valid",
+        "screen_ready",
+        "used"
+      ],
+      "faults": {
+        "order": {
+          "code": "E_TYPE",
+          "event": null,
+          "instance": "observatory",
+          "message": "connect z.dst.data (Tick) to match.stamp.data (Tick) requires identical layouts at Tick field 1 (orbit vs phase)",
+          "params": {},
+          "primary": {
+            "column": 32,
+            "end_column": 37,
+            "file": "observatory.xdl",
+            "line": 30
+          },
+          "secondary": {
+            "column": 27,
+            "end_column": 31,
+            "file": "timestamp.xdl",
+            "line": 7
+          }
+        },
+        "source": {
+          "index": 2,
+          "phase": "after",
+          "signal": "alpha_ready",
+          "expected": 1,
+          "actual": 0
+        },
+        "pause": {
+          "index": 16,
+          "phase": "before",
+          "signal": "alpha_ready",
+          "expected": 1,
+          "actual": 0
+        }
+      },
+      "notices": [],
+      "costs": {
+        "sv": {
+          "flops": 177,
+          "combinational": 318,
+          "depth": 15
+        },
+        "v": {
+          "flops": 177,
+          "combinational": 318,
+          "depth": 15
+        },
+        "rtlil": {
+          "flops": 177,
+          "combinational": 318,
+          "depth": 15
+        },
+        "gates": {
+          "flops": 177,
+          "combinational": 318,
+          "depth": 15
+        }
+      }
+    }
+  },
+  "initial": {
+    "cycles": 568,
+    "transfers": {
+      "issued": 367,
+      "fifo_exchange": 95,
+      "broadcast_exchange": 329,
+      "sources": {
+        "fast": {
+          "accepted": 191,
+          "issued": 187,
+          "cancelled": 4,
+          "stalled": 305
+        },
+        "slow": {
+          "accepted": 184,
+          "issued": 180,
+          "cancelled": 4,
+          "stalled": 300
+        }
+      },
+      "readers": {
+        "billing": {
+          "delivered": 348,
+          "cancelled": 19,
+          "stalled": 75
+        },
+        "upkeep": {
+          "delivered": 349,
+          "cancelled": 18,
+          "stalled": 109
+        }
+      },
+      "drained_per_reader": 256
+    },
+    "bits": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "fast_data",
+        "fast_valid",
+        "fast_ready",
+        "slow_data",
+        "slow_valid",
+        "slow_ready",
+        "billing_data",
+        "billing_valid",
+        "billing_ready",
+        "upkeep_data",
+        "upkeep_valid",
+        "upkeep_ready",
+        "used"
+      ],
+      "faults": {},
+      "notices": [],
+      "costs": {
+        "sv": {
+          "flops": 65,
+          "combinational": 115,
+          "depth": 16
+        },
+        "v": {
+          "flops": 65,
+          "combinational": 115,
+          "depth": 16
+        },
+        "rtlil": {
+          "flops": 65,
+          "combinational": 115,
+          "depth": 16
+        },
+        "gates": {
+          "flops": 65,
+          "combinational": 115,
+          "depth": 16
+        }
+      }
+    },
+    "typed": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "fast_data",
+        "fast_valid",
+        "fast_ready",
+        "slow_data",
+        "slow_valid",
+        "slow_ready",
+        "billing_data",
+        "billing_valid",
+        "billing_ready",
+        "upkeep_data",
+        "upkeep_valid",
+        "upkeep_ready",
+        "used"
+      ],
+      "faults": {},
+      "notices": [],
+      "costs": {
+        "sv": {
+          "flops": 65,
+          "combinational": 155,
+          "depth": 15
+        },
+        "v": {
+          "flops": 65,
+          "combinational": 155,
+          "depth": 15
+        },
+        "rtlil": {
+          "flops": 65,
+          "combinational": 155,
+          "depth": 15
+        },
+        "gates": {
+          "flops": 65,
+          "combinational": 155,
+          "depth": 15
+        }
+      }
+    }
+  },
+  "upgrade": {
+    "cycles": 2360,
+    "transfers": {
+      "issued": 2159,
+      "fifo_exchange": 95,
+      "broadcast_exchange": 2121,
+      "sources": {
+        "fast": {
+          "accepted": 1087,
+          "issued": 1083,
+          "cancelled": 4,
+          "stalled": 1201
+        },
+        "slow": {
+          "accepted": 1080,
+          "issued": 1076,
+          "cancelled": 4,
+          "stalled": 1196
+        }
+      },
+      "readers": {
+        "billing": {
+          "delivered": 2140,
+          "cancelled": 19,
+          "stalled": 75
+        },
+        "upkeep": {
+          "delivered": 2141,
+          "cancelled": 18,
+          "stalled": 109
+        }
+      },
+      "drained_per_reader": 2048
+    },
+    "bits": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "fast_data",
+        "fast_valid",
+        "fast_ready",
+        "slow_data",
+        "slow_valid",
+        "slow_ready",
+        "billing_data",
+        "billing_valid",
+        "billing_ready",
+        "upkeep_data",
+        "upkeep_valid",
+        "upkeep_ready",
+        "used",
+        "alert"
+      ],
+      "faults": {
+        "threshold": {
+          "index": 117,
+          "phase": "after",
+          "signal": "alert",
+          "expected": 0,
+          "actual": 1
+        }
+      },
+      "notices": [
+        "std.flow.merge",
+        "std.queues.fifo",
+        "std.flow.broadcast"
+      ],
+      "costs": {
+        "sv": {
+          "flops": 86,
+          "combinational": 162,
+          "depth": 16
+        },
+        "v": {
+          "flops": 86,
+          "combinational": 162,
+          "depth": 16
+        },
+        "rtlil": {
+          "flops": 86,
+          "combinational": 162,
+          "depth": 16
+        },
+        "gates": {
+          "flops": 86,
+          "combinational": 153,
+          "depth": 16
+        }
+      },
+      "changes": {
+        "files": [
+          "charge.xdl"
+        ],
+        "added": 5,
+        "removed": 3
+      },
+      "context_bytes": 3119
+    },
+    "typed": {
+      "pins": [
+        "clk",
+        "rst",
+        "stop",
+        "fast_data",
+        "fast_valid",
+        "fast_ready",
+        "slow_data",
+        "slow_valid",
+        "slow_ready",
+        "billing_data",
+        "billing_valid",
+        "billing_ready",
+        "upkeep_data",
+        "upkeep_valid",
+        "upkeep_ready",
+        "used",
+        "alert"
+      ],
+      "faults": {
+        "threshold": {
+          "index": 117,
+          "phase": "after",
+          "signal": "alert",
+          "expected": 0,
+          "actual": 1
+        }
+      },
+      "notices": [],
+      "costs": {
+        "sv": {
+          "flops": 86,
+          "combinational": 211,
+          "depth": 15
+        },
+        "v": {
+          "flops": 86,
+          "combinational": 211,
+          "depth": 15
+        },
+        "rtlil": {
+          "flops": 86,
+          "combinational": 211,
+          "depth": 15
+        },
+        "gates": {
+          "flops": 86,
+          "combinational": 202,
+          "depth": 15
+        }
+      },
+      "changes": {
+        "files": [
+          "charge.xdl"
+        ],
+        "added": 4,
+        "removed": 2
+      },
+      "context_bytes": 2502
+    }
+  }
+}

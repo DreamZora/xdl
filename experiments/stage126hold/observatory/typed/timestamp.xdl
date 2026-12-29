@@ -1,0 +1,14 @@
+// Only the application knows which two kinds of record to combine.
+module timestamp(sink hit: Sight, sink stamp: Stamp, source dst: Record) {
+    struct Hit { serial: uint[8], intensity: uint[5] }
+    struct Tick { orbit: uint[7], phase: uint[2] }
+    struct Pair { stamp: Tick, hit: Hit }
+    interface Sight { out data: Hit, out valid: bit, in ready: bit }
+    interface Stamp { out data: Tick, out valid: bit, in ready: bit }
+    interface Record { out data: Pair, out valid: bit, in ready: bit }
+
+    drive hit.ready = dst.ready & stamp.valid
+    drive stamp.ready = dst.ready & hit.valid
+    drive dst.valid = stamp.valid & hit.valid
+    drive dst.data = Pair(stamp = stamp.data, hit = hit.data)
+}

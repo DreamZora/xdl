@@ -1,0 +1,19 @@
+module console(
+    in a: uint[4], in b: uint[4], in c: uint[4],
+    in d: uint[4], in e: uint[4], in f: uint[4],
+    in side: uint[2], in track: uint[2], in armed: bit, in gain: uint[4],
+    out levels: uint[24], out monitor: uint[16]
+) {
+    array Mixer[2, 3]: uint[4]
+    array BySide[2, 2]: uint[4]
+    array ByTrack[2, 2]: uint[4]
+
+    let original = array_of(Mixer, a, b, c, d, e, f)
+    let active_side = armed ? side : 3
+    let updated = array_set(original, active_side, track, gain)
+    let selected = array_slice(BySide, updated, 0, 1)
+    let monitored = array_permute(ByTrack, selected, 1, 0)
+
+    drive levels = pack(updated)
+    drive monitor = pack(monitored)
+}
