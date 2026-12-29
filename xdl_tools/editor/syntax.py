@@ -157,16 +157,37 @@ KINDS = {"library": 4, "import": 3, "export": 2, "private": 2,
 DECLARATIONS = {"fn": (12, "("), "struct": (23, "{"), "enum": (10, "{"), "interface": (11, "{")}
 
 
-def symbols(uri: str, text: str) -> list[dict]:
-    """Describe source declarations, including both arms of static branches."""
-    lines = text.split("\n")
-    tokens = list(_tokens(lines))
+def instance_type(tokens, i):
+    """Read the source spelling after inst name[index]... =, never infer an index value."""
+    cursor = i + 1
+    rank = 0
+    while cursor < len(tokens) and tokens[cursor].name == "[":
+        rank += 1
+        cursor += 1
+        depth = 1
+        while depth and cursor < len(tokens):
+            name = tokens[cursor].name
+            cursor += 1
+            depth += (name == "[") - (name == "]")
+    if cursor + 1 >= len(tokens) or tokens[cursor].name != "=":
+        raise ValueError("unknown instance syntax")
+    cursor += 1
+    qualifier = None
+    if cursor + 1 < len(tokens) and tokens[cursor+1].name == ".":
+        if cursor + 2 >= len(tokens):
+            raise ValueError("incomplete qualified module name")
+        qualifier = tokens[cursor]
+        cursor += 2
+    return rank, qualifier, tokens[cursor]
+
+
+def declarations(text, tokens):
+    """Yield lexical declaration sites, including both arms of static branches."""
     names = [word for word, *_ in tokens] + ["", ""]
     imports = set()
     if names[0] == "import":
         imports = {ref.local for ref in header(text).references if ref.local}
     last_binding = max((token[1:] for token in imports), default=(-1, -1))
-    result = []
     module = block = declaration = ""
     depth = 0
     for i, (name, row, start) in enumerate(tokens):
@@ -185,6 +206,11 @@ def symbols(uri: str, text: str) -> list[dict]:
         if (row, start) <= last_binding and tokens[i] not in imports:
             continue
         kind = names[i - 1]
+        # In 'const fn name(' only name declares a symbol. 'const fn ='
+        # still declares an ordinary constant with the contextual name fn.
+        if (kind == "const" and name == "fn" and re.fullmatch(IDENT, names[i + 1])
+                and names[i + 2] == "("):
+            continue
         if depth == 0 and names[i + 1:i + 3] == [":", "pos"]:
             kind = "param"
         elif kind == "param":
@@ -222,13 +248,23 @@ def symbols(uri: str, text: str) -> list[dict]:
             continue
         if kind in {"export", "private"} and (names[0] != "library" or depth != 1):
             continue
-        span = line_range(row, lines[row], start, start + len(name))
-        symbol = {"name": name, "kind": symbol_kind, "location": {"uri": uri, "range": span}}
+        owner = None if kind in {"module", "library", "import"} else module + block
+        yield i, kind, symbol_kind, owner
         if kind in {"module", "library"}:
             module = name
-        elif kind != "import":
-            symbol["containerName"] = module + block
-        result.append(symbol)
         if enters:
             declaration, block = enters, "." + name
+
+
+def symbols(uri: str, text: str) -> list[dict]:
+    lines = text.split("\n")
+    tokens = list(_tokens(lines))
+    result = []
+    for i, _, symbol_kind, owner in declarations(text, tokens):
+        name, row, start = tokens[i]
+        span = line_range(row, lines[row], start, start + len(name))
+        symbol = {"name": name, "kind": symbol_kind, "location": {"uri": uri, "range": span}}
+        if owner is not None:
+            symbol["containerName"] = owner
+        result.append(symbol)
     return result

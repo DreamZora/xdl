@@ -65,6 +65,8 @@ def _guard_project(server, index, paths):
 def _guard_unchecked(index, target, name):
     # A checked module may contain an unchecked branch or a zero-trip
     # loop. Do not leave matching references there after a preview.
+    if index.roles[target] not in ("module", "alias"):
+        return
     module = index.roles[target] == "module"
     sources = index.files if module else (target.path,)
     for source in sources:
@@ -87,8 +89,8 @@ def _prepare(server, path, params):
         raise ValueError("rename requires workspaceEdit.documentChanges")
     index = Index(server, path, server.docs)
     site, target = index.find(path, params["position"])
-    if not target or index.roles[target] == "import":
-        raise ValueError("select an elaborated module or an explicit logical import alias")
+    if not target or index.roles[target] in ("import", "param"):
+        raise ValueError("select a module, explicit import alias or local compile-time declaration")
     module = index.roles[target] == "module"
     if module and target.path in index.roots:
         raise ValueError("cannot rename the top of a compilation group")

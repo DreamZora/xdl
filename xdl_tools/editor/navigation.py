@@ -3,8 +3,9 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
+from . import constants
 from .diagnostics import Workspace
-from .syntax import _tokens, header
+from .syntax import _tokens, header, instance_type
 from .text import line_range, offset
 
 
@@ -17,30 +18,6 @@ class Site:
 
     def span(self, lines):
         return line_range(self.row, lines[self.path][self.row], self.column, self.column + len(self.name))
-
-
-def instance_type(tokens, i):
-    """Read the source spelling after inst name[index]... =, never infer an index value."""
-    cursor = i + 1
-    rank = 0
-    while cursor < len(tokens) and tokens[cursor].name == "[":
-        rank += 1
-        cursor += 1
-        depth = 1
-        while depth and cursor < len(tokens):
-            name = tokens[cursor].name
-            cursor += 1
-            depth += (name == "[") - (name == "]")
-    if cursor + 1 >= len(tokens) or tokens[cursor].name != "=":
-        raise ValueError("unknown instance syntax")
-    cursor += 1
-    qualifier = None
-    if cursor + 1 < len(tokens) and tokens[cursor+1].name == ".":
-        if cursor + 2 >= len(tokens):
-            raise ValueError("incomplete qualified module name")
-        qualifier = tokens[cursor]
-        cursor += 2
-    return rank, qualifier, tokens[cursor]
 
 
 class Index:
@@ -79,6 +56,14 @@ class Index:
                 server.session.close(abort=True)
                 raise ValueError(f"{root}: E_EDITOR_CHECK: {exc}") from exc
         self._exports()
+        # Parse only checked module bodies, not unused library members.
+        for module in [s for s, role in self.roles.items() if role == "module"]:
+            tokens = self.tokens[module.path]
+            text = workspace.text(module.path)
+            for site, declaration, role in constants.bindings(text, tokens, tokens.index(module)):
+                self._unique(self.targets, site, declaration)
+                if site == declaration:
+                    self.roles[declaration] = role
 
     @staticmethod
     def _unique(table, key, value):
