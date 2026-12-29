@@ -5,10 +5,16 @@
 - [order](order.xdl) 用有符号比较控制选小与选大，另外检查回绕减、左移和按位重复。1、3 位穷举两个有符号输入和全部八位移位量；65、129 位抽边界。
 - [scale](scale.xdl) 在截断前把乘加结果送到引脚，同时显式调用取偶与饱和组件。穷举 1、3 位各个操作数和完整偏置，用 Python 有理数比较取偶与截限目标。单比特补码只有 −1 和 0，乘积不可能为负；三位档必须观察到错误补零，不能只核对裁剪后的结果。按类型检查有符号顶层和无符号库模块共存时的 IR 标识。
 
-从仓库根运行，需两个默认 release 程序、Python 3.10+、Icarus 和 Yosys。基线为 `b9e43c1a`，可将其 Rust 源码导出到空目录构建。默认逐项核对归档，生成到本目录时才加 `--record`。
+从仓库根运行，需两个默认 release 程序、Python 3.10+、Icarus 和 Yosys。默认逐项核对[公开结果](results.json)，生成到本目录时才加 `--record`。完整历史和离线 Cargo 依赖已准备好时，可在临时目录复建两个程序：
 
 ```sh
-python3 -m experiments.stage104 target/iteration-base target/release/xdl
+work=$(mktemp -d)
+for rev in b9e43c1a b2a5c61f; do
+    mkdir "$work/$rev"
+    git archive "$rev" Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$work/$rev"
+    cargo build --locked --offline --release --bin xdl --manifest-path "$work/$rev/Cargo.toml"
+done
+python3 -m experiments.stage104 "$work/b9e43c1a/target/release/xdl" "$work/b2a5c61f/target/release/xdl"
 ```
 
 ## 重现左右次序引起的未知位差异
@@ -17,7 +23,7 @@ python3 -m experiments.stage104 target/iteration-base target/release/xdl
 
 ```sh
 src=$(mktemp -d)
-git archive b2a5c61f Cargo.toml Cargo.lock build.rs src | tar -x -C "$src"
+git archive b2a5c61f Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$src"
 sed -i '320,331d' "$src/src/elab/expr.rs"
 cargo build --locked --offline --release --bin xdl --manifest-path "$src/Cargo.toml"
 python3 - "$src/target/release/xdl" <<'PY'

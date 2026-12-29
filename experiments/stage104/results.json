@@ -1,0 +1,1100 @@
+{
+  "control": [
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 18,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 25,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 25,
+            "flops": 0
+          },
+          "v": {
+            "cells": 25,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 15,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 22,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 22,
+            "flops": 0
+          },
+          "v": {
+            "cells": 22,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 17,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 21,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 21,
+            "flops": 0
+          },
+          "v": {
+            "cells": 21,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 1
+      },
+      "vectors": 4096
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 64,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 81,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 81,
+            "flops": 0
+          },
+          "v": {
+            "cells": 81,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 59,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 76,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 76,
+            "flops": 0
+          },
+          "v": {
+            "cells": 76,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 60,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 74,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 74,
+            "flops": 0
+          },
+          "v": {
+            "cells": 74,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 3
+      },
+      "vectors": 65536
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 411,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 567,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 567,
+            "flops": 0
+          },
+          "v": {
+            "cells": 567,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 392,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 548,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 548,
+            "flops": 0
+          },
+          "v": {
+            "cells": 548,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 393,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 546,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 546,
+            "flops": 0
+          },
+          "v": {
+            "cells": 546,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 17
+      },
+      "vectors": 1960
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 1733,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2407,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2407,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2407,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 1666,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2340,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2340,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2340,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 1667,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2338,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2338,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2338,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 65
+      },
+      "vectors": 1764
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 3459,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4832,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4832,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4832,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 3328,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4701,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4701,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4701,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 3329,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4699,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4699,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4699,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 129
+      },
+      "vectors": 1764
+    }
+  ],
+  "edits": {
+    "bad_result": {
+      "at": {
+        "column": 20,
+        "end_column": 24,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "expected Uint(5), got Sint(5) in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "smul"
+    },
+    "comparison": {
+      "at": {
+        "column": 25,
+        "end_column": 26,
+        "file": "Control.xdl",
+        "line": 8
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Uint(3) in Control {\"W\": 3}",
+      "token": "<"
+    },
+    "generated_limit": {
+      "at": {
+        "column": 39,
+        "end_column": 46,
+        "file": "Control.xdl",
+        "line": 2
+      },
+      "code": "E_LIMIT",
+      "message": "sint exceeds 1048576 bits in Control {\"W\": 3}",
+      "token": "1048577"
+    },
+    "narrow": {
+      "at": {
+        "column": 23,
+        "end_column": 25,
+        "file": "Control.xdl",
+        "line": 12
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Sint(4) in Control {\"W\": 3}",
+      "token": "+&"
+    },
+    "negative": {
+      "at": {
+        "column": 36,
+        "end_column": 38,
+        "file": "Control.xdl",
+        "line": 10
+      },
+      "code": "E_RANGE",
+      "message": "-5 does not fit Sint(3) in Control {\"W\": 3}",
+      "token": "-5"
+    },
+    "negative_parameter": {
+      "at": {
+        "column": 25,
+        "end_column": 27,
+        "file": "Control.xdl",
+        "line": 1
+      },
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number in Control {}",
+      "token": "-3"
+    },
+    "negative_width": {
+      "at": {
+        "column": 39,
+        "end_column": 41,
+        "file": "Control.xdl",
+        "line": 2
+      },
+      "code": "E_CONST",
+      "message": "expected a compile-time natural number in Control {\"W\": 3}",
+      "token": "-1"
+    },
+    "port": {
+      "at": {
+        "column": 39,
+        "end_column": 46,
+        "file": "Control.xdl",
+        "line": 7
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Uint(3) for scaled.a at multiply.xdl:2:8 binding Control.scaled to multiply$W$3 (multiply.xdl:1:8) in Control {\"W\": 3}",
+      "token": "as_uint"
+    },
+    "positive": {
+      "at": {
+        "column": 36,
+        "end_column": 37,
+        "file": "Control.xdl",
+        "line": 10
+      },
+      "code": "E_RANGE",
+      "message": "4 does not fit Sint(3) in Control {\"W\": 3}",
+      "token": "4"
+    },
+    "product": {
+      "at": {
+        "column": 28,
+        "end_column": 35,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "smul needs two sint or two uint operands; convert explicitly in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "as_uint"
+    },
+    "shift": {
+      "at": {
+        "column": 21,
+        "end_column": 26,
+        "file": "Control.xdl",
+        "line": 14
+      },
+      "code": "E_TYPE",
+      "message": "use sar for sint or explicitly convert to uint in Control {\"W\": 3}",
+      "token": "value"
+    },
+    "unsigned_product": {
+      "at": {
+        "column": 25,
+        "end_column": 26,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "product operands must be uint in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "a"
+    }
+  },
+  "interface": {
+    "1": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 1
+    },
+    "3": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 3
+    },
+    "65": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 65
+    },
+    "129": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 129
+    }
+  },
+  "legacy": {
+    "1": {
+      "negative": 8,
+      "vectors": 64
+    },
+    "3": {
+      "negative": 80,
+      "vectors": 256
+    },
+    "5": {
+      "negative": 368,
+      "vectors": 1024
+    }
+  },
+  "legacy_outputs": 7,
+  "mac": {
+    "mac0": {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        }
+      },
+      "params": {
+        "L": 1,
+        "S": 2,
+        "W": 5
+      },
+      "vectors": 256
+    },
+    "mac1": {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        }
+      },
+      "params": {
+        "L": 2,
+        "S": 4,
+        "W": 9
+      },
+      "vectors": 256
+    }
+  },
+  "mac_faults": {
+    "mac0/library/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/library/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/library/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac0/plain/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/plain/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/plain/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac0/typed/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/typed/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/typed/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac1/library/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/library/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/library/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    },
+    "mac1/plain/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/plain/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/plain/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    },
+    "mac1/typed/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/typed/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/typed/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    }
+  },
+  "old_names": 8,
+  "order": [
+    {
+      "cells": {
+        "gates": 17,
+        "rtlil": 21,
+        "sv": 21,
+        "v": 21
+      },
+      "vectors": 1024,
+      "width": 1
+    },
+    {
+      "cells": {
+        "gates": 48,
+        "rtlil": 50,
+        "sv": 50,
+        "v": 50
+      },
+      "vectors": 16384,
+      "width": 3
+    },
+    {
+      "cells": {
+        "gates": 1236,
+        "rtlil": 1290,
+        "sv": 1290,
+        "v": 1290
+      },
+      "vectors": 324,
+      "width": 65
+    },
+    {
+      "cells": {
+        "gates": 2452,
+        "rtlil": 2568,
+        "sv": 2568,
+        "v": 2568
+      },
+      "vectors": 324,
+      "width": 129
+    }
+  ],
+  "quantize": [
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 5,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 5,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 5,
+            "flops": 0
+          },
+          "v": {
+            "cells": 5,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 1,
+        "N": 1,
+        "W": 2
+      },
+      "vectors": 4
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 45,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 46,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 46,
+            "flops": 0
+          },
+          "v": {
+            "cells": 46,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 3,
+        "N": 4,
+        "W": 10
+      },
+      "vectors": 1024
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 27,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 28,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 28,
+            "flops": 0
+          },
+          "v": {
+            "cells": 28,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 3,
+        "N": 8,
+        "W": 10
+      },
+      "vectors": 1024
+    }
+  ],
+  "scale": [
+    {
+      "cells": {
+        "gates": 30,
+        "rtlil": 40,
+        "sv": 40,
+        "v": 40
+      },
+      "first_bad_extension": null,
+      "params": {
+        "F": 1,
+        "N": 1,
+        "W": 1
+      },
+      "saturated": 16,
+      "vectors": 32
+    },
+    {
+      "cells": {
+        "gates": 86,
+        "rtlil": 148,
+        "sv": 144,
+        "v": 144
+      },
+      "first_bad_extension": {
+        "actual": {
+          "inexact": 1,
+          "overflow": 1,
+          "result": 3,
+          "rounded": 8,
+          "total": 60
+        },
+        "expected": {
+          "inexact": 1,
+          "overflow": 0,
+          "result": 0,
+          "rounded": 0,
+          "total": 252
+        },
+        "inputs": {
+          "a": 1,
+          "b": 4,
+          "bias": 0
+        },
+        "sample": 1537
+      },
+      "params": {
+        "F": 3,
+        "N": 3,
+        "W": 3
+      },
+      "saturated": 4096,
+      "vectors": 8192
+    },
+    {
+      "cells": {
+        "gates": 72,
+        "rtlil": 134,
+        "sv": 130,
+        "v": 134
+      },
+      "first_bad_extension": {
+        "actual": {
+          "inexact": 1,
+          "overflow": 0,
+          "result": 8,
+          "rounded": 8,
+          "total": 60
+        },
+        "expected": {
+          "inexact": 1,
+          "overflow": 0,
+          "result": 0,
+          "rounded": 0,
+          "total": 252
+        },
+        "inputs": {
+          "a": 1,
+          "b": 4,
+          "bias": 0
+        },
+        "sample": 1537
+      },
+      "params": {
+        "F": 3,
+        "N": 6,
+        "W": 3
+      },
+      "saturated": 0,
+      "vectors": 8192
+    }
+  ],
+  "storage_edges": 33,
+  "unknown": {
+    "events": 248,
+    "lost": {
+      "bigger": 89,
+      "less_equal": 89
+    },
+    "roundtrips": 8,
+    "ternary_inputs": 216
+  },
+  "zero": [
+    {
+      "explicit_zero": {
+        "gates": 17,
+        "rtlil": 21,
+        "sv": 21,
+        "v": 21
+      },
+      "proofs": 4,
+      "width": 1
+    },
+    {
+      "explicit_zero": {
+        "gates": 60,
+        "rtlil": 74,
+        "sv": 74,
+        "v": 74
+      },
+      "proofs": 4,
+      "width": 3
+    },
+    {
+      "explicit_zero": {
+        "gates": 393,
+        "rtlil": 546,
+        "sv": 546,
+        "v": 546
+      },
+      "proofs": 4,
+      "width": 17
+    },
+    {
+      "explicit_zero": {
+        "gates": 1667,
+        "rtlil": 2338,
+        "sv": 2338,
+        "v": 2338
+      },
+      "proofs": 4,
+      "width": 65
+    },
+    {
+      "explicit_zero": {
+        "gates": 3329,
+        "rtlil": 4699,
+        "sv": 4699,
+        "v": 4699
+      },
+      "proofs": 4,
+      "width": 129
+    }
+  ],
+  "zero_order": {
+    "cases": 27,
+    "differences": []
+  }
+}
