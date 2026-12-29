@@ -1,0 +1,94 @@
+{
+  "cases": {
+    "calibrator1": {
+      "bytes": {
+        "gates": 34778,
+        "rtlil": 13588,
+        "sv": 4198,
+        "v": 4350
+      },
+      "mode": "sim",
+      "paths": 5,
+      "rows": 82
+    },
+    "calibrator2": {
+      "bytes": {
+        "gates": 37011,
+        "rtlil": 13587,
+        "sv": 4198,
+        "v": 4350
+      },
+      "mode": "sim",
+      "paths": 5,
+      "rows": 82
+    },
+    "lookup_pair": {
+      "bytes": {
+        "gates": 96259,
+        "rtlil": 37803,
+        "sv": 6835,
+        "v": 7850
+      },
+      "mode": "events",
+      "paths": 5,
+      "rows": 330
+    },
+    "loom": {
+      "bytes": {
+        "gates": 85590,
+        "rtlil": 25504,
+        "sv": 3994,
+        "v": 6603
+      },
+      "mode": "sim",
+      "paths": 2,
+      "rows": 1698
+    },
+    "merge": {
+      "bytes": {
+        "gates": 11961,
+        "rtlil": 9861,
+        "sv": 2442,
+        "v": 2762
+      },
+      "mode": "sim",
+      "paths": 2,
+      "rows": 1036
+    },
+    "pipeline": {
+      "bytes": {
+        "gates": 31382,
+        "rtlil": 13520,
+        "sv": 4495,
+        "v": 5587
+      },
+      "mode": "sim",
+      "paths": 6,
+      "rows": 330
+    },
+    "recovery": {
+      "first_difference": {
+        "actual": 7,
+        "expected": 6,
+        "index": 7,
+        "inputs": {
+          "low_supply": 0,
+          "paddr": 0,
+          "penable": 1,
+          "psel": 1,
+          "pwdata": 0,
+          "pwrite": 0,
+          "ready_in": 1,
+          "rst": 0,
+          "too_hot": 0
+        },
+        "kind": "sample",
+        "phase": "before",
+        "signal": "prdata"
+      },
+      "rejected": "E_LOCK",
+      "restored": true
+    }
+  },
+  "replies": 15
+}
