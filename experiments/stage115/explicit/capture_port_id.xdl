@@ -1,0 +1,12 @@
+module capture_port_id(
+    in clk: clock, in rst: bit, in enable: bit,
+    in take_b: bit, in a: PortId, in b: PortId, out data: PortId
+) {
+    struct PortId { west: bit, unit: bit }
+    sync rising(clk) reset high(rst) {
+        reg saved: PortId = PortId(west = 0, unit = 0)
+        inst pick = choose_port_id(take_b = take_b, a = a, b = b)
+        next saved = enable ? pick.data : saved
+        drive data = saved
+    }
+}

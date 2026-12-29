@@ -1,0 +1,24 @@
+// An independent destination override and two independently stalled operation lanes.
+module command_bank(
+    in clk: clock, in rst: bit, in swap: bit, in enables: uint[3],
+    in port_a: PortId, in port_b: PortId, in cmd_a: Opcode, in cmd_b: Opcode,
+    out dest: PortId, out left: Opcode, out right: Opcode,
+    out fire: bit, out invalid: bit
+) {
+    struct PortId { west: bit, unit: bit }
+    enum Opcode { Hold, Arm, Send }
+
+    sync rising(clk) reset high(rst) {
+        inst address = capture_port_id(clk = clk, rst = rst, enable = bit_at(enables, 2),
+            take_b = swap, a = port_a, b = port_b)
+        inst lane_a = capture_opcode(clk = clk, rst = rst, enable = bit_at(enables, 1),
+            take_b = swap, a = cmd_a, b = cmd_b)
+        inst lane_b = capture_opcode(clk = clk, rst = rst, enable = bit_at(enables, 0),
+            take_b = !swap, a = cmd_a, b = cmd_b)
+        drive dest = address.data
+        drive left = lane_a.data
+        drive right = lane_b.data
+        drive fire = lane_a.data == Opcode.Send
+        drive invalid = !enum_valid(lane_a.data) | !enum_valid(lane_b.data)
+    }
+}

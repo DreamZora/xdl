@@ -1,0 +1,4 @@
+module choose_port_id(in take_b: bit, in a: PortId, in b: PortId, out data: PortId) {
+    struct PortId { west: bit, unit: bit }
+    drive data = take_b ? b : a
+}
