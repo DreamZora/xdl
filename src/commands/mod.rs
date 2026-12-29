@@ -24,4 +24,5 @@ macro_rules! commands {
 commands! {
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
+    verify => "Compare hardware with a reference; generate and score deterministic trials.",
 }
