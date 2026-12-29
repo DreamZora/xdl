@@ -28,6 +28,7 @@ commands! {
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
     expand => "Expand a bounded XDL template and check its source map",
+    process => "run or replay an explicitly authorized tool in a fresh directory",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses.",
     ranges => "check finite input domains and witness overflows on checked IR",
