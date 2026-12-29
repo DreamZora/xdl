@@ -1,0 +1,1545 @@
+{
+  "archives": {
+    "xdl-stage103-linux-x86_64-materials.tar.gz": "b041c80934879f6b03c9e8f22c01462aa1a7abb6d0918b7c73a42a42dab050df",
+    "xdl-stage103-linux-x86_64.tar.gz": "bc21457e570c1d1acb01937d18d1f37a2f9e0f09ca8609f0ced2980bcde37880"
+  },
+  "builds": 2,
+  "controls": {
+    "defaults": "candidate scope",
+    "downgrade": "compiler",
+    "extra": "kit members",
+    "inventory": "target packages",
+    "mixed": "kit source mismatch",
+    "omit": "kit members",
+    "release": "candidate identity",
+    "trial": "candidate scope",
+    "unstaged": "candidate identity"
+  },
+  "inventory": {
+    "compiler": "d8d887c7f4fb1616f9f4cef804e93892837a17b15203c4feeb406c2379d7c59b",
+    "features": [
+      "local-types",
+      "word-ops",
+      "full-product",
+      "native",
+      "reset-budgets"
+    ],
+    "kit_files": 57,
+    "libraries": {
+      "std.bits": [
+        "mask_merge",
+        "select_range"
+      ],
+      "std.coding": [
+        "mux",
+        "one_hot_decode"
+      ],
+      "std.flow": [
+        "cut_ready",
+        "skid",
+        "stored"
+      ],
+      "std.numeric": [
+        "extend",
+        "narrow",
+        "round_even"
+      ],
+      "std.queues": [
+        "delay",
+        "fifo",
+        "sync_fifo"
+      ]
+    },
+    "material_files": 211,
+    "notices": 101,
+    "objects": 1,
+    "packages": 37,
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "isolation": {
+    "commands": 81,
+    "hardware": {
+      "Blend": {
+        "observations_per_path": 11,
+        "ports": {
+          "changed": 1,
+          "data_out": 8,
+          "inexact": 1,
+          "merged": 8,
+          "rounded": 8,
+          "valid_out": 1
+        },
+        "raw": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ],
+        "synthesized": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      },
+      "Field": {
+        "observations_per_path": 7,
+        "ports": {
+          "valid": 1,
+          "value": 3
+        },
+        "raw": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ],
+        "synthesized": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      },
+      "LimitStage": {
+        "observations_per_path": 19,
+        "ports": {
+          "clipped": 1,
+          "data_out": 11,
+          "ready_in": 1,
+          "valid_out": 1
+        },
+        "raw": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ],
+        "synthesized": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      },
+      "conveyor": {
+        "observations_per_path": 39,
+        "ports": {
+          "counts": 4,
+          "data_out": 8,
+          "hops": 3,
+          "ready_in": 1,
+          "valid_out": 1
+        },
+        "raw": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ],
+        "synthesized": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      },
+      "readout": {
+        "observations_per_path": 4,
+        "ports": {
+          "data_out": 2,
+          "line_valid": 1,
+          "one_hot": 3,
+          "word_valid": 1
+        },
+        "raw": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ],
+        "synthesized": [
+          "gates",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      }
+    },
+    "installs": 2,
+    "rejected": 15,
+    "transcript": [
+      {
+        "args": [
+          "--version"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "9b67b39e9083fcde1c5aaff7f00eb587cdb52b6a4cd19604db8fecbbb964f7f4"
+      },
+      {
+        "args": [
+          "examples/blink/next.xdl",
+          "--sim",
+          "examples/blink/short.jsonl"
+        ],
+        "diagnostic": "examples/blink/next.xdl:13:21: E_MISMATCH: sample 4 phase=after signal=led expected=1 actual=0 inputs={\"rst\":0} in Blink {\"BLINK_HZ\": 1, \"CLK_HZ\": 50000000} (end column 24)\n",
+        "error": "E_MISMATCH: sample 4 phase=after signal=led",
+        "exit": 1,
+        "output": "2aafa6ca945770f5c8f5cc83e837ea75e37bc1c51b0033724bcf7b3a118ad351"
+      },
+      {
+        "args": [
+          "examples/blink/next.xdl",
+          "-P",
+          "CLK_HZ=6",
+          "--sim",
+          "examples/blink/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "14679461c5e1fd7967225bbe1ea976ee6f6569e453f8f4a31b2fcd46781d6952"
+      },
+      {
+        "args": [
+          "examples/blink/next.xdl",
+          "-P",
+          "CLK_HZ=6",
+          "--sim",
+          "examples/blink/short.jsonl",
+          "--engine",
+          "orc"
+        ],
+        "diagnostic": "examples/blink/next.xdl:1:8: E_TARGET: ORC requires a build with --features llvm-orc (end column 13)\n",
+        "error": "E_TARGET",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/native/BlockFold.xdl",
+          "--sim",
+          "examples/native/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "631cbb4b70e9b442fe43c935f26b9a377ffdbf202914932e8de7479cd5fe2831"
+      },
+      {
+        "args": [
+          "examples/stage61/EventMeter.xdl",
+          "--lib",
+          "examples/stage61/Toggle.xdl",
+          "--timing",
+          "examples/stage63/budgets.xdlt",
+          "--emit",
+          "timing"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "94cebd49ac683b08b164a5d3317466819f98ca4d2a59b11f1f88d77a610252ed"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl"
+        ],
+        "diagnostic": "examples/std/Field.xdl:1:8: E_IMPORT: unbound library std.bits. Supply --library std.bits=FILE (end column 16)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sources"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "b32219f9f9f176773b5cedb6e0284aeb2fad506bda24ba24d505a28853ba8686"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "aa2f3c44811ceed54a6152015da6533fbbc4901117f3b284e5d710ed0e525b0a"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--sim",
+          "examples/std/field.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "f27cf7e52ede17a34abaa07d0791f4f445208571c8356dc7cf03b70077f319c2"
+      },
+      {
+        "args": [
+          "--session-v1"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "77bf170762fe28effefd2f2b1bb07cabc28b86c2f833b26d7bfec532dd85010f"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "netmap"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "13afd89a71e3658dbeeca1d288b1261d3d16e9238604b9d8f0073b35978055ba"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "9692d0f706619510f44f1ef931b0e99a4799ec9327acec11c24e2573ea1f01e7"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4d0686490bbaa3d937b23fa46028c5bdb0a4700b2fac7b8f1c30b1e19e0dfe6d"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "38527961c49475081da0f5229a4d2ae630aa131fcfa22bff0b36877d5b4a3e63"
+      },
+      {
+        "args": [
+          "examples/std/Field.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "b80d4e976fcf84a779712b9e2e527f86af913969d6725524269d280ffc14fae3"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl"
+        ],
+        "diagnostic": "examples/std/readout.xdl:1:8: E_IMPORT: unbound library std.coding. Supply --library std.coding=FILE (end column 18)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sources"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "11079c3033538cf506063a5e8d35e8f8b1a3b684ea169fbe58b02c0eef06f604"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "9f6ad44731eff19b766c5c6ae0de78b673cd62b8bfb8cf79eb5e30c255881426"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--sim",
+          "examples/std/readout.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4cb75808b0656b2b33fc876ea3f27c8eec109854a92221253b657e240c1b15a7"
+      },
+      {
+        "args": [
+          "--session-v1"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "c019e2af8052f12ea9c5677baf8ee66e2f3c347528a787a579f63e824e2b5a18"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "netmap"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4333eb056032d5b3d8ece1664fcb650dc4858ad28ae33e5e71dddbaa38d62471"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "971cbcc5cab4e73e0f09fc18e7d9d0b3ba8a1a8c83196e9e91d1c6bbbbf0a147"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "6c9a8d16a4c1e3091fdd040461188025d8c9cdc5117da0b8a3ca17557a991796"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "6691123a6f54b582d774d7c2c09038feedf7420af01fe3a5d441e253165d1afd"
+      },
+      {
+        "args": [
+          "examples/std/readout.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "3e027acc77375eeca0a3fa63e942cb6f9334ad51044ee35c63d94c76fed1e65d"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl"
+        ],
+        "diagnostic": "examples/std/conveyor.xdl:1:8: E_IMPORT: unbound library std.flow. Supply --library std.flow=FILE (end column 16)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sources"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "21719017c0dca6c6c814f820c65d70472ec146083421f75dbfbc64fb5e571fea"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "d1ba53a15115aac7c861af0ead9949a677aa7cf717f797ab4c154a7b62dec57b"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--sim",
+          "examples/std/conveyor.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "621024860954792cf3cd5fd279de066379f8a2b56fd7eebdb7c91950a8867b13"
+      },
+      {
+        "args": [
+          "--session-v1"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "06da6a98dbc1e349166e8912b205a3058ed7dc22e03a9ec9df688e97f4c97b7e"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "netmap"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "167e4f665dd00cf8e59a7a9de651006008365381ffb7cf998dfe3d7ebf5498db"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "5587989a23f2c1baa4599e60107c466ac70392695c48d8c8797b02763e873187"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "e4b5e9588e70ccbc8501c8b5242bd6d0e3e06944ada33f426d3114bb0538a531"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "c29c98652aa4a80043b2e6d36433d1f2e9b7e5b6e655e69b7f9bbaf7925a5168"
+      },
+      {
+        "args": [
+          "examples/std/conveyor.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "ae506ff0af13e347a9a64c35c5d6860e227aeba1903451196038f3c0b8bc849d"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl"
+        ],
+        "diagnostic": "examples/std/LimitStage.xdl:1:8: E_IMPORT: unbound library std.flow. Supply --library std.flow=FILE (end column 16)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sources"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "c5e0d31f7c69830107404b0cb6b9b0ca67a840da0dbfdb6bdd4bd1a8563c6223"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "6897a29f76a6e20f4d805f90600f8e64cb27f9db85bbb5166c76d2ed660b9d6f"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--sim",
+          "examples/std/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4662315f35b5deead54b83f753d79f92e84a2a59dcf33a5feae21bd6c30ae747"
+      },
+      {
+        "args": [
+          "--session-v1"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "c5f2f3cc1c638f8d766e701c5fc4b314cde20a21167352f6033861eaa8d89321"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "netmap"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "d26e8286061a022bf935b660770408f387e8a3740f7ad34c7e9bcdf4117ee7db"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "25965b06240fce7640f39c17b1592e944461add96ca449f404c422166a16ad07"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "f2e89e6a46f2dfad7241be5f17d6a0eb2bf4640077fdc2638f4b19d6a9f2f961"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4ddd2d1c310babeb18bb4a2d8de4696592db7e9b9aff22b6f52950ede728db1d"
+      },
+      {
+        "args": [
+          "examples/std/LimitStage.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4510ea4be330106c79b9958bf09a318df51086b67b95ea867b0567e751e48dcb"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl"
+        ],
+        "diagnostic": "examples/std/Blend.xdl:1:8: E_IMPORT: unbound library std.numeric. Supply --library std.numeric=FILE (end column 19)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sources"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "69264d241fdc60f23039fe1685adee6cfd52c32160b03b3b41df8fbfc8c21721"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "1282d3d47e1442d42aad25171d8887870f2e1b2e0b81a36aa3e7ff10d4429d82"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--sim",
+          "examples/std/blend.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "9b699fbf6975ed45290c87cd69de9c8785453eed6ea8243e08ce003d21f897ac"
+      },
+      {
+        "args": [
+          "--session-v1"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "701b097a5b497c8bba8f3079970e0448e59523063c2a1c4057d990488d6c82d0"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "netmap"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "5ffd80bc3ba1fef879cad1972fe3f5c3c7f32236a5949b8897830ef674fa726a"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "4207af1c913d6cc4f743ff0e6474f67ba89eaade12fc81fc891e44d51cbb2aba"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "6b7178b8d2ac6f311411ae1decd657480c0e0b4db275e0e0abdc7457c80212a1"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "dbf8e4c5ab8e4d6e78e4fcf0019ac93eb28193746230ba9bb79b3632cb81bf4b"
+      },
+      {
+        "args": [
+          "examples/std/Blend.xdl",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "954cf5428e1604dcd178d5668b82550e673a9a9da0a4df1d8c6a9bd164f9c6c1"
+      },
+      {
+        "args": [
+          "stdlib/std/stored.xdl",
+          "-P",
+          "W=17",
+          "--emit",
+          "signature"
+        ],
+        "diagnostic": "stdlib/std/stored.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: stored {\"W\": 17} at stored is outside declared verification coverage (W <= 16)\n",
+        "error": null,
+        "exit": 0,
+        "output": "4d6ce8fc67bd13fdd28ae86de848edc7cbebd316831b738dfc48fe907312370b"
+      },
+      {
+        "args": [
+          "stdlib/std/narrow.xdl",
+          "-P",
+          "N=10"
+        ],
+        "diagnostic": "stdlib/std/narrow.xdl:5:3: E_CONSTRAINT: N <= W failed (10 <= 9) in narrow {\"N\": 10, \"W\": 9} (end column 8)\n",
+        "error": "E_CONSTRAINT: N <= W",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl"
+        ],
+        "diagnostic": "examples/user/Use.xdl:1:8: E_IMPORT: unbound library demo.logic. Supply --library demo.logic=FILE (end column 18)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--sim",
+          "examples/user/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "b4e716521d1712025b1db188ba9b86e87b0ab219e7907c270e056d4816469fa8"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "95952f808c278a824ba90fcaf3e4fb08744f009170b011e3628a432d6fd51f7d"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "stdlib",
+          "--library-root",
+          "examples/user/libs",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "95952f808c278a824ba90fcaf3e4fb08744f009170b011e3628a432d6fd51f7d"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "95952f808c278a824ba90fcaf3e4fb08744f009170b011e3628a432d6fd51f7d"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "stdlib",
+          "--library-root",
+          "examples/user/libs",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "95952f808c278a824ba90fcaf3e4fb08744f009170b011e3628a432d6fd51f7d"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "7acff523bae66140e9f05e945cf9779cc078a1d81828489a2aeae5d0cd4aa738"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "stdlib",
+          "--library-root",
+          "examples/user/libs",
+          "--emit",
+          "rtlil"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "7acff523bae66140e9f05e945cf9779cc078a1d81828489a2aeae5d0cd4aa738"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--library-root",
+          "stdlib",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "7acff523bae66140e9f05e945cf9779cc078a1d81828489a2aeae5d0cd4aa738"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "stdlib",
+          "--library-root",
+          "examples/user/libs",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "7acff523bae66140e9f05e945cf9779cc078a1d81828489a2aeae5d0cd4aa738"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--sim",
+          "examples/user/short.jsonl"
+        ],
+        "diagnostic": "examples/user/libs/demo/probe.xdl:2:15: E_NAME: unknown or unreadable value missing in demo$logic$$probe {} in instance Use.p called from examples/user/Use.xdl:4:10 (end column 22)\n",
+        "error": "probe.xdl:2:15: E_NAME",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--sim",
+          "examples/user/short.jsonl"
+        ],
+        "diagnostic": "examples/user/Use.xdl:5:17: E_MISMATCH: sample 1 phase=after signal=z expected=1 actual=0 inputs={\"a\":1} in Use {} (end column 18)\n",
+        "error": "E_MISMATCH",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/user/Use.xdl",
+          "--library-root",
+          "examples/user/libs",
+          "--sim",
+          "examples/user/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "b4e716521d1712025b1db188ba9b86e87b0ab219e7907c270e056d4816469fa8"
+      },
+      {
+        "args": [
+          "--extension",
+          "examples/stage54bind/local",
+          "--emit",
+          "extension-lock"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "d1bcb111ffc7dd82c81733a397c4e0743275fed9c53ee766e0acbb4a42a6d4c5"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl"
+        ],
+        "diagnostic": "examples/stage54bind/Bank.xdl:1:8: E_IMPORT: unbound library local.cells.logic. Supply --library local.cells.logic=FILE (end column 25)\n",
+        "error": "E_IMPORT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--sim",
+          "examples/stage54bind/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "93b3e70a2d215563f45c1c96c8312a0d3bda8636faeec0f67f9ba9217c78bc2e"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--device",
+          "lab",
+          "--emit",
+          "binding"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "557da06a9c7c1a9bdc1d393880aa827689e437b856ad7308a96e45461a895612"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--device",
+          "lab",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "efe825d40672f7cd13e40cb83068f0a993d770d19cfe7880f7c710732ca2c3a0"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--device",
+          "lab",
+          "--emit",
+          "v"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "0d4563f15a16122987a6cb0983eebd746e28c8e3ddcd8ef17a68c2a2ec069841"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--device",
+          "lab",
+          "--emit",
+          "gates"
+        ],
+        "diagnostic": "E_SELECT: --device requires --extension and a v, sv, binding, --sim or --events request\n",
+        "error": "E_SELECT",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--device",
+          "lab",
+          "--emit",
+          "sv"
+        ],
+        "diagnostic": "bank.lock: E_LOCK: extension declarations, content or lock encoding changed\n",
+        "error": "E_LOCK",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--sim",
+          "examples/stage54bind/short.jsonl"
+        ],
+        "diagnostic": "bank.lock: E_LOCK: extension declarations, content or lock encoding changed\n",
+        "error": "E_LOCK",
+        "exit": 1,
+        "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "examples/stage54bind/Bank.xdl",
+          "--extension",
+          "examples/stage54bind/local",
+          "--extension-lock",
+          "bank.lock",
+          "--sim",
+          "examples/stage54bind/short.jsonl"
+        ],
+        "diagnostic": "",
+        "error": null,
+        "exit": 0,
+        "output": "93b3e70a2d215563f45c1c96c8312a0d3bda8636faeec0f67f9ba9217c78bc2e"
+      }
+    ]
+  },
+  "migration": {
+    "cases": {
+      "compiler-new.root-new.caller-new": {
+        "checked": 10
+      },
+      "compiler-new.root-new.caller-old": {
+        "code": "E_VISIBILITY",
+        "event": null,
+        "instance": "LimitStage.limit",
+        "message": "Q does not export XNarrow",
+        "params": {},
+        "primary": {
+          "column": 22,
+          "end_column": 31,
+          "file": "LimitStage.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "compiler-new.root-old.caller-new": {
+        "code": "E_VISIBILITY",
+        "event": null,
+        "instance": "LimitStage.limit",
+        "message": "numeric does not export narrow",
+        "params": {},
+        "primary": {
+          "column": 22,
+          "end_column": 36,
+          "file": "LimitStage.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "compiler-new.root-old.caller-old": {
+        "checked": 10
+      },
+      "compiler-old.root-new.caller-new": {
+        "code": "E_CONSTRAINT",
+        "event": null,
+        "instance": "LimitStage.limit",
+        "message": "expected one comparison per where clause at LimitStage.limit (LimitStage.xdl:11:14)",
+        "params": {
+          "N": 8,
+          "W": 9
+        },
+        "primary": {
+          "column": 3,
+          "end_column": 8,
+          "file": "stdlib/std/narrow.xdl",
+          "line": 5
+        },
+        "secondary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "LimitStage.xdl",
+          "line": 11
+        }
+      },
+      "compiler-old.root-new.caller-old": {
+        "code": "E_VISIBILITY",
+        "event": null,
+        "instance": "LimitStage.limit",
+        "message": "Q does not export XNarrow",
+        "params": {},
+        "primary": {
+          "column": 22,
+          "end_column": 31,
+          "file": "LimitStage.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "compiler-old.root-old.caller-new": {
+        "code": "E_VISIBILITY",
+        "event": null,
+        "instance": "LimitStage.limit",
+        "message": "numeric does not export narrow",
+        "params": {},
+        "primary": {
+          "column": 22,
+          "end_column": 36,
+          "file": "LimitStage.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "compiler-old.root-old.caller-old": {
+        "checked": 10
+      },
+      "width-new": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "LimitStage.slot",
+        "message": "expected Bit, got Uint(9) for slot.ready_out at stdlib/std/stored.xdl:3:75 binding LimitStage.slot to std$flow$$stored$W$9 (stdlib/std/stored.xdl:2:8) in LimitStage {}",
+        "params": {
+          "W": 9
+        },
+        "primary": {
+          "column": 72,
+          "end_column": 79,
+          "file": "LimitStage.xdl",
+          "line": 13
+        },
+        "secondary": {
+          "column": 75,
+          "end_column": 84,
+          "file": "stdlib/std/stored.xdl",
+          "line": 3
+        }
+      },
+      "width-old": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "LimitStage.slot",
+        "message": "expected Bit, got Uint(9) for slot.ready_out at stdlib/std/XStored.xdl:3:75 binding LimitStage.slot to std$flow$$XStored$W$9 (stdlib/std/XStored.xdl:2:8) in LimitStage {}",
+        "params": {
+          "W": 9
+        },
+        "primary": {
+          "column": 72,
+          "end_column": 79,
+          "file": "LimitStage.xdl",
+          "line": 13
+        },
+        "secondary": {
+          "column": 75,
+          "end_column": 84,
+          "file": "stdlib/std/XStored.xdl",
+          "line": 3
+        }
+      }
+    },
+    "compiler_only": {
+      "files": [
+        "LimitStage.xdl",
+        "stdlib/std/XExtend.xdl",
+        "stdlib/std/XNarrow.xdl",
+        "stdlib/std/XStored.xdl"
+      ],
+      "imports": [
+        "stdlib/std/XExtend.xdl",
+        "stdlib/std/XNarrow.xdl",
+        "stdlib/std/XStored.xdl",
+        "stdlib/std/flow.xdl",
+        "stdlib/std/numeric.xdl"
+      ],
+      "key": "2e4cc2fc08f8ec666fa08e2057129bf06b8331fcb2ea26451b1d3c2ce18aa0cc",
+      "lock": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+      "outputs": {
+        "ir": "fb6d4ee4a8eaf312b68df6d52707eb8e7fcfc6c4d78f17b338e2afe62c3db325",
+        "signature": "885300d4d4739de9837c5bf2c606f7ab086e15a40ff63c6fcbd3ca6e72a91a92",
+        "sv": "be447d29c5c580baf7ccf5bc4030c8b5501b032d2c979774e2748c22941027cc",
+        "timing": "86dbee213e6c58e413ff80ffb0ab1f286788819afbd5e840df5fbb36b24d205a",
+        "v": "3513e7086ac6ce99b53ad95ca97e761f9e7e616541b4b91a974e773a9b4df088"
+      },
+      "trace": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "sha256": "c36c70c73287084600e0f53d7095ca1419fccae3a16286a192594fdf4346efd9",
+        "status": "ok"
+      }
+    },
+    "components": {
+      "XExtend": "extend",
+      "XNarrow": "narrow",
+      "XStored": "stored"
+    },
+    "downgrade": {
+      "default-cold": {
+        "actual": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "default-hot": {
+        "actual": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "locked-cold": {
+        "actual": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "locked-hot": {
+        "actual": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      }
+    },
+    "new": {
+      "files": [
+        "LimitStage.xdl",
+        "stdlib/std/extend.xdl",
+        "stdlib/std/narrow.xdl",
+        "stdlib/std/stored.xdl"
+      ],
+      "imports": [
+        "stdlib/std/cut_ready.xdl",
+        "stdlib/std/extend.xdl",
+        "stdlib/std/flow.xdl",
+        "stdlib/std/narrow.xdl",
+        "stdlib/std/numeric.xdl",
+        "stdlib/std/round_even.xdl",
+        "stdlib/std/skid.xdl",
+        "stdlib/std/stored.xdl"
+      ],
+      "key": "15ddc706b9a069c67a0ff32d8a5fc5a7d469e7893fc0804440969fc2f5364879",
+      "lock": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af",
+      "outputs": {
+        "ir": "b1b2f89f20be6595cde1ae4319c9ed490b449831d8dedde9aaba992a5d419818",
+        "signature": "885300d4d4739de9837c5bf2c606f7ab086e15a40ff63c6fcbd3ca6e72a91a92",
+        "sv": "50e35e062fdd9bb46620e195bfe0b8bbd2c48ac769e8c444a377db1d1e33545a",
+        "timing": "86dbee213e6c58e413ff80ffb0ab1f286788819afbd5e840df5fbb36b24d205a",
+        "v": "30cbd9c34e1c02ccc89a2d5e3a6abbef0602de293b838d0ddf40e2d2878aa0a4"
+      },
+      "trace": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "sha256": "c36c70c73287084600e0f53d7095ca1419fccae3a16286a192594fdf4346efd9",
+        "status": "ok"
+      }
+    },
+    "old": {
+      "files": [
+        "LimitStage.xdl",
+        "stdlib/std/XExtend.xdl",
+        "stdlib/std/XNarrow.xdl",
+        "stdlib/std/XStored.xdl"
+      ],
+      "imports": [
+        "stdlib/std/XExtend.xdl",
+        "stdlib/std/XNarrow.xdl",
+        "stdlib/std/XStored.xdl",
+        "stdlib/std/flow.xdl",
+        "stdlib/std/numeric.xdl"
+      ],
+      "key": "df949180df0c62a26083531d775c45aa0964a7f0ab216c40037fa370b99b2313",
+      "lock": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+      "outputs": {
+        "ir": "fb6d4ee4a8eaf312b68df6d52707eb8e7fcfc6c4d78f17b338e2afe62c3db325",
+        "signature": "885300d4d4739de9837c5bf2c606f7ab086e15a40ff63c6fcbd3ca6e72a91a92",
+        "sv": "f6b8079df62c5f7b483e74f564d305b6d5e45063475dab98ecebd13e53651872",
+        "timing": "86dbee213e6c58e413ff80ffb0ab1f286788819afbd5e840df5fbb36b24d205a",
+        "v": "3513e7086ac6ce99b53ad95ca97e761f9e7e616541b4b91a974e773a9b4df088"
+      },
+      "trace": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "sha256": "c36c70c73287084600e0f53d7095ca1419fccae3a16286a192594fdf4346efd9",
+        "status": "ok"
+      }
+    },
+    "points": 20,
+    "restored": true,
+    "samples_per_phase": 178,
+    "upgrade": {
+      "default-cold": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af"
+      },
+      "default-hot": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af"
+      },
+      "locked-cold": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af"
+      },
+      "locked-hot": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XExtend.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "f0fe8db9939dbf885f2f8dd22ab2eaa8568c845e17a0d19f46b7e114220d48af"
+      }
+    }
+  },
+  "relink": {
+    "blink_samples": [
+      5,
+      5
+    ],
+    "changed_object_refused": true,
+    "compiler": "d8d887c7f4fb1616f9f4cef804e93892837a17b15203c4feeb406c2379d7c59b",
+    "redirected_sections": {
+      "crti.o": 2,
+      "crtn.o": 2,
+      "libc.a": 1108,
+      "libm.a": 13,
+      "rcrt1.o": 3
+    },
+    "version": "1.0.1"
+  },
+  "revision": "7348fd8bfb546303067262835b3411180656d41e1e856ede7d5a18d5516261bf"
+}
