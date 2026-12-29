@@ -1,0 +1,17 @@
+module rain(
+    in clk: clock, in rst: reset, in tick: bit,
+    in wet_a: bit, in wet_b: bit, in wet_c: bit,
+    in a: uint[4], in b: uint[4], in c: uint[7],
+    out hill: uint[4], out park: uint[4], out quay: uint[7], out age: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        inst north = reach[W = 4](clk = clk, rst = rst, wet = wet_a, reading = a)
+        inst clockwork = watch(clk = clk, rst = rst, tick = tick)
+        inst south = reach[W = 4](clk = clk, rst = rst, wet = wet_b, reading = b)
+        inst harbor = reach[W = 7](clk = clk, rst = rst, wet = wet_c, reading = c)
+        drive hill = north.level
+        drive park = south.level
+        drive quay = harbor.level
+        drive age = clockwork.count
+    }
+}

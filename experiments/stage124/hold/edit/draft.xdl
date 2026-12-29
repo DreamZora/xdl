@@ -1,0 +1,11 @@
+module lot[W: pos = 3](
+    in clk: clock, in rst: reset, in arrive: bit, in admit: bit, out issued: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg total: uint[W] = 0
+        reg queued: bit = 0
+        next queued = arrive & admit
+        next total = queued ? total +% 1 : total
+        drive issued = total
+    }
+}

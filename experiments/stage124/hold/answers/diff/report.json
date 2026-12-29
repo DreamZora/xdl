@@ -1,0 +1,299 @@
+{
+  "publishDiagnostics": {
+    "uri": "file:///project/lot.xdl",
+    "diagnostics": [],
+    "version": 2
+  },
+  "hardwareDiff": {
+    "changed": true,
+    "changes": [
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 6,
+          "next": "And:Bit(arrive:Bit, admit:Bit)",
+          "reset": "0:Bit",
+          "source": "/project/lot.xdl",
+          "type": "Bit",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 5,
+                "character": 12
+              },
+              "end": {
+                "line": 5,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": null,
+        "path": "garage.east.tickets.queued"
+      },
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(3)(queued:Bit, AddWrap:Uint(3)(total:Uint(3), 1:Uint(3)), total:Uint(3))",
+          "reset": "0:Uint(3)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(3)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(3)(arrive:Bit, AddWrap:Uint(3)(total:Uint(3), 1:Uint(3)), total:Uint(3))",
+          "reset": "0:Uint(3)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(3)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "path": "garage.east.tickets.total"
+      },
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 6,
+          "next": "And:Bit(arrive:Bit, admit:Bit)",
+          "reset": "0:Bit",
+          "source": "/project/lot.xdl",
+          "type": "Bit",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 5,
+                "character": 12
+              },
+              "end": {
+                "line": 5,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": null,
+        "path": "garage.employees.tickets.queued"
+      },
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(4)(queued:Bit, AddWrap:Uint(4)(total:Uint(4), 1:Uint(4)), total:Uint(4))",
+          "reset": "0:Uint(4)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(4)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(4)(arrive:Bit, AddWrap:Uint(4)(total:Uint(4), 1:Uint(4)), total:Uint(4))",
+          "reset": "0:Uint(4)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(4)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "path": "garage.employees.tickets.total"
+      },
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 6,
+          "next": "And:Bit(arrive:Bit, admit:Bit)",
+          "reset": "0:Bit",
+          "source": "/project/lot.xdl",
+          "type": "Bit",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 5,
+                "character": 12
+              },
+              "end": {
+                "line": 5,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": null,
+        "path": "garage.west.tickets.queued"
+      },
+      {
+        "kind": "register",
+        "new": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(3)(queued:Bit, AddWrap:Uint(3)(total:Uint(3), 1:Uint(3)), total:Uint(3))",
+          "reset": "0:Uint(3)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(3)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "old": {
+          "column": 13,
+          "domain": "default",
+          "line": 5,
+          "next": "mux:Uint(3)(arrive:Bit, AddWrap:Uint(3)(total:Uint(3), 1:Uint(3)), total:Uint(3))",
+          "reset": "0:Uint(3)",
+          "source": "/project/lot.xdl",
+          "type": "Uint(3)",
+          "location": {
+            "uri": "file:///project/lot.xdl",
+            "range": {
+              "start": {
+                "line": 4,
+                "character": 12
+              },
+              "end": {
+                "line": 4,
+                "character": 13
+              }
+            }
+          }
+        },
+        "path": "garage.west.tickets.total"
+      }
+    ],
+    "format": "xdl-diff-v1",
+    "new": {
+      "metrics": {
+        "comb_depth": 2,
+        "definitions": 5,
+        "instances": 6,
+        "latch_bits": 0,
+        "logic_ops": 9,
+        "ram_bits": 0,
+        "read_register_bits": 0,
+        "register_bits": 13,
+        "reset_release_bits": 0,
+        "rom_bits": 0,
+        "synchronizer_bits": 0
+      },
+      "outputs": {
+        "public_a": {
+          "depth": 0,
+          "latency": null
+        },
+        "public_b": {
+          "depth": 0,
+          "latency": null
+        },
+        "reserved": {
+          "depth": 0,
+          "latency": null
+        }
+      },
+      "top": "garage"
+    },
+    "old": {
+      "metrics": {
+        "comb_depth": 2,
+        "definitions": 5,
+        "instances": 6,
+        "latch_bits": 0,
+        "logic_ops": 6,
+        "ram_bits": 0,
+        "read_register_bits": 0,
+        "register_bits": 10,
+        "reset_release_bits": 0,
+        "rom_bits": 0,
+        "synchronizer_bits": 0
+      },
+      "outputs": {
+        "public_a": {
+          "depth": 0,
+          "latency": null
+        },
+        "public_b": {
+          "depth": 0,
+          "latency": null
+        },
+        "reserved": {
+          "depth": 0,
+          "latency": null
+        }
+      },
+      "top": "garage"
+    },
+    "warnings": []
+  }
+}

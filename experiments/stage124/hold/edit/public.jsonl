@@ -1,0 +1,4 @@
+{"inputs": {"rst": 1, "permit": 0, "left": 1, "right": 1, "staff": 1}, "expect": {"public_a": 0, "public_b": 0, "reserved": 0}}
+{"inputs": {"rst": 0, "permit": 0, "left": 1, "right": 1, "staff": 1}, "expect": {"public_a": 1, "public_b": 0, "reserved": 1}}
+{"inputs": {"rst": 0, "permit": 1, "left": 0, "right": 1, "staff": 1}, "expect": {"public_a": 1, "public_b": 1, "reserved": 2}}
+{"inputs": {"rst": 0, "permit": 0, "left": 0, "right": 0, "staff": 0}, "expect": {"public_a": 1, "public_b": 1, "reserved": 2}}

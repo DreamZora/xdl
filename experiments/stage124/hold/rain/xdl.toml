@@ -1,0 +1,4 @@
+version = 1
+top = "rain"
+source = "rain.xdl"
+libs = ["reach.xdl", "gauge.xdl", "watch.xdl"]

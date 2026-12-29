@@ -1,0 +1,7 @@
+module watch(in clk: clock, in rst: reset, in tick: bit, out count: uint[3]) {
+    sync rising(clk) reset high(rst) {
+        reg elapsed: uint[3] = 0
+        next elapsed = tick ? elapsed +% 1 : elapsed
+        drive count = elapsed
+    }
+}

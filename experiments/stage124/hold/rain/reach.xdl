@@ -1,0 +1,8 @@
+module reach[W: pos = 4](
+    in clk: clock, in rst: reset, in wet: bit, in reading: uint[W], out level: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst probe = gauge[W = W](clk = clk, rst = rst, take = wet, mm = reading)
+        drive level = probe.mark
+    }
+}

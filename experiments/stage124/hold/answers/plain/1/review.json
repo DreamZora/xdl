@@ -1,0 +1,5 @@
+{
+  "affected": ["garage.east.tickets", "garage.employees.tickets", "garage.west.tickets"],
+  "extra_bits": 3,
+  "extra_cycles": 1
+}

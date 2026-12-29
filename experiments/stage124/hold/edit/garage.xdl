@@ -1,0 +1,13 @@
+module garage[W: pos = 3](
+    in clk: clock, in rst: reset, in permit: bit, in left: bit, in right: bit, in staff: bit,
+    out public_a: uint[W], out public_b: uint[W], out reserved: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        inst west = route[W = W](clk = clk, rst = rst, door = left, allow = permit)
+        inst employees = route[W = W + 1](clk = clk, rst = rst, door = staff, allow = permit)
+        inst east = route[W = W](clk = clk, rst = rst, door = right, allow = permit)
+        drive public_a = west.count
+        drive public_b = east.count
+        drive reserved = employees.count
+    }
+}

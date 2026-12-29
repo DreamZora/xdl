@@ -1,0 +1,507 @@
+{
+  "editor": {
+    "open": {
+      "status": "ok",
+      "changed": false,
+      "old": 18,
+      "new": 18,
+      "paths": []
+    },
+    "mark": {
+      "status": "ok",
+      "changed": true,
+      "old": 18,
+      "new": 33,
+      "paths": [
+        "rain.harbor.probe.mark",
+        "rain.harbor.probe.previous",
+        "rain.north.probe.mark",
+        "rain.north.probe.previous",
+        "rain.south.probe.mark",
+        "rain.south.probe.previous"
+      ]
+    },
+    "reject": {
+      "status": "invalid",
+      "code": "E_CONSTRAINT",
+      "instance": "rain.harbor.probe",
+      "params": {
+        "W": 7
+      },
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 2
+        },
+        "end": {
+          "line": 2,
+          "character": 7
+        }
+      }
+    },
+    "moved": {
+      "status": "invalid",
+      "code": "E_CONSTRAINT",
+      "instance": "rain.harbor.probe",
+      "params": {
+        "W": 7
+      },
+      "range": {
+        "start": {
+          "line": 4,
+          "character": 2
+        },
+        "end": {
+          "line": 4,
+          "character": 7
+        }
+      }
+    },
+    "fix": {
+      "status": "ok",
+      "changed": true,
+      "old": 18,
+      "new": 33,
+      "paths": [
+        "rain.harbor.probe.mark",
+        "rain.harbor.probe.previous",
+        "rain.north.probe.mark",
+        "rain.north.probe.previous",
+        "rain.south.probe.mark",
+        "rain.south.probe.previous"
+      ]
+    },
+    "undo": {
+      "status": "ok",
+      "changed": false,
+      "old": 18,
+      "new": 18,
+      "paths": []
+    },
+    "repeat": {
+      "status": "ok",
+      "changed": false,
+      "old": 18,
+      "new": 18,
+      "paths": []
+    }
+  },
+  "rain": {
+    "history": {
+      "open": {
+        "rebuilt": [
+          "gauge$W$4",
+          "reach$W$4",
+          "watch",
+          "gauge$W$7",
+          "reach$W$7",
+          "rain"
+        ],
+        "reused": [],
+        "bits": 18
+      },
+      "mark": {
+        "rebuilt": [
+          "gauge$W$4",
+          "reach$W$4",
+          "gauge$W$7",
+          "reach$W$7",
+          "rain"
+        ],
+        "reused": [
+          "watch"
+        ],
+        "bits": 33
+      },
+      "reject": {
+        "code": "E_CONSTRAINT",
+        "event": null,
+        "instance": "rain.harbor.probe",
+        "message": "W <= 6 failed (7 <= 6) in gauge {\"W\": 7} at rain.harbor.probe (reach.xdl:5:14)",
+        "params": {
+          "W": 7
+        },
+        "primary": {
+          "column": 3,
+          "end_column": 8,
+          "file": "gauge.xdl",
+          "line": 3
+        },
+        "secondary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "reach.xdl",
+          "line": 5
+        }
+      },
+      "moved": {
+        "code": "E_CONSTRAINT",
+        "event": null,
+        "instance": "rain.harbor.probe",
+        "message": "W <= 6 failed (7 <= 6) in gauge {\"W\": 7} at rain.harbor.probe (reach.xdl:5:14)",
+        "params": {
+          "W": 7
+        },
+        "primary": {
+          "column": 3,
+          "end_column": 8,
+          "file": "gauge.xdl",
+          "line": 5
+        },
+        "secondary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "reach.xdl",
+          "line": 5
+        }
+      },
+      "fix": {
+        "rebuilt": [],
+        "reused": [
+          "gauge$W$4",
+          "reach$W$4",
+          "watch",
+          "gauge$W$7",
+          "reach$W$7",
+          "rain"
+        ],
+        "bits": 33
+      },
+      "undo": {
+        "rebuilt": [
+          "gauge$W$4",
+          "reach$W$4",
+          "gauge$W$7",
+          "reach$W$7",
+          "rain"
+        ],
+        "reused": [
+          "watch"
+        ],
+        "bits": 18
+      },
+      "repeat": {
+        "rebuilt": [],
+        "reused": [
+          "gauge$W$4",
+          "reach$W$4",
+          "watch",
+          "gauge$W$7",
+          "reach$W$7",
+          "rain"
+        ],
+        "bits": 18
+      }
+    },
+    "hardware": {
+      "open": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 18,
+            "combinational": 4,
+            "depth": 2
+          },
+          "sv": {
+            "flops": 18,
+            "combinational": 4,
+            "depth": 2
+          },
+          "rtlil": {
+            "flops": 18,
+            "combinational": 4,
+            "depth": 2
+          },
+          "gates": {
+            "flops": 18,
+            "combinational": 4,
+            "depth": 2
+          }
+        }
+      },
+      "mark": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 33,
+            "combinational": 4,
+            "depth": 2
+          },
+          "sv": {
+            "flops": 33,
+            "combinational": 4,
+            "depth": 2
+          },
+          "rtlil": {
+            "flops": 33,
+            "combinational": 4,
+            "depth": 2
+          },
+          "gates": {
+            "flops": 33,
+            "combinational": 4,
+            "depth": 2
+          }
+        }
+      }
+    }
+  },
+  "garage": {
+    "original": {
+      "public": "garage.xdl:10:31: E_MISMATCH: sample 2 phase=after signal=public_b expected=0 actual=1 inputs={\"left\":1,\"permit\":0,\"right\":1,\"rst\":0,\"staff\":1} in garage {\"W\": 3} (end column 36)",
+      "samples": 38,
+      "observations": 75,
+      "costs": {
+        "v": {
+          "flops": 10,
+          "combinational": 14,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 10,
+          "combinational": 14,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 10,
+          "combinational": 14,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 10,
+          "combinational": 14,
+          "depth": 3
+        }
+      }
+    },
+    "draft": {
+      "public": "garage.xdl:9:31: E_MISMATCH: sample 2 phase=after signal=public_a expected=1 actual=0 inputs={\"left\":1,\"permit\":0,\"right\":1,\"rst\":0,\"staff\":1} in garage {\"W\": 3} (end column 36)",
+      "samples": 38,
+      "observations": 75,
+      "costs": {
+        "v": {
+          "flops": 13,
+          "combinational": 17,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 13,
+          "combinational": 17,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 13,
+          "combinational": 17,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 13,
+          "combinational": 17,
+          "depth": 3
+        }
+      }
+    },
+    "diff": {
+      "attempts": [
+        {
+          "review": {
+            "affected": [
+              "garage.east.tickets",
+              "garage.employees.tickets",
+              "garage.west.tickets"
+            ],
+            "extra_bits": 3,
+            "extra_cycles": 1
+          },
+          "files": [
+            "garage.xdl",
+            "lot.xdl"
+          ],
+          "public": "ok"
+        }
+      ],
+      "hidden": {
+        "1": {
+          "samples": 26,
+          "observations": 51,
+          "costs": {
+            "v": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            }
+          }
+        },
+        "3": {
+          "samples": 38,
+          "observations": 75,
+          "costs": {
+            "v": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "sv": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "rtlil": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "gates": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            }
+          }
+        },
+        "8": {
+          "samples": 534,
+          "observations": 1067,
+          "costs": {
+            "v": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "sv": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "rtlil": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "gates": {
+              "flops": 25,
+              "combinational": 45,
+              "depth": 8
+            }
+          }
+        }
+      }
+    },
+    "plain": {
+      "attempts": [
+        {
+          "review": {
+            "affected": [
+              "garage.east.tickets",
+              "garage.employees.tickets",
+              "garage.west.tickets"
+            ],
+            "extra_bits": 3,
+            "extra_cycles": 1
+          },
+          "files": [
+            "garage.xdl",
+            "lot.xdl"
+          ],
+          "public": "ok"
+        }
+      ],
+      "hidden": {
+        "1": {
+          "samples": 26,
+          "observations": 51,
+          "costs": {
+            "v": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 4,
+              "combinational": 5,
+              "depth": 1
+            }
+          }
+        },
+        "3": {
+          "samples": 38,
+          "observations": 75,
+          "costs": {
+            "v": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "sv": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "rtlil": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            },
+            "gates": {
+              "flops": 10,
+              "combinational": 15,
+              "depth": 3
+            }
+          }
+        },
+        "8": {
+          "samples": 534,
+          "observations": 1067,
+          "costs": {
+            "v": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "sv": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "rtlil": {
+              "flops": 25,
+              "combinational": 53,
+              "depth": 5
+            },
+            "gates": {
+              "flops": 25,
+              "combinational": 45,
+              "depth": 8
+            }
+          }
+        }
+      }
+    }
+  }
+}

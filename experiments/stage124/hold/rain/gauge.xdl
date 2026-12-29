@@ -1,0 +1,9 @@
+module gauge[W: pos = 4](
+    in clk: clock, in rst: reset, in take: bit, in mm: uint[W], out mark: uint[W]
+) where W <= 7 {
+    sync rising(clk) reset high(rst) {
+        reg latest: uint[W] = 0
+        next latest = take ? mm : latest
+        drive mark = latest
+    }
+}

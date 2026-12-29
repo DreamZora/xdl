@@ -1,0 +1,8 @@
+module route[W: pos = 3](
+    in clk: clock, in rst: reset, in door: bit, in allow: bit, out count: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst tickets = lot[W = W](clk = clk, rst = rst, arrive = door, admit = allow)
+        drive count = tickets.issued
+    }
+}
