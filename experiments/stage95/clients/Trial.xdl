@@ -1,0 +1,55 @@
+import std.bits as bit_ops
+
+module Trial[R: pos = 4, C: pos = 4](
+    in lhs: uint[6 * R], in rhs: uint[6 * C], in col: uint[3],
+    out partial: uint[6 * R * C], out total: uint[7 * R * C],
+    out picked: uint[7 * R], out hit: bit
+) where C <= 8 {
+    struct Cell { first: uint[6], sum: uint[7] }
+    fn dot(x: uint[3], y: uint[3], u: uint[3], v: uint[3]) -> Cell {
+        let term = umul(x, u)
+        return Cell(sum = term +& umul(y, v), first = term)
+    }
+    for c in C {
+        let b0[c] = slice(rhs, 3 * c + 2, 3 * c)
+        let b1[c] = slice(rhs, 3 * (C + c) + 2, 3 * (C + c))
+    }
+    // Only the private read bus is byte-aligned. All external words stay dense.
+    let pad: bit = 0
+    let padding: uint[3] = 0
+    let offset = cat(col, padding)
+    for r in R {
+        let a0[r] = slice(lhs, 6 * r + 2, 6 * r)
+        let a1[r] = slice(lhs, 6 * r + 5, 6 * r + 3)
+        for c in C {
+            let pair[r][c] = dot(a0[r], a1[r], b0[c], b1[c])
+            let p[r][c] = pair[r][c].first
+            let t[r][c] = pair[r][c].sum
+            let lane[r][c] = cat(pad, t[r][c])
+            if c == 0 {
+                let products[r][c] = p[r][c]
+                let totals[r][c] = t[r][c]
+                let lanes[r][c] = lane[r][c]
+            } else {
+                let products[r][c] = cat(p[r][c], products[r][c - 1])
+                let totals[r][c] = cat(t[r][c], totals[r][c - 1])
+                let lanes[r][c] = cat(lane[r][c], lanes[r][c - 1])
+            }
+        }
+        inst pick[r] = bit_ops.select_range[W = 8 * C, N = 7, K = 6](
+            data = lanes[r][C - 1], offset = offset)
+        if r == 0 {
+            let prows[r] = products[r][C - 1]
+            let trows[r] = totals[r][C - 1]
+            let picks[r] = pick[r].value
+        } else {
+            let prows[r] = cat(products[r][C - 1], prows[r - 1])
+            let trows[r] = cat(totals[r][C - 1], trows[r - 1])
+            let picks[r] = cat(pick[r].value, picks[r - 1])
+        }
+    }
+    drive partial = prows[R - 1]
+    drive total = trows[R - 1]
+    drive picked = picks[R - 1]
+    drive hit = pick[0].valid
+}

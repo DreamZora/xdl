@@ -1,0 +1,38 @@
+import std.bits as bit_ops
+
+module Admission(
+    in clk: clock, in rst: bit @ctrl, in load: bit @ctrl, in offer: bit @ctrl, in ready: bit @ctrl,
+    in addr: uint[2] @ctrl, in entry: uint[13] @ctrl, in offset: uint[4] @ctrl, in key: uint[3] @ctrl,
+    out word: uint[13] @ctrl, out field: uint[3] @ctrl, out valid: bit @ctrl, out commit: bit @ctrl,
+    out count: uint[8] @ctrl
+) {
+    struct Decision { present: bit, matches: bit }
+    fn evaluate(live: bit, fits: bit, part: uint[3], wanted: uint[3]) -> Decision {
+        let ok = live & fits
+        return Decision(matches = ok & (part == wanted), present = ok)
+    }
+    // rst suppresses commit before the edge and clears visibility on the edge.
+    domain ctrl = rising(clk) reset none
+    sync ctrl {
+        reg loaded: uint[4]
+        reg accepted: uint[8]
+        ram entries: uint[13] depth 4
+        port current = read_now(entries, addr)
+        let live = bit_at(shr(loaded, addr), 0)
+        let data = live ? current : 0
+        inst window = bit_ops.select_range[W = 13, N = 3, K = 4](data = data, offset = offset)
+        let part = window.value
+        let fits = window.valid
+        let decision = evaluate(live, fits, part, key)
+        let take = !rst & !load & offer & ready & decision.matches
+        let one: uint[4] = 1
+        write entries(addr, entry, load & !rst)
+        next loaded = rst ? 0 : (load ? loaded | shl(one, addr) : loaded)
+        next accepted = rst ? 0 : (take ? accepted +% 1 : accepted)
+        drive word = data
+        drive field = part
+        drive valid = decision.present
+        drive commit = take
+        drive count = accepted
+    }
+}
