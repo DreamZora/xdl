@@ -1,14 +1,14 @@
-"""Check the same bounded response on an external copy of an XDL output."""
+"""Check response or sampled history on an external copy of an XDL output."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..verify.formal import READ, model, proved, run, validate_flat
-from . import replay
+from . import Past, Response, Stable, replay
 
 
 def monitor(top, rule):
-    """The oldest unfulfilled trigger expires at this sample, before any update."""
+    """Attach a port-only checker to the emitted design, never to the actual build."""
     wires = [f"input [{width-1}:0] {key}" for key, width in top.inputs.items()]
     wires.extend(["output xdl_hit", "output xdl_checked", "output xdl_failed"])
     lines = [f"module XdlCheck({', '.join(wires)});"]
@@ -16,12 +16,15 @@ def monitor(top, rule):
         lines.append(f"wire [{width-1}:0] {name};")
     connections = ", ".join(f".{k}({k})" for k in top.inputs | top.outputs)
     lines.append(f"{top.name} xdl_dut({connections});")
+    head = "\n".join(lines)
+    if isinstance(rule, (Past, Stable)):
+        return head + history_monitor(top, rule)
     enabled = f"!{rule.reset}"
     if rule.enable:
         enabled += f" && {rule.enable}"
     trigger = " && ".join(rule.trigger)
     last = rule.within - 1
-    return "\n".join(lines) + f"""
+    return head + f"""
     wire xdl_enabled = {enabled};
     reg [{last}:0] xdl_age;
     assign xdl_hit = xdl_enabled && {trigger};
@@ -34,10 +37,46 @@ endmodule
 """
 
 
+def history_monitor(top, rule):
+    """Shift a parallel validity bit so a reset discards only unobserved samples."""
+    enabled = f"!{rule.reset}"
+    if rule.cancel:
+        enabled += f" && !{rule.cancel}"
+    if isinstance(rule, Stable):
+        trigger = f"{rule.valid} && !{rule.ready}"
+    else:
+        trigger = " && ".join(rule.trigger) or "1'b1"
+    data = top.data | top.outputs
+    width = sum(data[key] for key in rule.sources)
+    source = ", ".join(rule.sources)
+    target = ", ".join(rule.targets)
+    size = width * rule.cycles
+    return f"""
+    wire xdl_enabled = {enabled};
+    reg [{rule.cycles - 1}:0] xdl_due;
+    reg [{size - 1}:0] xdl_history;
+    assign xdl_hit = xdl_enabled && {trigger};
+    assign xdl_checked = xdl_enabled && xdl_due[{rule.cycles - 1}];
+    assign xdl_failed = xdl_checked && (xdl_history[{size - 1}:{size - width}] != {{{target}}});
+    always @(posedge {top.clock}) begin
+        if (!xdl_enabled) xdl_due <= 0;
+        else xdl_due <= (xdl_due << 1) | xdl_hit;
+        xdl_history <= (xdl_history << {width}) | {{{source}}};
+    end
+endmodule
+"""
+
+
 def check(command, rule, *, target="sv", depth=8, yosys="yosys"):
     """Find a reachable witness or separately try proving the universal window."""
     if target not in READ or type(depth) is not int or depth < 2:
         raise ValueError("expected a hardware target and depth >= 2")
+    if isinstance(rule, Response):
+        history = rule.within
+    elif isinstance(rule, (Past, Stable)):
+        history = rule.cycles
+    else:
+        raise ValueError("formal checks require Response, Past or Stable")
     top = rule.bind(command)
     report = dict(module=top.name, target=target, depth=depth, phase="before")
     options = ["--no-source-comments"] if target in ("sv", "v") else []
@@ -55,7 +94,7 @@ def check(command, rule, *, target="sv", depth=8, yosys="yosys"):
         # N transitions flush every bit of arbitrary monitor history. A failure
         # after that point in *any* state refutes this stronger local claim, but
         # need not be reachable after reset, so never replay it as a DUT failure.
-        script.append(f"tee -o window sat -seq {rule.within + 1} -prove-skip {rule.within} "
+        script.append(f"tee -o window sat -seq {history + 1} -prove-skip {history} "
                       "-prove xdl_failed 0 -timeout 10")
         (work / "verify.ys").write_text("\n".join(script) + "\n")
         run([yosys, "-Q", "-T", "-s", "verify.ys"], cwd=work, timeout=60)

@@ -1,10 +1,13 @@
-"""Bounded response obligations on public XDL pins, sampled before a rising edge."""
+"""Checks over public XDL pins sampled immediately before each rising edge."""
 from dataclasses import dataclass
 import json
 
 from ..trace import Graph
-from ..verify.formal import interface, run
+from ..verify.formal import run
 from ..verify.trials import simulate
+from .history import Cover, Ordered, Past, Stable, bind
+
+__all__ = ["Cover", "Ordered", "Past", "Response", "Stable", "replay"]
 
 
 @dataclass(frozen=True)
@@ -29,17 +32,10 @@ class Response:
             raise ValueError("expected at least one trigger pin")
 
     def bind(self, command):
-        top = interface(command)
-        if not top.clock or top.reset != self.reset:
-            raise ValueError("expected a single rising clock and the specified synchronous reset")
-        data = top.data | top.outputs
-        pins = (*self.trigger, self.response)
+        bits = (*self.trigger, self.response)
         if self.enable is not None:
-            pins += (self.enable,)
-        for pin in pins:
-            if pin == self.reset or data.get(pin) != 1:
-                raise ValueError(f"expected a one-bit data pin, got {pin!r}")
-        return top
+            bits += (self.enable,)
+        return bind(command, self.reset, bits=bits)
 
     def check(self, frames):
         """Evaluate known-bit Frame objects from xdl_tools.verify.trials.simulate."""
@@ -80,13 +76,23 @@ class Response:
                     cancelled=cancelled, premise_lost=dropped, pending=pending)
 
 
-def replay(command, rule, inputs):
+def replay(command, rule, inputs, *, probes=(), reset="rst"):
     """Recheck the actual pin trace; attach static driver candidates on failure."""
-    top = rule.bind(command)
-    result = rule.check(simulate(command, top, inputs))
+    if rule is None and not probes:
+        raise ValueError("expected a property or an internal probe")
+    top = rule.bind(command) if rule is not None else bind(command, reset)
+    frames = simulate(command, top, inputs)
+    result = rule.check(frames) if rule is not None else dict(status="observed", first=None)
     first = result["first"]
     if first:
         graph = Graph(json.loads(run([*command, "--emit", "ir"])))
+        # Unexpected or missing transfers do not have two data values to compare.
+        diff = {}
+        if first["expected"] is not None and first["actual"] is not None:
+            diff = {k: first[k] for k in ("expected", "actual")}
         result["trace"] = graph.trace(first["signal"], first["sample"], "before",
-                                      expected=1, actual=0, edge="rising")
+                                      edge="rising", **diff)
+    if probes:
+        from .probe import probe
+        result["probes"] = probe(command, top, frames, probes)
     return result
