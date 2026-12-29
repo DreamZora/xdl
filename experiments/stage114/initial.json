@@ -1,0 +1,1780 @@
+{
+  "matrix": {
+    "pick_2d_R1_C1_W1": {
+      "samples": 52,
+      "explicit": {
+        "nodes": 41,
+        "definitions": 3,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            5,
+            2
+          ],
+          "sv": [
+            5,
+            2
+          ],
+          "rtlil": [
+            5,
+            2
+          ],
+          "gates": [
+            5,
+            2
+          ]
+        }
+      },
+      "native": {
+        "nodes": 30,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            5,
+            2
+          ],
+          "sv": [
+            5,
+            2
+          ],
+          "rtlil": [
+            5,
+            2
+          ],
+          "gates": [
+            5,
+            2
+          ]
+        }
+      }
+    },
+    "pick_2d_R1_C3_W3": {
+      "samples": 104,
+      "explicit": {
+        "nodes": 160,
+        "definitions": 5,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            22,
+            3
+          ],
+          "sv": [
+            22,
+            3
+          ],
+          "rtlil": [
+            22,
+            3
+          ],
+          "gates": [
+            22,
+            3
+          ]
+        }
+      },
+      "native": {
+        "nodes": 37,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            22,
+            3
+          ],
+          "sv": [
+            22,
+            3
+          ],
+          "rtlil": [
+            22,
+            3
+          ],
+          "gates": [
+            22,
+            3
+          ]
+        }
+      }
+    },
+    "pick_2d_R2_C3_W1": {
+      "samples": 640,
+      "explicit": {
+        "nodes": 130,
+        "definitions": 5,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            8,
+            3
+          ],
+          "sv": [
+            8,
+            3
+          ],
+          "rtlil": [
+            8,
+            3
+          ],
+          "gates": [
+            8,
+            3
+          ]
+        }
+      },
+      "native": {
+        "nodes": 34,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            8,
+            3
+          ],
+          "sv": [
+            8,
+            3
+          ],
+          "rtlil": [
+            8,
+            3
+          ],
+          "gates": [
+            8,
+            3
+          ]
+        }
+      }
+    },
+    "pick_2d_R3_C5_W7": {
+      "samples": 800,
+      "explicit": {
+        "nodes": 328,
+        "definitions": 5,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            153,
+            5
+          ],
+          "sv": [
+            153,
+            5
+          ],
+          "rtlil": [
+            153,
+            5
+          ],
+          "gates": [
+            153,
+            5
+          ]
+        }
+      },
+      "native": {
+        "nodes": 50,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            160,
+            5
+          ],
+          "sv": [
+            160,
+            5
+          ],
+          "rtlil": [
+            160,
+            5
+          ],
+          "gates": [
+            160,
+            5
+          ]
+        }
+      }
+    },
+    "pick_2d_R5_C3_W2": {
+      "samples": 800,
+      "explicit": {
+        "nodes": 262,
+        "definitions": 5,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            48,
+            5
+          ],
+          "sv": [
+            48,
+            5
+          ],
+          "rtlil": [
+            48,
+            5
+          ],
+          "gates": [
+            48,
+            5
+          ]
+        }
+      },
+      "native": {
+        "nodes": 50,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            54,
+            5
+          ],
+          "sv": [
+            54,
+            5
+          ],
+          "rtlil": [
+            54,
+            5
+          ],
+          "gates": [
+            54,
+            5
+          ]
+        }
+      }
+    },
+    "pick_2d_R3_C1_W65": {
+      "samples": 104,
+      "explicit": {
+        "nodes": 226,
+        "definitions": 5,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            264,
+            3
+          ],
+          "sv": [
+            264,
+            3
+          ],
+          "rtlil": [
+            264,
+            3
+          ],
+          "gates": [
+            264,
+            3
+          ]
+        }
+      },
+      "native": {
+        "nodes": 36,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            264,
+            3
+          ],
+          "sv": [
+            264,
+            3
+          ],
+          "rtlil": [
+            264,
+            3
+          ],
+          "gates": [
+            264,
+            3
+          ]
+        }
+      }
+    },
+    "transpose_R1_C1_W1": {
+      "samples": 13,
+      "explicit": {
+        "nodes": 5,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 1,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 6,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 1,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "transpose_R1_C3_W3": {
+      "samples": 13,
+      "explicit": {
+        "nodes": 17,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 3,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 20,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 3,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "transpose_R2_C3_W1": {
+      "samples": 80,
+      "explicit": {
+        "nodes": 32,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 6,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 38,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 6,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "transpose_R3_C5_W7": {
+      "samples": 25,
+      "explicit": {
+        "nodes": 79,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 15,
+        "pins": {
+          "0,0": {
+            "name": "lane$gen$0$0",
+            "words_lsb": 0,
+            "columns_lsb": 0,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 5,
+              "sv": 5,
+              "rtlil": 8,
+              "gates": 8
+            }
+          },
+          "0,1": {
+            "name": "lane$gen$0$1",
+            "words_lsb": 7,
+            "columns_lsb": 21,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 6,
+              "sv": 6,
+              "rtlil": 10,
+              "gates": 10
+            }
+          },
+          "0,2": {
+            "name": "lane$gen$0$2",
+            "words_lsb": 14,
+            "columns_lsb": 42,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 7,
+              "sv": 7,
+              "rtlil": 12,
+              "gates": 12
+            }
+          },
+          "0,3": {
+            "name": "lane$gen$0$3",
+            "words_lsb": 21,
+            "columns_lsb": 63,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 8,
+              "sv": 8,
+              "rtlil": 14,
+              "gates": 14
+            }
+          },
+          "0,4": {
+            "name": "lane$gen$0$4",
+            "words_lsb": 28,
+            "columns_lsb": 84,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 9,
+              "sv": 9,
+              "rtlil": 16,
+              "gates": 16
+            }
+          },
+          "1,0": {
+            "name": "lane$gen$1$0",
+            "words_lsb": 35,
+            "columns_lsb": 7,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 10,
+              "sv": 10,
+              "rtlil": 18,
+              "gates": 18
+            }
+          },
+          "1,1": {
+            "name": "lane$gen$1$1",
+            "words_lsb": 42,
+            "columns_lsb": 28,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 11,
+              "sv": 11,
+              "rtlil": 20,
+              "gates": 20
+            }
+          },
+          "1,2": {
+            "name": "lane$gen$1$2",
+            "words_lsb": 49,
+            "columns_lsb": 49,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 12,
+              "sv": 12,
+              "rtlil": 22,
+              "gates": 22
+            }
+          },
+          "1,3": {
+            "name": "lane$gen$1$3",
+            "words_lsb": 56,
+            "columns_lsb": 70,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 13,
+              "sv": 13,
+              "rtlil": 24,
+              "gates": 24
+            }
+          },
+          "1,4": {
+            "name": "lane$gen$1$4",
+            "words_lsb": 63,
+            "columns_lsb": 91,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 14,
+              "sv": 14,
+              "rtlil": 26,
+              "gates": 26
+            }
+          },
+          "2,0": {
+            "name": "lane$gen$2$0",
+            "words_lsb": 70,
+            "columns_lsb": 14,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 15,
+              "sv": 15,
+              "rtlil": 28,
+              "gates": 28
+            }
+          },
+          "2,1": {
+            "name": "lane$gen$2$1",
+            "words_lsb": 77,
+            "columns_lsb": 35,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 16,
+              "sv": 16,
+              "rtlil": 30,
+              "gates": 30
+            }
+          },
+          "2,2": {
+            "name": "lane$gen$2$2",
+            "words_lsb": 84,
+            "columns_lsb": 56,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 17,
+              "sv": 17,
+              "rtlil": 32,
+              "gates": 32
+            }
+          },
+          "2,3": {
+            "name": "lane$gen$2$3",
+            "words_lsb": 91,
+            "columns_lsb": 77,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 18,
+              "sv": 18,
+              "rtlil": 34,
+              "gates": 34
+            }
+          },
+          "2,4": {
+            "name": "lane$gen$2$4",
+            "words_lsb": 98,
+            "columns_lsb": 98,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 7
+            },
+            "declarations": {
+              "v": 19,
+              "sv": 19,
+              "rtlil": 36,
+              "gates": 36
+            }
+          }
+        },
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 94,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 15,
+        "pins": {
+          "0,0": {
+            "name": "lane$gen$0$0",
+            "words_lsb": 0,
+            "columns_lsb": 0,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 5,
+              "sv": 5,
+              "rtlil": 8,
+              "gates": 8
+            }
+          },
+          "0,1": {
+            "name": "lane$gen$0$1",
+            "words_lsb": 7,
+            "columns_lsb": 21,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 12,
+              "sv": 12,
+              "rtlil": 22,
+              "gates": 22
+            }
+          },
+          "0,2": {
+            "name": "lane$gen$0$2",
+            "words_lsb": 14,
+            "columns_lsb": 42,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 19,
+              "sv": 19,
+              "rtlil": 36,
+              "gates": 36
+            }
+          },
+          "0,3": {
+            "name": "lane$gen$0$3",
+            "words_lsb": 21,
+            "columns_lsb": 63,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 26,
+              "sv": 26,
+              "rtlil": 50,
+              "gates": 50
+            }
+          },
+          "0,4": {
+            "name": "lane$gen$0$4",
+            "words_lsb": 28,
+            "columns_lsb": 84,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 33,
+              "sv": 33,
+              "rtlil": 64,
+              "gates": 64
+            }
+          },
+          "1,0": {
+            "name": "lane$gen$1$0",
+            "words_lsb": 35,
+            "columns_lsb": 7,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 7,
+              "sv": 7,
+              "rtlil": 12,
+              "gates": 12
+            }
+          },
+          "1,1": {
+            "name": "lane$gen$1$1",
+            "words_lsb": 42,
+            "columns_lsb": 28,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 14,
+              "sv": 14,
+              "rtlil": 26,
+              "gates": 26
+            }
+          },
+          "1,2": {
+            "name": "lane$gen$1$2",
+            "words_lsb": 49,
+            "columns_lsb": 49,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 21,
+              "sv": 21,
+              "rtlil": 40,
+              "gates": 40
+            }
+          },
+          "1,3": {
+            "name": "lane$gen$1$3",
+            "words_lsb": 56,
+            "columns_lsb": 70,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 28,
+              "sv": 28,
+              "rtlil": 54,
+              "gates": 54
+            }
+          },
+          "1,4": {
+            "name": "lane$gen$1$4",
+            "words_lsb": 63,
+            "columns_lsb": 91,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 35,
+              "sv": 35,
+              "rtlil": 68,
+              "gates": 68
+            }
+          },
+          "2,0": {
+            "name": "lane$gen$2$0",
+            "words_lsb": 70,
+            "columns_lsb": 14,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 9,
+              "sv": 9,
+              "rtlil": 16,
+              "gates": 16
+            }
+          },
+          "2,1": {
+            "name": "lane$gen$2$1",
+            "words_lsb": 77,
+            "columns_lsb": 35,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 16,
+              "sv": 16,
+              "rtlil": 30,
+              "gates": 30
+            }
+          },
+          "2,2": {
+            "name": "lane$gen$2$2",
+            "words_lsb": 84,
+            "columns_lsb": 56,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 23,
+              "sv": 23,
+              "rtlil": 44,
+              "gates": 44
+            }
+          },
+          "2,3": {
+            "name": "lane$gen$2$3",
+            "words_lsb": 91,
+            "columns_lsb": 77,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 30,
+              "sv": 30,
+              "rtlil": 58,
+              "gates": 58
+            }
+          },
+          "2,4": {
+            "name": "lane$gen$2$4",
+            "words_lsb": 98,
+            "columns_lsb": 98,
+            "source": {
+              "column": 17,
+              "end_column": 21,
+              "line": 9
+            },
+            "declarations": {
+              "v": 37,
+              "sv": 37,
+              "rtlil": 72,
+              "gates": 72
+            }
+          }
+        },
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "transpose_R5_C3_W2": {
+      "samples": 25,
+      "explicit": {
+        "nodes": 77,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 15,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 92,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 15,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "transpose_R3_C1_W65": {
+      "samples": 13,
+      "explicit": {
+        "nodes": 15,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 3,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      },
+      "native": {
+        "nodes": 18,
+        "definitions": 1,
+        "instances": 0,
+        "words_checked": 3,
+        "area_depth": {
+          "v": [
+            0,
+            0
+          ],
+          "sv": [
+            0,
+            0
+          ],
+          "rtlil": [
+            0,
+            0
+          ],
+          "gates": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "profiles_R3_C5_W7": {
+      "samples": 800,
+      "explicit": {
+        "nodes": 462,
+        "definitions": 8,
+        "instances": 11,
+        "area_depth": {
+          "v": [
+            533,
+            12
+          ],
+          "sv": [
+            533,
+            12
+          ],
+          "rtlil": [
+            533,
+            12
+          ],
+          "gates": [
+            363,
+            11
+          ]
+        },
+        "modules_first": {
+          "v": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 147,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 533,
+            "depth": 12
+          },
+          "sv": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 147,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 533,
+            "depth": 12
+          },
+          "rtlil": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 147,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 533,
+            "depth": 12
+          },
+          "gates": {
+            "cells": {
+              "$_AND_": 3,
+              "$_MUX_": 222,
+              "$_NOT_": 2,
+              "$_OR_": 1,
+              "$_XOR_": 135
+            },
+            "flops": 0,
+            "combinational": 363,
+            "depth": 11
+          }
+        }
+      },
+      "native": {
+        "nodes": 195,
+        "definitions": 3,
+        "instances": 6,
+        "area_depth": {
+          "v": [
+            556,
+            15
+          ],
+          "sv": [
+            564,
+            15
+          ],
+          "rtlil": [
+            540,
+            12
+          ],
+          "gates": [
+            370,
+            11
+          ]
+        },
+        "modules_first": {
+          "v": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 154,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 540,
+            "depth": 12
+          },
+          "sv": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 154,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 540,
+            "depth": 12
+          },
+          "rtlil": {
+            "cells": {
+              "$_AND_": 173,
+              "$_MUX_": 154,
+              "$_NOT_": 2,
+              "$_OR_": 81,
+              "$_XOR_": 130
+            },
+            "flops": 0,
+            "combinational": 540,
+            "depth": 12
+          },
+          "gates": {
+            "cells": {
+              "$_AND_": 3,
+              "$_MUX_": 229,
+              "$_NOT_": 2,
+              "$_OR_": 1,
+              "$_XOR_": 135
+            },
+            "flops": 0,
+            "combinational": 370,
+            "depth": 11
+          }
+        }
+      }
+    },
+    "profiles_R1_C3_W3": {
+      "samples": 104,
+      "explicit": {
+        "nodes": 206,
+        "definitions": 8,
+        "instances": 9,
+        "area_depth": {
+          "v": [
+            22,
+            3
+          ],
+          "sv": [
+            22,
+            3
+          ],
+          "rtlil": [
+            22,
+            3
+          ],
+          "gates": [
+            22,
+            3
+          ]
+        },
+        "modules_first": {
+          "v": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "sv": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "rtlil": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "gates": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          }
+        }
+      },
+      "native": {
+        "nodes": 82,
+        "definitions": 3,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            22,
+            3
+          ],
+          "sv": [
+            22,
+            3
+          ],
+          "rtlil": [
+            22,
+            3
+          ],
+          "gates": [
+            22,
+            3
+          ]
+        },
+        "modules_first": {
+          "v": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "sv": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "rtlil": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          },
+          "gates": {
+            "cells": {
+              "$_AND_": 2,
+              "$_MUX_": 18,
+              "$_NOT_": 2
+            },
+            "flops": 0,
+            "combinational": 22,
+            "depth": 3
+          }
+        }
+      }
+    },
+    "interrupts_R5_C3": {
+      "samples": 1600,
+      "explicit": {
+        "nodes": 321,
+        "definitions": 7,
+        "instances": 6,
+        "area_depth": {
+          "v": [
+            29,
+            6
+          ],
+          "sv": [
+            29,
+            6
+          ],
+          "rtlil": [
+            29,
+            6
+          ],
+          "gates": [
+            29,
+            6
+          ]
+        }
+      },
+      "native": {
+        "nodes": 151,
+        "definitions": 2,
+        "instances": 1,
+        "area_depth": {
+          "v": [
+            32,
+            6
+          ],
+          "sv": [
+            32,
+            6
+          ],
+          "rtlil": [
+            32,
+            6
+          ],
+          "gates": [
+            32,
+            6
+          ]
+        }
+      }
+    },
+    "interrupts_R2_C3": {
+      "samples": 1280,
+      "explicit": {
+        "nodes": 174,
+        "definitions": 7,
+        "instances": 6,
+        "area_depth": {
+          "v": [
+            10,
+            4
+          ],
+          "sv": [
+            10,
+            4
+          ],
+          "rtlil": [
+            10,
+            4
+          ],
+          "gates": [
+            10,
+            4
+          ]
+        }
+      },
+      "native": {
+        "nodes": 81,
+        "definitions": 2,
+        "instances": 1,
+        "area_depth": {
+          "v": [
+            10,
+            4
+          ],
+          "sv": [
+            10,
+            4
+          ],
+          "rtlil": [
+            10,
+            4
+          ],
+          "gates": [
+            10,
+            4
+          ]
+        }
+      }
+    },
+    "temperature_N1_W1": {
+      "samples": 8,
+      "explicit": {
+        "nodes": 48,
+        "definitions": 3,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            3,
+            2
+          ],
+          "sv": [
+            3,
+            2
+          ],
+          "rtlil": [
+            3,
+            2
+          ],
+          "gates": [
+            3,
+            2
+          ]
+        }
+      },
+      "native": {
+        "nodes": 25,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            3,
+            2
+          ],
+          "sv": [
+            3,
+            2
+          ],
+          "rtlil": [
+            3,
+            2
+          ],
+          "gates": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "temperature_N5_W4": {
+      "samples": 224,
+      "explicit": {
+        "nodes": 272,
+        "definitions": 4,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            31,
+            4
+          ],
+          "sv": [
+            31,
+            4
+          ],
+          "rtlil": [
+            31,
+            4
+          ],
+          "gates": [
+            31,
+            4
+          ]
+        }
+      },
+      "native": {
+        "nodes": 47,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            36,
+            4
+          ],
+          "sv": [
+            36,
+            4
+          ],
+          "rtlil": [
+            36,
+            4
+          ],
+          "gates": [
+            36,
+            4
+          ]
+        }
+      }
+    },
+    "temperature_N2_W65": {
+      "samples": 32,
+      "explicit": {
+        "nodes": 114,
+        "definitions": 4,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            67,
+            2
+          ],
+          "sv": [
+            67,
+            2
+          ],
+          "rtlil": [
+            67,
+            2
+          ],
+          "gates": [
+            67,
+            2
+          ]
+        }
+      },
+      "native": {
+        "nodes": 23,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            67,
+            2
+          ],
+          "sv": [
+            67,
+            2
+          ],
+          "rtlil": [
+            67,
+            2
+          ],
+          "gates": [
+            67,
+            2
+          ]
+        }
+      }
+    },
+    "temperature_N3_W129": {
+      "samples": 80,
+      "explicit": {
+        "nodes": 224,
+        "definitions": 4,
+        "instances": 4,
+        "area_depth": {
+          "v": [
+            391,
+            3
+          ],
+          "sv": [
+            391,
+            3
+          ],
+          "rtlil": [
+            391,
+            3
+          ],
+          "gates": [
+            391,
+            3
+          ]
+        }
+      },
+      "native": {
+        "nodes": 37,
+        "definitions": 1,
+        "instances": 0,
+        "area_depth": {
+          "v": [
+            391,
+            3
+          ],
+          "sv": [
+            391,
+            3
+          ],
+          "rtlil": [
+            391,
+            3
+          ],
+          "gates": [
+            391,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "edits": {
+    "row_column_swap": {
+      "code": "E_TYPE",
+      "primary": {
+        "column": 58,
+        "end_column": 62,
+        "file": "profiles.xdl",
+        "line": 10
+      }
+    },
+    "raw_bus": {
+      "code": "E_TYPE",
+      "primary": {
+        "column": 58,
+        "end_column": 63,
+        "file": "profiles.xdl",
+        "line": 10
+      }
+    },
+    "reordered_return": {
+      "code": "E_TYPE",
+      "primary": {
+        "column": 34,
+        "end_column": 41,
+        "file": "profiles.xdl",
+        "line": 11
+      }
+    },
+    "static_overrun": {
+      "code": "E_RANGE",
+      "primary": {
+        "column": 39,
+        "end_column": 40,
+        "file": "transpose.xdl",
+        "line": 9
+      }
+    },
+    "lost_row": {
+      "code": "E_MISMATCH",
+      "primary": {
+        "column": 29,
+        "end_column": 32,
+        "file": "transpose.xdl",
+        "line": 22
+      },
+      "event": {
+        "actual": 63,
+        "expected": 3,
+        "index": 3,
+        "inputs": {
+          "words": 3
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "columns"
+      }
+    },
+    "missed_axis": {
+      "code": "E_MISMATCH",
+      "primary": {
+        "column": 19,
+        "end_column": 21,
+        "file": "interrupts.xdl",
+        "line": 13
+      },
+      "event": {
+        "actual": 1,
+        "expected": 0,
+        "index": 11,
+        "inputs": {
+          "ack": 0,
+          "device": 0,
+          "priority_id": 5,
+          "requests": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "valid"
+      }
+    },
+    "lose_sign": {
+      "code": "E_TYPE",
+      "primary": {
+        "column": 21,
+        "end_column": 27,
+        "file": "temperature.xdl",
+        "line": 13
+      }
+    }
+  },
+  "resize": [
+    {
+      "rebuilt": [
+        "transpose$R$3$C$5$W$2",
+        "sum_tree$N$3$W$2",
+        "profiles"
+      ],
+      "reused": []
+    },
+    {
+      "rebuilt": [
+        "transpose$R$5$C$3$W$2",
+        "sum_tree$N$5$W$2",
+        "profiles"
+      ],
+      "reused": []
+    },
+    {
+      "rebuilt": [
+        "transpose$R$3$C$5$W$2",
+        "sum_tree$N$3$W$2",
+        "profiles"
+      ],
+      "reused": []
+    }
+  ]
+}

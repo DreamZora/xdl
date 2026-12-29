@@ -1,6 +1,7 @@
 """Exercise typed array endpoints, dynamic reads and static permutations."""
 
 import argparse
+from collections import Counter
 from itertools import product
 import json
 from pathlib import Path
@@ -8,7 +9,9 @@ from tempfile import TemporaryDirectory
 
 from ..stage6a.oracle import vectors_text
 from ..stage13.cases import Case
-from ..stage78lang.replay import require
+from ..stage13.hardware import logic
+from ..stage78lang.replay import call, require
+from ..stage92.mask.replay import simulate
 from ..stage96 import pack
 from ..stage96.runner import EMIT, session
 from ..stage105 import __main__ as explicit
@@ -82,6 +85,54 @@ def inspect(case, artifacts):
         require(ports["words"]["layout"] == grid and ports["columns"]["layout"] == columns, unit)
 
 
+def coordinate_map(artifacts, case, source):
+    # A native static read can lower to nested slices, one per axis.
+    ir = artifacts["ir"]
+    pins = artifacts["netmap"]["definitions"]["transpose"]["signals"]
+    lines = source.read_text().splitlines()
+    r, c, w = case.params.values()
+    result = {}
+    for i, j in product(range(r), range(c)):
+        key = f"lane$gen${i}${j}"
+        signal = pins[key]
+        node = ir["nodes"][ir["signals"][key]["bind"]]
+        require(node["width"] == w, (key, node))
+        low = 0
+        while node["op"] == "slice":
+            low += node["low"]
+            node = ir["nodes"][node["args"][0]]
+        require(node["op"] == "ref" and node["signal"] == "words" and low == (i*c+j)*w, key)
+        loc = signal["source"]
+        require(lines[loc["line"]-1][loc["column"]-1:loc["end_column"]-1] == "lane", key)
+        for fmt in explicit.FORMATS:
+            pin = signal[fmt]
+            line = artifacts[fmt].splitlines()[pin["line"]-1]
+            require(pin["name"] == key and key in line, (fmt, key, pin, line))
+        result[f"{i},{j}"] = dict(name=key, words_lsb=low, columns_lsb=(j*r+i)*w,
+                                  source=loc, declarations={f: signal[f]["line"] for f in explicit.FORMATS})
+    return result
+
+
+def synthesize_modules_first(work, case):
+    # Isolate the mux network: finish synthesis of each unchanged reduction
+    # before flattening the five instances. Reuse the same bench and vectors.
+    expected = [explicit.bits(after, case.outputs) for _, after in case.vectors]
+    counts = {}
+    for fmt, reader in explicit.FORMATS.items():
+        call(work, "yosys", "-q", "-p",
+             f"{reader} dut.{fmt}; hierarchy -check -top profiles; proc; check -assert; "
+             "synth -noabc; flatten; opt_clean; check -assert; scc -expect 0; "
+             "write_json modules.json; write_verilog -noattr modules.v")
+        module = json.loads((work / "modules.json").read_text())["modules"]["profiles"]
+        area = logic(module)
+        require(area["flops"] == 0, area)
+        actual = [row.split() for row in simulate(work, "modules.v", case.name)]
+        require(actual == expected, (case.key, fmt, "module-first replay differs"))
+        cells = Counter(c["type"] for c in module["cells"].values() if c["type"] != "$scopeinfo")
+        counts[fmt] = dict(cells=dict(sorted(cells.items())), **area)
+    return counts
+
+
 def replay(work, compiler, case, native):
     req = prepare(work, case, native)
     (work / "stim.jsonl").write_text(vectors_text(case))
@@ -95,8 +146,15 @@ def replay(work, compiler, case, native):
     artifacts = cold["artifacts"]
     if native:
         inspect(case, artifacts)
-    metrics = explicit.coordinates(artifacts, case, "lanes" if case.name == "transpose" else None)
+    metrics = explicit.coordinates(artifacts, case, None)
+    if case.name == "transpose":
+        pins = coordinate_map(artifacts, case, work / req["top"])
+        metrics["words_checked"] = len(pins)
+        if case.params == dict(R=3, C=5, W=7):
+            metrics["pins"] = pins
     metrics["area_depth"] = explicit.hardware(work, case, artifacts)
+    if case.name == "profiles":
+        metrics["modules_first"] = synthesize_modules_first(work, case)
     return metrics
 
 
