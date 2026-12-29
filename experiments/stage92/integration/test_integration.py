@@ -1,4 +1,5 @@
 """Recheck coverage and independently audit the rounding and queue oracles."""
+import json
 import unittest
 from fractions import Fraction
 
@@ -48,8 +49,23 @@ class OracleTests(unittest.TestCase):
 
 
 class AuditTests(unittest.TestCase):
+    def test_samples(self):
+        from .measure import LABELS, PHASES, summary
+
+        archived = json.loads((HERE / 'results.json').read_text())
+        for name in ('pilot', 'latency', 'repeat'):
+            report = json.loads((HERE / f'{name}.json').read_text())
+            labels = set(LABELS[:-1] if name == 'pilot' else LABELS)
+            self.assertEqual(report['compiler'], archived['programs']['compiler'])
+            self.assertEqual(set(report['peak_kib']), labels)
+            self.assertTrue(all(value > 0 for value in report['peak_kib'].values()))
+            table = summary(report)
+            self.assertEqual(set(table), set(PHASES))
+            for phase in table.values():
+                self.assertEqual(set(phase), labels)
+                self.assertTrue(all(0 < p50 <= p95 for p50, p95 in phase.values()))
+
     def test_locked_comparisons(self):
-        import json
         from xdl_tools.project import digest
         from . import BASE
         from .check import FROZEN, fingerprint, uncovered
