@@ -1,6 +1,6 @@
 # XDL、Chisel、SpinalHDL 与 Veryl 同题对照
 
-**计划，尚无四语言实测排名。** [第 94 阶段](roadmap.md#第-93-至-103-阶段)先冻结规格和基线，第 103 阶段复测。以一次修改到首次通过独立验收的总时间为主指标，同时保留失败率、依赖、硬件质量和长期维护成本。现有 [Chisel](studies/chisel.md)、[SpinalHDL](studies/spinalhdl.md) 与 [Veryl](studies/veryl.md) 调研可帮助选题，不能用来填测量值。
+**[24 格共同功能对照](stage-94.md)已完成。** [第 94 阶段](roadmap.md#第-93-至-103-阶段)先冻结规格和基线，第 103 阶段复测。以一次修改到首次通过独立验收的总时间为主指标，同时保留失败率、依赖、硬件质量和长期维护成本。现有 [Chisel](studies/chisel.md)、[SpinalHDL](studies/spinalhdl.md) 与 [Veryl](studies/veryl.md) 调研可帮助选题，不能用来填测量值。
 
 ## 开始前固定什么
 
