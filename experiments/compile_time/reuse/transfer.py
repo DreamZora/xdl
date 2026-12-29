@@ -1,4 +1,5 @@
 """Exercise lock relocation, call scope and recovery from invalid uses."""
+import json
 import subprocess
 from pathlib import Path
 from shutil import copyfile, copytree
@@ -25,6 +26,38 @@ def relocate(work, compiler, roots):
         require(moved.artifacts == original.artifacts, "relocation changed project outputs")
         require(moved.report["units"]["@root"]["traces"] == original.report["units"]["@root"]["traces"],
                 "relocation changed the checked trace")
+
+
+def isolated(work, compiler, roots, rows):
+    """Check consumers on their own, without the paired observation top."""
+    files = {}
+    for module, pins, outputs in ((TIMER, ("rst", "advance"), ("phase", "pulse")),
+                                  (DECODER, ("request", "addr"), ("permit", "final_word"))):
+        with TemporaryDirectory() as tmp:
+            dst = Path(tmp)
+            src = Path(module).name
+            copyfile(work / module, dst / src)
+            dependencies = []
+            expected = {src}
+            if "common" in roots:
+                copytree(work / "common", dst / "common")
+                dependencies.append("common")
+                expected.update(("common/blocks/compare.xdl", "common/blocks/bound.xdl"))
+            samples = []
+            for row in rows:
+                sample = dict(inputs={k: row["inputs"][k] for k in pins},
+                              expect={k: row["expect"][k] for k in outputs})
+                if module == TIMER and "before" in row:
+                    sample["before"] = {k: row["before"][k] for k in outputs}
+                samples.append(sample)
+            (dst / "pins.jsonl").write_text("".join(json.dumps(row) + "\n" for row in samples))
+            response = cold(compiler, dst, dict(version=1, top=src, emit=["source-graph"],
+                                                 library_roots=dependencies, sim="pins.jsonl"))
+            actual = {item["path"] for item in response["artifacts"]["source-graph"]["files"]}
+            require(actual == expected and response["trace"][-1]["checked"] == len(rows),
+                    (expected, actual))
+            files[src] = sorted(actual)
+    return files
 
 
 def faults(kind):

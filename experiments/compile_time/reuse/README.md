@@ -21,3 +21,25 @@
 ## 反馈等待的测量方法
 
 在 8/12/4 配置下比较四种工程，并加显式参数版的同版副本。每窗每种写法 105 组，各占五种轮转位置 21 次；每进程先打开、重复，随后改两处、撤回、改一处、撤回。每次将完整的 92 拍预期与真实回复逐项比对。首条计入进程启动，后五项从发送 V1 到收到完整回复；不计落盘、调用方生成参数、更新锁和回复解码。另取每进程 VmHWM。P50/P95 分别取排序后第 53/100 条。对照两个显式版同窗 P95 中更大值，超过 5% 的观测单列。时间仅限两窗环境，不推断正式程序改版的影响。
+
+## 独立接入两份用户库
+
+采用[上层计算](owner/observer.xdl)时，计数和译码各自只需要实际边界 `LIMIT`、引脚位宽 `W`，无需看见计算 `boundary` 的定义。换一个工程时拷贝[定时器](scalar/blocks/timer.xdl)或[译码器](scalar/blocks/decoder.xdl)即可独立充当顶层。若使用共享比较器版，还要给出 [blocks.compare](common/blocks/compare.xdl) 的目录。
+
+从仓库根用开发版编译器运行。以下均为 T=8、A=12、Q=4 的同一组 32 拍；只用 `xdl` 和列出的普通源码、向量。第二条使用上层派生项，第三条由各库自己计算，第四条需要显式传入两个库根。
+
+```sh
+x=target/release/xdl
+d=experiments/compile_time/reuse
+"$x" "$d/explicit/observer.xdl" --library-root "$d/scalar" --sim "$d/short.jsonl"
+"$x" "$d/owner/observer.xdl" --library-root "$d/scalar" --sim "$d/short.jsonl"
+"$x" "$d/observer.xdl" --library-root "$d/local" --sim "$d/short.jsonl"
+"$x" "$d/observer.xdl" --library-root "$d/module" --library-root "$d/common" --sim "$d/short.jsonl"
+```
+
+[完整验收](./__main__.py)需 Icarus、Yosys 与 Python 3.11+。用临时目录逐次改动指定工程；锁通过已有的工程工具核对。每份用户模块另移入只有自身和直接需要的输入的新目录单独运行，验收与双端对照相同的 92 拍。
+
+```sh
+python3 -m experiments.compile_time.reuse --compiler "$x" > target/reuse.json
+diff -u "$d/results.json" target/reuse.json
+```

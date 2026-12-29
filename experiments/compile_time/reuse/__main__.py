@@ -12,7 +12,7 @@ from experiments.stage93.boundary.__main__ import edits, session
 from xdl_tools.project import ProjectError, build, resolve
 from . import BOUND, DECODER, POINTS, TIMER, TOP, VARIANTS, caller, changes, stage
 from .oracle import mismatches, vectors
-from .transfer import recover, relocate
+from .transfer import isolated, recover, relocate
 
 
 def check_lock(work, compiler, roots, params, changed):
@@ -169,6 +169,7 @@ def project(compiler, kind, point):
             first, initial_lock = evaluate(None)
             if point == POINTS[0]:
                 relocate(work, compiler, roots)
+                result["isolated"] = isolated(work, compiler, roots, reference[None])
                 result["rejected"] = recover(work, compiler, roots, kind)
             warm = run(reference[None])
             require(not warm["rebuilt"] and warm["plan_reused"], "unchanged replay rebuilt")
