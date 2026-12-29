@@ -172,6 +172,18 @@ impl Scope {
         }
     }
 
+    pub(super) fn missing_module(&self, module: &Name, path: &str) -> Error {
+        let name = &module.text;
+        let message = match &self.owner {
+            Some(owner) => format!(
+                "unknown module {name} at {path}, declare the member in library {owner} \
+                 or import a library and qualify its exported module"
+            ),
+            None => format!("unknown module {name} at {path}, supply it with --lib"),
+        };
+        Error::new(module.at, "E_MODULE", message)
+    }
+
     pub(super) fn resolve(&self, name: &Name) -> Result<Name> {
         let mut resolved = name.clone();
         if let Some((lib, member)) = name.text.split_once('.') {

@@ -725,12 +725,11 @@ impl Walk<'_> {
                 let name = &call.module.text;
                 let child = self.next.sources.get(name).cloned().ok_or_else(|| {
                     locate(
-                        Error::new(
-                            call.module.at,
-                            "E_MODULE",
-                            format!("unknown module {name} at {path}, supply it with --lib"),
-                        )
-                        .in_instance(&path, &call.params),
+                        parent
+                            .source
+                            .scope
+                            .missing_module(&call.module, &path)
+                            .in_instance(&path, &call.params),
                         &from,
                     )
                 })?;

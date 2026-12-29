@@ -84,7 +84,9 @@ fn same_named_definitions_are_independent_and_private_is_lexical() {
         "E_VISIBILITY"
     );
     files.insert("Top.xdl".into(), TOP.replace("A.Cell", "Invert"));
-    assert_eq!(build(&mut project, &files).unwrap_err().code, "E_MODULE");
+    let missing = build(&mut project, &files).unwrap_err();
+    assert_eq!(missing.code, "E_MODULE");
+    assert!(missing.message.contains("--lib"));
 }
 
 #[test]
@@ -106,6 +108,12 @@ fn module_cannot_borrow_an_import_or_fall_back_to_a_global() {
             (error.code, error.source.as_deref()),
             (code, Some("库/a/Cell.xdl"))
         );
+        if target == "Other" {
+            assert_eq!((error.at.line, error.at.column), (1, 44));
+            assert!(error.message.contains("A$$Other at Client.first.n"));
+            assert!(error.message.contains("library A"));
+            assert!(!error.message.contains("--lib"));
+        }
     }
 }
 
