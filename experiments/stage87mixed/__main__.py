@@ -73,12 +73,12 @@ def sample(folder, exe, steps, *, control=False):
     return metrics
 
 
-def collect(tools, out):
+def collect(tools, out, *, expected_tools=TOOLS):
     def verify():
-        require({k: digest(v) for k, v in tools.items()} == TOOLS, "changed program")
+        require({k: digest(v) for k, v in tools.items()} == expected_tools, "changed program")
 
     verify()
-    data = dict(tools=TOOLS, python=platform.python_version(), kernel=platform.release(),
+    data = dict(tools=expected_tools, python=platform.python_version(), kernel=platform.release(),
                 controls={}, inputs={}, timed={}, loads={}, intervals={}, samples=[])
     with TemporaryDirectory() as temp:
         root = Path(temp)

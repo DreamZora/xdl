@@ -14,8 +14,8 @@ from .checks import fingerprints, sequence
 LONG = ("long", "again")
 
 
-def verify_controls(data):
-    require(data["tools"] == TOOLS, "wrong program")
+def verify_controls(data, *, expected_tools=TOOLS):
+    require(data["tools"] == expected_tools, "wrong program")
     require(set(data["controls"]) == set(data["inputs"]) == {*CASES, "narrow"}
             and set(data["timed"]) == set(CASES), "wrong suite")
     for name in (*CASES, "narrow"):
@@ -97,8 +97,8 @@ def decide(windows):
     return dict(long_not_confirmed=slow, risks=risks, trial_pass=not (slow or risks))
 
 
-def audit(data):
-    verify_controls(data)
+def audit(data, *, expected_tools=TOOLS):
+    verify_controls(data, expected_tools=expected_tools)
     verify_samples(data)
     rows = data["samples"]
     windows, environment = {}, {}
