@@ -4,6 +4,10 @@
 
 **建议保留独立语法和具名 `next`，把域、位宽和接口纳入静态检查。** [第一阶段](../ir.md)已让三套语法共用保留时序和源码位置的电路表示。这样可以先在小电路上快速解释和纠错，长仿真再考虑编译到本机。[第四阶段](../compiler-evaluation.md#第四阶段输出规划)已支持 Verilog-2001 和 SystemVerilog，并保留两种层级的 RTLIL `.il` 接口。[正式架构](../architecture.md)采用 Rust 和独立硬件 IR，保留解释、LLVM ORC 及可选 CIRCT 路径，XDL 本身不依赖 Scala。
 
+## 语言与库的完整性
+
+[第 91 阶段对照](completeness-91.md)从 Veryl 的声明复用、Chisel 的位宽与接口约定、SpinalHDL 的流水选项、Amaranth 的布局与 FIFO、OpenTitan 的同步队列，核对 XDL 的实际缺口和组件代价。结论回到[本地验证](../stage-91.md)。
+
 ## 源码库与扩展包
 
 [54a 多语言调研与同名寄存器实测](library-roots.md)比较模块导入、库目录、生成源码和 HDL 实现选择。[54b 选定方案](../stage-54paths.md)说明普通源码库与原语包各自的入口、冲突规则及失效范围。
