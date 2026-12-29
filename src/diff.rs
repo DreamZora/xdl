@@ -1,9 +1,10 @@
-//! Compare two independently elaborated logical projects. Metrics are structural,
-//! not synthesis results, equivalence claims or physical timing estimates.
+//! Compare elaborated designs, adding behavioral, synthesis or proof evidence
+//! only for the checks the caller requested. Keep structural changes independent.
 mod behavior;
 mod objects;
 mod paths;
 
+use crate::commands::{resources, verify};
 use crate::{extensions, DesignArgs, Files};
 use serde_json::{json, Value};
 use std::fmt::Write as _;
@@ -11,10 +12,16 @@ use std::process::ExitCode;
 use xdl::project::{Build, Project};
 
 const HELP: &str = "Usage: xdl diff OLD NEW [--json] [options] [--old options] [--new options]
-Compare logical hardware, not source text or placed cells. Both sides accept
+Compare logical hardware by default. Both sides accept
 -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR, --image NAME=FILE,
 --timing FILE, --extension DIR and --extension-lock FILE. Options before the
-first --old or --new apply to both designs. Exit 0 on any successful comparison.
+first --old or --new apply to both designs. Successful comparisons including
+differences return 0. For a synthesis budget, exits 2/3/4/5 mean exceeded,
+tool failure, incomparable inputs and uncovered rules respectively.
+  --synth sv|v|rtlil|gates|all --yosys PATH    compare synthesized hardware
+  --budget FILE                              enforce resource limits
+  --equiv --equiv-yosys PATH                 check equivalence
+    [--equiv-target sv|v|rtlil|gates] [--equiv-depth N] [--equiv-timeout SEC]
 Replay common inputs: --sim FILE or --events FILE (use - for stdin).
   --observe PIN                    restrict raw comparison to selected outputs
   --state PATH                     also sample a signal relative to the top
@@ -74,6 +81,8 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let mut side = None;
     let mut machine = false;
     let mut behavior = behavior::DiffOptions::default();
+    let mut synthesis = resources::DiffOptions::default();
+    let mut equivalence = verify::DiffOptions::default();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--json" if !machine => machine = true,
@@ -94,7 +103,11 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 } else {
                     &mut common
                 };
-                if !behavior.option(&arg, &mut take)? && !inputs.option(&arg, take)? {
+                if !behavior.option(&arg, &mut take)?
+                    && !synthesis.option(&arg, &mut take)?
+                    && !equivalence.option(&arg, &mut take)?
+                    && !inputs.option(&arg, take)?
+                {
                     return Err(format!("unexpected argument {arg}\n{HELP}"));
                 }
             }
@@ -104,10 +117,13 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let before = before.unwrap_or_else(|| common.clone());
     let after = after.unwrap_or(common);
     behavior.bind([&before, &after])?;
+    synthesis.bind([&before, &after]);
     let (a, left) = elaborate(old, before).map_err(|e| format!("old: {e}"))?;
     let (b, right) = elaborate(new, after).map_err(|e| format!("new: {e}"))?;
     let mut report = structural(&a, &b, left, right);
     behavior.compare(&a, &b, &mut report)?;
+    synthesis.compare(&a, &b, &mut report)?;
+    equivalence.compare(&a, &b, &mut report)?;
     for (name, build) in [("old", a), ("new", b)] {
         for notice in build.notices() {
             eprintln!("{name}: {notice}");
@@ -163,6 +179,7 @@ fn structural(a: &Build, b: &Build, left: Value, right: Value) -> Value {
 }
 
 fn deliver(report: Value, machine: bool) -> Result<ExitCode, String> {
+    let code = resources::status(&report);
     let result = if machine {
         report
     } else {
@@ -170,14 +187,13 @@ fn deliver(report: Value, machine: bool) -> Result<ExitCode, String> {
         if let Some(behavior) = report.get("behavior") {
             behavior::render(&mut out, behavior);
         }
-        for key in ["synthesis", "equivalence", "physical"] {
-            if let Some(evidence) = report.get(key) {
-                writeln!(out, "{key}: {evidence}").unwrap();
-            }
+        out.push_str(&resources::render(&report));
+        if let Some(check) = report.get("equivalence") {
+            writeln!(out, "Equivalence: {check}").unwrap();
         }
         Value::String(out)
     };
-    crate::deliver(result, None, std::iter::empty())
+    crate::deliver(result, None, std::iter::empty()).map(|_| code)
 }
 
 fn render(report: &Value) -> String {
