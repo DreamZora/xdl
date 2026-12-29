@@ -67,6 +67,8 @@ pub use notices::ParameterNotice;
 pub mod rtl;
 mod rtlil;
 mod verify_map;
+#[cfg(feature = "named-data")]
+pub use dump::data_layout;
 pub use dump::dump;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;

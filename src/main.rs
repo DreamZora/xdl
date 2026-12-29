@@ -1,3 +1,4 @@
+mod diff;
 mod extensions;
 mod session;
 mod vectors;
@@ -16,6 +17,7 @@ use xdl::SavedMap;
 
 const USAGE: &str =
     "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+       xdl diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
        xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
@@ -419,8 +421,99 @@ fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
     ))
 }
 
+/// The elaboration options accepted by both one-shot compilation and each
+/// side of a diff. Operation-specific output and simulation flags stay separate.
+#[derive(Default, Clone)]
+struct DesignArgs {
+    params: BTreeMap<String, BigUint>,
+    timing: BTreeSet<String>,
+    libs: Vec<String>,
+    libraries: libraries::Paths,
+    library_roots: Vec<String>,
+    package_dirs: Vec<String>,
+    lock_file: Option<String>,
+    images: images::Paths,
+}
+
+impl DesignArgs {
+    fn option(
+        &mut self,
+        arg: &str,
+        mut take: impl FnMut() -> Result<String, String>,
+    ) -> Result<bool, String> {
+        let Self {
+            params,
+            timing,
+            libs,
+            libraries,
+            library_roots,
+            package_dirs,
+            lock_file,
+            images,
+        } = self;
+        match arg {
+            "--lib" => libs.push(take()?),
+            "--extension" => package_dirs.push(take()?),
+            "--extension-lock" if lock_file.is_none() => *lock_file = Some(take()?),
+            "--library-root" => {
+                let path = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
+                libraries::validate_root(&path).map_err(|e| format!("E_LIBRARY: {e}"))?;
+                library_roots.push(path);
+            }
+            "--library" => {
+                let item = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
+                let (key, path) = item
+                    .split_once('=')
+                    .ok_or("E_LIBRARY: expected KEY=FILE after --library")?;
+                libraries::add(libraries, key, path).map_err(|e| format!("E_LIBRARY: {e}"))?;
+            }
+            "--image" => {
+                let item = take()?;
+                let (name, path) = item
+                    .split_once('=')
+                    .ok_or("E_IMAGE: expected NAME=FILE after --image")?;
+                images::add(images, name, path).map_err(|e| format!("E_IMAGE: {e}"))?;
+            }
+            "--timing" => {
+                timing.insert(take()?);
+            }
+            "-P" => {
+                let item = take()?;
+                let (name, raw) = item.split_once('=').ok_or("expected NAME=VALUE after -P")?;
+                if name.is_empty() || params.contains_key(name) {
+                    return Err(format!("E_PARAM: invalid or duplicate parameter {name}"));
+                }
+                if raw
+                    .split('_')
+                    .any(|piece| piece.is_empty() || !piece.bytes().all(|b| b.is_ascii_digit()))
+                {
+                    return Err(format!(
+                        "E_PARAM: expected natural number for {name}, got {raw}"
+                    ));
+                }
+                let value = raw
+                    .replace('_', "")
+                    .parse::<BigUint>()
+                    .map_err(|e| e.to_string())?;
+                params.insert(name.to_owned(), value);
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+}
+
 fn run() -> Result<ExitCode, String> {
     let mut args = env::args().skip(1).peekable();
+    // An existing source literally called "diff" remains usable with normal flags.
+    if args.peek().is_some_and(|a| a == "diff")
+        && env::args().nth(2).map_or_else(
+            || !Path::new("diff").is_file(),
+            |next| !next.starts_with('-') || matches!(next.as_str(), "--help" | "-h"),
+        )
+    {
+        return diff::run(args.skip(1));
+    }
     if args.peek().is_some_and(|a| a == "--session-v1") {
         if args.count() != 1 {
             return Err("--session-v1 takes all inputs from JSONL requests".into());
@@ -447,16 +540,9 @@ fn run() -> Result<ExitCode, String> {
     let mut sim_rtl = false;
     let mut known_bits = false;
     let mut comments = true;
-    let mut params = BTreeMap::new();
-    let mut timing = BTreeSet::new();
-    let mut libs = Vec::new();
-    let mut libraries = libraries::Paths::new();
-    let mut library_roots = vec![];
-    let mut package_dirs = vec![];
+    let mut design = DesignArgs::default();
     let mut device = None;
     let mut selected = BTreeSet::new();
-    let mut lock_file = None;
-    let mut images = images::Paths::new();
     let mut session = false;
     while let Some(arg) = args.next() {
         let mut take = || {
@@ -480,8 +566,6 @@ fn run() -> Result<ExitCode, String> {
                     return Err(format!("specify {arg} only once"));
                 }
             }
-            "--lib" => libs.push(take()?),
-            "--extension" => package_dirs.push(take()?),
             "--device" if device.is_none() => device = Some(take()?),
             "--select" => {
                 let name = take()?;
@@ -489,30 +573,7 @@ fn run() -> Result<ExitCode, String> {
                     return Err(format!("E_SELECT: duplicate --select {name}"));
                 }
             }
-            "--extension-lock" if lock_file.is_none() => lock_file = Some(take()?),
-            "--library-root" => {
-                let path = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
-                libraries::validate_root(&path).map_err(|e| format!("E_LIBRARY: {e}"))?;
-                library_roots.push(path);
-            }
-            "--library" => {
-                let item = take().map_err(|e| format!("E_LIBRARY: {e}"))?;
-                let (key, path) = item
-                    .split_once('=')
-                    .ok_or("E_LIBRARY: expected KEY=FILE after --library")?;
-                libraries::add(&mut libraries, key, path).map_err(|e| format!("E_LIBRARY: {e}"))?;
-            }
-            "--image" => {
-                let item = take()?;
-                let (name, path) = item
-                    .split_once('=')
-                    .ok_or("E_IMAGE: expected NAME=FILE after --image")?;
-                images::add(&mut images, name, path).map_err(|e| format!("E_IMAGE: {e}"))?;
-            }
             "--session" if !session => session = true,
-            "--timing" => {
-                timing.insert(take()?);
-            }
             "--engine" => {
                 if engine.is_some() {
                     return Err("specify --engine only once".into());
@@ -540,32 +601,23 @@ fn run() -> Result<ExitCode, String> {
             "--known-bits" if !known_bits => known_bits = true,
             "--sim-rtl" => sim_rtl = true,
             "--no-source-comments" => comments = false,
-            "-P" => {
-                let item = take()?;
-                let (name, raw) = item.split_once('=').ok_or("expected NAME=VALUE after -P")?;
-                if name.is_empty() || params.contains_key(name) {
-                    return Err(format!("E_PARAM: invalid or duplicate parameter {name}"));
-                }
-                if raw
-                    .split('_')
-                    .any(|piece| piece.is_empty() || !piece.bytes().all(|b| b.is_ascii_digit()))
-                {
-                    return Err(format!(
-                        "E_PARAM: expected natural number for {name}, got {raw}"
-                    ));
-                }
-                let value = raw
-                    .replace('_', "")
-                    .parse::<BigUint>()
-                    .map_err(|e| e.to_string())?;
-                params.insert(name.to_owned(), value);
-            }
+            _ if design.option(&arg, take)? => (),
             _ if arg.starts_with('-') || source.is_some() => {
                 return Err(format!("unexpected argument {arg}\n{USAGE}"))
             }
             _ => source = Some(arg),
         }
     }
+    let DesignArgs {
+        params,
+        timing,
+        mut libs,
+        mut libraries,
+        library_roots,
+        package_dirs,
+        lock_file,
+        images,
+    } = design;
     let orc = vectors::select_engine(engine.as_deref(), vectors.is_some())?;
     if known_bits && (!matches!(&vectors, Some((true, _))) || orc) {
         return Err("--known-bits requires --events with the interpreter".into());

@@ -349,7 +349,8 @@ pub fn dump(design: &Design) -> Value {
     result
 }
 #[cfg(feature = "named-data")]
-fn data_layout(layout: &crate::ir::Layout) -> Value {
+/// Describe the logical identity of a packed value without source locations.
+pub fn data_layout(layout: &crate::ir::Layout) -> Value {
     use crate::ir::LayoutBody;
     let mut value = json!({"name":layout.name,"width":layout.width});
     match &layout.body {
