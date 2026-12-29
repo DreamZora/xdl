@@ -1,0 +1,11 @@
+{
+  "top": "pair",
+  "links": {
+    "pair": [
+      ["left", "x.a"],
+      ["right", "y.a"],
+      ["x.b", "north"],
+      ["y.b", "south"]
+    ]
+  }
+}

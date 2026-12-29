@@ -1,0 +1,17 @@
+module levels(
+    in sclk: clock, in dclk: clock,
+    in srst: reset, in drst: reset,
+    sink command: Flag @src, source status: Flag @dst
+) {
+    interface Flag { out high_level: bit }
+    domain src = rising(sclk) reset sync high(srst)
+    domain dst = rising(dclk) reset sync high(drst)
+    sync src {
+        reg requested: bit = 0
+        next requested = command.high_level
+    }
+    sync dst {
+        sync_level sampled = requested
+        drive status.high_level = sampled
+    }
+}

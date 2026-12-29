@@ -1,0 +1,17 @@
+{
+  "top": "pair",
+  "checks": {
+    "pair.x.a.data": ["input", 3, "left_data"],
+    "pair.x.a.valid": ["input", 1, "left_valid"],
+    "pair.left_ready": ["drive", 1, "x.a.ready"],
+    "pair.y.a.data": ["input", 3, "right_data"],
+    "pair.y.a.valid": ["input", 1, "right_valid"],
+    "pair.right_ready": ["drive", 1, "y.a.ready"],
+    "pair.north_data": ["drive", 3, "x.b.data"],
+    "pair.north_valid": ["drive", 1, "x.b.valid"],
+    "pair.x.b.ready": ["input", 1, "north_ready"],
+    "pair.south_data": ["drive", 3, "y.b.data"],
+    "pair.south_valid": ["drive", 1, "y.b.valid"],
+    "pair.y.b.ready": ["input", 1, "south_ready"]
+  }
+}

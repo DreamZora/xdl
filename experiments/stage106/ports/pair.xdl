@@ -1,0 +1,24 @@
+import demo.pipe as stages
+
+module pair(
+    in clk: clock, in rst: bit,
+    sink left: Link, sink right: Link,
+    source north: Link, source south: Link
+) {
+    interface Link { out data: uint[3], out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        let left_word = left.data
+        let right_word = right.data
+        inst x = stages.Stage[W=3](clk=clk, rst=rst,
+            a.data=left_word, a.valid=left.valid, b.ready=north.ready)
+        inst y = stages.Stage[W=3](clk=clk, rst=rst,
+            a.data=right_word, a.valid=right.valid, b.ready=south.ready)
+        drive left.ready = x.a.ready
+        drive right.ready = y.a.ready
+        drive north.data = x.b.data
+        drive north.valid = x.b.valid
+        drive south.data = y.b.data
+        drive south.valid = y.b.valid
+    }
+}

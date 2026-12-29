@@ -1,0 +1,204 @@
+{
+  "pair": {
+    "cycles": 24,
+    "pins": [
+      "clk",
+      "rst",
+      "left_data",
+      "left_valid",
+      "left_ready",
+      "right_data",
+      "right_valid",
+      "right_ready",
+      "north_data",
+      "north_valid",
+      "north_ready",
+      "south_data",
+      "south_valid",
+      "south_ready"
+    ],
+    "registers": {
+      "pair.x.bank.saved": 4,
+      "pair.y.bank.saved": 4
+    },
+    "edits": {
+      "direction": {
+        "code": "E_PORT",
+        "at": {
+          "column": 31,
+          "end_column": 38,
+          "file": "pair.xdl",
+          "line": 14
+        },
+        "message": "demo$pipe$$Stage$W$3 has no input a.ready binding pair.x to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in pair {}",
+        "undo": []
+      },
+      "missing": {
+        "code": "E_PORT",
+        "at": {
+          "column": 14,
+          "end_column": 15,
+          "file": "pair.xdl",
+          "line": 13
+        },
+        "message": "x missing inputs [\"a.valid\"] binding pair.x to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in pair {}",
+        "undo": []
+      },
+      "duplicate": {
+        "code": "E_DUP",
+        "at": {
+          "column": 15,
+          "end_column": 25,
+          "file": "pair.xdl",
+          "line": 18
+        },
+        "message": "multiple definitions of left.ready in pair {}",
+        "undo": []
+      },
+      "flat": {
+        "rebuilt": [
+          "pair"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3"
+        ],
+        "cost": {
+          "flops": 8,
+          "combinational": 0,
+          "depth": 0
+        },
+        "undo": [
+          "pair"
+        ]
+      },
+      "reorder": {
+        "rebuilt": [
+          "pair"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3"
+        ],
+        "cost": {
+          "flops": 8,
+          "combinational": 0,
+          "depth": 0
+        },
+        "undo": [
+          "pair"
+        ]
+      },
+      "alias": {
+        "rebuilt": [
+          "pair"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3"
+        ],
+        "rejection": "pair.x.a.data declared at blocks/demo/Stage.xdl:2:54-55, expression at pair.xdl:14:20-29 via pair.left_word declared at pair.xdl:11:13-22, expression at pair.xdl:11:31-35: expected pair.left.data (pair.xdl:5:10-14, field at pair.xdl:8:26-30), got pair.right.data (pair.xdl:5:27-32, field at pair.xdl:8:26-30)",
+        "first_vs_direct": {
+          "sample": 2,
+          "phase": "after",
+          "pin": "north_data",
+          "expected": 1,
+          "actual": 6
+        },
+        "undo": [
+          "pair"
+        ]
+      },
+      "return": {
+        "rebuilt": [
+          "pair"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3"
+        ],
+        "rejection": "pair.left.ready declared at pair.xdl:5:10-14, expression at pair.xdl:17:30-37: expected pair.x.a.ready (blocks/demo/Stage.xdl:2:54-55, field at blocks/demo/Stage.xdl:4:58-63), got pair.y.a.ready (blocks/demo/Stage.xdl:2:54-55, field at blocks/demo/Stage.xdl:4:58-63)",
+        "first_vs_direct": {
+          "sample": 2,
+          "phase": "before",
+          "pin": "left_ready",
+          "expected": 1,
+          "actual": 0
+        },
+        "undo": [
+          "pair"
+        ]
+      },
+      "cross": {
+        "rebuilt": [
+          "pair"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3"
+        ],
+        "rejection": "pair.x.a.data declared at blocks/demo/Stage.xdl:2:54-55, expression at pair.xdl:14:20-30 via pair.right_word declared at pair.xdl:12:13-23, expression at pair.xdl:12:32-36: expected pair.left.data (pair.xdl:5:10-14, field at pair.xdl:8:26-30), got pair.right.data (pair.xdl:5:27-32, field at pair.xdl:8:26-30)",
+        "first_vs_direct": {
+          "sample": 2,
+          "phase": "before",
+          "pin": "left_ready",
+          "expected": 1,
+          "actual": 0
+        },
+        "cost": {
+          "flops": 8,
+          "combinational": 0,
+          "depth": 0
+        },
+        "undo": [
+          "pair"
+        ]
+      }
+    },
+    "direct_cost": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    },
+    "reverse_contract": "pair.x.a.data declared at blocks/demo/Stage.xdl:2:54-55, expression at pair.xdl:14:20-29 via pair.left_word declared at pair.xdl:11:13-22, expression at pair.xdl:11:30-34: expected pair.right.data (pair.xdl:5:27-32, field at pair.xdl:8:26-30), got pair.left.data (pair.xdl:5:10-14, field at pair.xdl:8:26-30)"
+  },
+  "levels": {
+    "events": 14,
+    "after": [
+      null,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "cost": {
+      "flops": 3,
+      "combinational": 0,
+      "depth": 0
+    },
+    "diagnostic": {
+      "code": "E_CDC",
+      "event": null,
+      "instance": "levels",
+      "message": "requested belongs to src, accessed from dst in levels {}",
+      "params": {},
+      "primary": {
+        "column": 35,
+        "end_column": 44,
+        "file": "levels.xdl",
+        "line": 15
+      },
+      "secondary": null
+    },
+    "undo": []
+  }
+}

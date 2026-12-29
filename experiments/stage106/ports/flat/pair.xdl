@@ -1,0 +1,22 @@
+import demo.pipe as stages
+
+module pair(
+    in clk: clock, in rst: bit,
+    in left_data: uint[3], in left_valid: bit, out left_ready: bit,
+    in right_data: uint[3], in right_valid: bit, out right_ready: bit,
+    out north_data: uint[3], out north_valid: bit, in north_ready: bit,
+    out south_data: uint[3], out south_valid: bit, in south_ready: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst x = stages.Stage[W=3](clk=clk, rst=rst,
+            a.data=left_data, a.valid=left_valid, b.ready=north_ready)
+        inst y = stages.Stage[W=3](clk=clk, rst=rst,
+            a.data=right_data, a.valid=right_valid, b.ready=south_ready)
+        drive left_ready = x.a.ready
+        drive right_ready = y.a.ready
+        drive north_data = x.b.data
+        drive north_valid = x.b.valid
+        drive south_data = y.b.data
+        drive south_valid = y.b.valid
+    }
+}
