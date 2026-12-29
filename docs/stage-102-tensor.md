@@ -43,3 +43,53 @@
 RAM 在此流程中全部展开为触发器。SV 比 Verilog 多 26 / 32 个组合单元，差异集中在 AND、OR 与 XOR。门级直出总量更低，但 8×7 的 MUX 从 17,107 增至 21,441。不同逻辑单元的计数不能直接换算器件面积。原尺寸 N5 两档仅做原生解释全程。
 
 复测见[从仓库根运行](../experiments/stage102/tensor/README.md#复测)。开发版解释和导出均来自同一份本地 release 二进制。四个配置没有增加语言特例。实际使用时需要给出整块计数 `X`、`Y`，由 `where` 校验是否恰好覆盖全图。行列与各子实例通过静态生成展开。对本工程，显式参数加结构约束已足以切换物理形状；对漏写和提前完成仍需做时序和存储端的独立检查。
+
+## 103　静态候选复验
+
+以 `7348fd8b` 工程和同版 `target/stage103/final/kit` 的 `xdl`、`stdlib` 重跑。两份小任务 796 拍，N5 两档 171,342 拍。每次都重新产生逐拍预期，解释器全程核对后输出的两份 JSON 分别与 102 归档逐字节一致，包含编辑首错、回退、全部 RAM 扫描及 N5 布局。两种形状的四种硬件输出也逐字节一致，沿用 102 的 16 次外部回放。
+
+从仓库根运行。使用单独的实验目录，只放候选随包标准库。需提前准备上节所述 N5 输入。
+
+```bash
+set -eu -o pipefail
+root="$PWD"
+kit="$root/target/stage103/final/kit"
+run=$(mktemp -d "$root/target/stage102/tensor/recheck.XXXXXX")
+echo "$run"
+git archive 7348fd8b experiments | tar -x -C "$run"
+mkdir "$run/target"
+ln -s "$root/target/n5" "$run/target/n5"
+cp -R "$kit/stdlib" "$run/stdlib"
+cd "$run"
+for suite in small n5; do
+  python3 -m experiments.stage102.tensor --compiler "$kit/xdl" --suite "$suite" > "$suite.json"
+  cmp "$suite.json" "$root/docs/measurements/stage-102/tensor/$suite.json"
+done
+```
+
+接上段同一终端，对照本机保留的 102 产物。宽阵列直接比较当时的导出，窄阵列以当时保留的 `base-xdl` 和窄阵列工程重建导出。缺少这两份历史现场时可用 `python3 -m experiments.stage102.tensor --compiler "$kit/xdl" --suite hardware` 重新执行全部外部回放。
+
+```bash
+python3 - "$kit/xdl" "$root/target/stage102/tensor" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.stage102.tensor.reference import JOBS
+from experiments.stage102.tensor.project import FORMATS, prepare
+from experiments.stage102.tensor.hardware import export
+candidate, old = Path(sys.argv[1]), Path(sys.argv[2])
+stats = json.loads((old.parents[2] / "docs/measurements/stage-102/tensor/hardware.json").read_text())
+for name in ("narrow", "wide"):
+    here = Path(name)
+    args = prepare(here, str(candidate), JOBS[name])
+    files = export(here, args)
+    before = old / "wide-outputs"
+    if name == "narrow":
+        before = old / "narrow"
+        export(before, [str(old / "base-xdl"), *args[1:]])
+    for target in FORMATS:
+        text = (here / files[target]).read_bytes()
+        if text != (before / files[target]).read_bytes() or len(text) != stats[name]["hardware"][target]["bytes"]:
+            raise ValueError((name, target))
+        print(name, target, len(text))
+PY
+```
