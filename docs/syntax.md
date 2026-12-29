@@ -1,10 +1,10 @@
 # XDL 语法与硬件行为
 
-**开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。存储端口、`channel`、`send` 和 `accept` 见[第三阶段规则](storage.md)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
+**开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。类型化 RAM、独立读写时钟与跨域通道见[存储端口与冲突](storage.md#ram-端口与冲突)。设计内检查用 [`verify`](#沿前和沿后验证)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
 
 **[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xdl"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
 
-**模块内的声明。** 记录、枚举、方向接口和纯函数的作用域限于定义它们的模块。库只导出模块，`import` 不会把其他文件的声明带入当前作用域。多个模块确实需要复用同一段逻辑时，可把它封装成带具名端口的[私有模块](source-libraries.md#从零创建库)。
+**模块内的声明。** 记录、枚举、数组、方向接口、常量和函数的作用域限于定义它们的模块。库只导出模块，`import` 不会把其他文件的声明带入当前作用域。多个模块确实需要复用同一段逻辑时，可把它封装成带具名端口的[私有模块](source-libraries.md#从零创建库)。
 
 **[局部类型](stage-43.md)已在 Rust 默认构建启用。** 局部绑定可写作 `let name = expr`，或在名字后指定结果类型，例如 `let stride: uint[W] = 5` 和 `let ready: bit = busy ? 0 : 1`。标注可传给嵌套选择的分支，`let x: uint[8] = 1 +% 2` 仍因两个操作数均未定宽而被拒绝。检查常量范围与表达式宽度，参数改窄可能报错。没有新增定宽后缀或从下游使用点反推宽度。见[完整规则和正反例](stage-12c.md)。
 
@@ -43,7 +43,7 @@ module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
 }
 ```
 
-- **声明位置。** 参数列表先写公开的正整数参数，再逐个写 `const 名称 = 表达式`。派生量可为零，不能在调用、`-P` 或 V1 中覆盖。不能用派生量代替 `@verified` 中的公开参数。普通端口和 `where` 看不到模块体里的局部常量。
+- **声明位置。** 参数列表先写公开的正整数参数和显式类型形参，再逐个写 `const 名称 = 表达式`。派生量可为零，不能在调用、`-P` 或 V1 中覆盖。不能用派生量代替 `@verified` 中的公开参数。普通端口和 `where` 看不到模块体里的局部常量。
 - **函数。** 模块体开头的常量区可交错声明 `const` 和 `const fn`，随后才是记录、枚举、数组、方向接口及硬件函数。编译期函数可被头部和较早函数调用。按位置传至少一个显式实参，局部 `let` 先定义后使用，最后一条为 `return`。不能捕获模块变量或递归调用。
 - **类型。** 形参和返回类型可写 `nat`、`pos` 或 `bool`。在 `const fn` 中比较自然数得到 `bool`，可取反、传给其他函数，或作为 `?:` 条件。静态 `if` 可直接使用布尔函数调用。函数体两臂都检查类型，只求选中臂的值。布尔结果不隐式转换成硬件 `bit` 或整数。
 - **布局。** `$packed_width(T)` 读取 `bit`、`uint[N]`、`sint[N]`、本地记录、枚举、数组或已绑定载荷的打包宽度，不读取信号。可用 `const W = $packed_width(Frame)` 参与端口和类型构造。让 Frame 字段反过来依赖 W 会报 `E_CONST_CYCLE`。公开参数的默认值求值时还没有本地记录布局；在闭合的 `const fn` 里需要传入实际宽度而非引用外部记录。
@@ -54,6 +54,25 @@ module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
 一组宽度决定多少段、如何切片时，在参数列表末尾写 `const WIDTHS = [5, 6, 5]`。此时 `$len(WIDTHS)` 为 3，`$sum(WIDTHS)` 为 16。第 i 段宽 `$at(WIDTHS, i)` 位，起始位为 `$offset(WIDTHS, i)`。下标从零开始；只有 `$offset` 还允许传入长度，表示结束边界。
 
 [列表](stage-121.md)只保存非负编译期整数，非空、一维、最多 65,536 项。元素按声明顺序求值，能引用先前参数。模块体也能定义列表，但普通端口引用的列表要在签名声明。不可用运行时信号索引列表；运行时按坐标读数用[定长数组](#定长硬件数组)。见[配置驱动的多段拆分](../experiments/stage121/unpack_pixel.xdl)。
+
+**多列一起变化时用记录表。** 例如引脚编号与宽度成对出现，先按编号找到整行，再为每一路增加一位：
+
+```xdl
+module columns[
+    const PINS = [{id=7, width=3}, {id=9, width=5}],
+    const ORDER = [$index(PINS.id, 9), $index(PINS.id, 7)],
+    const OUTPUTS = $gather(PINS, ORDER),
+    const WIDTHS = $map(OUTPUTS.width, widen)
+](out first_width: uint[4], out total_width: uint[4]) {
+    const fn widen(w: pos) -> pos { return w + 1 }
+    drive first_width = $at(WIDTHS, 0)
+    drive total_width = $sum(WIDTHS)
+}
+```
+
+`$index(列, 值)` 要求恰好一个匹配位置。`ORDER` 为 `[1, 0]`，`$gather` 按该顺序抽取整行，允许删减或重复。`$map` 将本模块的一元整数 `const fn` 应用于每项，得到 `[6, 4]`，两个输出恒为 6 和 10。两种变换都要写在独立的 `const` 初始化式中，不生成硬件查找表。
+
+[记录表](stage-131-lists.md)各行字段集相同，值为非负整数，非空且最多 65,536 个单元。`$len(PINS)` 数行，`$at(PINS.width, i)` 从指定列取数。缺字段、查询值重复出现和下标越界分别报 `E_FIELD`、`E_DUP` 和 `E_RANGE`。
 
 ## 开发版的参数约束与提示
 
@@ -132,9 +151,24 @@ module lookup(in raw: uint[24], in row: uint[1], in col: uint[2],
 }
 ```
 
-数组在常量之后、接口之前声明。1～16 个正整数维度，元素为 `bit`、`uint[W]` 或 `sint[W]`。右侧维度连续，零坐标在最低位。跨模块检查名称、形状和元素类型。`Grid(raw)` 从同宽 `uint` 显式构造，`pack(cells)` 显式丢弃形状。数组本身不是 RAM，不自动产生寄存器或读周期。
+数组在常量之后、接口之前声明。1～16 个正整数维度，元素可为基础字、记录、枚举、具名数组或显式类型形参。右侧维度连续，零坐标在最低位。跨模块检查名称、形状和元素类型。`Grid(raw)` 从同宽 `uint` 显式构造，`pack(cells)` 显式丢弃形状。数组本身不是 RAM，不自动产生寄存器或读周期。
 
-需给出每一维的坐标。静态越界报 `E_RANGE`；动态下标用 `uint`，越界时读零，用 `in_bounds` 区别有效零与非法坐标。例如第 0 行第 3 列无效，不指向下一行。见[选择器与未知位](stage-114.md)和[旧版显式对照](stage-105.md)。
+需给出每一维的坐标。静态越界报 `E_RANGE`；动态下标用 `uint`，确定越界时读零、更新保持原数组。用 `in_bounds` 区别有效零与非法坐标。例如第 0 行第 3 列无效，不指向下一行。
+
+```xdl
+module patch(in a: Cell, in b: Cell, in index: uint[2],
+             out updated: Row, out valid: bit) {
+    struct Cell { valid: bit, value: uint[3] }
+    array Row[3]: Cell
+    let row = array_of(Row, a, a, a)
+    let result = array_set(row, index, b)
+    drive updated = result
+    drive valid = result[index].valid
+}
+```
+
+- `array_of` 从低位开始按坐标递增逐项构造；`array_set` 返回新数组。例中 `index=1` 时结果从低到高为 `[a, b, a]`，`index=3` 时仍为 `[a, a, a]` 且 `valid=0`。地址含未知位时，可能命中的元素按位合并新旧值，相同的已知位保留。动态更新产生译码和选择逻辑，不自动仲裁。链式更新同一坐标时后者优先，写入寄存器仍只用一条 `next`。
+- 上面的二维 `Grid` 若另声明 `array Pair[2]: sint[4]` 和 `array Columns[3, 2]: sint[4]`，则 `array_slice(Pair, cells, 1, 1)` 取第 1 行第 1、2 列，`array_permute(Columns, cells, 1, 0)` 交换两轴。切片每轴给一个静态起点，降维时固定前几轴；换轴时每个轴号恰好出现一次。二者都检查结果形状、边界和元素身份，硬件只需接线。见[构造与更新](stage-130.md)和[选择器与未知位](stage-114.md)。
 
 ### 显式传入载荷类型
 
@@ -144,7 +178,11 @@ module choose[T: type](in pick_b: bit, in a: T, in b: T, out data: T) {
 }
 ```
 
-在声明了记录、枚举或数组的调用方写 `inst u = choose[T = Packet](pick_b = sel, a = first, b = second)`。实例只能显式绑定一个本地具名类型或向下转传类型形参。通用模块可以传递、寄存、按相等性比较及显式打包这个值，用 `T.zero` 表示全零位型，用 `$packed_width(T)` 查询宽度。不能按调用者的字段名、枚举成员或坐标拆解它。绑定类型不授予被调用模块对其他声明的可见性。
+在声明了记录、枚举或数组的调用方写 `inst u = choose[T = Packet](pick_b = sel, a = first, b = second)`。也可以直接传 `bit`、`uint[W]`、`sint[W]`，或把已绑定的形参向下转传，例如 `choose[T = T]`。多个形参逐个具名绑定，例如 [`tagged_word[Tag = Axis, Value = sint[W]]`](stage-131-types.md)。没有默认类型。
+
+- `T: type` 接受任意上述载荷，`T: type(word)` 只接受三种基础字。还可指定单一类别：`type(bit)`、`type(uint)`、`type(sint)`、`type(struct)`、`type(enum)` 或 `type(array)`。类别不符报 `E_CONSTRAINT`。时钟、复位和接口本身不是载荷。
+- 形参在通用模块内仍不透明。可以传递、寄存、按相等性比较、用作本地数组的元素或显式打包。用 `T.zero` 表示全零位型，用 `$packed_width(T)` 查询宽度。不能读调用方的字段、枚举成员或数组坐标，即使限定为 `type(sint)` 也不开放算术。回到调用方时保留实际类型，包括符号和嵌套布局。
+- 两端必须同型时用同一个形参。`where $packed_width(A) == $packed_width(B)` 只约束位数，不能让两个独立形参彼此赋值。
 
 顶层 `-P` 只接收数值。单纯改字宽仍用正整数参数。见[跨层级特化与恢复](stage-115.md)和[同一个槽保存整帧或单个读数](../examples/sampling/README.md)。
 
@@ -157,11 +195,48 @@ module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
 }
 ```
 
-接口从 `source` 角度声明方向，`sink` 逐字段反转。数据字段可用 `bit`、`uint`、`sint`，也可用[本地记录、枚举、定长数组及显式载荷形参](stage-125.md)。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`。逐脚实参和驱动仍可单独使用。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。可用[接线检查](stage-106.md)验证端点和中间量来源，用[属性工具](stage-109.md)检查有界响应。
+接口从 `source` 角度声明方向，`sink` 逐字段反转。数据字段可用 `bit`、`uint`、`sint`，也可用[本地记录、枚举、定长数组及显式载荷形参](stage-125.md)。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`。逐脚实参和驱动仍可单独使用。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。可用[接线检查](stage-126-wiring.md)验证端点和中间量来源，用 [`verify`](#沿前和沿后验证) 检查有界响应。
 
-例如在 `module slot[T: type]` 内声明 `interface Link { out item: T, out valid: bit, in ready: bit }`，在调用方声明对应字段为 `out item: Packet`，例化时写 `slot[T = Packet]`。无需把 `Packet` 的字段搬进通用模块。反向字段也可以是具名数据。一个字段仍只产生一个物理引脚，不增加状态。见[完整队列](../experiments/stage125/public/queue/README.md)。
+例如在 `module slot[T: type]` 内声明 `interface Link { out item: T, out valid: bit, in ready: bit }`，在调用方声明对应字段为 `out item: Packet`，例化时写 `slot[T = Packet]`。无需把 `Packet` 的字段搬进通用模块。反向字段也可以是具名数据。一个字段仍只产生一个物理引脚，不增加状态。见[完整队列](../experiments/stage125/public/queue/README.md)及[带类型的流控组件](stage-126.md)。
 
 在组合块或 `sync` 的绑定区写 [`connect`](stage-116.md)，放在写口、`next` 和 `drive` 前。左端是本模块的 `sink` 或直接子实例的 `source`，右端相反。按字段名、方向、类型和位宽严格配对，不要求接口局部名或接口字段声明顺序相同。具名数据本身必须同名且递归布局相同，记录字段或枚举成员换序、数组维度改变会报 `E_TYPE`。示例中 `valid` 和 `data` 向右，`ready` 向左。不能再重复驱动任一接收脚。需要变宽、重排、掩码时用显式逐脚转换。对同型通道用[来源与事务检查](stage-118.md)核对交付语义。
+
+## 沿前和沿后验证
+
+把 `verify` 放在模块内所有硬件块之后。下例输出是输入延迟一拍的值，沿前比较上一拍的请求；若改为沿后检查，应直接比较本拍的 `req`。
+
+```xdl
+module receiver(in clk: clock, in rst: bit, in req: bit, out ack: bit) {
+    sync rising(clk) reset high(rst) {
+        reg accepted: bit = 0
+        next accepted = req
+        drive ack = accepted
+    }
+    verify rising(clk) before reset high(rst) {
+        assert saved: ack == past(req, 1)
+        assert reply: ack when req within 1
+        cover seen: req
+    }
+}
+```
+
+保存为 `receiver.xdl`。以下三拍依次复位、发起、应答。`--verify` 的激励每行只给出 `inputs`，不能混入 `expect`。
+
+```sh
+xdl receiver.xdl --verify --sim - <<'JSON'
+{"inputs":{"rst":1,"req":0}}
+{"inputs":{"rst":0,"req":1}}
+{"inputs":{"rst":0,"req":0}}
+JSON
+```
+
+两条断言均为 `bounded_pass`，覆盖项为 `covered`。把 `next accepted = req` 改成 `next accepted = 0` 再运行：首错在第 3 拍沿前，`saved` 读到 `ack=0`、`past(req, 1)=1`。
+
+- **采样。** `rising`、`falling` 或 `both` 与硬件域匹配。`before` 在提交前采样，`after` 在提交后采样。`reset high(rst)` 或 `reset low(rst_n)` 跟随该域的复位和释放，复位清除历史和待决检查。`reset none` 表示监测器不屏蔽复位。多时钟用 `--events` 传各时钟电平。
+- **条件。** 在 `reset` 声明后可依次写 `enable(run) cancel(flush) require(power)`，各自可省略，只读当前值。取消优先于暂停，清除历史和待决检查；暂停冻结历史与期限；使能时前提丢失记为假设失败。
+- **历史。** 规则中 `past(x, n)` 取同一块前 n 个有效样本的具名信号，n 为 1～4,096 的编译期常量。`stable(x)` 比较当前值与上一有效值。历史不足记为预热。
+- **检查。** `assert` 检查设计，`assume` 检查环境前提而不跳过其他断言，`cover` 记录命中。规则名在模块内唯一。`when` 触发，省略则每个有效样本都检查。`within N` 要求有触发条件，允许从触发当拍到随后 N 个有效样本内命中，N 为 0～4,096 的编译期常量，省略时只看当拍。一个应答可满足多个窗口，不保证逐笔交付。
+- **结果。** `--emit verification` 导出独立的[验证 IR](stage-127.md)，不增加交付电路。运行 `--verify` 时查看 JSON 中各条规则的状态、`first` 和 `replay`。断言或假设失败返回 1，未知或轨迹截断返回 2；未触发、取消和未覆盖可以返回 0，不能仅按退出码判定规则已经验证。
 
 ## 有符号硬件字
 
@@ -178,7 +253,7 @@ module polarity(in sample: sint[3], in gain: sint[2],
 
 - W 必须为正。`let bias: sint[3] = -4` 合法，4 或 −5 越界；一位补码只有 −1 和 0。负字面量不改变参数和位宽的自然数规则。仿真输入输出仍传非负位型。
 - `as_sint(u)`、`as_uint(s)` 等宽重解，不能隐式改变符号或位宽。要保留非负值，先在高位补零。定宽字比较与加减要求同宽同号。`+%`、`-%` 回绕，`+&` 的补码和多一位。
-- `slice`、`cat`、`repeat` 和 `pack` 返回 `uint`。跨存储边界时显式转换。详见[运算表、名称兼容和迁移](stage-104.md)与[签名及 IR 格式](stage-104-tools.md)。
+- `slice`、`cat`、`repeat` 和 `pack` 返回 `uint`。[RAM](storage.md#ram-端口与冲突) 可直接保存 `sint`；只有与无符号位串交接时才需要显式转换。详见[运算表、名称兼容和迁移](stage-104.md)与[签名及 IR 格式](stage-104-tools.md)。
 
 ## Rust 定宽位操作
 
@@ -354,4 +429,4 @@ inst b = Fifo2(clk = clk, rst = rst, valid_in = a.valid_out, data_in = a.data_ou
 
 ## 范围
 
-首轮对照之后已加入同域 RAM 和有握手的跨域队列。通用动态索引、有符号数、自动调度和完整四态语义仍待定义。现有[输出器](compiler-evaluation.md#第四阶段输出规划)支持两种 RTL、字级 RTLIL 和通用门网表，另有[二态本机仿真](native.md)。原型的 Python 实现不限制正式编译器的实现语言。
+开发版支持定长数组动态索引、有符号字、显式独立读写时钟和跨域队列。仍须显式设计状态更新、握手与调度；逐位未知值不等于完整的四态语义。现有[输出器](compiler-evaluation.md#第四阶段输出规划)支持两种 RTL、字级 RTLIL 和通用门网表。解释仿真和可选的 [LLVM ORC](stage-7d3.md) 共用同一 `xdl` 入口。
