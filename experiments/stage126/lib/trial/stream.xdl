@@ -1,0 +1,9 @@
+library stream {
+    export slot from "slot.xdl"
+    export fifo from "fifo.xdl"
+    export pipeline from "pipeline.xdl"
+    export merge from "merge.xdl"
+    export broadcast from "broadcast.xdl"
+    private stage from "stage.xdl"
+    private fifo_cell from "fifo_cell.xdl"
+}

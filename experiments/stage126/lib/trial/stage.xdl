@@ -1,0 +1,17 @@
+// Stop blocks admission, never the delivery of an already visible word.
+module stage[T: type](
+    in clk: clock, in rst: bit, in stop: bit, sink src: Link, source dst: Link
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: T = T.zero
+        let ready = !stop & (!full | dst.ready)
+        let push = ready & src.valid
+        next full = push | (full & !dst.ready)
+        next held = push ? src.data : held
+        drive src.ready = ready
+        drive dst.valid = full
+        drive dst.data = full ? held : T.zero
+    }
+}

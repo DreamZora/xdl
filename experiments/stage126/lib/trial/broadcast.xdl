@@ -1,0 +1,23 @@
+// Share one buffered word. Replace it only after both copies are delivered.
+module broadcast[T: type](
+    in clk: clock, in rst: bit, sink src: Link, source a: Link, source b: Link
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg pending_a: bit = 0
+        reg pending_b: bit = 0
+        reg held: T = T.zero
+        let wait_a = pending_a & !a.ready
+        let wait_b = pending_b & !b.ready
+        let ready = !wait_a & !wait_b
+        let push = ready & src.valid
+        next pending_a = wait_a | push
+        next pending_b = wait_b | push
+        next held = push ? src.data : held
+        drive src.ready = ready
+        drive a.valid = pending_a
+        drive b.valid = pending_b
+        drive a.data = pending_a ? held : T.zero
+        drive b.data = pending_b ? held : T.zero
+    }
+}

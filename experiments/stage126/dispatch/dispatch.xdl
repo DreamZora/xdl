@@ -1,0 +1,31 @@
+import trial.stream
+
+// Arbitrate maintenance and service commands, then deliver to actuation and audit.
+module dispatch[W: pos = 5, D: pos = 3, N: pos = 2](
+    in clk: clock, in rst: bit, in stop: uint[N],
+    sink service: Link, sink maintenance: Link,
+    source apply: Link, source audit: Link,
+    out from_maintenance: bit, out used: uint[$uint_bits(D)]
+) {
+    enum Opcode { Hold, Arm, Send }
+    struct Job { op: Opcode, tag: uint[3], delta: sint[W] }
+    interface Link { out data: Job, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst select = stream.merge[T = Job](clk = clk, rst = rst)
+        inst buffer = stream.slot[T = Job](clk = clk, rst = rst)
+        inst queue = stream.fifo[T = Job, D = D](clk = clk, rst = rst)
+        inst path = stream.pipeline[T = Job, N = N](clk = clk, rst = rst, stop = stop)
+        inst fork = stream.broadcast[T = Job](clk = clk, rst = rst)
+        connect service -> select.a
+        connect maintenance -> select.b
+        connect select.dst -> buffer.src
+        connect buffer.dst -> queue.src
+        connect queue.dst -> path.src
+        connect path.dst -> fork.src
+        connect fork.a -> apply
+        connect fork.b -> audit
+        drive from_maintenance = select.source_b
+        drive used = queue.used
+    }
+}
