@@ -1,0 +1,396 @@
+{
+  "cases": {
+    "page-1-32": {
+      "checks": 25,
+      "costs": {
+        "gates": {
+          "combinational": 39,
+          "depth": 5,
+          "flops": 64
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 5,
+          "flops": 64
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 64
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 64
+        }
+      },
+      "cycles": 13,
+      "fault": {
+        "actual": 0,
+        "expected": 255,
+        "phase": "after",
+        "sample": 3,
+        "signal": "q"
+      }
+    },
+    "page-1-8": {
+      "checks": 25,
+      "costs": {
+        "gates": {
+          "combinational": 15,
+          "depth": 5,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 7,
+          "depth": 5,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 6,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "cycles": 13,
+      "fault": {
+        "actual": 0,
+        "expected": 255,
+        "phase": "after",
+        "sample": 3,
+        "signal": "q"
+      }
+    },
+    "page-14-24": {
+      "checks": 97,
+      "costs": {
+        "gates": {
+          "combinational": 180,
+          "depth": 9,
+          "flops": 144
+        },
+        "rtlil": {
+          "combinational": 132,
+          "depth": 8,
+          "flops": 144
+        },
+        "sv": {
+          "combinational": 132,
+          "depth": 8,
+          "flops": 144
+        },
+        "v": {
+          "combinational": 132,
+          "depth": 8,
+          "flops": 144
+        }
+      },
+      "cycles": 49,
+      "fault": {
+        "actual": 0,
+        "expected": 65531,
+        "phase": "after",
+        "sample": 7,
+        "signal": "q"
+      }
+    },
+    "page-6-24": {
+      "checks": 31,
+      "costs": {
+        "gates": {
+          "combinational": 28,
+          "depth": 3,
+          "flops": 72
+        },
+        "rtlil": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 72
+        },
+        "sv": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 72
+        },
+        "v": {
+          "combinational": 29,
+          "depth": 3,
+          "flops": 72
+        }
+      },
+      "cycles": 16,
+      "fault": {
+        "actual": 0,
+        "expected": 16777214,
+        "phase": "after",
+        "sample": 4,
+        "signal": "q"
+      }
+    },
+    "page-9-32": {
+      "checks": 53,
+      "costs": {
+        "gates": {
+          "combinational": 137,
+          "depth": 8,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 104,
+          "depth": 7,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 104,
+          "depth": 7,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 104,
+          "depth": 7,
+          "flops": 128
+        }
+      },
+      "cycles": 27,
+      "fault": {
+        "actual": 0,
+        "expected": 253,
+        "phase": "after",
+        "sample": 5,
+        "signal": "q"
+      }
+    },
+    "uart-ceil-13-4": {
+      "checks": 537,
+      "costs": {
+        "gates": {
+          "combinational": 81,
+          "depth": 14,
+          "flops": 33
+        },
+        "rtlil": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "sv": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "v": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        }
+      },
+      "cycles": 269,
+      "fault": {
+        "actual": 0,
+        "expected": 1,
+        "phase": "after",
+        "sample": 39,
+        "signal": "tx"
+      }
+    },
+    "uart-exact-12-4": {
+      "checks": 409,
+      "costs": {
+        "gates": {
+          "combinational": 81,
+          "depth": 14,
+          "flops": 33
+        },
+        "rtlil": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "sv": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "v": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        }
+      },
+      "cycles": 205,
+      "fault": {
+        "actual": 0,
+        "expected": 1,
+        "phase": "after",
+        "sample": 30,
+        "signal": "tx"
+      }
+    },
+    "uart-exact-5-5": {
+      "checks": 153,
+      "costs": {
+        "gates": {
+          "combinational": 77,
+          "depth": 14,
+          "flops": 32
+        },
+        "rtlil": {
+          "combinational": 75,
+          "depth": 14,
+          "flops": 32
+        },
+        "sv": {
+          "combinational": 75,
+          "depth": 14,
+          "flops": 32
+        },
+        "v": {
+          "combinational": 75,
+          "depth": 14,
+          "flops": 32
+        }
+      },
+      "cycles": 77,
+      "fault": {
+        "actual": 0,
+        "expected": 1,
+        "phase": "after",
+        "sample": 12,
+        "signal": "ready_in"
+      }
+    },
+    "uart-exact-80-10": {
+      "checks": 1049,
+      "costs": {
+        "gates": {
+          "combinational": 85,
+          "depth": 14,
+          "flops": 34
+        },
+        "rtlil": {
+          "combinational": 83,
+          "depth": 14,
+          "flops": 34
+        },
+        "sv": {
+          "combinational": 83,
+          "depth": 14,
+          "flops": 34
+        },
+        "v": {
+          "combinational": 83,
+          "depth": 14,
+          "flops": 34
+        }
+      },
+      "cycles": 525,
+      "fault": {
+        "actual": 0,
+        "expected": 1,
+        "phase": "after",
+        "sample": 75,
+        "signal": "tx"
+      }
+    },
+    "uart-floor-13-4": {
+      "checks": 409,
+      "costs": {
+        "gates": {
+          "combinational": 81,
+          "depth": 14,
+          "flops": 33
+        },
+        "rtlil": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "sv": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        },
+        "v": {
+          "combinational": 79,
+          "depth": 14,
+          "flops": 33
+        }
+      },
+      "cycles": 205,
+      "fault": {
+        "actual": 0,
+        "expected": 1,
+        "phase": "after",
+        "sample": 30,
+        "signal": "tx"
+      }
+    }
+  },
+  "diagnostics": {
+    "empty-page": {
+      "code": "E_PARAM",
+      "message": "expected positive N, got 0 (default 9) in Page {}",
+      "primary": {
+        "column": 13,
+        "end_column": 14,
+        "file": "Page.xdl",
+        "line": 1
+      }
+    },
+    "extra-tail": {
+      "code": "E_CONSTRAINT",
+      "message": "W * (ROWS - 1) < 8 * N failed (96 < 72) in Page {\"N\": 9, \"ROWS\": 4, \"W\": 32}",
+      "primary": {
+        "column": 27,
+        "end_column": 32,
+        "file": "Page.xdl",
+        "line": 4
+      }
+    },
+    "incomplete-byte": {
+      "code": "E_DIV",
+      "message": "expected exact division, got 31 / 8. Use $floor_div or $ceil_div to round explicitly in Page {\"N\": 9, \"W\": 31}",
+      "primary": {
+        "column": 72,
+        "end_column": 73,
+        "file": "Page.xdl",
+        "line": 2
+      }
+    },
+    "missing-tail": {
+      "code": "E_CONSTRAINT",
+      "message": "W * ROWS >= 8 * N failed (64 >= 72) in Page {\"N\": 9, \"ROWS\": 2, \"W\": 32}",
+      "primary": {
+        "column": 3,
+        "end_column": 8,
+        "file": "Page.xdl",
+        "line": 4
+      }
+    },
+    "partial-frame": {
+      "code": "E_DIV",
+      "message": "expected exact division, got 13 / 4. Use $floor_div or $ceil_div to round explicitly in UartTx {\"BAUD\": 4, \"CLK_HZ\": 13}",
+      "primary": {
+        "column": 24,
+        "end_column": 25,
+        "file": "UartTx.xdl",
+        "line": 6
+      }
+    },
+    "zero-frame": {
+      "code": "E_CONSTRAINT",
+      "message": "CLK_HZ >= BAUD failed (3 >= 4) in UartTx {\"BAUD\": 4, \"CLK_HZ\": 3}",
+      "primary": {
+        "column": 3,
+        "end_column": 8,
+        "file": "UartTx.xdl",
+        "line": 5
+      }
+    }
+  }
+}
