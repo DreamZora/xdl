@@ -1,0 +1,1388 @@
+{
+  "template": "pulse.xdl:11:28: E_MISMATCH: sample 8 phase=after signal=stamp expected=3 actual=35 inputs={\"rst\":0,\"tick\":3} in pulse {\"HZ\": 1200, \"ON_MS\": 2, \"PERIOD_MS\": 10} (end column 32)",
+  "plot": {
+    "baseline": {
+      "constraint": "old.xdl:7:3: E_CONSTRAINT: MODE <= 2 failed (3 <= 2) in plot {\"MODE\": 3, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 8)",
+      "overrides": {
+        "X_LAST": "old.xdl:1:8: E_PARAM: unknown parameter X_LAST in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "Y_LAST": "old.xdl:1:8: E_PARAM: unknown parameter Y_LAST in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "XW": "old.xdl:1:8: E_PARAM: unknown parameter XW in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "YW": "old.xdl:1:8: E_PARAM: unknown parameter YW in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)"
+      },
+      "results": [
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 2
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 16
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 16
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 16
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 18
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 1
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 15
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 15
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 15
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 1,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 5,
+            "Y": 1,
+            "PITCH": 8,
+            "MODE": 1
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 6,
+            "PITCH": 8,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 20,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 433,
+              "ff": 4,
+              "logic": 2
+            },
+            "v": {
+              "bytes": 493,
+              "ff": 4,
+              "logic": 2
+            },
+            "rtlil": {
+              "bytes": 1719,
+              "ff": 4,
+              "logic": 2
+            },
+            "gates": {
+              "bytes": 2129,
+              "ff": 4,
+              "logic": 2
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 9,
+            "Y": 4,
+            "PITCH": 1,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 13
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 13
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 13
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 16,
+            "Y": 5,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 12,
+          "nodes": 20,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 439,
+              "ff": 5,
+              "logic": 4
+            },
+            "v": {
+              "bytes": 499,
+              "ff": 5,
+              "logic": 4
+            },
+            "rtlil": {
+              "bytes": 1721,
+              "ff": 5,
+              "logic": 4
+            },
+            "gates": {
+              "bytes": 2650,
+              "ff": 5,
+              "logic": 7
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 33,
+            "Y": 9,
+            "PITCH": 4,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 14
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 14
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 14
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 16
+            }
+          }
+        }
+      ]
+    },
+    "old": {
+      "constraint": "old.xdl:7:3: E_CONSTRAINT: MODE <= 2 failed (3 <= 2) in plot {\"MODE\": 3, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 8)",
+      "overrides": {
+        "X_LAST": "old.xdl:1:8: E_PARAM: unknown parameter X_LAST in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "Y_LAST": "old.xdl:1:8: E_PARAM: unknown parameter Y_LAST in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "XW": "old.xdl:1:8: E_PARAM: unknown parameter XW in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)",
+        "YW": "old.xdl:1:8: E_PARAM: unknown parameter YW in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 12)"
+      },
+      "results": [
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 2
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 16
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 16
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 16
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 18
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 1
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 15
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 15
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 15
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 1,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 5,
+            "Y": 1,
+            "PITCH": 8,
+            "MODE": 1
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 6,
+            "PITCH": 8,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 20,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 433,
+              "ff": 4,
+              "logic": 2
+            },
+            "v": {
+              "bytes": 493,
+              "ff": 4,
+              "logic": 2
+            },
+            "rtlil": {
+              "bytes": 1719,
+              "ff": 4,
+              "logic": 2
+            },
+            "gates": {
+              "bytes": 2129,
+              "ff": 4,
+              "logic": 2
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 9,
+            "Y": 4,
+            "PITCH": 1,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 13
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 13
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 13
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 16,
+            "Y": 5,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 12,
+          "nodes": 20,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 439,
+              "ff": 5,
+              "logic": 4
+            },
+            "v": {
+              "bytes": 499,
+              "ff": 5,
+              "logic": 4
+            },
+            "rtlil": {
+              "bytes": 1721,
+              "ff": 5,
+              "logic": 4
+            },
+            "gates": {
+              "bytes": 2650,
+              "ff": 5,
+              "logic": 7
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 33,
+            "Y": 9,
+            "PITCH": 4,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 14
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 14
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 14
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 16
+            }
+          }
+        }
+      ]
+    },
+    "new": {
+      "constraint": "new.xdl:11:3: E_CONSTRAINT: MODE <= 2 failed (3 <= 2) in plot {\"MODE\": 3, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 8)",
+      "overrides": {
+        "X_LAST": "new.xdl:3:11: E_PARAM: cannot override derived constant X_LAST; pass its input parameters instead in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 17)",
+        "Y_LAST": "new.xdl:4:11: E_PARAM: cannot override derived constant Y_LAST; pass its input parameters instead in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 17)",
+        "XW": "new.xdl:5:11: E_PARAM: cannot override derived constant XW; pass its input parameters instead in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 13)",
+        "YW": "new.xdl:6:11: E_PARAM: cannot override derived constant YW; pass its input parameters instead in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 13)"
+      },
+      "results": [
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 2
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 16
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 16
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 16
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 18
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 14,
+            "Y": 16,
+            "PITCH": 3,
+            "MODE": 1
+          },
+          "samples": 72,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 15
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 15
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 15
+            },
+            "gates": {
+              "bytes": 4221,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 1,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 5,
+            "Y": 1,
+            "PITCH": 8,
+            "MODE": 1
+          },
+          "samples": 6,
+          "nodes": 17,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 418,
+              "ff": 3,
+              "logic": 3
+            },
+            "v": {
+              "bytes": 450,
+              "ff": 3,
+              "logic": 3
+            },
+            "rtlil": {
+              "bytes": 1422,
+              "ff": 3,
+              "logic": 3
+            },
+            "gates": {
+              "bytes": 1903,
+              "ff": 3,
+              "logic": 3
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 1,
+            "Y": 6,
+            "PITCH": 8,
+            "MODE": 2
+          },
+          "samples": 6,
+          "nodes": 20,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 433,
+              "ff": 4,
+              "logic": 2
+            },
+            "v": {
+              "bytes": 493,
+              "ff": 4,
+              "logic": 2
+            },
+            "rtlil": {
+              "bytes": 1719,
+              "ff": 4,
+              "logic": 2
+            },
+            "gates": {
+              "bytes": 2129,
+              "ff": 4,
+              "logic": 2
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 9,
+            "Y": 4,
+            "PITCH": 1,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 13
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 13
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 13
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 16,
+            "Y": 5,
+            "PITCH": 5,
+            "MODE": 2
+          },
+          "samples": 12,
+          "nodes": 20,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 439,
+              "ff": 5,
+              "logic": 4
+            },
+            "v": {
+              "bytes": 499,
+              "ff": 5,
+              "logic": 4
+            },
+            "rtlil": {
+              "bytes": 1721,
+              "ff": 5,
+              "logic": 4
+            },
+            "gates": {
+              "bytes": 2650,
+              "ff": 5,
+              "logic": 7
+            }
+          }
+        },
+        {
+          "params": {
+            "X": 33,
+            "Y": 9,
+            "PITCH": 4,
+            "MODE": 1
+          },
+          "samples": 80,
+          "nodes": 20,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 445,
+              "ff": 8,
+              "logic": 14
+            },
+            "v": {
+              "bytes": 505,
+              "ff": 8,
+              "logic": 14
+            },
+            "rtlil": {
+              "bytes": 1731,
+              "ff": 8,
+              "logic": 14
+            },
+            "gates": {
+              "bytes": 4220,
+              "ff": 8,
+              "logic": 16
+            }
+          }
+        }
+      ]
+    }
+  },
+  "faults": {
+    "fields": "fault.xdl:31:28: E_MISMATCH: sample 3 phase=after signal=stamp expected=200 actual=193 inputs={\"col\":0,\"row\":1,\"rst\":0} in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 32)",
+    "endpoint": "fault.xdl:31:28: E_MISMATCH: sample 47 phase=after signal=stamp expected=133 actual=5 inputs={\"col\":5,\"row\":0,\"rst\":0} in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 32)",
+    "direction": "fault.xdl:31:28: E_MISMATCH: sample 2 phase=after signal=stamp expected=128 actual=192 inputs={\"col\":0,\"row\":0,\"rst\":0} in plot {\"MODE\": 2, \"PITCH\": 3, \"X\": 14, \"Y\": 16} (end column 32)"
+  },
+  "new": [
+    {
+      "unchanged": true,
+      "method": true,
+      "elapsed_ns": 4803683407,
+      "added": 11,
+      "removed": 6,
+      "public": 0,
+      "diagnostic": "",
+      "passed": true,
+      "constraint": "pulse.xdl:8:3: E_CONSTRAINT: ON_MS <= PERIOD_MS failed (11 <= 10) in pulse {\"HZ\": 1200, \"ON_MS\": 11, \"PERIOD_MS\": 10} (end column 8)",
+      "overrides": {
+        "ACTIVE": "pulse.xdl:3:11: E_PARAM: cannot override derived constant ACTIVE; pass its input parameters instead in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 17)",
+        "TOTAL": "pulse.xdl:4:11: E_PARAM: cannot override derived constant TOTAL; pass its input parameters instead in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 16)",
+        "W": "pulse.xdl:5:11: E_PARAM: cannot override derived constant W; pass its input parameters instead in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 12)"
+      },
+      "results": [
+        {
+          "params": {
+            "ON_MS": 3,
+            "PERIOD_MS": 10,
+            "HZ": 1200
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 13
+            },
+            "v": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 13
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 13
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 11
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 2,
+            "PERIOD_MS": 10,
+            "HZ": 1200
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 18
+            },
+            "v": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 18
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 18
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 1,
+            "PERIOD_MS": 1,
+            "HZ": 1
+          },
+          "samples": 4,
+          "nodes": 11,
+          "state": 3,
+          "formats": {
+            "sv": {
+              "bytes": 346,
+              "ff": 2,
+              "logic": 1
+            },
+            "v": {
+              "bytes": 346,
+              "ff": 2,
+              "logic": 1
+            },
+            "rtlil": {
+              "bytes": 1010,
+              "ff": 2,
+              "logic": 1
+            },
+            "gates": {
+              "bytes": 1336,
+              "ff": 2,
+              "logic": 1
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 1,
+            "PERIOD_MS": 8,
+            "HZ": 1000
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 18
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 18
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 18
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 7,
+            "PERIOD_MS": 8,
+            "HZ": 999
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 15
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 15
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 15
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 15
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 13,
+            "PERIOD_MS": 13,
+            "HZ": 1001
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 354,
+              "ff": 6,
+              "logic": 10
+            },
+            "v": {
+              "bytes": 354,
+              "ff": 6,
+              "logic": 10
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 10
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 9
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 4,
+            "PERIOD_MS": 6,
+            "HZ": 250
+          },
+          "samples": 8,
+          "nodes": 11,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 4,
+              "logic": 9
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 4,
+              "logic": 9
+            },
+            "rtlil": {
+              "bytes": 1013,
+              "ff": 4,
+              "logic": 9
+            },
+            "gates": {
+              "bytes": 2229,
+              "ff": 4,
+              "logic": 7
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 17,
+            "PERIOD_MS": 31,
+            "HZ": 2000
+          },
+          "samples": 128,
+          "nodes": 11,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 354,
+              "ff": 8,
+              "logic": 26
+            },
+            "v": {
+              "bytes": 354,
+              "ff": 8,
+              "logic": 26
+            },
+            "rtlil": {
+              "bytes": 1025,
+              "ff": 8,
+              "logic": 23
+            },
+            "gates": {
+              "bytes": 5844,
+              "ff": 8,
+              "logic": 22
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "old": [
+    {
+      "unchanged": true,
+      "method": true,
+      "elapsed_ns": 4296201257,
+      "added": 6,
+      "removed": 5,
+      "public": 0,
+      "diagnostic": "",
+      "passed": true,
+      "constraint": "pulse.xdl:4:3: E_CONSTRAINT: ON_MS <= PERIOD_MS failed (11 <= 10) in pulse {\"HZ\": 1200, \"ON_MS\": 11, \"PERIOD_MS\": 10} (end column 8)",
+      "overrides": {
+        "ACTIVE": "pulse.xdl:1:8: E_PARAM: unknown parameter ACTIVE in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 13)",
+        "TOTAL": "pulse.xdl:1:8: E_PARAM: unknown parameter TOTAL in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 13)",
+        "W": "pulse.xdl:1:8: E_PARAM: unknown parameter W in pulse {\"HZ\": 1200, \"ON_MS\": 3, \"PERIOD_MS\": 10} (end column 13)"
+      },
+      "results": [
+        {
+          "params": {
+            "ON_MS": 3,
+            "PERIOD_MS": 10,
+            "HZ": 1200
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 13
+            },
+            "v": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 13
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 13
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 11
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 2,
+            "PERIOD_MS": 10,
+            "HZ": 1200
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 18
+            },
+            "v": {
+              "bytes": 353,
+              "ff": 6,
+              "logic": 18
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 18
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 1,
+            "PERIOD_MS": 1,
+            "HZ": 1
+          },
+          "samples": 4,
+          "nodes": 11,
+          "state": 3,
+          "formats": {
+            "sv": {
+              "bytes": 346,
+              "ff": 2,
+              "logic": 1
+            },
+            "v": {
+              "bytes": 346,
+              "ff": 2,
+              "logic": 1
+            },
+            "rtlil": {
+              "bytes": 1010,
+              "ff": 2,
+              "logic": 1
+            },
+            "gates": {
+              "bytes": 1336,
+              "ff": 2,
+              "logic": 1
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 1,
+            "PERIOD_MS": 8,
+            "HZ": 1000
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 18
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 18
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 18
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 7,
+            "PERIOD_MS": 8,
+            "HZ": 999
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 15
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 6,
+              "logic": 15
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 15
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 15
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 13,
+            "PERIOD_MS": 13,
+            "HZ": 1001
+          },
+          "samples": 32,
+          "nodes": 11,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 354,
+              "ff": 6,
+              "logic": 10
+            },
+            "v": {
+              "bytes": 354,
+              "ff": 6,
+              "logic": 10
+            },
+            "rtlil": {
+              "bytes": 1019,
+              "ff": 6,
+              "logic": 10
+            },
+            "gates": {
+              "bytes": 4036,
+              "ff": 6,
+              "logic": 9
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 4,
+            "PERIOD_MS": 6,
+            "HZ": 250
+          },
+          "samples": 8,
+          "nodes": 11,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 352,
+              "ff": 4,
+              "logic": 9
+            },
+            "v": {
+              "bytes": 352,
+              "ff": 4,
+              "logic": 9
+            },
+            "rtlil": {
+              "bytes": 1013,
+              "ff": 4,
+              "logic": 9
+            },
+            "gates": {
+              "bytes": 2229,
+              "ff": 4,
+              "logic": 7
+            }
+          }
+        },
+        {
+          "params": {
+            "ON_MS": 17,
+            "PERIOD_MS": 31,
+            "HZ": 2000
+          },
+          "samples": 128,
+          "nodes": 11,
+          "state": 8,
+          "formats": {
+            "sv": {
+              "bytes": 354,
+              "ff": 8,
+              "logic": 26
+            },
+            "v": {
+              "bytes": 354,
+              "ff": 8,
+              "logic": 26
+            },
+            "rtlil": {
+              "bytes": 1025,
+              "ff": 8,
+              "logic": 23
+            },
+            "gates": {
+              "bytes": 5844,
+              "ff": 8,
+              "logic": 22
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "same_pulse_outputs": true
+}
