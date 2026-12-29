@@ -1,0 +1,36 @@
+// A line flush drops both stages even while the sensor is paused.
+module line_scan(
+    in clk: clock, in rst: bit, in run: bit, in flush: bit,
+    in good: bit, in code: uint[5],
+    out valid: bit, out pixel: uint[5]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seen: bit = 0
+        reg active: bit = 0
+        reg captured: uint[5] = 0
+        reg aligned: uint[5] = 0
+
+        next seen = flush ? 0 : (run ? good : seen)
+        next active = flush ? 0 : (run ? seen : active)
+        next captured = flush ? 0 : (run ? (good ? code : 0) : captured)
+        next aligned = flush ? 0 : (run ? captured : aligned)
+
+        drive valid = active
+        drive pixel = active ? aligned : 0
+    }
+
+    verify rising(clk) before reset high(rst) cancel(flush) {
+        assert held: stable(pixel) & stable(valid) when !past(run, 1)
+        assert blank: valid | (pixel == 0)
+    }
+    verify rising(clk) before reset high(rst) enable(run) cancel(flush) {
+        assert alignment: pixel == past(code, 2) when past(good, 2)
+        assert strobe: valid == past(good, 2)
+        cover burst: good & valid
+    }
+    verify rising(clk) after reset high(rst) enable(run) cancel(flush) {
+        // 31 is the sensor's disconnected code.
+        assume connected: code < 31 when good
+        assert capture: captured == code when good
+    }
+}

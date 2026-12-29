@@ -21,6 +21,7 @@ mod instances;
 mod layout_order;
 mod lists;
 mod memory;
+mod verification;
 #[cfg(feature = "word-ops")]
 mod word_ops;
 
@@ -50,7 +51,9 @@ pub fn build(
     #[cfg(feature = "interfaces")]
     let module = linked.as_deref().unwrap_or(module);
     let unverified = b.unverified;
-    let (design, constants, _) = b.finish(module, &module.name.text, &BTreeMap::new())?;
+    let Checked {
+        design, constants, ..
+    } = b.finish(module, &module.name.text, &BTreeMap::new())?;
     Ok((design, constants, unverified))
 }
 
@@ -64,6 +67,12 @@ pub(crate) struct Arguments {
 
 #[cfg(feature = "named-data")]
 pub(crate) type Payloads = BTreeMap<String, crate::ir::SharedLayout>;
+pub(crate) struct Checked {
+    pub design: Design,
+    pub constants: BTreeMap<String, BigUint>,
+    pub eval_cost: constant::Cost,
+    pub verification: Vec<crate::verification::Block>,
+}
 
 pub(crate) struct Builder {
     #[cfg(feature = "named-data")]
@@ -433,10 +442,17 @@ impl Builder {
         m: &Module,
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
-    ) -> Result<(Design, BTreeMap<String, BigUint>, constant::Cost)> {
-        self.body(m, path, children)
+    ) -> Result<Checked> {
+        let verification = self
+            .body(m, path, children)
+            .and_then(|()| self.verification(&m.verification))
             .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
-        Ok((self.design, self.constants, self.meter.cost()))
+        Ok(Checked {
+            design: self.design,
+            constants: self.constants,
+            eval_cost: self.meter.cost(),
+            verification,
+        })
     }
 
     fn body(

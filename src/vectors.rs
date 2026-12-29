@@ -676,6 +676,42 @@ fn replay_events<const STRUCTURED: bool>(
     )
 }
 
+pub fn verify(
+    build: &xdl::project::Build,
+    reader: impl BufRead,
+    events: bool,
+    orc: bool,
+) -> Result<Value> {
+    use xdl::verification::Sampling;
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Stimulus {
+        inputs: Pins,
+    }
+    let stream = Stream::<false> {
+        design: &build.root().design,
+        kind: if events { "event" } else { "sample" },
+    };
+    let mode = match (events, orc) {
+        (true, true) => {
+            return Err(Error::new(
+                stream.design.at,
+                "E_TARGET",
+                "ORC does not support explicit clock events",
+            ))
+        }
+        (true, false) => Sampling::Events,
+        (false, false) => Sampling::Sim,
+        (false, true) => Sampling::Orc,
+    };
+    let inputs = reader.lines().enumerate().map(|(i, line)| {
+        stream
+            .decode::<Stimulus>(i + 1, line)
+            .map(|row| row.inputs.0)
+    });
+    build.verify_vectors(mode, inputs)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

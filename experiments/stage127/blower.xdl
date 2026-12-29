@@ -1,0 +1,26 @@
+// Precharge for one enabled period, then keep spinning until inhibited.
+module blower(
+    in clk: clock, in rst: bit, in tick: bit, in stop: bit, in power: bit, in hot: bit,
+    out precharge: bit, out fan: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg spinning: bit = 0
+        let inhibit = stop | !power
+
+        next pending = inhibit ? 0 : (tick ? hot : pending)
+        next spinning = inhibit ? 0 : (tick ? (spinning | pending) : spinning)
+
+        drive precharge = !inhibit & pending & !spinning
+        drive fan = !inhibit & spinning
+    }
+
+    verify rising(clk) before reset high(rst) enable(tick | !power) cancel(stop) require(power) {
+        assert spinup: fan when hot within 2
+        cover already_running: fan & hot
+    }
+    verify rising(clk) before reset high(rst) {
+        assert interlock: !(fan & precharge)
+        assert off: !(fan | precharge) when inhibit
+    }
+}

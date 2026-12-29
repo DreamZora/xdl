@@ -96,6 +96,7 @@ pub struct Definition {
     expanded: Option<Box<Module>>,
     pub(crate) graph: Arc<DefinitionIr>,
     pub(crate) constants: Params,
+    pub(crate) verification: Vec<crate::verification::Block>,
     pub(crate) unverified: bool,
     pub(crate) forward: bool,
     /// Local and transitive users of a shared synchronous-release chain.
@@ -1030,7 +1031,12 @@ impl Walk<'_> {
         #[cfg(feature = "interfaces")]
         let m = connected.as_deref().unwrap_or(m);
         let unverified = builder.unverified;
-        let (design, constants, eval_cost) = builder.finish(m, &frame.path, &children)?;
+        let crate::elab::Checked {
+            design,
+            constants,
+            eval_cost,
+            verification,
+        } = builder.finish(m, &frame.path, &children)?;
         #[cfg(feature = "named-data")]
         let (design, port_templates) = {
             let mut design = design;
@@ -1073,6 +1079,7 @@ impl Walk<'_> {
                 graph: Arc::new(DefinitionIr { design }),
                 unverified,
                 constants,
+                verification,
                 forward,
                 release_domains,
                 simulation: OnceLock::new(),
