@@ -1,0 +1,23 @@
+import trial.streams
+
+// A one-bit backpressured link. Both sides run on the same clock.
+module serial_loop[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[W], in last_in: bit, in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W],
+    out count_out: uint[bits(W)], out last_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst tx = streams.gearbox[I = W, O = 1](
+            clk = clk, rst = rst, valid_in = valid_in, data_in = data_in,
+            last_in = last_in, ready_out = rx.ready_in)
+        inst rx = streams.gearbox[I = 1, O = W](
+            clk = clk, rst = rst, valid_in = tx.valid_out, data_in = tx.data_out,
+            last_in = tx.last_out, ready_out = ready_out)
+        drive ready_in = tx.ready_in
+        drive valid_out = rx.valid_out
+        drive data_out = rx.data_out
+        drive count_out = rx.count_out
+        drive last_out = rx.last_out
+    }
+}

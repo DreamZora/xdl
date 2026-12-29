@@ -1,0 +1,45 @@
+// Every input beat contributes I bits, least significant bit first.
+// Frames never share an output beat. Count only the low count_out bits.
+module gearbox[I: pos = 3, O: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[I], in last_in: bit, in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[O],
+    out count_out: uint[bits(O)], out last_out: bit
+)
+  @verified(I == 1, O == 1) @verified(I == 1, O == 8) @verified(I == 8, O == 1)
+  @verified(I == 3, O == 8) @verified(I == 8, O == 3) @verified(I == 5, O == 7)
+  @verified(I == 17, O == 5) @verified(I == 65, O == 9) @verified(I == 7, O == 65) {
+    const CAP = I + O - 1
+    sync rising(clk) reset high(rst) {
+        reg buffer: uint[CAP] = 0
+        reg used: uint[bits(CAP)] = 0
+        reg ending: bit = 0
+
+        let full_word = used >= O
+        let valid = full_word | ending
+        let final_word = ending & (used <= O)
+        let pop = valid & ready_out
+        let left = pop ? (full_word ? used -% O : 0) : used
+        let ready = (left < O) & (!ending | (final_word & pop))
+        let push = valid_in & ready
+
+        // Bits above 'used' stay zero. Shift once on delivery and append
+        // at 'left', even when accepting the next frame on the same edge.
+        let kept = pop ? shr(buffer, O) : buffer
+        if O == 1 {
+            let appended = data_in
+        } else {
+            let pad: uint[O - 1] = 0
+            let appended = kept | shl(cat(pad, data_in), left)
+        }
+        next buffer = push ? appended : kept
+        next used = push ? left +% I : left
+        next ending = push ? last_in : (ending & !(pop & final_word))
+
+        drive ready_in = ready
+        drive valid_out = valid
+        drive data_out = valid ? slice(buffer, O - 1, 0) : 0
+        drive count_out = valid ? (full_word ? O : slice(used, bits(O) - 1, 0)) : 0
+        drive last_out = valid & final_word
+    }
+}

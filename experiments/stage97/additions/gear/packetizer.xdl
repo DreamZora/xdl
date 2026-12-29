@@ -1,0 +1,20 @@
+import trial.streams
+
+// For example, pack a frame of 3-bit samples onto an 8-bit output bus.
+module packetizer[I: pos = 3, O: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[I], in last_in: bit, in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[O],
+    out count_out: uint[bits(O)], out last_out: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst packer = streams.gearbox[I = I, O = O](
+            clk = clk, rst = rst, valid_in = valid_in, data_in = data_in,
+            last_in = last_in, ready_out = ready_out)
+        drive ready_in = packer.ready_in
+        drive valid_out = packer.valid_out
+        drive data_out = packer.data_out
+        drive count_out = packer.count_out
+        drive last_out = packer.last_out
+    }
+}
