@@ -1,7 +1,8 @@
 import demo.service
 
 module collector[N: pos = 5, W: pos = 8, P: pos = 2](
-    in clk: clock, in rst: bit, in online: bit, in requests: uint[N], in words: uint[N * W], in ready: bit,
+    in clk: clock, in rst: bit, in online: bit,
+    in requests: uint[N], in words: uint[N * W], in ready: bit,
     out winner: uint[N], out offered: bit, out taken: uint[N], out payload: uint[W]
 ) {
     sync rising(clk) reset high(rst) {
@@ -9,11 +10,11 @@ module collector[N: pos = 5, W: pos = 8, P: pos = 2](
             clk = clk, rst = rst, online = online, requests = requests, ready = ready)
         for i in N {
             let data[i] = slice(words, (i + 1) * W - 1, i * W)
-            let selected[i] = bit_at(mux.winner, i) ? data[i] : 0
+            let selected[i] = bit_at(mux.winner, i)
             if i == 0 {
-                let merged[i] = selected[i]
+                let merged[i] = selected[i] ? data[i] : 0
             } else {
-                let merged[i] = selected[i] | merged[i - 1]
+                let merged[i] = selected[i] ? data[i] : merged[i - 1]
             }
         }
         drive winner = mux.winner

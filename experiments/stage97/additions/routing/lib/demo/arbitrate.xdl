@@ -1,24 +1,37 @@
 // P=1 fixed low-first, P=2 rotate on delivery. Sources hold until acknowledged.
-// No data storage: the caller routes payload using winner and consumes on taken.
+// Drive online low during reset. A pause hides all grants and preserves selection.
 module arbitrate[N: pos = 5, P: pos = 2](
     in clk: clock, in rst: bit, in online: bit, in requests: uint[N], in ready: bit,
     out winner: uint[N], out offered: bit, out taken: uint[N]
-) where P <= 2 {
+) where P <= 2
+  @verified(N == 1) @verified(N == 2) @verified(N == 3)
+  @verified(N == 5) @verified(N == 9) {
     sync rising(clk) reset high(rst) {
         reg preferred: uint[N] = 0
         let zeros: uint[N] = 0
-        let first = requests & preferred
-        let candidates = first != 0 ? first : requests
-        let chosen = candidates & (zeros -% candidates)
-        // Inclusive on a stall: retain the winner despite new lower requests.
-        let inclusive = zeros -% chosen
-        if P == 1 {
-            let following = zeros
-        } else {
-            let following = inclusive ^ chosen
-        }
         let valid = online & (requests != 0)
-        next preferred = valid ? (ready ? following : inclusive) : preferred
+        if N == 1 {
+            let chosen = requests
+            let new_mask = zeros
+        } else {
+            let first = requests & preferred
+            let candidates = first != 0 ? first : requests
+            let opposite = zeros -% candidates
+            let chosen = candidates & opposite
+            // Negating flips only the bits above the lowest one.
+            let higher = candidates ^ opposite
+            // The all-lanes preference for lane zero can be represented by fallback.
+            let inclusive = bit_at(chosen, 0) ? zeros : (higher | chosen)
+            if P == 1 {
+                let following = zeros
+            } else {
+                let following = higher
+            }
+            let skip = ready ? following : inclusive
+            let zero: bit = 0
+            let new_mask = cat(slice(skip, N - 1, 1), zero)
+        }
+        next preferred = valid ? new_mask : preferred
         drive winner = online ? chosen : zeros
         drive offered = valid
         drive taken = (online & ready) ? chosen : zeros

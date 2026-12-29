@@ -156,7 +156,9 @@ def main():
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     exe = args.compiler.resolve()
-    report = dict(rejected=rejects(exe), cases={})
+    run_xdl(HERE, exe, "collector.xdl", "--library-root", "lib", "-P", "N=6", "--emit", "v",
+            notice=True)
+    report = dict(rejected=rejects(exe), coverage_notice="N=6", cases={})
     for case, counts, explicit, inject in projects():
         key = case.key + ("_explicit" if explicit else "")
         with TemporaryDirectory() as tmp:

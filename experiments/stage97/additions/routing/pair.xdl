@@ -1,6 +1,7 @@
 // Bridge the two-input trial's raw ready lines to delivery pulses.
 module pair[W: pos = 8](
-    in clk: clock, in rst: bit, in online: bit, in requests: uint[2], in words: uint[2 * W], in ready: bit,
+    in clk: clock, in rst: bit, in online: bit,
+    in requests: uint[2], in words: uint[2 * W], in ready: bit,
     out winner: uint[2], out offered: bit, out taken: uint[2], out payload: uint[W]
 ) {
     sync rising(clk) reset high(rst) {

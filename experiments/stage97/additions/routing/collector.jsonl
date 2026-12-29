@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"online":0,"requests":0,"words":21474836481,"ready":0},"expect":{"winner":0,"offered":0,"taken":0,"payload":0}}
+{"inputs":{"rst":0,"online":1,"requests":16,"words":21474836481,"ready":0},"before":{"winner":16,"offered":1,"taken":0,"payload":5},"expect":{"winner":16,"offered":1,"taken":0,"payload":5}}
+{"inputs":{"rst":0,"online":1,"requests":17,"words":21474836481,"ready":0},"before":{"winner":16,"offered":1,"taken":0,"payload":5},"expect":{"winner":16,"offered":1,"taken":0,"payload":5}}
+{"inputs":{"rst":0,"online":1,"requests":17,"words":21474836481,"ready":1},"before":{"winner":16,"offered":1,"taken":16,"payload":5},"expect":{"winner":1,"offered":1,"taken":1,"payload":1}}
+{"inputs":{"rst":0,"online":1,"requests":1,"words":21474836481,"ready":1},"before":{"winner":1,"offered":1,"taken":1,"payload":1},"expect":{"winner":1,"offered":1,"taken":1,"payload":1}}
+{"inputs":{"rst":0,"online":1,"requests":0,"words":21474836481,"ready":1},"before":{"winner":0,"offered":0,"taken":0,"payload":0},"expect":{"winner":0,"offered":0,"taken":0,"payload":0}}
