@@ -41,6 +41,10 @@ fn compact_serialization_matches_full_json_with_empty_and_large_trace_tables() {
             let map = project.netmap(comments).unwrap();
             let raw = project.netmap_text(comments).unwrap();
             assert_eq!(raw, serde_json::to_string_pretty(&map).unwrap() + "\n");
+            assert_eq!(
+                project.netmap_json(comments).unwrap().get(),
+                map.to_string()
+            );
             project.verify_netmap(&map, comments).unwrap();
             SavedMap::parse(&raw)
                 .unwrap()

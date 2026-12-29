@@ -81,7 +81,8 @@ fn signal(d: &Design, s: &Signal) -> Value {
     item
 }
 
-type Tables = BTreeMap<String, BTreeMap<&'static str, crate::rtlil::Tables>>;
+type Targets = BTreeMap<&'static str, crate::rtlil::Tables>;
+type Tables = BTreeMap<String, Targets>;
 
 enum Trace<'a> {
     Json,
@@ -122,13 +123,12 @@ enum Part<'a, T> {
     Section(T),
 }
 
+type Section<'a, T> = BTreeMap<&'a str, Part<'a, T>>;
+type Definitions<'a> = BTreeMap<&'a str, Section<'a, &'a Targets>>;
+
 // Serialize all ordinary fields by reference and substitute a typed
 // section at its original sorted position, without cloning the JSON tree.
-fn section<'a, T>(
-    object: &'a Map<String, Value>,
-    key: &'static str,
-    part: T,
-) -> BTreeMap<&'a str, Part<'a, T>> {
+fn section<'a, T>(object: &'a Map<String, Value>, key: &'static str, part: T) -> Section<'a, T> {
     let mut fields: BTreeMap<_, _> = object
         .iter()
         .map(|(k, v)| (k.as_str(), Part::Meta(v)))
@@ -350,6 +350,23 @@ impl Build {
     /// Render in memory before the CLI opens its destination. Trace rows
     /// are sorted once and serialized directly, never expanded to Value.
     pub fn netmap_text(&self, comments: bool) -> Result<String> {
+        let mut output =
+            self.encode_netmap(comments, |fields| serde_json::to_string_pretty(fields))?;
+        output.push('\n');
+        Ok(output)
+    }
+
+    /// Encode directly into a JSON response without allocating a Value per
+    /// gate and wire. The result is one JSON object, without a line break.
+    pub fn netmap_json(&self, comments: bool) -> Result<Box<serde_json::value::RawValue>> {
+        self.encode_netmap(comments, |fields| serde_json::value::to_raw_value(fields))
+    }
+
+    fn encode_netmap<T>(
+        &self,
+        comments: bool,
+        encode: impl FnOnce(&Section<'_, Definitions<'_>>) -> serde_json::Result<T>,
+    ) -> Result<T> {
         let mut tables = Tables::new();
         let map = self.netmap_inner(comments, Trace::Compact(&mut tables))?;
         let invalid = || {
@@ -372,14 +389,12 @@ impl Build {
                 .filter(|rows| rows.contains_key("rtlil") && rows.contains_key("gates"))
                 .ok_or_else(invalid)?;
             definitions.insert(
-                name,
+                name.as_str(),
                 section(def.as_object().ok_or_else(invalid)?, "netlists", rows),
             );
         }
-        let mut output = serde_json::to_string_pretty(&section(fields, "definitions", definitions))
-            .map_err(|err| Error::new(self.root().design.at, "E_TARGET", err.to_string()))?;
-        output.push('\n');
-        Ok(output)
+        encode(&section(fields, "definitions", definitions))
+            .map_err(|err| Error::new(self.root().design.at, "E_TARGET", err.to_string()))
     }
 
     // Consume only the private copy produced by the strict decoder.

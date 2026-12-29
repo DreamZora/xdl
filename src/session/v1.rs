@@ -282,7 +282,7 @@ impl<'a> Snapshot<'a> {
         &self,
         project: &'p mut Project,
         req: &Request,
-        mut artifacts: serde_json::Map<String, Value>,
+        mut artifacts: BTreeMap<String, Artifact>,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
@@ -307,16 +307,18 @@ impl<'a> Snapshot<'a> {
                 if !req.extensions.is_empty() && artifacts.contains_key(target) {
                     continue;
                 }
-                let artifact = if matches!(target.as_str(), "sources" | "source-graph") {
-                    self.selection.inventory(&self.sources, target)?
-                } else {
-                    Files::artifact(
+                let artifact = match target.as_str() {
+                    "netmap" => Artifact::Netmap(build.netmap_json(!req.no_source_comments)?),
+                    "sources" | "source-graph" => {
+                        Artifact::Data(self.selection.inventory(&self.sources, target)?)
+                    }
+                    _ => Artifact::Data(Files::artifact(
                         self.sources.len() == 1,
                         build,
                         target,
                         !req.no_source_comments,
                         false,
-                    )?
+                    )?),
                 };
                 artifacts.insert(target.clone(), artifact);
             }
@@ -383,11 +385,18 @@ impl<'a> Snapshot<'a> {
     }
 }
 
+#[derive(Serialize)]
+#[serde(untagged)]
+enum Artifact {
+    Data(Value),
+    Netmap(Box<serde_json::value::RawValue>),
+}
+
 // Keep the V1 wire order without turning the borrowed snapshot into a second
 // object tree. No reference survives the current reply.
 #[derive(Serialize)]
 struct Success<'a> {
-    artifacts: serde_json::Map<String, Value>,
+    artifacts: BTreeMap<String, Artifact>,
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     notices: &'a [xdl::ParameterNotice],
     ok: bool,
@@ -538,7 +547,7 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
         }
         // Validate before touching the incremental project or starting a trace.
         // Reuse the exact graph that was checked if it was also requested.
-        let mut artifacts = serde_json::Map::new();
+        let mut artifacts = BTreeMap::new();
         if let Some(registry) = registry {
             if let Some(err) = &snapshot.selection.error {
                 return Err(diagnostic(&req, err.clone()));
@@ -551,10 +560,10 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
                 .validate(&graph)
                 .map_err(|e| scope_failure(&e, &graph))?;
             if req.emit.iter().any(|s| s == "source-graph") {
-                artifacts.insert("source-graph".into(), graph);
+                artifacts.insert("source-graph".into(), Artifact::Data(graph));
             }
             if req.emit.iter().any(|s| s == "extension-lock") {
-                artifacts.insert("extension-lock".into(), registry.lock);
+                artifacts.insert("extension-lock".into(), Artifact::Data(registry.lock));
             }
         }
         let result = if req.stream_trace {
