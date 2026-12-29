@@ -119,6 +119,15 @@ def archive(files):
     return buf.getvalue()
 
 
+def static_flags(root, version):
+    flags = f"-C target-feature=+crt-static --remap-path-prefix={root}=."
+    if version == "1.0.0":
+        for name in ("cargo", "rustup"):
+            origin = Path(os.environ.get(name.upper() + "_HOME", Path.home() / ("." + name)))
+            flags += f" --remap-path-prefix={origin}=/{name}"
+    return flags
+
+
 def build(root, rev):
     # Read only committed sources, including the lockfile. Do not package a
     # pre-existing local executable or pick up untracked example modifications.
@@ -129,7 +138,7 @@ def build(root, rev):
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
     env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
-               RUSTFLAGS=f"-C target-feature=+crt-static --remap-path-prefix={root}=.")
+               RUSTFLAGS=static_flags(root, config["package"]["version"]))
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
     subprocess.run(["cargo", "build", "--release", "--locked", "--bin", "xdl",
                     "--target", TARGET, "-j4"], cwd=root, env=env, check=True)

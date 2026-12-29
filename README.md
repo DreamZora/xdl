@@ -2,13 +2,13 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-**Linux x86-64 本地候选为 [1.0.0-rc.2](docs/stage-83.md)。** 可[从源码开始](#rust-快速开始)或[离线重建和核验](docs/stage-84.md)。从[预览版](docs/stage-72.md)或 [RC1](docs/stage-77.md)升级时，先看[迁移与回退](docs/stage-83mig.md)。[支持范围](experiments/stage83build/SUPPORT.md)、[标准库兼容范围](experiments/stage83build/LIBRARIES.md)与[路线图](docs/roadmap.md#从-10-候选到正式版)分别列出本轮承诺和后续工作。
+**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0)** 提供 Linux x86-64 静态程序、标准库、用户库与扩展示例。仅向现有私有仓库成员发行，见[使用范围](RIGHTS.md)。解包后从 START.md 开始，也可[从源码构建](#rust-快速开始)。[兼容清单](experiments/release/LIBRARIES.md)、[支持范围](experiments/release/SUPPORT.md)、[升级与回退](experiments/release/CHANGES.md)和[路线图](docs/roadmap.md#10-正式发行执行顺序)分别列出边界和复测要求。
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
-开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[开发版验收](docs/roadmap.md#开发版验收)单列编辑、仿真和网表验证，RC2 安装包保持原样。
+同修订的[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[开发版验收](docs/roadmap.md#开发版验收)单列编辑、仿真和网表验证，RC2 安装包保持原样。
 
-从当前源码运行 `cargo build --release --locked` 即可使用开发版。用 `target/release/xdl --session-v1` 连续编辑或重放，用 `--emit netmap` 与 `--verify-map` 导出及核对四格式映射。两条路径共用一个程序，无需套用试验补丁。详见[操作示例与验收范围](docs/development-validation.md)。
+从当前源码运行 `cargo build --release --locked` 即可构建当前版本。用 `target/release/xdl --session-v1` 连续编辑或重放，用 `--emit netmap` 与 `--verify-map` 导出及核对四格式映射。两条路径共用一个程序，无需套用试验补丁。详见[操作示例与验收范围](docs/development-validation.md)。
 
 可直接复制[独立帧校验工程](examples/stage81/README.md)体验离线构建、普通用户库换根和自定义器件包。位宽转换的[兼容范围](docs/stage-80.md)仅限四个参数点。另有[双时钟采集和带停顿的配置表](docs/stage-82.md)可对照首次实现、修改和硬件成本。
 

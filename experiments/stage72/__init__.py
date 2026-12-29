@@ -9,7 +9,7 @@ import tomllib
 from ..stage18.__main__ import TARGET, archive, digest, require
 
 CHANNEL = {"0.6.0": "engineering-preview", "1.0.0-rc.1": "release-candidate",
-           "1.0.0-rc.2": "release-candidate"}
+           "1.0.0-rc.2": "release-candidate", "1.0.0": "stable"}
 EXTRA = ["examples/stage54bind", "examples/stage61", "examples/stage63/budgets.xdlt"]
 
 
@@ -58,11 +58,15 @@ def compose(trial, rev):
     for path in filter(None, extras):
         files[path] = subprocess.check_output(["git", "show", f"{rev}:{path}"])
     docs = ["SUPPORT.md", "START.md"]
-    if CHANNEL[manifest["version"]] == "release-candidate":
+    if CHANNEL[manifest["version"]] in ("release-candidate", "stable"):
         docs.extend(("LIBRARIES.md", "CHANGES.md"))
     for name in docs:
         folder = "stage83build" if manifest["version"] == "1.0.0-rc.2" and name != "START.md" else "stage72"
+        if manifest["version"] == "1.0.0" and name != "START.md":
+            folder = "release"
         files[name] = subprocess.check_output(["git", "show", f"{rev}:experiments/{folder}/{name}"])
+    if CHANNEL[manifest["version"]] == "stable":
+        files["RIGHTS.md"] = subprocess.check_output(["git", "show", f"{rev}:RIGHTS.md"])
     files["dependencies.json"] = encode(dependencies())
     version = manifest["version"]
     release = dict(schema=1, commit=rev, version=version, target=TARGET, channel=CHANNEL[version],
@@ -78,10 +82,12 @@ def verify(blob, expected):
                  "SUPPORT.md", "examples/stage54bind/local/package.toml", "examples/stage63/budgets.xdlt"]:
         require(name in files, name)
     release = json.loads(files["release.json"])
-    if release.get("channel") == "release-candidate":
+    if release.get("channel") in ("release-candidate", "stable"):
         require({"LIBRARIES.md", "CHANGES.md"} <= files.keys(), "candidate notes")
+    if release.get("channel") == "stable":
+        require(files.get("RIGHTS.md", b"").strip(), "missing distribution scope")
     meta = json.loads(files["manifest.json"])
-    require(release["schema"] == 1 and release["target"] == meta["target"] == TARGET
+    require(meta.get("version") in CHANNEL and release["schema"] == 1 and release["target"] == meta["target"] == TARGET
             and release["commit"] == meta["commit"] and release["version"] == meta["version"]
             and release["channel"] == CHANNEL[meta["version"]], "release identity")
     require(release["sha256"] == {k: digest(v) for k, v in files.items()
