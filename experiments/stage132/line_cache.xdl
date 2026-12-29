@@ -1,0 +1,15 @@
+import trial.ports
+
+// Three adjacent pixels share a line-cache row. Subpixel updates are bit-masked.
+module line_cache[BANKS: pos = 3, POLICY: pos = 1](
+    in clk: clock, in rst: bit,
+    in we: bit, in wa: uint[2], in lane: uint[2], in wd: uint[5], in mask: uint[5],
+    in re: bit, in ra: uint[2], out q: uint[15]
+) {
+    sync rising(clk) reset high(rst) {
+        inst cache = ports.wide_read[W = 5, N = 3, D = 3, BANKS = BANKS, POLICY = POLICY](
+            clk = clk, rst = rst, we = we, wa = wa, lane = lane,
+            wd = wd, mask = mask, re = re, ra = ra)
+        drive q = cache.q
+    }
+}

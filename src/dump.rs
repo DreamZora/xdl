@@ -97,6 +97,7 @@ pub(crate) fn memories(d: &Design, at: &str, pin: impl Fn(Id) -> Value) -> Value
     for m in &d.memories {
         let read = &m.read;
         let mode = match read.mode {
+            ReadMode::Disjoint => "read_disjoint",
             ReadMode::Old => "read_old",
             ReadMode::New => "read_new",
             ReadMode::Now => "read_now",
@@ -136,6 +137,9 @@ pub(crate) fn memories(d: &Design, at: &str, pin: impl Fn(Id) -> Value) -> Value
                 "write":write
             }),
         );
+        if read.mode == ReadMode::Disjoint {
+            result[&m.name]["read"]["domain"] = json!(read.domain);
+        }
     }
     Value::Object(result)
 }

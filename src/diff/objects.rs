@@ -239,6 +239,13 @@ fn inspect<'a>(d: &'a Design, exprs: &mut Expressions) -> Objects<'a> {
                 "read":format!("{:?}",m.read.mode),"port":m.read.name,"image":m.image
             }),
         );
+        if m.read.mode == xdl::ir::ReadMode::Disjoint {
+            bank.fields["read_domain"] = json!(m.read.domain);
+        }
+        #[cfg(feature = "named-data")]
+        if let Some(layout) = d.layouts.get(&m.read.name) {
+            bank.fields["layout"] = xdl::data_layout(layout);
+        }
         bank.image = m.initial.as_deref();
         bank.terms.push(("read_address", ids[m.read.address]));
         if let Some(id) = m.read.enable {

@@ -110,8 +110,12 @@ fn count<'a>(design: &'a Design, children: &BTreeMap<&str, Counts<'a>>) -> Count
         }
     }
     for memory in &design.memories {
-        if memory.clocked() {
-            if let Some(pin) = &design.domains[&memory.domain].reset {
+        let reader = (memory.read.mode == crate::ir::ReadMode::Disjoint
+            && memory.read.domain != memory.domain)
+            .then_some(&memory.read.domain);
+        let owner = memory.clocked().then_some(&memory.domain);
+        for domain in owner.into_iter().chain(reader) {
+            if let Some(pin) = &design.domains[domain].reset {
                 counts.entry(pin).or_default().add(Loads {
                     memories: Some(1),
                     ..Loads::default()

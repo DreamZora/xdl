@@ -304,7 +304,8 @@ impl<'a> Interpreter<'a> {
             let start = std::time::Instant::now();
             with_bank!(&mut circuit.bank, state => {
                 if !circuit.design.memories.is_empty() {
-                    state.commit_memories(circuit.design, &circuit.program, |_| Some(reset))?;
+                    let action = if reset { events::Action::Reset } else { events::Action::Capture };
+                    state.commit_memories(circuit.design, &circuit.program, |_| (action, action))?;
                 }
                 if circuit.track_bits {
                     let (nodes, signals) = state.unknown.split_at_mut(circuit.program.external);

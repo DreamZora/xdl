@@ -398,6 +398,7 @@ impl<'a> Frame<'a> {
             memory.name.insert_str(0, &self.prefix);
             memory.read.name.insert_str(0, &self.prefix);
             memory.domain = self.roots[source.domain.as_str()].into();
+            memory.read.domain = self.roots[source.read.domain.as_str()].into();
             remap_ports(&mut memory, &self.ids);
             model.memories.push(memory);
         }

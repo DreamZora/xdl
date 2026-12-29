@@ -1,5 +1,6 @@
-//! One instance's single-clock 1R1W storage. Callers decide when an active
+//! One instance's 1R1W storage. Callers decide when an active
 //! edge occurs and supply sampled addresses and controls. No global image cache.
+use super::events::Action;
 use super::word::Word;
 use std::ops::{BitAnd, BitOr, BitXor};
 
@@ -174,14 +175,19 @@ impl<T: Word> Memory<T> {
         for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
         T: BitOr<Output = T>,
     {
-        self.edge_tracked(reset, Some(read_addr), enable, write, None)
+        let action = if reset {
+            Action::Reset
+        } else {
+            Action::Capture
+        };
+        self.edge_tracked((action, action), Some(read_addr), enable, write, None)
     }
 
     // Inputs to the public standalone port are fully known. The interpreter
     // also needs to store unknown data bits and sample unknown read addresses.
     pub(super) fn edge_tracked(
         &mut self,
-        reset: bool,
+        (read_edge, write_edge): (Action, Action),
         read_addr: Option<usize>,
         enable: bool,
         write: Option<Write<T>>,
@@ -202,16 +208,14 @@ impl<T: Word> Memory<T> {
                 return Err(MemoryError::WriteWidth);
             }
         }
-        if reset {
-            if self.mode != Read::Now {
-                self.q = self.zero();
-            }
-            return Ok(());
+        if read_edge == Action::Reset && self.mode != Read::Now {
+            self.q = self.zero();
         }
-        if self.mode == Read::Old && enable {
+        let sample = read_edge == Action::Capture && enable;
+        if self.mode == Read::Old && sample {
             self.q = self.sample(read_addr);
         }
-        if let Some(w) = write {
+        if let Some(w) = write.filter(|_| write_edge == Action::Capture) {
             if let Some(cell) = self.words.get_mut(w.address) {
                 let keep = &self.full ^ &w.mask;
                 let known = match data_unknown {
@@ -222,7 +226,7 @@ impl<T: Word> Memory<T> {
                 cell.known = (&cell.known & &keep) | known;
             }
         }
-        if self.mode == Read::New && enable {
+        if self.mode == Read::New && sample {
             self.q = self.sample(read_addr);
         }
         Ok(())

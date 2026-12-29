@@ -1,6 +1,7 @@
 //! Connect the checked port nodes to the instance-local RAM/ROM banks.
 //! All edge inputs address settled slots. No active edge reads a word or
 //! register that has just been written by another port.
+use super::events::Action;
 use super::memory::{Memory, Read, Write};
 use super::word::State;
 use super::{with_bank, Bank, Circuit, Design, Error, Program, Result, Word};
@@ -70,7 +71,7 @@ impl<T: Word> State<T> {
             let mode = match m.read.mode {
                 ReadMode::Now => Read::Now,
                 ReadMode::New => Read::New,
-                ReadMode::Old => Read::Old,
+                ReadMode::Old | ReadMode::Disjoint => Read::Old,
             };
             let initial = m.initial.as_ref().map(|data| {
                 data.iter()
@@ -103,12 +104,12 @@ impl<T: Word> State<T> {
         Ok(())
     }
 
-    // The action callback returns None for a held bank or Some(reset) on an edge.
+    // The callback selects read and write edges independently.
     pub(super) fn commit_memories(
         &mut self,
         design: &Design,
         program: &Program,
-        action: impl Fn(usize) -> Option<bool>,
+        action: impl Fn(usize) -> (Action, Action),
     ) -> Result<bool>
     where
         for<'b> &'b T: BitAnd<Output = T> + BitOr<Output = T> + BitXor<Output = T>,
@@ -122,12 +123,10 @@ impl<T: Word> State<T> {
         // Reject controls outside the current storage contract before the
         // first state update, including when another bank has a valid write.
         for (i, m) in design.memories.iter().enumerate() {
-            if self.unknown.is_empty() {
-                break;
-            }
-            if action(i) != Some(false) {
+            if self.unknown.is_empty() && m.read.mode != ReadMode::Disjoint {
                 continue;
             }
+            let (read, write) = action(i);
             let check = |node: Id, role: &str| {
                 if x(node).is_some_and(|bits| !bits.is_zero()) {
                     return Err(port_error(
@@ -139,10 +138,10 @@ impl<T: Word> State<T> {
                 }
                 Ok(())
             };
-            if let Some(enable) = m.read.enable {
+            if let Some(enable) = m.read.enable.filter(|_| read == Action::Capture) {
                 check(enable, "read enable")?;
             }
-            if let Some(w) = &m.write {
+            if let Some(w) = m.write.as_ref().filter(|_| write == Action::Capture) {
                 check(w.enable, "write enable")?;
                 if !v(w.enable).is_zero() {
                     if let Some(mask) = w.mask {
@@ -152,12 +151,35 @@ impl<T: Word> State<T> {
                         }
                     }
                     check(w.address, "write address")?;
+                    if m.read.mode == ReadMode::Disjoint
+                        && read == Action::Capture
+                        && !v(m.read.enable.expect("registered read")).is_zero()
+                        && v(w.address).to_usize().is_some_and(|a| a < m.depth)
+                    {
+                        check(m.read.address, "disjoint read address")?;
+                        if v(w.address) == v(m.read.address) {
+                            return Err(port_error(
+                                m,
+                                m.read.at,
+                                "E_RAM_COLLISION",
+                                format!(
+                                    "simultaneous read and write to {} at address {}",
+                                    m.name,
+                                    v(w.address).snapshot()
+                                ),
+                            )
+                            .related(&m.source, w.at));
+                        }
+                    }
                 }
             }
         }
         let mut changed = false;
         for (i, (bank, m)) in self.memories.iter_mut().zip(&design.memories).enumerate() {
-            let Some(reset) = action(i) else { continue };
+            let edges = action(i);
+            if edges == (Action::Hold, Action::Hold) {
+                continue;
+            }
             let enable = m.read.enable.is_none_or(|a| !v(a).is_zero());
             let read = x(m.read.address)
                 .is_none_or(Zero::is_zero)
@@ -165,13 +187,13 @@ impl<T: Word> State<T> {
             let active = m
                 .write
                 .as_ref()
-                .filter(|w| !reset && !v(w.enable).is_zero());
+                .filter(|w| edges.1 == Action::Capture && !v(w.enable).is_zero());
             let write = active.map(|w| Write {
                 address: v(w.address).to_usize().unwrap_or(usize::MAX),
                 data: v(w.data).clone(),
                 mask: w.mask.map_or_else(|| bank.full.clone(), |id| v(id).clone()),
             });
-            bank.edge_tracked(reset, read, enable, write, active.and_then(|w| x(w.data)))
+            bank.edge_tracked(edges, read, enable, write, active.and_then(|w| x(w.data)))
                 .map_err(|e| {
                     port_error(
                         m,
