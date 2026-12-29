@@ -28,3 +28,27 @@
 | 64 / 16 | 100,347 | 100,315 | 32 | 7,212 / 7,284 / 7,284 | 8.182 |
 
 本次有并发任务，耗时不能用于性能排名。按[三类整机复测入口](../experiments/iteration/systems/README.md)可在本机重新生成报告并对照历史记录。
+
+## 第 124 阶段合并复验
+
+本次使用 `70eb797f` 的同一个默认 release 程序 `target/engineering/xdl`。三类工程维持原接口和真实输入，张量工程的标准库依赖仍只有 `std.queues`。这里检验前端合并后的兼容性，新增组件由各自的调用工程验收。
+
+- **双核与 DMA**：关闭缓存和缓存交接两档各核对 24,001 个事件，PicoRV32 均读到 `a5 e0 0d fc 44`。在途复位另验七次写接受、六次落地、一次取消。两档合并报告与[原记录](measurements/stage-102/soc/results.json)逐字节一致。
+- **F22 完整复测**：六组重启共 28,627 个解释事件，两项注错均在预期位置检出。重新生成八份硬件，在综合前后核对 48 条轨迹、229,016 个事件。[调度反例](measurements/stage-102/soc/reset.json)仍有六条路径在事件 738 多写。把复位与时钟合在一次阻塞赋值会造成竞争，这些结果与先稳定复位再送时钟的正常回放分开统计。
+- **张量阵列**：两档小工程和两档 N5 原尺寸合计 172,138 拍，N5 每档核对 2,100 个 INT32 和 24,576 个软件布局字节。两档小工程重跑四种格式综合前后共 16 次硬件回放，三份报告均与[第 102 阶段归档](measurements/stage-102/tensor/)逐字节一致。
+- **三时钟遥测**：两档各三组 24,576 事件的短轨迹均通过四种格式综合前后回放。两档长轨迹各 786,432 个事件，均接受 100,347 笔，分别交付 100,339 和 100,315 笔。与归档仅有驻留量和耗时差异：小档三次采样为 6,424 / 6,520 / 6,520 KiB，大档为 7,532 / 7,604 / 7,604 KiB。并行验收时含逐行核对的回放分别用时 6.351 和 5.377 秒，不用于性能排名。
+
+按[三类整机复测入口](../experiments/iteration/systems/README.md)运行，用下列命令替换 F22 短测，另查硬件轨迹和调度反例。张量硬件可按输出格式分别在独立目录运行，本次采用四路并行，逐项核对同一份报告。
+
+```sh
+python3 -m experiments.reset_review --compiler "$out/xdl" --jobs 4 \
+  --compare docs/measurements/stage-102/soc/reset.json --save "$out/reset.json"
+python3 - "$out/reset.json" <<'PY'
+import json, sys
+from pathlib import Path
+def hardware(path):
+    return json.loads(Path(path).read_bytes())["hardware"]
+if hardware(sys.argv[1]) != hardware("docs/measurements/stage-102/soc/reset.json"):
+    raise ValueError("F22 hardware replay changed")
+PY
+```
