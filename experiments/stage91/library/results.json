@@ -1,0 +1,1550 @@
+{
+  "compilers": {
+    "default": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+    "static": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
+  },
+  "examples": {
+    "examples/imports/Widen.xdl": {
+      "direct": {
+        "std.numeric.XExtend": [
+          {
+            "E": 8,
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/imports/alerts/Channel.xdl": {
+      "direct": {
+        "std.bits.XMaskMerge": [
+          {
+            "W": 4
+          }
+        ]
+      }
+    },
+    "examples/imports/samples/Channel.xdl": {
+      "direct": {
+        "std.flow.XStored": [
+          {
+            "W": 9
+          }
+        ]
+      }
+    },
+    "examples/imports/samples/detail/Clip.xdl": {
+      "direct": {
+        "std.numeric.XNarrow": [
+          {
+            "N": 8,
+            "W": 10
+          }
+        ]
+      }
+    },
+    "examples/native/CountTop.xdl": {
+      "direct": {
+        "std.coding.XPopCount": [
+          {
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/stage46h/Fir5.xdl": {
+      "direct": {
+        "std.product.XSignedProduct": [
+          {
+            "A": 8,
+            "B": 8
+          },
+          {
+            "A": 8,
+            "B": 8
+          },
+          {
+            "A": 8,
+            "B": 8
+          },
+          {
+            "A": 8,
+            "B": 8
+          },
+          {
+            "A": 8,
+            "B": 8
+          }
+        ]
+      }
+    },
+    "examples/stage46h/Mac1.xdl": {
+      "direct": {
+        "std.product.XSignedProduct": [
+          {
+            "A": 8,
+            "B": 8
+          }
+        ]
+      }
+    },
+    "examples/stage46h/Products.xdl": {
+      "direct": {
+        "std.product.XSignedProduct": [
+          {
+            "A": 8,
+            "B": 8
+          }
+        ],
+        "std.product.XUnsignedProduct": [
+          {
+            "A": 8,
+            "B": 8
+          }
+        ]
+      }
+    },
+    "examples/stage46i/LineTap.xdl": {
+      "direct": {
+        "std.memory.XBankSplit": [
+          {
+            "H": 2,
+            "L": 5
+          }
+        ],
+        "std.memory.XMaskedReadOld": [
+          {
+            "D": 2,
+            "W": 8
+          },
+          {
+            "D": 5,
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/stage46i/RouteLookup.xdl": {
+      "direct": {
+        "std.memory.XBankSplit": [
+          {
+            "H": 4,
+            "L": 1
+          },
+          {
+            "H": 4,
+            "L": 1
+          }
+        ],
+        "std.memory.XMaskedReadNew": [
+          {
+            "D": 1,
+            "W": 12
+          },
+          {
+            "D": 4,
+            "W": 12
+          }
+        ]
+      }
+    },
+    "examples/stage47f/codec/Delay.xdl": {
+      "direct": {
+        "std.queues.XDelay": [
+          {
+            "N": 2,
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/stage47f/codec/Encoder.xdl": {
+      "direct": {
+        "std.coding.XBinaryToGray": [
+          {
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/stage62flow/generated/FrameTags.xdl": {
+      "direct": {
+        "std.queues.XDelay": [
+          {
+            "N": 1,
+            "W": 5
+          },
+          {
+            "N": 1,
+            "W": 5
+          }
+        ]
+      }
+    },
+    "examples/stage62flow/packed/FrameTags.xdl": {
+      "direct": {
+        "std.queues.XDelay": [
+          {
+            "N": 2,
+            "W": 5
+          }
+        ]
+      }
+    },
+    "examples/std/GrantPair.xdl": {
+      "direct": {
+        "std.arb.XRoundRobin": [
+          {
+            "W": 8
+          }
+        ],
+        "std.flow.XCutReady": [
+          {
+            "W": 9
+          }
+        ]
+      }
+    },
+    "examples/std/LevelMonitor.xdl": {
+      "direct": {
+        "std.cdc.XLevelSync": [
+          {}
+        ]
+      }
+    },
+    "examples/std/MaskedPick.xdl": {
+      "direct": {
+        "std.bits.XFirstOne": [
+          {
+            "W": 8
+          }
+        ],
+        "std.bits.XMaskMerge": [
+          {
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/std/Quantize.xdl": {
+      "direct": {
+        "std.numeric.XExtend": [
+          {
+            "E": 3,
+            "W": 5
+          }
+        ],
+        "std.numeric.XNarrow": [
+          {
+            "N": 5,
+            "W": 8
+          }
+        ],
+        "std.numeric.XRoundEven": [
+          {
+            "F": 3,
+            "W": 10
+          }
+        ]
+      }
+    },
+    "examples/std/StoredFifo.xdl": {
+      "direct": {
+        "std.flow.XStored": [
+          {
+            "W": 8
+          }
+        ],
+        "std.storage.XFifo": [
+          {
+            "D": 3,
+            "W": 8
+          }
+        ]
+      }
+    },
+    "examples/word_view/ProductView.xdl": {
+      "direct": {
+        "std.words.XWindow": [
+          {
+            "K": 4,
+            "N": 3,
+            "W": 8
+          }
+        ]
+      }
+    }
+  },
+  "promises": {
+    "XExtend": [
+      {
+        "checks": 8,
+        "params": {
+          "E": 3,
+          "W": 8
+        },
+        "probe_sha256": "543f4d5b1e2479f340d9d49c88f436459d0452ffd9c768d1bb3eca1340bdebe1"
+      },
+      {
+        "checks": 14,
+        "params": {
+          "E": 3,
+          "W": 16
+        },
+        "probe_sha256": "5553b1dc7c5a96393168f8dc3e0b09cb089346e6ca66f41cc7b1f9a93b7abac1"
+      }
+    ],
+    "XNarrow": [
+      {
+        "checks": 14,
+        "params": {
+          "N": 8,
+          "W": 9
+        },
+        "probe_sha256": "860f5346332678e97f607b10401c3c185f16adc97f78631ee589604874f8002d"
+      },
+      {
+        "checks": 14,
+        "params": {
+          "N": 8,
+          "W": 13
+        },
+        "probe_sha256": "c0c49e1ec6d33a65d0e5cb8d56c7f370475a0aeff8618985916fd2b28b2c5d40"
+      }
+    ],
+    "XStored": [
+      {
+        "checks": 8,
+        "params": {
+          "W": 1
+        },
+        "probe_sha256": "5eabc57941cee4b670d0429629dbbfad65f7ac6e72713e61b101eca8020f8f5d"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 2
+        },
+        "probe_sha256": "7b22b4a92fcfe783cc1aaac6a6fab21a09094c8ba8c7d1ace689f858f202a73e"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 3
+        },
+        "probe_sha256": "3f7814fe682c73164249d1a9ac99e6b4413c4839ae98d2f77a4e4e2f7f5efd9c"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 4
+        },
+        "probe_sha256": "816af04076d4c7e795369e0410c2212d7ad1042f0e0ba5f23fe4259e38dcf997"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 5
+        },
+        "probe_sha256": "189fe937836d8169f635662c10f3449c8a73b69e32415e2c64cb7c3a6375b459"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 6
+        },
+        "probe_sha256": "197222db563f187907d6ce079bb04a12f812732406a301cf2c80ea30b5515d93"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 7
+        },
+        "probe_sha256": "1ac6bbc6a42b88741e8a5b222a03503e3ede2ca3f9a7101924396424704ccd17"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 8
+        },
+        "probe_sha256": "4dd19a3d46b8ed6cca7a09ace6990c27b48b58db8b1811557f046c00b29508bf"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 9
+        },
+        "probe_sha256": "63f00c5a2859c67f7b9b9c348987f634a9746c81f8d0b7dbf9048900a2dc8a8b"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 10
+        },
+        "probe_sha256": "494d7fd873b299fc2f99c2e5960624255696502af4af1e6f06cf992025b6ce68"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 11
+        },
+        "probe_sha256": "e15c5201d9ee95028018cdacb1319b0ef95c22fc2f8a79a0c424796ce2b7fbbc"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 12
+        },
+        "probe_sha256": "486e825c4d1a45b06940e18ed2d9f4435de6b69f8b975a1bac3785aaed36e042"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 13
+        },
+        "probe_sha256": "4941814a1377010809a73cdc50c536a2891bfe1331e15d3e52ca5a3f77b70774"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 14
+        },
+        "probe_sha256": "e1e0efbf2e51fb0a49f7fa4f1b2437bdb51e0e6be05ca32a87d1d4f66e00869c"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 15
+        },
+        "probe_sha256": "c8bb9479043794a860752c3d19cee9f0b858d783fcdae92da4f94752fc2a7145"
+      },
+      {
+        "checks": 8,
+        "params": {
+          "W": 16
+        },
+        "probe_sha256": "025c0b7e25a64e2e532c27fbf20af5503f888e2f003daea9dec82633884e141b"
+      }
+    ]
+  },
+  "refusals": {
+    "XExtend.E=8": "E_CONSTRAINT",
+    "XExtend.W=9": "E_CONSTRAINT",
+    "XNarrow.N=7": "E_CONSTRAINT",
+    "XNarrow.W=10": "E_CONSTRAINT",
+    "XStored.W=17": "E_CONSTRAINT"
+  },
+  "views": {
+    "grouped": {
+      "calls": {
+        "std.arb.XRoundRobin": {
+          "changed_since_1_0_0": false,
+          "checks": 219,
+          "component": "std.arb.XRoundRobin",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "bc0c32a820b40b62aa6542886cc5f3ed8d51f3bd1f9f07cbf6a19a7372cac311",
+          "probe_sha256": "4cbf0b4b5321a43f913826fc85b931ee44351b9eabd093bcfa09be96a7a782cb",
+          "source": "trial/XRoundRobin.xdl",
+          "where": []
+        },
+        "std.bits.XFirstOne": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.bits.XFirstOne",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "c8a5379822c3a1d18fb5f4d77beda52b08ec3637df49da61e3844af3702d2df1",
+          "probe_sha256": "81228571d25e3b85286b9f88d64aa7bead502496891acc33b5cbd59e2f404f08",
+          "source": "std/XFirstOne.xdl",
+          "where": []
+        },
+        "std.bits.XMaskMerge": {
+          "changed_since_1_0_0": false,
+          "checks": 132,
+          "component": "std.bits.XMaskMerge",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "cad8a877a40912f1ea347994ed810cfa3c50b375a4b810a47b5cfac767aeeca1",
+          "probe_sha256": "769c889a2b301526342e06f9cb4aaa1787bfb3ea66c347bc908748a70e9cbae7",
+          "source": "trial/XMaskMerge.xdl",
+          "where": []
+        },
+        "std.cdc.XLevelSync": {
+          "changed_since_1_0_0": false,
+          "checks": 59,
+          "component": "std.cdc.XLevelSync",
+          "defaults": {},
+          "events": true,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "fd04284c65d474c5d30e55a28470e9b13f113c92e9b4d50764d8d57683436da1",
+          "probe_sha256": "de4c003235bb2b2c1709ef7dc9280fa76436eb793db67b63ab49cba39d3b048d",
+          "source": "trial/XLevelSync.xdl",
+          "where": []
+        },
+        "std.coding.XBinaryToGray": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XBinaryToGray",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "fde8caabad02bc87bd106f90db9a2356188a066433d1e8c44a900addf60ee4a5",
+          "probe_sha256": "f2fb2ce737c8beea78ea479ad1a68af7f8495263e30ec6f04e4893517963bc1f",
+          "source": "std/XBinaryToGray.xdl",
+          "where": []
+        },
+        "std.coding.XGrayToBinary": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XGrayToBinary",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "c5b843e1b4f3d52146b2fd635baee698266e0b3d81cc746aa4723763a3168cc5",
+          "probe_sha256": "13cd63d634e48e1317ee665e0b6e8ddf18842608078bfb7ad2ea9034091cc445",
+          "source": "std/XGrayToBinary.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "std.coding.XMux": {
+          "changed_since_1_0_0": true,
+          "checks": 264,
+          "component": "std.coding.XMux",
+          "defaults": {
+            "N": 4,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "0c46b84761ac1feaedb08bc46ad1753f0ef09e31a6b4a8cd1d61775dca714756",
+          "probe_sha256": "334dbdb27879853eabab0625c08c89ed4c4bbf50050368fd88f08611e4d4f6d5",
+          "source": "std/XMux.xdl",
+          "where": [
+            "N <= 16"
+          ]
+        },
+        "std.coding.XOneHotDecode": {
+          "changed_since_1_0_0": true,
+          "checks": 8,
+          "component": "std.coding.XOneHotDecode",
+          "defaults": {
+            "N": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "3ef68c5b4825c717374b928debccd1f8bd6cb77124860dc9801aae0ed53a27b4",
+          "probe_sha256": "23477e0ef22895d586d8a4f103b7fb621fcfb98c882c22455d7e4cffb91504db",
+          "source": "std/XOneHotDecode.xdl",
+          "where": [
+            "N <= 64"
+          ]
+        },
+        "std.coding.XOneHotEncode": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XOneHotEncode",
+          "defaults": {
+            "N": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "015bda227769924a0f04295dbf112687492f9942de7437cf7b3817127c2883f1",
+          "probe_sha256": "b90f489bf7bfef96d43cb04a60b83df3bfc51269bca48abd6299da161eaac1b4",
+          "source": "std/XOneHotEncode.xdl",
+          "where": [
+            "N <= 64"
+          ]
+        },
+        "std.coding.XPopCount": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XPopCount",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "fd11fb5f970c1b6289f6ab7183d081ae958bcc9c6e65830c8fd16066e0fd39fb",
+          "probe_sha256": "d43c33a273325a8d171fbf0a3f174a9d94cf51bd0dc34d12ac85b0d66c94b6f9",
+          "source": "std/XPopCount.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "std.coding.XReduce": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XReduce",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "a00032e80b923513067667c348e757d54e8f675aa727a884192cb3ab921c0dfd",
+          "probe_sha256": "541c8d44c1a2f895de033a84fe9180314fd3632b03c8d142ccd70a0cc305415c",
+          "source": "std/XReduce.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "std.coding.XZeroCount": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.coding.XZeroCount",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "adcee0bb386099ac5b65e907aec858fe7785004d8ea96a7a5ae7f832b211996a",
+          "probe_sha256": "30ab25889402a6bf74fee8a2a3e1d8921b8c202651ebcb517dde34df9d6915ed",
+          "source": "std/XZeroCount.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "std.control.XBoundedCounter": {
+          "changed_since_1_0_0": false,
+          "checks": 1216,
+          "component": "std.control.XBoundedCounter",
+          "defaults": {
+            "LIMIT": 15
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "8351eef27f51a9e0c6fde2b1b90182290001694c2e3e16e7db48b1191f9fc2e4",
+          "probe_sha256": "e5e16dfdc64e69293d571105da659594e2300870d31f8175ee2505f4dfd79412",
+          "source": "std/XBoundedCounter.xdl",
+          "where": []
+        },
+        "std.control.XEdges": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.control.XEdges",
+          "defaults": {},
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "71a38cd28bbe478b37f6d2da9afdd2225533d031bc1994d9631d7c166c92f192",
+          "probe_sha256": "7a8dfe8bb30beda32ecce0c50b4b7b754293c4937bd580bdedc59363f24e9b61",
+          "source": "std/XEdges.xdl",
+          "where": []
+        },
+        "std.control.XModulo": {
+          "changed_since_1_0_0": false,
+          "checks": 176,
+          "component": "std.control.XModulo",
+          "defaults": {
+            "N": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "1c687ca3c0b679d1adcc5c3b1acb3513ff5522475228a9ded46fe80b36966385",
+          "probe_sha256": "d2b31dab0ecb7871597ac929e2ccdd7c3b3253db3f813b3f8011b73572910c7c",
+          "source": "std/XModulo.xdl",
+          "where": []
+        },
+        "std.control.XPulseStretch": {
+          "changed_since_1_0_0": false,
+          "checks": 120,
+          "component": "std.control.XPulseStretch",
+          "defaults": {
+            "LENGTH": 3
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "6e5e3773448513e8ae42a68c9284bfe365d34d054d4582afb83985ed873b8dd4",
+          "probe_sha256": "eea44232e5caf75955b26a2c1b6f46c38e592b30619bbcbc310419748ad30443",
+          "source": "std/XPulseStretch.xdl",
+          "where": []
+        },
+        "std.control.XStickyBits": {
+          "changed_since_1_0_0": false,
+          "checks": 768,
+          "component": "std.control.XStickyBits",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "6f065d08c364e8c552a3b83a3c8425747f6b14f0995add4e492f7ecef9467620",
+          "probe_sha256": "ac9f1b4baff9a9a90490d0f561fed7400f7b1fe01189b0d5bccde698ac265738",
+          "source": "std/XStickyBits.xdl",
+          "where": []
+        },
+        "std.crossing.XAsyncFifo": {
+          "changed_since_1_0_0": false,
+          "checks": 1278,
+          "component": "std.crossing.XAsyncFifo",
+          "defaults": {
+            "D": 4,
+            "W": 8
+          },
+          "events": true,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "4e740953c195e25b8971344e6c23055c8496efa20c1f43260cf479efdf614f76",
+          "probe_sha256": "d223f36c2b1ef839c90bddc497a2d04ffb261efd26393c3d120120d472b6c196",
+          "source": "std/XAsyncFifo.xdl",
+          "where": []
+        },
+        "std.crossing.XEventBridge": {
+          "changed_since_1_0_0": false,
+          "checks": 924,
+          "component": "std.crossing.XEventBridge",
+          "defaults": {},
+          "events": true,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "990ba8767be3fa7f95a7adfdc50f62cb884c0aee02e0bd602e47774f091a7ae8",
+          "probe_sha256": "1758a0a2772dd8d30f4d3fb8f275d6902f5c2e7800a961ee56704635e3c18d0d",
+          "source": "std/XEventBridge.xdl",
+          "where": []
+        },
+        "std.crossing.XResetReady": {
+          "changed_since_1_0_0": false,
+          "checks": 16,
+          "component": "std.crossing.XResetReady",
+          "defaults": {
+            "N": 1
+          },
+          "events": true,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "03b294817f58ee0280980b6b2dd2d4e521fdf1fa902b4e531388b6d87dba5a43",
+          "probe_sha256": "64651e79038acc73339c4165b29713a57a2559b4ed2541610f6c61a48334f317",
+          "source": "std/XResetReady.xdl",
+          "where": []
+        },
+        "std.flow.XCutReady": {
+          "changed_since_1_0_0": false,
+          "checks": 1536,
+          "component": "std.flow.XCutReady",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "E_LIBRARY",
+          "on_standard": "E_VISIBILITY",
+          "output_sha256": "261570af18290b63b490c781746c56b0f176d1d8f9abb8169c71185f8c998605",
+          "probe_sha256": "5444a927a466d518607e2f390ec4ffa6b64e52f8fd4a20307413b79f02ba70b0",
+          "source": "std/XCutReady.xdl",
+          "where": []
+        },
+        "std.flow.XStored": {
+          "changed_since_1_0_0": false,
+          "checks": 1536,
+          "component": "std.flow.XStored",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "E_LIBRARY",
+          "on_standard": "ok",
+          "output_sha256": "02d5cbb06e6240f036e780f63bfee0a11d8673c0621b6ef1a8d21cb4c391cb9a",
+          "probe_sha256": "fdfd97510b5be2bc23b0aa127873cf4ae0719fcb50d1d13bd40615f8e5c8391a",
+          "source": "trial/XStored.xdl",
+          "where": []
+        },
+        "std.math.XAddCarry": {
+          "changed_since_1_0_0": false,
+          "checks": 226,
+          "component": "std.math.XAddCarry",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "e01f365e89551516cb49bd701fbc8a8447830b2acdeddf3fc091f227a32a087b",
+          "probe_sha256": "31067bb119ed6d6d35ddb4e32b6fea444e1d18c907d15d97cb2fba7fd31ac0b8",
+          "source": "std/XAddCarry.xdl",
+          "where": []
+        },
+        "std.math.XMagnitude": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.math.XMagnitude",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "556a5538ecef91db2146bedababbc7d863b0862d8fd46e352d12f993b20a8676",
+          "probe_sha256": "88c5a303c372372dee47f8944232d6ffe89876c23058474745350dc286a82bea",
+          "source": "std/XMagnitude.xdl",
+          "where": []
+        },
+        "std.math.XShift": {
+          "changed_since_1_0_0": false,
+          "checks": 8192,
+          "component": "std.math.XShift",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "16225122d3a72349b3156d8185e451e98db13f5cbbbfb7cae25d851229e64747",
+          "probe_sha256": "aaae7ac6ff74eec051e441cc8fd3391963ddd1e20b12c0097ab7b0384a9cd4f8",
+          "source": "std/XShift.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "std.math.XShiftBy": {
+          "changed_since_1_0_0": false,
+          "checks": 512,
+          "component": "std.math.XShiftBy",
+          "defaults": {
+            "N": 1,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "d6a35edfdd57b03a24070a30f749eaf50dfaa06bfb90ccae9ec19e525c8c7063",
+          "probe_sha256": "334999295501c3c6ef5e870f5555946062a9d136a6e72badad0e70df9d1f48d3",
+          "source": "std/XShiftBy.xdl",
+          "where": [
+            "N <= W"
+          ]
+        },
+        "std.math.XSignedOrder": {
+          "changed_since_1_0_0": false,
+          "checks": 226,
+          "component": "std.math.XSignedOrder",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "9d7962694be4d8aeb04dbb3315803e1a9b96fcae689f07f5b92ab21d2aa3243f",
+          "probe_sha256": "a8463d55ca4d793a0d10771d1f3035545e217ff14a22f805ef0811580f82611f",
+          "source": "std/XSignedOrder.xdl",
+          "where": []
+        },
+        "std.math.XSubBorrow": {
+          "changed_since_1_0_0": false,
+          "checks": 226,
+          "component": "std.math.XSubBorrow",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "111fa0762b3fdd727a29c819b2c47847b0a640d9857b05f47f554f53f49dd9bd",
+          "probe_sha256": "d52e6cee2428b4a62083b583e298ed90f8afa1b0bbdfa7ba41fb4dbc81d63da1",
+          "source": "std/XSubBorrow.xdl",
+          "where": []
+        },
+        "std.memory.XBankSplit": {
+          "changed_since_1_0_0": false,
+          "checks": 16,
+          "component": "std.memory.XBankSplit",
+          "defaults": {
+            "H": 4,
+            "L": 4
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "a4fc8cf3fd9b87521bfc1bb02278c1942f278674c0cb04a5aaf26e48430cfc18",
+          "probe_sha256": "a1b74c0d6a0b6b52a9140364a7c10bb7551182389c24ca866c45fcaa86590948",
+          "source": "std/XBankSplit.xdl",
+          "where": []
+        },
+        "std.memory.XMaskedReadNew": {
+          "changed_since_1_0_0": false,
+          "checks": 274,
+          "component": "std.memory.XMaskedReadNew",
+          "defaults": {
+            "D": 8,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "8a27556201e7aeae0a8004349bfd223b72a13876d76f64111a26ae908f5deea2",
+          "probe_sha256": "ee4afb8e32a65f20d27d5f1247f03c6402efe6aed99f4d8bd9b961b6e2931c13",
+          "source": "std/XMaskedReadNew.xdl",
+          "where": []
+        },
+        "std.memory.XMaskedReadOld": {
+          "changed_since_1_0_0": false,
+          "checks": 274,
+          "component": "std.memory.XMaskedReadOld",
+          "defaults": {
+            "D": 8,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "0e9f2262eca9102d19dfda62875f60001d12a5727305b203bc62d9cceedbb1f0",
+          "probe_sha256": "6ff228c826a6ba05b5d7a2dcbaf3a3232dedbcadc4ddfa733bf5cbb15e48c502",
+          "source": "std/XMaskedReadOld.xdl",
+          "where": []
+        },
+        "std.numeric.XExtend": {
+          "changed_since_1_0_0": false,
+          "checks": 256,
+          "component": "std.numeric.XExtend",
+          "defaults": {
+            "E": 8,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "E_LIBRARY",
+          "on_standard": "E_TYPE",
+          "output_sha256": "c9d20776e2726cf5a53f1b16397ba97a270c85751caca58730d08f90915e41f0",
+          "probe_sha256": "449ba94b6ab79d9e437e5b708b672f664b79784327638ff03e5ba6c94bacdb85",
+          "source": "trial/XExtend.xdl",
+          "where": [
+            "E <= W"
+          ]
+        },
+        "std.numeric.XNarrow": {
+          "changed_since_1_0_0": false,
+          "checks": 1024,
+          "component": "std.numeric.XNarrow",
+          "defaults": {
+            "N": 8,
+            "W": 10
+          },
+          "events": false,
+          "mixed_roots": "E_LIBRARY",
+          "on_standard": "E_TYPE",
+          "output_sha256": "3dc4f23880b8763093b4ecd89acb25c6976e74768c55ba9d22e46f1416561f5d",
+          "probe_sha256": "3dbe8593fa3e80ab18f12cb891188cec5d6d2868873e6e1950aa6cee26bcc931",
+          "source": "trial/XNarrow.xdl",
+          "where": [
+            "N >= 2",
+            "N < W"
+          ]
+        },
+        "std.numeric.XRoundEven": {
+          "changed_since_1_0_0": false,
+          "checks": 1030,
+          "component": "std.numeric.XRoundEven",
+          "defaults": {
+            "F": 3,
+            "W": 10
+          },
+          "events": false,
+          "mixed_roots": "E_LIBRARY",
+          "on_standard": "E_VISIBILITY",
+          "output_sha256": "8a39b778076b2e3d94e3e74c8f6cb768469d747190a71abe84927a866be77a0a",
+          "probe_sha256": "f2726d5dc2b4dc539bfedb6eacc4a8b075920c64a25a4bcd87da02f4ecb59983",
+          "source": "std/XRoundEven.xdl",
+          "where": [
+            "F < W"
+          ]
+        },
+        "std.product.XSignedProduct": {
+          "changed_since_1_0_0": false,
+          "checks": 61,
+          "component": "std.product.XSignedProduct",
+          "defaults": {
+            "A": 8,
+            "B": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "00890d8fa9e4b176c6494197c059eb5ae0246e08c67cecc701ebb7885b0b882b",
+          "probe_sha256": "b7e36ff25f88e3fd1af575710d6b01fe590de21d22d98a4f04ac56d18432bbf8",
+          "source": "std/XSignedProduct.xdl",
+          "where": [
+            "B <= 65"
+          ]
+        },
+        "std.product.XUnsignedProduct": {
+          "changed_since_1_0_0": false,
+          "checks": 61,
+          "component": "std.product.XUnsignedProduct",
+          "defaults": {
+            "A": 8,
+            "B": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "7e6c54b4c8b615f60c7af7c2dbe529fd40c0623ce9ff74eaeab9169b1e1bccf0",
+          "probe_sha256": "6d6b98c9a3246344ff91e6b5fdaaee2f6aa9313a4f1bf20ca8bdba4dcfd3e00d",
+          "source": "std/XUnsignedProduct.xdl",
+          "where": [
+            "B <= 65"
+          ]
+        },
+        "std.queues.XDelay": {
+          "changed_since_1_0_0": false,
+          "checks": 400,
+          "component": "std.queues.XDelay",
+          "defaults": {
+            "N": 2,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "eb3d93be66414f7034b1a32c5202e31f8a818a2bd11eee703caf894fdea0e8e2",
+          "probe_sha256": "68851e2b65ee6f0592b3a6c74819ebe39d0c7c985127b5bd026556fa258e06a2",
+          "source": "std/XDelay.xdl",
+          "where": []
+        },
+        "std.queues.XFork2": {
+          "changed_since_1_0_0": false,
+          "checks": 400,
+          "component": "std.queues.XFork2",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "7ff1669c37fbe9935c1311a832c719644e40b1337d97090ead18a321fd10e608",
+          "probe_sha256": "688e9ac3da5c7115cea72b74ca4b009932333a60269661a0d6d94fccd6c53fdf",
+          "source": "std/XFork2.xdl",
+          "where": []
+        },
+        "std.queues.XJoin2": {
+          "changed_since_1_0_0": false,
+          "checks": 400,
+          "component": "std.queues.XJoin2",
+          "defaults": {
+            "A": 8,
+            "B": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "5ff571540c2d3714c0bb6a943dff5f263da9520b2e1727fa755712cccdc770ca",
+          "probe_sha256": "1c4fb5c16b9052947a97ade699487b11cd0218675ba12cb3d037ab6e92c26e95",
+          "source": "std/XJoin2.xdl",
+          "where": []
+        },
+        "std.queues.XSkid": {
+          "changed_since_1_0_0": false,
+          "checks": 400,
+          "component": "std.queues.XSkid",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "cdfd29ddbf603c052bd44fd29787c10c4290ab37d219fd3150a9d696ecf8bddb",
+          "probe_sha256": "99eb4403e55fa46015f877497e6bbe85f08d80bc580afd18629e6a3897cb7eef",
+          "source": "std/XSkid.xdl",
+          "where": []
+        },
+        "std.queues.XSyncFifo": {
+          "changed_since_1_0_0": false,
+          "checks": 400,
+          "component": "std.queues.XSyncFifo",
+          "defaults": {
+            "D": 3,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "c4eaa3ead03d37b8ae0e2b19e08592af4071e8d07739fa4c806ceadd6dc6d032",
+          "probe_sha256": "2ff2aa246b26be9d395c55b443f0f41421f74a3fb5a4869d21d270fe0e791a00",
+          "source": "std/XSyncFifo.xdl",
+          "where": []
+        },
+        "std.storage.XFifo": {
+          "changed_since_1_0_0": false,
+          "checks": 318,
+          "component": "std.storage.XFifo",
+          "defaults": {
+            "D": 3,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "4566a5b15abdc2224664e70274e19068760b44eba02fa7d6b4e924287e40d8d1",
+          "probe_sha256": "d09969d36d256c625688249926d217948ecbf01da17b06e69ec9bcddce09e13f",
+          "source": "trial/XFifo.xdl",
+          "where": []
+        },
+        "std.words.XRotate": {
+          "changed_since_1_0_0": false,
+          "checks": 61,
+          "component": "std.words.XRotate",
+          "defaults": {
+            "K": 4,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "41271fc0a624265ed4c8c53f553dea045ba31445ba9acfdc253265c8c7f2b951",
+          "probe_sha256": "c9ca8fa3c74e484e1387ee04d39fe16f00d2c8eea048fe7a24abb2de54955f15",
+          "source": "std/XRotate.xdl",
+          "where": [
+            "K >= bits(W - 1)"
+          ]
+        },
+        "std.words.XWideShift": {
+          "changed_since_1_0_0": false,
+          "checks": 121,
+          "component": "std.words.XWideShift",
+          "defaults": {
+            "K": 4,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "b0ccd180638bbe45724d4b6f7f358bb7f9e8240989fe7ecddb5b56647b6fc128",
+          "probe_sha256": "07450f73ce4ea5447fa185c1d61bc657eb6f780f6f31905cd8155977c735c315",
+          "source": "std/XWideShift.xdl",
+          "where": []
+        },
+        "std.words.XWindow": {
+          "changed_since_1_0_0": false,
+          "checks": 181,
+          "component": "std.words.XWindow",
+          "defaults": {
+            "K": 4,
+            "N": 1,
+            "W": 8
+          },
+          "events": false,
+          "mixed_roots": "ok",
+          "on_standard": "E_IMPORT",
+          "output_sha256": "9b457bdae6d70b2a67dab06be8015165a43171f45bcb1cd0e24472e54cd58ece",
+          "probe_sha256": "5b68f3756bed443a7e16b45a478d33882497ab13c1921ecd6305ec34311dad01",
+          "source": "std/XWindow.xdl",
+          "where": [
+            "N <= W",
+            "K >= bits(W - N)"
+          ]
+        }
+      },
+      "files": {
+        "std/XAddCarry.xdl": "abdc8eba951d08a2f20a184a9b4ec50bd684575a529a4cbe8e2468f6f402b3a3",
+        "std/XAsyncFifo.xdl": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d",
+        "std/XBankSplit.xdl": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7",
+        "std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "std/XBoundedCounter.xdl": "9361653235d6acdfb2ba357c33ff701bdad35237dc1a71c377aa8aabdaf8365b",
+        "std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
+        "std/XCutReady.xdl": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+        "std/XEdges.xdl": "9762f107dabd457c80082950bd0db454f54d16103bdc0fdf29364ffaf70dbe24",
+        "std/XEventBridge.xdl": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc",
+        "std/XFirstOne.xdl": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "std/XIndexValid.xdl": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2",
+        "std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "std/XMagnitude.xdl": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d",
+        "std/XMaskedReadNew.xdl": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+        "std/XMaskedReadOld.xdl": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+        "std/XModulo.xdl": "325cff9761058d4aae762fc5a8b8bb026e9a8587904b63772100c48c2f6ff27c",
+        "std/XMux.xdl": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
+        "std/XOneHotDecode.xdl": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
+        "std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "std/XProductByte.xdl": "3f5f27699cbf7fb6530f53b4e1fbee171a8c3ea65b6440dd49390ca5d9d5a4e6",
+        "std/XProductJoin.xdl": "321a5f96bd53824fcd62fd666c7d98bdb8189cc89bd86c255e23e7e0f045cab6",
+        "std/XPulseStretch.xdl": "7ae7324b4f325635c31586b9519333b172b373f9fa2934eff2bab413ddf41ee2",
+        "std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "std/XResetReady.xdl": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def",
+        "std/XRotate.xdl": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "std/XRoundEven.xdl": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "std/XShift.xdl": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e",
+        "std/XShiftBy.xdl": "ade1c168e3df35f48e98bcc1a915cf5878affcc80d754f87cc8716dcdc0c8887",
+        "std/XSignedOrder.xdl": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7",
+        "std/XSignedProduct.xdl": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "std/XStickyBits.xdl": "f66b239630369ebe576fbfa8578d188b4d31c77d9c4952e471e1d36cd4fb1189",
+        "std/XSubBorrow.xdl": "52349762a12ea500c400e2a8dd995f6f46154c5b77173f9a5d4b199cfe6ac327",
+        "std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "std/XUnsignedProduct.xdl": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "std/XWideShift.xdl": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "std/XWindow.xdl": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+        "std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "std/arb.xdl": "5ae77ab02a495063a4d9c5e959c3b9732d9713c91945442a029450a01b00e2fb",
+        "std/bits.xdl": "3922202b382e773c2ff1fd31cdce7762085d853761f35e7b5db3159e2900ef77",
+        "std/cdc.xdl": "9492a60ace1beb52e146ef66fa903944071ada4207e3fffb459baa8b14002388",
+        "std/coding.xdl": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38",
+        "std/control.xdl": "74af5fe70594f359ae376b2ab394d7d919444164ee95df1a1fb47c8fcc24437a",
+        "std/crossing.xdl": "fc270b477cc09df600976fc59c654d75213a96d506c54ece11201b2fe80ddedd",
+        "std/flow.xdl": "9b14521b8e49845b6f7ed3d9767e79a5a4955d9a55576bec8322ae2acccd903b",
+        "std/math.xdl": "9cc8c88140bd5f8f5e3848cdb658d46237d400899f531cb26683bbcf4425f541",
+        "std/memory.xdl": "56bc2b5b42fcca9558fd296443b1c4775f51d9b60e4e1f1b7c6b2e7014587790",
+        "std/numeric.xdl": "38854155a50a97c64a7f1bd59a2c15c634913f967d2c389648c8d54ccdbbf897",
+        "std/product.xdl": "4993f2e73bf5ac46aaddb164d329123aa5b8dcb8e0f8a4ad75734b350b0b84d8",
+        "std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
+        "std/storage.xdl": "b18fb88e5eddc960748a5d98f73d5e94182cbdeeebff604f2967dd06e521bba3",
+        "std/words.xdl": "d2631a8964dc12044b146868d11531fa87c8239d9e5869cb27d593dd03cda91a",
+        "trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+        "trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "keys": [
+        "std.arb",
+        "std.bits",
+        "std.cdc",
+        "std.coding",
+        "std.control",
+        "std.crossing",
+        "std.flow",
+        "std.math",
+        "std.memory",
+        "std.numeric",
+        "std.product",
+        "std.queues",
+        "std.storage",
+        "std.words"
+      ]
+    },
+    "native": {
+      "calls": {
+        "native.coding.XBinaryToGray": {
+          "checks": 256,
+          "component": "std.coding.XBinaryToGray",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "391166014d9f4971824b5dc822fb4b888e57be0d1caba44963c91452b25ebd28",
+          "probe_sha256": "f2fb2ce737c8beea78ea479ad1a68af7f8495263e30ec6f04e4893517963bc1f",
+          "source": "std/XBinaryToGray.xdl",
+          "where": []
+        },
+        "native.coding.XGrayToBinary": {
+          "checks": 256,
+          "component": "std.coding.XGrayToBinary",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "32cd8c789d9b5bd23c51dfc2aa06669017ce654d7f224eb0177b5e0827babd75",
+          "probe_sha256": "13cd63d634e48e1317ee665e0b6e8ddf18842608078bfb7ad2ea9034091cc445",
+          "source": "std/XGrayToBinary.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "native.coding.XMux": {
+          "checks": 264,
+          "component": "std.coding.XMux",
+          "defaults": {
+            "N": 4,
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "3ae5f3dc5a8958e857e58c3b078ff1a271363b2e3fc2c33e992d6d458fb8b0ca",
+          "probe_sha256": "334dbdb27879853eabab0625c08c89ed4c4bbf50050368fd88f08611e4d4f6d5",
+          "source": "std/XMux.xdl",
+          "where": [
+            "N <= 16"
+          ]
+        },
+        "native.coding.XOneHotDecode": {
+          "checks": 8,
+          "component": "std.coding.XOneHotDecode",
+          "defaults": {
+            "N": 8
+          },
+          "events": false,
+          "output_sha256": "044bb47debbdbda9467db6665930d140511bdd84ded88194840a7e2f84aae5e3",
+          "probe_sha256": "23477e0ef22895d586d8a4f103b7fb621fcfb98c882c22455d7e4cffb91504db",
+          "source": "std/XOneHotDecode.xdl",
+          "where": [
+            "N <= 64"
+          ]
+        },
+        "native.coding.XOneHotEncode": {
+          "checks": 256,
+          "component": "std.coding.XOneHotEncode",
+          "defaults": {
+            "N": 8
+          },
+          "events": false,
+          "output_sha256": "25af2beb2d9f55c10eb2699e4336a287bd9a1ef6db0b651b869936d84582e7dc",
+          "probe_sha256": "b90f489bf7bfef96d43cb04a60b83df3bfc51269bca48abd6299da161eaac1b4",
+          "source": "std/XOneHotEncode.xdl",
+          "where": [
+            "N <= 64"
+          ]
+        },
+        "native.coding.XPopCount": {
+          "checks": 256,
+          "component": "std.coding.XPopCount",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "87ef5b992ae2347a808b9fef64ab3bbb753fb160c26933b1a6eace771b4f857d",
+          "probe_sha256": "d43c33a273325a8d171fbf0a3f174a9d94cf51bd0dc34d12ac85b0d66c94b6f9",
+          "source": "native/XPopCount.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "native.coding.XReduce": {
+          "checks": 256,
+          "component": "std.coding.XReduce",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "cdbe568b8bb94fb5e8a7745fb1695e8dde1631060ec85008ffbf919c0acccd02",
+          "probe_sha256": "541c8d44c1a2f895de033a84fe9180314fd3632b03c8d142ccd70a0cc305415c",
+          "source": "std/XReduce.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        },
+        "native.coding.XZeroCount": {
+          "checks": 256,
+          "component": "std.coding.XZeroCount",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "0343a139a373d46f7dff58cc06b9c57a6a488ae34e4f756e70fa8680acd1df6e",
+          "probe_sha256": "30ab25889402a6bf74fee8a2a3e1d8921b8c202651ebcb517dde34df9d6915ed",
+          "source": "std/XZeroCount.xdl",
+          "where": [
+            "W <= 64"
+          ]
+        }
+      },
+      "files": {
+        "native/XCount8.xdl": "bded3f03fd00eb4d8976d1bbfcea0316dab1829d03079fa95baa0f8c2b3cd2c3",
+        "native/XPopCount.xdl": "7a9796bc0715a92bfdb4387f3c5024f1b6bd991ee2252f2ec03857aee7dd1e60",
+        "native/coding.xdl": "28b109ec6696ee320db0e0f7eed6699a5ce1e41739a288bc20a98bff385c170f",
+        "std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "std/XIndexValid.xdl": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2",
+        "std/XMux.xdl": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
+        "std/XOneHotDecode.xdl": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
+        "std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+        "std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a"
+      },
+      "keys": [
+        "native.coding"
+      ]
+    },
+    "standard": {
+      "calls": {
+        "std.flow.XStored": {
+          "checks": 1536,
+          "component": "std.flow.XStored",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "37637fdcce6dc56772b0bc6da935b4780e79d335e17dd79fe9f84f8e0910a161",
+          "probe_sha256": "fdfd97510b5be2bc23b0aa127873cf4ae0719fcb50d1d13bd40615f8e5c8391a",
+          "source": "std/XStored.xdl",
+          "where": [
+            "W <= 16"
+          ]
+        },
+        "std.numeric.XExtend": {
+          "checks": 8,
+          "component": "std.numeric.XExtend",
+          "defaults": {
+            "E": 3,
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "6a1a6e3db39146f844b523e71dacfbdd33caf96d560d565efd5d92a9a9864d16",
+          "probe_sha256": "543f4d5b1e2479f340d9d49c88f436459d0452ffd9c768d1bb3eca1340bdebe1",
+          "source": "std/XExtend.xdl",
+          "where": [
+            "E == 3",
+            "W >= 8",
+            "W <= 16",
+            "(W - 8) * (16 - W) == 0"
+          ]
+        },
+        "std.numeric.XNarrow": {
+          "checks": 14,
+          "component": "std.numeric.XNarrow",
+          "defaults": {
+            "N": 8,
+            "W": 9
+          },
+          "events": false,
+          "output_sha256": "55f9cd72f49c478a0317586c1eec807ff29192fdcee8dd6ada95fa200d554bce",
+          "probe_sha256": "860f5346332678e97f607b10401c3c185f16adc97f78631ee589604874f8002d",
+          "source": "std/XNarrow.xdl",
+          "where": [
+            "N == 8",
+            "W >= 9",
+            "W <= 13",
+            "(W - 9) * (13 - W) == 0"
+          ]
+        }
+      },
+      "files": {
+        "std/XExtend.xdl": "2034309aa53e47b53566abb59e0c0266f997d38de4ad35411a7ed7fce661ab73",
+        "std/XNarrow.xdl": "a92586e804cb383417165fb83b37764c815b1522772b4a0fc66cf4c664fcf9cc",
+        "std/XStored.xdl": "00d46e6293813d569015a84d4f9556c17924719a3d97b4550c880a107cf3bf65",
+        "std/flow.xdl": "5b55310425127cf2ac667282b845ee7eb308f152ed181e99e798254096ea9239",
+        "std/numeric.xdl": "d15f27e93141f4448780d7eeb613b69d2ea79f4ad3eea4190fafcec73c54f720"
+      },
+      "keys": [
+        "std.flow",
+        "std.numeric"
+      ]
+    },
+    "trial": {
+      "calls": {
+        "trial.XExtend": {
+          "checks": 256,
+          "component": "std.numeric.XExtend",
+          "defaults": {
+            "E": 8,
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "5ba83f99e50452673909a0cd77b211c2f19879a8023ee455372432eb8b13c21d",
+          "probe_sha256": "449ba94b6ab79d9e437e5b708b672f664b79784327638ff03e5ba6c94bacdb85",
+          "source": "trial/XExtend.xdl",
+          "where": [
+            "E <= W"
+          ]
+        },
+        "trial.XFifo": {
+          "checks": 318,
+          "component": "std.storage.XFifo",
+          "defaults": {
+            "D": 3,
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "7c5e3dc5a1de68720632c2e17901478fb1ead8ff433216971703570aa8647695",
+          "probe_sha256": "d09969d36d256c625688249926d217948ecbf01da17b06e69ec9bcddce09e13f",
+          "source": "trial/XFifo.xdl",
+          "where": []
+        },
+        "trial.XLevelSync": {
+          "checks": 59,
+          "component": "std.cdc.XLevelSync",
+          "defaults": {},
+          "events": true,
+          "output_sha256": "8e71e0e3961f88235c1599da8405421247fc61c29e4e80faec823c1d798367d5",
+          "probe_sha256": "de4c003235bb2b2c1709ef7dc9280fa76436eb793db67b63ab49cba39d3b048d",
+          "source": "trial/XLevelSync.xdl",
+          "where": []
+        },
+        "trial.XMaskMerge": {
+          "checks": 132,
+          "component": "std.bits.XMaskMerge",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "3282703fff78509c0752224f9ad951b31ab63ee6c87cc7e83380794e44fa64aa",
+          "probe_sha256": "769c889a2b301526342e06f9cb4aaa1787bfb3ea66c347bc908748a70e9cbae7",
+          "source": "trial/XMaskMerge.xdl",
+          "where": []
+        },
+        "trial.XNarrow": {
+          "checks": 1024,
+          "component": "std.numeric.XNarrow",
+          "defaults": {
+            "N": 8,
+            "W": 10
+          },
+          "events": false,
+          "output_sha256": "6145b96ecebcb54c4e1551b8e0608c1ad53f9b0de05e7a2a5ad95f1f25489280",
+          "probe_sha256": "3dbe8593fa3e80ab18f12cb891188cec5d6d2868873e6e1950aa6cee26bcc931",
+          "source": "trial/XNarrow.xdl",
+          "where": [
+            "N >= 2",
+            "N < W"
+          ]
+        },
+        "trial.XRoundRobin": {
+          "checks": 219,
+          "component": "std.arb.XRoundRobin",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "3a50a1728998717d21d320ebbc87402b9cc1768f14c4b7f5178007db5c38878b",
+          "probe_sha256": "4cbf0b4b5321a43f913826fc85b931ee44351b9eabd093bcfa09be96a7a782cb",
+          "source": "trial/XRoundRobin.xdl",
+          "where": []
+        },
+        "trial.XStored": {
+          "checks": 1536,
+          "component": "std.flow.XStored",
+          "defaults": {
+            "W": 8
+          },
+          "events": false,
+          "output_sha256": "3c97baf4ebb9026f5fd6622888ca31d474c1a322f945bab10ab282da1b5a3b95",
+          "probe_sha256": "fdfd97510b5be2bc23b0aa127873cf4ae0719fcb50d1d13bd40615f8e5c8391a",
+          "source": "trial/XStored.xdl",
+          "where": []
+        }
+      },
+      "files": {
+        "trial.xdl": "202e99a388d6bd1c1e33800bb118348cb22ec2552228a6323909261bb03d86a5",
+        "trial/XExtend.xdl": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "trial/XFifo.xdl": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "trial/XLevelSync.xdl": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "trial/XMaskMerge.xdl": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+        "trial/XNarrow.xdl": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "trial/XRoundRobin.xdl": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "trial/XStored.xdl": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb"
+      },
+      "keys": [
+        "trial"
+      ]
+    }
+  }
+}
