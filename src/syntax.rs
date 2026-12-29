@@ -273,6 +273,15 @@ pub struct DataDecl {
     pub name: Name,
     /// Enum labels have no payload. Struct fields have a fixed data type.
     pub fields: Vec<(Name, Option<Type>)>,
+    /// Arrays have an element type and extents rather than individual fields.
+    pub array: Option<ArrayDecl>,
+}
+
+#[cfg(feature = "named-data")]
+#[derive(Debug, Clone)]
+pub struct ArrayDecl {
+    pub shape: Vec<Expr>,
+    pub element: Type,
 }
 #[cfg(feature = "pure-functions")]
 #[derive(Debug, Clone)]

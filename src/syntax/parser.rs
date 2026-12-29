@@ -466,7 +466,12 @@ impl<'a> Parser<'a> {
                 .get_or_init(|| {
                     self.all
                         .windows(3)
-                        .filter(|t| matches!(t[0].text, "struct" | "enum") && t[2].text == "{")
+                        .filter(|t| {
+                            matches!(t[0].text, "struct" | "enum") && t[2].text == "{"
+                                || cfg!(feature = "static-generate")
+                                    && t[0].text == "array"
+                                    && t[2].text == "["
+                        })
                         .map(|t| t[1].text)
                         .collect()
                 })

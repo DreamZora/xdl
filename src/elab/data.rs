@@ -61,6 +61,19 @@ fn layout_detail(left: &Layout, right: &Layout) -> String {
                 }
                 format!("{path} field count ({} vs {})", a.len(), b.len())
             }
+            (
+                LayoutBody::Array {
+                    shape: a,
+                    element: x,
+                },
+                LayoutBody::Array {
+                    shape: b,
+                    element: y,
+                },
+            ) => format!("{path} ({a:?} of {x:?} vs {b:?} of {y:?})"),
+            (LayoutBody::Array { .. }, _) | (_, LayoutBody::Array { .. }) => {
+                format!("{path} (array and non-array)")
+            }
             (LayoutBody::Enum(_), _) => format!("{path} (enum vs struct)"),
             (LayoutBody::Struct(_), _) => format!("{path} (struct vs enum)"),
         }
@@ -103,6 +116,20 @@ fn variant(layout: &Layout, name: &str, at: Span) -> Result<BigUint> {
         "E_FIELD",
         format!("unknown variant {}.{name}", layout.name),
     ))
+}
+
+fn array_input<'a>(layout: &Layout, args: &'a [Expr], at: Span) -> Result<&'a Expr> {
+    match args {
+        [raw] => Ok(raw),
+        _ => Err(Error::new(
+            at,
+            "E_TYPE",
+            format!(
+                "{} expects one packed uint[{}] argument",
+                layout.name, layout.width
+            ),
+        )),
+    }
 }
 
 // Check labels before elaborating any argument. Source order never controls
@@ -187,6 +214,40 @@ impl Builder {
             ));
         }
         self.declare(name)?;
+        if let Some(array) = &decl.array {
+            let element = self.ty(&array.element)?;
+            let mut width = element.width();
+            let mut shape = Vec::with_capacity(array.shape.len());
+            for dim in &array.shape {
+                let n = self.natural(dim)?;
+                if n.is_zero() {
+                    return Err(Error::new(
+                        dim.at,
+                        "E_RANGE",
+                        "an array dimension must be positive",
+                    ));
+                }
+                let extent = n.to_usize().unwrap_or(usize::MAX);
+                width = width
+                    .checked_mul(extent)
+                    .filter(|&w| w <= 1 << 20)
+                    .ok_or_else(|| {
+                        Error::new(dim.at, "E_LIMIT", "packed array exceeds 1048576 bits")
+                    })?;
+                shape.push(extent);
+            }
+            self.types.insert(
+                name.text.clone(),
+                SharedLayout::new(Layout {
+                    name: name.text.clone(),
+                    width,
+                    body: LayoutBody::Array { shape, element },
+                    depth: 1,
+                    size: 1,
+                }),
+            );
+            return Ok(());
+        }
         let mut names = BTreeMap::new();
         let mut fields = Vec::new();
         let mut width = 0usize;
@@ -287,6 +348,10 @@ impl Builder {
 
     pub(super) fn packed_init(&self, e: &Expr, layout: &Layout) -> Result<BigUint> {
         match (&layout.body, &e.kind) {
+            (LayoutBody::Array { .. }, ExprKind::Call(name, args)) if *name == layout.name => {
+                let raw = array_input(layout, args, e.at)?;
+                return self.constant_bits(raw, Type::Uint(layout.width));
+            }
             (LayoutBody::Enum(_), ExprKind::Ref(path)) => {
                 if let Some((name, label)) = path.split_once('.') {
                     if name == layout.name {
@@ -377,6 +442,11 @@ impl Builder {
         args: &[Expr],
         at: Span,
     ) -> Result<Value> {
+        if matches!(layout.body, LayoutBody::Array { .. }) {
+            let raw = array_input(layout, args, at)?;
+            let id = self.operand(raw, Type::Uint(layout.width))?;
+            return Ok(Value::Packed(id, layout.clone()));
+        }
         let ordered = arguments(layout, args, at)?;
         let LayoutBody::Struct(fields) = &layout.body else {
             unreachable!()

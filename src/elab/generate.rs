@@ -139,6 +139,12 @@ impl Builder {
         else {
             return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
         };
+        #[cfg(feature = "named-data")]
+        if self.is_array(&args[0]) {
+            return self
+                .array_access(&args[0], indices, false, at)
+                .map(expr::Value::Hardware);
+        }
         let name = self.indexed_name(name, indices)?;
         #[cfg(feature = "named-data")]
         if let Some(value) = self.data_reference(&name, at)? {

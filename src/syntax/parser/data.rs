@@ -62,7 +62,37 @@ impl Parser<'_> {
     }
 
     pub(super) fn data_types(&mut self) -> Result<()> {
-        while matches!(self.here().text, "struct" | "enum") {
+        while matches!(self.here().text, "struct" | "enum")
+            || (cfg!(feature = "static-generate") && self.here().text == "array")
+        {
+            if self.eat("array") {
+                let name = self.name()?;
+                self.need("[")?;
+                let mut shape = vec![self.expr()?];
+                while self.eat(",") {
+                    if shape.len() == 16 {
+                        return Err(self.expected("E_LIMIT", "at most 16 array dimensions"));
+                    }
+                    shape.push(self.expr()?);
+                }
+                self.need("]")?;
+                self.need(":")?;
+                let at = self.here().at;
+                let element = self.ty(false)?;
+                if !matches!(element, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
+                    return Err(Error::new(
+                        at,
+                        "E_TYPE",
+                        "array elements must be bit, uint or sint",
+                    ));
+                }
+                self.data.push(DataDecl {
+                    name,
+                    fields: Vec::new(),
+                    array: Some(crate::syntax::ArrayDecl { shape, element }),
+                });
+                continue;
+            }
             let record = self.take().text == "struct";
             let name = self.name()?;
             self.need("{")?;
@@ -81,7 +111,11 @@ impl Parser<'_> {
                 }
             }
             self.need("}")?;
-            self.data.push(DataDecl { name, fields });
+            self.data.push(DataDecl {
+                name,
+                fields,
+                array: None,
+            });
         }
         Ok(())
     }
