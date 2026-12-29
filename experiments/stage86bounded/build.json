@@ -1,0 +1,10 @@
+{
+  "changed": {
+    "src/project.rs": "f059b16586743838bcd9cc5ec16dce4a4473766acdd390f03baab66713a9f3f8",
+    "src/project/connections.rs": "8c1827e7bfe6ad9a44d4a7fb5d1382e5b862a5cd6ce4c97caf705ad6b04cab76"
+  },
+  "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+  "compiler": "a70de80f22b5ab3fe956b50ab2e12ff41563cb4304be668141c77947f6c1c45a",
+  "patch": "1b63b60aa73bcdeed2a4a89fa2c168f14d2bc37a10511f6939906cd2b1a6cfbb",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n"
+}
