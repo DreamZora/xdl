@@ -1,0 +1,49 @@
+module scheduler[A: pos = 5, B: pos = 3](
+    in clk: clock, in rst: bit, in active: bit,
+    in va: bit, in a: uint[A], in vb: bit, in b: uint[B],
+    in vc: bit, in c: uint[A], in vd: bit, in d: uint[B],
+    in take: bit,
+    out ra: bit, out rb: bit, out rc: bit, out rd: bit,
+    out valid: bit, out second: bit, out ticket: uint[A + B]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full_a: bit = 0
+        reg full_b: bit = 0
+        reg full_c: bit = 0
+        reg full_d: bit = 0
+        reg item_a: uint[A] = 0
+        reg item_b: uint[B] = 0
+        reg item_c: uint[A] = 0
+        reg item_d: uint[B] = 0
+        reg prefer_cd: bit = 0
+
+        let ready_ab = full_a & full_b
+        let ready_cd = full_c & full_d
+        let show = active & (ready_ab | ready_cd)
+        let pick_cd = ready_cd & (!ready_ab | prefer_cd)
+        let pop_ab = show & take & !pick_cd
+        let pop_cd = show & take & pick_cd
+        let can_a = active & (!full_a | pop_ab)
+        let can_b = active & (!full_b | pop_ab)
+        let can_c = active & (!full_c | pop_cd)
+        let can_d = active & (!full_d | pop_cd)
+
+        next full_a = va | (full_a & !pop_ab)
+        next full_b = vb | (full_b & !pop_ab)
+        next full_c = vc | (full_c & !pop_cd)
+        next full_d = vd | (full_d & !pop_cd)
+        next item_a = (va & can_a) ? a : item_a
+        next item_b = (vb & can_b) ? b : item_b
+        next item_c = (vc & can_c) ? c : item_c
+        next item_d = (vd & can_d) ? d : item_d
+        next prefer_cd = show ? (take ? !pick_cd : pick_cd) : prefer_cd
+
+        drive ra = can_a
+        drive rb = can_b
+        drive rc = can_c
+        drive rd = can_d
+        drive valid = show
+        drive second = show & pick_cd
+        drive ticket = show ? (pick_cd ? cat(item_c, item_d) : cat(item_a, item_b)) : 0
+    }
+}

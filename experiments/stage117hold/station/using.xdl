@@ -1,0 +1,31 @@
+import trial.flow as choose
+import std.flow
+
+module station[A: pos = 3, B: pos = 5](
+    in clk: clock, in rst: bit, in active: bit,
+    in va: bit, in a: uint[A], in vb: bit, in b: uint[B],
+    in vc: bit, in c: uint[A + B], in take: uint[2],
+    out ra: bit, out rb: bit, out rc: bit, out queued: bit, out second: bit,
+    out visible: uint[2], out first_word: uint[A + B + 1], out other_word: uint[A + B + 1]
+) {
+    const W = A + B + 1
+    sync rising(clk) reset high(rst) {
+        inst pair = choose.join[A = A, B = B](
+            clk = clk, rst = rst, valid_a = va, data_a = a,
+            valid_b = vb, data_b = b, ready_out = feed.ready_a)
+        inst feed = choose.merge[W = A + B](
+            clk = clk, rst = rst, valid_a = pair.valid_out, data_a = pair.data_out,
+            valid_b = vc, data_b = c, ready_out = post.ready_in)
+        inst post = flow.broadcast[N = 2, W = W](
+            clk = clk, rst = rst, valid_in = feed.valid_out,
+            data_in = cat(feed.source_b, feed.data_out), ready_out = take)
+        drive ra = active & pair.ready_a
+        drive rb = active & pair.ready_b
+        drive rc = active & feed.ready_b
+        drive queued = active & feed.valid_out & post.ready_in
+        drive second = active & feed.source_b
+        drive visible = active ? post.valid_out : 0
+        drive first_word = active ? slice(post.data_out, W - 1, 0) : 0
+        drive other_word = active ? slice(post.data_out, 2 * W - 1, W) : 0
+    }
+}

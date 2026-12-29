@@ -1,0 +1,19 @@
+module scheduler[A: pos = 5, B: pos = 3](
+    in clk: clock, in rst: bit, in active: bit,
+    in va: bit, in a: uint[A], in vb: bit, in b: uint[B],
+    in vc: bit, in c: uint[A], in vd: bit, in d: uint[B],
+    in take: bit,
+    out ra: bit, out rb: bit, out rc: bit, out rd: bit,
+    out valid: bit, out second: bit, out ticket: uint[A + B]
+) {
+    sync rising(clk) reset high(rst) {
+        let show = active & va & vb
+        drive ra = show & take
+        drive rb = show & take
+        drive rc = 0
+        drive rd = 0
+        drive valid = show
+        drive second = 0
+        drive ticket = show ? cat(a, b) : 0
+    }
+}

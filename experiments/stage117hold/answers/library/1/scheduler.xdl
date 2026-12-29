@@ -1,0 +1,31 @@
+import trial.flow
+
+module scheduler[A: pos = 5, B: pos = 3](
+    in clk: clock, in rst: bit, in active: bit,
+    in va: bit, in a: uint[A], in vb: bit, in b: uint[B],
+    in vc: bit, in c: uint[A], in vd: bit, in d: uint[B],
+    in take: bit,
+    out ra: bit, out rb: bit, out rc: bit, out rd: bit,
+    out valid: bit, out second: bit, out ticket: uint[A + B]
+) {
+    sync rising(clk) reset high(rst) {
+        inst pair_ab = flow.join[A = A, B = B](clk = clk, rst = rst,
+            valid_a = va, data_a = a, valid_b = vb, data_b = b,
+            ready_out = choose_ticket.ready_a)
+        inst pair_cd = flow.join[A = A, B = B](clk = clk, rst = rst,
+            valid_a = vc, data_a = c, valid_b = vd, data_b = d,
+            ready_out = choose_ticket.ready_b)
+        inst choose_ticket = flow.merge[W = A + B](clk = clk, rst = rst,
+            valid_a = pair_ab.valid_out, data_a = pair_ab.data_out,
+            valid_b = pair_cd.valid_out, data_b = pair_cd.data_out,
+            ready_out = take)
+        let show = active & choose_ticket.valid_out
+        drive ra = active & pair_ab.ready_a
+        drive rb = active & pair_ab.ready_b
+        drive rc = active & pair_cd.ready_a
+        drive rd = active & pair_cd.ready_b
+        drive valid = show
+        drive second = show & choose_ticket.source_b
+        drive ticket = show ? choose_ticket.data_out : 0
+    }
+}

@@ -1,0 +1,42 @@
+import std.flow
+
+module station[A: pos = 3, B: pos = 5](
+    in clk: clock, in rst: bit, in active: bit,
+    in va: bit, in a: uint[A], in vb: bit, in b: uint[B],
+    in vc: bit, in c: uint[A + B], in take: uint[2],
+    out ra: bit, out rb: bit, out rc: bit, out queued: bit, out second: bit,
+    out visible: uint[2], out first_word: uint[A + B + 1], out other_word: uint[A + B + 1]
+) {
+    const W = A + B + 1
+    sync rising(clk) reset high(rst) {
+        reg slot_a: uint[A] = 0
+        reg slot_b: uint[B] = 0
+        reg has_a: bit = 0
+        reg has_b: bit = 0
+        reg prefer_c: bit = 0
+        let complete = has_a & has_b
+        let by_c = vc & (!complete | prefer_c)
+        let valid = complete | vc
+        let data = by_c ? c : cat(slot_a, slot_b)
+        inst post = flow.broadcast[N = 2, W = W](
+            clk = clk, rst = rst, valid_in = valid,
+            data_in = cat(by_c, data), ready_out = take)
+        let issue = valid & post.ready_in
+        let pop = issue & !by_c
+        let room_a = !has_a | pop
+        let room_b = !has_b | pop
+        next slot_a = va & room_a ? a : slot_a
+        next slot_b = vb & room_b ? b : slot_b
+        next has_a = room_a ? va : has_a
+        next has_b = room_b ? vb : has_b
+        next prefer_c = valid ? (issue ? !by_c : by_c) : prefer_c
+        drive ra = active & room_a
+        drive rb = active & room_b
+        drive rc = active & post.ready_in & (!valid | by_c)
+        drive queued = active & issue
+        drive second = active & by_c
+        drive visible = active ? post.valid_out : 0
+        drive first_word = active ? slice(post.data_out, W - 1, 0) : 0
+        drive other_word = active ? slice(post.data_out, 2 * W - 1, W) : 0
+    }
+}
