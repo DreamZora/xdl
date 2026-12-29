@@ -30,3 +30,22 @@ python3 -m experiments.integration.hardware "$work/results.json.gz"
 python3 -m experiments.integration.hardware
 python3 -m unittest discover -s experiments/integration/hardware -t .
 ```
+
+## 发布配置的实物对照
+
+保留上文的首次构建 `$build`、实包 `$installed` 和实跑目录 `$work`。按[统一构建](../build.py)另加 `--production`，将新构建根命名为 `$final`。离线证据分别沿用两个完整构建身份。重跑故障与组合核验后，检查代码和电路实物满足复用条件。若实际输出或源码不符，此命令拒绝沿用旧回放。
+
+```sh
+set -eu
+ulimit -s 131072
+next=target/check-hardware-release
+mkdir "$next"
+python3 -m experiments.integration.hardware.outputs --production "$final" "$installed" "$next"
+python3 -m experiments.r8.hardware.faults \
+  --compiler "$final/B/target/x86_64-unknown-linux-gnu/release/xdl" --json "$next/faults.json"
+python3 -m experiments.integration.hardware.production --compare \
+  "$build" "$final" "$work" "$next" "$next/production.json.gz"
+python3 -m experiments.integration.hardware.production "$next/production.json.gz"
+```
+
+离线用 `python3 -m experiments.integration.hardware.production` 核对[发布配置记录](production.json.gz)和首次实跑归档。两份结果必须保留各自的程序身份。实体相同只计一次综合前后回放。

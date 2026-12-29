@@ -1,5 +1,11 @@
 # 开发版四格式硬件验收
 
+**最终构建的 24 份输出与实际回放的文件逐字节相同。** [发布配置](../experiments/integration/production.json)修订 `61333101` 的程序摘要为 `3aaec237`。此次复核对照了 RC2 实包和下方首次构建的开发版。两次开发版的 Rust 代码、构建脚本、依赖锁均相同，只有 Cargo 发布配置加入 ThinLTO、优化等级 2 和单代码生成单元。
+
+最终构建重新导出三套工程的全部文件，重查源位置、六个故障、组合首错、追踪行变体、会话和输出保护。结果与首次构建一致。[实物对照](../experiments/integration/hardware/production.py)逐字节比较两次开发版的导出文件，并关联实际综合和仿真输入的摘要。两次构建共计 **24 次完整硬件回放**。第二次沿用已确认相同的电路，新增完整回放 0 次，六个故障由最终程序另行执行。
+
+## 首次构建
+
 [源码与静态程序](../experiments/integration/build.json)固定在提交 `2cebb527`，开发版程序 SHA-256 以 `9ffbb5b2` 开头，对照为 RC2 实包 `d3f70c13`。先确认 RC2 重建与解包文件一致，硬件工具使用开发版重新导出的文件。各工程保留原配置、固件和观察点。
 
 ## 三工程的实际回放
@@ -43,4 +49,4 @@
 
 ## 复核
 
-从[实际回放命令](../experiments/integration/hardware/README.md#从仓库根复测)重新生成并验证。离线执行 `python3 -m experiments.integration.hardware` 可核对[本次归档](../experiments/integration/hardware/results.json.gz)。单测还检查旧程序通过记录、文件身份漂移和未还原错误不能冒充新结果。硬件夹具中没有配对的用时和内存不用于判定性能。
+最终配置执行 `python3 -m experiments.integration.hardware.production` 核对[独立归档](../experiments/integration/hardware/production.json.gz)。首次构建从[实际回放命令](../experiments/integration/hardware/README.md#从仓库根复测)重新生成并验证。离线执行 `python3 -m experiments.integration.hardware` 可核对[本次归档](../experiments/integration/hardware/results.json.gz)。单测还检查旧程序通过记录、文件身份漂移和未还原错误不能冒充新结果。硬件夹具中没有配对的用时和内存不用于判定性能。
