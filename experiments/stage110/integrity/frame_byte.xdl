@@ -1,0 +1,8 @@
+import trial.integrity
+
+// The caller supplies the running reflected remainder, before any final XOR.
+module frame_byte(in crc_in: uint[32], in octet: uint[8], out result: uint[32]) {
+    inst fold = integrity.crc_chunk[W = 32, N = 8, ORDER = 2](
+        residue = crc_in, data_in = octet, count = 8, poly = 3988292384)
+    drive result = fold.result
+}

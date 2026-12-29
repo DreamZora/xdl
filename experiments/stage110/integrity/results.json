@@ -1,0 +1,527 @@
+{
+  "parity_W1": {
+    "samples": 2,
+    "definitions": 1,
+    "orc": 2,
+    "sv": {
+      "flops": 0,
+      "combinational": 1,
+      "depth": 1
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "parity_W7": {
+    "samples": 128,
+    "definitions": 1,
+    "orc": 128,
+    "sv": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 4
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 4
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 4
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 4
+    }
+  },
+  "parity_W8": {
+    "samples": 256,
+    "definitions": 1,
+    "orc": 256,
+    "sv": {
+      "flops": 0,
+      "combinational": 8,
+      "depth": 4
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 8,
+      "depth": 4
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 8,
+      "depth": 4
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 8,
+      "depth": 4
+    }
+  },
+  "parity_W65": {
+    "samples": 67,
+    "definitions": 1,
+    "orc": 67,
+    "sv": {
+      "flops": 0,
+      "combinational": 65,
+      "depth": 8
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 65,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 65,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 65,
+      "depth": 8
+    }
+  },
+  "parity_W129": {
+    "samples": 131,
+    "definitions": 1,
+    "orc": "E_TARGET",
+    "sv": {
+      "flops": 0,
+      "combinational": 129,
+      "depth": 9
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 129,
+      "depth": 9
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 129,
+      "depth": 9
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 129,
+      "depth": 9
+    }
+  },
+  "crc_chunk_W1_N1_ORDER1": {
+    "samples": 16,
+    "definitions": 1,
+    "orc": 16,
+    "sv": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    }
+  },
+  "crc_chunk_W1_N1_ORDER2": {
+    "samples": 16,
+    "definitions": 1,
+    "orc": 16,
+    "sv": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 3,
+      "depth": 3
+    }
+  },
+  "crc_chunk_W3_N3_ORDER1": {
+    "samples": 2048,
+    "definitions": 1,
+    "orc": 2048,
+    "sv": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 43,
+      "depth": 13
+    }
+  },
+  "crc_chunk_W3_N3_ORDER2": {
+    "samples": 2048,
+    "definitions": 1,
+    "orc": 2048,
+    "sv": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 42,
+      "depth": 13
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 43,
+      "depth": 13
+    }
+  },
+  "crc_chunk_W8_N8_ORDER1": {
+    "samples": 128,
+    "definitions": 1,
+    "orc": 128,
+    "sv": {
+      "flops": 0,
+      "combinational": 250,
+      "depth": 33
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 253,
+      "depth": 33
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 251,
+      "depth": 33
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 239,
+      "depth": 33
+    }
+  },
+  "crc_chunk_W8_N8_ORDER2": {
+    "samples": 128,
+    "definitions": 1,
+    "orc": 128,
+    "sv": {
+      "flops": 0,
+      "combinational": 251,
+      "depth": 33
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 253,
+      "depth": 33
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 253,
+      "depth": 33
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 239,
+      "depth": 33
+    }
+  },
+  "crc_chunk_W16_N13_ORDER1": {
+    "samples": 128,
+    "definitions": 1,
+    "orc": 128,
+    "sv": {
+      "flops": 0,
+      "combinational": 711,
+      "depth": 53
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 711,
+      "depth": 53
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 715,
+      "depth": 53
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 692,
+      "depth": 53
+    }
+  },
+  "crc_chunk_W16_N13_ORDER2": {
+    "samples": 128,
+    "definitions": 1,
+    "orc": 128,
+    "sv": {
+      "flops": 0,
+      "combinational": 712,
+      "depth": 53
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 711,
+      "depth": 53
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 715,
+      "depth": 53
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 692,
+      "depth": 53
+    }
+  },
+  "crc_chunk_W65_N5_ORDER1": {
+    "samples": 64,
+    "definitions": 1,
+    "orc": 64,
+    "sv": {
+      "flops": 0,
+      "combinational": 1069,
+      "depth": 21
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 1068,
+      "depth": 21
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 1069,
+      "depth": 21
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 1064,
+      "depth": 21
+    }
+  },
+  "crc_chunk_W65_N5_ORDER2": {
+    "samples": 64,
+    "definitions": 1,
+    "orc": 64,
+    "sv": {
+      "flops": 0,
+      "combinational": 1069,
+      "depth": 21
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 1068,
+      "depth": 21
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 1069,
+      "depth": 21
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 1064,
+      "depth": 21
+    }
+  },
+  "CrcByte": {
+    "samples": 795,
+    "definitions": 1,
+    "orc": 795,
+    "sv": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    }
+  },
+  "frame_byte": {
+    "samples": 795,
+    "definitions": 2,
+    "orc": 795,
+    "sv": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 112,
+      "depth": 7
+    }
+  },
+  "fragments": {
+    "samples": 360,
+    "definitions": 3,
+    "orc": 360,
+    "sv": {
+      "flops": 0,
+      "combinational": 39,
+      "depth": 8
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 39,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 39,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 39,
+      "depth": 8
+    }
+  },
+  "secded_encode": {
+    "samples": 16,
+    "definitions": 1,
+    "orc": 16,
+    "sv": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 2
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 2
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 2
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 7,
+      "depth": 2
+    }
+  },
+  "secded_decode": {
+    "samples": 4096,
+    "definitions": 1,
+    "orc": 4096,
+    "sv": {
+      "flops": 0,
+      "combinational": 41,
+      "depth": 8
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 41,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 41,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 41,
+      "depth": 8
+    }
+  },
+  "link": {
+    "samples": 4096,
+    "definitions": 4,
+    "orc": 4096,
+    "sv": {
+      "flops": 0,
+      "combinational": 63,
+      "depth": 11
+    },
+    "v": {
+      "flops": 0,
+      "combinational": 63,
+      "depth": 11
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 63,
+      "depth": 11
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 63,
+      "depth": 11
+    }
+  }
+}

@@ -1,0 +1,12 @@
+// Append even or odd to make the total number of ones even or odd.
+module parity[W: pos = 8](in data_in: uint[W], out even: bit, out odd: bit) {
+    // A heap uses exactly W leaves, including for non-power-of-two widths.
+    for i in W {
+        let node[W + i] = bit_at(data_in, i)
+    }
+    for j in W - 1 {
+        let node[W - 1 - j] = node[2 * (W - 1 - j)] ^ node[2 * (W - 1 - j) + 1]
+    }
+    drive even = node[1]
+    drive odd = !node[1]
+}

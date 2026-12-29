@@ -1,0 +1,22 @@
+// Update a raw remainder with a prefix of the input word; no initial or final XOR.
+// ORDER=1: MSB first, normal polynomial. ORDER=2: LSB first, reflected polynomial.
+module crc_chunk[W: pos = 8, N: pos = 8, ORDER: pos = 1](
+    in residue: uint[W], in data_in: uint[N], in count: uint[$uint_bits(N)],
+    in poly: uint[W], out result: uint[W], out valid: bit
+) where ORDER <= 2 {
+    let stage[0] = residue
+    for i in N {
+        if ORDER == 1 {
+            let feedback[i] = bit_at(stage[i], W - 1) ^ bit_at(data_in, N - 1 - i)
+            let shifted[i] = shl(stage[i], 1)
+        } else {
+            let feedback[i] = bit_at(stage[i], 0) ^ bit_at(data_in, i)
+            let shifted[i] = shr(stage[i], 1)
+        }
+        let advanced[i] = shifted[i] ^ (feedback[i] ? poly : 0)
+        let stage[i + 1] = count > i ? advanced[i] : stage[i]
+    }
+    let legal = count <= N
+    drive result = legal ? stage[N] : residue
+    drive valid = legal
+}

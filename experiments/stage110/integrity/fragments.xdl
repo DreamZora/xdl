@@ -1,0 +1,17 @@
+import trial.integrity
+
+// Payload occupies the high 13 bits. The low three bits are padding.
+module fragments(in seed: uint[16], in payload: uint[16],
+    out prefix_crc: uint[16], out split_crc: uint[16], out whole_crc: uint[16]
+) {
+    const POLY = 4129
+    inst prefix = integrity.crc_chunk[W = 16](residue = seed,
+        data_in = slice(payload, 15, 8), count = 8, poly = POLY)
+    inst tail = integrity.crc_chunk[W = 16](residue = prefix.result,
+        data_in = slice(payload, 7, 0), count = 5, poly = POLY)
+    inst whole = integrity.crc_chunk[W = 16, N = 13](residue = seed,
+        data_in = slice(payload, 15, 3), count = 13, poly = POLY)
+    drive prefix_crc = prefix.result
+    drive split_crc = tail.result
+    drive whole_crc = whole.result
+}

@@ -1,0 +1,16 @@
+import trial.integrity
+
+// Exercise a short link with external bit flips between sender and receiver.
+module link(in data_in: uint[4], in flips: uint[8], out word: uint[8],
+    out odd_errors: bit, out data_out: uint[4], out corrected: bit, out uncorrectable: bit
+) {
+    inst tx = integrity.secded_encode(data_in = data_in)
+    let received = tx.word ^ flips
+    inst check = integrity.parity(data_in = received)
+    inst rx = integrity.secded_decode(received = received)
+    drive word = tx.word
+    drive odd_errors = check.even
+    drive data_out = rx.data_out
+    drive corrected = rx.corrected
+    drive uncorrectable = rx.uncorrectable
+}
