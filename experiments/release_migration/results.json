@@ -1,0 +1,412 @@
+{
+  "editor": {
+    "new": {
+      "runs": {
+        "new": {
+          "cases": [
+            "test_exact_key_wins",
+            "test_lock_blocks_rename_until_overlay_undone",
+            "test_transitive_overlay_and_conflict"
+          ],
+          "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2"
+        },
+        "old": {
+          "cases": [
+            "test_exact_key_wins",
+            "test_lock_blocks_rename_until_overlay_undone",
+            "test_transitive_overlay_and_conflict"
+          ],
+          "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+        }
+      },
+      "source": {
+        "experiments/editor": "2684ee5e56f308e59d58c14a81ec687b63ce24b277c51499addd3a84267ddb94",
+        "experiments/stage81editor": "7e755c7e49ee3c1c08c72e2a882920bf8d51ded2dd0780ae5a92ef1794e3e34e",
+        "xdl_tools": "92f1e1c7719809839424fcc09c874b23b6ce0f8bb97affc025652b4c357c5893"
+      }
+    },
+    "old": {
+      "runs": {
+        "new": {
+          "cases": [
+            "test_exact_key_wins",
+            "test_lock_blocks_rename_until_overlay_undone",
+            "test_transitive_overlay_and_conflict"
+          ],
+          "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2"
+        },
+        "old": {
+          "cases": [
+            "test_exact_key_wins",
+            "test_lock_blocks_rename_until_overlay_undone",
+            "test_transitive_overlay_and_conflict"
+          ],
+          "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+        }
+      },
+      "source": {
+        "experiments/editor": "2684ee5e56f308e59d58c14a81ec687b63ce24b277c51499addd3a84267ddb94",
+        "experiments/stage81editor": "7e755c7e49ee3c1c08c72e2a882920bf8d51ded2dd0780ae5a92ef1794e3e34e",
+        "xdl_tools": "cef9e811e70d017b66716051dd346b10d78ee6b2366f4d588053ecc6b0314e32"
+      }
+    }
+  },
+  "identity": {
+    "examples": "c7f1978bf265c30f996fb3c6f633b25cb6e6cff84455ab9b34f4f3b4489a2b31",
+    "programs": {
+      "default": "ac1aa06cd767cf5d5a17018d5d3fd13d2cdc29b748084a7488e95243120b3fa7",
+      "orc": "9c78efc513818c678b00ca9d4669b882a0350ceab9f960ee01a8ecda3c395719",
+      "static": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2"
+    },
+    "rc2": "ba97041182bf5eb2cf66bbdc23b7fb7039232237729225bb04fae39a0a318641",
+    "stable": "56d37aead98eb689a57c6aabadf69b443b2d4867350324d46d7e77f2479270d8"
+  },
+  "locks": {
+    "new": {
+      "active": {
+        "artifacts": "8bccfbded7bedcd1cf62911d5240f9cd4ffa1161d1de870f0cab327263d762e8",
+        "first": {
+          "changed": null,
+          "direct": 1,
+          "library_value": 1,
+          "prior": null
+        },
+        "lock": "f1e45cd76181593024d0a7f6648a136d58f9ee2dea02eb2a40160f072781db39"
+      },
+      "active_fault": {
+        "default-cold": "E_LOCK",
+        "default-hot": "E_LOCK",
+        "locked-cold": "E_LOCK",
+        "locked-hot": "E_LOCK"
+      },
+      "unused": "7730e4857e425beab313f0d409114999372654cab629a3738394b184daa900df",
+      "unused_fault": {
+        "default-cold": "E_LOCK",
+        "default-hot": "E_LOCK",
+        "locked-cold": "E_LOCK",
+        "locked-hot": "E_LOCK"
+      }
+    },
+    "old": {
+      "active": {
+        "artifacts": "8bccfbded7bedcd1cf62911d5240f9cd4ffa1161d1de870f0cab327263d762e8",
+        "first": {
+          "changed": null,
+          "direct": 1,
+          "library_value": 1,
+          "prior": null
+        },
+        "lock": "f1e45cd76181593024d0a7f6648a136d58f9ee2dea02eb2a40160f072781db39"
+      },
+      "active_fault": {
+        "default-cold": "E_LOCK",
+        "default-hot": "E_LOCK",
+        "locked-cold": "E_LOCK",
+        "locked-hot": "E_LOCK"
+      },
+      "unused": "7730e4857e425beab313f0d409114999372654cab629a3738394b184daa900df",
+      "unused_fault": {
+        "default-cold": "E_LOCK",
+        "default-hot": "E_LOCK",
+        "locked-cold": "E_LOCK",
+        "locked-hot": "E_LOCK"
+      }
+    }
+  },
+  "migration": {
+    "kits": {
+      "new": {
+        "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+        "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+        "release": "ad5f564fdd35b40d89dcfbdb6407db8491f6cbf07c08b8b938b25b2bbacf1e7f",
+        "stdlib": "3fe08bd1e46ad64b211f22757751870ccac409916e2dcddf0c813323f6dd208d",
+        "trial": "98016e277ef1fb74cdb247a2b44894bc8542cc3ba9905393b6d89cdb017ecfe9",
+        "version": "xdl 1.0.0"
+      },
+      "old": {
+        "commit": "4332b874a9a8b9724f97278b780ccf854312d108464c30277e9e77d2f0190d11",
+        "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+        "release": "1dbab96bbc80757e3288929ddd753f955c87943fc5367f436c4ac4fe4eb44a4d",
+        "stdlib": "3fe08bd1e46ad64b211f22757751870ccac409916e2dcddf0c813323f6dd208d",
+        "trial": "4245a63c2ea8f50926614b332d0226c267a05944bf146fa52f57a78c447c3d5d",
+        "version": "xdl 1.0.0-rc.2"
+      }
+    },
+    "observations": {
+      "behavior": {
+        "events": 48,
+        "explicit": "50d3cf327110c04338567698dda9ceaec0585c2e40bf6f0daf41faa132c8a019",
+        "implicit": "b1fbc266218fa79900238d95fa0ccb9b266d9dea01b173c142411810bd7cd723",
+        "samples": 192,
+        "session": "82388661b762829ec642a269759a41be5adee0aa461310e1d774fd945957288b",
+        "widths": 16
+      },
+      "binding": {
+        "binding": "cce00c88f2c846d077b1ae06a2739bf5409140d0cb5d170a44dc8e25a8d3d0e5",
+        "lock": "b9a0d0da286024d9d391b91c6990e01f62526f1fa233b5e7802e765ca5259b04",
+        "logical": "3e17abfa4d29269fdc0e9d2c13809c8a2175ddeaa4b526fae91b1eed3a48737c",
+        "stale": "E_LOCK",
+        "trace": "1e64ba955909d68abafb17ef2a982fb44fef2cf426c0045e9096f53033f40a89"
+      },
+      "catalog": {
+        "std.arb.XRoundRobin": "9303e2c9944530da8d45f2521da1bc1c90dffc4c5f726d095febfd698d1141c4",
+        "std.bits.XFirstOne": "b35b0abf6d6640dbf01dc270ec60eb1c797b7a20ee0c5afa8f80922de4189baa",
+        "std.bits.XMaskMerge": "0d3c6c5d570588b42255aef246a57ad24946d311882a7deab64bc26f00e53831",
+        "std.cdc.XLevelSync": "2a97004368adbc1a2b67178e1714f76c317e77556ebd159b699550bd46b4f488",
+        "std.coding.XBinaryToGray": "4a7a2da4e16287a65e0abfee4c4d5141c3c11a470baa757d9c1104d3d8d47ffa",
+        "std.coding.XGrayToBinary": "c5273b3c891bb7073bcd320cbad7a7507daef8eefa8dc5a3b6060951fee38471",
+        "std.coding.XMux": "3dc2339d369c631b6f92b3ecf04bcc2bbd4c5aa5540d42bc125a6ea1795bfde1",
+        "std.coding.XOneHotDecode": "553396ddf7b9b01efc9e931246dbaf61bbd9c4e178746e7b849ab79004e6e1bf",
+        "std.coding.XOneHotEncode": "da20bc0b3d20c84ae542981ab43f2e4c13769358bd92fa48e2afda04c2bdc1cf",
+        "std.coding.XPopCount": "353ee2517dba99ce79e267dc6605f34a37e721d6fd73131bedf23cab1040106e",
+        "std.coding.XReduce": "29437cbb4afccdc2344bc33d942d9158d3622c71952ae8caece51c28a3743291",
+        "std.coding.XZeroCount": "43704fe99c72748b1bd7119370297cac3e3fc0360281060de80255fd9993cf3a",
+        "std.control.XBoundedCounter": "49953cd259ad7e3d9a4bc3d4b1c064cbd7ad0b1d762b9f975492cdc3990bc86d",
+        "std.control.XEdges": "f2f1b63cbd8012fdf3d0776c82f3e2317def9a25059d4aecd80c54dc87c38cff",
+        "std.control.XModulo": "2b0197aafe44c97abe75f8d9cdd5dc683c0d4fdb54d30be8364d24a6701a40d2",
+        "std.control.XPulseStretch": "0cc2b4d6537b2822eb8aa9c54db8efd307b6fd108f55c938466a43674365a3e8",
+        "std.control.XStickyBits": "2c81e3127424e3dfb87369483a7a2ff264981a3d1eaa8ec865a2a2cdd0ea8ea3",
+        "std.crossing.XAsyncFifo": "9f11a5bcb5dda61251a1788f1abaada17b981d015d39ea7dae1be2118180a52b",
+        "std.crossing.XEventBridge": "d2b019abd779a7dc1a0f071a7436aed45d9c17c0f8193bb4c662aff6272be7a5",
+        "std.crossing.XResetReady": "56da08a5622042f509300109a97728ceb32791f879fd30f8efff72c1d134a1ea",
+        "std.flow.XCutReady": "e2cf0d17a48cb203af19b308ea47a8721c4c321e2bf9188ca8503bc738dbb9bc",
+        "std.flow.XStored": "62ae1d50d828825097043fe62bf66244ad9c8310e611106b1fa9bd91591a0efc",
+        "std.math.XAddCarry": "30032261469db08f6a5f3084b543e8cee8c2ebb0918f571d1c16adc4a59c0d9d",
+        "std.math.XMagnitude": "71eae9020c8187450dc100e6f566008e2c449c8282900d179721d8b277ee24e8",
+        "std.math.XShift": "ab811bde30457618c66bc70184da5751ce4e52147b67fc7f98609c8f895dbc13",
+        "std.math.XShiftBy": "4dcfb65268dd633fb03e218bd8a853aba735f85a9c2a34f1263b7a65a36842f7",
+        "std.math.XSignedOrder": "2ae3ec9746b06f8ce8c580f8b13cb75598d7af16f41a2dc80ed3fa670ee266c8",
+        "std.math.XSubBorrow": "c22d28dfe930e4c094b408261ca89d74aacd9171b63a1900226409126c474c3a",
+        "std.memory.XBankSplit": "1b16d36bc220920f7eae4425b48d3718c34ab664aa784e93e0d2e9d159dccf1b",
+        "std.memory.XMaskedReadNew": "6f34838fa2090e072f47ec014dbfa0827ceb3681474ad4c9b5748c197a1d4bc7",
+        "std.memory.XMaskedReadOld": "c89ed1221c5c90329f71f843004b49f2ffb584727c319bef4827c5292f5731fc",
+        "std.numeric.XExtend": "2ead6ce03a6840a23281a7ed6810d3143adae48e9e21af02a76c9e2c63277bfa",
+        "std.numeric.XNarrow": "880924fc9179c08abe29453e35b7c2e9387641c632ceba0ac8adfad186eee1ad",
+        "std.numeric.XRoundEven": "62b16a489c9147dcb061698dd5259d78f59c772a680e65e925141d450f4c4178",
+        "std.product.XSignedProduct": "7ee5d208523d05cfc99b79c62d39d6247bdd3224db997bf63f61def30d301cbf",
+        "std.product.XUnsignedProduct": "2b5f8859c7d9f787a158f053c92ed7fbe19eda67b4de493f10a798f08d2c86fd",
+        "std.queues.XDelay": "345db99fa034d6661dbae5d3abbf31f0dfa8df6eaf1d8a5398f5a02fc8c6f73e",
+        "std.queues.XFork2": "57634e0e6658045310e5377fc6837362ce5d8c20f0f4bebcc4e72623f3725d08",
+        "std.queues.XJoin2": "a168e5eeb8d798338c82a949097af83025f468caeb0aa9311b407b346e75ca83",
+        "std.queues.XSkid": "feccfc1543339f537a36fab435e65d611c6ce374890f8bd6501f36192726fda9",
+        "std.queues.XSyncFifo": "c85222c691139e5e02f12ef295bdc6fcf1fbdfe2de247b90354c1286888e9271",
+        "std.storage.XFifo": "225877fc38b9392847222648b6a46b4d2bba8988790d4d7efb5ac69f6f9e4d32",
+        "std.words.XRotate": "9b78d0c614f8d0ab91888a5dfe61fa5e8cedcbc7fbd2e1f2365df4e7048262c9",
+        "std.words.XWideShift": "ee22383ce8bbdba3b4804df21e3972ea37ef32dfcfb3d9747a3ba0e662339566",
+        "std.words.XWindow": "7a77c7ea613a7ce905173bfc8cd1564b9b08bb51fc3c4cc3d999038165167553"
+      },
+      "diagnostic": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 227,
+          "expected": 226,
+          "index": 3,
+          "inputs": {
+            "address": 2,
+            "data": 108,
+            "rst": 0,
+            "take": 0,
+            "valid": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "payload"
+        },
+        "instance": "Slot",
+        "message": "sample 3 phase=after signal=payload expected=226 actual=227 inputs={\"address\":2,\"data\":108,\"rst\":0,\"take\":0,\"valid\":1} in Slot {\"W\": 8}",
+        "params": {
+          "W": 8
+        },
+        "primary": {
+          "column": 31,
+          "end_column": 39,
+          "file": "Slot.xdl",
+          "line": 16
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 199,
+          "file": "bad.jsonl",
+          "line": 3
+        }
+      },
+      "failures": {
+        "code.hex": "E_LOCK",
+        "lib/user/Lookup.xdl": "E_LOCK",
+        "stdlib/trial/XStored.xdl": "E_LOCK",
+        "stdlib/user/lookup.xdl": "E_LIBRARY"
+      },
+      "language": {
+        "outputs": {
+          "gates": "7b2d7522a2cd6f820f52b54d81e59fd0dff4ae8b003b275ff76c58496bf758ba",
+          "ir": "92a24eada32c00ba772e18a26559b494d13a5a3ddb6a4141aa1f577a2a12d98f",
+          "netmap": "c38a04d66f18cf7319e56cf91163b20e8389c34b90773460639a525d135463f6",
+          "rtlil": "b7113c3ea26f3b98684c9067f67a46fa6857faf4219b7ba4b585f906647283ee",
+          "signature": "95ab99af893ef40933c6177dce3175b653f2fb0abb4baa427d8a9edf712700c6",
+          "source-graph": "7345842ffbfe99b69d88d6784ae3ed5900b4b4a7d0f5b722f0e843b78fad861c",
+          "sv": "c44b8a229edb6336f2ba73fb35d7257bf3ccbc8ef992eb62fc58356d6c092cf2",
+          "timing": "314410ba8e1fda5aecab3d595e576bb6b57d8b5eb96e15549ebe7f99d13ecbde",
+          "v": "65c12ca19394721e3231430a04805fd7728beee278a19348e125ac9775faee5c"
+        },
+        "parameter": "E_PARAM",
+        "session": "24235db92eb6adf0ff89a7b261e45f89f0066c3edd514063ce25fd74c09b807e"
+      },
+      "lock": "f7a019b1664238fa0d75028d25cf265e5558488cf527667c9b20d3c2d6377f8e",
+      "project": "9ffde84692468b2946e9fccb8515b92af75985a8d984234d826fdcbf30be2fde",
+      "readonly": {
+        "error": 13,
+        "restored": "95ab99af893ef40933c6177dce3175b653f2fb0abb4baa427d8a9edf712700c6",
+        "retained": true
+      },
+      "tools": {
+        "diagnostic": {
+          "recovered": "ok",
+          "replay": "diagnostic",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "diagnostic"
+        },
+        "empty": {
+          "recovered": "ok",
+          "replay": "missing_output",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "missing_output"
+        },
+        "exit": {
+          "recovered": "ok",
+          "replay": "exit_error",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "exit_error"
+        },
+        "missing": {
+          "recovered": "ok",
+          "replay": "launch_error",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "launch_error"
+        },
+        "permission": {
+          "recovered": "ok",
+          "replay": "launch_error",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "launch_error"
+        },
+        "signal": {
+          "recovered": "ok",
+          "replay": "signal",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "signal"
+        },
+        "timeout": {
+          "recovered": "ok",
+          "replay": "timeout",
+          "report": "6197696925e84730548e0225d4b54deef12ef12ff909c971d5d0ba9d0b513c94",
+          "status": "timeout"
+        }
+      }
+    },
+    "peers": {
+      "rollback": {
+        "rejected": "E_STALE_MAP",
+        "restored": true,
+        "verified": [
+          "gates",
+          "map",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      },
+      "upgrade": {
+        "rejected": "E_STALE_MAP",
+        "restored": true,
+        "verified": [
+          "gates",
+          "map",
+          "rtlil",
+          "sv",
+          "v"
+        ]
+      }
+    },
+    "phases": {
+      "baseline": {
+        "added": {
+          "positions": 24,
+          "sha256": "7723f89495485f1186806313399b208799e0072c785e28fd22161722c3596fc1"
+        },
+        "bundle": "89e65eeaa74422ec7e14b3928f423785bcb8d7d3b9bd8cdf056957b01a566bf4",
+        "cache": "rebuilt",
+        "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+        "previous": "none"
+      },
+      "fresh": {
+        "added": {
+          "positions": 24,
+          "sha256": "7723f89495485f1186806313399b208799e0072c785e28fd22161722c3596fc1"
+        },
+        "bundle": "d171e3bbf31b9381c05e551817756575d8e5abfec6e799c11e31fa67105849d9",
+        "cache": "rebuilt",
+        "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+        "previous": "none"
+      },
+      "rollback": {
+        "added": {
+          "positions": 24,
+          "sha256": "7723f89495485f1186806313399b208799e0072c785e28fd22161722c3596fc1"
+        },
+        "bundle": "89e65eeaa74422ec7e14b3928f423785bcb8d7d3b9bd8cdf056957b01a566bf4",
+        "cache": "reused",
+        "compiler": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+        "previous": "E_BUNDLE"
+      },
+      "upgrade": {
+        "added": {
+          "positions": 24,
+          "sha256": "7723f89495485f1186806313399b208799e0072c785e28fd22161722c3596fc1"
+        },
+        "bundle": "d171e3bbf31b9381c05e551817756575d8e5abfec6e799c11e31fa67105849d9",
+        "cache": "rebuilt",
+        "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+        "previous": "E_BUNDLE"
+      }
+    },
+    "preflight": false
+  },
+  "points": {
+    "XExtend-16": {
+      "checked": 65536,
+      "inputs": "f3c671903420e5dbd55a9f3111f12edd12f464167e15d6100d0aa6551ebce119",
+      "traces": {
+        "baseline": "f843f58b47193be43bc8dc3ec2cc32973def0742afa4c5dc2c6f0a90b623e542",
+        "compiler": "f843f58b47193be43bc8dc3ec2cc32973def0742afa4c5dc2c6f0a90b623e542",
+        "orc": "7c28afa07091da8e7fc130edb2dacc49ed4b2e73c7ed9ec1edd8b276d40cd4f3"
+      }
+    },
+    "XExtend-8": {
+      "checked": 256,
+      "inputs": "d4a8de3502dd887e107b08fbca5d9c6783445133eea6c937e3042933ae629d3c",
+      "traces": {
+        "baseline": "a62f17b70b586a9c17b1e622fca7d39fddae53f2c9a112802350bd3e7a72cd62",
+        "compiler": "a62f17b70b586a9c17b1e622fca7d39fddae53f2c9a112802350bd3e7a72cd62",
+        "orc": "7e45b8b85632e4ab0c600cd0b640564cf283f9aa24ebf4746916ad4561f7b6f7"
+      }
+    },
+    "XNarrow-13": {
+      "checked": 8192,
+      "inputs": "a0698f2f70bc27cabebbb5f839fea233d86a221823ae3e0617d9814fe1e9fc14",
+      "traces": {
+        "baseline": "9f831b1466a5b5863bfe0a51f54742e965e03286038931d5de7772735330c8f3",
+        "compiler": "9f831b1466a5b5863bfe0a51f54742e965e03286038931d5de7772735330c8f3",
+        "orc": "4b9c43c3585ac4322d2a5ad3afcbc95af0eaf42667e4cadf173bfed356f31ec2"
+      }
+    },
+    "XNarrow-9": {
+      "checked": 512,
+      "inputs": "6f54d204270d438ef2167bca30f2ff09263d070c7bbdab5e7b8147b13c0d1db9",
+      "traces": {
+        "baseline": "60670aca468ccd5309f364b837454f185943aacf7aaa7bea41ce2f83349b9e90",
+        "compiler": "60670aca468ccd5309f364b837454f185943aacf7aaa7bea41ce2f83349b9e90",
+        "orc": "f58e092732fe76a30657b1eeff85d3ff6238fd747c5ffdbcab0958dbc1d7c76b"
+      }
+    }
+  }
+}
