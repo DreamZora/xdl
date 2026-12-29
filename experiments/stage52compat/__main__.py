@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.project import digest, resolve
 from ..stage13 import MASK_BEFORE
 from .names import FORMS, RESERVED, WORDS, prepare
@@ -22,10 +23,31 @@ FULL = FRONT + OUTPUT + ["map", "netmap"]
 
 
 def requests(compiler, work):
-    for line in INPUTS.read_text().splitlines():
+    # Preserve the relative paths in all 441 historical requests, including
+    # project files that reference both experiments and the pre-split library.
+    root = work / "inputs"
+    root.mkdir()
+    for name in ("examples", "stdlib"):
+        shutil.copytree(V1 / name, root / name)
+    script = Path("experiments/sta_probe/demo.tcl")
+    (root / script.parent).mkdir(parents=True)
+    shutil.copyfile(ROOT / script, root / script)
+    lines = INPUTS.read_text().splitlines()
+    folders = {Path(line.split()[0]).parts[1] for line in lines
+               if line.startswith("experiments/") and line.split()[0].endswith(".toml")}
+    for folder in folders:
+        path = Path("experiments") / folder
+        shutil.copytree(ROOT / path, root / path)
+    for line in lines:
+        for arg in line.split():
+            path = Path(arg.split("=")[-1])
+            if path.parts[0] == "experiments" and path.parts[1] not in folders:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, root / path)
+    for line in lines:
         path, *args = line.split()
         if path.endswith(".toml"):
-            p = resolve(ROOT / path, compiler=compiler)
+            p = resolve(root / path, compiler=compiler)
             req = dict(top=p.relative(p.source), params=p.params, libs=[p.relative(q) for q in p.libs],
                        timing=[p.relative(q) for q in p.timing], images=p.image_paths(),
                        libraries=p.library_paths())
@@ -37,13 +59,13 @@ def requests(compiler, work):
         req = dict(top=path, libs=[a for a in args if "=" not in a],
                    libraries=dict(a.split("=", 1) for a in args if "=" in a))
         if path.endswith("/clocked.xdl"):
-            yield "clocked", path, ROOT, dict(req, emit=FRONT), "E_CONST"
+            yield "clocked", path, root, dict(req, emit=FRONT), "E_CONST"
             continue
-        yield "source", path, ROOT, dict(req, emit=FRONT), None
+        yield "source", path, root, dict(req, emit=FRONT), None
         if path == "examples/clocks/both.xdl":
-            yield "both", path, ROOT, dict(req, emit=OUTPUT), "E_TARGET"
+            yield "both", path, root, dict(req, emit=OUTPUT), "E_TARGET"
         else:
-            yield "output", path, ROOT, dict(req, emit=OUTPUT), None
+            yield "output", path, root, dict(req, emit=OUTPUT), None
     for role in FORMS:
         for word in (*WORDS, *RESERVED):
             req = prepare(work, role, word)
@@ -85,7 +107,7 @@ def replay(compiler, baseline=None, *, compare=False):
             expected = json.loads(MASK_CHANGES.read_bytes())
             clients = {label.split("/", 1)[1] for label in expected}
             for folder in ("examples/imports", "examples/std", "stdlib"):
-                shutil.copytree(ROOT / folder, rc1 / folder)
+                shutil.copytree(V1 / folder, rc1 / folder)
             shutil.copyfile(MASK_BEFORE, rc1 / "stdlib/trial/XMaskMerge.xdl")
         for group, key, cwd, request, error in requests(compiler, Path(tmp)):
             label = f"{group}/{key}"

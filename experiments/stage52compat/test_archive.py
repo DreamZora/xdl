@@ -1,12 +1,13 @@
-"""Verify input coverage without a compiler, Git history or generated artifacts."""
+"""Verify input coverage against fixed sources without invoking a compiler."""
 from collections import Counter
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from experiments.legacy_release import source as v1_source
 from xdl_tools.project import digest
-from .__main__ import HERE, INPUTS, MASK_CHANGES, ROOT
+from .__main__ import HERE, INPUTS, MASK_CHANGES
 from .names import FORMS, RESERVED, WORDS, prepare
 
 
@@ -40,7 +41,7 @@ class Coverage(unittest.TestCase):
         for row in rows:
             for entry in row:
                 if entry != "events":
-                    self.assertTrue((ROOT / entry.split("=")[-1]).is_file(), entry)
+                    self.assertTrue(v1_source(entry.split("=")[-1]).is_file(), entry)
 
     def test_identifier_coverage(self):
         self.assertEqual((len(set(WORDS)), len(FORMS)), (16, 20))
