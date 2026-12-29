@@ -1,0 +1,110 @@
+diff --git a/src/project.rs b/src/project.rs
+index c9847f15..f67bf3ff 100644
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -53,0 +54,3 @@ pub struct Project {
++    // Only the project owns the bounded cross-edit cache. No old Build
++    // snapshot can keep it alive after a successful replacement.
++    cones: connections::Summaries,
+@@ -431,0 +435 @@ impl Project {
++            prior: &self.cones,
+@@ -477,0 +482,6 @@ impl Project {
++        // Keep the last good table intact until both checks succeed.
++        // Importing an unchanged top skipped even copying that table.
++        if !result.rebuilt.is_empty() || old.is_none_or(|b| b.top != result.top) {
++            connections::bound(&mut walk.cones, &result);
++            self.cones = walk.cones;
++        }
+@@ -509 +519,2 @@ struct Walk<'a> {
+-    cones: BTreeMap<String, connections::Summary>,
++    prior: &'a connections::Summaries,
++    cones: connections::Summaries,
+@@ -581 +591,0 @@ impl Walk<'_> {
+-        #[cfg(feature = "static-generate")]
+@@ -604,0 +615,12 @@ impl Walk<'_> {
++        // Import in postorder, including siblings reached *after* an
++        // earlier inner cycle check. A renamed top is not the same key.
++        if !self.stack.is_empty() || old.top != self.next.top {
++            for key in &self.next.order[start..] {
++                if let Some(summary) = self.prior.get(key) {
++                    let def = &self.next.definitions[key];
++                    if Arc::ptr_eq(def, &old.definitions[key]) {
++                        self.cones.insert(key.clone(), Arc::clone(summary));
++                    }
++                }
++            }
++        }
+diff --git a/src/project/connections.rs b/src/project/connections.rs
+index d8a0e544..34e87c76 100644
+--- a/src/project/connections.rs
++++ b/src/project/connections.rs
+@@ -7,0 +8 @@ use std::fmt::Write;
++use std::sync::Arc;
+@@ -26,0 +28 @@ pub(super) fn has_forward(d: &Design) -> bool {
++#[derive(Debug)]
+@@ -34 +36 @@ struct Pin {
+-#[derive(Default)]
++#[derive(Debug, Default)]
+@@ -39,0 +42,30 @@ struct Cone {
++pub(super) type Summaries = BTreeMap<String, Arc<Summary>>;
++
++// Estimate retained payload, not the allocator's resident pages. Charge
++// map entries for their keys, values and a share of node overhead. Never
++// trim the working graph or a diagnostic to fit this optional cache.
++const BUDGET: usize = 256 * 1024;
++
++pub(super) fn bound(summaries: &mut Summaries, build: &Build) {
++    let mut remaining = BUDGET;
++    for key in &build.order {
++        if let Some(summary) = summaries.get(key) {
++            let charge = summary.weight.saturating_add(key.capacity());
++            // A cycle route through a cached parent needs every child.
++            // Children have already been admitted or dropped in postorder.
++            if charge <= remaining
++                && build.definitions[key]
++                    .design
++                    .instances
++                    .iter()
++                    .all(|call| summaries.contains_key(&call.definition))
++            {
++                remaining -= charge;
++            } else {
++                summaries.remove(key);
++            }
++        }
++    }
++}
++
++#[derive(Debug)]
+@@ -40,0 +73 @@ pub(super) struct Summary {
++    weight: usize,
+@@ -72 +105 @@ impl Graph {
+-    fn build(d: &Design, summaries: &BTreeMap<String, Summary>) -> Self {
++    fn build(d: &Design, summaries: &Summaries) -> Self {
+@@ -149,0 +183,5 @@ impl Graph {
++        let mut weight =
++            256usize.saturating_add(self.pins.capacity().saturating_mul(size_of::<Pin>()));
++        for pin in &self.pins {
++            weight = weight.saturating_add(pin.name.capacity());
++        }
+@@ -160,0 +199,3 @@ impl Graph {
++                    weight = weight
++                        .saturating_add(96)
++                        .saturating_add(self.pins[id].name.len());
+@@ -164,0 +206,8 @@ impl Graph {
++            weight = weight
++                .saturating_add(160)
++                .saturating_add(self.pins[output].name.len())
++                .saturating_add(
++                    cone.steps
++                        .capacity()
++                        .saturating_mul(size_of::<(Id, usize)>()),
++                );
+@@ -167,0 +217 @@ impl Graph {
++            weight,
+@@ -178 +228 @@ pub(super) fn check(
+-    summaries: &mut BTreeMap<String, Summary>,
++    summaries: &mut Summaries,
+@@ -202 +252 @@ pub(super) fn check(
+-            summaries.insert(name.to_string(), summary);
++            summaries.insert(name.to_string(), Arc::new(summary));
