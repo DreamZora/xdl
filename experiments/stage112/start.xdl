@@ -1,0 +1,16 @@
+module event_log(
+    in clk: clock, in rst: reset,
+    in refresh: bit, in index: uint[8],
+    in offer: bit, in slot: uint[8], in sample: uint[16],
+    in freeze: bit, out current: uint[16], out published: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg report: uint[16] = 0
+        ram entries: uint[16] depth 256 init DATA
+        port item = read_old(entries, index, refresh)
+        write entries(slot, sample, offer)
+        next report = item
+        drive current = item
+        drive published = report
+    }
+}
