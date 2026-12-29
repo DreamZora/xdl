@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"we":1,"wa":1,"wd":255,"mask":255,"re":1,"ra":1},"expect":{"q":0,"drop":1}}
+{"inputs":{"rst":0,"we":1,"wa":1,"wd":181,"mask":255,"re":1,"ra":1},"expect":{"q":181,"drop":0}}
+{"inputs":{"rst":0,"we":1,"wa":1,"wd":8,"mask":15,"re":1,"ra":1},"expect":{"q":184,"drop":1}}
+{"inputs":{"rst":0,"we":1,"wa":1,"wd":1,"mask":15,"re":0,"ra":0},"expect":{"q":184,"drop":1}}
+{"inputs":{"rst":1,"we":1,"wa":1,"wd":0,"mask":255,"re":1,"ra":1},"expect":{"q":0,"drop":1}}
+{"inputs":{"rst":0,"we":0,"wa":1,"wd":0,"mask":255,"re":1,"ra":1},"expect":{"q":177,"drop":0}}

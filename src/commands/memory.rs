@@ -114,6 +114,7 @@ fn report(build: &Build, d: &Design) -> Value {
             ReadMode::Disjoint => "read_disjoint",
         };
         let kind = match words[&index] {
+            Type::Bit => "bit".to_owned(),
             Type::Uint(w) => format!("uint[{w}]"),
             Type::Sint(w) => format!("sint[{w}]"),
             _ => unreachable!("checked memory word"),

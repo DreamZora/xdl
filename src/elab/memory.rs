@@ -92,13 +92,14 @@ impl<'a> Ports<'a> {
                 let width = word.width();
                 let width_at = match &spec.ty {
                     syntax::Type::Uint(expr) | syntax::Type::Sint(expr) => expr.at,
+                    syntax::Type::Bit => name.at,
                     #[cfg(feature = "named-data")]
                     syntax::Type::Named(t) => t.at,
                     _ => {
                         return Err(Error::new(
                             name.at,
                             "E_RAM",
-                            "memory words must be uint, sint or a named payload",
+                            "memory words must be bit, uint, sint or a named payload",
                         ))
                     }
                 };

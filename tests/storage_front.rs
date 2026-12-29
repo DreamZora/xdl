@@ -90,7 +90,7 @@ fn malformed_or_duplicate_ports_fail_before_lowering() {
     for (before, after, code) in [
         ("depth D", "depth 0", "E_RAM"),
         ("rising", "both", "E_RAM"),
-        ("cells: uint[W]", "cells: bit", "E_RAM"),
+        ("cells: uint[W]", "cells: bit", "E_TYPE"),
         ("read_old", "read_maybe", "E_RAM"),
         ("cells, raddr", "cells, wdata", "E_TYPE"),
         ("raddr, re)", "raddr, wdata)", "E_TYPE"),
