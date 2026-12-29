@@ -217,11 +217,13 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 ## 接下来做什么
 
+- **处理补码**：用 [`sint[W]`](docs/stage-104.md) 让乘积传到比较和端口时保留符号。看[位置读出](examples/std/README.md#一个位置两路独立读取)怎样把同一个修正值分别交付给两个接收端。
+- **检查接线和时序行为**：用[来源检查](docs/stage-106.md)发现同宽错接，用[响应期限检查](docs/stage-109.md)重放反例。
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。
 - **按类型算位宽**：用[签名常量、`const fn` 和 `$packed_width`](docs/compile-time.md)给[记录补齐到整字节](examples/compile_time/frame.xdl)。
 - **组工程**：用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 接入[厂商或自定义原语包](docs/stage-55.md)。这两类依赖都不会从源码旁自动加载。
 - **接入编辑器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划，用[源码映射](docs/rtl-readability.md)追踪生成的信号。
-- **查看实测**：[编译与仿真性能](docs/stage-100.md) · [大型工程与候选复核](docs/stage-103.md)。
+- **查看实测**：[编译与仿真性能](docs/stage-111.md) · [三类整机复测](docs/stage-112-systems.md)。
 
 ## 版本与使用范围
 

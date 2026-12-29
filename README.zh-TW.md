@@ -217,11 +217,13 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 ## 下一步
 
+- **處理二補數**：用 [`sint[W]`](docs/stage-104.md) 在乘積比較和連接埠之間保留符號。參考[位置讀取範例](examples/std/README.md#一个位置两路独立读取)，將同一個修正值分別交給兩個接收端。
+- **檢查接線與時序行為**：用[來源檢查](docs/stage-106.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-109.md)重播反例。
 - **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
 - **依型別計算位元寬度**：用[參數列常數、`const fn` 和 `$packed_width`](docs/compile-time.md)將[記錄補齊到整數個位元組](examples/compile_time/frame.xdl)。
 - **建立專案**：用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 載入[廠商或自訂的原語套件](docs/stage-55.md)。即使放在原始碼所在的目錄，這兩類相依項目也不會自動載入。
 - **整合編輯器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果和模擬計畫，透過[原始碼對照表](docs/rtl-readability.md)追蹤產生的訊號。
-- **查看實測結果**：[編譯與模擬效能](docs/stage-100.md) · [大型專案與候選版本驗證](docs/stage-103.md)。
+- **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [三類系統驗證](docs/stage-112-systems.md)。
 
 ## 版本與使用範圍
 
