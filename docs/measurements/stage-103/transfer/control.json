@@ -1,0 +1,27 @@
+{
+  "sv": {
+    "rtl": 1553,
+    "net": 1553,
+    "flops": 8,
+    "cells": 34
+  },
+  "interpreter": 1553,
+  "v": {
+    "rtl": 1553,
+    "net": 1553,
+    "flops": 8,
+    "cells": 34
+  },
+  "rtlil": {
+    "rtl": 1553,
+    "net": 1553,
+    "flops": 8,
+    "cells": 34
+  },
+  "gates": {
+    "rtl": 1553,
+    "net": 1553,
+    "flops": 8,
+    "cells": 36
+  }
+}

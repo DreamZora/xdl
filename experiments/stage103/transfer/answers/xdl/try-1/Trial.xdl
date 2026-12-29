@@ -1,0 +1,22 @@
+module Trial(
+    in clk: clock, in rst: bit, in en: bit, in home: bit, in ab: uint[2],
+    out pos_q: uint[4], out tick: bit, out fault: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg prev: uint[2] = 0
+        reg count: uint[4] = 0
+        reg pulse: bit = 0
+        reg error_q: bit = 0
+        let sample = !home & en
+        let forward = (prev == 0 & ab == 1) | (prev == 1 & ab == 3) | (prev == 3 & ab == 2) | (prev == 2 & ab == 0)
+        let reverse = (prev == 1 & ab == 0) | (prev == 3 & ab == 1) | (prev == 2 & ab == 3) | (prev == 0 & ab == 2)
+        let step = forward | reverse
+        next prev = home | en ? ab : prev
+        next count = home ? 0 : en & forward ? count +% 1 : en & reverse ? count +% 15 : count
+        next pulse = sample & step
+        next error_q = sample & ab != prev & !step
+        drive pos_q = count
+        drive tick = pulse
+        drive fault = error_q
+    }
+}

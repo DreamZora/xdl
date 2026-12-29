@@ -1,0 +1,9 @@
+[Runtime] SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
+[Runtime] JVM max memory : 23424.0MiB
+[Runtime] Current date : 2026.12.29 00:56:01
+[Progress] at 0.000 : Elaborate components
+[Progress] at 0.225 : Checks and transforms
+[Progress] at 0.295 : Generate Verilog to /home/zmmfly/prjs/xdl/target/stage103/transfer/answers/spinal/try-1
+[Done] at 0.334
+smoke OK
+smoke.sv:25: $finish called at 30000 (1ps)

@@ -1,0 +1,2 @@
+smoke OK
+smoke.sv:25: $finish called at 30 (1s)

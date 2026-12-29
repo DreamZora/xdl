@@ -1,0 +1,45 @@
+module Trial (
+    clk: input clock,
+    rst: input reset_sync_high,
+    en: input logic,
+    home: input logic,
+    ab: input logic<2>,
+    pos_q: output logic<4>,
+    tick: output logic,
+    fault: output logic,
+) {
+    var prev: logic<2>;
+    var count: logic<4>;
+    var pulse: logic;
+    var invalid: logic;
+    let changed: logic<2> = ab ^ prev;
+    let moved: logic = en && changed[0] != changed[1];
+    let forward: logic = prev[1] != ab[0];
+
+    always_ff {
+        if_reset {
+            prev = '0;
+            count = '0;
+            pulse = 0;
+            invalid = 0;
+        } else {
+            if home || en {
+                prev = ab;
+            }
+            if home {
+                count = '0;
+            } else if moved {
+                if forward {
+                    count = count + 1;
+                } else {
+                    count = count - 1;
+                }
+            }
+            pulse = !home && moved;
+            invalid = !home && en && changed[0] && changed[1];
+        }
+    }
+    assign pos_q = count;
+    assign tick = pulse;
+    assign fault = invalid;
+}

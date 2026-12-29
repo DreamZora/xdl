@@ -1,0 +1,73 @@
+{
+  "veryl": {
+    "start_ns": 1798534528109638584,
+    "hidden_start_ns": 1798534591818017482,
+    "hidden_end_ns": 1798534591905446237,
+    "result": {
+      "sv": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 34
+      }
+    }
+  },
+  "spinal": {
+    "start_ns": 1798534537081388188,
+    "hidden_start_ns": 1798534591905672411,
+    "hidden_end_ns": 1798534591991548893,
+    "result": {
+      "sv": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 34
+      }
+    }
+  },
+  "xdl": {
+    "start_ns": 1798534544438854177,
+    "hidden_start_ns": 1798534591991770308,
+    "hidden_end_ns": 1798534592420845782,
+    "result": {
+      "sv": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 71
+      },
+      "interpreter": 1553,
+      "v": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 71
+      },
+      "rtlil": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 71
+      },
+      "gates": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 73
+      }
+    }
+  },
+  "chisel": {
+    "start_ns": 1798534552073240489,
+    "hidden_start_ns": 1798534592421071766,
+    "hidden_end_ns": 1798534592508801586,
+    "result": {
+      "sv": {
+        "rtl": 1553,
+        "net": 1553,
+        "flops": 8,
+        "cells": 34
+      }
+    }
+  }
+}

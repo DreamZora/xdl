@@ -1,0 +1,68 @@
+{
+  "specimen": {
+    "rtl": 1553,
+    "net": 1553,
+    "flops": 8,
+    "cells": 32
+  },
+  "faults": {
+    "direction": "1 expect pos_q 1 15",
+    "hold_tick": "2 expect tick 0 1",
+    "disabled": "3 expect pos_q 1 0",
+    "lost_fault": "4 expect fault 1 0",
+    "bad_history": "5 expect pos_q 2 0",
+    "home_en": "7 expect pos_q 1 15",
+    "clamp": "9 expect pos_q 15 0"
+  },
+  "veryl": {
+    "sv": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    }
+  },
+  "spinal": {
+    "sv": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    }
+  },
+  "xdl": {
+    "sv": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    },
+    "interpreter": 1553,
+    "v": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    },
+    "rtlil": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    },
+    "gates": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    }
+  },
+  "chisel": {
+    "sv": {
+      "rtl": 1553,
+      "net": 1553,
+      "flops": 7,
+      "cells": 21
+    }
+  }
+}
