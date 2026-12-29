@@ -1,0 +1,123 @@
+{
+  "controls": {
+    "cdc94": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 3072,
+      "source": {
+        "column": 8,
+        "end_column": 13,
+        "file": "cdc.xdl",
+        "line": 1
+      }
+    },
+    "child": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC supports values up to 128 bits, got 129 bits",
+      "retry": "sim",
+      "samples": 4,
+      "source": {
+        "column": 6,
+        "end_column": 10,
+        "file": "leaf.xdl",
+        "line": 2
+      }
+    },
+    "clocks": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 59,
+      "source": {
+        "column": 8,
+        "end_column": 19,
+        "file": "level.xdl",
+        "line": 1
+      }
+    },
+    "disabled": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "ORC requires a build with --features llvm-orc",
+      "retry": "sim",
+      "samples": 2,
+      "source": {
+        "column": 8,
+        "end_column": 18,
+        "file": "rising.xdl",
+        "line": 1
+      }
+    },
+    "events": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 4,
+      "source": {
+        "column": 8,
+        "end_column": 18,
+        "file": "rising.xdl",
+        "line": 1
+      }
+    },
+    "implicit": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "ORC requires combinational logic or one edge with synchronous reset",
+      "retry": "events",
+      "samples": 59,
+      "source": {
+        "column": 18,
+        "end_column": 24,
+        "file": "level.xdl",
+        "line": 6
+      }
+    },
+    "memory": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC does not support memory cells. Use the interpreter",
+      "retry": "sim",
+      "samples": 256,
+      "source": {
+        "column": 13,
+        "end_column": 18,
+        "file": "fifo.xdl",
+        "line": 11
+      }
+    },
+    "width": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC supports values up to 128 bits, got 129 bits",
+      "retry": "sim",
+      "samples": 49,
+      "source": {
+        "column": 8,
+        "end_column": 9,
+        "file": "word.xdl",
+        "line": 2
+      }
+    }
+  },
+  "cpus": [
+    10
+  ],
+  "end": 1798534184313303088,
+  "jit_bytes": 4420640,
+  "kernel": "7.0.0-48-generic",
+  "kind": "measure",
+  "load": [
+    6.51318359375,
+    9.12548828125,
+    6.1982421875
+  ],
+  "plain_bytes": 4342936,
+  "python": "3.14.4",
+  "start": 1798534166445490296
+}
