@@ -32,3 +32,12 @@ python3 -m experiments.stage111 report "$d/data"
 ```
 
 离线复算：`python3 -m experiments.stage111 report docs/measurements/stage-111`。逐次 V1 请求见 `v1.csv`，独立累计实测见 `cumulative.csv`，内核见 `kernel.csv`。除 `peak_kib`、结点数、轮次外，时间均为纳秒。`launch` 是到建立子进程管道的时间；`wall` 是写入请求到完整收包（含尚未完成的进程启动）；`cold` 汇总启动、源码和首次两步，不含调用方离线核对。内核各项边界见[探针](kernel/README.md)。
+
+## 乘加尾延迟专项复核
+
+完整序列每窗 12 轮，P95 等于最大值。普通构建相对旧版在乘加 8,192 拍、16,384 拍和故障恢复三项两窗均越过 5% 与旧版波动带中的较高值。保留原结果，另在两窗各测 102 次完整序列。两份同一旧程序与新版按六种顺序轮换，取各组第 97 小值作 P95，同时保留墙钟、进程 CPU、等待与峰值。三项分别对照两个旧版，不替换样本。
+
+```sh
+taskset -c 10 python3 -m experiments.stage111.mac "$old" "$d/candidate/plain/xdl" "$d/mac"
+python3 -m experiments.stage111.mac docs/measurements/stage-111/mac
+```
