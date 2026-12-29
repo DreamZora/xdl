@@ -3,15 +3,18 @@ import argparse
 from copy import deepcopy
 import json
 from pathlib import Path
+from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 
 from xdl_tools.project import digest
 from . import HERE, ROOT, BASE, POINTS
-from .check import (BOUNDARIES, FROZEN, LIBRARY, adopted, checkout, engines, entrypoints,
-                    equal, lock_upgrade, manifest, prepare, sources, switch_mask)
+from .check import (BOUNDARIES, DELAY, FROZEN, LIBRARY, MASK, OPTIMIZED, STATE_LIMIT, adopted,
+                    checkout, engines, entrypoints, equal, lock_upgrade, manifest, prepare,
+                    sources, switch_source)
 
 ARCHIVE = HERE / 'results.json'
 ADOPTION = HERE / 'adoption.json'
+RELEASE = HERE / 'release.json'
 
 
 def behavior(report, cross_build):
@@ -46,21 +49,29 @@ def compare(archive, report, ids, alternate=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--compiler', type=Path, default=ROOT / 'target/stage92/default/release/xdl')
-    cli.add_argument('--jit', type=Path, default=ROOT / 'target/stage92/orc/release/xdl')
-    cli.add_argument('--library-root', type=Path, help='run the adopted mask implementation from this root')
+    cli.add_argument('--compiler', type=Path, default=ROOT / 'target/release/xdl')
+    cli.add_argument('--jit', type=Path, default=ROOT / 'target/stage92/finalorc/release/xdl')
+    cli.add_argument('--library-root', type=Path, help='run the selected implementation from this root')
+    cli.add_argument('--mask-only', action='store_true', help='check the intermediate mask with the original delay')
     cli.add_argument('--write', action='store_true')
     args = cli.parse_args()
     normal, jit = (p.resolve(strict=True) for p in [args.compiler, args.jit])
     ids = dict(compiler=digest(normal), jit=digest(jit))
     live = args.library_root.resolve(strict=True) if args.library_root else None
-    archive_path, alternate = (ADOPTION, ARCHIVE) if live else (ARCHIVE, ADOPTION)
+    archive_path = ADOPTION if args.mask_only else RELEASE if live else ARCHIVE
+    alternate = ADOPTION if archive_path == ARCHIVE else ARCHIVE
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         points = POINTS
+        if args.mask_only and not live:
+            live = work / 'intermediate'
+            copytree(LIBRARY, live)
+            copyfile(OPTIMIZED, live / MASK)
         if live:
-            base, candidate, accepted = adopted(work, live)
+            base, candidate, accepted = adopted(work, live, args.mask_only)
             points += BOUNDARIES
+            if not args.mask_only:
+                points += STATE_LIMIT
         else:
             base, candidate = checkout(work, LIBRARY)
         requests = prepare(work)
@@ -73,7 +84,8 @@ def main():
             report['direct_sources'] = sources(work, normal, job, live)
             equal(sources(work, jit, job, live), report['direct_sources'], 'JIT direct sources')
             for exe, engine in ((normal, 'interpreter'), (jit, 'interpreter'), (jit, 'orc')):
-                switch_mask(work, exe, job, live, engine)
+                for member in ((MASK,) if args.mask_only else (MASK, DELAY)):
+                    switch_source(work, exe, job, live, engine, member)
             equal(manifest(live), accepted, 'live source mutation')
         equal(ids, dict(compiler=digest(normal), jit=digest(jit)), 'binary changed')
     if args.write:
@@ -83,7 +95,8 @@ def main():
         compare(archive, report, ids, json.loads(alternate.read_text()))
         if archive['programs'] != ids:
             print('Alternative executable hashes', ids)
-    print('PASS:', live or FROZEN[:8], 'imports, lock upgrade/rollback, cold/hot specialization, interpreter and ORC')
+    name = 'mask only' if args.mask_only else live or FROZEN[:8]
+    print('PASS:', name, 'imports, lock upgrade/rollback, cold/hot specialization, interpreter and ORC')
 
 
 if __name__ == '__main__':

@@ -16,7 +16,10 @@ LIBRARY = HERE.parent / 'candidate'
 FROZEN = '9f303f4dceeea6708ce8f74a0f3ecb0e37155fffada9639334aeaa9d38876f74'
 MASK = 'std/XMaskMerge.xdl'
 OPTIMIZED = HERE.parent / 'mask/optimization' / MASK
+DELAY = 'std/XDelay.xdl'
+BOUNDED = HERE.parent / 'delay/optimization' / DELAY
 BOUNDARIES = ((65, 3, 1), (66, 3, 1), (67, 3, 1))  # Mask widths 63, 64 and 65.
+STATE_LIMIT = ((65, 3, 2), (66, 3, 2))  # 128 and 130 stored bits.
 
 
 def equal(a, b, label):
@@ -139,14 +142,16 @@ def checkout(work, library):
     return base, candidate
 
 
-def adopted(work, actual):
+def adopted(work, actual, mask_only=False):
     """Use the actual library under a stable alias for path-bearing artifacts."""
     base, frozen = work / 'old', work / 'frozen'
     snapshot(base, BASE, 'stdlib')
     snapshot(frozen, FROZEN, 'experiments/stage92/candidate')
     accepted = manifest(frozen)
-    require(accepted[MASK] != digest(OPTIMIZED), 'unchanged mask implementation')
-    accepted[MASK] = digest(OPTIMIZED)
+    changes = {MASK: OPTIMIZED} if mask_only else {MASK: OPTIMIZED, DELAY: BOUNDED}
+    for member, file in changes.items():
+        require(accepted[member] != digest(file), f'unchanged {member} implementation')
+        accepted[member] = digest(file)
     current = manifest(actual)
     equal(sorted(current), sorted(accepted), 'adopted XDL members')
     for path in accepted:
@@ -164,7 +169,7 @@ def prepare(work):
         plain = plain.replace(prefix + '.', '')
     (work / 'Plain.xdl').write_text(plain)
     requests = {}
-    for w, f, n in (*POINTS, *BOUNDARIES, WIDE):
+    for w, f, n in (*POINTS, *BOUNDARIES, *STATE_LIMIT, WIDE):
         name = f'{w}-{f}-{n}.jsonl'
         (work / name).write_text(''.join(json.dumps(s) + '\n' for s in rows(w, f, n)))
         requests[(w, f, n)] = dict(version=1, top='Blend.xdl', library_roots=['candidate'],
@@ -185,29 +190,37 @@ def sources(work, exe, request, actual):
     return {str(Path(p).relative_to(actual)): expected_sources[p] for p in paths}
 
 
-def switch_mask(work, exe, request, actual, engine):
+def switch_source(work, exe, request, actual, engine, member):
     """Upgrade and undo an in-memory library edit under its actual absolute path."""
     active = dict(request, library_roots=[str(actual)], engine=engine)
-    prior = work / 'frozen' / MASK
-    original = dict(active, overlays={str(actual / MASK): prior.read_text()})
+    prior = work / 'frozen' / member
+    original = dict(active, overlays={str(actual / member): prior.read_text()})
     sequence = [original, active, active, original]
     cold = [v1(work, exe, [job])[0] for job in sequence[:2]]
     warm = v1(work, exe, sequence)
     order = names(POINTS[0])
     trace = expected(list(rows(*POINTS[0])), engine)
-    changed = [order[1], order[3]]
-    require(cold[0]['artifacts']['ir'] != cold[1]['artifacts']['ir'], 'mask edit did not change IR')
+    child = order[1 if member == MASK else 2]
+    changed = [child, order[3]]
+    old, new = [reply['artifacts']['ir']['definitions'][child] for reply in cold]
+    require(old != new, f'{member} edit did not change IR')
+    equal(old['signature'], new['signature'], f'{member} signature')
+    if member == DELAY:
+        a, b = [dict(item['signals']['stages']) for item in (old, new)]
+        a.pop('next')
+        b.pop('next')
+        equal(a, b, 'delay state identity')
     for index, choice in enumerate((0, 1, 1, 0)):
         answer = warm[index]
-        equal(answer['artifacts'], cold[choice]['artifacts'], 'mask edit artifacts')
-        equal(answer['trace'], trace, 'mask edit behavior')
-        equal(answer['trace'], cold[choice]['trace'], 'cold mask behavior')
-        equal(answer['artifacts']['netmap']['sources'][str(actual / MASK)],
-              digest((prior, actual / MASK)[choice]), 'mask edit provenance')
+        equal(answer['artifacts'], cold[choice]['artifacts'], f'{member} edit artifacts')
+        equal(answer['trace'], trace, f'{member} edit behavior')
+        equal(answer['trace'], cold[choice]['trace'], f'cold {member} behavior')
+        equal(answer['artifacts']['netmap']['sources'][str(actual / member)],
+              digest((prior, actual / member)[choice]), f'{member} edit provenance')
         rebuilt = (order, changed, [], changed)[index]
-        equal(answer['rebuilt'], rebuilt, 'invalidated by mask edit')
-        equal(answer['reused'], [k for k in order if k not in rebuilt], 'mask siblings')
-        equal(answer['plan_reused'], index == 2, 'stale mask plan')
+        equal(answer['rebuilt'], rebuilt, f'invalidated by {member} edit')
+        equal(answer['reused'], [k for k in order if k not in rebuilt], f'{member} siblings')
+        equal(answer['plan_reused'], index == 2, f'stale {member} plan')
 
 
 def entrypoints(work, exe):
@@ -261,6 +274,12 @@ def uncovered(point):
     return [path for path, ok in coverage if not ok]
 
 
+def delay_width(point, bounded):
+    w, f, n = point
+    frame = w - f + 2
+    return frame * (n if bounded else n + 1)
+
+
 def exercise(work, exe, requests, engine, points):
     jobs = [dict(requests[p], engine=engine) for p in points]
     initial = jobs[0]
@@ -273,6 +292,7 @@ def exercise(work, exe, requests, engine, points):
     for bad in invalid:
         queries.extend([bad, initial])
     stream = iter(v1(work, exe, queries, failures=True))
+    bounded = digest(work / 'candidate' / DELAY) == digest(BOUNDED)
     previous = set()
     results = []
     for point, fresh in zip((*points, points[0]), (*cold, cold[0])):
@@ -282,9 +302,15 @@ def exercise(work, exe, requests, engine, points):
         equal(fresh['reused'], [], 'unexpected reuse')
         equal(fresh['trace'], expected(samples, engine), 'oracle')
         equal(set(fresh['artifacts']), set(EMIT), 'artifact coverage')
-        equal(fresh['artifacts']['netmap']['sources'][f'candidate/{MASK}'],
-              digest(work / 'candidate' / MASK), 'mask source')
-        equal(sorted(fresh['artifacts']['ir']['definitions']), sorted(order), 'reachable definitions')
+        for member in (MASK, DELAY):
+            equal(fresh['artifacts']['netmap']['sources'][f'candidate/{member}'],
+                  digest(work / 'candidate' / member), member)
+        definitions = fresh['artifacts']['ir']['definitions']
+        equal(sorted(definitions), sorted(order), 'reachable definitions')
+        pipe = definitions[order[2]]
+        state = {k: s['width'] for k, s in pipe['signals'].items() if s['role'] == 'register'}
+        equal(state, {'stages': delay_width(point, True)}, 'stored delay width')
+        equal(max(node['width'] for node in pipe['nodes']), delay_width(point, bounded), 'peak delay width')
         notices = fresh.get('notices', [])
         equal([m['instance'] for m in notices], uncovered(point), 'verification range')
         require(all(m['code'] == 'N_UNVERIFIED_PARAMS' for m in notices), 'wrong notice')
@@ -324,8 +350,8 @@ def engines(work, compiler, jit, requests, points=POINTS):
     normal, errors = exercise(work, compiler, requests, 'interpreter', points)
     same, other_errors = exercise(work, jit, requests, 'interpreter', points)
     equal((same, other_errors), (normal, errors), 'interpreter build')
-    # The temporary XDelay shift is (B+1)*(N+1) bits, including the new word.
-    supported = [p for p in points if (p[0] - p[1] + 2) * (p[2] + 1) <= 128]
+    bounded = digest(work / 'candidate' / DELAY) == digest(BOUNDED)
+    supported = [p for p in points if delay_width(p, bounded) <= 128]
     native, native_errors = exercise(work, jit, requests, 'orc', supported)
     reference = [row for row in normal if tuple(row['params']) in supported]
     equal((native, native_errors), (reference, errors), 'ORC')
@@ -340,8 +366,7 @@ def engines(work, compiler, jit, requests, points=POINTS):
     ]
     for point in points:
         if point not in supported:
-            w, f, n = point
-            width = (w - f + 2) * (n + 1)
+            width = delay_width(point, bounded)
             refusals.append((jit, requests[point], 'Blend.pipe', f'up to 128 bits, got {width} bits'))
     for exe, req, node, fragment in refusals:
         error, recovery = v1(work, exe, [dict(req, engine='orc'), req], failures=True)
@@ -351,5 +376,8 @@ def engines(work, compiler, jit, requests, points=POINTS):
         require(fragment in diagnostic['message'], 'wrong ORC limit')
         equal(recovery['trace'], v1(work, exe, [req])[0]['trace'], 'explicit retry')
         limits.append(dict(instance=node, code='E_TARGET', message=diagnostic['message']))
-    return dict(points=normal, errors=errors, limits=limits,
-                wide_trace=fingerprint(before[0]['trace']))
+    report = dict(points=normal, errors=errors, limits=limits,
+                  wide_trace=fingerprint(before[0]['trace']))
+    if bounded:
+        report['orc_points'] = [list(p) for p in supported]
+    return report

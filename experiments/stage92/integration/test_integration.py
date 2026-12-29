@@ -4,12 +4,12 @@ import unittest
 from fractions import Fraction
 
 from . import HERE, POINTS, WIDE, expected, mutate, pins, rows
-from .check import BOUNDARIES
+from .check import BOUNDARIES, STATE_LIMIT
 
 
 class OracleTests(unittest.TestCase):
     def test_signed_quotients_and_selected_bits(self):
-        for w, f, _ in (*POINTS, *BOUNDARIES, WIDE):
+        for w, f, _ in (*POINTS, *BOUNDARIES, *STATE_LIMIT, WIDE):
             for sample in rows(w, f, 1):
                 ins = sample['inputs']
                 x = ins['data_in']
@@ -24,7 +24,7 @@ class OracleTests(unittest.TestCase):
                                       merged=merged, changed=int(merged != ins['prior'])))
 
     def test_enable_reset_and_bubbles(self):
-        for point in (*POINTS, *BOUNDARIES, WIDE):
+        for point in (*POINTS, *BOUNDARIES, *STATE_LIMIT, WIDE):
             sequence = list(rows(*point))
             sent = []
             lost = held = delivered = bubbles = 0
@@ -50,6 +50,36 @@ class OracleTests(unittest.TestCase):
 
 
 class AuditTests(unittest.TestCase):
+    def test_release_uses_actual_state_width(self):
+        from xdl_tools.project import digest
+        from .check import BOUNDED, DELAY, delay_width, fingerprint, uncovered
+
+        intermediate, current = [json.loads((HERE / name).read_text())['checks']
+                                 for name in ('adoption.json', 'release.json')]
+        self.assertEqual(current['direct_sources'], {**intermediate['direct_sources'], DELAY: digest(BOUNDED)})
+        self.assertNotEqual(intermediate['direct_sources'][DELAY], digest(BOUNDED))
+        for key in ('imports', 'caller', 'candidate', 'baseline'):
+            self.assertEqual(current[key], intermediate[key])
+        previous, run = intermediate['engines'], current['engines']
+        self.assertEqual(run['limits'][:2], previous['limits'][:2])
+        self.assertEqual(run['errors'], previous['errors'])
+        self.assertEqual(run['wide_trace'], previous['wide_trace'])
+        self.assertEqual([delay_width(p, False) for p in BOUNDARIES], [128, 130, 132])
+        self.assertEqual([delay_width(p, True) for p in (*BOUNDARIES, *STATE_LIMIT)], [64, 65, 66, 128, 130])
+        points = (*POINTS, *BOUNDARIES, *STATE_LIMIT)
+        self.assertEqual(run['orc_points'], [list(p) for p in points[:-1]])
+        refusal, = run['limits'][2:]
+        self.assertEqual((refusal['code'], refusal['instance']), ('E_TARGET', 'Blend.pipe'))
+        self.assertIn('got 130 bits', refusal['message'])
+        for point, row in zip((*points, POINTS[0]), run['points'], strict=True):
+            self.assertEqual(row['params'], list(point))
+            self.assertEqual(row['samples'], 64)
+            self.assertEqual(row['samples_hash'], fingerprint(expected(list(rows(*point)), 'interpreter')[:-1]))
+            self.assertEqual(row['notices'], uncovered(point))
+        for prior, row in zip(previous['points'][:-1], run['points']):
+            self.assertEqual(row['samples_hash'], prior['samples_hash'])
+            self.assertNotEqual(row['artifacts'], prior['artifacts'])
+
     def test_adopted_mask_and_shift_boundary(self):
         from xdl_tools.project import digest
         from .check import LIBRARY, MASK, OPTIMIZED, fingerprint, uncovered
