@@ -77,7 +77,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--collect", type=Path)
     cli.add_argument("--matrix", type=Path)
+    cli.add_argument("--out", type=Path)
     args = cli.parse_args()
+    if bool(args.collect) != bool(args.out):
+        cli.error("provide --collect and --out together")
     info = read(HERE / "build.json")
     data = collect(args.collect) if args.collect else read(REPORT)
     print(audit(data, info))
@@ -86,5 +89,5 @@ if __name__ == "__main__":
     if args.collect:
         encoded = encode(data)
         require(b"/home/" not in encoded and b"/tmp/" not in encoded, "local evidence paths")
-        with REPORT.open("xb") as stream:
+        with args.out.open("xb") as stream:
             stream.write(gzip.compress(encoded, mtime=0))
