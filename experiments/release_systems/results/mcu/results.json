@@ -1,0 +1,375 @@
+{
+  "compiler_sha256": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "cost": {
+    "buffers_cold": {
+      "bytes": 127556,
+      "ns": 14379017,
+      "peak_kib": 6200,
+      "sha256": "a829535c816c591cabbe61240e6e64601916bed8c3936234b36a2709ca8c4211"
+    },
+    "cold": {
+      "ir": {
+        "bytes": 2060145,
+        "ns": 58095678,
+        "peak_kib": 21560,
+        "sha256": "a74941df687cf3b62e2dfc82bb08b3113af43ff7ecd58528bd4719d3075de2c6"
+      },
+      "map": {
+        "bytes": 1601028,
+        "ns": 51697555,
+        "peak_kib": 18488,
+        "sha256": "000702308bf1910b5725eaa5fb3657ad68a7439a4a4c2ca8ee5ee65b4e6ed2f3"
+      },
+      "sv": {
+        "bytes": 127556,
+        "ns": 14784458,
+        "peak_kib": 6200,
+        "sha256": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      },
+      "timing": {
+        "bytes": 9124,
+        "ns": 11526255,
+        "peak_kib": 5944,
+        "sha256": "a5399ac84710dc8836ef11783d7a609c2d1729d941a1ccaf6a9ec05ebe1e3168"
+      }
+    },
+    "counts": {
+      "children": 18,
+      "clock_bindings": 13,
+      "clock_domains": 1,
+      "copies": {
+        "Alu32": 1,
+        "AxiBridge$CLEAR_WORD$1025": 1,
+        "BootRom": 1,
+        "CacheLine": 4,
+        "Decode32": 1,
+        "DmaControl": 1,
+        "DmaCopy": 1,
+        "DmaPlan": 1,
+        "DmaSoc": 1,
+        "Imm32": 1,
+        "IrqCsr": 1,
+        "Lane32": 1,
+        "PipeCore32": 1,
+        "RegFile": 1,
+        "SharedRam": 1,
+        "WordCache": 1
+      },
+      "definitions": 16,
+      "depth": 2,
+      "files": 16,
+      "max_ref_fanout": 35,
+      "memory_bits": 16384,
+      "nodes": 5124,
+      "path_bytes": 244,
+      "register_bits": 3105,
+      "registers": 173,
+      "signals": 1272,
+      "simulation_signals": 1065,
+      "source": "DmaSoc.cpu.dec.f3",
+      "specializations": 16,
+      "sta": "not_run",
+      "timing_constraints": 1,
+      "unconstrained_io": 163
+    },
+    "edits": [
+      {
+        "mode": "handoff",
+        "ns": 11656610,
+        "peak": 6668,
+        "rebuilt": [
+          "Alu32",
+          "AxiBridge$CLEAR_WORD$1025",
+          "BootRom",
+          "CacheLine",
+          "Decode32",
+          "DmaControl",
+          "DmaCopy",
+          "DmaPlan",
+          "DmaSoc",
+          "Imm32",
+          "IrqCsr",
+          "Lane32",
+          "PipeCore32",
+          "RegFile",
+          "SharedRam",
+          "WordCache"
+        ],
+        "reused": 0,
+        "rss": 6668,
+        "sv": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      },
+      {
+        "mode": "buffers",
+        "ns": 4435912,
+        "peak": 7044,
+        "rebuilt": [
+          "DmaSoc"
+        ],
+        "reused": 15,
+        "rss": 7044,
+        "sv": "a829535c816c591cabbe61240e6e64601916bed8c3936234b36a2709ca8c4211"
+      },
+      {
+        "mode": "handoff",
+        "ns": 4223805,
+        "peak": 7120,
+        "rebuilt": [
+          "DmaSoc"
+        ],
+        "reused": 15,
+        "rss": 7120,
+        "sv": "61d5133752a5965473dcbcd91298f78195a75636a66832d7a5431daa98e874f0"
+      }
+    ],
+    "simulation": {
+      "bytes": 21768888,
+      "ns": 899461106,
+      "peak_kib": 6692,
+      "samples": 4870,
+      "samples_per_second": 5414.353,
+      "sha256": "32e7b2dea0d5a752619b8822b82458375a1f83fa56da5f3577ee96f9a2d911be"
+    }
+  },
+  "jobs": 4,
+  "quick": false,
+  "reference_sha256": {
+    "cache": "6b5989247b7401af59bf2555dfdf1508d84fb412529b39da60e248f35711d096",
+    "dma": "e1a7200f4ca2fdf90a595ea61001c1fd2aaf7956aa794453360801389bc36dc2",
+    "irq": "89853ddffb1d3c9aa9033c3f363b02556129a589e064bf7ff89d97b1ef09a8eb",
+    "priority": "1dcaeb80601bbf9c3fb32b43116e586b488264405705b868df54c48e144f0948",
+    "r5": "1ac3e0452633d77bf4add81e89554ece380d27544326d6a982a651073a4a2ed9",
+    "r7hw": "9e58aa2050d56b614c55ff9458eff5088b20c8f7bf9b9b83bc39956b779593c3",
+    "shared": "1ec3455963ed224df46860bac22bc4529a687611f79427ed2bb485e0391b50ce",
+    "traps": "2c5e4a29c7eb4357cbbd45ad74010942a9dc1a2ddcbbe1cd883c95b65bf89e21"
+  },
+  "runner": {
+    "__init__.py": "f14ccb5463bbb842dd0489eb962d50ce4ec9f45a65699738e744c3b91f3d1d28",
+    "__main__.py": "164e6019b49302ad5e03a09322c88ff2c0cb3c29e24fae33d16d577f6db2a3ce",
+    "archive.py": "537f1db6307530ac796fd7285ccaa7a827950620248747e0ac970d29cc254bbb",
+    "cost.py": "00f0ae0b1a953cf967e3085f7bd0e76bd8e5c00e5f8805ad2a62543da276b439",
+    "test_contract.py": "4d6e14edcd3d32e5f38204245c1edb8df1d2ff37f1c29bb703f2562260b73047",
+    "test_evidence.py": "e9bff324f9cb0c16940d3954e19d8a2d92ccaa59e8ac0b6be5aa0356d2fed16d"
+  },
+  "runner_revision": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+  "runs": {
+    "cache": {
+      "args": [
+        "-m",
+        "experiments.r7.run",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "cache.json"
+      ],
+      "checked_sha256": "558220a60b65acf6dd13f8bfdc23eca6b43dba39a2254914df08ea3fc0bca305",
+      "log_sha256": "a599cc4d407727d75cd4fcf5e662054d73ee431f2167a53e9d8efc124808e5ad",
+      "ns": 76605588554,
+      "peak_kib": 234772,
+      "reference": "experiments/r7/results.json",
+      "report_sha256": "e57d924aa30031a5a109735f2188f82137fc93de24af4ae86e1e32398639097b",
+      "status": "passed"
+    },
+    "dma": {
+      "args": [
+        "-m",
+        "experiments.r6c",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "dma.json"
+      ],
+      "checked_sha256": "189bdcd5ec313a6d96ec1232be3692e769e63b43cd23b5962054eb3aace4ec5b",
+      "log_sha256": "0695ef08acb613dd59d69842b4faf61f51b6353c7c81083040f5bf07e6c9b8ee",
+      "ns": 8994120428,
+      "peak_kib": 175024,
+      "reference": "experiments/r6c/results.json",
+      "report_sha256": "696dd3f6255afe4b50bb8586b1697494a91dd8a12a795e4bef0bfcfc37ede70a",
+      "status": "passed"
+    },
+    "irq": {
+      "args": [
+        "-m",
+        "experiments.interrupts",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "irq.json"
+      ],
+      "checked_sha256": "21537cc64f78a485a2c22f700e29142616bbddf1245ad1468e52f0de537b8041",
+      "log_sha256": "0b8aeb1ff2fc56679635289f34368829c178935f3a648519748e220f62e05e4f",
+      "ns": 169073111379,
+      "peak_kib": 141744,
+      "reference": "docs/measurements/rv32-r6a2.json",
+      "report_sha256": "c2eff15f9493c7b211432f50cb526a4cd30ad7e316b856f77e6e5c9b6ac0249a",
+      "status": "passed"
+    },
+    "priority": {
+      "args": [
+        "-m",
+        "experiments.r6c.arbiter.probe",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "priority.json"
+      ],
+      "checked_sha256": "49b3a23e4042cde844212499fd16a53be1f5793e4669f9a334d33598eb6e5252",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ns": 31264104980,
+      "peak_kib": 258180,
+      "reference": "experiments/r6c/arbiter/priority.json",
+      "report_sha256": "d464dce7b8176a726af8f484ffe151be4c1dedbad6500389291e3e9c1488620c",
+      "status": "passed"
+    },
+    "r5": {
+      "args": [
+        "-m",
+        "experiments.r5.paired",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "r5.json"
+      ],
+      "checked_sha256": "e27ec36121b57c46604e56d15fbe7463d90fc27778a229bec50ebd39cae8dd2e",
+      "log_sha256": "9332ce1990f87f9fa4dccd078566cbe514a1deb3c9b07fe7f4310fe7fa24edf1",
+      "ns": 22479025341,
+      "peak_kib": 133280,
+      "reference": "experiments/r5/paired.json",
+      "report_sha256": "6a0d372cad21138b49655accb9261bef57643094ce71a8053c9620b06f138c41",
+      "status": "passed"
+    },
+    "r7hw": {
+      "args": [
+        "-m",
+        "experiments.r7.hardware.system",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "r7hw.json",
+        "--jobs",
+        "4"
+      ],
+      "checked_sha256": "f254709e11d0a00d4f9900b3b4a17fe5435b1e03723f39b54555d15b148ee8e4",
+      "log_sha256": "213206ed721d01d92802fbf4a4241db1eb26da1ae9e903aebbef7d20eb439b22",
+      "ns": 174598093901,
+      "peak_kib": 35192,
+      "reference": "experiments/r7/hardware/soc.json",
+      "report_sha256": "33c17d539217786d9a42ea64d9c32ffbc19f169fb53dffb0eba87cb47e695b4f",
+      "status": "passed"
+    },
+    "shared": {
+      "args": [
+        "-m",
+        "experiments.r6c.shared",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "shared.json"
+      ],
+      "checked_sha256": "12b59bb8e8f0ceab312f7a32ccea9f6d73d0168773cf12c26b37faf3fc73b15a",
+      "log_sha256": "96a59d0da6e849fbe4368b563dddda00efb7479e64f64555b5d2f7ab6ea6a9bc",
+      "ns": 108979073667,
+      "peak_kib": 210920,
+      "reference": "experiments/r6c/shared/results.json",
+      "report_sha256": "a01c900bd7c64ee09c47b2450770eb51aaae9a96aee46719676d07248b2a7c48",
+      "status": "passed"
+    },
+    "short": {
+      "args": [
+        "-m",
+        "experiments.r7.run",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "short.json",
+        "--quick"
+      ],
+      "checked_sha256": "39df617ba3ab55eecf92e552cfd1898d3821d1ea9bfce0847202d9f3bd7c0dfa",
+      "log_sha256": "a7ec6473a5614e9132f9b28e67f69109177f7de49063d76782ece6b711257f58",
+      "ns": 3824908968,
+      "peak_kib": 238304,
+      "reference": "experiments/r7/results.json",
+      "report_sha256": "f6c6b221399148997fef76390a3dcee037b95e031b73f01a2d3a868b64f646ab",
+      "status": "passed"
+    },
+    "traps": {
+      "args": [
+        "-m",
+        "experiments.r6b.traps",
+        "--compiler",
+        "kit/xdl",
+        "--json",
+        "traps.json"
+      ],
+      "checked_sha256": "7c2bb0f7a942fb62b0547deb62882e8d99c8c2c97b1b09a7b0f2a3531d5cb1e9",
+      "log_sha256": "3c93989a46164067afd2419469396dff15dc6dcc0fd16269e112b7ac5ecb2525",
+      "ns": 61807250847,
+      "peak_kib": 114240,
+      "reference": "experiments/r6b/traps/results.json",
+      "report_sha256": "14e51ab9e55d2a35de4d2eac66502e90a996c14485152986c098f0f4d2afc489",
+      "status": "passed"
+    }
+  },
+  "static_verified": true,
+  "sv": {
+    "irq": {
+      "rtl_bytes": 146444,
+      "sha256": "8124695b7138e55d44e8d15e72a89d3d7437122d9899dc6a62048e0384637006"
+    },
+    "moved": {
+      "rtl_bytes": 146445,
+      "sha256": "642033072a71fb0c676ffb41e6582d838325c2546fd21fcbebb6027d0c64cdf3"
+    },
+    "poll": {
+      "rtl_bytes": 146444,
+      "sha256": "8124695b7138e55d44e8d15e72a89d3d7437122d9899dc6a62048e0384637006"
+    },
+    "poll_moved": {
+      "rtl_bytes": 146445,
+      "sha256": "642033072a71fb0c676ffb41e6582d838325c2546fd21fcbebb6027d0c64cdf3"
+    }
+  },
+  "tools": {
+    "/usr/bin/time": {
+      "sha256": "34ba90f8199989d88f2f02d40ddcee60be27a7f361db9fb7c100578cc8d7bf1e",
+      "version": "time (GNU Time) UNKNOWN"
+    },
+    "clang": {
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+      "version": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+    },
+    "iverilog": {
+      "sha256": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "ld.lld-21": {
+      "sha256": "6a65863a9eba1af6b6e8969f8e96a5ad4df0e8b705f98491a28b1790ce35718c",
+      "version": "Ubuntu LLD 21.1.8 (compatible with GNU linkers)"
+    },
+    "llvm-nm": {
+      "sha256": "b7b34e58c3c5c37bd9abe58d8bb9269f6bbe0a2ec6a16f8827315e90b9229ebd",
+      "version": "llvm-nm, compatible with GNU nm"
+    },
+    "llvm-objcopy": {
+      "sha256": "0de5f7adbb648ed88aa04f2d91bd05c08306b99a27741540cc0473cbac0a0b40",
+      "version": "llvm-objcopy, compatible with GNU objcopy"
+    },
+    "llvm-readelf": {
+      "sha256": "35716d1eaa870ee4a723aa89c843df941d00645e734da803d797f230c31de50b",
+      "version": "Ubuntu LLVM version 21.1.8"
+    },
+    "python": {
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "3.14.4"
+    },
+    "vvp": {
+      "sha256": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  },
+  "version": "xdl 1.0.0"
+}

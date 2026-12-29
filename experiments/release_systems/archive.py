@@ -59,6 +59,28 @@ def normalize_commands(work, folder, exe):
     (folder/"original-reports.json").write_bytes(encode(original))
 
 
+def verify_commands(cpu, logs):
+    """Only the designated smoke runs may use --quick. N5 checks its stored evidence."""
+    def command(module, key, *extra):
+        return ["-m", "experiments."+module, "--compiler", "kit/xdl", "--json", key+".json", *extra]
+
+    for key, (module, _) in mcu.INPUTS.items():
+        extra = {"r7hw": ["--jobs", str(cpu["jobs"])], "short": ["--quick"]}.get(key, [])
+        require(cpu["runs"][key]["args"] == command(module, key, *extra), key+" MCU command")
+    commands = {name: json.loads(logs[name+".command.json"])
+                for name in ("poll", "board", "cache", "recovery", "n5")}
+    python = commands["poll"][0]
+    require(python and commands == {
+        "poll": [python, *command("n4b", "poll", "--quick", "--profile", "poll")],
+        "board": [python, *command("n4b", "board", "--export", "projects")],
+        "cache": [python, *command("n4b.cache", "cache")],
+        "recovery": [python, *command("n4b.recovery", "recovery")],
+        "n5": [python, "-m", "unittest", "discover", "-s", "experiments/n5", "-t", "."],
+    }, "NPU commands")
+    require("Ran 14 tests in " in logs["n5.log"] and logs["n5.log"].rstrip().endswith("OK"),
+            "missing N5 archive checks")
+
+
 def pack(work, folder, stamp, exe):
     # Read only the declared reports. Never collect arbitrary working directories.
     folder.mkdir(parents=True)
@@ -125,12 +147,16 @@ def audit(folder):
     require(set(originals) == {"mcu", "npu"} and all(len(bytes.fromhex(s)) == 32 for s in originals.values()),
             "incomplete original reports")
     check_npu(folder/"npu", dict(version="xdl 1.0.0", sha256=sha))
+    verify_commands(read(folder/"mcu/results.json"), read(folder/"npu/raw.json.gz"))
     board = fpga.audit(folder/"fpga")
     require(board["package"] == package and board["binary"]["version"] == "xdl 1.0.0"
             and not fpga.compare(read(BASE/"fpga/results.json"), board)["netmap_changed"], "board changes")
     sizes = read(folder/"scale.json")
     require(sizes["compiler"] == sha and sizes["quick"] is False, "incomplete scale")
     compare_scale(read(BASE/"scale.json"), sizes)
+    full = sizes["scale"]["n4b_poll"]["full"]
+    require(0 < full["ns"] <= 180 * 10**9 and 0 < full["peak_kib"] <= 3 << 20,
+            "99-slot polling budget")
     independent = compare_projects(read(folder/"projects.json.gz"), sha, jit)
     video(read(folder/"stream.json.gz"), sha)
     reports = {str(path.relative_to(folder)): digest(path) for path in sorted(folder.rglob("*"))

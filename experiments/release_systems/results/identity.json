@@ -1,0 +1,13 @@
+{
+  "package": {
+    "channel": "stable",
+    "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+    "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+    "sha256": "56d37aead98eb689a57c6aabadf69b443b2d4867350324d46d7e77f2479270d8",
+    "version": "1.0.0"
+  },
+  "programs": {
+    "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+    "orc": "9c78efc513818c678b00ca9d4669b882a0350ceab9f960ee01a8ecda3c395719"
+  }
+}

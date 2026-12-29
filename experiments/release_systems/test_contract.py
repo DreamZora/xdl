@@ -1,10 +1,12 @@
 """Keep archive checks independent from the host EDA installation."""
 from copy import deepcopy
+from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from .archive import HERE, normalized, read, video
+from .archive import HERE, normalized, read, verify_commands, video
 from .stream import vectors
 
 
@@ -42,3 +44,29 @@ class StreamChecks(unittest.TestCase):
         for cmd in (correct + correct[:2], ["--compiler", "a-copy", *correct[2:]], correct[:2], correct[:-1]):
             with self.assertRaisesRegex(ValueError, "path"):
                 normalized(cmd, "irq", exe, folder)
+
+
+class ReleaseRuns(unittest.TestCase):
+    def test_retry_preserved_the_start_record(self):
+        first = read(HERE/"first-attempt.json")
+        report = read(HERE/"results/mcu/results.json")
+        start = {k: v for k, v in report.items() if k not in {"cost", "runs", "sv"}}
+        encoded = (json.dumps(start, sort_keys=True, indent=2)+"\n").encode()
+        self.assertEqual(first["logs"]["start.json"], sha256(encoded).hexdigest())
+        self.assertFalse(first["accepted"])
+        self.assertEqual(first["timeout_seconds"], 30)
+        self.assertEqual(first["yosys"], start["tools"]["yosys"])
+        self.assertEqual(report["runs"][first["subtest"]]["status"], "passed")
+
+    def test_full_checks_cannot_be_replaced_with_smoke_or_archive_only(self):
+        cpu = read(HERE/"results/mcu/results.json")
+        logs = read(HERE/"results/npu/raw.json.gz")
+        verify_commands(cpu, logs)
+        cpu["runs"]["irq"]["args"].append("--quick")
+        with self.assertRaisesRegex(ValueError, "irq MCU"):
+            verify_commands(cpu, logs)
+        cpu["runs"]["irq"]["args"].pop()
+        with self.assertRaisesRegex(ValueError, "NPU commands"):
+            verify_commands(cpu, {**logs, "board.command.json": logs["poll.command.json"]})
+        with self.assertRaisesRegex(ValueError, "N5 archive"):
+            verify_commands(cpu, {**logs, "n5.log": "OK"})
