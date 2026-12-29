@@ -1,0 +1,165 @@
+{
+  "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "keys": {
+    "native": {
+      "official": {
+        "lock": "ac5263aeaeaf46f010002bc83a7f0730db03984f10c9b24fe6bceaee95721c1d",
+        "outputs": {
+          "ir": "2246b5b6648f0181e2e314c75f1116ff41fd3b560e5f89026b2d37b1047d32c6",
+          "signature": "db05c1dc58509cd72676079256f6e9d6dd170706526b20af84a6d7490e5da0ee",
+          "sv": "be7af8118725d78830cb562ea9a1ae20a31bb07b6de84104b920fa0ff96cf33d",
+          "timing": "6a28d79855ba7f43b38c3c0e01b94ef813428fa3d44358ff7ffde43ea4cb36d5",
+          "v": "658cca011a5947a957eecafb83c49912b58dc9a529e49adbad8d1a9dc3c559c0"
+        },
+        "trace": {
+          "checked": 256,
+          "engine": "interpreter",
+          "samples": 256,
+          "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+          "status": "ok"
+        }
+      },
+      "stale": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "stdlib/native/coding.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "private": {
+          "changed": [
+            "imports",
+            "stdlib/std/XIndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "stdlib/native/coding.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "trial": {
+        "lock": "454a7c3c0a679d4a939c2057220e7af4a99a3072711c540ff20b05b528be7bb2",
+        "outputs": {
+          "ir": "b278edc20ab6915f2d230ed701db0bb9acbcd09693a669eea392f3c1b0cdb9a4",
+          "signature": "db05c1dc58509cd72676079256f6e9d6dd170706526b20af84a6d7490e5da0ee",
+          "sv": "cd2f800c6a0490e4d372d351629bb11bdd42f2c6b6579befe7e3176cbde758b8",
+          "timing": "6a28d79855ba7f43b38c3c0e01b94ef813428fa3d44358ff7ffde43ea4cb36d5",
+          "v": "7bf6b1cbd480771087f0b208acf6561d8e23186e0dd7c9e0e64bfd27e5598656"
+        },
+        "trace": {
+          "checked": 256,
+          "engine": "interpreter",
+          "samples": 256,
+          "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+          "status": "ok"
+        }
+      }
+    },
+    "std": {
+      "official": {
+        "lock": "08c318b8542a0c139a808b1fd8baca399d54db86ace8ae6b9a70c7a776a182ab",
+        "outputs": {
+          "ir": "90891efc068d530a09f55e80a265c7e33df3e96fc11457b72ed6a532d7b0721f",
+          "signature": "db05c1dc58509cd72676079256f6e9d6dd170706526b20af84a6d7490e5da0ee",
+          "sv": "7a31e3f15bb36258575de868122fce5ad25dc0334f6609876760db2e0b817b22",
+          "timing": "6a28d79855ba7f43b38c3c0e01b94ef813428fa3d44358ff7ffde43ea4cb36d5",
+          "v": "9720466b7286443a1fc5223c1348f153fb79a1a1532324c8496b17f0e4b2a651"
+        },
+        "trace": {
+          "checked": 256,
+          "engine": "interpreter",
+          "samples": 256,
+          "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+          "status": "ok"
+        }
+      },
+      "stale": {
+        "downgrade": {
+          "changed": [
+            "imports",
+            "stdlib/std/XIndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "private": {
+          "changed": [
+            "imports",
+            "stdlib/std/XIndexValid.xdl",
+            "sha256"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        },
+        "upgrade": {
+          "changed": [
+            "imports",
+            "stdlib/std/XIndexValid.xdl"
+          ],
+          "modes": {
+            "default-cold": "E_LOCK",
+            "default-hot": "E_LOCK",
+            "locked-cold": "E_LOCK",
+            "locked-hot": "E_LOCK"
+          }
+        }
+      },
+      "trial": {
+        "lock": "99c3025b69dcac68909ed57dd35b2ed7e53b8b13290f25d7dbeb029ae29f4612",
+        "outputs": {
+          "ir": "243388f471e11c75db9b8b455cadf70675aa2a8526a5aa635d569d52d2d9aff6",
+          "signature": "db05c1dc58509cd72676079256f6e9d6dd170706526b20af84a6d7490e5da0ee",
+          "sv": "c5c4d6b975e624cffa77f04927be5b98d434069ba2f4e960628cdf2258c7a8b5",
+          "timing": "6a28d79855ba7f43b38c3c0e01b94ef813428fa3d44358ff7ffde43ea4cb36d5",
+          "v": "373503cfdb3a249bb73ba06218a61b23c154777bb9b0144c7ead8f8e782c3998"
+        },
+        "trace": {
+          "checked": 256,
+          "engine": "interpreter",
+          "samples": 256,
+          "sha256": "4dd168fab2c0af95528125d32fd6df8db03a262e17d4f6c15fae77540e5ef433",
+          "status": "ok"
+        }
+      }
+    }
+  },
+  "source": {
+    "native/coding.xdl": "28b109ec6696ee320db0e0f7eed6699a5ce1e41739a288bc20a98bff385c170f",
+    "std/XIndexValid.xdl": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2",
+    "std/XMux.xdl": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
+    "std/XOneHotDecode.xdl": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
+    "std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
+    "std/coding.xdl": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38"
+  }
+}

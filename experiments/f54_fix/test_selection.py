@@ -47,3 +47,24 @@ class Coding(unittest.TestCase):
         old["XMux"]["3"]["lost"] = 0
         with self.assertRaisesRegex(ValueError, "masks"):
             self.check()
+
+    def test_upgrade_private_and_rollback(self):
+        data = json.loads((HERE / "locks.json").read_bytes())
+        self.assertEqual(data["compiler"], self.report["compiler"])
+        self.assertEqual(data["source"], self.report["source"])
+        self.assertEqual(set(data["keys"]), {"native", "std"})
+        modes = {a + "-" + b: "E_LOCK" for a in ("default", "locked") for b in ("hot", "cold")}
+        member = ["imports", "stdlib/std/XIndexValid.xdl"]
+        for key, check in data["keys"].items():
+            before, after = check["official"], check["trial"]
+            self.assertEqual(before["trace"], after["trace"])
+            self.assertEqual(after["trace"]["checked"], 256)
+            self.assertEqual(before["outputs"]["signature"], after["outputs"]["signature"])
+            self.assertNotEqual(before["outputs"]["ir"], after["outputs"]["ir"])
+            self.assertNotEqual(before["lock"], after["lock"])
+            changed = member if key == "std" else ["imports", "stdlib/native/coding.xdl", "sha256"]
+            self.assertEqual(check["stale"], {
+                "upgrade": dict(changed=changed, modes=modes),
+                "private": dict(changed=member + ["sha256"], modes=modes),
+                "downgrade": dict(changed=changed, modes=modes),
+            })
