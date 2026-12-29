@@ -2,16 +2,18 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from . import require
 
 
-def exports(compiler, top, libs=(), params=(), images=(), *, libraries=()):
+def exports(compiler, top, libs=(), params=(), images=(), *, libraries=(), library_roots=(),
+            notices=None):
     libs = list(libs)
     command = [compiler, top]
-    for option, values in (("--lib", libs), ("-P", params), ("--image", images),
-                           ("--library", libraries)):
+    for option, values in (("--lib", libs), ("--library", libraries),
+                           ("--library-root", library_roots)):
         for value in values:
             command.extend([option, value])
 
@@ -22,15 +24,25 @@ def exports(compiler, top, libs=(), params=(), images=(), *, libraries=()):
         result = subprocess.run([*command, "--emit", fmt], text=True, capture_output=True)
         if result.returncode:
             raise ValueError(result.stderr.strip() or f"compiler failed to emit {fmt}")
+        # Both exports specialize the same design. Retain each advisory once.
+        if fmt == "map" and notices is not None:
+            for line in result.stderr.splitlines():
+                if re.fullmatch(r".+:[0-9]+:[0-9]+: NOTICE N_UNVERIFIED_PARAMS: .+", line):
+                    notices.append(line)
         return json.loads(result.stdout)
 
     sources = [top, *libs]
-    if libraries:
+    if libraries or library_roots:
         # Include the resolved manifests and private dependencies in both snapshots.
         declared = {entry["path"]: entry["sha256"] for entry in emit("sources")["files"]}
         require(all(str(path) in declared for path in sources), top, "missing project input")
         sources = list(declared)
         require(declared == digest(), "sources", "changed while resolving libraries")
+    # The inventory indexes headers only. Parameters and images are inputs
+    # to the two elaborations, not accepted by --emit sources.
+    for option, values in (("-P", params), ("--image", images)):
+        for value in values:
+            command.extend([option, value])
     before = digest()
     ir, mapping = emit("ir"), emit("map")
     require(before == mapping["sources"] == digest(), "sources", "changed while compiling")
@@ -39,6 +51,18 @@ def exports(compiler, top, libs=(), params=(), images=(), *, libraries=()):
 
 def location(unit, at):
     return f"{unit['source']}:{at['line']}:{at['column']}-{at['end_column']}"
+
+
+def internal(path):
+    """Accept literal coordinates as in XDL, preserving old exported paths."""
+    require(isinstance(path, str), "path", f"expected name, got {path!r}")
+    return re.sub(r"(?:\[(?:0|[1-9][0-9]*)\])+",
+                  lambda m: "$gen$" + m[0][1:-1].replace("][", "$"), path)
+
+
+def display(path):
+    return re.sub(r"\$gen\$([0-9]+(?:\$[0-9]+)*)",
+                  lambda m: "[" + m[1].replace("$", "][") + "]", path)
 
 
 # Role in the contract, role in hardware IR, role in the RTL map.
@@ -71,16 +95,40 @@ class Project:
             require(inst, path, f"missing instance {item} in {name}")
             name = inst["definition"]
         require(self.mapping["paths"].get(path) == name, path, f"expected mapping to {name}")
-        return self.definitions[name], self.mapping["definitions"][name]
+        unit, mapped = self.definitions[name], self.mapping["definitions"][name]
+        require(unit["source"] == mapped["source"], path, "inconsistent source files")
+        require(unit.get("interface_pins", {}) == mapped.get("interface_pins", {}),
+                path, "inconsistent interface pins in IR and RTL map")
+        return unit, mapped
+
+    def endpoint(self, target):
+        """Resolve a formal by its declared XDL path, never by joining words with '_'."""
+        path, _, pin = internal(target).rpartition(".")
+        if path not in self.mapping["paths"] and "." in path:
+            path, _, port = path.rpartition(".")
+            unit, _ = self.unit(path)
+            matches = [key for key, data in unit.get("interface_pins", {}).items()
+                       if data["path"] == f"{port}.{pin}"]
+            require(len(matches) == 1, target, "expected one declared interface field")
+            pin = matches[0]
+        return path, pin
+
+    def describe(self, path, name):
+        unit, _ = self.unit(path)
+        field = unit.get("interface_pins", {}).get(name)
+        label = field["path"] if field else name
+        point = display(f"{path}.{label}")
+        signal = unit["signals"].get(name)
+        if not signal:
+            return f"{point} (missing)"
+        source = location(unit, signal["at"])
+        if field:
+            source += f", field at {location(unit, field['field_at'])}"
+        return f"{point} ({source})"
 
     def ref(self, scope, ref):
         # An instance output at the call site points back to the actual formal.
-        path, _, name = f"{scope}.{ref}".rpartition(".")
-        unit, _ = self.unit(path)
-        signal = unit["signals"].get(name)
-        if not signal:
-            return f"{path}.{name} (missing)"
-        return f"{path}.{name} ({location(unit, signal['at'])})"
+        return self.describe(*self.endpoint(f"{scope}.{ref}"))
 
     def compare(self, scope, index, want, where, refs):
         unit, _ = self.unit(scope)
@@ -105,7 +153,8 @@ class Project:
         op = node["op"]
         if op == "ref":
             got = node["signal"]
-            if got != want:
+            if (not isinstance(want, str) or
+                    self.endpoint(f"{scope}.{want}") != self.endpoint(f"{scope}.{got}")):
                 expected = self.ref(scope, want) if isinstance(want, str) else repr(want)
                 raise ValueError(f"{here}: expected {expected}, got {self.ref(scope, got)}")
             refs.append(got)
@@ -125,8 +174,8 @@ class Project:
             for child, expr in zip(node["args"], want[len(head):]):
                 self.compare(scope, child, expr, where, refs)
 
-    def check(self, target, rule):
-        path, _, name = target.rpartition(".")
+    def check(self, target, rule, endpoint=None):
+        path, name = endpoint or self.endpoint(target)
         unit, mapped = self.unit(path)
         signal = unit["signals"].get(name)
         require(signal and name in mapped["signals"], target, "missing signal or pin")
@@ -144,6 +193,9 @@ class Project:
         require(signal["width"] == width and (meta["msb"], meta["lsb"]) == (width-1, 0),
                 where, f"expected width {width}, got IR {signal['width']} map [{meta['msb']}:{meta['lsb']}]")
         report = dict(role=role, width=width, declaration=source)
+        if field := unit.get("interface_pins", {}).get(name):
+            report["field"] = dict(path=field["path"], role=field["role"],
+                                   declaration=location(unit, field["field_at"]))
         require(location(mapped, meta["source"]) == source, where, "inconsistent source positions")
         scope, driver, refs = path, None, []
         if role in ("input", "output", "drive") and path != self.top:
@@ -161,7 +213,8 @@ class Project:
                 require(instance["outputs"][name] == pin["wire"] == wire, where, f"expected {wire}")
             elif name in instance["controls"]:
                 refs.append(instance["controls"][name])
-                require(refs == expected, where, f"expected control {expected}, got {refs}")
+                require(refs == expected, f"{where}, binding at {report['binding']}",
+                        f"expected control {expected}, got {refs}")
             else:
                 driver = instance["inputs"][name]
             binding, position = pin, pin.get("actual")
@@ -190,21 +243,31 @@ def verify(spec, layouts, ir, mapping):
                                    spec.get("complete", []))
     require(isinstance(instances, dict) and isinstance(checks, dict) and checks
             and isinstance(complete, list), project.top, "expected instances, nonempty checks, complete list")
-    for path, wanted in instances.items():
+    declared = set()
+    for item, wanted in instances.items():
+        path = internal(item)
+        require(path not in declared, item, "duplicate instance contract")
+        declared.add(path)
         unit, _ = project.unit(path)
         got = mapping["paths"][path]
-        require(got == wanted, path, f"expected {wanted}, got {got} at {location(unit, unit['at'])}")
-    for path in complete:
-        require(isinstance(path, str) and (path in instances or path == project.top),
-                path, "missing instance contract")
+        require(got == wanted, item, f"expected {wanted}, got {got} at {location(unit, unit['at'])}")
+    endpoints = {}
+    for target in checks:
+        key = project.endpoint(target)
+        require(key not in endpoints, target, f"also specified by {endpoints.get(key)}")
+        endpoints[key] = target
+    for item in complete:
+        path = internal(item)
+        require(path in declared or path == project.top, item, "missing instance contract")
         unit, _ = project.unit(path)
         for pin, signal in unit["signals"].items():
             if signal["direction"]:
-                target = f"{path}.{pin}"
-                require(target in checks, target, f"missing {signal['direction']} contract at "
+                target = unit.get("interface_pins", {}).get(pin, {}).get("path", pin)
+                require((path, pin) in endpoints, f"{item}.{target}", f"missing {signal['direction']} contract at "
                         f"{location(unit, signal['at'])}")
     fields = {key: dict(low=f.low, high=f.high, mask=hex(f.mask), origin=f.origin)
               for key, f in project.fields.items()}
     return dict(top=project.top, sources=mapping["sources"], instances=instances,
                 complete=complete, fields=fields,
-                checked={name: project.check(name, rule) for name, rule in checks.items()})
+                checked={name: project.check(name, checks[name], key)
+                         for key, name in endpoints.items()})

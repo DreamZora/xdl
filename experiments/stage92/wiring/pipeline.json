@@ -1,0 +1,28 @@
+{
+  "top": "Top",
+  "instances": {
+    "Top.u[0]": "demo$pipe$$Stage$W$3",
+    "Top.u[1]": "demo$pipe$$Stage$W$3",
+    "Top.u[2]": "demo$pipe$$Stage$W$3",
+    "Top.mirror": "demo$pipe$$Stage$W$4"
+  },
+  "complete": ["Top.mirror"],
+  "checks": {
+    "Top.mirror.clk": ["input", 1, "clk"],
+    "Top.mirror.rst": ["input", 1, "rst"],
+    "Top.mirror.a.data": ["input", 4, ["cat", "src.valid", "src.data"]],
+    "Top.mirror.a.valid": ["input", 1, "src.valid"],
+    "Top.mirror.b.ready": ["input", 1, "dst.ready"],
+    "Top.mirror.a.ready": ["drive", 1, "b.ready"],
+    "Top.mirror.b.data": ["output", 4],
+    "Top.mirror.b.valid": ["output", 1],
+    "Top.mirror_data": ["drive", 4, "mirror.b.data"],
+    "Top.u[1].a.valid": ["input", 1, "v[1]"],
+    "Top.v[1]": ["bind", 1, "u[0].b.valid"],
+    "Top.u[1].b.ready": ["input", 1, "back[1]"],
+    "Top.back[1]": ["bind", 1, "u[2].a.ready"],
+    "Top.u[1].bank.load": ["input", 1, "b.ready"],
+    "Top.src.ready": ["drive", 1, "u[0].a.ready"],
+    "Top.dst.valid": ["drive", 1, "u[2].b.valid"]
+  }
+}

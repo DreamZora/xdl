@@ -20,6 +20,8 @@ def main():
     check.add_argument("--compiler", default="target/release/xdl")
     check.add_argument("--lib", type=Path, action="append", default=[])
     check.add_argument("--library", metavar="KEY=FILE", action="append", default=[])
+    check.add_argument("--library-root", type=Path, metavar="DIR", action="append", default=[],
+                       help="explicit library directory, repeat for dependencies")
     check.add_argument("-P", metavar="NAME=VALUE", action="append", default=[])
     check.add_argument("--image", metavar="NAME=FILE", action="append", default=[])
     args = parser.parse_args()
@@ -29,9 +31,13 @@ def main():
             require(args.name in layouts, "layouts", f"unknown layout {args.name}")
             print(generate(args.name, layouts[args.name]), end="")
         else:
+            notices = []
             ir, mapping = exports(args.compiler, args.top, args.lib, args.P, args.image,
-                                  libraries=args.library)
+                                  libraries=args.library, library_roots=args.library_root,
+                                  notices=notices)
             report = verify(spec, layouts, ir, mapping)
+            for line in notices:
+                print(line, file=sys.stderr)
             print(json.dumps(dict(contract=str(args.contract), **report), indent=2))
     except (OSError, ValueError, TypeError, KeyError, IndexError, RecursionError) as error:
         sys.exit(f"E_WIRING: {args.contract}: {error}")
