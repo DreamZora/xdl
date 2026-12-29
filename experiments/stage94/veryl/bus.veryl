@@ -1,0 +1,47 @@
+module Trial #(
+    param B: u32 = $prop::B,
+    param N: u32 = $prop::N,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    req: input logic,
+    wr: input logic,
+    addr: input logic<8>,
+    wd: input logic<8>,
+    allow: input logic,
+    ack: output logic,
+    err: output logic,
+    rd: output logic<8>,
+    irq: output logic,
+) {
+    var slots: logic<8> [N];
+    var selected: logic<N>;
+
+    assign ack = req && allow;
+    assign err = ack && !(|selected);
+    always_comb {
+        rd = '0;
+        irq = 0;
+        for i in 0..N {
+            selected[i] = addr == B + 4 * i;
+            irq |= |slots[i];
+            if ack && !wr && selected[i] {
+                rd = slots[i];
+            }
+        }
+    }
+
+    always_ff {
+        if_reset {
+            for i in 0..N {
+                slots[i] = '0;
+            }
+        } else if ack {
+            for i in 0..N {
+                if selected[i] {
+                    slots[i] = if wr ? wd : '0;
+                }
+            }
+        }
+    }
+}

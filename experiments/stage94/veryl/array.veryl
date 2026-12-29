@@ -1,0 +1,28 @@
+module Trial #(
+    param R: u32 = $prop::R,
+    param C: u32 = $prop::C,
+) (
+    lhs: input logic<6 * R>,
+    rhs: input logic<6 * C>,
+    col: input logic<3>,
+    partial: output logic<6 * R * C>,
+    total: output logic<7 * R * C>,
+    picked: output logic<7 * R>,
+    hit: output logic,
+) {
+    assign hit = col <: C;
+
+    always_comb {
+        picked = '0;
+        for r in 0..R {
+            for c in 0..C {
+                partial[r * C + c step 6] = lhs[2 * r step 3] * rhs[c step 3];
+                total[r * C + c step 7] = partial[r * C + c step 6]
+                    + lhs[2 * r + 1 step 3] * rhs[C + c step 3];
+                if col == c {
+                    picked[r step 7] = total[r * C + c step 7];
+                }
+            }
+        }
+    }
+}

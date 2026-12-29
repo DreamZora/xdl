@@ -1,0 +1,43 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param D: u32 = $prop::D,
+    param REPLACE: bbool = $prop::REPLACE,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    vi: input logic,
+    di: input logic<W>,
+    ro: input logic,
+    ri: output logic,
+    vo: output logic,
+    dout: output logic<W>,
+) {
+    var used: logic<$clog2(D + 1)>;
+    var slots: logic<W> [D];
+
+    assign vo = used != 0;
+    assign ri = used != D || (REPLACE && ro);
+    assign dout = if vo ? slots[0] : '0;
+
+    let push: logic = vi && ri;
+    let pop: logic = vo && ro;
+    let retained: logic<$clog2(D + 1)> = used - pop;
+
+    always_ff {
+        if_reset {
+            used = '0;
+            for i in 0..D {
+                slots[i] = '0;
+            }
+        } else {
+            used = retained + push;
+            for i in 0..D {
+                if push && i == retained {
+                    slots[i] = di;
+                } else if pop && i <: retained {
+                    slots[i] = slots[i + 1];
+                }
+            }
+        }
+    }
+}

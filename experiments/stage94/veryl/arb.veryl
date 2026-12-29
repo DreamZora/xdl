@@ -1,0 +1,31 @@
+module Trial #(
+    param N: u32 = $prop::N,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    req: input logic<N>,
+    ro: input logic,
+    grant: output logic<N>,
+) {
+    var cursor: logic<N>;
+    var held: logic<N>;
+
+    // A one-hot cursor and its two's complement delimit the first scan.
+    let upper: logic<N> = req & -cursor;
+    let candidates: logic<N> = if |upper ? upper : req;
+    assign grant = if |held ? held : candidates & -candidates;
+
+    always_ff {
+        if_reset {
+            cursor = 1;
+            held = '0;
+        } else if |grant {
+            if ro {
+                cursor = {grant[N - 2:0], grant[N - 1]};
+                held = '0;
+            } else {
+                held = grant;
+            }
+        }
+    }
+}

@@ -1,0 +1,72 @@
+module Trial (
+    clk_src: input 'src clock,
+    clk_dst: input 'dst clock,
+    rst_n: input '_ reset_async_low,
+    vi: input 'src logic,
+    ro: input 'dst logic,
+    ri: output 'src logic,
+    vo: output 'dst logic,
+) {
+    var src_up: 'src logic<2>;
+    var dst_up: 'dst logic<2>;
+    var req: 'src logic;
+    var ack: 'dst logic;
+    var ack_sync: 'src logic<2>;
+    var req_sync: 'dst logic<2>;
+    var dst_seen: 'src logic<2>;
+    var src_seen: 'dst logic<2>;
+
+    // Only the shared reset and inputs to the first sync stages cross domains.
+    var src_rst: 'src reset_async_low;
+    var dst_rst: 'dst reset_async_low;
+    var ack_in: 'src logic;
+    var req_in: 'dst logic;
+    var dst_up_in: 'src logic;
+    var src_up_in: 'dst logic;
+    unsafe (cdc) {
+        assign src_rst = rst_n;
+        assign dst_rst = rst_n;
+        assign ack_in = ack;
+        assign req_in = req;
+        assign dst_up_in = dst_up[1];
+        assign src_up_in = src_up[1];
+    }
+
+    assign ri = dst_seen[1] && req == ack_sync[1];
+    assign vo = src_seen[1] && ack != req_sync[1];
+
+    always_ff (clk_src, src_rst) {
+        if_reset {
+            src_up = '0;
+            dst_seen = '0;
+            ack_sync = '0;
+            req = 0;
+        } else {
+            src_up = {src_up[0], 1'b1};
+            if src_up[1] {
+                dst_seen = {dst_seen[0], dst_up_in};
+                ack_sync = {ack_sync[0], ack_in};
+                if vi && ri {
+                    req = ~req;
+                }
+            }
+        }
+    }
+    always_ff (clk_dst, dst_rst) {
+        if_reset {
+            dst_up = '0;
+            src_seen = '0;
+            req_sync = '0;
+            ack = 0;
+        } else {
+            dst_up = {dst_up[0], 1'b1};
+            if dst_up[1] {
+                src_seen = {src_seen[0], src_up_in};
+                req_sync = {req_sync[0], req_in};
+                if vo && ro {
+                    ack = req_sync[1];
+                }
+            }
+        }
+    }
+}
