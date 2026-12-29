@@ -1,0 +1,1057 @@
+{
+  "ledger": {
+    "uint": [
+      {
+        "width": 3,
+        "samples": 1201,
+        "costs": {
+          "sv": {
+            "bytes": 1281,
+            "ff": 6,
+            "logic": 65
+          },
+          "v": {
+            "bytes": 1659,
+            "ff": 6,
+            "logic": 65
+          },
+          "rtlil": {
+            "bytes": 5296,
+            "ff": 6,
+            "logic": 65
+          },
+          "gates": {
+            "bytes": 12060,
+            "ff": 6,
+            "logic": 48
+          }
+        }
+      },
+      {
+        "width": 1,
+        "samples": 24,
+        "costs": {
+          "sv": {
+            "bytes": 1257,
+            "ff": 4,
+            "logic": 33
+          },
+          "v": {
+            "bytes": 1617,
+            "ff": 4,
+            "logic": 33
+          },
+          "rtlil": {
+            "bytes": 5280,
+            "ff": 4,
+            "logic": 33
+          },
+          "gates": {
+            "bytes": 7438,
+            "ff": 4,
+            "logic": 26
+          }
+        }
+      },
+      {
+        "width": 5,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1281,
+            "ff": 8,
+            "logic": 100
+          },
+          "v": {
+            "bytes": 1659,
+            "ff": 8,
+            "logic": 100
+          },
+          "rtlil": {
+            "bytes": 5298,
+            "ff": 8,
+            "logic": 100
+          },
+          "gates": {
+            "bytes": 16691,
+            "ff": 8,
+            "logic": 70
+          }
+        }
+      },
+      {
+        "width": 65,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1307,
+            "ff": 68,
+            "logic": 1228
+          },
+          "v": {
+            "bytes": 1685,
+            "ff": 68,
+            "logic": 1228
+          },
+          "rtlil": {
+            "bytes": 5406,
+            "ff": 68,
+            "logic": 1228
+          },
+          "gates": {
+            "bytes": 160568,
+            "ff": 68,
+            "logic": 730
+          }
+        }
+      },
+      {
+        "width": 129,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1333,
+            "ff": 132,
+            "logic": 2441
+          },
+          "v": {
+            "bytes": 1711,
+            "ff": 132,
+            "logic": 2441
+          },
+          "rtlil": {
+            "bytes": 5518,
+            "ff": 132,
+            "logic": 2441
+          },
+          "gates": {
+            "bytes": 318307,
+            "ff": 132,
+            "logic": 1434
+          }
+        }
+      }
+    ],
+    "sint": [
+      {
+        "width": 3,
+        "samples": 1201,
+        "costs": {
+          "sv": {
+            "bytes": 1121,
+            "ff": 6,
+            "logic": 65
+          },
+          "v": {
+            "bytes": 1227,
+            "ff": 6,
+            "logic": 65
+          },
+          "rtlil": {
+            "bytes": 6017,
+            "ff": 6,
+            "logic": 65
+          },
+          "gates": {
+            "bytes": 15612,
+            "ff": 6,
+            "logic": 48
+          }
+        }
+      },
+      {
+        "width": 1,
+        "samples": 24,
+        "costs": {
+          "sv": {
+            "bytes": 1097,
+            "ff": 4,
+            "logic": 33
+          },
+          "v": {
+            "bytes": 1203,
+            "ff": 4,
+            "logic": 33
+          },
+          "rtlil": {
+            "bytes": 5991,
+            "ff": 4,
+            "logic": 33
+          },
+          "gates": {
+            "bytes": 8787,
+            "ff": 4,
+            "logic": 26
+          }
+        }
+      },
+      {
+        "width": 5,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1129,
+            "ff": 8,
+            "logic": 100
+          },
+          "v": {
+            "bytes": 1235,
+            "ff": 8,
+            "logic": 100
+          },
+          "rtlil": {
+            "bytes": 6035,
+            "ff": 8,
+            "logic": 100
+          },
+          "gates": {
+            "bytes": 22575,
+            "ff": 8,
+            "logic": 70
+          }
+        }
+      },
+      {
+        "width": 65,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1296,
+            "ff": 68,
+            "logic": 1228
+          },
+          "v": {
+            "bytes": 1402,
+            "ff": 68,
+            "logic": 1228
+          },
+          "rtlil": {
+            "bytes": 6646,
+            "ff": 68,
+            "logic": 1228
+          },
+          "gates": {
+            "bytes": 236819,
+            "ff": 68,
+            "logic": 730
+          }
+        }
+      },
+      {
+        "width": 129,
+        "samples": 264,
+        "costs": {
+          "sv": {
+            "bytes": 1471,
+            "ff": 132,
+            "logic": 2441
+          },
+          "v": {
+            "bytes": 1577,
+            "ff": 132,
+            "logic": 2441
+          },
+          "rtlil": {
+            "bytes": 7293,
+            "ff": 132,
+            "logic": 2441
+          },
+          "gates": {
+            "bytes": 470597,
+            "ff": 132,
+            "logic": 1434
+          }
+        }
+      }
+    ],
+    "faults": {
+      "mixed": {
+        "code": "E_TYPE",
+        "at": {
+          "column": 54,
+          "end_column": 61,
+          "file": "ledger.xdl",
+          "line": 10
+        },
+        "token": "as_uint",
+        "message": "expected Sint(3), got Uint(3) for delta.trim at adjust.xdl:2:25 binding ledger.delta to adjust$W$3 (adjust.xdl:1:8) in ledger {\"W\": 3}"
+      },
+      "inclusive": {
+        "index": 7,
+        "phase": "after",
+        "signal": "up",
+        "expected": 0,
+        "actual": 1
+      },
+      "retained": {
+        "index": 4,
+        "phase": "after",
+        "signal": "down",
+        "expected": 0,
+        "actual": 1
+      }
+    }
+  },
+  "edit": {
+    "uint": {
+      "template_first_difference": [
+        12,
+        5,
+        8,
+        21,
+        9,
+        9,
+        9
+      ],
+      "drafts": [
+        {
+          "elapsed_ns": 8178701773,
+          "outside": false,
+          "diagnostic": "",
+          "added": 12,
+          "removed": 2
+        }
+      ],
+      "total_ns": 8178701773,
+      "passed": true,
+      "results": [
+        {
+          "width": 3,
+          "samples": 569,
+          "costs": {
+            "sv": {
+              "bytes": 1177,
+              "ff": 4,
+              "logic": 59
+            },
+            "v": {
+              "bytes": 1613,
+              "ff": 4,
+              "logic": 59
+            },
+            "rtlil": {
+              "bytes": 5329,
+              "ff": 4,
+              "logic": 59
+            },
+            "gates": {
+              "bytes": 11877,
+              "ff": 4,
+              "logic": 35
+            }
+          }
+        },
+        {
+          "width": 1,
+          "samples": 10,
+          "costs": {
+            "sv": {
+              "bytes": 1147,
+              "ff": 2,
+              "logic": 23
+            },
+            "v": {
+              "bytes": 1583,
+              "ff": 2,
+              "logic": 23
+            },
+            "rtlil": {
+              "bytes": 5319,
+              "ff": 2,
+              "logic": 23
+            },
+            "gates": {
+              "bytes": 6533,
+              "ff": 2,
+              "logic": 17
+            }
+          }
+        },
+        {
+          "width": 2,
+          "samples": 72,
+          "costs": {
+            "sv": {
+              "bytes": 1177,
+              "ff": 3,
+              "logic": 41
+            },
+            "v": {
+              "bytes": 1613,
+              "ff": 3,
+              "logic": 41
+            },
+            "rtlil": {
+              "bytes": 5328,
+              "ff": 3,
+              "logic": 41
+            },
+            "gates": {
+              "bytes": 9236,
+              "ff": 3,
+              "logic": 26
+            }
+          }
+        },
+        {
+          "width": 4,
+          "samples": 4544,
+          "costs": {
+            "sv": {
+              "bytes": 1177,
+              "ff": 5,
+              "logic": 80
+            },
+            "v": {
+              "bytes": 1613,
+              "ff": 5,
+              "logic": 80
+            },
+            "rtlil": {
+              "bytes": 5330,
+              "ff": 5,
+              "logic": 80
+            },
+            "gates": {
+              "bytes": 14516,
+              "ff": 5,
+              "logic": 44
+            }
+          }
+        },
+        {
+          "width": 9,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1179,
+              "ff": 10,
+              "logic": 179
+            },
+            "v": {
+              "bytes": 1613,
+              "ff": 10,
+              "logic": 179
+            },
+            "rtlil": {
+              "bytes": 5349,
+              "ff": 10,
+              "logic": 179
+            },
+            "gates": {
+              "bytes": 28040,
+              "ff": 10,
+              "logic": 89
+            }
+          }
+        },
+        {
+          "width": 65,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1191,
+              "ff": 66,
+              "logic": 1346
+            },
+            "v": {
+              "bytes": 1627,
+              "ff": 66,
+              "logic": 1346
+            },
+            "rtlil": {
+              "bytes": 5426,
+              "ff": 66,
+              "logic": 1346
+            },
+            "gates": {
+              "bytes": 182349,
+              "ff": 66,
+              "logic": 593
+            }
+          }
+        },
+        {
+          "width": 129,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1205,
+              "ff": 130,
+              "logic": 2687
+            },
+            "v": {
+              "bytes": 1641,
+              "ff": 130,
+              "logic": 2687
+            },
+            "rtlil": {
+              "bytes": 5525,
+              "ff": 130,
+              "logic": 2687
+            },
+            "gates": {
+              "bytes": 363344,
+              "ff": 130,
+              "logic": 1169
+            }
+          }
+        }
+      ]
+    },
+    "sint": {
+      "template_first_difference": [
+        12,
+        5,
+        8,
+        21,
+        9,
+        9,
+        9
+      ],
+      "drafts": [
+        {
+          "elapsed_ns": 5415590140,
+          "outside": false,
+          "diagnostic": "",
+          "added": 6,
+          "removed": 2
+        }
+      ],
+      "total_ns": 5415590140,
+      "passed": true,
+      "results": [
+        {
+          "width": 3,
+          "samples": 569,
+          "costs": {
+            "sv": {
+              "bytes": 1086,
+              "ff": 4,
+              "logic": 70
+            },
+            "v": {
+              "bytes": 1446,
+              "ff": 4,
+              "logic": 70
+            },
+            "rtlil": {
+              "bytes": 7052,
+              "ff": 4,
+              "logic": 70
+            },
+            "gates": {
+              "bytes": 18175,
+              "ff": 4,
+              "logic": 50
+            }
+          }
+        },
+        {
+          "width": 1,
+          "samples": 10,
+          "costs": {
+            "sv": {
+              "bytes": 1056,
+              "ff": 2,
+              "logic": 27
+            },
+            "v": {
+              "bytes": 1416,
+              "ff": 2,
+              "logic": 27
+            },
+            "rtlil": {
+              "bytes": 7018,
+              "ff": 2,
+              "logic": 27
+            },
+            "gates": {
+              "bytes": 8942,
+              "ff": 2,
+              "logic": 25
+            }
+          }
+        },
+        {
+          "width": 2,
+          "samples": 72,
+          "costs": {
+            "sv": {
+              "bytes": 1086,
+              "ff": 3,
+              "logic": 49
+            },
+            "v": {
+              "bytes": 1446,
+              "ff": 3,
+              "logic": 49
+            },
+            "rtlil": {
+              "bytes": 7043,
+              "ff": 3,
+              "logic": 49
+            },
+            "gates": {
+              "bytes": 13574,
+              "ff": 3,
+              "logic": 38
+            }
+          }
+        },
+        {
+          "width": 4,
+          "samples": 4544,
+          "costs": {
+            "sv": {
+              "bytes": 1090,
+              "ff": 5,
+              "logic": 94
+            },
+            "v": {
+              "bytes": 1450,
+              "ff": 5,
+              "logic": 94
+            },
+            "rtlil": {
+              "bytes": 7061,
+              "ff": 5,
+              "logic": 94
+            },
+            "gates": {
+              "bytes": 22852,
+              "ff": 5,
+              "logic": 62
+            }
+          }
+        },
+        {
+          "width": 9,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1108,
+              "ff": 10,
+              "logic": 208
+            },
+            "v": {
+              "bytes": 1466,
+              "ff": 10,
+              "logic": 208
+            },
+            "rtlil": {
+              "bytes": 7146,
+              "ff": 10,
+              "logic": 208
+            },
+            "gates": {
+              "bytes": 46261,
+              "ff": 10,
+              "logic": 120
+            }
+          }
+        },
+        {
+          "width": 65,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1260,
+              "ff": 66,
+              "logic": 1543
+            },
+            "v": {
+              "bytes": 1620,
+              "ff": 66,
+              "logic": 1543
+            },
+            "rtlil": {
+              "bytes": 7691,
+              "ff": 66,
+              "logic": 1543
+            },
+            "gates": {
+              "bytes": 315094,
+              "ff": 66,
+              "logic": 742
+            }
+          }
+        },
+        {
+          "width": 129,
+          "samples": 247,
+          "costs": {
+            "sv": {
+              "bytes": 1434,
+              "ff": 130,
+              "logic": 3076
+            },
+            "v": {
+              "bytes": 1794,
+              "ff": 130,
+              "logic": 3076
+            },
+            "rtlil": {
+              "bytes": 8348,
+              "ff": 130,
+              "logic": 3076
+            },
+            "gates": {
+              "bytes": 626822,
+              "ff": 130,
+              "logic": 1448
+            }
+          }
+        }
+      ]
+    }
+  },
+  "control": [
+    {
+      "width": 3,
+      "samples": 569,
+      "costs": {
+        "sv": {
+          "bytes": 1068,
+          "ff": 4,
+          "logic": 63
+        },
+        "v": {
+          "bytes": 1468,
+          "ff": 4,
+          "logic": 63
+        },
+        "rtlil": {
+          "bytes": 5414,
+          "ff": 4,
+          "logic": 63
+        },
+        "gates": {
+          "bytes": 13375,
+          "ff": 4,
+          "logic": 43
+        }
+      }
+    },
+    {
+      "width": 1,
+      "samples": 10,
+      "costs": {
+        "sv": {
+          "bytes": 1038,
+          "ff": 2,
+          "logic": 23
+        },
+        "v": {
+          "bytes": 1438,
+          "ff": 2,
+          "logic": 23
+        },
+        "rtlil": {
+          "bytes": 5388,
+          "ff": 2,
+          "logic": 23
+        },
+        "gates": {
+          "bytes": 6944,
+          "ff": 2,
+          "logic": 22
+        }
+      }
+    },
+    {
+      "width": 2,
+      "samples": 72,
+      "costs": {
+        "sv": {
+          "bytes": 1068,
+          "ff": 3,
+          "logic": 43
+        },
+        "v": {
+          "bytes": 1468,
+          "ff": 3,
+          "logic": 43
+        },
+        "rtlil": {
+          "bytes": 5409,
+          "ff": 3,
+          "logic": 43
+        },
+        "gates": {
+          "bytes": 10193,
+          "ff": 3,
+          "logic": 33
+        }
+      }
+    },
+    {
+      "width": 4,
+      "samples": 4544,
+      "costs": {
+        "sv": {
+          "bytes": 1070,
+          "ff": 5,
+          "logic": 86
+        },
+        "v": {
+          "bytes": 1470,
+          "ff": 5,
+          "logic": 86
+        },
+        "rtlil": {
+          "bytes": 5419,
+          "ff": 5,
+          "logic": 86
+        },
+        "gates": {
+          "bytes": 16569,
+          "ff": 5,
+          "logic": 53
+        }
+      }
+    },
+    {
+      "width": 9,
+      "samples": 247,
+      "costs": {
+        "sv": {
+          "bytes": 1080,
+          "ff": 10,
+          "logic": 197
+        },
+        "v": {
+          "bytes": 1478,
+          "ff": 10,
+          "logic": 197
+        },
+        "rtlil": {
+          "bytes": 5472,
+          "ff": 10,
+          "logic": 197
+        },
+        "gates": {
+          "bytes": 32948,
+          "ff": 10,
+          "logic": 101
+        }
+      }
+    },
+    {
+      "width": 65,
+      "samples": 247,
+      "costs": {
+        "sv": {
+          "bytes": 1162,
+          "ff": 66,
+          "logic": 1526
+        },
+        "v": {
+          "bytes": 1562,
+          "ff": 66,
+          "logic": 1526
+        },
+        "rtlil": {
+          "bytes": 5781,
+          "ff": 66,
+          "logic": 1526
+        },
+        "gates": {
+          "bytes": 219803,
+          "ff": 66,
+          "logic": 611
+        }
+      }
+    },
+    {
+      "width": 129,
+      "samples": 247,
+      "costs": {
+        "sv": {
+          "bytes": 1256,
+          "ff": 130,
+          "logic": 3057
+        },
+        "v": {
+          "bytes": 1656,
+          "ff": 130,
+          "logic": 3057
+        },
+        "rtlil": {
+          "bytes": 6158,
+          "ff": 130,
+          "logic": 3057
+        },
+        "gates": {
+          "bytes": 437984,
+          "ff": 130,
+          "logic": 1189
+        }
+      }
+    }
+  ],
+  "decompose": {
+    "ordered": [
+      {
+        "width": 3,
+        "samples": 569,
+        "costs": {
+          "sv": {
+            "bytes": 1289,
+            "ff": 4,
+            "logic": 59
+          },
+          "v": {
+            "bytes": 2091,
+            "ff": 4,
+            "logic": 59
+          },
+          "rtlil": {
+            "bytes": 5907,
+            "ff": 4,
+            "logic": 59
+          },
+          "gates": {
+            "bytes": 12715,
+            "ff": 4,
+            "logic": 35
+          }
+        }
+      },
+      {
+        "width": 9,
+        "samples": 247,
+        "costs": {
+          "sv": {
+            "bytes": 1293,
+            "ff": 10,
+            "logic": 179
+          },
+          "v": {
+            "bytes": 2091,
+            "ff": 10,
+            "logic": 179
+          },
+          "rtlil": {
+            "bytes": 5933,
+            "ff": 10,
+            "logic": 179
+          },
+          "gates": {
+            "bytes": 28902,
+            "ff": 10,
+            "logic": 89
+          }
+        }
+      }
+    ],
+    "doubled": [
+      {
+        "width": 3,
+        "samples": 569,
+        "costs": {
+          "sv": {
+            "bytes": 1059,
+            "ff": 4,
+            "logic": 63
+          },
+          "v": {
+            "bytes": 1545,
+            "ff": 4,
+            "logic": 63
+          },
+          "rtlil": {
+            "bytes": 5332,
+            "ff": 4,
+            "logic": 63
+          },
+          "gates": {
+            "bytes": 13035,
+            "ff": 4,
+            "logic": 43
+          }
+        }
+      },
+      {
+        "width": 9,
+        "samples": 247,
+        "costs": {
+          "sv": {
+            "bytes": 1072,
+            "ff": 10,
+            "logic": 197
+          },
+          "v": {
+            "bytes": 1555,
+            "ff": 10,
+            "logic": 197
+          },
+          "rtlil": {
+            "bytes": 5387,
+            "ff": 10,
+            "logic": 197
+          },
+          "gates": {
+            "bytes": 32599,
+            "ff": 10,
+            "logic": 101
+          }
+        }
+      }
+    ],
+    "both": [
+      {
+        "width": 3,
+        "samples": 569,
+        "costs": {
+          "sv": {
+            "bytes": 1280,
+            "ff": 4,
+            "logic": 59
+          },
+          "v": {
+            "bytes": 2168,
+            "ff": 4,
+            "logic": 59
+          },
+          "rtlil": {
+            "bytes": 5825,
+            "ff": 4,
+            "logic": 59
+          },
+          "gates": {
+            "bytes": 12375,
+            "ff": 4,
+            "logic": 35
+          }
+        }
+      },
+      {
+        "width": 9,
+        "samples": 247,
+        "costs": {
+          "sv": {
+            "bytes": 1285,
+            "ff": 10,
+            "logic": 179
+          },
+          "v": {
+            "bytes": 2168,
+            "ff": 10,
+            "logic": 179
+          },
+          "rtlil": {
+            "bytes": 5848,
+            "ff": 10,
+            "logic": 179
+          },
+          "gates": {
+            "bytes": 28552,
+            "ff": 10,
+            "logic": 89
+          }
+        }
+      }
+    ]
+  }
+}

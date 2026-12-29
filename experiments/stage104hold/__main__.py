@@ -203,6 +203,36 @@ def faults(work, exe, req, good):
     return failures
 
 
+def control(work, exe):
+    # Post-submission control, using the explicit arm's two-comparator algorithm.
+    name = "align_point.xdl"
+    (work/name).write_bytes((HERE/"control"/name).read_bytes())
+    return apply(work, exe, "sint", ALIGN)
+
+
+def decompose(work, exe):
+    # Separate sign-aware ordering from doubling the same input.
+    original = (HERE/"control"/"align_point.xdl").read_text()
+    explicit = """let neg_a = bit_at(anchor_a, W - 1)
+        let neg_b = bit_at(anchor_b, W - 1)
+        let neg_sum = bit_at(anchor_sum, W)
+        let neg_probe = bit_at(twice_probe, W)
+        let a_lower = (neg_a ^ neg_b) ? neg_a : (as_uint(anchor_a) < as_uint(anchor_b))
+        let below_mid = (neg_probe ^ neg_sum) ? neg_probe :
+                        (as_uint(twice_probe) < as_uint(anchor_sum))"""
+    start = original.index("let a_lower")
+    stop = original.index("\n        let same_distance")
+    ordered = original[:start] + explicit + original[stop:]
+    cases = [case for case in ALIGN if case.params["W"] in (3, 9)]
+    rows = {}
+    for label, source in (("ordered", ordered), ("doubled", original), ("both", ordered)):
+        if label != "ordered":
+            source = source.replace("probe +& probe", "as_sint(as_uint(probe) +& as_uint(probe))")
+        (work/"align_point.xdl").write_text(source)
+        rows[label] = apply(work, exe, "sint", cases)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
@@ -222,6 +252,8 @@ def main():
         migrated = apply(work, cand, "sint", LEDGER)
         report["ledger"] = dict(uint=original, sint=migrated, faults=injected)
         report["edit"] = {arm: score(work, cand, arm) for arm in ("uint", "sint")}
+        report["control"] = control(work, cand)
+        report["decompose"] = decompose(work, cand)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     require(all(r["passed"] for r in report["edit"].values()), "failed submission")
 
