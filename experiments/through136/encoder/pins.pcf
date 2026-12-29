@@ -1,0 +1,10 @@
+set_io clk 21
+set_io rst 112
+set_io sample[0] 26
+set_io sample[1] 28
+set_io sample[2] 29
+set_io sample[3] 31
+set_io code[0] 74
+set_io code[1] 75
+set_io code[2] 76
+set_io code[3] 78

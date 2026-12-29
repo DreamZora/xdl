@@ -1,0 +1,11 @@
+format = "xdl-physical-v1"
+package = "../../stage135/hx.toml"
+part = "hx1k"
+pins = "pins.pcf"
+vectors = "vectors.jsonl"
+seeds = [41]
+netlist = "rtlil"
+
+[max_increase]
+ff = 0
+ram = 0

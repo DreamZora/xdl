@@ -1,0 +1,14 @@
+module encoder(in clk: clock, in rst: reset, in sample: uint[4], out code: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg captured: uint[4] = 0
+        reg delayed: uint[4] = 0
+        next captured = sample
+        next delayed = captured ^ shr(captured, 1)
+        drive code = delayed
+    }
+
+    verify rising(clk) after reset high(rst) {
+        assert boundary: code == 12 when past(sample, 1) == 8
+        cover high_bit: sample == 8
+    }
+}

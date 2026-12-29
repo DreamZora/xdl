@@ -1,0 +1,4 @@
+[[rule]]
+metric = "sv.mapped.flops"
+max = 8
+max_delta = 0
