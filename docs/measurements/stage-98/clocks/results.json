@@ -1,0 +1,312 @@
+{
+  "EventBridge": {
+    "counts": {
+      "directed": {
+        "accepted": 1,
+        "blocked_input": 5,
+        "blocked_output": 3,
+        "cancelled": 1,
+        "simultaneous": 15
+      },
+      "shared": {
+        "accepted": 52,
+        "blocked_input": 389,
+        "blocked_output": 22,
+        "both_transfers": 0,
+        "cancelled": 0,
+        "delivered": 52,
+        "reset_with_edges": 7,
+        "simultaneous": 130
+      }
+    },
+    "events": 3126,
+    "local_reset": {
+      "dst": {
+        "1": {
+          "deliveries": [
+            25,
+            50
+          ],
+          "events": 84,
+          "first": [
+            41,
+            "ready_in",
+            1,
+            0
+          ]
+        },
+        "2": {
+          "deliveries": [
+            25,
+            46
+          ],
+          "events": 105,
+          "first": [
+            62,
+            "ready_in",
+            1,
+            0
+          ]
+        },
+        "structural": "event.xdl:7:18 xdl$dst$release[0] Q=39: expected reset=[5], got [10]"
+      },
+      "none": {
+        "1": {
+          "deliveries": [
+            25
+          ],
+          "events": 84,
+          "first": null
+        },
+        "2": {
+          "deliveries": [
+            25,
+            46
+          ],
+          "events": 105,
+          "first": null
+        },
+        "structural": null
+      },
+      "src": {
+        "1": {
+          "deliveries": [
+            25,
+            50
+          ],
+          "events": 84,
+          "first": [
+            36,
+            "ready_in",
+            1,
+            0
+          ]
+        },
+        "2": {
+          "deliveries": [
+            25,
+            46
+          ],
+          "events": 105,
+          "first": [
+            57,
+            "ready_in",
+            1,
+            0
+          ]
+        },
+        "structural": "event.xdl:6:18 xdl$src$release[0] Q=38: expected reset=[5], got [10]"
+      }
+    },
+    "pairs": {
+      "gates": {
+        "mapped": {
+          "pairs": 6,
+          "verified_flops": 12
+        },
+        "raw": {
+          "pairs": 6,
+          "verified_flops": 12
+        }
+      },
+      "rtlil": {
+        "mapped": {
+          "pairs": 6,
+          "verified_flops": 12
+        },
+        "raw": {
+          "pairs": 6,
+          "verified_flops": 12
+        }
+      },
+      "sv": {
+        "mapped": {
+          "pairs": 6,
+          "verified_flops": 12
+        },
+        "raw": {
+          "pairs": 6,
+          "verified_flops": 12
+        }
+      },
+      "v": {
+        "mapped": {
+          "pairs": 6,
+          "verified_flops": 12
+        },
+        "raw": {
+          "pairs": 6,
+          "verified_flops": 12
+        }
+      }
+    },
+    "power_on_unknown_bits": 2,
+    "rtl_faults": {
+      "bypass": {
+        "first": [
+          42,
+          "valid_out",
+          0,
+          1
+        ],
+        "structural": "event.xdl:8:13 link$req_sync[0] Q=28: expected data=35, got 21"
+      },
+      "early": {
+        "first": [
+          42,
+          "valid_out",
+          0,
+          1
+        ],
+        "structural": "event.xdl:8:13 link$req_sync[0]: first stage has 2 loads"
+      },
+      "late": {
+        "first": [
+          52,
+          "valid_out",
+          1,
+          0
+        ],
+        "structural": null
+      },
+      "unmarked": {
+        "first": null,
+        "structural": "link$req_sync: missing ASYNC_REG"
+      }
+    },
+    "source_faults": {
+      "drop": {
+        "first": "event.xdl:12:31: E_MISMATCH: event 34 signal=ready_in expected=0 actual=1 inputs={\"clk_dst\":0,\"clk_src\":1,\"ready_out\":0,\"rst_n\":1,\"valid_in\":1} in EventBridge {} (end column 36)",
+        "inputs": {
+          "clk_dst": 0,
+          "clk_src": 1,
+          "ready_out": 0,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      },
+      "duplicate": {
+        "accepted": [
+          34
+        ],
+        "delivered": [
+          62,
+          82
+        ],
+        "first": "event.xdl:16:32: E_MISMATCH: event 62 signal=valid_out expected=0 actual=1 inputs={\"clk_dst\":1,\"clk_src\":1,\"ready_out\":1,\"rst_n\":1,\"valid_in\":1} in EventBridge {} (end column 37)",
+        "inputs": {
+          "clk_dst": 1,
+          "clk_src": 1,
+          "ready_out": 1,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      },
+      "no_hold": {
+        "first": "event.xdl:16:32: E_MISMATCH: event 142 signal=valid_out expected=1 actual=0 inputs={\"clk_dst\":1,\"clk_src\":1,\"ready_out\":0,\"rst_n\":1,\"valid_in\":1} in EventBridge {} (end column 37)",
+        "inputs": {
+          "clk_dst": 1,
+          "clk_src": 1,
+          "ready_out": 0,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      }
+    }
+  },
+  "fifo_8x4": {
+    "counts": {
+      "directed": {
+        "accepted": 4,
+        "blocked_input": 5,
+        "blocked_output": 3,
+        "cancelled": 4,
+        "simultaneous": 15
+      },
+      "shared": {
+        "accepted": 175,
+        "blocked_input": 266,
+        "blocked_output": 90,
+        "both_transfers": 42,
+        "cancelled": 4,
+        "delivered": 171,
+        "reset_with_edges": 7,
+        "simultaneous": 130
+      }
+    },
+    "events": 3135,
+    "pairs": {
+      "gates": {
+        "mapped": {
+          "pairs": 10,
+          "verified_flops": 20
+        },
+        "raw": {
+          "pairs": 10,
+          "verified_flops": 20
+        }
+      },
+      "rtlil": {
+        "mapped": {
+          "pairs": 10,
+          "verified_flops": 20
+        },
+        "raw": {
+          "pairs": 10,
+          "verified_flops": 20
+        }
+      },
+      "sv": {
+        "mapped": {
+          "pairs": 10,
+          "verified_flops": 20
+        },
+        "raw": {
+          "pairs": 10,
+          "verified_flops": 20
+        }
+      },
+      "v": {
+        "mapped": {
+          "pairs": 10,
+          "verified_flops": 20
+        },
+        "raw": {
+          "pairs": 10,
+          "verified_flops": 20
+        }
+      }
+    },
+    "power_on_unknown_bits": 10,
+    "source_faults": {
+      "payload": {
+        "first": "async_fifo.xdl:17:31: E_MISMATCH: event 52 signal=data_out expected=13 actual=12 inputs={\"clk_dst\":0,\"clk_src\":0,\"data_in\":161,\"ready_out\":0,\"rst_n\":1,\"valid_in\":1} in AsyncFifo {\"D\": 4, \"W\": 8} (end column 35)",
+        "inputs": {
+          "clk_dst": 0,
+          "clk_src": 0,
+          "data_in": 161,
+          "ready_out": 0,
+          "rst_n": 1,
+          "valid_in": 1
+        }
+      }
+    }
+  },
+  "masking": {
+    "events": 10,
+    "formats": [
+      "sv",
+      "v",
+      "rtlil",
+      "gates"
+    ],
+    "rejected": "PatchFlow.xdl:16:22: E_RESET: reset used as data in PatchFlow {} (end column 25)"
+  },
+  "rejected": {
+    "bypass": "async_fifo.xdl:17:26: E_CDC: data_in belongs to src, accessed from dst in AsyncFifo {\"D\": 4, \"W\": 8} (end column 33)",
+    "missing_send": "event.xdl:8:13: E_CHANNEL: missing send endpoint for link in EventBridge {} (end column 17)",
+    "same_clock": "event.xdl:8:44: E_CHANNEL: expected two distinct clocks in EventBridge {} (end column 47)",
+    "split_reset": "event.xdl:8:13: E_CHANNEL: both endpoints require the same async_sync reset and polarity in EventBridge {} (end column 17)",
+    "wrong_accept": "event.xdl:15:21: E_CDC: valid_in belongs to src, accessed from dst in EventBridge {} (end column 29)"
+  }
+}
