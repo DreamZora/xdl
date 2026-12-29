@@ -1,0 +1,16 @@
+module Trial(
+    in clk: clock, in rst: bit, in en: bit, in home: bit, in ab: uint[2],
+    out pos_q: uint[4], out tick: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg prev: uint[2] = 0
+        reg count: uint[4] = 0
+        reg pulse: bit = 0
+        let moved = en & ab != prev
+        next prev = home | en ? ab : prev
+        next count = home ? 0 : moved ? count +% 1 : count
+        next pulse = !home & moved
+        drive pos_q = count
+        drive tick = pulse
+    }
+}

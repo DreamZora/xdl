@@ -1,0 +1,7 @@
+[project]
+name = "encoder"
+version = "0.1.0"
+
+[build]
+omit_project_prefix = true
+exclude_std = true
