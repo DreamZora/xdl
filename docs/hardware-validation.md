@@ -47,6 +47,33 @@
 
 [组合首错](stage-88equive.md#独立首错矩阵)在这两份实际程序上重跑 167 组，每组检查改动前、改动时和还原后，共 1,002 次核验。每份程序分别 336 次接受、165 次拒绝，输出、错误文本和退出值完全对应。另查 91 种追踪行写法，原图、键重排、转义和四次还原共 7 项通过，84 种错行或非法输入拒绝。文件、标准输出、两种会话及[14 条输出错误路径](stage-88equivd.md#输出和拒绝)均复验。
 
+## 最终构建的器件与时序复验
+
+另用 `3aaec237` 从两套独立工程的 XDL 重新导出、映射和回放。两份结果中的程序摘要均与[发布配置](../experiments/integration/production.json)相同。除程序摘要外，结果与各自原件逐项一致。运行前后复核了程序、三份 Liberty、工程和归档等 78 项文件的摘要。这两套工程单独计数，不能据此推断上文三套整机的物理时序。
+
+- [HX1K-TQ144 双时钟采集](stage-82t1.md)的两稿各跑种子 41、42、43。六份位流解包后再打包均逐字节一致。解码电路各跑正常、错接、还原三条引脚轨迹，每条 2,544 个事件。正常和还原逐位相符，交换幅度最低两位均在事件 126 首次读到 98，预期 97。六份常规布局的采样上升沿 50 MHz、记录下降沿 40 MHz 同域建立估计均有裕量。按全局时钟脚间偏斜预算扣除一次 727 ps 后，SDF 最差值分别为 10.554 和 16.159 ns。两稿另设双钟 1 ns，均检出违例。八份布局的 40 个缺弧或错沿反例全部被拒绝。**六份常规布局仍标记覆盖不完整**。下降沿独立器件表、实际偏斜、保持、复位恢复与移除、跨域及外部引脚均缺完整证据。位流回放采用零延迟数字模型，未测实板。
+- [SG13G2 配置表](stage-82t2.md)的原版、改版和改版关闭旁路各通过 2,103 次门级观察。两版分别有 827 和 1,071 对结构可达端点。按 10 ns 周期在快、典型、慢三角核对 11,388 项最小与最大延迟，均无缺失或负裕量。慢角最差建立裕量分别为 7.290013 和 6.566053 ns。典型角收紧至 1 ns，分别检出 463 和 705 对建立违例。删除输出预算和误设假路径均使 `rst → wr_ready` 的两项检查消失，后者工具无告警，独立端点核对检出了漏项。使用理想时钟和实验负载，未做布线提取、时钟树或片上变化分析。
+
+从仓库根按上述两份说明准备工具及库。实跑目录为 `target/production/{hx1k,sg13g2}`。复测请用新目录，下面两条结果摘要分别对应本次重建的完整 `results.json`。
+
+```sh
+set -eu
+. target/p38/env.sh
+root=target/production
+xdl="$root/B/target/x86_64-unknown-linux-gnu/release/xdl"
+work=$(mktemp -d "$root/devices.XXXXXX")
+git ls-files -z -- experiments/stage82t1 experiments/stage82t2 experiments/stage82capture \
+  experiments/stage82patch experiments/integration/production.json | xargs -0 sha256sum > "$work/inputs.sha256"
+sha256sum "$xdl" "$XDL_LIBERTY"/sg13g2_stdcell_*.lib >> "$work/inputs.sha256"
+echo "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09  $xdl" | sha256sum -c -
+python3 -m experiments.stage82t1 --compiler "$xdl" --out "$work/hx1k" --compare
+python3 -m experiments.stage82t1.global_clocks --routes "$work/hx1k" --compare
+python3 -m experiments.stage82t2 --compiler "$xdl" --libs "$XDL_LIBERTY" --out "$work/sg13g2" --compare
+sha256sum --quiet -c "$work/inputs.sha256"
+echo "cf8adc9bada6f296a8aaff9f116f5eb302297745cc9875ae6776f26ec6f31d2a  $work/hx1k/results.json" | sha256sum -c -
+echo "c4018a2ca3b08b520394e6e7c086d68f7e4f68a945141e699bb6c3a0111514c0  $work/sg13g2/results.json" | sha256sum -c -
+```
+
 ## 复核
 
 最终配置执行 `python3 -m experiments.integration.hardware.production` 核对[独立归档](../experiments/integration/hardware/production.json.gz)。首次构建从[实际回放命令](../experiments/integration/hardware/README.md#从仓库根复测)重新生成并验证。离线执行 `python3 -m experiments.integration.hardware` 可核对[本次归档](../experiments/integration/hardware/results.json.gz)。单测还检查旧程序通过记录、文件身份漂移和未还原错误不能冒充新结果。硬件夹具中没有配对的用时和内存不用于判定性能。
