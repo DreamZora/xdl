@@ -1,0 +1,25 @@
+module lease(
+    in clk: clock, in rst: bit, in cancel: bit,
+    in reserve: bit, in number: uint[8], in reclaim: bit,
+    out space: bit, out offered: bit, out returned: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg used: uint[2] = 0
+        reg head: uint[8] = 0
+        reg tail: uint[8] = 0
+        let live = used != 0
+        let full = used == 2
+        let pop = live & reclaim
+        let room = !full | pop
+        let push = reserve & room
+        let put_head = push & (!live | (pop & !full))
+        let put_tail = push & !put_head
+        let shifted = (pop & full) ? tail : head
+        next head = cancel ? 0 : put_head ? number : shifted
+        next tail = cancel ? 0 : put_tail ? number : tail
+        next used = cancel ? 0 : push == pop ? used : push ? used +% 1 : used -% 1
+        drive space = room
+        drive offered = live
+        drive returned = live ? head : 0
+    }
+}

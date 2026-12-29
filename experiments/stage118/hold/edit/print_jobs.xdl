@@ -1,0 +1,14 @@
+module print_jobs(
+    in clk: clock, in rst: bit, in purge: bit,
+    in submit: bit, in number: uint[6], in busy: bit,
+    in printed: bit, in ticket: uint[6], in retry: bit,
+    out available: bit, out issued: uint[6], out final_copy: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg generation: bit = 0
+        next generation = purge ? !generation : generation
+        drive available = !busy
+        drive issued = generation ? number ^ 32 : number
+        drive final_copy = !retry
+    }
+}
