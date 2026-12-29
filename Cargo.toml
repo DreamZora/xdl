@@ -53,3 +53,8 @@ required-features = ["llvm-orc"]
 [[example]]
 name = "engine_reuse"
 required-features = ["llvm-orc"]
+
+[profile.release]
+lto = "thin"
+opt-level = 2
+codegen-units = 1
