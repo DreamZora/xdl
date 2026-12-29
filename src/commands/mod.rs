@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
 }
