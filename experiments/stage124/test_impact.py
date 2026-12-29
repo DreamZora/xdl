@@ -124,6 +124,29 @@ class Impact(LspClient):
         self.assertFalse(list(self.root.iterdir()))
         self.shutdown()
 
+    def test_transitive_project_and_timing_origins(self):
+        shutil.copytree(HERE.parent / "logical_project/workspace", self.root, dirs_exist_ok=True)
+        self.start("--project", self.root / "xdl.toml", "--compiler-session", "persistent")
+        for name, old, new, kind, expected in (
+                ("normal/Add.xdl", "a +& b", "a +& a", "driver",
+                 ["PipeAdd.carry.op.add.cell.wide", "PipeAdd.narrow.op.add.cell.wide"]),
+                ("io.xdlt", "10ns", "8ns", "clock_constraint", ["PipeAdd.clk"])):
+            path = self.root / name
+            self.uri = path.as_uri()
+            self.open(self.uri, path.read_text())
+            self.assertEqual(self.diagnostics(self.uri, 1), [])
+            pin = self.baseline(1)
+            self.change(self.uri, 2, dict(text=path.read_text().replace(old, new)))
+            self.assertEqual(self.diagnostics(self.uri, 2), [])
+            changes = self.diff(2, pin)["diff"]["changes"]
+            self.assertEqual(sorted(c["path"] for c in changes), expected)
+            for change in changes:
+                self.assertEqual(change["kind"], kind)
+                self.assertEqual(change["new"]["location"]["uri"], self.uri)
+            self.close(self.uri)
+            self.assertEqual(self.diagnostics(self.uri), [])
+        self.shutdown()
+
     def test_explicit_logical_library_and_image(self):
         (self.root / "xdl.toml").write_text('version = 1\ntop = "play"\nsource = "play.xdl"\n'
                                              'library_roots = ["lib"]\n[images]\nCODE="body.hex"\n')

@@ -1,0 +1,96 @@
+{
+  "edit": {
+    "rebuilt": [
+      "sample_stage$W$7",
+      "readout"
+    ],
+    "reused": [
+      "activity$W$7"
+    ],
+    "timingRebound": true
+  },
+  "first": {
+    "new": 0,
+    "old": 47,
+    "phase": "after",
+    "sample": 2,
+    "signal": "left"
+  },
+  "new": {
+    "estimated": {
+      "comb_depth": 1,
+      "definitions": 3,
+      "instances": 3,
+      "latch_bits": 0,
+      "logic_ops": 1,
+      "ram_bits": 0,
+      "read_register_bits": 0,
+      "register_bits": 28,
+      "reset_release_bits": 0,
+      "rom_bits": 0,
+      "synchronizer_bits": 0
+    },
+    "observations": 517,
+    "pins": {
+      "busy": {
+        "depth": 1,
+        "latency": 0
+      },
+      "left": {
+        "depth": 0,
+        "latency": 2
+      },
+      "right": {
+        "depth": 0,
+        "latency": 2
+      }
+    },
+    "samples": 259,
+    "synthesized": {
+      "comb_cells": 6,
+      "comb_levels": 3,
+      "flop_bits": 28,
+      "latch_bits": 0
+    }
+  },
+  "old": {
+    "estimated": {
+      "comb_depth": 1,
+      "definitions": 3,
+      "instances": 3,
+      "latch_bits": 0,
+      "logic_ops": 1,
+      "ram_bits": 0,
+      "read_register_bits": 0,
+      "register_bits": 14,
+      "reset_release_bits": 0,
+      "rom_bits": 0,
+      "synchronizer_bits": 0
+    },
+    "observations": 517,
+    "pins": {
+      "busy": {
+        "depth": 1,
+        "latency": 0
+      },
+      "left": {
+        "depth": 0,
+        "latency": 1
+      },
+      "right": {
+        "depth": 0,
+        "latency": 1
+      }
+    },
+    "samples": 259,
+    "synthesized": {
+      "comb_cells": 6,
+      "comb_levels": 3,
+      "flop_bits": 14,
+      "latch_bits": 0
+    }
+  },
+  "warnings": [
+    "latency"
+  ]
+}

@@ -32,3 +32,12 @@ XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest -v experiments.stage1
 ```
 
 [实际 LSP 客户端](test_impact.py)使用临时工程和真实编译器。项目顶层 W=7，两个实例共用一个定义；各插一级，状态从 14 位变为 28 位，left 和 right 延迟从 1 拍增至 2 拍，busy 保持组合输出。另验未保存文件、相对定位、库根、镜像与陈旧令牌。
+
+核对上面读数工程的实际硬件代价，另需 Yosys、Icarus Verilog 和 vvp：
+
+```sh
+XDL_EDITOR_COMPILER=target/release/xdl python3 -m experiments.stage124 >target/readout.json
+cmp experiments/stage124/results.json target/readout.json
+```
+
+此回放分别将两个版本的相同文本交给独立 CLI，运行 259 拍、五次复位。对照预期取自各自的历史队列，组合输出只看当前输入。除了解释器，SV 与 Yosys 通用综合后网表都用同一套引脚预期核对。使用 Icarus 12.0、Yosys 0.52；综合策略或工具版本变化可能使成本不同。
