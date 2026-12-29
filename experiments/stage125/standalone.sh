@@ -38,7 +38,18 @@ run catalog select std.flow --library-root . --json >"$work/select"
 grep -Fq 'std.flow=std/flow.xdl' "$work/select"
 reject E_VISIBILITY catalog show std.memory.read_copy --library-root .
 reject E_CATALOG catalog list --std
-run catalog check --std --library-root .
+reject E_SIGNATURE catalog show std.stream.fifo --library-root .
+reject E_SIGNATURE catalog show std.stream.fifo --library-root . --type 'T=uint[1048577]'
+reject E_VISIBILITY catalog show std.stream.fifo_cell --std --library-root .
+run catalog show std.stream.fifo --library-root . --type 'T=sint[17]' -P D=5 >"$work/typed"
+grep -Fq 'src_data: sint[17]' "$work/typed"
+grep -Fq 'dst_data: sint[17]' "$work/typed"
+grep -Fq 'used: uint[3]' "$work/typed"
+run catalog check --std --library-root . >"$work/check"
+grep -Fx 'Checked 27 public signatures in 7 libraries (41 files)' "$work/check"
+for name in slot fifo pipeline merge broadcast; do
+    grep -Fx "  std.stream.$name  sample T=uint[8]" "$work/check"
+done
 run catalog show demo.samples.readout --library demo.samples=samples.xdl >"$work/member"
 grep -Fq 'request.words: Grid[2,3]: sint[4]' "$work/member"
 reject E_TYPE typed/readout.xdl --lib slot.xdl --lib swapped.xdl --emit sv
