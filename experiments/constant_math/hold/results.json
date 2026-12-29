@@ -1,0 +1,897 @@
+{
+  "measure": {
+    "explicit": {
+      "errors": [
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (expected exact division, got 71 / 10. Use $floor_div or $ceil_div to round explicitly) in classify {\"FIRST\": 2, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 8, \"SPAN\": 71} (end column 8)",
+        "explicit.xdl:8:3: E_CONSTRAINT: LOW <= HIGH failed (55 <= 54) in classify {\"FIRST\": 2, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 55, \"PAST\": 8, \"SPAN\": 70} (end column 8)",
+        "explicit.xdl:8:21: E_CONSTRAINT: HIGH <= SPAN failed (71 <= 70) in classify {\"FIRST\": 2, \"HIGH\": 71, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 8, \"SPAN\": 70} (end column 26)",
+        "explicit.xdl:10:3: E_CONSTRAINT: FIRST * exact_div(SPAN, INTERVALS) >= LOW failed (7 >= 9) in classify {\"FIRST\": 1, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 8, \"SPAN\": 70} (end column 8)",
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (14 < 9) in classify {\"FIRST\": 3, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 8, \"SPAN\": 70} (end column 8)",
+        "explicit.xdl:12:3: E_CONSTRAINT: PAST * exact_div(SPAN, INTERVALS) > HIGH failed (49 > 54) in classify {\"FIRST\": 2, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 7, \"SPAN\": 70} (end column 8)",
+        "explicit.xdl:11:3: E_CONSTRAINT: (PAST - 1) * exact_div(SPAN, INTERVALS) <= HIGH failed (56 <= 54) in classify {\"FIRST\": 2, \"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"PAST\": 9, \"SPAN\": 70} (end column 8)",
+        "explicit.xdl:10:3: E_CONSTRAINT: FIRST * exact_div(SPAN, INTERVALS) >= LOW failed (5 >= 10) in classify {\"FIRST\": 1, \"HIGH\": 30, \"INTERVALS\": 8, \"LOW\": 10, \"PAST\": 7, \"SPAN\": 40} (end column 8)",
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (10 < 10) in classify {\"FIRST\": 3, \"HIGH\": 30, \"INTERVALS\": 8, \"LOW\": 10, \"PAST\": 7, \"SPAN\": 40} (end column 8)",
+        "explicit.xdl:12:3: E_CONSTRAINT: PAST * exact_div(SPAN, INTERVALS) > HIGH failed (30 > 30) in classify {\"FIRST\": 2, \"HIGH\": 30, \"INTERVALS\": 8, \"LOW\": 10, \"PAST\": 6, \"SPAN\": 40} (end column 8)",
+        "explicit.xdl:11:3: E_CONSTRAINT: (PAST - 1) * exact_div(SPAN, INTERVALS) <= HIGH failed (35 <= 30) in classify {\"FIRST\": 2, \"HIGH\": 30, \"INTERVALS\": 8, \"LOW\": 10, \"PAST\": 8, \"SPAN\": 40} (end column 8)",
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (7 < 2) in classify {\"FIRST\": 2, \"HIGH\": 3, \"INTERVALS\": 1, \"LOW\": 2, \"PAST\": 1, \"SPAN\": 7} (end column 8)",
+        "explicit.xdl:11:3: E_CONSTRAINT: (PAST - 1) * exact_div(SPAN, INTERVALS) <= HIGH failed (7 <= 3) in classify {\"FIRST\": 1, \"HIGH\": 3, \"INTERVALS\": 1, \"LOW\": 2, \"PAST\": 2, \"SPAN\": 7} (end column 8)",
+        "explicit.xdl:10:3: E_CONSTRAINT: FIRST * exact_div(SPAN, INTERVALS) >= LOW failed (72 >= 84) in classify {\"FIRST\": 6, \"HIGH\": 84, \"INTERVALS\": 7, \"LOW\": 84, \"PAST\": 8, \"SPAN\": 84} (end column 8)",
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (84 < 84) in classify {\"FIRST\": 8, \"HIGH\": 84, \"INTERVALS\": 7, \"LOW\": 84, \"PAST\": 8, \"SPAN\": 84} (end column 8)",
+        "explicit.xdl:12:3: E_CONSTRAINT: PAST * exact_div(SPAN, INTERVALS) > HIGH failed (84 > 84) in classify {\"FIRST\": 7, \"HIGH\": 84, \"INTERVALS\": 7, \"LOW\": 84, \"PAST\": 7, \"SPAN\": 84} (end column 8)",
+        "explicit.xdl:11:3: E_CONSTRAINT: (PAST - 1) * exact_div(SPAN, INTERVALS) <= HIGH failed (96 <= 84) in classify {\"FIRST\": 7, \"HIGH\": 84, \"INTERVALS\": 7, \"LOW\": 84, \"PAST\": 9, \"SPAN\": 84} (end column 8)",
+        "explicit.xdl:10:3: E_CONSTRAINT: FIRST * exact_div(SPAN, INTERVALS) >= LOW failed (4 >= 6) in classify {\"FIRST\": 1, \"HIGH\": 8, \"INTERVALS\": 31, \"LOW\": 6, \"PAST\": 3, \"SPAN\": 124} (end column 8)",
+        "explicit.xdl:9:3: E_CONSTRAINT: (FIRST - 1) * exact_div(SPAN, INTERVALS) < LOW failed (8 < 6) in classify {\"FIRST\": 3, \"HIGH\": 8, \"INTERVALS\": 31, \"LOW\": 6, \"PAST\": 3, \"SPAN\": 124} (end column 8)",
+        "explicit.xdl:12:3: E_CONSTRAINT: PAST * exact_div(SPAN, INTERVALS) > HIGH failed (8 > 8) in classify {\"FIRST\": 2, \"HIGH\": 8, \"INTERVALS\": 31, \"LOW\": 6, \"PAST\": 2, \"SPAN\": 124} (end column 8)",
+        "explicit.xdl:11:3: E_CONSTRAINT: (PAST - 1) * exact_div(SPAN, INTERVALS) <= HIGH failed (12 <= 8) in classify {\"FIRST\": 2, \"HIGH\": 8, \"INTERVALS\": 31, \"LOW\": 6, \"PAST\": 4, \"SPAN\": 124} (end column 8)"
+      ],
+      "results": [
+        {
+          "parameters": {
+            "SPAN": 70,
+            "INTERVALS": 10,
+            "LOW": 9,
+            "HIGH": 54,
+            "FIRST": 2,
+            "PAST": 8
+          },
+          "cycles": 595,
+          "nodes": 25,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 5,
+              "logic": 25
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 5,
+              "logic": 25
+            },
+            "rtlil": {
+              "bytes": 2260,
+              "ff": 5,
+              "logic": 25
+            },
+            "gates": {
+              "bytes": 6106,
+              "ff": 5,
+              "logic": 22
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 40,
+            "INTERVALS": 8,
+            "LOW": 10,
+            "HIGH": 30,
+            "FIRST": 2,
+            "PAST": 7
+          },
+          "cycles": 595,
+          "nodes": 25,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 5,
+              "logic": 26
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 5,
+              "logic": 26
+            },
+            "rtlil": {
+              "bytes": 2260,
+              "ff": 5,
+              "logic": 26
+            },
+            "gates": {
+              "bytes": 6106,
+              "ff": 5,
+              "logic": 20
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 7,
+            "INTERVALS": 1,
+            "LOW": 2,
+            "HIGH": 3,
+            "FIRST": 1,
+            "PAST": 1
+          },
+          "cycles": 11,
+          "nodes": 25,
+          "state": 2,
+          "formats": {
+            "sv": {
+              "bytes": 667,
+              "ff": 1,
+              "logic": 1
+            },
+            "v": {
+              "bytes": 778,
+              "ff": 1,
+              "logic": 1
+            },
+            "rtlil": {
+              "bytes": 2247,
+              "ff": 1,
+              "logic": 1
+            },
+            "gates": {
+              "bytes": 2327,
+              "ff": 1,
+              "logic": 1
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 84,
+            "INTERVALS": 7,
+            "LOW": 84,
+            "HIGH": 84,
+            "FIRST": 7,
+            "PAST": 8
+          },
+          "cycles": 151,
+          "nodes": 25,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 4,
+              "logic": 10
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 4,
+              "logic": 10
+            },
+            "rtlil": {
+              "bytes": 2257,
+              "ff": 4,
+              "logic": 10
+            },
+            "gates": {
+              "bytes": 4859,
+              "ff": 4,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 124,
+            "INTERVALS": 31,
+            "LOW": 6,
+            "HIGH": 8,
+            "FIRST": 2,
+            "PAST": 3
+          },
+          "cycles": 2376,
+          "nodes": 25,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 6,
+              "logic": 25
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 6,
+              "logic": 25
+            },
+            "rtlil": {
+              "bytes": 2264,
+              "ff": 6,
+              "logic": 25
+            },
+            "gates": {
+              "bytes": 7355,
+              "ff": 6,
+              "logic": 20
+            }
+          }
+        }
+      ]
+    },
+    "direct": {
+      "errors": [
+        "direct.xdl:9:23: E_DIV: expected exact division, got 71 / 10. Use $floor_div or $ceil_div to round explicitly in classify {\"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"SPAN\": 71} (end column 24)",
+        "direct.xdl:7:3: E_CONSTRAINT: LOW <= HIGH failed (55 <= 54) in classify {\"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 55, \"SPAN\": 70} (end column 8)",
+        "direct.xdl:7:21: E_CONSTRAINT: HIGH <= SPAN failed (71 <= 70) in classify {\"HIGH\": 71, \"INTERVALS\": 10, \"LOW\": 9, \"SPAN\": 70} (end column 26)"
+      ],
+      "results": [
+        {
+          "parameters": {
+            "SPAN": 70,
+            "INTERVALS": 10,
+            "LOW": 9,
+            "HIGH": 54
+          },
+          "cycles": 595,
+          "nodes": 25,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 5,
+              "logic": 25
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 5,
+              "logic": 25
+            },
+            "rtlil": {
+              "bytes": 2260,
+              "ff": 5,
+              "logic": 25
+            },
+            "gates": {
+              "bytes": 6106,
+              "ff": 5,
+              "logic": 22
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 40,
+            "INTERVALS": 8,
+            "LOW": 10,
+            "HIGH": 30
+          },
+          "cycles": 595,
+          "nodes": 25,
+          "state": 5,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 5,
+              "logic": 26
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 5,
+              "logic": 26
+            },
+            "rtlil": {
+              "bytes": 2260,
+              "ff": 5,
+              "logic": 26
+            },
+            "gates": {
+              "bytes": 6106,
+              "ff": 5,
+              "logic": 20
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 7,
+            "INTERVALS": 1,
+            "LOW": 2,
+            "HIGH": 3
+          },
+          "cycles": 11,
+          "nodes": 25,
+          "state": 2,
+          "formats": {
+            "sv": {
+              "bytes": 667,
+              "ff": 1,
+              "logic": 1
+            },
+            "v": {
+              "bytes": 778,
+              "ff": 1,
+              "logic": 1
+            },
+            "rtlil": {
+              "bytes": 2247,
+              "ff": 1,
+              "logic": 1
+            },
+            "gates": {
+              "bytes": 2327,
+              "ff": 1,
+              "logic": 1
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 84,
+            "INTERVALS": 7,
+            "LOW": 84,
+            "HIGH": 84
+          },
+          "cycles": 151,
+          "nodes": 25,
+          "state": 4,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 4,
+              "logic": 10
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 4,
+              "logic": 10
+            },
+            "rtlil": {
+              "bytes": 2257,
+              "ff": 4,
+              "logic": 10
+            },
+            "gates": {
+              "bytes": 4859,
+              "ff": 4,
+              "logic": 14
+            }
+          }
+        },
+        {
+          "parameters": {
+            "SPAN": 124,
+            "INTERVALS": 31,
+            "LOW": 6,
+            "HIGH": 8
+          },
+          "cycles": 2376,
+          "nodes": 25,
+          "state": 6,
+          "formats": {
+            "sv": {
+              "bytes": 685,
+              "ff": 6,
+              "logic": 25
+            },
+            "v": {
+              "bytes": 808,
+              "ff": 6,
+              "logic": 25
+            },
+            "rtlil": {
+              "bytes": 2264,
+              "ff": 6,
+              "logic": 25
+            },
+            "gates": {
+              "bytes": 7355,
+              "ff": 6,
+              "logic": 20
+            }
+          }
+        }
+      ]
+    },
+    "faults": {
+      "low": "fault.xdl:22:29: E_MISMATCH: sample 7 phase=after signal=inside_band expected=0 actual=1 inputs={\"readings\":16,\"rst\":0,\"second\":1,\"take\":1} in classify {\"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"SPAN\": 70} (end column 35)",
+      "high": "fault.xdl:22:29: E_MISMATCH: sample 23 phase=after signal=inside_band expected=0 actual=1 inputs={\"readings\":128,\"rst\":0,\"second\":1,\"take\":1} in classify {\"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"SPAN\": 70} (end column 35)",
+      "lane": "fault.xdl:21:23: E_MISMATCH: sample 6 phase=after signal=value expected=0 actual=1 inputs={\"readings\":16,\"rst\":0,\"second\":0,\"take\":1} in classify {\"HIGH\": 54, \"INTERVALS\": 10, \"LOW\": 9, \"SPAN\": 70} (end column 31)"
+    }
+  },
+  "template": "fragment.xdl:14:22: E_MISMATCH: sample 4 phase=after signal=tail expected=0 actual=1 inputs={\"beat\":5,\"rst\":0,\"take\":1} in fragment {\"BYTES\": 20, \"WORD_BITS\": 32} (end column 28)",
+  "edits": {
+    "explicit": [
+      {
+        "unchanged": true,
+        "method": true,
+        "elapsed_ns": 6269708575,
+        "added": 8,
+        "removed": 5,
+        "public": 0,
+        "diagnostic": "",
+        "passed": true,
+        "errors": [
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (expected exact division, got 31 / 8. Use $floor_div or $ceil_div to round explicitly) in fragment {\"BEATS\": 6, \"BYTES\": 23, \"PAST\": 6, \"WORD_BITS\": 31} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (23 < 20) in fragment {\"BEATS\": 6, \"BYTES\": 23, \"PAST\": 5, \"WORD_BITS\": 32} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (23 >= 24) in fragment {\"BEATS\": 6, \"BYTES\": 23, \"PAST\": 7, \"WORD_BITS\": 32} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (20 >= 23) in fragment {\"BEATS\": 5, \"BYTES\": 23, \"PAST\": 6, \"WORD_BITS\": 32} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (24 < 23) in fragment {\"BEATS\": 7, \"BYTES\": 23, \"PAST\": 6, \"WORD_BITS\": 32} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (6 < 6) in fragment {\"BEATS\": 2, \"BYTES\": 6, \"PAST\": 2, \"WORD_BITS\": 24} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (6 >= 9) in fragment {\"BEATS\": 2, \"BYTES\": 6, \"PAST\": 4, \"WORD_BITS\": 24} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (3 >= 6) in fragment {\"BEATS\": 1, \"BYTES\": 6, \"PAST\": 3, \"WORD_BITS\": 24} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (6 < 6) in fragment {\"BEATS\": 3, \"BYTES\": 6, \"PAST\": 3, \"WORD_BITS\": 24} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (1 >= 8) in fragment {\"BEATS\": 1, \"BYTES\": 1, \"PAST\": 2, \"WORD_BITS\": 64} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (8 < 1) in fragment {\"BEATS\": 2, \"BYTES\": 1, \"PAST\": 1, \"WORD_BITS\": 64} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (16 < 16) in fragment {\"BEATS\": 16, \"BYTES\": 16, \"PAST\": 16, \"WORD_BITS\": 8} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (16 >= 17) in fragment {\"BEATS\": 16, \"BYTES\": 16, \"PAST\": 18, \"WORD_BITS\": 8} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (15 >= 16) in fragment {\"BEATS\": 15, \"BYTES\": 16, \"PAST\": 17, \"WORD_BITS\": 8} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (16 < 16) in fragment {\"BEATS\": 17, \"BYTES\": 16, \"PAST\": 17, \"WORD_BITS\": 8} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (39 < 35) in fragment {\"BEATS\": 8, \"BYTES\": 39, \"PAST\": 7, \"WORD_BITS\": 40} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (39 >= 40) in fragment {\"BEATS\": 8, \"BYTES\": 39, \"PAST\": 9, \"WORD_BITS\": 40} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (35 >= 39) in fragment {\"BEATS\": 7, \"BYTES\": 39, \"PAST\": 8, \"WORD_BITS\": 40} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (40 < 39) in fragment {\"BEATS\": 9, \"BYTES\": 39, \"PAST\": 8, \"WORD_BITS\": 40} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (56 < 56) in fragment {\"BEATS\": 8, \"BYTES\": 56, \"PAST\": 8, \"WORD_BITS\": 56} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (56 >= 63) in fragment {\"BEATS\": 8, \"BYTES\": 56, \"PAST\": 10, \"WORD_BITS\": 56} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (49 >= 56) in fragment {\"BEATS\": 7, \"BYTES\": 56, \"PAST\": 9, \"WORD_BITS\": 56} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (56 < 56) in fragment {\"BEATS\": 9, \"BYTES\": 56, \"PAST\": 9, \"WORD_BITS\": 56} (end column 8)",
+          "fragment.xdl:5:3: E_CONSTRAINT: BYTES < PAST * exact_div(WORD_BITS, 8) failed (17 < 16) in fragment {\"BEATS\": 9, \"BYTES\": 17, \"PAST\": 8, \"WORD_BITS\": 16} (end column 8)",
+          "fragment.xdl:4:3: E_CONSTRAINT: BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8) failed (17 >= 18) in fragment {\"BEATS\": 9, \"BYTES\": 17, \"PAST\": 10, \"WORD_BITS\": 16} (end column 8)",
+          "fragment.xdl:7:3: E_CONSTRAINT: BEATS * exact_div(WORD_BITS, 8) >= BYTES failed (16 >= 17) in fragment {\"BEATS\": 8, \"BYTES\": 17, \"PAST\": 9, \"WORD_BITS\": 16} (end column 8)",
+          "fragment.xdl:6:3: E_CONSTRAINT: (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES failed (18 < 17) in fragment {\"BEATS\": 10, \"BYTES\": 17, \"PAST\": 9, \"WORD_BITS\": 16} (end column 8)"
+        ],
+        "results": [
+          {
+            "parameters": {
+              "WORD_BITS": 32,
+              "BYTES": 23,
+              "PAST": 6,
+              "BEATS": 6
+            },
+            "cycles": 32,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "rtlil": {
+                "bytes": 1595,
+                "ff": 2,
+                "logic": 6
+              },
+              "gates": {
+                "bytes": 2752,
+                "ff": 2,
+                "logic": 7
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 24,
+              "BYTES": 6,
+              "PAST": 3,
+              "BEATS": 2
+            },
+            "cycles": 16,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 4
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 4
+              },
+              "rtlil": {
+                "bytes": 1593,
+                "ff": 2,
+                "logic": 4
+              },
+              "gates": {
+                "bytes": 2119,
+                "ff": 2,
+                "logic": 6
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 64,
+              "BYTES": 1,
+              "PAST": 1,
+              "BEATS": 1
+            },
+            "cycles": 8,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 532,
+                "ff": 1,
+                "logic": 1
+              },
+              "v": {
+                "bytes": 532,
+                "ff": 1,
+                "logic": 1
+              },
+              "rtlil": {
+                "bytes": 1591,
+                "ff": 1,
+                "logic": 1
+              },
+              "gates": {
+                "bytes": 1492,
+                "ff": 1,
+                "logic": 1
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 8,
+              "BYTES": 16,
+              "PAST": 17,
+              "BEATS": 16
+            },
+            "cycles": 128,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 540,
+                "ff": 2,
+                "logic": 10
+              },
+              "v": {
+                "bytes": 540,
+                "ff": 2,
+                "logic": 10
+              },
+              "rtlil": {
+                "bytes": 1599,
+                "ff": 2,
+                "logic": 10
+              },
+              "gates": {
+                "bytes": 4019,
+                "ff": 2,
+                "logic": 17
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 40,
+              "BYTES": 39,
+              "PAST": 8,
+              "BEATS": 8
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 6
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 10
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 56,
+              "BYTES": 56,
+              "PAST": 9,
+              "BEATS": 8
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 8
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 8
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 8
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 13
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 16,
+              "BYTES": 17,
+              "PAST": 9,
+              "BEATS": 9
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 7
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 7
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 7
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 7
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direct": [
+      {
+        "unchanged": true,
+        "method": true,
+        "elapsed_ns": 3761103240,
+        "added": 4,
+        "removed": 3,
+        "public": 0,
+        "diagnostic": "",
+        "passed": true,
+        "errors": [
+          "fragment.xdl:3:52: E_DIV: expected exact division, got 31 / 8. Use $floor_div or $ceil_div to round explicitly in fragment {\"BYTES\": 23, \"WORD_BITS\": 31} (end column 53)"
+        ],
+        "results": [
+          {
+            "parameters": {
+              "WORD_BITS": 32,
+              "BYTES": 23
+            },
+            "cycles": 32,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "rtlil": {
+                "bytes": 1595,
+                "ff": 2,
+                "logic": 6
+              },
+              "gates": {
+                "bytes": 2752,
+                "ff": 2,
+                "logic": 7
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 24,
+              "BYTES": 6
+            },
+            "cycles": 16,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 4
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 4
+              },
+              "rtlil": {
+                "bytes": 1593,
+                "ff": 2,
+                "logic": 4
+              },
+              "gates": {
+                "bytes": 2119,
+                "ff": 2,
+                "logic": 6
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 64,
+              "BYTES": 1
+            },
+            "cycles": 8,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 532,
+                "ff": 1,
+                "logic": 1
+              },
+              "v": {
+                "bytes": 532,
+                "ff": 1,
+                "logic": 1
+              },
+              "rtlil": {
+                "bytes": 1591,
+                "ff": 1,
+                "logic": 1
+              },
+              "gates": {
+                "bytes": 1492,
+                "ff": 1,
+                "logic": 1
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 8,
+              "BYTES": 16
+            },
+            "cycles": 128,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 540,
+                "ff": 2,
+                "logic": 10
+              },
+              "v": {
+                "bytes": 540,
+                "ff": 2,
+                "logic": 10
+              },
+              "rtlil": {
+                "bytes": 1599,
+                "ff": 2,
+                "logic": 10
+              },
+              "gates": {
+                "bytes": 4019,
+                "ff": 2,
+                "logic": 17
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 40,
+              "BYTES": 39
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 6
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 6
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 10
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 56,
+              "BYTES": 56
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 8
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 8
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 8
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 13
+              }
+            }
+          },
+          {
+            "parameters": {
+              "WORD_BITS": 16,
+              "BYTES": 17
+            },
+            "cycles": 64,
+            "nodes": 16,
+            "state": 2,
+            "formats": {
+              "sv": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 7
+              },
+              "v": {
+                "bytes": 538,
+                "ff": 2,
+                "logic": 7
+              },
+              "rtlil": {
+                "bytes": 1597,
+                "ff": 2,
+                "logic": 7
+              },
+              "gates": {
+                "bytes": 3385,
+                "ff": 2,
+                "logic": 7
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "same_outputs": true
+  }
+}
