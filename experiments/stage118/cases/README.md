@@ -39,7 +39,7 @@ python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
   --past code pixel --cycles 2 --trigger good --cancel clear --formal sv --depth 8
 ```
 
-派工约束可直接作用于输入记录。下例把前六拍写入临时文件，不复制任何设计代码：
+派工约束可直接作用于输入记录。下例直接读取[前六拍输入](../tickets.jsonl)，不改动设计：
 
 ```sh
 python3 -m xdl_tools properties experiments/stage118/cases/dispatch.xdl \
