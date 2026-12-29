@@ -1,0 +1,15 @@
+import std.queues
+
+module Queue[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W], out used: uint[bits(D)]
+) {
+    sync rising(clk) reset high(rst) {
+        inst slot = queues.COMPONENT[W = W, D = D](clk = clk, rst = rst, valid_in = valid_in,
+            data_in = data_in, ready_out = ready_out)
+        drive ready_in = slot.ready_in
+        drive valid_out = slot.valid_out
+        drive data_out = slot.data_out
+        drive used = slot.used
+    }
+}

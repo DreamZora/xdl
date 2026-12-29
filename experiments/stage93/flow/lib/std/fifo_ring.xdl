@@ -1,0 +1,28 @@
+module fifo_ring[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W],
+    out used: uint[bits(D)]
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[bits(D)] = 0
+        reg head: uint[bits(D - 1)] = 0
+        reg tail: uint[bits(D - 1)] = 0
+        ram cells: uint[W] depth D
+
+        port front = read_now(cells, head)
+        let valid = count != 0
+        let ready = (count != D) | ready_out
+        let push = valid_in & ready
+        let pop = valid & ready_out
+        write cells(tail, data_in, push)
+
+        next head = pop ? (head == D - 1 ? 0 : head +% 1) : head
+        next tail = push ? (tail == D - 1 ? 0 : tail +% 1) : tail
+        next count = (push & !pop) ? count +% 1 : ((pop & !push) ? count -% 1 : count)
+        drive ready_in = ready
+        drive valid_out = valid
+        drive data_out = valid ? front : 0
+        drive used = count
+    }
+}

@@ -1,0 +1,21 @@
+// One slot with combinational forward bypass. No ready_out -> ready_in
+// path. When full, a pop makes room for the following edge.
+module skid[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+)
+  @verified(W == 1)
+  @verified(W == 8)
+  @verified(W == 17) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg saved: uint[W] = 0
+        let capture = !full & valid_in & !ready_out
+        next full = (full | valid_in) & !ready_out
+        next saved = capture ? data_in : saved
+        drive ready_in = !full
+        drive valid_out = full | valid_in
+        drive data_out = full ? saved : (valid_in ? data_in : 0)
+    }
+}

@@ -1,0 +1,25 @@
+// D entries, no bypass. When full a pop admits a new word on that edge.
+// Two entries only need a pair of registers. Other depths use a read-now RAM.
+module fifo[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst: bit,
+    in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W],
+    out used: uint[bits(D)]
+)
+  @verified(W == 1, D <= 3)
+  @verified(W == 8, D <= 3)
+  @verified(W == 17, D == 3) {
+    sync rising(clk) reset high(rst) {
+        if D == 2 {
+            inst storage = fifo_pair[W = W](clk = clk, rst = rst, valid_in = valid_in,
+                data_in = data_in, ready_out = ready_out)
+        } else {
+            inst storage = fifo_ring[W = W, D = D](clk = clk, rst = rst, valid_in = valid_in,
+                data_in = data_in, ready_out = ready_out)
+        }
+        drive ready_in = storage.ready_in
+        drive valid_out = storage.valid_out
+        drive data_out = storage.data_out
+        drive used = storage.used
+    }
+}
