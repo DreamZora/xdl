@@ -37,8 +37,18 @@ mod named {
                 Ty::Uint(width) | Ty::Sint(width) => references(width, visit),
                 _ => {}
             },
-            ExprKind::Call(_, args) => {
-                for a in args {
+            ExprKind::Call(op, args) => {
+                for (i, a) in args.iter().enumerate() {
+                    // A projection reads the whole declaration. The field is
+                    // a label, never an independently visible constant.
+                    if (i == 0 && (syntax::list_builtin(op) || syntax::list_transform(op)))
+                        || op == "$gather"
+                    {
+                        if let ExprKind::Ref(path) = &a.kind {
+                            visit(path.split('.').next().unwrap(), a.at, false);
+                            continue;
+                        }
+                    }
                     references(a, visit);
                 }
             }
@@ -142,6 +152,10 @@ mod named {
             }
             // Sorting must not make a later ordinary declaration visible.
             for &(dep, at, query) in &edges[id] {
+                if dep == id && matches!(item, Item::Constant(_)) {
+                    // The graph walker reports the closed path and both sites.
+                    continue;
+                }
                 if dep >= id && !query {
                     let name = &items[dep].name().text;
                     return Err(match items[dep] {

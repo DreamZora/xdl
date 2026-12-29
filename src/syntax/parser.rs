@@ -922,7 +922,7 @@ impl<'a> Parser<'a> {
                 if !super::constant_builtin(token.text) {
                     return Err(self.expected(
                         "E_CALL",
-                        "$uint_bits, $bits, $packed_width, $floor_div, $ceil_div, $len, $at, $sum or $offset",
+                        "$uint_bits, $bits, $packed_width, $floor_div, $ceil_div, $len, $at, $sum, $offset or $index",
                     ));
                 }
                 if self.tokens[1].text != "(" {
