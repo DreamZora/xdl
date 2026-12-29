@@ -1,18 +1,18 @@
 module Blink #(
-    parameter int CLK_HZ = 50_000_000, BLINK_HZ = 1
+    parameter int CLK_HZ = 50_000_000, BLINK_HZ = 2
 ) (
     input logic clk, rst, output logic led
 );
-    localparam longint DIVISOR = 2 * longint'(BLINK_HZ);
+    localparam int DIVISOR = 2 * BLINK_HZ;
     localparam int HALF = CLK_HZ / DIVISOR;
     localparam int WIDTH = HALF > 1 ? $clog2(HALF) : 1;
 
-    if (CLK_HZ <= 0 || BLINK_HZ <= 0 || CLK_HZ % DIVISOR != 0)
+    if (BLINK_HZ <= 0 || BLINK_HZ > CLK_HZ / 2 || CLK_HZ % DIVISOR != 0)
         initial $fatal(1, "Expected a positive, exact divider");
 
     logic [WIDTH-1:0] count;
     logic lit;
-    wire tick = count == HALF - 1;
+    wire tick = count == WIDTH'(HALF - 1);
 
     always_ff @(posedge clk) begin
         if (rst) begin

@@ -1,6 +1,6 @@
 import spinal.core._
 
-class Blink(clkHz: Int = 50000000, blinkHz: Int = 1) extends Component {
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
   require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
   val half = clkHz / (2 * blinkHz)
   val clk, rst = in Bool()

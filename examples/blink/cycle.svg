@@ -1,43 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 226" width="920" height="226" role="img" aria-labelledby="title desc">
-  <title id="title">Blink · CLK_HZ = 6 · BLINK_HZ = 1</title>
-  <desc id="desc">Reset on the first rising edge. The LED turns on at edge four and off at edge seven.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 208" width="920" height="208" role="img" aria-labelledby="title desc">
+  <title id="title">Blink · 50 MHz → 2 Hz</title>
+  <desc id="desc">After reset, the LED is on from 250 to 500 ms and from 750 to 1000 ms.</desc>
   <defs>
     <radialGradient id="halo">
-      <stop stop-color="#b3ff65" stop-opacity=".40"/>
+      <stop stop-color="#bdff72" stop-opacity=".42"/>
       <stop offset="1" stop-color="#9eff52" stop-opacity="0"/>
     </radialGradient>
     <g id="on">
-      <circle r="21" fill="url(#halo)"/>
-      <circle r="8" fill="#b3fc69" stroke="#dfffbb" stroke-width="1.5"/>
+      <circle r="23" fill="url(#halo)"/>
+      <circle r="8" fill="#b3fc69" stroke="#deffba" stroke-width="2"/>
     </g>
-    <circle id="off" r="7.5" fill="#203044" stroke="#617489" stroke-width="1.5"/>
-    <path id="guide" d="M0 41V206" stroke="#34445a" stroke-dasharray="3 5"/>
+    <circle id="off" r="8" fill="#243347" stroke="#617489" stroke-width="1.6"/>
+    <path id="guide" d="M0 66V158" stroke="#475a73" stroke-dasharray="3 5"/>
   </defs>
-  <rect width="920" height="226" rx="14" fill="#101b2c"/>
-  <rect x="454" y="145" width="336" height="68" rx="5" fill="#abff54" opacity=".06"/>
-  <g font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="18">
-    <g text-anchor="end" font-weight="bold">
-      <text x="85" y="30" fill="#99acc1">↑ clk</text>
-      <text x="85" y="64" fill="#63d8f3">clk</text>
-      <text x="85" y="105" fill="#ffbc78">rst</text>
-      <text x="85" y="137" fill="#c4d4e5">count</text>
-      <text x="85" y="177" fill="#b3fc69">led</text>
+  <rect width="920" height="208" rx="14" fill="#101b2c"/>
+  <path d="M32 37h10V21h15v16h15V21h15v16h10" fill="none" stroke="#63d8f3" stroke-width="2.5"/>
+  <path d="M260 29H380m-7-6 7 6-7 6M560 29H680m-7-6 7 6-7 6" fill="none" stroke="#617489" stroke-width="2"/>
+  <path d="M32 55H888" stroke="#2c3b50"/>
+  <path fill="#a9fa6b" opacity=".07" d="M278 88h188v51H278zM654 88h188v51H654z"/>
+  <use href="#guide" x="90"/><use href="#guide" x="278"/><use href="#guide" x="466"/>
+  <use href="#guide" x="654"/><use href="#guide" x="842"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="19">
+    <g font-weight="bold" font-size="21">
+      <text x="115" y="36" fill="#63d8f3">clk 50 MHz</text>
+      <text x="470" y="36" text-anchor="middle" fill="#d6e0ed">÷ 25,000,000</text>
+      <text x="718" y="36" fill="#b3fc69">led 2 Hz</text>
     </g>
-    <g text-anchor="middle" fill="#b6c7d9">
-      <text y="30" x="118 230 342 454 566 678 790">1234567</text>
-      <text y="137" x="174 286 398 510 622 734 846">0120120</text>
+    <g text-anchor="middle" fill="#bccddd">
+      <text x="50" y="95">1</text><text x="50" y="146">0</text>
+      <text x="90" y="186">0 ms</text><text x="278" y="186">250 ms</text>
+      <text x="466" y="186">500 ms</text><text x="654" y="186">750 ms</text>
+      <text x="842" y="186">1000 ms</text>
     </g>
   </g>
-  <use href="#guide" x="118"/><use href="#guide" x="230"/><use href="#guide" x="342"/>
-  <use href="#guide" x="454"/><use href="#guide" x="566"/><use href="#guide" x="678"/><use href="#guide" x="790"/>
-  <g fill="none" stroke-width="3" stroke-linejoin="round">
-    <path stroke="#63d8f3" d="M100 71H118V47h56v24h56V47h56v24h56V47h56v24h56V47h56v24h56V47h56v24h56V47h56v24h56V47h56v24H894"/>
-    <path stroke="#ffbc78" d="M100 88H174V108H894"/>
-    <path stroke="#b3fc69" d="M118 180H454V156H790V180H894"/>
-  </g>
-  <g transform="translate(0 200)">
-    <use href="#off" x="174"/><use href="#off" x="286"/><use href="#off" x="398"/>
-    <use href="#on" x="510"/><use href="#on" x="622"/><use href="#on" x="734"/>
-    <use href="#off" x="846"/>
+  <path d="M90 139H278V88H466V139H654V88H842V139H884" fill="none" stroke="#b3fc69" stroke-width="3.5" stroke-linejoin="round"/>
+  <g transform="translate(0 113.5)">
+    <use href="#off" x="184"/><use href="#on" x="372"/>
+    <use href="#off" x="560"/><use href="#on" x="748"/>
   </g>
 </svg>
