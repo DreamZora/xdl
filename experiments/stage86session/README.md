@@ -34,3 +34,5 @@ python3 -m experiments.stage86session --check target/session-pairs
 ```
 
 按[混合请求](../stage87paired/README.md)另测仿真和绑定切换，两个计时过程不得重叠。原始归档离线复算用 `python3 -m experiments.stage86session.check`、`python3 -m experiments.stage86session --check`。不要根据测量结果改写原始样本。
+
+完整测量前再检查一分钟负载，使用原调度组和逻辑 CPU。解释器和 ORC 的 Rust 功能回归分别使用默认与可选特性编译。双窗只用无插桩、无 LLVM 的静态程序。离线测试另用 `python3 -m unittest discover -s experiments/stage86session -t .`。

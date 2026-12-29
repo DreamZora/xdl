@@ -25,7 +25,7 @@ def verify(root, write=False, patch=PATCH):
     return report
 
 
-def main(patch=PATCH, *, changes=CHANGES):
+def main(patch=PATCH, *, changes=CHANGES, preflight=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", nargs="?", type=Path, const=patch.parent/"results")
     cli.add_argument("--compiler", type=Path)
@@ -35,6 +35,8 @@ def main(patch=PATCH, *, changes=CHANGES):
     if args.check and not any((args.compiler, args.work, args.out)):
         report = verify(args.check, patch=patch)
     elif not args.check and args.compiler and args.work and args.out:
+        if preflight is not None:
+            preflight()
         args.out.mkdir(parents=True)
         for cpu in CPUS:
             data = measure(args.compiler.resolve(), args.work.resolve(), cpu, patch, changes=changes)
