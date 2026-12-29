@@ -1,0 +1,33 @@
+import trial.arb
+import trial.queues
+
+// Pair the next command and argument. Dispatch identical words to the unit and log.
+module dispatch[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in valid_arg: bit, in arg: uint[P], in ready_unit: bit, in ready_log: bit,
+    out ready_a: bit, out ready_b: bit, out ready_arg: bit,
+    out valid_unit: bit, out data_unit: uint[W + P + 1],
+    out valid_log: bit, out data_log: uint[W + P + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        inst winner = arb.round_robin[W = W](
+            clk = clk, rst = rst, valid_a = valid_a, data_a = data_a,
+            valid_b = valid_b, data_b = data_b, sink_ready = pair.ready_a)
+        inst pair = queues.join2[A = W + 1, B = P](
+            clk = clk, rst = rst, valid_a = winner.offer,
+            data_a = cat(winner.source_b, winner.payload),
+            valid_b = valid_arg, data_b = arg, ready_out = copies.ready_in)
+        inst copies = queues.fork2[W = W + P + 1](
+            clk = clk, rst = rst, valid_in = pair.valid_out, data_in = pair.data_out,
+            ready_a = ready_unit, ready_b = ready_log)
+
+        drive ready_a = winner.take_a
+        drive ready_b = winner.take_b
+        drive ready_arg = pair.ready_b
+        drive valid_unit = copies.valid_a
+        drive data_unit = copies.data_a
+        drive valid_log = copies.valid_b
+        drive data_log = copies.data_b
+    }
+}

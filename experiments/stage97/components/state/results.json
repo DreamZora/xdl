@@ -1,0 +1,1505 @@
+{
+  "BurstMonitor_N17_LIMIT8_LENGTH16.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 89,
+        "depth": 10,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "BurstMonitor_N17_LIMIT8_LENGTH16.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 89,
+        "depth": 10,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "BurstMonitor_N17_LIMIT8_LENGTH16.library": {
+    "cost": {
+      "gates": {
+        "combinational": 89,
+        "depth": 10,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 95,
+        "depth": 14,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "BurstMonitor_N1_LIMIT1_LENGTH1.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "BurstMonitor_N1_LIMIT1_LENGTH1.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "BurstMonitor_N1_LIMIT1_LENGTH1.library": {
+    "cost": {
+      "gates": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 25,
+        "depth": 6,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "BurstMonitor_N4_LIMIT3_LENGTH5.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 56,
+        "depth": 8,
+        "flops": 12
+      },
+      "rtlil": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "sv": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "v": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      }
+    },
+    "samples": 323
+  },
+  "BurstMonitor_N4_LIMIT3_LENGTH5.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 56,
+        "depth": 8,
+        "flops": 12
+      },
+      "rtlil": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "sv": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "v": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      }
+    },
+    "samples": 323
+  },
+  "BurstMonitor_N4_LIMIT3_LENGTH5.library": {
+    "cost": {
+      "gates": {
+        "combinational": 56,
+        "depth": 8,
+        "flops": 12
+      },
+      "rtlil": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "sv": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      },
+      "v": {
+        "combinational": 58,
+        "depth": 9,
+        "flops": 12
+      }
+    },
+    "samples": 323
+  },
+  "SampleMeter_N17_LIMIT8_LENGTH16.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 87,
+        "depth": 8,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "SampleMeter_N17_LIMIT8_LENGTH16.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 87,
+        "depth": 8,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "SampleMeter_N17_LIMIT8_LENGTH16.library": {
+    "cost": {
+      "gates": {
+        "combinational": 87,
+        "depth": 8,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 93,
+        "depth": 11,
+        "flops": 19
+      }
+    },
+    "samples": 678
+  },
+  "SampleMeter_N1_LIMIT1_LENGTH1.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "SampleMeter_N1_LIMIT1_LENGTH1.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "SampleMeter_N1_LIMIT1_LENGTH1.library": {
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 4,
+        "flops": 7
+      }
+    },
+    "samples": 274
+  },
+  "SampleMeter_N3_LIMIT4_LENGTH7.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 61,
+        "depth": 6,
+        "flops": 13
+      },
+      "rtlil": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "sv": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "v": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      }
+    },
+    "samples": 319
+  },
+  "SampleMeter_N3_LIMIT4_LENGTH7.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 61,
+        "depth": 6,
+        "flops": 13
+      },
+      "rtlil": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "sv": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "v": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      }
+    },
+    "samples": 319
+  },
+  "SampleMeter_N3_LIMIT4_LENGTH7.library": {
+    "cost": {
+      "gates": {
+        "combinational": 61,
+        "depth": 6,
+        "flops": 13
+      },
+      "rtlil": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "sv": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      },
+      "v": {
+        "combinational": 61,
+        "depth": 8,
+        "flops": 13
+      }
+    },
+    "samples": 319
+  },
+  "bounded_counter_LIMIT1": {
+    "before_reset_known": {
+      "empty": 0,
+      "full": 0,
+      "value": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 1
+      }
+    },
+    "samples": 40
+  },
+  "bounded_counter_LIMIT16": {
+    "before_reset_known": {
+      "empty": 0,
+      "full": 0,
+      "value": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 39,
+        "depth": 7,
+        "flops": 5
+      },
+      "rtlil": {
+        "combinational": 38,
+        "depth": 11,
+        "flops": 5
+      },
+      "sv": {
+        "combinational": 38,
+        "depth": 11,
+        "flops": 5
+      },
+      "v": {
+        "combinational": 38,
+        "depth": 11,
+        "flops": 5
+      }
+    },
+    "samples": 1360
+  },
+  "bounded_counter_LIMIT5": {
+    "before_reset_known": {
+      "empty": 0,
+      "full": 0,
+      "value": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 6,
+        "flops": 3
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 9,
+        "flops": 3
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 9,
+        "flops": 3
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 9,
+        "flops": 3
+      }
+    },
+    "first_difference": [
+      52,
+      "after",
+      "value",
+      3,
+      2
+    ],
+    "samples": 216
+  },
+  "dispatch_W13_P9.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 89,
+        "depth": 8,
+        "flops": 51
+      },
+      "rtlil": {
+        "combinational": 89,
+        "depth": 8,
+        "flops": 51
+      },
+      "sv": {
+        "combinational": 89,
+        "depth": 8,
+        "flops": 51
+      },
+      "v": {
+        "combinational": 89,
+        "depth": 8,
+        "flops": 51
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W13_P9.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "rtlil": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "sv": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "v": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      }
+    },
+    "samples": 512
+  },
+  "dispatch_W13_P9.library": {
+    "cost": {
+      "gates": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "rtlil": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "sv": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      },
+      "v": {
+        "combinational": 107,
+        "depth": 7,
+        "flops": 51
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W13_P9.masked": {
+    "cost": {
+      "gates": {
+        "combinational": 112,
+        "depth": 8,
+        "flops": 51
+      },
+      "rtlil": {
+        "combinational": 112,
+        "depth": 8,
+        "flops": 51
+      },
+      "sv": {
+        "combinational": 112,
+        "depth": 8,
+        "flops": 51
+      },
+      "v": {
+        "combinational": 112,
+        "depth": 8,
+        "flops": 51
+      }
+    },
+    "samples": 512
+  },
+  "dispatch_W1_P1.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 37,
+        "depth": 8,
+        "flops": 11
+      },
+      "rtlil": {
+        "combinational": 37,
+        "depth": 8,
+        "flops": 11
+      },
+      "sv": {
+        "combinational": 37,
+        "depth": 8,
+        "flops": 11
+      },
+      "v": {
+        "combinational": 37,
+        "depth": 8,
+        "flops": 11
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W1_P1.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "rtlil": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "sv": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "v": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      }
+    },
+    "samples": 512
+  },
+  "dispatch_W1_P1.library": {
+    "cost": {
+      "gates": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "rtlil": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "sv": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      },
+      "v": {
+        "combinational": 35,
+        "depth": 7,
+        "flops": 11
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W1_P1.masked": {
+    "cost": {
+      "gates": {
+        "combinational": 40,
+        "depth": 8,
+        "flops": 11
+      },
+      "rtlil": {
+        "combinational": 40,
+        "depth": 8,
+        "flops": 11
+      },
+      "sv": {
+        "combinational": 40,
+        "depth": 8,
+        "flops": 11
+      },
+      "v": {
+        "combinational": 40,
+        "depth": 8,
+        "flops": 11
+      }
+    },
+    "samples": 512
+  },
+  "dispatch_W8_P5.direct": {
+    "cost": {
+      "gates": {
+        "combinational": 66,
+        "depth": 8,
+        "flops": 33
+      },
+      "rtlil": {
+        "combinational": 66,
+        "depth": 8,
+        "flops": 33
+      },
+      "sv": {
+        "combinational": 66,
+        "depth": 8,
+        "flops": 33
+      },
+      "v": {
+        "combinational": 66,
+        "depth": 8,
+        "flops": 33
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W8_P5.legacy": {
+    "cost": {
+      "gates": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "rtlil": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "sv": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "v": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      }
+    },
+    "samples": 512
+  },
+  "dispatch_W8_P5.library": {
+    "cost": {
+      "gates": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "rtlil": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "sv": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      },
+      "v": {
+        "combinational": 75,
+        "depth": 7,
+        "flops": 33
+      }
+    },
+    "samples": 512,
+    "transactions": {
+      "a": 124,
+      "b": 124,
+      "cancel_log": 3,
+      "cancel_unit": 1,
+      "log": 242,
+      "pairs": 245,
+      "replace_log": 164,
+      "replace_unit": 164,
+      "stalls": 216,
+      "unit": 244
+    }
+  },
+  "dispatch_W8_P5.masked": {
+    "cost": {
+      "gates": {
+        "combinational": 80,
+        "depth": 8,
+        "flops": 33
+      },
+      "rtlil": {
+        "combinational": 80,
+        "depth": 8,
+        "flops": 33
+      },
+      "sv": {
+        "combinational": 80,
+        "depth": 8,
+        "flops": 33
+      },
+      "v": {
+        "combinational": 80,
+        "depth": 8,
+        "flops": 33
+      }
+    },
+    "samples": 512
+  },
+  "edges": {
+    "before_reset_known": {
+      "fall": 0,
+      "rise": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 6,
+        "depth": 3,
+        "flops": 3
+      },
+      "rtlil": {
+        "combinational": 6,
+        "depth": 3,
+        "flops": 3
+      },
+      "sv": {
+        "combinational": 6,
+        "depth": 3,
+        "flops": 3
+      },
+      "v": {
+        "combinational": 6,
+        "depth": 3,
+        "flops": 3
+      }
+    },
+    "first_difference": [
+      8,
+      "after",
+      "rise",
+      0,
+      1
+    ],
+    "samples": 256
+  },
+  "fork2_W1": {
+    "before_reset_known": {
+      "data_a": 0,
+      "data_b": 0,
+      "ready_in": 0,
+      "valid_a": 0,
+      "valid_b": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 12,
+        "depth": 6,
+        "flops": 3
+      },
+      "rtlil": {
+        "combinational": 12,
+        "depth": 6,
+        "flops": 3
+      },
+      "sv": {
+        "combinational": 12,
+        "depth": 6,
+        "flops": 3
+      },
+      "v": {
+        "combinational": 12,
+        "depth": 6,
+        "flops": 3
+      }
+    },
+    "first_difference": [
+      3,
+      "after",
+      "valid_a",
+      0,
+      1
+    ],
+    "samples": 400
+  },
+  "fork2_W11": {
+    "before_reset_known": {
+      "data_a": 0,
+      "data_b": 0,
+      "ready_in": 0,
+      "valid_a": 0,
+      "valid_b": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 32,
+        "depth": 6,
+        "flops": 13
+      },
+      "rtlil": {
+        "combinational": 32,
+        "depth": 6,
+        "flops": 13
+      },
+      "sv": {
+        "combinational": 32,
+        "depth": 6,
+        "flops": 13
+      },
+      "v": {
+        "combinational": 32,
+        "depth": 6,
+        "flops": 13
+      }
+    },
+    "samples": 400
+  },
+  "join2_A1_B1": {
+    "before_reset_known": {
+      "data_out": 0,
+      "ready_a": 0,
+      "ready_b": 0,
+      "valid_out": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 10,
+        "depth": 4,
+        "flops": 4
+      },
+      "rtlil": {
+        "combinational": 10,
+        "depth": 4,
+        "flops": 4
+      },
+      "sv": {
+        "combinational": 10,
+        "depth": 4,
+        "flops": 4
+      },
+      "v": {
+        "combinational": 10,
+        "depth": 4,
+        "flops": 4
+      }
+    },
+    "first_difference": [
+      3,
+      "after",
+      "ready_a",
+      0,
+      1
+    ],
+    "samples": 400
+  },
+  "join2_A5_B12": {
+    "before_reset_known": {
+      "data_out": 0,
+      "ready_a": 0,
+      "ready_b": 0,
+      "valid_out": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 25,
+        "depth": 4,
+        "flops": 19
+      },
+      "rtlil": {
+        "combinational": 25,
+        "depth": 4,
+        "flops": 19
+      },
+      "sv": {
+        "combinational": 25,
+        "depth": 4,
+        "flops": 19
+      },
+      "v": {
+        "combinational": 25,
+        "depth": 4,
+        "flops": 19
+      }
+    },
+    "samples": 400
+  },
+  "modulo_N1": {
+    "before_reset_known": {
+      "index": 0,
+      "wrap": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 2,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 2,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 2,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 2,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "samples": 8
+  },
+  "modulo_N17": {
+    "before_reset_known": {
+      "index": 0,
+      "wrap": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 23,
+        "depth": 6,
+        "flops": 5
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 5,
+        "flops": 5
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 5,
+        "flops": 5
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 5,
+        "flops": 5
+      }
+    },
+    "samples": 680
+  },
+  "modulo_N3": {
+    "before_reset_known": {
+      "index": 0,
+      "wrap": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 11,
+        "depth": 4,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 11,
+        "depth": 4,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 11,
+        "depth": 4,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 11,
+        "depth": 4,
+        "flops": 2
+      }
+    },
+    "first_difference": [
+      36,
+      "before",
+      "wrap",
+      0,
+      1
+    ],
+    "samples": 36
+  },
+  "modulo_N8": {
+    "before_reset_known": {
+      "index": 0,
+      "wrap": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 3
+      },
+      "rtlil": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 3
+      },
+      "sv": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 3
+      },
+      "v": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 3
+      }
+    },
+    "samples": 176
+  },
+  "pulse_stretch_LENGTH1": {
+    "before_reset_known": {
+      "active": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      }
+    },
+    "samples": 36
+  },
+  "pulse_stretch_LENGTH3": {
+    "before_reset_known": {
+      "active": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 9,
+        "depth": 4,
+        "flops": 2
+      }
+    },
+    "first_difference": [
+      21,
+      "after",
+      "active",
+      0,
+      1
+    ],
+    "samples": 120
+  },
+  "pulse_stretch_LENGTH8": {
+    "before_reset_known": {
+      "active": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 19,
+        "depth": 5,
+        "flops": 4
+      },
+      "rtlil": {
+        "combinational": 21,
+        "depth": 8,
+        "flops": 4
+      },
+      "sv": {
+        "combinational": 21,
+        "depth": 8,
+        "flops": 4
+      },
+      "v": {
+        "combinational": 21,
+        "depth": 8,
+        "flops": 4
+      }
+    },
+    "samples": 540
+  },
+  "round_robin_W1": {
+    "before_reset_known": {
+      "offer": 1,
+      "payload": 1,
+      "source_b": 1,
+      "take_a": 1,
+      "take_b": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 9,
+        "depth": 5,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 9,
+        "depth": 5,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 9,
+        "depth": 5,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 9,
+        "depth": 5,
+        "flops": 1
+      }
+    },
+    "samples": 219
+  },
+  "round_robin_W17": {
+    "before_reset_known": {
+      "offer": 1,
+      "payload": 131071,
+      "source_b": 1,
+      "take_a": 1,
+      "take_b": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 25,
+        "depth": 5,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 25,
+        "depth": 5,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 25,
+        "depth": 5,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 25,
+        "depth": 5,
+        "flops": 1
+      }
+    },
+    "samples": 219
+  },
+  "round_robin_W8": {
+    "before_reset_known": {
+      "offer": 1,
+      "payload": 255,
+      "source_b": 1,
+      "take_a": 1,
+      "take_b": 1
+    },
+    "cost": {
+      "gates": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 1
+      }
+    },
+    "first_difference": [
+      2,
+      "after",
+      "take_a",
+      0,
+      1
+    ],
+    "samples": 219
+  },
+  "sticky_bits_W1": {
+    "before_reset_known": {
+      "pending": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 3,
+        "depth": 3,
+        "flops": 1
+      }
+    },
+    "samples": 24
+  },
+  "sticky_bits_W3": {
+    "before_reset_known": {
+      "pending": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 3
+      },
+      "rtlil": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 3
+      },
+      "sv": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 3
+      },
+      "v": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 3
+      }
+    },
+    "first_difference": [
+      30,
+      "after",
+      "pending",
+      1,
+      0
+    ],
+    "samples": 1536
+  },
+  "sticky_bits_W8": {
+    "before_reset_known": {
+      "pending": 0
+    },
+    "cost": {
+      "gates": {
+        "combinational": 24,
+        "depth": 3,
+        "flops": 8
+      },
+      "rtlil": {
+        "combinational": 24,
+        "depth": 3,
+        "flops": 8
+      },
+      "sv": {
+        "combinational": 24,
+        "depth": 3,
+        "flops": 8
+      },
+      "v": {
+        "combinational": 24,
+        "depth": 3,
+        "flops": 8
+      }
+    },
+    "samples": 768
+  }
+}

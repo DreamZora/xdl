@@ -1,0 +1,43 @@
+// Pair the next command and argument. Dispatch identical words to the unit and log.
+module dispatch[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in valid_arg: bit, in arg: uint[P], in ready_unit: bit, in ready_log: bit,
+    out ready_a: bit, out ready_b: bit, out ready_arg: bit,
+    out valid_unit: bit, out data_unit: uint[W + P + 1],
+    out valid_log: bit, out data_log: uint[W + P + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        reg first_b: bit = 0
+        reg have_cmd: bit = 0
+        reg have_arg: bit = 0
+        reg cmd: uint[W + 1] = 0
+        reg operand: uint[P] = 0
+        reg pending: uint[2] = 0
+        reg word: uint[W + P + 1] = 0
+
+        let blocked = pending & (cat(ready_log, ready_unit) ^ 3)
+        let publish = have_cmd & have_arg & (blocked == 0)
+        let cmd_space = !have_cmd | publish
+        let arg_space = !have_arg | publish
+        let pick_b = first_b ? valid_b : (valid_b & !valid_a)
+        let offered = valid_a | valid_b
+        let take = cmd_space & offered
+
+        next first_b = take ? !pick_b : offered ? pick_b : first_b
+        next have_cmd = take | (have_cmd & !publish)
+        next have_arg = valid_arg | (have_arg & !publish)
+        next cmd = take ? cat(pick_b, pick_b ? data_b : data_a) : cmd
+        next operand = (arg_space & valid_arg) ? arg : operand
+        next pending = publish ? 3 : blocked
+        next word = publish ? cat(cmd, operand) : word
+
+        drive ready_a = cmd_space & !pick_b
+        drive ready_b = cmd_space & pick_b
+        drive ready_arg = arg_space
+        drive valid_unit = bit_at(pending, 0)
+        drive data_unit = bit_at(pending, 0) ? word : 0
+        drive valid_log = bit_at(pending, 1)
+        drive data_log = bit_at(pending, 1) ? word : 0
+    }
+}
