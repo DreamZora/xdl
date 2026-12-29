@@ -61,7 +61,7 @@ class Bounded(unittest.TestCase):
         self.assertEqual(result["decision"],
                          dict(trial_pass=True, long_not_confirmed=[], risks=[]))
         self.assertEqual(result["risks"]["first_only"],
-                         [["10", "mixed", "cold", "tail"], ["12", "pipe", "cold", "tail"]])
+                         [("10", "mixed", "cold", "tail"), ("12", "pipe", "cold", "tail")])
         places = [row for cases in result["windows"].values()
                   for steps in cases.values() for row in steps.values()]
         self.assertEqual(len(places), 70)
