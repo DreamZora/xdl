@@ -1,0 +1,11 @@
+module Capture[A: pos = 3, B: pos = 5](
+    in clk: clock, in rst: reset, in valid_a: bit, in valid_b: bit,
+    out mark_a: bit, out mark_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = frame_mark[N = A](clk = clk, rst = rst, valid = valid_a)
+        inst right = frame_mark[N = B](clk = clk, rst = rst, valid = valid_b)
+        drive mark_a = left.mark
+        drive mark_b = right.mark
+    }
+}

@@ -1,0 +1,428 @@
+[
+  {
+    "diagnostic": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 1,
+        "expected": 0,
+        "index": 4,
+        "inputs": {
+          "rst": 0,
+          "valid_a": 0,
+          "valid_b": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "mark_a"
+      },
+      "instance": "Capture",
+      "message": "sample 4 phase=after signal=mark_a expected=0 actual=1 inputs={\"rst\":0,\"valid_a\":0,\"valid_b\":0} in Capture {\"A\": 3, \"B\": 5}",
+      "params": {
+        "A": 3,
+        "B": 5
+      },
+      "primary": {
+        "column": 29,
+        "end_column": 33,
+        "file": "Capture.xdl",
+        "line": 8
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 127,
+        "file": "rows.jsonl",
+        "line": 4
+      }
+    },
+    "fault": {
+      "location": {
+        "path": "Capture.left",
+        "call": {
+          "column": 14,
+          "end_column": 18,
+          "line": 6
+        },
+        "definition": "frame_mark$N$3",
+        "parameters": {
+          "N": 3
+        },
+        "driver": {
+          "gates": {
+            "end_line": 158,
+            "line": 153
+          },
+          "references": [
+            "last"
+          ],
+          "rtlil": {
+            "end_line": 85,
+            "line": 76
+          },
+          "source": {
+            "column": 22,
+            "end_column": 26,
+            "line": 9
+          },
+          "sv": {
+            "column": 22,
+            "end_column": 26,
+            "line": 17
+          },
+          "v": {
+            "column": 22,
+            "end_column": 26,
+            "line": 19
+          }
+        }
+      },
+      "wave": {
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "samples": 161,
+        "phases": 321,
+        "signals": 14,
+        "fourth_before": {
+          "Capture.clk": 0,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 1,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 0,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        },
+        "fourth_after": {
+          "Capture.clk": 1,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 1,
+          "Capture.left.pulse": 1,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 0,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 1,
+          "Capture.mark_b": 0
+        }
+      }
+    },
+    "repair": {
+      "location": {
+        "path": "Capture.left",
+        "call": {
+          "column": 14,
+          "end_column": 18,
+          "line": 6
+        },
+        "definition": "frame_mark$N$3",
+        "parameters": {
+          "N": 3
+        },
+        "driver": {
+          "gates": {
+            "end_line": 169,
+            "line": 164
+          },
+          "references": [
+            "valid",
+            "last"
+          ],
+          "rtlil": {
+            "end_line": 98,
+            "line": 89
+          },
+          "source": {
+            "column": 28,
+            "end_column": 29,
+            "line": 9
+          },
+          "sv": {
+            "column": 22,
+            "end_column": 36,
+            "line": 17
+          },
+          "v": {
+            "column": 22,
+            "end_column": 36,
+            "line": 19
+          }
+        }
+      },
+      "wave": {
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "samples": 161,
+        "phases": 321,
+        "signals": 14,
+        "fourth_before": {
+          "Capture.clk": 0,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 1,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 0,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        },
+        "fourth_after": {
+          "Capture.clk": 1,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 1,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 0,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        }
+      }
+    },
+    "reproduced_offline": true,
+    "rejected": [
+      "E_STALE_MAP",
+      "E_STALE_RTL",
+      "E_STALE"
+    ]
+  },
+  {
+    "diagnostic": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 1,
+        "expected": 0,
+        "index": 4,
+        "inputs": {
+          "rst": 0,
+          "valid_a": 0,
+          "valid_b": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "mark_b"
+      },
+      "instance": "Capture",
+      "message": "sample 4 phase=after signal=mark_b expected=0 actual=1 inputs={\"rst\":0,\"valid_a\":0,\"valid_b\":0} in Capture {\"A\": 5, \"B\": 3}",
+      "params": {
+        "A": 5,
+        "B": 3
+      },
+      "primary": {
+        "column": 30,
+        "end_column": 34,
+        "file": "Capture.xdl",
+        "line": 9
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 127,
+        "file": "rows.jsonl",
+        "line": 4
+      }
+    },
+    "fault": {
+      "location": {
+        "path": "Capture.right",
+        "call": {
+          "column": 14,
+          "end_column": 19,
+          "line": 7
+        },
+        "definition": "frame_mark$N$3",
+        "parameters": {
+          "N": 3
+        },
+        "driver": {
+          "gates": {
+            "end_line": 384,
+            "line": 379
+          },
+          "references": [
+            "last"
+          ],
+          "rtlil": {
+            "end_line": 172,
+            "line": 163
+          },
+          "source": {
+            "column": 22,
+            "end_column": 26,
+            "line": 9
+          },
+          "sv": {
+            "column": 22,
+            "end_column": 26,
+            "line": 37
+          },
+          "v": {
+            "column": 22,
+            "end_column": 26,
+            "line": 41
+          }
+        }
+      },
+      "wave": {
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "samples": 161,
+        "phases": 321,
+        "signals": 14,
+        "fourth_before": {
+          "Capture.clk": 0,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 0,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 1,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        },
+        "fourth_after": {
+          "Capture.clk": 1,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 0,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 1,
+          "Capture.right.pulse": 1,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 1
+        }
+      }
+    },
+    "repair": {
+      "location": {
+        "path": "Capture.right",
+        "call": {
+          "column": 14,
+          "end_column": 19,
+          "line": 7
+        },
+        "definition": "frame_mark$N$3",
+        "parameters": {
+          "N": 3
+        },
+        "driver": {
+          "gates": {
+            "end_line": 406,
+            "line": 401
+          },
+          "references": [
+            "valid",
+            "last"
+          ],
+          "rtlil": {
+            "end_line": 198,
+            "line": 189
+          },
+          "source": {
+            "column": 28,
+            "end_column": 29,
+            "line": 9
+          },
+          "sv": {
+            "column": 22,
+            "end_column": 36,
+            "line": 37
+          },
+          "v": {
+            "column": 22,
+            "end_column": 36,
+            "line": 41
+          }
+        }
+      },
+      "wave": {
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "samples": 161,
+        "phases": 321,
+        "signals": 14,
+        "fourth_before": {
+          "Capture.clk": 0,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 0,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 1,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        },
+        "fourth_after": {
+          "Capture.clk": 1,
+          "Capture.rst": 0,
+          "Capture.valid_a": 0,
+          "Capture.valid_b": 0,
+          "Capture.left.valid": 0,
+          "Capture.left.position": 2,
+          "Capture.left.last": 0,
+          "Capture.left.pulse": 0,
+          "Capture.right.valid": 0,
+          "Capture.right.position": 2,
+          "Capture.right.last": 1,
+          "Capture.right.pulse": 0,
+          "Capture.mark_a": 0,
+          "Capture.mark_b": 0
+        }
+      }
+    },
+    "reproduced_offline": true,
+    "rejected": [
+      "E_STALE_MAP",
+      "E_STALE_RTL",
+      "E_STALE"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+module frame_mark[N: pos = 3](
+    in clk: clock, in rst: reset, in valid: bit, out mark: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg position: uint[bits(N - 1)] = 0
+        reg pulse: bit = 0
+        let last = position == N - 1
+        next position = valid ? (last ? 0 : position +% 1) : position
+        next pulse = valid & last
+        drive mark = pulse
+    }
+}
