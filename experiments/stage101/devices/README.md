@@ -11,3 +11,15 @@
 四种输出均核对 XDL 来源映射、通用综合和器件映射。逻辑量、触发器与实际硬块分列。对能装下的实现检查布局、布线、位流回读和重放；超容量以真实布图拒绝为据。保留原有故障注入和恢复。器件各自使用固定时钟目标，分别报告数字行为与同域建立估计。检查合并、复制与删除后的来源，不能从工具产生的名字推断唯一关系。
 
 工具与路径设置见 [第 11 阶段](../../../docs/stage-11.md)。从仓库根使用 Python 3.11+；输出目录必须尚未存在。原始硬件文件与日志留在 `target/`，各项目实测摘要归档到 [devices](../../../docs/measurements/stage-101/devices/)。
+
+```sh
+source target/p38/env.sh
+p=$(mktemp -d)
+x=target/release/xdl
+python3 -m experiments.stage101.devices.memory --compiler "$x" --work "$p/hx"
+python3 -m experiments.stage101.devices.boot --compiler "$x" --work "$p/boot"
+python3 -m experiments.stage101.devices.lineage --hx "$p/hx" --boot "$p/boot" >"$p/lineage.json"
+python3 -m experiments.stage101.devices.origin --compiler "$x" --work "$p/origin"
+```
+
+在每个工作目录查看 `results.json`。双域采集、掩码存储的交付文件分别在 `hx/dual`、`hx/masked`。掩码存储的 SV 和双域采集的字级 RTLIL 由原验收入口重建，逐字节核对输入后复用相同的映射，布线结果分别位于 `hx/reference/masked`、`hx/reference/dual/seed41`。其余布线输出位于各设计下的格式目录。完整来源统计使用这次构建生成的同一组文件，需要保留工作目录。另见[物理实现、故障与边界](../../../docs/stage-101-devices.md)。
