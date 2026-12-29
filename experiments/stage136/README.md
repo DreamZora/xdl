@@ -52,4 +52,4 @@ timeout 150 taskset -c 10,12 python3 -m experiments.stage136.warm \
 
 [计时程序](warm.py)在输出目录参数化四份作答的副本。首个 6 位请求后，交错做 11 对 5→6 位请求，每轮轮换语言起点。5 位版的输入与预期都只保留标签低 5 位。每次从新生成的 SV 核对 3,120 步，比较 XDL 会话与 CLI 的实际 SV。`samples.csv` 的第 0 轮为首请求，`generate_us` 到 SV 写出，`checked_us` 到 Icarus 编译并完整回放结束。常驻 Scala 不重编类，Chisel 每次仍调用 firtool；XDL 的 CLI 和 Veryl 每次重启，`xdl-v1` 用同一个常驻进程。
 
-[实测与解释](../../docs/stage-136-compare.md) · [原始硬件和冷启动数据](results/hardware.csv) · [逐次改参](results/warm.csv)
+[实测与解释](../../docs/stage-136-compare.md) · [合并版硬件与冷启动](results/merged-hardware.csv) · [逐次改参](results/merged-warm.csv) · [首次硬件对照](results/hardware.csv) · [首次改参](results/warm.csv)
