@@ -214,7 +214,9 @@ impl Graph {
             }
             if rows.len() == opts.limit {
                 stopped.insert("limit");
-                break;
+                // Other queued branches may already have reached the history
+                // or initial-state boundary. Do not expand any more rows.
+                continue;
             }
             *visited |= &bits;
             let id = rows.len();
