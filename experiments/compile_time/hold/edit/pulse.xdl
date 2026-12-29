@@ -1,0 +1,13 @@
+module pulse[ON_MS: pos = 3, PERIOD_MS: pos = 10, HZ: pos = 1200](
+    in clk: clock, in rst: reset, in tick: uint[4], out stamp: uint[6]
+) {
+    const ACTIVE = 4
+    const TOTAL = 12
+    const W = 4
+    struct Status { on_flag: bit, done: bit, index: uint[W] }
+    sync rising(clk) reset high(rst) {
+        reg held: Status = Status(on_flag = 0, done = 0, index = 0)
+        next held = Status(on_flag = tick < ACTIVE, done = tick >= TOTAL, index = tick)
+        drive stamp = pack(held)
+    }
+}

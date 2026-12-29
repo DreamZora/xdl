@@ -1,0 +1,25 @@
+module plot[X: pos = 14, Y: pos = 16, PITCH: pos = 3, MODE: pos = 2](
+    in clk: clock, in rst: reset,
+    in col: uint[$bits($floor_div(X - 1 + (MODE - 1) * (PITCH - 1), PITCH))],
+    in row: uint[$bits($floor_div(Y - 1 + (MODE - 1) * (PITCH - 1), PITCH))],
+    out stamp: uint[2 + $bits($floor_div(Y - 1 + (MODE - 1) * (PITCH - 1), PITCH))
+                       + $bits($floor_div(X - 1 + (MODE - 1) * (PITCH - 1), PITCH))]
+) where MODE <= 2 {
+    const PAD = (MODE - 1) * (PITCH - 1)
+    const X_LAST = $floor_div(X - 1 + PAD, PITCH)
+    const Y_LAST = $floor_div(Y - 1 + PAD, PITCH)
+    const XW = $bits(X_LAST)
+    const YW = $bits(Y_LAST)
+    struct Point { valid: bit, reverse: bit, y: uint[YW], x: uint[XW] }
+    sync rising(clk) reset high(rst) {
+        reg held: Point = Point(valid = 0, reverse = 0, y = 0, x = 0)
+        let ok = (col <= X_LAST) & (row <= Y_LAST)
+        if Y_LAST > 0 {
+            let back = ok & bit_at(row, 0)
+        } else {
+            let back: bit = 0
+        }
+        next held = Point(valid = ok, reverse = back, y = row, x = col)
+        drive stamp = pack(held)
+    }
+}
