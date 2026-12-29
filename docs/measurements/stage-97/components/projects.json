@@ -1,0 +1,1235 @@
+{
+  "Cordic": {
+    "both": {
+      "cost": {
+        "gates": {
+          "combinational": 882,
+          "depth": 31,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1143,
+          "depth": 26,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1143,
+          "depth": 26,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1143,
+          "depth": 26,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "atan": "trial$coding$$mux$N$4$W$24",
+          "axis": "trial$coding$$one_hot_decode$N$4",
+          "row0": "trial$coding$$mux$N$4$W$24",
+          "row1": "trial$coding$$mux$N$4$W$24",
+          "row2": "trial$coding$$mux$N$4$W$24",
+          "row3": "trial$coding$$mux$N$4$W$24",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$mux$N$4$W$24": {
+          "check": "trial$coding$$index_valid$N$4"
+        },
+        "trial$coding$$one_hot_decode$N$4": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 68,
+      "samples": 5245
+    },
+    "decode": {
+      "cost": {
+        "gates": {
+          "combinational": 898,
+          "depth": 34,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "axis": "trial$coding$$one_hot_decode$N$4",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$one_hot_decode$N$4": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 62,
+      "samples": 5245
+    },
+    "explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 903,
+          "depth": 34,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1161,
+          "depth": 30,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1161,
+          "depth": 30,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1161,
+          "depth": 30,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {}
+      },
+      "lines": 59,
+      "samples": 5245
+    },
+    "mux": {
+      "cost": {
+        "gates": {
+          "combinational": 887,
+          "depth": 31,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1148,
+          "depth": 26,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1148,
+          "depth": 26,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1148,
+          "depth": 26,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "atan": "trial$coding$$mux$N$4$W$24",
+          "row0": "trial$coding$$mux$N$4$W$24",
+          "row1": "trial$coding$$mux$N$4$W$24",
+          "row2": "trial$coding$$mux$N$4$W$24",
+          "row3": "trial$coding$$mux$N$4$W$24",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$mux$N$4$W$24": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 67,
+      "samples": 5245
+    },
+    "old-both": {
+      "cost": {
+        "gates": {
+          "combinational": 881,
+          "depth": 31,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1142,
+          "depth": 26,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1142,
+          "depth": 26,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1142,
+          "depth": 26,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "atan": "std$coding$$XMux$N$4$W$24",
+          "axis": "std$coding$$XOneHotDecode$N$4",
+          "row0": "std$coding$$XMux$N$4$W$24",
+          "row1": "std$coding$$XMux$N$4$W$24",
+          "row2": "std$coding$$XMux$N$4$W$24",
+          "row3": "std$coding$$XMux$N$4$W$24",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XMux$N$4$W$24": {
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XOneHotDecode$N$4": {
+          "addr": "std$coding$$XPad64$W$2",
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XPad64$W$2": {}
+      },
+      "lines": 68,
+      "samples": 5245
+    },
+    "old-decode": {
+      "cost": {
+        "gates": {
+          "combinational": 898,
+          "depth": 34,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1156,
+          "depth": 30,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "axis": "std$coding$$XOneHotDecode$N$4",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XOneHotDecode$N$4": {
+          "addr": "std$coding$$XPad64$W$2",
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XPad64$W$2": {}
+      },
+      "lines": 62,
+      "samples": 5245
+    },
+    "old-mux": {
+      "cost": {
+        "gates": {
+          "combinational": 886,
+          "depth": 31,
+          "flops": 74
+        },
+        "rtlil": {
+          "combinational": 1147,
+          "depth": 26,
+          "flops": 74
+        },
+        "sv": {
+          "combinational": 1147,
+          "depth": 26,
+          "flops": 74
+        },
+        "v": {
+          "combinational": 1147,
+          "depth": 26,
+          "flops": 74
+        }
+      },
+      "graph": {
+        "Cordic": {
+          "atan": "std$coding$$XMux$N$4$W$24",
+          "row0": "std$coding$$XMux$N$4$W$24",
+          "row1": "std$coding$$XMux$N$4$W$24",
+          "row2": "std$coding$$XMux$N$4$W$24",
+          "row3": "std$coding$$XMux$N$4$W$24",
+          "sx": "CordicShift",
+          "sy": "CordicShift"
+        },
+        "CordicShift": {},
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XMux$N$4$W$24": {
+          "check": "std$coding$$XIndexValid$N$4"
+        }
+      },
+      "lines": 67,
+      "samples": 5245
+    }
+  },
+  "Lane32": {
+    "both": {
+      "cost": {
+        "gates": {
+          "combinational": 327,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 327,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 327,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 327,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "bytes": "trial$coding$$mux$N$4$W$8",
+          "halves": "trial$coding$$mux$N$2$W$16",
+          "lane": "trial$coding$$one_hot_decode$N$4"
+        },
+        "trial$coding$$index_valid$N$2": {},
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$mux$N$2$W$16": {
+          "check": "trial$coding$$index_valid$N$2"
+        },
+        "trial$coding$$mux$N$4$W$8": {
+          "check": "trial$coding$$index_valid$N$4"
+        },
+        "trial$coding$$one_hot_decode$N$4": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 29,
+      "samples": 320
+    },
+    "decode": {
+      "cost": {
+        "gates": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "lane": "trial$coding$$one_hot_decode$N$4"
+        },
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$one_hot_decode$N$4": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 27,
+      "samples": 320
+    },
+    "explicit": {
+      "cost": {
+        "gates": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {}
+      },
+      "lines": 24,
+      "samples": 320
+    },
+    "mux": {
+      "cost": {
+        "gates": {
+          "combinational": 332,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 332,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 332,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 332,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "bytes": "trial$coding$$mux$N$4$W$8",
+          "halves": "trial$coding$$mux$N$2$W$16"
+        },
+        "trial$coding$$index_valid$N$2": {},
+        "trial$coding$$index_valid$N$4": {},
+        "trial$coding$$mux$N$2$W$16": {
+          "check": "trial$coding$$index_valid$N$2"
+        },
+        "trial$coding$$mux$N$4$W$8": {
+          "check": "trial$coding$$index_valid$N$4"
+        }
+      },
+      "lines": 28,
+      "samples": 320
+    },
+    "old-both": {
+      "cost": {
+        "gates": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "bytes": "std$coding$$XMux$N$4$W$8",
+          "halves": "std$coding$$XMux$N$2$W$16",
+          "lane": "std$coding$$XOneHotDecode$N$4"
+        },
+        "std$coding$$XIndexValid$N$2": {},
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XMux$N$2$W$16": {
+          "check": "std$coding$$XIndexValid$N$2"
+        },
+        "std$coding$$XMux$N$4$W$8": {
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XOneHotDecode$N$4": {
+          "addr": "std$coding$$XPad64$W$2",
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XPad64$W$2": {}
+      },
+      "lines": 29,
+      "samples": 320
+    },
+    "old-decode": {
+      "cost": {
+        "gates": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 311,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "lane": "std$coding$$XOneHotDecode$N$4"
+        },
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XOneHotDecode$N$4": {
+          "addr": "std$coding$$XPad64$W$2",
+          "check": "std$coding$$XIndexValid$N$4"
+        },
+        "std$coding$$XPad64$W$2": {}
+      },
+      "lines": 27,
+      "samples": 320
+    },
+    "old-mux": {
+      "cost": {
+        "gates": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 316,
+          "depth": 9,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Lane32": {
+          "bytes": "std$coding$$XMux$N$4$W$8",
+          "halves": "std$coding$$XMux$N$2$W$16"
+        },
+        "std$coding$$XIndexValid$N$2": {},
+        "std$coding$$XIndexValid$N$4": {},
+        "std$coding$$XMux$N$2$W$16": {
+          "check": "std$coding$$XIndexValid$N$2"
+        },
+        "std$coding$$XMux$N$4$W$8": {
+          "check": "std$coding$$XIndexValid$N$4"
+        }
+      },
+      "lines": 28,
+      "samples": 320
+    }
+  },
+  "Word1": {
+    "candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "trial$coding$$gray_to_binary$W$1",
+          "decode": "trial$coding$$one_hot_decode$N$1",
+          "enc": "trial$coding$$binary_to_gray$W$1",
+          "encode": "trial$coding$$one_hot_encode$N$1",
+          "pop": "trial$coding$$pop_count$W$1",
+          "stats": "trial$coding$$reduce$W$1",
+          "zeros": "trial$coding$$zero_count$W$1"
+        },
+        "trial$coding$$binary_to_gray$W$1": {},
+        "trial$coding$$count8": {},
+        "trial$coding$$gray_to_binary$W$1": {},
+        "trial$coding$$index_valid$N$1": {},
+        "trial$coding$$one_hot_decode$N$1": {
+          "check": "trial$coding$$index_valid$N$1"
+        },
+        "trial$coding$$one_hot_encode$N$1": {
+          "word": "trial$coding$$pad64$W$1"
+        },
+        "trial$coding$$pad64$W$1": {},
+        "trial$coding$$pop_count$W$1": {
+          "a": "trial$coding$$count8",
+          "b": "trial$coding$$count8",
+          "c": "trial$coding$$count8",
+          "d": "trial$coding$$count8",
+          "e": "trial$coding$$count8",
+          "f": "trial$coding$$count8",
+          "g": "trial$coding$$count8",
+          "h": "trial$coding$$count8",
+          "word": "trial$coding$$pad64$W$1"
+        },
+        "trial$coding$$reduce$W$1": {
+          "word": "trial$coding$$pad64$W$1"
+        },
+        "trial$coding$$zero_count$W$1": {
+          "word": "trial$coding$$pad64$W$1"
+        }
+      },
+      "lines": 31,
+      "samples": 4
+    },
+    "old": {
+      "cost": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "std$coding$$XGrayToBinary$W$1",
+          "decode": "std$coding$$XOneHotDecode$N$1",
+          "enc": "std$coding$$XBinaryToGray$W$1",
+          "encode": "std$coding$$XOneHotEncode$N$1",
+          "pop": "std$coding$$XPopCount$W$1",
+          "stats": "std$coding$$XReduce$W$1",
+          "zeros": "std$coding$$XZeroCount$W$1"
+        },
+        "std$coding$$XBinaryToGray$W$1": {},
+        "std$coding$$XCount8": {},
+        "std$coding$$XGrayToBinary$W$1": {},
+        "std$coding$$XIndexValid$N$1": {},
+        "std$coding$$XOneHotDecode$N$1": {
+          "addr": "std$coding$$XPad64$W$1",
+          "check": "std$coding$$XIndexValid$N$1"
+        },
+        "std$coding$$XOneHotEncode$N$1": {
+          "word": "std$coding$$XPad64$W$1"
+        },
+        "std$coding$$XPad64$W$1": {},
+        "std$coding$$XPopCount$W$1": {
+          "a": "std$coding$$XCount8",
+          "b": "std$coding$$XCount8",
+          "c": "std$coding$$XCount8",
+          "d": "std$coding$$XCount8",
+          "e": "std$coding$$XCount8",
+          "f": "std$coding$$XCount8",
+          "g": "std$coding$$XCount8",
+          "h": "std$coding$$XCount8",
+          "word": "std$coding$$XPad64$W$1"
+        },
+        "std$coding$$XReduce$W$1": {
+          "word": "std$coding$$XPad64$W$1"
+        },
+        "std$coding$$XZeroCount$W$1": {
+          "word": "std$coding$$XPad64$W$1"
+        }
+      },
+      "lines": 31,
+      "samples": 4
+    }
+  },
+  "Word17": {
+    "candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 420,
+          "depth": 22,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "trial$coding$$gray_to_binary$W$17",
+          "decode": "trial$coding$$one_hot_decode$N$17",
+          "enc": "trial$coding$$binary_to_gray$W$17",
+          "encode": "trial$coding$$one_hot_encode$N$17",
+          "pop": "trial$coding$$pop_count$W$17",
+          "stats": "trial$coding$$reduce$W$17",
+          "zeros": "trial$coding$$zero_count$W$17"
+        },
+        "trial$coding$$binary_to_gray$W$17": {},
+        "trial$coding$$count8": {},
+        "trial$coding$$gray_to_binary$W$17": {},
+        "trial$coding$$index_valid$N$17": {},
+        "trial$coding$$one_hot_decode$N$17": {
+          "check": "trial$coding$$index_valid$N$17"
+        },
+        "trial$coding$$one_hot_encode$N$17": {
+          "word": "trial$coding$$pad64$W$17"
+        },
+        "trial$coding$$pad64$W$17": {},
+        "trial$coding$$pop_count$W$17": {
+          "a": "trial$coding$$count8",
+          "b": "trial$coding$$count8",
+          "c": "trial$coding$$count8",
+          "d": "trial$coding$$count8",
+          "e": "trial$coding$$count8",
+          "f": "trial$coding$$count8",
+          "g": "trial$coding$$count8",
+          "h": "trial$coding$$count8",
+          "word": "trial$coding$$pad64$W$17"
+        },
+        "trial$coding$$reduce$W$17": {
+          "word": "trial$coding$$pad64$W$17"
+        },
+        "trial$coding$$zero_count$W$17": {
+          "word": "trial$coding$$pad64$W$17"
+        }
+      },
+      "lines": 31,
+      "samples": 132
+    },
+    "old": {
+      "cost": {
+        "gates": {
+          "combinational": 420,
+          "depth": 22,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 414,
+          "depth": 22,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "std$coding$$XGrayToBinary$W$17",
+          "decode": "std$coding$$XOneHotDecode$N$17",
+          "enc": "std$coding$$XBinaryToGray$W$17",
+          "encode": "std$coding$$XOneHotEncode$N$17",
+          "pop": "std$coding$$XPopCount$W$17",
+          "stats": "std$coding$$XReduce$W$17",
+          "zeros": "std$coding$$XZeroCount$W$17"
+        },
+        "std$coding$$XBinaryToGray$W$17": {},
+        "std$coding$$XCount8": {},
+        "std$coding$$XGrayToBinary$W$17": {},
+        "std$coding$$XIndexValid$N$17": {},
+        "std$coding$$XOneHotDecode$N$17": {
+          "addr": "std$coding$$XPad64$W$5",
+          "check": "std$coding$$XIndexValid$N$17"
+        },
+        "std$coding$$XOneHotEncode$N$17": {
+          "word": "std$coding$$XPad64$W$17"
+        },
+        "std$coding$$XPad64$W$17": {},
+        "std$coding$$XPad64$W$5": {},
+        "std$coding$$XPopCount$W$17": {
+          "a": "std$coding$$XCount8",
+          "b": "std$coding$$XCount8",
+          "c": "std$coding$$XCount8",
+          "d": "std$coding$$XCount8",
+          "e": "std$coding$$XCount8",
+          "f": "std$coding$$XCount8",
+          "g": "std$coding$$XCount8",
+          "h": "std$coding$$XCount8",
+          "word": "std$coding$$XPad64$W$17"
+        },
+        "std$coding$$XReduce$W$17": {
+          "word": "std$coding$$XPad64$W$17"
+        },
+        "std$coding$$XZeroCount$W$17": {
+          "word": "std$coding$$XPad64$W$17"
+        }
+      },
+      "lines": 31,
+      "samples": 132
+    }
+  },
+  "Word5": {
+    "candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 128,
+          "depth": 19,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "trial$coding$$gray_to_binary$W$5",
+          "decode": "trial$coding$$one_hot_decode$N$5",
+          "enc": "trial$coding$$binary_to_gray$W$5",
+          "encode": "trial$coding$$one_hot_encode$N$5",
+          "pop": "trial$coding$$pop_count$W$5",
+          "stats": "trial$coding$$reduce$W$5",
+          "zeros": "trial$coding$$zero_count$W$5"
+        },
+        "trial$coding$$binary_to_gray$W$5": {},
+        "trial$coding$$count8": {},
+        "trial$coding$$gray_to_binary$W$5": {},
+        "trial$coding$$index_valid$N$5": {},
+        "trial$coding$$one_hot_decode$N$5": {
+          "check": "trial$coding$$index_valid$N$5"
+        },
+        "trial$coding$$one_hot_encode$N$5": {
+          "word": "trial$coding$$pad64$W$5"
+        },
+        "trial$coding$$pad64$W$5": {},
+        "trial$coding$$pop_count$W$5": {
+          "a": "trial$coding$$count8",
+          "b": "trial$coding$$count8",
+          "c": "trial$coding$$count8",
+          "d": "trial$coding$$count8",
+          "e": "trial$coding$$count8",
+          "f": "trial$coding$$count8",
+          "g": "trial$coding$$count8",
+          "h": "trial$coding$$count8",
+          "word": "trial$coding$$pad64$W$5"
+        },
+        "trial$coding$$reduce$W$5": {
+          "word": "trial$coding$$pad64$W$5"
+        },
+        "trial$coding$$zero_count$W$5": {
+          "word": "trial$coding$$pad64$W$5"
+        }
+      },
+      "lines": 31,
+      "samples": 256
+    },
+    "old": {
+      "cost": {
+        "gates": {
+          "combinational": 128,
+          "depth": 19,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 19,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "std$coding$$XGrayToBinary$W$5",
+          "decode": "std$coding$$XOneHotDecode$N$5",
+          "enc": "std$coding$$XBinaryToGray$W$5",
+          "encode": "std$coding$$XOneHotEncode$N$5",
+          "pop": "std$coding$$XPopCount$W$5",
+          "stats": "std$coding$$XReduce$W$5",
+          "zeros": "std$coding$$XZeroCount$W$5"
+        },
+        "std$coding$$XBinaryToGray$W$5": {},
+        "std$coding$$XCount8": {},
+        "std$coding$$XGrayToBinary$W$5": {},
+        "std$coding$$XIndexValid$N$5": {},
+        "std$coding$$XOneHotDecode$N$5": {
+          "addr": "std$coding$$XPad64$W$3",
+          "check": "std$coding$$XIndexValid$N$5"
+        },
+        "std$coding$$XOneHotEncode$N$5": {
+          "word": "std$coding$$XPad64$W$5"
+        },
+        "std$coding$$XPad64$W$3": {},
+        "std$coding$$XPad64$W$5": {},
+        "std$coding$$XPopCount$W$5": {
+          "a": "std$coding$$XCount8",
+          "b": "std$coding$$XCount8",
+          "c": "std$coding$$XCount8",
+          "d": "std$coding$$XCount8",
+          "e": "std$coding$$XCount8",
+          "f": "std$coding$$XCount8",
+          "g": "std$coding$$XCount8",
+          "h": "std$coding$$XCount8",
+          "word": "std$coding$$XPad64$W$5"
+        },
+        "std$coding$$XReduce$W$5": {
+          "word": "std$coding$$XPad64$W$5"
+        },
+        "std$coding$$XZeroCount$W$5": {
+          "word": "std$coding$$XPad64$W$5"
+        }
+      },
+      "lines": 31,
+      "samples": 256
+    }
+  },
+  "Word64": {
+    "candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 1258,
+          "depth": 22,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "trial$coding$$gray_to_binary$W$64",
+          "decode": "trial$coding$$one_hot_decode$N$64",
+          "enc": "trial$coding$$binary_to_gray$W$64",
+          "encode": "trial$coding$$one_hot_encode$N$64",
+          "pop": "trial$coding$$pop_count$W$64",
+          "stats": "trial$coding$$reduce$W$64",
+          "zeros": "trial$coding$$zero_count$W$64"
+        },
+        "trial$coding$$binary_to_gray$W$64": {},
+        "trial$coding$$count8": {},
+        "trial$coding$$gray_to_binary$W$64": {},
+        "trial$coding$$index_valid$N$64": {},
+        "trial$coding$$one_hot_decode$N$64": {
+          "check": "trial$coding$$index_valid$N$64"
+        },
+        "trial$coding$$one_hot_encode$N$64": {
+          "word": "trial$coding$$pad64$W$64"
+        },
+        "trial$coding$$pad64$W$64": {},
+        "trial$coding$$pop_count$W$64": {
+          "a": "trial$coding$$count8",
+          "b": "trial$coding$$count8",
+          "c": "trial$coding$$count8",
+          "d": "trial$coding$$count8",
+          "e": "trial$coding$$count8",
+          "f": "trial$coding$$count8",
+          "g": "trial$coding$$count8",
+          "h": "trial$coding$$count8",
+          "word": "trial$coding$$pad64$W$64"
+        },
+        "trial$coding$$reduce$W$64": {
+          "word": "trial$coding$$pad64$W$64"
+        },
+        "trial$coding$$zero_count$W$64": {
+          "word": "trial$coding$$pad64$W$64"
+        }
+      },
+      "lines": 31,
+      "samples": 226
+    },
+    "old": {
+      "cost": {
+        "gates": {
+          "combinational": 1258,
+          "depth": 22,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 1334,
+          "depth": 26,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "std$coding$$XGrayToBinary$W$64",
+          "decode": "std$coding$$XOneHotDecode$N$64",
+          "enc": "std$coding$$XBinaryToGray$W$64",
+          "encode": "std$coding$$XOneHotEncode$N$64",
+          "pop": "std$coding$$XPopCount$W$64",
+          "stats": "std$coding$$XReduce$W$64",
+          "zeros": "std$coding$$XZeroCount$W$64"
+        },
+        "std$coding$$XBinaryToGray$W$64": {},
+        "std$coding$$XCount8": {},
+        "std$coding$$XGrayToBinary$W$64": {},
+        "std$coding$$XIndexValid$N$64": {},
+        "std$coding$$XOneHotDecode$N$64": {
+          "addr": "std$coding$$XPad64$W$6",
+          "check": "std$coding$$XIndexValid$N$64"
+        },
+        "std$coding$$XOneHotEncode$N$64": {
+          "word": "std$coding$$XPad64$W$64"
+        },
+        "std$coding$$XPad64$W$6": {},
+        "std$coding$$XPad64$W$64": {},
+        "std$coding$$XPopCount$W$64": {
+          "a": "std$coding$$XCount8",
+          "b": "std$coding$$XCount8",
+          "c": "std$coding$$XCount8",
+          "d": "std$coding$$XCount8",
+          "e": "std$coding$$XCount8",
+          "f": "std$coding$$XCount8",
+          "g": "std$coding$$XCount8",
+          "h": "std$coding$$XCount8",
+          "word": "std$coding$$XPad64$W$64"
+        },
+        "std$coding$$XReduce$W$64": {
+          "word": "std$coding$$XPad64$W$64"
+        },
+        "std$coding$$XZeroCount$W$64": {
+          "word": "std$coding$$XPad64$W$64"
+        }
+      },
+      "lines": 31,
+      "samples": 226
+    }
+  },
+  "Word8": {
+    "candidate": {
+      "cost": {
+        "gates": {
+          "combinational": 178,
+          "depth": 19,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "trial$coding$$gray_to_binary$W$8",
+          "decode": "trial$coding$$one_hot_decode$N$8",
+          "enc": "trial$coding$$binary_to_gray$W$8",
+          "encode": "trial$coding$$one_hot_encode$N$8",
+          "pop": "trial$coding$$pop_count$W$8",
+          "stats": "trial$coding$$reduce$W$8",
+          "zeros": "trial$coding$$zero_count$W$8"
+        },
+        "trial$coding$$binary_to_gray$W$8": {},
+        "trial$coding$$count8": {},
+        "trial$coding$$gray_to_binary$W$8": {},
+        "trial$coding$$index_valid$N$8": {},
+        "trial$coding$$one_hot_decode$N$8": {
+          "check": "trial$coding$$index_valid$N$8"
+        },
+        "trial$coding$$one_hot_encode$N$8": {
+          "word": "trial$coding$$pad64$W$8"
+        },
+        "trial$coding$$pad64$W$8": {},
+        "trial$coding$$pop_count$W$8": {
+          "a": "trial$coding$$count8",
+          "b": "trial$coding$$count8",
+          "c": "trial$coding$$count8",
+          "d": "trial$coding$$count8",
+          "e": "trial$coding$$count8",
+          "f": "trial$coding$$count8",
+          "g": "trial$coding$$count8",
+          "h": "trial$coding$$count8",
+          "word": "trial$coding$$pad64$W$8"
+        },
+        "trial$coding$$reduce$W$8": {
+          "word": "trial$coding$$pad64$W$8"
+        },
+        "trial$coding$$zero_count$W$8": {
+          "word": "trial$coding$$pad64$W$8"
+        }
+      },
+      "lines": 31,
+      "samples": 2048
+    },
+    "old": {
+      "cost": {
+        "gates": {
+          "combinational": 178,
+          "depth": 19,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 168,
+          "depth": 19,
+          "flops": 0
+        }
+      },
+      "graph": {
+        "Word": {
+          "dec": "std$coding$$XGrayToBinary$W$8",
+          "decode": "std$coding$$XOneHotDecode$N$8",
+          "enc": "std$coding$$XBinaryToGray$W$8",
+          "encode": "std$coding$$XOneHotEncode$N$8",
+          "pop": "std$coding$$XPopCount$W$8",
+          "stats": "std$coding$$XReduce$W$8",
+          "zeros": "std$coding$$XZeroCount$W$8"
+        },
+        "std$coding$$XBinaryToGray$W$8": {},
+        "std$coding$$XCount8": {},
+        "std$coding$$XGrayToBinary$W$8": {},
+        "std$coding$$XIndexValid$N$8": {},
+        "std$coding$$XOneHotDecode$N$8": {
+          "addr": "std$coding$$XPad64$W$3",
+          "check": "std$coding$$XIndexValid$N$8"
+        },
+        "std$coding$$XOneHotEncode$N$8": {
+          "word": "std$coding$$XPad64$W$8"
+        },
+        "std$coding$$XPad64$W$3": {},
+        "std$coding$$XPad64$W$8": {},
+        "std$coding$$XPopCount$W$8": {
+          "a": "std$coding$$XCount8",
+          "b": "std$coding$$XCount8",
+          "c": "std$coding$$XCount8",
+          "d": "std$coding$$XCount8",
+          "e": "std$coding$$XCount8",
+          "f": "std$coding$$XCount8",
+          "g": "std$coding$$XCount8",
+          "h": "std$coding$$XCount8",
+          "word": "std$coding$$XPad64$W$8"
+        },
+        "std$coding$$XReduce$W$8": {
+          "word": "std$coding$$XPad64$W$8"
+        },
+        "std$coding$$XZeroCount$W$8": {
+          "word": "std$coding$$XPad64$W$8"
+        }
+      },
+      "lines": 31,
+      "samples": 2048
+    }
+  }
+}
