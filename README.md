@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">编译与仿真</a> ·
+  <a href="#hardware-diff">硬件差异</a> ·
   <a href="#comparison">同题实测</a> ·
   <a href="docs/syntax.md">语法</a> ·
   <a href="stdlib/README.md">标准库</a> ·
@@ -189,6 +190,21 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，编译器会在[第 4 行的除号](examples/blink/compare/Blink.xdl#L4)报 `E_DIV`，避免悄悄改变闪烁频率。
 
+<a name="hardware-diff"></a>
+
+### 闪烁频率减半，硬件会变大吗？
+
+保持 50 MHz 输入，把闪烁频率从 2 Hz 改成 1 Hz。用同一个文件比较两组参数：
+
+```sh
+f=examples/blink/compare/Blink.xdl
+target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
+```
+
+报告显示 `register_bits: 25 -> 26 (+1)`。半周期从 12,500,000 拍变为 25,000,000 拍，`count` 从 24 位增到 25 位，`lit` 仍是 1 位。这是逻辑寄存器位数，实际器件占用要看综合与布局。
+
+用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比较两个工程，加 `--json` 供脚本读取。[多文件采样例](examples/sampling/README.md)把数组、载荷泛型、编译期列表和 `connect` 放在一起：只改一个叶模块，寄存器从 28 位减至 6 位，综合后的最长组合路径多一级。
+
 <a name="comparison"></a>
 
 ## 四种 HDL 实测：等待时间与硬件代价
@@ -245,6 +261,7 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 ## 接下来做什么
 
+- **接入已有工程**：用[外部 RTL 核对](docs/stage-120.md)验证现有 IP；用[寄存器表](docs/stage-123.md)同步生成 XDL、C/C++ 和 Rust 接口。
 - **处理补码**：用 [`sint[W]`](docs/stage-104.md) 让乘积传到比较和端口时保留符号。看[位置读出](examples/std/README.md#一个位置两路独立读取)怎样把同一个修正值分别交付给两个接收端。
 - **检查接线和时序行为**：用[来源检查](docs/stage-106.md)发现同宽错接，用[响应期限检查](docs/stage-109.md)重放反例。
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。

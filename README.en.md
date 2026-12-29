@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">Build and simulate</a> ·
+  <a href="#hardware-diff">Hardware diff</a> ·
   <a href="#comparison">Benchmarks</a> ·
   <a href="docs/syntax.md">Language reference</a> ·
   <a href="stdlib/README.md">Standard library</a> ·
@@ -189,6 +190,21 @@ For a quick simulation, lower just the input clock parameter to 12 Hz. The blink
 
 Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. The compiler reports `E_DIV` at the [division operator on line 4](examples/blink/compare/Blink.xdl#L4) rather than silently changing the blink rate.
 
+<a name="hardware-diff"></a>
+
+### Does a slower blink need more hardware?
+
+Keep the 50 MHz clock and change the blink rate from 2 Hz to 1 Hz. Compare both configurations without copying the source:
+
+```sh
+f=examples/blink/compare/Blink.xdl
+target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
+```
+
+The report shows `register_bits: 25 -> 26 (+1)`. A half-period now takes 25,000,000 cycles instead of 12,500,000. The counter grows from 24 bits to 25, while `lit` stays at one bit. These are logical register bits. Device utilization depends on synthesis and placement.
+
+Use [`xdl diff old.xdl new.xdl`](docs/stage-113.md) to compare two designs, or add `--json` for scripts. The [multi-file sampling example](examples/sampling/README.md) combines arrays, generic payloads, compile-time lists and `connect`. Changing one leaf cuts register bits from 28 to 6 at the cost of one extra logic level after synthesis.
+
 <a name="comparison"></a>
 
 ## Four HDLs: turnaround time and hardware cost
@@ -245,6 +261,7 @@ Of these four arbiter implementations, XDL used the fewest LUT4s and SpinalHDL h
 
 ## Where to go next
 
+- **Integrate existing designs:** [Check external RTL](docs/stage-120.md) against its model or [generate XDL, C/C++ and Rust interfaces](docs/stage-123.md) from a register map.
 - **Work with signed values:** Use [`sint[W]`](docs/stage-104.md) to preserve signedness across products, comparisons and ports. The [position readout](examples/std/README.md#一个位置两路独立读取) delivers each corrected value to two independent readers.
 - **Check wiring and timing behavior:** [Trace signal sources](docs/stage-106.md) to catch swapped wires of the same width, or [check a response deadline](docs/stage-109.md) and replay a counterexample.
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).

@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">編譯與模擬</a> ·
+  <a href="#hardware-diff">硬體差異</a> ·
   <a href="#comparison">同題實測</a> ·
   <a href="docs/syntax.md">語法</a> ·
   <a href="stdlib/README.md">標準函式庫</a> ·
@@ -189,6 +190,21 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 試著把測試指令中的 `12` 換成 `13`。這時半週期需要 3.25 個時脈週期，編譯器會在[第 4 行的除號](examples/blink/compare/Blink.xdl#L4)回報 `E_DIV`，避免取整後改變閃爍頻率。
 
+<a name="hardware-diff"></a>
+
+### 閃爍頻率減半，硬體會變大嗎？
+
+維持 50 MHz 輸入，將閃爍頻率從 2 Hz 改為 1 Hz。用同一個檔案比較兩組參數：
+
+```sh
+f=examples/blink/compare/Blink.xdl
+target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
+```
+
+報告顯示 `register_bits: 25 -> 26 (+1)`。半週期從 12,500,000 拍變成 25,000,000 拍，`count` 從 24 位元增加到 25 位元，`lit` 仍是 1 位元。這是邏輯暫存器的位元數，實際資源用量要看合成與佈局。
+
+用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比較兩個專案，加上 `--json` 方便程式讀取。[多檔案取樣範例](examples/sampling/README.md)結合陣列、泛型資料、編譯期串列和 `connect`：只改一個子模組，暫存器從 28 位元減為 6 位元，合成後最長的組合路徑多一級。
+
 <a name="comparison"></a>
 
 ## 四種 HDL 實測：等待時間與硬體成本
@@ -245,6 +261,7 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 ## 下一步
 
+- **整合既有專案**：用[外部 RTL 比對](docs/stage-120.md)驗證既有 IP；用[暫存器表](docs/stage-123.md)同步產生 XDL、C/C++ 與 Rust 介面。
 - **處理二補數**：用 [`sint[W]`](docs/stage-104.md) 在乘積比較和連接埠之間保留符號。參考[位置讀取範例](examples/std/README.md#一个位置两路独立读取)，將同一個修正值分別交給兩個接收端。
 - **檢查接線與時序行為**：用[來源檢查](docs/stage-106.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-109.md)重播反例。
 - **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
