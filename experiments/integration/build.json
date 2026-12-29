@@ -1,0 +1,25 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--release",
+    "--locked",
+    "--bin",
+    "xdl",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-j4"
+  ],
+  "commit": "2cebb527c6fe2b347924a168831f4a0ab1e355375deae6ae91d4ec19222c4739",
+  "flags": "-C target-feature=+crt-static --remap-path-prefix={root}=.",
+  "programs": {
+    "A": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168",
+    "B": "9ffbb5b2f0912298d7f2c5273d2b9906159e675b0ac8f5c94ddc5ad2619650ca"
+  },
+  "rust": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+  "sources": {
+    "A": "a4a0831fb84adf6dab93ef807b63bd7089e647180112fae37b626ff13fe8d7a8",
+    "B": "9b816bf6f53889a33a450d870dcc1bdb4304db3dc444e267159507742a973b6a"
+  }
+}
