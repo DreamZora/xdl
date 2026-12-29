@@ -9,6 +9,8 @@
 
 [实测报告](../../docs/stage-26-dsp.md) · [归档](results.json)
 
+复验时将这两份历史清单复制到临时目录，并从 1.0.0 固定修订还原原有的 `stdlib` 与 `examples`。请保留 Git 历史，使用下列入口。若将 FIR 或视频样例移到新工程，请显式提供 `experiments/stdlib` 中的试验库，尤其是 `XRoundEven` 及旧参数组合。
+
 从根目录用 Python 3.11+、Icarus、Yosys 和两份默认 Rust release 复测。
 
 ```sh

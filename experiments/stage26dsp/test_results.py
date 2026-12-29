@@ -4,11 +4,17 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
+from ..legacy_release import source
 from ..stage5.runner import edit
 from ..stage7d.measure import digest
 from ..stage8b.hardware.runner import TARGETS
 from .__main__ import fingerprint
 from .cases import HERE, ROOT, corpus, edits, fault_edit, graph
+
+
+def migrated_source(name, path):
+    relative = (HERE / name / path).resolve().relative_to(ROOT)
+    return source(relative)
 
 
 class Migration(TestCase):
@@ -40,7 +46,7 @@ class Migration(TestCase):
                 paths.update({f"{data.case.top}.{k}": v for k, v in children.items()})
                 self.assertEqual(case["paths"], paths)
                 for path, sha in case["sources"].items():
-                    src = HERE / name / path if migrated else ROOT / next(
+                    src = migrated_source(name, path) if migrated else ROOT / next(
                         f for f in data.sources if Path(f).name == path)
                     self.assertEqual(digest(src), sha)
                 self.assertEqual(set(case["hardware"]), set(TARGETS))
@@ -61,7 +67,7 @@ class Migration(TestCase):
                     src, old, new, expected = fault_edit(data, key, migrated)
                     self.assertEqual(expected, tuple(record["first"]))
                     self.assertEqual(src, Path(record["file"]).name)
-                    file = HERE / name / record["file"] if migrated else ROOT / next(
+                    file = migrated_source(name, record["file"]) if migrated else ROOT / next(
                         f for f in data.sources if Path(f).name == src)
                     self.assertEqual(record["source_sha256"], fingerprint(edit(file.read_text(), old, new)))
                     if migrated:

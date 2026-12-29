@@ -5,10 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 
 from xdl_tools.project import ProjectError, build, resolve
 from xdl_tools.project.manifest import library_flags
+from ..legacy_release import ROOT as V1
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest, version
@@ -96,15 +98,15 @@ def replay(work, cmd, data, migrated, fault=None):
 
 def exercise(data, compiler, migrated, tmp):
     if migrated:
-        unit = resolve(HERE / data.name / "xdl.toml", compiler=compiler)
-        work = tmp / unit.manifest.parent.relative_to(ROOT)
+        # Preserve manifest-relative paths and the original dependency closure.
+        work = tmp / HERE.relative_to(ROOT) / data.name
+        shutil.copytree(HERE / data.name, work)
+        shutil.copytree(V1 / "stdlib", tmp / "stdlib")
+        shutil.copytree(V1 / "examples", tmp / "examples")
+        manifest = work / "xdl.toml"
+        unit = resolve(manifest, compiler=compiler)
         libraries = unit.library_paths()
         cmd = [compiler, unit.source.name, *library_flags(libraries)]
-        for path in unit.files():
-            dest = tmp / path.relative_to(ROOT)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(path.read_bytes())
-        manifest = work / "xdl.toml"
         cold = build(manifest, compiler, write_lock=True, cache=tmp / "cache")
         errors = rejects(work, cmd, libraries)
     else:
