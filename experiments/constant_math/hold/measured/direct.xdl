@@ -1,0 +1,24 @@
+module classify[
+    SPAN: pos = 70, INTERVALS: pos = 10, LOW: pos = 9, HIGH: pos = 54
+](
+    in clk: clock, in rst: reset, in take: bit, in second: bit,
+    in readings: uint[2 * $bits(INTERVALS)],
+    out value: uint[$bits(INTERVALS)], out inside_band: bit
+) where LOW <= HIGH where HIGH <= SPAN {
+    const W = $bits(INTERVALS)
+    const STEP = SPAN / INTERVALS
+    const FIRST = $ceil_div(LOW, STEP)
+    const LAST = $floor_div(HIGH, STEP)
+    sync rising(clk) reset high(rst) {
+        reg sample_q: uint[W] = 0
+        reg pass_q: bit = 0
+
+        let sample = second ? slice(readings, 2 * W - 1, W) : slice(readings, W - 1, 0)
+        let hit = (sample >= FIRST) & (sample <= LAST)
+
+        next sample_q = take ? sample : sample_q
+        next pass_q = take ? hit : pass_q
+        drive value = sample_q
+        drive inside_band = pass_q
+    }
+}

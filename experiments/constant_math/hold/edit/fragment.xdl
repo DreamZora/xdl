@@ -1,0 +1,16 @@
+module fragment[WORD_BITS: pos = 32, BYTES: pos = 23](
+    in clk: clock, in rst: reset, in take: bit,
+    in beat: uint[3], out complete: bit, out tail: bit
+) {
+    const WHOLE = 5
+    const TOTAL = 6
+    sync rising(clk) reset high(rst) {
+        reg complete_q: bit = 0
+        reg tail_q: bit = 0
+
+        next complete_q = take ? (beat < WHOLE) : complete_q
+        next tail_q = take ? (beat == TOTAL - 1) : tail_q
+        drive complete = complete_q
+        drive tail = tail_q
+    }
+}
