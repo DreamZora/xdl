@@ -1,0 +1,13 @@
+version = 1
+module = "sensor"
+rtl = ["sensor.sv"]
+
+[pins]
+clk = "CK"
+rst = "CLEAR"
+take = "VALID"
+sample = "X"
+bottom = "Q"
+
+[parameters]
+TOP_BIT = "BITS - 1"
