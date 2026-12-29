@@ -1,0 +1,49 @@
+// Retain the downstream pins to distinguish APB effects from stalled AXI replies.
+module axi_panel(
+    in clk: clock, in rst: bit, in ready_in: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    out psel: bit, out penable: bit, out pwrite: bit, out paddr: uint[32],
+    out pwdata: uint[32], out pstrb: uint[4], out pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    in hw_version: uint[8], in set_pending: uint[12], in set_errors: uint[8],
+    out q_gain: uint[12], out q_pending: uint[12], out q_errors: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst bridge = apb_bridge(
+            clk = clk, rst = rst, awvalid = awvalid, awaddr = awaddr, awprot = awprot,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
+            arvalid = arvalid, araddr = araddr, arprot = arprot, rready = rready,
+            pready = dev.pready, pslverr = dev.pslverr, prdata = dev.prdata)
+        inst dev = apb_panel(
+            clk = clk, rst = rst, ready_in = ready_in,
+            psel = bridge.psel, penable = bridge.penable, paddr = bridge.paddr,
+            pwrite = bridge.pwrite, pwdata = bridge.pwdata, pstrb = bridge.pstrb,
+            pprot = bridge.pprot, hw_version = hw_version,
+            set_pending = set_pending, set_errors = set_errors)
+        drive awready = bridge.awready
+        drive wready = bridge.wready
+        drive bvalid = bridge.bvalid
+        drive bresp = bridge.bresp
+        drive arready = bridge.arready
+        drive rvalid = bridge.rvalid
+        drive rdata = bridge.rdata
+        drive rresp = bridge.rresp
+        drive psel = bridge.psel
+        drive penable = bridge.penable
+        drive paddr = bridge.paddr
+        drive pwrite = bridge.pwrite
+        drive pwdata = bridge.pwdata
+        drive pstrb = bridge.pstrb
+        drive pprot = bridge.pprot
+        drive pready = dev.pready
+        drive pslverr = dev.pslverr
+        drive prdata = dev.prdata
+        drive q_gain = dev.q_gain
+        drive q_pending = dev.q_pending
+        drive q_errors = dev.q_errors
+    }
+}

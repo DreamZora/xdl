@@ -1,0 +1,23 @@
+import io.apb
+
+// APB access phase to a 32-bit local port. Only req && ready is a transaction.
+// The selected bank drives ack, err and rdata; protection checks belong upstream.
+module apb_port(
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out req: bit, out wr: bit, out addr: uint[32], out wdata: uint[32], out wstrb: uint[4],
+    in ack: bit, in err: bit, in rdata: uint[32]
+) {
+    inst reply = apb.endpoint(
+        psel = psel, penable = penable, pwrite = pwrite,
+        ready_in = ack, fault = err, read_data = rdata)
+    drive req = psel & penable
+    drive wr = pwrite
+    drive addr = paddr
+    drive wdata = pwdata
+    drive wstrb = pstrb
+    drive pready = reply.pready
+    drive pslverr = reply.pslverr
+    drive prdata = reply.prdata
+}
