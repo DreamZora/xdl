@@ -89,7 +89,7 @@ def hardware(work, xdl, top, inputs, outputs, rows):
     return costs
 
 
-def score(work, compiler, form, width=None):
+def score(work, compiler, form, width=None, *, library=LIB):
     reuse = form == "reuse"
     if width is None:
         top, inputs, outputs = "loom", LOOM_IN, LOOM_OUT
@@ -105,7 +105,7 @@ def score(work, compiler, form, width=None):
                 == header, "changed interface or parameter constraints")
     command = [compiler, path, *options]
     if reuse:
-        command.extend(["--library-root", LIB])
+        command.extend(["--library-root", library])
 
     def xdl(*args):
         return run_xdl(work, *command, *args, notice=reuse)
@@ -116,7 +116,7 @@ def score(work, compiler, form, width=None):
     require(len(instances) == int(reuse) and len(definitions) == 1 + int(reuse), form)
     if reuse:
         child = definitions[next(iter(instances.values()))["definition"]]
-        require(child["parameters"] == params and child["source"] == str(LIB / "std/select_range.xdl"),
+        require(child["parameters"] == params and child["source"] == str(library / "std/select_range.xdl"),
                 child["source"])
         raw = json.loads(xdl("--emit", "map"))["definitions"][top]
         refs = {r for signal in raw["signals"].values() for v in signal.get("drivers", {}).values()

@@ -1,0 +1,90 @@
+{
+  "3/3/2": {
+    "v": {
+      "flops": 0,
+      "combinational": 12,
+      "depth": 3
+    },
+    "sv": {
+      "flops": 0,
+      "combinational": 12,
+      "depth": 3
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 12,
+      "depth": 3
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 12,
+      "depth": 3
+    }
+  },
+  "17/9/7": {
+    "v": {
+      "flops": 0,
+      "combinational": 97,
+      "depth": 7
+    },
+    "sv": {
+      "flops": 0,
+      "combinational": 97,
+      "depth": 7
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 97,
+      "depth": 7
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 96,
+      "depth": 7
+    }
+  },
+  "129/9/9": {
+    "v": {
+      "flops": 0,
+      "combinational": 563,
+      "depth": 10
+    },
+    "sv": {
+      "flops": 0,
+      "combinational": 563,
+      "depth": 10
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 563,
+      "depth": 10
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 563,
+      "depth": 10
+    }
+  },
+  "8/1/129": {
+    "v": {
+      "flops": 0,
+      "combinational": 135,
+      "depth": 9
+    },
+    "sv": {
+      "flops": 0,
+      "combinational": 135,
+      "depth": 9
+    },
+    "rtlil": {
+      "flops": 0,
+      "combinational": 135,
+      "depth": 9
+    },
+    "gates": {
+      "flops": 0,
+      "combinational": 135,
+      "depth": 9
+    }
+  }
+}

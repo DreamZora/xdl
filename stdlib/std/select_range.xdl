@@ -1,0 +1,33 @@
+// Read N consecutive bits. Bit 0 is the least significant bit.
+// Reject the whole range on a partial overrun. No state or write port.
+module select_range[W: pos = 8, N: pos = 3, K: pos = bits(W - 1)](
+    in data: uint[W], in offset: uint[K], out value: uint[N], out valid: bit
+) where N <= W
+  @verified(W == 8, N == 3, K == 3) {
+    const LAST = W - N
+    const LOW = bits(LAST)
+    if K < LOW {
+        let ok: bit = 1
+    } else {
+        // Each more significant bit either decides the comparison or
+        // carries the lower result. Preserve known decisions across X bits.
+        let limit: uint[LOW] = LAST
+        for i in LOW {
+            if i == 0 {
+                let lower[i]: bit = 0
+            } else {
+                let lower[i] = over[i - 1]
+            }
+            let b[i] = bit_at(offset, i)
+            let over[i] = bit_at(limit, i) ? (b[i] & lower[i]) : (b[i] | lower[i])
+        }
+        if K > LOW {
+            // Only the low bits need ordered comparison. Check excess bits in parallel.
+            let ok = (slice(offset, K - 1, LOW) == 0) & !over[LOW - 1]
+        } else {
+            let ok = !over[LOW - 1]
+        }
+    }
+    drive valid = ok
+    drive value = ok ? slice(shr(data, offset), N - 1, 0) : 0
+}

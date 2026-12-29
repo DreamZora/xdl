@@ -139,7 +139,8 @@ class Catalog(unittest.TestCase):
         result = json.loads(self.cli("check", "--std", "--json"))
         self.assertEqual(set(result["checked"]), {
             "std.flow.stored", "std.numeric.extend", "std.numeric.narrow",
-            "std.bits.mask_merge", "std.numeric.round_even", "std.queues.delay",
+            "std.bits.mask_merge", "std.bits.select_range",
+            "std.numeric.round_even", "std.queues.delay",
             "std.flow.skid", "std.flow.cut_ready", "std.queues.fifo", "std.queues.sync_fifo"})
         for private in ("fifo_pair", "fifo_ring"):
             err = self.cli("show", "--std", "std.queues."+private, failure=True)
