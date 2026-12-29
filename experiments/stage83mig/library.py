@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from xdl_tools.project import digest, encoded
 from ..stage75 import check_catalog, contracts, fingerprint, recheck, stored
@@ -44,7 +45,7 @@ def legacy_slot():
 
 def stored_reference(prior):
     """The old Trial index includes XMaskMerge even when only XStored is instantiated."""
-    root = ROOT / "stdlib"
+    root = V1 / "stdlib"
     sources = {str(p.relative_to(root)): digest(p) for p in (root / "trial").glob("*.xdl")}
     sources["trial.xdl"] = digest(root / "trial.xdl")
     sources["Slot.xdl"] = sha256(legacy_slot().encode()).hexdigest()
@@ -162,7 +163,7 @@ def exhaustive(programs, out):
             engine = "orc" if key == "orc" else "interpreter"
             kit = programs["compiler"] if key == "orc" else program
             source = kit.parent / "stdlib/trial" / (name + ".xdl")
-            require(digest(source) == digest(ROOT / "stdlib/trial" / source.name), "changed arithmetic")
+            require(digest(source) == digest(V1 / "stdlib/trial" / source.name), "changed arithmetic")
             log = out / f"{case}-{key}.jsonl"
             with log.open("xb") as stream:
                 subprocess.run([program, source, "-P", f"W={width}", "-P", param, "--batch-size", "256",

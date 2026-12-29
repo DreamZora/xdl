@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from xdl_tools.project import digest
 from ..stage75 import contracts, fingerprint as report_hash
@@ -11,7 +12,7 @@ from ..stage76 import PHASES, fingerprint
 from ..stage78.__main__ import SUITES
 from ..stage83build import RC1
 from ..stage83build.archive import audit as builds
-from . import EDITOR_SOURCES, HERE, MASK, RC2, ROOT, history, library_delta, read
+from . import EDITOR_SOURCES, HERE, MASK, RC2, history, library_delta, read
 from .library import UPDATED, WIDTH, reference, rows, stored_reference
 
 
@@ -38,7 +39,7 @@ def library(stamps):
     for name, path in UPDATED.items():
         artifact = HERE.parent / "stage78mask" / path
         prior["suites"][name] = dict(reference=digest(artifact), rows=len(read(artifact)["cases"]))
-    src = ROOT / "stdlib"
+    src = V1 / "stdlib"
     files = {str(p.relative_to(src)): digest(p) for glob in ("trial.xdl", "std/*.xdl", "trial/*.xdl",
                                                              "examples/*.xdl") for p in src.glob(glob)}
     prior["public"].update(kit=report_hash(files), headers=report_hash(contracts()))

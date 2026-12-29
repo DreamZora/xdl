@@ -6,11 +6,11 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT
 from xdl_tools.coverage import require
 from .. import stage75
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 STABLE = {
     "std.flow.XStored": [{"W": w} for w in range(1, 17)],
     "std.numeric.XExtend": [{"W": w, "E": 3} for w in (8, 16)],

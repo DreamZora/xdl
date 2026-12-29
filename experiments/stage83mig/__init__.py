@@ -2,6 +2,7 @@
 from pathlib import Path
 import subprocess
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from xdl_tools.project import digest
 from ..stage76 import fingerprint, inventory
@@ -28,7 +29,7 @@ def history():
 
 
 def old_and_new():
-    return (digest(HERE.parent / "stage78mask/before/XMaskMerge.xdl"), digest(ROOT / MASK))
+    return (digest(HERE.parent / "stage78mask/before/XMaskMerge.xdl"), digest(V1 / MASK))
 
 
 def library_delta(old, new):
@@ -37,7 +38,7 @@ def library_delta(old, new):
     key = MASK.removeprefix("stdlib/")
     require(first != second and old[key] == first and new == (old | {key: second}),
             "unexpected standard-library changes")
-    require(all(digest(ROOT / "stdlib" / k) == v for k, v in new.items()),
+    require(all(digest(V1 / "stdlib" / k) == v for k, v in new.items()),
             "working sources differ from the installed library")
     return dict(files=len(new), before=first, after=second)
 

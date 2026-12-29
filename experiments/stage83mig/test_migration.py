@@ -4,8 +4,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.project import ProjectError, digest
-from . import HERE, MASK, ROOT, library_delta, old_and_new, read
+from . import HERE, MASK, library_delta, old_and_new, read
 from .audit import cross
 from .library import rows, stored_reference
 from .migration import stale
@@ -41,7 +42,7 @@ class Migration(unittest.TestCase):
     def test_only_masked_merge(self):
         key = MASK.removeprefix("stdlib/")
         a, b = old_and_new()
-        old = {key: a, "std/bits.xdl": digest(ROOT / "stdlib/std/bits.xdl")}
+        old = {key: a, "std/bits.xdl": digest(V1 / "stdlib/std/bits.xdl")}
         new = old | {key: b}
         self.assertEqual(library_delta(old, new), dict(files=2, before=a, after=b))
         for other in (old, {key: b}, new | {"std/bits.xdl": a}, new | {"another": b}):

@@ -35,3 +35,9 @@ class Catalog(unittest.TestCase):
             (root / "stdlib/std/XPad64.xdl").write_text("// stale")
             with self.assertRaisesRegex(ValueError, "changed stdlib"):
                 files(root)
+
+    def test_neither_post_split_tree_can_replace_the_original_kit(self):
+        self.assertEqual(len(files(ROOT)), 14)
+        for root in (HERE.parents[1], HERE.parent):
+            with self.subTest(root=root), self.assertRaisesRegex(ValueError, "changed stdlib"):
+                files(root)
