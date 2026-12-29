@@ -1,0 +1,8 @@
+import std.bits
+
+module top[N: pos = 13](in data: uint[8], out tagged: uint[32]) {
+    inst masked = bits.mask_merge[W = 32 / (2 * 2)](
+        prior = 0, replacement = data, mask = $floor_div(N, 4))
+    inst labels = tag[P = $ceil_div(N, 4)](data = masked.merged)
+    drive tagged = labels.value
+}
