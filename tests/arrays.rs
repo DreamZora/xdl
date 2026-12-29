@@ -170,3 +170,42 @@ fn direct_fields_do_not_alias_generated_names() {
         "E_DUP",
     );
 }
+
+#[test]
+fn constant_and_variable_axes_can_alternate_with_large_unsigned_indices() {
+    let source = "module t(in x:Cube,in y:uint[65],out q:sint[4],out ok:bit) {
+        array Cube[2,3,2]:sint[4]
+        drive q=x[1][y][0]
+        drive ok=in_bounds(x,1,y,0)
+    }";
+    let d = compile("cube", source, &Values::new()).unwrap();
+    let mut sim = Interpreter::new(&d).unwrap();
+    #[cfg(feature = "llvm-orc")]
+    let build = Project::default()
+        .build(
+            &BTreeMap::from([("cube".into(), source.into())]),
+            "cube",
+            &Values::new(),
+        )
+        .unwrap();
+    #[cfg(feature = "llvm-orc")]
+    let compiled = build.simulation_plan().unwrap();
+    #[cfg(feature = "llvm-orc")]
+    let mut jit = compiled.orc().unwrap();
+    for (y, q, ok) in [
+        (0u128, 9u8, 1u8),
+        (1, 5, 1),
+        (2, 0, 1),
+        (3, 0, 0),
+        (1 << 64, 0, 0),
+    ] {
+        let inputs = Values::from([
+            ("x".into(), 0xA0B5C9FFFFFF_u64.into()),
+            ("y".into(), y.into()),
+        ]);
+        let expected = Values::from([("q".into(), q.into()), ("ok".into(), ok.into())]);
+        assert_eq!(sim.step(&inputs).unwrap().after, expected);
+        #[cfg(feature = "llvm-orc")]
+        assert_eq!(jit.step(&inputs).unwrap().after, expected);
+    }
+}
