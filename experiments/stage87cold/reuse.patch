@@ -1,0 +1,49 @@
+--- a/src/project.rs
++++ b/src/project.rs
+@@ -52,4 +52,8 @@
+ pub struct Project {
+     previous: Option<Build>,
++    // The checked design has effective parameters and selected source files.
++    // Retain the exact argument maps too, including unused library bindings.
++    overrides: Params,
++    bindings: BTreeMap<String, String>,
+ }
+
+@@ -417,4 +421,30 @@
+         let start = profile.as_ref().map(|_| Instant::now());
+         let old = self.previous.as_ref();
++        // The caller already read and checked the entire input snapshot.
++        // Do not index or traverse the same graph again for a fresh replay.
++        // Unsorted or duplicate constraint lists can always use the normal path.
++        if let Some(hit) = old.filter(|b| {
++            b.sources[&b.top].path == top_path
++                && self.overrides == *params
++                && self.bindings == *sources.libraries
++                && b.sources.len() + b.library_files.len() == sources.files.len()
++                && b.images.as_ref() == images
++                && b.external
++                    .iter()
++                    .map(|(p, t)| (p.as_str(), t.as_str()))
++                    .eq(files.iter().copied())
++                && b.source_files()
++                    .all(|(p, t)| sources.files.get(p).is_some_and(|text| text == t))
++        }) {
++            let mut result = hit.clone();
++            result.timing_rebound = false;
++            result.rebuilt.clear();
++            result.reused.clone_from(&hit.order);
++            if let (Some(times), Some(start)) = (profile, start) {
++                times.hardware = start.elapsed();
++                times.timing = Duration::ZERO;
++            }
++            return Ok(result);
++        }
+         let mut next = Build {
+             images: old
+@@ -476,4 +506,6 @@
+             )
+         };
++        self.overrides.clone_from(params);
++        self.bindings.clone_from(sources.libraries);
+         self.previous = Some(result.clone());
+         Ok(result)
