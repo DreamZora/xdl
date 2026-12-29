@@ -1,6 +1,6 @@
 # 第 92 阶段 · 标准库候选兼容性与组合执行
 
-固定旧根 `601edc18:stdlib` 和[候选根](../experiments/stage92/candidate/) `9f303f4d:experiments/stage92/candidate`。本次核对三个组件同时接入时的行为，单项收录由各自工程证据决定。完整修订、程序摘要、锁、来源和逐项结果见[归档](../experiments/stage92/integration/results.json)。
+固定旧根 `601edc18:stdlib` 和[候选根](../experiments/stage92/candidate/) `9f303f4d:experiments/stage92/candidate`。首轮核对三个组件同时接入时的行为，单项收录由各自工程证据决定。完整修订、程序摘要、锁、来源和逐项结果见[冻结候选归档](../experiments/stage92/integration/results.json)和[新掩码归档](../experiments/stage92/integration/adoption.json)。
 
 **旧工程无需修改调用代码。** 使用 `std.numeric` 的工程若采用本轮候选，需要更新依赖锁。回退时同时恢复旧库和旧锁。仅扩充同一逻辑库的索引也会改变锁和构建缓存键。
 
@@ -31,9 +31,23 @@
 - 令 `F = W = 10` 和 `N = 0` 分别触发 `E_CONSTRAINT` 和 `E_PARAM`，恢复原请求无需重建。把 `valid_in` 错接到同宽 `advance` 时，前 7 行相同，第 8 行沿后 `valid_out` 应为 0、实际为 1，报 `E_MISMATCH`。这里由执行预期识别故障。修复后只重建顶层。
 - `(129,3,1)` 的 64 行在两版解释器均通过。ORC 在 `Blend.rnd` 明确拒绝超过 128 位。普通版显式请求 ORC 则在 `Blend` 提示缺少构建特性。两次均为 `E_TARGET`、空轨迹，重新请求解释才有结果。拒绝仅计入保护检查。
 
+## 收录前后分开核对
+
+相对冻结候选，收录版只替换 `std/XMaskMerge.xdl`，对应[逐位选择与向量实现](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)。测试按路径和摘要逐项核验整个待测根，拒绝误用原掩码。组合测试通过临时符号链接读取待测根，保持导出文件内的路径稳定。另直接传入待测根的绝对路径，核对两版程序的 netmap 所列 8 份库来源、顶层源码、签名和波形。升级和回退仍在隔离工程中复制来源并原地切换。
+
+原先 6 个参数点的观察值、诊断、宽值重试和复用范围均保持一致。掩码结构与来源发生变化，分别保留两版组合产物摘要。在相同编译器下，新旧根的 `LimitStage` 产物仍一致。编译器修订 `8896eae0` 为其 `slot.data_in` 拼接添加了显式 9 位转换，跨构建时 SV 文本及其 netmap 列号成对变化。复测只接受两份档案中实际记录的配对，混用一新一旧会失败。
+
+增加三组 `F=3, N=1` 的位宽编辑，检查选择树的最后一位与进入向量实现的第一位。两版程序各自用解释器完成 9 × 64 行常规轨迹，再单独重放 129 位输入。显式 ORC 完成其中 7 × 64 行。两次新增拒绝都发生在 `Blend.pipe`。当前 `XDelay` 拼接含有效位的旧状态与新输入，中间值宽度为 `(B+1) × (N+1)`。仅查看输入位宽不足以判断 ORC 是否可执行。
+
+| 输入 W | 掩码 B | 选择方式 | 延迟拼接宽度 | 显式 ORC |
+| ---: | ---: | --- | ---: | --- |
+| 65 | 63 | 逐位选择 | 128 | 64 行通过 |
+| 66 | 64 | 逐位选择 | 130 | `E_TARGET`，空轨迹，显式解释重试通过 |
+| 67 | 65 | 向量逻辑 | 132 | `E_TARGET`，空轨迹，显式解释重试通过 |
+
 ## 旧工程的等待时间
 
-[计时脚本](../experiments/stage92/integration/measure.py) 使用 Linux 默认构建的 V1 会话，`emit=[]`，普通解释，成功请求都查相同的 10 行激励。新进程从创建前开始，常驻从发送请求前开始，均计到读回、解析和校验。常驻先用一次不计时的正确请求预热，然后循环原样重放、将 `clipped` 写成 `clopped`、恢复并更换注释。分别检查计划复用、第 18 行第 15 列的 `E_NAME` 和仅重建顶层。每种操作每根各 101 次，轮换顺序。无清空系统文件缓存或独占 CPU 的安排。
+[计时脚本](../experiments/stage92/integration/measure.py) 使用冻结候选与 Linux 默认构建的 V1 会话，`emit=[]`，普通解释，成功请求都查相同的 10 行激励。新进程从创建前开始，常驻从发送请求前开始，均计到读回、解析和校验。常驻先用一次不计时的正确请求预热，然后循环原样重放、将 `clipped` 写成 `clopped`、恢复并更换注释。分别检查计划复用、第 18 行第 15 列的 `E_NAME` 和仅重建顶层。每种操作每根各 101 次，轮换顺序。保留系统文件缓存，与其他任务共用 CPU。
 
 [预跑](../experiments/stage92/integration/pilot.json) 的旧根和候选原样重放中位为 167.15 和 190.34 µs，相差 23.19 µs。预跑的目录名不等长。后续[第一窗](../experiments/stage92/integration/latency.json)和[第二窗](../experiments/stage92/integration/repeat.json)连续采集，用等长目录名。旧根副本与旧根内容一致。独立键对照只在临时目录恢复旧 `numeric.xdl`，将 758 字节的 `XRoundEven.xdl` 改由未导入的 `std.rounding` 索引，所有新增源文件仍在。
 
@@ -59,9 +73,10 @@ python3 -m unittest experiments.stage92.integration.test_integration
 CARGO_TARGET_DIR=target/stage92/default cargo build --locked --release --bin xdl
 CARGO_TARGET_DIR=target/stage92/orc cargo build --locked --release --features llvm-orc --bin xdl
 python3 -m experiments.stage92.integration
+python3 -m experiments.stage92.integration --library-root stdlib
 python3 -m experiments.stage92.integration.measure
 python3 -m experiments.stage92.integration.measure --read experiments/stage92/integration/repeat.json
 python3 -m experiments.stage92.integration.measure --out target/stage92/other.json
 ```
 
-联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对候选与冻结的全部 XDL 路径和摘要，再在临时目录运行。只有待验根与整组三项一致时才可改传 `--library-root stdlib`。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
+联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--library-root stdlib` 选择含新掩码的实际库根，需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
