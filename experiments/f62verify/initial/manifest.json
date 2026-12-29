@@ -1,0 +1,13 @@
+{
+  "files": {
+    "controls.json.gz": "5064f8225ce4dd0e527311463354dd78aef3aa9f5909f6ca8644e7c9f3ff7e86",
+    "mixed.json.gz": "76af12a37595082f66e663ad2c2f6ea9d50b8e716998115674982879f9975958"
+  },
+  "programs": {
+    "base": "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09",
+    "fast": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+    "llvm": "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66",
+    "repeat": "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09"
+  },
+  "version": "1.0.1"
+}
