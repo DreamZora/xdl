@@ -1,0 +1,8 @@
+{"inputs": {"clk": 0, "rst": 1, "apply": 1, "a": 255, "ax": 0, "b": 255, "bx": 0, "store": 0}}
+{"inputs": {"clk": 1, "rst": 1, "apply": 1, "a": 255, "ax": 0, "b": 255, "bx": 0, "store": 0}}
+{"inputs": {"clk": 0, "rst": 0, "apply": 1, "a": 170, "ax": 0, "b": 255, "bx": 0, "store": 0}}
+{"inputs": {"clk": 1, "rst": 0, "apply": 1, "a": 170, "ax": 0, "b": 255, "bx": 0, "store": 0}}
+{"inputs": {"clk": 0, "rst": 0, "apply": 1, "a": 170, "ax": 0, "b": 0, "bx": 255, "store": 0}}
+{"inputs": {"clk": 1, "rst": 0, "apply": 1, "a": 170, "ax": 0, "b": 0, "bx": 255, "store": 0}}
+{"inputs": {"clk": 0, "rst": 0, "apply": 1, "a": 255, "ax": 0, "b": 0, "bx": 255, "store": 0}}
+{"inputs": {"clk": 1, "rst": 0, "apply": 1, "a": 255, "ax": 0, "b": 0, "bx": 255, "store": 0}}

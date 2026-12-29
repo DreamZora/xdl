@@ -1,0 +1,10 @@
+import std.bits as bit_ops
+
+module Unit[W: pos = 8](
+    in prior: uint[W], in replacement: uint[W], in mask: uint[W],
+    out merged: uint[W], out changed: bit
+) {
+    inst unit = bit_ops.mask_merge[W = W](prior = prior, replacement = replacement, mask = mask)
+    drive merged = unit.merged
+    drive changed = unit.changed
+}

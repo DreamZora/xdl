@@ -1,0 +1,237 @@
+{
+  "PatchRegister": {
+    "observations": 722,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ],
+    "per_format": {
+      "proofs": 6,
+      "cells": {
+        "generic": {
+          "luts": 0,
+          "enables": 8
+        },
+        "generic_dff": {
+          "luts": 0,
+          "enables": 0
+        },
+        "lut": {
+          "luts": 19,
+          "enables": 8
+        },
+        "lut_dff": {
+          "luts": 19,
+          "enables": 0
+        },
+        "lut_mux": {
+          "luts": 0,
+          "enables": 8
+        },
+        "lut_both": {
+          "luts": 0,
+          "enables": 0
+        }
+      },
+      "differences": {
+        "raw": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        },
+        "generic": {
+          "events": 280,
+          "bit_errors": {
+            "invented": 736
+          },
+          "pins": {
+            "word": {
+              "first": 8,
+              "expected": "1x1x1x1x",
+              "observed": "10101010",
+              "events": 270,
+              "bits": 706
+            },
+            "changed": {
+              "first": 46,
+              "expected": "x",
+              "observed": "0",
+              "events": 30,
+              "bits": 30
+            }
+          }
+        },
+        "generic_dff": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        },
+        "lut": {
+          "events": 320,
+          "bit_errors": {
+            "lost": 120,
+            "invented": 712
+          },
+          "pins": {
+            "changed": {
+              "first": 6,
+              "expected": "0",
+              "observed": "x",
+              "events": 126,
+              "bits": 126
+            },
+            "word": {
+              "first": 8,
+              "expected": "1x1x1x1x",
+              "observed": "10101010",
+              "events": 270,
+              "bits": 706
+            }
+          }
+        },
+        "lut_dff": {
+          "events": 166,
+          "bit_errors": {
+            "lost": 182
+          },
+          "pins": {
+            "changed": {
+              "first": 6,
+              "expected": "0",
+              "observed": "x",
+              "events": 136,
+              "bits": 136
+            },
+            "word": {
+              "first": 472,
+              "expected": "1001000x",
+              "observed": "x0xx00xx",
+              "events": 38,
+              "bits": 46
+            }
+          }
+        },
+        "lut_mux": {
+          "events": 280,
+          "bit_errors": {
+            "invented": 736
+          },
+          "pins": {
+            "word": {
+              "first": 8,
+              "expected": "1x1x1x1x",
+              "observed": "10101010",
+              "events": 270,
+              "bits": 706
+            },
+            "changed": {
+              "first": 46,
+              "expected": "x",
+              "observed": "0",
+              "events": 30,
+              "bits": 30
+            }
+          }
+        },
+        "lut_both": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        }
+      }
+    }
+  },
+  "Unit": {
+    "observations": 571,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ],
+    "per_format": {
+      "proofs": 4,
+      "cells": {
+        "generic": {
+          "luts": 0,
+          "enables": 0
+        },
+        "lut": {
+          "luts": 18,
+          "enables": 0
+        },
+        "lut_dff": {
+          "luts": 18,
+          "enables": 0
+        },
+        "lut_mux": {
+          "luts": 0,
+          "enables": 0
+        }
+      },
+      "differences": {
+        "raw": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        },
+        "generic": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        },
+        "lut": {
+          "events": 273,
+          "bit_errors": {
+            "lost": 732
+          },
+          "pins": {
+            "merged": {
+              "first": 3,
+              "expected": "00000000",
+              "observed": "xxxxxxxx",
+              "events": 235,
+              "bits": 587
+            },
+            "changed": {
+              "first": 3,
+              "expected": "0",
+              "observed": "x",
+              "events": 145,
+              "bits": 145
+            }
+          }
+        },
+        "lut_dff": {
+          "events": 273,
+          "bit_errors": {
+            "lost": 732
+          },
+          "pins": {
+            "merged": {
+              "first": 3,
+              "expected": "00000000",
+              "observed": "xxxxxxxx",
+              "events": 235,
+              "bits": 587
+            },
+            "changed": {
+              "first": 3,
+              "expected": "0",
+              "observed": "x",
+              "events": 145,
+              "bits": 145
+            }
+          }
+        },
+        "lut_mux": {
+          "events": 0,
+          "bit_errors": {},
+          "pins": {}
+        }
+      }
+    }
+  }
+}
