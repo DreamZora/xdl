@@ -1,8 +1,12 @@
 # XDL 后续工作计划
 
+## 1.0.1 的交付与复核
+
+[本版](1.0.1.md)在同一轮处理正式库、反馈延迟和 RAM 验证。先将试用内容移入显式实验目录，修复 [F54](f54-fix.md)，再用冻结安装包核对[升级与回退](patch-migration.md)、[六配置](patch-matrix.md)及[四类系统](patch-systems.md)。器件主验固定为使用原始模型的 [HX1K](verified-ram.md) 和 [HX8K](verified-system.md)。带缺失原语的器件只留作外部对照。最后在独立窗口逐项复核 [F62](f62-final.md)，按[同版验收记录](../experiments/patch_release/README.md)检查程序和配套材料。
+
 ## 从 1.0 候选到正式版
 
-**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0) 已在私有仓库正式发行。** [安装与六项验收](1.0.md)对应冻结修订 `3739ef93`。四个附件均已[回下载验证](1.0.md#发布与回读)。短请求性能风险见 [F62](language-feedback.md#f62-首次创建仿真计划的短请求尾延迟)。[复核工具和记录](../experiments/release/README.md)后续提交到主分支。详见[标准库参数合同](1.0-stdlib.md)、[系统覆盖边界](1.0-systems.md)、[反馈处理结果](feedback-results.md)和[迁移方法](1.0-migration.md)。
+**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0) 已在私有仓库正式发行。** [安装与六项验收](1.0.md)对应冻结修订 `3739ef93`。四个附件均已[回下载验证](1.0.md#发布与回读)。该版本的短请求性能风险见 [F62](language-feedback.md#f62-首次创建仿真计划的短请求尾延迟)。[复核工具和记录](../experiments/release/README.md)后续提交到主分支。详见[标准库参数合同](1.0-stdlib.md)、[系统覆盖边界](1.0-systems.md)、[反馈处理结果](feedback-results.md)和[迁移方法](1.0-migration.md)。
 
 ## 1.0 正式发行执行顺序
 

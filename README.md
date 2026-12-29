@@ -2,9 +2,9 @@
 
 XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择 **`next` 具名方程**，把“下一拍变成什么”和“输出连接到哪里”写成两类明确的定义。
 
-**[1.0.1 标准库](stdlib/README.md)** 只含三个正式组件。试用组件移至 [experiments/stdlib](experiments/stdlib/README.md)，需显式选用。升级前请检查 [XExtend 与 XNarrow 的参数及旧锁](experiments/patchkit/CHANGES.md)。性能问题按[实际操作和等待时间](docs/f62-verification.md)记录，RAM 使用[原始可执行数字模型](docs/verified-ram.md)。
+**[XDL 1.0.1](https://github.com/DreamZora/xdl/releases/tag/v1.0.1)** 提供 Linux x86-64 静态程序、标准库、用户库与扩展示例。仅向现有私有仓库成员发行，见[使用范围](RIGHTS.md)。按[下载与验收](docs/1.0.1.md)核对附件，然后从包内 START.md 开始。也可[从源码构建](#rust-快速开始)。
 
-**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0)** 提供 Linux x86-64 静态程序、标准库、用户库与扩展示例。仅向现有私有仓库成员发行，见[使用范围](RIGHTS.md)。见[下载与验收](docs/1.0.md)。解包后从 START.md 开始，也可[从源码构建](#rust-快速开始)。[兼容清单](experiments/release/LIBRARIES.md)、[支持范围](experiments/release/SUPPORT.md)、[升级与回退](experiments/release/CHANGES.md)和[路线图](docs/roadmap.md#10-正式发行执行顺序)分别列出边界和复测要求。
+**升级前请检查 [XExtend 和 XNarrow 的默认位宽及旧锁](docs/patch-migration.md)。** [正式标准库](stdlib/README.md)只含三个组件。试用组件移至 [experiments/stdlib](experiments/stdlib/README.md)，需显式选用。[性能报告](docs/f62-final.md)逐项列出等待时间。硬 RAM 采用 [HX1K 双块与双域](docs/verified-ram.md)和 [HX8K 固件启动](docs/verified-system.md)的原始可执行模型。另见[支持范围](experiments/patchkit/SUPPORT.md)、[复验命令](experiments/patch_release/README.md)、[路线图](docs/roadmap.md)及[旧版 1.0.0](docs/1.0.md)。
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
