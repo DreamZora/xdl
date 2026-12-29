@@ -247,6 +247,19 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 3. **找到最早的偏差。** 从真实入口追踪到解析、检查、展开、优化、输出或仿真中最先出错的阶段。在负责该行为的地方修复，保留回归用例。不要靠修改快照或放宽检查掩盖差异。
 4. **用证据交接。** 说明改动、实际运行的命令与结果、未覆盖的路径和仍有风险的假设。长日志单独保留，摘要给出最小复现和首个差异。
 
+## Git 提交规范
+
+每次提交都使用双语消息。第一行用英文，按 `type(scope): summary` 格式概括改动。标题后空一行，正文先写中文说明，再空一行写对应的英文说明。两种语言都要说明改了什么、为什么改，内容保持一致。
+
+```text
+docs(agents): require bilingual Git commit messages
+
+统一提交消息格式，方便中英文读者追溯变更。标题用英文，正文先中文、后英文。
+
+Standardize commit messages so Chinese and English readers can trace changes.
+Use an English subject, then explain the change in Chinese followed by English.
+```
+
 ## 修改语言或工具链时
 
 - 分清展开期常量、类型、硬件信号和有状态实例。检查参数边界、特化复用与状态隔离。让展开所读的外部输入可追踪。
