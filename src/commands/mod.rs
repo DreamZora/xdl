@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    vendor => "Install locked XDL sources offline or explicitly fetch Git commits",
 }
