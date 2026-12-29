@@ -1,0 +1,18 @@
+import trial.flow
+
+module combine[A: pos = 9, B: pos = 5](
+    in clk: clock, in rst: bit, sink a: Left, sink b: Right, source dst: Both
+) {
+    interface Left { out valid: bit, out data: uint[A], in ready: bit }
+    interface Right { out valid: bit, out data: uint[B], in ready: bit }
+    interface Both { out valid: bit, out data: uint[A + B], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst pair = flow.join[A = A, B = B](
+            clk = clk, rst = rst, valid_a = a.valid, data_a = a.data,
+            valid_b = b.valid, data_b = b.data, ready_out = dst.ready)
+        drive a.ready = pair.ready_a
+        drive b.ready = pair.ready_b
+        drive dst.valid = pair.valid_out
+        drive dst.data = pair.data_out
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "steps": 512,
+  "manual/dispatch_links.xdl": {
+    "sv": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "v": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    }
+  },
+  "dispatch_links.xdl": {
+    "sv": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "v": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 33,
+      "combinational": 84,
+      "depth": 8
+    }
+  },
+  "swapped": "sample 1 phase=after signal=left_ready expected=1 actual=0"
+}

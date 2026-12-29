@@ -1,0 +1,117 @@
+{
+  "initial": {
+    "rebuilt": [
+      "trial$flow$$merge$W$8",
+      "trial$flow$$join$A$9$B$5",
+      "std$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": []
+  },
+  "steady": {
+    "rebuilt": [],
+    "reused": [
+      "trial$flow$$merge$W$8",
+      "trial$flow$$join$A$9$B$5",
+      "std$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "notes": []
+  },
+  "join": {
+    "rebuilt": [
+      "trial$flow$$join$A$9$B$5",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$flow$$merge$W$8",
+      "std$flow$$broadcast$N$2$W$14"
+    ],
+    "notes": []
+  },
+  "undo_join": {
+    "rebuilt": [
+      "trial$flow$$join$A$9$B$5",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$flow$$merge$W$8",
+      "std$flow$$broadcast$N$2$W$14"
+    ],
+    "notes": []
+  },
+  "merge": {
+    "rebuilt": [
+      "trial$flow$$merge$W$8",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$flow$$join$A$9$B$5",
+      "std$flow$$broadcast$N$2$W$14"
+    ],
+    "notes": []
+  },
+  "undo_merge": {
+    "rebuilt": [
+      "trial$flow$$merge$W$8",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$flow$$join$A$9$B$5",
+      "std$flow$$broadcast$N$2$W$14"
+    ],
+    "notes": []
+  },
+  "unverified": {
+    "rebuilt": [
+      "trial$flow$$merge$W$7",
+      "trial$flow$$join$A$8$B$5",
+      "std$flow$$broadcast$N$2$W$13",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": [
+      "N_UNVERIFIED_PARAMS",
+      "N_UNVERIFIED_PARAMS",
+      "N_UNVERIFIED_PARAMS"
+    ]
+  },
+  "width_mismatch": {
+    "code": "E_TYPE",
+    "at": {
+      "column": 63,
+      "end_column": 69,
+      "file": "dispatch.xdl",
+      "line": 15
+    }
+  },
+  "zero": {
+    "code": "E_PARAM",
+    "at": {
+      "column": 13,
+      "end_column": 14,
+      "file": "lib/trial/join.xdl",
+      "line": 3
+    }
+  },
+  "missing": {
+    "code": "E_IMPORT",
+    "at": {
+      "column": 8,
+      "end_column": 18,
+      "file": "dispatch.xdl",
+      "line": 1
+    }
+  },
+  "restored": {
+    "rebuilt": [
+      "trial$flow$$merge$W$8",
+      "trial$flow$$join$A$9$B$5",
+      "std$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": []
+  }
+}

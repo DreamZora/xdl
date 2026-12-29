@@ -1,0 +1,21 @@
+module dispatch_links[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit,
+    sink left: Command, sink right: Command, sink arg: Argument,
+    source unit: Record, source log: Record
+) {
+    interface Command { out valid: bit, out data: uint[W], in ready: bit }
+    interface Argument { out valid: bit, out data: uint[P], in ready: bit }
+    interface Record { out valid: bit, out data: uint[W + P + 1], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst select_cmd = with_source[W = W](clk = clk, rst = rst)
+        inst add_arg = combine[A = W + 1, B = P](clk = clk, rst = rst)
+        inst send_both = publish[W = W + P + 1](clk = clk, rst = rst)
+        connect left -> select_cmd.a
+        connect right -> select_cmd.b
+        connect select_cmd.dst -> add_arg.a
+        connect arg -> add_arg.b
+        connect add_arg.dst -> send_both.src
+        connect send_both.first -> unit
+        connect send_both.second -> log
+    }
+}

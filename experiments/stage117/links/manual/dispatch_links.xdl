@@ -1,0 +1,27 @@
+module dispatch_links[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit,
+    sink left: Command, sink right: Command, sink arg: Argument,
+    source unit: Record, source log: Record
+) {
+    interface Command { out valid: bit, out data: uint[W], in ready: bit }
+    interface Argument { out valid: bit, out data: uint[P], in ready: bit }
+    interface Record { out valid: bit, out data: uint[W + P + 1], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst select_cmd = with_source[W = W](
+            clk = clk, rst = rst, a.valid = left.valid, a.data = left.data,
+            b.valid = right.valid, b.data = right.data, dst.ready = add_arg.a.ready)
+        inst add_arg = combine[A = W + 1, B = P](
+            clk = clk, rst = rst, a.valid = select_cmd.dst.valid, a.data = select_cmd.dst.data,
+            b.valid = arg.valid, b.data = arg.data, dst.ready = send_both.src.ready)
+        inst send_both = publish[W = W + P + 1](
+            clk = clk, rst = rst, src.valid = add_arg.dst.valid, src.data = add_arg.dst.data,
+            first.ready = unit.ready, second.ready = log.ready)
+        drive left.ready = select_cmd.a.ready
+        drive right.ready = select_cmd.b.ready
+        drive arg.ready = add_arg.b.ready
+        drive unit.valid = send_both.first.valid
+        drive unit.data = send_both.first.data
+        drive log.valid = send_both.second.valid
+        drive log.data = send_both.second.data
+    }
+}

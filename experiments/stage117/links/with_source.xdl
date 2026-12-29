@@ -1,0 +1,18 @@
+import trial.flow
+
+// Preserve the historical control pin on idle; add the source tag above the command.
+module with_source[W: pos = 8](
+    in clk: clock, in rst: bit, sink a: Word, sink b: Word, source dst: Tagged
+) {
+    interface Word { out valid: bit, out data: uint[W], in ready: bit }
+    interface Tagged { out valid: bit, out data: uint[W + 1], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst select_word = flow.merge[W = W](
+            clk = clk, rst = rst, valid_a = a.valid, data_a = a.data,
+            valid_b = b.valid, data_b = b.data, ready_out = dst.ready)
+        drive a.ready = select_word.ready_a
+        drive b.ready = select_word.ready_b & b.valid
+        drive dst.valid = select_word.valid_out
+        drive dst.data = cat(select_word.source_b, select_word.data_out)
+    }
+}

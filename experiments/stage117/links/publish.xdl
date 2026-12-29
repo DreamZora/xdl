@@ -1,0 +1,17 @@
+import std.flow
+
+module publish[W: pos = 14](
+    in clk: clock, in rst: bit, sink src: Word, source first: Word, source second: Word
+) {
+    interface Word { out valid: bit, out data: uint[W], in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst copies = flow.broadcast[N = 2, W = W](
+            clk = clk, rst = rst, valid_in = src.valid, data_in = src.data,
+            ready_out = cat(second.ready, first.ready))
+        drive src.ready = copies.ready_in
+        drive first.valid = bit_at(copies.valid_out, 0)
+        drive first.data = slice(copies.data_out, W - 1, 0)
+        drive second.valid = bit_at(copies.valid_out, 1)
+        drive second.data = slice(copies.data_out, 2 * W - 1, W)
+    }
+}
