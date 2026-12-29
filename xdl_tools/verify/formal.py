@@ -150,7 +150,7 @@ def program(top, target, steps):
 
 def proved(log):
     """Read the Yosys 0.52 SAT table. An unknown answer is never a proof."""
-    if re.search(r"^SAT .*timeout", log, re.I | re.M):
+    if re.search(r"^(SAT .*timeout|Interrupted SAT solver: TIMEOUT!)", log, re.I | re.M):
         raise TimeoutError("Yosys SAT timed out")
     verdicts = re.findall(r"^SAT proof finished - (.*)$", log, flags=re.M)
     if verdicts == ["no model found: SUCCESS!"]:
