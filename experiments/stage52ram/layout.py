@@ -63,16 +63,25 @@ def pins(module, routed):
         kind, p, c = cell["type"], cell["parameters"], cell["connections"]
         if kind == "SB_GB":
             return walk(c["USER_SIGNAL_TO_GLOBAL_BUFFER"][0], delay, control)
-        if kind == "SB_DFF":
+        if kind in ("SB_DFF", "SB_DFFSR"):
             require(walk(c["C"][0], 0) == "clk", "write register clock")
-            return walk(c["D"][0], delay-1, control)
+            value = walk(c["D"][0], delay-1, control)
+            if kind == "SB_DFFSR":
+                require(control, "unexpected reset on data or address")
+                return value & ~walk(c["R"][0], delay-1, True)
+            return value
         require(kind in ("SB_LUT4", "ICESTORM_LC"), f"unsupported driver {kind}")
+        reset = 0
         if kind == "ICESTORM_LC":
             require(not c["LO"] and not c["COUT"], "unexpected extra logic")
             if p["DFF_ENABLE"] == "1":
-                require(not c["SR"] and not c["CEN"] and p["NEG_CLK"] == "0" and
+                require(not c["CEN"] and p["NEG_CLK"] == "0" and
                         walk(c["CLK"][0], 0) == "clk", "write register controls")
                 delay -= 1
+                if c["SR"]:
+                    require(control and p["ASYNC_SR"] == p["SET_NORESET"] == "0",
+                            "expected synchronous clear on mask control")
+                    reset = walk(c["SR"][0], delay, True)
         bits = [(c[f"I{i}"] or ["0"])[0] for i in range(4)]
         table = int(p["LUT_INIT"], 2)
         if not control:
@@ -88,7 +97,7 @@ def pins(module, routed):
             test = walk(lane, delay, True)
             values = [(low & ~test) | (high & test)
                       for low, high in zip(values[::2], values[1::2])]
-        return values[0]
+        return values[0] & ~reset
 
     return walk
 

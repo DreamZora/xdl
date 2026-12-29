@@ -1,7 +1,7 @@
 """Offline challenges for the HX1K inverse bit and mask audit."""
 import unittest
 
-from .layout import COLUMNS, FIELDS, ONES, mask_checks, verify_fields, word
+from .layout import COLUMNS, FIELDS, ONES, mask_checks, pins, verify_fields, word
 
 
 LANES = {
@@ -23,6 +23,33 @@ def forward(depth):
 
 
 class Layout(unittest.TestCase):
+    def test_registered_mask_follows_the_actual_reset_input(self):
+        ports = {k: dict(direction="input", bits=[i]) for i, k in enumerate(("clk", "rst", "we"))}
+        mapped = dict(type="SB_DFFSR", parameters={}, connections=dict(C=[0], R=[1], D=[2], Q=[3]))
+        pads = {k+"$sb_io": dict(type="SB_IO", connections={"D_IN_0": v["bits"]})
+                for k, v in ports.items()}
+        lc = dict(type="ICESTORM_LC",
+                  parameters=dict(LUT_INIT="10", DFF_ENABLE="1", NEG_CLK="0",
+                                  ASYNC_SR="0", SET_NORESET="0"),
+                  connections=dict(CLK=[0], SR=[1], CEN=[], LO=[], COUT=[], I0=[2],
+                                   I1=[], I2=[], I3=[], O=[3]))
+        packed = dict(cells=dict(pads, ff=lc))
+        for routed, module, reset in (
+            (False, dict(ports=ports, cells={"ff": mapped}), mapped["connections"]["R"]),
+            (True, packed, lc["connections"]["SR"]),
+        ):
+            self.assertEqual(pins(module, routed)(3, 1, True), COLUMNS[16] & ~COLUMNS[17])
+            with self.assertRaises(ValueError):
+                pins(module, routed)(3, 1)
+            reset[0] = 2
+            self.assertEqual(pins(module, routed)(3, 1, True), 0)
+            reset[0] = 1
+        for mode in ("ASYNC_SR", "SET_NORESET"):
+            lc["parameters"][mode] = "1"
+            with self.assertRaisesRegex(ValueError, "synchronous clear"):
+                pins(packed, True)(3, 1, True)
+            lc["parameters"][mode] = "0"
+
     def test_inverse_all_bits_and_single_flip(self):
         for depth, key, offset in ((256, "INIT_A", 221), (512, "INIT_5", 109)):
             source, fields = forward(depth)
