@@ -43,7 +43,8 @@ def complete(root=HERE):
     require(digest((INITIAL / "manifest.json").read_bytes()) == MANIFEST, "initial measurement changed")
     first = review(INITIAL, PRE, ORC)
     runs = [review(root / name, PRE, ORC)["current"] for name in BLOCKS]
-    fixed = [review(root / "fixed" / name, COMPILER, jit)["current"] for name in BLOCKS]
+    checked = [review(root / "fixed" / name, COMPILER, jit) for name in BLOCKS]
+    fixed = [row["current"] for row in checked]
     writes.audit(read(root / "writes.json"))
     mix = root / "control/mixed.json.gz"
     ids = dict(identities(PRE, ORC), fast=BASE)
@@ -56,7 +57,8 @@ def complete(root=HERE):
     samples = [read(root / name / "mixed.json.gz")["samples"] for name in BLOCKS]
     fixed_rows = [read(root / "fixed" / name / "mixed.json.gz")["samples"] for name in BLOCKS]
     return dict(initial=limits(first["current"]), identical=limits(control),
-                controls=first["controls"], comparison=first["comparison"],
+                controls=checked[0]["controls"], pre_flush_comparison=first["comparison"],
+                controls_per_run=[row["controls"] for row in checked],
                 independent=dict(zip(BLOCKS, map(limits, runs), strict=True)),
                 combined=aggregate(runs, samples),
                 fixed=dict(zip(BLOCKS, map(limits, fixed), strict=True)),

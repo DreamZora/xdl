@@ -39,3 +39,20 @@ class Replicate(TestCase):
         arr[15] += 1
         self.assertEqual(distribution(arr)["p95"], 106)
         self.assertTrue(guard(dict(base=98, repeat=100, fast=106))["risk"])
+
+
+class PipeTranscript(TestCase):
+    def test_reply_boundaries_and_input_identity(self):
+        from .writes import HERE, audit
+        import json
+        original = (HERE / "writes.json").read_bytes()
+        row = json.loads(original)
+        audit(row)
+        case = row["cases"]["pipe"]
+        count, = case["release"]["cold"]
+        case["release"]["cold"] = [count-1, 1]
+        with self.assertRaisesRegex(ValueError, "framing"):
+            audit(row)
+        del row["cases"]["pipe"]
+        with self.assertRaisesRegex(ValueError, "programs"):
+            audit(row)

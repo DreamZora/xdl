@@ -10,7 +10,7 @@ python3 -m experiments.patch_release --verify-assets "$dist"
 python3 -m unittest experiments.patch_release.test_record
 ```
 
-外部校验不能只相信同一下载目录的校验表。验证器核对本仓库冻结的修订、程序、文件清单、材料归档和分项记录。性能部分按实测返回判定，复算成功只表示记录相符。用户操作、对照组和风险线见[性能说明](../../docs/f62-verification.md)。
+外部校验不能只相信同一下载目录的校验表。程序摘要与标签目标应另从可信仓库确认。验证器核对本仓库冻结的修订、程序、文件清单、材料归档和分项记录。性能部分按实测返回判定，复算成功只表示记录相符。用户操作、对照组和风险线见[性能说明](../../docs/f62-verification.md)。
 
 ## 重建
 
@@ -46,7 +46,7 @@ do
 done
 ```
 
-分别用两份实际程序按[配套材料重建说明](../release_bom/VERIFY.md)生成 `$work/materials` 和 `$work/materials-two`。要重跑独立检查，请分别按[库迁移](../../docs/patch-migration.md)、[实验库](../../docs/f54-fix.md)、[四工程与容量](../patch_systems/README.md)、[HX1K](../verified_ram/README.md)、[HX8K](../../docs/verified-system.md)和[双窗计时](../f62verify/README.md)执行。实测时间会随环境变化，不得把新采样写回历史结果。只在其他重任务结束后进行计时。
+分别用两份实际程序按[配套材料重建说明](../release_bom/VERIFY.md)生成 `$work/materials` 和 `$work/materials-two`。要重跑独立检查，请分别按[库迁移](../../docs/patch-migration.md)、[实验库](../../docs/f54-fix.md)、[四工程与容量](../patch_systems/README.md)、[HX1K](../verified_ram/README.md)、[HX8K](../../docs/verified-system.md)、[初测](../f62verify/README.md)和[独立文件计时](../independent_replay/README.md)执行。实测时间会随环境变化，不得把新采样写回历史结果。只在其他重任务结束后进行计时。
 
 最后从含本版验收记录的主分支执行下列命令。它会重读两个干净构建的输出、隔离命令、Python 分组和日志，并用仓库内已核对的实测记录生成四个附件。独立重跑的性能时间不参与还原已发行的附件。
 
