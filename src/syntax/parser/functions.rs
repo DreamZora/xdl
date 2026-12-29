@@ -3,8 +3,7 @@ use super::*;
 use crate::syntax::Function;
 
 impl Parser<'_> {
-    pub(super) fn functions(&mut self) -> Result<Vec<Function>> {
-        let mut functions = vec![];
+    pub(super) fn functions(&mut self) -> Result<()> {
         while self.eat("fn") {
             let name = self.binding_name(false)?;
             self.need("(")?;
@@ -48,7 +47,7 @@ impl Parser<'_> {
             self.need("return")?;
             let result = self.expr()?;
             self.need("}")?;
-            functions.push(Function {
+            self.functions.push(Function {
                 name,
                 inputs,
                 output,
@@ -56,6 +55,6 @@ impl Parser<'_> {
                 result,
             });
         }
-        Ok(functions)
+        Ok(())
     }
 }

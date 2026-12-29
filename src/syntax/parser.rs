@@ -28,7 +28,7 @@ pub fn parse(source: &str) -> Result<Module> {
 // A single-source compile cannot validate even an unused dependency.
 pub(crate) fn parse_standalone(source: &str) -> Result<Module> {
     let tokens = lex(source)?;
-    let mut parser = Parser::new(&tokens);
+    let parser = Parser::new(&tokens);
     if parser.here().text == "import" {
         return Err(Error::new(
             parser.here().at,
@@ -48,6 +48,14 @@ struct Parser<'a> {
     // build the lookahead index if a non-builtin type is actually parsed.
     #[cfg(feature = "named-data")]
     type_names: std::cell::OnceCell<std::collections::BTreeSet<&'a str>>,
+    // Keep the parsed declarations available for error hints, then move
+    // them into Module. No second symbol table or speculative parsing.
+    #[cfg(feature = "named-data")]
+    data: Vec<super::DataDecl>,
+    #[cfg(feature = "pure-functions")]
+    functions: Vec<super::Function>,
+    #[cfg(all(feature = "named-data", feature = "pure-functions"))]
+    projected_call: Option<(&'a str, usize)>,
 }
 
 impl<'a> Parser<'a> {
@@ -57,6 +65,12 @@ impl<'a> Parser<'a> {
             all: tokens,
             #[cfg(feature = "named-data")]
             type_names: Default::default(),
+            #[cfg(feature = "named-data")]
+            data: Vec::new(),
+            #[cfg(feature = "pure-functions")]
+            functions: Vec::new(),
+            #[cfg(all(feature = "named-data", feature = "pure-functions"))]
+            projected_call: None,
         }
     }
 
@@ -86,7 +100,12 @@ impl<'a> Parser<'a> {
         } else {
             token.text
         };
-        Error::new(token.at, code, format!("expected {expected}, got {actual}"))
+        let error = Error::new(token.at, code, format!("expected {expected}, got {actual}"));
+        #[cfg(all(feature = "named-data", feature = "pure-functions"))]
+        if code == "E_SYNTAX" && token.text == "." {
+            return self.record_field_hint(error);
+        }
+        error
     }
 
     fn need(&mut self, text: &str) -> Result<()> {
@@ -137,7 +156,7 @@ impl<'a> Parser<'a> {
         })
     }
 
-    fn module(&mut self) -> Result<Module> {
+    fn module(mut self) -> Result<Module> {
         let (name, _) = self.module_header()?;
         let mut params = vec![];
         if self.eat("[") {
@@ -177,7 +196,7 @@ impl<'a> Parser<'a> {
         self.need("{")?;
         let constants = self.equations("const")?;
         #[cfg(feature = "named-data")]
-        let data = self.data_types()?;
+        self.data_types()?;
         #[cfg(feature = "interfaces")]
         let interfaces::Expansion {
             ports,
@@ -185,7 +204,19 @@ impl<'a> Parser<'a> {
             unused: unused_interface_types,
         } = self.expand_interfaces(ports)?;
         #[cfg(feature = "pure-functions")]
-        let functions = self.functions()?;
+        self.functions()?;
+        #[cfg(feature = "named-data")]
+        if matches!(self.here().text, "struct" | "enum")
+            && self.tokens[1].identifier()
+            && !self.tokens[1].reserved()
+            && self.tokens.get(2).is_some_and(|t| t.text == "{")
+        {
+            let mut e = self.expected("E_SYNTAX", "}");
+            e.message.push_str(
+                ". Place struct and enum declarations after constants and before interface and fn declarations",
+            );
+            return Err(e);
+        }
         self.timing_declarations(&mut timing)?;
 
         let named = self.here().text == "domain";
@@ -243,7 +274,7 @@ impl<'a> Parser<'a> {
         }
         Ok(Module {
             #[cfg(feature = "named-data")]
-            data,
+            data: self.data,
             name,
             params,
             ports,
@@ -255,7 +286,7 @@ impl<'a> Parser<'a> {
             verified,
             constants,
             #[cfg(feature = "pure-functions")]
-            functions,
+            functions: self.functions,
             timing,
             named,
             domains,
@@ -395,7 +426,10 @@ impl<'a> Parser<'a> {
             } else {
                 "bit or uint[width]"
             };
-            return Err(self.expected("E_SYNTAX", choices));
+            let error = self.expected("E_SYNTAX", choices);
+            #[cfg(feature = "named-data")]
+            let error = self.type_name_hint(error);
+            return Err(error);
         }
         self.need("[")?;
         let width = self.expr()?;
@@ -755,6 +789,12 @@ impl<'a> Parser<'a> {
                     }
                 }
                 self.need(")")?;
+                // A dot cannot continue a call. Let the enclosing production
+                // choose the first diagnostic and its location as usual.
+                #[cfg(all(feature = "named-data", feature = "pure-functions"))]
+                if self.here().text == "." {
+                    self.projected_call = Some((token.text, args.len()));
+                }
                 ExprKind::Call(token.text.into(), args)
             } else if self.eat(".") {
                 let port = self.name()?;

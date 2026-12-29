@@ -3,8 +3,65 @@ use super::*;
 use crate::syntax::DataDecl;
 
 impl Parser<'_> {
-    pub(super) fn data_types(&mut self) -> Result<Vec<DataDecl>> {
-        let mut declarations = vec![];
+    pub(super) fn type_name_hint(&self, mut error: Error) -> Error {
+        let ty = self.here();
+        if !ty.identifier() || ty.reserved() {
+            return error;
+        }
+        match self.tokens[1].text {
+            "." => {
+                let name = self.tokens[2];
+                if name.identifier() && !name.reserved() && self.tokens[3].text != "." {
+                    error.message.push_str(&format!(
+                        ". Qualified type '{}.{}' is unsupported. Imports expose modules only. \
+                         Use the unqualified name '{}' with a matching struct or enum declared in this module",
+                        ty.text, name.text, name.text
+                    ));
+                }
+            }
+            "," | ")" | "}" | "{" | "=" | "@" | "" => error.message.push_str(&format!(
+                ". Struct and enum names are module-local. Check the spelling of '{}' or declare a matching struct or enum in this module",
+                ty.text
+            )),
+            _ => (),
+        }
+        error
+    }
+
+    #[cfg(feature = "pure-functions")]
+    pub(super) fn record_field_hint(&self, mut error: Error) -> Error {
+        let Some((name, arity)) = self.projected_call else {
+            return error;
+        };
+        let field = self.tokens[1];
+        if !field.identifier() || field.reserved() || self.tokens[2].text == "(" {
+            return error;
+        }
+        let Some(function) = self
+            .functions
+            .iter()
+            .find(|f| f.name.text == name && f.inputs.len() == arity)
+        else {
+            return error;
+        };
+        let Type::Named(result) = &function.output else {
+            return error;
+        };
+        if self.data.iter().any(|d| {
+            d.name.text == result.text
+                && d.fields
+                    .iter()
+                    .any(|(n, ty)| n.text == field.text && ty.is_some())
+        }) {
+            error.message.push_str(&format!(
+                " after '{}(...)'. Bind the result with let, then read '.{}' from the binding",
+                name, field.text
+            ));
+        }
+        error
+    }
+
+    pub(super) fn data_types(&mut self) -> Result<()> {
         while matches!(self.here().text, "struct" | "enum") {
             let record = self.take().text == "struct";
             let name = self.name()?;
@@ -24,9 +81,9 @@ impl Parser<'_> {
                 }
             }
             self.need("}")?;
-            declarations.push(DataDecl { name, fields });
+            self.data.push(DataDecl { name, fields });
         }
-        Ok(declarations)
+        Ok(())
     }
 
     pub(super) fn constructor(&mut self, ty: Token<'_>, depth: usize) -> Result<(Expr, usize)> {

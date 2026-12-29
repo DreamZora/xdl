@@ -1,6 +1,8 @@
 use super::*;
 
 mod headers;
+#[cfg(feature = "named-data")]
+mod named_diagnostics;
 mod verified;
 
 #[test]
