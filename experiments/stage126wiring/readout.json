@@ -1,0 +1,9 @@
+{
+  "top": "readout",
+  "links": {
+    "readout": [
+      ["request", "sample.src"],
+      ["sample.dst", "reply"]
+    ]
+  }
+}
