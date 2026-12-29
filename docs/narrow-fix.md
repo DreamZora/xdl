@@ -1,6 +1,6 @@
 # XNarrow 的单弃位饱和判断
 
-**FFT 四种通用综合结果各减少 48 个组合单元，恢复原专用写法的规模。** 原来共用的符号扩展、取偶和饱和仍然分层，未增加状态或延迟。N3 卷积保留上轮节省的 57～60 个单元。旧记录见[阶段 17](stage-17.md)，[验证约定](../experiments/narrow_fix/README.md)与[旧源码](../experiments/narrow_fix/before/XNarrow.xdl)在 `e50ce44` 冻结，普通 XDL 的[库修正](../stdlib/trial/XNarrow.xdl)见 `693c49d`。没有修改编译器。
+**FFT 四种通用综合结果各减少 48 个组合单元，恢复原专用写法的规模。** 原来共用的符号扩展、取偶和饱和仍然分层，未增加状态或延迟。N3 卷积保留上轮节省的 57～60 个单元。旧记录见[阶段 17](stage-17.md)，[验证约定](../experiments/narrow_fix/README.md)与[旧源码](../experiments/narrow_fix/before/XNarrow.xdl)在 `e50ce44` 冻结，普通 XDL 的[库修正](../experiments/stdlib/trial/XNarrow.xdl)见 `693c49d`。没有修改编译器。
 
 ## 成本从哪里来
 

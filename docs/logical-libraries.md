@@ -14,7 +14,7 @@ inst merged = B.XMaskMerge[W = W](prior = prior, replacement = replacement, mask
 inst pick = B.XFirstOne[W = W](req = merged.merged)
 ```
 
-[索引](../stdlib/std/bits.xdl)决定成员的可见性和位置。成员路径相对于索引。
+[索引](../experiments/stdlib/std/bits.xdl)决定成员的可见性和位置。成员路径相对于索引。
 
 ```xdl
 library Bits {
@@ -27,12 +27,12 @@ library Bits {
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sources
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sv
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --emit sources
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
+target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --emit sv
 ```
 
-去掉映射会在第 1 行报 `E_IMPORT`。把索引和成员按原布局整体移动时，只需改映射。单独移动成员时只改索引。已有工程可继续使用 `import Trial from "../../stdlib/trial.xdl"` 或 `--lib`。同一成员只能归属于一个库，不能同时通过两个索引纳入同一份工程。
+去掉映射会在第 1 行报 `E_IMPORT`。把索引和成员按原布局整体移动时，只需改映射。单独移动成员时只改索引。已有工程可继续使用 `import Trial from "../../experiments/stdlib/trial.xdl"` 或 `--lib`。同一成员只能归属于一个库，不能同时通过两个索引纳入同一份工程。
 
 ## 名字、身份与边界
 
@@ -52,11 +52,11 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 
 ## 外部构建工具直接调用
 
-目录布局符合逻辑键时，可以一次给出整个[源码根](stage-54roots.md)。例如下面的命令只在 `stdlib/std/bits.xdl` 查找 `std.bits` 的索引，再按索引读成员。显式相对导入仍相对于声明文件。传入多个根时，若不同路径同时命中同一键，构建会列出冲突文件并失败。精确绑定优先，指定文件缺失时不会回退到目录。
+目录布局符合逻辑键时，可以一次给出整个[源码根](stage-54roots.md)。例如下面的命令只在 `experiments/stdlib/std/bits.xdl` 查找 `std.bits` 的索引，再按索引读成员。显式相对导入仍相对于声明文件。传入多个根时，若不同路径同时命中同一键，构建会列出冲突文件并失败。精确绑定优先，指定文件缺失时不会回退到目录。
 
 ```sh
-target/release/xdl examples/std/MaskedPick.xdl --library-root stdlib --emit source-graph
-target/release/xdl examples/std/MaskedPick.xdl --library-root stdlib --sim examples/std/MaskedPick.jsonl
+target/release/xdl examples/std/MaskedPick.xdl --library-root experiments/stdlib --emit source-graph
+target/release/xdl examples/std/MaskedPick.xdl --library-root experiments/stdlib --sim examples/std/MaskedPick.jsonl
 ```
 
 当文件布局不对应逻辑名，或调用方已经选定索引，可按下面的方式传精确映射。

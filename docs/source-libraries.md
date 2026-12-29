@@ -16,7 +16,7 @@ target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioM
 target/release/xdl examples/imports/AudioMeter.xdl --emit sv
 ```
 
-[Widen](../examples/imports/Widen.xdl)只引用[Trial](../stdlib/trial.xdl)的一个公开模块。[AudioMeter](../examples/imports/AudioMeter.xdl)同时实例化 `Samples.Channel` 和 `Alerts.Channel`，两边还会用到 Trial。调用方无需列出两个 Channel 的实现文件。要看告警清除与新事件同时发生时的行为，可从[完整的三份示例](import-usage.md)入手。
+[Widen](../examples/imports/Widen.xdl)只引用[Trial](../experiments/stdlib/trial.xdl)的一个公开模块。[AudioMeter](../examples/imports/AudioMeter.xdl)同时实例化 `Samples.Channel` 和 `Alerts.Channel`，两边还会用到 Trial。调用方无需列出两个 Channel 的实现文件。要看告警清除与新事件同时发生时的行为，可从[完整的三份示例](import-usage.md)入手。
 
 ## 从零创建库
 

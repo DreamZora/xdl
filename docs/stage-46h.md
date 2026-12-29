@@ -1,6 +1,6 @@
 # 第 46h 阶段　全积、乘法资源与未知位
 
-[普通 XDL 试用库 `std.product`](../stdlib/std/product.xdl) 能计算两个独立宽度操作数的完整乘积。**优先用于明确写出全积与符号解释。** 有硬乘法器要求的设计应先核对映射。这里的部分积树在所测 UltraPlus 流程没有推断出 DSP，直接 Verilog 乘号能够推断。原版工程保留做对照。
+[普通 XDL 试用库 `std.product`](../experiments/stdlib/std/product.xdl) 能计算两个独立宽度操作数的完整乘积。**优先用于明确写出全积与符号解释。** 有硬乘法器要求的设计应先核对映射。这里的部分积树在所测 UltraPlus 流程没有推断出 DSP，直接 Verilog 乘号能够推断。原版工程保留做对照。
 
 ## 调用与边界
 
@@ -15,13 +15,13 @@ module Scale(in x: uint[17], in y: uint[8], out value: uint[25]) {
 
 按[复测命令](../experiments/stage46h/README.md#从仓库根复测)提供 `--library std.product=stdlib/std/product.xdl`。两个模块同形，参数 A、B 为正整数，各默认 8。输入 `a: uint[A]`、`b: uint[B]`，输出 `product: uint[A + B]`。均为组合逻辑，无时钟、复位、额外周期、状态、握手或其他副作用，输入变化后须留足稳定时间。
 
-- [XUnsignedProduct](../stdlib/std/XUnsignedProduct.xdl) 将两输入都视为无符号数。B 最多 65 位，A 受工具和资源容量限制。若只有一侧超过 65 位，令它接 a。两侧都超过 65 位时此组件不适用。
-- [XSignedProduct](../stdlib/std/XSignedProduct.xdl) 将两输入分别按本身位宽解释为补码，输出同样以补码编码。1 位补码的值为 0 或 −1。无符号与补码相乘时，调用方可给无符号数前补一个零再用补码组件，并显式确定输出保留的位数。
+- [XUnsignedProduct](../experiments/stdlib/std/XUnsignedProduct.xdl) 将两输入都视为无符号数。B 最多 65 位，A 受工具和资源容量限制。若只有一侧超过 65 位，令它接 a。两侧都超过 65 位时此组件不适用。
+- [XSignedProduct](../experiments/stdlib/std/XSignedProduct.xdl) 将两输入分别按本身位宽解释为补码，输出同样以补码编码。1 位补码的值为 0 或 −1。无符号与补码相乘时，调用方可给无符号数前补一个零再用补码组件，并显式确定输出保留的位数。
 - 取高位、低位、定点缩放、饱和、舍入、流水和使能由调用者决定。当前接口不引入数据通路 `*`、隐式类型提升或按库名优化。原[45c 探针](stage-45c.md)的运行期乘号在阶段 43 程序上仍拒绝。
 
 ### 展开
 
-把 b 写成 `2 × upper + b[0]`。对高部先补零或取位到 64 位，八个私有 [XProductByte](../stdlib/std/XProductByte.xdl) 分别生成 8 项部分积，在 A+8 位内平衡求和。[XProductJoin](../stdlib/std/XProductJoin.xdl) 分三层按相邻段组合，低 S 位直通，高段加上低段移出的 A 位。两段都是同一个 a 与 S 位数字的乘积，组合值严格小于 `2^(A+2S)`。最后还原最低位的贡献。每次固定展开 8 个叶、7 个合并实例与末级加法，即便 B=1 也如此。常量化裁剪依赖后续工具。
+把 b 写成 `2 × upper + b[0]`。对高部先补零或取位到 64 位，八个私有 [XProductByte](../experiments/stdlib/std/XProductByte.xdl) 分别生成 8 项部分积，在 A+8 位内平衡求和。[XProductJoin](../experiments/stdlib/std/XProductJoin.xdl) 分三层按相邻段组合，低 S 位直通，高段加上低段移出的 A 位。两段都是同一个 a 与 S 位数字的乘积，组合值严格小于 `2^(A+2S)`。最后还原最低位的贡献。每次固定展开 8 个叶、7 个合并实例与末级加法，即便 B=1 也如此。常量化裁剪依赖后续工具。
 
 补码模块复用无符号树。记 s、t 为符号位，展开 `(a − s·2^A) × (b − t·2^B)`，交叉项 `s·t·2^(A+B)` 在输出位宽下消失。无符号结果减去两项符号修正即得完整编码，避免对最小负数单独取绝对值。主树和符号修正都在组合路径中。
 

@@ -4,7 +4,7 @@
 
 ## 从仓库根试用
 
-[MaskedPick](../examples/std/MaskedPick.xdl) 写 `import std.bits as B`。指定根 `stdlib` 后，工具检查 [stdlib/std/bits.xdl](../stdlib/std/bits.xdl)。这里的 `B` 只在源文件中使用。换成自定义库时同样只需给出根目录，也可精确指定任意布局下的索引。
+[MaskedPick](../examples/std/MaskedPick.xdl) 写 `import std.bits as B`。指定根 `stdlib` 后，工具检查 [stdlib/std/bits.xdl](../experiments/stdlib/std/bits.xdl)。这里的 `B` 只在源文件中使用。换成自定义库时同样只需给出根目录，也可精确指定任意布局下的索引。
 
 ```sh
 cargo build --locked --release --bin xdl --target-dir target/p54/rs

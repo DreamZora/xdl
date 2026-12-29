@@ -10,6 +10,8 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - **标准库**用公开的语言机制组合可跨领域复用的组件。接口必须交代位宽、时序、额外状态、资源代价和副作用。编译器不得按库名或模块名赋予特殊语义。
 - **工程实现**决定具体功能、策略、结构和性能取舍。专用实现先留在工程中，领域内复用可提取为可选库，跨领域复用再按[标准库计划](docs/stdlib-plan.md)评估。生成和诊断交给工具，器件原语与时序模型交给目标包。
 
+**正式与试用隔离。** 试用组件只放在 `experiments/`，用显式目录接入。默认目录、正式库清单和发行包均不得带入试用组件或依赖。参数承诺在普通 XDL 中检查。正式器件验证采用与实际原语、端口、初始化和时钟行为对应的完整可执行数字模型，任何适配、缺项或未测路径都须另列。报告性能超线时给出受影响的用户操作、基线、实际等待、变化量、是否跨窗口复现及功能影响。
+
 **提案必须说明归属与替代方案。** 在[反馈清单](docs/language-feedback.md)登记显式写法、故障与证据。新语义正式采纳前按[四轮验证](docs/circuit-validation.md#四轮验证与收录条件)通过最小正反例、至少两个不同领域的工程、未参与设计的保留工程以及独立 AI 修改。第四轮真人评审因没有独立参与者暂不考虑，不排期、不作为推进条件、不计入通过。保留人工可读性和可排查性目标，不从 AI 或自动回放推断人类效率。按抽象实际解决的问题区分用途，核对电路行为、硬件代价、可读性与迭代效率。证据不足时保留实验或退回库和工程，不以实例数、代码缩短或单一项目的收益代替普适性。
 
 ## 已确定的边界
@@ -50,7 +52,7 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 
 Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](docs/syntax.md#rust-具名数据与参数化结构)。修改这些语义时按[第 52 阶段](docs/stage-52.md)复核源位置、类型身份、展开预算、缓存和实际端口。用 `cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system` 短测。块 RAM 的主验证目标为 [HX1K-TQ144](docs/stage-52ram.md)。分别报告模型是否能执行、[原始引脚冷启动](docs/stage-52cold.md)、位流回放和[时序覆盖](docs/stage-52coverage.md)。
 
-Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/std/README.md)查找组件，与用户库共用显式导入规则。模板、记录、枚举译码与协议监测在[配套工具](docs/stage-51.md#按工程问题查能力)层实现，生成或检查普通 XDL。变更时按实际层次保留原始输入、来源和端点。
+Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。模板、记录、枚举译码与协议监测在[配套工具](docs/stage-51.md#按工程问题查能力)层实现，生成或检查普通 XDL。变更时按实际层次保留原始输入、来源和端点。
 
 Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 在进程内编译隐式沿二态重放。多时钟仿真使用显式事件。Rust 支持[同域 RAM、ROM 与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
@@ -184,7 +186,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 
 | 修改范围 | 最小验证与复测范围 |
 | --- | --- |
-| [导入](docs/logical-libraries.md)与[选型](docs/stage-20a.md) | `cargo test --locked --lib --test logical_libraries --test logical_session --test source_libraries --test import_session`，`$XDL examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sources`。另验同名库、混合导入顺序、重绑、私有性、过期锁与来源。源码只依赖显式映射，不能用未使用的键改变实际读集 |
+| [导入](docs/logical-libraries.md)与[选型](docs/stage-20a.md) | `cargo test --locked --lib --test logical_libraries --test logical_session --test source_libraries --test import_session`，`$XDL examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --emit sources`。另验同名库、混合导入顺序、重绑、私有性、过期锁与来源。源码只依赖显式映射，不能用未使用的键改变实际读集 |
 | [清单与增量](docs/logical-project.md)、[编辑器](docs/logical-editor.md)、[Git 源码](docs/stage-20e.md) | `python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --compiler "$XDL" --locked`，另测 `logical_project`、`editor`、`stage20e`。Git 获取用 `python3 -m xdl_tools vendor --help` 查入口，需 Git、OpenSSL。自动测试使用隔离源，默认离线 |
 | [组合](docs/stage-21.md)和[组件](docs/stage-22.md) | `python3 -m experiments.stage21 --compiler "$XDL" --hardware --logical`，`python3 -m experiments.stage22 --compiler "$XDL" --quick`。完整运行去掉 `--quick` 并给 `--orc "$jit"`。端点意图和行为预期须独立于生成器 |
 | [仿真](docs/stage-23.md)与[时序容量](docs/stage-23-timing.md) | `cargo test --locked --release --test sim_expansion --test expansion_limits --test timing_preflight -- --include-ignored --test-threads=1`，`python3 -m experiments.stage23.summary`，`python3 -m experiments.stage23timing.library --compiler "$XDL"`。同时复查相邻超限、恢复、存储未知位与双时钟 |

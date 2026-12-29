@@ -19,7 +19,7 @@ python3 -m xdl_tools catalog check --std
 | `std.bits` | 2 | [掩码合并、最低置位](../examples/std/MaskedPick.xdl) |
 | `std.numeric` | 3 | [扩位、饱和窄化和最近偶数舍入](../examples/std/Quantize.xdl) |
 | `std.arb` | 1 | [双源轮询](../examples/std/GrantPair.xdl) |
-| `std.flow` | 2 | [一级寄存和切断反压路径](../stdlib/std/README.md) |
+| `std.flow` | 2 | [一级寄存和切断反压路径](../experiments/stdlib/std/README.md) |
 | `std.storage` | 1 | [组合读同步写队列](../examples/std/StoredFifo.xdl) |
 | `std.cdc` | 1 | [稳定单比特电平采样](../examples/std/LevelMonitor.xdl) |
 | `std.queues` | 5 | [同步读 FIFO、缓冲、分叉、汇合与使能延时](../experiments/stage46a/SampleTap.xdl) |

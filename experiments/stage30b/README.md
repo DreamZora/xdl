@@ -24,7 +24,7 @@ python3 -m experiments.stage30b --compiler target/release/xdl \
   --jobs 4 --json target/priority.json
 ```
 
-单独检查同名候选时，使用不同目录。树形版本改宽须重新生成。也可在工程副本中保持 [bits.xdl](../../stdlib/std/bits.xdl) 的相对目录，让它只加载一份 XFirstOne。
+单独检查同名候选时，使用不同目录。树形版本改宽须重新生成。也可在工程副本中保持 [bits.xdl](../stdlib/std/bits.xdl) 的相对目录，让它只加载一份 XFirstOne。
 
 ```sh
 target/release/xdl experiments/stage30b/prefix/XFirstOne.xdl -P W=65 --emit sv
@@ -37,6 +37,6 @@ target/release/xdl target/priority-tree/XFirstOne.xdl -P W=65 --emit sv
 
 ## 第 78 阶段复测
 
-原归档的离线检查继续使用 [RC1 的 XMaskMerge](../stage78mask/before/XMaskMerge.xdl)。上述编译命令使用当前库。用静态 `xdl 1.0.0-rc.1` 和[修复后掩码](../../stdlib/trial/XMaskMerge.xdl)实跑 33 组，11,001 个正常样本、三个故障、264 次硬件回放和 264 次二态 SAT 均符合预期。完整 JSON 的 SHA-256 为 `677dde41f637180df8f739278db1583e7c20e0b10394c0f6f8cacfa5e2951388`。
+原归档的离线检查继续使用 [RC1 的 XMaskMerge](../stage78mask/before/XMaskMerge.xdl)。上述编译命令使用当前库。用静态 `xdl 1.0.0-rc.1` 和[修复后掩码](../stdlib/trial/XMaskMerge.xdl)实跑 33 组，11,001 个正常样本、三个故障、264 次硬件回放和 264 次二态 SAT 均符合预期。完整 JSON 的 SHA-256 为 `677dde41f637180df8f739278db1583e7c20e0b10394c0f6f8cacfa5e2951388`。
 
 对照[原始结果](results.json)，同宽、同实现、同格式的 132 对记录都增加 `4 × W` 个组合单元和一级深度。原选择器 65 位的双 RTL 和 RTLIL 为 34 级，gates 为 76 级。三个选择器之间的相对差异保持不变。二态 SAT 不能替代[未知位测试](../stage78mask/README.md)。

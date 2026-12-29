@@ -2,7 +2,7 @@
 
 ## 事前判据
 
-[48a](../stage48a/README.md) 的 F33 处理单次移位和重复。F03 的运行时选择和 F07 的符号填充还要和距离合法性、写回策略配合。尝试放在普通库，编译器不识别库名。旧 [XShift](../../stdlib/std/XShift.xdl) 固定支持 1～64 位，用 65 位复查拒绝位置。
+[48a](../stage48a/README.md) 的 F33 处理单次移位和重复。F03 的运行时选择和 F07 的符号填充还要和距离合法性、写回策略配合。尝试放在普通库，编译器不识别库名。旧 [XShift](../stdlib/std/XShift.xdl) 固定支持 1～64 位，用 65 位复查拒绝位置。
 
 - `std.words.XWideShift[W,K]` 给出完整距离的逻辑左移和可选符号填充右移。距离达到 W 后用零或原符号填满。K 可小于字宽所需的下标位数。
 - `XRotate[W,K]` 同时返回左右循环结果。仅 0 至 W−1 合法。非法时 valid 为 0，两路输出保持输入位型。K 至少为 bits(W−1)，不对移量取模。
@@ -13,7 +13,7 @@
 
 ## 从仓库根复测
 
-Python 3.10+、Yosys 0.52、Icarus 12、Rust 与 LLVM 21。候选源码固定于 `b646cc6`。使用 [48a](../stage48a/README.md) 的 `experimental-word-ops`，或后续已启用相同语义的构建。迁移后库入口为 [words.xdl](../../stdlib/std/words.xdl)。指定其他副本时加 `--library /path/to/words.xdl`。
+Python 3.10+、Yosys 0.52、Icarus 12、Rust 与 LLVM 21。候选源码固定于 `b646cc6`。使用 [48a](../stage48a/README.md) 的 `experimental-word-ops`，或后续已启用相同语义的构建。迁移后库入口为 [words.xdl](../stdlib/std/words.xdl)。指定其他副本时加 `--library /path/to/words.xdl`。
 
 ```sh
 cargo build --locked --release --bin xdl --features experimental-word-ops --target-dir target/words

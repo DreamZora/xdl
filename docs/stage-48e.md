@@ -4,13 +4,13 @@
 
 ## 接口合同
 
-[std.words](../stdlib/std/words.xdl) 的模块使用 `uint[W]` 输入 `data_in`，距离或偏移为 `uint[K]`，默认 W=8、K=bits(W)。所有参数为正。位号从最低位零开始，边界以完整输入比较。
+[std.words](../experiments/stdlib/std/words.xdl) 的模块使用 `uint[W]` 输入 `data_in`，距离或偏移为 `uint[K]`，默认 W=8、K=bits(W)。所有参数为正。位号从最低位零开始，边界以完整输入比较。
 
 | 组件 | 运行规则 | 扩展和成本 |
 | --- | --- | --- |
-| [XWideShift](../stdlib/std/XWideShift.xdl) | 左移补零。右移由 arithmetic 决定补符号或补零。amount ≥ W 时完全填充 | 用一个 W+1 位算术右移供两种填充方式共用。K 可独立于 W 选择。没有旋转或自动掩码 |
-| [XRotate](../stdlib/std/XRotate.xdl) | amount < W 时 valid=1，输出左右循环结果。其余情况 valid=0，left 与 right 均保留输入 | K ≥ bits(W−1)。反向移动拆成常量 1 和 W−1−amount，避免在最少位数的距离线上编码 W。代价包括反向距离计算与选路 |
-| [XWindow](../stdlib/std/XWindow.xdl) | 1 ≤ N ≤ W，默认 N=1。offset ≤ W−N 时 valid=1，extracted 返回原字段，updated 用 replacement 替换整个字段。越界时 valid=0、字段读零、整字原样返回 | K ≥ bits(W−N)。比较起始位置的上界，避免 offset+N 溢出。替换前拼接 W−N+1 个零再截到 W，使 N=W 时没有空宽度。提取、掩码和写回都需要动态选路 |
+| [XWideShift](../experiments/stdlib/std/XWideShift.xdl) | 左移补零。右移由 arithmetic 决定补符号或补零。amount ≥ W 时完全填充 | 用一个 W+1 位算术右移供两种填充方式共用。K 可独立于 W 选择。没有旋转或自动掩码 |
+| [XRotate](../experiments/stdlib/std/XRotate.xdl) | amount < W 时 valid=1，输出左右循环结果。其余情况 valid=0，left 与 right 均保留输入 | K ≥ bits(W−1)。反向移动拆成常量 1 和 W−1−amount，避免在最少位数的距离线上编码 W。代价包括反向距离计算与选路 |
+| [XWindow](../experiments/stdlib/std/XWindow.xdl) | 1 ≤ N ≤ W，默认 N=1。offset ≤ W−N 时 valid=1，extracted 返回原字段，updated 用 replacement 替换整个字段。越界时 valid=0、字段读零、整字原样返回 | K ≥ bits(W−N)。比较起始位置的上界，避免 offset+N 溢出。替换前拼接 W−N+1 个零再截到 W，使 N=W 时没有空宽度。提取、掩码和写回都需要动态选路 |
 
 [环形采样](../experiments/stage48e/CircularMeter.xdl)先按帧首对齐，读取经过抽头偏移的补码采样，算术右移后写回，再恢复帧方向。允许跨原字尾部，不允许字段超出对齐后的帧。首位或字段越界时整帧不动。字段读取只依赖旧数据和偏移，因此可以反向连接调幅结果到同一个字段实例的替换口。独立模型按物理位置逐位采样和回写。
 
@@ -18,7 +18,7 @@
 
 ## 验收和选用
 
-[复测入口](../experiments/stage48e/README.md#从仓库根复测)和[归档](../experiments/stage48e/results.json)对应解释器程序摘要 `ddbbd09c` 与 ORC `515bf3af`。最初的 [普通 XDL 库](../stdlib/std/words.xdl)在 `b646cc6` 冻结，`eef8ff8` 移入标准库，四个文件逐字节相同。两个调用者各有显式原写法和库版，原有 `std.math.XShift` 另有四档配对。没有给库名、用户参数或特定应用添加后端规则。
+[复测入口](../experiments/stage48e/README.md#从仓库根复测)和[归档](../experiments/stage48e/results.json)对应解释器程序摘要 `ddbbd09c` 与 ORC `515bf3af`。最初的 [普通 XDL 库](../experiments/stdlib/std/words.xdl)在 `b646cc6` 冻结，`eef8ff8` 移入标准库，四个文件逐字节相同。两个调用者各有显式原写法和库版，原有 `std.math.XShift` 另有四档配对。没有给库名、用户参数或特定应用添加后端规则。
 
 - 37 组正常库配置合计 7,935 条输入，含 4,339 个组件样本、1,542 个帧和 2,054 个请求发放时钟沿。相同输入的四档无库工程与四档旧移位器另记为八次对照。解释器共 45 组正常通过。ORC 通过 35 组。5 组数据宽 129 位、3 组距离宽 129 位、2 组无库调用使用 130 位中间值，均按预期拒绝。在 65 位两项应用中，库版的中间值保持在 ORC 上限以内。不要据此推断所有 128 位输入可用。XWideShift 和 XWindow 在 W=128 时均产生 129 位中间值，实测报 `E_TARGET`。
 - 旧 XShift 在 65 位报 `E_CONSTRAINT`。新接口检查了 W=1、3、17、64、65、129 和 K=1～129 的选定档次，含全字窗口和只有一个合法位置的情况。过窄下标及 N>W 均在对应的 `where` 处拒绝。
@@ -32,7 +32,7 @@
 | 请求发放 17 | 17 | 465 / 27 | 515 / 16 | 415 / 30 | 519 / 16 |
 | 请求发放 65 | 65 | 1,986 / 39 | 2,224 / 20 | 1,745 / 82 | 2,229 / 20 |
 
-数字为 Yosys 0.52 `synth -flatten -noabc` 后的组合单元数 / 最长组合级数，FF 另列。两项工程中的 Verilog 和字级结果与 SV 一致。层级数无法直接推出工作频率。旧 [XShift](../stdlib/std/XShift.xdl) 与新移位器在 W=1、3、17、64 且 K=bits(W) 时四种结果各自相同，分别为 3 / 2、13 / 3、171 / 6、897 / 8。新移位器在 65 位为 911 / 8，129 位为 2,065 / 9。
+数字为 Yosys 0.52 `synth -flatten -noabc` 后的组合单元数 / 最长组合级数，FF 另列。两项工程中的 Verilog 和字级结果与 SV 一致。层级数无法直接推出工作频率。旧 [XShift](../experiments/stdlib/std/XShift.xdl) 与新移位器在 W=1、3、17、64 且 K=bits(W) 时四种结果各自相同，分别为 3 / 2、13 / 3、171 / 6、897 / 8。新移位器在 65 位为 911 / 8，129 位为 2,065 / 9。
 
 **按成本选择写法。** [直接处理采样](../experiments/stage48e/explicit/CircularMeter.xdl)用两个拼接副本移动，再按字段差分写回。两档面积和级数均更低，65 位会超出 ORC 中间位宽。库版用有效信号和多个独立移位网络换取可组合性。[直接生成发放范围](../experiments/stage48e/explicit/DispatchRing.xdl)面积较小，库版级数更少且没有额外状态。保留两种对照，未批量替换已有工程。
 

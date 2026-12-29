@@ -1,6 +1,6 @@
 # 第 22 阶段 · 按用途组织试用库
 
-[六组硬件入口](../stdlib/std/README.md)复用已有七个模块，新增最低置位选择、最近偶数舍入和双槽缓冲。[五个调用例](../examples/std/README.md)只用普通 XDL 和显式逻辑导入。[验证工具](../stdlib/verification/README.md)由测试侧按需使用。此次范围为**试用**。新组件仍需跨工程迁移、独立保留工程、人工与 AI 修改证据及版本兼容验收，暂不冻结接口。
+[六组硬件入口](../experiments/stdlib/std/README.md)复用已有七个模块，新增最低置位选择、最近偶数舍入和双槽缓冲。[五个调用例](../examples/std/README.md)只用普通 XDL 和显式逻辑导入。[验证工具](../experiments/stdlib/verification/README.md)由测试侧按需使用。此次范围为**试用**。新组件仍需跨工程迁移、独立保留工程、人工与 AI 修改证据及版本兼容验收，暂不冻结接口。
 
 ## 为什么单独试这三项
 

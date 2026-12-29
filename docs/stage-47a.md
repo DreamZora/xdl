@@ -88,7 +88,7 @@ module Chain(in data: bit, out result: bit) {
   [手写版](../experiments/stage47a/Morph.xdl)直接写出六个布尔式。
   独立模型用坐标集合求交和包含，穷举各档全部 4,162 个帧值。
 - [延迟线模板](../experiments/stage47a/Deskew.xdl.in)通过
-  [std.queues](../stdlib/std/queues.xdl) 每路实例化一个 XDelay。
+  [std.queues](../experiments/stdlib/std/queues.xdl) 每路实例化一个 XDelay。
   延迟为固定值或基础值加通道号。每路独立使能，输入与输出均按低位优先分路。
   [手写版](../experiments/stage47a/Deskew.xdl)分别接两路。
   独立模型按每路有效推进维护令牌队列，暂停时不重复交付。

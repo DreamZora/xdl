@@ -1,6 +1,6 @@
 # 46d · 组合算术、补码和移位
 
-[std.math](../stdlib/std/math.xdl) 提供六个普通 XDL 试用组件。它们不需要编译器特例，也不依赖其他库。需要扩展、舍入和窄化时，由调用方显式组合 [std.numeric](../stdlib/std/numeric.xdl)。两套库均保留显式位宽。
+[std.math](../experiments/stdlib/std/math.xdl) 提供六个普通 XDL 试用组件。它们不需要编译器特例，也不依赖其他库。需要扩展、舍入和窄化时，由调用方显式组合 [std.numeric](../experiments/stdlib/std/numeric.xdl)。两套库均保留显式位宽。
 
 **工程取舍。** 只需要定宽饱和加减时可以直接选饱和输出。后面还要缩放或舍入时先保留完整精度。在两级 FFT 中，先扩一位再统一量化的四种输出与手写基线有相同的综合单元数和最长组合级数。提前分成两条通路会让直接门级多出 56 个组合单元。
 
@@ -10,12 +10,12 @@
 
 | 组件 | 输入和输出 | 参数与代价 |
 | --- | --- | --- |
-| [XAddCarry](../stdlib/std/XAddCarry.xdl) | `a + b + carry_in` 的低 W 位 `sum`、无符号进位 `carry_out`、补码溢出 `overflow`、无符号饱和 `unsigned_sat` 和补码饱和 `signed_sat` | W ≥ 1。中间加法 W+2 位，另有符号判断和边界选择 |
-| [XSubBorrow](../stdlib/std/XSubBorrow.xdl) | `a − b − borrow_in` 的低 W 位 `difference`、无符号借出 `borrow_out`，其余三口同加法 | W ≥ 1。对 b 取反，以反相借入驱动同库的加法器，借出取反相进位 |
-| [XSignedOrder](../stdlib/std/XSignedOrder.xdl) | 补码 `a`、`b` 的严格小于 `less`、`minimum` 和 `maximum`。相等时 less=0 | W ≥ 1。异号先看符号位，同号按无符号比较，按需保留选择器 |
-| [XMagnitude](../stdlib/std/XMagnitude.xdl) | `data_in` 的符号标志 `negative` 与无符号 `magnitude` | W ≥ 1。条件取负。最负输入的幅值恰为 2^(W−1)，W 位无符号数可以精确表示 |
-| [XShiftBy](../stdlib/std/XShiftBy.xdl) | `data_in` 固定移动 N 位，给出 `left` 与 `right`。控制 `arithmetic` 只影响右移 | N 默认 1，1 ≤ N ≤ W。常量切片和填充，最大拼接 W+N 位。固定移零位直接连线 |
-| [XShift](../stdlib/std/XShift.xdl) | 数据和控制同上，动态 `amount` 为 `uint[bits(W)]`，含 W 本身 | 1 ≤ W ≤ 64。按 1、2、4、8、16、32 位组合移位，最高选择位处理 64 及以上。综合可裁去常量选择和未用位 |
+| [XAddCarry](../experiments/stdlib/std/XAddCarry.xdl) | `a + b + carry_in` 的低 W 位 `sum`、无符号进位 `carry_out`、补码溢出 `overflow`、无符号饱和 `unsigned_sat` 和补码饱和 `signed_sat` | W ≥ 1。中间加法 W+2 位，另有符号判断和边界选择 |
+| [XSubBorrow](../experiments/stdlib/std/XSubBorrow.xdl) | `a − b − borrow_in` 的低 W 位 `difference`、无符号借出 `borrow_out`，其余三口同加法 | W ≥ 1。对 b 取反，以反相借入驱动同库的加法器，借出取反相进位 |
+| [XSignedOrder](../experiments/stdlib/std/XSignedOrder.xdl) | 补码 `a`、`b` 的严格小于 `less`、`minimum` 和 `maximum`。相等时 less=0 | W ≥ 1。异号先看符号位，同号按无符号比较，按需保留选择器 |
+| [XMagnitude](../experiments/stdlib/std/XMagnitude.xdl) | `data_in` 的符号标志 `negative` 与无符号 `magnitude` | W ≥ 1。条件取负。最负输入的幅值恰为 2^(W−1)，W 位无符号数可以精确表示 |
+| [XShiftBy](../experiments/stdlib/std/XShiftBy.xdl) | `data_in` 固定移动 N 位，给出 `left` 与 `right`。控制 `arithmetic` 只影响右移 | N 默认 1，1 ≤ N ≤ W。常量切片和填充，最大拼接 W+N 位。固定移零位直接连线 |
+| [XShift](../experiments/stdlib/std/XShift.xdl) | 数据和控制同上，动态 `amount` 为 `uint[bits(W)]`，含 W 本身 | 1 ≤ W ≤ 64。按 1、2、4、8、16、32 位组合移位，最高选择位处理 64 及以上。综合可裁去常量选择和未用位 |
 
 `carry_in` 和 `borrow_in` 取 1 时分别多加一和多减一。无符号和补码的溢出分开判断。8 位输入 127 加 1 无进位，但补码溢出并饱和到 127。位型 255 加 1 有进位，补码结果为 0。0 减 255 再借入 1，低八位为 0，仍有借出。
 

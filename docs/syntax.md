@@ -61,7 +61,7 @@ for i in N {
 }
 ```
 
-`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中生成的是 `let`、`inst` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../stdlib/native/README.md)。
+`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中生成的是 `let`、`inst` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../experiments/stdlib/native/README.md)。
 
 索引为编译期自然数。集合不提供运行期寻址，动态选位用 `bit_at`，有状态存储见[RAM 和 FIFO](storage.md)。生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
 

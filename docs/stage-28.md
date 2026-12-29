@@ -12,7 +12,7 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
 ```
 
-检查 `bindings` 中的逻辑键 `std.bits`、声明名 `Bits`、局部名 `B` 和实际文件。仿真检查四个样本，取消映射应报 `E_IMPORT`。也可从[自定义库](source-libraries.md#从零创建库)、[多包工作区](logical-project.md)和[试用组件](../stdlib/std/README.md)开始。
+检查 `bindings` 中的逻辑键 `std.bits`、声明名 `Bits`、局部名 `B` 和实际文件。仿真检查四个样本，取消映射应报 `E_IMPORT`。也可从[自定义库](source-libraries.md#从零创建库)、[多包工作区](logical-project.md)和[试用组件](../experiments/stdlib/std/README.md)开始。
 
 ## 分支结论
 

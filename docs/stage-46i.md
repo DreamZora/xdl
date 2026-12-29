@@ -1,6 +1,6 @@
 # 46i　单读单写、掩码冲突与两段地址选择
 
-[试用库 std.memory](../stdlib/std/memory.xdl) 提供两种按名字选择同址冲突行为的同步 RAM，以及两段连续地址的组合译码。两个应用各自声明两块存储，四种格式综合前后逐位结果一致。首版译码曾让路由表多出 28～50 个组合单元。将单行银行的局部地址固定为零并共用上下段判断后，四种格式均恢复到显式写法的资源水平。
+[试用库 std.memory](../experiments/stdlib/std/memory.xdl) 提供两种按名字选择同址冲突行为的同步 RAM，以及两段连续地址的组合译码。两个应用各自声明两块存储，四种格式综合前后逐位结果一致。首版译码曾让路由表多出 28～50 个组合单元。将单行银行的局部地址固定为零并共用上下段判断后，四种格式均恢复到显式写法的资源水平。
 
 ## 接口与使用边界
 
@@ -8,9 +8,9 @@
 
 | 模块 | 参数和输入 | 结果及代价 |
 | --- | --- | --- |
-| [M.XMaskedReadOld](../stdlib/std/XMaskedReadOld.xdl) | W 和 D 默认各 8，均为正。读写地址各 `bits(D - 1)` 位。读使能 re、写使能 we、W 位 wdata 和逐位 mask | 同址同时读写取原字。W×D 位数组，一个 W 位同步读结果 |
-| [M.XMaskedReadNew](../stdlib/std/XMaskedReadNew.xdl) | 与上相同 | 同址同时读写取掩码合并后的字。状态相同，读路径需同址判断与掩码合并 |
-| [M.XBankSplit](../stdlib/std/XBankSplit.xdl) | L、H 均为正，默认各 4。输入 enable 和 `bits(L + H - 1)` 位 addr | 无时钟和状态。两段使能 lo、hi 互斥，局部行 lo_row、hi_row 分别为 `bits(L - 1)`、`bits(H - 1)` 位。比较、减常数和切片 |
+| [M.XMaskedReadOld](../experiments/stdlib/std/XMaskedReadOld.xdl) | W 和 D 默认各 8，均为正。读写地址各 `bits(D - 1)` 位。读使能 re、写使能 we、W 位 wdata 和逐位 mask | 同址同时读写取原字。W×D 位数组，一个 W 位同步读结果 |
+| [M.XMaskedReadNew](../experiments/stdlib/std/XMaskedReadNew.xdl) | 与上相同 | 同址同时读写取掩码合并后的字。状态相同，读路径需同址判断与掩码合并 |
+| [M.XBankSplit](../experiments/stdlib/std/XBankSplit.xdl) | L、H 均为正，默认各 4。输入 enable 和 `bits(L + H - 1)` 位 addr | 无时钟和状态。两段使能 lo、hi 互斥，局部行 lo_row、hi_row 分别为 `bits(L - 1)`、`bits(H - 1)` 位。比较、减常数和切片 |
 
 两种 RAM 都在 clk 上升沿采样，每拍最多一读一写，读延迟一拍。读使能关时输出保持，包括同址写时。写掩码为 1 的位替换，其余位原样保留。高有效同步复位清读结果、禁止写，数组保留。没有初值镜像，未写位未知。地址编码越界时有效读返回零，写无效。接口没有额外读口、有效位或隐藏流水级。测试输入的控制和地址均为已知值。
 

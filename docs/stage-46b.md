@@ -1,6 +1,6 @@
 # 第 46b 阶段　编解码、计数与数据选择
 
-[试用库 `std.coding`](../stdlib/std/coding.xdl) 提供八个普通 XDL 组合模块。每项无时钟、复位、存储、握手和副作用，额外周期为零，输入变化后需等待组合路径稳定。试验采用显式逻辑键，调用方可以自行绑定工程库。见[三路选择和复测命令](../experiments/stage46b/README.md)。
+[试用库 `std.coding`](../experiments/stdlib/std/coding.xdl) 提供八个普通 XDL 组合模块。每项无时钟、复位、存储、握手和副作用，额外周期为零，输入变化后需等待组合路径稳定。试验采用显式逻辑键，调用方可以自行绑定工程库。见[三路选择和复测命令](../experiments/stage46b/README.md)。
 
 ## 接口
 
@@ -8,14 +8,14 @@
 
 | 组件与参数 | 输入 | 输出及边界 |
 | --- | --- | --- |
-| [XBinaryToGray](../stdlib/std/XBinaryToGray.xdl) W 默认 8 | W 位 binary | W 位 gray，反射格雷码。无库内上限，实际测试至 65 位。编码器本身不能完成跨域同步 |
-| [XGrayToBinary](../stdlib/std/XGrayToBinary.xdl) W 默认 8，至 64 | W 位 gray | W 位 binary，自最高位向低位做前缀异或。任一格雷字均可转换 |
-| [XOneHotDecode](../stdlib/std/XOneHotDecode.xdl) N 默认 8，至 64 | index | N 位 one_hot 仅下标处为 1。越界时全零。bit 型 valid 指示下标合法 |
-| [XOneHotEncode](../stdlib/std/XOneHotEncode.xdl) N 默认 8，至 64 | N 位 one_hot | 仅恰好一位置位时 valid 为 1，index 为它的下标。空字或多选时 valid 和 index 为零，多选时 multiple 为 1。两标记均为 bit。需要优先选择时另用 [XFirstOne](../stdlib/std/XFirstOne.xdl) |
-| [XMux](../stdlib/std/XMux.xdl) N 默认 4，至 16，W 默认 8 | N×W 位 words、index | W 位 data_out 选取下标对应字，最低 W 位为零号字。越界时输出零且 valid 为 0，合法时 valid 为 1。valid 为 bit |
-| [XPopCount](../stdlib/std/XPopCount.xdl) W 默认 8，至 64 | W 位 data_in | count 为置位总数，宽 `bits(W)`，全一时精确保留 W |
-| [XZeroCount](../stdlib/std/XZeroCount.xdl) W 默认 8，至 64 | W 位 data_in | leading、trailing 分别为最高端和最低端连续零数，各宽 `bits(W)`。全零时均为 W |
-| [XReduce](../stdlib/std/XReduce.xdl) W 默认 8，至 64 | W 位 data_in | any_set、all_set、parity 均为 bit，分别表示至少一位为 1、全部为 1、置位数为奇数。附加 parity 位产生偶校验 |
+| [XBinaryToGray](../experiments/stdlib/std/XBinaryToGray.xdl) W 默认 8 | W 位 binary | W 位 gray，反射格雷码。无库内上限，实际测试至 65 位。编码器本身不能完成跨域同步 |
+| [XGrayToBinary](../experiments/stdlib/std/XGrayToBinary.xdl) W 默认 8，至 64 | W 位 gray | W 位 binary，自最高位向低位做前缀异或。任一格雷字均可转换 |
+| [XOneHotDecode](../experiments/stdlib/std/XOneHotDecode.xdl) N 默认 8，至 64 | index | N 位 one_hot 仅下标处为 1。越界时全零。bit 型 valid 指示下标合法 |
+| [XOneHotEncode](../experiments/stdlib/std/XOneHotEncode.xdl) N 默认 8，至 64 | N 位 one_hot | 仅恰好一位置位时 valid 为 1，index 为它的下标。空字或多选时 valid 和 index 为零，多选时 multiple 为 1。两标记均为 bit。需要优先选择时另用 [XFirstOne](../experiments/stdlib/std/XFirstOne.xdl) |
+| [XMux](../experiments/stdlib/std/XMux.xdl) N 默认 4，至 16，W 默认 8 | N×W 位 words、index | W 位 data_out 选取下标对应字，最低 W 位为零号字。越界时输出零且 valid 为 0，合法时 valid 为 1。valid 为 bit |
+| [XPopCount](../experiments/stdlib/std/XPopCount.xdl) W 默认 8，至 64 | W 位 data_in | count 为置位总数，宽 `bits(W)`，全一时精确保留 W |
+| [XZeroCount](../experiments/stdlib/std/XZeroCount.xdl) W 默认 8，至 64 | W 位 data_in | leading、trailing 分别为最高端和最低端连续零数，各宽 `bits(W)`。全零时均为 W |
+| [XReduce](../experiments/stdlib/std/XReduce.xdl) W 默认 8，至 64 | W 位 data_in | any_set、all_set、parity 均为 bit，分别表示至少一位为 1、全部为 1、置位数为奇数。附加 parity 位产生偶校验 |
 
 ## 工程替换
 

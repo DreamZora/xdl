@@ -1,6 +1,6 @@
 # 第 26 阶段 · FIR 与视频边缘检测的跨库迁移
 
-[登记](../experiments/stage26dsp/README.md) `3b44033`，改写 `820752e`，回放 `e439b0e`、`2cd589d`。选择未参与 20a 导入对照的两个公开工程。每个顶层各有一份工程清单，共享 [std.numeric](../stdlib/std/numeric.xdl)。原有功能和已知故障都用历史独立输入与预期，未修改历史文件。
+[登记](../experiments/stage26dsp/README.md) `3b44033`，改写 `820752e`，回放 `e439b0e`、`2cd589d`。选择未参与 20a 导入对照的两个公开工程。每个顶层各有一份工程清单，共享 [std.numeric](../experiments/stdlib/std/numeric.xdl)。原有功能和已知故障都用历史独立输入与预期，未修改历史文件。
 
 ## 实际编辑
 

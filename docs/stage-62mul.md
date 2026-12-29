@@ -4,7 +4,7 @@
 
 ## 三种写法
 
-[事前判据与源例](../experiments/stage62mul/README.md) `fd14b7e2` 延续[逐级声明](../examples/stage59/Product.xdl)的时序。上升沿 n 采入两个 8 位数，正常运行时在 n+STAGES+1 沿后交付 16 位全积。MODE=1、2 分别用无符号与补码。同一时钟的输入与输出级通过 `next` 同步清零，中间状态始终前进。单拍清零不能丢弃此前的在途乘积。[XDelay](../stdlib/std/XDelay.xdl)有有效位、暂停及整体同步清空，在这里直接替换会改变行为。
+[事前判据与源例](../experiments/stage62mul/README.md) `fd14b7e2` 延续[逐级声明](../examples/stage59/Product.xdl)的时序。上升沿 n 采入两个 8 位数，正常运行时在 n+STAGES+1 沿后交付 16 位全积。MODE=1、2 分别用无符号与补码。同一时钟的输入与输出级通过 `next` 同步清零，中间状态始终前进。单拍清零不能丢弃此前的在途乘积。[XDelay](../experiments/stdlib/std/XDelay.xdl)有有效位、暂停及整体同步清空，在这里直接替换会改变行为。
 
 | 写法 | 源码行 | 展开位数，两级 / 三级 | 可排查性 |
 | --- | ---: | ---: | --- |

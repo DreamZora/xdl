@@ -4,15 +4,15 @@
 
 ```sh
 xdl=target/release/xdl
-"$xdl" examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl \
+"$xdl" examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl \
   --sim examples/std/MaskedPick.jsonl
-"$xdl" examples/std/Quantize.xdl --library std.numeric=stdlib/std/numeric.xdl \
+"$xdl" examples/std/Quantize.xdl --library std.numeric=experiments/stdlib/std/numeric.xdl \
   --sim examples/std/Quantize.jsonl
-"$xdl" examples/std/GrantPair.xdl --library std.arb=stdlib/std/arb.xdl \
-  --library std.flow=stdlib/std/flow.xdl --sim examples/std/GrantPair.jsonl
-"$xdl" examples/std/StoredFifo.xdl --library std.flow=stdlib/std/flow.xdl \
-  --library std.storage=stdlib/std/storage.xdl --sim examples/std/StoredFifo.jsonl
-"$xdl" examples/std/LevelMonitor.xdl --library std.cdc=stdlib/std/cdc.xdl \
+"$xdl" examples/std/GrantPair.xdl --library std.arb=experiments/stdlib/std/arb.xdl \
+  --library std.flow=experiments/stdlib/std/flow.xdl --sim examples/std/GrantPair.jsonl
+"$xdl" examples/std/StoredFifo.xdl --library std.flow=experiments/stdlib/std/flow.xdl \
+  --library std.storage=experiments/stdlib/std/storage.xdl --sim examples/std/StoredFifo.jsonl
+"$xdl" examples/std/LevelMonitor.xdl --library std.cdc=experiments/stdlib/std/cdc.xdl \
   --events examples/clocks/level.jsonl
 ```
 
@@ -22,4 +22,4 @@ xdl=target/release/xdl
 - [StoredFifo](StoredFifo.xdl) 一级缓冲接 D 项队列，容量 D+1。第 2 拍沿后首字只在缓冲，第 3 拍沿后队头可见，最早第 4 拍交付。第 10 拍从全满同时出入，沿前读旧项。总占用为 `staged + fifo_used`。接口允许增加一拍和一个槽时才可放在原队列前。
 - [LevelMonitor](LevelMonitor.xdl) 复用[显式事件](../clocks/level.jsonl)检查源上升沿、目的下降沿、停钟及同时沿。单个长稳电平可见，短脉冲可能漏掉。
 
-[接口范围及复位合同](../../stdlib/std/README.md) · [验证工具](../../stdlib/verification/README.md) · [综合前后对照](../../docs/stage-22.md)
+[接口范围及复位合同](../../experiments/stdlib/std/README.md) · [验证工具](../../experiments/stdlib/verification/README.md) · [综合前后对照](../../docs/stage-22.md)

@@ -16,7 +16,7 @@
 
 **按位宽展开的树形实现改善了全部 12 组同条件最差建立裕量，代价是四份映射的总单元面积都增加。** 2 ns 下，32 位树在典型角通过，慢角仍违例。65 位树在典型角两种格式仍差 0.852367 和 1.076035 ns。前缀实现只在 65 位时改善最差裕量。32 位门级的通用组合深度从 37 降到 11，映射后都为 12 级，典型角的最差建立裕量反而降低 1.417895 ns。
 
-使用[原版](../stdlib/std/XFirstOne.xdl)、[有界前缀](../experiments/stage30b/prefix/XFirstOne.xdl)和[树形生成器](../experiments/stage30b/tree.py)。[第 30b 阶段](../experiments/stage30b/README.md)测了含掩码合并的完整调用者。本阶段单独测 [Probe](../experiments/stage30c/Probe.xdl) 中的选择器，级数不直接混比。前缀限制 W ≤ 128，树形改宽要重新生成。数据支持在有该时序需求的工程继续试树形结构，保留原参数库接口和实现。
+使用[原版](../experiments/stdlib/std/XFirstOne.xdl)、[有界前缀](../experiments/stage30b/prefix/XFirstOne.xdl)和[树形生成器](../experiments/stage30b/tree.py)。[第 30b 阶段](../experiments/stage30b/README.md)测了含掩码合并的完整调用者。本阶段单独测 [Probe](../experiments/stage30c/Probe.xdl) 中的选择器，级数不直接混比。前缀限制 W ≤ 128，树形改宽要重新生成。数据支持在有该时序需求的工程继续试树形结构，保留原参数库接口和实现。
 
 ### 分进程的主表
 

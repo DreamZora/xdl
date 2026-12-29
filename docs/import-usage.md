@@ -13,7 +13,7 @@ target/release/xdl examples/imports/Widen.xdl --sim examples/imports/Widen.jsonl
 第二条命令输出 SystemVerilog。第三条命令核对 0、127、128、255 四个输入。输入 128 表示八位补码 −128，扩到十六位后输出 65408。下面是完整的 [Widen.xdl](../examples/imports/Widen.xdl)。
 
 ```xdl
-import Trial from "../../stdlib/trial.xdl"
+import Trial from "../../experiments/stdlib/trial.xdl"
 
 module Widen(in sample_in: uint[8], out sample_out: uint[16]) {
     inst ext = Trial.XExtend[W = 8, E = 8](data_in = sample_in)
@@ -21,7 +21,7 @@ module Widen(in sample_in: uint[8], out sample_out: uint[16]) {
 }
 ```
 
-[Trial 声明](../stdlib/trial.xdl)导出七个[试用组件](../stdlib/README.md)。这里仅实例化 XExtend。参数 E 表示新增位数，`ext.sign_ext` 读取该实例的输出。已有显式 `--lib` 工程可沿用原来的文件清单。
+[Trial 声明](../experiments/stdlib/trial.xdl)导出七个[试用组件](../experiments/stdlib/README.md)。这里仅实例化 XExtend。参数 E 表示新增位数，`ext.sign_ext` 读取该实例的输出。已有显式 `--lib` 工程可沿用原来的文件清单。
 
 ## 创建一个带私有模块的库
 
@@ -34,7 +34,7 @@ library Alerts {
 }
 ```
 
-[Channel.xdl](../examples/imports/alerts/Channel.xdl) 用 `inst flags = Flags[W = W](clk = clk, rst = rst, updated = merge.merged)` 引用同库的[私有寄存器](../examples/imports/alerts/detail/Flags.xdl)。它还要调用 Trial 的掩码合并，因此在文件开头写 `import Trial from "../../../stdlib/trial.xdl"`。这个路径从 Channel 所在目录算起。每个使用其他库的模块都要自行导入。
+[Channel.xdl](../examples/imports/alerts/Channel.xdl) 用 `inst flags = Flags[W = W](clk = clk, rst = rst, updated = merge.merged)` 引用同库的[私有寄存器](../examples/imports/alerts/detail/Flags.xdl)。它还要调用 Trial 的掩码合并，因此在文件开头写 `import Trial from "../../../experiments/stdlib/trial.xdl"`。这个路径从 Channel 所在目录算起。每个使用其他库的模块都要自行导入。
 
 [AlarmPanel](../examples/imports/AlarmPanel.xdl) 用两次 `Alerts.Channel[W = W]` 分别处理电源与温度告警。每组有 W 个独立挂起位，默认 W=4。时钟上升沿采样，高有效同步复位清空全部状态。其余拍对每一位先响应确认清除，再记录新事件。同拍既确认又置位时保留告警。第 3 拍电源位 0 发生这种冲突，沿后电源、温度分别为 1 和 15。两个实例共享一个特化定义，共有 2W 位独立状态。
 
@@ -64,7 +64,7 @@ target/release/xdl examples/imports/AudioMeter.xdl --emit netmap
 
 ## 看依赖和来源
 
-`--emit sources` 列出声明和成员文件的库名、可见性与 SHA-256。直接运行 `target/release/xdl stdlib/trial.xdl --emit sources` 可以核对一份声明和七个公开成员。Widen、AlarmPanel、AudioMeter 分别读取 9、12、15 个文件。AudioMeter 中的两个库和私有 Clip 都引用 Trial，同一逻辑路径只出现一次。文件进入清单不意味着所有成员都实例化。
+`--emit sources` 列出声明和成员文件的库名、可见性与 SHA-256。直接运行 `target/release/xdl experiments/stdlib/trial.xdl --emit sources` 可以核对一份声明和七个公开成员。Widen、AlarmPanel、AudioMeter 分别读取 9、12、15 个文件。AudioMeter 中的两个库和私有 Clip 都引用 Trial，同一逻辑路径只出现一次。文件进入清单不意味着所有成员都实例化。
 
 `--emit netmap` 提供可达的硬件定义、实例路径和输出位置。`AudioMeter.audio` 对应 `Samples$$Channel$W$10$N$8`，`AudioMeter.meter` 对应 `Alerts$$Channel$W$2`。名称里的库前缀和特化参数供生成文件与映射使用。源码仍写 `Samples.Channel` 或 `Alerts.Channel`。移动私有文件时同步修改库声明，重新生成映射。
 
