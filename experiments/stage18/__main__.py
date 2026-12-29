@@ -125,7 +125,20 @@ def static_flags(root, version):
         for name in ("cargo", "rustup"):
             origin = Path(os.environ.get(name.upper() + "_HOME", Path.home() / ("." + name)))
             flags += f" --remap-path-prefix={origin}=/{name}"
+    if version == "1.0.1":
+        # The pinned Linux static PIE uses glibc's own packed relocation reader.
+        flags += " -C link-arg=-Wl,-z,pack-relative-relocs"
     return flags
+
+
+def static_environment(root, version):
+    """Select the distribution profile without changing Cargo's development defaults."""
+    env = dict(os.environ, RUSTFLAGS=static_flags(root, version))
+    env.pop("CARGO_ENCODED_RUSTFLAGS", None)
+    if version == "1.0.1":
+        env.update(CARGO_PROFILE_RELEASE_LTO="fat", CARGO_PROFILE_RELEASE_OPT_LEVEL="2",
+                   CARGO_PROFILE_RELEASE_CODEGEN_UNITS="1", CARGO_PROFILE_RELEASE_PANIC="unwind")
+    return env
 
 
 def build(root, rev):
@@ -137,9 +150,8 @@ def build(root, rev):
                                       "build.rs", "src", "stdlib", "examples/*.rs", BLINK, ROWS, IMPORTS, STD, WORDS, *native, DOC])
     with tarfile.open(fileobj=io.BytesIO(source)) as tar:
         tar.extractall(root, filter="data")
-    env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"),
-               RUSTFLAGS=static_flags(root, config["package"]["version"]))
-    env.pop("CARGO_ENCODED_RUSTFLAGS", None)
+    env = static_environment(root, config["package"]["version"])
+    env["CARGO_TARGET_DIR"] = str(root / "target")
     subprocess.run(["cargo", "build", "--release", "--locked", "--bin", "xdl",
                     "--target", TARGET, "-j4"], cwd=root, env=env, check=True)
     binary = root / "target" / TARGET / "release/xdl"
