@@ -1,0 +1,18 @@
+module array[N: pos = 4](
+    in clk: clock, in rst: bit, in enable: bit, in data: uint[8],
+    out tags: uint[512]
+) {
+    sync rising(clk) reset high(rst) {
+        for i in 64 {
+            let lane[i] = data +% i
+            inst unit[i] = slot[N = N + i - 4 * $floor_div(i,4)](
+                clk = clk, rst = rst, enable = enable, data = lane[i])
+            if i == 0 {
+                let combined[i] = unit[i].tag
+            } else {
+                let combined[i] = cat(unit[i].tag, combined[i - 1])
+            }
+        }
+        drive tags = combined[63]
+    }
+}

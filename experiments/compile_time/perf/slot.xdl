@@ -1,0 +1,11 @@
+module slot[N: pos = 4](
+    in clk: clock, in rst: bit, in enable: bit, in data: uint[8],
+    out tag: uint[8]
+) {
+    const DELTA = $ceil_div(N, 4)
+    sync rising(clk) reset high(rst) {
+        reg previous: uint[8] = 0
+        next previous = enable ? data +% DELTA : previous
+        drive tag = previous
+    }
+}
