@@ -1,0 +1,20 @@
+module scan_lut(
+    in cfg_clk: clock, in cfg_rst: reset,
+    in program_en: bit @cfg, in cfg_page: bit @cfg,
+    in slot: uint[3] @cfg, in correction: uint[8] @cfg,
+    in scan_clk: clock, in scan_rst: reset,
+    in fetch: bit @scan, in scan_page: bit @scan,
+    in position: uint[3] @scan, out offset: uint[8] @scan
+) {
+    domain cfg = rising(cfg_clk) reset sync high(cfg_rst)
+    domain scan = rising(scan_clk) reset sync high(scan_rst)
+
+    sync cfg {
+        ram entries: uint[8] depth 16
+        write entries(cat(cfg_page, slot), correction, program_en)
+    }
+    sync scan {
+        port value = read_disjoint(entries, cat(scan_page, position), fetch)
+        drive offset = value
+    }
+}
