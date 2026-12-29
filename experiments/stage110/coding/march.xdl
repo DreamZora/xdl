@@ -1,0 +1,19 @@
+import trial.coding
+
+// Change one address bit per test step. Locate failures by their walk index.
+module march[W: pos = 8](
+    in clk: clock, in rst: bit, in advance: bit, in reverse: bit,
+    in fail: bit, in bad_address: uint[W],
+    out address: uint[W], out last_failure: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg ordinal: uint[W] = 0
+        reg failed: uint[W] = 0
+        inst select_address = coding.binary_to_gray[W = W](binary = ordinal)
+        inst locate = coding.gray_to_binary[W = W](gray = bad_address)
+        next ordinal = advance ? (reverse ? ordinal -% 1 : ordinal +% 1) : ordinal
+        next failed = fail ? locate.binary : failed
+        drive address = select_address.gray
+        drive last_failure = failed
+    }
+}

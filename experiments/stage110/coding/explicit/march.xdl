@@ -1,0 +1,22 @@
+// Inline comparison: decode the captured address by accumulating prefix parity.
+module march[W: pos = 8](
+    in clk: clock, in rst: bit, in advance: bit, in reverse: bit,
+    in fail: bit, in bad_address: uint[W],
+    out address: uint[W], out last_failure: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg ordinal: uint[W] = 0
+        reg failed: uint[W] = 0
+        for i in W {
+            if i == 0 {
+                let index[i] = slice(bad_address, W - 1, W - 1)
+            } else {
+                let index[i] = cat(index[i - 1], bit_at(index[i - 1], 0) ^ bit_at(bad_address, W - 1 - i))
+            }
+        }
+        next ordinal = advance ? (reverse ? ordinal -% 1 : ordinal +% 1) : ordinal
+        next failed = fail ? index[W - 1] : failed
+        drive address = ordinal ^ shr(ordinal, 1)
+        drive last_failure = failed
+    }
+}

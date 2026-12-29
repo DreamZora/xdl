@@ -1,0 +1,18 @@
+// Inline comparison: decode two axes by accumulating prefix parity.
+module qam[W: pos = 3](
+    in tx_label: uint[2 * W], in rx_i: uint[W], in rx_q: uint[W],
+    out tx_i: uint[W], out tx_q: uint[W], out rx_label: uint[2 * W]
+) {
+    for i in W {
+        if i == 0 {
+            let axis_i[i] = slice(tx_label, 2 * W - 1, 2 * W - 1)
+            let axis_q[i] = slice(tx_label, W - 1, W - 1)
+        } else {
+            let axis_i[i] = cat(axis_i[i - 1], bit_at(axis_i[i - 1], 0) ^ bit_at(tx_label, 2 * W - 1 - i))
+            let axis_q[i] = cat(axis_q[i - 1], bit_at(axis_q[i - 1], 0) ^ bit_at(tx_label, W - 1 - i))
+        }
+    }
+    drive tx_i = axis_i[W - 1]
+    drive tx_q = axis_q[W - 1]
+    drive rx_label = cat(rx_i ^ shr(rx_i, 1), rx_q ^ shr(rx_q, 1))
+}

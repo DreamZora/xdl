@@ -1,0 +1,15 @@
+import trial.coding
+
+// Square QAM, one unsigned level index per axis. I occupies the high word.
+module qam[W: pos = 3](
+    in tx_label: uint[2 * W], in rx_i: uint[W], in rx_q: uint[W],
+    out tx_i: uint[W], out tx_q: uint[W], out rx_label: uint[2 * W]
+) {
+    inst tx_high = coding.gray_to_binary[W = W](gray = slice(tx_label, 2 * W - 1, W))
+    inst tx_low = coding.gray_to_binary[W = W](gray = slice(tx_label, W - 1, 0))
+    inst rx_high = coding.binary_to_gray[W = W](binary = rx_i)
+    inst rx_low = coding.binary_to_gray[W = W](binary = rx_q)
+    drive tx_i = tx_high.binary
+    drive tx_q = tx_low.binary
+    drive rx_label = cat(rx_high.gray, rx_low.gray)
+}

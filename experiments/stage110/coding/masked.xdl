@@ -1,0 +1,17 @@
+import trial.coding
+
+// Observe the two converters before any active edge or reset.
+module masked[W: pos = 8](
+    in clk: clock, in rst: bit, in payload: uint[2 * W], in mask: uint[2 * W],
+    out code_out: uint[W], out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[2 * W] = 0
+        let pins = payload | (cold & mask)
+        inst encoder = coding.binary_to_gray[W = W](binary = slice(pins, 2 * W - 1, W))
+        inst decoder = coding.gray_to_binary[W = W](gray = slice(pins, W - 1, 0))
+        next cold = cold
+        drive code_out = encoder.gray
+        drive data_out = decoder.binary
+    }
+}
