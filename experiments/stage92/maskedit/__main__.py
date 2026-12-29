@@ -19,9 +19,9 @@ SOURCE = "PatchRegister.xdl"
 
 
 def history():
-    def unchanged(rev, path):
+    def unchanged(rev, path, suffix=b""):
         entry = f"{rev}:{path.relative_to(ROOT)}"
-        require(subprocess.check_output(["git", "show", entry], cwd=ROOT) == path.read_bytes(), entry)
+        require(subprocess.check_output(["git", "show", entry], cwd=ROOT) == path.read_bytes() + suffix, entry)
 
     def ancestor(before, after):
         subprocess.run(["git", "merge-base", "--is-ancestor", before, after], cwd=ROOT, check=True)
@@ -36,7 +36,9 @@ def history():
         ancestor(first, last)
         unchanged(first, HERE / form / SOURCE)
         for name in (SOURCE, "first.txt", "note.md"):
-            unchanged(last, HERE / form / name)
+            # The original manual log has an extra empty stderr line at EOF.
+            suffix = b"\n" if (form, name) == ("manual", "first.txt") else b""
+            unchanged(last, HERE / form / name, suffix)
     expected = json.loads((HERE / "vectors.json").read_bytes())
     for w in WIDTHS:
         require(fingerprint(list(trace(w))) == expected[str(w)], w)

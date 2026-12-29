@@ -11,7 +11,7 @@
 | [手写](../experiments/stage92/maskedit/manual/PatchRegister.xdl) | `bd8ab41e` | [沿用首稿](../experiments/stage92/maskedit/manual/note.md) `70d5f511` | 18 | [两档成功](../experiments/stage92/maskedit/manual/first.txt)，无诊断 |
 | [复用](../experiments/stage92/maskedit/reuse/PatchRegister.xdl) | `4a4c4c64` | [沿用首稿](../experiments/stage92/maskedit/reuse/note.md) `6424f47a` | 16 | [两档成功](../experiments/stage92/maskedit/reuse/first.txt)，W=65 有一次验证范围提醒 |
 
-首稿和终稿逐字节相同，每份只计一次。原始命令、诊断均为仓库相对路径，未改写。用同一程序重建，分别核对首次导出 IR 的 SHA-256。行数排除了空行和整行注释，不含库实现。每组只有一次作答，无法判断何者让人或 AI 更快。
+首稿和终稿逐字节相同，每份只计一次。原始命令、诊断均为仓库相对路径。手写日志展示件仅移除末尾空行，检查时还原该换行后与 `70d5f511` 逐字节比较。用同一程序重建，分别核对首次导出 IR 的 SHA-256。行数排除了空行和整行注释，不含库实现。每组只有一次作答，无法判断何者让人或 AI 更快。
 
 手写稿在屏蔽后的两项之外保留 `stored & data`，防止新旧同为 1 且掩码未知时丢失确定位。复用稿使用 `patch.merged` 和 `patch.changed`。两者都在上升沿同步更新，复位优先。空闲时保持原字、清掉变化回执。源码映射逐一反查寄存器、输出以及手写中间量或实例输入在 XDL 和双 RTL 中的位置。复用稿另核对来源摘要、第 12 行的三个实参及两个返回值各自驱动的寄存器。
 

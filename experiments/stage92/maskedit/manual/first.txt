@@ -7,4 +7,3 @@ $ target/stage92/post/release/xdl experiments/stage92/maskedit/manual/PatchRegis
 exit: 0
 stdout sha256: 11f01310d6e632d556716cbf26f6b0fd852cd8d4734f765caa5f2e75764ed492
 stderr:
-
