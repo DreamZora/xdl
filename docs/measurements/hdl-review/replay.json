@@ -1,0 +1,95 @@
+{
+  "compiler": "target/release/xdl",
+  "compared": [
+    "target/stage94/full1/xdl",
+    "target/stage94/candidate/xdl"
+  ],
+  "files": 48,
+  "differences": {
+    "target/stage94/full1/xdl": [],
+    "target/stage94/candidate/xdl": []
+  },
+  "native": {
+    "fifo0": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 765,
+      "post_pins": 768
+    },
+    "fifo1": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 765,
+      "post_pins": 768
+    },
+    "fifo2": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 765,
+      "post_pins": 768
+    },
+    "mac0": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 510,
+      "post_pins": 512
+    },
+    "mac1": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 510,
+      "post_pins": 512
+    },
+    "arb0": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 255,
+      "post_pins": 256
+    },
+    "arb1": {
+      "steps": 256,
+      "samples": 256,
+      "pre_pins": 255,
+      "post_pins": 256
+    },
+    "cdc": {
+      "steps": 1536,
+      "events": 3072,
+      "pre_pins": 3072,
+      "post_pins": 3072,
+      "both_rising": 132
+    },
+    "array0": {
+      "steps": 168,
+      "samples": 168,
+      "pre_pins": 0,
+      "post_pins": 672
+    },
+    "array1": {
+      "steps": 166,
+      "samples": 166,
+      "pre_pins": 0,
+      "post_pins": 664
+    },
+    "bus0": {
+      "steps": 397,
+      "samples": 397,
+      "pre_pins": 1584,
+      "post_pins": 1588
+    },
+    "bus1": {
+      "steps": 403,
+      "samples": 403,
+      "pre_pins": 1608,
+      "post_pins": 1612
+    }
+  },
+  "total": {
+    "steps": 4462,
+    "events": 3072,
+    "samples": 2926,
+    "pre_pins": 10089,
+    "post_pins": 11448,
+    "both_rising": 132
+  }
+}

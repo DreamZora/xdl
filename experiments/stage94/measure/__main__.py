@@ -1,7 +1,8 @@
-"""Time MAC edits through checked SV, with a separate long-lived Scala generator."""
+"""Time MAC edits through checked SV, including resident generator requests."""
 import argparse
 from contextlib import ExitStack
 import csv
+import json
 import os
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ from ..spec import MAC
 ROOT = Path("target/stage94").resolve()
 HERE = Path(__file__).resolve().parent
 LANGS = ("xdl", "chisel", "spinal", "veryl")
+WARM = (*LANGS, "xdl-v1")
 COLD = ("initial", "leaf", "port", "bad", "restore")
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
 TOML = """[project]
@@ -31,6 +33,8 @@ L={2}
 
 def setup(work, lang):
     work.mkdir()
+    if lang == "xdl-v1":
+        lang = "xdl"
     source = HERE.parent / lang
     if lang in ("chisel", "spinal"):
         launcher = "Emit" if lang == "chisel" else "Generate"
@@ -97,6 +101,11 @@ def timed(work, cmd, *, request=None, bad=False):
     return finished, int((work / "rss").read_text().splitlines()[-1]), output
 
 
+def peak_rss(proc):
+    status = Path(f"/proc/{proc.pid}/status").read_text()
+    return int(re.search(r"VmHWM:\s+(\d+)", status)[1])
+
+
 def generate(work, lang, key, phase, index, source, xdl, server):
     mac, original = source
     w, s, l = MAC[key]
@@ -110,6 +119,9 @@ def generate(work, lang, key, phase, index, source, xdl, server):
         mac.write_text(edit(original, lang, phase))
     if lang == "veryl":
         (work / "Veryl.toml").write_text(TOML.format(w, s, l))
+    if lang == "xdl-v1":
+        params = json.dumps(dict(version=1, top=mac.name, params=dict(W=w, S=s, L=l),
+                                 library_roots=[str(ROOT / "xdl/stdlib")], emit=["sv"])) + "\n"
     if scala and cold:
         classes = work / f"classes{phase}{index}"
         classes.mkdir()
@@ -131,13 +143,23 @@ def generate(work, lang, key, phase, index, source, xdl, server):
             else:
                 raise RuntimeError(f"{lang}: generator stopped")
             stamp = now()
-            peak = int(re.search(r"VmHWM:\s+(\d+)", Path(f"/proc/{jvm.pid}/status").read_text())[1])
+            peak = peak_rss(jvm)
         if lang == "chisel" and not bad:
             cmd = [ROOT / lang / "bin/firtool", "mac.fir", "--num-threads=2",
                    "--disable-all-randomization", "--default-layer-specialization=disable",
                    "--lowering-options=disallowPackedArrays,disallowLocalVariables", "-o", "mac.sv"]
             stamp, memory, _ = timed(work, cmd)
             peak = max(memory, peak)
+    elif lang == "xdl-v1":
+        process = server[lang]
+        process.stdin.write(params)
+        process.stdin.flush()
+        reply = json.loads(process.stdout.readline())
+        if not reply["ok"]:
+            raise RuntimeError(reply)
+        sv.write_text(reply["artifacts"]["sv"])
+        stamp = now()
+        peak = peak_rss(process)
     else:
         if lang == "veryl":
             cmd = [ROOT / lang / "bin/veryl", "build"]
@@ -147,6 +169,8 @@ def generate(work, lang, key, phase, index, source, xdl, server):
         stamp, peak, _ = timed(work, cmd, bad=bad)
     record = dict(lang=lang, phase=phase, key=key, round=index, generate_us=(stamp-start)//1000,
                   generation_peak_kib=peak, load=os.getloadavg()[0])
+    if lang == "xdl-v1":
+        record.update(rebuilt=" ".join(reply["rebuilt"]), reused=" ".join(reply["reused"]))
     if bad:
         if sv.exists():
             raise ValueError(f"{lang}: failed edit left an output")
@@ -161,16 +185,26 @@ def generate(work, lang, key, phase, index, source, xdl, server):
     return record
 
 
-def measure(out, xdl, pilot):
+def measure(out, xdl, pilot, resident=False):
     os.environ["RAYON_NUM_THREADS"] = "2"
     out.mkdir(parents=True)
-    sources = {lang: setup(out / lang, lang) for lang in LANGS}
+    langs = WARM if resident else LANGS
+    sources = {lang: setup(out / lang, lang) for lang in langs}
     fields = "lang phase key round generate_us generation_peak_kib load compile_us run_us checked_us sv_bytes"
+    if resident:
+        fields += " rebuilt reused"
+        for lang, (mac, original) in sources.items():
+            mac.write_text(original)
+            if lang in ("spinal", "chisel"):
+                classes = mac.parent / "classes"
+                classes.mkdir()
+                timed(mac.parent, compiler(lang, classes))
     with ExitStack() as ctx:
-        log = ctx.enter_context((out / "samples.csv").open("w"))
+        log = ctx.enter_context((out / ("warm.csv" if resident else "samples.csv")).open("w"))
         rows = csv.DictWriter(log, fields.split(), lineterminator="\n")
         rows.writeheader()
         server = {}
+
         def sample(lang, key, phase, i):
             work = out / lang
             bench(work, key)
@@ -181,26 +215,40 @@ def measure(out, xdl, pilot):
             rows.writerow(entry)
             log.flush()
 
-        for i in range(1 if pilot else 7):
-            print("cold", i, flush=True)
-            for phase in COLD:
-                for lang in LANGS[i%4:] + LANGS[:i%4]:
-                    sample(lang, "mac1", phase, i)
-        for lang in LANGS:
+        def compare_sv(label):
+            if resident and (out / "xdl/mac.sv").read_bytes() != (out / "xdl-v1/mac.sv").read_bytes():
+                raise ValueError(f"{label}: session and CLI SV differ")
+
+        if not resident:
+            for i in range(1 if pilot else 7):
+                print("cold", i, flush=True)
+                for phase in COLD:
+                    for lang in LANGS[i%4:] + LANGS[:i%4]:
+                        sample(lang, "mac1", phase, i)
+        for lang in langs:
+            work = out / lang
             if lang in ("spinal", "chisel"):
-                work = out / lang
+                command = java(lang, work / ("classes" if resident else "classesrestore0"))
+            elif lang == "xdl-v1":
+                command = [xdl, "--session-v1"]
+            else:
+                command = None
+            if command:
                 server[lang] = ctx.enter_context(subprocess.Popen(
-                    java(lang, work / "classesrestore0"), cwd=work, stdin=subprocess.PIPE,
+                    command, cwd=work, stdin=subprocess.PIPE,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
             sample(lang, "mac1", "first", 0)
+        compare_sv("first")
         for i in range(2 if pilot else 101):
             if not i % 10:
                 print("params", i, flush=True)
+            offset = i % len(langs)
             for key in MAC:
-                for lang in LANGS[i%4:] + LANGS[:i%4]:
+                for lang in langs[offset:] + langs[:offset]:
                     sample(lang, key, "params", i)
-        for jvm in server.values():
-            jvm.stdin.close()
+                compare_sv(f"{key} round {i}")
+        for process in server.values():
+            process.stdin.close()
 
 
 if __name__ == "__main__":
@@ -208,5 +256,7 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", type=Path, default=ROOT / "xdl/target/release/xdl")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--resident", action="store_true",
+                        help="measure resident XDL and Scala parameter changes with fresh CLI controls")
     args = parser.parse_args()
-    measure(args.out.resolve(), args.compiler.resolve(strict=True), args.pilot)
+    measure(args.out.resolve(), args.compiler.resolve(strict=True), args.pilot, args.resident)
