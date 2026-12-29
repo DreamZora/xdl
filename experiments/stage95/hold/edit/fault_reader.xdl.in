@@ -1,0 +1,10 @@
+module fault_reader[W: pos = 17](
+    in report: uint[W], in mark: uint[7], in at_end: bit,
+    in poll: bit, in invert: uint[5],
+    out responded: bit, out bad_mark: bit, out code: uint[5]
+) where W >= 5 where W <= 128 {
+    let field = slice(report, 4, 0)
+    drive responded = poll
+    drive bad_mark = 0
+    drive code = poll ? field ^ invert : 0
+}

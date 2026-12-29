@@ -1,0 +1,27 @@
+module loom(
+    in clk: clock, in rst: bit,
+    in load: bit, in card: uint[23], in tooth: uint[6],
+    in beat: bit, in paused: bit, out preview: uint[5],
+    out hooks: uint[5], out stroke: bit, out fault: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg row_data: uint[23] = 0
+        reg raised: uint[5] = 0
+        reg fired: bit = 0
+        reg missed: bit = 0
+
+        let start = tooth
+        let legal = start <= 18
+        let holes = legal ? slice(shr(row_data, start), 4, 0) : 0
+
+        let enabled = beat & !paused
+        next row_data = load ? card : row_data
+        next raised = (enabled & legal) ? holes : raised
+        next fired = enabled & legal
+        next missed = enabled & !legal
+        drive preview = holes
+        drive hooks = raised
+        drive stroke = fired
+        drive fault = missed
+    }
+}
