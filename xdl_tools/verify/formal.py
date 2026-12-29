@@ -106,6 +106,11 @@ def validate(top, design, flat):
         actual = {k: (port["direction"], len(port["bits"])) for k, port in ports.items()}
         if actual != expected:
             raise ValueError(f"{name} interface mismatch: expected {expected}, got {actual}")
+    validate_flat(top, flat)
+
+
+def validate_flat(top, flat):
+    """Check clocks, data and deterministic two-state cells after flattening."""
     module = flat["modules"]["XdlCheck"]
     clock = module["ports"][top.clock]["bits"] if top.clock else []
     for cell in module["cells"].values():
@@ -143,15 +148,21 @@ def program(top, target, steps):
     return "\n".join(lines) + "\n"
 
 
-def model(log, top, step, marker):
+def proved(log):
     """Read the Yosys 0.52 SAT table. An unknown answer is never a proof."""
     if re.search(r"^SAT .*timeout", log, re.I | re.M):
         raise TimeoutError("Yosys SAT timed out")
     verdicts = re.findall(r"^SAT proof finished - (.*)$", log, flags=re.M)
     if verdicts == ["no model found: SUCCESS!"]:
+        return True
+    if verdicts == ["model found: FAIL!"]:
+        return False
+    raise Unknown(f"missing or ambiguous SAT verdict: {verdicts}")
+
+
+def model(log, top, step, marker):
+    if proved(log):
         return None
-    if verdicts != ["model found: FAIL!"]:
-        raise Unknown(f"missing or ambiguous SAT verdict: {verdicts}")
     frames = [{} for _ in range(step)]
     widths = top.inputs | {marker: 1}
     for line in log.splitlines():

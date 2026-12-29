@@ -22,6 +22,7 @@ COMMANDS = {
     "vendor": "install pinned source libraries from cached Git snapshots",
     "assist": "query signals and replay edits against an observed failure",
     "verify": "check assertions or equivalence with Yosys SAT",
+    "properties": "check response deadlines by simulation or Yosys SAT",
     "mapping": "select an explicit synthesis target and check mapped resources",
     "replay": "run an independent event oracle against a mapped netlist and selected pins",
     "coverage": "verify model and timing coverage against a target contract",
