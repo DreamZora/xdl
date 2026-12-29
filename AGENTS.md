@@ -249,15 +249,21 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 
 ## Git 提交规范
 
-每次提交都使用双语消息。第一行用英文，按 `type(scope): summary` 格式概括改动。标题后空一行，正文先写中文说明，再空一行写对应的英文说明。两种语言都要说明改了什么、为什么改，内容保持一致。
+每次提交都使用双语消息：
+
+- **标题**：第一行用英文，按 `type(scope): summary` 格式概括改动。
+- **顺序**：标题后空一行，先列中文条目，再空一行列英文条目。两组条目顺序一致、内容一一对应。
+- **正文**：用 `- ` 分条，每条只讲一个要点。先说明改了什么、为什么改，再按需列出影响和验证结果。
+- **篇幅**：优先用短句。除非分条会丢失必要的上下文，否则不得使用长段落。
 
 ```text
-docs(agents): require bilingual Git commit messages
+docs(agents): require concise bullet points in commit bodies
 
-统一提交消息格式，方便中英文读者追溯变更。标题用英文，正文先中文、后英文。
+- 中英文正文按相同顺序分条列出，方便逐项核对。
+- 每条只讲一个要点，避免长段落淹没关键信息。
 
-Standardize commit messages so Chinese and English readers can trace changes.
-Use an English subject, then explain the change in Chinese followed by English.
+- Keep Chinese and English bullets in the same order for easy comparison.
+- Limit each bullet to one point so key details stand out.
 ```
 
 ## 修改语言或工具链时
