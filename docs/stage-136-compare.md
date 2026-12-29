@@ -22,6 +22,21 @@
 - **SpinalHDL** 两个输入和一个输出都采用 `Capture`，用 `noIoPrefix()` 保持外部名字；缓存改名以避开输入同名。字段只在记录中定义，空输出取 `head.getZero`。
 - **Veryl** 扩充 `Entry`，在两路接受条件下分别补字段，在输出逐项清零。已有整条记录的复位、仲裁、流水、两个跨域槽与目的存储均不需要改。
 
+## 同一条记录只维护一份位序
+
+在四份答卷冻结后，另用开发版 `3688548c` 的[组合数组](stage-130.md)改写 [XDL 记录器](../experiments/stage136/xdl/framed/Trial.xdl)。两路输入和目的端分别持有 `Pair[2]`，单笔传输使用 `Frame[1]`。三处寄存器可整体复位，发送端只打包一次，接收端从同一个 `Frame` 恢复 `Item`，不再维护五处逐字段清零和四段手写位号。`cache` 和 `store` 的状态路径随之改变，跟踪脚本须使用新路径。
+
+```xdl
+array Frame[1]: Item
+// 在接收时钟域中：
+let frame = Frame(link.data)
+let incoming = frame[0]
+```
+
+只交换 `Item` 声明里的 `error` 与 `last`，保持构造和引脚不变。原稿在原生事件 40 首次把 `error` 从 0 读成 1，SV 在从零计的第 19 步沿后也出错。新写法在同一改动下通过 6,240 个原生事件和 3,120 步 SV 回放。跨域通道仍然传位串，整帧读写必须使用相同布局；单元素数组没有赋予外部位串类型身份。
+
+两版改动前都通过七处引脚故障检查和位流回读，均为 281 个通用单元、140 位触发器、113 个 LUT4、195 个已放置 LC。三个种子中源域最慢建立路径从 7.656 变为 7.404 ns，目的域从 6.830 变为 6.886 ns。该对照用于决定推荐写法，不计作第五份独立答卷。
+
 ## 先查静态诊断，再查首个错误交付
 
 同样把输出读取的字段改成不存在的 `missing`，XDL 报 `E_FIELD`，Veryl 报 `unknown_member`，两个 Scala 编译器都报成员不存在。**只漏接 A 的 last**，XDL 在构造处报 `E_FIELD: missing field Item.last`，SpinalHDL 在展开时报 `UNASSIGNED REGISTER` 并指向 `src_running_aBuf_last`。Chisel、Veryl 生成 SV 后在保留第 45 步沿后首次看到 last 应为 1、实为 0。[注错方式](../experiments/stage136/faults.py)有差异：两份 Scala 原稿是整条连接，要先故意改成只写三个字段才能遗漏第四个。这项检查不能用来推断原稿自然遗漏字段的概率。

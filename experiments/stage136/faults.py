@@ -95,8 +95,8 @@ MISSING = {
 }
 
 
-def diagnostic(work, lang, edit, rows):
-    trial, = (ROOT / lang / "after").glob("Trial.*")
+def diagnostic(work, lang, design, edit, rows):
+    trial, = design.glob("Trial.*")
     source = trial.read_text()
     old, new = edit[lang]
     if source.count(old) != 1:

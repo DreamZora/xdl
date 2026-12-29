@@ -29,6 +29,18 @@ target/release/xdl experiments/stage136/xdl/after/Trial.xdl \
 - [参考模型](oracle.py)用绝对交付次数、两级可见历史和有序队列代替有限位宽指针。输入在等待时保持，复位清队列，结束时排空。每项[引脚故障](FAULTS.md)保持正常预期，再将错误输入单独送入模型预测首差。用同一仿真程序恢复正确输入。引脚注错的步号仅在保留轨迹中计数，从 0 开始。
 - [器件检查](device.py)对 HX8K-CT256 固定公共引脚，分别检查通用综合、HX 映射、三种子布线和种子 41 的布线网表与位流回读。每个版本保留 `board.pcf`、`route-*.json`、`chip.bin`、`chip.v` 和回放输入。解码时仅将标量命名为同一引脚的单元素向量，避免解码器重复声明同名标量输出和寄存器。
 
+## 验证记录重排不会改动引脚含义
+
+[XDL 整帧写法](xdl/framed/Trial.xdl)与冻结的 `after` 使用相同引脚。只交换记录中的两项声明后，原稿继续按旧位号读，整帧版按新声明恢复。先跑 23 个事件，再用 XDL 与 SV 比较完整轨迹：
+
+```sh
+d=experiments/stage136/xdl
+target/release/xdl "$d/framed/Trial.xdl" --events "$d/pair.jsonl"
+python3 -m experiments.stage136.framed target/stage136/framed --compiler target/release/xdl
+```
+
+输出目录须不存在。`report.json` 中 `after.reordered` 保留首差，`framed.reordered` 给出通过的事件和步数。硬件列使用 `after` 和 `framed` 各自原始顺序的布线结果，重排故障只复核解释与 SV。
+
 ## 单列标签宽度的机械改参
 
 选两个不同物理核，避免并行计时。下例在 Linux 使用 `taskset` 和 `timeout`：

@@ -24,16 +24,17 @@ def interpreter(work, source, rows):
     return summary
 
 
-def exercise(work, lang, upgrade):
+def exercise(work, lang, version):
+    upgrade = version != "before"
+    source = ROOT / lang / version
     public, _ = trace(upgrade, False)
     hidden, _ = trace(upgrade, True)
     rows = public + hidden
     result = {}
     if upgrade:
         for tag, edit in (("missing", faults.MISSING), ("omit", faults.OMIT)):
-            result[tag] = faults.diagnostic(work / tag, lang, edit, hidden)
+            result[tag] = faults.diagnostic(work / tag, lang, source, edit, hidden)
     # Generate from the untouched source after probing the broken copies.
-    source = ROOT / lang / ("after" if upgrade else "before")
     bench(work, upgrade, rows)
     start = perf_counter()
     run(".", "sh", ROOT / "build.sh", lang, source, work)
@@ -70,7 +71,7 @@ def main():
         for version in ("before", "after"):
             work = output / lang / version
             work.mkdir(parents=True)
-            value = exercise(work, lang, version == "after")
+            value = exercise(work, lang, version)
             report[lang][version] = value
             (work / "result.json").write_text(json.dumps(value, indent=2) + "\n")
             print(lang, version, value["synthesis"], value["device"]["placed"], flush=True)
