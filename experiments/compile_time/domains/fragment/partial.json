@@ -1,0 +1,77 @@
+{
+  "1": {
+    "costs": {
+      "gates": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      }
+    },
+    "nodes": 15
+  },
+  "8": {
+    "costs": {
+      "gates": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "rtlil": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "sv": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      },
+      "v": {
+        "combinational": 1,
+        "depth": 1,
+        "flops": 1
+      }
+    },
+    "nodes": 17
+  },
+  "9": {
+    "costs": {
+      "gates": {
+        "combinational": 5,
+        "depth": 3,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 4,
+        "depth": 4,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 4,
+        "depth": 4,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 4,
+        "depth": 4,
+        "flops": 2
+      }
+    },
+    "nodes": 17
+  }
+}

@@ -41,8 +41,8 @@ def sources():
 def replay(work, exe, source, scenarios):
     (work / ENTRY).write_text(source)
     session(work, exe, ENTRY, [case.params for case in scenarios], scenarios)
-    for index, case in enumerate(scenarios):
-        args = command(exe, ENTRY, case.params if index else {})
+    for case in scenarios:
+        args = command(exe, ENTRY, {} if case.params == CASES[0].params else case.params)
         graph = json.loads(successful(work, [*args, "--emit", "ir"]))
         nodes = check_structure(case, graph, case.params)
         spec = dict(name=case.params, top=case.top, inputs=dict(clk=1, **case.inputs),
