@@ -52,6 +52,8 @@ When `tick` is false, the last three examples rely on the register holding its v
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
+**`exact_div` and `bits` are compile-time built-ins. No hardware divider is generated.** The compiler computes `HALF` as 12,500,000 and uses `bits(HALF - 1)` to size the counter at 24 bits. A zero divisor or a nonzero remainder causes `exact_div` to report `E_DIV`.
+
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
@@ -165,7 +167,7 @@ target/release/xdl examples/blink/next.xdl \
   -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
 ```
 
-The counter needs 24 bits to count from 0 through 12,499,999. In the generated SystemVerilog, the comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/next.xdl#L12), column 25 of the XDL source.
+The generated SystemVerilog uses `count == 24'd12499999` to decide when to toggle the LED. The comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/next.xdl#L12), column 25 of the XDL source.
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25

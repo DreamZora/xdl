@@ -52,6 +52,8 @@ XDL 借鏡 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 的做法，用參數描�
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
+**`exact_div` 和 `bits` 是編譯期內建函式，不會產生硬體除法器。** 編譯器先算出 `HALF` 為 12,500,000，再用 `bits(HALF - 1)` 算出計數器需要 24 個位元。除數為零或有餘數時，`exact_div` 會回報 `E_DIV`。
+
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
@@ -165,7 +167,7 @@ target/release/xdl examples/blink/next.xdl \
   -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
 ```
 
-計數器從 0 數到 12,499,999，需要 24 個位元。在產生的 SystemVerilog 中，反相邏輯旁的 `// xdl:12:25` 指向[原始檔第 12 行](examples/blink/next.xdl#L12)第 25 個字元。
+產生的 SystemVerilog 用 `count == 24'd12499999` 判斷何時切換 LED 的亮滅狀態。反相邏輯旁的 `// xdl:12:25` 指向[原始檔第 12 行](examples/blink/next.xdl#L12)第 25 個字元。
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25

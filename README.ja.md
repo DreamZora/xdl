@@ -52,6 +52,8 @@ XDL は、ひとつの記述からパラメータの異なる回路を生成す�
 
 <h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
+**`exact_div` と `bits` はコンパイル時に評価される組み込み関数です。除算回路は生成されません。** コンパイラはまず `HALF` の値を 12,500,000 と求め、次に `bits(HALF - 1)` でカウンタの幅を 24 ビットに決めます。除数が 0 の場合や割り切れない場合は、`exact_div` が `E_DIV` を返します。
+
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
@@ -165,7 +167,7 @@ target/release/xdl examples/blink/next.xdl \
   -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
 ```
 
-0 から 12,499,999 まで数えるカウンタの幅は 24 ビットです。生成された SystemVerilog では、反転処理の横にある `// xdl:12:25` が[ソースの 12 行目](examples/blink/next.xdl#L12)の 25 列目を指します。
+生成された SystemVerilog では、`count == 24'd12499999` で LED を反転させるタイミングを判定します。反転処理の横にある `// xdl:12:25` が[ソースの 12 行目](examples/blink/next.xdl#L12)の 25 列目を指します。
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25
