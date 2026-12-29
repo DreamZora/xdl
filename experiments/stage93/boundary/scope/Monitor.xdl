@@ -1,0 +1,11 @@
+import demo.devices
+module Monitor[W:pos=3](
+    in sample:uint[W], in addr:uint[W], in lo:uint[W], in hi:uint[W],
+    out alarm:bit, out hit:bit, out offset:uint[W]
+) {
+    inst sensor=devices.band[W=W](reading=sample, lo=lo, hi=hi)
+    inst decoder=devices.window[W=W](addr=addr, base=lo, limit=hi)
+    drive alarm=sensor.alarm
+    drive hit=decoder.hit
+    drive offset=decoder.offset
+}

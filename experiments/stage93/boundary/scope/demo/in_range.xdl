@@ -1,0 +1,3 @@
+module in_range[W:pos=3](in x:uint[W], in lower:uint[W], in upper:uint[W], out yes:bit) {
+    drive yes=(x>=lower) & (x<upper)
+}

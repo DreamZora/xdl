@@ -1,0 +1,1028 @@
+{
+  "monitor": {
+    "local": {
+      "rebuilt": [
+        "demo$devices$$Band$W$3",
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ],
+      "reused": [],
+      "paths": 3,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 51,
+          "depth": 7
+        }
+      }
+    },
+    "sensor": {
+      "rebuilt": [
+        "demo$devices$$Band$W$3",
+        "Monitor"
+      ],
+      "reused": [
+        "demo$devices$$Window$W$3"
+      ],
+      "paths": 3,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 52,
+          "depth": 7
+        }
+      },
+      "against_other_policy": {
+        "count": 288,
+        "first": 1,
+        "inputs": {
+          "sample": 0,
+          "addr": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        "expected": {
+          "alarm": 0,
+          "hit": 1,
+          "offset": 0
+        },
+        "actual": {
+          "alarm": 0,
+          "hit": 0,
+          "offset": 0
+        }
+      },
+      "undo": [
+        "demo$devices$$Band$W$3",
+        "Monitor"
+      ]
+    },
+    "window": {
+      "rebuilt": [
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ],
+      "reused": [
+        "demo$devices$$Band$W$3"
+      ],
+      "paths": 3,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 76,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 52,
+          "depth": 7
+        }
+      },
+      "against_other_policy": {
+        "count": 288,
+        "first": 1,
+        "inputs": {
+          "sample": 0,
+          "addr": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        "expected": {
+          "alarm": 0,
+          "hit": 1,
+          "offset": 0
+        },
+        "actual": {
+          "alarm": 1,
+          "hit": 1,
+          "offset": 0
+        }
+      },
+      "undo": [
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ]
+    },
+    "joint": {
+      "rebuilt": [
+        "demo$devices$$Band$W$3",
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ],
+      "reused": [],
+      "paths": 3,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 7
+        }
+      },
+      "against_other_policy": {
+        "count": 288,
+        "first": 1,
+        "inputs": {
+          "sample": 0,
+          "addr": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        "expected": {
+          "alarm": 0,
+          "hit": 0,
+          "offset": 0
+        },
+        "actual": {
+          "alarm": 0,
+          "hit": 1,
+          "offset": 0
+        }
+      },
+      "undo": [
+        "demo$devices$$Band$W$3",
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ]
+    },
+    "private": {
+      "rebuilt": [
+        "demo$devices$$in_range$W$3",
+        "demo$devices$$band$W$3",
+        "demo$devices$$window$W$3",
+        "Monitor"
+      ],
+      "reused": [],
+      "paths": 5,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 73,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 51,
+          "depth": 7
+        }
+      },
+      "undo": [
+        "demo$devices$$Band$W$3",
+        "demo$devices$$Window$W$3",
+        "Monitor"
+      ]
+    },
+    "private_joint": {
+      "rebuilt": [
+        "demo$devices$$in_range$W$3",
+        "demo$devices$$band$W$3",
+        "demo$devices$$window$W$3",
+        "Monitor"
+      ],
+      "reused": [],
+      "paths": 5,
+      "cost": {
+        "sv": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "v": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 79,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 7
+        }
+      },
+      "undo": [
+        "demo$devices$$in_range$W$3",
+        "demo$devices$$band$W$3",
+        "demo$devices$$window$W$3",
+        "Monitor"
+      ]
+    },
+    "private_access": {
+      "code": "E_VISIBILITY",
+      "event": null,
+      "instance": "Monitor.sensor",
+      "message": "devices does not export in_range",
+      "params": {
+        "W": 3
+      },
+      "primary": {
+        "column": 17,
+        "end_column": 33,
+        "file": "Monitor.xdl",
+        "line": 6
+      },
+      "secondary": null
+    },
+    "second_key": {
+      "absent": {
+        "code": "E_MODULE",
+        "event": null,
+        "instance": "Monitor.sensor.r",
+        "message": "unknown module demo$alternate$$in_range at Monitor.sensor.r, declare the member in library demo.alternate or import a library and qualify its exported module",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 12,
+          "end_column": 20,
+          "file": "blocks/demo/band.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "global": {
+        "code": "E_MODULE",
+        "event": null,
+        "instance": "Monitor.sensor.r",
+        "message": "unknown module demo$alternate$$in_range at Monitor.sensor.r, declare the member in library demo.alternate or import a library and qualify its exported module",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 12,
+          "end_column": 20,
+          "file": "blocks/demo/band.xdl",
+          "line": 2
+        },
+        "secondary": null
+      }
+    }
+  },
+  "pipeline": {
+    "failures": {
+      "missing_root": {
+        "code": "E_IMPORT",
+        "event": null,
+        "instance": null,
+        "message": "unbound library parts.regbank, tried {\"blocks/parts/regbank.xdl\"}",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "missing_top_root": {
+        "code": "E_IMPORT",
+        "event": null,
+        "instance": null,
+        "message": "unbound library demo.pipe, tried {\"storage/demo/pipe.xdl\"}",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 17,
+          "file": "Top.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "collision": {
+        "code": "E_LIBRARY",
+        "event": null,
+        "instance": null,
+        "message": "ambiguous library parts.regbank, found [\"blocks/demo/parts/regbank.xdl\", \"storage/parts/regbank.xdl\"]",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "reverse_collision": {
+        "code": "E_LIBRARY",
+        "event": null,
+        "instance": null,
+        "message": "ambiguous library parts.regbank, found [\"blocks/demo/parts/regbank.xdl\", \"storage/parts/regbank.xdl\"]",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "missing_import": {
+        "code": "E_IMPORT",
+        "event": null,
+        "instance": "Top.u$gen$0.bank",
+        "message": "library R is not imported in this module at Top.u$gen$0 (Top.xdl:13:18)",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 19,
+          "end_column": 29,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 6
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 13
+        }
+      },
+      "nonlocal": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "Top",
+        "message": "unknown or unreadable value mirror.r in Top {\"N\": 3, \"W\": 3}",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 34,
+          "end_column": 35,
+          "file": "Top.xdl",
+          "line": 21
+        },
+        "secondary": null
+      },
+      "missing_interface": {
+        "code": "E_INTERFACE",
+        "event": null,
+        "instance": "Top.u$gen$0",
+        "message": "unknown interface Link at Top.u$gen$0 (Top.xdl:13:18)",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 56,
+          "end_column": 60,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 2
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 13
+        }
+      },
+      "stage_word": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "Top.u$gen$0.bank",
+        "message": "expected Word with matching layout, got Word at Word field 1 (valid vs data) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 15,
+          "end_column": 19,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 7
+        },
+        "secondary": {
+          "column": 68,
+          "end_column": 69,
+          "file": "storage/parts/Register.xdl",
+          "line": 1
+        }
+      },
+      "different_layout": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "Top.u$gen$0.bank",
+        "message": "expected Word with matching layout, got Word at Word field 1 (data vs valid) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 15,
+          "end_column": 19,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 7
+        },
+        "secondary": {
+          "column": 68,
+          "end_column": 69,
+          "file": "storage/parts/Register.xdl",
+          "line": 1
+        }
+      },
+      "foreign_function": {
+        "code": "E_CALL",
+        "event": null,
+        "instance": "Top.u$gen$0",
+        "message": "unknown function or wrong arity: choose/3 in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 20,
+          "end_column": 26,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 8
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 19,
+          "file": "Top.xdl",
+          "line": 13
+        }
+      },
+      "wrong_direction": {
+        "code": "E_PORT",
+        "event": null,
+        "instance": "Top.u$gen$0",
+        "message": "demo$pipe$$Stage$W$3 has no input a.ready binding Top.u$gen$0 to demo$pipe$$Stage$W$3 (blocks/demo/Stage.xdl:2:8) in Top {\"N\": 3, \"W\": 3}",
+        "params": {
+          "W": 3
+        },
+        "primary": {
+          "column": 61,
+          "end_column": 68,
+          "file": "Top.xdl",
+          "line": 14
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 13,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 2
+        }
+      }
+    },
+    "manual": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_data",
+          "src_valid",
+          "src_ready",
+          "dst_data",
+          "dst_valid",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_data",
+          "a_valid",
+          "a_ready",
+          "b_data",
+          "b_valid",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": []
+    },
+    "link_top": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_valid",
+          "src_data",
+          "src_ready",
+          "dst_valid",
+          "dst_data",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_data",
+          "a_valid",
+          "a_ready",
+          "b_data",
+          "b_valid",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "Top"
+      ],
+      "reused": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4"
+      ],
+      "undo": [
+        "Top"
+      ]
+    },
+    "link_stage": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_data",
+          "src_valid",
+          "src_ready",
+          "dst_data",
+          "dst_valid",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_valid",
+          "a_data",
+          "a_ready",
+          "b_valid",
+          "b_data",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "demo$pipe$$Stage$W$3",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": [
+        "parts$regbank$$Register$W$3",
+        "parts$regbank$$Register$W$4"
+      ],
+      "undo": [
+        "demo$pipe$$Stage$W$3",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ]
+    },
+    "link_both": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_valid",
+          "src_data",
+          "src_ready",
+          "dst_valid",
+          "dst_data",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_valid",
+          "a_data",
+          "a_ready",
+          "b_valid",
+          "b_data",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "demo$pipe$$Stage$W$3",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": [
+        "parts$regbank$$Register$W$3",
+        "parts$regbank$$Register$W$4"
+      ],
+      "undo": [
+        "demo$pipe$$Stage$W$3",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ]
+    },
+    "word_both": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_data",
+          "src_valid",
+          "src_ready",
+          "dst_data",
+          "dst_valid",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_data",
+          "a_valid",
+          "a_ready",
+          "b_data",
+          "b_valid",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": [],
+      "undo": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ]
+    },
+    "fields": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_data",
+          "src_valid",
+          "src_ready",
+          "dst_data",
+          "dst_valid",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "a_data",
+          "a_valid",
+          "a_ready",
+          "b_data",
+          "b_valid",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.bank.saved",
+      "bits": 17,
+      "paths": 9,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl",
+        "parts.regbank": "storage/parts/regbank.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": [],
+      "undo": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ]
+    },
+    "merged": {
+      "top": {
+        "fields": 6,
+        "order": [
+          "clk",
+          "rst",
+          "src_data",
+          "src_valid",
+          "src_ready",
+          "dst_data",
+          "dst_valid",
+          "dst_ready",
+          "mirror_data"
+        ]
+      },
+      "stage": {
+        "fields": 0,
+        "order": [
+          "clk",
+          "rst",
+          "a_valid",
+          "a_data",
+          "a_ready",
+          "b_valid",
+          "b_data",
+          "b_ready"
+        ]
+      },
+      "register": "Top.u$gen$0.saved",
+      "bits": 17,
+      "paths": 5,
+      "bindings": {
+        "demo.pipe": "blocks/demo/pipe.xdl"
+      },
+      "cost": {
+        "flops": 12,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rebuilt": [
+        "demo$pipe$$Stage$W$3",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ],
+      "reused": [],
+      "undo": [
+        "parts$regbank$$Register$W$3",
+        "demo$pipe$$Stage$W$3",
+        "parts$regbank$$Register$W$4",
+        "demo$pipe$$Stage$W$4",
+        "Top"
+      ]
+    },
+    "adjacent_top": {
+      "file": "demo/Stage.xdl",
+      "diagnostic": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 1,
+          "inputs": {
+            "dst_ready": 1,
+            "rst": 1,
+            "src_data": 0,
+            "src_valid": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "dst_valid"
+        },
+        "instance": "Top",
+        "message": "sample 1 phase=after signal=dst_valid expected=0 actual=1 inputs={\"dst_ready\":1,\"rst\":1,\"src_data\":0,\"src_valid\":1} in Top {\"N\": 3, \"W\": 3}",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 34,
+          "end_column": 39,
+          "file": "Top.xdl",
+          "line": 19
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 147,
+          "file": "stim.jsonl",
+          "line": 1
+        }
+      }
+    },
+    "adjacent_nested": {
+      "file": "blocks/demo/parts/Register.xdl",
+      "diagnostic": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 13,
+          "index": 2,
+          "inputs": {
+            "dst_ready": 1,
+            "rst": 0,
+            "src_data": 5,
+            "src_valid": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "mirror_data"
+        },
+        "instance": "Top",
+        "message": "sample 2 phase=after signal=mirror_data expected=13 actual=0 inputs={\"dst_ready\":1,\"rst\":0,\"src_data\":5,\"src_valid\":1} in Top {\"N\": 3, \"W\": 3}",
+        "params": {
+          "N": 3,
+          "W": 3
+        },
+        "primary": {
+          "column": 34,
+          "end_column": 40,
+          "file": "Top.xdl",
+          "line": 21
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 225,
+          "file": "stim.jsonl",
+          "line": 2
+        }
+      }
+    },
+    "early": {
+      "actual": {
+        "after": {
+          "dst_data": 5,
+          "dst_valid": 1,
+          "mirror_data": 10,
+          "src_ready": 1
+        },
+        "before": {
+          "dst_data": 0,
+          "dst_valid": 0,
+          "mirror_data": 13,
+          "src_ready": 1
+        },
+        "sample": 4
+      },
+      "expected": {
+        "after": {
+          "dst_data": 0,
+          "dst_valid": 0,
+          "mirror_data": 10,
+          "src_ready": 1
+        },
+        "before": {
+          "dst_data": 0,
+          "dst_valid": 0,
+          "mirror_data": 13,
+          "src_ready": 1
+        },
+        "sample": 4
+      }
+    }
+  }
+}

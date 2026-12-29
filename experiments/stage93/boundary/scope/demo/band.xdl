@@ -1,0 +1,4 @@
+module band[W:pos=3](in reading:uint[W], in lo:uint[W], in hi:uint[W], out alarm:bit) {
+    inst r=in_range[W=W](x=reading, lower=lo, upper=hi)
+    drive alarm=!r.yes
+}

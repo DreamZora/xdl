@@ -1,0 +1,7 @@
+module window[W:pos=3](
+    in addr:uint[W], in base:uint[W], in limit:uint[W], out hit:bit, out offset:uint[W]
+) {
+    inst r=in_range[W=W](x=addr, lower=base, upper=limit)
+    drive hit=r.yes
+    drive offset=r.yes ? addr -% base : 0
+}
