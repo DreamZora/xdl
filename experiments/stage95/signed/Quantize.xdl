@@ -1,0 +1,13 @@
+import std.numeric
+
+module Quantize[W: pos = 10, F: pos = 3, N: pos = 4](
+    in raw: uint[W], out rounded: uint[W - F + 1],
+    out result: uint[N], out inexact: bit, out overflow: bit
+) where F < W where N <= W - F + 1 {
+    inst rnd = numeric.round_even[W = W, F = F](data_in = raw)
+    inst sat = numeric.narrow[W = W - F + 1, N = N](data_in = rnd.rounded)
+    drive rounded = rnd.rounded
+    drive result = sat.saturated
+    drive inexact = rnd.inexact
+    drive overflow = sat.clipped
+}

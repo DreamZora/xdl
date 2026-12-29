@@ -1,0 +1,21 @@
+// RAM keeps raw bits. Sign is explicit on both sides of the memory boundary.
+module Memory(
+    in clk: clock, in rst: bit, in store: bit,
+    in payload: sint[3], in holes: uint[3], in limit: sint[3],
+    out observed: uint[3], out bigger: bit, out less_equal: bit,
+    out shifted: sint[3], out pending: sint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        reg prior: sint[3] = -4
+        ram scratch: uint[3] depth 1
+        port old_word = read_now(scratch, 0)
+        let mixed = as_sint(as_uint(payload) | (old_word & holes))
+        write scratch(0, as_uint(payload), store)
+        next prior = mixed
+        drive pending = prior
+        drive observed = as_uint(mixed)
+        drive bigger = mixed > limit
+        drive less_equal = mixed <= limit
+        drive shifted = sar(mixed, 1)
+    }
+}

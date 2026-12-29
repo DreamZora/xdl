@@ -1,0 +1,5 @@
+module multiply[W: pos = 3](
+    in a: sint[W], in gain: sint[2], out result: sint[W + 2]
+) {
+    drive result = smul(a, gain)
+}

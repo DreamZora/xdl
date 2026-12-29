@@ -1,0 +1,18 @@
+module Control[W: pos = 3](
+    in value: uint[W], in limit: uint[W], in gain: uint[2], in shift: uint[8],
+    out below: bit, out above: bit, out last_negative: bit,
+    out product: uint[W + 2], out sum: uint[W + 1], out wrapped: uint[W],
+    out asr: uint[W], out clipped_bits: uint[W]
+) {
+    inst scaled = multiply[W = W](a = value, gain = gain)
+    let a_sign = bit_at(value, W - 1)
+    let b_sign = bit_at(limit, W - 1)
+    drive below = a_sign != b_sign ? a_sign : value < limit
+    drive above = !bit_at(scaled.result, W + 1) & (scaled.result != 0)
+    drive last_negative = value == (value & 0) -% 1
+    drive product = scaled.result
+    drive sum = cat(a_sign, value) +% cat(b_sign, limit)
+    drive wrapped = value +% limit
+    drive asr = sar(value, shift)
+    drive clipped_bits = slice(scaled.result, W - 1, 0)
+}

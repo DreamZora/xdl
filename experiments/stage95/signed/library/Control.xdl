@@ -1,0 +1,23 @@
+import trial.math
+import std.numeric
+
+module Control[W: pos = 3](
+    in value: uint[W], in limit: uint[W], in gain: uint[2], in shift: uint[8],
+    out below: bit, out above: bit, out last_negative: bit,
+    out product: uint[W + 2], out sum: uint[W + 1], out wrapped: uint[W],
+    out asr: uint[W], out clipped_bits: uint[W]
+) {
+    inst scaled = multiply[W = W](a = value, gain = gain)
+    inst bounds = math.signed_order[W = W](a = value, b = limit)
+    inst sign = math.signed_order[W = W + 2](a = 0, b = scaled.result)
+    inst a = numeric.extend[W = W, E = 1](data_in = value)
+    inst b = numeric.extend[W = W, E = 1](data_in = limit)
+    drive below = bounds.less
+    drive above = sign.less
+    drive last_negative = value == (value & 0) -% 1
+    drive product = scaled.result
+    drive sum = a.sign_ext +% b.sign_ext
+    drive wrapped = value +% limit
+    drive asr = sar(value, shift)
+    drive clipped_bits = slice(scaled.result, W - 1, 0)
+}

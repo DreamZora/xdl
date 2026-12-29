@@ -1,0 +1,8 @@
+// The local functions change the data. An accidental bitcast would be observable.
+module Names(in data: uint[3], out result: uint[3]) {
+    struct sint { field: uint[3] }
+    fn as_sint(x: uint[3]) -> uint[3] { return x +% 1 }
+    fn as_uint(x: uint[3]) -> uint[3] { return x ^ 2 }
+    let point: sint = sint(field = as_sint(data))
+    drive result = as_uint(point.field)
+}

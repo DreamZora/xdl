@@ -1,0 +1,366 @@
+{
+  "edits": {
+    "bad_result": {
+      "at": {
+        "column": 20,
+        "end_column": 24,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "expected Uint(5), got Sint(5) in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "smul"
+    },
+    "comparison": {
+      "at": {
+        "column": 25,
+        "end_column": 26,
+        "file": "Control.xdl",
+        "line": 8
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Uint(3) in Control {\"W\": 3}",
+      "token": "<"
+    },
+    "generated_limit": {
+      "at": {
+        "column": 39,
+        "end_column": 46,
+        "file": "Control.xdl",
+        "line": 2
+      },
+      "code": "E_LIMIT",
+      "message": "sint exceeds 1048576 bits in Control {\"W\": 3}",
+      "token": "1048577"
+    },
+    "narrow": {
+      "at": {
+        "column": 23,
+        "end_column": 25,
+        "file": "Control.xdl",
+        "line": 12
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Sint(4) in Control {\"W\": 3}",
+      "token": "+&"
+    },
+    "negative": {
+      "at": {
+        "column": 36,
+        "end_column": 38,
+        "file": "Control.xdl",
+        "line": 10
+      },
+      "code": "E_RANGE",
+      "message": "-5 does not fit Sint(3) in Control {\"W\": 3}",
+      "token": "-5"
+    },
+    "negative_parameter": {
+      "at": {
+        "column": 25,
+        "end_column": 27,
+        "file": "Control.xdl",
+        "line": 1
+      },
+      "code": "E_CONST",
+      "message": "invalid number in Control {}",
+      "token": "-3"
+    },
+    "negative_width": {
+      "at": {
+        "column": 39,
+        "end_column": 41,
+        "file": "Control.xdl",
+        "line": 2
+      },
+      "code": "E_CONST",
+      "message": "invalid number in Control {\"W\": 3}",
+      "token": "-1"
+    },
+    "port": {
+      "at": {
+        "column": 39,
+        "end_column": 46,
+        "file": "Control.xdl",
+        "line": 7
+      },
+      "code": "E_TYPE",
+      "message": "expected Sint(3), got Uint(3) for scaled.a at multiply.xdl:2:8 binding Control.scaled to multiply$W$3 (multiply.xdl:1:8) in Control {\"W\": 3}",
+      "token": "as_uint"
+    },
+    "positive": {
+      "at": {
+        "column": 36,
+        "end_column": 37,
+        "file": "Control.xdl",
+        "line": 10
+      },
+      "code": "E_RANGE",
+      "message": "4 does not fit Sint(3) in Control {\"W\": 3}",
+      "token": "4"
+    },
+    "product": {
+      "at": {
+        "column": 28,
+        "end_column": 35,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "smul needs two sint or two uint operands; convert explicitly in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "as_uint"
+    },
+    "shift": {
+      "at": {
+        "column": 21,
+        "end_column": 26,
+        "file": "Control.xdl",
+        "line": 14
+      },
+      "code": "E_TYPE",
+      "message": "use sar for sint or explicitly convert to uint in Control {\"W\": 3}",
+      "token": "value"
+    },
+    "unsigned_product": {
+      "at": {
+        "column": 25,
+        "end_column": 26,
+        "file": "multiply.xdl",
+        "line": 4
+      },
+      "code": "E_TYPE",
+      "message": "product operands must be uint in multiply {\"W\": 3} in instance Control.scaled called from Control.xdl:7:10",
+      "token": "a"
+    }
+  },
+  "interface": {
+    "1": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 1
+    },
+    "3": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 3
+    },
+    "65": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 65
+    },
+    "129": {
+      "edges": 6,
+      "max_ns": "8/5",
+      "min_ns": "-3/10",
+      "width": 129
+    }
+  },
+  "mac_faults": {
+    "mac0/library/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/library/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/library/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac0/plain/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/plain/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/plain/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac0/typed/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac0/typed/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 16
+      },
+      "pin": "vo",
+      "sample": 2
+    },
+    "mac0/typed/zero": {
+      "actual": 124,
+      "expected": 4,
+      "inputs": {
+        "bias": 1024,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 16,
+        "xb": 31
+      },
+      "pin": "dout",
+      "sample": 7
+    },
+    "mac1/library/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/library/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/library/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    },
+    "mac1/plain/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/plain/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/plain/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    },
+    "mac1/typed/high_only": {
+      "masked": true,
+      "samples": 256
+    },
+    "mac1/typed/late": {
+      "actual": 0,
+      "expected": 1,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 256
+      },
+      "pin": "vo",
+      "sample": 3
+    },
+    "mac1/typed/zero": {
+      "actual": 2032,
+      "expected": 16,
+      "inputs": {
+        "bias": 524280,
+        "en": 1,
+        "rst": 0,
+        "vi": 1,
+        "xa": 256,
+        "xb": 511
+      },
+      "pin": "dout",
+      "sample": 8
+    }
+  },
+  "memory": {
+    "events": 248,
+    "lost": {
+      "bigger": 89,
+      "less_equal": 89
+    },
+    "roundtrips": 8,
+    "ternary_inputs": 216
+  },
+  "names": 8
+}

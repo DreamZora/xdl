@@ -1,0 +1,20 @@
+module Boundary[W: pos = 3](in clk: clock @period(10ns), in rst: bit,
+    sink a: Link, source b: Link, out bits_out: uint[W],
+    out prior: sint[W], out negative: bit
+) {
+    struct Word { field: sint[W] }
+    interface Link { out data: sint[W], in ready: bit }
+    fn below_zero(x: Word) -> bit { return x.field < 0 }
+    timing output prior relative rising(clk) min -0.3ns max 1.6ns
+
+    sync rising(clk) reset high(rst) {
+        reg previous: Word = Word(field = -1)
+        let fresh = Word(field = a.data)
+        next previous = b.ready ? fresh : previous
+        drive b.data = previous.field
+        drive a.ready = b.ready
+        drive prior = previous.field
+        drive bits_out = pack(previous)
+        drive negative = below_zero(previous)
+    }
+}

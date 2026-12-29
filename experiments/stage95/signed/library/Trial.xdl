@@ -1,0 +1,27 @@
+import std.numeric
+
+module Trial[W: pos = 5, S: pos = 2, L: pos = 1](
+    in clk: clock, in rst: bit, in en: bit, in vi: bit,
+    in xa: uint[W], in xb: uint[W], in bias: uint[2 * W + 1],
+    out vo: bit, out dout: uint[W + 2]
+) {
+    const FRAME = W + 3
+    const SIZE = L * FRAME
+    sync rising(clk) reset high(rst) {
+        reg stages: uint[SIZE] = 0
+        let product = smul(xa, xb)
+        inst wide = numeric.extend[W = 2 * W, E = 2](data_in = product)
+        inst addend = numeric.extend[W = 2 * W + 1, E = 1](data_in = bias)
+        let sum = wide.sign_ext +% addend.sign_ext
+        // The data pins stay observable even for invalid frames.
+        let frame = cat(vi, slice(sar(sum, S), W + 1, 0))
+        if L == 1 {
+            let shifted = frame
+        } else {
+            let shifted = cat(slice(stages, SIZE - FRAME - 1, 0), frame)
+        }
+        next stages = en ? shifted : stages
+        drive vo = bit_at(stages, SIZE - 1)
+        drive dout = slice(stages, SIZE - 2, SIZE - FRAME)
+    }
+}

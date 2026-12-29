@@ -1,0 +1,544 @@
+{
+  "control": [
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 18,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 25,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 25,
+            "flops": 0
+          },
+          "v": {
+            "cells": 25,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 15,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 22,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 22,
+            "flops": 0
+          },
+          "v": {
+            "cells": 22,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 19,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 24,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 24,
+            "flops": 0
+          },
+          "v": {
+            "cells": 24,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 1
+      },
+      "vectors": 4096
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 64,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 81,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 81,
+            "flops": 0
+          },
+          "v": {
+            "cells": 81,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 59,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 76,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 76,
+            "flops": 0
+          },
+          "v": {
+            "cells": 76,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 64,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 79,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 79,
+            "flops": 0
+          },
+          "v": {
+            "cells": 79,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 3
+      },
+      "vectors": 65536
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 411,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 567,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 567,
+            "flops": 0
+          },
+          "v": {
+            "cells": 567,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 392,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 548,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 548,
+            "flops": 0
+          },
+          "v": {
+            "cells": 548,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 411,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 565,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 565,
+            "flops": 0
+          },
+          "v": {
+            "cells": 565,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 17
+      },
+      "vectors": 1960
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 1733,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2407,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2407,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2407,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 1666,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2340,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2340,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2340,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 1733,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 2405,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 2405,
+            "flops": 0
+          },
+          "v": {
+            "cells": 2405,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 65
+      },
+      "vectors": 1764
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 3459,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4832,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4832,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4832,
+            "flops": 0
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 3328,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4701,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4701,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4701,
+            "flops": 0
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 3459,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 4830,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 4830,
+            "flops": 0
+          },
+          "v": {
+            "cells": 4830,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "W": 129
+      },
+      "vectors": 1764
+    }
+  ],
+  "legacy": {
+    "1": {
+      "negative": 8,
+      "vectors": 64
+    },
+    "3": {
+      "negative": 80,
+      "vectors": 256
+    },
+    "5": {
+      "negative": 368,
+      "vectors": 1024
+    }
+  },
+  "mac": {
+    "mac0": {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 119,
+            "flops": 8
+          },
+          "rtlil": {
+            "cells": 194,
+            "flops": 8
+          },
+          "sv": {
+            "cells": 194,
+            "flops": 8
+          },
+          "v": {
+            "cells": 194,
+            "flops": 8
+          }
+        }
+      },
+      "params": {
+        "L": 1,
+        "S": 2,
+        "W": 5
+      },
+      "vectors": 256
+    },
+    "mac1": {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        },
+        "plain": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        },
+        "typed": {
+          "gates": {
+            "cells": 352,
+            "flops": 24
+          },
+          "rtlil": {
+            "cells": 579,
+            "flops": 24
+          },
+          "sv": {
+            "cells": 579,
+            "flops": 24
+          },
+          "v": {
+            "cells": 579,
+            "flops": 24
+          }
+        }
+      },
+      "params": {
+        "L": 2,
+        "S": 4,
+        "W": 9
+      },
+      "vectors": 256
+    }
+  },
+  "quantize": [
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 5,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 5,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 5,
+            "flops": 0
+          },
+          "v": {
+            "cells": 5,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 1,
+        "N": 1,
+        "W": 2
+      },
+      "vectors": 4
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 45,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 46,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 46,
+            "flops": 0
+          },
+          "v": {
+            "cells": 46,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 3,
+        "N": 4,
+        "W": 10
+      },
+      "vectors": 1024
+    },
+    {
+      "area": {
+        "library": {
+          "gates": {
+            "cells": 27,
+            "flops": 0
+          },
+          "rtlil": {
+            "cells": 28,
+            "flops": 0
+          },
+          "sv": {
+            "cells": 28,
+            "flops": 0
+          },
+          "v": {
+            "cells": 28,
+            "flops": 0
+          }
+        }
+      },
+      "params": {
+        "F": 3,
+        "N": 8,
+        "W": 10
+      },
+      "vectors": 1024
+    }
+  ]
+}
