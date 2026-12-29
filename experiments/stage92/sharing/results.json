@@ -1,0 +1,880 @@
+{
+  "compiler": "00b635c7377456d1f60cf5eb4f1c92d12ba8362fc500e88d394e96273db26f8c",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "monitor": [
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/range.xdld:1 from blocks/demo/Band.xdl.in:2",
+          "decls/demo/range.xdld:1 from blocks/demo/Window.xdl.in:4"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "925cc934fa78d70e1c59a2b824b1c9c8db3a1ede5b120fe6313a04f4bd5335b5",
+          "ir": "9f3741860ac4a78fbd0e7cd45f95e41e649c84d748433351944be6bfcd38cac7",
+          "netmap": "7618b602e8bc8d924555eb44f2678e719258e49fc5b2795af0698ac7575fb7af",
+          "rtlil": "9a8b40b219bd44e6d7473ba921b027ed50355e66e69fc6fbcaf37f9fc9084327",
+          "signature": "869707b6af3a8c6fadedf9db750dbeb2073316a1e399cbe5a67eb6db6872809d",
+          "sv": "83c58c301ff44244762cc94ad1700028c1b7ff0d04f0c27d7ab5f9f94a37a668",
+          "v": "b1a8df372238e995f5e083e2bf7c2516ab28fe6b3af1f2046d2053613886046a"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 29,
+        "rebuilt": [
+          "demo$devices$$Band$W$1",
+          "demo$devices$$Window$W$1",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 16,
+        "trace": "621b9d965a499e236d663477d3dd83d8ffc73007ab06e9dab0d1a212ac9c73ef",
+        "warm": [
+          "demo$devices$$Band$W$1",
+          "demo$devices$$Window$W$1",
+          "Monitor"
+        ]
+      },
+      "maps": {
+        "blocks/demo/Band.xdl": "e96eace07411deb3716a4acf7049dcdeb5c218257622756bbf22c38da1087faa",
+        "blocks/demo/Window.xdl": "02a196d66ffaef00a5384fb8bed2d336943ea75a302a7845a25223f5c3b2069a"
+      },
+      "params": {
+        "W": 1
+      },
+      "partial": {
+        "code": "E_MISMATCH",
+        "differences": 6,
+        "elaborates": true,
+        "first": 1,
+        "primary": {
+          "column": 23,
+          "end_column": 26,
+          "file": "Monitor.xdl",
+          "line": 9
+        }
+      },
+      "range": {
+        "artifacts": {
+          "gates": "057bda91558e4e1b41bcd8fcf363d3085efd1fd4e55b9ee5aa79327dd891ae56",
+          "ir": "7e080eeeb4a7eb350c66875119506b86ba9cae82e57e310e00abe337f3b4b32c",
+          "netmap": "e7f9e7c2b959fc9bd23f249217988116ff19dc924cab568da0e7ac19bce32a24",
+          "rtlil": "8b34dd143541471302ba2f11510fe132c8d55cd816a0b7f5eb2dab240bddc8ae",
+          "signature": "869707b6af3a8c6fadedf9db750dbeb2073316a1e399cbe5a67eb6db6872809d",
+          "sv": "b99ed4f8b0163ed9d2990ca18dd4b5644a671b46a28d9eddb9ab59547cd384f7",
+          "v": "3ef973393720092ea326fb7db6d028b878545d1a987160fb4573c9c3f4ac98f6"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 31,
+        "maps": {
+          "blocks/demo/Band.xdl": "05ffc9d2b1dd13aa45f8adc184b6e71709c387dd6b4d4e86041e7ec2e3655e69",
+          "blocks/demo/Window.xdl": "605271296452e4eb70031fa145d28d236474061881e7eead3161bca50daab22e"
+        },
+        "rebuilt": [
+          "demo$devices$$Band$W$1",
+          "demo$devices$$Window$W$1",
+          "Monitor"
+        ],
+        "restore_rebuilt": [
+          "demo$devices$$Band$W$1",
+          "demo$devices$$Window$W$1",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 16,
+        "stale": [
+          "blocks/demo/Band.xdl",
+          "blocks/demo/Window.xdl"
+        ],
+        "trace": "7cb52ba2cd6bead001f4586755083c4361831fe458388f0fc0cfc9c65b4c1d18",
+        "warm": [
+          "demo$devices$$Band$W$1",
+          "demo$devices$$Window$W$1",
+          "Monitor"
+        ]
+      }
+    },
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/range.xdld:1 from blocks/demo/Band.xdl.in:2",
+          "decls/demo/range.xdld:1 from blocks/demo/Window.xdl.in:4"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "1ca92f7cc8fdba11b0364201c69be3eaaaba77025975c6d97584adeb9c81e894",
+          "ir": "e3d9d89ffeac9a3f26eaaf6e1a48b02f76c71baec84b543a5ab27d57f7987241",
+          "netmap": "6fcc81c5946eb78eb1bfc52a44e8596e5cc73ded5c731d7d79db50eb18604ff5",
+          "rtlil": "c9ee3fcf8e189a16613661f90c2efedc79180ff262815bc561baf0002265b3a5",
+          "signature": "3db150c9f62f3d8cd759abf661e3729f138132d63d1175710c8740bb8cc8c0e7",
+          "sv": "b51ac591f7c926c9080d53ba64d1d896fb0b4ac3545b5de05f9481866ecfcf3a",
+          "v": "f97b889108c8f3804257edd8ac5b8aac284f8cc9f9135b73649bb202031464a8"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 73,
+        "rebuilt": [
+          "demo$devices$$Band$W$3",
+          "demo$devices$$Window$W$3",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 4096,
+        "trace": "bf1ab576a6807cd2220847717d91276f6ede6aee36e8002d66a47d081786d37d",
+        "warm": [
+          "demo$devices$$Band$W$3",
+          "demo$devices$$Window$W$3",
+          "Monitor"
+        ]
+      },
+      "maps": {
+        "blocks/demo/Band.xdl": "e96eace07411deb3716a4acf7049dcdeb5c218257622756bbf22c38da1087faa",
+        "blocks/demo/Window.xdl": "02a196d66ffaef00a5384fb8bed2d336943ea75a302a7845a25223f5c3b2069a"
+      },
+      "params": {
+        "W": 3
+      },
+      "partial": {
+        "code": "E_MISMATCH",
+        "differences": 288,
+        "elaborates": true,
+        "first": 1,
+        "primary": {
+          "column": 23,
+          "end_column": 26,
+          "file": "Monitor.xdl",
+          "line": 9
+        }
+      },
+      "range": {
+        "artifacts": {
+          "gates": "9846f2f6735b64aa0b63d49287d5795f65661c05af3051c7c2ae555594ccb5a9",
+          "ir": "3827a444362822adf33db19f06d5ce22bcc4aa4d202272ba83e5f42454d32035",
+          "netmap": "bfb6c27f3b297bc598bb94989dfc13103dc6532b78be0c8b4452fa8d97f5739b",
+          "rtlil": "c56e3db7f90db540b1b895ea413c5656c09c86a55d63d922b00aaa95bfb26aa1",
+          "signature": "3db150c9f62f3d8cd759abf661e3729f138132d63d1175710c8740bb8cc8c0e7",
+          "sv": "4b6d78fa2e4970126f7a5cb465acd7af86b836cd3d85dcb7c102874165e33cca",
+          "v": "11d404f86458dfc1c93bcf541d24a69a013d4a3bb670cc7705e9db9f4b377129"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 79,
+        "maps": {
+          "blocks/demo/Band.xdl": "05ffc9d2b1dd13aa45f8adc184b6e71709c387dd6b4d4e86041e7ec2e3655e69",
+          "blocks/demo/Window.xdl": "605271296452e4eb70031fa145d28d236474061881e7eead3161bca50daab22e"
+        },
+        "rebuilt": [
+          "demo$devices$$Band$W$3",
+          "demo$devices$$Window$W$3",
+          "Monitor"
+        ],
+        "restore_rebuilt": [
+          "demo$devices$$Band$W$3",
+          "demo$devices$$Window$W$3",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 4096,
+        "stale": [
+          "blocks/demo/Band.xdl",
+          "blocks/demo/Window.xdl"
+        ],
+        "trace": "67aaa6172063b83bf898dc522526e4bd8d25fd9eb5f1019fa843c63d47a7be47",
+        "warm": [
+          "demo$devices$$Band$W$3",
+          "demo$devices$$Window$W$3",
+          "Monitor"
+        ]
+      }
+    },
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/range.xdld:1 from blocks/demo/Band.xdl.in:2",
+          "decls/demo/range.xdld:1 from blocks/demo/Window.xdl.in:4"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "29b3126ac6b944f3ecc9734879093814240bd4d2e724d05a127f5ab987f7c5fd",
+          "ir": "71867f2c97edddbea639f822fbab8d7e92dccc33bc2491fbcb1a658ec918b487",
+          "netmap": "09d6b6831367f3493dbf86c7eb1e56caa8cb283c83c7ffa5664645629bf80116",
+          "rtlil": "6866c4d451d09744f56568117e1fadc1394733c41ea993ca218d5d4e3f9a5705",
+          "signature": "cab762217e247dff32016b56a96456ccad8162dba465eb3f744916d10d142b74",
+          "sv": "93628ff3eef843dbf05ef894d4ae8639a4706a78796917fc9302a9e6ef271460",
+          "v": "774bca726a81cccd2ad9347c0bbb1aee8d02ef7b2f1707b022bb11c3d2a52b5e"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 321,
+        "rebuilt": [
+          "demo$devices$$Band$W$13",
+          "demo$devices$$Window$W$13",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 1296,
+        "trace": "fc9100fb14c9d5edba4049baef2d716aa8eedcfdf7bdf6a60832c6c62ddc3542",
+        "warm": [
+          "demo$devices$$Band$W$13",
+          "demo$devices$$Window$W$13",
+          "Monitor"
+        ]
+      },
+      "maps": {
+        "blocks/demo/Band.xdl": "e96eace07411deb3716a4acf7049dcdeb5c218257622756bbf22c38da1087faa",
+        "blocks/demo/Window.xdl": "02a196d66ffaef00a5384fb8bed2d336943ea75a302a7845a25223f5c3b2069a"
+      },
+      "params": {
+        "W": 13
+      },
+      "partial": {
+        "code": "E_MISMATCH",
+        "differences": 126,
+        "elaborates": true,
+        "first": 1,
+        "primary": {
+          "column": 23,
+          "end_column": 26,
+          "file": "Monitor.xdl",
+          "line": 9
+        }
+      },
+      "range": {
+        "artifacts": {
+          "gates": "8b3d862ecea86c5d685281c40f1e4ecc2f3ac9b3dd2c71d44d2c3db95de1b560",
+          "ir": "45d04082d6017bbcbc40917f43a14175eba080d6f2e7d46217be3021e65cb196",
+          "netmap": "03faa2dbd3c59baa2ccd4c53ac23906571db045902376d3569c2770d3dab4ba3",
+          "rtlil": "5b827ebf6cc747beda6e1f918ba646a681ca100378ec12a6bfd10205c4731a2a",
+          "signature": "cab762217e247dff32016b56a96456ccad8162dba465eb3f744916d10d142b74",
+          "sv": "d9d192724443c8ab27e69921f7e7efce40bafa9b2ebf974b0fa38c2d83acc37a",
+          "v": "4bcd1ea6e5f326e45aba9cafe76563e1b52296d7eed8354fa0e274e062d08b5d"
+        },
+        "flip_flops": 0,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 333,
+        "maps": {
+          "blocks/demo/Band.xdl": "05ffc9d2b1dd13aa45f8adc184b6e71709c387dd6b4d4e86041e7ec2e3655e69",
+          "blocks/demo/Window.xdl": "605271296452e4eb70031fa145d28d236474061881e7eead3161bca50daab22e"
+        },
+        "rebuilt": [
+          "demo$devices$$Band$W$13",
+          "demo$devices$$Window$W$13",
+          "Monitor"
+        ],
+        "restore_rebuilt": [
+          "demo$devices$$Band$W$13",
+          "demo$devices$$Window$W$13",
+          "Monitor"
+        ],
+        "reused": [],
+        "rows": 1296,
+        "stale": [
+          "blocks/demo/Band.xdl",
+          "blocks/demo/Window.xdl"
+        ],
+        "trace": "5f2584fdefbacb99367b9c7308c837c8e31896a110d9549eb441c4281b559178",
+        "warm": [
+          "demo$devices$$Band$W$13",
+          "demo$devices$$Window$W$13",
+          "Monitor"
+        ]
+      }
+    }
+  ],
+  "pipe": [
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/choose.xdld:1 from storage/parts/Register.xdl.in:3",
+          "decls/demo/choose.xdld:1 from blocks/demo/Stage.xdl.in:5"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "2c192998aef3a6d66079e7f5fcab324a3d5ec1fada29f430ba077b3dedd8b67f",
+          "ir": "749bc427d9512279c218c9cf4a806009f5466aa82b7103f12ef9ea6e5f62cb0e",
+          "netmap": "939011826efd8cec144f46b206d9f2d12215b57952d3f1ccee7769ce98535436",
+          "rtlil": "7c2f7ad99aefb3d16a5ccd232193b606382bc7523572547e0a613c0c1a8e7e02",
+          "signature": "8ea28cab7ac0706aafe707d373bc08ede6252004e87945ee034c3ecab5127c82",
+          "sv": "9ddadbef3c9ff2d109d769d416912a3f38f929260eeebbf41726773d7bd6a2c7",
+          "v": "4cc261e40092a357ece5e539ba56c407d1d9b13a565c6e60d3f49152fa423f38"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 2,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 2,
+        "rebuilt": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "trace": "6a169d1a7e5e3ee2a01cbf354391d776fac9be86f1375e20c7b90aee8cd131e0",
+        "warm": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ]
+      },
+      "link": {
+        "artifacts": {
+          "gates": "37aae76b0ae596602035f7a3ccbb5bf8c15033347da4e47df4e5c731dabe6785",
+          "ir": "469cfbd26506ac3a9ccd2285949f43fdcc29390ca695d8e1335d2025f82c47ef",
+          "netmap": "f7a5188518957de74abad1c2c2501917eefc89b0fa98761f60dfd3157dbc6575",
+          "rtlil": "2be233f6620d21b3f5eec9276a2b2feaa8cd1fe12547ac3bf649bffb4df25cfe",
+          "signature": "04cbc2e8ec735a31e2c3f09cdfdeac679788332deba8ed4397e958e10cdaeb0f",
+          "sv": "ff87bb895468d1f81873ea5a664db04e7bc18f33c1435678e5daa0cc116939d8",
+          "v": "4e0d42fe339c6ee3ea06cedb97054cc38a5acaab54b04adedaef4a3d65def8e4"
+        },
+        "data_valid_order": [
+          "src_valid",
+          "src_data",
+          "dst_valid",
+          "dst_data"
+        ],
+        "flip_flops": 2,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 2,
+        "maps": {
+          "Top.xdl": "80908a5216c102c2893d0836f7307739f6a2b5d82cf3f1706c3bac8239a9da15",
+          "blocks/demo/Stage.xdl": "16f4a3a4116ad904a3e85b5cde9e154d3774aa4a6ab5a7ff5411acb797af866d",
+          "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+        },
+        "rebuilt": [
+          "demo$pipe$$Stage$W$1",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "demo$pipe$$Stage$W$1",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$1",
+          "parts$regbank$$Register$W$2"
+        ],
+        "rows": 15,
+        "stale": [
+          "blocks/demo/Stage.xdl",
+          "Top.xdl"
+        ],
+        "trace": "6a169d1a7e5e3ee2a01cbf354391d776fac9be86f1375e20c7b90aee8cd131e0",
+        "warm": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ]
+      },
+      "maps": {
+        "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+        "blocks/demo/Stage.xdl": "18c7f5dd8646186fadb885e38a3a75302e57f69bb326d65cd2d8ed1594488cd7",
+        "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+      },
+      "params": {
+        "N": 1,
+        "W": 1
+      },
+      "partial": {
+        "code": "E_TYPE",
+        "elaborates": false,
+        "primary": {
+          "column": 15,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 8
+        }
+      },
+      "word": {
+        "artifacts": {
+          "gates": "2269134bd656149d7a5a93a9fe3c7feb8df3182f4810ae3627b386463ce77648",
+          "ir": "9d37d9abfbd90dcb623c438460372d6f792b5da0f06ac9eef52136d44e9530d7",
+          "netmap": "447b5e69988ee870587058ac9b66db28815f7314eeccdf55417fc729f37faeac",
+          "rtlil": "94d290a9a2b934f78859bb0f7475de8bb6101b2c52462895094f04d227cf4f1b",
+          "signature": "8ea28cab7ac0706aafe707d373bc08ede6252004e87945ee034c3ecab5127c82",
+          "sv": "928180dab6ddcba4fd9c338a8b9dc2481a4db949431a01f56fee28b43dd7e989",
+          "v": "62c9317b0399e9f204661b409791a648b9c594e1a50833b64061f214bd4cf959"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 2,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 2,
+        "maps": {
+          "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+          "blocks/demo/Stage.xdl": "43c23e7bceb476713b37bc2baa3cccb7fcf76e0fbf7f492d7f6ea0b1436e7d75",
+          "storage/parts/Register.xdl": "153d9bbf8fcbcd71a37305d591e25459662aa715fc2198487cee807b3e74401a"
+        },
+        "rebuilt": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "stale": [
+          "storage/parts/Register.xdl",
+          "blocks/demo/Stage.xdl"
+        ],
+        "trace": "6a169d1a7e5e3ee2a01cbf354391d776fac9be86f1375e20c7b90aee8cd131e0",
+        "warm": [
+          "parts$regbank$$Register$W$1",
+          "demo$pipe$$Stage$W$1",
+          "parts$regbank$$Register$W$2",
+          "demo$pipe$$Stage$W$2",
+          "Top"
+        ]
+      }
+    },
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/choose.xdld:1 from storage/parts/Register.xdl.in:3",
+          "decls/demo/choose.xdld:1 from blocks/demo/Stage.xdl.in:5"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "4c5f8897817ee7fc0b4e32f50e85a27bebbd7dc04d1619b4255888b6699db153",
+          "ir": "608302d66f37b279cafbd23e58639bf5f254f558058882abc1e2511ad9a6359c",
+          "netmap": "657bc178ba328344b5acd108dc67c5ed33bf97afe8602ceceaeb8386625501d6",
+          "rtlil": "e419fb3e3b1e20eac99efd7875748850ef69c353e3ad9137c6be9f857515e9f6",
+          "signature": "7558f5caa9573c69d69c255105c3e5916ccb348404b485f470ff551109de53a2",
+          "sv": "d8e5117878fc45b17f47532f27f7a4a56594f9107a985ef76c463d5d45320ef3",
+          "v": "a4d04097edf846c10a8a7814709da1dbd3e866102ca717534c4ded8f1dd281e3"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 12,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 12,
+        "rebuilt": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "trace": "87a31f1d113c9d5bb189bb867418db4edab3ca1cb620053028c7928bba709c85",
+        "warm": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ]
+      },
+      "link": {
+        "artifacts": {
+          "gates": "362458d14aeb7f3a6d217e6eb8b7ade86cbdcaa5c337be490c062a5726f6352f",
+          "ir": "3f322fd7d788f6a644e26c4d112c70ff23940a94cd8b06d3b470a4f618217b89",
+          "netmap": "bdae974173c6f9630087e32194993827084a20bf8ca9e28b10291365a384ad09",
+          "rtlil": "850d781963a858355149effa911f6fb30e92256da93657bc600d4d0c936cd267",
+          "signature": "c39a5849e815535cf8fee4fa754518d807199c325863d38f4d57651538c07ee0",
+          "sv": "87375cc13c41ff3f7ddb812b1e7faf924ced13e5f97efc459fbd9f089cf50cd6",
+          "v": "2d0be5c90ee8dbda6332d8eec8eb5a7763caef238dbd5bbe3f009d0d6aecdba7"
+        },
+        "data_valid_order": [
+          "src_valid",
+          "src_data",
+          "dst_valid",
+          "dst_data"
+        ],
+        "flip_flops": 12,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 12,
+        "maps": {
+          "Top.xdl": "80908a5216c102c2893d0836f7307739f6a2b5d82cf3f1706c3bac8239a9da15",
+          "blocks/demo/Stage.xdl": "16f4a3a4116ad904a3e85b5cde9e154d3774aa4a6ab5a7ff5411acb797af866d",
+          "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+        },
+        "rebuilt": [
+          "demo$pipe$$Stage$W$3",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "demo$pipe$$Stage$W$3",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$3",
+          "parts$regbank$$Register$W$4"
+        ],
+        "rows": 15,
+        "stale": [
+          "blocks/demo/Stage.xdl",
+          "Top.xdl"
+        ],
+        "trace": "87a31f1d113c9d5bb189bb867418db4edab3ca1cb620053028c7928bba709c85",
+        "warm": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ]
+      },
+      "maps": {
+        "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+        "blocks/demo/Stage.xdl": "18c7f5dd8646186fadb885e38a3a75302e57f69bb326d65cd2d8ed1594488cd7",
+        "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+      },
+      "params": {
+        "N": 3,
+        "W": 3
+      },
+      "partial": {
+        "code": "E_TYPE",
+        "elaborates": false,
+        "primary": {
+          "column": 15,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 8
+        }
+      },
+      "word": {
+        "artifacts": {
+          "gates": "66f0f23d76ebfa0dddd13bb071feedb31e1674ae73bec7d8e00f56748a3caf8c",
+          "ir": "e05f96f985837548ef088a2d382ffbdf334bdffb5cf9132c4e89f5fc80d5ea1d",
+          "netmap": "5735b16b6e47e5c2b8b9d25fbd6aaada2c4e4298ae00be4a40edebd466d10bf2",
+          "rtlil": "445910c799c4acf34a374d5f87582d68a06b0bf9969bef34ebea34ebb260b1f5",
+          "signature": "7558f5caa9573c69d69c255105c3e5916ccb348404b485f470ff551109de53a2",
+          "sv": "441cbe1e604707717364db50c575d810c710763b6989073d8e4f07f2cde7c774",
+          "v": "599c299d04914975b3d1c3d119222a6e9330e14d319e4d11639594ccf474172a"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 12,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 12,
+        "maps": {
+          "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+          "blocks/demo/Stage.xdl": "43c23e7bceb476713b37bc2baa3cccb7fcf76e0fbf7f492d7f6ea0b1436e7d75",
+          "storage/parts/Register.xdl": "153d9bbf8fcbcd71a37305d591e25459662aa715fc2198487cee807b3e74401a"
+        },
+        "rebuilt": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "stale": [
+          "storage/parts/Register.xdl",
+          "blocks/demo/Stage.xdl"
+        ],
+        "trace": "87a31f1d113c9d5bb189bb867418db4edab3ca1cb620053028c7928bba709c85",
+        "warm": [
+          "parts$regbank$$Register$W$3",
+          "demo$pipe$$Stage$W$3",
+          "parts$regbank$$Register$W$4",
+          "demo$pipe$$Stage$W$4",
+          "Top"
+        ]
+      }
+    },
+    {
+      "bad": {
+        "code": "E_NAME",
+        "sites": [
+          "decls/demo/choose.xdld:1 from storage/parts/Register.xdl.in:3",
+          "decls/demo/choose.xdld:1 from blocks/demo/Stage.xdl.in:5"
+        ]
+      },
+      "base": {
+        "artifacts": {
+          "gates": "93bb3d61a04286ef2b53cd8553bf9b4065ada1df540a155223a592998abfa069",
+          "ir": "60c8095a49beced1ec129de2dc31d33046615d9176dc12977d42dea0ceac9ef6",
+          "netmap": "bf4d15ed1dba53d59a2a329e12c395be6e3655147cdb675a4b012a0f006bbc19",
+          "rtlil": "b14dbfdc6bb3d17868fb752b7c071508b9f0d4a7b1c84cb2e9aa78610787c730",
+          "signature": "701bdc8d611ee9dc5678dff5cb16b70109c6cc7075c1b523398131adc2aa6d44",
+          "sv": "66ecbce8467b77439d108084b37a27c822921479aa19f2c571dd6ec3543df6e5",
+          "v": "2a2b153cd7540e46c1250d6a866c82ae3551af02f7f8841c09e8e678ae910422"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 136,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 136,
+        "rebuilt": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "trace": "49d534b80a126e39b4fdcde9f2955d1bec2f1dfc1557ed4236e8f8520dcd6d48",
+        "warm": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ]
+      },
+      "link": {
+        "artifacts": {
+          "gates": "b66f8cf16921b2ba867a86ab06c7b01c41ee916662d38bbdcfc6bc85f4a37dca",
+          "ir": "87e002c340e51a9490a49bba50c0895dd65739bce979620e52b7211ee6a98dd2",
+          "netmap": "c9fc707bbbcab306c9c39cc14b4453c10bd2cbb0671f5521481e9f697f515d46",
+          "rtlil": "091819a8db98a4ff0aa320195e3018a7c784c138cce90deed0b3d420b50af582",
+          "signature": "b5e42993c707cd1766631c6040075ceb461de65a58147d9eea795f2fbf5986df",
+          "sv": "501a12c12b896ad45f73eeecf98ce0492c67b937b4b07297936815164c0c5425",
+          "v": "a9c46a43a053758e9ace868d925ee4dfeeb97d3c24aab518ff5d3615d3a21b76"
+        },
+        "data_valid_order": [
+          "src_valid",
+          "src_data",
+          "dst_valid",
+          "dst_data"
+        ],
+        "flip_flops": 136,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 136,
+        "maps": {
+          "Top.xdl": "80908a5216c102c2893d0836f7307739f6a2b5d82cf3f1706c3bac8239a9da15",
+          "blocks/demo/Stage.xdl": "16f4a3a4116ad904a3e85b5cde9e154d3774aa4a6ab5a7ff5411acb797af866d",
+          "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+        },
+        "rebuilt": [
+          "demo$pipe$$Stage$W$33",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "demo$pipe$$Stage$W$33",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ],
+        "reused": [
+          "parts$regbank$$Register$W$33",
+          "parts$regbank$$Register$W$34"
+        ],
+        "rows": 15,
+        "stale": [
+          "blocks/demo/Stage.xdl",
+          "Top.xdl"
+        ],
+        "trace": "49d534b80a126e39b4fdcde9f2955d1bec2f1dfc1557ed4236e8f8520dcd6d48",
+        "warm": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ]
+      },
+      "maps": {
+        "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+        "blocks/demo/Stage.xdl": "18c7f5dd8646186fadb885e38a3a75302e57f69bb326d65cd2d8ed1594488cd7",
+        "storage/parts/Register.xdl": "c52d0d9c53f388c43ebad2ccfcb098ef28853ca47776ccdf104b4ab84e0a9b61"
+      },
+      "params": {
+        "N": 4,
+        "W": 33
+      },
+      "partial": {
+        "code": "E_TYPE",
+        "elaborates": false,
+        "primary": {
+          "column": 15,
+          "end_column": 21,
+          "file": "blocks/demo/Stage.xdl",
+          "line": 8
+        }
+      },
+      "word": {
+        "artifacts": {
+          "gates": "b4f507f008995655008b698b8796ad9e50eefc3189097a32f65ae777931271f9",
+          "ir": "9a3a59ed21f1bbb27c9465b4b632dd4e2478f1d8d0bf48b40a8a10bb700b4a0e",
+          "netmap": "829770719dd325c87034c2a60edeb9c6d7f6af97ff3fbcbdb6c4b592ae8e2e75",
+          "rtlil": "1f8da63b2e48a8bb7fa4f79eb831a997e18c8cea8dcecb59dd47992d001c0f08",
+          "signature": "701bdc8d611ee9dc5678dff5cb16b70109c6cc7075c1b523398131adc2aa6d44",
+          "sv": "41e7e17fcde1b53ac92937304a76768da0072a72192424d3ab9d57db107753e1",
+          "v": "242456eef710f82fef58d078565e637aad292714b9c80bc25df491d1ad62e204"
+        },
+        "data_valid_order": [
+          "src_data",
+          "src_valid",
+          "dst_data",
+          "dst_valid"
+        ],
+        "flip_flops": 136,
+        "formats": [
+          "v",
+          "sv",
+          "rtlil",
+          "gates"
+        ],
+        "generic_cells": 136,
+        "maps": {
+          "Top.xdl": "eaf4f6479ca191022d6e6c38f3dd245c47bde9f849044f053d299af68b992ded",
+          "blocks/demo/Stage.xdl": "43c23e7bceb476713b37bc2baa3cccb7fcf76e0fbf7f492d7f6ea0b1436e7d75",
+          "storage/parts/Register.xdl": "153d9bbf8fcbcd71a37305d591e25459662aa715fc2198487cee807b3e74401a"
+        },
+        "rebuilt": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ],
+        "restore_rebuilt": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ],
+        "reused": [],
+        "rows": 15,
+        "stale": [
+          "storage/parts/Register.xdl",
+          "blocks/demo/Stage.xdl"
+        ],
+        "trace": "49d534b80a126e39b4fdcde9f2955d1bec2f1dfc1557ed4236e8f8520dcd6d48",
+        "warm": [
+          "parts$regbank$$Register$W$33",
+          "demo$pipe$$Stage$W$33",
+          "parts$regbank$$Register$W$34",
+          "demo$pipe$$Stage$W$34",
+          "Top"
+        ]
+      }
+    }
+  ],
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

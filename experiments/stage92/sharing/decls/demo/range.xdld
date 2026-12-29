@@ -1,0 +1,1 @@
+    fn inside(x:uint[W], lower:uint[W], upper:uint[W]) -> bit { return (x>=lower) & (x<upper) }

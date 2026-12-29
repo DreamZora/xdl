@@ -1,0 +1,8 @@
+module Window[W:pos=3](
+    in addr:uint[W], in base:uint[W], in limit:uint[W], out hit:bit, out offset:uint[W]
+) {
+    #use demo.range[W]
+    let selected=inside(addr,base,limit)
+    drive hit=selected
+    drive offset=selected ? addr -% base : 0
+}

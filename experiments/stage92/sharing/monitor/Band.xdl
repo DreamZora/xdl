@@ -1,0 +1,4 @@
+module Band[W:pos=3](in reading:uint[W], in lo:uint[W], in hi:uint[W], out alarm:bit) {
+    fn inside(x:uint[W], lower:uint[W], upper:uint[W]) -> bit { return (x>=lower) & (x<upper) }
+    drive alarm=!inside(reading,lo,hi)
+}

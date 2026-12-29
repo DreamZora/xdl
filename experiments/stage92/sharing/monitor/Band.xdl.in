@@ -1,0 +1,4 @@
+module Band[W:pos=3](in reading:uint[W], in lo:uint[W], in hi:uint[W], out alarm:bit) {
+    #use demo.range[W]
+    drive alarm=!inside(reading,lo,hi)
+}

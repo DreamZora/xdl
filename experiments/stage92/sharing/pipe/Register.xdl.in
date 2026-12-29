@@ -1,0 +1,9 @@
+module Register[W:pos=3](in clk:clock, in rst:bit, in load:bit, in d:Word, out q:Word) {
+    #use demo.word[W]
+    #use demo.choose
+    sync rising(clk) reset high(rst) {
+        reg saved:Word=Word(valid=0,data=0)
+        next saved=choose(load,d,saved)
+        drive q=saved
+    }
+}

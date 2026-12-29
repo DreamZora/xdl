@@ -1,0 +1,1 @@
+    interface Link { out data:uint[W], out valid:bit, in ready:bit }

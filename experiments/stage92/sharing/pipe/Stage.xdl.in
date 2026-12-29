@@ -1,0 +1,14 @@
+import parts.regbank as R
+module Stage[W:pos=3](in clk:clock, in rst:bit, sink a:Link, source b:Link) {
+    #use demo.word[W]
+    #use demo.link[W]
+    #use demo.choose
+    sync rising(clk) reset high(rst) {
+        inst bank=R.Register[W=W](clk=clk, rst=rst, load=b.ready,
+            d=choose(b.ready,Word(valid=a.valid,data=a.data),Word(valid=0,data=0)))
+        let r:Word=bank.q
+        drive b.valid=r.valid
+        drive b.data=r.data
+        drive a.ready=b.ready
+    }
+}
