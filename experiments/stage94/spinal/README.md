@@ -9,7 +9,7 @@ sh experiments/stage94/spinal/build.sh "$out"
 python3 -m experiments.stage94.check "$out" --synth
 ```
 
-本机用 Temurin OpenJDK 21.0.12.1+1（GPLv2 + Classpath Exception）启动 [Scala 2.13.12](https://repo.maven.apache.org/maven2/org/scala-lang/scala-compiler/2.13.12/scala-compiler-2.13.12.pom)（Apache-2.0）编译器和 IDSL 插件。[SpinalHDL](https://repo.maven.apache.org/maven2/com/github/spinalhdl/spinalhdl-core_2.13/1.15.1/spinalhdl-core_2.13-1.15.1.pom) 的 core、lib、sim、idsl-plugin、idsl-payload 均为 1.15.1，发布 POM 标注 LGPL3，生成器报告修订 `29acb00d94a438b959655fc7db981ac734c2d27c`。编译和生成各用一个新 JVM，均设 `-XX:ActiveProcessorCount=2`，每次使用空的类目录。共同回放用 Python 3.14.4、Icarus 12.0 和 Yosys 0.52。此处只测生成的 SystemVerilog 和通用综合网表；未用 SpinalSim。
+本机用 Temurin OpenJDK 21.0.12.1+1（GPLv2 + Classpath Exception）启动 [Scala 2.13.12](https://repo.maven.apache.org/maven2/org/scala-lang/scala-compiler/2.13.12/scala-compiler-2.13.12.pom)（Apache-2.0）编译器和 IDSL 插件。[SpinalHDL](https://repo.maven.apache.org/maven2/com/github/spinalhdl/spinalhdl-core_2.13/1.15.1/spinalhdl-core_2.13-1.15.1.pom) 的 core、lib、sim、idsl-plugin、idsl-payload 均为 1.15.1，发布 POM 标注 LGPL3，生成器报告修订 `29acb00d94a438b959655fc7db981ac734c2d27c`。编译和生成各用一个新 JVM，均设 `-XX:ActiveProcessorCount=2`，每次使用空的类目录。共同回放用 Python 3.14.4、Icarus 12.0 和 Yosys 0.52。此处只测生成的 SystemVerilog 和通用综合网表。原生 SpinalSim 入口及 VPI 配置见[同版六题回放](../../../docs/stage-94-spinalsim.md)。
 
 ## 参数变化与硬件
 
