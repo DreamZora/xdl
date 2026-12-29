@@ -1,0 +1,201 @@
+{
+  "calibration": {
+    "inputs": 1215,
+    "partial": 1055,
+    "plain": {
+      "ir_nodes": 96,
+      "hardware": {
+        "v": {
+          "flops": 0,
+          "combinational": 54,
+          "depth": 6
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 54,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 54,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 54,
+          "depth": 6
+        }
+      }
+    },
+    "array": {
+      "ir_nodes": 94,
+      "hardware": {
+        "v": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 6
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 53,
+          "depth": 6
+        }
+      }
+    },
+    "faults": {
+      "origin": {
+        "code": "E_MISMATCH",
+        "line": 22,
+        "column": 25,
+        "index": 3,
+        "signal": "window",
+        "expected": 0,
+        "actual": 31
+      },
+      "axes": {
+        "code": "E_MISMATCH",
+        "line": 20,
+        "column": 26,
+        "index": 3,
+        "signal": "patched",
+        "expected": 992,
+        "actual": 31744
+      },
+      "priority": {
+        "code": "E_MISMATCH",
+        "line": 20,
+        "column": 26,
+        "index": 2,
+        "signal": "patched",
+        "expected": 31,
+        "actual": 0
+      },
+      "lane": {
+        "code": "E_MISMATCH",
+        "line": 19,
+        "column": 24,
+        "index": 97,
+        "signal": "prior",
+        "expected": 971446074,
+        "actual": 971160378
+      },
+      "oor": {
+        "code": "E_RANGE",
+        "line": 14,
+        "column": 41
+      },
+      "repeat": {
+        "code": "E_DUP",
+        "line": 16,
+        "column": 53
+      },
+      "shape": {
+        "code": "E_TYPE",
+        "line": 16,
+        "column": 50
+      },
+      "element": {
+        "code": "E_TYPE",
+        "line": 17,
+        "column": 28
+      }
+    },
+    "wiring": {
+      "ir_nodes": 28,
+      "hardware": {
+        "v": {
+          "flops": 0,
+          "combinational": 0,
+          "depth": 0
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 0,
+          "depth": 0
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 0,
+          "depth": 0
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 0,
+          "depth": 0
+        }
+      }
+    }
+  },
+  "console": {
+    "inputs": 8192,
+    "before": {
+      "code": "E_MISMATCH",
+      "line": 8,
+      "column": 21,
+      "index": 1,
+      "signal": "monitor",
+      "expected": 590,
+      "actual": 1070
+    },
+    "plain": {
+      "ir_nodes": 76,
+      "hardware": {
+        "v": {
+          "flops": 0,
+          "combinational": 45,
+          "depth": 6
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 45,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 45,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 45,
+          "depth": 6
+        }
+      }
+    },
+    "array": {
+      "ir_nodes": 74,
+      "hardware": {
+        "v": {
+          "flops": 0,
+          "combinational": 44,
+          "depth": 5
+        },
+        "sv": {
+          "flops": 0,
+          "combinational": 44,
+          "depth": 5
+        },
+        "rtlil": {
+          "flops": 0,
+          "combinational": 44,
+          "depth": 5
+        },
+        "gates": {
+          "flops": 0,
+          "combinational": 44,
+          "depth": 5
+        }
+      }
+    }
+  }
+}

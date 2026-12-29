@@ -1,0 +1,13 @@
+module wiring(
+    in a: Cell, in b: Cell, in c: Cell, in d: Cell, in e: Cell, in f: Cell,
+    out prior: uint[30], out scan: uint[30], out window: uint[10]
+) {
+    struct Cell { alarm: bit, trim: uint[4] }
+    array Grid[3, 2]: Cell
+    array Scan[2, 3]: Cell
+    array Window[2, 1]: Cell
+    let grid = array_of(Grid, a, b, c, d, e, f)
+    drive prior = pack(grid)
+    drive scan = pack(array_permute(Scan, grid, 1, 0))
+    drive window = pack(array_slice(Window, grid, 1, 1))
+}
