@@ -14,3 +14,27 @@
 在正式窗口之外先用同一 B 和 A 复核 [87d 的 96 步](../../docs/stage-87edges.md)常驻与冷建、锁、20 个参数请求，以及 [5 档各 5 个位置](../stage87cold/README.md#补充内存反例登记)的库映射峰值。仍用三轮顺序和原来 5% 的峰值风险线，保留原始 VmHWM 与非单调位置。另沿用交叉双库的同一批文件，分别遗漏左键、右键和两键。不得从上一请求恢复遗漏绑定。每次都应拒绝且不产生轨迹，重新指定完整映射后恢复原行为和命中。缺键诊断与原版逐字节相同。输入与回复必须和独立判据一致。前置功能或额外峰值反例未过，则该次试验不能采纳。
 
 按[共同构建](../stage86session/README.md)核对合并补丁与静态程序摘要。交叉检查 86e 最后一窗使用同一份程序且早于本次启动记录，编辑与仿真各自保留结论。任何一方未达到判据时不切换默认实现。
+
+## 从仓库根复测
+
+使用 Python 3.14、Linux x86-64、[86e 的静态试验](../stage86session/README.md)、[83 的实包与 LLVM 版](../stage83build/README.md)及 [87d 独立重建](../stage87cold/README.md#从仓库根复核)。`build.sha256` 绑定同一批 86e 的构建记录。A 与 R 来自不同构建目录，摘要相同。新结果须另建目录。先做不计时的工程边界与额外峰值，再查计时外 307 条混合重放控制。
+
+```sh
+work="$PWD/target/87e-repeat"
+mkdir "$work"
+set -- target/p83build/one/dist/kit/xdl target/p87d/bounded/original \
+       target/p86e/static/target/x86_64-unknown-linux-gnu/release/xdl \
+       target/p83build/one/jit/release/xdl
+python3 -m experiments.stage87paired.controls "$work/controls.json.gz" --programs "$@"
+python3 -m experiments.stage87paired "$@" --check
+```
+
+确认同一静态程序已跑完两组编辑窗口后另行安排正式计时。使用原 86e 归档时可省略 `--edits`。两份记录都要绑定同一个原始第二窗文件。采集器先检查顺序及控制记录，重新做 307 条计时外控制，然后依次采集 CPU 10 和 12 的完整混合请求。
+
+```sh
+edits=experiments/stage86session/results/cpu12.json.gz
+python3 -m experiments.stage87paired "$@" --out "$work/windows" \
+    --controls "$work/controls.json.gz" --edits "$edits"
+python3 -m experiments.stage87paired.report "$work/windows" \
+    --controls "$work/controls.json.gz" --edits "$edits"
+```
