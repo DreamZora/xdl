@@ -30,6 +30,21 @@ cmp experiments/iteration/standalone.json target/iteration/standalone.json
 
 [隔离测试](standalone.py)在 Linux x86-64 使用 bubblewrap。只挂载实际可执行文件、动态加载器和三份系统库、明确传入的标准库及六个调用工程和向量。命名空间没有 Python、源码仓库、网络或外部 EDA。每个工程均先验证缺根拒绝，再核对导入、实例、引脚、源码映射、CLI 和连续两次会话回放。主机侧用 Yosys、Icarus 和 vvp 对隔离环境实际生成的四份文件分别做综合前后回放。[逐项记录](standalone.json)中模块按公开名去重，私有叶不算新组件。
 
+### 静态 ORC 单文件验收
+
+在上述主机依赖之外需要 `readelf`。将 `jit` 指向[静态构建](../../docs/stage-7d3.md)的实际可执行文件：
+
+```sh
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+python3 -m experiments.iteration.standalone "$jit" --static-orc
+```
+
+此入口先拒绝带有 ELF 解释器或 `NEEDED` 项的文件，再用只读挂载的程序和工程输入执行同一套检查。隔离环境不挂载任何系统库。结果增加 `static_orc`，逐项报告显式 ORC 核对的拍数：五个工程共 37 拍，含 RAM 的 `conveyor` 必须明确返回 `E_TARGET`，不能自动切回解释器。
+
+[千实例历史窗](../stage111/cases.py)另在一个隔离的 V1 进程中执行。首次两拍编译，随后 16,384 拍复用计划，与独立队列模型逐拍比对。故意改错第 1,025 拍沿前的预期值，并追加坏行；必须保留 1,024 拍正确前缀，定位第一个错误及源码位置。最后再次执行两拍，核对从初态重放、计划仍然命中。
+
+### 正式库与冻结试用根对照
+
 正式根的组件复测需要同一源码的 LLVM ORC 构建。将其路径赋给 `jit` 后继续：
 
 ```sh
