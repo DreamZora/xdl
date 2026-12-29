@@ -1,0 +1,15 @@
+module palette[W: pos = 6, D: pos = 4](
+    in clk: clock, in rst: bit, in scan: uint[2], in freeze: uint[2],
+    in left: uint[bits(D - 1)], in right: uint[bits(D - 1)], in mirror: bit,
+    in paint: bit, in index: uint[bits(D - 1)], in pixel: uint[W], in mask: uint[W],
+    out west: uint[W], out east: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram colors: uint[W] depth D
+        let update = bit_at(scan, 0) & !bit_at(freeze, 0)
+        port first = read_old(colors, left, update)
+        write colors(index, pixel, paint, mask)
+        drive west = first
+        drive east = first
+    }
+}

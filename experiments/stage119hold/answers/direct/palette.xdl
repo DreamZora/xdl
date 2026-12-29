@@ -1,0 +1,20 @@
+module palette[W: pos = 6, D: pos = 4](
+    in clk: clock, in rst: bit, in scan: uint[2], in freeze: uint[2],
+    in left: uint[bits(D - 1)], in right: uint[bits(D - 1)], in mirror: bit,
+    in paint: bit, in index: uint[bits(D - 1)], in pixel: uint[W], in mask: uint[W],
+    out west: uint[W], out east: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram west_colors: uint[W] depth D
+        ram east_colors: uint[W] depth D
+        let west_update = bit_at(scan, 0) & !bit_at(freeze, 0)
+        let east_update = bit_at(scan, 1) & !bit_at(freeze, 1)
+        let east_addr = mirror ? left : right
+        port west_word = read_old(west_colors, left, west_update)
+        port east_word = read_old(east_colors, east_addr, east_update)
+        write west_colors(index, pixel, paint, mask)
+        write east_colors(index, pixel, paint, mask)
+        drive west = west_word
+        drive east = east_word
+    }
+}

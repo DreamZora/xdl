@@ -1,0 +1,21 @@
+import trial.memory
+
+module palette[W: pos = 6, D: pos = 4](
+    in clk: clock, in rst: bit, in scan: uint[2], in freeze: uint[2],
+    in left: uint[bits(D - 1)], in right: uint[bits(D - 1)], in mirror: bit,
+    in paint: bit, in index: uint[bits(D - 1)], in pixel: uint[W], in mask: uint[W],
+    out west: uint[W], out east: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        let west_en = bit_at(scan, 0) & !bit_at(freeze, 0)
+        let east_en = bit_at(scan, 1) & !bit_at(freeze, 1)
+        let enables = cat(east_en, west_en)
+        let east_addr = mirror ? left : right
+        let addresses = cat(east_addr, left)
+        inst table = memory.multi_read[R = 2, W = W, D = D, POLICY = 1](
+            clk = clk, rst = rst, re = enables, raddr = addresses,
+            we = paint, waddr = index, wdata = pixel, mask = mask)
+        drive west = slice(table.q, W - 1, 0)
+        drive east = slice(table.q, 2 * W - 1, W)
+    }
+}

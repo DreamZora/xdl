@@ -1,0 +1,809 @@
+{
+  "before_edit": {
+    "cycle": 6,
+    "differences": {
+      "east": {
+        "bits": 1319,
+        "events": 423,
+        "expected": "011010",
+        "first": 12,
+        "observed": "000011"
+      }
+    },
+    "phase": "after"
+  },
+  "calibration": {
+    "direct": [
+      {
+        "costs": {
+          "gates": {
+            "combinational": 8,
+            "depth": 4,
+            "flops": 6
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          }
+        },
+        "counts": {
+          "blocked": 5,
+          "both": 65,
+          "collisions": 51,
+          "cycles": 268,
+          "held": 261,
+          "masked": 0,
+          "reads": [
+            136,
+            123
+          ],
+          "same_address": 49,
+          "zero_mask": 66
+        },
+        "d": 2,
+        "notice": false,
+        "state": {
+          "array_bits": 4,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 2,
+          "register_bits": 2
+        },
+        "w": 1
+      },
+      {
+        "costs": {
+          "gates": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "rtlil": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "sv": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "v": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          }
+        },
+        "counts": {
+          "blocked": 4,
+          "both": 73,
+          "collisions": 49,
+          "cycles": 280,
+          "held": 262,
+          "masked": 124,
+          "reads": [
+            139,
+            131
+          ],
+          "same_address": 42,
+          "zero_mask": 1
+        },
+        "d": 8,
+        "hx8k": {
+          "cells": {
+            "SB_DFFE": 72,
+            "SB_DFFESR": 18,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 220
+          },
+          "events": 560,
+          "packed_lc": 296,
+          "setup_ns": 3.647
+        },
+        "notice": false,
+        "state": {
+          "array_bits": 144,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 18,
+          "register_bits": 2
+        },
+        "w": 9
+      },
+      {
+        "costs": {
+          "gates": {
+            "combinational": 254,
+            "depth": 7,
+            "flops": 93
+          },
+          "rtlil": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          },
+          "sv": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          },
+          "v": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          }
+        },
+        "counts": {
+          "blocked": 4,
+          "both": 59,
+          "collisions": 71,
+          "cycles": 274,
+          "held": 259,
+          "masked": 141,
+          "reads": [
+            143,
+            124
+          ],
+          "same_address": 32,
+          "zero_mask": 1
+        },
+        "d": 5,
+        "notice": false,
+        "state": {
+          "array_bits": 130,
+          "arrays": 2,
+          "definitions": 1,
+          "read_bits": 26,
+          "register_bits": 2
+        },
+        "w": 13
+      }
+    ],
+    "library": [
+      {
+        "costs": {
+          "gates": {
+            "combinational": 8,
+            "depth": 4,
+            "flops": 6
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 4,
+            "flops": 6
+          }
+        },
+        "counts": {
+          "blocked": 5,
+          "both": 65,
+          "collisions": 51,
+          "cycles": 268,
+          "held": 261,
+          "masked": 0,
+          "reads": [
+            136,
+            123
+          ],
+          "same_address": 49,
+          "zero_mask": 66
+        },
+        "d": 2,
+        "notice": true,
+        "state": {
+          "array_bits": 4,
+          "arrays": 2,
+          "definitions": 3,
+          "read_bits": 2,
+          "register_bits": 2
+        },
+        "w": 1
+      },
+      {
+        "costs": {
+          "gates": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "rtlil": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "sv": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          },
+          "v": {
+            "combinational": 227,
+            "depth": 4,
+            "flops": 92
+          }
+        },
+        "counts": {
+          "blocked": 4,
+          "both": 73,
+          "collisions": 49,
+          "cycles": 280,
+          "held": 262,
+          "masked": 124,
+          "reads": [
+            139,
+            131
+          ],
+          "same_address": 42,
+          "zero_mask": 1
+        },
+        "d": 8,
+        "hx8k": {
+          "cells": {
+            "SB_DFFE": 72,
+            "SB_DFFESR": 18,
+            "SB_DFFSR": 2,
+            "SB_LUT4": 220
+          },
+          "events": 560,
+          "packed_lc": 296,
+          "setup_ns": 3.955
+        },
+        "notice": true,
+        "state": {
+          "array_bits": 144,
+          "arrays": 2,
+          "definitions": 3,
+          "read_bits": 18,
+          "register_bits": 2
+        },
+        "w": 9
+      },
+      {
+        "costs": {
+          "gates": {
+            "combinational": 254,
+            "depth": 7,
+            "flops": 93
+          },
+          "rtlil": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          },
+          "sv": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          },
+          "v": {
+            "combinational": 237,
+            "depth": 8,
+            "flops": 93
+          }
+        },
+        "counts": {
+          "blocked": 4,
+          "both": 59,
+          "collisions": 71,
+          "cycles": 274,
+          "held": 259,
+          "masked": 141,
+          "reads": [
+            143,
+            124
+          ],
+          "same_address": 32,
+          "zero_mask": 1
+        },
+        "d": 5,
+        "notice": true,
+        "state": {
+          "array_bits": 130,
+          "arrays": 2,
+          "definitions": 3,
+          "read_bits": 26,
+          "register_bits": 2
+        },
+        "w": 13
+      }
+    ]
+  },
+  "faults": {
+    "early_forward": {
+      "costs": {
+        "gates": {
+          "combinational": 337,
+          "depth": 8,
+          "flops": 128
+        },
+        "rtlil": {
+          "combinational": 337,
+          "depth": 8,
+          "flops": 128
+        },
+        "sv": {
+          "combinational": 337,
+          "depth": 8,
+          "flops": 128
+        },
+        "v": {
+          "combinational": 337,
+          "depth": 8,
+          "flops": 128
+        }
+      },
+      "cycle": 11,
+      "differences": {
+        "audit": {
+          "bits": 274,
+          "events": 112,
+          "expected": "000000011",
+          "first": 22,
+          "observed": "101010110"
+        },
+        "live": {
+          "bits": 166,
+          "events": 68,
+          "expected": "000000011",
+          "first": 22,
+          "observed": "101010110"
+        }
+      },
+      "phase": "after"
+    },
+    "full_write": {
+      "costs": {
+        "gates": {
+          "combinational": 154,
+          "depth": 4,
+          "flops": 92
+        },
+        "rtlil": {
+          "combinational": 154,
+          "depth": 4,
+          "flops": 92
+        },
+        "sv": {
+          "combinational": 154,
+          "depth": 4,
+          "flops": 92
+        },
+        "v": {
+          "combinational": 154,
+          "depth": 4,
+          "flops": 92
+        }
+      },
+      "cycle": 12,
+      "differences": {
+        "audit": {
+          "bits": 934,
+          "events": 403,
+          "expected": "101010110",
+          "first": 26,
+          "observed": "111111100"
+        },
+        "live": {
+          "bits": 998,
+          "events": 400,
+          "expected": "101010110",
+          "first": 24,
+          "observed": "111111100"
+        }
+      },
+      "phase": "after"
+    },
+    "lost_hold": {
+      "costs": {
+        "gates": {
+          "combinational": 228,
+          "depth": 4,
+          "flops": 92
+        },
+        "rtlil": {
+          "combinational": 228,
+          "depth": 4,
+          "flops": 92
+        },
+        "sv": {
+          "combinational": 228,
+          "depth": 4,
+          "flops": 92
+        },
+        "v": {
+          "combinational": 228,
+          "depth": 4,
+          "flops": 92
+        }
+      },
+      "cycle": 12,
+      "differences": {
+        "audit": {
+          "bits": 686,
+          "events": 152,
+          "expected": "000000011",
+          "first": 24,
+          "observed": "000011010"
+        }
+      },
+      "phase": "after"
+    },
+    "wrong_reference": {
+      "costs": {
+        "gates": {
+          "combinational": 161,
+          "depth": 4,
+          "flops": 92
+        },
+        "rtlil": {
+          "combinational": 161,
+          "depth": 4,
+          "flops": 92
+        },
+        "sv": {
+          "combinational": 161,
+          "depth": 4,
+          "flops": 92
+        },
+        "v": {
+          "combinational": 161,
+          "depth": 4,
+          "flops": 92
+        }
+      },
+      "cycle": 10,
+      "differences": {
+        "audit": {
+          "bits": 894,
+          "events": 199,
+          "expected": "000011010",
+          "first": 20,
+          "observed": "000000011"
+        }
+      },
+      "phase": "after"
+    }
+  },
+  "palette": {
+    "direct": {
+      "added": 11,
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 5,
+              "flops": 3
+            },
+            "rtlil": {
+              "combinational": 13,
+              "depth": 5,
+              "flops": 3
+            },
+            "sv": {
+              "combinational": 12,
+              "depth": 4,
+              "flops": 3
+            },
+            "v": {
+              "combinational": 12,
+              "depth": 4,
+              "flops": 3
+            }
+          },
+          "counts": {
+            "blocked": 6,
+            "both": 20,
+            "collisions": 40,
+            "cycles": 266,
+            "held": 393,
+            "masked": 0,
+            "reads": [
+              64,
+              61
+            ],
+            "same_address": 20,
+            "zero_mask": 75
+          },
+          "d": 1,
+          "notice": false,
+          "state": {
+            "array_bits": 2,
+            "arrays": 2,
+            "definitions": 1,
+            "read_bits": 2,
+            "register_bits": 0
+          },
+          "w": 1
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "rtlil": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "sv": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "v": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            }
+          },
+          "counts": {
+            "blocked": 3,
+            "both": 24,
+            "collisions": 41,
+            "cycles": 272,
+            "held": 368,
+            "masked": 131,
+            "reads": [
+              69,
+              87
+            ],
+            "same_address": 9,
+            "zero_mask": 5
+          },
+          "d": 4,
+          "hx8k": {
+            "cells": {
+              "SB_DFFE": 24,
+              "SB_DFFESR": 12,
+              "SB_LUT4": 65
+            },
+            "events": 544,
+            "packed_lc": 91,
+            "setup_ns": 2.513
+          },
+          "notice": false,
+          "state": {
+            "array_bits": 48,
+            "arrays": 2,
+            "definitions": 1,
+            "read_bits": 12,
+            "register_bits": 0
+          },
+          "w": 6
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 267,
+              "depth": 6,
+              "flops": 99
+            },
+            "rtlil": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            },
+            "sv": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            },
+            "v": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            }
+          },
+          "counts": {
+            "blocked": 5,
+            "both": 22,
+            "collisions": 32,
+            "cycles": 278,
+            "held": 384,
+            "masked": 135,
+            "reads": [
+              73,
+              73
+            ],
+            "same_address": 9,
+            "zero_mask": 1
+          },
+          "d": 7,
+          "notice": false,
+          "state": {
+            "array_bits": 154,
+            "arrays": 2,
+            "definitions": 1,
+            "read_bits": 22,
+            "register_bits": 0
+          },
+          "w": 11
+        }
+      ],
+      "removed": 6
+    },
+    "library": {
+      "added": 12,
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 13,
+              "depth": 5,
+              "flops": 3
+            },
+            "rtlil": {
+              "combinational": 13,
+              "depth": 5,
+              "flops": 3
+            },
+            "sv": {
+              "combinational": 12,
+              "depth": 4,
+              "flops": 3
+            },
+            "v": {
+              "combinational": 12,
+              "depth": 4,
+              "flops": 3
+            }
+          },
+          "counts": {
+            "blocked": 6,
+            "both": 20,
+            "collisions": 40,
+            "cycles": 266,
+            "held": 393,
+            "masked": 0,
+            "reads": [
+              64,
+              61
+            ],
+            "same_address": 20,
+            "zero_mask": 75
+          },
+          "d": 1,
+          "notice": true,
+          "state": {
+            "array_bits": 2,
+            "arrays": 2,
+            "definitions": 3,
+            "read_bits": 2,
+            "register_bits": 0
+          },
+          "w": 1
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "rtlil": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "sv": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            },
+            "v": {
+              "combinational": 80,
+              "depth": 4,
+              "flops": 36
+            }
+          },
+          "counts": {
+            "blocked": 3,
+            "both": 24,
+            "collisions": 41,
+            "cycles": 272,
+            "held": 368,
+            "masked": 131,
+            "reads": [
+              69,
+              87
+            ],
+            "same_address": 9,
+            "zero_mask": 5
+          },
+          "d": 4,
+          "hx8k": {
+            "cells": {
+              "SB_DFFE": 24,
+              "SB_DFFESR": 12,
+              "SB_LUT4": 65
+            },
+            "events": 544,
+            "packed_lc": 91,
+            "setup_ns": 2.828
+          },
+          "notice": true,
+          "state": {
+            "array_bits": 48,
+            "arrays": 2,
+            "definitions": 3,
+            "read_bits": 12,
+            "register_bits": 0
+          },
+          "w": 6
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 267,
+              "depth": 6,
+              "flops": 99
+            },
+            "rtlil": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            },
+            "sv": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            },
+            "v": {
+              "combinational": 273,
+              "depth": 6,
+              "flops": 99
+            }
+          },
+          "counts": {
+            "blocked": 5,
+            "both": 22,
+            "collisions": 32,
+            "cycles": 278,
+            "held": 384,
+            "masked": 135,
+            "reads": [
+              73,
+              73
+            ],
+            "same_address": 9,
+            "zero_mask": 1
+          },
+          "d": 7,
+          "notice": true,
+          "state": {
+            "array_bits": 154,
+            "arrays": 2,
+            "definitions": 3,
+            "read_bits": 22,
+            "register_bits": 0
+          },
+          "w": 11
+        }
+      ],
+      "removed": 6
+    }
+  }
+}

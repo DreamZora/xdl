@@ -1,0 +1,15 @@
+{
+  "library": {
+    "start": 1798558721575260525,
+    "submitted": 1798558738862307242,
+    "compiled": 1798558745078559984,
+    "diagnostic": "experiments/stage119/lib/trial/multi_read.xdl:10:15: NOTICE N_UNVERIFIED_PARAMS: trial.memory.multi_read {\"D\": 4, \"POLICY\": 1, \"R\": 2, \"W\": 6} at palette.table is outside declared verification coverage (R == 1, W == 1, D == 1 or R == 2, W == 3, D == 3 or R == 2, W == 8, D == 4 or R == 2, W == 8, D == 8, POLICY == 2 or R == 3, W == 6, D == 5, POLICY == 1 or R == 3, W == 5, D == 7 or R == 1, W == 16, D == 256 or R == 2, W == 16, D == 256)",
+    "accepted": 1798558747014621587
+  },
+  "direct": {
+    "start": 1798558729843259025,
+    "submitted": 1798558746483321241,
+    "compiled": 1798558755178269427,
+    "accepted": 1798558756852481148
+  }
+}

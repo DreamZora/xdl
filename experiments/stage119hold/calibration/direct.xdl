@@ -1,0 +1,23 @@
+module calibrate[W: pos = 9, D: pos = 8](
+    in clk: clock, in rst: bit,
+    in sample: bit, in probe: uint[bits(D - 1)],
+    in inspect: bit, in ref_id: uint[bits(D - 1)], in loopback: bit,
+    in patch: bit, in slot: uint[bits(D - 1)],
+    in gain: uint[W], in lanes: uint[W],
+    out live: uint[W], out audit: uint[W], out fresh: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seen: uint[2] = 0
+        ram active_gains: uint[W] depth D
+        ram checked_gains: uint[W] depth D
+        let selected = loopback ? probe : ref_id
+        port reading = read_old(active_gains, probe, sample)
+        port check = read_old(checked_gains, selected, inspect)
+        write active_gains(slot, gain, patch, lanes)
+        write checked_gains(slot, gain, patch, lanes)
+        next seen = cat(inspect, sample)
+        drive live = reading
+        drive audit = check
+        drive fresh = seen
+    }
+}

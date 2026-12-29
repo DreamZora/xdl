@@ -1,0 +1,23 @@
+import trial.memory
+
+module calibrate[W: pos = 9, D: pos = 8](
+    in clk: clock, in rst: bit,
+    in sample: bit, in probe: uint[bits(D - 1)],
+    in inspect: bit, in ref_id: uint[bits(D - 1)], in loopback: bit,
+    in patch: bit, in slot: uint[bits(D - 1)],
+    in gain: uint[W], in lanes: uint[W],
+    out live: uint[W], out audit: uint[W], out fresh: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seen: uint[2] = 0
+        let selected = loopback ? probe : ref_id
+        let requests = cat(inspect, sample)
+        inst gains = memory.multi_read[R = 2, W = W, D = D, POLICY = 1](
+            clk = clk, rst = rst, re = requests, raddr = cat(selected, probe),
+            we = patch, waddr = slot, wdata = gain, mask = lanes)
+        next seen = requests
+        drive live = slice(gains.q, W - 1, 0)
+        drive audit = slice(gains.q, 2 * W - 1, W)
+        drive fresh = seen
+    }
+}
