@@ -1,0 +1,4202 @@
+{
+  "catalogs": {
+    "experiment": {
+      "checked": {
+        "std.arb.XRoundRobin": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+        "std.bits.XFirstOne": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+        "std.bits.XMaskMerge": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+        "std.cdc.XLevelSync": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+        "std.coding.XBinaryToGray": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+        "std.coding.XGrayToBinary": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+        "std.coding.XMux": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
+        "std.coding.XOneHotDecode": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
+        "std.coding.XOneHotEncode": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+        "std.coding.XPopCount": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+        "std.coding.XReduce": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+        "std.coding.XZeroCount": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+        "std.control.XBoundedCounter": "9361653235d6acdfb2ba357c33ff701bdad35237dc1a71c377aa8aabdaf8365b",
+        "std.control.XEdges": "9762f107dabd457c80082950bd0db454f54d16103bdc0fdf29364ffaf70dbe24",
+        "std.control.XModulo": "325cff9761058d4aae762fc5a8b8bb026e9a8587904b63772100c48c2f6ff27c",
+        "std.control.XPulseStretch": "7ae7324b4f325635c31586b9519333b172b373f9fa2934eff2bab413ddf41ee2",
+        "std.control.XStickyBits": "f66b239630369ebe576fbfa8578d188b4d31c77d9c4952e471e1d36cd4fb1189",
+        "std.crossing.XAsyncFifo": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d",
+        "std.crossing.XEventBridge": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc",
+        "std.crossing.XResetReady": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def",
+        "std.flow.XCutReady": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+        "std.flow.XStored": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb",
+        "std.math.XAddCarry": "abdc8eba951d08a2f20a184a9b4ec50bd684575a529a4cbe8e2468f6f402b3a3",
+        "std.math.XMagnitude": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d",
+        "std.math.XShift": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e",
+        "std.math.XShiftBy": "ade1c168e3df35f48e98bcc1a915cf5878affcc80d754f87cc8716dcdc0c8887",
+        "std.math.XSignedOrder": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7",
+        "std.math.XSubBorrow": "52349762a12ea500c400e2a8dd995f6f46154c5b77173f9a5d4b199cfe6ac327",
+        "std.memory.XBankSplit": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7",
+        "std.memory.XMaskedReadNew": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+        "std.memory.XMaskedReadOld": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+        "std.numeric.XExtend": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+        "std.numeric.XNarrow": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+        "std.numeric.XRoundEven": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+        "std.product.XSignedProduct": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+        "std.product.XUnsignedProduct": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+        "std.queues.XDelay": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+        "std.queues.XFork2": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+        "std.queues.XJoin2": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+        "std.queues.XSkid": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+        "std.queues.XSyncFifo": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+        "std.storage.XFifo": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+        "std.words.XRotate": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+        "std.words.XWideShift": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+        "std.words.XWindow": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a"
+      },
+      "keys": [
+        "std.arb",
+        "std.bits",
+        "std.cdc",
+        "std.coding",
+        "std.control",
+        "std.crossing",
+        "std.flow",
+        "std.math",
+        "std.memory",
+        "std.numeric",
+        "std.product",
+        "std.queues",
+        "std.storage",
+        "std.words"
+      ],
+      "sources": 64,
+      "status": "ok"
+    },
+    "standard": {
+      "checked": {
+        "std.flow.XStored": "00d46e6293813d569015a84d4f9556c17924719a3d97b4550c880a107cf3bf65",
+        "std.numeric.XExtend": "2034309aa53e47b53566abb59e0c0266f997d38de4ad35411a7ed7fce661ab73",
+        "std.numeric.XNarrow": "a92586e804cb383417165fb83b37764c815b1522772b4a0fc66cf4c664fcf9cc"
+      },
+      "keys": [
+        "std.flow",
+        "std.numeric"
+      ],
+      "sources": 5,
+      "status": "ok"
+    }
+  },
+  "defaults": {
+    "XExtend": {
+      "explicit": "E_CONSTRAINT",
+      "implicit": "E_TYPE: expected Uint(16), got Uint(11)",
+      "new": {
+        "E": 3,
+        "W": 8
+      },
+      "old": {
+        "E": 8,
+        "W": 8
+      }
+    },
+    "XNarrow": {
+      "explicit": "E_CONSTRAINT",
+      "implicit": "E_TYPE: expected Uint(9), got Uint(10)",
+      "new": {
+        "N": 8,
+        "W": 9
+      },
+      "old": {
+        "N": 8,
+        "W": 10
+      }
+    },
+    "XStored": {
+      "W": 8
+    }
+  },
+  "kits": {
+    "1.0.0": {
+      "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+      "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+      "release": "ad5f564fdd35b40d89dcfbdb6407db8491f6cbf07c08b8b938b25b2bbacf1e7f"
+    },
+    "1.0.1": {
+      "commit": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
+      "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+      "release": "7a60b9deedc58df4c71103ce3a1b7583eeb9863c3c4d863e03e12a8d90af8ac7"
+    }
+  },
+  "locks": {
+    "downgrade": {
+      "default-cold": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193"
+      },
+      "default-hot": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193"
+      },
+      "locked-cold": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193"
+      },
+      "locked-hot": {
+        "actual": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193"
+      }
+    },
+    "new": {
+      "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+      "imports": [
+        "stdlib/std/XExtend.xdl",
+        "stdlib/std/XNarrow.xdl",
+        "stdlib/std/XStored.xdl",
+        "stdlib/std/flow.xdl",
+        "stdlib/std/numeric.xdl"
+      ],
+      "key": "5af39f9c09b8b9e45c190100da982095993bf0d4c832cac2a873c87f9cc0d974",
+      "lock": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51",
+      "outputs": {
+        "ir": "fb6d4ee4a8eaf312b68df6d52707eb8e7fcfc6c4d78f17b338e2afe62c3db325",
+        "signature": "885300d4d4739de9837c5bf2c606f7ab086e15a40ff63c6fcbd3ca6e72a91a92",
+        "sv": "f6b8079df62c5f7b483e74f564d305b6d5e45063475dab98ecebd13e53651872",
+        "timing": "86dbee213e6c58e413ff80ffb0ab1f286788819afbd5e840df5fbb36b24d205a",
+        "v": "3513e7086ac6ce99b53ad95ca97e761f9e7e616541b4b91a974e773a9b4df088"
+      },
+      "trace": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "sha256": "c36c70c73287084600e0f53d7095ca1419fccae3a16286a192594fdf4346efd9",
+        "status": "ok"
+      }
+    },
+    "old": {
+      "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+      "imports": [
+        "stdlib/std/XCutReady.xdl",
+        "stdlib/std/XRoundEven.xdl",
+        "stdlib/std/flow.xdl",
+        "stdlib/std/numeric.xdl",
+        "stdlib/trial/XExtend.xdl",
+        "stdlib/trial/XNarrow.xdl",
+        "stdlib/trial/XStored.xdl"
+      ],
+      "key": "2d38b19c874c171bcc7cf08e8f49503e06bf3ec004227fb699decf06dc43e8fc",
+      "lock": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193",
+      "outputs": {
+        "ir": "6d8d79158056e181632b023c30a78b35e9cf66fc8df85d506a6b7afed3c19589",
+        "signature": "885300d4d4739de9837c5bf2c606f7ab086e15a40ff63c6fcbd3ca6e72a91a92",
+        "sv": "a14b3c756e46eee2353e63aeb04d92d2830dec93c1be2fa319432d2a61373bec",
+        "timing": "86dbee213e6c58e413ff80ffb0ab1f286788819afbd5e840df5fbb36b24d205a",
+        "v": "c2773f0ff99ffb818fba22b93cf5b1da59a917850d66c15d6145da7f908c2842"
+      },
+      "trace": {
+        "checked": 10,
+        "engine": "interpreter",
+        "samples": 10,
+        "sha256": "c36c70c73287084600e0f53d7095ca1419fccae3a16286a192594fdf4346efd9",
+        "status": "ok"
+      }
+    },
+    "restored": true,
+    "sources": {
+      "LimitStage.xdl": "8465653722d6dc720023210879932e1aa8f8d94203f71c13e48fff04034181fb",
+      "short.jsonl": "8597eed6151557ce1e939a12d19bb3c520145ff8d6d0a8ab97ed52fb44c62fa2",
+      "xdl.toml": "08d012c45a25961d135924731b900f2dab55437cc12421c016ddb4bb3c967d63"
+    },
+    "upgrade": {
+      "default-cold": {
+        "actual": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "default-hot": {
+        "actual": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "locked-cold": {
+        "actual": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      },
+      "locked-hot": {
+        "actual": "498d0fc494b4912fa52718c60c1e34139b643ebcdef45d67ef09fb4ff8276193",
+        "changed": [
+          "imports",
+          "stdlib/std/XCutReady.xdl"
+        ],
+        "code": "E_LOCK",
+        "expected": "36037de4611494b20059d5315476eb81b145f652e2f4b41bbdbabfef5acdaa51"
+      }
+    }
+  },
+  "new": {
+    "XExtend": [
+      {
+        "reply": "b6681276db999f608c0316d647521251c4b1c77d58f9b29b5b9bb5a31588e242",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 8
+          }
+        },
+        "vectors": "543f4d5b1e2479f340d9d49c88f436459d0452ffd9c768d1bb3eca1340bdebe1"
+      },
+      {
+        "reply": "cd3e2abfc240b8b47898371ebc66bbc1e4a96e6b36ec5e44270ae6f076ac3e43",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[16]",
+              "width": 16
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 16
+          }
+        },
+        "vectors": "5553b1dc7c5a96393168f8dc3e0b09cb089346e6ca66f41cc7b1f9a93b7abac1"
+      }
+    ],
+    "XNarrow": [
+      {
+        "reply": "4cb94725c3efcf28ab0cd45f0345e65bf2d7e7fd99e777e1bff0b0ad628f4f68",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[9]",
+              "width": 9
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 9
+          }
+        },
+        "vectors": "860f5346332678e97f607b10401c3c185f16adc97f78631ee589604874f8002d"
+      },
+      {
+        "reply": "d44bf251e5dea410e373c7cac930f3a5aa55516afc8be5a16826793e058da8f3",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[13]",
+              "width": 13
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 13
+          }
+        },
+        "vectors": "c0c49e1ec6d33a65d0e5cb8d56c7f370475a0aeff8618985916fd2b28b2c5d40"
+      }
+    ],
+    "XStored": [
+      {
+        "reply": "c89919fc24fab869150236c0617049e85ab19a4568e8ee9ab94166c16759fe5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 1
+          }
+        },
+        "vectors": "5eabc57941cee4b670d0429629dbbfad65f7ac6e72713e61b101eca8020f8f5d"
+      },
+      {
+        "reply": "771c948aae88e8809eec51a67b29209ca3a5814edc84c1176a21c459fb15c682",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 2
+          }
+        },
+        "vectors": "7b22b4a92fcfe783cc1aaac6a6fab21a09094c8ba8c7d1ace689f858f202a73e"
+      },
+      {
+        "reply": "87799d483551544bbb326a407bd8ca1136d38850a2b00ff1dd083dbe9aca0901",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 3
+          }
+        },
+        "vectors": "3f7814fe682c73164249d1a9ac99e6b4413c4839ae98d2f77a4e4e2f7f5efd9c"
+      },
+      {
+        "reply": "9ece59fbf6b308dfb6424fc73ee9ab8b81b37d63c83bacf8d26532e2611b1ffd",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 4
+          }
+        },
+        "vectors": "816af04076d4c7e795369e0410c2212d7ad1042f0e0ba5f23fe4259e38dcf997"
+      },
+      {
+        "reply": "fb19d640be85a7a470cde678b9e28bfedbb76256a8c4136adf7844c2b4aedff0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 5
+          }
+        },
+        "vectors": "189fe937836d8169f635662c10f3449c8a73b69e32415e2c64cb7c3a6375b459"
+      },
+      {
+        "reply": "118f79a782a5fd89b853828ebdd57d5a0b9aaa92a2edcedc5e0f3b1a7f978e81",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 6
+          }
+        },
+        "vectors": "197222db563f187907d6ce079bb04a12f812732406a301cf2c80ea30b5515d93"
+      },
+      {
+        "reply": "c231b14e720c2af80b6cd1bbca493a6bc2ff28a48f0282488f5138fbb4da8381",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 7
+          }
+        },
+        "vectors": "1ac6bbc6a42b88741e8a5b222a03503e3ede2ca3f9a7101924396424704ccd17"
+      },
+      {
+        "reply": "802a46e096d2c75db20a5ccb69a859cbafbeff0fcc4fd26e74575984a82b09ec",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 8
+          }
+        },
+        "vectors": "4dd19a3d46b8ed6cca7a09ace6990c27b48b58db8b1811557f046c00b29508bf"
+      },
+      {
+        "reply": "6f0be95d8d0d69517e33e74c71c892c25fbcd88716a77d551893c56a3f25cd5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 9
+          }
+        },
+        "vectors": "63f00c5a2859c67f7b9b9c348987f634a9746c81f8d0b7dbf9048900a2dc8a8b"
+      },
+      {
+        "reply": "362a16b3d2508b98460f3d194f826387120ab067865065cdb4d49f2b1ace32a0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 10
+          }
+        },
+        "vectors": "494d7fd873b299fc2f99c2e5960624255696502af4af1e6f06cf992025b6ce68"
+      },
+      {
+        "reply": "c34c3983ef045e93a2bf8b30272c6caf173bffd8b466e759921eace1b02b6b25",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 11
+          }
+        },
+        "vectors": "e15c5201d9ee95028018cdacb1319b0ef95c22fc2f8a79a0c424796ce2b7fbbc"
+      },
+      {
+        "reply": "8cf75bc38dae7025e2dad9c5f9380cb7a07d4062c788cd71f3f588c22d38dbb5",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 12
+          }
+        },
+        "vectors": "486e825c4d1a45b06940e18ed2d9f4435de6b69f8b975a1bac3785aaed36e042"
+      },
+      {
+        "reply": "196b132c386b6762fcdd37f2deed5c6206358224989350272de352592403fd3f",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 13
+          }
+        },
+        "vectors": "4941814a1377010809a73cdc50c536a2891bfe1331e15d3e52ca5a3f77b70774"
+      },
+      {
+        "reply": "470375e393098e0e2ff9fb9d095c252a1ce72f4081f10f122d2d292151770c18",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 14
+          }
+        },
+        "vectors": "e1e0efbf2e51fb0a49f7fa4f1b2437bdb51e0e6be05ca32a87d1d4f66e00869c"
+      },
+      {
+        "reply": "8af1a45a1fe1b2a25ddf736da4885f337577baeafcf56a0cb22861b1b2ce31c6",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 15
+          }
+        },
+        "vectors": "c8bb9479043794a860752c3d19cee9f0b858d783fcdae92da4f94752fc2a7145"
+      },
+      {
+        "reply": "8a521849c18cbe0391b2bd9d96b60fb46628cb8515c27c77845065a617fe790d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 16
+          }
+        },
+        "vectors": "025c0b7e25a64e2e532c27fbf20af5503f888e2f003daea9dec82633884e141b"
+      }
+    ]
+  },
+  "old": {
+    "XExtend": [
+      {
+        "reply": "b6681276db999f608c0316d647521251c4b1c77d58f9b29b5b9bb5a31588e242",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 8
+          }
+        },
+        "vectors": "543f4d5b1e2479f340d9d49c88f436459d0452ffd9c768d1bb3eca1340bdebe1"
+      },
+      {
+        "reply": "cd3e2abfc240b8b47898371ebc66bbc1e4a96e6b36ec5e44270ae6f076ac3e43",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[16]",
+              "width": 16
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 16
+          }
+        },
+        "vectors": "5553b1dc7c5a96393168f8dc3e0b09cb089346e6ca66f41cc7b1f9a93b7abac1"
+      }
+    ],
+    "XNarrow": [
+      {
+        "reply": "4cb94725c3efcf28ab0cd45f0345e65bf2d7e7fd99e777e1bff0b0ad628f4f68",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[9]",
+              "width": 9
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 9
+          }
+        },
+        "vectors": "860f5346332678e97f607b10401c3c185f16adc97f78631ee589604874f8002d"
+      },
+      {
+        "reply": "d44bf251e5dea410e373c7cac930f3a5aa55516afc8be5a16826793e058da8f3",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[13]",
+              "width": 13
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 13
+          }
+        },
+        "vectors": "c0c49e1ec6d33a65d0e5cb8d56c7f370475a0aeff8618985916fd2b28b2c5d40"
+      }
+    ],
+    "XStored": [
+      {
+        "reply": "c89919fc24fab869150236c0617049e85ab19a4568e8ee9ab94166c16759fe5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 1
+          }
+        },
+        "vectors": "5eabc57941cee4b670d0429629dbbfad65f7ac6e72713e61b101eca8020f8f5d"
+      },
+      {
+        "reply": "771c948aae88e8809eec51a67b29209ca3a5814edc84c1176a21c459fb15c682",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 2
+          }
+        },
+        "vectors": "7b22b4a92fcfe783cc1aaac6a6fab21a09094c8ba8c7d1ace689f858f202a73e"
+      },
+      {
+        "reply": "87799d483551544bbb326a407bd8ca1136d38850a2b00ff1dd083dbe9aca0901",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 3
+          }
+        },
+        "vectors": "3f7814fe682c73164249d1a9ac99e6b4413c4839ae98d2f77a4e4e2f7f5efd9c"
+      },
+      {
+        "reply": "9ece59fbf6b308dfb6424fc73ee9ab8b81b37d63c83bacf8d26532e2611b1ffd",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 4
+          }
+        },
+        "vectors": "816af04076d4c7e795369e0410c2212d7ad1042f0e0ba5f23fe4259e38dcf997"
+      },
+      {
+        "reply": "fb19d640be85a7a470cde678b9e28bfedbb76256a8c4136adf7844c2b4aedff0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 5
+          }
+        },
+        "vectors": "189fe937836d8169f635662c10f3449c8a73b69e32415e2c64cb7c3a6375b459"
+      },
+      {
+        "reply": "118f79a782a5fd89b853828ebdd57d5a0b9aaa92a2edcedc5e0f3b1a7f978e81",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 6
+          }
+        },
+        "vectors": "197222db563f187907d6ce079bb04a12f812732406a301cf2c80ea30b5515d93"
+      },
+      {
+        "reply": "c231b14e720c2af80b6cd1bbca493a6bc2ff28a48f0282488f5138fbb4da8381",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 7
+          }
+        },
+        "vectors": "1ac6bbc6a42b88741e8a5b222a03503e3ede2ca3f9a7101924396424704ccd17"
+      },
+      {
+        "reply": "802a46e096d2c75db20a5ccb69a859cbafbeff0fcc4fd26e74575984a82b09ec",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 8
+          }
+        },
+        "vectors": "4dd19a3d46b8ed6cca7a09ace6990c27b48b58db8b1811557f046c00b29508bf"
+      },
+      {
+        "reply": "6f0be95d8d0d69517e33e74c71c892c25fbcd88716a77d551893c56a3f25cd5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 9
+          }
+        },
+        "vectors": "63f00c5a2859c67f7b9b9c348987f634a9746c81f8d0b7dbf9048900a2dc8a8b"
+      },
+      {
+        "reply": "362a16b3d2508b98460f3d194f826387120ab067865065cdb4d49f2b1ace32a0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 10
+          }
+        },
+        "vectors": "494d7fd873b299fc2f99c2e5960624255696502af4af1e6f06cf992025b6ce68"
+      },
+      {
+        "reply": "c34c3983ef045e93a2bf8b30272c6caf173bffd8b466e759921eace1b02b6b25",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 11
+          }
+        },
+        "vectors": "e15c5201d9ee95028018cdacb1319b0ef95c22fc2f8a79a0c424796ce2b7fbbc"
+      },
+      {
+        "reply": "8cf75bc38dae7025e2dad9c5f9380cb7a07d4062c788cd71f3f588c22d38dbb5",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 12
+          }
+        },
+        "vectors": "486e825c4d1a45b06940e18ed2d9f4435de6b69f8b975a1bac3785aaed36e042"
+      },
+      {
+        "reply": "196b132c386b6762fcdd37f2deed5c6206358224989350272de352592403fd3f",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 13
+          }
+        },
+        "vectors": "4941814a1377010809a73cdc50c536a2891bfe1331e15d3e52ca5a3f77b70774"
+      },
+      {
+        "reply": "470375e393098e0e2ff9fb9d095c252a1ce72f4081f10f122d2d292151770c18",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 14
+          }
+        },
+        "vectors": "e1e0efbf2e51fb0a49f7fa4f1b2437bdb51e0e6be05ca32a87d1d4f66e00869c"
+      },
+      {
+        "reply": "8af1a45a1fe1b2a25ddf736da4885f337577baeafcf56a0cb22861b1b2ce31c6",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 15
+          }
+        },
+        "vectors": "c8bb9479043794a860752c3d19cee9f0b858d783fcdae92da4f94752fc2a7145"
+      },
+      {
+        "reply": "8a521849c18cbe0391b2bd9d96b60fb46628cb8515c27c77845065a617fe790d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 16
+          }
+        },
+        "vectors": "025c0b7e25a64e2e532c27fbf20af5503f888e2f003daea9dec82633884e141b"
+      }
+    ]
+  },
+  "rollback": {
+    "XExtend": [
+      {
+        "reply": "b6681276db999f608c0316d647521251c4b1c77d58f9b29b5b9bb5a31588e242",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[11]",
+              "width": 11
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 8
+          }
+        },
+        "vectors": "543f4d5b1e2479f340d9d49c88f436459d0452ffd9c768d1bb3eca1340bdebe1"
+      },
+      {
+        "reply": "cd3e2abfc240b8b47898371ebc66bbc1e4a96e6b36ec5e44270ae6f076ac3e43",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[16]",
+              "width": 16
+            }
+          },
+          "latch": null,
+          "module": "XExtend",
+          "outputs": {
+            "sign_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            },
+            "zero_ext": {
+              "domain": null,
+              "type": "uint[19]",
+              "width": 19
+            }
+          },
+          "parameters": {
+            "E": 3,
+            "W": 16
+          }
+        },
+        "vectors": "5553b1dc7c5a96393168f8dc3e0b09cb089346e6ca66f41cc7b1f9a93b7abac1"
+      }
+    ],
+    "XNarrow": [
+      {
+        "reply": "4cb94725c3efcf28ab0cd45f0345e65bf2d7e7fd99e777e1bff0b0ad628f4f68",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[9]",
+              "width": 9
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 9
+          }
+        },
+        "vectors": "860f5346332678e97f607b10401c3c185f16adc97f78631ee589604874f8002d"
+      },
+      {
+        "reply": "d44bf251e5dea410e373c7cac930f3a5aa55516afc8be5a16826793e058da8f3",
+        "signature": {
+          "domains": {},
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "data_in": {
+              "domain": null,
+              "type": "uint[13]",
+              "width": 13
+            }
+          },
+          "latch": null,
+          "module": "XNarrow",
+          "outputs": {
+            "clipped": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "low_bits": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            },
+            "saturated": {
+              "domain": null,
+              "type": "uint[8]",
+              "width": 8
+            }
+          },
+          "parameters": {
+            "N": 8,
+            "W": 13
+          }
+        },
+        "vectors": "c0c49e1ec6d33a65d0e5cb8d56c7f370475a0aeff8618985916fd2b28b2c5d40"
+      }
+    ],
+    "XStored": [
+      {
+        "reply": "c89919fc24fab869150236c0617049e85ab19a4568e8ee9ab94166c16759fe5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[1]",
+              "width": 1
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 1
+          }
+        },
+        "vectors": "5eabc57941cee4b670d0429629dbbfad65f7ac6e72713e61b101eca8020f8f5d"
+      },
+      {
+        "reply": "771c948aae88e8809eec51a67b29209ca3a5814edc84c1176a21c459fb15c682",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[2]",
+              "width": 2
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 2
+          }
+        },
+        "vectors": "7b22b4a92fcfe783cc1aaac6a6fab21a09094c8ba8c7d1ace689f858f202a73e"
+      },
+      {
+        "reply": "87799d483551544bbb326a407bd8ca1136d38850a2b00ff1dd083dbe9aca0901",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[3]",
+              "width": 3
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 3
+          }
+        },
+        "vectors": "3f7814fe682c73164249d1a9ac99e6b4413c4839ae98d2f77a4e4e2f7f5efd9c"
+      },
+      {
+        "reply": "9ece59fbf6b308dfb6424fc73ee9ab8b81b37d63c83bacf8d26532e2611b1ffd",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[4]",
+              "width": 4
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 4
+          }
+        },
+        "vectors": "816af04076d4c7e795369e0410c2212d7ad1042f0e0ba5f23fe4259e38dcf997"
+      },
+      {
+        "reply": "fb19d640be85a7a470cde678b9e28bfedbb76256a8c4136adf7844c2b4aedff0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[5]",
+              "width": 5
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 5
+          }
+        },
+        "vectors": "189fe937836d8169f635662c10f3449c8a73b69e32415e2c64cb7c3a6375b459"
+      },
+      {
+        "reply": "118f79a782a5fd89b853828ebdd57d5a0b9aaa92a2edcedc5e0f3b1a7f978e81",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[6]",
+              "width": 6
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 6
+          }
+        },
+        "vectors": "197222db563f187907d6ce079bb04a12f812732406a301cf2c80ea30b5515d93"
+      },
+      {
+        "reply": "c231b14e720c2af80b6cd1bbca493a6bc2ff28a48f0282488f5138fbb4da8381",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[7]",
+              "width": 7
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 7
+          }
+        },
+        "vectors": "1ac6bbc6a42b88741e8a5b222a03503e3ede2ca3f9a7101924396424704ccd17"
+      },
+      {
+        "reply": "802a46e096d2c75db20a5ccb69a859cbafbeff0fcc4fd26e74575984a82b09ec",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[8]",
+              "width": 8
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 8
+          }
+        },
+        "vectors": "4dd19a3d46b8ed6cca7a09ace6990c27b48b58db8b1811557f046c00b29508bf"
+      },
+      {
+        "reply": "6f0be95d8d0d69517e33e74c71c892c25fbcd88716a77d551893c56a3f25cd5d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[9]",
+              "width": 9
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 9
+          }
+        },
+        "vectors": "63f00c5a2859c67f7b9b9c348987f634a9746c81f8d0b7dbf9048900a2dc8a8b"
+      },
+      {
+        "reply": "362a16b3d2508b98460f3d194f826387120ab067865065cdb4d49f2b1ace32a0",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[10]",
+              "width": 10
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 10
+          }
+        },
+        "vectors": "494d7fd873b299fc2f99c2e5960624255696502af4af1e6f06cf992025b6ce68"
+      },
+      {
+        "reply": "c34c3983ef045e93a2bf8b30272c6caf173bffd8b466e759921eace1b02b6b25",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[11]",
+              "width": 11
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 11
+          }
+        },
+        "vectors": "e15c5201d9ee95028018cdacb1319b0ef95c22fc2f8a79a0c424796ce2b7fbbc"
+      },
+      {
+        "reply": "8cf75bc38dae7025e2dad9c5f9380cb7a07d4062c788cd71f3f588c22d38dbb5",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[12]",
+              "width": 12
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 12
+          }
+        },
+        "vectors": "486e825c4d1a45b06940e18ed2d9f4435de6b69f8b975a1bac3785aaed36e042"
+      },
+      {
+        "reply": "196b132c386b6762fcdd37f2deed5c6206358224989350272de352592403fd3f",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[13]",
+              "width": 13
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 13
+          }
+        },
+        "vectors": "4941814a1377010809a73cdc50c536a2891bfe1331e15d3e52ca5a3f77b70774"
+      },
+      {
+        "reply": "470375e393098e0e2ff9fb9d095c252a1ce72f4081f10f122d2d292151770c18",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[14]",
+              "width": 14
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 14
+          }
+        },
+        "vectors": "e1e0efbf2e51fb0a49f7fa4f1b2437bdb51e0e6be05ca32a87d1d4f66e00869c"
+      },
+      {
+        "reply": "8af1a45a1fe1b2a25ddf736da4885f337577baeafcf56a0cb22861b1b2ce31c6",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[15]",
+              "width": 15
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 15
+          }
+        },
+        "vectors": "c8bb9479043794a860752c3d19cee9f0b858d783fcdae92da4f94752fc2a7145"
+      },
+      {
+        "reply": "8a521849c18cbe0391b2bd9d96b60fb46628cb8515c27c77845065a617fe790d",
+        "signature": {
+          "domains": {
+            "default": {
+              "clock": "clk",
+              "edge": "rising",
+              "reset": {
+                "active_high": true,
+                "mode": "sync",
+                "priority": "before_update",
+                "release_stages": 0,
+                "signal": "rst"
+              }
+            }
+          },
+          "format": "xdl-signature-v1",
+          "inputs": {
+            "clk": {
+              "domain": null,
+              "type": "clock",
+              "width": 1
+            },
+            "data_in": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "rst": {
+              "domain": null,
+              "type": "bit",
+              "width": 1
+            },
+            "valid_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "latch": null,
+          "module": "XStored",
+          "outputs": {
+            "data_out": {
+              "domain": "default",
+              "type": "uint[16]",
+              "width": 16
+            },
+            "ready_in": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            },
+            "valid_out": {
+              "domain": "default",
+              "type": "bit",
+              "width": 1
+            }
+          },
+          "parameters": {
+            "W": 16
+          }
+        },
+        "vectors": "025c0b7e25a64e2e532c27fbf20af5503f888e2f003daea9dec82633884e141b"
+      }
+    ]
+  },
+  "trials": {
+    "count": 42,
+    "errors": {
+      "E_IMPORT": 40,
+      "E_VISIBILITY": 2
+    },
+    "rows": {
+      "std.arb.XRoundRobin": {
+        "caller": "7824316ba5a9f28f10c2002230f1216892de8ebeb4240a7fe2819fff125027c6",
+        "error": "E_IMPORT"
+      },
+      "std.bits.XFirstOne": {
+        "caller": "454f103e63d976080e9f5066f920bdbcf5844d8157cfcf38b0b0bcd779bccee7",
+        "error": "E_IMPORT"
+      },
+      "std.bits.XMaskMerge": {
+        "caller": "a140a98f6a1ee32654c683cfe220aa89f3ec032b50661c0e7dec9b2a62a7c350",
+        "error": "E_IMPORT"
+      },
+      "std.cdc.XLevelSync": {
+        "caller": "17fc39b3fc34a3e94fe28c14e388adb7d41383d82f94b108987a7717a9a932c3",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XBinaryToGray": {
+        "caller": "3ba73285e5f065aa02e2221d43e6a41b4c6a8f0cf87686344f8420d1fb58b2d6",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XGrayToBinary": {
+        "caller": "4c5d41cc439b00a3a45e6a5b60eea5bdc158ac162d6a38edbc2d8e088ede0170",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XMux": {
+        "caller": "22c4df3d52b364b9f186c891b79b9e332b4c6db189e49505f0108a4164d02705",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XOneHotDecode": {
+        "caller": "b8d43774a5f75fe41003e2d833fefc5bf86de891f6003f45ee6177c96df16588",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XOneHotEncode": {
+        "caller": "0f220cccc173f51cd8e4c01be9843116e4b46be3f0f6ac5ac82330a23c05b6fb",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XPopCount": {
+        "caller": "a5daaab1aa904ba27f0689ac891673b3d086bced042c9485ec8f033d165c0776",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XReduce": {
+        "caller": "d791a237853ae4c92300d2367c5fe5fe2f53df8fd47844d03f5edbbafe0ef894",
+        "error": "E_IMPORT"
+      },
+      "std.coding.XZeroCount": {
+        "caller": "e6aebda0ecbc1a886c0c1833037870143e026cf6e6d8bc549cb00fff1201a075",
+        "error": "E_IMPORT"
+      },
+      "std.control.XBoundedCounter": {
+        "caller": "9fd52e3238a532750771755b2fd99ceff19352ee9b41ecda8e5b4e9eb0a7dd90",
+        "error": "E_IMPORT"
+      },
+      "std.control.XEdges": {
+        "caller": "355d6649be0c12e11c0c322c1efa487536eacd04674057225a4a237382d70738",
+        "error": "E_IMPORT"
+      },
+      "std.control.XModulo": {
+        "caller": "f53c88cf9c4ce148232963eef0b211a5d0b5975f6c54769aeb8ac6e725ed6c36",
+        "error": "E_IMPORT"
+      },
+      "std.control.XPulseStretch": {
+        "caller": "1f1013073b27b131af2c9cf39665642c24c301a1a9930ed114246186c2644dbc",
+        "error": "E_IMPORT"
+      },
+      "std.control.XStickyBits": {
+        "caller": "b25194ba9e440928e8234da49cb13c4bd789c0ed5c1058bf8e56e0a425574a98",
+        "error": "E_IMPORT"
+      },
+      "std.crossing.XAsyncFifo": {
+        "caller": "66d316ec575732d5ed0fcbbbedbf4acea7438370915ee110cb1c3671202649c5",
+        "error": "E_IMPORT"
+      },
+      "std.crossing.XEventBridge": {
+        "caller": "a9c307187d179be40daf58e1b355acd901552498df15a5fa9ed55fdb2a6de2f5",
+        "error": "E_IMPORT"
+      },
+      "std.crossing.XResetReady": {
+        "caller": "255a7cf87f5a2d5e5bc2887f5185edd534690a7b1391079e9c000dbddeaa83bd",
+        "error": "E_IMPORT"
+      },
+      "std.flow.XCutReady": {
+        "caller": "2a7e9f18299582117dfec7a556267510576a3bf7f4f4e3867b89e9a7fd8dbf80",
+        "error": "E_VISIBILITY"
+      },
+      "std.math.XAddCarry": {
+        "caller": "687c93a1e19bf953418e4f978a2d0ee402fa40b399379791862cbd9f2041e1a2",
+        "error": "E_IMPORT"
+      },
+      "std.math.XMagnitude": {
+        "caller": "8773154ca1f3b0eaa1afce1ec9ca8ec2e60aa4c863005334bc94475fc2105384",
+        "error": "E_IMPORT"
+      },
+      "std.math.XShift": {
+        "caller": "dd551a0f4aa1295992c23f14b6ee3a2f9060036a5d3cabeb224f39ac8244ded2",
+        "error": "E_IMPORT"
+      },
+      "std.math.XShiftBy": {
+        "caller": "f793ead4733ef97d3c3ec69369b25f1ad799a470e9952ff80100112ed59ed949",
+        "error": "E_IMPORT"
+      },
+      "std.math.XSignedOrder": {
+        "caller": "5a8f93e3149273ae6394cfaf87fbdbba0d64402adef3c7aa4e198b644f84a213",
+        "error": "E_IMPORT"
+      },
+      "std.math.XSubBorrow": {
+        "caller": "535915ae46975a9355613dff34f3072ade5ded1e6396c2eaa9889ee3663241d4",
+        "error": "E_IMPORT"
+      },
+      "std.memory.XBankSplit": {
+        "caller": "7878ce4d2bd7df9a5d0762d2226b808f6c562a02dae7492eb8ba0939924ec8de",
+        "error": "E_IMPORT"
+      },
+      "std.memory.XMaskedReadNew": {
+        "caller": "1ef152d09f17bda80969f618e329246c55169ef09a7cb43dd8abc8b72c0217cd",
+        "error": "E_IMPORT"
+      },
+      "std.memory.XMaskedReadOld": {
+        "caller": "9b824a9cf8d9ce5b6ebb7837a944f31ffb8a11c4bc3a971d560ef9d66beeb6bb",
+        "error": "E_IMPORT"
+      },
+      "std.numeric.XRoundEven": {
+        "caller": "092198bc2b95436539d57f4747da44ff0699be235f92a771061de776631c9dac",
+        "error": "E_VISIBILITY"
+      },
+      "std.product.XSignedProduct": {
+        "caller": "f0878951c8d760b0840c67c872ca82ec7f5e5b0c35387fe9117281881fa6f241",
+        "error": "E_IMPORT"
+      },
+      "std.product.XUnsignedProduct": {
+        "caller": "2491c64e05c42e8504e239190d654eda3529c2aa13c8e97878a6951c6961cca6",
+        "error": "E_IMPORT"
+      },
+      "std.queues.XDelay": {
+        "caller": "fee216526d2c6c4c876fd9bbe1e652c463d63ee26ee754678941423709bb3cb2",
+        "error": "E_IMPORT"
+      },
+      "std.queues.XFork2": {
+        "caller": "155e2af2cbf7e2eea0d2f3ae923406123deeb6be3be07dc89266b271a76c812e",
+        "error": "E_IMPORT"
+      },
+      "std.queues.XJoin2": {
+        "caller": "0ec004ddd3b68d34ed2373ddbe138953a66fd56d4f478980545726c50e98a293",
+        "error": "E_IMPORT"
+      },
+      "std.queues.XSkid": {
+        "caller": "75d8a8c22590680d7c51d32f7150adff45087fbdda673891ba87173044b3022a",
+        "error": "E_IMPORT"
+      },
+      "std.queues.XSyncFifo": {
+        "caller": "027e3d50f6586039bd3ba77e40c20703a163dce15e918aff00877cac4bfdce2a",
+        "error": "E_IMPORT"
+      },
+      "std.storage.XFifo": {
+        "caller": "40f94bf42c5184ff00a642aa44c1d9afe7181e96a14d5cf67957acc0841d16c5",
+        "error": "E_IMPORT"
+      },
+      "std.words.XRotate": {
+        "caller": "9b26aafeced1db82d48f5b331ceedeb1cb5c905d361c99d0c00e7604ac3edde8",
+        "error": "E_IMPORT"
+      },
+      "std.words.XWideShift": {
+        "caller": "ebdcd7b07622ceca5c6d84715b63d1fff50f6b6c05f33ca4a13aebebae25aa71",
+        "error": "E_IMPORT"
+      },
+      "std.words.XWindow": {
+        "caller": "c46f914c135339650fd65975a551fc6708884ebfe9c3812c62e66314dbee6887",
+        "error": "E_IMPORT"
+      }
+    }
+  }
+}
