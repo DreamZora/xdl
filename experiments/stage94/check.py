@@ -81,6 +81,18 @@ def simulate(work, rtl, key, count):
         raise RuntimeError(f"{key}: simulation ended before all samples: {output[-500:]}")
 
 
+def leaves(modules, name):
+    # A kept hierarchy (e.g. Spinal BufferCC) still contributes every instance.
+    counts = Counter()
+    for cell in modules[name]["cells"].values():
+        kind = cell["type"]
+        if kind in modules and "blackbox" not in modules[kind]["attributes"]:
+            counts.update(leaves(modules, kind))
+        else:
+            counts[kind] += 1
+    return counts
+
+
 def check(work, source, key, *, synth=False):
     raw = "dut" + source.suffix
     shutil.copyfile(source, work / raw)
@@ -101,13 +113,14 @@ def check(work, source, key, *, synth=False):
             "check -assert; scc -expect 0; select -assert-none t:$_DLATCH*; "
             "write_verilog -noattr net.v; write_json net.json")
         simulate(work, "net.v", key, count)
-        net = json.loads((work / "net.json").read_text())["modules"]["Trial"]
+        modules = json.loads((work / "net.json").read_text())["modules"]
+        net = modules["Trial"]
         actual = {name: (desc["direction"], len(desc["bits"])) for name, desc in net["ports"].items()}
         expected = {name: (direction, width) for direction, group in zip(("input", "output"), ports(key))
                     for name, width in group.items()}
         if actual != expected:
             raise ValueError(f"{key} changed ports: {actual.items() ^ expected.items()}")
-        cells = Counter(cell["type"] for cell in net["cells"].values())
+        cells = leaves(modules, "Trial")
         cells.pop("$scopeinfo", None)
         result.update(net_steps=count, cells=cells.total(),
                       flops=sum(n for name, n in cells.items() if "DFF" in name))
