@@ -1,0 +1,13 @@
+module limit_drive[A: pos = 3, B: pos = 2](
+    in reading: sint[A], in gain: sint[B],
+    in minimum: sint[A + B], in maximum: sint[A + B],
+    out raw: sint[A + B], out command: sint[A + B],
+    out code: uint[A + B], out clipped: bit, out fault: bit
+) {
+    let full = smul(reading, gain)
+    drive raw = full
+    drive command = (minimum <= maximum) ? ((full < minimum) ? minimum : ((full > maximum) ? maximum : full)) : 0
+    drive code = (minimum <= maximum) ? as_uint((full < minimum) ? minimum : ((full > maximum) ? maximum : full)) : 0
+    drive clipped = (minimum <= maximum) & ((full < minimum) | (full > maximum))
+    drive fault = minimum > maximum
+}
