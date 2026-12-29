@@ -1,0 +1,14 @@
+module probe(
+    in clk: clock @period(20ns), in rst: bit,
+    in a: uint[8], in b: uint[8], out result: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg x: uint[8] = 0
+        reg y: uint[8] = 0
+        reg p: uint[16] = 0
+        next x = a
+        next y = b
+        next p = smul(x, y)
+        drive result = p
+    }
+}

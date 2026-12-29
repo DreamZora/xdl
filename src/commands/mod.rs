@@ -26,6 +26,7 @@ macro_rules! commands {
 commands! {
     assist => "Compare complete checked replays with unsaved source changes",
     bind => "deliver logical and physical RTL with optional model verification",
+    clock_model => "Prepare and verify a digital multiplied clock and its OpenSTA pin view.",
     clockpaths => "Check synchronizer chains against explicit clock relations",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
     coverage => "Audit mapped models, routed connectivity and timing coverage",

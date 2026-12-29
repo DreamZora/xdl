@@ -1,0 +1,38 @@
+# Placement accepts one full 8x8 product with synchronous registers at both ends.
+select -assert-count 4 i:*
+select -assert-count 2 i:* s:8 %i
+select -assert-count 2 i:* s:1 %i
+select -assert-count 1 o:*
+select -assert-count 1 o:* s:16 %i
+select -assert-count 33 c:*
+select -assert-count 32 t:SB_DFFSR
+select -assert-count 1 t:SB_MAC16
+select -assert-none a:BEL
+
+# The MAC must be in equal-sign, 16x16 combinational bypass mode.
+select -assert-count 1 t:SB_MAC16 r:A_SIGNED=0 %i r:B_SIGNED=0 %i t:SB_MAC16 r:A_SIGNED=1 %i r:B_SIGNED=1 %i
+select -assert-count 1 t:SB_MAC16 r:MODE_8x8=1'b0 %i r:BOTOUTPUT_SELECT=2'b11 %i r:TOPOUTPUT_SELECT=2'b11 %i
+select -assert-count 1 t:SB_MAC16 r:A_REG=1'b0 %i r:B_REG=1'b0 %i r:C_REG=1'b0 %i r:D_REG=1'b0 %i
+select -assert-count 1 t:SB_MAC16 r:TOP_8x8_MULT_REG=1'b0 %i r:BOT_8x8_MULT_REG=1'b0 %i
+select -assert-count 1 t:SB_MAC16 r:PIPELINE_16x16_MULT_REG1=1'b0 %i r:PIPELINE_16x16_MULT_REG2=1'b0 %i
+
+# Follow cell ports rather than names chosen by synthesis.
+select -set left t:SB_MAC16 %x:+[A] %x:+[Q] t:SB_DFFSR %i
+select -set right t:SB_MAC16 %x:+[B] %x:+[Q] t:SB_DFFSR %i
+select -set capture t:SB_MAC16 %x:+[O] %x:+[D] t:SB_DFFSR %i
+select -assert-count 8 @left
+select -assert-count 8 @right
+select -assert-count 16 @capture
+select -assert-count 32 @left @right @capture
+select -assert-count 16 @left @right %u i:* s:8 %i %x:+[D] %i
+select -assert-count 16 @capture o:* %x:+[Q] %i
+
+# All 32 registers must share a clock and a distinct synchronous reset.
+select -set clk t:SB_DFFSR %x:+[C] i:* %i s:1 %i
+select -set rst t:SB_DFFSR %x:+[R] i:* %i s:1 %i
+select -assert-count 1 @clk
+select -assert-count 1 @rst
+select -assert-count 2 @clk @rst
+select -assert-count 32 @clk %x:+[C] t:SB_DFFSR %i
+select -assert-count 32 @rst %x:+[R] t:SB_DFFSR %i
+stat

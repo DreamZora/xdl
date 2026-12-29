@@ -1,0 +1,4 @@
+[target]
+device = "device.toml"
+primitive = "register.toml"
+toolchain = "opensta.toml"
