@@ -66,8 +66,8 @@ def verify_gaps(rows, controls):
                     "missing key must fail at its import")
 
 
-def collect(programs):
-    expected = tools()
+def collect(programs, *, expected_tools=None):
+    expected = tools() if expected_tools is None else expected_tools
     require({k: digest(p) for k, p in programs.items()} == expected, "wrong compiler")
     signal.signal(signal.SIGALRM, edges.timeout)
     pair = dict(rc2=programs["base"], candidate=programs["fast"])
@@ -80,8 +80,8 @@ def collect(programs):
     return dict(controls=result, missing=missing, memory=memory)
 
 
-def review(data):
-    expected = tools()
+def review(data, *, expected_tools=None):
+    expected = tools() if expected_tools is None else expected_tools
     controls = data["controls"]
     arguments.verify(controls, expected_tools=expected)
     prior = read(SECOND / "edges.json.gz")
