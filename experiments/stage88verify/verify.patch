@@ -1,0 +1,222 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -64,9 +64,11 @@
+ mod elab;
+ pub mod rtl;
+ mod rtlil;
++mod verify_map;
+ pub use dump::dump;
+ use num_bigint::BigUint;
+ use std::collections::BTreeMap;
++pub use verify_map::SavedMap;
+
+ /// Parse and type-check one XDL module. The path is used only for source mapping.
+ pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> Result<ir::Design> {
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,7 +1,6 @@
+ mod extensions;
+ mod session;
+ mod vectors;
+-mod verify_map;
+ use num_bigint::BigUint;
+ use serde_json::{json, Value};
+ use session::{images, libraries};
+@@ -13,6 +12,7 @@
+ use std::path::{Component, Path, PathBuf};
+ use std::process::ExitCode;
+ use xdl::project::{Build, Project};
++use xdl::SavedMap;
+
+ const USAGE: &str =
+     "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+@@ -324,9 +324,9 @@
+         comments: bool,
+         simulation: bool,
+     ) -> Result<Value, String> {
+-        let saved = verify_map::parse(&read_source(map)?)
++        let saved = SavedMap::parse(&read_source(map)?)
+             .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
+-        let direct = saved["format"] == "xdl-netmap-v1";
++        let direct = saved.direct();
+         if direct && simulation {
+             return Err("--sim-rtl does not apply to netmap".into());
+         }
+@@ -335,12 +335,9 @@
+                 "{map}: E_STALE_MAP: direct netlists require --emit netmap"
+             ));
+         }
+-        if direct {
+-            build.verify_owned_netmap(saved, comments)
+-        } else {
+-            build.verify_rtl_map(&saved, comments, simulation)
+-        }
+-        .map_err(|e| self.diagnostic(e))?;
++        saved
++            .verify(build, comments, simulation)
++            .map_err(|e| self.diagnostic(e))?;
+         let mut verified = vec!["map"];
+         for (target, path) in rtl {
+             let expected = build
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -331,7 +331,7 @@
+     }
+
+     // Consume only the CLI's private copy, after strict JSON validation.
+-    pub fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
++    pub(crate) fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
+         let current = self.netmap_inner(comments, Some(&mut saved), None)?;
+         self.compare_map(&saved, current)
+     }
+--- a/src/rtlil.rs
++++ b/src/rtlil.rs
+@@ -315,7 +315,11 @@
+ ) {
+     let value = match previous {
+         None => row,
+-        Some(old) => Value::Bool(old[table].get(&name) == Some(&row)),
++        Some(old) => {
++            let packed = crate::verify_map::pack(row, table)
++                .expect("generated trace row must match its schema");
++            Value::Bool(old[table].get(&name) == Some(&packed))
++        }
+     };
+     def.get_mut("netlists")
+         .and_then(|nets| nets.get_mut(target))
+--- a/src/verify_map.rs
++++ b/src/verify_map.rs
+@@ -2,17 +2,98 @@
+ use serde::de::{Deserialize, Error as _};
+ use serde_json::{map::Entry, value::RawValue, Error, Map, Result, Value};
+
+-pub fn parse(text: &str) -> Result<Value> {
++/// Only the strict decoder can construct this representation. In
++/// particular a JSON array in the input can never impersonate a packed row.
++pub struct SavedMap(Value);
++
++impl SavedMap {
++    pub fn parse(text: &str) -> Result<Self> {
++        parse(text).map(Self)
++    }
++
++    pub fn direct(&self) -> bool {
++        self.0["format"] == "xdl-netmap-v1"
++    }
++
++    pub fn verify(
++        self,
++        build: &crate::project::Build,
++        comments: bool,
++        simulation: bool,
++    ) -> crate::Result<()> {
++        if self.direct() {
++            build.verify_owned_netmap(self.0, comments)
++        } else {
++            build.verify_rtl_map(&self.0, comments, simulation)
++        }
++    }
++}
++
++#[derive(Clone, Copy)]
++enum Region {
++    Root,
++    Definitions,
++    Definition,
++    Netlists,
++    Target,
++    Rows(&'static str),
++    Other,
++}
++
++impl Region {
++    fn member(self, name: &str) -> Self {
++        match (self, name) {
++            (Self::Root, "definitions") => Self::Definitions,
++            (Self::Definitions, _) => Self::Definition,
++            (Self::Definition, "netlists") => Self::Netlists,
++            (Self::Netlists, "rtlil" | "gates") => Self::Target,
++            (Self::Target, "cells") => Self::Rows("cells"),
++            (Self::Target, "wires") => Self::Rows("wires"),
++            _ => Self::Other,
++        }
++    }
++}
++
++// Only the keys are implicit. Keep the original six JSON field values,
++// including number representation, so equality has exactly the same rules.
++// Both objects must contain exactly their expected keys. Any other shape
++// can never equal a generated row and is represented by a null sentinel.
++pub(crate) fn pack(mut row: Value, table: &str) -> Option<Value> {
++    let fields = row.as_object_mut()?;
++    if fields.len() != 4 {
++        return None;
++    }
++    let mut source = fields.remove("source")?;
++    let at = source.as_object_mut()?;
++    if at.len() != 3 {
++        return None;
++    }
++    let (first, second) = match table {
++        "cells" => ("type", "output"),
++        "wires" => ("msb", "lsb"),
++        _ => return None,
++    };
++    Some(Value::Array(vec![
++        fields.remove("line")?,
++        fields.remove(first)?,
++        fields.remove(second)?,
++        at.remove("line")?,
++        at.remove("column")?,
++        at.remove("end_column")?,
++    ]))
++}
++
++fn parse(text: &str) -> Result<Value> {
+     // Validate the complete input first. A syntax error anywhere in the file
+     // takes precedence over duplicate keys, depth and map freshness.
+     let raw: &RawValue = serde_json::from_str(text)?;
+-    decode(&mut raw.get(), 0)
++    decode(&mut raw.get(), 0, Region::Root)
+ }
+
+ // Only descend through already validated delimiters. Scalar spelling, escapes
+ // and arbitrary-precision numbers are still decoded by serde_json. In
+ // particular an actual object key can never turn into a private number token.
+-fn decode(text: &mut &str, depth: usize) -> Result<Value> {
++fn decode(text: &mut &str, depth: usize, region: Region) -> Result<Value> {
+     if depth >= 128 {
+         return Err(Error::custom("recursion limit exceeded"));
+     }
+@@ -32,6 +113,7 @@
+                         message.rsplit_once(" at line ").map_or(&*message, |p| p.0),
+                     )
+                 })?;
++                let next = region.member(&key);
+                 let vacant = match fields.entry(key) {
+                     Entry::Vacant(slot) => slot,
+                     Entry::Occupied(old) => {
+@@ -44,9 +126,12 @@
+                 };
+                 expect(text, ':')?;
+                 let value = *text;
+-                match decode(text, depth + 1) {
++                match decode(text, depth + 1, next) {
+                     Ok(field) => {
+-                        vacant.insert(field);
++                        vacant.insert(match region {
++                            Region::Rows(table) => pack(field, table).unwrap_or(Value::Null),
++                            _ => field,
++                        });
+                     }
+                     Err(err) if err.line() == 0 => {
+                         // A depth error bubbles through arrays. The original
+@@ -76,7 +161,7 @@
+         let mut items = Vec::new();
+         if !consume(text, ']') {
+             loop {
+-                items.push(decode(text, depth + 1)?);
++                items.push(decode(text, depth + 1, Region::Other)?);
+                 if !consume(text, ',') {
+                     expect(text, ']')?;
+                     break;
