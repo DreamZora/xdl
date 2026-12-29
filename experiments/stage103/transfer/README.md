@@ -15,3 +15,17 @@
 [第四轮](../../../docs/circuit-validation.md#四轮验证与收录条件)为同一题、四份独立答案。沿用第 94 阶段的外部工具版本，XDL 使用第 103 阶段冻结程序。用 Python `random.Random(103).sample(("xdl", "chisel", "spinal", "veryl"), 4)` 确定发题顺序：Veryl、SpinalHDL、XDL、Chisel。各自使用同一默认模型设置的新会话，无历史上下文；仅给同一题面、自己语言的材料及相同的公开短例。不得查阅其他文档或答案。并发执行，不按墙钟排序。
 
 每份从发题起限 8 分钟，至多三次留稿。每稿自动保留源文件、编译和公开短例的诊断及时间；首次通过公开短例或满三稿即收卷。收卷后才核对隐藏结果，不回传用于修订。保留失败和超时，按每种语言一份报告首稿与终稿、修复轮数、改动范围和用时。模型修订与 token 无法观测时标未测。重放不增加样本，不从单题推断生产率。
+
+## 揭示与复测
+
+预登记 `8e264104` 早于候选 `7348fd8b`。四份独立答案收齐后，`c5e7e9ac` 揭示[原题](sealed/task.md)和[验收器](sealed/check.py)，`3c2834c1` 保留[原始答卷](answers/)与[测量记录](../../../docs/measurements/stage-103/transfer/)。[对照报告](../../../docs/stage-103-transfer.md)分列独立修改与事后硬件对照。此题现为公开回归。
+
+从仓库根运行。第一条只需 Python 3.11+，输出应等于上面的封存承诺。重放使用第 94 阶段的 [Chisel](../../stage94/chisel/README.md)、[SpinalHDL](../../stage94/spinal/README.md) 和 [Veryl](../../stage94/veryl/README.md) 依赖，按各自说明装到 `target/stage94/`；另需 Icarus 12、Yosys 0.52 和冻结的静态 XDL。第二条是本机工具环境。
+
+```sh
+python3 -B experiments/stage103/transfer/sealed/seal.py
+source target/p38/env.sh
+python3 -B -m experiments.stage103.transfer --compiler target/stage103/final/kit/xdl
+```
+
+重放会从起点和各稿源文件重新构建，逐项对照原诊断、隐藏验收结果、故障首差和综合成本。屏幕显示的是原始作答和收卷耗时，时间戳取自各稿 `timing.json` 与共同 `collection.json`。每条时间记录依次为命令名、开始及结束的 Unix 纳秒、退出码。`attempt.py` 是发题时放入各自答题目录的留稿程序，复测不使用它。
