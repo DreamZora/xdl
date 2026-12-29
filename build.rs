@@ -17,13 +17,10 @@ fn main() {
     {
         panic!("llvm-orc requires a 64-bit Linux x86-64 target");
     }
-    if env::var("CARGO_CFG_TARGET_FEATURE")
+    let static_crt = env::var("CARGO_CFG_TARGET_FEATURE")
         .unwrap_or_default()
         .split(',')
-        .any(|feature| feature == "crt-static")
-    {
-        panic!("llvm-orc uses shared LLVM. Omit +crt-static or build the default interpreter");
-    }
+        .any(|feature| feature == "crt-static");
 
     let config = env::var_os("LLVM_CONFIG").unwrap_or_else(|| "llvm-config".into());
     let query = |arg: &str| {
@@ -48,15 +45,31 @@ fn main() {
         panic!("llvm-orc requires LLVM 21, found {version}. Set LLVM_CONFIG to llvm-config-21");
     }
     let dir = query("--libdir");
-    let name = query("--link-shared --libnames");
+    println!("cargo:rustc-link-search=native={dir}");
+    if static_crt {
+        // Use LLVM's dependency order, not every installed target. Keep archives
+        // out of the rlib so only referenced objects enter each final link.
+        let libs = query("--link-static --libs --system-libs orcjit x86codegen irreader passes");
+        for flag in libs.split_whitespace() {
+            let name = flag.strip_prefix("-l").unwrap_or_else(|| {
+                panic!("expected a static linker library from llvm-config, got {flag:?}")
+            });
+            println!("cargo:rustc-link-lib=static:-bundle={name}");
+        }
+        println!("cargo:rustc-link-lib=static:-bundle=stdc++");
+    } else {
+        link_shared(&dir, &query("--link-shared --libnames"));
+    }
+    println!("cargo:rustc-env=XDL_LLVM_VERSION={version}");
+}
+
+fn link_shared(dir: &str, name: &str) {
     if !name.starts_with("libLLVM")
         || !name.contains(".so")
         || name.contains(['/', ' ', '\n'])
-        || !Path::new(&dir).join(&name).is_file()
+        || !Path::new(dir).join(name).is_file()
     {
         panic!("expected one shared LLVM library in {dir}, got {name:?}");
     }
-    println!("cargo:rustc-link-search=native={dir}");
     println!("cargo:rustc-link-lib=dylib:+verbatim={name}");
-    println!("cargo:rustc-env=XDL_LLVM_VERSION={version}");
 }

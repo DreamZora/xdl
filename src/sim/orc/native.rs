@@ -5,6 +5,9 @@ use std::ptr::null_mut;
 use std::sync::Once;
 use std::time::Instant;
 
+#[cfg(target_feature = "crt-static")]
+mod static_runtime;
+
 type Handle = *mut c_void;
 type Entry = unsafe extern "C" fn(*const u128, *mut u128, *mut u128, u64, u64);
 
@@ -184,6 +187,9 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         let mut jit = null_mut();
         status(LLVMOrcCreateLLJIT(&mut jit, null_mut()))?;
         let jit = Jit(jit);
+        let dylib = LLVMOrcLLJITGetMainJITDylib(jit.0);
+        #[cfg(target_feature = "crt-static")]
+        static_runtime::register(jit.0, dylib)?;
         let ctx = LLVMContextCreate();
         let shared = Owned(
             LLVMOrcCreateNewThreadSafeContextFromLLVMContext(ctx),
@@ -223,7 +229,6 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         let tsm = LLVMOrcCreateNewThreadSafeModule(module.0, shared.0);
         std::mem::forget(module);
         drop(shared);
-        let dylib = LLVMOrcLLJITGetMainJITDylib(jit.0);
         status(LLVMOrcLLJITAddLLVMIRModule(jit.0, dylib, tsm))?;
         let mut address = 0;
         status(LLVMOrcLLJITLookup(jit.0, &mut address, SYMBOL.as_ptr()))?;

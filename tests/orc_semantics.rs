@@ -23,6 +23,29 @@ fn build(source: &str, params: Values) -> Build {
 }
 
 #[test]
+fn wide_constant_output_bank_can_be_cleared_by_the_jit() {
+    // With LLVM 21 this lowers to memset. A static build must resolve it
+    // without relying on symbols exported by the dynamic loader.
+    let mut source = String::from("module Clear(in x: uint[128]");
+    for i in 0..512 {
+        source.push_str(&format!(", out y{i}: uint[128]"));
+    }
+    source.push_str(") {\n");
+    for i in 0..512 {
+        source.push_str(&format!("drive y{i} = 0\n"));
+    }
+    source.push('}');
+    let design = build(&source, Values::new());
+    let plan = design.simulation_plan().unwrap();
+    let mut sim = plan.orc().unwrap();
+    let row = pins([("x", 1)]);
+    let batch = sim.prepare([&row, &row]).unwrap();
+    let trace = sim.replay(&batch).unwrap();
+    assert_eq!(trace.after(0), &[0; 512]);
+    assert_eq!(trace.after(1), &[0; 512]);
+}
+
+#[test]
 fn falling_edges_swap_old_values_and_resample_current_inputs_across_batches() {
     let design = build(
         "module Swap(out z:uint[3], in clk:clock, in pick:bit,
