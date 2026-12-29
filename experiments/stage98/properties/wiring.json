@@ -1,0 +1,16 @@
+{
+  "top": "Merge",
+  "instances": {"Merge.slot": "std$flow$$stored$W$3"},
+  "complete": ["Merge.slot"],
+  "checks": {
+    "Merge.slot.clk": ["input", 1, "clk"],
+    "Merge.slot.rst": ["input", 1, "rst"],
+    "Merge.slot.valid_in": ["input", 1, "pending"],
+    "Merge.slot.data_in": ["input", 3, "payload"],
+    "Merge.slot.ready_out": ["input", 1, "ro"],
+    "Merge.slot.ready_in": ["output", 1],
+    "Merge.slot.valid_out": ["output", 1],
+    "Merge.slot.data_out": ["output", 3],
+    "Merge.payload": ["bind", 3, ["mux", "choose_b", "b", "a"]]
+  }
+}
