@@ -1,0 +1,25 @@
+module gated_delay[W: pos = 5, T: pos = 3](
+    in clk: clock, in rst: bit, in advance: bit, in take: bit, in drop: bit,
+    in sample: sint[W], in tag: uint[T],
+    out valid: bit, out reading: sint[W], out label: uint[T]
+) {
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg value: sint[W] = 0
+        reg identity: uint[T] = 0
+        reg ready: bit = 0
+        reg result: sint[W] = 0
+        reg mark: uint[T] = 0
+
+        let keep = take & !drop
+        next occupied = advance ? keep : occupied
+        next value = advance ? (keep ? sample : 0) : value
+        next identity = advance ? (keep ? tag : 0) : identity
+        next ready = advance ? occupied : ready
+        next result = advance ? value : result
+        next mark = advance ? identity : mark
+        drive valid = ready
+        drive reading = result
+        drive label = mark
+    }
+}

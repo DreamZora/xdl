@@ -1,0 +1,13 @@
+module peak[W: pos = 6](
+    in clk: clock, in rst: bit, in put: bit, in restart: bit, in sample: uint[W],
+    out level: uint[W], out changed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg peak_value: uint[W] = 0
+        reg pulse: bit = 0
+        next peak_value = put & (sample > peak_value) ? sample : peak_value
+        next pulse = put & (sample >= peak_value)
+        drive level = peak_value
+        drive changed = pulse
+    }
+}
