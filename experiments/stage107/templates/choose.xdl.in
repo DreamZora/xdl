@@ -1,0 +1,9 @@
+module choose[T: type](
+    in take_b: bit, in a: T, in b: T, out chosen: T
+) {
+    struct Sample { value: uint[3], alarm: bit }
+    enum Opcode { Hold, Arm, Run }
+    struct Labels { group: bit, lane: bit }
+    let item: T = take_b ? b : a
+    drive chosen = item
+}

@@ -1,0 +1,30 @@
+module buffer[T: type](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: T, in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: T, out used: uint[2]
+) {
+    struct Sample { value: uint[3], alarm: bit }
+    enum Opcode { Hold, Arm, Run }
+    struct Labels { group: bit, lane: bit }
+
+    sync rising(clk) reset high(rst) {
+        reg occupied: bit = 0
+        reg full: bit = 0
+        reg front: T = zero(T)
+        reg rear: T = zero(T)
+        let ready = !full | ready_out
+        let push = valid_in & ready
+        let pop = occupied & ready_out
+        let keep_front = occupied & !pop
+        let append = push & (full | keep_front)
+        let shift = full & pop
+
+        next occupied = push | full | keep_front
+        next full = append | (full & !pop)
+        next front = shift ? rear : ((push & !append) ? data_in : front)
+        next rear = append ? data_in : rear
+        drive ready_in = ready
+        drive valid_out = occupied
+        drive data_out = occupied ? front : zero(T)
+        drive used = cat(full, occupied & !full)
+    }
+}
