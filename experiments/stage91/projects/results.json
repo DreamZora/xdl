@@ -1,0 +1,163 @@
+{
+  "compiler_sha256": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+  "conv": {
+    "narrow": {
+      "diagnostic": "E_CONSTRAINT: W <= 13 failed (26 <= 13)"
+    },
+    "original": {
+      "caller": {
+        "cells": 1962,
+        "flip_flops": 525
+      },
+      "cells": 720,
+      "flip_flops": 0
+    },
+    "rows": 22424,
+    "trial": {
+      "caller": {
+        "cells": 1912,
+        "flip_flops": 525
+      },
+      "cells": 670,
+      "flip_flops": 0,
+      "sat_equivalent": true
+    },
+    "vectors_sha256": "55514d38d6ee95202a8d6fe27f817b210c7275f811a88cb94e1be8ed7ae14d59"
+  },
+  "fft": {
+    "narrow": {
+      "caller": {
+        "cells": 1816,
+        "flip_flops": 134
+      },
+      "cells": 49,
+      "flip_flops": 0,
+      "sat_equivalent": true
+    },
+    "original": {
+      "caller": {
+        "cells": 1816,
+        "flip_flops": 134
+      },
+      "cells": 49,
+      "flip_flops": 0
+    },
+    "rows": 1024,
+    "trial": {
+      "caller": {
+        "cells": 1816,
+        "flip_flops": 134
+      },
+      "cells": 49,
+      "flip_flops": 0,
+      "sat_equivalent": true
+    },
+    "vectors_sha256": "bf36ec9dd62e48ebd3f4297ad69964ad56dd613994e5d26c2729eed7fd47e1b1"
+  },
+  "pair": {
+    "local_fn": {
+      "caller": {
+        "cells": 1816,
+        "flip_flops": 134
+      },
+      "cells": 209,
+      "flip_flops": 0,
+      "sat_equivalent": true
+    },
+    "original": {
+      "caller": {
+        "cells": 1816,
+        "flip_flops": 134
+      },
+      "cells": 209,
+      "flip_flops": 0
+    },
+    "rows": 518,
+    "vectors_sha256": "fa07181f98d98d595030ea08220b9a59b12ea5a6995dcffefb95a4912ad0291f"
+  },
+  "rle": {
+    "original": {
+      "caller": {
+        "cells": 413,
+        "flip_flops": 93
+      },
+      "cells": 168,
+      "flip_flops": 59
+    },
+    "rows": 256,
+    "trial": {
+      "caller": {
+        "cells": 413,
+        "flip_flops": 93
+      },
+      "cells": 168,
+      "flip_flops": 59
+    },
+    "vectors_sha256": "b962251a4e038dda3cd53fcea80b41240aef120729470f11317af3f5dbd66605"
+  },
+  "scan": {
+    "files": 97,
+    "line_starts": {
+      "enum": 0,
+      "fn": 0,
+      "for": 0,
+      "if": 0,
+      "import": 0,
+      "inst": 161,
+      "interface": 0,
+      "module": 97,
+      "port": 18,
+      "ram": 18,
+      "reg": 541,
+      "struct": 0,
+      "sync": 76
+    },
+    "sha256": "9092b71b9cfe7ca6ba5d4ac78552aab903680d89a97352e5855c5cfb0e0f7c24"
+  },
+  "slot": {
+    "original": {
+      "caller": {
+        "cells": 226,
+        "flip_flops": 80
+      },
+      "cells": 28,
+      "flip_flops": 13
+    },
+    "qualified": {
+      "caller": {
+        "cells": 226,
+        "flip_flops": 80
+      },
+      "cells": 28,
+      "flip_flops": 13
+    },
+    "raw": {
+      "diagnostic": "E_MISMATCH: sample 3 phase=after signal=packet expected=0 actual=1445"
+    },
+    "rows": 256,
+    "vectors_sha256": "483dcb15db578f332d1b1b1299648e0a6e2e806c0768392625d848e0bddfe5cc"
+  },
+  "uart": {
+    "original": {
+      "caller": {
+        "cells": 112,
+        "flip_flops": 33,
+        "short_vectors": 33
+      },
+      "cells": 50,
+      "flip_flops": 18
+    },
+    "rows": 256,
+    "trial": {
+      "caller": {
+        "cells": 123,
+        "flip_flops": 36,
+        "short_vectors": 33
+      },
+      "cells": 61,
+      "flip_flops": 21
+    },
+    "vectors_sha256": "308a0602090a8b16021496b70eaef7c9505eb8319c9e873616fef2fdaecb85bc"
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
