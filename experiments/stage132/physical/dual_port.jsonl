@@ -1,0 +1,14 @@
+{"inputs":{"clk":0,"rst":1,"re":3,"we":3,"addr":0,"data":4294967295,"mask":15}}
+{"inputs":{"clk":1,"rst":1,"re":3,"we":3,"addr":0,"data":4294967295,"mask":15},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":0,"we":3,"addr":65280,"data":2882343476,"mask":15},"expect":{"grant":3,"collision":0,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":0,"we":3,"addr":65280,"data":2882343476,"mask":15},"expect":{"grant":3,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":3,"addr":0,"data":1450744508,"mask":9},"expect":{"grant":3,"collision":0,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":3,"addr":0,"data":1450744508,"mask":9},"expect":{"grant":3,"collision":0,"q":305402420}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":3,"addr":0,"data":4294967295,"mask":5},"expect":{"grant":0,"collision":1,"q":305402420}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":3,"addr":0,"data":4294967295,"mask":5},"expect":{"grant":0,"collision":1,"q":1455183548}}
+{"inputs":{"clk":0,"rst":0,"re":1,"we":2,"addr":255,"data":858980352,"mask":12},"expect":{"grant":2,"collision":0,"q":1455183548}}
+{"inputs":{"clk":1,"rst":0,"re":1,"we":2,"addr":255,"data":858980352,"mask":12},"expect":{"grant":2,"collision":0,"q":1455205325}}
+{"inputs":{"clk":0,"rst":1,"re":3,"we":3,"addr":255,"data":4294967295,"mask":15},"expect":{"grant":0,"collision":0,"q":1455205325}}
+{"inputs":{"clk":1,"rst":1,"re":3,"we":3,"addr":255,"data":4294967295,"mask":15},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":0,"addr":65280,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":0,"addr":65280,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":2882351923}}

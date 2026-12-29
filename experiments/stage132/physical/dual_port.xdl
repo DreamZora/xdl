@@ -1,0 +1,77 @@
+// Two read/write ports, one address per port. A occupies the low bits.
+// Keep a per-byte last-writer tag; reset must not discard the tags.
+module dual_port[D: pos = 256, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit @local,
+    in re: uint[2] @local, in we: uint[2] @local,
+    in addr: uint[2 * A] @local, in data: uint[32] @local, in mask: uint[4] @local,
+    out grant: uint[2] @local, out collision: bit @local, out q: uint[32] @local
+) {
+    array owners[D]: uint[2]
+    domain local = rising(clk) reset none
+    sync local {
+        reg latest: owners
+        reg tags: uint[4]
+        reg valid: uint[2]
+        ram aa: uint[16] depth D
+        ram ab: uint[16] depth D
+        ram ba: uint[16] depth D
+        ram bb: uint[16] depth D
+
+        for i in 2 {
+            let index[i] = slice(addr, (i + 1) * A - 1, i * A)
+            let lanes[i] = slice(mask, 2 * i + 1, 2 * i)
+            let bits[i] = cat(repeat(bit_at(lanes[i], 1), 8), repeat(bit_at(lanes[i], 0), 8))
+            let word[i] = slice(data, 16 * i + 15, 16 * i)
+            let request[i] = !rst & bit_at(we, i) & (index[i] <= D - 1) & !(lanes[i] == 0)
+        }
+        let conflict = request[0] & request[1] & (index[0] == index[1]) & !((lanes[0] & lanes[1]) == 0)
+        for i in 2 {
+            let take[i] = request[i] & !conflict
+            let read[i] = !rst & bit_at(re, i)
+            let prior[i] = slice(tags, 2 * i + 1, 2 * i)
+            let tag[i] = read[i] ? latest[index[i]] : prior[i]
+        }
+
+        // Even when both writers target one word, their accepted bytes are disjoint.
+        for j in D {
+            let clear[j] = (take[0] & (index[0] == j)) ? lanes[0] : 0
+            let set_b[j] = (take[1] & (index[1] == j)) ? lanes[1] : 0
+            let after[j] = (latest[j] & (clear[j] ^ 3)) | set_b[j]
+            if j == 0 {
+                let joined[j] = after[j]
+            } else {
+                let joined[j] = cat(after[j], joined[j - 1])
+            }
+        }
+
+        // The first letter identifies the writer, the second the reader.
+        port a0 = read_old(aa, index[0], read[0])
+        port a1 = read_old(ab, index[1], read[1])
+        port b0 = read_old(ba, index[0], read[0])
+        port b1 = read_old(bb, index[1], read[1])
+        let from_a = cat(a1, a0)
+        let from_b = cat(b1, b0)
+        for k in 4 {
+            let byte_a[k] = slice(from_a, k * 8 + 7, k * 8)
+            let byte_b[k] = slice(from_b, k * 8 + 7, k * 8)
+            let byte_q[k] = bit_at(tags, k) ? byte_b[k] : byte_a[k]
+            if k == 0 {
+                let selected[k] = byte_q[k]
+            } else {
+                let selected[k] = cat(byte_q[k], selected[k - 1])
+            }
+        }
+        let result_a = bit_at(valid, 0) ? slice(selected[3], 15, 0) : 0
+        let result_b = bit_at(valid, 1) ? slice(selected[3], 31, 16) : 0
+        write aa(index[0], word[0], take[0], bits[0])
+        write ab(index[0], word[0], take[0], bits[0])
+        write ba(index[1], word[1], take[1], bits[1])
+        write bb(index[1], word[1], take[1], bits[1])
+        next latest = owners(joined[D - 1])
+        next tags = cat(tag[1], tag[0])
+        next valid = rst ? 0 : (valid | re)
+        drive grant = cat(take[1], take[0])
+        drive collision = conflict
+        drive q = cat(result_b, result_a)
+    }
+}
