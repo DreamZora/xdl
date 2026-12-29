@@ -1,0 +1,30 @@
+import trial.coding
+
+module Task(
+    in sheet: uint[36], in glyph: uint[3], in column: uint[3], in put: bit,
+    out dots: uint[6], out cursor: uint[5],
+    out store_en: bit, out need_glyph: bit, out need_cell: bit
+) {
+    // select begin
+    inst lookup = coding.mux[N = 6, W = 6](words = sheet, index = glyph)
+    let pattern = lookup.data_out
+    let glyph_ok = lookup.valid
+    // select end
+
+    // decode begin
+    let c0 = bit_at(column, 0)
+    let c1 = bit_at(column, 1)
+    let c2 = bit_at(column, 2)
+    let lo = cat(!c1 & c0, !c1 & !c0)
+    let hi = cat(c1 & c0, c1 & !c0)
+    let cells = cat(c2 & !c1 & !c0, c2 ? (cat(hi, lo) & 0) : cat(hi, lo))
+    let cell_ok = !c2 | (!c1 & !c0)
+    // decode end
+
+    let request: bit = put
+    drive dots = pattern
+    drive cursor = cells
+    drive store_en = request & glyph_ok & cell_ok
+    drive need_glyph = request & !glyph_ok
+    drive need_cell = request & !cell_ok
+}
