@@ -198,6 +198,13 @@ struct Rtl {
     aliases: Option<Vec<Option<String>>>,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ExprSite {
+    Normal,
+    SelfSized,
+    InputPin,
+}
+
 impl Rtl {
     // Capture offsets at the write site. Ordinary RTL requests never
     // allocate a map or clone names for the location index.
@@ -303,7 +310,7 @@ impl Rtl {
             }
             for (port, &id) in &instance.inputs {
                 self.pin(sep, &instance.name, port);
-                self.expression(d, id);
+                self.expression_at(d, id, ExprSite::InputPin);
                 self.text.push(')');
                 sep = ", ";
             }
@@ -340,25 +347,14 @@ impl Rtl {
         self.end_line(d.nodes[value].at);
     }
 
-    fn binary_operand(&mut self, d: &Design, parent: Bin, id: Id) {
-        // Yosys 0.52 can infer the pre-slice width of an SV bitwise or mux
-        // expression in a concatenation, displacing the adjacent field. Fix
-        // the width at this boundary. Arithmetic and slices are already sized.
-        if parent == Bin::Cat && self.aliases.is_none() {
-            let node = &d.nodes[id];
-            if matches!(
-                node.op,
-                Op::Binary(Bin::And | Bin::Or | Bin::Xor, ..) | Op::Mux(..)
-            ) {
-                write!(self.text, "{}'", node.ty.width()).unwrap();
-            }
-        }
-        self.expression(d, id);
+    fn expression(&mut self, d: &Design, id: Id) {
+        self.expression_at(d, id, ExprSite::Normal);
     }
 
-    fn expression(&mut self, d: &Design, id: Id) {
+    fn expression_at(&mut self, d: &Design, id: Id, site: ExprSite) {
         let node = &d.nodes[id];
         let width = node.ty.width();
+        let sv = self.aliases.is_none();
         // Preserve XDL's result width before any surrounding operation can
         // change the evaluation width, e.g. wrapping add inside widening add.
         if let Some(aliases) = &self.aliases {
@@ -368,12 +364,16 @@ impl Rtl {
             }
         }
         if let Op::Binary(op @ (Bin::UMul | Bin::SMul), a, b) = node.op {
-            // Verilog has a full-width unsigned temporary. In SV supply
-            // that context here, then clear the signedness before an
-            // outer comparison or widening operation sees the product.
-            let sv = self.aliases.is_none();
+            // An equal-width unsigned pin already interprets the full product
+            // as bits. Keep the size cast outermost there: Yosys 0.52 can
+            // lose its width or reject the signed wire under $unsigned.
+            // Inside expressions the product still has to be unsigned.
+            let clear_sign = sv && site != ExprSite::InputPin;
+            if clear_sign {
+                self.text.push_str("$unsigned(");
+            }
             if sv {
-                write!(self.text, "$unsigned({width}'(").unwrap();
+                write!(self.text, "{width}'(").unwrap();
             }
             self.text.push('(');
             for (i, id) in [a, b].into_iter().enumerate() {
@@ -384,7 +384,7 @@ impl Rtl {
                 };
                 self.text.push_str(cast);
                 // Protect self-determined widths just like concatenation.
-                self.binary_operand(d, Bin::Cat, id);
+                self.expression_at(d, id, ExprSite::SelfSized);
                 self.text.push(')');
                 if i == 0 {
                     self.text.push_str(" * ");
@@ -392,11 +392,21 @@ impl Rtl {
             }
             self.text.push(')');
             if sv {
-                self.text.push_str("))");
+                self.text.push(')');
+            }
+            if clear_sign {
+                self.text.push(')');
             }
             return;
         }
-        if self.aliases.is_none() && verilog::sized_op(node).is_some() {
+        // Yosys 0.52 can use a pre-slice width for a compound SV operand
+        // or instance actual. Fix the boundary to the checked IR width.
+        let size_operand = site != ExprSite::Normal
+            && matches!(
+                node.op,
+                Op::Binary(Bin::And | Bin::Or | Bin::Xor, ..) | Op::Mux(..)
+            );
+        if sv && (verilog::sized_op(node).is_some() || size_operand) {
             write!(self.text, "{width}'").unwrap();
         }
         match &node.op {
@@ -426,8 +436,17 @@ impl Rtl {
             }
             Op::Binary(op, l, r) => {
                 let cat = *op == Bin::Cat;
+                let operand = if cat {
+                    ExprSite::SelfSized
+                } else {
+                    ExprSite::Normal
+                };
+                let size_concat = sv && cat && site == ExprSite::InputPin;
+                if size_concat {
+                    write!(self.text, "{width}'(").unwrap();
+                }
                 self.text.push(if cat { '{' } else { '(' });
-                self.binary_operand(d, *op, *l);
+                self.expression_at(d, *l, operand);
                 self.text.push_str(match op {
                     Bin::AddWrap | Bin::AddWide => " + ",
                     Bin::SubWrap => " - ",
@@ -443,8 +462,11 @@ impl Rtl {
                     Bin::Cat => ", ",
                     Bin::UMul | Bin::SMul => unreachable!(),
                 });
-                self.binary_operand(d, *op, *r);
+                self.expression_at(d, *r, operand);
                 self.text.push(if cat { '}' } else { ')' });
+                if size_concat {
+                    self.text.push(')');
+                }
             }
         }
     }
