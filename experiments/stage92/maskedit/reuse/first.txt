@@ -1,0 +1,14 @@
+source target/p38/env.sh
+
+$ target/stage92/post/release/xdl experiments/stage92/maskedit/reuse/PatchRegister.xdl --library-root experiments/stage92/mask/optimization -P W=8 --emit ir
+exit=0
+stdout_sha256=262c67a68fa60aa69223465f31d8f1c51d47f43ff2619e10ffcda7d99fbb5f5f
+stderr_bytes=0
+stderr:
+
+$ target/stage92/post/release/xdl experiments/stage92/maskedit/reuse/PatchRegister.xdl --library-root experiments/stage92/mask/optimization -P W=65 --emit ir
+exit=0
+stdout_sha256=de27425a127b01acf508cae6266a333f1d083f7509ca96af1244a07fc6c71614
+stderr_bytes=206
+stderr:
+experiments/stage92/mask/optimization/std/XMaskMerge.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.bits.XMaskMerge {"W": 65} at PatchRegister.patch is outside declared verification coverage (W == 8 or W == 32)
