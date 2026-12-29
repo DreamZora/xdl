@@ -1,6 +1,8 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 mod channels;
 mod clocks;
+#[cfg(feature = "interfaces")]
+mod connect;
 pub(crate) mod constant;
 #[cfg(feature = "named-data")]
 mod data;
@@ -33,6 +35,13 @@ pub fn build(
     let expanded = b.expand(module, &module.name.text, &mut generate::Budget::default())?;
     #[cfg(feature = "static-generate")]
     let module = expanded.as_ref().map_or(module, |e| &e.module);
+    #[cfg(feature = "interfaces")]
+    let linked = b.connect(module, &BTreeMap::new()).map_err(|e| {
+        b.context(e)
+            .in_instance(&module.name.text, &b.design.parameters)
+    })?;
+    #[cfg(feature = "interfaces")]
+    let module = linked.as_deref().unwrap_or(module);
     let unverified = b.unverified;
     let (design, constants, _) = b.finish(module, &module.name.text, &BTreeMap::new())?;
     Ok((design, constants, unverified))
@@ -470,6 +479,8 @@ impl Builder {
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
+                            #[cfg(feature = "interfaces")]
+                            Binding::Connect(_) => continue,
                             #[cfg(feature = "static-generate")]
                             Binding::Generate(_) => continue,
                         };
@@ -502,6 +513,8 @@ impl Builder {
                         self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
+                    #[cfg(feature = "interfaces")]
+                    Binding::Connect(_) => unreachable!("all connects are lowered before binding"),
                     #[cfg(feature = "static-generate")]
                     Binding::Generate(_) => {
                         return Err(Error::new(

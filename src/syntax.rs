@@ -142,6 +142,16 @@ pub struct WritePort {
     pub mask: Option<Expr>,
 }
 
+/// A local interface or a direct child's interface, before static indexing.
+#[cfg(feature = "interfaces")]
+#[derive(Debug, Clone)]
+pub struct InterfaceEnd {
+    pub instance: Option<Name>,
+    #[cfg(feature = "static-generate")]
+    pub indices: Vec<Expr>,
+    pub port: Name,
+}
+
 /// Preserve source order so a later binding can read an earlier instance output.
 #[derive(Debug, Clone)]
 pub enum Binding {
@@ -149,6 +159,8 @@ pub enum Binding {
     #[cfg(feature = "local-types")]
     TypedLet(Name, Type, Expr),
     Instance(Instance),
+    #[cfg(feature = "interfaces")]
+    Connect(Box<(InterfaceEnd, InterfaceEnd)>),
     Read(ReadPort),
     #[cfg(feature = "static-generate")]
     Generate(Box<Generate>),

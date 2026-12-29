@@ -88,7 +88,8 @@ impl std::ops::Deref for Definition {
 pub struct Definition {
     eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
-    expanded: Option<Expanded>,
+    expansion_cost: Option<Budget>,
+    expanded: Option<Box<Module>>,
     pub(crate) graph: Arc<DefinitionIr>,
     pub(crate) constants: Params,
     pub(crate) unverified: bool,
@@ -233,9 +234,8 @@ impl Build {
     }
 
     pub(crate) fn module(&self, symbol: &str) -> &Module {
-        #[cfg(feature = "static-generate")]
         if let Some(expanded) = &self.definitions[symbol].expanded {
-            return &expanded.module;
+            return expanded;
         }
         self.sources[&self.definitions[symbol].design.module]
             .parse()
@@ -801,9 +801,8 @@ impl Walk<'_> {
             #[cfg(feature = "static-generate")]
             let exhausted = exhausted
                 || def
-                    .expanded
-                    .as_ref()
-                    .is_some_and(|expanded| budget.charge(expanded.used, def.design.at).is_err());
+                    .expansion_cost
+                    .is_some_and(|used| budget.charge(used, def.design.at).is_err());
             if exhausted {
                 for symbol in self.next.order.drain(start..) {
                     self.next.reused.pop();
@@ -937,7 +936,12 @@ impl Walk<'_> {
     fn finish(&mut self, frame: Frame) -> Result<()> {
         let m = frame.source.parse()?;
         #[cfg(feature = "static-generate")]
-        let m = frame.expanded.as_ref().map_or(m, |e| &e.module);
+        let expansion_cost = frame.expanded.as_ref().map(|e| e.used);
+        #[cfg(feature = "static-generate")]
+        let expanded = frame.expanded.map(|item| item.module);
+        #[cfg(not(feature = "static-generate"))]
+        let expanded: Option<Box<Module>> = None;
+        let m = expanded.as_deref().unwrap_or(m);
         let children = frame
             .children
             .iter()
@@ -948,6 +952,13 @@ impl Walk<'_> {
                 )
             })
             .collect();
+        #[cfg(feature = "interfaces")]
+        let connected = frame
+            .builder
+            .connect(m, &children)
+            .map_err(|e| e.in_instance(&frame.path, &frame.builder.design.parameters))?;
+        #[cfg(feature = "interfaces")]
+        let m = connected.as_deref().unwrap_or(m);
         let unverified = frame.builder.unverified;
         let (design, constants, eval_cost) = frame.builder.finish(m, &frame.path, &children)?;
         self.eval_cost
@@ -970,7 +981,11 @@ impl Walk<'_> {
             Arc::new(Definition {
                 eval_cost,
                 #[cfg(feature = "static-generate")]
-                expanded: frame.expanded,
+                expansion_cost,
+                #[cfg(feature = "interfaces")]
+                expanded: connected.or(expanded),
+                #[cfg(not(feature = "interfaces"))]
+                expanded,
                 graph: Arc::new(DefinitionIr { design }),
                 unverified,
                 constants,

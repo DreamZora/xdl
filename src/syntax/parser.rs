@@ -603,6 +603,8 @@ impl<'a> Parser<'a> {
             "sync_level" if named => Some(first_after_levels),
             "ram" | "rom" => Some(first_binding),
             "let" | "inst" | "port" => Some(first_statement),
+            #[cfg(feature = "interfaces")]
+            "connect" => Some(first_statement),
             #[cfg(feature = "static-generate")]
             "if" | "for" => Some(first_statement),
             "write" => Some(first_after_writes),
@@ -646,6 +648,14 @@ impl<'a> Parser<'a> {
             #[cfg(feature = "static-generate")]
             if matches!(self.here().text, "for" | "if") {
                 bindings.push(self.generate(_depth)?);
+                continue;
+            }
+            #[cfg(feature = "interfaces")]
+            if self.eat("connect") {
+                let from = self.interface_end()?;
+                self.arrow("the destination interface")?;
+                let to = self.interface_end()?;
+                bindings.push(Binding::Connect(Box::new((from, to))));
                 continue;
             }
             if !matches!(self.here().text, "let" | "inst" | "port") {
