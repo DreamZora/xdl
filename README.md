@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">编译与仿真</a> ·
+  <a href="#comparison">同题实测</a> ·
   <a href="docs/syntax.md">语法</a> ·
   <a href="stdlib/README.md">标准库</a> ·
   <a href="examples/">示例</a> ·
@@ -28,7 +29,7 @@
 
 ## 为什么做 XDL
 
-XDL 的出发点是缩短人和 AI 从修改设计到验证电路的时间。哪怕只改了 LED 的闪烁频率，工程师也要能回答：**它在哪一拍翻转？生成的 RTL 对应哪一行源码？**
+XDL 的目标是**让工程师能直接读懂硬件行为，让 AI 能以低成本构造、修改、验证和优化电路**。哪怕只改了 LED 的闪烁频率，也要能回答：**它在哪一拍翻转？生成的 RTL 对应哪一行源码？**
 
 XDL 借鉴了 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 用参数描述一族电路的思路，让设计者直接在 HDL 里写明位宽、时钟边沿和状态更新。编译和仿真共用一份硬件模型。改完一行，可以立即重放相同的输入，找到第一个与预期不符的信号，再沿着源码位置查回去。
 
@@ -186,13 +187,41 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，编译器会在[第 4 行的除号](examples/blink/compare/Blink.xdl#L4)报 `E_DIV`，避免悄悄改变闪烁频率。
 
+<a name="comparison"></a>
+
+## 四种 HDL 实测：等待时间与硬件代价
+
+### 从构建到验完 256 步，要等多久？
+
+四种语言实现同一个 [9 位、两级流水的定点乘加器](experiments/stage94/README.md)。从发起构建到生成 SystemVerilog，再到同一个 Icarus 测试台验完 256 步，下表列出总耗时的**中位数（毫秒）**。
+
+| 操作 | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| 冷启动：从源码全量构建 | 10.547 | 2602.278 | 2469.705 | 16.580 |
+| 热启动：常驻进程改参 | 8.696 | 20.005 | 13.461 | — |
+| 对照：重启 CLI 改参 | 9.843 | — | — | 15.233 |
+
+冷启动测 7 轮，Scala 每轮重新编译。改参时交替切换 5 位和 9 位，各测 101 轮。热启动复用 XDL 的 `--session-v1` 或 Scala 的常驻 JVM，Chisel 仍调用 firtool。Veryl 每次新启 CLI，与第三行的 XDL 对照。破折号表示未测。
+
+### 生成的电路呢？
+
+同一款 iCE40 HX8K 上，9 位乘加的资源用量接近，五路仲裁器则体现了面积与时序的取舍。
+
+| 硬件指标 | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| 乘加器，LUT4 数 | 228 | 228 | 228 | 231 |
+| 仲裁器，LUT4 数 | 23 | 30 | 41 | 33 |
+| 仲裁器，估算频率（MHz） | 84.3–91.2 | 112.9–114.9 | 120.2–128.4 | 85.6–85.7 |
+
+这四份仲裁器实现中，XDL 用的 LUT4 最少，SpinalHDL 的估算频率最高。频率范围取自三个布局布线种子，只考虑同一时钟域内寄存器之间的建立时间。查看[开发版复评、P95 与原始数据](docs/hdl-review.md)和[六类电路的完整对照](docs/stage-94.md)。
+
 ## 接下来做什么
 
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。
 - **按类型算位宽**：用[签名常量、`const fn` 和 `$packed_width`](docs/compile-time.md)给[记录补齐到整字节](examples/compile_time/frame.xdl)。
 - **组工程**：用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 接入[厂商或自定义原语包](docs/stage-55.md)。这两类依赖都不会从源码旁自动加载。
 - **接入编辑器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划，用[源码映射](docs/rtl-readability.md)追踪生成的信号。
-- **查看实测**：[四语言同题对照](docs/stage-94.md) · [编译与仿真性能](docs/stage-100.md) · [大型工程与候选复核](docs/stage-103.md)。
+- **查看实测**：[编译与仿真性能](docs/stage-100.md) · [大型工程与候选复核](docs/stage-103.md)。
 
 ## 版本与使用范围
 

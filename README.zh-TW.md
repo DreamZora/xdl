@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">編譯與模擬</a> ·
+  <a href="#comparison">同題實測</a> ·
   <a href="docs/syntax.md">語法</a> ·
   <a href="stdlib/README.md">標準函式庫</a> ·
   <a href="examples/">範例</a> ·
@@ -28,7 +29,7 @@
 
 ## 為什麼要開發 XDL
 
-XDL 希望縮短工程師和 AI 從修改設計到驗證電路所需的時間。即使只改了 LED 的閃爍頻率，工程師也要能回答：**LED 在第幾個時脈正緣切換？產生的 RTL 對應到哪一行原始碼？**
+XDL 的目標是**讓工程師能直接讀懂硬體行為，讓 AI 能以低成本建構、修改、驗證和最佳化電路**。即使只改了 LED 的閃爍頻率，也要能回答：**LED 在第幾個時脈正緣切換？產生的 RTL 對應到哪一行原始碼？**
 
 XDL 借鏡 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 的做法，用參數描述一系列電路，讓設計者直接在 HDL 中寫明位元寬度、時脈觸發邊緣和狀態更新規則。編譯和模擬共用同一份硬體模型。改完一行，就能立刻用相同的輸入重跑模擬，找出第一個不符預期的訊號，再回頭查看對應的原始碼。
 
@@ -186,13 +187,41 @@ target/release/xdl examples/blink/compare/Blink.xdl \
 
 試著把測試指令中的 `12` 換成 `13`。這時半週期需要 3.25 個時脈週期，編譯器會在[第 4 行的除號](examples/blink/compare/Blink.xdl#L4)回報 `E_DIV`，避免取整後改變閃爍頻率。
 
+<a name="comparison"></a>
+
+## 四種 HDL 實測：等待時間與硬體成本
+
+### 從建置到驗完 256 步，要等多久？
+
+用四種語言實作同一個 [9 位元、兩級管線的定點乘加器](experiments/stage94/README.md)。從開始建置到產生 SystemVerilog，再到同一個 Icarus 測試平台驗完 256 步，下表列出總耗時的**中位數（毫秒）**。
+
+| 操作 | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| 冷啟動：從原始碼完整建置 | 10.547 | 2602.278 | 2469.705 | 16.580 |
+| 熱啟動：常駐程序變更參數 | 8.696 | 20.005 | 13.461 | — |
+| 對照：重啟 CLI 變更參數 | 9.843 | — | — | 15.233 |
+
+冷啟動測 7 輪，Scala 每輪重新編譯。變更參數時交替切換 5 位元和 9 位元，各測 101 輪。熱啟動沿用 XDL 的 `--session-v1` 或 Scala 的常駐 JVM，Chisel 仍會呼叫 firtool。Veryl 每次都重新啟動 CLI，與第三列的 XDL 比較。破折號表示未測。
+
+### 產生的電路呢？
+
+在同一款 iCE40 HX8K 上，9 位元乘加器的資源用量接近，五路仲裁器則呈現了面積與時序的取捨。
+
+| 硬體指標 | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| 乘加器，LUT4 數量 | 228 | 228 | 228 | 231 |
+| 仲裁器，LUT4 數量 | 23 | 30 | 41 | 33 |
+| 仲裁器，估計頻率（MHz） | 84.3–91.2 | 112.9–114.9 | 120.2–128.4 | 85.6–85.7 |
+
+在這四份仲裁器實作中，XDL 用的 LUT4 最少，SpinalHDL 的估計頻率最高。頻率範圍取自三個佈局繞線種子，只考慮同一時脈域內暫存器之間的建立時間。詳見[開發版評估、P95 與原始資料](docs/hdl-review.md)及[六類電路的完整比較](docs/stage-94.md)。
+
 ## 下一步
 
 - **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
 - **依型別計算位元寬度**：用[參數列常數、`const fn` 和 `$packed_width`](docs/compile-time.md)將[記錄補齊到整數個位元組](examples/compile_time/frame.xdl)。
 - **建立專案**：用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 載入[廠商或自訂的原語套件](docs/stage-55.md)。即使放在原始碼所在的目錄，這兩類相依項目也不會自動載入。
 - **整合編輯器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果和模擬計畫，透過[原始碼對照表](docs/rtl-readability.md)追蹤產生的訊號。
-- **查看實測結果**：[四種語言的同題比較](docs/stage-94.md) · [編譯與模擬效能](docs/stage-100.md) · [大型專案與候選版本驗證](docs/stage-103.md)。
+- **查看實測結果**：[編譯與模擬效能](docs/stage-100.md) · [大型專案與候選版本驗證](docs/stage-103.md)。
 
 ## 版本與使用範圍
 

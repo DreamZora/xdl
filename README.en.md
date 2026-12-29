@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#run-blink">Build and simulate</a> ·
+  <a href="#comparison">Benchmarks</a> ·
   <a href="docs/syntax.md">Language reference</a> ·
   <a href="stdlib/README.md">Standard library</a> ·
   <a href="examples/">Examples</a> ·
@@ -28,7 +29,7 @@
 
 ## Why XDL?
 
-XDL aims to shorten the time between an edit and a verified result for engineers and AI agents. Even a small change, like doubling an LED’s blink rate, raises two questions: **On which clock edge does the LED toggle? Which line of source produced that RTL?**
+We designed XDL so **engineers can see how the hardware behaves by reading the source, and AI agents can build, modify, verify and optimize circuits at low cost**. Even a small change, like doubling an LED’s blink rate, raises two questions: **On which clock edge does the LED toggle? Which line of source produced that RTL?**
 
 XDL borrows the idea of describing a family of circuits with parameters from [Chisel and SpinalHDL](docs/hdl-lessons.md). You specify widths, clock edges and state updates directly in the HDL. The compiler and simulator share one hardware model. After an edit, replay the same inputs, find the first signal that differs from what you expected, and trace it back to the source.
 
@@ -186,13 +187,41 @@ For a quick simulation, lower just the input clock parameter to 12 Hz. The blink
 
 Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. The compiler reports `E_DIV` at the [division operator on line 4](examples/blink/compare/Blink.xdl#L4) rather than silently changing the blink rate.
 
+<a name="comparison"></a>
+
+## Four HDLs: turnaround time and hardware cost
+
+### How long does it take to build and check 256 steps?
+
+Each implementation of the same [fixed-point multiply–accumulate unit](experiments/stage94/README.md) emits SystemVerilog for a common Icarus testbench. These are median end-to-end times in milliseconds for the **9-bit, two-stage** configuration.
+
+| Operation | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| Cold start: full build from source | 10.547 | 2602.278 | 2469.705 | 16.580 |
+| Warm: change parameters in a resident process | 8.696 | 20.005 | 13.461 | — |
+| Control: change parameters with a fresh CLI | 9.843 | — | — | 15.233 |
+
+Each of the 7 cold runs recompiles Scala from source. Parameter changes alternate between 5 and 9 bits, with 101 runs per configuration. Warm runs reuse XDL’s `--session-v1` or a resident JVM. Chisel still invokes firtool. Veryl starts a new CLI each time, so compare it with XDL in the last row. A dash means that path was not measured.
+
+### What about the hardware?
+
+The 9-bit implementations use similar resources on an iCE40 HX8K. A five-way arbiter shows a trade-off between area and timing.
+
+| Hardware metric | XDL | Chisel | SpinalHDL | Veryl |
+| --- | ---: | ---: | ---: | ---: |
+| Multiply–accumulate, LUT4s | 228 | 228 | 228 | 231 |
+| Arbiter, LUT4s | 23 | 30 | 41 | 33 |
+| Arbiter, estimated frequency (MHz) | 84.3–91.2 | 112.9–114.9 | 120.2–128.4 | 85.6–85.7 |
+
+Of these four arbiter implementations, XDL used the fewest LUT4s and SpinalHDL had the highest estimated clock frequency. The ranges span three place-and-route seeds and reflect only setup timing between registers in the same clock domain. See the [development build review, P95 and raw samples](docs/hdl-review.md) and [all six circuit comparisons](docs/stage-94.md).
+
 ## Where to go next
 
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
 - **Size a packed record:** Use [derived constants, `const fn` and `$packed_width`](docs/compile-time.md) to [pad a record to a byte boundary](examples/compile_time/frame.xdl).
 - **Build a project:** Pass [source library](docs/logical-libraries.md) roots with `--library-root` and [vendor or custom primitive packages](docs/stage-55.md) with `--extension`. XDL does not automatically search beside your source files.
 - **Connect an editor or AI agent:** Reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作). Follow generated signals back to the design with [source maps](docs/rtl-readability.md).
-- **Explore the results:** [Four languages on the same tasks](docs/stage-94.md) · [Compiler and simulator performance](docs/stage-100.md) · [System tests and candidate review](docs/stage-103.md).
+- **Explore the results:** [Compiler and simulator performance](docs/stage-100.md) · [System tests and candidate review](docs/stage-103.md).
 
 ## Versions and access
 
