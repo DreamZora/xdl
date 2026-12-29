@@ -5,8 +5,8 @@ module BlockFold[N: pos = 3, W: pos = 4, LAYOUT: pos = 1,
                  const SLOT = slot_bits(W, TAG, tagged(LAYOUT))](
     sink src: Block, in mode: Mode, source dst: Reply
 ) where N <= 16 where LAYOUT <= 2 {
-    const fn slot_bits(width: pos, channel: nat, numbered: bool) -> pos {
-        let bytes = $ceil_div(width + channel, 8)
+    const fn slot_bits(width: pos, tag_bits: nat, numbered: bool) -> pos {
+        let bytes = $ceil_div(width + tag_bits, 8)
         return numbered ? bytes * 8 : width
     }
     const fn tagged(layout: pos) -> bool {
