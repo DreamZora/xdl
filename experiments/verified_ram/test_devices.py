@@ -17,6 +17,10 @@ class Models(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different compiler"):
             audit(self.record, "0"*64)
 
+    def test_patched_release_satisfies_same_contract(self):
+        audit(load(HERE / "results-1.0.1.json"),
+              "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f", version="1.0.1")
+
     def test_missing_pin_and_blackbox_guard(self):
         routed = self.record["dual"]["routed"]
         routed["active"]["SB_IO"] -= 1
