@@ -5,7 +5,15 @@ from urllib.request import urlopen
 from ..stage72 import digest, require
 from ..stage84bom import output
 
-PACKAGE = "xdl-1.0.0-linux-x86_64-materials.tar.gz"
+VERSIONS = ("1.0.0", "1.0.1")
+
+
+def package_name(version):
+    require(version in VERSIONS, "unsupported materials version")
+    return f"xdl-{version}-linux-x86_64-materials.tar.gz"
+
+
+PACKAGE = package_name("1.0.0")
 BASE = "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/"
 LIBC = "2.43-2ubuntu2.9"
 SOURCES = {

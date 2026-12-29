@@ -15,12 +15,13 @@ from ..stage18.source import cargo, revision
 from ..stage72 import TARGET, archive, digest, encode, read_members, require
 from ..stage84bom import inventory, output
 from ..stage84bom.link import artifacts, native, sections
-from . import BASE, LIBC, PACKAGE, glibc_files, safe, sysroot
+from . import BASE, LIBC, VERSIONS, glibc_files, package_name, safe, sysroot
+from .review import check_release
 
 HERE = Path(__file__).resolve().parent
 
 
-def rebuild(work, tree, expected):
+def rebuild(work, tree, expected, version):
     from ..stage18.__main__ import static_flags
     driver = tree / "bin/cc"
     driver.parent.mkdir()
@@ -30,7 +31,7 @@ def rebuild(work, tree, expected):
                PATH=f'{driver.parent}:{os.environ["PATH"]}', XDL_SYSROOT=str(sysroot()),
                XDL_MAP=str(work / "link.map"), XDL_OBJECTS=str(work / "objects"))
     env.pop("CARGO_ENCODED_RUSTFLAGS", None)
-    env["RUSTFLAGS"] = static_flags(tree, "1.0.0")
+    env["RUSTFLAGS"] = static_flags(tree, version)
     with (work / "cargo.jsonl").open("xb") as log:
         subprocess.run(["cargo", "build", "--offline", "--locked", "--release", "--bin", "xdl",
                         "--target", TARGET, "-j2", "--message-format=json"],
@@ -93,7 +94,7 @@ def link(work, tree, dependencies, entries, notices):
                 cargo={k: dict(v, artifacts=sorted(roles[k])) for k, v in dependencies.items()})
 
 
-def companion(work, rev, compiler, cache, tree, entries):
+def companion(work, rev, compiler, cache, tree, entries, version):
     dependencies = json.loads((compiler.parent / "dependencies.json").read_bytes())
     notices = {}
     links = link(work, tree, dependencies, entries, notices)
@@ -101,7 +102,8 @@ def companion(work, rev, compiler, cache, tree, entries):
     entries.update(glibc_files(cache))
     for name in ("README.md", "relink.py"):
         entries[name] = (HERE / name).read_bytes()
-    report = dict(schema=1, version="1.0.0", revision=rev, target=TARGET, compiler=digest(compiler.read_bytes()),
+    entries["README.md"] = entries["README.md"].replace(b"XDL 1.0.0 ", f"XDL {version} ".encode(), 1)
+    report = dict(schema=1, version=version, revision=rev, target=TARGET, compiler=digest(compiler.read_bytes()),
                   glibc_source=BASE, link=links, files={k: digest(v) for k, v in entries.items()})
     entries["inventory.json"] = encode(report)
     safe(entries)
@@ -115,10 +117,15 @@ def companion(work, rev, compiler, cache, tree, entries):
     return blob, report
 
 
-def build(rev, compiler, out, cache):
-    require(revision(rev) == rev and cargo(rev)["package"]["version"] == "1.0.0", "unfrozen version")
+def build(rev, compiler, out, cache, *, version="1.0.0"):
+    package = package_name(version)
+    require(revision(rev) == rev and cargo(rev)["package"]["version"] == version, "unfrozen version")
     original = compiler.read_bytes()
     safe({"xdl": original})
+    release = json.loads((compiler.parent / "release.json").read_bytes())
+    check_release(release, rev, version)
+    for key in ("xdl", "dependencies.json", "RIGHTS.md"):
+        require(digest((compiler.parent / key).read_bytes()) == release["sha256"][key], key)
     out.mkdir(parents=True)
     with TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)
@@ -129,21 +136,23 @@ def build(rev, compiler, out, cache):
             tar.extractall(tree, filter="data")
         files = {"source/" + str(p.relative_to(tree)): p.read_bytes()
                  for p in tree.rglob("*") if p.is_file()}
-        rebuild(work, tree, original)
-        blob, report = companion(work, rev, compiler, cache, tree, files)
+        require(digest(files["source/RIGHTS.md"]) == release["sha256"]["RIGHTS.md"], "rights differ")
+        rebuild(work, tree, original, version)
+        blob, report = companion(work, rev, compiler, cache, tree, files, version)
         require(compiler.read_bytes() == original, "compiler changed")
     (out / "inventory.json").write_bytes(encode(report))
-    (out / PACKAGE).write_bytes(blob)
+    (out / package).write_bytes(blob)
     return dict(revision=rev, compiler=digest(original), archive=digest(blob),
                 inventory=digest(encode(report)), files=len(files), relinked=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", choices=VERSIONS, default="1.0.0")
     cli.add_argument("--revision", required=True)
     cli.add_argument("--compiler", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--glibc", type=Path, help="read pinned Ubuntu sources locally instead of downloading")
     args = cli.parse_args()
-    result = build(args.revision, args.compiler.resolve(), args.out.resolve(), args.glibc)
+    result = build(args.revision, args.compiler.resolve(), args.out.resolve(), args.glibc, version=args.version)
     print(encode(result).decode(), end="")
