@@ -38,3 +38,29 @@ python3 -m experiments.integration.replay.report "$work" --controls
 python3 -m experiments.integration.replay "$@" --time
 python3 -m experiments.integration.replay.report "$work"
 ```
+
+## 发布配置变更后的独立验证
+
+`61333101` 修改发布构建选项。两版分目录归档，旧程序与原判仍保留。更换程序后从头复核控制和计时，采集前登记的输入、轮次、首请求两种发送方式及每项阈值全部沿用。以下离线入口选择新程序，去掉 `--production` 即复核原程序。`diagnose` 是事后分布核对，分别排序并给出实际第 97 位轮次，另给出逐轮配对变化和同版波动，均不改原判。
+
+```sh
+python3 -m experiments.integration.replay.report --production --controls
+python3 -m experiments.integration.replay.report --production
+python3 -m experiments.integration.replay.diagnose --production
+```
+
+重新采集时用同一 Rust 环境与 readelf 核对 [production.json](../production.json) 中的实际程序。重新构建见[统一入口](../README.md)。保留初版实包和 LLVM 对照，R 与 B 使用 `target/production` 中独立构建的两份程序。
+
+```sh
+work=target/production-replay-repeat
+mkdir "$work"
+set -- "$work" --production --programs target/p83build/one/dist/kit/xdl \
+    target/production/A/target/x86_64-unknown-linux-gnu/release/xdl \
+    target/production/B/target/x86_64-unknown-linux-gnu/release/xdl \
+    target/p83build/one/jit/release/xdl
+python3 -m experiments.integration.replay "$@" --controls
+python3 -m experiments.integration.replay.report "$work" --production --controls
+# 确认控制通过且符合采集前登记的窗口条件后执行
+python3 -m experiments.integration.replay "$@" --time
+python3 -m experiments.integration.replay.report "$work" --production
+```

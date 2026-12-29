@@ -1,4 +1,5 @@
 """Explain the original first-request tails without changing either decision."""
+import argparse
 from itertools import product
 from statistics import median
 
@@ -7,7 +8,7 @@ from ...stage74 import digest
 from ...stage83legacy import read
 from ...stage87decode.report import trial
 from ...stage87mixed.__main__ import CASES, LABELS, ROUNDS
-from . import CPUS, HERE
+from . import CPUS, archive
 from .report import report
 
 
@@ -45,8 +46,11 @@ def diagnose(data, result):
 
 
 if __name__ == "__main__":
-    path = HERE / "samples.json.gz"
-    result = report()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--production", action="store_true")
+    args = cli.parse_args()
+    path = archive(args.production) / "samples.json.gz"
+    result = report(production=args.production)
     data = read(path)
     require(digest(path) == result["sample_sha256"], "different samples")
     print(encode(diagnose(data, result)).decode(), end="")

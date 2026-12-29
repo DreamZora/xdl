@@ -14,7 +14,8 @@ from ...stage87counter.__main__ import child, exchange, stats
 from ...stage87mixed import __main__ as mixed
 from ...stage87paired import controls
 from ...stage87startup.__main__ import ready
-from . import BUILD, CPUS, MODES, paired
+from ..build import identity
+from . import CPUS, MODES, paired, receipt
 from .report import PRIOR, REFERENCE, identities, review_controls
 
 
@@ -77,19 +78,19 @@ def prepare(programs, root, data):
     return tasks
 
 
-def collect(programs, controls_path):
-    require(not review_controls(read(controls_path))["risks"], "extra binding peak")
+def collect(programs, controls_path, production):
+    require(not review_controls(read(controls_path), production)["risks"], "extra binding peak")
     mask = os.sched_getaffinity(0)
     require(set(CPUS) <= mask and platform.machine() == "x86_64" and
             platform.system() == "Linux", "need Linux x86-64 with both CPUs")
     reference = digest(PRIOR / "samples.json.gz")
     require(reference == REFERENCE, "changed 87f")
-    data = dict(tools=identities(), python=platform.python_version(), kernel=platform.release(),
+    data = dict(tools=identities(production), python=platform.python_version(), kernel=platform.release(),
                 controls={}, inputs={}, timed={}, loads={k: {} for k in MODES}, intervals={}, samples=[])
     with TemporaryDirectory() as temp:
         root = Path(temp)
         tasks = prepare(programs, root, data)
-        gate = data["gate"] = dict(controls=digest(controls_path), build=digest(BUILD),
+        gate = data["gate"] = dict(controls=digest(controls_path), build=digest(receipt(production)),
                                    reference=reference, load1=os.getloadavg()[0], time_ns=time_ns())
         require(0 <= gate["load1"] < 12, "load before first window")
         try:
@@ -115,13 +116,18 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("--programs", type=Path, nargs=4, metavar=("A", "R", "B", "LLVM"), required=True)
+    cli.add_argument("--production", action="store_true")
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--controls", action="store_true")
     mode.add_argument("--time", action="store_true")
     args = cli.parse_args()
     programs = dict(zip(("base", "repeat", "fast", "llvm"),
                         (p.resolve() for p in args.programs), strict=True))
-    expected = identities()
+    expected = identities(args.production)
+    if args.production:
+        # The common builder audits both complete trees and the static ELF files.
+        root = programs["fast"].parents[4]
+        require(identity(root, production=True) == read(receipt(True)), "revised build")
     require(not programs["base"].samefile(programs["repeat"]), "need independent rebuild")
 
     def check():
@@ -135,12 +141,12 @@ def main():
         data = controls.collect(programs, expected_tools=expected)
         mixed.collect(programs, None, expected_tools=expected)
     else:
-        data = collect(programs, boundaries)
+        data = collect(programs, boundaries, args.production)
     check()
     with out.open("xb") as stream:
         stream.write(gzip.compress(encoded(data), mtime=0))
     if args.controls:
-        print("Extra peak risks", review_controls(read(out))["risks"])
+        print("Extra peak risks", review_controls(read(out), args.production)["risks"])
     else:
         print(len(data["samples"]), "processes")
 
