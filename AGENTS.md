@@ -52,17 +52,17 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-当前开发版按[第 113 至 124 阶段](docs/roadmap.md#第-113-至-124-阶段)验收。跨阶段改动复用[六类电路和独立运行](experiments/iteration/README.md#同一程序的合并验收)、[三类整机](experiments/iteration/systems/README.md)的入口。不要按程序显示的版本号替代候选修订。
+当前开发版从[第 125 至 136 阶段](docs/roadmap.md#第-125-至-136-阶段)查实施进度与[无 Python 迁移范围](docs/python-independence.md)。跨阶段改动复用[六类电路和独立运行](experiments/iteration/README.md#同一程序的合并验收)、[三类整机](experiments/iteration/systems/README.md)的入口。不要按程序显示的版本号替代候选修订。
 
 - **数值与布局。** 补码比较用 [`sint[W]`](docs/stage-104.md)，两个 `uint` 的 `smul` 仍返回 `uint`。修改类型时跑 `cargo test --locked --test signed_words` 和 `python3 -m unittest experiments.stage104tools.test_signed`，检查[混合版本 IR](docs/stage-104-tools.md)中每个定义的实际类型。运行期定长数据用[具名数组](docs/stage-114.md)，配置用[编译期列表](docs/stage-121.md)，复用载荷用[显式类型形参](docs/stage-115.md)。改动时运行 `cargo test --locked --test arrays --test payload_types --test const_lists --test interface_connect`。
-- **接口与验证。** 同构端点用 [`connect`](docs/stage-116.md)；另用[接线检查](docs/stage-106.md)验来源，用[属性工具](docs/stage-118.md)核对历史、稳定性与事务顺序。不要把期限通过当作每笔都已交付。内部探针注明实际仿真器。
+- **接口与验证。** 同构端点用 [`connect`](docs/stage-116.md)，用[具名字段](docs/stage-125.md)保留正反向载荷身份。改接口时跑 `cargo test --locked --test interface_payloads --test interface_connect`；另用[接线检查](docs/stage-106.md)验来源，用[属性工具](docs/stage-118.md)核对历史、稳定性与事务顺序。不要把期限通过当作每笔都已交付。内部探针注明实际仿真器。
 - **比较修改。** 用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 核对声明状态、接线和路径。区分逻辑估算、实际综合和物理时序，固定延迟不明时保留未知。改差异或编辑器时跑 `cargo test --locked --test diff_cli --test diff_paths`，再用 `XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest experiments.stage124.test_impact experiments.stage124.language.test_language` 验未保存编辑和撤销。
-- **外部工程。** 用 [`xdl_tools rtl_ip`](docs/stage-120.md) 复核受信 RTL 的端口及实际行为，[寄存器表](docs/stage-123.md)改动要一起核对生成的软件访问与硬件副作用。可选工具不得成为普通工程的运行前提。
+- **外部工程。** 用 [`xdl_tools rtl_ip`](docs/stage-120.md) 复核受信 RTL 的端口及实际行为，[寄存器表](docs/stage-123.md)改动要一起核对生成的软件访问与硬件副作用。这些是尚待原生迁移的旧入口，不能作为新功能的唯一实现。
 - **仿真与时序。** [长轨迹](docs/stage-111.md)分别比较首次计划、重复回放和含 I/O 的等待，不按单个工程自动切换引擎。改 [RAM 包](docs/stage-112.md)要兼容单模块和混合层次 IR，核对锁、实际写沿与位流，区分内部建立估计和完整时序签核。
 
 [编译期计算](docs/compile-time.md)用 `/` 精确整除，取整用 `$floor_div`、`$ceil_div`。用 `$uint_bits(n)` 求非负整数的最小无符号宽度，`$packed_width(T)` 查类型布局。派生尺寸写在参数列表末尾的 `const`，不对外开放覆盖。同一规则有不同实参时用模块内 `const fn`，不把硬件 `fn` 当作常量函数。方法、名称和类型不跨模块隐式共享。改动时运行 `cargo test --locked --test constant_math --test constant_sessions --test derived_parameters --test const_functions --test packed_width`，核对热编辑后的实际参数、源码位置、预算与四种输出。
 
-[第 103 阶段本地候选](docs/stage-103.md)与[私有发行版 1.0.1](docs/1.0.1.md)的程序版本号相同。用包内修订和[签收记录](docs/stage-103-delivery.md)区分。升级或回退按[迁移指南](docs/stage-103-delivery-upgrade.md)一起切换调用方、库根和锁。改正式组件先运行 `python3 -m xdl_tools catalog check --std --compiler target/release/xdl`，再用新根跑[调用与硬件复验](docs/stdlib-plan.md#如何从清单选到可用实现)。历史用例使用各自冻结的源码和目录，不能把旧结果当成新根的验收。
+[第 103 阶段本地候选](docs/stage-103.md)与[私有发行版 1.0.1](docs/1.0.1.md)的程序版本号相同。用包内修订和[签收记录](docs/stage-103-delivery.md)区分。升级或回退按[迁移指南](docs/stage-103-delivery-upgrade.md)一起切换调用方、库根和锁。改正式组件先运行 [`target/release/xdl catalog check --std --library-root stdlib`](docs/native-catalog.md)，再用新根跑[调用与硬件复验](docs/stdlib-plan.md#如何从清单选到可用实现)。历史用例使用各自冻结的源码和目录，不能把旧结果当成新根的验收。
 
 做[工程预览与候选验收](docs/release-checklist.md)时按[分层检查](experiments/stage77/README.md)核对解包后实际执行的程序摘要。跨构建、历史归档、受控拒绝和可选环境的结果分别报告。改绑定位置时同时验证逻辑 connections 和物理 bound_connections。做大规模回放和计时前注意其他并发构建，保留超时与相同预算的复跑。
 
