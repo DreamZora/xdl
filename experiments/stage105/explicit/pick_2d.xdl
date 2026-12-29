@@ -1,0 +1,23 @@
+module pick_2d[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit
+) {
+    for r in R {
+        for c in C {
+            let lane[r][c] = slice(words, (r*C + c + 1)*W - 1, (r*C + c)*W)
+            if c == 0 {
+                let chosen[r][c]: uint[W] = col == c ? lane[r][c] : 0
+            } else {
+                let chosen[r][c] = col == c ? lane[r][c] : chosen[r][c - 1]
+            }
+        }
+        if r == 0 {
+            let result[r]: uint[W] = row == r ? chosen[r][C - 1] : 0
+        } else {
+            let result[r] = row == r ? chosen[r][C - 1] : result[r - 1]
+        }
+    }
+    drive value = result[R - 1]
+    drive valid = (row <= R - 1) & (col <= C - 1)
+}

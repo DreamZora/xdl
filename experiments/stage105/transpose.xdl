@@ -1,0 +1,25 @@
+// Reorder R rows of C words into C rows of R words without a run-time selector.
+module transpose[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W], out columns: uint[R * C * W]
+) {
+    for r in R {
+        for c in C {
+            let lane[r][c] = slice(words, (r*C + c + 1)*W - 1, (r*C + c)*W)
+        }
+    }
+    for c in C {
+        for r in R {
+            if r == 0 {
+                let column[c][r] = lane[r][c]
+            } else {
+                let column[c][r] = cat(lane[r][c], column[c][r - 1])
+            }
+        }
+        if c == 0 {
+            let acc[c] = column[c][R - 1]
+        } else {
+            let acc[c] = cat(column[c][R - 1], acc[c - 1])
+        }
+    }
+    drive columns = acc[C - 1]
+}

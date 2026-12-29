@@ -1,0 +1,13 @@
+import std.coding
+
+// Row-major, word (0, 0) at the low end. Check axes before combining validity.
+module pick_2d[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit
+) {
+    inst stripe = coding.mux[N = R, W = C * W](words = words, index = row)
+    inst lane = coding.mux[N = C, W = W](words = stripe.data_out, index = col)
+    drive value = lane.data_out
+    drive valid = stripe.valid & lane.valid
+}

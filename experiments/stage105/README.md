@@ -1,0 +1,18 @@
+# 第 105 阶段：定长二维视图
+
+以普通 XDL 表达紧排的定长向量，不跨模块共享声明。行优先，坐标 `(r,c)` 的第 `b` 位来自 `words[(r*C+c)*W+b]`。这个下标是数学记号，源码中静态读写用 `slice` 与 `cat`。R、C、W 都是正整数；R=1 即一个定长向量。所有模块均为组合电路，无额外状态、背压或周期。
+
+- [pick_2d](pick_2d.xdl) 先按行选整条，再按列选字。分别用最小无符号位宽编码行和列（至少一位），任一维越界时 `valid=0, value=0`，有效零为 `valid=1, value=0`。禁止仅按 `r*C+c` 判断越界：例如 C=5 的 (0,5) 不得读出 (1,0)。对照[静态枚举](explicit/pick_2d.xdl)和[两个动态位段](range/pick_2d.xdl)。
+- [transpose](transpose.xdl) 将每个字重排到 `columns[(c*R+r)*W+b]`，字内位序不变。只需要重排时无需实例化选择器。运行时选列或归约时，可按 R 个字为一组继续处理。
+- 在父模块内用 `inst cell = pick_2d[R = R, C = C, W = W](words = words, row = row, col = col)`，接 `cell.value` 与 `cell.valid`。命令行显式加 `--lib experiments/stage105/pick_2d.xdl --library-root stdlib`。只用转置时只需 `--lib experiments/stage105/transpose.xdl`。
+
+从仓库根直接试用。下例 2×3 个二位字，低地址起依次是 0、1、2、3、0、0。输入沿用字的十进制位型：
+
+```sh
+target/release/xdl experiments/stage105/pick_2d.xdl --library-root stdlib \
+  -P R=2 -P C=3 -P W=2 --sim - <<'JSON'
+{"inputs":{"words":228,"row":1,"col":0},"expect":{"value":3,"valid":1}}
+{"inputs":{"words":228,"row":0,"col":3},"expect":{"value":0,"valid":0}}
+{"inputs":{"words":228,"row":0,"col":0},"expect":{"value":0,"valid":1}}
+JSON
+```

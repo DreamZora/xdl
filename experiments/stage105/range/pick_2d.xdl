@@ -1,0 +1,19 @@
+import std.bits as bit_ops
+
+module pick_2d[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit
+) {
+    const STRIDE = C * W
+    const KR = $uint_bits(R - 1) + $uint_bits(STRIDE)
+    const KC = $uint_bits(C - 1) + $uint_bits(W)
+    let stride: uint[$uint_bits(STRIDE)] = STRIDE
+    let width: uint[$uint_bits(W)] = W
+    inst stripe = bit_ops.select_range[W = R * STRIDE, N = STRIDE, K = KR](
+        data = words, offset = umul(row, stride))
+    inst lane = bit_ops.select_range[W = STRIDE, N = W, K = KC](
+        data = stripe.value, offset = umul(col, width))
+    drive value = lane.value
+    drive valid = stripe.valid & lane.valid
+}
