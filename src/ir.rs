@@ -304,6 +304,11 @@ pub struct Layout {
 #[cfg(feature = "named-data")]
 #[derive(Debug, PartialEq, Eq)]
 pub enum LayoutBody {
+    /// Row-major, last axis varies fastest, zero coordinates at the LSB.
+    Array {
+        shape: Vec<usize>,
+        element: Type,
+    },
     Enum(Vec<String>),
     Struct(Vec<Field>),
 }

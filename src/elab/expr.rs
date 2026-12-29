@@ -450,6 +450,10 @@ impl Builder {
             }
             #[cfg(feature = "pure-functions")]
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            ("in_bounds", [source, indices @ ..]) => {
+                self.array_access(source, indices, true, at)?
+            }
             ("as_sint" | "as_uint", [x]) => {
                 let value = self.expr(x, None)?.node(x.at)?;
                 let out = match (name, self.design.nodes[value].ty) {

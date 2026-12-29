@@ -1,0 +1,13 @@
+import std.coding
+module temperature[N: pos = 5, W: pos = 4](
+    in samples: uint[N * W], in installed: uint[N], in probe: uint[$uint_bits(N - 1)],
+    out present: bit, out reading: sint[W], out alarm: bit
+) {
+    inst bank = coding.mux[N = N, W = W](words = samples, index = probe)
+    inst enabled = coding.mux[N = N, W = 1](words = installed, index = probe)
+    let used = bit_at(enabled.data_out, 0)
+    let sample = as_sint(bank.data_out)
+    drive present = used
+    drive reading = sample
+    drive alarm = used & (sample < 0)
+}

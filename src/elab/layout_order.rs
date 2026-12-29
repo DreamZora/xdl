@@ -67,9 +67,12 @@ mod named {
             || m.constraints.iter().any(query)
             || m.ports.iter().any(|p| width(&p.ty))
             || m.data.iter().any(|t| {
-                t.fields
-                    .iter()
-                    .any(|(_, ty)| ty.as_ref().is_some_and(width))
+                t.array
+                    .as_ref()
+                    .is_some_and(|a| a.shape.iter().any(query) || width(&a.element))
+                    || t.fields
+                        .iter()
+                        .any(|(_, ty)| ty.as_ref().is_some_and(width))
             })
     }
 
@@ -118,6 +121,14 @@ mod named {
             match item {
                 Item::Constant((_, e)) => references(e, &mut reference),
                 Item::Layout(decl) => {
+                    if let Some(array) = &decl.array {
+                        for extent in &array.shape {
+                            references(extent, &mut reference);
+                        }
+                        if let Ty::Uint(w) | Ty::Sint(w) = &array.element {
+                            references(w, &mut reference);
+                        }
+                    }
                     for (_, field) in &decl.fields {
                         match field {
                             Some(Ty::Named(n)) => reference(&n.text, n.at, false),

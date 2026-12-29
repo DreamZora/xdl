@@ -1,4 +1,6 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+mod array;
 mod channels;
 mod clocks;
 pub(crate) mod constant;
