@@ -48,6 +48,8 @@ fn checked(v: uint[W], op: Mode) -> Result {
 
 至少一个具名且有类型的形参。按位置传实参。函数体可以用参数、常量、局部类型、局部 `let` 和其他无递归调用，最后返回一个值。禁止捕获模块端口、寄存器或实例，不能改变状态。定义即检查，调用在当前时钟域展开。函数复用源码，多处调用可能复制组合逻辑。输出类型不会反向消除所有位宽歧义。给条件增量先写 `let delta: uint[W] = ok ? 1 : 0`，再写 `return v +% delta`。避免把加法和选择器的先后关系留给综合器猜测。
 
+读取函数返回的记录字段，先用 `let r = checked(v, op)` 绑定结果，再写 `r.value`。1.0.1 不接受 `checked(v, op).value`。参见[有嵌套记录的完整例子](../experiments/stage91/types/Fold.xdl)。
+
 ### 静态生成和索引
 
 ```xdl
@@ -63,7 +65,9 @@ for i in N {
 
 `for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 用两个编译期自然数作比较，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中生成的是 `let`、`inst` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../experiments/stdlib/native/README.md)。
 
-索引为编译期自然数。集合不提供运行期寻址，动态选位用 `bit_at`，有状态存储见[RAM 和 FIFO](storage.md)。生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
+生成集合的索引和 `bit_at(x, i)` 的下标都必须在展开时确定。对 `uint[W]` 信号 x 按硬件输入 k 动态选位，用 `bit_at(shr(x, k), 0)`。已知的 k 达到或超过 W 时结果为零。要区分越界与选中零位，需另给有效信号，见[实测边界](stage-91-types.md)与[实验库的 XWindow](../experiments/stdlib/std/XWindow.xdl)。有状态存储见[RAM 和 FIFO](storage.md)。
+
+生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
 
 ### 方向接口
 
