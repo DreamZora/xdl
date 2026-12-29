@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    trace => "Trace bit dependencies through hierarchy and adjacent samples",
 }
