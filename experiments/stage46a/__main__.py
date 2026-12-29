@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from ..axi_lite.replay import simulation
 from ..baselines.runner import check_fault
 from ..rtl_map.audit import require
@@ -103,7 +104,7 @@ def main():
     if args.quick and args.compare:
         parser.error("--compare requires the hardware checks")
     binary = args.compiler.resolve(strict=True)
-    report = dict(compiler=digest(binary), library={str(p): digest(ROOT / p) for p in FILES})
+    report = dict(compiler=digest(binary), library={str(p): digest(v1_source(p)) for p in FILES})
     orc = args.orc.resolve(strict=True) if args.orc else None
     if orc:
         report["orc"] = digest(orc)

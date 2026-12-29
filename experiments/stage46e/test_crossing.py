@@ -3,9 +3,9 @@ import hashlib
 import json
 import unittest
 
+from experiments.legacy_release import source as v1_source
 from ..stage7d.measure import digest
 from ..stage8c import FORMATS
-from ..syntax.verify_rtl import ROOT
 from . import CASES, FILES, HERE
 from .__main__ import FAULTS, mistakes
 from .oracle import Calendar
@@ -84,7 +84,7 @@ class CrossingTests(unittest.TestCase):
                 source = (HERE if mode == "library" else HERE/"reference")/(c.name+".xdl")
                 sources = {source.name: digest(source)}
                 if mode == "library":
-                    sources.update({str(p): digest(ROOT/p) for p in FILES})
+                    sources.update({str(p): digest(v1_source(p)) for p in FILES})
                 self.assertEqual(build["sources"], sources)
                 self.assertEqual(set(build["outputs"]), set(FORMATS))
                 self.assertEqual(len(build["paths"]), 4 if mode == "library" else 1)

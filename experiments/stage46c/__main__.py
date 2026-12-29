@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from experiments.legacy_release import source as v1_source
 from ..baselines.runner import FORMATS, check_fault, hardware
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
@@ -16,7 +17,6 @@ from ..stage7d.edits import finish, launch
 from ..stage7d.measure import digest, version
 from ..stage13.hardware import logic
 from ..stage22.project import definition, refusal
-from ..syntax.verify_rtl import ROOT
 from .cases import DEFAULTS, plans
 
 LIB = Path("stdlib/std")
@@ -149,7 +149,7 @@ def trial(work, binary, orc, quick, case, variant):
     fault = None
     if variant == "fault":
         old, new, fault = FAULTS[case.key]
-        (work / path).write_text(edit((ROOT / path).read_text(), old, new))
+        (work / path).write_text(edit(v1_source(path).read_text(), old, new))
     outputs = audit(work, cmd, case, variant)
     results = {}
     for engine, executable in (("interpreter", binary), ("orc", orc)):
@@ -172,7 +172,7 @@ def trial(work, binary, orc, quick, case, variant):
                         f"{case.key} {variant} {target} unexpected state bits {cost}")
             results["hardware"][target] = "detected" if fault else cost
     if fault:
-        (work / path).write_bytes((ROOT / path).read_bytes())
+        (work / path).write_bytes(v1_source(path).read_bytes())
         simulate(work, cmd, case, "interpreter", None)
     return results
 
@@ -246,7 +246,7 @@ def run(binary, orc, quick):
         work = Path(tmp)
         for path in files():
             (work / path).parent.mkdir(parents=True, exist_ok=True)
-            (work / path).write_bytes((ROOT / path).read_bytes())
+            (work / path).write_bytes(v1_source(path).read_bytes())
             report["sources"][str(path)] = digest(work / path)
         report["refusals"] = boundaries(work, binary)
         for case in plans():
@@ -262,7 +262,7 @@ def run(binary, orc, quick):
                 record["session"] = session(work, binary, case)
             report["cases"][case.key] = record
     require(report["compiler"] == digest(binary) and (not orc or report["orc"] == digest(orc))
-            and report["sources"] == {str(p): digest(ROOT / p) for p in files()},
+            and report["sources"] == {str(p): digest(v1_source(p)) for p in files()},
             "compiler or design sources changed during the run")
     return report
 

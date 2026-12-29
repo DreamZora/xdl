@@ -1,6 +1,7 @@
 """Generate controls by selecting the blocks of two existing FIRs."""
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
 from ..stage5.runner import edit
 from ..syntax.verify_rtl import ROOT
 
@@ -12,7 +13,7 @@ ENTRY = (PRIOR / "multiply.xdl").read_text()
 MUL = (ROOT / "examples/mac/Mul8.xdl").read_text()
 WIRED = (HERE / "Mul8.xdl").read_text()
 DOUBLE = WIRED[:WIRED.index("    let x1")] + MUL[MUL.index("    let x1"):]
-LIB = ROOT / "stdlib"
+LIB = V1 / "stdlib"
 CASES = ("old", "M", "ME", "MR", "MN", "MER", "MEN", "MRN", "MERN", "double", "wired")
 FULL = ("old", "MERN", "wired")
 

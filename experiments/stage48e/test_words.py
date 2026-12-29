@@ -3,9 +3,9 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
+from experiments.legacy_release import ROOT as V1
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
-from ..syntax.verify_rtl import ROOT
 from . import cases, dispatch, rotations, windows
 from .runner import FAULTS, FORMATS, HERE, LIB, MEMBERS, jobs
 
@@ -72,7 +72,7 @@ class Words(TestCase):
                 continue
             self.assertIsNone(row["first"])
             if tag == "prior":
-                paths = [ROOT/"stdlib/std/XShift.xdl"]
+                paths = [V1/"stdlib/std/XShift.xdl"]
             elif tag == "explicit":
                 paths = [HERE/"explicit"/(case.name+".xdl")]
             elif case.name in MEMBERS:

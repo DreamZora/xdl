@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
@@ -12,7 +13,7 @@ from ..stage7d.measure import digest, version
 from ..stage8b.simulation.runner import events
 from ..stage8b.simulation.trace import samples
 from ..stage8b.storage.oracle import Case as Ram
-from . import CASES, HERE, LIB, LINE, ROOT
+from . import CASES, HERE, LIB, LINE
 from .hardware import verify
 from .oracle import generate
 from .project import export, invalid, prepare
@@ -87,14 +88,14 @@ def components(compiler):
         for c in CASES:
             for width, depth in ((1, 1), (8, 3), (17, 8)):
                 ram = Ram(c.mode, width, depth)
-                cmd = [compiler, ROOT/LIB/(c.member+".xdl"), "-P", f"W={width}", "-P", f"D={depth}"]
+                cmd = [compiler, V1/LIB/(c.member+".xdl"), "-P", f"W={width}", "-P", f"D={depth}"]
                 rows = ram.rows()
                 events(work, cmd, rows, ram.ports[1])
                 cases[ram.name] = len(rows)
         checked = 0
         for low in range(1, 9):
             for high in range(1, 9):
-                cmd = [compiler, ROOT/LIB/"XBankSplit.xdl", "-P", f"L={low}", "-P", f"H={high}"]
+                cmd = [compiler, V1/LIB/"XBankSplit.xdl", "-P", f"L={low}", "-P", f"H={high}"]
                 pins = [dict(enable=e, addr=a) for e in (0, 1)
                         for a in range(1 << (low+high-1).bit_length())]
                 file = work/"decode.jsonl"

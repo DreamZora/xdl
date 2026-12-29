@@ -2,11 +2,13 @@
 from pathlib import Path
 from unittest import TestCase
 
+from experiments.legacy_release import ROOT as V1
+
 
 class Library(TestCase):
     def test_alternate_count_preserves_public_surface_and_evidence(self):
-        trial = Path("stdlib/native")
-        old = Path("stdlib/std/coding.xdl").read_text()
+        trial = V1 / "stdlib/native"
+        old = (V1 / "stdlib/std/coding.xdl").read_text()
         expected = old.replace('from "', 'from "../std/')
         for module in ("XCount8.xdl", "XPopCount.xdl"):
             expected = expected.replace("../std/" + module, module)

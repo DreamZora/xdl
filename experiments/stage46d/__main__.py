@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
 from ..rtl_map.audit import require
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
@@ -35,7 +36,7 @@ def main():
     exe = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
     tools = dict(compiler=digest(exe), orc=digest(orc) if orc else None)
-    members = {name: digest(ROOT/LIB/(name+".xdl")) for name in ("math", *MATH)}
+    members = {name: digest(V1/LIB/(name+".xdl")) for name in ("math", *MATH)}
     result = dict(tools=tools, library=members, errors=boundaries(exe, orc), cases={})
 
     def task(pair):

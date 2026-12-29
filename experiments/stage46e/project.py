@@ -2,13 +2,13 @@
 import json
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest
 from ..stage8c.hardware import FILES as OUTPUTS
 from ..stage22.project import definition
-from ..syntax.verify_rtl import ROOT
 from . import BIND, FILES, HERE, STD
 
 
@@ -20,7 +20,7 @@ def prepare(work, binary, case, grouped=True):
     if grouped:
         (work/STD).mkdir(parents=True)
         for path in FILES:
-            (work/path).write_bytes((ROOT/path).read_bytes())
+            (work/path).write_bytes(v1_source(path).read_bytes())
         cmd += BIND
     return cmd
 

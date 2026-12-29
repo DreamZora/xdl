@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from . import cases
 from .baseline import HERE, inventory, library, paired, parser, tools
 from .runner import FAULTS, execute
@@ -88,7 +89,8 @@ def main():
         else:
             require(saved == report, "changed full result")
     if opts.json:
-        protected = {opts.compiler.resolve(), opts.orc.resolve(), *(ROOT/p for p in report["files"])}
+        protected = {opts.compiler.resolve(), opts.orc.resolve(), *(ROOT/p for p in report["files"]),
+                     *(v1_source(p) for p in report["files"])}
         require(opts.json.resolve() not in protected, "use a separate report path")
         save(opts.json, report)
 

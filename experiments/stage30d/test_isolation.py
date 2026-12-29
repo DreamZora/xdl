@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.resources.difference import compare
 from xdl_tools.timing import TYPICAL, mapping
 
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
 LIBERTY = os.environ.get("XDL_LIBERTY")
 PROBE = ROOT / "experiments/stage30c"
-PICK = ROOT / "stdlib/std/XFirstOne.xdl"
+PICK = V1 / "stdlib/std/XFirstOne.xdl"
 
 
 class Isolation(unittest.TestCase):

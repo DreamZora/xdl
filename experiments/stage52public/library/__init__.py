@@ -2,12 +2,12 @@
 from dataclasses import replace
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from ...stage13.cases import Case
 from ...stage46a.oracle import stream
 from ...stage46a.projects import FILES as QUEUES
 from ...stage46b import patterns
 from ...stage46b.runner import MEMBERS
-from ...syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
 STD = Path("stdlib/std")
@@ -40,7 +40,7 @@ def cmd(exe, work, case, native):
     key, paths = {"CountTop": ("coding", CODING), "DelayTop": ("queues", QUEUES)}[case.name]
     (work/STD).mkdir(parents=True, exist_ok=True)
     for path in paths:
-        src = HERE/path.name if native and path.name in REPLACED else ROOT/path
+        src = HERE/path.name if native and path.name in REPLACED else v1_source(path)
         (work/path).write_bytes(src.read_bytes())
     top = case.name + ".xdl"
     (work/top).write_bytes((HERE/top).read_bytes())

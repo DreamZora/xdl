@@ -1,8 +1,10 @@
 """Isolated, paired edits for full-width multiplication."""
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
+
 HERE = Path(__file__).resolve().parent
-LIB = HERE.parents[1]/"stdlib"/"std"/"product.xdl"
+LIB = V1/"stdlib"/"std"/"product.xdl"
 TASKS = ("a-library", "b-native", "b-library", "a-native")
 WIDTHS = ((1, 1), (1, 8), (8, 1), (4, 5), (5, 4), (8, 8))
 FILES = {"a": "Address.xdl", "b": "Difference.xdl"}

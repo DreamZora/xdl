@@ -5,6 +5,7 @@ from itertools import product
 import json
 import unittest
 
+from experiments.legacy_release import source as v1_source
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
@@ -72,7 +73,7 @@ class Archive(unittest.TestCase):
         cls.report = json.loads((ROOT / HERE / "results.json").read_text())
 
     def test_inputs_and_refusals(self):
-        self.assertEqual(self.report["sources"], {str(p): digest(ROOT / p) for p in files()})
+        self.assertEqual(self.report["sources"], {str(p): digest(v1_source(p)) for p in files()})
         self.assertNotEqual(self.report["compiler"], self.report["orc"])
         errors = self.report["refusals"]
         for name in ("XModulo", "XBoundedCounter", "XPulseStretch", "XStickyBits"):

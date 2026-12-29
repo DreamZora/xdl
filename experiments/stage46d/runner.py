@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from ..baselines.runner import check_fault
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
@@ -68,7 +69,7 @@ def prepare(work, exe, case, variant):
         paths += [LIB/(name+".xdl") for name in ("math", *MATH)]
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
-        (work/path).write_bytes((ROOT/path).read_bytes())
+        (work/path).write_bytes(v1_source(path).read_bytes())
     for key, value in case.params.items():
         cmd += ["-P", f"{key}={value}"]
     (work/"pins.jsonl").write_text(vectors_text(case))

@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
+from experiments.legacy_release import ROOT as V1
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..stage22.hardware import FORMATS
 from . import arithmetic, arithmetic_case, shifts
 from .__main__ import jobs
-from .runner import FAULTS, LIB, MATH, ROOT
+from .runner import FAULTS, LIB, MATH
 
 
 class Arithmetic(TestCase):
@@ -83,7 +84,7 @@ class Records(TestCase):
 
     def test_sources_and_rejections(self):
         self.assertEqual(self.data["library"],
-                         {k: digest(ROOT/LIB/(k+".xdl")) for k in ("math", *MATH)})
+                         {k: digest(V1/LIB/(k+".xdl")) for k in ("math", *MATH)})
         errors = {"orc": "129 bits", "unbound": "E_IMPORT", "zero": "E_PARAM",
                   "N=0": "E_PARAM", "N=9": "N <= W failed", "W=65": "W <= 64 failed"}
         for key, detail in errors.items():

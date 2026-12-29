@@ -2,11 +2,12 @@
 import json
 import unittest
 
+from experiments.legacy_release import source as v1_source
 from ..stage7d.measure import digest
 from ..stage8b.storage.oracle import Case as Ram
 from ..stage8b.storage.rtl import bits
 from ..stage8c import FORMATS
-from . import CASES, EXAMPLES, FILES, HERE, LIB, LINE, ROOT, ROUTE
+from . import CASES, EXAMPLES, FILES, HERE, LIB, LINE, ROUTE
 from .__main__ import mistakes
 from .oracle import actions, generate
 
@@ -56,7 +57,7 @@ class BankTests(unittest.TestCase):
                 source = folder/(c.top+".xdl")
                 expected = {source.name: digest(source)}
                 if mode != "inline":
-                    expected.update({str(f): digest(ROOT/f) for f in FILES})
+                    expected.update({str(f): digest(v1_source(f)) for f in FILES})
                 if mode == "first":
                     expected[str(LIB/"XBankSplit.xdl")] = digest(HERE/"reference/XBankSplit.xdl")
                 self.assertEqual(result["build"]["sources"], expected)

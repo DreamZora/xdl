@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest, encoded
 from ..stage8b.simulation.runner import edit, events
@@ -71,7 +72,7 @@ def check(work, c, compiler, library, extension, model):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
-    cli.add_argument("--stdlib", type=Path, default=LIB)
+    cli.add_argument("--stdlib", type=Path, default=V1 / LIB)
     cli.add_argument("--extension", type=Path, default=Path("extensions/ice40/ram"))
     cli.add_argument("--out", type=Path)
     cli.add_argument("--compare", action="store_true")

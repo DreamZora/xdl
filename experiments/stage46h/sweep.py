@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from . import products
 from .runner import HERE, prepare
 from ..rtl_map.audit import require
@@ -45,7 +46,7 @@ def sweep(exe, jit):
             else:
                 rejected[f"{a}x{b}"] = refusal(work, [*args, "--sim", "vectors.jsonl", "--engine", "orc"],
                                               "E_TARGET", "up to 128 bits")
-        require(hashes == {str(p): digest(ROOT/p) for p in files}, "source drift")
+        require(hashes == {str(p): digest(v1_source(p)) for p in files}, "source drift")
     return dict(cases=len(widths()), samples=count, orc_samples=checked, refused=rejected, files=hashes,
                 vectors=log.hexdigest(), compiler=digest(exe), orc=digest(jit))
 
@@ -65,7 +66,8 @@ def main():
     if args.compare:
         require((ROOT/HERE/"sweep.json").read_text() == text, "different range report")
     if args.json:
-        if args.json.resolve() in {exe, orc, *(ROOT/p for p in report["files"])}:
+        protected = {exe, orc, *(ROOT/p for p in report["files"]), *(v1_source(p) for p in report["files"])}
+        if args.json.resolve() in protected:
             cli.error("use a separate report path")
         args.json.write_text(text)
 

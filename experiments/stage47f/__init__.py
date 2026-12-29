@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 import shutil
 
+from experiments.legacy_release import ROOT as V1
 from .traffic import rows
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-EXAMPLE = ROOT/"examples/stage47f"
+EXAMPLE = V1/"examples/stage47f"
 MODES = ("user", "std", "inline", "swap")
 WIDTHS = (8, 5)
 LANES = (("Left", "A"), ("Right", "B"))
@@ -84,7 +84,7 @@ def configure(work, mode):
 
 def prepare(work, mode):
     shutil.copytree(EXAMPLE, work, ignore=shutil.ignore_patterns("xdl.lock"))
-    shutil.copytree(ROOT/"stdlib/std", work/"std")
+    shutil.copytree(V1/"stdlib/std", work/"std")
     shutil.copytree(work/"codec", work/"alt")
     alternate = work/"alt/Encoder.xdl"
     alternate.write_text(alternate.read_text().replace("= gray.gray", "= gray.gray ^ ((x & 0) -% 1)"))

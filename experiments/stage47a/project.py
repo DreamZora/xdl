@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.expand.__main__ import build
 from xdl_tools.topology import origin
 from ..stage33b.__main__ import digest, run
@@ -100,7 +101,7 @@ def prepare(work, top, params, compiler, jit, hand=False, fault=False):
     args, options = [], dict(root=HERE, compiler=compiler)
     if top == "Deskew":
         # Copy the logical library next to the experiment without changing its index.
-        index = HERE.parents[1]/"stdlib/std/queues.xdl"
+        index = V1/"stdlib/std/queues.xdl"
         (work/"std").mkdir()
         for name in [index.name, *re.findall(r'from "([^"]+)"', index.read_text())]:
             shutil.copyfile(index.parent/name, work/"std"/name)

@@ -7,6 +7,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -22,8 +24,8 @@ def check(root, compiler):
     # No Python tool, project manifest or package installed.
     exe = copy2(compiler, root / "xdl")
     for ext in ("xdl", "jsonl"):
-        copy2(ROOT / "examples/std" / f"MaskedPick.{ext}", root)
-    copytree(ROOT / "stdlib", root / "source libraries")
+        copy2(V1 / "examples/std" / f"MaskedPick.{ext}", root)
+    copytree(V1 / "stdlib", root / "source libraries")
     pick = (exe, "MaskedPick.xdl")
     run(*pick, "--emit", "v", error="E_IMPORT")
     for option in (("--sim", "MaskedPick.jsonl"), ("--emit", "v"), ("--emit", "sv"),

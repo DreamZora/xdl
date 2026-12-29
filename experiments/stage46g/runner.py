@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from ..axi_lite.protocol import structural_ports
 from ..axi_lite.replay import simulation, wiring
 from ..baselines.runner import FORMATS, check_fault
@@ -16,7 +17,6 @@ from ..stage7d.measure import digest
 from ..stage22.project import refusal
 from ..stage46a.hardware import measure
 from ..stage46a.projects import BIND, FILES, STD
-from ..syntax.verify_rtl import ROOT
 
 FAULTS = {
     ("EdgeMask", "fault-limit"): ("all", "EdgeMask", "let level = limits.data_out",
@@ -42,7 +42,7 @@ def materialize(work, suite, top, variant):
     if variant != "base":
         (work / STD).mkdir(parents=True)
         for p in FILES:
-            (work / p).write_bytes((ROOT / p).read_bytes())
+            (work / p).write_bytes(v1_source(p).read_bytes())
         args += BIND
     if fault:
         path = work / (file+".xdl")

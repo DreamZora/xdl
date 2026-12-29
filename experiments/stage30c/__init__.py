@@ -3,6 +3,7 @@ from itertools import combinations
 from pathlib import Path
 from random import Random
 
+from experiments.legacy_release import ROOT as V1
 from experiments.stage30b.tree import generate
 
 HERE = Path(__file__).resolve().parent
@@ -15,7 +16,7 @@ FORMATS = ("rtlil", "gates")
 def source(name, width):
     if name == "tree":
         return generate(width)
-    directory = {"original": ROOT/"stdlib/std", "prefix": HERE.parent/"stage30b/prefix"}[name]
+    directory = {"original": V1/"stdlib/std", "prefix": HERE.parent/"stage30b/prefix"}[name]
     return (directory/"XFirstOne.xdl").read_text()
 
 

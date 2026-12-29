@@ -3,6 +3,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
@@ -89,7 +90,7 @@ def project(work, binary, case, variant):
         cmd.extend(BIND)
     for path in deps + files:
         (work / path).parent.mkdir(parents=True, exist_ok=True)
-        (work / path).write_bytes((ROOT / path).read_bytes())
+        (work / path).write_bytes(v1_source(path).read_bytes())
     graph = {case.name: children, **{v: {} for v in children.values()}}
     return case, cmd, graph, [top, *deps, *files]
 

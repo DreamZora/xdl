@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from . import address, apps, products, wide
 from ..rtl_map.audit import require
 from ..stage6a.oracle import vectors_text
@@ -31,7 +32,7 @@ def paired():
 def copy(work, paths):
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
-        (work/path).write_bytes((ROOT/path).read_bytes())
+        (work/path).write_bytes(v1_source(path).read_bytes())
 
 
 def stages(cmd, case):
@@ -42,7 +43,7 @@ def stages(cmd, case):
 
 
 def inventory():
-    return {str(p): digest(ROOT/p) for p in (*LIBRARY, *OLD.values(), *SOURCES.values())}
+    return {str(p): digest(v1_source(p)) for p in (*LIBRARY, *OLD.values(), *SOURCES.values())}
 
 
 def old_refusals(exe):

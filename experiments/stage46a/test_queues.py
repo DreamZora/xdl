@@ -4,9 +4,9 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
+from experiments.legacy_release import source as v1_source
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
-from ..syntax.verify_rtl import ROOT
 from .__main__ import REPORT, builds
 from .oracle import PARAMS, encoder, stream, uart
 from .projects import FAULTS, FILES
@@ -15,7 +15,7 @@ from .projects import FAULTS, FILES
 class Queues(TestCase):
     def test_inventory(self):
         report = json.loads(REPORT.read_text())
-        self.assertEqual(report["library"], {str(p): digest(ROOT / p) for p in FILES})
+        self.assertEqual(report["library"], {str(p): digest(v1_source(p)) for p in FILES})
         runs = report["runs"]
         self.assertEqual(set(runs), {build.key for build in builds()})
         self.assertEqual(Counter(r["orc"] for r in runs.values()),

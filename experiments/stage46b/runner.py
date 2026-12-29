@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..baselines.runner import check_fault
@@ -45,7 +46,7 @@ def prepare(work, exe, name, explicit=False):
         paths += [LIB/f"{n}.xdl" for n in ("coding", *MEMBERS)]
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
-        (work/path).write_bytes((ROOT/path).read_bytes())
+        (work/path).write_bytes(v1_source(path).read_bytes())
     return cmd, paths
 
 

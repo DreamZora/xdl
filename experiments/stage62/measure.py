@@ -12,6 +12,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from ..stage33b.__main__ import digest
 from ..stage54perf.__main__ import host
@@ -31,7 +32,7 @@ def manifest():
     for task in EDITS:
         for form in FORMS:
             files.update(inputs(task, form))
-    return {str(f.relative_to(ROOT)): digest(f) for f in sorted(files)}
+    return {str(f.relative_to(V1 if f.is_relative_to(V1) else ROOT)): digest(f) for f in sorted(files)}
 
 
 def base(task, form, folder):

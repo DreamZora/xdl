@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import source as v1_source
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
@@ -52,7 +53,7 @@ def prepare(work, exe, name, baseline=False):
     cmd = [exe, str(files[0])]
     for p in files:
         (work/p).parent.mkdir(parents=True, exist_ok=True)
-        (work/p).write_bytes((ROOT/p).read_bytes())
+        (work/p).write_bytes(v1_source(p).read_bytes())
         if p != files[0] and p.parent != LIB:
             cmd += ["--lib", str(p)]
     if not baseline:

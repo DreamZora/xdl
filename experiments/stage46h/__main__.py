@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from . import cases
 from .runner import APPS, FAULTS, HERE, LIB, boundaries, execute, paths
 from ..rtl_map.audit import require
@@ -16,7 +17,7 @@ def inventory():
     for name in APPS:
         for baseline in (True, False):
             files.update(paths(name, baseline))
-    return {str(p): digest(ROOT/p) for p in files}
+    return {str(p): digest(v1_source(p)) for p in files}
 
 
 def plans():
@@ -64,7 +65,8 @@ def main():
     if opts.compare:
         require((ROOT/HERE/"results.json").read_text() == text, "different report")
     if opts.json:
-        if opts.json.resolve().is_relative_to(ROOT/LIB) or opts.json.resolve() in {exe, orc, *(ROOT/p for p in files)}:
+        protected = {exe, orc, *(ROOT/p for p in files), *(v1_source(p) for p in files)}
+        if opts.json.resolve().is_relative_to(ROOT/LIB) or opts.json.resolve() in protected:
             cli.error("use a separate report path")
         opts.json.write_text(text)
 

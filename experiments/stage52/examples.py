@@ -6,6 +6,7 @@ from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from ..stage51.snippets import listing
 
 
@@ -46,7 +47,7 @@ def main():
                 check(root, exe, engine, source, rows)
             for binding in ("std", "native"):
                 check(root, exe, engine, Path("examples/native/CountTop.xdl"), counts,
-                      "--library", f"std.coding=stdlib/{binding}/coding.xdl")
+                      "--library", f"std.coding={V1}/stdlib/{binding}/coding.xdl")
 
 
 if __name__ == "__main__":

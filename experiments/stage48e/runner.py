@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
@@ -13,12 +14,11 @@ from ..stage7d.measure import digest
 from ..stage22.hardware import FORMATS
 from ..stage22.project import definition, refusal
 from ..stage46d.runner import simulate
-from ..syntax.verify_rtl import ROOT
 from . import cases
 from .hardware import replay
 
 HERE = Path(__file__).resolve().parent
-LIB = ROOT / "stdlib/std/words.xdl"
+LIB = V1 / "stdlib/std/words.xdl"
 MEMBERS = ("XWideShift", "XWindow", "XRotate")
 FAULTS = {
     "fill": ("XWideShift_W17_K5", "XWideShift", "arithmetic & bit_at", "!arithmetic & bit_at",
@@ -71,7 +71,7 @@ def evaluate(work, case, variant, compiler, orc, library, quick):
     if case.name in MEMBERS:
         paths.append(library.parent / top)
     elif variant == "prior":
-        paths.append(ROOT / "stdlib/std" / top)
+        paths.append(V1 / "stdlib/std" / top)
     elif variant == "explicit":
         paths.append(HERE / "explicit" / top)
     else:
@@ -133,7 +133,7 @@ def boundaries(compiler, library):
     ]
     results = {}
     for name, args, message in items:
-        work = ROOT / "stdlib/std" if name == "XShift" else library.parent
+        work = V1 / "stdlib/std" if name == "XShift" else library.parent
         params = [arg for pair in args.split() for arg in ("-P", pair)]
         results[name+" "+args] = refusal(work, [compiler, name+".xdl", *params], "E_CONSTRAINT", message)
     return results

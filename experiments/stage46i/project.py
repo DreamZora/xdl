@@ -2,13 +2,14 @@
 import json
 from pathlib import Path
 
+from experiments.legacy_release import source as v1_source
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest
 from ..stage8c.hardware import FILES as OUTPUTS
 from ..stage22.project import definition
-from . import BIND, EXAMPLES, FILES, HERE, LIB, LINE, ROOT
+from . import BIND, EXAMPLES, FILES, HERE, LIB, LINE
 
 
 def prepare(work, compiler, c, library):
@@ -18,7 +19,7 @@ def prepare(work, compiler, c, library):
     if library:
         (work/LIB).mkdir(parents=True)
         for file in FILES:
-            (work/file).write_bytes((ROOT/file).read_bytes())
+            (work/file).write_bytes(v1_source(file).read_bytes())
     return [compiler, top, *(BIND if library else [])]
 
 
