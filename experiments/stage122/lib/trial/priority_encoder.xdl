@@ -1,0 +1,36 @@
+// The least significant active bit wins. No request gives index=0, valid=0.
+module priority_encoder[W: pos = 8, const K = $uint_bits(W - 1)](
+    in data_in: uint[W], out index: uint[K], out valid: bit
+)
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    // Leaves [W,2W) in left-to-right order start at the next power of two.
+    if W == 1 {
+        let hit[1] = bit_at(data_in, 0)
+        let rank[1]: uint[K] = 0
+    } else {
+        for p in W {
+            if $uint_bits(W + p) > $uint_bits(W + p - 1) {
+                for i in W {
+                    if i < p {
+                        let hit[W + i] = bit_at(data_in, W - p + i)
+                        let rank[W + i]: uint[K] = W - p + i
+                    } else {
+                        let hit[W + i] = bit_at(data_in, i - p)
+                        let rank[W + i]: uint[K] = i - p
+                    }
+                }
+            }
+        }
+        for j in W - 1 {
+            let left[j] = hit[2 * (W - 1 - j)]
+            let hit[W - 1 - j] = left[j] | hit[2 * (W - 1 - j) + 1]
+            let rank[W - 1 - j] = left[j] ? rank[2 * (W - 1 - j)] : rank[2 * (W - 1 - j) + 1]
+        }
+    }
+    drive index = hit[1] ? rank[1] : 0
+    drive valid = hit[1]
+}

@@ -1,0 +1,3 @@
+library numeric {
+    export magnitude from "magnitude.xdl"
+}

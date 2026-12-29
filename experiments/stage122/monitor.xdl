@@ -1,0 +1,17 @@
+import trial.coding
+import trial.numeric
+
+module monitor[W: pos = 8](
+    in data_in: uint[W], out count: uint[$uint_bits(W)],
+    out index: uint[$uint_bits(W - 1)], out valid: bit,
+    out magnitude: uint[W], out negative: bit
+) {
+    inst tally = coding.pop_count[W = W](data_in = data_in)
+    inst pick = coding.priority_encoder[W = W](data_in = data_in)
+    inst absolute = numeric.magnitude[W = W](data_in = as_sint(data_in))
+    drive count = tally.count
+    drive index = pick.index
+    drive valid = pick.valid
+    drive magnitude = absolute.magnitude
+    drive negative = absolute.negative
+}
