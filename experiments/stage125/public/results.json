@@ -1,0 +1,716 @@
+{
+  "queue": {
+    "plain": {
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "rtlil": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "sv": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "v": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            }
+          },
+          "layouts": {},
+          "params": {
+            "W": 5
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 201,
+            "delivered": 123,
+            "dropped": 74,
+            "replaced": 118,
+            "reset_cancelled": 4,
+            "sent": 27,
+            "stalled": 188
+          }
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "rtlil": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "sv": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "v": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            }
+          },
+          "layouts": {},
+          "params": {
+            "W": 1
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 201,
+            "delivered": 123,
+            "dropped": 74,
+            "replaced": 118,
+            "reset_cancelled": 4,
+            "sent": 27,
+            "stalled": 188
+          }
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "rtlil": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "sv": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "v": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            }
+          },
+          "layouts": {},
+          "params": {
+            "W": 65
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 220,
+            "delivered": 133,
+            "dropped": 83,
+            "replaced": 134,
+            "reset_cancelled": 4,
+            "sent": 32,
+            "stalled": 164
+          }
+        }
+      ],
+      "errors": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 5,
+              "expected": 1,
+              "index": 2,
+              "inputs": {
+                "dst_status": 1,
+                "rst": 0,
+                "src_data": 720,
+                "src_valid": 1
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "src_status"
+            },
+            "instance": "queue",
+            "message": "sample 2 phase=after signal=src_status expected=1 actual=5 inputs={\"dst_status\":1,\"rst\":0,\"src_data\":720,\"src_valid\":1} in queue {\"W\": 5}",
+            "params": {
+              "W": 5
+            },
+            "primary": {
+              "column": 30,
+              "end_column": 33,
+              "file": "queue.xdl",
+              "line": 7
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 255,
+              "file": "0.jsonl",
+              "line": 2
+            }
+          },
+          "leaf": "slot.xdl",
+          "replacement": "slice(dst.status, 1, 0)"
+        }
+      ],
+      "ports": [
+        "clk",
+        "rst",
+        "src_data",
+        "src_valid",
+        "src_status",
+        "dst_data",
+        "dst_valid",
+        "dst_status",
+        "send_now",
+        "negative"
+      ]
+    },
+    "typed": {
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "rtlil": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "sv": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            },
+            "v": {
+              "combinational": 24,
+              "depth": 5,
+              "flops": 11
+            }
+          },
+          "layouts": {
+            "dst_data": "Job",
+            "dst_status": "Receipt",
+            "src_data": "Job",
+            "src_status": "Receipt"
+          },
+          "params": {
+            "W": 5
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 201,
+            "delivered": 123,
+            "dropped": 74,
+            "replaced": 118,
+            "reset_cancelled": 4,
+            "sent": 27,
+            "stalled": 188
+          }
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "rtlil": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "sv": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            },
+            "v": {
+              "combinational": 20,
+              "depth": 5,
+              "flops": 7
+            }
+          },
+          "layouts": {
+            "dst_data": "Job",
+            "dst_status": "Receipt",
+            "src_data": "Job",
+            "src_status": "Receipt"
+          },
+          "params": {
+            "W": 1
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 201,
+            "delivered": 123,
+            "dropped": 74,
+            "replaced": 118,
+            "reset_cancelled": 4,
+            "sent": 27,
+            "stalled": 188
+          }
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "rtlil": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "sv": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            },
+            "v": {
+              "combinational": 84,
+              "depth": 5,
+              "flops": 71
+            }
+          },
+          "layouts": {
+            "dst_data": "Job",
+            "dst_status": "Receipt",
+            "src_data": "Job",
+            "src_status": "Receipt"
+          },
+          "params": {
+            "W": 65
+          },
+          "samples": 512,
+          "traffic": {
+            "accepted": 220,
+            "delivered": 133,
+            "dropped": 83,
+            "replaced": 134,
+            "reset_cancelled": 4,
+            "sent": 32,
+            "stalled": 164
+          }
+        }
+      ],
+      "errors": [
+        {
+          "first": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "queue",
+            "message": "connect src.status (Receipt) to stage.src.status (Receipt) requires identical layouts at Receipt.mode code 1 (Take vs Drop)",
+            "params": {
+              "W": 5
+            },
+            "primary": {
+              "column": 30,
+              "end_column": 33,
+              "file": "queue.xdl",
+              "line": 12
+            },
+            "secondary": {
+              "column": 58,
+              "end_column": 64,
+              "file": "slot.xdl",
+              "line": 5
+            }
+          },
+          "leaf": "slot.xdl",
+          "replacement": "Hold, Drop, Take"
+        },
+        {
+          "first": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "queue",
+            "message": "connect src.status (Receipt) to stage.src.status (Receipt) requires identical layouts at Receipt field 1 (mode vs ticket)",
+            "params": {
+              "W": 5
+            },
+            "primary": {
+              "column": 30,
+              "end_column": 33,
+              "file": "queue.xdl",
+              "line": 12
+            },
+            "secondary": {
+              "column": 58,
+              "end_column": 64,
+              "file": "slot.xdl",
+              "line": 5
+            }
+          },
+          "leaf": "slot.xdl",
+          "replacement": "ticket: uint[2], mode: Decision"
+        }
+      ],
+      "orc": {
+        "checked": 1536,
+        "wide": {
+          "interpreter_checked": 512,
+          "refusal": "E_TARGET",
+          "word_bits": 129
+        }
+      },
+      "ports": [
+        "clk",
+        "rst",
+        "src_data",
+        "src_valid",
+        "src_status",
+        "dst_data",
+        "dst_valid",
+        "dst_status",
+        "send_now",
+        "negative"
+      ]
+    }
+  },
+  "readout": {
+    "plain": {
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "rtlil": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "sv": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "v": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            }
+          },
+          "layouts": {},
+          "params": {
+            "COLS": 3,
+            "ROWS": 2,
+            "W": 4
+          },
+          "samples": 257,
+          "traffic": {}
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "rtlil": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "sv": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "v": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            }
+          },
+          "layouts": {},
+          "params": {
+            "COLS": 1,
+            "ROWS": 1,
+            "W": 1
+          },
+          "samples": 257,
+          "traffic": {}
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "rtlil": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "sv": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "v": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            }
+          },
+          "layouts": {},
+          "params": {
+            "COLS": 5,
+            "ROWS": 3,
+            "W": 7
+          },
+          "samples": 257,
+          "traffic": {}
+        }
+      ],
+      "errors": [
+        {
+          "first": {
+            "code": "E_MISMATCH",
+            "event": {
+              "actual": 0,
+              "expected": 6,
+              "index": 6,
+              "inputs": {
+                "reply_ready": 1,
+                "request_cursor": 2,
+                "request_valid": 1,
+                "request_words": 869957,
+                "rst": 0
+              },
+              "kind": "sample",
+              "phase": "after",
+              "signal": "reply_value"
+            },
+            "instance": "readout",
+            "message": "sample 6 phase=after signal=reply_value expected=6 actual=0 inputs={\"reply_ready\":1,\"request_cursor\":2,\"request_valid\":1,\"request_words\":869957,\"rst\":0} in readout {\"COLS\": 3, \"ROWS\": 2, \"W\": 4}",
+            "params": {
+              "COLS": 3,
+              "ROWS": 2,
+              "W": 4
+            },
+            "primary": {
+              "column": 24,
+              "end_column": 27,
+              "file": "readout.xdl",
+              "line": 15
+            },
+            "secondary": {
+              "column": 1,
+              "end_column": 275,
+              "file": "0.jsonl",
+              "line": 6
+            }
+          },
+          "leaf": "pick.xdl",
+          "replacement": "Grid[COLS, ROWS]"
+        }
+      ],
+      "ports": [
+        "clk",
+        "rst",
+        "request_words",
+        "request_cursor",
+        "request_valid",
+        "request_ready",
+        "reply_value",
+        "reply_hit",
+        "reply_valid",
+        "reply_ready"
+      ]
+    },
+    "typed": {
+      "cases": [
+        {
+          "costs": {
+            "gates": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "rtlil": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "sv": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            },
+            "v": {
+              "combinational": 33,
+              "depth": 4,
+              "flops": 6
+            }
+          },
+          "layouts": {
+            "request_cursor": "Cursor",
+            "request_words": "Grid"
+          },
+          "params": {
+            "COLS": 3,
+            "ROWS": 2,
+            "W": 4
+          },
+          "samples": 257,
+          "traffic": {}
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "rtlil": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "sv": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            },
+            "v": {
+              "combinational": 9,
+              "depth": 3,
+              "flops": 3
+            }
+          },
+          "layouts": {
+            "request_cursor": "Cursor",
+            "request_words": "Grid"
+          },
+          "params": {
+            "COLS": 1,
+            "ROWS": 1,
+            "W": 1
+          },
+          "samples": 257,
+          "traffic": {}
+        },
+        {
+          "costs": {
+            "gates": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "rtlil": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "sv": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            },
+            "v": {
+              "combinational": 163,
+              "depth": 6,
+              "flops": 9
+            }
+          },
+          "layouts": {
+            "request_cursor": "Cursor",
+            "request_words": "Grid"
+          },
+          "params": {
+            "COLS": 5,
+            "ROWS": 3,
+            "W": 7
+          },
+          "samples": 257,
+          "traffic": {}
+        }
+      ],
+      "errors": [
+        {
+          "first": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "readout",
+            "message": "connect request.words (Grid) to sample.src.words (Grid) requires identical layouts at Grid ([2, 3] of Sint(4) vs [3, 2] of Sint(4))",
+            "params": {
+              "COLS": 3,
+              "ROWS": 2,
+              "W": 4
+            },
+            "primary": {
+              "column": 35,
+              "end_column": 38,
+              "file": "readout.xdl",
+              "line": 14
+            },
+            "secondary": {
+              "column": 13,
+              "end_column": 18,
+              "file": "pick.xdl",
+              "line": 8
+            }
+          },
+          "leaf": "pick.xdl",
+          "replacement": "Grid[COLS, ROWS]"
+        },
+        {
+          "first": {
+            "code": "E_TYPE",
+            "event": null,
+            "instance": "readout",
+            "message": "connect request.words (Grid) to sample.src.words (Grid) requires identical layouts at Grid ([2, 3] of Uint(4) vs [2, 3] of Sint(4))",
+            "params": {
+              "COLS": 3,
+              "ROWS": 2,
+              "W": 4
+            },
+            "primary": {
+              "column": 35,
+              "end_column": 38,
+              "file": "readout.xdl",
+              "line": 14
+            },
+            "secondary": {
+              "column": 13,
+              "end_column": 18,
+              "file": "pick.xdl",
+              "line": 8
+            }
+          },
+          "leaf": "readout.xdl",
+          "replacement": "uint[W]"
+        }
+      ],
+      "orc": {
+        "checked": 771
+      },
+      "ports": [
+        "clk",
+        "rst",
+        "request_words",
+        "request_cursor",
+        "request_valid",
+        "request_ready",
+        "reply_value",
+        "reply_hit",
+        "reply_valid",
+        "reply_ready"
+      ]
+    }
+  }
+}
