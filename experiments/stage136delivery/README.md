@@ -1,0 +1,32 @@
+# 第 136 阶段：从本机验收包执行标准库工程
+
+从仓库根传入已经构建的程序，输出到仓库外的新目录。命令返回成功后，后续原生验收一律使用同一个 `kit/xdl`。
+
+```sh
+out=$(mktemp -d)
+python3 -m experiments.stage136delivery \
+  --compiler target/release/xdl --out "$out/default"
+compiler="$out/default/kit/xdl"
+"$compiler" catalog check --std --library-root "$out/default/kit/stdlib"
+```
+
+静态 ORC 另验，不覆盖默认程序：
+
+```sh
+python3 -m experiments.stage136delivery --static-orc \
+  --compiler target/static-orc/x86_64-unknown-linux-gnu/release/xdl \
+  --out "$out/orc"
+```
+
+宿主需要 Linux x86-64、Python 3.11+、可离线读取锁定依赖的 Cargo、bubblewrap、支持 `-A` 的 strace、Yosys、Icarus 和 vvp。静态版另需 readelf。验收工具不安装、发布或下载任何包。
+
+## 包内能直接做什么
+
+`kit/` 解自同目录的 `xdl-stage136-local-linux-x86_64.tar.gz`。程序由调用方提供；[试用步骤](START.md)只用包内程序和输入。源码、目录和示例取自本次工作区，不能用程序的版本号推断材料修订。此包只用于本机验收，遵循[私有分发范围](../../RIGHTS.md)。
+
+- 归档前后核对全部字节和文件名，再核对解包内容及权限。标准库递归收录 41 份 XDL 和 `stdlib/catalog.toml`。包括同名的 `std.queues.fifo` 与 `std.stream.fifo`，不打包试用库或旧工具。
+- 清空环境、断网，不挂载 Python、隐式缓存或源码仓库。默认程序只加系统基础运行库，静态 ORC 不挂系统库。宿主用 `strace` 记录每条隔离命令的启动链，检查只执行 bubblewrap 和解包程序。
+- 显式清单和标准根要给出相同的 7 库、27 个公开签名及五项类型样本。用 `std.stream.fifo` 测试非法深度 0，再以深度 5、`sint[17]` 核对输入、输出和计数器宽度。
+- [八个工程](../iteration/README.md#同一程序的合并验收)在隔离区内检查缺库拒绝、导入恢复、引脚、实例、逐拍输出和连续请求。宿主对实际生成的四种产物各做综合前后回放，每条路径核对 141 个观察时刻。静态 ORC 另查显式引擎、拒绝不支持的 RAM 和千实例回放的首错恢复。
+
+`report.json` 给出实际解包程序摘要、目录、按完整名称统计的组件、各工程结果和隔离调用次数；`exec.log` 只记录上述隔离命令，宿主侧 EDA 与后续[其他用户操作](../../docs/python-independence.md)分别验收。任何一步失败时先看诊断，修正输入后用新目录重试，避免复用半成品。
