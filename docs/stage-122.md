@@ -1,16 +1,38 @@
 # 第 122 阶段　保留未知位信息的计数、优先编码与幅度
 
-**需要最低有效编号时先看 `valid`，不要把 0 当成未命中。** 同一掩码可送给 `pop_count` 统计数量，也能送给 `priority_encoder` 选出一项。另有补码输入时，`magnitude` 直接接收有符号字，输出非负幅度及方向。[三组可运行输入](../experiments/stage122/README.md)包括空掩码、同时置位和最小负数。
+**开发版已收录 `std.coding.pop_count`、`std.coding.priority_encoder` 和 `std.numeric.magnitude`。** 需要最低有效编号时，先看 `valid`，不要把 0 当成未命中。下面的调用同时接收一个掩码和一个有符号偏移，编译时显式传 `--library-root stdlib`。
+
+```xdl
+import std.coding
+import std.numeric
+
+module probe[W: pos = 8](
+    in lanes: uint[W], in delta: sint[W],
+    out active: uint[$uint_bits(W)], out first: uint[$uint_bits(W - 1)],
+    out found: bit, out distance: uint[W], out negative: bit
+) {
+    inst tally = coding.pop_count[W = W](data_in = lanes)
+    inst pick = coding.priority_encoder[W = W](data_in = lanes)
+    inst abs_word = numeric.magnitude[W = W](data_in = delta)
+    drive active = tally.count
+    drive first = pick.index
+    drive found = pick.valid
+    drive distance = abs_word.magnitude
+    drive negative = abs_word.negative
+}
+```
+
+默认 8 位时，`lanes=9` 命中第 0 和第 3 路，输出 `active=2, first=0, found=1`。同拍输入 `delta=128` 的补码位型表示 −128，输出 `distance=128, negative=1`。
 
 ## 接口与实现选择
 
-三个普通 XDL 组件都不增加周期、状态、时钟或存储，也没有副作用。W 为正整数，默认 8；声明的验证范围为 1～8、17、64、65、129。其余合法参数只提示。下面链接到 `c11cb008` 冻结的三份源码，原题使用 `trial.coding` 和 `trial.numeric`；正式调用以[标准库索引](../stdlib/README.md)为准。
+三个普通 XDL 组件都不增加周期、状态、时钟或存储，也没有副作用。W 为正整数，默认 8；声明的验证范围为 1～8、17、64、65、129。其余合法参数只提示。[标准库索引](../stdlib/README.md)列出正式接口。三份源码与 `c11cb008` 的[冻结实现](../experiments/stage122/lib/trial/)逐字节相同。原题仍从试用根回放，正式调用改为导入 `std.coding` 和 `std.numeric`。
 
 | 组件 | 输入 → 输出 | 规则与取舍 |
 | --- | --- | --- |
-| [pop_count](../experiments/stage122/lib/trial/pop_count.xdl) | `data_in: uint[W]` → `count: uint[$uint_bits(W)]` | W 个叶子、W−1 个加法节点。每个加法节点按三输入多数决计算进位，即使一个输入未知，另两个相同时仍能决定进位。全一时输出 W。只需判空时直接与零比较 |
-| [priority_encoder](../experiments/stage122/lib/trial/priority_encoder.xdl) | `data_in: uint[W]` → `index: uint[$uint_bits(W - 1)]`、`valid: bit` | 多热时选最低置位。全零时输出 0 和无效。完全二叉树的叶节点按物理顺序排列，输入长度不是二次幂时从最左叶开始分配位编号。固定优先级，没有轮转、公平性或跨拍锁定 |
-| [magnitude](../experiments/stage122/lib/trial/magnitude.xdl) | `data_in: sint[W]` → `magnitude: uint[W]`、`negative: bit` | 负数仅翻转最低置位以上的位。幅度的最高位单独检查最小负数。W=1 时 −1 的幅度是 1；不要把幅度重新解释为同宽有符号数 |
+| [pop_count](../stdlib/std/pop_count.xdl) | `data_in: uint[W]` → `count: uint[$uint_bits(W)]` | W 个叶子、W−1 个加法节点。每个加法节点按三输入多数决计算进位，即使一个输入未知，另两个相同时仍能决定进位。全一时输出 W。只需判空时直接与零比较 |
+| [priority_encoder](../stdlib/std/priority_encoder.xdl) | `data_in: uint[W]` → `index: uint[$uint_bits(W - 1)]`、`valid: bit` | 多热时选最低置位。全零时输出 0 和无效。完全二叉树的叶节点按物理顺序排列，输入长度不是二次幂时从最左叶开始分配位编号。固定优先级，没有轮转、公平性或跨拍锁定 |
+| [magnitude](../stdlib/std/magnitude.xdl) | `data_in: sint[W]` → `magnitude: uint[W]`、`negative: bit` | 负数仅翻转最低置位以上的位。幅度的最高位单独检查最小负数。W=1 时 −1 的幅度是 1；不要把幅度重新解释为同宽有符号数 |
 
 首次编译把树节点的编号命名为保留字 `pos`，报 `E_NAME`。冻结前改为 `rank`，未新增保留字。模块用普通展开与逐位逻辑实现，不涉及核心特判。
 
@@ -39,3 +61,21 @@
 2. [图像描述子匹配与通道校准](../experiments/stage122/apps/README.md)分别覆盖 4,682 组和 993 拍。17 位的两份完整电路从显式串行扫描的 459/47、510/36 降至 325/26、385/16；状态不变。这个对照同时改变三个实现，不能把整个差额归给置位计数器。
 3. [独立状态扫描](../experiments/stage122/hold/README.md)登记 `1ecd7061` 早于冻结，揭题与回放为 `c112d36d`。两版各通过 4,616 拍、四处故障和四格式综合前后检查。全局变化和分区变化同宽，接错时第 31 拍暴露。
 4. [独立修改](../experiments/stage122/hold/README.md#配对修改本地校验远端分配建议)两份首稿各通过 3,223 拍，不需修订。两个独立会话均只改一份文件并读取相同的 3,452 字节公开材料；显式写法增 23 行、删 4 行，库版增 15 行、删 4 行。库版不再自行维护计数、低位优先和负数求幅度的规则，仍需保证三个输入各自来源正确。5 路分配器由 70/14 增至 72/15，不能保证短字节省逻辑。每臂一次作答，不据此推断生产率。
+
+## 合并后的正式库复测
+
+编译器修订 `70eb797f`，分别使用默认 release 和同源 LLVM ORC 程序。向三个入口传 `--standard stdlib`，从正式根选择导入，不把候选源码复制到调用方。组件及应用两份报告分别与冻结记录逐字节相同：12,149 组逐位检查、4,682 组匹配和 993 拍校准均核对解释及四种输出综合前后结果。上方 `probe` 在正式根编译，输入 `lanes=9, delta=128` 时五个输出都符合预期。
+
+[变更检查](../experiments/stage122/edits/__main__.py)核对实际的 `std.coding` 和 `std.numeric` 特化名与来源。24 项常驻请求逐项对照干净构建，19 项成功请求共核对 928 组输入；其余五项按预期拒绝。库键从 `trial` 换为 `std`，缺根诊断仍是 `E_IMPORT`，第一行结束列从 20 变为 18。W=66 时三个实例都提示未覆盖，仍可执行。另用 ORC 核对 416 组，129 位按引擎上限报 `E_TARGET`。
+
+从仓库根设置 `compiler` 与 `jit` 为两份可执行文件路径，按[依赖说明](../experiments/stage122/README.md)运行：
+
+```sh
+set -eu
+out=$(mktemp -d)
+python3 -m experiments.stage122 --compiler "$compiler" --standard stdlib >"$out/components.json"
+python3 -m experiments.stage122.apps --compiler "$compiler" --standard stdlib >"$out/apps.json"
+python3 -m experiments.stage122.edits --compiler "$compiler" --jit "$jit" --standard stdlib >"$out/edits.json"
+cmp experiments/stage122/results.json "$out/components.json"
+cmp experiments/stage122/apps/results.json "$out/apps.json"
+```
