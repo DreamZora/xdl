@@ -33,6 +33,7 @@ commands! {
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses.",
     ranges => "check finite input domains and witness overflows on checked IR",
     regmap => "Generate an XDL register bank, software bindings, address table and test vectors",
+    resources => "Inventory hardware, compare reports and check optional Yosys budgets",
     rtl_ip => "Inspect external RTL, bind one XDL instance and replay both hardware views",
     topology => "Locate generated lines or build an XDL layout from a table",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
