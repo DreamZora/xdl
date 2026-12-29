@@ -56,9 +56,11 @@ def verify_gaps(rows, controls):
             require(data["response"] == controls["replies"][key], "incorrect binding recovery")
         else:
             response = json.loads(data["response"])
+            require(response.get("ok") is False and "trace" not in response
+                    and "diagnostic" in response, "accepted missing key")
             d = response["diagnostic"]
             expected = "b.cells" if name == "b.cells" else "a.cells"
-            require(not response["ok"] and "trace" not in response and d["code"] == "E_IMPORT"
+            require(d["code"] == "E_IMPORT"
                     and expected in d["message"] and d["primary"]["file"] == "Cross.xdl"
                     and d["primary"]["line"] == (2 if expected == "b.cells" else 1),
                     "missing key must fail at its import")
