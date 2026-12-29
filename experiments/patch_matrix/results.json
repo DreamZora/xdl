@@ -1,0 +1,79 @@
+{
+  "acceptance": 52,
+  "aliases": {
+    "data": 5,
+    "functions": 8,
+    "generate": 10,
+    "interfaces": 7,
+    "local-types": 8,
+    "native": 1,
+    "product": 3,
+    "reset-budgets": 7,
+    "word-ops": 4
+  },
+  "details": "42890029ea277a98b362c5b0dd4d09b3764cfae8aa5816ac1235c4dcc2822714",
+  "hashes": {
+    "combined": "e01d79b71868b218c85813812ae51e65145488da737db91538bf37b0111d56a4",
+    "default": "4af3233de0f507e2d26c543d20eb93b2e88a8c40bf55ee6bd9b20551618f2471",
+    "forward": "9c29c9ea2f2adc8f143ef9a2b36212041526bf2c47df852d4a22ee86fcf77530",
+    "jit": "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66",
+    "legacy": "1d47cea54ec314e50f09683f4e3f39a60083bd63bf9acfdf5778873852a7f85c",
+    "word": "c8c3e420651f461b8f703122b64d131c687488b9618ef601767fe847532c9073"
+  },
+  "lock": "daeb1e27049834a04051a80a083c2155c2b10dddde90bf38a20387e5f9592cc8",
+  "product": {
+    "inputs": "6684b51797e58d1aaa969a8e53a93f42e558d154aef7c25b3da9681165591b74",
+    "samples": 65536,
+    "sources": {
+      "examples/stage54bind/local/Multiply.xdl": "c1374870655718f4988791d059a70569b48acdfc11a9166819f7ec1184617597",
+      "tests/fixtures/Multiply.xdl": "c4a9b2c01cd1787589f05e2921af3de7081860f2a0d9c0d78d676db6a9611345"
+    },
+    "trace": "676c40e64deb79840ea420b3b1dc22b0783164a8c40cbd6989b5fef33dcccfb4"
+  },
+  "profiles": {
+    "combined": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 523,
+      "rerun": 10
+    },
+    "default": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 504,
+      "rerun": 10
+    },
+    "forward": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 504,
+      "rerun": 10
+    },
+    "jit": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 523,
+      "rerun": 10
+    },
+    "legacy": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 460,
+      "rerun": 10
+    },
+    "word": {
+      "clippy": "ok",
+      "ignored": 10,
+      "passed": 504,
+      "rerun": 10
+    }
+  },
+  "revision": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "version": "1.0.1"
+}
