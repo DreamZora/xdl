@@ -14,3 +14,13 @@
 (17,8)，遍历两个地址引脚及两端三种命令的组合。定向重试、停钟、反复复位、异步复位
 与有效沿重合。故障包括同址双写不拒 B、漏 B 写、错读新值及绕过同步释放。
 复用第 91 阶段 8×3 的单读单写旧值测试，单列原生 RAM 的复位保留、按位掩码和硬件成本。
+
+从仓库根使用已编译的 `target/release/xdl`：
+
+```sh
+d=experiments/stage97/additions/dual
+target/release/xdl "$d/lookup_pair.xdl" --library-root "$d/lib" --emit sv
+python3 -m experiments.stage97.additions.dual
+```
+
+[选型、状态位、故障位置与复测条件](../../../../docs/stage-97-additions-dual.md)
