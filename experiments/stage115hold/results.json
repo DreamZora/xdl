@@ -1,0 +1,307 @@
+{
+  "plain": {
+    "edit": {
+      "drafts": [
+        {
+          "added": 6,
+          "diagnostic": "display_style.xdl:9:31: E_SYNTAX: expected :, got ) at panel.screen (panel.xdl:9:14) (end column 32)",
+          "ns": 6694492416,
+          "outside": [],
+          "removed": 2
+        },
+        {
+          "added": 6,
+          "diagnostic": "",
+          "ns": 4922099545,
+          "outside": [],
+          "removed": 2
+        }
+      ],
+      "leaves": 2,
+      "passed": true,
+      "run": {
+        "costs": {
+          "gates": {
+            "bytes": 9260,
+            "ff": 12,
+            "logic": 8
+          },
+          "rtlil": {
+            "bytes": 4400,
+            "ff": 12,
+            "logic": 8
+          },
+          "sv": {
+            "bytes": 1734,
+            "ff": 12,
+            "logic": 8
+          },
+          "v": {
+            "bytes": 1734,
+            "ff": 12,
+            "logic": 8
+          }
+        },
+        "cycles": 512,
+        "definitions": 3,
+        "instances": 2
+      },
+      "template_fault": {
+        "actual": 5,
+        "expected": 0,
+        "index": 4,
+        "phase": "after",
+        "signal": "layout_out"
+      },
+      "total_ns": 11616591961
+    },
+    "parcel": {
+      "counts": [
+        [
+          258,
+          257,
+          1
+        ],
+        [
+          245,
+          242,
+          3
+        ],
+        [
+          240,
+          237,
+          3
+        ]
+      ],
+      "faults": {
+        "mixed": {
+          "at": {
+            "column": 82,
+            "end_column": 88,
+            "file": "dispatch.xdl",
+            "line": 26
+          },
+          "code": "E_TYPE",
+          "token": "d_east"
+        },
+        "reordered": {
+          "at": {
+            "column": 81,
+            "end_column": 87,
+            "file": "dispatch.xdl",
+            "line": 24
+          },
+          "code": "E_TYPE",
+          "token": "d_west"
+        },
+        "swapped": {
+          "actual": 4,
+          "expected": 1,
+          "index": 2,
+          "phase": "after",
+          "signal": "q_west"
+        }
+      },
+      "leaves": 2,
+      "run": {
+        "costs": {
+          "gates": {
+            "bytes": 6490,
+            "ff": 12,
+            "logic": 15
+          },
+          "rtlil": {
+            "bytes": 5138,
+            "ff": 12,
+            "logic": 15
+          },
+          "sv": {
+            "bytes": 2382,
+            "ff": 12,
+            "logic": 15
+          },
+          "v": {
+            "bytes": 2430,
+            "ff": 12,
+            "logic": 15
+          }
+        },
+        "cycles": 524,
+        "definitions": 3,
+        "instances": 3
+      }
+    },
+    "undo": {
+      "broken_undo_first": 5,
+      "costs": {
+        "gates": {
+          "bytes": 9260,
+          "ff": 12,
+          "logic": 8
+        },
+        "rtlil": {
+          "bytes": 4400,
+          "ff": 12,
+          "logic": 8
+        },
+        "sv": {
+          "bytes": 1734,
+          "ff": 12,
+          "logic": 8
+        },
+        "v": {
+          "bytes": 1734,
+          "ff": 12,
+          "logic": 8
+        }
+      },
+      "cycles": 768,
+      "definitions": 3,
+      "instances": 2
+    }
+  },
+  "typed": {
+    "edit": {
+      "drafts": [
+        {
+          "added": 3,
+          "diagnostic": "",
+          "ns": 6866118003,
+          "outside": [],
+          "removed": 1
+        }
+      ],
+      "leaves": 1,
+      "passed": true,
+      "run": {
+        "costs": {
+          "gates": {
+            "bytes": 9170,
+            "ff": 12,
+            "logic": 8
+          },
+          "rtlil": {
+            "bytes": 4358,
+            "ff": 12,
+            "logic": 8
+          },
+          "sv": {
+            "bytes": 1794,
+            "ff": 12,
+            "logic": 8
+          },
+          "v": {
+            "bytes": 1794,
+            "ff": 12,
+            "logic": 8
+          }
+        },
+        "cycles": 512,
+        "definitions": 3,
+        "instances": 2
+      },
+      "template_fault": {
+        "actual": 5,
+        "expected": 0,
+        "index": 4,
+        "phase": "after",
+        "signal": "layout_out"
+      },
+      "total_ns": 6866118003
+    },
+    "parcel": {
+      "counts": [
+        [
+          258,
+          257,
+          1
+        ],
+        [
+          245,
+          242,
+          3
+        ],
+        [
+          240,
+          237,
+          3
+        ]
+      ],
+      "faults": {
+        "mixed": {
+          "at": {
+            "column": 91,
+            "end_column": 97,
+            "file": "dispatch.xdl",
+            "line": 26
+          },
+          "code": "E_TYPE",
+          "token": "d_east"
+        },
+        "swapped": {
+          "actual": 4,
+          "expected": 1,
+          "index": 2,
+          "phase": "after",
+          "signal": "q_west"
+        }
+      },
+      "leaves": 1,
+      "run": {
+        "costs": {
+          "gates": {
+            "bytes": 6510,
+            "ff": 12,
+            "logic": 15
+          },
+          "rtlil": {
+            "bytes": 5182,
+            "ff": 12,
+            "logic": 15
+          },
+          "sv": {
+            "bytes": 2477,
+            "ff": 12,
+            "logic": 15
+          },
+          "v": {
+            "bytes": 2525,
+            "ff": 12,
+            "logic": 15
+          }
+        },
+        "cycles": 524,
+        "definitions": 3,
+        "instances": 3
+      }
+    },
+    "undo": {
+      "broken_undo_first": 5,
+      "costs": {
+        "gates": {
+          "bytes": 9170,
+          "ff": 12,
+          "logic": 8
+        },
+        "rtlil": {
+          "bytes": 4358,
+          "ff": 12,
+          "logic": 8
+        },
+        "sv": {
+          "bytes": 1794,
+          "ff": 12,
+          "logic": 8
+        },
+        "v": {
+          "bytes": 1794,
+          "ff": 12,
+          "logic": 8
+        }
+      },
+      "cycles": 768,
+      "definitions": 3,
+      "instances": 2
+    }
+  }
+}

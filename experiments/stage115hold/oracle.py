@@ -65,3 +65,32 @@ def panel(original=False):
         clock(rows, pins, dict(layout_out=screen[0], tone_out=screen[1]))
     return Case("panel", {}, {}, dict(rst=1, erase=1, save=1, back=1, style=3, cue=3),
                 dict(layout_out=3, tone_out=3), {}, rows)
+
+
+def undo_checks():
+    """Post-submission controls: each pair is tested with non-vacuous back pulses."""
+    rows = []
+    clear = (0, 0)
+
+    def sample(value, *, rst=0, erase=0, save=0, back=0, d=clear):
+        clock(rows, dict(rst=rst, erase=erase, save=save, back=back, style=d[0], cue=d[1]),
+              dict(layout_out=value[0], tone_out=value[1]))
+
+    for i in range(64):
+        a = (i // 8, i % 8)
+        b = ((i // 8 + 1) % 8, (i % 8 + 3) % 8)
+        sample(clear, rst=1, save=1, d=b)
+        sample(a, save=1, d=a)
+        sample(b, save=1, back=1, d=b)
+        sample(b, d=a)
+        sample(a, back=1)
+        sample(b, back=1)
+        sample(clear, erase=1, save=1, back=1, d=a)
+        sample(clear, back=1)
+        sample(b, save=1, d=b)
+        sample(a, save=1, d=a)
+        sample(clear, rst=1, save=1, back=1, d=b)
+        sample(clear, back=1)
+
+    return Case("panel", {}, {}, dict(rst=1, erase=1, save=1, back=1, style=3, cue=3),
+                dict(layout_out=3, tone_out=3), {}, rows)
