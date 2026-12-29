@@ -42,6 +42,11 @@ class SharedTest(unittest.TestCase):
             self.publish(compiler=None)
         self.assertFalse(self.output.exists())
 
+    def test_missing_second_key_points_to_its_consumer(self):
+        self.choose.unlink()
+        with self.assertRaisesRegex(ValueError, "Select.xdl.in:5: E_IMPORT: demo.choose"):
+            self.publish()
+
     def test_keys_and_repetition(self):
         for directive in ["#use demo.word[W,W]", "#use demo.word\n#use demo.word",
                           "#use ../lib", "#use demo..word", "#use demo.word[W=8]",

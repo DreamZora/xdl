@@ -197,8 +197,17 @@ def expand(template: Path, parameters=None, *, root=Path("."), library_roots=())
     renderer = Renderer()
     try:
         body = parser.parse()
-        uses = [(row.line, row.argument) for row in body if row.kind == "use"]
-        shared = resolve(uses, library_roots, root.resolve(), MAX_INPUT - len(data))
+        uses = [row for row in body if row.kind == "use"]
+        shared = {}
+        if uses:
+            # Keep the diagnostic cursor on the directive being resolved.
+            def requests():
+                for row in uses:
+                    renderer.line = row.line
+                    yield row.line, row.argument
+
+            renderer.line = uses[0].line
+            shared = resolve(requests(), library_roots, root.resolve(), MAX_INPUT - len(data))
         renderer.render(body, parser.params, {}, shared)
         if not renderer.lines:
             raise ValueError("E_TEMPLATE: expansion is empty")

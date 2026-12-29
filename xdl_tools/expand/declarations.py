@@ -67,8 +67,6 @@ def declarations(source, lines):
 
 def resolve(uses, directories, base, limit):
     """Read only requested names. Never search beside a template or in the cwd."""
-    if not uses:
-        return {}
     roots = [Path(p).resolve(strict=True) for p in directories]
     if not all(root.is_dir() for root in roots):
         raise ValueError("E_LIBRARY: --library-root expects directories")
@@ -76,16 +74,16 @@ def resolve(uses, directories, base, limit):
     for line, raw in uses:
         match = DIRECTIVE.fullmatch(raw)
         if not match:
-            raise ValueError(f"E_SHARE: line {line}: expected #use logical.key[PARAM, ...]")
+            raise ValueError("E_SHARE: expected #use logical.key[PARAM, ...]")
         key, names = match.groups()
         params = tuple(re.split(r"\s*,\s*", names)) if names else ()
         if len(set(params)) != len(params) or key in seen:
-            raise ValueError(f"E_DUP: line {line}: repeated declaration key or parameter for {key}")
+            raise ValueError(f"E_DUP: repeated declaration key or parameter for {key}")
         seen.add(key)
         try:
             path = locate(key, roots, base)
-        except (OSError, ValueError, RuntimeError) as exc:
-            raise ValueError(f"line {line}: {exc}") from exc
+        except (OSError, RuntimeError) as exc:
+            raise ValueError(f"E_SHARE: cannot resolve {key}: {exc}") from exc
         name = path.relative_to(base).as_posix()
         with path.open("rb") as handle:
             data = handle.read(limit + 1)
