@@ -48,3 +48,23 @@ python3 -m experiments.stage99.wave --compiler "$x" --check
 python3 -m experiments.stage99.editor --compiler "$x" > target/stage99-editor.json
 XDL_EDITOR_COMPILER="$x" python3 -m unittest experiments.stage90editor.test_packages experiments.stage90editor.test_capture
 ```
+
+## 7348fd8b 静态候选复验
+
+直接使用 `target/stage103/final/kit/xdl`。候选清单的修订为 `7348fd8b`，程序仍自报 `xdl 1.0.1`。从仓库根运行：
+
+```bash
+set -eu
+source target/p38/env.sh
+x="$PWD/target/stage103/final/kit/xdl"
+python3 -m experiments.stage99 --compiler "$x" --check
+python3 -m experiments.stage99.wave --compiler "$x" --check
+python3 -m experiments.stage99.editor --compiler "$x" > target/stage99-editor-103.json
+XDL_EDITOR_COMPILER="$x" python3 -m unittest experiments.stage90editor.test_packages experiments.stage90editor.test_capture
+jq -se 'map(del(.memory_kib, .repeated_ns) | .edits[] |= del(.first_ns, .notifications_ns, .correct_ns)) | .[0] == .[1]' \
+  docs/measurements/stage-99/editor/live.json target/stage99-editor-103.json
+```
+
+两份 `--check` 均与原始记录逐项相同。外部两工程的 8 种配置、524 拍、21 项拒绝和回退通过，隔离环境只挂载静态程序与输入。绑定双 RTL 各核对 1,040 个采样点。两套帧长的第 4 拍首错仍能分别查到左路和右路，修复后各通过 161 拍，空目录能重放两份原始故障。多包和镜像的 11 项测试全部通过。
+
+[静态候选的编辑记录](measurements/stage-99/editor/7348fd8b.json)扣除用时与进程资源数据后，与[原记录](measurements/stage-99/editor/live.json)相同。320 步中仍有 107 次预期拒绝，常驻和冷建各核对 120,191 拍。101 组编辑中，首错、三路修复后首次正确执行、两路撤回后首次正确执行的 P50 分别为 0.962、4.106、2.364 ms，较原采样增加 0.258、0.659、0.462 ms。两次记录均未独占机器，也未交错配对，不能归因于候选变更。空闲一秒后服务和编译器 PSS 分别为 12,366 和 2,262 KiB，两个进程的私有脏页、文件描述符与 CPU 滴答数在该秒均未增加。
