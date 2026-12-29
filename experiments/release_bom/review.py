@@ -43,14 +43,19 @@ def review(kit, materials, *, version="1.0.0"):
     check_release(release, receipt["revision"], version)
     require(release["sha256"] == {k: digest(v) for k, v in program.items() if k != "release.json"},
             "kit contents")
+    manifest = tomllib.loads(files["source/Cargo.toml"].decode())
     require(report["compiler"] == receipt["compiler"] == digest(program["xdl"]) and
             report["revision"] == receipt["revision"] == release["commit"] and
             report["target"] == release["target"] == TARGET and
-            report["version"] == tomllib.loads(files["source/Cargo.toml"].decode())["package"]["version"]
-            == version and files["README.md"].startswith(f"# XDL {version} ".encode()), "program does not match")
+            report["version"] == manifest["package"]["version"] == version and
+            files["README.md"].startswith(f"# XDL {version} ".encode()), "program does not match")
     require(program["RIGHTS.md"] == files["source/RIGHTS.md"], "rights differ")
     dependencies = json.loads(program["dependencies.json"])
     links = report["link"]
+    if version == "1.0.1":
+        require(release["lock_sha256"] == digest(files["source/Cargo.lock"]) and
+                release["features"] == manifest["features"]["default"] and
+                release["rustc"] == links["rustc"].splitlines()[0], "different build inputs")
     require(dependencies == {k: {f: v[f] for f in ("checksum", "license", "source")}
                              for k, v in links["cargo"].items()}, "different dependencies")
     args = json.loads(files["args.json"])
