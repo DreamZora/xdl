@@ -120,23 +120,13 @@ enum Revision {
 }
 
 impl Build {
-    // The previous request's rebuilt/reused lists are observations, not
-    // snapshot state. Don't retain or copy them again on every replay.
-    fn snapshot(&self) -> Self {
+    // The public, owned result may outlive the project. Move its observations
+    // instead of cloning them into both the cache and the caller.
+    fn owned_snapshot(&mut self) -> Self {
         Self {
-            timing: Arc::clone(&self.timing),
-            timing_rebound: false,
-            top: self.top.clone(),
-            definitions: self.definitions.clone(),
-            order: self.order.clone(),
-            rebuilt: Vec::new(),
-            reused: Vec::new(),
-            plain: self.plain,
-            sources: self.sources.clone(),
-            library_files: Arc::clone(&self.library_files),
-            images: Arc::clone(&self.images),
-            external: Arc::clone(&self.external),
-            rendered: self.rendered.clone(),
+            rebuilt: std::mem::take(&mut self.rebuilt),
+            reused: std::mem::take(&mut self.reused),
+            ..self.clone()
         }
     }
 
@@ -468,6 +458,33 @@ impl Project {
             images,
             None,
         )
+        .map(Build::owned_snapshot)
+    }
+
+    /// Same checks as [Self::build_with_libraries], borrowing the successful
+    /// snapshot until the next mutable access. This avoids copying definition,
+    /// source and render indices for clients that consume one build at a time.
+    pub fn build_with_libraries_ref(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+    ) -> Result<&Build> {
+        self.build_inner(
+            SourceSnapshot {
+                files: sources,
+                libraries,
+            },
+            top_path,
+            params,
+            files,
+            images,
+            None,
+        )
+        .map(|build| &*build)
     }
 
     /// As build_with_timing, with separate clocks for hardware versus
@@ -491,7 +508,7 @@ impl Project {
             &BTreeMap::new(),
             Some(&mut times),
         )?;
-        Ok((build, times))
+        Ok((build.owned_snapshot(), times))
     }
 
     fn build_inner(
@@ -502,7 +519,7 @@ impl Project {
         files: &[(&str, &str)],
         images: &BTreeMap<String, String>,
         profile: Option<&mut BuildTimes>,
-    ) -> Result<Build> {
+    ) -> Result<&mut Build> {
         let start = profile.as_ref().map(|_| Instant::now());
         let old = self.previous.as_ref();
         let eligible = old.filter(|b| {
@@ -512,7 +529,7 @@ impl Project {
         });
         let revision = eligible.map_or(Revision::Reindex, |b| b.compare_sources(sources.files));
         let same_images = old.filter(|b| b.images.as_ref() == images);
-        if let Some(hit) = eligible.filter(|b| {
+        if eligible.is_some_and(|b| {
             matches!(revision, Revision::Identical)
                 && same_images.is_some()
                 && match self.replay {
@@ -525,8 +542,15 @@ impl Project {
                     .map(|(p, t)| (p.as_str(), t.as_str()))
                     .eq(files.iter().copied())
         }) {
-            let mut result = hit.snapshot();
-            result.reused.clone_from(&hit.order);
+            let result = self.previous.as_mut().expect("eligible snapshot");
+            result.timing_rebound = false;
+            // While visiting definitions we append each symbol to exactly one
+            // of rebuilt and reused, in postorder. An all-reused borrowed
+            // snapshot already has the full list, including its allocations.
+            if result.reused.len() != result.order.len() {
+                result.rebuilt.clear();
+                result.reused.clone_from(&result.order);
+            }
             if let (Some(times), Some(start)) = (profile, start) {
                 times.hardware = start.elapsed();
                 times.timing = Duration::ZERO;
@@ -628,8 +652,7 @@ impl Project {
             }
             self.cones = walk.cones;
         }
-        self.previous = Some(result.snapshot());
-        Ok(result)
+        Ok(self.previous.insert(result))
     }
 }
 
