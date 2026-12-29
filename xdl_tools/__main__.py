@@ -8,6 +8,8 @@ COMMANDS = {
     "bind": "bind checked leaf implementations from explicit extension packages",
     "project": "resolve a manifest, check locks and build units",
     "catalog": "list, inspect or select explicit XDL source libraries",
+    "rtl_ip": "inspect external RTL and compare its ports and behavior with an XDL model",
+    "regmap": "generate XDL registers, software bindings, documentation and test vectors",
     "editor": "format XDL or run the stdio language server",
     "trace": "trace possible sources of an observed mismatch",
     "expand": "expand bounded loops and recover source coordinates",
