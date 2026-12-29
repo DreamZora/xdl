@@ -1,0 +1,28 @@
+// A one-entry posted-write port. Address 0 is read-only; 255 is unmapped.
+module writer(
+    in clk: clock, in rst: bit, in valid: bit,
+    in address: uint[8], in data: uint[8], in ready: bit,
+    out can_post: bit, out wvalid: bit, out waddr: uint[8], out wdata: uint[8],
+    out error_code: uint[2], out last_written: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg target: uint[8] = 0
+        reg held: uint[8] = 0
+        reg last: uint[8] = 0
+        let advance = !full | ready
+        let load = advance & valid
+        let issue = full & (target != 0) & (target != 255)
+        next full = advance ? valid : full
+        next target = load ? address : target
+        next held = load ? address : held
+        next last = (issue & ready) ? held : last
+
+        drive can_post = advance
+        drive wvalid = issue
+        drive waddr = issue ? target : 0
+        drive wdata = issue ? held : 0
+        drive error_code = (full & ready) ? ((target == 0) ? 1 : ((target == 255) ? 2 : 0)) : 0
+        drive last_written = last
+    }
+}
