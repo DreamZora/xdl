@@ -1,10 +1,12 @@
 # 开发版联合验收
 
-一次冻结两个实际修订。用 `git archive` 从已发布为本地候选的 RC2 与待核验的开发版分别取源码。不依赖旧试验补丁，程序、整树和工具链按[构建记录](build.json)复核。需要 Linux x86-64、Rust 1.99.0、Python 3.14、完整 Git 历史、Cargo 离线依赖和 readelf。编译器不依赖 Python。使用者直接 `cargo build --release --locked` 即可得到普通开发版，无需做下列试验。
+每次冻结两个实际修订。用 `git archive` 从已发布为本地候选的 RC2 与待核验的开发版分别取源码。不依赖旧试验补丁，程序、整树和工具链按[首次构建记录](build.json)和[最终配置](production.json)分别复核。需要 Linux x86-64、Rust 1.99.0、Python 3.14、完整 Git 历史、Cargo 离线依赖和 readelf。编译器不依赖 Python。使用者直接 `cargo build --release --locked` 即可得到普通开发版，无需做下列试验。
 
 ```sh
 python3 -m experiments.integration.build target/integration
 cmp target/integration/build.json experiments/integration/build.json
+python3 -m experiments.integration.build --production target/production
+cmp target/production/build.json experiments/integration/production.json
 ```
 
 ## 计时前约定
@@ -18,4 +20,14 @@ cmp target/integration/build.json experiments/integration/build.json
 ```sh
 python3 -m experiments.integration.edits --work target/integration --out target/integration/edits.json.gz
 python3 -m experiments.integration.edits
+python3 -m experiments.integration.edits --production --work target/production --out target/production/edits.json.gz
+python3 -m experiments.integration.edits --production
 ```
+
+## 复测范围
+
+首次构建出现可复现的首次请求 CPU 开销。保留首轮完整记录，按[配置对比](profiles.py)选定 `opt-level = 2`、薄链接时优化和单代码生成单元。仅调整发布配置。新程序重新执行上述全部检查，沿用已有样本数、输入和原判据，不将配置探索数据计入正式结果。按[交付约定](delivery/README.md)分列超过等效区间的改善与回退。
+
+## 一条命令复核归档
+
+在仓库根运行 `python3 -m experiments.integration`。该命令从同一份构建记录复核工程、硬件、编辑、混合仿真和交付的原始样本，显示各自结论。归档缺失、程序被替换、输入、预期与回复不一致时中止。性能是否达标查看输出中的各个 `passed`、`risks` 和 `stops`，复算成功只能说明证据一致。此命令不启动新的计时窗口，也不代表其他修订的性能。
