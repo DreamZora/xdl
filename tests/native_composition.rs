@@ -134,3 +134,68 @@ fn generated_instances_isolate_pure_calls_and_preserve_ready_direction() {
         }
     }
 }
+
+#[test]
+fn equality_reports_the_first_difference_inside_a_nested_layout() {
+    let top = "module Top(in a:Packet,out same:bit) {
+        enum Step { Start, Stop }
+        struct Header { phase:Step, valid:bit }
+        struct Packet { header:Header }
+        inst u=Cell()
+        drive same=a==u.packet
+    }";
+    let cell = "module Cell(out packet:Packet) {
+        enum Step { Start, Stop }
+        struct Header { phase:Step, valid:bit }
+        struct Packet { header:Header }
+        drive packet=Packet(header=Header(phase=Step.Start,valid=1))
+    }";
+    for (from, to, detail) in [
+        (
+            "Start, Stop",
+            "Stop, Start",
+            "Packet.header.phase code 0 (Start vs Stop)",
+        ),
+        (
+            "Start, Stop",
+            "Start",
+            "Packet.header.phase variant count (2 vs 1)",
+        ),
+        (
+            "valid:bit",
+            "valid:uint[1]",
+            "Packet.header.valid (bit vs uint[1])",
+        ),
+        ("Step", "Mode", "Packet.header.phase (Step vs Mode)"),
+    ] {
+        let files = BTreeMap::from([
+            ("Top.xdl".into(), top.into()),
+            ("Cell.xdl".into(), cell.replace(from, to)),
+        ]);
+        let err = Project::default()
+            .build(&files, "Top.xdl", &Default::default())
+            .unwrap_err();
+        assert_eq!(err.code, "E_TYPE", "{err:?}");
+        assert!(err.message.contains(detail), "{err:?}");
+    }
+}
+
+#[test]
+fn a_ready_to_valid_path_becomes_a_real_loop_only_with_the_reverse_dependency() {
+    let mut project = Project::default();
+    let forward = CELL.replace("b.valid=result.valid", "b.valid=result.valid & b.ready");
+    build(&mut project, &forward, 3, 3).unwrap();
+    let both = forward.replace("a.ready=b.ready", "a.ready=b.ready & a.valid");
+    let err = build(&mut project, &both, 3, 3).unwrap_err();
+    assert_eq!(err.code, "E_COMB_LOOP");
+    assert!(
+        err.message.contains("Top.unit$gen$1.b_ready")
+            && err.message.contains("Top.unit$gen$2.a_valid"),
+        "{err:?}"
+    );
+    assert!(build(&mut project, &forward, 3, 3)
+        .unwrap()
+        .rebuilt
+        .is_empty());
+    build(&mut project, &both, 1, 3).unwrap();
+}
