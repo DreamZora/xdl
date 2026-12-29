@@ -15,6 +15,7 @@ from ..stage92.mask.replay import simulate
 from ..stage96 import pack
 from ..stage96.runner import EMIT, session
 from ..stage105 import __main__ as explicit
+from . import column_cost
 
 HERE = Path(__file__).resolve().parent
 
@@ -155,6 +156,8 @@ def replay(work, compiler, case, native):
     metrics["area_depth"] = explicit.hardware(work, case, artifacts)
     if case.name == "profiles":
         metrics["modules_first"] = synthesize_modules_first(work, case)
+        if case.params["R"] > 1:
+            metrics["cones"] = column_cost.trace(work, case, metrics["area_depth"])
     return metrics
 
 
