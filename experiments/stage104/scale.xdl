@@ -1,0 +1,19 @@
+import std.numeric
+
+// Observe the untruncated sum so a bad extension cannot disappear in the low bits.
+module scale[W: pos = 3, F: pos = 3, N: pos = 3](
+    in a: sint[W], in b: sint[W], in bias: sint[2 * W + 1],
+    out total: sint[2 * W + 2], out rounded: sint[2 * W + 3 - F],
+    out result: sint[N], out inexact: bit, out overflow: bit
+) where F < 2 * W + 2 where N <= 2 * W + 3 - F {
+    let product = smul(a, b)
+    let extended = as_sint(cat(bit_at(product, 2 * W - 1), product))
+    let sum = extended +& bias
+    inst rnd = numeric.round_even[W = 2 * W + 2, F = F](data_in = as_uint(sum))
+    inst sat = numeric.narrow[W = 2 * W + 3 - F, N = N](data_in = rnd.rounded)
+    drive total = sum
+    drive rounded = as_sint(rnd.rounded)
+    drive result = as_sint(sat.saturated)
+    drive inexact = rnd.inexact
+    drive overflow = sat.clipped
+}
