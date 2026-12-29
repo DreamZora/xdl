@@ -1,14 +1,19 @@
 //! Resolve contract names to actual formals using the compiler's interface
 //! metadata. A flattened pin spelling is never guessed from a logical name.
-use super::{layouts, object, Field};
+use super::{layouts, location, object, Field};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 mod drivers;
 type Endpoint = (String, String);
-type Rules = BTreeMap<Endpoint, (String, Value)>;
 
-use super::location;
+// Diagnose links in contract order, even when several wrong connections
+// refer to the same instance or to reverse fields of a previous one.
+#[derive(Default)]
+struct Rules {
+    order: Vec<Endpoint>,
+    by_pin: BTreeMap<Endpoint, (String, Value)>,
+}
 
 fn internal(path: &str) -> String {
     path.split('.')
@@ -68,10 +73,12 @@ impl<'a> Design<'a> {
             return Err(format!("{path}: expected mapping to {name}"));
         }
         let mapped = &self.mapping["definitions"][name];
-        if unit["source"] != mapped["source"] || unit["interface_pins"] != mapped["interface_pins"]
-        {
+        if unit["source"] != mapped["source"] {
+            return Err(format!("{path}: inconsistent source files"));
+        }
+        if unit["interface_pins"] != mapped["interface_pins"] {
             return Err(format!(
-                "{path}: inconsistent source files or interface pins in IR and RTL map"
+                "{path}: inconsistent interface pins in IR and RTL map"
             ));
         }
         Ok((unit, mapped))
@@ -185,10 +192,11 @@ impl<'a> Design<'a> {
 
     fn add(&self, rules: &mut Rules, target: String, rule: Value) -> Result<(), String> {
         let key = self.endpoint(&target)?;
-        if let Some((previous, _)) = rules.get(&key) {
+        if let Some((previous, _)) = rules.by_pin.get(&key) {
             return Err(format!("{target}: also specified by {previous}"));
         }
-        rules.insert(key, (target, rule));
+        rules.order.push(key.clone());
+        rules.by_pin.insert(key, (target, rule));
         Ok(())
     }
 
@@ -280,7 +288,13 @@ pub(crate) fn verify(
     for (name, group) in groups {
         for field in group {
             let key = format!("{name}.{}", field.name);
-            fields.insert(key.clone(),json!({"low":field.low,"high":field.high(),"mask":format!("{:#x}",field.mask()),"origin":field.origin}));
+            fields.insert(
+                key.clone(),
+                json!({
+                    "low": field.low, "high": field.high(),
+                    "mask": format!("{:#x}", field.mask()), "origin": field.origin
+                }),
+            );
             design.fields.insert(key, field);
         }
     }
@@ -301,14 +315,14 @@ pub(crate) fn verify(
             return Err(format!("{item}: duplicate instance contract"));
         }
     }
-    let mut rules = Rules::new();
+    let mut rules = Rules::default();
     for (target, rule) in object(spec, "checks")? {
         design.add(&mut rules, target.clone(), rule.clone())?;
     }
     for (label, pairs) in object(spec, "links")? {
         design.links(&mut rules, label, pairs)?;
     }
-    if rules.is_empty() {
+    if rules.order.is_empty() {
         return Err(format!("{top}: expected nonempty checks or links"));
     }
     let complete = match spec.get("complete") {
@@ -326,7 +340,7 @@ pub(crate) fn verify(
         let (unit, _) = design.unit(&path)?;
         for (pin, signal) in object(unit, "signals")? {
             if let Some(direction) = signal["direction"].as_str() {
-                if !rules.contains_key(&(path.clone(), pin.clone())) {
+                if !rules.by_pin.contains_key(&(path.clone(), pin.clone())) {
                     let port = unit["interface_pins"][pin]["path"].as_str().unwrap_or(pin);
                     return Err(format!(
                         "{item}.{port}: missing {direction} contract at {}",
@@ -337,10 +351,58 @@ pub(crate) fn verify(
         }
     }
     let mut checked = Map::new();
-    for (key, (target, rule)) in rules {
-        checked.insert(target.clone(), design.check(&target, &key, &rule)?);
+    for key in rules.order {
+        let (target, rule) = &rules.by_pin[&key];
+        checked.insert(target.clone(), design.check(target, &key, rule)?);
     }
-    Ok(
-        json!({"top":top,"sources":mapping["sources"],"instances":instances,"complete":complete,"fields":fields,"checked":checked}),
-    )
+    Ok(json!({
+        "top": top, "sources": mapping["sources"], "instances": instances,
+        "complete": complete, "fields": fields, "checked": checked
+    }))
+}
+
+#[cfg(all(test, feature = "native"))]
+mod tests {
+    use super::*;
+    use crate::commands::wiring::exports;
+
+    #[test]
+    fn origin_keeps_each_hop_and_stops_at_state() {
+        let source =
+            "module chain(in clk:clock, in rst:bit, in start:bit, in other:bit, out done:bit) {
+            sync rising(clk) reset high(rst) {
+                reg saved:bit=0
+                let tmp[0]=start
+                for i in 600 { if i>0 { let tmp[i]=tmp[i-1] } }
+                next saved=tmp[599]
+                drive done=saved
+            }
+        }";
+        let (ir, mut map, _) = exports("chain.xdl", Some(source), Default::default()).unwrap();
+        let mut spec = json!({"top":"chain", "checks":{
+            "chain.done":["drive",1,["origin","saved"]],
+            "chain.saved":["next",1,["origin","start"]]
+        }});
+        let report = verify(&spec, "chain.json", &ir, &map).unwrap();
+        assert_eq!(
+            report["checked"]["chain.saved"]["through"]
+                .as_object()
+                .unwrap()
+                .len(),
+            600
+        );
+        spec["checks"]["chain.done"][2][1] = json!("start");
+        let err = verify(&spec, "chain.json", &ir, &map).unwrap_err();
+        assert!(err.contains("got chain.saved"), "{err}");
+        spec["checks"]["chain.done"][2][1] = json!("saved");
+        // The final input pin still has the expected reference. The stale
+        // map of the *first* binding must independently invalidate the result.
+        map["definitions"]["chain"]["signals"]["tmp$gen$0"]["drivers"]["bind"]["references"] =
+            json!(["other"]);
+        let err = verify(&spec, "chain.json", &ir, &map).unwrap_err();
+        assert!(
+            err.contains("via chain.tmp[0]") && err.contains("expected references"),
+            "{err}"
+        );
+    }
 }

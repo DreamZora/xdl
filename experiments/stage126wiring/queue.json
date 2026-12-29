@@ -1,0 +1,9 @@
+{
+  "top": "queue",
+  "links": {
+    "queue": [
+      ["src", "stage.src"],
+      ["stage.dst", "dst"]
+    ]
+  }
+}
