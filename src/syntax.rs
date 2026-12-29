@@ -7,8 +7,15 @@ mod parser;
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
+// Only a const initializer can create this internal tag, never a source call.
+pub(crate) const LIST_LITERAL: &str = "$list";
+
+pub(crate) fn list_builtin(name: &str) -> bool {
+    matches!(name, "$len" | "$at" | "$sum" | "$offset")
+}
+
 pub(crate) fn constant_builtin(name: &str) -> bool {
-    matches!(name, "$uint_bits" | "$bits" | "$floor_div" | "$ceil_div")
+    list_builtin(name) || matches!(name, "$uint_bits" | "$bits" | "$floor_div" | "$ceil_div")
 }
 
 #[derive(Debug, Clone)]
@@ -142,6 +149,16 @@ pub struct WritePort {
     pub mask: Option<Expr>,
 }
 
+/// A local interface or a direct child's interface, before static indexing.
+#[cfg(feature = "interfaces")]
+#[derive(Debug, Clone)]
+pub struct InterfaceEnd {
+    pub instance: Option<Name>,
+    #[cfg(feature = "static-generate")]
+    pub indices: Vec<Expr>,
+    pub port: Name,
+}
+
 /// Preserve source order so a later binding can read an earlier instance output.
 #[derive(Debug, Clone)]
 pub enum Binding {
@@ -149,6 +166,8 @@ pub enum Binding {
     #[cfg(feature = "local-types")]
     TypedLet(Name, Type, Expr),
     Instance(Instance),
+    #[cfg(feature = "interfaces")]
+    Connect(Box<(InterfaceEnd, InterfaceEnd)>),
     Read(ReadPort),
     #[cfg(feature = "static-generate")]
     Generate(Box<Generate>),
@@ -166,6 +185,10 @@ pub enum Generate {
 
 #[cfg(feature = "static-generate")]
 pub(crate) const INDEXED: &str = "$indexed";
+
+/// A coordinate read after a field path, distinct from an indexed instance.
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+pub(crate) const ARRAY_READ: &str = "$array_read";
 
 #[derive(Debug, Clone)]
 pub enum Protocol {
@@ -273,6 +296,15 @@ pub struct DataDecl {
     pub name: Name,
     /// Enum labels have no payload. Struct fields have a fixed data type.
     pub fields: Vec<(Name, Option<Type>)>,
+    /// Arrays have an element type and extents rather than individual fields.
+    pub array: Option<ArrayDecl>,
+}
+
+#[cfg(feature = "named-data")]
+#[derive(Debug, Clone)]
+pub struct ArrayDecl {
+    pub shape: Vec<Expr>,
+    pub element: Type,
 }
 #[cfg(feature = "pure-functions")]
 #[derive(Debug, Clone)]
@@ -302,6 +334,9 @@ pub struct ConstFunction {
 
 #[derive(Debug, Clone)]
 pub struct Module {
+    /// A required named payload layout, bound explicitly at the instance.
+    #[cfg(feature = "named-data")]
+    pub type_param: Option<Name>,
     #[cfg(feature = "named-data")]
     pub data: Vec<DataDecl>,
     pub name: Name,

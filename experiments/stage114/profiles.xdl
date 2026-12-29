@@ -1,0 +1,24 @@
+// Both the selected pixel and column sums must correspond to the same tile.
+module profiles[R: pos = 3, C: pos = 5, W: pos = 7, const SW = W + $uint_bits(R - 1)](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit, out sums: uint[C * SW]
+) {
+    array Grid[R, C]: uint[W]
+    array Columns[C, R]: uint[W]
+    let tile = Grid(words)
+    inst by_col = transpose[R = R, C = C, W = W](words = tile)
+    let pixels: Columns = by_col.columns
+    for c in C {
+        let samples[c] = slice(pack(pixels), (c + 1)*R*W - 1, c*R*W)
+        inst fold[c] = sum_tree[N = R, W = W](words = samples[c])
+        if c == 0 {
+            let result[c] = fold[c].total
+        } else {
+            let result[c] = cat(fold[c].total, result[c - 1])
+        }
+    }
+    drive value = tile[row][col]
+    drive valid = in_bounds(tile, row, col)
+    drive sums = result[C - 1]
+}

@@ -1,0 +1,4 @@
+// The caller supplies the payload identity, not a bit count.
+module choose[T: type](in take_b: bit, in a: T, in b: T, out data: T) {
+    drive data = take_b ? b : a
+}

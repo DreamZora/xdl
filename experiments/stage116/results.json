@@ -1,0 +1,227 @@
+{
+  "control": {
+    "samples": 768,
+    "wires": {
+      "registers": {
+        "control.a.running": 1,
+        "control.b.running": 1
+      },
+      "fields": 8,
+      "links": 2
+    },
+    "costs": {
+      "sv": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "v": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "rtlil": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "gates": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      }
+    },
+    "swap": {
+      "rejected": "control.left.active declared at control.xdl:3:10-14, expression at control.xdl:10:27-30: expected control.a.cmd.active (interlock.xdl:2:65-68, field at interlock.xdl:3:61-67), got control.b.cmd.active (interlock.xdl:2:65-68, field at interlock.xdl:3:61-67)",
+      "first": {
+        "actual": 0,
+        "expected": 1,
+        "index": 30,
+        "inputs": {
+          "left_cancel": 0,
+          "left_start": 0,
+          "right_cancel": 0,
+          "right_start": 1,
+          "rst": 0,
+          "trip_a": 0,
+          "trip_b": 1
+        },
+        "kind": "sample",
+        "phase": "before",
+        "signal": "right_blocked"
+      }
+    }
+  },
+  "control_added": {
+    "samples": 768,
+    "missing": "missing definition for {\"left.tripped\", \"right.tripped\"} in control {}",
+    "wires": {
+      "registers": {
+        "control.a.running": 1,
+        "control.b.running": 1
+      },
+      "fields": 10,
+      "links": 2
+    },
+    "costs": {
+      "sv": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "v": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "rtlil": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      },
+      "gates": {
+        "flops": 2,
+        "combinational": 8,
+        "depth": 2
+      }
+    }
+  },
+  "pipeline_N1_W1": {
+    "samples": 322,
+    "wires": {
+      "registers": {
+        "pipeline.u$gen$0.held": 2
+      },
+      "fields": 6,
+      "links": 2
+    },
+    "costs": {
+      "sv": {
+        "flops": 2,
+        "combinational": 11,
+        "depth": 5,
+        "ready_depth": 2
+      },
+      "v": {
+        "flops": 2,
+        "combinational": 11,
+        "depth": 5,
+        "ready_depth": 2
+      },
+      "rtlil": {
+        "flops": 2,
+        "combinational": 11,
+        "depth": 5,
+        "ready_depth": 2
+      },
+      "gates": {
+        "flops": 2,
+        "combinational": 11,
+        "depth": 5,
+        "ready_depth": 2
+      }
+    },
+    "traffic": {
+      "accepted": 158,
+      "delivered": 155,
+      "reset": 2,
+      "flushed": 1,
+      "blocked": 108,
+      "replaced": 96
+    }
+  },
+  "pipeline_N3_W8": {
+    "samples": 326,
+    "wires": {
+      "registers": {
+        "pipeline.u$gen$0.held": 9,
+        "pipeline.u$gen$1.held": 9,
+        "pipeline.u$gen$2.held": 9
+      },
+      "fields": 12,
+      "links": 4
+    },
+    "costs": {
+      "sv": {
+        "flops": 27,
+        "combinational": 50,
+        "depth": 9,
+        "ready_depth": 6
+      },
+      "v": {
+        "flops": 27,
+        "combinational": 50,
+        "depth": 9,
+        "ready_depth": 6
+      },
+      "rtlil": {
+        "flops": 27,
+        "combinational": 50,
+        "depth": 9,
+        "ready_depth": 6
+      },
+      "gates": {
+        "flops": 27,
+        "combinational": 50,
+        "depth": 9,
+        "ready_depth": 6
+      }
+    },
+    "traffic": {
+      "accepted": 140,
+      "delivered": 130,
+      "reset": 4,
+      "flushed": 6,
+      "blocked": 136,
+      "replaced": 19
+    }
+  },
+  "pipeline_N5_W17": {
+    "samples": 330,
+    "wires": {
+      "registers": {
+        "pipeline.u$gen$0.held": 18,
+        "pipeline.u$gen$1.held": 18,
+        "pipeline.u$gen$2.held": 18,
+        "pipeline.u$gen$3.held": 18,
+        "pipeline.u$gen$4.held": 18
+      },
+      "fields": 18,
+      "links": 6
+    },
+    "costs": {
+      "sv": {
+        "flops": 90,
+        "combinational": 127,
+        "depth": 13,
+        "ready_depth": 10
+      },
+      "v": {
+        "flops": 90,
+        "combinational": 127,
+        "depth": 13,
+        "ready_depth": 10
+      },
+      "rtlil": {
+        "flops": 90,
+        "combinational": 127,
+        "depth": 13,
+        "ready_depth": 10
+      },
+      "gates": {
+        "flops": 90,
+        "combinational": 127,
+        "depth": 13,
+        "ready_depth": 10
+      }
+    },
+    "traffic": {
+      "accepted": 144,
+      "delivered": 125,
+      "reset": 7,
+      "flushed": 12,
+      "blocked": 125,
+      "replaced": 2
+    }
+  }
+}

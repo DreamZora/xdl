@@ -2,7 +2,7 @@
 //! Validate every declaration once and flatten nested expressions before use.
 mod check;
 mod limits;
-pub(super) use limits::literal;
+pub(super) use limits::{display, literal};
 
 use super::*;
 use crate::syntax::{ConstType, ExprKind};
@@ -312,6 +312,8 @@ mod tests {
                 "t.xdl",
                 &m,
                 &BTreeMap::from([("N".into(), n.into())]),
+                #[cfg(feature = "named-data")]
+                None,
                 ps,
                 &checked,
             )

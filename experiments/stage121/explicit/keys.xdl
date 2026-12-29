@@ -1,0 +1,20 @@
+module keys[const N = 4](
+    in clk: clock, in rst: bit, in scan: bit, in raw: uint[N], out filtered: uint[N]
+) {
+    const fn samples(i: nat) -> pos {
+        return i == 0 ? 3 : i == 2 ? 2 : 8
+    }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            inst key[i] = debounce[K = samples(i)](
+                clk = clk, rst = rst, scan = scan, pressed = bit_at(raw, i)
+            )
+            if i == 0 {
+                let levels[i] = repeat(key[i].stable, 1)
+            } else {
+                let levels[i] = cat(key[i].stable, levels[i - 1])
+            }
+        }
+        drive filtered = levels[N - 1]
+    }
+}

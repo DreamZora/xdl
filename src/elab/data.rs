@@ -61,6 +61,19 @@ fn layout_detail(left: &Layout, right: &Layout) -> String {
                 }
                 format!("{path} field count ({} vs {})", a.len(), b.len())
             }
+            (
+                LayoutBody::Array {
+                    shape: a,
+                    element: x,
+                },
+                LayoutBody::Array {
+                    shape: b,
+                    element: y,
+                },
+            ) => format!("{path} ({a:?} of {x:?} vs {b:?} of {y:?})"),
+            (LayoutBody::Array { .. }, _) | (_, LayoutBody::Array { .. }) => {
+                format!("{path} (array and non-array)")
+            }
             (LayoutBody::Enum(_), _) => format!("{path} (enum vs struct)"),
             (LayoutBody::Struct(_), _) => format!("{path} (struct vs enum)"),
         }
@@ -103,6 +116,20 @@ fn variant(layout: &Layout, name: &str, at: Span) -> Result<BigUint> {
         "E_FIELD",
         format!("unknown variant {}.{name}", layout.name),
     ))
+}
+
+fn array_input<'a>(layout: &Layout, args: &'a [Expr], at: Span) -> Result<&'a Expr> {
+    match args {
+        [raw] => Ok(raw),
+        _ => Err(Error::new(
+            at,
+            "E_TYPE",
+            format!(
+                "{} expects one packed uint[{}] argument",
+                layout.name, layout.width
+            ),
+        )),
+    }
 }
 
 // Check labels before elaborating any argument. Source order never controls
@@ -149,6 +176,60 @@ fn arguments<'a>(layout: &Layout, args: &'a [Expr], at: Span) -> Result<Vec<&'a 
 }
 
 impl Builder {
+    pub(super) fn bind_payload(
+        &mut self,
+        module: &Module,
+        argument: Option<&(Name, SharedLayout)>,
+    ) -> Result<()> {
+        let (formal, layout) = match (&module.type_param, argument) {
+            (None, None) => return Ok(()),
+            (Some(formal), Some((actual, layout))) if formal.text == actual.text => {
+                (formal, layout)
+            }
+            (Some(formal), _) => {
+                return Err(Error::new(
+                    formal.at,
+                    "E_PARAM",
+                    format!(
+                        "{} requires {} = a named payload type",
+                        module.name.text, formal.text
+                    ),
+                ))
+            }
+            (None, Some((actual, _))) => {
+                return Err(Error::new(
+                    module.name.at,
+                    "E_PARAM",
+                    format!("{} has no type parameter {}", module.name.text, actual.text),
+                ))
+            }
+        };
+        self.declare_type(formal)?;
+        self.type_param = Some(formal.text.clone());
+        self.types.insert(formal.text.clone(), layout.clone());
+        Ok(())
+    }
+
+    fn declare_type(&mut self, name: &Name) -> Result<()> {
+        if matches!(
+            name.text.as_str(),
+            "pack" | "enum_valid" | "umul" | "smul" | "sar" | "shl" | "shr" | "repeat"
+        ) {
+            return Err(Error::new(
+                name.at,
+                "E_DUP",
+                "type conflicts with a builtin",
+            ));
+        }
+        self.declare(name)
+    }
+
+    pub(super) fn payload(&self, layout: &Layout) -> bool {
+        self.type_param
+            .as_ref()
+            .is_some_and(|name| self.types[name].as_ref() == layout)
+    }
+
     pub(super) fn layout(&self, name: &Name) -> Result<SharedLayout> {
         self.types.get(&name.text).cloned().ok_or_else(|| {
             Error::new(
@@ -176,17 +257,41 @@ impl Builder {
 
     pub(super) fn data_type(&mut self, decl: &syntax::DataDecl) -> Result<()> {
         let name = &decl.name;
-        if matches!(
-            name.text.as_str(),
-            "pack" | "enum_valid" | "umul" | "smul" | "sar" | "shl" | "shr" | "repeat"
-        ) {
-            return Err(Error::new(
-                name.at,
-                "E_DUP",
-                "type conflicts with a builtin",
-            ));
+        self.declare_type(name)?;
+        if let Some(array) = &decl.array {
+            let element = self.ty(&array.element)?;
+            let mut width = element.width();
+            let mut shape = Vec::with_capacity(array.shape.len());
+            for dim in &array.shape {
+                let n = self.natural(dim)?;
+                if n.is_zero() {
+                    return Err(Error::new(
+                        dim.at,
+                        "E_RANGE",
+                        "an array dimension must be positive",
+                    ));
+                }
+                let extent = n.to_usize().unwrap_or(usize::MAX);
+                width = width
+                    .checked_mul(extent)
+                    .filter(|&w| w <= 1 << 20)
+                    .ok_or_else(|| {
+                        Error::new(dim.at, "E_LIMIT", "packed array exceeds 1048576 bits")
+                    })?;
+                shape.push(extent);
+            }
+            self.types.insert(
+                name.text.clone(),
+                SharedLayout::new(Layout {
+                    name: name.text.clone(),
+                    width,
+                    body: LayoutBody::Array { shape, element },
+                    depth: 1,
+                    size: 1,
+                }),
+            );
+            return Ok(());
         }
-        self.declare(name)?;
         let mut names = BTreeMap::new();
         let mut fields = Vec::new();
         let mut width = 0usize;
@@ -286,7 +391,23 @@ impl Builder {
     }
 
     pub(super) fn packed_init(&self, e: &Expr, layout: &Layout) -> Result<BigUint> {
+        if self.payload(layout) {
+            let formal = self.type_param.as_deref().unwrap();
+            if matches!(&e.kind, ExprKind::Ref(path) if path.split_once('.') == Some((formal, "zero")))
+            {
+                return Ok(BigUint::ZERO);
+            }
+            return Err(Error::new(
+                e.at,
+                "E_TYPE",
+                format!("use {formal}.zero for the payload reset value"),
+            ));
+        }
         match (&layout.body, &e.kind) {
+            (LayoutBody::Array { .. }, ExprKind::Call(name, args)) if *name == layout.name => {
+                let raw = array_input(layout, args, e.at)?;
+                return self.constant_bits(raw, Type::Uint(layout.width));
+            }
             (LayoutBody::Enum(_), ExprKind::Ref(path)) => {
                 if let Some((name, label)) = path.split_once('.') {
                     if name == layout.name {
@@ -327,7 +448,18 @@ impl Builder {
     pub(super) fn data_reference(&mut self, path: &str, at: Span) -> Result<Option<Value>> {
         if let Some((name, label)) = path.split_once('.') {
             if let Some(layout) = self.types.get(name).cloned() {
-                let bits = variant(&layout, label, at)?;
+                let bits = if self.type_param.as_deref() == Some(name) {
+                    if label != "zero" {
+                        return Err(Error::new(
+                            at,
+                            "E_FIELD",
+                            "a payload type has only the zero constant",
+                        ));
+                    }
+                    BigUint::ZERO
+                } else {
+                    variant(&layout, label, at)?
+                };
                 let id = self.node(at, Type::Uint(layout.width), Op::Const(bits));
                 return Ok(Some(Value::Packed(id, layout)));
             }
@@ -342,6 +474,13 @@ impl Builder {
                     let missing =
                         || Error::new(at, "E_FIELD", format!("unknown field {field} in {path}"));
                     let layout = current.ok_or_else(missing)?;
+                    if self.payload(&layout) {
+                        return Err(Error::new(
+                            at,
+                            "E_FIELD",
+                            "payload fields are private to the caller",
+                        ));
+                    }
                     let LayoutBody::Struct(fields) = &layout.body else {
                         return Err(missing());
                     };
@@ -377,6 +516,18 @@ impl Builder {
         args: &[Expr],
         at: Span,
     ) -> Result<Value> {
+        if self.payload(layout) {
+            return Err(Error::new(
+                at,
+                "E_TYPE",
+                "cannot construct an opaque payload from fields",
+            ));
+        }
+        if matches!(layout.body, LayoutBody::Array { .. }) {
+            let raw = array_input(layout, args, at)?;
+            let id = self.operand(raw, Type::Uint(layout.width))?;
+            return Ok(Value::Packed(id, layout.clone()));
+        }
         let ordered = arguments(layout, args, at)?;
         let LayoutBody::Struct(fields) = &layout.body else {
             unreachable!()
@@ -421,6 +572,13 @@ impl Builder {
         };
         if !valid {
             return Ok(id);
+        }
+        if self.payload(&layout) {
+            return Err(Error::new(
+                x.at,
+                "E_TYPE",
+                "a generic payload need not be an enum",
+            ));
         }
         let LayoutBody::Enum(labels) = &layout.body else {
             return Err(Error::new(x.at, "E_TYPE", "enum_valid requires an enum"));

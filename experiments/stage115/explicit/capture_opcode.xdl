@@ -1,0 +1,12 @@
+module capture_opcode(
+    in clk: clock, in rst: bit, in enable: bit,
+    in take_b: bit, in a: Opcode, in b: Opcode, out data: Opcode
+) {
+    enum Opcode { Hold, Arm, Send }
+    sync rising(clk) reset high(rst) {
+        reg saved: Opcode = Opcode.Hold
+        inst pick = choose_opcode(take_b = take_b, a = a, b = b)
+        next saved = enable ? pick.data : saved
+        drive data = saved
+    }
+}

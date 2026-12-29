@@ -1,0 +1,18 @@
+module keys[const SAMPLES = [3, 8, 2, 8]](
+    in clk: clock, in rst: bit, in scan: bit,
+    in raw: uint[$len(SAMPLES)], out filtered: uint[$len(SAMPLES)]
+) {
+    sync rising(clk) reset high(rst) {
+        for i in $len(SAMPLES) {
+            inst key[i] = debounce[K = $at(SAMPLES, i)](
+                clk = clk, rst = rst, scan = scan, pressed = bit_at(raw, i)
+            )
+            if i == 0 {
+                let levels[i] = repeat(key[i].stable, 1)
+            } else {
+                let levels[i] = cat(key[i].stable, levels[i - 1])
+            }
+        }
+        drive filtered = levels[$len(SAMPLES) - 1]
+    }
+}

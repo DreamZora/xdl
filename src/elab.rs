@@ -1,6 +1,10 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+mod array;
 mod channels;
 mod clocks;
+#[cfg(feature = "interfaces")]
+mod connect;
 pub(crate) mod constant;
 #[cfg(feature = "named-data")]
 mod data;
@@ -11,6 +15,7 @@ mod functions;
 pub(crate) mod generate;
 mod instances;
 mod layout_order;
+mod lists;
 mod memory;
 #[cfg(feature = "word-ops")]
 mod word_ops;
@@ -33,12 +38,29 @@ pub fn build(
     let expanded = b.expand(module, &module.name.text, &mut generate::Budget::default())?;
     #[cfg(feature = "static-generate")]
     let module = expanded.as_ref().map_or(module, |e| &e.module);
+    #[cfg(feature = "interfaces")]
+    let linked = b.connect(module, &BTreeMap::new()).map_err(|e| {
+        b.context(e)
+            .in_instance(&module.name.text, &b.design.parameters)
+    })?;
+    #[cfg(feature = "interfaces")]
+    let module = linked.as_deref().unwrap_or(module);
     let unverified = b.unverified;
     let (design, constants, _) = b.finish(module, &module.name.text, &BTreeMap::new())?;
     Ok((design, constants, unverified))
 }
 
+#[derive(Default)]
+pub(crate) struct Arguments {
+    pub values: BTreeMap<String, BigUint>,
+    #[cfg(feature = "named-data")]
+    // Keep numeric-only calls small: projects can have 65,536 of them.
+    pub payload: Option<Box<(Name, crate::ir::SharedLayout)>>,
+}
+
 pub(crate) struct Builder {
+    #[cfg(feature = "named-data")]
+    type_param: Option<String>,
     #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
@@ -46,6 +68,7 @@ pub(crate) struct Builder {
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
+    lists: BTreeMap<String, lists::List>,
     // A local callable owns its bare name throughout the module, including
     // header expressions evaluated before function templates are built.
     callables: BTreeSet<String>,
@@ -128,6 +151,8 @@ impl Builder {
             source,
             module,
             overrides,
+            #[cfg(feature = "named-data")]
+            None,
             &mut constant::Programs::default(),
             &constant::Checked::new(),
         )
@@ -137,10 +162,13 @@ impl Builder {
         source: &str,
         module: &Module,
         overrides: &BTreeMap<String, BigUint>,
+        #[cfg(feature = "named-data")] payload: Option<&(Name, crate::ir::SharedLayout)>,
         programs: &mut constant::Programs,
         checked: &constant::Checked,
     ) -> Result<Self> {
         let mut b = Self {
+            #[cfg(feature = "named-data")]
+            type_param: None,
             #[cfg(feature = "named-data")]
             types: Default::default(),
             unverified: false,
@@ -163,6 +191,7 @@ impl Builder {
             images: Default::default(),
             names: BTreeMap::new(),
             constants: BTreeMap::new(),
+            lists: BTreeMap::new(),
             callables: BTreeSet::new(),
             program: None,
             meter: Default::default(),
@@ -181,6 +210,8 @@ impl Builder {
         b.callables
             .extend(module.data.iter().map(|d| d.name.text.clone()));
 
+        #[cfg(feature = "named-data")]
+        b.bind_payload(module, payload)?;
         programs.for_module(module, &mut b, checked)?;
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
@@ -252,8 +283,13 @@ impl Builder {
         // Computing a layout can require body constants. Keep their values
         // out of the public header scope, even for nested width expressions.
         let mut body_constants = Vec::new();
+        let mut body_lists = Vec::new();
         if ordered {
             for (name, _) in &m.constants {
+                if let Some(pair) = self.lists.remove_entry(&name.text) {
+                    body_lists.push(pair);
+                    continue;
+                }
                 body_constants.push(
                     self.constants
                         .remove_entry(&name.text)
@@ -293,6 +329,7 @@ impl Builder {
             }
             if ordered {
                 self.constants.extend(body_constants);
+                self.lists.extend(body_lists);
             } else {
                 self.define_constants(&m.constants)?;
             }
@@ -366,6 +403,12 @@ impl Builder {
     fn define_constants(&mut self, items: &[(Name, Expr)]) -> Result<()> {
         for (name, expr) in items {
             self.declare(name)?;
+            if let syntax::ExprKind::Call(tag, entries) = &expr.kind {
+                if tag == syntax::LIST_LITERAL {
+                    self.define_list(name, entries)?;
+                    continue;
+                }
+            }
             let value = self.natural(expr)?;
             self.constants.insert(name.text.clone(), value);
         }
@@ -470,6 +513,8 @@ impl Builder {
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
                             Binding::Instance(_) => continue,
+                            #[cfg(feature = "interfaces")]
+                            Binding::Connect(_) => continue,
                             #[cfg(feature = "static-generate")]
                             Binding::Generate(_) => continue,
                         };
@@ -502,6 +547,8 @@ impl Builder {
                         self.signal(name, ty, Role::Let { bind })?;
                     }
                     Binding::Read(read) => memories.read(self, read)?,
+                    #[cfg(feature = "interfaces")]
+                    Binding::Connect(_) => unreachable!("all connects are lowered before binding"),
                     #[cfg(feature = "static-generate")]
                     Binding::Generate(_) => {
                         return Err(Error::new(
@@ -562,6 +609,8 @@ impl Builder {
         if !m.channels.is_empty() {
             channels.finish(self)?;
         }
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        self.check_array_names()?;
         if !self.pending.is_empty() {
             return Err(Error::new(
                 m.blocks.last().map_or(m.end, |b| b.end),

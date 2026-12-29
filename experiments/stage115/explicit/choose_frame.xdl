@@ -1,0 +1,5 @@
+module choose_frame(in take_b: bit, in a: Frame, in b: Frame, out data: Frame) {
+    struct Reading { value: sint[3] }
+    struct Frame { warn: bit, sample: Reading }
+    drive data = take_b ? b : a
+}

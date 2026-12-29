@@ -1,0 +1,13 @@
+module capture_frame(
+    in clk: clock, in rst: bit, in enable: bit,
+    in take_b: bit, in a: Frame, in b: Frame, out data: Frame
+) {
+    struct Reading { value: sint[3] }
+    struct Frame { warn: bit, sample: Reading }
+    sync rising(clk) reset high(rst) {
+        reg saved: Frame = Frame(warn = 0, sample = Reading(value = 0))
+        inst pick = choose_frame(take_b = take_b, a = a, b = b)
+        next saved = enable ? pick.data : saved
+        drive data = saved
+    }
+}

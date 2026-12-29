@@ -1,0 +1,15 @@
+module pipeline[N: pos = 3, W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: uint[N],
+    sink src: Link, source dst: Link
+) {
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            inst u[i] = slot[W = W](clk = clk, rst = rst, flush = flush,
+                stop = bit_at(stop, i))
+            if i == 0 { connect src -> u[i].src }
+            else { connect u[i - 1].dst -> u[i].src }
+        }
+        connect u[N - 1].dst -> dst
+    }
+}

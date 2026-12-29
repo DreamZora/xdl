@@ -2,6 +2,7 @@
 //! the path for source resolution and the field declaration for diagnostics.
 use super::{Error, Name, Parser, Port, Result, Timing, Type};
 use crate::ir::InterfacePin;
+use crate::syntax::InterfaceEnd;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub(super) enum Entry {
@@ -28,6 +29,29 @@ struct Definition {
 }
 
 impl Parser<'_> {
+    pub(super) fn interface_end(&mut self) -> Result<InterfaceEnd> {
+        let base = self.name()?;
+        #[cfg(feature = "static-generate")]
+        let indices = self.indices(0)?.0;
+        let (instance, port) = if self.eat(".") {
+            (Some(base), self.name()?)
+        } else {
+            #[cfg(feature = "static-generate")]
+            if !indices.is_empty() {
+                return Err(
+                    self.expected("E_INTERFACE", "a child interface after the instance index")
+                );
+            }
+            (None, base)
+        };
+        Ok(InterfaceEnd {
+            instance,
+            #[cfg(feature = "static-generate")]
+            indices,
+            port,
+        })
+    }
+
     pub(super) fn field_name(&mut self, mut name: Name, allowed: bool) -> Result<Name> {
         if allowed && self.eat(".") {
             name.append_segment(&self.name()?);

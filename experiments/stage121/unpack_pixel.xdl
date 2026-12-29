@@ -1,0 +1,15 @@
+// List the least significant component first.
+module unpack_pixel[const WIDTHS = [5, 6, 5]](
+    in pixel: uint[$sum(WIDTHS)], out octets: uint[8 * $len(WIDTHS)]
+) {
+    for i in $len(WIDTHS) {
+        let field[i] = slice(pixel, $offset(WIDTHS, i + 1) - 1, $offset(WIDTHS, i))
+        inst convert[i] = expand8[W = $at(WIDTHS, i)](component = field[i])
+        if i == 0 {
+            let bytes[i] = convert[i].octet
+        } else {
+            let bytes[i] = cat(convert[i].octet, bytes[i - 1])
+        }
+    }
+    drive octets = bytes[$len(WIDTHS) - 1]
+}

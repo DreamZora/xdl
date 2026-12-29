@@ -110,7 +110,7 @@ impl Builder {
         }))
     }
 
-    fn indexed_name(&self, base: &str, args: &[Expr]) -> Result<String> {
+    pub(super) fn indexed_name(&self, base: &str, args: &[Expr]) -> Result<String> {
         let (stem, field) = base
             .split_once('.')
             .map_or((base, None), |(a, b)| (a, Some(b)));
@@ -139,6 +139,18 @@ impl Builder {
         else {
             return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
         };
+        #[cfg(feature = "named-data")]
+        if !name.contains('.')
+            && self
+                .design
+                .layouts
+                .get(name)
+                .is_some_and(|l| matches!(l.body, crate::ir::LayoutBody::Array { .. }))
+        {
+            return self
+                .array_access(&args[0], indices, false, at)
+                .map(expr::Value::Hardware);
+        }
         let name = self.indexed_name(name, indices)?;
         #[cfg(feature = "named-data")]
         if let Some(value) = self.data_reference(&name, at)? {
@@ -277,6 +289,11 @@ impl Expansion<'_> {
                     Binding::Let(name, _) | Binding::TypedLet(name, ..) => name,
                     Binding::Instance(call) => &call.name,
                     Binding::Read(read) => &read.name,
+                    #[cfg(feature = "interfaces")]
+                    Binding::Connect(_) => {
+                        result.push(item.clone());
+                        continue;
+                    }
                     Binding::Generate(_) => unreachable!(),
                 };
                 self.visible.insert(name.text.clone());
@@ -300,6 +317,25 @@ impl Expansion<'_> {
                 }
                 self.substitute(e)?;
                 name
+            }
+            #[cfg(feature = "interfaces")]
+            Binding::Connect(link) => {
+                for end in [&mut link.0, &mut link.1] {
+                    bytes +=
+                        end.port.text.len() + end.instance.as_ref().map_or(0, |n| n.text.len());
+                    for index in &mut end.indices {
+                        self.substitute(index)?;
+                    }
+                }
+                self.used.charge(
+                    Budget {
+                        bindings: 1,
+                        bytes,
+                        ..Budget::default()
+                    },
+                    link.0.port.at,
+                )?;
+                return Ok(item);
             }
             Binding::Instance(call) => {
                 bytes += call.module.text.len();

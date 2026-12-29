@@ -1,0 +1,263 @@
+{
+  "keys": {
+    "edited": {
+      "config": [
+        3,
+        5,
+        2,
+        8,
+        5
+      ],
+      "costs": {
+        "gates": {
+          "combinational": 58,
+          "depth": 5,
+          "flops": 17,
+          "muxes": 3
+        },
+        "rtlil": {
+          "combinational": 58,
+          "depth": 5,
+          "flops": 17,
+          "muxes": 11
+        },
+        "sv": {
+          "combinational": 58,
+          "depth": 5,
+          "flops": 17,
+          "muxes": 11
+        },
+        "v": {
+          "combinational": 58,
+          "depth": 5,
+          "flops": 17,
+          "muxes": 11
+        }
+      },
+      "instances": [
+        "debounce$K$3",
+        "debounce$K$5",
+        "debounce$K$2",
+        "debounce$K$8",
+        "debounce$K$5"
+      ],
+      "ir_nodes": 138,
+      "samples": 393
+    },
+    "lookup_errors": {
+      "explicit": {
+        "dynamic": {
+          "code": "E_CONST",
+          "instance": "keys.key$gen$0",
+          "primary": {
+            "column": 48,
+            "end_column": 51,
+            "file": "keys.xdl",
+            "line": 9
+          }
+        },
+        "shifted": {
+          "actual": 2,
+          "expected": 4,
+          "index": 3,
+          "inputs": {
+            "raw": 15,
+            "rst": 0,
+            "scan": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "filtered"
+        }
+      },
+      "lists": {
+        "dynamic": {
+          "code": "E_CONST",
+          "instance": "keys.key$gen$0",
+          "primary": {
+            "column": 53,
+            "end_column": 56,
+            "file": "keys.xdl",
+            "line": 7
+          }
+        },
+        "shifted": {
+          "code": "E_CONST",
+          "instance": "keys.key$gen$3",
+          "primary": {
+            "column": 55,
+            "end_column": 56,
+            "file": "keys.xdl",
+            "line": 7
+          }
+        }
+      }
+    },
+    "original": {
+      "config": [
+        3,
+        8,
+        2,
+        8
+      ],
+      "costs": {
+        "gates": {
+          "combinational": 45,
+          "depth": 5,
+          "flops": 13,
+          "muxes": 2
+        },
+        "rtlil": {
+          "combinational": 45,
+          "depth": 5,
+          "flops": 13,
+          "muxes": 8
+        },
+        "sv": {
+          "combinational": 45,
+          "depth": 5,
+          "flops": 13,
+          "muxes": 8
+        },
+        "v": {
+          "combinational": 45,
+          "depth": 5,
+          "flops": 13,
+          "muxes": 8
+        }
+      },
+      "instances": [
+        "debounce$K$3",
+        "debounce$K$8",
+        "debounce$K$2",
+        "debounce$K$8"
+      ],
+      "ir_nodes": 105,
+      "samples": 383
+    },
+    "rebuilt": [
+      "debounce$K$5",
+      "keys"
+    ],
+    "reused": [
+      "debounce$K$3",
+      "debounce$K$2",
+      "debounce$K$8"
+    ],
+    "swapped": {
+      "actual": 6,
+      "expected": 5,
+      "index": 4,
+      "inputs": {
+        "raw": 15,
+        "rst": 0,
+        "scan": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "filtered"
+    }
+  },
+  "unpack_pixel": {
+    "edited": {
+      "config": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "instances": [
+        "expand8$W$5",
+        "expand8$W$5",
+        "expand8$W$5",
+        "expand8$W$1"
+      ],
+      "ir_nodes": 35,
+      "samples": 370
+    },
+    "original": {
+      "config": [
+        5,
+        6,
+        5
+      ],
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "instances": [
+        "expand8$W$5",
+        "expand8$W$6",
+        "expand8$W$5"
+      ],
+      "ir_nodes": 25,
+      "samples": 370
+    },
+    "rebuilt": [
+      "expand8$W$1",
+      "unpack_pixel"
+    ],
+    "reused": [
+      "expand8$W$5"
+    ],
+    "swapped": {
+      "actual": 4,
+      "expected": 8,
+      "index": 2,
+      "inputs": {
+        "pixel": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "octets"
+    }
+  }
+}

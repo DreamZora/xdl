@@ -1,0 +1,15 @@
+// Read by device and priority; route the same request bits by priority.
+module interrupts[R: pos = 5, C: pos = 3](
+    in requests: uint[R * C], in device: uint[$uint_bits(R - 1)],
+    in priority_id: uint[$uint_bits(C - 1)], in ack: bit,
+    out by_priority: uint[R * C], out valid: bit, out clear: bit
+) {
+    array Grid[R, C]: uint[1]
+    let pending = Grid(requests)
+    inst grouped = transpose[R = R, C = C, W = 1](words = pending)
+    let ok = in_bounds(pending, device, priority_id)
+    let request = pending[device][priority_id]
+    drive by_priority = pack(grouped.columns)
+    drive valid = ok
+    drive clear = ok & ack & bit_at(request, 0)
+}

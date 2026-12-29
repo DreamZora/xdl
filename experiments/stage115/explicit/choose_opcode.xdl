@@ -1,0 +1,4 @@
+module choose_opcode(in take_b: bit, in a: Opcode, in b: Opcode, out data: Opcode) {
+    enum Opcode { Hold, Arm, Send }
+    drive data = take_b ? b : a
+}

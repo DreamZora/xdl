@@ -1,0 +1,140 @@
+{
+  "1/1/1": {
+    "inputs": 27,
+    "partial": 19,
+    "expected_valid": {
+      "1": 3,
+      "0": 15,
+      "x": 9
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "1/3/1": {
+    "inputs": 729,
+    "partial": 665,
+    "expected_valid": {
+      "1": 135,
+      "0": 297,
+      "x": 297
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "3/1/1": {
+    "inputs": 729,
+    "partial": 665,
+    "expected_valid": {
+      "1": 135,
+      "0": 297,
+      "x": 297
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "2/3/1": {
+    "inputs": 19683,
+    "partial": 19171,
+    "expected_valid": {
+      "1": 10935,
+      "0": 2187,
+      "x": 6561
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "4/2/2": {
+    "inputs": 135,
+    "partial": 111,
+    "expected_valid": {
+      "1": 135
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "3/5/2": {
+    "inputs": 1215,
+    "partial": 1119,
+    "expected_valid": {
+      "1": 275,
+      "0": 335,
+      "x": 605
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  },
+  "5/3/2": {
+    "inputs": 1215,
+    "partial": 1119,
+    "expected_valid": {
+      "1": 275,
+      "0": 335,
+      "x": 605
+    },
+    "extra_unknown_rows": {
+      "interpreter": {},
+      "v": {},
+      "v.mapped": {},
+      "sv": {},
+      "sv.mapped": {},
+      "rtlil": {},
+      "rtlil.mapped": {},
+      "gates": {},
+      "gates.mapped": {}
+    }
+  }
+}
