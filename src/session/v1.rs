@@ -3,6 +3,7 @@ mod bundle;
 mod stream;
 use super::{images, libraries, parameters};
 use crate::{extensions, source_key, vectors, Files};
+pub(crate) use bundle::digest;
 pub use bundle::replay;
 use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};

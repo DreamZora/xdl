@@ -12,7 +12,7 @@ use xdl::project::Project;
 const COMPILER: &str = concat!("xdl ", env!("CARGO_PKG_VERSION"));
 const COMMAND: [&str; 2] = ["xdl", "--session-v1"];
 
-pub(super) fn digest(bytes: impl AsRef<[u8]>) -> String {
+pub(crate) fn digest(bytes: impl AsRef<[u8]>) -> String {
     hex(&Sha256::digest(bytes))
 }
 
