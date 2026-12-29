@@ -11,7 +11,7 @@ from experiments.stage92.mask.clients import pack, testbench
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
 from experiments.stage96.runner import session
 from . import HERE, PLAIN, flow, sorter_files, sorting
-from .specialize import SOURCE, render
+from .specialize import SOURCE, render, specialize
 from .edits import check_edits, propagation
 
 LAYOUTS = {
@@ -129,6 +129,40 @@ def run(work, exe, name, variant, old):
             cold["artifacts"]["signature"], exports)
 
 
+def resize(work, exe):
+    # Grow only the upper field. All 512 codes reach each selected input.
+    rows = []
+    for i, side in product(range(512), range(2)):
+        options = [(i, i % 16), (511 - i, 15 - (i % 16))]
+        code, trailer = options[side]
+        pins = dict(take_b=side, a=i, b=511 - i, ta=options[0][1], tb=options[1][1])
+        rows.append(dict(inputs=pins, expect=dict(chosen=code, frame=16*code + trailer)))
+
+    reference = None
+    for variant in ("plain", "query", "derived", "generic"):
+        prepare(work, "sort", variant)
+        leaf = work / "frame_pair.xdl"
+        text = (SOURCE if variant == "generic" else leaf).read_text()
+        wider = text.replace("upper: uint[5]", "upper: uint[6]")
+        leaf.write_text(specialize(wider, "Pair") if variant == "generic" else wider)
+        if variant == "plain":
+            error = call(work, exe, leaf.name, "--emit", "signature", fails=True)
+            require("E_TYPE: expected Uint(12), got Uint(13)" in error, error)
+            continue
+        (work / "resize.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
+        cmd = [exe, leaf.name]
+        trace = call(work, *cmd, "--sim", "resize.jsonl").splitlines()
+        require(json.loads(trace[-1])["checked"] == len(rows), variant)
+        sig = json.loads(call(work, *cmd, "--emit", "signature"))
+        require(sig["outputs"]["chosen"]["layout"]["fields"][0]["width"] == 6 and
+                sig["outputs"]["frame"]["width"] == 13, sig)
+        body = {fmt: call(work, *cmd, "--emit", fmt, "--no-source-comments") for fmt in FORMATS}
+        if reference is None:
+            reference = body
+        require(body == reference, (variant, "resized output differs"))
+    return dict(plain=error, samples=len(rows), width=13)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("baseline", type=Path)
@@ -166,6 +200,7 @@ def main():
             result["faults"] = check_edits(work, exe, name, req)
             if name == "mixed":
                 result["unrelated"] = propagation(work, exe, req)
+        report["resize"] = resize(work, exe)
         print(json.dumps(report, sort_keys=True, indent=2))
 
 
