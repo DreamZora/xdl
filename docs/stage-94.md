@@ -63,3 +63,9 @@ Linux x86-64，Ryzen 9 7945HX，CPU 10、12 分属两个物理核心。测量开
 - 前五项每次启动新进程，Scala 先编译到空目录再展开。未定义操作数 `missing_input` 分别定位到 `mac.xdl:10:28`（E_NAME）、`Mac.scala:14`、`Mac.scala:11`、`mac.veryl:18:40`。每次退出非零且没有产生新 SV；恢复后 28 次都通过。
 - 改参阶段 Scala 复用已编译类和 JVM，Chisel 仍调用 firtool。XDL 和 Veryl 仍每次新启 CLI。此用法下，XDL 首次构建和改参后的验收等待都较短。Scala 常驻后，Spinal 与 XDL 的中位差已从秒级缩至约 3 毫秒。9 位改参时生成阶段最大常驻内存依次为 5,884、172,356、189,776、24,660 KiB。
 - 这些时间只适用于两档定点乘加的上述操作。没有把 IDE、sbt、V1 的其他编辑方式混入统计，也没有拿单次作者的首稿和机械重放估算 AI 或人类生产率。
+
+## 第 103 阶段候选复测
+
+用[交付包](stage-103-delivery.md)修订 `7348fd8b` 的实际解包文件 `target/stage103/final/kit/xdl` 重新运行[完整矩阵](../experiments/stage94/README.md#复测完整矩阵)。替换 XDL 端的编译、解释和共用 Core32 生成程序，其余语言沿用原工具，均从各自源码重建。12 档 XDL 各四种导出及共用核 Verilog 共 49 份文件与基线逐字节相同。
+
+[逐项复核](../experiments/stage94/review.py)的 24 格均通过功能验收，44 项注错首差及恢复、两档固件、综合单元数和 144 项布局尝试的结果均与[原表](measurements/stage-94/baseline.json)逐值一致。两种阵列依然超出引脚容量，未增加布线通过项。第 94 阶段机械计时仍只对原基线有效。复用原题不增加独立作答数；另见[封存修改题](../experiments/stage103/transfer/README.md)及[库升级与回退](stage-103-delivery-upgrade.md)。
