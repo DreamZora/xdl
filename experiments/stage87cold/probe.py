@@ -46,14 +46,14 @@ def steps(case, route):
     yield "reuse", req, case.gold[2, "interpreter", True]
 
 
-def binaries():
-    builds = read(HERE / "builds.json")["builds"]
+def binaries(record):
+    builds = read(record / "builds.json")["builds"]
     return {label: builds[label]["compiler"] for label in LABELS.values()}
 
 
-def collect(build, out):
+def collect(build, out, record=HERE):
     os.sched_setaffinity(0, {CPU})
-    tools = binaries()
+    tools = binaries(record)
     data = dict(cpu=CPU, tools=tools, loads={}, samples=[])
     with TemporaryDirectory() as temp:
         root = Path(temp)
@@ -83,8 +83,8 @@ def collect(build, out):
         stream.write(gzip.compress(encoded(data), mtime=0))
 
 
-def verify(data):
-    require(data["cpu"] == CPU and data["tools"] == binaries(), "probe identity")
+def verify(data, record):
+    require(data["cpu"] == CPU and data["tools"] == binaries(record), "probe identity")
     require(set(data["loads"]) == {str(i) for i in range(1, ROUNDS+1)}
             and all(len(v) == 3 and min(v) >= 0 for v in data["loads"].values()), "load")
     fixtures = {}
@@ -112,8 +112,8 @@ def verify(data):
                 require((pieces[k] > 0) == (key != "source"), "missing phase " + k)
 
 
-def summarize(data):
-    verify(data)
+def summarize(data, record=HERE):
+    verify(data, record)
     groups = {}
     for row in data["samples"]:
         for key, t in row["timings"].items():
@@ -134,7 +134,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--build", type=Path)
     cli.add_argument("samples", type=Path, nargs="?", default=HERE / "probe.json.gz")
+    cli.add_argument("--bounded", action="store_true")
     args = cli.parse_args()
+    variant = HERE / "bounded" if args.bounded else HERE
     if args.build:
-        collect(args.build.resolve(), args.samples)
-    print(encode(summarize(read(args.samples))).decode(), end="")
+        collect(args.build.resolve(), args.samples, variant)
+    print(encode(summarize(read(args.samples), variant)).decode(), end="")

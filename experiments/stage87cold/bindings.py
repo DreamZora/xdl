@@ -35,10 +35,10 @@ def steps(case, size):
     yield "sim", case.request(case.file(2)), case.gold[2, "interpreter", False]
 
 
-def collect(build, base):
+def collect(build, base, record=HERE):
     programs = dict(base=base, fast=build / "fast", repeat=build / "original")
     identity = {k: digest(v) for k, v in programs.items()}
-    require(identity == {k: tools()[k] for k in LABELS}, "programs")
+    require(identity == {k: tools(record)[k] for k in LABELS}, "programs")
     data = dict(tools=identity, samples=[])
     with TemporaryDirectory() as temp:
         folder = Path(temp)
@@ -59,8 +59,8 @@ def collect(build, base):
     return data
 
 
-def review(data):
-    require(data["tools"] == {k: tools()[k] for k in LABELS}, "programs")
+def review(data, record=HERE):
+    require(data["tools"] == {k: tools(record)[k] for k in LABELS}, "programs")
     case = fixture("pipe")
     inputs = {size: {k: dict(size=len(req), req=sha(req), reply=sha(reply))
                      for k, req, reply in steps(case, size)} for size in SIZES}
@@ -92,10 +92,12 @@ if __name__ == "__main__":
     cli.add_argument("file", type=Path, nargs="?", default=HERE / "bindings.json")
     cli.add_argument("--build", type=Path)
     cli.add_argument("--base", type=Path)
+    cli.add_argument("--bounded", action="store_true")
     args = cli.parse_args()
+    variant = HERE / "bounded" if args.bounded else HERE
     if args.build and args.base:
         with args.file.open("xb") as stream:
-            stream.write(encode(collect(args.build.resolve(), args.base.resolve())))
+            stream.write(encode(collect(args.build.resolve(), args.base.resolve(), variant)))
     elif args.build or args.base:
         cli.error("need both --base and --build")
-    print(encode(review(read(args.file))).decode(), end="")
+    print(encode(review(read(args.file), variant)).decode(), end="")
