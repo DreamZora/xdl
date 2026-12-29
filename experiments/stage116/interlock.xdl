@@ -1,0 +1,11 @@
+// Trip and cancel override start. Report a refused request even before the edge.
+module interlock(in clk: clock, in rst: bit, in trip: bit, sink cmd: Switch) {
+    interface Switch { in blocked: bit, out cancel: bit, in active: bit, out start: bit }
+    sync rising(clk) reset high(rst) {
+        reg running: bit = 0
+        let inhibited = trip | cmd.cancel
+        next running = inhibited ? 0 : running | cmd.start
+        drive cmd.active = running
+        drive cmd.blocked = inhibited & cmd.start
+    }
+}
