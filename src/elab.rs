@@ -1,6 +1,7 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 mod channels;
 mod clocks;
+pub(crate) mod constant;
 #[cfg(feature = "named-data")]
 mod data;
 mod expr;
@@ -33,7 +34,7 @@ pub fn build(
     #[cfg(feature = "static-generate")]
     let module = expanded.as_ref().map_or(module, |e| &e.module);
     let unverified = b.unverified;
-    let (design, constants) = b.finish(module, &module.name.text, &BTreeMap::new())?;
+    let (design, constants, _) = b.finish(module, &module.name.text, &BTreeMap::new())?;
     Ok((design, constants, unverified))
 }
 
@@ -48,6 +49,8 @@ pub(crate) struct Builder {
     // A local callable owns its bare name throughout the module, including
     // header expressions evaluated before function templates are built.
     callables: BTreeSet<String>,
+    program: Option<std::rc::Rc<constant::Program>>,
+    meter: constant::Meter,
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
     owner: Option<String>,
@@ -106,6 +109,20 @@ impl Builder {
         module: &Module,
         overrides: &BTreeMap<String, BigUint>,
     ) -> Result<Self> {
+        Self::start_in(
+            source,
+            module,
+            overrides,
+            &mut constant::Programs::default(),
+        )
+    }
+
+    pub(crate) fn start_in(
+        source: &str,
+        module: &Module,
+        overrides: &BTreeMap<String, BigUint>,
+        programs: &mut constant::Programs,
+    ) -> Result<Self> {
         let mut b = Self {
             #[cfg(feature = "named-data")]
             types: Default::default(),
@@ -130,6 +147,8 @@ impl Builder {
             names: BTreeMap::new(),
             constants: BTreeMap::new(),
             callables: BTreeSet::new(),
+            program: None,
+            meter: Default::default(),
             index: BTreeMap::new(),
             let_domains: BTreeMap::new(),
             pending: BTreeSet::new(),
@@ -145,6 +164,7 @@ impl Builder {
         b.callables
             .extend(module.data.iter().map(|d| d.name.text.clone()));
 
+        programs.for_module(module, &mut b)?;
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
             // Retain invalid overrides as well as already evaluated defaults.
@@ -169,6 +189,7 @@ impl Builder {
             self.declare(name)?;
             let default = self.natural(expr)?;
             let value = overrides.get(&name.text).unwrap_or(&default);
+            self.meter.value(value, name.at)?;
             if default.is_zero() || value.is_zero() {
                 return Err(Error::new(
                     name.at,
@@ -339,10 +360,10 @@ impl Builder {
         m: &Module,
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
-    ) -> Result<(Design, BTreeMap<String, BigUint>)> {
+    ) -> Result<(Design, BTreeMap<String, BigUint>, constant::Cost)> {
         self.body(m, path, children)
             .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
-        Ok((self.design, self.constants))
+        Ok((self.design, self.constants, self.meter.cost()))
     }
 
     fn body(

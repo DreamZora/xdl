@@ -34,7 +34,8 @@ impl Builder {
     }
 
     fn constant_call(&self, name: &str) -> bool {
-        syntax::constant_builtin(name)
+        self.const_id(name).is_some()
+            || syntax::constant_builtin(name)
             || (matches!(name, "bits" | "exact_div") && !self.callables.contains(name))
     }
 
@@ -42,13 +43,18 @@ impl Builder {
     // in a width or parameter. Never resolve hardware or build IR here:
     // caller arguments are checked before entering any sync block.
     pub(super) fn natural(&self, e: &Expr) -> Result<BigUint> {
+        self.meter.step(e.at)?;
+        let n = self.eval_natural(e)?;
+        self.meter.value(&n, e.at)?;
+        Ok(n)
+    }
+
+    fn eval_natural(&self, e: &Expr) -> Result<BigUint> {
         let at = e.at;
         let nonconstant = || Error::new(at, "E_CONST", "expected a compile-time natural number");
         match &e.kind {
             ExprKind::PackedWidth(ty) => self.packed_width(ty, at),
-            ExprKind::Number(raw) => raw
-                .parse()
-                .map_err(|_| Error::new(at, "E_CONST", "invalid number")),
+            ExprKind::Number(raw) => constant::literal(raw, at),
             #[cfg(feature = "named-data")]
             ExprKind::Ref(name)
                 if name
@@ -74,25 +80,21 @@ impl Builder {
             }),
             ExprKind::Binary(op, a, b) if natural_operator(op) => {
                 let (x, y) = (self.natural(a)?, self.natural(b)?);
-                match op.as_str() {
-                    "+" => Ok(x + y),
-                    "*" => Ok(x * y),
-                    "/" => divide(x, y, Division::Exact, at),
-                    _ if x >= y => Ok(x - y),
-                    _ => Err(Error::new(at, "E_CONST", "negative elaboration value")),
-                }
+                self.meter
+                    .arithmetic(constant::Arithmetic::from_token(op).unwrap(), x, y, at)
+            }
+            ExprKind::Call(name, args) if self.const_id(name).is_some() => {
+                self.const_invoke(self.const_id(name).unwrap(), args, at, false)
             }
             ExprKind::Call(name, args) => match (name.as_str(), args.as_slice()) {
                 _ if self.callables.contains(name) => Err(nonconstant()),
                 ("$uint_bits" | "$bits" | "bits", [n]) => Ok(self.natural(n)?.bits().max(1).into()),
-                ("exact_div" | "$floor_div" | "$ceil_div", [x, y]) => {
-                    let mode = match name.as_str() {
-                        "$floor_div" => Division::Floor,
-                        "$ceil_div" => Division::Ceil,
-                        _ => Division::Exact,
-                    };
-                    divide(self.natural(x)?, self.natural(y)?, mode, at)
-                }
+                ("exact_div" | "$floor_div" | "$ceil_div", [x, y]) => self.meter.arithmetic(
+                    constant::Arithmetic::from_token(name).unwrap(),
+                    self.natural(x)?,
+                    self.natural(y)?,
+                    at,
+                ),
                 #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "static-generate")]
@@ -311,32 +313,6 @@ impl Builder {
 
 pub(super) fn natural_operator(op: &str) -> bool {
     matches!(op, "+" | "-" | "*" | "/")
-}
-
-enum Division {
-    Exact,
-    Floor,
-    Ceil,
-}
-
-fn divide(a: BigUint, b: BigUint, mode: Division, at: Span) -> Result<BigUint> {
-    if b.is_zero() {
-        return Err(Error::new(
-            at,
-            "E_DIV",
-            format!("division by zero: {a} / {b}"),
-        ));
-    }
-    match mode {
-        Division::Exact if !(&a % &b).is_zero() => Err(Error::new(
-            at,
-            "E_DIV",
-            format!("expected exact division, got {a} / {b}. Use $floor_div or $ceil_div to round explicitly"),
-        )),
-        Division::Exact | Division::Floor => Ok(a / b),
-        // Natural numbers are arbitrary precision; adding b - 1 cannot wrap.
-        Division::Ceil => Ok((a + &b - 1u8) / b),
-    }
 }
 
 fn invalid_call(at: Span, name: &str, args: &[Expr]) -> Error {

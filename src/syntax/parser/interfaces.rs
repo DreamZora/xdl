@@ -127,6 +127,15 @@ impl Parser<'_> {
             }
             types.insert(def.name.text.clone(), def);
         }
+        for function in &self.const_functions {
+            if let Some(interface) = types.get(&function.name.text) {
+                return Err(Error::new(
+                    interface.name.at,
+                    "E_DUP",
+                    format!("interface {} conflicts with const fn", function.name.text),
+                ));
+            }
+        }
         let mut ports = Vec::new();
         let mut pins = BTreeMap::new();
         let mut endpoints = BTreeSet::new();

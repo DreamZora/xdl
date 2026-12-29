@@ -61,7 +61,7 @@ struct Bindings {
     controls: BTreeMap<String, String>,
 }
 
-fn compare(op: &str, left: &BigUint, right: &BigUint) -> bool {
+pub(super) fn compare(op: &str, left: &BigUint, right: &BigUint) -> bool {
     match op {
         "==" => left == right,
         "!=" => left != right,
@@ -116,8 +116,20 @@ impl Builder {
         let ExprKind::Binary(op, a, b) = &e.kind else {
             return Err(fail("expected comparison".into()));
         };
-        let left = self.natural(a).map_err(|e| fail(e.message))?;
-        let right = self.natural(b).map_err(|e| fail(e.message))?;
+        let context = |error: Error| {
+            if error.code == "E_LIMIT" {
+                return error;
+            }
+            let mut diagnostic = fail(error.message);
+            // A called function can fail on a different line from the guard.
+            if self.program.is_some() {
+                diagnostic.at = error.at;
+                diagnostic = diagnostic.related(&self.design.source, e.at);
+            }
+            diagnostic
+        };
+        let left = self.natural(a).map_err(context)?;
+        let right = self.natural(b).map_err(context)?;
         let ok = compare(op, &left, &right);
         if ok {
             Ok(())
@@ -147,7 +159,11 @@ impl Builder {
             let value = self.natural(expr).map_err(|e| {
                 let mut error = Error::new(
                     e.at,
-                    "E_CONST",
+                    if e.code == "E_LIMIT" {
+                        "E_LIMIT"
+                    } else {
+                        "E_CONST"
+                    },
                     format!(
                         "{}.{} requires an elaboration constant: {}",
                         call.name.text, param.text, e.message

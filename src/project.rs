@@ -4,7 +4,7 @@ mod connections;
 mod imports;
 #[cfg(feature = "static-generate")]
 use crate::elab::generate::{Budget, Expanded};
-use crate::elab::Builder;
+use crate::elab::{constant, Builder};
 use crate::syntax::{self, Binding, Module, Name};
 use crate::{rtl, timing, Error, Result, Span};
 pub use imports::{
@@ -85,6 +85,7 @@ impl std::ops::Deref for Definition {
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
+    eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
     pub(crate) graph: Arc<DefinitionIr>,
@@ -599,6 +600,8 @@ impl Project {
         }
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
+            programs: Default::default(),
+            eval_cost: Default::default(),
             #[cfg(feature = "static-generate")]
             budget: Budget::default(),
             next,
@@ -698,6 +701,8 @@ struct Frame {
 }
 
 struct Walk<'a> {
+    programs: constant::Programs,
+    eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
     budget: Budget,
     next: Build,
@@ -778,28 +783,36 @@ impl Walk<'_> {
     }
 
     fn try_reuse(&mut self, old: &Build, previous: &str, symbol: &str) -> bool {
-        #[cfg(feature = "static-generate")]
         let start = self.next.order.len();
         self.next.import(old, previous, symbol);
+        // Reuse pays for the same logical work. Retry a subtree in source
+        // order on overflow, to recover the exact cold-build error and path.
+        let mut eval_cost = self.eval_cost;
+        #[cfg(feature = "static-generate")]
+        let mut budget = self.budget;
+        for key in &self.next.order[start..] {
+            let def = &self.next.definitions[key];
+            let exhausted = eval_cost
+                .charge_project(def.eval_cost, def.design.at)
+                .is_err();
+            #[cfg(feature = "static-generate")]
+            let exhausted = exhausted
+                || def
+                    .expanded
+                    .as_ref()
+                    .is_some_and(|expanded| budget.charge(expanded.used, def.design.at).is_err());
+            if exhausted {
+                for symbol in self.next.order.drain(start..) {
+                    self.next.reused.pop();
+                    self.next.definitions.remove(&symbol);
+                    self.next.rendered.remove(&symbol);
+                }
+                return false;
+            }
+        }
+        self.eval_cost = eval_cost;
         #[cfg(feature = "static-generate")]
         {
-            // Cached children are imported in postorder, whereas elaboration
-            // charges parents first. On overflow, retry only this subtree in
-            // source order to reproduce the exact cold-build error and path.
-            let mut budget = self.budget;
-            for key in &self.next.order[start..] {
-                let def = &self.next.definitions[key];
-                if let Some(expanded) = &def.expanded {
-                    if budget.charge(expanded.used, def.design.at).is_err() {
-                        for symbol in self.next.order.drain(start..) {
-                            self.next.reused.pop();
-                            self.next.definitions.remove(&symbol);
-                            self.next.rendered.remove(&symbol);
-                        }
-                        return false;
-                    }
-                }
-            }
             self.budget = budget;
         }
         true
@@ -828,7 +841,7 @@ impl Walk<'_> {
         call_at: Option<Span>,
     ) -> Result<String> {
         let m = source.parse()?;
-        let mut builder = Builder::start(&source.path, m, params)?;
+        let mut builder = Builder::start_in(&source.path, m, params, &mut self.programs)?;
         let top = self.stack.is_empty();
         let specialized = || {
             let mut key = m.name.text.clone();
@@ -932,7 +945,10 @@ impl Walk<'_> {
             })
             .collect();
         let unverified = frame.builder.unverified;
-        let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
+        let (design, constants, eval_cost) = frame.builder.finish(m, &frame.path, &children)?;
+        self.eval_cost
+            .charge_project(eval_cost, design.at)
+            .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
         let forward = connections::has_forward(&design);
         if forward {
             self.transfer();
@@ -948,6 +964,7 @@ impl Walk<'_> {
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
+                eval_cost,
                 #[cfg(feature = "static-generate")]
                 expanded: frame.expanded,
                 graph: Arc::new(DefinitionIr { design }),

@@ -263,30 +263,7 @@ impl Expansion<'_> {
                     }
                     Generate::If(guard, yes, no) => {
                         let guard = self.substituted(guard)?;
-                        let ExprKind::Binary(op, l, r) = &guard.kind else {
-                            return Err(Error::new(
-                                guard.at,
-                                "E_CONST",
-                                "expected a static comparison",
-                            ));
-                        };
-                        let left = self.builder.natural(l)?;
-                        let right = self.builder.natural(r)?;
-                        let selected = match op.as_str() {
-                            "==" => left == right,
-                            "!=" => left != right,
-                            "<" => left < right,
-                            "<=" => left <= right,
-                            ">" => left > right,
-                            ">=" => left >= right,
-                            _ => {
-                                return Err(Error::new(
-                                    guard.at,
-                                    "E_CONST",
-                                    "invalid static comparison",
-                                ))
-                            }
-                        };
+                        let selected = self.builder.static_condition(&guard)?;
                         self.bindings(if selected { yes } else { no }, result, true)?;
                     }
                     Generate::Indexed(indices, binding) => {
@@ -345,6 +322,13 @@ impl Expansion<'_> {
                 name.at,
                 "E_DUP",
                 format!("binding shadows loop index {}", name.text),
+            ));
+        }
+        if !indices.is_empty() && self.builder.const_id(&name.text).is_some() {
+            return Err(Error::new(
+                name.at,
+                "E_DUP",
+                format!("generated binding {} conflicts with const fn", name.text),
             ));
         }
         self.visible.insert(name.text.clone());
