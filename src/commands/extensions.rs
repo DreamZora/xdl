@@ -1,0 +1,468 @@
+//! Inspect and lock explicit package roots or run one trusted public task.
+use super::process;
+use crate::extensions::output::Staging;
+use crate::extensions::tasks::{expand, local_name, Selection, Step};
+use crate::extensions::{digest, load, native_tool, Registry};
+use serde::Serialize;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs::{self, File};
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::process::{Command, ExitCode};
+use std::time::Duration;
+
+const HELP: &str =
+    "Usage: xdl extensions --extension DIR ... [--write-lock NEW_FILE | --locked FILE]
+       xdl extensions --extension DIR ... [--locked FILE] --run PACKAGE:TASK --trust --out NEW_DIR
+                      [--tool ID=PROGRAM] ... [--input ID=FILE] ... [--data FILE] ...
+                      [--param ID=NUMBER] ... [-P NAME=NUMBER] ... [--lib FILE] ... [--timeout SECONDS]
+Only schema 2 tasks on explicit roots can run. Review the recipe and trust all
+tools and inputs first: external tools are supervised, not sandboxed.
+No tool is resolved on PATH. A step naming xdl uses this executable.";
+
+type Names = BTreeMap<String, String>;
+
+#[derive(Default)]
+struct Invocation {
+    tools: Names,
+    inputs: Names,
+    data: Vec<String>,
+    params: Names,
+    design: crate::DesignArgs,
+    out: Option<PathBuf>,
+    trust: bool,
+    timeout: Option<Duration>,
+}
+
+fn assignment(map: &mut Names, option: &str, item: String) -> Result<(), String> {
+    let (key, value) = item
+        .split_once('=')
+        .ok_or_else(|| format!("E_TASK: expected {option} ID=VALUE"))?;
+    if key.is_empty() || value.is_empty() || map.insert(key.into(), value.into()).is_some() {
+        return Err(format!("E_TASK: invalid or duplicate {option} {item}"));
+    }
+    Ok(())
+}
+
+fn new_file(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    File::create_new(path)
+        .and_then(|mut f| f.write_all(bytes))
+        .map_err(|e| format!("E_OUTPUT: {}: {e}", path.display()))
+}
+
+pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
+    let mut dirs = vec![];
+    let (mut locked, mut write, mut request) = (None, None, None);
+    let mut task = Invocation::default();
+    let mut task_options = false;
+    while let Some(arg) = args.next() {
+        let mut take = || {
+            args.next()
+                .ok_or_else(|| format!("E_EXTENSION: expected a value after {arg}"))
+        };
+        match arg.as_str() {
+            "--help" | "-h" => {
+                println!("{HELP}");
+                return Ok(ExitCode::SUCCESS);
+            }
+            "--extension" => dirs.push(take()?),
+            "--locked" if locked.is_none() => locked = Some(take()?),
+            "--write-lock" if write.is_none() => write = Some(take()?),
+            "--run" if request.is_none() => request = Some(take()?),
+            _ => {
+                task_options = true;
+                match arg.as_str() {
+                    "--trust" if !task.trust => task.trust = true,
+                    "--out" if task.out.is_none() => task.out = Some(take()?.into()),
+                    "--tool" => assignment(&mut task.tools, &arg, take()?)?,
+                    "--input" => assignment(&mut task.inputs, &arg, take()?)?,
+                    "--param" => assignment(&mut task.params, &arg, take()?)?,
+                    "--data" => task.data.push(take()?),
+                    "-P" | "--lib" => {
+                        task.design.option(&arg, take)?;
+                    }
+                    "--timeout" if task.timeout.is_none() => {
+                        let seconds = take()?
+                            .parse::<u64>()
+                            .ok()
+                            .filter(|n| *n > 0)
+                            .ok_or("E_TASK: expected a positive timeout in seconds")?;
+                        task.timeout = Some(Duration::from_secs(seconds));
+                    }
+                    _ => return Err(format!("E_EXTENSION: unexpected argument {arg}\n{HELP}")),
+                }
+            }
+        }
+    }
+    if write.is_some() && (locked.is_some() || request.is_some())
+        || request.is_none() && task_options
+    {
+        return Err(format!(
+            "E_EXTENSION: separate lock creation, inspection and task execution\n{HELP}"
+        ));
+    }
+    let registry =
+        load(&dirs, &mut Names::new())?.ok_or("E_EXTENSION: expected --extension DIR")?;
+    if let Some(path) = &locked {
+        registry.check_lock(path)?;
+    }
+    if let Some(name) = request {
+        let selected = registry.task(&name)?;
+        if !task.trust {
+            return Err(format!(
+                "E_TRUST: review {name}, then specify --trust to run it"
+            ));
+        }
+        let out = task
+            .out
+            .take()
+            .ok_or("E_TASK: --run requires --out NEW_DIR")?;
+        let plan = task.prepare(&selected)?;
+        let report = plan.execute(&registry, &selected, &dirs, locked.as_deref(), &out)?;
+        print!("{report}");
+    } else {
+        let text = format!("{:#}\n", registry.lock);
+        if let Some(file) = write {
+            new_file(Path::new(&file), text.as_bytes())?;
+        }
+        print!("{text}");
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+#[derive(Serialize)]
+struct Input {
+    path: PathBuf,
+    sha256: String,
+}
+
+impl Input {
+    fn open(path: &str) -> Result<Self, String> {
+        let path = std::path::absolute(path).map_err(|e| format!("E_INPUT: {path}: {e}"))?;
+        if !path.is_file() {
+            return Err(format!("E_INPUT: expected a file: {}", path.display()));
+        }
+        let sha256 = digest(&path).map_err(|e| format!("E_INPUT: {e}"))?;
+        Ok(Self { path, sha256 })
+    }
+}
+
+struct Call {
+    program: PathBuf,
+    args: Vec<String>,
+    env: Names,
+    expect: Option<String>,
+}
+
+#[derive(Default)]
+struct Plan {
+    inputs: BTreeMap<String, Input>,
+    libraries: Vec<Input>,
+    data: BTreeMap<String, Input>,
+    tools: BTreeMap<String, PathBuf>,
+    params: BTreeMap<String, u64>,
+    parameters: Names,
+    calls: Vec<Call>,
+    timeout: Duration,
+}
+
+impl Invocation {
+    fn prepare(self, selected: &Selection<'_>) -> Result<Plan, String> {
+        let recipe = selected.task;
+        let mut plan = Plan {
+            timeout: self.timeout.unwrap_or(Duration::from_secs(120)),
+            params: recipe.defaults.clone(),
+            ..Plan::default()
+        };
+        if !self.data.is_empty() && !recipe.data {
+            return Err("E_TASK: --data not declared by this task".into());
+        }
+        for path in self.data {
+            let name = Path::new(&path)
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or_default();
+            if !local_name(name)
+                || name == "task.json"
+                || recipe
+                    .steps
+                    .iter()
+                    .flat_map(Step::products)
+                    .any(|p| p == name)
+                || plan.data.contains_key(name)
+            {
+                return Err(format!(
+                    "E_INPUT: invalid or conflicting data name {name:?}"
+                ));
+            }
+            plan.data.insert(name.into(), Input::open(&path)?);
+        }
+        for (id, path) in self.inputs {
+            let input = Input::open(&path)?;
+            if recipe.sha256.get(&id).is_some_and(|d| d != &input.sha256) {
+                return Err(format!("E_INPUT: wrong digest for {id}: {path}"));
+            }
+            plan.inputs.insert(id, input);
+        }
+        for (id, path) in self.tools {
+            if id == "xdl" {
+                return Err("E_TOOL: xdl cannot be overridden".into());
+            }
+            plan.tools.insert(id, native_tool(&path)?);
+        }
+        for (id, value) in self.params {
+            let n = value
+                .parse::<u64>()
+                .map_err(|_| format!("E_PARAM: expected a nonnegative integer for {id}"))?;
+            plan.params.insert(id, n);
+        }
+        for (id, value) in self.design.params {
+            plan.parameters.insert(id, value.to_string());
+        }
+        if !plan.parameters.is_empty() && !recipe.steps.iter().any(|step| step.parameters) {
+            return Err("E_PARAM: task does not accept -P".into());
+        }
+        if !self.design.libs.is_empty() && !recipe.steps.iter().any(|step| step.libraries) {
+            return Err("E_TASK: task does not accept --lib".into());
+        }
+        for path in self.design.libs {
+            plan.libraries.push(Input::open(&path)?);
+        }
+        let mut used = BTreeSet::new();
+        for step in &recipe.steps {
+            let mut resolve = |role: &str, id: &str| -> Result<String, String> {
+                used.insert(format!("{role}.{id}"));
+                let path = match role {
+                    "file" => &selected.files[id],
+                    "tool" => {
+                        if id == "xdl" && !plan.tools.contains_key(id) {
+                            plan.tools.insert(
+                                id.into(),
+                                std::env::current_exe().map_err(|e| format!("E_TOOL: xdl: {e}"))?,
+                            );
+                        }
+                        plan.tools
+                            .get(id)
+                            .ok_or_else(|| format!("E_TOOL: missing --tool {id}=PROGRAM"))?
+                    }
+                    "input" => {
+                        &plan
+                            .inputs
+                            .get(id)
+                            .ok_or_else(|| format!("E_INPUT: missing --input {id}=FILE"))?
+                            .path
+                    }
+                    "param" => {
+                        return plan
+                            .params
+                            .get(id)
+                            .map(u64::to_string)
+                            .ok_or_else(|| format!("E_PARAM: missing --param {id}=NUMBER"))
+                    }
+                    _ => unreachable!("validated reference"),
+                };
+                path.to_str()
+                    .map(str::to_owned)
+                    .ok_or_else(|| format!("E_TASK: non-UTF-8 path for {id}"))
+            };
+            let program = resolve("tool", &step.tool)?.into();
+            let mut args = step
+                .args
+                .iter()
+                .map(|s| expand(s, &mut resolve))
+                .collect::<Result<Vec<_>, _>>()?;
+            if step.parameters {
+                for (key, value) in &plan.parameters {
+                    args.extend(["-P".into(), format!("{key}={value}")]);
+                }
+            }
+            if step.libraries {
+                for input in &plan.libraries {
+                    args.extend(["--lib".into(), input.path.display().to_string()]);
+                }
+            }
+            let mut env = Names::new();
+            for (key, value) in &step.env {
+                env.insert(key.clone(), expand(value, &mut resolve)?);
+            }
+            let expect = step
+                .expect
+                .as_ref()
+                .map(|s| expand(s, &mut resolve))
+                .transpose()?;
+            plan.calls.push(Call {
+                program,
+                args,
+                env,
+                expect,
+            });
+        }
+        for key in plan
+            .inputs
+            .keys()
+            .map(|k| format!("input.{k}"))
+            .chain(plan.tools.keys().map(|k| format!("tool.{k}")))
+            .chain(plan.params.keys().map(|k| format!("param.{k}")))
+        {
+            if !used.contains(&key) {
+                return Err(format!("E_TASK: unused argument {key}"));
+            }
+        }
+        Ok(plan)
+    }
+}
+
+fn compare(path: &str, stdout: &[u8]) -> Result<(), String> {
+    let expected = fs::read(path).map_err(|e| format!("E_INPUT: {path}: {e}"))?;
+    if expected.is_empty() {
+        return Err(format!("E_EXPECT: empty expectation {path}"));
+    }
+    if stdout != expected {
+        let offset = expected
+            .iter()
+            .zip(stdout)
+            .take_while(|(a, b)| a == b)
+            .count();
+        let line = expected[..offset].iter().filter(|c| **c == b'\n').count() + 1;
+        let value = |s: &[u8]| {
+            s.get(offset)
+                .map_or_else(|| "EOF".into(), |b| format!("0x{b:02x}"))
+        };
+        return Err(format!(
+            "E_EXPECT: {path}: line {line}, byte {offset}: expected {}, got {}",
+            value(&expected),
+            value(stdout)
+        ));
+    }
+    Ok(())
+}
+
+fn check_output(dir: &Path, name: &str) -> Result<String, String> {
+    let path = dir.join(name);
+    let metadata = path
+        .metadata()
+        .map_err(|e| format!("E_OUTPUT: {name}: {e}"))?;
+    if !metadata.is_file()
+        || metadata.len() == 0
+        || path.canonicalize().as_ref().ok() != Some(&path)
+    {
+        return Err(format!("E_OUTPUT: expected a nonempty local file: {name}"));
+    }
+    digest(&path).map_err(|e| format!("E_OUTPUT: {e}"))
+}
+
+impl Call {
+    fn execute(&self, dir: &Path, step: &Step, timeout: Duration) -> Result<Value, String> {
+        for name in step.products() {
+            if dir.join(name).symlink_metadata().is_ok() {
+                return Err(format!("E_OUTPUT: stale output {name}"));
+            }
+        }
+        let mut command = Command::new(&self.program);
+        command.args(&self.args).envs(&self.env).current_dir(dir);
+        let result = process::checked(&mut command, timeout)?;
+        if let Some(path) = &self.expect {
+            compare(path, &result.stdout)?;
+        }
+        if let Some(name) = &step.stdout {
+            let path = dir.join(name);
+            if path.parent().and_then(|p| p.canonicalize().ok()).as_deref() != path.parent() {
+                return Err(format!("E_OUTPUT: invalid directory for {name}"));
+            }
+            new_file(&path, &result.stdout)?;
+        }
+        let mut outputs = Names::new();
+        for name in step.products() {
+            outputs.insert(name.clone(), check_output(dir, name)?);
+            if let Some(terms) = step.contains.get(name) {
+                let text = fs::read_to_string(dir.join(name))
+                    .map_err(|e| format!("E_OUTPUT: {name}: {e}"))?;
+                for term in terms {
+                    if !text.contains(term) {
+                        return Err(format!("E_EXPECT: {name}: missing {term:?}"));
+                    }
+                }
+            }
+        }
+        Ok(
+            json!({"tool":step.tool,"program":self.program,"args": self.args,"env":self.env,
+            "outputs":outputs,"expect":self.expect,"stderr":String::from_utf8_lossy(&result.stderr)}),
+        )
+    }
+}
+
+impl Plan {
+    fn recheck(
+        &self,
+        dir: &Path,
+        registry: &Registry,
+        dirs: &[String],
+        locked: Option<&str>,
+    ) -> Result<(), String> {
+        registry.recheck(dirs, locked)?;
+        for (name, input) in &self.data {
+            if digest(&dir.join(name)).map_err(|e| format!("E_CHANGED: {e}"))? != input.sha256 {
+                return Err(format!(
+                    "E_CHANGED: staged data changed during task: {name}"
+                ));
+            }
+        }
+        for input in self
+            .inputs
+            .values()
+            .chain(self.data.values())
+            .chain(&self.libraries)
+        {
+            if digest(&input.path).map_err(|e| format!("E_CHANGED: {e}"))? != input.sha256 {
+                return Err(format!(
+                    "E_CHANGED: input changed during task: {}",
+                    input.path.display()
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    fn execute(
+        &self,
+        registry: &Registry,
+        selected: &Selection<'_>,
+        dirs: &[String],
+        locked: Option<&str>,
+        out: &Path,
+    ) -> Result<String, String> {
+        let stage = Staging::new(out)?;
+        let dir = &stage.products;
+        for (name, input) in &self.data {
+            fs::copy(&input.path, dir.join(name)).map_err(|e| format!("E_INPUT: {name}: {e}"))?;
+        }
+        let mut steps = vec![];
+        for (i, (call, step)) in self.calls.iter().zip(&selected.task.steps).enumerate() {
+            let result = call.execute(dir, step, self.timeout);
+            self.recheck(dir, registry, dirs, locked)?;
+            steps.push(result.map_err(|e| {
+                format!(
+                    "E_TASK: {} step {} ({}): {e}",
+                    selected.name,
+                    i + 1,
+                    step.tool
+                )
+            })?);
+        }
+        for step in &steps {
+            for (name, sha) in step["outputs"].as_object().unwrap() {
+                if *sha != check_output(dir, name)? {
+                    return Err(format!("E_CHANGED: a later step changed {name}"));
+                }
+            }
+        }
+        let report = json!({"format":"xdl-task-v1","task":selected.name,"lock":registry.lock,
+                "inputs":self.inputs,"libraries":self.libraries,"data":self.data,"tools":self.tools,"params":self.params,
+                "parameters":self.parameters,"steps":steps});
+        let text = format!("{report:#}\n");
+        new_file(&dir.join("task.json"), text.as_bytes())?;
+        stage.publish()?;
+        Ok(text)
+    }
+}

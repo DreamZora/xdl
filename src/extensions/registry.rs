@@ -1,5 +1,5 @@
 //! Read an explicit, closed set of extension inputs. Tools are data, never commands.
-use super::{digest, hash, schema, Package, Registry};
+use super::{digest, hash, schema, tasks::Task, Package, Registry};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,13 +19,13 @@ struct Manifest {
     dependencies: BTreeMap<String, String>,
     #[serde(default)]
     libraries: BTreeMap<String, String>,
-    #[serde(default)]
-    tools: BTreeMap<String, String>,
+    tools: Option<BTreeMap<String, String>>,
+    tasks: Option<BTreeMap<String, Task>>,
     #[serde(default)]
     bindings: BTreeMap<String, Value>,
 }
 
-fn identifier(key: &str) -> bool {
+pub(super) fn identifier(key: &str) -> bool {
     !key.contains('.') && valid_library_key(key)
 }
 
@@ -109,14 +109,26 @@ impl Loader {
         let raw = fs::read_to_string(manifest).map_err(|e| e.to_string())?;
         let mut doc: Manifest = toml::from_str(&raw).map_err(|e| e.to_string())?;
         let mut version = doc.version.split('.');
-        if doc.schema != 1
+        if !matches!(doc.schema, 1 | 2)
             || !valid_library_key(&doc.name)
             || version.clone().count() != 3
             || !version.all(|s| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit()))
         {
-            return Err("expected schema 1, name and numeric major.minor.patch".into());
+            return Err("expected schema 1 or 2, name and numeric major.minor.patch".into());
         }
-        if doc.files.is_empty() && doc.dependencies.is_empty() && doc.bindings.is_empty() {
+        if doc.schema == 1 && doc.tasks.is_some() || doc.schema == 2 && doc.tools.is_some() {
+            return Err(
+                "schema 1 accepts legacy tools only; schema 2 accepts declarative tasks only"
+                    .into(),
+            );
+        }
+        let tools = doc.tools.take().unwrap_or_default();
+        let tasks = doc.tasks.take().unwrap_or_default();
+        if doc.files.is_empty()
+            && doc.dependencies.is_empty()
+            && doc.bindings.is_empty()
+            && tasks.is_empty()
+        {
             return Err("empty extension".into());
         }
         let mut files = BTreeMap::new();
@@ -154,11 +166,15 @@ impl Loader {
                 reference("libraries", name, id, "xdl")?.clone(),
             );
         }
-        for (name, id) in &doc.tools {
+        for (name, id) in &tools {
             if !identifier(name) {
                 return Err(format!("invalid tool name {name:?}"));
             }
             reference("tools", name, id, "py")?;
+        }
+        for (name, task) in &tasks {
+            task.validate(name, &files)
+                .map_err(|e| format!("tasks.{name}: {e}"))?;
         }
         for (name, spec) in &doc.bindings {
             if !identifier(name) {
@@ -167,6 +183,9 @@ impl Loader {
             schema::validate(spec, &files).map_err(|e| format!("bindings.{name}: {e}"))?;
         }
         let pkg = Package {
+            schema: doc.schema,
+            tasks,
+            legacy: tools.into_keys().collect(),
             directory: root.to_owned(),
             files,
             libraries,
@@ -246,6 +265,8 @@ fn resolve(base: &Path, dirs: &[String]) -> Result<Registry, String> {
     }
     let mut keys = BTreeSet::new();
     let mut packages = BTreeMap::new();
+    // Preserve the exact legacy lock encoding even for an all-data v1 graph.
+    let v2 = loader.packages.values().any(|p| p.schema == 2);
     for (name, pkg) in &loader.packages {
         for short in pkg.libraries.keys() {
             let key = format!("{name}.{short}");
@@ -265,18 +286,20 @@ fn resolve(base: &Path, dirs: &[String]) -> Result<Registry, String> {
                 .join("/");
             files.insert(key, digest);
         }
-        packages.insert(
-            name,
-            json!({
-                "version": loader.versions[name],
-                "path": relative(base, &pkg.directory)?,
-                "dependencies": pkg.dependencies,
-                "files": files,
-            }),
-        );
+        let mut entry = json!({
+            "version": loader.versions[name],
+            "path": relative(base, &pkg.directory)?,
+            "dependencies": pkg.dependencies,
+            "files": files,
+        });
+        if v2 {
+            entry["schema"] = json!(pkg.schema);
+            entry["tasks"] = json!(pkg.tasks.keys().collect::<Vec<_>>());
+        }
+        packages.insert(name, entry);
     }
     let lock = json!({
-        "format": "xdl-extensions-v1",
+        "format": if v2 { "xdl-extensions-v2" } else { "xdl-extensions-v1" },
         "roots": roots.iter().map(|k| (k, k)).collect::<BTreeMap<_,_>>(),
         "packages": packages,
     });

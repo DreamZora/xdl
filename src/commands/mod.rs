@@ -22,5 +22,6 @@ macro_rules! commands {
 }
 
 commands! {
+    extensions => "inspect or lock package roots and run a trusted declarative task",
     bind => "deliver logical and physical RTL with optional model verification",
 }

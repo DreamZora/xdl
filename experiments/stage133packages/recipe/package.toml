@@ -1,0 +1,44 @@
+schema = 2
+name = "lab.mask"
+version = "2.0.0"
+
+[files]
+vectors = "test.jsonl"
+bench = "test.v"
+truth = "truth.txt"
+
+[tasks.check]
+alias = "checkmask"
+defaults = { width = 2 }
+
+[[tasks.check.steps]]
+tool = "xdl"
+args = ["${input.source}", "-P", "W=${param.width}", "--emit", "v", "-o", "design.v"]
+parameters = true
+libraries = true
+outputs = ["design.v"]
+contains = { "design.v" = ["module Mask(", "input wire [1:0] x"] }
+
+[[tasks.check.steps]]
+tool = "xdl"
+args = ["${input.source}", "-P", "W=${param.width}", "--sim", "${file.vectors}"]
+parameters = true
+libraries = true
+expect = "${input.trace}"
+stdout = "result.jsonl"
+
+[[tasks.rtl.steps]]
+tool = "xdl"
+args = ["${input.source}", "-P", "W=2", "-P", "M=1", "--emit", "v", "-o", "design.v"]
+outputs = ["design.v"]
+
+[[tasks.rtl.steps]]
+tool = "iverilog"
+args = ["-g2005", "-s", "Test", "-o", "run.vvp", "design.v", "${file.bench}"]
+outputs = ["run.vvp"]
+
+[[tasks.rtl.steps]]
+tool = "vvp"
+args = ["-N", "run.vvp"]
+stdout = "trace.txt"
+expect = "${file.truth}"

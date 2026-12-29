@@ -5,6 +5,7 @@ pub(crate) mod output;
 mod registry;
 mod schema;
 mod scope;
+pub(crate) mod tasks;
 mod tool;
 pub(crate) use tool::native_tool;
 
@@ -37,6 +38,9 @@ fn resolved_without_links(path: &Path) -> bool {
 }
 
 struct Package {
+    schema: u8,
+    tasks: BTreeMap<String, tasks::Task>,
+    legacy: BTreeSet<String>,
     directory: PathBuf,
     files: BTreeMap<String, PathBuf>,
     libraries: BTreeMap<String, PathBuf>,
