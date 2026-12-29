@@ -1,0 +1,15 @@
+format = "xdl-physical-v1"
+package = "hx.toml"
+part = "hx8k"
+pins = "hx8k.pcf"
+vectors = "log.jsonl"
+seeds = [1, 7, 41]
+netlist = "rtlil"
+
+[max_increase]
+lut = 0
+ff = 0
+ram = 0
+dsp = 0
+logic = 0
+delay_ps = 700

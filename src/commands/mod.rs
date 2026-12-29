@@ -32,6 +32,7 @@ commands! {
     extensions => "inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target.",
     memory => "Report logical storage, port clocks, masks and shared write buses",
+    physical => "Check physical comparison inputs for xdl diff --target.",
     process => "run or replay an explicitly authorized tool in a fresh directory",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies.",
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses.",

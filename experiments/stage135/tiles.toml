@@ -1,0 +1,37 @@
+# ASC dimensions and bit positions: IceStorm chipdb-1k/8k and
+# icebox.get_lutff_lut_bits. Data only; no decoder scripts are needed.
+[devices.hx1k]
+asc = "1k"
+tiles = [56, 160, 16] # I/O, logic, memory blocks
+ram_on = false
+ram_clocks = ["NEG_CLK_W", "NEG_CLK_R"] # bottom, top
+
+[devices.hx8k]
+asc = "8k"
+tiles = [128, 960, 32]
+ram_on = true
+ram_clocks = ["NEG_CLK_R", "NEG_CLK_W"]
+
+[logic]
+cell = "ICESTORM_LC"
+bel_prefix = "lc"
+inputs = ["I0", "I1", "I2", "I3"]
+wire_prefix = "lutff_"
+pin_prefix = ":in_"
+mux_suffix = "_lut"
+column = 36
+# Two 10-bit rows per slot. Address zero first.
+lut = "LUT_INIT"
+lut_bits = [4, 14, 15, 5, 6, 16, 17, 7, 3, 13, 12, 2, 1, 11, 10, 0]
+flags = { CARRY_ENABLE = 8, DFF_ENABLE = 9, SET_NORESET = 18, ASYNC_SR = 19 }
+
+[ram]
+cell = "ICESTORM_RAM"
+bel = "ram"
+init_prefix = "INIT_"
+# [row, column] on each clock tile and on the bottom tile respectively.
+clock_bit = [0, 0]
+power_bit = [1, 7]
+# Top tile: mode row numbers in MSB-first order.
+mode_column = 7
+modes = { READ_MODE = [2, 3], WRITE_MODE = [0, 1] }

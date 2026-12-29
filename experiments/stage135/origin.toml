@@ -1,0 +1,9 @@
+# Data arcs in the routed netlist. A packed DFF ends a combinational cone.
+logic = "ICESTORM_LC"
+registered = "DFF_ENABLE"
+inputs = ["I0", "I1", "I2", "I3"]
+output = "O"
+io = "SB_IO"
+pad = "PACKAGE_PIN"
+input_data = "D_IN_0"
+output_data = "D_OUT_0"

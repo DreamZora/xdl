@@ -1,0 +1,17 @@
+name = "hx-asc-v1"
+synth = "synth_ice40"
+family = "hx"
+define = "NO_ICE40_DEFAULT_ASSIGNMENTS"
+packages = { hx1k = "tq144", hx8k = "ct256" }
+tiles = "tiles.toml"
+origin = "origin.toml"
+io_suffix = "$sb_io"
+clock_suffix = "$SB_IO_IN_$glb_clk"
+logic = "ICESTORM_LC"
+
+[cells]
+lut = ["SB_LUT4"]
+ff = ["SB_DFF", "SB_DFFE", "SB_DFFSR", "SB_DFFESR", "SB_DFFSS", "SB_DFFESS", "SB_DFFR", "SB_DFFER", "SB_DFFS", "SB_DFFES"]
+ram = ["SB_RAM40_4K"]
+dsp = ["SB_MAC16"]
+other = ["SB_CARRY"]
