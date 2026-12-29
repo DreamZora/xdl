@@ -1,0 +1,15 @@
+module fault_reader[W: pos = 17](
+    in report: uint[W], in mark: uint[7], in at_end: bit,
+    in poll: bit, in invert: uint[5],
+    out responded: bit, out bad_mark: bit, out code: uint[5]
+) where W >= 5 where W <= 128 {
+    const LAST_START = W - 5
+    // 下溢时七位起点为 124..127，必定超过最大合法起点 123。
+    let start = at_end ? mark -% 4 : mark
+    let valid = start <= LAST_START
+    let field = slice(shr(report, start), 4, 0)
+    let reply = poll & valid
+    drive responded = reply
+    drive bad_mark = poll & !valid
+    drive code = reply ? field ^ invert : 0
+}
