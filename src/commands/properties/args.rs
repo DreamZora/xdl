@@ -178,8 +178,8 @@ pub(super) fn parse(mut args: impl Iterator<Item = String>) -> Result<(Files, Va
             "--emit-monitor" => (0, false),
             "--sim" | "--events" | "--engine" | "--domain" | "--deliver-domain" | "--formal"
             | "--depth" | "--yosys" | "--iverilog" | "--vvp" | "--pause" | "--assume"
-            | "--cancel" | "--reset" | "--enable" | "--probe" | "--cycles" | "--response"
-            | "--trigger" | "--within" | "--equals" | "--assert" => (1, false),
+            | "--cancel" | "--reset" | "--enable" | "--capture" | "--probe" | "--cycles"
+            | "--response" | "--trigger" | "--within" | "--equals" | "--assert" => (1, false),
             _ => return Err(format!("unexpected argument {key}")),
         };
         if !matches!(key.as_str(), "--trigger" | "--probe" | "--assume")
@@ -202,13 +202,18 @@ pub(super) fn parse(mut args: impl Iterator<Item = String>) -> Result<(Files, Va
     if !design.package_dirs.is_empty() || design.lock_file.is_some() {
         return Err("properties checks the logical design, not physical extensions".into());
     }
+    let output = if opts.0.contains_key("--emit-monitor") {
+        None
+    } else {
+        opts.one("--capture")
+    };
     let files = Files {
         top,
         libs: design.libs,
         libraries: design.libraries,
         library_roots: design.library_roots,
         extensions: None,
-        output: None,
+        output,
         timing: design.timing,
         images: design.images,
     };
@@ -261,6 +266,11 @@ impl Check {
             }
             (domain, domain)
         };
+        if let Some(cancel) = &self.cancel {
+            if domains.values().any(|d| d.reset.as_ref() == Some(cancel)) {
+                return Err(format!("{cancel} is already handled by its domain reset; omit --cancel or supply a separate data bit"));
+            }
+        }
         let width = |name: &str| {
             design
                 .signals

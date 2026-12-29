@@ -37,11 +37,14 @@ Rules (one per run):
   --cover BIT...                 simulation only
   --ordered IN_ID OUT_ID --accept BIT... --deliver BIT... [--within N]
 Before-edge samples. --reset PIN defaults to rst for --sim and --formal.
---cancel BIT clears history for assert/past/stable/ordered; low --enable
-clears response obligations. With --sim or --events, --pause BIT freezes
+--events follows each domain's reset and release automatically. --cancel BIT
+is an additional data pin for assert/past/stable/ordered, not the reset pin.
+Low --enable cancels responses. With --sim or --events, --pause BIT freezes
 history and --assume BIT (repeatable) checks but never filters active samples.
 --probe TOP.PATH observes internals with or without a rule. For --sim, add
 --iverilog PATH --vvp PATH to cross-check the RTL and all sampled probes.
+--capture FILE writes the first failing input prefix as new JSONL, ready to
+replay with --sim or --events. It never overwrites an existing file.
 Inputs are JSONL objects with only an inputs field. For --events, use domain
 names from the design; --deliver-domain selects the receipt clock for ordered.
 Exit 0 success, 1 counterexample, 2 error, 3 incomplete, 4 timeout, 5 unknown.";
@@ -118,24 +121,35 @@ fn execute(args: impl Iterator<Item = String>) -> Result<Value> {
         eprintln!("{notice}");
     }
     let (issue, receipt) = check.bind(&build)?;
-    match &check.mode {
+    let report = match &check.mode {
         Mode::Formal { .. } | Mode::Export => formal::solve(&files, &build, &check, issue),
         Mode::Samples { file, .. } | Mode::Events { file, .. } => {
             let rows = replay::read(file)?;
             replay::check(&files, &build, &check, issue, receipt, &rows)
         }
+    }?;
+    if let (Some(path), Some(prefix)) = (
+        &files.output,
+        report.get("inputs").and_then(Value::as_array),
+    ) {
+        let error = |e| format!("{path}: E_IO: {e}");
+        let out = std::fs::File::create_new(path).map_err(error)?;
+        let mut out = std::io::BufWriter::new(out);
+        for inputs in prefix {
+            writeln!(out, "{{\"inputs\":{inputs}}}").map_err(error)?;
+        }
+        out.flush().map_err(error)?;
     }
+    Ok(report)
 }
 
-pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode> {
-    let Some(first) = args
-        .next()
-        .filter(|s| !matches!(s.as_str(), "-h" | "--help"))
-    else {
+pub(crate) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode> {
+    let mut args = args.peekable();
+    if matches!(args.peek().map(String::as_str), Some("--help" | "-h")) {
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
-    };
-    let report = match execute(std::iter::once(first).chain(args)) {
+    }
+    let report = match execute(args) {
         Ok(Value::String(monitor)) => {
             return crate::deliver(Value::String(monitor), None, std::iter::empty());
         }
