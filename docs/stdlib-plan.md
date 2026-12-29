@@ -2,32 +2,34 @@
 
 **语言核心只承担普适的硬件语义。** 一种能力即使在某类工程中非常常用，也不能据此给该行业、总线、指令集、算法或厂商增加专用语法。能用普通 XDL 表达并反复复用的组件，先按库验证。[第 13 阶段](stage-13.md)已交付[七个试用模块](../experiments/stdlib/README.md)。[第 22 阶段](stage-22.md)把原有七个模块和三个新模块分入[六组逻辑库](../experiments/stdlib/std/README.md)，用显式映射选择。也可以像[用户自定义库](source-libraries.md)一样按路径导入 [Trial](../experiments/stdlib/trial.xdl)，也保留原来的 `--lib`。试用接口尚未冻结。
 
-[五个工程迁移](stage-17.md)保持了引脚行为和触发器数。使用 `XNarrow` 前须检查目标电路的综合结果。四点 FFT 的 SV 对照一度从 1,816 增至 1,864 个通用单元。[优化单弃位判断](narrow-fix.md)后 SV 恢复到 1,816，另三种输出也与原工程持平。N3 的整组改写则减少 57～60 个单元。保留原工程写法作为对照，不批量替换。
+[五个工程迁移](stage-17.md)保持了引脚行为和触发器数。使用 `narrow`（原 `XNarrow`）前须检查目标电路的综合结果。四点 FFT 的 SV 对照一度从 1,816 增至 1,864 个通用单元。[优化单弃位判断](narrow-fix.md)后 SV 恢复到 1,816，另三种输出也与原工程持平。N3 的整组改写则减少 57～60 个单元。保留原工程写法作为对照，不批量替换。
 
 ## 当前收录范围
 
-正式根 [stdlib](../stdlib/README.md) 有 4 个库键、6 个组件。[第 92 阶段](stage-92.md)加入有符号舍入 XRoundEven、逐位选择 XMaskMerge、使能延迟 XDelay。开发版按[第 91 阶段的参数规则](stage-91-parameters.md)接受结构上合法的位宽，每个组件声明覆盖点，范围外只提示。组件作者用 `where` 表示必须满足的关系，用可选的 `@verified` 记录验证覆盖，附实测证据。已发布的 1.0.1 仍按旧范围检查。
+正式根 [stdlib](../stdlib/README.md) 有 4 个库键、6 个组件。[第 92 阶段](stage-92.md)加入有符号舍入、逐位选择和使能延迟。开发版现名分别为 `round_even`、`mask_merge`、`delay`，见[组件改名表](../stdlib/README.md#组件改名与迁移)。开发版按[第 91 阶段的参数规则](stage-91-parameters.md)接受结构上合法的位宽，每个组件声明覆盖点，范围外只提示。组件作者用 `where` 表示必须满足的关系，用可选的 `@verified` 记录验证覆盖，附实测证据。已发布的 1.0.1 仍按旧范围检查。
 
-[实验根](../experiments/stdlib/README.md)需显式传入。按[逐项盘点](stage-91-library.md)归并后有 45 个逻辑组件，当时 42 个为实验独有。第 92 阶段后有 6 个与正式组件同名，余 39 个为实验独有。不得把同名试用文件当成正式实现。两个目录没有自动回退关系。需要多个字宽操作时先核对进位、掩码未知值及使能对齐，详见[实际调用](stage-92-integration.md)。流控与队列另核[空槽可见值、组合路径](stage-91-flow.md)和[调用层成本](stage-91-projects.md)。
+[实验根](../experiments/stdlib/README.md)需显式传入。按[逐项盘点](stage-91-library.md)归并后有 45 个逻辑组件，当时 42 个为实验独有。第 92 阶段后有 6 个与正式组件职责对应，余 39 个为实验独有。实验根沿用历史名称，不得把试用文件当成正式实现。两个目录没有自动回退关系。需要多个字宽操作时先核对进位、掩码未知值及使能对齐，详见[实际调用](stage-92-integration.md)。流控与队列另核[空槽可见值、组合路径](stage-91-flow.md)和[调用层成本](stage-91-projects.md)。
 
 [实验版 F54 修复](f54-fix.md)已核对部分未知下标下的可确定有效位和四种输出的综合成本，不自动扩大收录范围。
 
 ## 第 93 至 97 阶段的组件清单
 
-按[路线图](roadmap.md)先做流控与队列，其余组可独立准备调用者和反例。基线固定为 `728c782b` 的[正式目录](../stdlib/README.md)与[实验目录](../experiments/stdlib/catalog.toml)。现有 `XStored`、`XExtend`、`XNarrow`、`XRoundEven`、`XMaskMerge`、`XDelay` 逐项保留接口、越出已验证范围的合法参数、组合调用及升级回退回归。下表只列其余 39 项，按公开职责去重。每行独立验证，最终按组件决定。
+按[路线图](roadmap.md)先做流控与队列，其余组可独立准备调用者和反例。对照基线固定为 `728c782b`。现行 `stored`、`extend`、`narrow`、`round_even`、`mask_merge`、`delay` 逐项保留端口、参数域、声明覆盖外的合法参数、组合调用及升级回退回归。
 
-| 次序与用途 | 实验组件 | 调用者和最易漏掉的区别 |
+**统一用小写 `snake_case`。** 库键各段、库声明、组件与实现文件同一风格。名称表达硬件职责，不加语言前缀。下表给出 39 项拟用名，按[实验目录](../experiments/stdlib/catalog.toml)的公开职责去重。查询历史实验时，`cut_ready` 对应 `XCutReady`，其余同理。`event_bridge` 和 `async_fifo` 为保留字，`XEventBridge` 与 `XAsyncFifo` 分别拟用 `event_sync` 和 `async_queue`。清单中的拟用名尚不可从正式根导入。
+
+| 次序与用途 | 组件拟用名 | 调用者和最易漏掉的区别 |
 | --- | --- | --- |
-| 93　缓冲和队列 | XSkid、XCutReady、XFifo、XSyncFifo | UART 和变长输出。与 XStored、原生队列及手写版分开比较。查空槽直通、切断就绪路径、同步读延迟、满槽替换、无效载荷与复位 |
-| 97　选择与编码 | XFirstOne、XBinaryToGray、XGrayToBinary、XOneHotDecode、XOneHotEncode、XMux、XPopCount、XZeroCount、XReduce | 中断选择和阵列选列。查零输入、多位命中、非二次幂、部分未知下标、有效位与选择树深度 |
-| 97　整数运算 | XAddCarry、XSubBorrow、XSignedOrder、XMagnitude、XShiftBy、XShift、XUnsignedProduct、XSignedProduct | 地址生成与滤波。核对混合位宽、进借位、最小负数、超宽移位和全积。对照 95 的原生表达式，避免引入重复的数值规则 |
-| 97　位段与重排 | XWideShift、XRotate、XWindow | 字节对齐和图像窗口。查非整字宽度、跨字边界、越界写入与未知位传播 |
-| 97　控制与计数 | XModulo、XBoundedCounter、XEdges、XPulseStretch、XStickyBits | 分频与帧控制。查模数 1、边界回绕、相邻脉冲、同时置位和清除、首次复位前后 |
-| 97　仲裁与分流 | XRoundRobin、XFork2、XJoin2 | DMA 竞争和视频分支。查独立停顿、来源锁定、重复接受、次序与公平性前提 |
-| 97　存储 | XBankSplit、XMaskedReadOld、XMaskedReadNew | 行缓冲和共享存储。查银行冲突、掩码旧值与新值、读口保持、额外复制、物理 RAM 推断 |
-| 97　跨域 | XLevelSync、XEventBridge、XAsyncFifo、XResetReady | 采集与双域整机。对照原生跨域结构，查稳定电平、停钟、同时沿、启动等待、单侧复位与在途项，保留同步约束 |
+| 93　缓冲和队列 | `skid`、`cut_ready`、`fifo`、`sync_fifo` | UART 和变长输出。与 `stored`、原生队列及手写版分开比较。查空槽直通、切断就绪路径、同步读延迟、满槽替换、无效载荷与复位 |
+| 97　选择与编码 | `first_one`、`binary_to_gray`、`gray_to_binary`、`one_hot_decode`、`one_hot_encode`、`mux`、`pop_count`、`zero_count`、`reduce` | 中断选择和阵列选列。查零输入、多位命中、非二次幂、部分未知下标、有效位与选择树深度 |
+| 97　整数运算 | `add_carry`、`sub_borrow`、`signed_order`、`magnitude`、`shift_by`、`shift`、`unsigned_product`、`signed_product` | 地址生成与滤波。核对混合位宽、进借位、最小负数、超宽移位和全积。对照 95 的原生表达式，避免引入重复的数值规则 |
+| 97　位段与重排 | `wide_shift`、`rotate`、`window` | 字节对齐和图像窗口。查非整字宽度、跨字边界、越界写入与未知位传播 |
+| 97　控制与计数 | `modulo`、`bounded_counter`、`edges`、`pulse_stretch`、`sticky_bits` | 分频与帧控制。查模数 1、边界回绕、相邻脉冲、同时置位和清除、首次复位前后 |
+| 97　仲裁与分流 | `round_robin`、`fork2`、`join2` | DMA 竞争和视频分支。查独立停顿、来源锁定、重复接受、次序与公平性前提 |
+| 97　存储 | `bank_split`、`masked_read_old`、`masked_read_new` | 行缓冲和共享存储。查银行冲突、掩码旧值与新值、读口保持、额外复制、物理 RAM 推断 |
+| 97　跨域 | `level_sync`、`event_sync`、`async_queue`、`reset_ready` | 采集与双域整机。对照原生跨域结构，查稳定电平、停钟、同时沿、启动等待、单侧复位与在途项，保留同步约束 |
 
-首批先复现[同引脚缓冲](stage-91-flow.md)的时序差异和 [UART 换队列](stage-91-projects.md)的调用成本。总单元从 112 增至 123，其中触发器从 33 增至 36。相同实现的不同导入名只算一次。XStored、XSkid 和 XCutReady 各写一份逐拍选型示例，不能按端口相同自动替换。XMux 与 XOneHotDecode 的[独立任务](language-feedback.md#f54-下标部分未知时的有效位)保持封存，符合条件的下一版冻结后再开。
+首批先复现[同引脚缓冲](stage-91-flow.md)的时序差异和 [UART 换队列](stage-91-projects.md)的调用成本。总单元从 112 增至 123，其中触发器从 33 增至 36。相同实现的不同导入名只算一次。为 `stored`、`skid` 和 `cut_ready` 各写一份逐拍选型示例，不能按端口相同自动替换。`mux` 与 `one_hot_decode` 的[独立任务](language-feedback.md#f54-下标部分未知时的有效位)保持封存，符合条件的下一版冻结后再开。
 
 **补齐目录外需求。** 用实际调用检查缺项。优先做宽度转换与串并转换、可变路数的优先和轮询仲裁、分发与汇聚、交叉选择、加法树和带停顿的流水组合。再核对比较与饱和运算、双端口存储封装和复位释放。现有模块、表达式或原生端口足够时交付组合示例和成本证据。缺少可复用接口时在 `experiments/` 提交普通 XDL 实现。双口冲突、排空条件和额外状态必须显式。
 
