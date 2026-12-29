@@ -9,7 +9,7 @@ from experiments.stage78lang.replay import require
 from experiments.stage92.sharing.__main__ import cold, hot
 from experiments.stage93.boundary.__main__ import edits
 from xdl_tools.project import build
-from . import DECODER, TIMER, TOP
+from . import DECODER, TIMER, TOP, changes
 
 
 def relocate(work, compiler, roots):
@@ -63,8 +63,10 @@ def isolated(work, compiler, roots, rows):
 def faults(kind):
     yield "no_root", [], {"library_roots": []}, "E_IMPORT", TOP
     if kind == "explicit":
-        yield "wrong_period", [], {"params": {"PERIOD": 9}}, "E_CONSTRAINT", TOP
-        yield "wrong_capacity", [], {"params": {"CAPACITY": 13}}, "E_CONSTRAINT", TOP
+        # Keep the previous legal limits on a real source upgrade. In the
+        # second case repair only the timer and leave the decoder pinned to 12.
+        yield "stale_period", changes(kind, False), {}, "E_CONSTRAINT", TOP
+        yield "stale_capacity", changes(kind, True), {"params": {"PERIOD": 12}}, "E_CONSTRAINT", TOP
     if kind == "owner":
         yield "override", [], {"params": {"PERIOD": 9}}, "E_PARAM", TOP
         change = (TIMER, "reg current: uint[W]", "reg current: uint[boundary(1, 2)]")
