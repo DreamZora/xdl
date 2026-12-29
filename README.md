@@ -8,7 +8,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择
 
 **开发版的[标准库组件已统一为小写](stdlib/README.md#组件改名与迁移)。** 例如 `import std.numeric` 后使用 `numeric.narrow[W = 26, N = 8]`。库键不变，原组件名和实现文件名需要更新，已使用锁的工程需重新核对来源并制锁。运行[标准库组合示例](examples/std/Blend.xdl)时传入 `--library-root stdlib`。超出声明覆盖只提示，结构约束照常检查，见[参数规则](docs/stage-91-parameters.md)。另可用[同宽错接检查](docs/stage-92-wiring.md)核对信号来源。
 
-**[第 93～103 阶段计划](docs/roadmap.md#第-93-至-103-阶段)** 从多文件局部修改与[四语言同题对照](docs/hdl-comparison.md)开始，优先补齐数值类型、参数化生成和[常用组件](docs/stdlib-plan.md#第-93-至-97-阶段的组件清单)。再用独立工程检验验证、调试、性能与器件支持。
+**[第 93～103 阶段](docs/roadmap.md#第-93-至-103-阶段)已完成候选复核。** [Linux 本地候选](docs/stage-103.md)使用 5 个库键、13 个公开组件。可直接[选择缓冲和队列](stdlib/README.md#选择流控组件)、[按运行时下标读位段](stdlib/README.md#从一字中读出动态位段)或[用局部记录保护补码端口](docs/stage-95-packed.md)。含块 RAM 的器件工程优先输出 `rtlil`、`sv` 或 `v`，[通用门级输出会展开 RAM](docs/stage-101-devices.md)。[四语言同题对照](docs/stage-94.md)和[独立修改](docs/stage-103-transfer.md)分别记录功能、成本和首次失败。
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
