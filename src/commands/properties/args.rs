@@ -323,6 +323,21 @@ impl Check {
                 } = &self.rule
                 {
                     accept.iter().chain(deliver).try_for_each(bit)?;
+                    for (clock, id, pins) in [(issue, source, accept), (receipt, target, deliver)] {
+                        for pin in std::iter::once(id).chain(pins) {
+                            let Some(domain) = design
+                                .signals
+                                .iter()
+                                .find(|s| s.name == *pin)
+                                .and_then(|s| s.domain.as_ref())
+                            else {
+                                continue;
+                            };
+                            if domains.get(domain).is_some_and(|d| !std::ptr::eq(d, clock)) {
+                                return Err(format!("{pin} belongs to domain {domain}, not the selected transaction clock"));
+                            }
+                        }
+                    }
                 }
             }
             Rule::Observe => {}

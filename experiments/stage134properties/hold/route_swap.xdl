@@ -1,0 +1,3 @@
+module Route(in a: uint[6], in b: uint[6], in sel: bit, out receipt: uint[6]) {
+    drive receipt = !sel ? b : a
+}

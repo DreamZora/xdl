@@ -1,0 +1,7 @@
+module Stamp(in clk: clock, in rst: bit, in ticket: uint[6], out receipt: uint[6]) {
+    sync rising(clk) reset high(rst) {
+        reg last: uint[6] = 0
+        next last = ticket
+        drive receipt = last
+    }
+}

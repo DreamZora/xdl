@@ -1,0 +1,19 @@
+module Tickets(
+    in w: clock, in r: clock, in rst: reset,
+    in push: bit @issue, in ticket: uint[6] @issue, out space: bit @issue,
+    in take: bit @claim, in block: bit @claim, out valid: bit @claim, out receipt: uint[6] @claim
+) {
+    domain issue = rising(w) reset async_sync high(rst)
+    domain claim = falling(r) reset async_sync high(rst)
+    channel q: async_fifo[6, 4] from issue to claim
+
+    sync issue {
+        send q(push, ticket)
+        drive space = q.ready
+    }
+    sync claim {
+        accept q(take & !block)
+        drive valid = q.valid
+        drive receipt = q.data
+    }
+}

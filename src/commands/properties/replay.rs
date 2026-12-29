@@ -1,5 +1,5 @@
 use super::*;
-use crate::commands::trace::trace_pin;
+use crate::commands::trace::{Graph, Options};
 use std::io::{self, BufRead};
 use xdl::sim::{ClockAction, SamplingClock};
 
@@ -20,6 +20,12 @@ pub(super) fn read(file: &str) -> Result<Vec<Values>> {
     let mut rows = vec![];
     for (i, line) in input.lines().enumerate() {
         let line = line.map_err(|e| format!("{file}:{}: {e}", i + 1))?;
+        if !line.trim_start().starts_with('{') {
+            return Err(format!(
+                "{file}:{}: E_VECTOR: expected a JSON object",
+                i + 1
+            ));
+        }
         let row = serde_json::from_str::<Row>(&line)
             .map_err(|e| format!("{file}:{}: E_VECTOR: {e}", i + 1))?;
         rows.push(row.inputs.0);
@@ -152,37 +158,27 @@ pub(super) fn check(
     if let Some(n) = first["sample"].as_u64() {
         let n = n as usize;
         let signal = first["signal"].as_str().unwrap();
-        let decimal = |value: &Value| {
-            value
-                .as_number()
-                .and_then(|v| v.to_string().parse::<BigUint>().ok())
-        };
-        let pair = decimal(&first["expected"]).zip(decimal(&first["actual"]));
-        let edge = if events {
-            let clock = if matches!(check.rule, Rule::Ordered { .. }) {
-                &receipt.clock
-            } else {
-                &issue.clock
-            };
-            if rows[n - 1][clock].is_one() {
-                "rising"
-            } else {
-                "falling"
-            }
-        } else {
-            "rising"
-        };
-        let trace = trace_pin(
-            build,
+        let inputs = rows[..n].iter().map(values).collect::<Vec<_>>();
+        let timeline = events.then(|| {
+            inputs
+                .iter()
+                .map(|row| json!({"inputs":row}))
+                .collect::<Vec<_>>()
+        });
+        let graph = Graph::new(&build.dump(), None, timeline.as_deref())?;
+        let words = first["expected"].is_number() && first["actual"].is_number();
+        report["trace"] = graph.trace(
             signal,
             n,
             "before",
-            edge,
-            pair.as_ref().map(|(a, b)| (a, b)),
+            Options {
+                expected: words.then_some(&first["expected"]),
+                actual: words.then_some(&first["actual"]),
+                ..Options::default()
+            },
         )?;
-        report["trace"] = trace;
         if !matches!(check.mode, Mode::Formal { .. }) {
-            report["inputs"] = Value::Array(rows[..n].iter().map(values).collect());
+            report["inputs"] = Value::Array(inputs);
         }
     }
     Ok(report)

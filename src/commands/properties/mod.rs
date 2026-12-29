@@ -14,6 +14,7 @@ use num_traits::One;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, VecDeque};
 use std::fmt::Write;
+use std::io::Write as _;
 use std::process::ExitCode;
 use std::time::Duration;
 use xdl::ir::{Domain, Edge, ResetMode, Role, Type};
@@ -136,8 +137,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode> {
     };
     let report = match execute(std::iter::once(first).chain(args)) {
         Ok(Value::String(monitor)) => {
-            print!("{monitor}");
-            return Ok(ExitCode::SUCCESS);
+            return crate::deliver(Value::String(monitor), None, std::iter::empty());
         }
         Ok(report) => report,
         Err(error) => {
@@ -159,6 +159,6 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode> {
         Some("unknown") => 5,
         _ => 2,
     };
-    println!("{report}");
+    writeln!(std::io::stdout().lock(), "{report}").map_err(|e| e.to_string())?;
     Ok(ExitCode::from(code))
 }
