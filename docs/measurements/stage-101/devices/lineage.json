@@ -1,0 +1,205 @@
+{
+  "boot": {
+    "formats": {
+      "gates": {
+        "generic": {
+          "contains_literal": 17,
+          "exact": 167,
+          "no_complete_name": 193
+        },
+        "mapped": {
+          "contains_literal": 17,
+          "exact": 153,
+          "no_complete_name": 207
+        }
+      },
+      "rtlil": {
+        "generic": {
+          "contains_literal": 17,
+          "exact": 166,
+          "no_complete_name": 194
+        },
+        "mapped": {
+          "contains_literal": 17,
+          "exact": 151,
+          "no_complete_name": 209
+        },
+        "routed": {
+          "exact": 22,
+          "no_complete_name": 338,
+          "no_exact_span": 17
+        }
+      },
+      "sv": {
+        "generic": {
+          "changed_width": 1,
+          "contains_literal": 17,
+          "exact": 170,
+          "no_complete_name": 189
+        },
+        "mapped": {
+          "changed_width": 1,
+          "contains_literal": 17,
+          "exact": 155,
+          "no_complete_name": 204
+        },
+        "routed": {
+          "exact": 22,
+          "no_complete_name": 335,
+          "no_exact_span": 20
+        }
+      },
+      "v": {
+        "generic": {
+          "changed_width": 1,
+          "contains_literal": 17,
+          "exact": 170,
+          "no_complete_name": 189
+        },
+        "mapped": {
+          "changed_width": 1,
+          "contains_literal": 17,
+          "exact": 155,
+          "no_complete_name": 204
+        },
+        "routed": {
+          "exact": 23,
+          "no_complete_name": 336,
+          "no_exact_span": 18
+        }
+      }
+    },
+    "instances": 9,
+    "signals": 377
+  },
+  "dual": {
+    "formats": {
+      "gates": {
+        "generic": {
+          "exact": 43,
+          "no_complete_name": 9
+        },
+        "mapped": {
+          "exact": 41,
+          "no_complete_name": 11
+        }
+      },
+      "rtlil": {
+        "generic": {
+          "exact": 43,
+          "no_complete_name": 9
+        },
+        "mapped": {
+          "exact": 41,
+          "no_complete_name": 11
+        },
+        "routed": {
+          "exact": 4,
+          "no_complete_name": 30,
+          "no_exact_span": 18
+        }
+      },
+      "sv": {
+        "generic": {
+          "exact": 43,
+          "no_complete_name": 9
+        },
+        "mapped": {
+          "exact": 41,
+          "no_complete_name": 11
+        },
+        "routed": {
+          "exact": 4,
+          "no_complete_name": 30,
+          "no_exact_span": 18
+        }
+      },
+      "v": {
+        "generic": {
+          "exact": 43,
+          "no_complete_name": 9
+        },
+        "mapped": {
+          "exact": 41,
+          "no_complete_name": 11
+        },
+        "routed": {
+          "exact": 4,
+          "no_complete_name": 30,
+          "no_exact_span": 18
+        }
+      }
+    },
+    "instances": 3,
+    "signals": 52
+  },
+  "masked": {
+    "formats": {
+      "gates": {
+        "generic": {
+          "contains_literal": 1,
+          "exact": 15,
+          "no_complete_name": 2
+        },
+        "mapped": {
+          "contains_literal": 1,
+          "exact": 15,
+          "no_complete_name": 2
+        }
+      },
+      "rtlil": {
+        "generic": {
+          "contains_literal": 1,
+          "exact": 15,
+          "no_complete_name": 2
+        },
+        "mapped": {
+          "contains_literal": 1,
+          "exact": 14,
+          "no_complete_name": 3
+        },
+        "routed": {
+          "exact": 1,
+          "no_complete_name": 6,
+          "no_exact_span": 11
+        }
+      },
+      "sv": {
+        "generic": {
+          "contains_literal": 1,
+          "exact": 15,
+          "no_complete_name": 2
+        },
+        "mapped": {
+          "contains_literal": 1,
+          "exact": 14,
+          "no_complete_name": 3
+        },
+        "routed": {
+          "exact": 2,
+          "no_complete_name": 6,
+          "no_exact_span": 10
+        }
+      },
+      "v": {
+        "generic": {
+          "contains_literal": 1,
+          "exact": 15,
+          "no_complete_name": 2
+        },
+        "mapped": {
+          "contains_literal": 1,
+          "exact": 14,
+          "no_complete_name": 3
+        },
+        "routed": {
+          "exact": 2,
+          "no_complete_name": 6,
+          "no_exact_span": 10
+        }
+      }
+    },
+    "instances": 1,
+    "signals": 18
+  }
+}

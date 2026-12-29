@@ -1,0 +1,857 @@
+{
+  "compiler": "b2cb48346dbcce65fd9d3886b63a0ded92197e1046b427e0b460012a8c31f49d",
+  "device": "hx1k-tq144",
+  "dialect": "verilog-2005",
+  "dual": {
+    "gates": {
+      "generic": {
+        "other": 4681,
+        "ram": 0,
+        "registers": 4134,
+        "types": {
+          "$_ANDNOT_": 260,
+          "$_AND_": 3,
+          "$_DFFE_PP_": 4096,
+          "$_MUX_": 4080,
+          "$_NAND_": 5,
+          "$_NOR_": 1,
+          "$_NOT_": 11,
+          "$_ORNOT_": 9,
+          "$_OR_": 297,
+          "$_SDFFE_PP0N_": 4,
+          "$_SDFFE_PP0P_": 22,
+          "$_SDFFE_PP1N_": 8,
+          "$_SDFF_PP0_": 4,
+          "$_XNOR_": 2,
+          "$_XOR_": 13
+        }
+      },
+      "mapped": {
+        "other": 3972,
+        "ram": 0,
+        "registers": 4134,
+        "types": {
+          "SB_DFFE": 4096,
+          "SB_DFFESR": 26,
+          "SB_DFFESS": 8,
+          "SB_DFFSR": 4,
+          "SB_LUT4": 3972
+        }
+      },
+      "raw_generic_mapped": {
+        "events": 21248,
+        "known_bits": 722286
+      },
+      "route": {
+        "available": 1280,
+        "needed": 8075,
+        "status": "over_capacity"
+      }
+    },
+    "rtlil": {
+      "generic": {
+        "other": 4676,
+        "ram": 0,
+        "registers": 4134,
+        "types": {
+          "$_ANDNOT_": 261,
+          "$_AND_": 4,
+          "$_DFFE_PP_": 4096,
+          "$_MUX_": 4080,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 7,
+          "$_ORNOT_": 9,
+          "$_OR_": 293,
+          "$_SDFFE_PP0N_": 4,
+          "$_SDFFE_PP0P_": 22,
+          "$_SDFFE_PP1N_": 8,
+          "$_SDFF_PP0_": 4,
+          "$_XNOR_": 4,
+          "$_XOR_": 11
+        }
+      },
+      "mapped": {
+        "other": 60,
+        "ram": 1,
+        "registers": 65,
+        "types": {
+          "SB_CARRY": 8,
+          "SB_DFF": 25,
+          "SB_DFFE": 17,
+          "SB_DFFESR": 11,
+          "SB_DFFESS": 8,
+          "SB_DFFSR": 4,
+          "SB_LUT4": 52,
+          "SB_RAM40_4K": 1
+        }
+      },
+      "raw_generic_mapped": {
+        "events": 21248,
+        "known_bits": 722286
+      },
+      "readback": {
+        "commands": {
+          "drop": {
+            "changed_outputs": 48,
+            "changed_writes": 1,
+            "first_output": 402,
+            "first_write": {
+              "actual": null,
+              "event": 398,
+              "expected": [
+                255,
+                23163
+              ]
+            },
+            "write_count": 404
+          },
+          "normal": {
+            "changed_outputs": 0,
+            "changed_writes": 0,
+            "first_output": null,
+            "first_write": null,
+            "write_count": 405
+          },
+          "repeat": {
+            "changed_outputs": 0,
+            "changed_writes": 405,
+            "first_output": null,
+            "first_write": {
+              "actual": [
+                255,
+                33959
+              ],
+              "event": 86,
+              "expected": null
+            },
+            "write_count": 810
+          },
+          "reset": {
+            "changed_outputs": 8,
+            "changed_writes": 1,
+            "first_output": 390,
+            "first_write": {
+              "actual": [
+                255,
+                3117
+              ],
+              "event": 346,
+              "expected": null
+            },
+            "write_count": 406
+          }
+        },
+        "image": "ec61ef296ca7804badf3094398397e6881573d7dd76a720af022441753b9f11c",
+        "known_bits": 722286,
+        "raw": {
+          "distinct_words": 256,
+          "first": {
+            "address": 0,
+            "event": 118
+          },
+          "raw_differences": 2708,
+          "reads": 2586,
+          "trace": "ae6eab451e7422b47e063684204628307d7eb303b88d9be621aba602de179ae0",
+          "unwritten_reads": 202
+        }
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 103,
+          "ICESTORM_RAM": 1,
+          "SB_GB": 3,
+          "SB_IO": 65
+        },
+        "clocks": {
+          "rx_clk": {
+            "achieved": 290.61319,
+            "setup_slack_ps": 16559,
+            "target": 50
+          },
+          "tx_clk": {
+            "achieved": 226.55188,
+            "setup_slack_ps": 5586,
+            "target": 100
+          }
+        },
+        "sites": [
+          "X3/Y5/ram"
+        ],
+        "status": "routed"
+      }
+    },
+    "sv": {
+      "generic": {
+        "other": 4676,
+        "ram": 0,
+        "registers": 4134,
+        "types": {
+          "$_ANDNOT_": 261,
+          "$_AND_": 4,
+          "$_DFFE_PP_": 4096,
+          "$_MUX_": 4080,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 7,
+          "$_ORNOT_": 9,
+          "$_OR_": 293,
+          "$_SDFFE_PP0N_": 4,
+          "$_SDFFE_PP0P_": 22,
+          "$_SDFFE_PP1N_": 8,
+          "$_SDFF_PP0_": 4,
+          "$_XNOR_": 4,
+          "$_XOR_": 11
+        }
+      },
+      "mapped": {
+        "other": 58,
+        "ram": 1,
+        "registers": 65,
+        "types": {
+          "SB_CARRY": 8,
+          "SB_DFF": 25,
+          "SB_DFFE": 17,
+          "SB_DFFESR": 11,
+          "SB_DFFESS": 8,
+          "SB_DFFSR": 4,
+          "SB_LUT4": 50,
+          "SB_RAM40_4K": 1
+        }
+      },
+      "raw_generic_mapped": {
+        "events": 21248,
+        "known_bits": 722286
+      },
+      "readback": {
+        "changed": 17791,
+        "fault": {
+          "actual": 167,
+          "event": 86,
+          "expected": 33959
+        },
+        "image": "dd8438afecfa0fed3e055ef7a16d8e8fab85c490b3bc7fec8cb23643397f7619",
+        "known_bits": 722286,
+        "physical": {
+          "collisions": 322,
+          "forwarded": 321,
+          "prior_write_at_reset": 1,
+          "reads": 2586,
+          "rx_edges": 3088,
+          "writes": 405
+        },
+        "raw": {
+          "distinct_words": 256,
+          "first": {
+            "address": 0,
+            "event": 118
+          },
+          "raw_differences": 2708,
+          "reads": 2586,
+          "trace": "ae6eab451e7422b47e063684204628307d7eb303b88d9be621aba602de179ae0",
+          "unwritten_reads": 202
+        }
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 101,
+          "ICESTORM_RAM": 1,
+          "SB_GB": 3,
+          "SB_IO": 65
+        },
+        "clocks": {
+          "rx_clk": {
+            "achieved": 290.61319,
+            "setup_slack_ps": 16559,
+            "target": 50
+          },
+          "tx_clk": {
+            "achieved": 238.265427,
+            "setup_slack_ps": 5803,
+            "target": 100
+          }
+        },
+        "sites": [
+          "X3/Y5/ram"
+        ],
+        "status": "routed"
+      }
+    },
+    "v": {
+      "generic": {
+        "other": 4676,
+        "ram": 0,
+        "registers": 4134,
+        "types": {
+          "$_ANDNOT_": 261,
+          "$_AND_": 4,
+          "$_DFFE_PP_": 4096,
+          "$_MUX_": 4080,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 7,
+          "$_ORNOT_": 9,
+          "$_OR_": 293,
+          "$_SDFFE_PP0N_": 4,
+          "$_SDFFE_PP0P_": 22,
+          "$_SDFFE_PP1N_": 8,
+          "$_SDFF_PP0_": 4,
+          "$_XNOR_": 4,
+          "$_XOR_": 11
+        }
+      },
+      "mapped": {
+        "other": 63,
+        "ram": 1,
+        "registers": 65,
+        "types": {
+          "SB_CARRY": 8,
+          "SB_DFF": 25,
+          "SB_DFFE": 17,
+          "SB_DFFESR": 11,
+          "SB_DFFESS": 8,
+          "SB_DFFSR": 4,
+          "SB_LUT4": 55,
+          "SB_RAM40_4K": 1
+        }
+      },
+      "raw_generic_mapped": {
+        "events": 21248,
+        "known_bits": 722286
+      },
+      "readback": {
+        "changed": 17791,
+        "fault": {
+          "actual": 167,
+          "event": 86,
+          "expected": 33959
+        },
+        "image": "4b673f01b8f7c3d4781d3ba03b6d8e662c1052e6e7c17b67e7d2badb6109c619",
+        "known_bits": 722286,
+        "physical": {
+          "collisions": 322,
+          "forwarded": 321,
+          "prior_write_at_reset": 1,
+          "reads": 2586,
+          "rx_edges": 3088,
+          "writes": 405
+        },
+        "raw": {
+          "distinct_words": 256,
+          "first": {
+            "address": 0,
+            "event": 118
+          },
+          "raw_differences": 2708,
+          "reads": 2586,
+          "trace": "ae6eab451e7422b47e063684204628307d7eb303b88d9be621aba602de179ae0",
+          "unwritten_reads": 202
+        }
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 106,
+          "ICESTORM_RAM": 1,
+          "SB_GB": 3,
+          "SB_IO": 65
+        },
+        "clocks": {
+          "rx_clk": {
+            "achieved": 214.638336,
+            "setup_slack_ps": 15341,
+            "target": 50
+          },
+          "tx_clk": {
+            "achieved": 195.007812,
+            "setup_slack_ps": 4872,
+            "target": 100
+          }
+        },
+        "sites": [
+          "X3/Y3/ram"
+        ],
+        "status": "routed"
+      }
+    }
+  },
+  "masked": {
+    "gates": {
+      "generic": {
+        "other": 17020,
+        "ram": 0,
+        "registers": 8256,
+        "types": {
+          "$_ANDNOT_": 8208,
+          "$_AND_": 16,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 8192,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 1,
+          "$_ORNOT_": 9,
+          "$_OR_": 578,
+          "$_SDFFE_PP0P_": 48,
+          "$_SDFF_PP0_": 16,
+          "$_XOR_": 9
+        }
+      },
+      "mapped": {
+        "other": 16114,
+        "ram": 0,
+        "registers": 8256,
+        "types": {
+          "SB_DFFE": 8192,
+          "SB_DFFESR": 48,
+          "SB_DFFSR": 16,
+          "SB_LUT4": 16114
+        }
+      },
+      "raw_generic_mapped": {
+        "cycles": 3076,
+        "observations": 6151
+      },
+      "route": {
+        "available": 1280,
+        "needed": 24340,
+        "status": "over_capacity"
+      }
+    },
+    "rtlil": {
+      "generic": {
+        "other": 17021,
+        "ram": 0,
+        "registers": 8256,
+        "types": {
+          "$_ANDNOT_": 8209,
+          "$_AND_": 16,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 8192,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 2,
+          "$_ORNOT_": 9,
+          "$_OR_": 577,
+          "$_SDFFE_PP0P_": 48,
+          "$_SDFF_PP0_": 16,
+          "$_XOR_": 9
+        }
+      },
+      "mapped": {
+        "other": 136,
+        "ram": 2,
+        "registers": 122,
+        "types": {
+          "SB_DFF": 25,
+          "SB_DFFE": 32,
+          "SB_DFFESR": 33,
+          "SB_DFFSR": 32,
+          "SB_LUT4": 136,
+          "SB_RAM40_4K": 2
+        }
+      },
+      "raw_generic_mapped": {
+        "cycles": 3076,
+        "observations": 6151
+      },
+      "readback": {
+        "cold": "match",
+        "cycles": 33868,
+        "faults": {
+          "bitstream": "09507d449cd701024ff680cf05d40d3573f4e0debe0c6f9ade1d95cefc72ed32",
+          "init": {
+            "delayed": 249,
+            "expected": 17852,
+            "observed": 19900,
+            "step": 248
+          },
+          "mask": {
+            "delayed": 588,
+            "expected": 23184,
+            "observed": 23187,
+            "step": 587
+          },
+          "wdata": {
+            "delayed": 6,
+            "expected": 4657,
+            "observed": 4658,
+            "step": 5
+          }
+        },
+        "image": "46db1303e2608f574f0ecbc81c44f9e85700cea0a1e3f35631fb9ae54e2fe67c",
+        "layout": {
+          "active_low_mask": true,
+          "bits": 8192,
+          "blocks": {
+            "X3/Y3/ram": {
+              "init_sha256": "1b7403d876e12d16877085f5112f46e3a6f63417cba325476deca55434ac4cf5",
+              "lanes": [
+                0,
+                0,
+                4,
+                4,
+                2,
+                2,
+                6,
+                6,
+                1,
+                1,
+                5,
+                5,
+                3,
+                3,
+                7,
+                7
+              ]
+            },
+            "X3/Y5/ram": {
+              "init_sha256": "07d7d0ab222a8b56c856f5068fd699c8772fc8658ca5627dc3567a431da8a43a",
+              "lanes": [
+                8,
+                8,
+                12,
+                12,
+                10,
+                10,
+                14,
+                14,
+                9,
+                9,
+                13,
+                13,
+                11,
+                11,
+                15,
+                15
+              ]
+            }
+          },
+          "controls": 524288,
+          "fault": {
+            "error": "INIT_5[109] row=173 bit=11",
+            "site": "X3/Y5/ram"
+          },
+          "read_enable": "re"
+        },
+        "max_ram_to_sink_ps": 5162
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 228,
+          "ICESTORM_RAM": 2,
+          "SB_GB": 5,
+          "SB_IO": 86
+        },
+        "clocks": {
+          "clk": {
+            "achieved": 193.050201,
+            "setup_slack_ps": 34820,
+            "target": 25
+          }
+        },
+        "sites": [
+          "X3/Y3/ram",
+          "X3/Y5/ram"
+        ],
+        "status": "routed"
+      }
+    },
+    "sv": {
+      "generic": {
+        "other": 17021,
+        "ram": 0,
+        "registers": 8256,
+        "types": {
+          "$_ANDNOT_": 8209,
+          "$_AND_": 16,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 8192,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 2,
+          "$_ORNOT_": 9,
+          "$_OR_": 577,
+          "$_SDFFE_PP0P_": 48,
+          "$_SDFF_PP0_": 16,
+          "$_XOR_": 9
+        }
+      },
+      "mapped": {
+        "other": 152,
+        "ram": 2,
+        "registers": 122,
+        "types": {
+          "SB_DFF": 41,
+          "SB_DFFE": 32,
+          "SB_DFFESR": 33,
+          "SB_DFFSR": 16,
+          "SB_LUT4": 152,
+          "SB_RAM40_4K": 2
+        }
+      },
+      "raw_generic_mapped": {
+        "cycles": 3076,
+        "observations": 6151
+      },
+      "readback": {
+        "cold": "match",
+        "cycles": 33868,
+        "faults": {
+          "bitstream": "5dbc0a11b62df52d6e725a398d9b6575f0fea97adced1c4bffb95e5dbff883f5",
+          "init": {
+            "delayed": 249,
+            "expected": 17852,
+            "observed": 19900,
+            "step": 248
+          },
+          "mask": {
+            "delayed": 588,
+            "expected": 23184,
+            "observed": 23187,
+            "step": 587
+          },
+          "wdata": {
+            "delayed": 6,
+            "expected": 4657,
+            "observed": 4658,
+            "step": 5
+          }
+        },
+        "image": "f6c6a89079c6116ee05ed4e0c7b776573b6c17c34956025d8322b7c25d7bfcf1",
+        "layout": {
+          "active_low_mask": true,
+          "bits": 8192,
+          "blocks": {
+            "X10/Y3/ram": {
+              "init_sha256": "1b7403d876e12d16877085f5112f46e3a6f63417cba325476deca55434ac4cf5",
+              "lanes": [
+                0,
+                0,
+                4,
+                4,
+                2,
+                2,
+                6,
+                6,
+                1,
+                1,
+                5,
+                5,
+                3,
+                3,
+                7,
+                7
+              ]
+            },
+            "X10/Y5/ram": {
+              "init_sha256": "07d7d0ab222a8b56c856f5068fd699c8772fc8658ca5627dc3567a431da8a43a",
+              "lanes": [
+                8,
+                8,
+                12,
+                12,
+                10,
+                10,
+                14,
+                14,
+                9,
+                9,
+                13,
+                13,
+                11,
+                11,
+                15,
+                15
+              ]
+            }
+          },
+          "controls": 524288,
+          "fault": {
+            "error": "INIT_5[109] row=173 bit=11",
+            "site": "X10/Y5/ram"
+          },
+          "read_enable": "re"
+        },
+        "max_ram_to_sink_ps": 4847
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 228,
+          "ICESTORM_RAM": 2,
+          "SB_GB": 4,
+          "SB_IO": 86
+        },
+        "clocks": {
+          "clk": {
+            "achieved": 203.210724,
+            "setup_slack_ps": 35079,
+            "target": 25
+          }
+        },
+        "sites": [
+          "X10/Y3/ram",
+          "X10/Y5/ram"
+        ],
+        "status": "routed"
+      }
+    },
+    "v": {
+      "generic": {
+        "other": 17021,
+        "ram": 0,
+        "registers": 8256,
+        "types": {
+          "$_ANDNOT_": 8209,
+          "$_AND_": 16,
+          "$_DFFE_PP_": 8192,
+          "$_MUX_": 8192,
+          "$_NAND_": 5,
+          "$_NOR_": 2,
+          "$_NOT_": 2,
+          "$_ORNOT_": 9,
+          "$_OR_": 577,
+          "$_SDFFE_PP0P_": 48,
+          "$_SDFF_PP0_": 16,
+          "$_XOR_": 9
+        }
+      },
+      "mapped": {
+        "other": 152,
+        "ram": 2,
+        "registers": 122,
+        "types": {
+          "SB_DFF": 41,
+          "SB_DFFE": 32,
+          "SB_DFFESR": 33,
+          "SB_DFFSR": 16,
+          "SB_LUT4": 152,
+          "SB_RAM40_4K": 2
+        }
+      },
+      "raw_generic_mapped": {
+        "cycles": 3076,
+        "observations": 6151
+      },
+      "readback": {
+        "cold": "match",
+        "cycles": 33868,
+        "faults": {
+          "bitstream": "5dbc0a11b62df52d6e725a398d9b6575f0fea97adced1c4bffb95e5dbff883f5",
+          "init": {
+            "delayed": 249,
+            "expected": 17852,
+            "observed": 19900,
+            "step": 248
+          },
+          "mask": {
+            "delayed": 588,
+            "expected": 23184,
+            "observed": 23187,
+            "step": 587
+          },
+          "wdata": {
+            "delayed": 6,
+            "expected": 4657,
+            "observed": 4658,
+            "step": 5
+          }
+        },
+        "image": "f6c6a89079c6116ee05ed4e0c7b776573b6c17c34956025d8322b7c25d7bfcf1",
+        "layout": {
+          "active_low_mask": true,
+          "bits": 8192,
+          "blocks": {
+            "X10/Y3/ram": {
+              "init_sha256": "1b7403d876e12d16877085f5112f46e3a6f63417cba325476deca55434ac4cf5",
+              "lanes": [
+                0,
+                0,
+                4,
+                4,
+                2,
+                2,
+                6,
+                6,
+                1,
+                1,
+                5,
+                5,
+                3,
+                3,
+                7,
+                7
+              ]
+            },
+            "X10/Y5/ram": {
+              "init_sha256": "07d7d0ab222a8b56c856f5068fd699c8772fc8658ca5627dc3567a431da8a43a",
+              "lanes": [
+                8,
+                8,
+                12,
+                12,
+                10,
+                10,
+                14,
+                14,
+                9,
+                9,
+                13,
+                13,
+                11,
+                11,
+                15,
+                15
+              ]
+            }
+          },
+          "controls": 524288,
+          "fault": {
+            "error": "INIT_5[109] row=173 bit=11",
+            "site": "X10/Y5/ram"
+          },
+          "read_enable": "re"
+        },
+        "max_ram_to_sink_ps": 4847
+      },
+      "route": {
+        "cells": {
+          "ICESTORM_LC": 228,
+          "ICESTORM_RAM": 2,
+          "SB_GB": 4,
+          "SB_IO": 86
+        },
+        "clocks": {
+          "clk": {
+            "achieved": 203.210724,
+            "setup_slack_ps": 35079,
+            "target": 25
+          }
+        },
+        "sites": [
+          "X10/Y3/ram",
+          "X10/Y5/ram"
+        ],
+        "status": "routed"
+      }
+    }
+  },
+  "seed": 41,
+  "tools": {
+    "sha256": {
+      "cells_sim": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527",
+      "icebox_vlog": "1bb07ec3164fb0d70979540480cd068c617d1073d9cf428b7c1277819be6d6b9",
+      "icepack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iceunpack": "92230a8215780b14b81d3522512e6c6a216eebc8347058fa8f40a972f8c2f417",
+      "iverilog": "a6681e0b577dcfc4ea83d1591a5714710b0b3535ebb36491ee8177553bab9631",
+      "nextpnr-ice40": "996ed85e63096226880937e18fe967c6b6e3b6c0813a111279d4cb053a0dcac9",
+      "vvp": "e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d",
+      "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "yosys-abc": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    },
+    "versions": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+      "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    }
+  },
+  "version": "xdl 1.0.1"
+}
