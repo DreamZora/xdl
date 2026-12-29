@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from xdl_tools.coverage import require
 from ..stage86edges import GATE, REQUEST
-from ..stage86edits import wire
+from ..stage86edits import sha, wire
 
 NEST = """module Nest(in c: clock, in r: reset, in d: bit, out q: bit) {
     sync rising(c) reset high(r) {
@@ -197,11 +197,26 @@ def verify_pair(step, row, hot, cold):
                  "Top.nested.tail": two, "Top.late": two if step.param == 2 else three}
     require(cold["ok"] is True and cold["rebuilt"] == names and not cold["reused"]
             and cold["timing_rebound"] and not cold["plan_reused"], ("wrong cold definitions", step.name))
-    flags = {k: hot[k] for k in ("rebuilt", "reused", "plan_reused", "timing_rebound")}
-    require(hot == cold | flags and hot["trace"] == step.trace(), ("wrong trace", step.name))
+    if step.name in ("replay", "nested_replay", "explicit", "lift", "default"):
+        rebuilt = []
+    elif step.name in ("return", "separate"):
+        rebuilt = [three, "Top"]
+    elif step.name in ("shared", "restore", "right_outer"):
+        rebuilt = ["Top"]
+    elif step.name in ("plain", "left", "right", "left_again", "plain_again"):
+        rebuilt = names
+    else:
+        rebuilt = ["Nest", "Top"]
+    plan = not rebuilt and not step.promote
+    flags = dict(rebuilt=rebuilt, reused=[s for s in names if s not in rebuilt],
+                 plan_reused=plan, timing_rebound=not plan)
+    require(hot == cold | flags and hot["trace"] == step.trace(), ("wrong trace or reuse", step.name))
     out = hot["artifacts"]
     require(out.keys() == set(REQUEST["emit"]) and out["map"]["paths"] == paths,
             ("wrong specialization", step.name))
     bindings = [dict(column=8, key=step.key, library="Cells", line=1, local="C", path="cells/index.xdl",
                      source=source) for source in ("Nest.xdl", "Top.xdl")] if step.key else []
-    require(out["source-graph"]["bindings"] == bindings, ("wrong logical key", step.name))
+    graph = out["source-graph"]
+    sources = {path: sha(text.encode()) for path, text in step.files.items() if path.endswith(".xdl")}
+    require(graph["bindings"] == bindings and {f["path"]: f["sha256"] for f in graph["files"]} == sources,
+            ("wrong logical key or source", step.name))
