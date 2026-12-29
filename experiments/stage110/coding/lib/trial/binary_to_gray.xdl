@@ -1,0 +1,9 @@
+// Reflected Gray code, combinational. Does not synchronize a clock crossing.
+module binary_to_gray[W: pos = 8](in binary: uint[W], out gray: uint[W])
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    drive gray = binary ^ shr(binary, 1)
+}

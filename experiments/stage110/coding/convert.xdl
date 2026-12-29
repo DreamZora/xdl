@@ -1,0 +1,12 @@
+import trial.coding
+
+// The inputs are independent so a matching pair of bugs cannot cancel out.
+module convert[W: pos = 8](
+    in data_in: uint[W], in code_in: uint[W],
+    out code_out: uint[W], out data_out: uint[W]
+) {
+    inst encoder = coding.binary_to_gray[W = W](binary = data_in)
+    inst decoder = coding.gray_to_binary[W = W](gray = code_in)
+    drive code_out = encoder.gray
+    drive data_out = decoder.binary
+}
