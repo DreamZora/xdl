@@ -1,0 +1,198 @@
+{
+  "r1_policy1": {
+    "mapped": {
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 60,
+        "SB_RAM40_4K": 1
+      },
+      "observations": 2151
+    },
+    "readback": {
+      "observations": 2151,
+      "tile_writes": 545,
+      "writes_at_reset": 2
+    },
+    "routed": {
+      "cells": {
+        "ICESTORM_LC": 119,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 3,
+        "SB_IO": 68
+      },
+      "clock_MHz": 204.207,
+      "critical_ns": {
+        "input": 6.064,
+        "internal": 4.897,
+        "output": 7.448
+      },
+      "observations": 2151,
+      "sites": [
+        "X8/Y25/ram"
+      ]
+    },
+    "stimulus": {
+      "collision_0": 24,
+      "cycles": 1076,
+      "hold_0": 400,
+      "observations": 2151,
+      "partial": 289,
+      "resets": 3,
+      "writes": 545
+    }
+  },
+  "r1_policy2": {
+    "mapped": {
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 32,
+        "SB_DFFESR": 33,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 117,
+        "SB_RAM40_4K": 1
+      },
+      "observations": 2151
+    },
+    "readback": {
+      "observations": 2151,
+      "tile_writes": 545,
+      "writes_at_reset": 2
+    },
+    "routed": {
+      "cells": {
+        "ICESTORM_LC": 192,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 5,
+        "SB_IO": 68
+      },
+      "clock_MHz": 230.947,
+      "critical_ns": {
+        "input": 6.764,
+        "internal": 4.33,
+        "output": 7.763
+      },
+      "observations": 2151,
+      "sites": [
+        "X8/Y23/ram"
+      ]
+    },
+    "stimulus": {
+      "collision_0": 24,
+      "cycles": 1076,
+      "hold_0": 400,
+      "observations": 2151,
+      "partial": 289,
+      "resets": 3,
+      "writes": 545
+    }
+  },
+  "r2_policy1": {
+    "gates": {
+      "available_lc": 7680,
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 32,
+        "SB_LUT4": 11622
+      },
+      "observations": 2151,
+      "required_lc": 15720
+    },
+    "mapped": {
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 64,
+        "SB_DFFESR": 2,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 100,
+        "SB_RAM40_4K": 2
+      },
+      "observations": 2151
+    },
+    "readback": {
+      "observations": 2151,
+      "tile_writes": 1090,
+      "writes_at_reset": 4
+    },
+    "routed": {
+      "cells": {
+        "ICESTORM_LC": 176,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 4,
+        "SB_IO": 93
+      },
+      "clock_MHz": 193.686,
+      "critical_ns": {
+        "input": 5.83,
+        "internal": 5.163,
+        "output": 7.217
+      },
+      "observations": 2151,
+      "sites": [
+        "X8/Y15/ram",
+        "X8/Y17/ram"
+      ]
+    },
+    "stimulus": {
+      "collision_0": 24,
+      "collision_1": 89,
+      "cycles": 1076,
+      "hold_0": 400,
+      "hold_1": 400,
+      "observations": 2151,
+      "partial": 289,
+      "resets": 3,
+      "writes": 545
+    }
+  },
+  "r2_policy2": {
+    "mapped": {
+      "cells": {
+        "SB_DFF": 24,
+        "SB_DFFE": 64,
+        "SB_DFFESR": 66,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 215,
+        "SB_RAM40_4K": 2
+      },
+      "observations": 2151
+    },
+    "readback": {
+      "observations": 2151,
+      "tile_writes": 1090,
+      "writes_at_reset": 4
+    },
+    "routed": {
+      "cells": {
+        "ICESTORM_LC": 323,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 7,
+        "SB_IO": 93
+      },
+      "clock_MHz": 189.825,
+      "critical_ns": {
+        "input": 7.345,
+        "internal": 5.268,
+        "output": 6.859
+      },
+      "observations": 2151,
+      "sites": [
+        "X8/Y11/ram",
+        "X8/Y9/ram"
+      ]
+    },
+    "stimulus": {
+      "collision_0": 24,
+      "collision_1": 89,
+      "cycles": 1076,
+      "hold_0": 400,
+      "hold_1": 400,
+      "observations": 2151,
+      "partial": 289,
+      "resets": 3,
+      "writes": 545
+    }
+  }
+}
