@@ -1,7 +1,6 @@
 mod extensions;
 mod session;
 mod vectors;
-mod verify_map;
 use num_bigint::BigUint;
 use serde_json::{json, Value};
 use session::{images, libraries};
@@ -13,6 +12,7 @@ use std::num::NonZeroUsize;
 use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
 use xdl::project::{Build, Project};
+use xdl::SavedMap;
 
 const USAGE: &str =
     "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
@@ -324,9 +324,9 @@ impl Files {
         comments: bool,
         simulation: bool,
     ) -> Result<Value, String> {
-        let saved = verify_map::parse(&read_source(map)?)
+        let saved = SavedMap::parse(&read_source(map)?)
             .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
-        let direct = saved["format"] == "xdl-netmap-v1";
+        let direct = saved.direct();
         if direct && simulation {
             return Err("--sim-rtl does not apply to netmap".into());
         }
@@ -335,12 +335,9 @@ impl Files {
                 "{map}: E_STALE_MAP: direct netlists require --emit netmap"
             ));
         }
-        if direct {
-            build.verify_netmap(&saved, comments)
-        } else {
-            build.verify_rtl_map(&saved, comments, simulation)
-        }
-        .map_err(|e| self.diagnostic(e))?;
+        saved
+            .verify(build, comments, simulation)
+            .map_err(|e| self.diagnostic(e))?;
         let mut verified = vec!["map"];
         for (target, path) in rtl {
             let expected = build
@@ -765,6 +762,11 @@ fn run() -> Result<ExitCode, String> {
     }
     let artifact = match bound {
         Some(value) => value,
+        None if target == "netmap" => Value::String(
+            build
+                .netmap_text(comments)
+                .map_err(|e| files.diagnostic(e))?,
+        ),
         None => Files::artifact(files.libs.is_empty(), &build, target, comments, sim_rtl)
             .map_err(|e| files.diagnostic(e))?,
     };

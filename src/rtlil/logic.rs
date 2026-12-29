@@ -56,27 +56,31 @@ impl Writer<'_> {
                 result.reverse();
                 self.connect(&y, &format!("{{ {} }}", result.join(" ")));
             }
-            Op::Not(a) => self.cell(
-                at,
-                "$not",
-                &[
-                    ("A_SIGNED", "0".into()),
-                    ("A_WIDTH", width.to_string()),
-                    ("Y_WIDTH", width.to_string()),
-                ],
-                &[("A", &value(a).text), ("Y", &y.text)],
-            ),
-            Op::Mux(s, t, f) => self.cell(
-                at,
-                "$mux",
-                &[("WIDTH", width.to_string())],
-                &[
-                    ("S", &value(s).text),
-                    ("A", &value(f).text),
-                    ("B", &value(t).text),
-                    ("Y", &y.text),
-                ],
-            ),
+            Op::Not(a) => {
+                self.cell(
+                    at,
+                    "$not",
+                    &[
+                        ("A_SIGNED", "0".into()),
+                        ("A_WIDTH", width.to_string()),
+                        ("Y_WIDTH", width.to_string()),
+                    ],
+                    &[("A", &value(a).text), ("Y", &y.text)],
+                );
+            }
+            Op::Mux(s, t, f) => {
+                self.cell(
+                    at,
+                    "$mux",
+                    &[("WIDTH", width.to_string())],
+                    &[
+                        ("S", &value(s).text),
+                        ("A", &value(f).text),
+                        ("B", &value(t).text),
+                        ("Y", &y.text),
+                    ],
+                );
+            }
             Op::Binary(op, a, b) => {
                 let (a, b) = (value(a), value(b));
                 let kind = match op {

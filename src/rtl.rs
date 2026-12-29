@@ -113,7 +113,15 @@ pub(crate) fn emit_definition(
                 "--sim-rtl does not apply to direct netlists",
             ));
         }
-        return crate::rtlil::render(d, symbol, target, path, None, 0);
+        return crate::rtlil::render(
+            d,
+            symbol,
+            target,
+            path,
+            None,
+            0,
+            crate::rtlil::Rows::Json(None),
+        );
     }
     Ok(render(d, symbol, target, path, simulation, false)?.text)
 }

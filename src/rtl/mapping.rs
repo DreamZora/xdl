@@ -81,6 +81,62 @@ fn signal(d: &Design, s: &Signal) -> Value {
     item
 }
 
+type Tables = BTreeMap<String, BTreeMap<&'static str, crate::rtlil::Tables>>;
+
+enum Trace<'a> {
+    Json,
+    Compact(&'a mut Tables),
+    Verify(&'a mut Value),
+}
+
+impl Trace<'_> {
+    fn rows(&mut self, symbol: &str, target: &'static str) -> crate::rtlil::Rows<'_> {
+        use crate::rtlil::Rows;
+        match self {
+            Self::Json => Rows::Json(None),
+            Self::Compact(all) => Rows::Compact(
+                all.entry(symbol.to_owned())
+                    .or_default()
+                    .entry(target)
+                    .or_default(),
+            ),
+            // Only a complete match may compare equal to the null left by take.
+            // An absent target stays absent. A saved null is not a valid table.
+            Self::Verify(saved) => Rows::Json(Some(
+                saved
+                    .get_mut("definitions")
+                    .and_then(|defs| defs.get_mut(symbol))
+                    .and_then(|def| def.get_mut("netlists"))
+                    .and_then(|nets| nets.get_mut(target))
+                    .map(Value::take)
+                    .unwrap_or(Value::Null),
+            )),
+        }
+    }
+}
+
+#[derive(serde::Serialize)]
+#[serde(untagged)]
+enum Part<'a, T> {
+    Meta(&'a Value),
+    Section(T),
+}
+
+// Serialize all ordinary fields by reference and substitute a typed
+// section at its original sorted position, without cloning the JSON tree.
+fn section<'a, T>(
+    object: &'a Map<String, Value>,
+    key: &'static str,
+    part: T,
+) -> BTreeMap<&'a str, Part<'a, T>> {
+    let mut fields: BTreeMap<_, _> = object
+        .iter()
+        .map(|(k, v)| (k.as_str(), Part::Meta(v)))
+        .collect();
+    fields.insert(key, Part::Section(part));
+    fields
+}
+
 impl Build {
     fn origins(&self, symbol: &str) -> Value {
         let mut physical = self.output_design(symbol);
@@ -288,6 +344,51 @@ impl Build {
     /// Extend the original two-dialect map only when requested. Direct
     /// netlists have no behavioral dual-edge mode.
     pub fn netmap(&self, comments: bool) -> Result<Value> {
+        self.netmap_inner(comments, Trace::Json)
+    }
+
+    /// Render in memory before the CLI opens its destination. Trace rows
+    /// are sorted once and serialized directly, never expanded to Value.
+    pub fn netmap_text(&self, comments: bool) -> Result<String> {
+        let mut tables = Tables::new();
+        let map = self.netmap_inner(comments, Trace::Compact(&mut tables))?;
+        let invalid = || {
+            Error::new(
+                self.root().design.at,
+                "E_TARGET",
+                "incomplete generated netmap",
+            )
+        };
+        let fields = map.as_object().ok_or_else(invalid)?;
+        let metadata = fields
+            .get("definitions")
+            .and_then(Value::as_object)
+            .filter(|defs| defs.len() == tables.len())
+            .ok_or_else(invalid)?;
+        let mut definitions = BTreeMap::new();
+        for (name, def) in metadata {
+            let rows = tables
+                .get(name)
+                .filter(|rows| rows.contains_key("rtlil") && rows.contains_key("gates"))
+                .ok_or_else(invalid)?;
+            definitions.insert(
+                name,
+                section(def.as_object().ok_or_else(invalid)?, "netlists", rows),
+            );
+        }
+        let mut output = serde_json::to_string_pretty(&section(fields, "definitions", definitions))
+            .map_err(|err| Error::new(self.root().design.at, "E_TARGET", err.to_string()))?;
+        output.push('\n');
+        Ok(output)
+    }
+
+    // Consume only the private copy produced by the strict decoder.
+    pub(crate) fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
+        let current = self.netmap_inner(comments, Trace::Verify(&mut saved))?;
+        self.compare_map(&saved, current)
+    }
+
+    fn netmap_inner(&self, comments: bool, mut trace: Trace<'_>) -> Result<Value> {
         let mut map = self.rtl_map(comments, false)?;
         map["format"] = json!("xdl-netmap-v1");
         for target in ["rtlil", "gates"] {
@@ -302,6 +403,7 @@ impl Build {
                     self.comment_path(d, comments),
                     Some(&mut map["definitions"][symbol]),
                     lines,
+                    trace.rows(symbol, target),
                 )
                 .map_err(|mut e| {
                     e.source = Some(d.source.clone());

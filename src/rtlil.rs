@@ -57,6 +57,53 @@ impl Sig {
     }
 }
 
+// The compact representation is for direct pretty-printed CLI output.
+// Field declaration order must equal serde_json::Value's sorted key order.
+#[derive(serde::Serialize)]
+struct Source {
+    column: usize,
+    end_column: usize,
+    line: usize,
+}
+
+impl From<Span> for Source {
+    fn from(at: Span) -> Self {
+        Self {
+            column: at.column,
+            end_column: at.end_column,
+            line: at.line,
+        }
+    }
+}
+
+#[derive(serde::Serialize)]
+struct Wire {
+    line: usize,
+    lsb: usize,
+    msb: usize,
+    source: Source,
+}
+
+#[derive(serde::Serialize)]
+struct Cell {
+    line: usize,
+    output: String,
+    source: Source,
+    #[serde(rename = "type")]
+    kind: String,
+}
+
+#[derive(Default, serde::Serialize)]
+pub(crate) struct Tables {
+    cells: std::collections::BTreeMap<String, Cell>,
+    wires: std::collections::BTreeMap<String, Wire>,
+}
+
+pub(crate) enum Rows<'a> {
+    Json(Option<Value>),
+    Compact(&'a mut Tables),
+}
+
 struct Writer<'a> {
     text: String,
     path: Option<String>,
@@ -64,6 +111,9 @@ struct Writer<'a> {
     serial: usize,
     line: usize,
     trace: Option<&'a mut Value>,
+    rows: Rows<'a>,
+    // A later row with the same key cannot undo a generator error.
+    trace_error: Option<Error>,
 }
 
 impl Writer<'_> {
@@ -109,10 +159,33 @@ impl Writer<'_> {
         self.declare_wire(sig, at, "", sync);
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            trace_table(def, target, "wires").insert(
-                sig.text.trim_start_matches('\\').to_owned(),
-                json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
-            );
+            let name = sig.text.trim_start_matches('\\').to_owned();
+            let result = match &mut self.rows {
+                Rows::Compact(tables) => {
+                    tables.wires.insert(
+                        name,
+                        Wire {
+                            line: self.line,
+                            lsb: 0,
+                            msb: sig.width - 1,
+                            source: at.into(),
+                        },
+                    );
+                    Ok(())
+                }
+                Rows::Json(old) => record(
+                    def,
+                    target,
+                    old.as_ref(),
+                    "wires",
+                    name,
+                    json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
+                    at,
+                ),
+            };
+            if let Err(err) = result {
+                self.trace_error.get_or_insert(err);
+            }
         }
     }
 
@@ -120,17 +193,57 @@ impl Writer<'_> {
         self.line(format_args!("  connect {} {rhs}", lhs.text));
     }
 
-    fn cell(&mut self, at: Span, kind: &str, params: &[(&str, String)], pins: &[(&str, &str)]) {
+    fn cell(
+        &mut self,
+        at: Span,
+        kind: &str,
+        params: &[(&str, String)],
+        pins: &[(&str, &str)],
+    ) -> usize {
         self.source(at);
         let serial = self.serial;
         self.serial += 1;
         self.line(format_args!("  cell {kind} $xdl$c{serial}"));
+        let line = self.line;
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            trace_table(def, target, "cells").insert(
-                format!("$xdl$c{serial}"),
-                json!({"type":kind,"line":self.line,"source":at,"output":pins.last().unwrap().1}),
-            );
+            let name = format!("$xdl$c{serial}");
+            let Some(&(_, output)) = pins.last() else {
+                self.trace_error.get_or_insert_with(|| {
+                    Error::new(
+                        at,
+                        "E_TARGET",
+                        format!("missing output pin for {target} cell {name}"),
+                    )
+                });
+                return line;
+            };
+            let result = match &mut self.rows {
+                Rows::Compact(tables) => {
+                    tables.cells.insert(
+                        name,
+                        Cell {
+                            line,
+                            output: output.to_owned(),
+                            source: at.into(),
+                            kind: kind.to_owned(),
+                        },
+                    );
+                    Ok(())
+                }
+                Rows::Json(old) => record(
+                    def,
+                    target,
+                    old.as_ref(),
+                    "cells",
+                    name,
+                    json!({"type":kind,"line":line,"source":at,"output":output}),
+                    at,
+                ),
+            };
+            if let Err(err) = result {
+                self.trace_error.get_or_insert(err);
+            }
         }
         for (key, value) in params {
             self.line(format_args!("    parameter \\{key} {value}"));
@@ -139,6 +252,7 @@ impl Writer<'_> {
             self.line(format_args!("    connect \\{pin} {value}"));
         }
         self.line(format_args!("  end"));
+        line
     }
 
     fn instances(&mut self, design: &Design, nodes: &[Sig]) {
@@ -210,18 +324,54 @@ impl Writer<'_> {
     }
 }
 
-// module() has already created both tables. Borrow the lookup keys so
-// recording each cell or wire only allocates its own name.
-fn trace_table<'a>(
-    def: &'a mut Value,
+// When verifying, retain only the last comparison per generated key.
+// This has the same overwrite semantics as inserting the complete rows.
+fn record(
+    def: &mut Value,
     target: &str,
+    previous: Option<&Value>,
     table: &str,
-) -> &'a mut serde_json::Map<String, Value> {
+    name: String,
+    row: Value,
+    at: Span,
+) -> Result<()> {
+    let incompatible = || {
+        Error::new(
+            at,
+            "E_TARGET",
+            format!("incompatible generated {target} {table} trace for {name}"),
+        )
+    };
+    let value = match previous {
+        None => row,
+        Some(old) => {
+            let packed = crate::verify_map::pack(row, table).ok_or_else(incompatible)?;
+            Value::Bool(old[table].get(&name) == Some(&packed))
+        }
+    };
     def.get_mut("netlists")
         .and_then(|nets| nets.get_mut(target))
         .and_then(|net| net.get_mut(table))
         .and_then(Value::as_object_mut)
-        .expect("initialized netlist trace")
+        .ok_or_else(incompatible)?
+        .insert(name, value);
+    Ok(())
+}
+
+// Equal keys and complete row values in both tables, no third member.
+// Count distinct keys so renaming or adding a key cannot pass.
+fn matches_trace(old: &Value, current: &Value) -> bool {
+    old.as_object().is_some_and(|o| o.len() == 2)
+        && current.as_object().is_some_and(|o| o.len() == 2)
+        && ["cells", "wires"].into_iter().all(|field| {
+            let Some(checks) = current[field].as_object() else {
+                return false;
+            };
+            old[field]
+                .as_object()
+                .is_some_and(|rows| rows.len() == checks.len())
+                && checks.values().all(|v| v.as_bool() == Some(true))
+        })
 }
 
 fn site(name: &str, line: usize) -> Value {
@@ -320,6 +470,7 @@ pub(crate) fn render(
     path: Option<&str>,
     trace: Option<&mut Value>,
     offset: usize,
+    rows: Rows<'_>,
 ) -> Result<String> {
     let gates = target == "gates";
     check(d, gates)?;
@@ -329,8 +480,27 @@ pub(crate) fn render(
         line: offset,
         gates,
         trace,
+        rows,
+        trace_error: None,
         path: path.map(|s| s.replace('\\', "\\\\").replace('"', "\\\"")),
     };
     writer.module(d, symbol);
+    if let Some(err) = writer.trace_error {
+        return Err(err);
+    }
+    if let Rows::Json(Some(old)) = writer.rows {
+        let current = writer
+            .trace
+            .and_then(|def| def.get_mut("netlists"))
+            .and_then(|nets| nets.get_mut(target))
+            .ok_or_else(|| Error::new(d.at, "E_TARGET", "missing generated netlist trace"))?;
+        // compare_map still owns error ordering. Only a match may equal
+        // the null left by Value::take, even for a malformed saved value.
+        *current = if matches_trace(&old, current) {
+            Value::Null
+        } else {
+            Value::Bool(false)
+        };
+    }
     Ok(writer.text)
 }

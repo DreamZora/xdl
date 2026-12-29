@@ -2,17 +2,112 @@
 use serde::de::{Deserialize, Error as _};
 use serde_json::{map::Entry, value::RawValue, Error, Map, Result, Value};
 
-pub fn parse(text: &str) -> Result<Value> {
+/// A saved RTL or netlist map awaiting comparison with a fresh build.
+/// A JSON array in the input can never impersonate a packed row.
+pub struct SavedMap(Value);
+
+impl SavedMap {
+    /// Check JSON syntax, duplicate keys and nesting depth. A successful
+    /// parse alone does not establish the validity or freshness of a map.
+    pub fn parse(text: &str) -> Result<Self> {
+        parse(text).map(Self)
+    }
+
+    /// Whether the input declares the four-format netlist map.
+    pub fn direct(&self) -> bool {
+        self.0["format"] == "xdl-netmap-v1"
+    }
+
+    /// Consume the saved map and compare its full contents with the build.
+    /// This does not read exported files. Only RTL maps support simulation.
+    pub fn verify(
+        self,
+        build: &crate::project::Build,
+        comments: bool,
+        simulation: bool,
+    ) -> crate::Result<()> {
+        if self.direct() {
+            // The CLI checks this before formatting command-line diagnostics.
+            // Library callers must get the same refusal independently.
+            if simulation {
+                let top = &build.root().design;
+                let mut err =
+                    crate::Error::new(top.at, "E_TARGET", "--sim-rtl does not apply to netmap");
+                err.source = Some(top.source.clone());
+                return Err(err);
+            }
+            build.verify_owned_netmap(self.0, comments)
+        } else {
+            build.verify_rtl_map(&self.0, comments, simulation)
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Region {
+    Root,
+    Definitions,
+    Definition,
+    Netlists,
+    Target,
+    Rows(&'static str),
+    Other,
+}
+
+impl Region {
+    fn member(self, name: &str) -> Self {
+        match (self, name) {
+            (Self::Root, "definitions") => Self::Definitions,
+            (Self::Definitions, _) => Self::Definition,
+            (Self::Definition, "netlists") => Self::Netlists,
+            (Self::Netlists, "rtlil" | "gates") => Self::Target,
+            (Self::Target, "cells") => Self::Rows("cells"),
+            (Self::Target, "wires") => Self::Rows("wires"),
+            _ => Self::Other,
+        }
+    }
+}
+
+// Only the keys are implicit. Keep the original six JSON field values,
+// including number representation, so equality has exactly the same rules.
+// Both objects must contain exactly their expected keys. Any other shape
+// can never equal a generated row and is represented by a null sentinel.
+pub(crate) fn pack(mut row: Value, table: &str) -> Option<Value> {
+    let fields = row.as_object_mut()?;
+    if fields.len() != 4 {
+        return None;
+    }
+    let mut source = fields.remove("source")?;
+    let at = source.as_object_mut()?;
+    if at.len() != 3 {
+        return None;
+    }
+    let (first, second) = match table {
+        "cells" => ("type", "output"),
+        "wires" => ("msb", "lsb"),
+        _ => return None,
+    };
+    Some(Value::Array(vec![
+        fields.remove("line")?,
+        fields.remove(first)?,
+        fields.remove(second)?,
+        at.remove("line")?,
+        at.remove("column")?,
+        at.remove("end_column")?,
+    ]))
+}
+
+fn parse(text: &str) -> Result<Value> {
     // Validate the complete input first. A syntax error anywhere in the file
     // takes precedence over duplicate keys, depth and map freshness.
     let raw: &RawValue = serde_json::from_str(text)?;
-    decode(&mut raw.get(), 0)
+    decode(&mut raw.get(), 0, Region::Root)
 }
 
 // Only descend through already validated delimiters. Scalar spelling, escapes
 // and arbitrary-precision numbers are still decoded by serde_json. In
 // particular an actual object key can never turn into a private number token.
-fn decode(text: &mut &str, depth: usize) -> Result<Value> {
+fn decode(text: &mut &str, depth: usize, region: Region) -> Result<Value> {
     if depth >= 128 {
         return Err(Error::custom("recursion limit exceeded"));
     }
@@ -32,6 +127,7 @@ fn decode(text: &mut &str, depth: usize) -> Result<Value> {
                         message.rsplit_once(" at line ").map_or(&*message, |p| p.0),
                     )
                 })?;
+                let next = region.member(&key);
                 let vacant = match fields.entry(key) {
                     Entry::Vacant(slot) => slot,
                     Entry::Occupied(old) => {
@@ -44,9 +140,12 @@ fn decode(text: &mut &str, depth: usize) -> Result<Value> {
                 };
                 expect(text, ':')?;
                 let value = *text;
-                match decode(text, depth + 1) {
+                match decode(text, depth + 1, next) {
                     Ok(field) => {
-                        vacant.insert(field);
+                        vacant.insert(match region {
+                            Region::Rows(table) => pack(field, table).unwrap_or(Value::Null),
+                            _ => field,
+                        });
                     }
                     Err(err) if err.line() == 0 => {
                         // A depth error bubbles through arrays. The original
@@ -76,7 +175,7 @@ fn decode(text: &mut &str, depth: usize) -> Result<Value> {
         let mut items = Vec::new();
         if !consume(text, ']') {
             loop {
-                items.push(decode(text, depth + 1)?);
+                items.push(decode(text, depth + 1, Region::Other)?);
                 if !consume(text, ',') {
                     expect(text, ']')?;
                     break;

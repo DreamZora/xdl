@@ -214,10 +214,9 @@ impl Writer<'_> {
             ("RD_DATA", &y.text),
         ];
         let serial = self.serial;
-        self.cell(mem.at, "$mem_v2", &params, &pins);
+        let line = self.cell(mem.at, "$mem_v2", &params, &pins);
         if let Some(def) = self.trace.as_deref_mut() {
             let name = format!("$xdl$c{serial}");
-            let line = &def["netlists"]["rtlil"]["cells"][&name]["line"];
             def["memories"][&mem.name]["rtlil"] = json!({"name":name,"line":line});
         }
         y
