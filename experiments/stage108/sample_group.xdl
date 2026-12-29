@@ -1,0 +1,28 @@
+import trial.distribution
+import trial.flow
+
+// Zip independently arriving measurements and replicate each complete
+// tuple to independent sinks. Group signals are observation points.
+module sample_group[N: pos = 3, W: pos = 5](
+    in clk: clock, in rst: bit,
+    in offered: uint[N], in samples: uint[N * W], in consuming: uint[N],
+    out allowed: uint[N],
+    out group_valid: bit, out group_data: uint[N * W], out group_ready: bit,
+    out available: uint[N], out copies: uint[N * N * W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst gather = distribution.rendezvous[N = N, W = W](
+            clk = clk, rst = rst, valid_in = offered, data_in = samples,
+            ready_out = fanout.ready_in)
+        inst fanout = flow.broadcast[N = N, W = N * W](
+            clk = clk, rst = rst, valid_in = gather.valid_out,
+            data_in = gather.data_out, ready_out = consuming)
+
+        drive allowed = gather.ready_in
+        drive group_valid = gather.valid_out
+        drive group_data = gather.data_out
+        drive group_ready = fanout.ready_in
+        drive available = fanout.valid_out
+        drive copies = fanout.data_out
+    }
+}

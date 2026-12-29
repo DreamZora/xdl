@@ -1,0 +1,38 @@
+import trial.distribution
+
+module sample_group[N: pos = 3, W: pos = 5](
+    in clk: clock, in rst: bit,
+    in offered: uint[N], in samples: uint[N * W], in consuming: uint[N],
+    out allowed: uint[N],
+    out group_valid: bit, out group_data: uint[N * W], out group_ready: bit,
+    out available: uint[N], out copies: uint[N * N * W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg word: uint[N * W] = 0
+        reg owed: uint[N] = 0
+        let one: bit = 1
+        let mask = repeat(one, N)
+        let left = owed & (mask ^ consuming)
+        let can_take = left == 0
+        inst gather = distribution.rendezvous[N = N, W = W](
+            clk = clk, rst = rst, valid_in = offered, data_in = samples,
+            ready_out = can_take)
+        let fresh = gather.valid_out & can_take
+        for lane in N {
+            let payload[lane] = bit_at(owed, lane) ? word : 0
+            if lane == 0 {
+                let bundle[lane] = payload[lane]
+            } else {
+                let bundle[lane] = cat(payload[lane], bundle[lane - 1])
+            }
+        }
+        next word = fresh ? gather.data_out : word
+        next owed = fresh ? mask : left
+        drive allowed = gather.ready_in
+        drive group_valid = gather.valid_out
+        drive group_data = gather.data_out
+        drive group_ready = can_take
+        drive available = owed
+        drive copies = bundle[N - 1]
+    }
+}

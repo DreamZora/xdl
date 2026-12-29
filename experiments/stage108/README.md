@@ -14,3 +14,23 @@ target/release/xdl "$d/split.xdl" --library-root "$d/lib" -P W=8 --emit sv
 - 一个 W 位词和 N 个待确认位。任一路持续停顿都会阻止下一词进入。存在 `ready_out` 到 `ready_in` 的组合路径，不能接成组合环；不能用于跨域或允许丢给慢接收端的广播。
 
 公开两路判据和故障输入由第 109 阶段先行冻结于 `34ab79f4`。再用命令派发和测量值成组的独立事务参考，对照原双路分发与参数化版本，核对每路接受、交付、复位取消和排空。只按已验证参数标注覆盖，额外配置仍可例化。
+
+## 两类调用与完整复跑
+
+[派发](dispatch.xdl)将轮询选中的指令与异步到达的参数配对，结果送执行单元及日志端。对照[原来的两路输出模块](../stage97/components/state/dispatch.xdl)。[测量成组](sample_group.xdl)把 N 路传感值组成一条记录，独立交付给 N 个消费者。对照[顶层显式记账](inline/sample_group.xdl)。两类使用不同的公开事务参考，不新增独立作答样本。
+
+用开发版程序和带 LLVM ORC 的同修订程序，Python 3.11+、Yosys 0.52 与 Icarus 12.0。默认构建和 ORC 构建分别放在两个目录。单独调用的样例及[测试入口](__main__.py)从仓库根运行：
+
+```sh
+d=experiments/stage108
+target/release/xdl "$d/dispatch.xdl" --library-root "$d/lib" \
+  --library-root experiments/stage97/components/lib --emit sv
+target/release/xdl "$d/sample_group.xdl" --library-root "$d/lib" \
+  --library-root experiments/stage97/additions/scatter/lib --emit sv
+cargo build --locked --features llvm-orc --bin xdl --target-dir target/stage108-orc
+python3 -m experiments.stage108 --compiler target/release/xdl \
+  --orc target/stage108-orc/debug/xdl > target/broadcast.json
+cmp "$d/results.json" target/broadcast.json
+```
+
+`--library-root` 可另指向带同一 `broadcast` 的正式标准库根；测试只替换待考察的导入和库根，保持原有试用依赖和同一独立预期。首次同步复位前无握手判定。第一个接受沿以后的测试台逐项核对沿前、沿后。最宽样本有 425 位输出，ORC 返回 `E_TARGET`，解释器和四种硬件输出仍独立验证。看[逐档结果](results.json)时，区分测量输入字宽和分发的整组位宽。
