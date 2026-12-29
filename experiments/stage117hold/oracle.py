@@ -30,7 +30,7 @@ def sequence(rng, station):
     yield 0, 15, 0                  # left pair arrives behind it
     yield 0, 15, 0
     yield 0, 15, both
-    for i in range(21):
+    for _ in range(21):
         yield 0, full, both
     if station:
         for mask in [1, 1, 0, 2, 2, 3, 1]:
@@ -44,13 +44,12 @@ def sequence(rng, station):
         yield 0, offers, both
 
 
-def trace(top, a, b):
+def trace(top, a, b, *, numbered=False):
     station = top == "station"
     inputs, outputs = ports(top, a, b)
     rng = Random(117_300 + 256 * a + b)
     halves = "ab" if station else "abcd"
     sources = "abc" if station else halves
-    # Each item is (arrival number, payload); equal payloads still incur distinct obligations.
     offer = {}
     slots = {}
     debt = {}
@@ -65,7 +64,7 @@ def trace(top, a, b):
         choices = {}
         for index, (x, y) in enumerate(zip(halves[::2], halves[1::2])):
             if x in slots and y in slots:
-                choices[index] = (slots[x][1] << b) + slots[y][1]
+                choices[index] = (slots[x] << b) + slots[y]
         # The pins are still driven after an edge, even if the producer's
         # obligation was just discharged. This path has no input register.
         if station and driven["vc"]:
@@ -95,9 +94,13 @@ def trace(top, a, b):
         driven = dict(rst=rst, active=1-rst, take=take)
         for i, x in enumerate(sources):
             raw = rng.getrandbits(inputs[x])
+            if numbered and x in ("a", "c"):
+                # A and C use distinct origin tags. Both carry the arrival number.
+                require(station and cycle < (1 << a), cycle)
+                raw = cycle if x == "a" else (cycle << b) | (raw % (1 << b))
             if issue >> i & 1:
-                offer.setdefault(x, (cycle, raw))
-            driven[x] = offer[x][1] if x in offer else raw
+                offer.setdefault(x, raw)
+            driven[x] = offer.get(x, raw)
             driven["v"+x] = int(x in offer)
         before, pick, packet, both = observe()
         sample(0, before)
@@ -153,8 +156,8 @@ def trace(top, a, b):
                         == counts["served_0"] + counts["served_1"], (i, cycle))
         sample(1, observe()[0])
     require(not (offer or slots or debt), "not drained")
-    for name in ("served_0","served_1","locked_contention","bounded_wait","cancel_a","replaced","stalled"):
-        require(counts[name]>0, (name, top, a, b))
+    for name in ("served_0", "served_1", "locked_contention", "bounded_wait", "cancel_a", "replaced", "stalled"):
+        require(counts[name] > 0, (name, top, a, b))
     if station:
         require(counts["cancel_sink_0"] and counts["cancel_sink_1"], "no cancelled deliveries")
     return rows, dict(cycles=len(rows)//2, **dict(sorted(counts.items())))

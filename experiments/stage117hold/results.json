@@ -1,0 +1,1094 @@
+{
+  "first_direct_error": "station.xdl:24:13: E_NAME: expected an identifier, got send (reserved word). Try 'send_data' (end column 17)",
+  "scheduler_start": {
+    "cycle": 2,
+    "phase": "before",
+    "pins": {
+      "ra": {
+        "first": 3,
+        "expected": "1",
+        "observed": "0",
+        "events": 277,
+        "bits": 277
+      },
+      "rb": {
+        "first": 3,
+        "expected": "1",
+        "observed": "0",
+        "events": 250,
+        "bits": 250
+      },
+      "rc": {
+        "first": 3,
+        "expected": "1",
+        "observed": "0",
+        "events": 297,
+        "bits": 297
+      },
+      "rd": {
+        "first": 3,
+        "expected": "1",
+        "observed": "0",
+        "events": 287,
+        "bits": 287
+      }
+    }
+  },
+  "faults": {
+    "pop_unselected": {
+      "cycle": 7,
+      "phase": "before",
+      "pins": {
+        "ra": {
+          "first": 13,
+          "expected": "0",
+          "observed": "1",
+          "events": 136,
+          "bits": 136
+        },
+        "rb": {
+          "first": 13,
+          "expected": "0",
+          "observed": "1",
+          "events": 142,
+          "bits": 142
+        }
+      }
+    },
+    "skip_backpressure": {
+      "cycle": 4,
+      "phase": "after",
+      "pins": {
+        "rc": {
+          "first": 8,
+          "expected": "0",
+          "observed": "1",
+          "events": 339,
+          "bits": 339
+        }
+      }
+    },
+    "wrong_origin": {
+      "cycle": 4,
+      "phase": "after",
+      "pins": {
+        "first_word": {
+          "first": 8,
+          "expected": "110001010",
+          "observed": "010001010",
+          "events": 618,
+          "bits": 618
+        },
+        "other_word": {
+          "first": 8,
+          "expected": "110001010",
+          "observed": "010001010",
+          "events": 623,
+          "bits": 623
+        }
+      }
+    },
+    "swapped_receipts": {
+      "cycle": 29,
+      "phase": "after",
+      "pins": {
+        "visible": {
+          "first": 58,
+          "expected": "10",
+          "observed": "01",
+          "events": 351,
+          "bits": 702
+        },
+        "first_word": {
+          "first": 58,
+          "expected": "000000000",
+          "observed": "011101111",
+          "events": 351,
+          "bits": 1597
+        },
+        "other_word": {
+          "first": 58,
+          "expected": "011101111",
+          "observed": "000000000",
+          "events": 351,
+          "bits": 1597
+        }
+      }
+    }
+  },
+  "scheduler": {
+    "plain": {
+      "seconds": 26.301480078,
+      "added": 37,
+      "deleted": 7,
+      "runs": [
+        {
+          "widths": [
+            1,
+            1
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 123,
+            "accepted_b": 121,
+            "accepted_c": 114,
+            "accepted_d": 114,
+            "bounded_wait": 160,
+            "cancel_a": 9,
+            "cancel_b": 7,
+            "cancel_c": 7,
+            "cancel_d": 7,
+            "locked_contention": 122,
+            "replaced": 372,
+            "served_0": 114,
+            "served_1": 107,
+            "stalled": 149
+          },
+          "notices": 0,
+          "costs": {
+            "sv": {
+              "flops": 9,
+              "combinational": 43,
+              "depth": 9
+            },
+            "v": {
+              "flops": 9,
+              "combinational": 43,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 9,
+              "combinational": 43,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 9,
+              "combinational": 43,
+              "depth": 9
+            }
+          }
+        },
+        {
+          "widths": [
+            3,
+            5
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 109,
+            "accepted_b": 108,
+            "accepted_c": 109,
+            "accepted_d": 108,
+            "bounded_wait": 160,
+            "cancel_a": 9,
+            "cancel_b": 8,
+            "cancel_c": 8,
+            "cancel_d": 7,
+            "locked_contention": 169,
+            "replaced": 358,
+            "served_0": 100,
+            "served_1": 101,
+            "stalled": 184
+          },
+          "notices": 0,
+          "costs": {
+            "sv": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "v": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_DFFSR": 4,
+              "SB_DFFESR": 17,
+              "SB_LUT4": 30
+            },
+            "events": 842,
+            "packed_lc": 48,
+            "setup_ns": 6.255
+          }
+        },
+        {
+          "widths": [
+            5,
+            3
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 111,
+            "accepted_b": 110,
+            "accepted_c": 106,
+            "accepted_d": 106,
+            "bounded_wait": 147,
+            "cancel_a": 9,
+            "cancel_b": 8,
+            "cancel_c": 8,
+            "cancel_d": 8,
+            "locked_contention": 157,
+            "replaced": 342,
+            "served_0": 102,
+            "served_1": 98,
+            "stalled": 177
+          },
+          "notices": 0,
+          "costs": {
+            "sv": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "v": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 21,
+              "combinational": 55,
+              "depth": 9
+            }
+          }
+        },
+        {
+          "widths": [
+            9,
+            5
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 103,
+            "accepted_b": 102,
+            "accepted_c": 105,
+            "accepted_d": 103,
+            "bounded_wait": 156,
+            "cancel_a": 8,
+            "cancel_b": 7,
+            "cancel_c": 8,
+            "cancel_d": 6,
+            "locked_contention": 165,
+            "replaced": 340,
+            "served_0": 95,
+            "served_1": 97,
+            "stalled": 187
+          },
+          "notices": 0,
+          "costs": {
+            "sv": {
+              "flops": 33,
+              "combinational": 67,
+              "depth": 9
+            },
+            "v": {
+              "flops": 33,
+              "combinational": 67,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 33,
+              "combinational": 67,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 33,
+              "combinational": 67,
+              "depth": 9
+            }
+          }
+        }
+      ]
+    },
+    "library": {
+      "seconds": 24.432522014,
+      "added": 19,
+      "deleted": 7,
+      "runs": [
+        {
+          "widths": [
+            1,
+            1
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 123,
+            "accepted_b": 121,
+            "accepted_c": 114,
+            "accepted_d": 114,
+            "bounded_wait": 160,
+            "cancel_a": 9,
+            "cancel_b": 7,
+            "cancel_c": 7,
+            "cancel_d": 7,
+            "locked_contention": 122,
+            "replaced": 372,
+            "served_0": 114,
+            "served_1": 107,
+            "stalled": 149
+          },
+          "notices": 1,
+          "costs": {
+            "sv": {
+              "flops": 9,
+              "combinational": 41,
+              "depth": 9
+            },
+            "v": {
+              "flops": 9,
+              "combinational": 41,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 9,
+              "combinational": 41,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 9,
+              "combinational": 41,
+              "depth": 9
+            }
+          }
+        },
+        {
+          "widths": [
+            3,
+            5
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 109,
+            "accepted_b": 108,
+            "accepted_c": 109,
+            "accepted_d": 108,
+            "bounded_wait": 160,
+            "cancel_a": 9,
+            "cancel_b": 8,
+            "cancel_c": 8,
+            "cancel_d": 7,
+            "locked_contention": 169,
+            "replaced": 358,
+            "served_0": 100,
+            "served_1": 101,
+            "stalled": 184
+          },
+          "notices": 0,
+          "costs": {
+            "sv": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "v": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            }
+          },
+          "hx8k": {
+            "cells": {
+              "SB_DFFESR": 21,
+              "SB_LUT4": 31
+            },
+            "events": 842,
+            "packed_lc": 53,
+            "setup_ns": 5.31
+          }
+        },
+        {
+          "widths": [
+            5,
+            3
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 111,
+            "accepted_b": 110,
+            "accepted_c": 106,
+            "accepted_d": 106,
+            "bounded_wait": 147,
+            "cancel_a": 9,
+            "cancel_b": 8,
+            "cancel_c": 8,
+            "cancel_d": 8,
+            "locked_contention": 157,
+            "replaced": 342,
+            "served_0": 102,
+            "served_1": 98,
+            "stalled": 177
+          },
+          "notices": 1,
+          "costs": {
+            "sv": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "v": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 21,
+              "combinational": 71,
+              "depth": 9
+            }
+          }
+        },
+        {
+          "widths": [
+            9,
+            5
+          ],
+          "counts": {
+            "cycles": 421,
+            "accepted_a": 103,
+            "accepted_b": 102,
+            "accepted_c": 105,
+            "accepted_d": 103,
+            "bounded_wait": 156,
+            "cancel_a": 8,
+            "cancel_b": 7,
+            "cancel_c": 8,
+            "cancel_d": 6,
+            "locked_contention": 165,
+            "replaced": 340,
+            "served_0": 95,
+            "served_1": 97,
+            "stalled": 187
+          },
+          "notices": 1,
+          "costs": {
+            "sv": {
+              "flops": 33,
+              "combinational": 101,
+              "depth": 9
+            },
+            "v": {
+              "flops": 33,
+              "combinational": 101,
+              "depth": 9
+            },
+            "rtlil": {
+              "flops": 33,
+              "combinational": 101,
+              "depth": 9
+            },
+            "gates": {
+              "flops": 33,
+              "combinational": 101,
+              "depth": 9
+            }
+          }
+        }
+      ]
+    }
+  },
+  "station": {
+    "plain": [
+      {
+        "widths": [
+          1,
+          1
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 95,
+          "accepted_b": 93,
+          "accepted_c": 90,
+          "bounded_wait": 137,
+          "cancel_a": 9,
+          "cancel_b": 7,
+          "cancel_sink_0": 4,
+          "cancel_sink_1": 7,
+          "locked_contention": 202,
+          "reader_0": 172,
+          "reader_1": 169,
+          "replaced": 156,
+          "served_0": 86,
+          "served_1": 90,
+          "stalled": 222
+        },
+        "notices": 1,
+        "costs": {
+          "sv": {
+            "flops": 10,
+            "combinational": 47,
+            "depth": 8
+          },
+          "v": {
+            "flops": 10,
+            "combinational": 47,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 10,
+            "combinational": 47,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 10,
+            "combinational": 47,
+            "depth": 8
+          }
+        }
+      },
+      {
+        "widths": [
+          3,
+          5
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 105,
+          "accepted_b": 103,
+          "accepted_c": 86,
+          "bounded_wait": 128,
+          "cancel_a": 9,
+          "cancel_b": 7,
+          "cancel_sink_0": 4,
+          "cancel_sink_1": 7,
+          "locked_contention": 183,
+          "reader_0": 178,
+          "reader_1": 175,
+          "replaced": 172,
+          "served_0": 96,
+          "served_1": 86,
+          "stalled": 213
+        },
+        "notices": 1,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_LUT4": 48,
+            "SB_DFFESR": 20,
+            "SB_DFFSR": 2
+          },
+          "events": 856,
+          "packed_lc": 61,
+          "setup_ns": 5.093
+        }
+      },
+      {
+        "widths": [
+          5,
+          3
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 88,
+          "accepted_b": 87,
+          "accepted_c": 84,
+          "bounded_wait": 120,
+          "cancel_a": 9,
+          "cancel_b": 8,
+          "cancel_sink_0": 3,
+          "cancel_sink_1": 8,
+          "locked_contention": 190,
+          "reader_0": 160,
+          "reader_1": 155,
+          "replaced": 143,
+          "served_0": 79,
+          "served_1": 84,
+          "stalled": 235
+        },
+        "notices": 1,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 77,
+            "depth": 8
+          }
+        }
+      },
+      {
+        "widths": [
+          9,
+          5
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 93,
+          "accepted_b": 92,
+          "accepted_c": 81,
+          "bounded_wait": 129,
+          "cancel_a": 9,
+          "cancel_b": 8,
+          "cancel_sink_0": 7,
+          "cancel_sink_1": 7,
+          "locked_contention": 207,
+          "reader_0": 158,
+          "reader_1": 158,
+          "replaced": 153,
+          "served_0": 84,
+          "served_1": 81,
+          "stalled": 230
+        },
+        "notices": 1,
+        "costs": {
+          "sv": {
+            "flops": 34,
+            "combinational": 107,
+            "depth": 8
+          },
+          "v": {
+            "flops": 34,
+            "combinational": 107,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 34,
+            "combinational": 107,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 34,
+            "combinational": 107,
+            "depth": 8
+          }
+        }
+      }
+    ],
+    "library": [
+      {
+        "widths": [
+          1,
+          1
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 95,
+          "accepted_b": 93,
+          "accepted_c": 90,
+          "bounded_wait": 137,
+          "cancel_a": 9,
+          "cancel_b": 7,
+          "cancel_sink_0": 4,
+          "cancel_sink_1": 7,
+          "locked_contention": 202,
+          "reader_0": 172,
+          "reader_1": 169,
+          "replaced": 156,
+          "served_0": 86,
+          "served_1": 90,
+          "stalled": 222
+        },
+        "notices": 2,
+        "costs": {
+          "sv": {
+            "flops": 10,
+            "combinational": 52,
+            "depth": 9
+          },
+          "v": {
+            "flops": 10,
+            "combinational": 52,
+            "depth": 9
+          },
+          "rtlil": {
+            "flops": 10,
+            "combinational": 52,
+            "depth": 9
+          },
+          "gates": {
+            "flops": 10,
+            "combinational": 52,
+            "depth": 9
+          }
+        }
+      },
+      {
+        "widths": [
+          3,
+          5
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 105,
+          "accepted_b": 103,
+          "accepted_c": 86,
+          "bounded_wait": 128,
+          "cancel_a": 9,
+          "cancel_b": 7,
+          "cancel_sink_0": 4,
+          "cancel_sink_1": 7,
+          "locked_contention": 183,
+          "reader_0": 178,
+          "reader_1": 175,
+          "replaced": 172,
+          "served_0": 96,
+          "served_1": 86,
+          "stalled": 213
+        },
+        "notices": 1,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          }
+        },
+        "hx8k": {
+          "cells": {
+            "SB_DFFESR": 20,
+            "SB_LUT4": 48,
+            "SB_DFFSR": 2
+          },
+          "events": 856,
+          "packed_lc": 61,
+          "setup_ns": 5.093
+        }
+      },
+      {
+        "widths": [
+          5,
+          3
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 88,
+          "accepted_b": 87,
+          "accepted_c": 84,
+          "bounded_wait": 120,
+          "cancel_a": 9,
+          "cancel_b": 8,
+          "cancel_sink_0": 3,
+          "cancel_sink_1": 8,
+          "locked_contention": 190,
+          "reader_0": 160,
+          "reader_1": 155,
+          "replaced": 143,
+          "served_0": 79,
+          "served_1": 84,
+          "stalled": 235
+        },
+        "notices": 2,
+        "costs": {
+          "sv": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "v": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 94,
+            "depth": 9
+          }
+        }
+      },
+      {
+        "widths": [
+          9,
+          5
+        ],
+        "counts": {
+          "cycles": 428,
+          "accepted_a": 93,
+          "accepted_b": 92,
+          "accepted_c": 81,
+          "bounded_wait": 129,
+          "cancel_a": 9,
+          "cancel_b": 8,
+          "cancel_sink_0": 7,
+          "cancel_sink_1": 7,
+          "locked_contention": 207,
+          "reader_0": 158,
+          "reader_1": 158,
+          "replaced": 153,
+          "served_0": 84,
+          "served_1": 81,
+          "stalled": 230
+        },
+        "notices": 2,
+        "costs": {
+          "sv": {
+            "flops": 34,
+            "combinational": 136,
+            "depth": 9
+          },
+          "v": {
+            "flops": 34,
+            "combinational": 136,
+            "depth": 9
+          },
+          "rtlil": {
+            "flops": 34,
+            "combinational": 136,
+            "depth": 9
+          },
+          "gates": {
+            "flops": 34,
+            "combinational": 136,
+            "depth": 9
+          }
+        }
+      }
+    ]
+  },
+  "numbered": {
+    "widths": [
+      9,
+      5
+    ],
+    "counts": {
+      "cycles": 428,
+      "accepted_a": 93,
+      "accepted_b": 92,
+      "accepted_c": 81,
+      "bounded_wait": 129,
+      "cancel_a": 9,
+      "cancel_b": 8,
+      "cancel_sink_0": 7,
+      "cancel_sink_1": 7,
+      "locked_contention": 207,
+      "reader_0": 158,
+      "reader_1": 158,
+      "replaced": 153,
+      "served_0": 84,
+      "served_1": 81,
+      "stalled": 230
+    },
+    "notices": 2,
+    "costs": {
+      "sv": {
+        "flops": 34,
+        "combinational": 136,
+        "depth": 9
+      },
+      "v": {
+        "flops": 34,
+        "combinational": 136,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 34,
+        "combinational": 136,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 34,
+        "combinational": 136,
+        "depth": 9
+      }
+    },
+    "receipts": {
+      "unique": 165,
+      "delivered": [
+        158,
+        158
+      ],
+      "cancelled": [
+        7,
+        7
+      ]
+    }
+  },
+  "unmasked": {
+    "join": {
+      "widths": [
+        3,
+        5
+      ],
+      "counts": {
+        "cycles": 421,
+        "accepted_a": 109,
+        "accepted_b": 108,
+        "accepted_c": 109,
+        "accepted_d": 108,
+        "bounded_wait": 160,
+        "cancel_a": 9,
+        "cancel_b": 8,
+        "cancel_c": 8,
+        "cancel_d": 7,
+        "locked_contention": 169,
+        "replaced": 358,
+        "served_0": 100,
+        "served_1": 101,
+        "stalled": 184
+      },
+      "notices": 0,
+      "costs": {
+        "sv": {
+          "flops": 21,
+          "combinational": 55,
+          "depth": 9
+        },
+        "v": {
+          "flops": 21,
+          "combinational": 55,
+          "depth": 9
+        },
+        "rtlil": {
+          "flops": 21,
+          "combinational": 55,
+          "depth": 9
+        },
+        "gates": {
+          "flops": 21,
+          "combinational": 55,
+          "depth": 9
+        }
+      },
+      "hx8k": {
+        "cells": {
+          "SB_DFFESR": 21,
+          "SB_LUT4": 31
+        },
+        "events": 842,
+        "packed_lc": 53,
+        "setup_ns": 5.31
+      }
+    },
+    "both": {
+      "widths": [
+        3,
+        5
+      ],
+      "counts": {
+        "cycles": 421,
+        "accepted_a": 109,
+        "accepted_b": 108,
+        "accepted_c": 109,
+        "accepted_d": 108,
+        "bounded_wait": 160,
+        "cancel_a": 9,
+        "cancel_b": 8,
+        "cancel_c": 8,
+        "cancel_d": 7,
+        "locked_contention": 169,
+        "replaced": 358,
+        "served_0": 100,
+        "served_1": 101,
+        "stalled": 184
+      },
+      "notices": 0,
+      "costs": {
+        "sv": {
+          "flops": 21,
+          "combinational": 47,
+          "depth": 9
+        },
+        "v": {
+          "flops": 21,
+          "combinational": 47,
+          "depth": 9
+        },
+        "rtlil": {
+          "flops": 21,
+          "combinational": 47,
+          "depth": 9
+        },
+        "gates": {
+          "flops": 21,
+          "combinational": 47,
+          "depth": 9
+        }
+      },
+      "hx8k": {
+        "cells": {
+          "SB_DFFESR": 21,
+          "SB_LUT4": 31
+        },
+        "events": 842,
+        "packed_lc": 53,
+        "setup_ns": 5.268
+      }
+    }
+  }
+}
