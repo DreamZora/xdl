@@ -4,7 +4,6 @@
 use super::expr::Value;
 use super::*;
 use crate::ir::{Bin, LayoutBody};
-use crate::syntax::ExprKind;
 
 enum Index {
     Known(usize),
@@ -40,6 +39,7 @@ impl Builder {
         }
         let mut stride = layout.width;
         let mut bounds = None;
+        let mut start = 0;
         for (i, (&count, arg)) in shape.iter().zip(indices).enumerate() {
             stride /= count;
             let pos = arg.at;
@@ -84,21 +84,25 @@ impl Builder {
                     });
                 }
             } else {
-                value = match index {
-                    Index::Known(k) => self.node(
-                        at,
-                        ty,
-                        Op::Slice {
-                            value,
-                            low: k * stride,
-                        },
-                    ),
-                    Index::Wire { id, bits } => self.pick(value, ty, count, id, bits, pos)?,
-                };
+                match index {
+                    // Consecutive static axes are a single contiguous subword.
+                    Index::Known(k) => start += k * stride,
+                    Index::Wire { id, bits } => {
+                        let row = Type::Uint(count * stride);
+                        if self.design.nodes[value].ty != row {
+                            value = self.node(at, row, Op::Slice { value, low: start });
+                        }
+                        value = self.pick(value, ty, count, id, bits, pos)?;
+                        start = 0;
+                    }
+                }
             }
         }
         if valid {
             return Ok(bounds.unwrap_or_else(|| self.node(at, Type::Bit, Op::Const(1u8.into()))));
+        }
+        if self.design.nodes[value].ty != *element {
+            value = self.node(at, *element, Op::Slice { value, low: start });
         }
         Ok(value)
     }
@@ -164,19 +168,17 @@ impl Builder {
     ) -> Result<Id> {
         let used = (usize::BITS - (count - 1).leading_zeros()) as usize;
         let stride = element.width();
-        // Consume the index MSB first. Each split drops half of the remaining
-        // candidates. Only the last incomplete block needs a zero suffix.
-        for bit in (0..used.min(bits)).rev() {
-            let half = stride << bit;
-            let ty = Type::Uint(half);
+        // Advancing by a whole number of words preserves row boundaries.
+        // Consume low bits first and pad invalid codes with zero. Keeping the
+        // network logarithmic avoids enumerating all possible coordinates.
+        let width = stride * count;
+        for bit in 0..used.min(bits) {
+            let skip = stride << bit;
+            let ty = Type::Uint(width);
             value = self.word_wire("array", value, at)?;
-            let low = self.node(at, ty, Op::Slice { value, low: 0 });
-            let n = half.min(self.design.nodes[value].ty.width() - half);
-            let mut high = self.node(at, Type::Uint(n), Op::Slice { value, low: half });
-            if n < half {
-                let pad = self.node(at, Type::Uint(half - n), Op::Const(BigUint::ZERO));
-                high = self.node(at, ty, Op::Binary(Bin::Cat, pad, high));
-            }
+            let kept = self.node(at, Type::Uint(width - skip), Op::Slice { value, low: skip });
+            let zero = self.node(at, Type::Uint(skip), Op::Const(BigUint::ZERO));
+            let shifted = self.node(at, ty, Op::Binary(Bin::Cat, zero, kept));
             let b = self.node(
                 at,
                 Type::Bit,
@@ -185,7 +187,7 @@ impl Builder {
                     low: bit,
                 },
             );
-            value = self.node(at, ty, Op::Mux(b, high, low));
+            value = self.node(at, ty, Op::Mux(b, shifted, value));
         }
         if self.design.nodes[value].ty != element {
             value = self.node(at, element, Op::Slice { value, low: 0 });
@@ -197,8 +199,24 @@ impl Builder {
         Ok(value)
     }
 
-    pub(super) fn is_array(&self, source: &Expr) -> bool {
-        matches!(&source.kind, ExprKind::Ref(name)
-            if self.design.layouts.get(name).is_some_and(|l| matches!(l.body,LayoutBody::Array{..})))
+    // Generated bindings and array reads use the same bracket syntax.
+    // Keep both namespaces available, but never allow one to shadow the other.
+    pub(super) fn check_array_names(&self) -> Result<()> {
+        for (name, layout) in &self.design.layouts {
+            if !matches!(layout.body, LayoutBody::Array { .. }) {
+                continue;
+            }
+            let prefix = format!("{name}$gen$");
+            if let Some((actual, &at)) = self.names.range(prefix.clone()..).next() {
+                if actual.starts_with(&prefix) {
+                    return Err(Error::new(
+                        at,
+                        "E_DUP",
+                        format!("generated binding shadows array {name}"),
+                    ));
+                }
+            }
+        }
+        Ok(())
     }
 }

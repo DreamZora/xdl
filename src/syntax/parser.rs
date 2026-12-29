@@ -910,6 +910,25 @@ impl<'a> Parser<'a> {
                     path.push('.');
                     path.push_str(&part.text);
                 }
+                #[cfg(all(feature = "named-data", feature = "static-generate"))]
+                if self.here().text == "[" {
+                    let (mut args, height) = self.indices(depth)?;
+                    check_depth(at, height)?;
+                    args.insert(
+                        0,
+                        Expr {
+                            at,
+                            kind: ExprKind::Ref(path),
+                        },
+                    );
+                    return Ok((
+                        Expr {
+                            at,
+                            kind: ExprKind::Call(super::ARRAY_READ.into(), args),
+                        },
+                        height,
+                    ));
+                }
                 ExprKind::Ref(path)
             } else {
                 ExprKind::Ref(token.text.into())
