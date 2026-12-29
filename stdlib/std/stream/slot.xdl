@@ -1,0 +1,11 @@
+// No bypass. A delivery frees the slot for acceptance on the same edge.
+module slot[T: type](
+    in clk: clock, in rst: bit, sink src: Link, source dst: Link
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst buffer = stage[T = T](clk = clk, rst = rst, stop = 0)
+        connect src -> buffer.src
+        connect buffer.dst -> dst
+    }
+}

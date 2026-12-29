@@ -1,0 +1,19 @@
+// Two-way round robin, no buffering. Sources hold the offer until accepted.
+// Keep a stalled grant ahead of new contenders. Rotate only on delivery.
+module merge[T: type](
+    in clk: clock, in rst: bit, sink a: Link, sink b: Link,
+    source dst: Link, out source_b: bit
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        let valid = a.valid | b.valid
+        let choose_b = b.valid & (!a.valid | prefer_b)
+        next prefer_b = valid ? (dst.ready ? !choose_b : choose_b) : prefer_b
+        drive a.ready = dst.ready & !choose_b
+        drive b.ready = dst.ready & (choose_b | !a.valid)
+        drive dst.valid = valid
+        drive dst.data = valid ? (choose_b ? b.data : a.data) : T.zero
+        drive source_b = choose_b
+    }
+}

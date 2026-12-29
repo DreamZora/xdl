@@ -299,7 +299,14 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
     let cwd = Path::new(".");
     let checked = query(cwd, &["check", "--catalog", "stdlib/catalog.toml"]);
     assert_eq!(checked["status"], "ok");
-    assert_eq!(checked["checked"].as_object().unwrap().len(), 22);
+    assert_eq!(checked["checked"].as_object().unwrap().len(), 27);
+    assert_eq!(checked["sources"], 41);
+    assert_eq!(checked["keys"].as_array().unwrap().len(), 7);
+    let samples = checked["samples"].as_object().unwrap();
+    assert_eq!(samples.len(), 5);
+    for op in ["slot", "fifo", "pipeline", "merge", "broadcast"] {
+        assert_eq!(samples[&format!("std.stream.{op}")], json!({"T":"uint[8]"}));
+    }
     let out = run(
         cwd,
         &[
@@ -317,4 +324,112 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
     assert!(String::from_utf8_lossy(&out.stderr).contains("N_UNVERIFIED_PARAMS"));
     let data: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(data["signature"]["inputs"]["data_in"]["width"], 17);
+}
+
+#[cfg(feature = "native")]
+#[test]
+fn sample_is_visible_in_catalog_only_and_never_replaces_an_explicit_binding() {
+    let cwd = Path::new(".");
+    let args = ["show", "std.stream.fifo", "--library-root", "stdlib"];
+    assert!(reject(cwd, &args, "E_SIGNATURE").contains("requires T"));
+    let mapped = [&args[..], &["--std"]].concat();
+    let sample = query(cwd, &mapped);
+    assert_eq!(sample["sample"], json!({"T":"uint[8]"}));
+    assert_eq!(
+        sample["signature"]["outputs"]["dst_data"]["type"],
+        "uint[8]"
+    );
+    let signed = query(
+        cwd,
+        &[&mapped[..], &["--type", "T=sint[17]", "-P", "D=5"]].concat(),
+    );
+    assert!(signed.get("sample").is_none());
+    let signature = &signed["signature"];
+    assert_eq!(signature["type_parameters"]["T"]["type"], "sint[17]");
+    assert_eq!(signature["inputs"]["src_data"]["type"], "sint[17]");
+    assert_eq!(signature["outputs"]["dst_data"]["type"], "sint[17]");
+    assert_eq!(signature["outputs"]["used"]["width"], 3);
+    for bad in ["T=uint[0]", "T=uint[1048577]", "T=clock", "Other=bit"] {
+        reject(
+            cwd,
+            &[&mapped[..], &["--type", bad]].concat(),
+            "E_SIGNATURE",
+        );
+    }
+    reject(
+        cwd,
+        &[&mapped[..], &["--type", "T=bit", "--type", "T=uint[1]"]].concat(),
+        "E_CATALOG",
+    );
+    for private in ["std.stream.stage", "std.stream.fifo_cell"] {
+        reject(
+            cwd,
+            &["show", private, "--std", "--library-root", "stdlib"],
+            "E_VISIBILITY",
+        );
+    }
+    let top = run(
+        cwd,
+        &[
+            "stdlib/std/stream/slot.xdl",
+            "--lib",
+            "stdlib/std/stream/stage.xdl",
+            "--emit",
+            "signature",
+        ],
+    );
+    assert!(!top.status.success());
+    assert!(String::from_utf8_lossy(&top.stderr).contains("requires T"));
+}
+
+#[cfg(feature = "named-data")]
+#[test]
+fn map_samples_follow_the_selected_key_and_the_real_type_constraints() {
+    let dir = TestDir::new("samples");
+    let cwd = &dir.0;
+    let map = r#"[libraries]
+"local.api" = "exports.xdl"
+"other.api" = "missing.xdl"
+[samples]
+"local.api.route" = { A = "uint[3]", B = "bit" }
+"other.api.absent" = { T = "bit" }"#;
+    dir.write("sample.toml", map);
+    dir.write(
+        "exports.xdl",
+        r#"library api { export route from "route.xdl" }"#,
+    );
+    let module =
+        "module route[A:type(uint),B:type](in a:A,in b:B,out x:A,out y:B){drive x=a drive y=b}";
+    dir.write("route.xdl", module);
+    let args = ["--catalog", "sample.toml"];
+    let check = [&["check", "local.api"][..], &args].concat();
+    let show = [&["show", "local.api.route"][..], &args].concat();
+    let result = query(cwd, &check);
+    assert_eq!(
+        result["samples"],
+        json!({"local.api.route":{"A":"uint[3]","B":"bit"}})
+    );
+    let result = query(cwd, &[&show[..], &["--type", "B=sint[2]"]].concat());
+    assert_eq!(result["sample"], json!({"A":"uint[3]"}));
+    assert_eq!(result["signature"]["outputs"]["y"]["type"], "sint[2]");
+    assert!(reject(
+        cwd,
+        &[&show[..], &["--type", "A=bit"]].concat(),
+        "E_SIGNATURE"
+    )
+    .contains("E_CONSTRAINT"));
+    dir.write("route.xdl", &module.replace("x=a", "x=b"));
+    assert!(reject(cwd, &check, "E_SIGNATURE").contains("E_TYPE"));
+    dir.write("route.xdl", module);
+    for bad in [
+        map.replace("local.api.route", "local.api.missing"),
+        map.replace("local.api.route", "not.bound.route"),
+        map.replace("A =", "A.B ="),
+        map.replace("\"uint[3]\"", "\"\""),
+    ] {
+        dir.write("sample.toml", &bad);
+        reject(cwd, &check, "E_CATALOG");
+    }
+    dir.write("sample.toml", map);
+    assert_eq!(query(cwd, &check)["status"], "ok");
 }

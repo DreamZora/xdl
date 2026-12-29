@@ -1,0 +1,31 @@
+// Compact toward the head (index D-1). One typed register per entry, no RAM.
+// The first free position after a pop can accept a new word on that same edge.
+module fifo[T: type, D: pos = 3](
+    in clk: clock, in rst: bit, sink src: Link, source dst: Link,
+    out used: uint[$uint_bits(D)]
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg count: uint[$uint_bits(D)] = 0
+        let valid = count != 0
+        let ready = (count != D) | dst.ready
+        let pop = valid & dst.ready
+        let push = src.valid & ready
+        let remaining = pop ? count -% 1 : count
+        for i in D {
+            let append[i] = push & (remaining == D - 1 - i)
+            if i == 0 {
+                let behind[i] = T.zero
+            } else {
+                let behind[i] = bank[i - 1].q
+            }
+            inst bank[i] = fifo_cell[T = T](clk = clk, rst = rst, load = pop | append[i],
+                d = append[i] ? src.data : behind[i])
+        }
+        next count = push ? remaining +% 1 : remaining
+        drive src.ready = ready
+        drive dst.valid = valid
+        drive dst.data = valid ? bank[D - 1].q : T.zero
+        drive used = count
+    }
+}

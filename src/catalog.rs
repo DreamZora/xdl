@@ -8,13 +8,14 @@ use std::process::ExitCode;
 use xdl::project::{source_path, valid_library_key, Project};
 
 const HELP: &str = "Usage: xdl catalog list [KEY...]
-       xdl catalog show KEY.MODULE [-P NAME=VALUE] [--image NAME=FILE]
+       xdl catalog show KEY.MODULE [-P NAME=VALUE] [--type T=WORD] [--image NAME=FILE]
        xdl catalog check [KEY...] [--image NAME=FILE]
        xdl catalog select KEY... [--toml DIR]
 Supply --catalog FILE or --library KEY=FILE (repeatable), or --std --library-root DIR
 for DIR/catalog.toml. With explicit keys, --library-root DIR resolves imports as
 for ordinary builds. Use --json for machine-readable output instead of --toml.
-list reads headers only; check elaborates the default public interfaces.";
+list reads headers only; check elaborates default parameters with explicit catalog
+[samples] for generic exports. WORD may be bit, uint[N] or sint[N].";
 
 // This path is never opened. All inputs from disk have absolute paths.
 const PROBE: &str = "<catalog>";
@@ -31,16 +32,73 @@ fn library_error(message: impl ToString) -> String {
     failure("E_LIBRARY", message)
 }
 
-fn load_map(file: &Path, entries: &mut libraries::Paths) -> Result<(), String> {
+type Types = BTreeMap<String, String>;
+type Samples = BTreeMap<String, Types>;
+
+fn valid_type_argument(name: &str, value: &str) -> bool {
+    !name.contains('.') && valid_library_key(name) && !value.is_empty()
+}
+
+#[cfg(feature = "named-data")]
+fn word(raw: &str) -> Option<xdl::ir::Type> {
+    use xdl::ir::Type;
+    if raw == "bit" {
+        return Some(Type::Bit);
+    }
+    let (kind, digits) = raw.strip_suffix(']')?.split_once('[')?;
+    if !digits.bytes().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let width = digits.parse().ok()?;
+    match kind {
+        "uint" => Some(Type::Uint(width)),
+        "sint" => Some(Type::Sint(width)),
+        _ => None,
+    }
+}
+
+fn pairs(types: &Types) -> String {
+    types
+        .iter()
+        .map(|(k, v)| format!("{k}={v}"))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+fn load_map(
+    file: &Path,
+    entries: &mut libraries::Paths,
+    samples: &mut Samples,
+) -> Result<(), String> {
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Manifest {
         libraries: BTreeMap<String, toml::Value>,
+        #[serde(default)]
+        samples: Samples,
     }
     let text = std::fs::read_to_string(file)
         .map_err(|e| catalog_error(format!("{}: {e}", file.display())))?;
     let map: Manifest =
         toml::from_str(&text).map_err(|e| catalog_error(format!("{}: {e}", file.display())))?;
+    for (member, types) in map.samples {
+        let own_key = member
+            .rsplit_once('.')
+            .is_some_and(|(key, _)| map.libraries.contains_key(key));
+        if !own_key
+            || !valid_library_key(&member)
+            || types.is_empty()
+            || types
+                .iter()
+                .any(|(name, value)| !valid_type_argument(name, value))
+        {
+            return Err(catalog_error(format!(
+                "{}: invalid type sample for {member}",
+                file.display()
+            )));
+        }
+        samples.insert(member, types);
+    }
     for (key, entry) in map.libraries {
         let path = entry
             .as_str()
@@ -81,6 +139,8 @@ struct Request {
     member: Option<String>,
     json: bool,
     toml: Option<String>,
+    samples: Samples,
+    types: Types,
 }
 
 impl Request {
@@ -90,6 +150,8 @@ impl Request {
         let mut json = false;
         let mut toml = None;
         let mut std = false;
+        let mut samples = Samples::new();
+        let mut types = Types::new();
         while let Some(arg) = flags.next() {
             let mut take = || {
                 flags
@@ -105,9 +167,23 @@ impl Request {
                 "--catalog" => load_map(
                     Path::new(&take().map_err(catalog_error)?),
                     &mut args.libraries,
+                    &mut samples,
                 )?,
                 "--library" | "--library-root" => {
                     args.option(&arg, take).map_err(library_error)?;
+                }
+                "--type" if action == "show" => {
+                    let binding = take().map_err(catalog_error)?;
+                    let Some((name, value)) = binding.split_once('=') else {
+                        return Err(catalog_error("expected --type NAME=WORD"));
+                    };
+                    if !valid_type_argument(name, value)
+                        || types.insert(name.into(), value.into()).is_some()
+                    {
+                        return Err(catalog_error(format!(
+                            "invalid or duplicate type argument {name}"
+                        )));
+                    }
                 }
                 "-P" if action == "show" => {
                     args.option(&arg, take)
@@ -125,7 +201,11 @@ impl Request {
             let [root] = &args.library_roots[..] else {
                 return Err(catalog_error("--std requires one --library-root DIR"));
             };
-            load_map(&Path::new(root).join("catalog.toml"), &mut args.libraries)?;
+            load_map(
+                &Path::new(root).join("catalog.toml"),
+                &mut args.libraries,
+                &mut samples,
+            )?;
             args.library_roots.clear();
         }
         if args.libraries.is_empty() && args.library_roots.is_empty() {
@@ -183,6 +263,8 @@ impl Request {
             member,
             json,
             toml,
+            samples,
+            types,
         })
     }
 
@@ -303,6 +385,24 @@ impl Request {
                 ));
             }
         }
+        let mut samples: Samples = self
+            .samples
+            .iter()
+            .filter(|(member, _)| {
+                let (key, _) = member.rsplit_once('.').unwrap();
+                groups.contains_key(key)
+            })
+            .map(|(member, types)| (member.clone(), types.clone()))
+            .collect();
+        if let Some(item) = &self.member {
+            if let Some(sample) = samples.get_mut(item) {
+                sample.retain(|name, _| !self.types.contains_key(name));
+            }
+        } else if let Some(member) = samples.keys().find(|name| !exports.contains_key(*name)) {
+            return Err(catalog_error(format!(
+                "{member}: sample does not name a public export"
+            )));
+        }
         images::distinct(&self.args.images, files.keys()).map_err(|e| failure("E_SIGNATURE", e))?;
         let images = self
             .args
@@ -320,32 +420,70 @@ impl Request {
             if self.member.as_ref().is_some_and(|wanted| wanted != &member) {
                 continue;
             }
-            let build = project
-                .build_with_libraries_ref(
-                    files,
-                    entry.source,
-                    &self.args.params,
-                    &[],
-                    &images,
-                    bindings,
+            let diagnostic = |e: xdl::Error| {
+                let file = images::source(&self.args.images, entry.source, &e);
+                failure(
+                    "E_SIGNATURE",
+                    format!(
+                        "{member}: {file}:{}:{}: {}: {}",
+                        e.at.line, e.at.column, e.code, e.message
+                    ),
                 )
-                .map_err(|e| {
-                    let file = images::source(&self.args.images, entry.source, &e);
-                    failure(
-                        "E_SIGNATURE",
-                        format!(
-                            "{member}: {file}:{}:{}: {}: {}",
-                            e.at.line, e.at.column, e.code, e.message
-                        ),
+            };
+            let sample = samples.get(&member);
+            #[cfg(feature = "named-data")]
+            let probe;
+            let build = if sample.is_none() && self.types.is_empty() {
+                project
+                    .build_with_libraries_ref(
+                        files,
+                        entry.source,
+                        &self.args.params,
+                        &[],
+                        &images,
+                        bindings,
                     )
-                })?;
+                    .map_err(diagnostic)?
+            } else {
+                #[cfg(not(feature = "named-data"))]
+                return Err(failure("E_SIGNATURE", "type arguments require named-data"));
+                #[cfg(feature = "named-data")]
+                {
+                    let mut words = BTreeMap::new();
+                    for (name, text) in sample.into_iter().flatten().chain(&self.types) {
+                        let Some(ty) = word(text) else {
+                            return Err(failure(
+                                "E_SIGNATURE",
+                                format!("{member}: invalid type {name}={text}; expected bit, uint[N] or sint[N]"),
+                            ));
+                        };
+                        words.insert(name.clone(), ty);
+                    }
+                    probe = Project::probe_words(
+                        files,
+                        entry.source,
+                        &self.args.params,
+                        &images,
+                        bindings,
+                        &words,
+                    )
+                    .map_err(diagnostic)?;
+                    &probe
+                }
+            };
             notices.extend(build.notices().iter().map(ToString::to_string));
             if self.member.is_some() {
                 let signature = build.signature();
+                let sample = sample.filter(|s| !s.is_empty());
                 return Ok(if self.json {
-                    json!({"member":member,"sha256":entry.sha256,"signature":signature})
+                    let mut result =
+                        json!({"member":member,"sha256":entry.sha256,"signature":signature});
+                    if let Some(types) = sample {
+                        result["sample"] = json!(types);
+                    }
+                    result
                 } else {
-                    Value::String(describe(&member, entry, &signature))
+                    Value::String(describe(&member, entry, &signature, sample, &self.types))
                 });
             }
             checked.insert(member, entry.sha256);
@@ -353,13 +491,22 @@ impl Request {
         // Only real files count, not the in-memory import header.
         let count = files.len() - 1;
         Ok(if self.json {
-            json!({"status":"ok","keys":self.keys,"sources":count,"checked":checked})
+            let mut result =
+                json!({"status":"ok","keys":self.keys,"sources":count,"checked":checked});
+            if !samples.is_empty() {
+                result["samples"] = json!(samples);
+            }
+            result
         } else {
-            Value::String(format!(
+            let mut text = format!(
                 "Checked {} public signatures in {} libraries ({count} files)\n",
                 checked.len(),
                 groups.len()
-            ))
+            );
+            for (member, types) in samples {
+                writeln!(text, "  {member}  sample {}", pairs(&types)).unwrap();
+            }
+            Value::String(text)
         })
     }
 }
@@ -429,8 +576,20 @@ fn select(
     }
 }
 
-fn describe(member: &str, entry: &Export<'_>, sig: &Value) -> String {
+fn describe(
+    member: &str,
+    entry: &Export<'_>,
+    sig: &Value,
+    sample: Option<&Types>,
+    explicit: &Types,
+) -> String {
     let mut text = format!("{member}\n{}\nSHA-256 {}\n", entry.source, entry.sha256);
+    if let Some(types) = sample {
+        writeln!(text, "  sample {}", pairs(types)).unwrap();
+    }
+    if !explicit.is_empty() {
+        writeln!(text, "  type {}", pairs(explicit)).unwrap();
+    }
     let params = sig["parameters"].as_object().unwrap();
     if !params.is_empty() {
         let pairs = params

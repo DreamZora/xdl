@@ -13,17 +13,36 @@ from ..project import ProjectError, digest
 from ..project.manifest import library_flags, library_options, validate_library_key
 from ..project.sources import source_graph
 
+IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 STANDARD = Path(__file__).resolve().parents[2] / "stdlib/catalog.toml"
+
+
+class Bindings(dict):
+    """Keep type examples with their map, never with the source library."""
+
+    def __init__(self, paths, samples):
+        super().__init__(paths)
+        self.samples = samples
 
 
 def bindings(catalogs, libraries):
     """Read maps only. Rust follows the selected imports and checks identities."""
     entries = list(libraries)
+    samples = {}
     for filename in catalogs:
         with filename.open("rb") as stream:
             data = tomllib.load(stream)
-        if set(data) != {"libraries"} or not isinstance(data["libraries"], dict):
-            raise ProjectError("E_CATALOG", f"{filename}: expected only a [libraries] table")
+        if (data.keys() - {"libraries", "samples"} or not isinstance(data.get("libraries"), dict)
+                or not isinstance(data.get("samples", {}), dict)):
+            raise ProjectError("E_CATALOG", f"{filename}: expected [libraries] and optional [samples]")
+        for member, types in data.get("samples", {}).items():
+            key, _, name = member.rpartition(".")
+            if (key not in data["libraries"] or not IDENTIFIER.fullmatch(name)
+                    or not isinstance(types, dict) or not types
+                    or any(not IDENTIFIER.fullmatch(k) or not isinstance(v, str) or not v
+                           for k, v in types.items())):
+                raise ProjectError("E_CATALOG", f"{filename}: invalid type sample for {member}")
+            samples[member] = types
         for key, raw in data["libraries"].items():
             validate_library_key(key)
             if not isinstance(raw, str) or Path(raw).is_absolute():
@@ -32,7 +51,7 @@ def bindings(catalogs, libraries):
     mapping = library_options(entries)
     if not mapping:
         raise ProjectError("E_CATALOG", "select --std, --catalog FILE or --library KEY=FILE")
-    return {key: Path(os.path.abspath(path)) for key, path in mapping.items()}
+    return Bindings({key: Path(os.path.abspath(path)) for key, path in mapping.items()}, samples)
 
 
 class Selection:
@@ -43,6 +62,8 @@ class Selection:
         self.probe = probe
         self.graph = source_graph(compiler, probe.parent, probe.name, [], mapping)
         self.libraries = {row["key"]: mapping[row["key"]] for row in self.graph.bindings}
+        self.samples = {name: types for name, types in getattr(mapping, "samples", {}).items()
+                        if name.rsplit(".", 1)[0] in roots}
         self.groups = {}
         self.public = {}
         for key in roots:
@@ -63,21 +84,41 @@ class Selection:
             self.groups[key] = dict(name=index.name, source=str(mapping[key]),
                                     sha256=index.sha256, exports=exports)
 
-    def signature(self, member, params=(), images=(), *, notices=None):
+    def signature(self, member, params=(), images=(), *, types=(), notices=None):
         if member not in self.public:
             raise ProjectError("E_VISIBILITY", f"{member}: not a public export")
         path = self.public[member]
-        # With just the member file Rust cannot resolve private siblings.
-        # Supplying the same importer also retains the actual logical identity.
-        cmd = [self.compiler, path, "--lib", self.probe, "--emit", "signature",
-               *library_flags(self.libraries)]
+        # A sample is evidence for a particular signature, never a module default.
+        supplied = {}
+        for arg in types:
+            name, _, word = arg.partition("=")
+            if not IDENTIFIER.fullmatch(name) or not word or name in supplied:
+                raise ProjectError("E_CATALOG", f"invalid or duplicate --type {arg!r}")
+            supplied[name] = word
+        sample = {k: v for k, v in self.samples.get(member, {}).items() if k not in supplied}
+        if sample or supplied:
+            cmd = [self.compiler, "catalog", "show", member, "--json"]
+            for name, word in (sample | supplied).items():
+                cmd.extend(["--type", f"{name}={word}"])
+        else:
+            # Supplying the importer retains private siblings and the logical identity.
+            cmd = [self.compiler, path, "--lib", self.probe, "--emit", "signature"]
+        cmd.extend(library_flags(self.libraries))
         for flag, values in (("-P", params), ("--image", images)):
             for value in values:
                 cmd.extend([flag, value])
         result = subprocess.run(cmd, capture_output=True, timeout=90)
         if result.returncode:
-            raise ProjectError("E_SIGNATURE", f"{member}: {result.stderr.decode(errors='replace').strip()}")
+            message = result.stderr.decode(errors="replace").strip()
+            if sample or supplied:
+                error = json.loads(message)
+                raise ProjectError(error["code"], error["message"])
+            raise ProjectError("E_SIGNATURE", f"{member}: {message}")
         data = json.loads(result.stdout)
+        if sample or supplied:
+            if data["member"] != member or data["sha256"] != self.graph[path].sha256:
+                raise ProjectError("E_CHANGED", f"{member}: changed during catalog query")
+            data = data["signature"]
         key, name = member.rsplit(".", 1)
         if (not isinstance(data, dict) or data.get("format") not in SIGNATURE_FORMATS
                 or data.get("source") != path or data.get("module") != key.replace(".", "$")+"$$"+name
@@ -88,7 +129,10 @@ class Selection:
             for line in result.stderr.decode(errors="replace").splitlines():
                 if re.fullmatch(r".+:[0-9]+:[0-9]+: NOTICE N_UNVERIFIED_PARAMS: .+", line):
                     notices.append(line)
-        return dict(member=member, sha256=self.graph[path].sha256, signature=data)
+        record = dict(member=member, sha256=self.graph[path].sha256, signature=data)
+        if sample:
+            record["sample"] = sample
+        return record
 
 
 @contextmanager

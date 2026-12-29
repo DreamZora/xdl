@@ -18,7 +18,7 @@ def arguments():
     actions = parser.add_subparsers(dest="action", required=True)
     for name, info in (("list", "list public exports from library headers"),
                        ("show", "compile one export and print its interface"),
-                       ("check", "compile the default interface of each selected export"),
+                       ("check", "compile each selected export with its catalog type samples"),
                        ("select", "print CLI bindings or a [libraries] fragment")):
         cmd = actions.add_parser(name, help=info, description=info)
         cmd.add_argument("--compiler", type=Path, default=Path("target/release/xdl"),
@@ -35,6 +35,7 @@ def arguments():
                                 help="print a [libraries] fragment relative to an existing project directory")
         if name == "show":
             cmd.add_argument("member", metavar="KEY.MODULE")
+            cmd.add_argument("--type", dest="types", action="append", default=[], metavar="NAME=WORD")
             cmd.add_argument("-P", action="append", default=[], metavar="NAME=VALUE")
         else:
             cmd.add_argument("keys", nargs="+" if name == "select" else "*", metavar="KEY",
@@ -59,11 +60,21 @@ def fragment(paths, directory):
     return "\n".join(lines)
 
 
+def pairs(values):
+    return ", ".join(f"{k}={v}" for k, v in sorted(values.items()))
+
+
 def describe(result):
     sig = result["signature"]
     lines = [result["member"], sig["source"], "SHA-256 "+result["sha256"]]
+    sample = result.get("sample", {})
+    if sample:
+        lines.append("  sample " + pairs(sample))
+    types = {k: v["type"] for k, v in sig.get("type_parameters", {}).items() if k not in sample}
+    if types:
+        lines.append("  type " + pairs(types))
     if sig["parameters"]:
-        lines.append("  parameters  "+", ".join(f"{k}={v}" for k, v in sig["parameters"].items()))
+        lines.append("  parameters  " + pairs(sig["parameters"]))
     lines.extend("  where "+row["text"] for row in sig["constraints"])
     for name, domain in sig["domains"].items():
         rst = domain["reset"]
@@ -93,7 +104,7 @@ def query(args, *, notices=None):
         keys = args.keys
     with select(args.compiler, mapping, keys) as chosen:
         if args.action == "show":
-            result = chosen.signature(args.member, args.P, args.image, notices=notices)
+            result = chosen.signature(args.member, args.P, args.image, types=args.types, notices=notices)
             return result if args.json else describe(result)
         if args.action == "select":
             if args.toml:
@@ -105,14 +116,22 @@ def query(args, *, notices=None):
                 return chosen.groups
             return "\n".join(f'{k} ({v["name"]})  '+", ".join(sorted(v["exports"]))
                              for k, v in chosen.groups.items())
+        unknown = chosen.samples.keys() - chosen.public.keys()
+        if unknown:
+            raise ProjectError("E_CATALOG", f"{min(unknown)}: sample does not name a public export")
         checked = {}
         for member in sorted(chosen.public):
             result = chosen.signature(member, images=args.image, notices=notices)
             checked[member] = result["sha256"]
         count = len(chosen.graph)-1  # Do not count the temporary importer.
         if args.json:
-            return dict(status="ok", keys=keys or sorted(mapping), sources=count, checked=checked)
-        return f"Checked {len(checked)} public signatures in {len(chosen.groups)} libraries ({count} files)"
+            result = dict(status="ok", keys=keys or sorted(mapping), sources=count, checked=checked)
+            if chosen.samples:
+                result["samples"] = chosen.samples
+            return result
+        lines = [f"Checked {len(checked)} public signatures in {len(chosen.groups)} libraries ({count} files)"]
+        lines.extend(f"  {k}  sample {pairs(v)}" for k, v in sorted(chosen.samples.items()))
+        return "\n".join(lines)
 
 
 def main():

@@ -6,3 +6,12 @@
 "std.memory" = "std/memory.xdl"
 "std.numeric" = "std/numeric.xdl"
 "std.queues" = "std/queues.xdl"
+"std.stream" = "std/stream.xdl"
+
+# Example payloads for signature checks only, not module defaults.
+[samples]
+"std.stream.broadcast" = { T = "uint[8]" }
+"std.stream.fifo" = { T = "uint[8]" }
+"std.stream.merge" = { T = "uint[8]" }
+"std.stream.pipeline" = { T = "uint[8]" }
+"std.stream.slot" = { T = "uint[8]" }

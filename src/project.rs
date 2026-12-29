@@ -434,6 +434,8 @@ impl Build {
 }
 
 struct SourceSnapshot<'a> {
+    #[cfg(feature = "named-data")]
+    words: Option<&'a BTreeMap<String, crate::ir::Type>>,
     files: &'a BTreeMap<String, String>,
     libraries: &'a BTreeMap<String, String>,
 }
@@ -485,6 +487,8 @@ impl Project {
     ) -> Result<Build> {
         self.build_inner(
             SourceSnapshot {
+                #[cfg(feature = "named-data")]
+                words: None,
                 files: sources,
                 libraries,
             },
@@ -511,6 +515,8 @@ impl Project {
     ) -> Result<&Build> {
         self.build_inner(
             SourceSnapshot {
+                #[cfg(feature = "named-data")]
+                words: None,
                 files: sources,
                 libraries,
             },
@@ -521,6 +527,33 @@ impl Project {
             None,
         )
         .map(|build| &*build)
+    }
+
+    /// Check an exported module for a concrete word specialization. A probe
+    /// never participates in an ordinary project's default or replay cache.
+    #[cfg(feature = "named-data")]
+    pub fn probe_words(
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Params,
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+        words: &BTreeMap<String, crate::ir::Type>,
+    ) -> Result<Build> {
+        let mut probe = Project::default();
+        probe.build_inner(
+            SourceSnapshot {
+                files: sources,
+                libraries,
+                words: Some(words),
+            },
+            top_path,
+            params,
+            &[],
+            images,
+            None,
+        )?;
+        Ok(probe.previous.unwrap())
     }
 
     /// As build_with_timing, with separate clocks for hardware versus
@@ -535,6 +568,8 @@ impl Project {
         let mut times = BuildTimes::default();
         let build = self.build_inner(
             SourceSnapshot {
+                #[cfg(feature = "named-data")]
+                words: None,
                 files: sources,
                 libraries: &BTreeMap::new(),
             },
@@ -613,6 +648,8 @@ impl Project {
         }
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
+            #[cfg(feature = "named-data")]
+            words: sources.words,
             programs: Default::default(),
             eval_cost: Default::default(),
             #[cfg(feature = "static-generate")]
@@ -716,6 +753,8 @@ struct Frame {
 }
 
 struct Walk<'a> {
+    #[cfg(feature = "named-data")]
+    words: Option<&'a BTreeMap<String, crate::ir::Type>>,
     programs: constant::Programs,
     eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
@@ -856,7 +895,19 @@ impl Walk<'_> {
     ) -> Result<String> {
         let m = source.parse()?;
         #[cfg(feature = "named-data")]
-        let payloads = caller.and_then(|call| call.args.payloads.as_deref());
+        let probe;
+        #[cfg(feature = "named-data")]
+        let payloads = match (caller, self.words) {
+            (Some(call), _) => call.args.payloads.as_deref(),
+            (None, Some(words)) if !words.is_empty() => {
+                probe = words
+                    .iter()
+                    .map(|(name, ty)| Ok((name.clone(), crate::ir::Layout::word(*ty, m.name.at)?)))
+                    .collect::<Result<_>>()?;
+                Some(&probe)
+            }
+            _ => None,
+        };
         let mut builder = Builder::start_in(
             &source.path,
             m,
