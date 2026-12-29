@@ -6,7 +6,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言实验。首轮
 
 RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保留源码位置和重复键检测。另修复[掩码替换与输出占用库目录](docs/stage-78.md)，支持[单工程编辑器](docs/stage-81editor.md)读取显式库根。导入旧版库总索引的工程也须复查依赖锁。
 
-开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[后续顺序与实测](docs/roadmap.md#rc2-后的执行顺序)单列编辑、仿真和网表验证，RC2 安装包保持原样。
+开发版[外置编辑器](docs/stage-90a.md)可按每个依赖包声明的目录解析普通源码库。连续编辑可[显式复用检查进程](docs/stage-90b.md)，依赖遍历已[减少临时对象滞留](docs/stage-90d.md)。多包工程示例见[带私有 ROM 的采样工程](docs/stage-86projects.md)和[从错误回到波形与源码](docs/stage-90c.md)。[开发版验收](docs/roadmap.md#开发版验收)单列编辑、仿真和网表验证，RC2 安装包保持原样。
 
 从当前源码运行 `cargo build --release --locked` 即可使用开发版。用 `target/release/xdl --session-v1` 连续编辑或重放，用 `--emit netmap` 与 `--verify-map` 导出及核对四格式映射。两条路径共用一个程序，无需套用试验补丁。详见[操作示例与验收范围](docs/development-validation.md)。
 
