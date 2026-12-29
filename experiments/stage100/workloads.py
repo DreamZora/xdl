@@ -102,6 +102,18 @@ def clean(root, exe, req):
         args.extend(("--lib", lib))
     for k, val in req.get("params", {}).items():
         args.extend(("-P", f"{k}={val}"))
+    if (root / "full").is_file():
+        mode = "--events" if req["top"] == "cdc.xdl" else "--sim"
+        rows = (root / "full").read_bytes().splitlines()
+        wanted = expect(rows, mode == "--events")
+        prefix = b"".join(wanted.splitlines(keepends=True)[:1024])
+        for batch in ("1", "256"):
+            cmd = [*args, "--batch-size", batch, mode]
+            observed = subprocess.check_output([*cmd, "full"], cwd=root, timeout=20)
+            require(observed == wanted, "batch altered the trace")
+            bad = subprocess.run([*cmd, "bad"], cwd=root, capture_output=True, timeout=20)
+            require(bad.returncode == 1 and bad.stdout == prefix and b"E_MISMATCH" in bad.stderr
+                    and b"1025" in bad.stderr, "batch changed the first error")
     files = {}
     verify = [*args, "--verify-map", "netmap"]
     for target in MAPPED:
