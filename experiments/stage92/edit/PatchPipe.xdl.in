@@ -1,0 +1,11 @@
+module PatchPipe(
+    in clk:clock, in rst:bit, in advance:bit, in accept:bit,
+    in raw:uint[10], in old:uint[8], in mask:uint[8],
+    out valid:bit, out word:uint[8], out changed:bit, out inexact:bit
+) {
+    // Replace this body. Preserve all pins.
+    drive valid = 0
+    drive word = old
+    drive changed = 0
+    drive inexact = 0
+}
