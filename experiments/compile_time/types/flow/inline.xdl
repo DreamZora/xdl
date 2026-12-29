@@ -1,0 +1,28 @@
+module stream[K: pos = 4](
+    in clk: clock, in rst: bit, in req: uint[2],
+    in a: Mark, in b: Mark, in ta: uint[K], in tb: uint[K], in ready: bit,
+    out grant: uint[2], out valid: bit, out frame: uint[K + 2], out fault: bit
+) {
+    enum Mark { Start, Data, End }
+
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        reg full: bit = 0
+        reg held: uint[K + 2] = 0
+        reg bad: bit = 0
+        let take_b = bit_at(req, 1) & (!bit_at(req, 0) | prefer_b)
+        let available = !full | ready
+        let push = (req != 0) & available
+        let selected = take_b ? b : a
+        let word = cat(pack(selected), take_b ? tb : ta)
+
+        next prefer_b = push ? !take_b : prefer_b
+        next full = available ? push : full
+        next held = available ? (push ? word : 0) : held
+        next bad = available ? (push & !enum_valid(selected)) : bad
+        drive grant = push ? (take_b ? 2 : 1) : 0
+        drive valid = full
+        drive frame = held
+        drive fault = bad
+    }
+}
