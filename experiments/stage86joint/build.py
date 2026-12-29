@@ -18,32 +18,35 @@ from . import HERE
 
 
 def merge(base, bounded, replay):
-    # The two experiments both insert fields next to previous and publish
-    # just before storing the successful snapshot. No context fuzz allowed.
-    anchors = ["    previous: Option<Build>,\n",
-               "        let old = self.previous.as_ref();\n",
-               "        self.previous = Some(result.clone());\n"]
-    old, new = [text.splitlines(keepends=True) for text in (base, replay)]
-    changes = [row for row in SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
-               if row[0] != "equal"]
-    for n, (anchor, edit) in enumerate(zip(anchors, changes, strict=True)):
-        op, i, j, a, b = edit
-        require(op == "insert" and i == j and old[i if n == 2 else i-1] == anchor,
-                "unexpected edit to Project")
-        block = "".join(new[a:b])
-        bounded = replace_once(bounded, anchor, block + anchor if n == 2 else anchor + block)
-    return bounded
+    # Compute both edits against the unmodified file. At a common
+    # insertion point the 86d fields precede the 87d ones. A deletion
+    # overlapping another edit must fail, never use fuzzy context.
+    old = base.splitlines(keepends=True)
+    edits = []
+    for variant in (bounded, replay):
+        new = variant.splitlines(keepends=True)
+        for op, i, j, a, b in SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+            if op != "equal":
+                edits.append((i, j, new[a:b]))
+    out, start = [], 0
+    for i, j, content in sorted(edits, key=lambda row: row[:2]):
+        require(i >= start, "overlapping Project edits")
+        out.extend(old[start:i])
+        out.extend(content)
+        start = j
+    return "".join(out + old[start:])
 
 
-def build(root):
+def build(root, revision):
+    cold = COLD if revision == "first" else COLD / "bounded"
     require((HERE.parents[1] / "target").resolve() in root.parents, "use a new path under target/")
     root.mkdir(parents=True)
     extract(root, "B")
     project = root / "src/project.rs"
     base = project.read_text()
-    prior = json.loads((COLD / "builds.json").read_bytes())["builds"]["fast"]
+    prior = json.loads((cold / "builds.json").read_bytes())["builds"]["fast"]
     subprocess.run(["patch", "-p1", "--fuzz=0"], cwd=root,
-                   input=(COLD / "reuse.patch").read_bytes(), check=True)
+                   input=(cold / "reuse.patch").read_bytes(), check=True)
     vec = root / "src/vectors.rs"
     vec.write_text(replace_once(vec.read_text(), ORIGINAL, DECIMAL))
     require(digest(project) == prior["project"] and digest(vec) == prior["vectors"], "wrong 87d")
@@ -62,4 +65,6 @@ def build(root):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    build(cli.parse_args().root.resolve())
+    cli.add_argument("--revision", choices=("first", "bounded"), default="bounded")
+    args = cli.parse_args()
+    build(args.root.resolve(), args.revision)
