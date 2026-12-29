@@ -1,7 +1,7 @@
 import gzip
 import unittest
 
-from .audit import historical, review
+from .audit import RELEASE, historical, review
 from .check import flip, image, validate
 from .oracle import HERE, trace
 
@@ -39,7 +39,10 @@ class System(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong release"):
             review(sample, sample["compiler"]["sha256"])
         sample["compiler"] = dict(sha256="1"*64, version="xdl 1.0.1")
+        with self.assertRaisesRegex(ValueError, "wrong release"):
+            review(sample, sample["compiler"]["sha256"])
+        sample["compiler"] = dict(sha256=RELEASE, version="xdl 1.0.1")
         for field, value in (("traces", {}), ("database", "0"*64), ("nocarry", False),
                              ("coverage", dict(sample["coverage"], cycles=311))):
             with self.subTest(field), self.assertRaisesRegex(ValueError, "changed"):
-                review(dict(sample, **{field: value}), "1"*64)
+                review(dict(sample, **{field: value}), RELEASE)

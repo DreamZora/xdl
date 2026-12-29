@@ -4,12 +4,12 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 
 from .check import (DATABASE, MODEL, coverage, digest, socket, validate)
 from .oracle import CODE, HERE, LIBS, require
 
 
+RELEASE = "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f"
 REFERENCE = "e01f6a0a486ed070b655be09fe3fe92a07fc37fb650f42742c78920a0682a5a6"
 REJECTED = "c953e55902b2d8f49b08f58ddd720525b72a7379bfe58e498bddbec90764a220"
 
@@ -39,7 +39,7 @@ def historical():
 
 def review(record, sha):
     base = historical()
-    require(re.fullmatch(r"[a-f0-9]{64}", sha) and sha != base["compiler"]["sha256"]
+    require(sha == RELEASE and sha != base["compiler"]["sha256"]
             and record["compiler"] == dict(sha256=sha, version="xdl 1.0.1"), "wrong release")
     for k in base.keys() - {"compiler"}:
         require(base[k] == record[k], "changed " + k)
@@ -60,4 +60,4 @@ if __name__ == "__main__":
         print(historical()["coverage"])
     else:
         data = json.loads(args.record.read_bytes())
-        print(review(data, digest(args.compiler) if args.compiler else data["compiler"]["sha256"]))
+        print(review(data, digest(args.compiler) if args.compiler else RELEASE))
