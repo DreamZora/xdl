@@ -1,0 +1,24 @@
+module framer[BASE: pos = 4,
+    const PLAN = [2, BASE, 2 * BASE + 1],
+    const TOTAL = $sum(PLAN),
+    const SIZE = TOTAL + $len(PLAN)
+](
+    in clk: clock, in rst: bit, in emit_word: bit, in payload: uint[TOTAL],
+    out frame: uint[SIZE]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[SIZE] = 0
+        for i in $len(PLAN) {
+            let word[i] = slice(payload, $offset(PLAN, i + 1) - 1, $offset(PLAN, i))
+            let tagged[i] = cat(bit_at(word[i], 0), word[i])
+            if i == 0 {
+                let accumulated[i] = tagged[i]
+            } else {
+                let accumulated[i] = cat(tagged[i], accumulated[i - 1])
+            }
+        }
+        let assembled = accumulated[$len(PLAN) - 1]
+        next saved = emit_word ? assembled : saved
+        drive frame = saved
+    }
+}

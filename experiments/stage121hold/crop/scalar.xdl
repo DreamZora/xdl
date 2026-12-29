@@ -1,0 +1,30 @@
+module crop[
+    BASE: pos = 5, PROFILE: pos = 3, GROUP: pos = 3,
+    const A = 3, const B = BASE, const C = BASE + 2, const D = 1,
+    const TOTAL = A + B + C + D,
+    const START = pick(PROFILE, 0, A, A + B, A + B + C),
+    const W = pick(PROFILE, A, B, C, D),
+    const LAST = $floor_div(W - 1, GROUP) * GROUP,
+    const TAIL = W - LAST,
+    const SIZE = 4 + W + TAIL
+](
+    in clk: clock, in rst: bit, in take: bit, in stripe: uint[TOTAL],
+    out stamp: uint[SIZE]
+) where PROFILE <= 4 {
+    const fn pick(p: pos, a: nat, b: nat, c: nat, d: nat) -> nat {
+        return p == 1 ? a : (p == 2 ? b : (p == 3 ? c : d))
+    }
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[SIZE] = 0
+        let h0 = bit_at(stripe, A - 1)
+        let h1 = bit_at(stripe, A + B - 1)
+        let h2 = bit_at(stripe, A + B + C - 1)
+        let h3 = bit_at(stripe, TOTAL - 1)
+        let flags = cat(h3, cat(h2, cat(h1, h0)))
+        let band = slice(stripe, START + W - 1, START)
+        let tail = slice(band, W - 1, LAST)
+        let report = cat(flags, cat(band, tail))
+        next saved = take ? report : saved
+        drive stamp = saved
+    }
+}

@@ -1,0 +1,21 @@
+module framer[BASE: pos = 4,
+    const A = 2, const B = BASE, const C = 2 * BASE + 1,
+    const TOTAL = A + B + C,
+    const SIZE = TOTAL + 3
+](
+    in clk: clock, in rst: bit, in emit_word: bit, in payload: uint[TOTAL],
+    out frame: uint[SIZE]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[SIZE] = 0
+        let first = slice(payload, A - 1, 0)
+        let second = slice(payload, A + B - 1, A)
+        let third = slice(payload, TOTAL - 1, A + B)
+        let x = cat(bit_at(first, 0), first)
+        let y = cat(bit_at(second, 0), second)
+        let z = cat(bit_at(third, 0), third)
+        let assembled = cat(z, cat(y, x))
+        next saved = emit_word ? assembled : saved
+        drive frame = saved
+    }
+}
