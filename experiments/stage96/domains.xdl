@@ -1,0 +1,16 @@
+module domains[N: pos = 3](
+    in a: clock, in b: clock, in ra: reset, in rb: reset,
+    in local: bit @rx, in remote: bit @tx,
+    out last: bit @rx, out mirror: bit @tx
+) {
+    domain rx = rising(a) reset sync high(ra)
+    domain tx = falling(b) reset sync high(rb)
+    sync tx { drive mirror = remote }
+    sync rx {
+        for i in N {
+            if i == 0 { let lane[i] = local }
+            else { let lane[i] = !lane[i - 1] }
+        }
+        drive last = lane[N - 1]
+    }
+}

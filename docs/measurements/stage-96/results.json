@@ -1,0 +1,3143 @@
+{
+  "topologies": {
+    "sum_tree_N5_W3": {
+      "samples": 72,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 34,
+          "bindings": 10,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 39,
+              "depth": 10
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 30,
+          "bindings": 12,
+          "top_lines": 15,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 39,
+              "depth": 10
+            }
+          }
+        },
+        "manual": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 25,
+          "bindings": 9,
+          "top_lines": 12,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 58,
+              "depth": 14
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 39,
+              "depth": 10
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N1_W1": {
+      "samples": 6,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 6,
+          "bindings": 2,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 7,
+          "bindings": 3,
+          "top_lines": 6,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 0,
+              "depth": 0
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N3_W3": {
+      "samples": 518,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 20,
+          "bindings": 6,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 18,
+              "depth": 7
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 17,
+          "bindings": 7,
+          "top_lines": 10,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 27,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 18,
+              "depth": 7
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N8_W17": {
+      "samples": 75,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 55,
+          "bindings": 16,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 362,
+              "depth": 24
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 38,
+          "bindings": 15,
+          "top_lines": 18,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 621,
+              "depth": 25
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 362,
+              "depth": 24
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N17_W1": {
+      "samples": 84,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 118,
+          "bindings": 34,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 73,
+              "depth": 13
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 96,
+          "bindings": 38,
+          "top_lines": 41,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 69,
+              "depth": 16
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 73,
+              "depth": 12
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N3_W65": {
+      "samples": 70,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 20,
+          "bindings": 6,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 390,
+              "depth": 69
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 17,
+          "bindings": 7,
+          "top_lines": 10,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 818,
+              "depth": 24
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 390,
+              "depth": 69
+            }
+          }
+        }
+      }
+    },
+    "sum_tree_N3_W129": {
+      "samples": 70,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 20,
+          "bindings": 6,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 774,
+              "depth": 133
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 17,
+          "bindings": 7,
+          "top_lines": 10,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 1647,
+              "depth": 28
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 774,
+              "depth": 133
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N5_M3_W7_L1_K3": {
+      "samples": 618,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 132,
+          "bindings": 32,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 147,
+              "depth": 8
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 140,
+          "bindings": 32,
+          "top_lines": 39,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 147,
+              "depth": 8
+            }
+          }
+        },
+        "manual": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 110,
+          "bindings": 11,
+          "top_lines": 21,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 147,
+              "depth": 8
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N1_M1_W1_L1_K1": {
+      "samples": 102,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 18,
+          "bindings": 6,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 20,
+          "bindings": 6,
+          "top_lines": 13,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 2,
+              "depth": 1
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N4_M4_W7_L1_K3": {
+      "samples": 792,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 147,
+          "bindings": 36,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 164,
+              "depth": 7
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 158,
+          "bindings": 36,
+          "top_lines": 43,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 156,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 164,
+              "depth": 7
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N4_M3_W5_L2_K2": {
+      "samples": 108,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 106,
+          "bindings": 28,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 105,
+          "bindings": 28,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 78,
+              "depth": 6
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N3_M5_W17_L2_K2": {
+      "samples": 108,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 150,
+          "bindings": 38,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 285,
+              "depth": 5
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 164,
+          "bindings": 38,
+          "top_lines": 45,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 290,
+              "depth": 5
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 285,
+              "depth": 5
+            }
+          }
+        }
+      }
+    },
+    "crossbar_N5_M3_W7_L2_K3": {
+      "samples": 618,
+      "traffic": {},
+      "designs": {
+        "native": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 132,
+          "bindings": 32,
+          "top_lines": 35,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 147,
+              "depth": 8
+            }
+          }
+        },
+        "external": {
+          "definitions": 1,
+          "slots": [],
+          "ir_nodes": 140,
+          "bindings": 32,
+          "top_lines": 39,
+          "link_bindings": 0,
+          "hardware": {
+            "sv": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "v": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "rtlil": {
+              "flops": 0,
+              "combinational": 153,
+              "depth": 7
+            },
+            "gates": {
+              "flops": 0,
+              "combinational": 147,
+              "depth": 8
+            }
+          }
+        }
+      }
+    },
+    "pipeline_N3_W8": {
+      "samples": 326,
+      "traffic": {
+        "accepted": 140,
+        "delivered": 130,
+        "reset": 4,
+        "flushed": 6,
+        "blocked": 136,
+        "replaced": 19
+      },
+      "designs": {
+        "native": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 69,
+          "bindings": 13,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "external": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held",
+            "pipeline.u1.held",
+            "pipeline.u2.held"
+          ],
+          "ir_nodes": 60,
+          "bindings": 4,
+          "top_lines": 17,
+          "link_bindings": 9,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "manual": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held",
+            "pipeline.u1.held",
+            "pipeline.u2.held"
+          ],
+          "ir_nodes": 60,
+          "bindings": 4,
+          "top_lines": 17,
+          "link_bindings": 9,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "direct": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.full",
+            "pipeline.u$gen$0.stored",
+            "pipeline.u$gen$1.full",
+            "pipeline.u$gen$1.stored",
+            "pipeline.u$gen$2.full",
+            "pipeline.u$gen$2.stored"
+          ],
+          "ir_nodes": 71,
+          "bindings": 11,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "function": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 75,
+          "bindings": 19,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "grouped": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 71,
+          "bindings": 11,
+          "top_lines": 21,
+          "link_bindings": 2,
+          "hardware": {
+            "sv": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 27,
+              "combinational": 50,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        }
+      }
+    },
+    "pipeline_N1_W1": {
+      "samples": 322,
+      "traffic": {
+        "accepted": 158,
+        "delivered": 155,
+        "reset": 2,
+        "flushed": 1,
+        "blocked": 108,
+        "replaced": 96
+      },
+      "designs": {
+        "native": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 51,
+          "bindings": 7,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "external": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held"
+          ],
+          "ir_nodes": 48,
+          "bindings": 4,
+          "top_lines": 13,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "direct": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.full",
+            "pipeline.u$gen$0.stored"
+          ],
+          "ir_nodes": 53,
+          "bindings": 5,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "function": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 57,
+          "bindings": 13,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "grouped": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 57,
+          "bindings": 7,
+          "top_lines": 21,
+          "link_bindings": 2,
+          "hardware": {
+            "sv": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 2,
+              "combinational": 11,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        }
+      }
+    },
+    "pipeline_N5_W17": {
+      "samples": 330,
+      "traffic": {
+        "accepted": 144,
+        "delivered": 125,
+        "reset": 7,
+        "flushed": 12,
+        "blocked": 125,
+        "replaced": 2
+      },
+      "designs": {
+        "native": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held",
+            "pipeline.u$gen$3.held",
+            "pipeline.u$gen$4.held"
+          ],
+          "ir_nodes": 87,
+          "bindings": 19,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "v": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "rtlil": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "gates": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            }
+          }
+        },
+        "external": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held",
+            "pipeline.u1.held",
+            "pipeline.u2.held",
+            "pipeline.u3.held",
+            "pipeline.u4.held"
+          ],
+          "ir_nodes": 72,
+          "bindings": 4,
+          "top_lines": 21,
+          "link_bindings": 15,
+          "hardware": {
+            "sv": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "v": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "rtlil": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "gates": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            }
+          }
+        },
+        "direct": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.full",
+            "pipeline.u$gen$0.stored",
+            "pipeline.u$gen$1.full",
+            "pipeline.u$gen$1.stored",
+            "pipeline.u$gen$2.full",
+            "pipeline.u$gen$2.stored",
+            "pipeline.u$gen$3.full",
+            "pipeline.u$gen$3.stored",
+            "pipeline.u$gen$4.full",
+            "pipeline.u$gen$4.stored"
+          ],
+          "ir_nodes": 89,
+          "bindings": 17,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "v": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "rtlil": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "gates": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            }
+          }
+        },
+        "function": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held",
+            "pipeline.u$gen$3.held",
+            "pipeline.u$gen$4.held"
+          ],
+          "ir_nodes": 93,
+          "bindings": 25,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "v": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "rtlil": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "gates": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            }
+          }
+        },
+        "grouped": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held",
+            "pipeline.u$gen$3.held",
+            "pipeline.u$gen$4.held"
+          ],
+          "ir_nodes": 85,
+          "bindings": 15,
+          "top_lines": 21,
+          "link_bindings": 2,
+          "hardware": {
+            "sv": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "v": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "rtlil": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            },
+            "gates": {
+              "flops": 90,
+              "combinational": 127,
+              "depth": 13,
+              "ready_depth": 10
+            }
+          }
+        }
+      }
+    },
+    "pipeline_N1_W65": {
+      "samples": 322,
+      "traffic": {
+        "accepted": 153,
+        "delivered": 149,
+        "reset": 2,
+        "flushed": 2,
+        "blocked": 110,
+        "replaced": 92
+      },
+      "designs": {
+        "native": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 51,
+          "bindings": 7,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "external": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held"
+          ],
+          "ir_nodes": 48,
+          "bindings": 4,
+          "top_lines": 13,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "direct": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.full",
+            "pipeline.u$gen$0.stored"
+          ],
+          "ir_nodes": 53,
+          "bindings": 5,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "function": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 57,
+          "bindings": 13,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        },
+        "grouped": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held"
+          ],
+          "ir_nodes": 57,
+          "bindings": 7,
+          "top_lines": 21,
+          "link_bindings": 2,
+          "hardware": {
+            "sv": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "v": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "rtlil": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            },
+            "gates": {
+              "flops": 66,
+              "combinational": 75,
+              "depth": 5,
+              "ready_depth": 2
+            }
+          }
+        }
+      }
+    },
+    "pipeline_N3_W129": {
+      "samples": 326,
+      "traffic": {
+        "accepted": 142,
+        "delivered": 132,
+        "reset": 4,
+        "flushed": 6,
+        "blocked": 129,
+        "replaced": 11
+      },
+      "designs": {
+        "native": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 69,
+          "bindings": 13,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "external": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u0.held",
+            "pipeline.u1.held",
+            "pipeline.u2.held"
+          ],
+          "ir_nodes": 60,
+          "bindings": 4,
+          "top_lines": 17,
+          "link_bindings": 9,
+          "hardware": {
+            "sv": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "direct": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.full",
+            "pipeline.u$gen$0.stored",
+            "pipeline.u$gen$1.full",
+            "pipeline.u$gen$1.stored",
+            "pipeline.u$gen$2.full",
+            "pipeline.u$gen$2.stored"
+          ],
+          "ir_nodes": 71,
+          "bindings": 11,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "function": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 75,
+          "bindings": 19,
+          "top_lines": 24,
+          "link_bindings": 3,
+          "hardware": {
+            "sv": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        },
+        "grouped": {
+          "definitions": 2,
+          "slots": [
+            "pipeline.u$gen$0.held",
+            "pipeline.u$gen$1.held",
+            "pipeline.u$gen$2.held"
+          ],
+          "ir_nodes": 71,
+          "bindings": 11,
+          "top_lines": 21,
+          "link_bindings": 2,
+          "hardware": {
+            "sv": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "v": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "rtlil": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            },
+            "gates": {
+              "flops": 390,
+              "combinational": 413,
+              "depth": 9,
+              "ready_depth": 6
+            }
+          }
+        }
+      }
+    }
+  },
+  "edits": {
+    "sum_tree": {
+      "excess": {
+        "code": "E_LIMIT",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "static generation exceeds 65536 iterations in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "sum_tree.xdl",
+          "line": 7
+        },
+        "secondary": null
+      },
+      "overlap": {
+        "code": "E_DUP",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "duplicate declaration of node$gen$5 in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "sum_tree.xdl",
+          "line": 8
+        },
+        "secondary": {
+          "column": 13,
+          "end_column": 17,
+          "file": "sum_tree.xdl",
+          "line": 8
+        }
+      },
+      "dynamic": {
+        "code": "E_CONST",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "expected a compile-time natural number, got signal words in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 14,
+          "end_column": 19,
+          "file": "sum_tree.xdl",
+          "line": 7
+        },
+        "secondary": null
+      },
+      "empty": {
+        "ok": true
+      },
+      "cycle": {
+        "code": "E_CYCLE",
+        "event": null,
+        "instance": "sum_tree.again",
+        "message": "recursive instance sum_tree.again -> sum_tree",
+        "params": {
+          "N": 6,
+          "W": 3
+        },
+        "primary": {
+          "column": 10,
+          "end_column": 15,
+          "file": "sum_tree.xdl",
+          "line": 13
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 16,
+          "file": "sum_tree.xdl",
+          "line": 2
+        }
+      },
+      "live": {
+        "code": "E_NAME",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "unknown or unreadable value missing in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 34,
+          "end_column": 41,
+          "file": "sum_tree.xdl",
+          "line": 7
+        },
+        "secondary": null
+      },
+      "omit_tail": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 28,
+          "expected": 35,
+          "index": 2,
+          "inputs": {
+            "words": 32767
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "total"
+        },
+        "instance": "sum_tree",
+        "message": "sample 2 phase=after signal=total expected=35 actual=28 inputs={\"words\":32767} in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 19,
+          "end_column": 23,
+          "file": "sum_tree.xdl",
+          "line": 13
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 49,
+          "file": "vectors.jsonl",
+          "line": 2
+        }
+      },
+      "swap": {
+        "ok": true
+      },
+      "neighbor": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 14,
+          "expected": 7,
+          "index": 4,
+          "inputs": {
+            "words": 7
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "total"
+        },
+        "instance": "sum_tree",
+        "message": "sample 4 phase=after signal=total expected=7 actual=14 inputs={\"words\":7} in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 19,
+          "end_column": 23,
+          "file": "sum_tree.xdl",
+          "line": 13
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 44,
+          "file": "vectors.jsonl",
+          "line": 4
+        }
+      },
+      "runtime_index": {
+        "code": "E_CONST",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "expected a compile-time natural number, got signal words in sum_tree {\"N\": 5, \"W\": 3}",
+        "params": {
+          "N": 5,
+          "W": 3
+        },
+        "primary": {
+          "column": 24,
+          "end_column": 29,
+          "file": "sum_tree.xdl",
+          "line": 13
+        },
+        "secondary": null
+      },
+      "zero_N": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "expected positive N, got 0 (default 5) in sum_tree {}",
+        "params": {
+          "N": 0,
+          "W": 3
+        },
+        "primary": {
+          "column": 17,
+          "end_column": 18,
+          "file": "sum_tree.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "zero_W": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "sum_tree",
+        "message": "expected positive W, got 0 (default 3) in sum_tree {\"N\": 5}",
+        "params": {
+          "N": 5,
+          "W": 0
+        },
+        "primary": {
+          "column": 29,
+          "end_column": 30,
+          "file": "sum_tree.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "resize": [
+        {
+          "params": {
+            "N": 5,
+            "W": 3
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 3
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 8,
+            "W": 17
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 17,
+            "W": 1
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 65
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 129
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 65
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 17,
+            "W": 1
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 8,
+            "W": 17
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 3
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "W": 3
+          },
+          "rebuilt": [
+            "sum_tree"
+          ],
+          "reused": [],
+          "plan_reused": false
+        }
+      ]
+    },
+    "crossbar": {
+      "reversed": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 82565,
+          "expected": 16513,
+          "index": 1,
+          "inputs": {
+            "indices": 0,
+            "words": 1350615297
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "picked"
+        },
+        "instance": "crossbar",
+        "message": "sample 1 phase=after signal=picked expected=16513 actual=82565 inputs={\"indices\":0,\"words\":1350615297} in crossbar {\"K\": 3, \"L\": 1, \"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 3,
+          "L": 1,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 20,
+          "end_column": 24,
+          "file": "crossbar.xdl",
+          "line": 34
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 78,
+          "file": "vectors.jsonl",
+          "line": 1
+        }
+      },
+      "alias": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 7,
+          "expected": 3,
+          "index": 12,
+          "inputs": {
+            "indices": 355,
+            "words": 1350615297
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "hit"
+        },
+        "instance": "crossbar",
+        "message": "sample 12 phase=after signal=hit expected=3 actual=7 inputs={\"indices\":355,\"words\":1350615297} in crossbar {\"K\": 3, \"L\": 1, \"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 3,
+          "L": 1,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 17,
+          "end_column": 21,
+          "file": "crossbar.xdl",
+          "line": 35
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 78,
+          "file": "vectors.jsonl",
+          "line": 12
+        }
+      },
+      "zero_N": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "crossbar",
+        "message": "expected positive N, got 0 (default 5) in crossbar {}",
+        "params": {
+          "K": 3,
+          "L": 1,
+          "M": 3,
+          "N": 0,
+          "W": 7
+        },
+        "primary": {
+          "column": 17,
+          "end_column": 18,
+          "file": "crossbar.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "zero_M": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "crossbar",
+        "message": "expected positive M, got 0 (default 3) in crossbar {\"N\": 5}",
+        "params": {
+          "K": 3,
+          "L": 1,
+          "M": 0,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 29,
+          "end_column": 30,
+          "file": "crossbar.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "zero_W": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "crossbar",
+        "message": "expected positive W, got 0 (default 7) in crossbar {\"M\": 3, \"N\": 5}",
+        "params": {
+          "K": 3,
+          "L": 1,
+          "M": 3,
+          "N": 5,
+          "W": 0
+        },
+        "primary": {
+          "column": 41,
+          "end_column": 42,
+          "file": "crossbar.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "zero_L": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "crossbar",
+        "message": "expected positive L, got 0 (default 1) in crossbar {\"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 3,
+          "L": 0,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 53,
+          "end_column": 54,
+          "file": "crossbar.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "zero_K": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "crossbar",
+        "message": "expected positive K, got 0 (default 3) in crossbar {\"L\": 1, \"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 0,
+          "L": 1,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 65,
+          "end_column": 66,
+          "file": "crossbar.xdl",
+          "line": 2
+        },
+        "secondary": null
+      },
+      "bad_L": {
+        "code": "E_CONSTRAINT",
+        "event": null,
+        "instance": "crossbar",
+        "message": "L <= 2 failed (3 <= 2) in crossbar {\"K\": 3, \"L\": 3, \"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 3,
+          "L": 3,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 3,
+          "end_column": 8,
+          "file": "crossbar.xdl",
+          "line": 7
+        },
+        "secondary": null
+      },
+      "bad_K": {
+        "code": "E_CONSTRAINT",
+        "event": null,
+        "instance": "crossbar",
+        "message": "K >= bits(N - 1) failed (2 >= 3) in crossbar {\"K\": 2, \"L\": 1, \"M\": 3, \"N\": 5, \"W\": 7}",
+        "params": {
+          "K": 2,
+          "L": 1,
+          "M": 3,
+          "N": 5,
+          "W": 7
+        },
+        "primary": {
+          "column": 16,
+          "end_column": 21,
+          "file": "crossbar.xdl",
+          "line": 7
+        },
+        "secondary": null
+      },
+      "resize": [
+        {
+          "params": {
+            "N": 5,
+            "M": 3,
+            "W": 7,
+            "L": 1,
+            "K": 3
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "M": 1,
+            "W": 1,
+            "L": 1,
+            "K": 1
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 4,
+            "M": 4,
+            "W": 7,
+            "L": 1,
+            "K": 3
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 4,
+            "M": 3,
+            "W": 5,
+            "L": 2,
+            "K": 2
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "M": 5,
+            "W": 17,
+            "L": 2,
+            "K": 2
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "M": 3,
+            "W": 7,
+            "L": 2,
+            "K": 3
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "M": 5,
+            "W": 17,
+            "L": 2,
+            "K": 2
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 4,
+            "M": 3,
+            "W": 5,
+            "L": 2,
+            "K": 2
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 4,
+            "M": 4,
+            "W": 7,
+            "L": 1,
+            "K": 3
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "M": 1,
+            "W": 1,
+            "L": 1,
+            "K": 1
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "M": 3,
+            "W": 7,
+            "L": 1,
+            "K": 3
+          },
+          "rebuilt": [
+            "crossbar"
+          ],
+          "reused": [],
+          "plan_reused": false
+        }
+      ]
+    },
+    "pipeline": {
+      "wiring": {
+        "as_written": {
+          "endpoints": 42
+        },
+        "named_order": {
+          "endpoints": 42
+        },
+        "swapped": {
+          "rejected": "pipeline.u[0].src.valid declared at slot.xdl:4:10-13, expression at pipeline.xdl:18:70-74: expected pipeline.v[0] (pipeline.xdl:10:21-22), got pipeline.back[0] (pipeline.xdl:16:24-28)",
+          "event": {
+            "actual": 1,
+            "expected": 0,
+            "index": 4,
+            "inputs": {
+              "dst_ready": 0,
+              "flush": 0,
+              "rst": 0,
+              "src_data": 3,
+              "src_valid": 1,
+              "stop": 0
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "src_ready"
+          }
+        },
+        "neighbor": {
+          "rejected": "pipeline.u[0].stop declared at slot.xdl:3:51-55, expression at pipeline.xdl:18:24-30: expected ['bit_at', 0, 'stop'], got ['bit_at', 2] (arity 1)",
+          "event": {
+            "actual": 0,
+            "expected": 1,
+            "index": 9,
+            "inputs": {
+              "dst_ready": 1,
+              "flush": 0,
+              "rst": 0,
+              "src_data": 7,
+              "src_valid": 1,
+              "stop": 4
+            },
+            "kind": "sample",
+            "phase": "before",
+            "signal": "src_ready"
+          }
+        }
+      },
+      "wrong_direction": {
+        "code": "E_PORT",
+        "event": null,
+        "instance": "pipeline.u$gen$0",
+        "message": "slot$W$8 has no input src.ready binding pipeline.u$gen$0 to slot$W$8 (slot.xdl:2:8) in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "W": 8
+        },
+        "primary": {
+          "column": 58,
+          "end_column": 67,
+          "file": "pipeline.xdl",
+          "line": 18
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "slot.xdl",
+          "line": 2
+        }
+      },
+      "duplicate": {
+        "code": "E_DUP",
+        "event": null,
+        "instance": "pipeline",
+        "message": "multiple definitions of dst.valid in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "N": 3,
+          "W": 8
+        },
+        "primary": {
+          "column": 15,
+          "end_column": 24,
+          "file": "pipeline.xdl",
+          "line": 22
+        },
+        "secondary": {
+          "column": 27,
+          "end_column": 28,
+          "file": "pipeline.xdl",
+          "line": 21
+        }
+      },
+      "unbound": {
+        "code": "E_PORT",
+        "event": null,
+        "instance": "pipeline.u$gen$0",
+        "message": "slot$W$8 has no input src binding pipeline.u$gen$0 to slot$W$8 (slot.xdl:2:8) in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "W": 8
+        },
+        "primary": {
+          "column": 41,
+          "end_column": 44,
+          "file": "pipeline.xdl",
+          "line": 18
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "slot.xdl",
+          "line": 2
+        }
+      },
+      "same_width": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 4,
+          "inputs": {
+            "dst_ready": 0,
+            "flush": 0,
+            "rst": 0,
+            "src_data": 3,
+            "src_valid": 1,
+            "stop": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "src_ready"
+        },
+        "instance": "pipeline",
+        "message": "sample 4 phase=after signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":0,\"flush\":0,\"rst\":0,\"src_data\":3,\"src_valid\":1,\"stop\":0} in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "N": 3,
+          "W": 8
+        },
+        "primary": {
+          "column": 36,
+          "end_column": 41,
+          "file": "pipeline.xdl",
+          "line": 20
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 185,
+          "file": "vectors.jsonl",
+          "line": 4
+        }
+      },
+      "wrong_stop": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 9,
+          "inputs": {
+            "dst_ready": 1,
+            "flush": 0,
+            "rst": 0,
+            "src_data": 7,
+            "src_valid": 1,
+            "stop": 4
+          },
+          "kind": "sample",
+          "phase": "before",
+          "signal": "src_ready"
+        },
+        "instance": "pipeline",
+        "message": "sample 9 phase=before signal=src_ready expected=1 actual=0 inputs={\"dst_ready\":1,\"flush\":0,\"rst\":0,\"src_data\":7,\"src_valid\":1,\"stop\":4} in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "N": 3,
+          "W": 8
+        },
+        "primary": {
+          "column": 36,
+          "end_column": 41,
+          "file": "pipeline.xdl",
+          "line": 20
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 185,
+          "file": "vectors.jsonl",
+          "line": 9
+        }
+      },
+      "priority": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 4,
+          "inputs": {
+            "dst_ready": 0,
+            "flush": 0,
+            "rst": 0,
+            "src_data": 3,
+            "src_valid": 1,
+            "stop": 0
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "src_ready"
+        },
+        "instance": "pipeline",
+        "message": "sample 4 phase=after signal=src_ready expected=0 actual=1 inputs={\"dst_ready\":0,\"flush\":0,\"rst\":0,\"src_data\":3,\"src_valid\":1,\"stop\":0} in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "N": 3,
+          "W": 8
+        },
+        "primary": {
+          "column": 36,
+          "end_column": 41,
+          "file": "pipeline.xdl",
+          "line": 20
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 185,
+          "file": "vectors.jsonl",
+          "line": 4
+        }
+      },
+      "record_order": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "pipeline.u$gen$0",
+        "message": "expected Word with matching layout, got Word at Word field 1 (data vs valid) for u$gen$0.d at slot.xdl:3:8 binding pipeline.u$gen$0 to slot$W$8 (slot.xdl:1:8) in pipeline {\"N\": 3, \"W\": 8}",
+        "params": {
+          "W": 8
+        },
+        "primary": {
+          "column": 45,
+          "end_column": 46,
+          "file": "pipeline.xdl",
+          "line": 14
+        },
+        "secondary": {
+          "column": 8,
+          "end_column": 9,
+          "file": "slot.xdl",
+          "line": 3
+        }
+      },
+      "cdc": {
+        "code": "E_CDC",
+        "event": null,
+        "instance": "domains",
+        "message": "remote belongs to tx, accessed from rx in domains {\"N\": 3}",
+        "params": {
+          "N": 3
+        },
+        "primary": {
+          "column": 39,
+          "end_column": 45,
+          "file": "domains.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "zero_N": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "pipeline",
+        "message": "expected positive N, got 0 (default 3) in pipeline {}",
+        "params": {
+          "N": 0,
+          "W": 8
+        },
+        "primary": {
+          "column": 17,
+          "end_column": 18,
+          "file": "pipeline.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "zero_W": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "pipeline",
+        "message": "expected positive W, got 0 (default 8) in pipeline {\"N\": 3}",
+        "params": {
+          "N": 3,
+          "W": 0
+        },
+        "primary": {
+          "column": 29,
+          "end_column": 30,
+          "file": "pipeline.xdl",
+          "line": 1
+        },
+        "secondary": null
+      },
+      "resize": [
+        {
+          "params": {
+            "N": 3,
+            "W": 8
+          },
+          "rebuilt": [
+            "slot$W$8",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "W": 8
+          },
+          "rebuilt": [
+            "pipeline"
+          ],
+          "reused": [
+            "slot$W$8"
+          ],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "rebuilt": [
+            "slot$W$1",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "W": 17
+          },
+          "rebuilt": [
+            "slot$W$17",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 65
+          },
+          "rebuilt": [
+            "slot$W$65",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 129
+          },
+          "rebuilt": [
+            "slot$W$129",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 65
+          },
+          "rebuilt": [
+            "slot$W$65",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "W": 17
+          },
+          "rebuilt": [
+            "slot$W$17",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "rebuilt": [
+            "slot$W$1",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 5,
+            "W": 8
+          },
+          "rebuilt": [
+            "slot$W$8",
+            "pipeline"
+          ],
+          "reused": [],
+          "plan_reused": false
+        },
+        {
+          "params": {
+            "N": 3,
+            "W": 8
+          },
+          "rebuilt": [
+            "pipeline"
+          ],
+          "reused": [
+            "slot$W$8"
+          ],
+          "plan_reused": false
+        }
+      ]
+    }
+  }
+}
