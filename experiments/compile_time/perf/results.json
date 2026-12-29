@@ -1,0 +1,658 @@
+{
+  "budget": {
+    "control_definitions": [
+      23,
+      23
+    ],
+    "distinct_leaves": 21,
+    "faults": [
+      {
+        "code": "E_LIMIT",
+        "event": null,
+        "instance": "array.unit$gen$21",
+        "message": "project compile-time evaluation budget exceeded in instance array.unit$gen$21 called from array.xdl:8:18",
+        "params": {
+          "N": 22
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "slot.xdl",
+          "line": 1
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      {
+        "code": "E_LIMIT",
+        "event": null,
+        "instance": "array.unit$gen$21",
+        "message": "project compile-time evaluation budget exceeded in instance array.unit$gen$21 called from array.xdl:9:18",
+        "params": {
+          "N": 26
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "slot.xdl",
+          "line": 1
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 9
+        }
+      }
+    ]
+  },
+  "compared": 12,
+  "direct": {
+    "bad_divisor": {
+      "diagnostic": {
+        "code": "E_DIV",
+        "event": null,
+        "instance": "array.unit$gen$1",
+        "message": "expected exact division, got 13 / 4. Use $floor_div or $ceil_div to round explicitly in partition(value=13, stride=4) called at 6:16 in groups(quantity=13) called at 1:48 in slot {\"N\": 13} at array.unit$gen$1 (array.xdl:8:18)",
+        "params": {
+          "N": 13
+        },
+        "primary": {
+          "column": 22,
+          "end_column": 23,
+          "file": "slot.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "published": false,
+        "stale": true
+      },
+      "outcome": "E_DIV",
+      "samples": 0
+    },
+    "open": {
+      "bytes": {
+        "gates": 401167,
+        "rtlil": 66251,
+        "sv": 22230,
+        "v": 31374
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "blocks.toml",
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "rebuilt"
+        },
+        "published": true,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "override": {
+      "diagnostic": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "array.unit$gen$0",
+        "message": "cannot override derived constant DELTA; pass its input parameters instead in slot {\"N\": 12} at array.unit$gen$0 (array.xdl:8:18)",
+        "params": {
+          "DELTA": 1,
+          "N": 12
+        },
+        "primary": {
+          "column": 40,
+          "end_column": 45,
+          "file": "slot.xdl",
+          "line": 1
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [],
+        "published": false,
+        "stale": false
+      },
+      "outcome": "E_PARAM",
+      "samples": 0
+    },
+    "parameter": {
+      "bytes": {
+        "gates": 401235,
+        "rtlil": 66319,
+        "sv": 22298,
+        "v": 31442
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "repair": {
+      "bytes": {
+        "gates": 401235,
+        "rtlil": 66319,
+        "sv": 22298,
+        "v": 31442
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": true,
+      "rebuilt": [],
+      "register_bits": 512,
+      "reused": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "samples": 16
+    },
+    "repeat": {
+      "bytes": {
+        "gates": 401167,
+        "rtlil": 66251,
+        "sv": 22230,
+        "v": 31374
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": true,
+      "rebuilt": [],
+      "register_bits": 512,
+      "reused": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "samples": 16
+    },
+    "restore": {
+      "bytes": {
+        "gates": 401167,
+        "rtlil": 66251,
+        "sv": 22230,
+        "v": 31374
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": true,
+        "stale": true
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "round_down": {
+      "bytes": {
+        "gates": 401235,
+        "rtlil": 66319,
+        "sv": 22298,
+        "v": 31442
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "rebuilt"
+        },
+        "published": true,
+        "stale": true
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "shift_fault": {
+      "diagnostic": {
+        "code": "E_DIV",
+        "event": null,
+        "instance": "array.unit$gen$1",
+        "message": "expected exact division, got 5 / 4. Use $floor_div or $ceil_div to round explicitly in partition(value=5, stride=4) called at 7:16 in groups(quantity=5) called at 2:48 in slot {\"N\": 5} at array.unit$gen$1 (array.xdl:8:18)",
+        "params": {
+          "N": 5
+        },
+        "primary": {
+          "column": 22,
+          "end_column": 23,
+          "file": "slot.xdl",
+          "line": 10
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "published": false,
+        "stale": true
+      },
+      "outcome": "E_DIV",
+      "samples": 0
+    }
+  },
+  "original": {
+    "bad_divisor": {
+      "diagnostic": {
+        "code": "E_DIV",
+        "event": null,
+        "instance": "array.unit$gen$1",
+        "message": "expected exact division, got 13 / 4. Use $floor_div or $ceil_div to round explicitly in slot {\"N\": 13} at array.unit$gen$1 (array.xdl:8:18)",
+        "params": {
+          "N": 13
+        },
+        "primary": {
+          "column": 21,
+          "end_column": 22,
+          "file": "slot.xdl",
+          "line": 5
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "published": false,
+        "stale": true
+      },
+      "outcome": "E_DIV",
+      "samples": 0
+    },
+    "open": {
+      "bytes": {
+        "gates": 400583,
+        "rtlil": 66203,
+        "sv": 22210,
+        "v": 31350
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "blocks.toml",
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "rebuilt"
+        },
+        "published": true,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "override": {
+      "diagnostic": {
+        "code": "E_PARAM",
+        "event": null,
+        "instance": "array.unit$gen$0",
+        "message": "unknown parameter DELTA in slot {\"N\": 12} at array.unit$gen$0 (array.xdl:8:18)",
+        "params": {
+          "DELTA": 1,
+          "N": 12
+        },
+        "primary": {
+          "column": 8,
+          "end_column": 12,
+          "file": "slot.xdl",
+          "line": 1
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [],
+        "published": false,
+        "stale": false
+      },
+      "outcome": "E_PARAM",
+      "samples": 0
+    },
+    "parameter": {
+      "bytes": {
+        "gates": 400651,
+        "rtlil": 66271,
+        "sv": 22278,
+        "v": 31418
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "repair": {
+      "bytes": {
+        "gates": 400651,
+        "rtlil": 66271,
+        "sv": 22278,
+        "v": 31418
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": true,
+      "rebuilt": [],
+      "register_bits": 512,
+      "reused": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "samples": 16
+    },
+    "repeat": {
+      "bytes": {
+        "gates": 400583,
+        "rtlil": 66203,
+        "sv": 22210,
+        "v": 31350
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": false,
+        "stale": false
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": true,
+      "rebuilt": [],
+      "register_bits": 512,
+      "reused": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "samples": 16
+    },
+    "restore": {
+      "bytes": {
+        "gates": 400583,
+        "rtlil": 66203,
+        "sv": 22210,
+        "v": 31350
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "reused",
+          "blocks": "reused"
+        },
+        "published": true,
+        "stale": true
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$4",
+        "slot$N$5",
+        "slot$N$6",
+        "slot$N$7"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "round_down": {
+      "bytes": {
+        "gates": 400651,
+        "rtlil": 66271,
+        "sv": 22278,
+        "v": 31418
+      },
+      "children": 64,
+      "definitions": 5,
+      "files": 2,
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "packages": {
+          "@root": "rebuilt",
+          "blocks": "rebuilt"
+        },
+        "published": true,
+        "stale": true
+      },
+      "memory_bits": 0,
+      "outcome": "ok",
+      "plan_reused": false,
+      "rebuilt": [
+        "array",
+        "slot$N$12",
+        "slot$N$13",
+        "slot$N$14",
+        "slot$N$15"
+      ],
+      "register_bits": 512,
+      "reused": [],
+      "samples": 16
+    },
+    "shift_fault": {
+      "diagnostic": {
+        "code": "E_DIV",
+        "event": null,
+        "instance": "array.unit$gen$1",
+        "message": "expected exact division, got 5 / 4. Use $floor_div or $ceil_div to round explicitly in slot {\"N\": 5} at array.unit$gen$1 (array.xdl:8:18)",
+        "params": {
+          "N": 5
+        },
+        "primary": {
+          "column": 21,
+          "end_column": 22,
+          "file": "slot.xdl",
+          "line": 6
+        },
+        "secondary": {
+          "column": 18,
+          "end_column": 22,
+          "file": "array.xdl",
+          "line": 8
+        }
+      },
+      "lock": {
+        "changed": [
+          "slot.xdl"
+        ],
+        "published": false,
+        "stale": true
+      },
+      "outcome": "E_DIV",
+      "samples": 0
+    }
+  }
+}
