@@ -1,0 +1,99 @@
+{
+  "cases": {
+    "errors": {
+      ".": ".: Is a directory (os error 21)\n",
+      "/dev/full": "/dev/full: No space left on device (os error 28)\n",
+      "Big.xdl/new": "Big.xdl:1:74: E_TARGET: RTLIL product expansion exceeds 1048576 bits per definition (end column 78)\n",
+      "Big.xdl/output": "Big.xdl:1:74: E_TARGET: RTLIL product expansion exceeds 1048576 bits per definition (end column 78)\n",
+      "Big.xdl/stdout": "Big.xdl:1:74: E_TARGET: RTLIL product expansion exceeds 1048576 bits per definition (end column 78)\n",
+      "Edge.xdl/new": "Edge.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)\n",
+      "Edge.xdl/output": "Edge.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)\n",
+      "Edge.xdl/stdout": "Edge.xdl:4:10: E_TARGET: dual-edge update requires --sim-rtl (behavioral simulation only) (end column 14)\n",
+      "Top.xdl": "output would overwrite input Top.xdl\n",
+      "alias": "output would overwrite input 层\"\\路\t存.xdl\n",
+      "dangling": "dangling: File exists (os error 17)\n",
+      "device": "E_SELECT: --device requires --extension and a v, sv, binding, --sim or --events request\n",
+      "mirror": "output would overwrite input data.hex\n",
+      "stdout": "No space left on device (os error 28)\n"
+    },
+    "modes": {
+      "comments": {
+        "bytes": 134247,
+        "rows": {
+          "gates": {
+            "cells": 193,
+            "wires": 172
+          },
+          "rtlil": {
+            "cells": 10,
+            "wires": 9
+          }
+        },
+        "sha256": "274734a559ef9fdd72ea3c2c135086363761c70f2f965d7df8c30c3b000f13b1",
+        "words": [
+          {
+            "line": 202,
+            "name": "xdl$cells$0"
+          },
+          {
+            "line": 386,
+            "name": "xdl$cells$1"
+          },
+          {
+            "line": 570,
+            "name": "xdl$cells$2"
+          },
+          {
+            "line": 754,
+            "name": "xdl$cells$3"
+          },
+          {
+            "line": 938,
+            "name": "xdl$cells$4"
+          }
+        ]
+      },
+      "plain": {
+        "bytes": 134164,
+        "rows": {
+          "gates": {
+            "cells": 193,
+            "wires": 172
+          },
+          "rtlil": {
+            "cells": 10,
+            "wires": 9
+          }
+        },
+        "sha256": "446889747c92d2e35662c50468ef04a001062c356699fc599caf12627441233f",
+        "words": [
+          {
+            "line": 147,
+            "name": "xdl$cells$0"
+          },
+          {
+            "line": 292,
+            "name": "xdl$cells$1"
+          },
+          {
+            "line": 437,
+            "name": "xdl$cells$2"
+          },
+          {
+            "line": 582,
+            "name": "xdl$cells$3"
+          },
+          {
+            "line": 727,
+            "name": "xdl$cells$4"
+          }
+        ]
+      }
+    },
+    "sessions": {
+      "session": "ce29c5235399dd210921d194d8523fb110d20f95bbbafff446afad86d54f982a",
+      "session-v1": "3deda1a22807e2a2910d4aad6bde52d6dfbea5fe6c7358d61a84f0ae01de60c1"
+    }
+  },
+  "program": "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
+}
