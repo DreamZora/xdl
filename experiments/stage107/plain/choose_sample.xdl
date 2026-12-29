@@ -1,0 +1,7 @@
+module choose_sample(
+    in take_b: bit, in a: Sample, in b: Sample, out chosen: Sample
+) {
+    struct Sample { value: uint[3], alarm: bit }
+    let item: Sample = take_b ? b : a
+    drive chosen = item
+}

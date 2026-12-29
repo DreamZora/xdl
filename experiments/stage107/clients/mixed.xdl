@@ -1,0 +1,27 @@
+module mixed(
+    in clk: clock, in rst: bit, in valid: bit, in ready: bit, in flip: bit,
+    in tag_a: Labels, in tag_b: Labels, in op_a: Opcode, in op_b: Opcode,
+    in num_a: uint[2], in num_b: uint[2],
+    out available: bit, out pending: bit, out count: uint[2],
+    out tag: Labels, out op: Opcode, out num: uint[2]
+) {
+    struct Labels { group: bit, lane: bit }
+    enum Opcode { Hold, Arm, Run }
+
+    sync rising(clk) reset high(rst) {
+        inst ta = choose_labels(take_b = flip, a = tag_a, b = tag_b)
+        inst co = choose_opcode(take_b = flip, a = op_a, b = op_b)
+        inst ix = choose_u2(take_b = flip, a = num_a, b = num_b)
+
+        inst tags = buffer_labels(clk = clk, rst = rst, valid_in = valid, ready_out = ready, data_in = ta.chosen)
+        inst cmds = buffer_opcode(clk = clk, rst = rst, valid_in = valid, ready_out = ready, data_in = co.chosen)
+        inst nums = buffer_u2(clk = clk, rst = rst, valid_in = valid, ready_out = ready, data_in = ix.chosen)
+
+        drive available = tags.ready_in & cmds.ready_in & nums.ready_in
+        drive pending = tags.valid_out & cmds.valid_out & nums.valid_out
+        drive count = tags.used
+        drive tag = tags.data_out
+        drive op = cmds.data_out
+        drive num = nums.data_out
+    }
+}

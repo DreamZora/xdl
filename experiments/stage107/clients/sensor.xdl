@@ -1,0 +1,14 @@
+// Prefer the healthy sensor. Use the configured priority if health matches.
+module sensor(
+    in primary: Sample, in spare: Sample, in prefer_spare: bit,
+    out reading: uint[$packed_width(Sample)], out usable: bit, out level: uint[3]
+) {
+    struct Sample { value: uint[3], alarm: bit }
+    let healthy_b = primary.alarm & !spare.alarm
+    let tie = primary.alarm == spare.alarm
+    inst pick = choose_sample(take_b = healthy_b | (tie & prefer_spare), a = primary, b = spare)
+    let chosen = pick.chosen
+    drive reading = pack(chosen)
+    drive usable = !chosen.alarm
+    drive level = chosen.alarm ? 0 : chosen.value
+}

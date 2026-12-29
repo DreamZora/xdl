@@ -1,0 +1,32 @@
+// Decode the offered transfer. Ignore run and error during synchronous reset.
+module dispatch(
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in cmd_a: Opcode, in take_a: bit,
+    in valid_b: bit, in cmd_b: Opcode, in take_b: bit,
+    out ready_a: bit, out pending_a: bit, out code_a: uint[$packed_width(Opcode)],
+    out count_a: uint[2], out run_a: bit, out error_a: bit,
+    out ready_b: bit, out pending_b: bit, out code_b: uint[$packed_width(Opcode)],
+    out count_b: uint[2], out run_b: bit, out error_b: bit
+) {
+    enum Opcode { Hold, Arm, Run }
+
+    sync rising(clk) reset high(rst) {
+        inst left = buffer_opcode(clk = clk, rst = rst, valid_in = valid_a, data_in = cmd_a, ready_out = take_a)
+        inst right = buffer_opcode(clk = clk, rst = rst, valid_in = valid_b, data_in = cmd_b, ready_out = take_b)
+        let issue_a = left.valid_out & take_a
+        let issue_b = right.valid_out & take_b
+
+        drive ready_a = left.ready_in
+        drive pending_a = left.valid_out
+        drive code_a = pack(left.data_out)
+        drive count_a = left.used
+        drive run_a = issue_a & (left.data_out == Opcode.Run)
+        drive error_a = issue_a & !enum_valid(left.data_out)
+        drive ready_b = right.ready_in
+        drive pending_b = right.valid_out
+        drive code_b = pack(right.data_out)
+        drive count_b = right.used
+        drive run_b = issue_b & (right.data_out == Opcode.Run)
+        drive error_b = issue_b & !enum_valid(right.data_out)
+    }
+}

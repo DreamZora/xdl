@@ -1,0 +1,646 @@
+{
+  "dispatch": {
+    "bound": {
+      "costs": {
+        "gates": {
+          "combinational": 58,
+          "depth": 8,
+          "flops": 12
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        }
+      },
+      "observations": 3065,
+      "paths": {
+        "dispatch": "dispatch",
+        "dispatch.left": "buffer_opcode",
+        "dispatch.right": "buffer_opcode"
+      },
+      "reused": [
+        "buffer_opcode",
+        "dispatch"
+      ],
+      "steps": 1533
+    },
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 58,
+          "depth": 8,
+          "flops": 12
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        }
+      },
+      "observations": 3065,
+      "paths": {
+        "dispatch": "dispatch",
+        "dispatch.left": "buffer_opcode",
+        "dispatch.right": "buffer_opcode"
+      },
+      "reused": [
+        "buffer_opcode",
+        "dispatch"
+      ],
+      "steps": 1533
+    },
+    "faults": {
+      "both_codes": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 33,
+          "inputs": {
+            "cmd_a": 0,
+            "cmd_b": 0,
+            "rst": 0,
+            "take_a": 1,
+            "take_b": 1,
+            "valid_a": 0,
+            "valid_b": 0
+          },
+          "kind": "sample",
+          "phase": "before",
+          "signal": "run_a"
+        },
+        "instance": "dispatch",
+        "message": "sample 33 phase=before signal=run_a expected=0 actual=1 inputs={\"cmd_a\":0,\"cmd_b\":0,\"rst\":0,\"take_a\":1,\"take_b\":1,\"valid_a\":0,\"valid_b\":0} in dispatch {}",
+        "params": {},
+        "primary": {
+          "column": 31,
+          "end_column": 32,
+          "file": "dispatch.xdl",
+          "line": 23
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 457,
+          "file": "sim.jsonl",
+          "line": 33
+        }
+      },
+      "one_code": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "dispatch.left",
+        "message": "expected Opcode with matching layout, got Opcode at Opcode code 1 (Run vs Arm) for left.data_in at buffer_opcode.xdl:2:54 binding dispatch.left to buffer_opcode (buffer_opcode.xdl:1:8) in dispatch {}",
+        "params": {},
+        "primary": {
+          "column": 87,
+          "end_column": 92,
+          "file": "dispatch.xdl",
+          "line": 14
+        },
+        "secondary": {
+          "column": 54,
+          "end_column": 61,
+          "file": "buffer_opcode.xdl",
+          "line": 2
+        }
+      },
+      "same_type": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 3,
+          "expected": 0,
+          "index": 18,
+          "inputs": {
+            "cmd_a": 0,
+            "cmd_b": 3,
+            "rst": 0,
+            "take_a": 0,
+            "take_b": 1,
+            "valid_a": 1,
+            "valid_b": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "code_a"
+        },
+        "instance": "dispatch",
+        "message": "sample 18 phase=after signal=code_a expected=0 actual=3 inputs={\"cmd_a\":0,\"cmd_b\":3,\"rst\":0,\"take_a\":0,\"take_b\":1,\"valid_a\":1,\"valid_b\":1} in dispatch {}",
+        "params": {},
+        "primary": {
+          "column": 34,
+          "end_column": 42,
+          "file": "dispatch.xdl",
+          "line": 21
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 457,
+          "file": "sim.jsonl",
+          "line": 18
+        }
+      }
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 58,
+          "depth": 8,
+          "flops": 12
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 8,
+          "flops": 12
+        }
+      },
+      "observations": 3065,
+      "paths": {
+        "dispatch": "dispatch",
+        "dispatch.left": "buffer_opcode",
+        "dispatch.right": "buffer_opcode"
+      },
+      "reused": [
+        "buffer_opcode",
+        "dispatch"
+      ],
+      "steps": 1533
+    },
+    "traffic": {
+      "a": {
+        "accepted": 570,
+        "cancelled": 42,
+        "delivered": 528,
+        "full_replace": 128,
+        "invalid_code": 132
+      },
+      "b": {
+        "accepted": 549,
+        "cancelled": 21,
+        "delivered": 528,
+        "full_replace": 128,
+        "invalid_code": 132
+      }
+    }
+  },
+  "mixed": {
+    "costs": {
+      "gates": {
+        "combinational": 71,
+        "depth": 8,
+        "flops": 18
+      },
+      "rtlil": {
+        "combinational": 71,
+        "depth": 8,
+        "flops": 18
+      },
+      "sv": {
+        "combinational": 71,
+        "depth": 8,
+        "flops": 18
+      },
+      "v": {
+        "combinational": 71,
+        "depth": 8,
+        "flops": 18
+      }
+    },
+    "edits": {
+      "edit_selected": {
+        "plan_reused": false,
+        "rebuilt": [
+          "choose_opcode",
+          "buffer_opcode",
+          "mixed"
+        ],
+        "reused": [
+          "choose_labels",
+          "choose_u2",
+          "buffer_labels",
+          "buffer_u2"
+        ]
+      },
+      "edit_unused": {
+        "plan_reused": true,
+        "rebuilt": [],
+        "reused": [
+          "choose_labels",
+          "choose_opcode",
+          "choose_u2",
+          "buffer_labels",
+          "buffer_opcode",
+          "buffer_u2",
+          "mixed"
+        ]
+      },
+      "erased": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 3,
+          "expected": 2,
+          "index": 11,
+          "inputs": {
+            "flip": 1,
+            "num_a": 1,
+            "num_b": 2,
+            "op_a": 0,
+            "op_b": 3,
+            "ready": 0,
+            "rst": 0,
+            "tag_a": 0,
+            "tag_b": 3,
+            "valid": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "num"
+        },
+        "instance": "mixed",
+        "message": "sample 11 phase=after signal=num expected=2 actual=3 inputs={\"flip\":1,\"num_a\":1,\"num_b\":2,\"op_a\":0,\"op_b\":3,\"ready\":0,\"rst\":0,\"tag_a\":0,\"tag_b\":3,\"valid\":1} in mixed {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 34,
+          "file": "mixed.xdl",
+          "line": 25
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 294,
+          "file": "sim.jsonl",
+          "line": 11
+        }
+      },
+      "wrong_ix": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "mixed.cmds",
+        "message": "expected Opcode instead of a raw value for cmds.data_in at buffer_opcode.xdl:2:54 binding mixed.cmds to buffer_opcode (buffer_opcode.xdl:1:8) in mixed {}",
+        "params": {},
+        "primary": {
+          "column": 107,
+          "end_column": 113,
+          "file": "mixed.xdl",
+          "line": 17
+        },
+        "secondary": {
+          "column": 54,
+          "end_column": 61,
+          "file": "buffer_opcode.xdl",
+          "line": 2
+        }
+      },
+      "wrong_ta": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "mixed.cmds",
+        "message": "expected Opcode with matching layout, got Labels for cmds.data_in at buffer_opcode.xdl:2:54 binding mixed.cmds to buffer_opcode (buffer_opcode.xdl:1:8) in mixed {}",
+        "params": {},
+        "primary": {
+          "column": 107,
+          "end_column": 113,
+          "file": "mixed.xdl",
+          "line": 17
+        },
+        "secondary": {
+          "column": 54,
+          "end_column": 61,
+          "file": "buffer_opcode.xdl",
+          "line": 2
+        }
+      }
+    },
+    "observations": 1151,
+    "paths": {
+      "mixed": "mixed",
+      "mixed.cmds": "buffer_opcode",
+      "mixed.co": "choose_opcode",
+      "mixed.ix": "choose_u2",
+      "mixed.nums": "buffer_u2",
+      "mixed.ta": "choose_labels",
+      "mixed.tags": "buffer_labels"
+    },
+    "reused": [
+      "choose_labels",
+      "choose_opcode",
+      "choose_u2",
+      "buffer_labels",
+      "buffer_opcode",
+      "buffer_u2",
+      "mixed"
+    ],
+    "steps": 576
+  },
+  "sensor": {
+    "bound": {
+      "costs": {
+        "gates": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 512,
+      "paths": {
+        "sensor": "sensor",
+        "sensor.pick": "choose_sample"
+      },
+      "reused": [
+        "choose_sample",
+        "sensor"
+      ],
+      "steps": 512
+    },
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 512,
+      "paths": {
+        "sensor": "sensor",
+        "sensor.pick": "choose_sample"
+      },
+      "reused": [
+        "choose_sample",
+        "sensor"
+      ],
+      "steps": 512
+    },
+    "faults": {
+      "both_orders": {
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 4,
+          "inputs": {
+            "prefer_spare": 1,
+            "primary": 0,
+            "spare": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "reading"
+        },
+        "instance": "sensor",
+        "message": "sample 4 phase=after signal=reading expected=0 actual=1 inputs={\"prefer_spare\":1,\"primary\":0,\"spare\":1} in sensor {}",
+        "params": {},
+        "primary": {
+          "column": 26,
+          "end_column": 32,
+          "file": "sensor.xdl",
+          "line": 11
+        },
+        "secondary": {
+          "column": 1,
+          "end_column": 109,
+          "file": "sim.jsonl",
+          "line": 4
+        }
+      },
+      "one_order": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "sensor.pick",
+        "message": "expected Sample with matching layout, got Sample at Sample field 1 (alarm vs value) for pick.a at choose_sample.xdl:2:24 binding sensor.pick to choose_sample (choose_sample.xdl:1:8) in sensor {}",
+        "params": {},
+        "primary": {
+          "column": 78,
+          "end_column": 85,
+          "file": "sensor.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "choose_sample.xdl",
+          "line": 2
+        }
+      },
+      "width_one_side": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "sensor.pick",
+        "message": "expected Sample with matching layout, got Sample at Sample.value (uint[4] vs uint[3]) for pick.a at choose_sample.xdl:2:24 binding sensor.pick to choose_sample (choose_sample.xdl:1:8) in sensor {}",
+        "params": {},
+        "primary": {
+          "column": 78,
+          "end_column": 85,
+          "file": "sensor.xdl",
+          "line": 9
+        },
+        "secondary": {
+          "column": 24,
+          "end_column": 25,
+          "file": "choose_sample.xdl",
+          "line": 2
+        }
+      }
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 14,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 512,
+      "paths": {
+        "sensor": "sensor",
+        "sensor.pick": "choose_sample"
+      },
+      "reused": [
+        "choose_sample",
+        "sensor"
+      ],
+      "steps": 512
+    }
+  },
+  "wider": {
+    "bound": {
+      "costs": {
+        "gates": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 2048,
+      "rebuilt": [
+        "choose_sample",
+        "sensor"
+      ],
+      "steps": 2048
+    },
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 2048,
+      "rebuilt": [
+        "choose_sample",
+        "sensor"
+      ],
+      "stale_width": {
+        "code": "E_TYPE",
+        "event": null,
+        "instance": "sensor",
+        "message": "expected Uint(4), got Uint(5) in sensor {}",
+        "params": {},
+        "primary": {
+          "column": 21,
+          "end_column": 25,
+          "file": "sensor.xdl",
+          "line": 11
+        },
+        "secondary": null
+      },
+      "steps": 2048
+    },
+    "query": {
+      "costs": {
+        "gates": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 16,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "observations": 2048,
+      "rebuilt": [
+        "choose_sample",
+        "sensor"
+      ],
+      "steps": 2048
+    }
+  }
+}
