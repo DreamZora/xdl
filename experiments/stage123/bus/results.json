@@ -1,0 +1,133 @@
+{
+  "apb": {
+    "samples": 178,
+    "apb": {
+      "setups": 51,
+      "reads": 27,
+      "writes": 23,
+      "errors": 8,
+      "stalls": 73,
+      "longest_stall": 3,
+      "cancelled": 1
+    },
+    "masks": 16,
+    "hardware": {
+      "v": {
+        "flops": 32,
+        "combinational": 266,
+        "depth": 16
+      },
+      "sv": {
+        "flops": 32,
+        "combinational": 266,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 32,
+        "combinational": 266,
+        "depth": 16
+      },
+      "gates": {
+        "flops": 32,
+        "combinational": 266,
+        "depth": 16
+      }
+    },
+    "faults": {
+      "setup": "E_MISMATCH: sample 3 phase=before signal=pready expected=0 actual=1",
+      "mask": "E_MISMATCH: sample 16 phase=after signal=q_pending expected=3841 actual=1"
+    }
+  },
+  "axi_lite": {
+    "samples": 464,
+    "apb": {
+      "setups": 52,
+      "reads": 27,
+      "writes": 24,
+      "errors": 8,
+      "stalls": 73,
+      "longest_stall": 3,
+      "cancelled": 1
+    },
+    "masks": 16,
+    "axi": {
+      "samples": 464,
+      "resets": 3,
+      "cancelled": {
+        "read": 0,
+        "write": 2
+      },
+      "handshakes": {
+        "aw": 25,
+        "w": 26,
+        "b": 24,
+        "ar": 27,
+        "r": 27
+      },
+      "stalls": {
+        "aw": 0,
+        "w": 0,
+        "b": 46,
+        "ar": 0,
+        "r": 52
+      },
+      "longest_stall": {
+        "aw": 0,
+        "w": 0,
+        "b": 2,
+        "ar": 0,
+        "r": 2
+      },
+      "responses": {
+        "b": {
+          "00": 19,
+          "01": 0,
+          "10": 5,
+          "11": 0
+        },
+        "r": {
+          "00": 24,
+          "01": 0,
+          "10": 3,
+          "11": 0
+        }
+      },
+      "first_valid_order": {
+        "aw_first": 7,
+        "w_first": 8,
+        "together": 10
+      },
+      "handshake_order": {
+        "aw_first": 7,
+        "w_first": 8,
+        "together": 10
+      }
+    },
+    "hardware": {
+      "v": {
+        "flops": 231,
+        "combinational": 458,
+        "depth": 19
+      },
+      "sv": {
+        "flops": 231,
+        "combinational": 458,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 229,
+        "combinational": 447,
+        "depth": 22
+      },
+      "gates": {
+        "flops": 229,
+        "combinational": 447,
+        "depth": 22
+      }
+    },
+    "faults": {
+      "setup": "E_MISMATCH: sample 5 phase=before signal=pready expected=0 actual=1",
+      "mask": "E_MISMATCH: sample 33 phase=after signal=q_pending expected=3841 actual=1"
+    }
+  }
+}
