@@ -1,0 +1,38 @@
+// Two registered readers but only one write on each rising edge.
+// A blocked writer must hold its complete request until granted or reset.
+module arbitrated[D: pos = 256, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit @local,
+    in re: uint[2] @local, in we: uint[2] @local,
+    in addr: uint[2 * A] @local, in data: uint[32] @local, in mask: uint[4] @local,
+    out grant: uint[2] @local, out collision: bit @local, out q: uint[32] @local
+) {
+    domain local = rising(clk) reset none
+    sync local {
+        reg prefer_b: bit
+        reg valid: uint[2]
+        ram a: uint[16] depth D
+        ram b: uint[16] depth D
+        for i in 2 {
+            let index[i] = slice(addr, (i + 1) * A - 1, i * A)
+            let lanes[i] = slice(mask, 2 * i + 1, 2 * i)
+            let request[i] = !rst & bit_at(we, i) & (index[i] <= D - 1) & !(lanes[i] == 0)
+        }
+        let take_b = request[1] & (!request[0] | prefer_b)
+        let take_a = request[0] & !take_b
+        let chosen = take_b ? lanes[1] : lanes[0]
+        let bits = cat(repeat(bit_at(chosen, 1), 8), repeat(bit_at(chosen, 0), 8))
+        let waddr = take_b ? index[1] : index[0]
+        let wdata = take_b ? slice(data, 31, 16) : slice(data, 15, 0)
+        port a0 = read_old(a, index[0], !rst & bit_at(re, 0))
+        port b0 = read_old(b, index[1], !rst & bit_at(re, 1))
+        let result_a = bit_at(valid, 0) ? a0 : 0
+        let result_b = bit_at(valid, 1) ? b0 : 0
+        write a(waddr, wdata, take_a | take_b, bits)
+        write b(waddr, wdata, take_a | take_b, bits)
+        next prefer_b = rst ? 0 : (take_a ? 1 : (take_b ? 0 : prefer_b))
+        next valid = rst ? 0 : (valid | re)
+        drive grant = cat(take_b, take_a)
+        drive collision = request[0] & request[1] & (index[0] == index[1]) & !((lanes[0] & lanes[1]) == 0)
+        drive q = cat(result_b, result_a)
+    }
+}

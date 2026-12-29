@@ -1,0 +1,110 @@
+{
+  "formats": {
+    "gates": {
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_LUT4": 8056
+      },
+      "mapped": {
+        "before_reset": "0000000000000000",
+        "checked": 3147
+      },
+      "raw": {
+        "before_reset": "xxxxxxxxxxxxxxxx",
+        "checked": 3147
+      }
+    },
+    "rtlil": {
+      "cells": {
+        "SB_DFFESR": 1,
+        "SB_LUT4": 36,
+        "SB_RAM40_4K": 1
+      },
+      "mapped": {
+        "before_reset": "0000000000000000",
+        "checked": 3147
+      },
+      "raw": {
+        "before_reset": "xxxxxxxxxxxxxxxx",
+        "checked": 3147
+      }
+    },
+    "sv": {
+      "cells": {
+        "SB_DFFESR": 1,
+        "SB_LUT4": 36,
+        "SB_RAM40_4K": 1
+      },
+      "mapped": {
+        "before_reset": "0000000000000000",
+        "checked": 3147
+      },
+      "raw": {
+        "before_reset": "xxxxxxxxxxxxxxxx",
+        "checked": 3147
+      }
+    },
+    "v": {
+      "cells": {
+        "SB_DFFESR": 1,
+        "SB_LUT4": 36,
+        "SB_RAM40_4K": 1
+      },
+      "mapped": {
+        "before_reset": "0000000000000000",
+        "checked": 3147
+      },
+      "raw": {
+        "before_reset": "xxxxxxxxxxxxxxxx",
+        "checked": 3147
+      }
+    }
+  },
+  "placement": {
+    "gates": {
+      "available_lc": 7680,
+      "required_lc": 12154
+    },
+    "rtlil": {
+      "cells": {
+        "ICESTORM_LC": 39,
+        "ICESTORM_RAM": 1,
+        "SB_GB": 2,
+        "SB_IO": 55
+      },
+      "clock_fault": {
+        "actual": "0000000000000000",
+        "event": 1028,
+        "expected": 60856
+      },
+      "fmax": {},
+      "observations": {
+        "before_reset": "0000000000000000",
+        "checked": 3147
+      },
+      "readback": {
+        "before_reset": "0000000000000000",
+        "checked": 3147,
+        "tile_reads": 1046,
+        "tile_writes": 1041
+      },
+      "reported_paths_ns": {
+        "<async> -> posedge rc$SB_IO_IN_$glb_clk": 3.328,
+        "<async> -> posedge wc$SB_IO_IN_$glb_clk": 6.235,
+        "posedge rc$SB_IO_IN_$glb_clk -> <async>": 6.899
+      },
+      "site": "X8/Y27/ram"
+    }
+  },
+  "stimulus": {
+    "events": 3148,
+    "held_reads": 16,
+    "parallel": 512,
+    "partial": 528,
+    "read_edges": 1062,
+    "reads": 1044,
+    "write_edges": 1045,
+    "writes": 1041
+  }
+}

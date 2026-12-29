@@ -1,0 +1,181 @@
+{
+  "arbitrated": {
+    "chip": {
+      "at_reset": 4,
+      "observations": 2857,
+      "writes": {
+        "a": 1154,
+        "b": 1154
+      }
+    },
+    "clock_MHz": 229.095,
+    "counts": {
+      "bytes": 1540,
+      "cycles": 1429,
+      "empty_mask": 128,
+      "hold_0": 785,
+      "hold_1": 785,
+      "overlap": 56,
+      "partial_unknown": 0,
+      "reads": 1282,
+      "retries": 529,
+      "split_word": 0,
+      "two_writes": 0,
+      "writes_0": 577,
+      "writes_1": 577
+    },
+    "critical_ns": {
+      "input": 7.63,
+      "internal": 4.365,
+      "output": 7.067
+    },
+    "mapped": {
+      "SB_DFF": 24,
+      "SB_DFFE": 36,
+      "SB_DFFESR": 1,
+      "SB_DFFSR": 4,
+      "SB_LUT4": 93,
+      "SB_RAM40_4K": 2
+    },
+    "routed": {
+      "ICESTORM_LC": 128,
+      "ICESTORM_RAM": 2,
+      "SB_GB": 3,
+      "SB_IO": 93
+    },
+    "sites": {
+      "a": "X8/Y15/ram",
+      "b": "X8/Y13/ram"
+    },
+    "small": {
+      "counts": {
+        "bytes": 1547,
+        "cycles": 1361,
+        "empty_mask": 512,
+        "hold_0": 838,
+        "hold_1": 837,
+        "overlap": 84,
+        "partial_unknown": 6,
+        "reads": 1043,
+        "retries": 325,
+        "split_word": 0,
+        "two_writes": 0,
+        "writes_0": 581,
+        "writes_1": 577
+      },
+      "generic": {
+        "gates": {
+          "combinational": 202,
+          "depth": 15,
+          "flops": 83
+        },
+        "rtlil": {
+          "combinational": 171,
+          "depth": 14,
+          "flops": 83
+        },
+        "sv": {
+          "combinational": 171,
+          "depth": 14,
+          "flops": 83
+        },
+        "v": {
+          "combinational": 171,
+          "depth": 14,
+          "flops": 83
+        }
+      }
+    }
+  },
+  "dual_port": {
+    "chip": {
+      "at_reset": 8,
+      "observations": 2023,
+      "writes": {
+        "aa": 577,
+        "ab": 577,
+        "ba": 577,
+        "bb": 577
+      }
+    },
+    "clock_MHz": 105.742,
+    "counts": {
+      "bytes": 1540,
+      "cycles": 1012,
+      "empty_mask": 128,
+      "hold_0": 368,
+      "hold_1": 368,
+      "overlap": 56,
+      "partial_unknown": 0,
+      "reads": 1282,
+      "retries": 112,
+      "split_word": 272,
+      "two_writes": 473,
+      "writes_0": 577,
+      "writes_1": 577
+    },
+    "critical_ns": {
+      "input": 13.28,
+      "internal": 9.457,
+      "output": 8.236
+    },
+    "mapped": {
+      "SB_DFF": 560,
+      "SB_DFFE": 76,
+      "SB_DFFSR": 6,
+      "SB_LUT4": 2375,
+      "SB_RAM40_4K": 4
+    },
+    "routed": {
+      "ICESTORM_LC": 2493,
+      "ICESTORM_RAM": 4,
+      "SB_GB": 3,
+      "SB_IO": 93
+    },
+    "sites": {
+      "aa": "X25/Y9/ram",
+      "ab": "X25/Y7/ram",
+      "ba": "X25/Y5/ram",
+      "bb": "X25/Y3/ram"
+    },
+    "small": {
+      "counts": {
+        "bytes": 1547,
+        "cycles": 1204,
+        "empty_mask": 512,
+        "hold_0": 681,
+        "hold_1": 680,
+        "overlap": 84,
+        "partial_unknown": 6,
+        "reads": 1043,
+        "retries": 168,
+        "split_word": 24,
+        "two_writes": 241,
+        "writes_0": 581,
+        "writes_1": 577
+      },
+      "generic": {
+        "gates": {
+          "combinational": 372,
+          "depth": 16,
+          "flops": 172
+        },
+        "rtlil": {
+          "combinational": 308,
+          "depth": 15,
+          "flops": 172
+        },
+        "sv": {
+          "combinational": 308,
+          "depth": 15,
+          "flops": 172
+        },
+        "v": {
+          "combinational": 308,
+          "depth": 15,
+          "flops": 172
+        }
+      }
+    }
+  }
+}
