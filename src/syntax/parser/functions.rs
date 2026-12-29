@@ -55,27 +55,70 @@ impl Parser<'_> {
     // A list is not an ordinary scalar operand. Keep the element expressions
     // intact so layout dependencies and per-specialization errors retain spans.
     pub(super) fn const_initializer(&mut self) -> Result<Expr> {
+        use crate::syntax::{list_transform, LIST_LIMIT, LIST_LITERAL, ROW_LITERAL, TABLE_LITERAL};
+
         let at = self.here().at;
+        if list_transform(self.here().text) {
+            let op = self.take();
+            self.need("(")?;
+            let input = self.expr()?;
+            self.need(",")?;
+            let transform = self.expr()?;
+            self.need(")")?;
+            return Ok(Expr {
+                at,
+                kind: ExprKind::Call(op.text.into(), vec![input, transform]),
+            });
+        }
         if !self.eat("[") {
             return self.expr();
         }
+        let records = self.here().text == "{";
         let mut values = Vec::new();
+        let mut cells = 0;
         loop {
             if self.here().text == "]" {
                 return Err(self.expected("E_SYNTAX", "a constant list element"));
             }
-            if values.len() == 65536 {
-                return Err(self.expected("E_LIMIT", "at most 65536 constant list elements"));
+            if records {
+                let row = self.here().at;
+                self.need("{")?;
+                let mut fields = Vec::new();
+                loop {
+                    if cells == LIST_LIMIT {
+                        return Err(self.expected("E_LIMIT", "at most 65536 constant table cells"));
+                    }
+                    let label = self.name()?;
+                    self.need("=")?;
+                    fields.push(Expr {
+                        at: label.at,
+                        kind: ExprKind::Call(format!("={}", label.text), vec![self.expr()?]),
+                    });
+                    cells += 1;
+                    if !self.eat(",") {
+                        break;
+                    }
+                }
+                self.need("}")?;
+                values.push(Expr {
+                    at: row,
+                    kind: ExprKind::Call(ROW_LITERAL.into(), fields),
+                });
+            } else {
+                if values.len() == LIST_LIMIT {
+                    return Err(self.expected("E_LIMIT", "at most 65536 constant list elements"));
+                }
+                values.push(self.expr()?);
             }
-            values.push(self.expr()?);
             if !self.eat(",") {
                 break;
             }
         }
         self.need("]")?;
+        let tag = if records { TABLE_LITERAL } else { LIST_LITERAL };
         Ok(Expr {
             at,
-            kind: ExprKind::Call(crate::syntax::LIST_LITERAL.into(), values),
+            kind: ExprKind::Call(tag.into(), values),
         })
     }
 

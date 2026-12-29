@@ -404,8 +404,10 @@ impl Builder {
         for (name, expr) in items {
             self.declare(name)?;
             if let syntax::ExprKind::Call(tag, entries) = &expr.kind {
-                if tag == syntax::LIST_LITERAL {
-                    self.define_list(name, entries)?;
+                if matches!(tag.as_str(), syntax::LIST_LITERAL | syntax::TABLE_LITERAL)
+                    || syntax::list_transform(tag)
+                {
+                    self.define_list(name, tag, entries, expr.at)?;
                     continue;
                 }
             }

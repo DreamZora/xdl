@@ -7,11 +7,18 @@ mod parser;
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
-// Only a const initializer can create this internal tag, never a source call.
+// Only a const initializer can create these internal tags, never a source call.
 pub(crate) const LIST_LITERAL: &str = "$list";
+pub(crate) const TABLE_LITERAL: &str = "$table";
+pub(crate) const ROW_LITERAL: &str = "$row";
+pub(crate) const LIST_LIMIT: usize = 65_536;
+
+pub(crate) fn list_transform(name: &str) -> bool {
+    matches!(name, "$gather" | "$map")
+}
 
 pub(crate) fn list_builtin(name: &str) -> bool {
-    matches!(name, "$len" | "$at" | "$sum" | "$offset")
+    matches!(name, "$len" | "$at" | "$sum" | "$offset" | "$index")
 }
 
 pub(crate) fn constant_builtin(name: &str) -> bool {

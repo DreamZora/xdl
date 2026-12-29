@@ -156,6 +156,23 @@ impl Builder {
         program.run(id, values, &self.meter, at)
     }
 
+    // Resolve a mapper once, then use the same checked program, accounting
+    // and memoization as a scalar call. No decimal round trip for wide values.
+    pub(super) fn mapper(&self, arg: &Expr) -> Result<impl Fn(BigUint) -> Result<BigUint> + '_> {
+        let at = arg.at;
+        let missing = || Error::new(at, "E_CONST", "$map expects a unary const fn name");
+        let ExprKind::Ref(name) = &arg.kind else {
+            return Err(missing());
+        };
+        let id = self.const_id(name).ok_or_else(missing)?;
+        let program = self.program.as_ref().expect("resolved const function");
+        let f = &program.plan.functions[id];
+        check::arity(name, f.inputs.len(), 1, at)?;
+        check::kind(f.inputs[0].1, false, at)?;
+        check::kind(f.output, false, at)?;
+        Ok(move |n| program.run(id, vec![n], &self.meter, at))
+    }
+
     pub(super) fn static_condition(&self, e: &Expr) -> Result<bool> {
         match &e.kind {
             ExprKind::Call(name, args) if self.const_id(name).is_some() => {
