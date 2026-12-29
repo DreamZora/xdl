@@ -16,9 +16,12 @@
 ```sh
 python3 -m experiments.stage87follow.report --controls-only
 python3 -m experiments.stage87follow.report
+python3 -m experiments.stage87follow.source
 python3 -m unittest discover -s experiments/stage87follow -t .
 python3 -m unittest discover -s experiments/stage87paired -t .
 ```
+
+`report` 完整重建请求与预期，审计成功时输出原判。当前归档中 `trial_pass` 为假。`source` 是采集后的补充核对，只读仓库原始归档。它比较三个组名下首请求的源码、请求与回复摘要，单列两窗六项 P95 所在轮次与顺序，输出时间单位为 ns。各组和各窗保留各自的分布，补充核对不改判。
 
 重新运行需要 Linux x86-64、可用的 CPU 10、12，静态程序和 LLVM 版应分别符合[交付记录](../stage83build/README.md)。以下名称依次为 RC2 实包 A、[87d 的独立重建](../stage87cold/README.md#从仓库根复核) R、86f 静态 B、原版 LLVM。建议把命令中的路径替换为此次从冻结输入重建的实际路径。用新目录，避免覆盖原始记录。
 
