@@ -355,6 +355,7 @@ dependencies = [
 name = "xdl"
 version = "1.0.1"
 dependencies = [
+ "libc",
  "num-bigint",
  "num-rational",
  "num-traits",
