@@ -1,0 +1,250 @@
+{
+  "journal": {
+    "samples": 2100,
+    "hits": 535,
+    "writes": 518,
+    "pauses": 1051,
+    "last_write": 193,
+    "tail_scan": [
+      22,
+      204,
+      148,
+      176,
+      222,
+      241,
+      193,
+      200
+    ],
+    "mutants": {
+      "bypass": "fault.xdl:22:31: E_MISMATCH: sample 11 phase=after signal=value expected=1 actual=9 inputs={\"offer\":1,\"pause\":0,\"refresh\":1,\"rst\":0,\"sample\":9,\"slot\":0} in journal {} (end column 32)",
+      "pause": "fault.xdl:23:24: E_MISMATCH: sample 13 phase=after signal=cursor expected=2 actual=3 inputs={\"offer\":1,\"pause\":1,\"refresh\":1,\"rst\":0,\"sample\":255,\"slot\":0} in journal {} (end column 28)",
+      "drop": "fault.xdl:22:31: E_MISMATCH: sample 2099 phase=after signal=value expected=193 actual=121 inputs={\"offer\":0,\"pause\":0,\"refresh\":1,\"rst\":0,\"sample\":244,\"slot\":6} in journal {} (end column 32)"
+    },
+    "first_error": {
+      "code": "E_MISMATCH",
+      "instance": "journal",
+      "params": {},
+      "primary": {
+        "file": "journal.xdl",
+        "line": 21,
+        "column": 21,
+        "end_column": 28
+      },
+      "secondary": {
+        "file": "run.jsonl",
+        "line": 1025,
+        "column": 1,
+        "end_column": 183
+      },
+      "event": {
+        "kind": "sample",
+        "index": 1025,
+        "phase": "after",
+        "signal": "hit",
+        "inputs": {
+          "rst": 0,
+          "pause": 1,
+          "offer": 1,
+          "sample": 174,
+          "refresh": 1,
+          "slot": 0
+        },
+        "expected": 1,
+        "actual": 0
+      }
+    },
+    "repaired": {
+      "plain": "interpreter",
+      "llvm": "interpreter"
+    },
+    "rejection": {
+      "code": "E_TARGET",
+      "instance": "journal",
+      "params": {},
+      "primary": {
+        "file": "journal.xdl",
+        "line": 13,
+        "column": 13,
+        "end_column": 21
+      },
+      "secondary": null,
+      "event": null,
+      "message": "LLVM ORC does not support memory log_data. Use the interpreter"
+    },
+    "hardware": {
+      "v": {
+        "observations": 4199,
+        "cells": 192,
+        "flip_flops": 78
+      },
+      "sv": {
+        "observations": 4199,
+        "cells": 192,
+        "flip_flops": 78
+      },
+      "rtlil": {
+        "observations": 4199,
+        "cells": 192,
+        "flip_flops": 78
+      },
+      "gates": {
+        "observations": 4199,
+        "cells": 186,
+        "flip_flops": 78
+      }
+    }
+  },
+  "memory": {
+    "samples": 2092,
+    "hits": 1065,
+    "edit": {
+      "add": 13,
+      "remove": 8,
+      "elapsed_ns": 6511405840
+    },
+    "starter": "fault.xdl:16:21: E_MISMATCH: sample 4 phase=after signal=hit expected=0 actual=1 inputs={\"dst\":1,\"get\":1,\"put\":1,\"rst\":0,\"src\":1,\"tag\":7} in marker {} (end column 26)",
+    "first_error": {
+      "code": "E_MISMATCH",
+      "instance": "marker",
+      "params": {},
+      "primary": {
+        "file": "marker.xdl",
+        "line": 21,
+        "column": 21,
+        "end_column": 26
+      },
+      "secondary": {
+        "file": "run.jsonl",
+        "line": 1025,
+        "column": 1,
+        "end_column": 121
+      },
+      "event": {
+        "kind": "sample",
+        "index": 1025,
+        "phase": "after",
+        "signal": "hit",
+        "inputs": {
+          "rst": 0,
+          "put": 1,
+          "dst": 2,
+          "tag": 10,
+          "get": 0,
+          "src": 2
+        },
+        "expected": 1,
+        "actual": 0
+      }
+    },
+    "repaired": {
+      "plain": "interpreter",
+      "llvm": "interpreter"
+    },
+    "rejection": {
+      "code": "E_TARGET",
+      "instance": "marker",
+      "params": {},
+      "primary": {
+        "file": "marker.xdl",
+        "line": 13,
+        "column": 13,
+        "end_column": 18
+      },
+      "secondary": null,
+      "event": null,
+      "message": "LLVM ORC does not support memory words. Use the interpreter"
+    },
+    "hardware": {
+      "v": {
+        "observations": 4183,
+        "cells": 87,
+        "flip_flops": 30
+      },
+      "sv": {
+        "observations": 4183,
+        "cells": 87,
+        "flip_flops": 30
+      },
+      "rtlil": {
+        "observations": 4183,
+        "cells": 87,
+        "flip_flops": 30
+      },
+      "gates": {
+        "observations": 4183,
+        "cells": 83,
+        "flip_flops": 30
+      }
+    }
+  },
+  "regs": {
+    "samples": 2092,
+    "hits": 1065,
+    "edit": {
+      "add": 18,
+      "remove": 6,
+      "elapsed_ns": 9050995105
+    },
+    "starter": "fault.xdl:16:21: E_MISMATCH: sample 4 phase=after signal=hit expected=0 actual=1 inputs={\"dst\":1,\"get\":1,\"put\":1,\"rst\":0,\"src\":1,\"tag\":7} in marker {} (end column 26)",
+    "first_error": {
+      "code": "E_MISMATCH",
+      "instance": "marker",
+      "params": {},
+      "primary": {
+        "file": "marker.xdl",
+        "line": 28,
+        "column": 21,
+        "end_column": 26
+      },
+      "secondary": {
+        "file": "run.jsonl",
+        "line": 1025,
+        "column": 1,
+        "end_column": 121
+      },
+      "event": {
+        "kind": "sample",
+        "index": 1025,
+        "phase": "after",
+        "signal": "hit",
+        "inputs": {
+          "rst": 0,
+          "put": 1,
+          "dst": 2,
+          "tag": 10,
+          "get": 0,
+          "src": 2
+        },
+        "expected": 1,
+        "actual": 0
+      }
+    },
+    "repaired": {
+      "plain": "interpreter",
+      "llvm": "interpreter",
+      "orc": "orc"
+    },
+    "hardware": {
+      "v": {
+        "observations": 4183,
+        "cells": 77,
+        "flip_flops": 30
+      },
+      "sv": {
+        "observations": 4183,
+        "cells": 77,
+        "flip_flops": 30
+      },
+      "rtlil": {
+        "observations": 4183,
+        "cells": 77,
+        "flip_flops": 30
+      },
+      "gates": {
+        "observations": 4183,
+        "cells": 77,
+        "flip_flops": 30
+      }
+    }
+  }
+}
