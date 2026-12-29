@@ -1,0 +1,10 @@
+module tap_pair(
+    in a: bit, in b: bit, in c: bit, in d: bit,
+    out y: bit, out z: bit
+) {
+    let left = a & b
+    let right = a & b
+    let unused = a ^ b
+    drive y = left ^ c
+    drive z = right ^ d
+}
