@@ -1,0 +1,98 @@
+{
+  "events": 1341,
+  "sync_samples": 282,
+  "counts": {
+    "cancelled_fifo": 4,
+    "cancelled_event": 1,
+    "cancelled_tag": 2,
+    "stall_pair": 160,
+    "locked": 42,
+    "ready_a": 53,
+    "tag_ready": 102,
+    "transferred": 100,
+    "ready_b": 48,
+    "logged": 96
+  },
+  "simultaneous": 89,
+  "simultaneous_transfer": 23,
+  "sync": {
+    "sv": {
+      "flops": 17,
+      "combinational": 47,
+      "depth": 5
+    },
+    "v": {
+      "flops": 17,
+      "combinational": 47,
+      "depth": 5
+    },
+    "rtlil": {
+      "flops": 17,
+      "combinational": 47,
+      "depth": 5
+    },
+    "gates": {
+      "flops": 17,
+      "combinational": 47,
+      "depth": 5
+    }
+  },
+  "reset_rejected": {
+    "join": "event_log.xdl:22:33: E_RESET: pair.rst requires reset sync high(rst)",
+    "merge": "event_log.xdl:19:33: E_RESET: arb.rst requires reset sync high(rst)"
+  },
+  "first": {
+    "early_admit": [
+      10,
+      "ready_a",
+      1,
+      0
+    ],
+    "swap_source": [
+      13,
+      "encoded",
+      67,
+      8259
+    ],
+    "pop_on_stall": [
+      43,
+      "head",
+      67,
+      134
+    ],
+    "lose_lock": [
+      92,
+      "ready_a",
+      0,
+      1
+    ],
+    "skip_transfer": [
+      773,
+      "room",
+      0,
+      1
+    ]
+  },
+  "async": {
+    "sv": {
+      "flops": 118,
+      "combinational": 151,
+      "depth": 9
+    },
+    "v": {
+      "flops": 118,
+      "combinational": 151,
+      "depth": 9
+    },
+    "rtlil": {
+      "flops": 118,
+      "combinational": 151,
+      "depth": 9
+    },
+    "gates": {
+      "flops": 118,
+      "combinational": 152,
+      "depth": 9
+    }
+  }
+}

@@ -1,0 +1,41 @@
+import log.flow
+
+// Merge events, pair them in order with timestamps and ship complete records only.
+module event_log(
+    in tx_clk: clock, in rx_clk: clock, in rst: reset,
+    in valid_a: bit @tx, in data_a: uint[8] @tx, in valid_b: bit @tx, in data_b: uint[8] @tx,
+    in tag_valid: bit @tx, in tag_data: uint[5] @tx, in consume: bit @rx,
+    out ready_a: bit @tx, out ready_b: bit @tx, out tag_ready: bit @tx,
+    out offered: bit @tx, out encoded: uint[14] @tx, out room: bit @tx,
+    out present: bit @rx, out head: uint[14] @rx, out logged: uint[14] @rx
+) {
+    domain tx = rising(tx_clk) reset async_sync high(rst)
+    domain rx = rising(rx_clk) reset async_sync high(rst)
+    channel link: async_fifo[14, 4] from tx to rx
+    sync tx {
+        reg awake: bit = 0
+        inst arb = flow.merge[W = 8](
+            clk = tx_clk, rst = rst, valid_a = awake & valid_a, data_a = data_a,
+            valid_b = awake & valid_b, data_b = data_b, ready_out = pair.ready_a)
+        inst pair = flow.join[A = 9, B = 5](
+            clk = tx_clk, rst = rst, valid_a = arb.valid_out,
+            data_a = cat(arb.source_b, arb.data_out), valid_b = awake & tag_valid,
+            data_b = tag_data, ready_out = link.ready)
+        send link(pair.valid_out, pair.data_out)
+        next awake = 1
+        drive ready_a = awake & arb.ready_a
+        drive ready_b = awake & arb.ready_b
+        drive tag_ready = awake & pair.ready_b
+        drive offered = pair.valid_out
+        drive encoded = pair.data_out
+        drive room = link.ready
+    }
+    sync rx {
+        reg applied: uint[14] = 0
+        accept link(consume)
+        next applied = (consume & link.valid) ? link.data : applied
+        drive present = link.valid
+        drive head = link.data
+        drive logged = applied
+    }
+}

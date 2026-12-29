@@ -1,0 +1,29 @@
+// Project-local reset policy; handshake and state equations match trial.flow.join.
+module join[A: pos = 8, B: pos = 8](
+    in clk: clock, in rst: reset,
+    in valid_a: bit @tx, in data_a: uint[A] @tx, in valid_b: bit @tx, in data_b: uint[B] @tx,
+    in ready_out: bit @tx, out ready_a: bit @tx, out ready_b: bit @tx,
+    out valid_out: bit @tx, out data_out: uint[A + B] @tx
+) {
+    domain tx = rising(clk) reset async_sync high(rst)
+    sync tx {
+        reg full_a: bit = 0
+        reg full_b: bit = 0
+        reg saved_a: uint[A] = 0
+        reg saved_b: uint[B] = 0
+        let valid = full_a & full_b
+        let pop = valid & ready_out
+        let load_a = !full_a | pop
+        let load_b = !full_b | pop
+
+        next full_a = load_a ? valid_a : full_a
+        next full_b = load_b ? valid_b : full_b
+        next saved_a = (load_a & valid_a) ? data_a : saved_a
+        next saved_b = (load_b & valid_b) ? data_b : saved_b
+
+        drive ready_a = load_a
+        drive ready_b = load_b
+        drive valid_out = valid
+        drive data_out = valid ? cat(saved_a, saved_b) : 0
+    }
+}

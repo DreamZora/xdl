@@ -1,0 +1,25 @@
+import trial.flow
+
+// Synchronous reference front end; the queue's pre-edge ready is an input.
+module ingress(
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[8], in valid_b: bit, in data_b: uint[8],
+    in tag_valid: bit, in tag_data: uint[5], in room: bit,
+    out ready_a: bit, out ready_b: bit, out tag_ready: bit,
+    out offered: bit, out encoded: uint[14]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = flow.merge[W = 8](
+            clk = clk, rst = rst, valid_a = valid_a, data_a = data_a,
+            valid_b = valid_b, data_b = data_b, ready_out = pair.ready_a)
+        inst pair = flow.join[A = 9, B = 5](
+            clk = clk, rst = rst, valid_a = arb.valid_out,
+            data_a = cat(arb.source_b, arb.data_out), valid_b = tag_valid,
+            data_b = tag_data, ready_out = room)
+        drive ready_a = arb.ready_a
+        drive ready_b = arb.ready_b
+        drive tag_ready = pair.ready_b
+        drive offered = pair.valid_out
+        drive encoded = pair.data_out
+    }
+}

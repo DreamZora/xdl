@@ -1,0 +1,21 @@
+// Project-local reset policy; handshake and state equations match trial.flow.merge.
+module merge[W: pos = 8](
+    in clk: clock, in rst: reset,
+    in valid_a: bit @tx, in data_a: uint[W] @tx, in valid_b: bit @tx, in data_b: uint[W] @tx,
+    in ready_out: bit @tx, out ready_a: bit @tx, out ready_b: bit @tx,
+    out valid_out: bit @tx, out data_out: uint[W] @tx, out source_b: bit @tx
+) {
+    domain tx = rising(clk) reset async_sync high(rst)
+    sync tx {
+        reg prefer_b: bit = 0
+        let valid = valid_a | valid_b
+        let choose_b = valid_b & (!valid_a | prefer_b)
+        next prefer_b = valid ? (ready_out ? !choose_b : choose_b) : prefer_b
+
+        drive ready_a = ready_out & !choose_b
+        drive ready_b = ready_out & (choose_b | !valid_a)
+        drive valid_out = valid
+        drive data_out = valid ? (choose_b ? data_b : data_a) : 0
+        drive source_b = choose_b
+    }
+}
