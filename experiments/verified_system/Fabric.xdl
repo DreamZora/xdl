@@ -1,0 +1,61 @@
+// GPIO is always ready on the APB access edge. Memory reads return in one cycle.
+module Fabric(
+    in clk: clock, in rst: bit, in switches: uint[8],
+    in req_valid: bit, in req_addr: uint[32], in req_write_en: bit,
+    in req_strb: uint[4], in req_wdata: uint[32],
+    out request: bit, out store: bit, out addr: uint[32], out lanes: uint[4],
+    out payload: uint[32], out response: bit, out select_io: bit, out enable_io: bit,
+    out leds: uint[8], out error: bit, out rdata: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg io: bit = 0
+        reg unmapped: bit = 0
+        reg wr: bit = 0
+        reg address: uint[32] = 0
+        reg data: uint[32] = 0
+        reg strobe: uint[4] = 0
+        ram memory: uint[32] depth 256 init BOOT
+        let access = req_valid
+        let target_io = slice(req_addr, 31, 3) == 134217728
+        let selected = slice(req_addr, 31, 10) == 2097152
+        let sel = (access & target_io) | (pending & io)
+        let en = pending & io
+        let a = en ? address : req_addr
+        let w = en ? wr : req_write_en
+        let st = en ? strobe : req_strb
+        let zero = a & 0
+        inst gpio = ApbGpio(
+            clk = clk, rst = rst, psel = sel, penable = en, pwrite = w,
+            paddr = a & 1073741823, pwdata = en ? data : req_wdata,
+            pstrb = w ? st : 0, pprot = 0, gpio_in = cat(slice(zero, 31, 8), switches)
+        )
+        let index = slice(req_addr, 9, 2)
+        let m0 = bit_at(req_strb, 0) ? 255 : slice(zero, 7, 0)
+        let m1 = bit_at(req_strb, 1) ? 255 : slice(zero, 7, 0)
+        let m2 = bit_at(req_strb, 2) ? 255 : slice(zero, 7, 0)
+        let m3 = bit_at(req_strb, 3) ? 255 : slice(zero, 7, 0)
+        let mask = cat(cat(m3, m2), cat(m1, m0))
+        port word = read_old(memory, index, access & selected & !req_write_en)
+        write memory(index, req_wdata, access & selected & req_write_en, mask)
+        next pending = access
+        next io = target_io
+        next unmapped = access & !(selected | target_io)
+        next wr = req_write_en
+        next address = req_addr
+        next data = req_wdata
+        next strobe = req_strb
+
+        drive rdata = io ? gpio.prdata : word
+        drive error = unmapped | (en & gpio.pslverr)
+        drive request = access
+        drive store = req_write_en
+        drive addr = req_addr
+        drive lanes = req_strb
+        drive payload = access ? req_wdata : (pending & !wr) ? (io ? gpio.prdata : word) : 0
+        drive response = pending
+        drive select_io = sel
+        drive enable_io = en
+        drive leds = slice(gpio.gpio_out, 7, 0)
+    }
+}

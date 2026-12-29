@@ -1,0 +1,32 @@
+// Unified boot/data RAM and an APB GPIO target. One request, one response.
+module Board(
+    in clk: clock, in rst: bit, in switches: uint[8],
+    out request: bit, out instruction: bit, out store: bit,
+    out addr: uint[32], out lanes: uint[4], out payload: uint[32],
+    out response: bit, out retire: bit, out status: uint[3],
+    out select_io: bit, out enable_io: bit, out leds: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst cpu = Core32(
+            clk = clk, rst = rst, req_ready = 1, rsp_valid = bus.response,
+            rsp_error = bus.error, rdata = bus.rdata
+        )
+        inst bus = Fabric(
+            clk = clk, rst = rst, switches = switches,
+            req_valid = cpu.req_valid, req_addr = cpu.addr, req_write_en = cpu.write_en,
+            req_strb = cpu.strb, req_wdata = cpu.wdata
+        )
+        drive request = bus.request
+        drive instruction = cpu.fetch
+        drive store = bus.store
+        drive addr = bus.addr
+        drive lanes = bus.lanes
+        drive payload = bus.payload
+        drive response = bus.response
+        drive retire = cpu.retire
+        drive status = cpu.fault
+        drive select_io = bus.select_io
+        drive enable_io = bus.enable_io
+        drive leds = bus.leds
+    }
+}
