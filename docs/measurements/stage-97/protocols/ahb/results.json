@@ -1,0 +1,419 @@
+{
+  "capture_loop": {
+    "coverage": {
+      "accepted": 19,
+      "backpressure": 10,
+      "consumptions": [
+        10,
+        22,
+        87,
+        98
+      ],
+      "delivered": 15,
+      "error_last": 4,
+      "resets": [
+        1,
+        62,
+        71,
+        78,
+        89
+      ],
+      "waits": 28
+    },
+    "current": {
+      "cost": {
+        "gates": {
+          "combinational": 572,
+          "depth": 16,
+          "flops": 119
+        },
+        "rtlil": {
+          "combinational": 565,
+          "depth": 16,
+          "flops": 119
+        },
+        "sv": {
+          "combinational": 593,
+          "depth": 18,
+          "flops": 121
+        },
+        "v": {
+          "combinational": 593,
+          "depth": 18,
+          "flops": 121
+        }
+      },
+      "files": [
+        "current/io/ahb_lite.xdl",
+        "current/io/single_target.xdl"
+      ]
+    },
+    "edges": 101,
+    "faults": {
+      "consume_wait": {
+        "edits": [
+          {
+            "file": "sampler.xdl",
+            "new": "let pop = (bus.read_fire | !bus.hready)",
+            "old": "let pop = bus.read_fire"
+          }
+        ],
+        "first": [
+          7,
+          "after",
+          "pending",
+          1,
+          0
+        ],
+        "observed_at": [
+          "capture_loop.xdl",
+          34,
+          32
+        ]
+      },
+      "require_local_ready": {
+        "edits": [
+          {
+            "file": "capture_loop.xdl",
+            "new": "inst device = sampler(local_ready = rsp_ready,",
+            "old": "inst device = sampler("
+          },
+          {
+            "file": "sampler.xdl",
+            "new": "module sampler(in local_ready: bit,",
+            "old": "module sampler("
+          },
+          {
+            "file": "sampler.xdl",
+            "new": "let pop = local_ready & bus.read_fire",
+            "old": "let pop = bus.read_fire"
+          }
+        ],
+        "first": [
+          10,
+          "after",
+          "consumed",
+          1,
+          0
+        ],
+        "observed_at": [
+          "capture_loop.xdl",
+          35,
+          33
+        ]
+      }
+    },
+    "missing": "sampler.xdl:1:8: E_IMPORT: unbound library io.ahb_lite. Supply --library io.ahb_lite=FILE (end column 19)",
+    "packed": {
+      "cost": {
+        "gates": {
+          "combinational": 579,
+          "depth": 17,
+          "flops": 118
+        },
+        "rtlil": {
+          "combinational": 572,
+          "depth": 17,
+          "flops": 118
+        },
+        "sv": {
+          "combinational": 604,
+          "depth": 18,
+          "flops": 121
+        },
+        "v": {
+          "combinational": 604,
+          "depth": 18,
+          "flops": 121
+        }
+      },
+      "files": [
+        "packed/io/ahb_lite.xdl",
+        "packed/io/single_target.xdl"
+      ]
+    },
+    "restore": {
+      "cost": {
+        "gates": {
+          "combinational": 572,
+          "depth": 16,
+          "flops": 119
+        },
+        "rtlil": {
+          "combinational": 565,
+          "depth": 16,
+          "flops": 119
+        },
+        "sv": {
+          "combinational": 593,
+          "depth": 18,
+          "flops": 121
+        },
+        "v": {
+          "combinational": 593,
+          "depth": 18,
+          "flops": 121
+        }
+      },
+      "files": [
+        "current/io/ahb_lite.xdl",
+        "current/io/single_target.xdl"
+      ]
+    }
+  },
+  "dual": {
+    "coverage": {
+      "accepted": 116,
+      "completed": 113,
+      "cross_modes": {
+        "RR": 36,
+        "RW": 16,
+        "WR": 17,
+        "WW": 1
+      },
+      "overlap": 91,
+      "resets": [
+        1,
+        189,
+        197,
+        205
+      ],
+      "responses": {
+        "error_first": 5,
+        "error_last": 4,
+        "idle": 26,
+        "okay": 109,
+        "wait": 63
+      },
+      "samples": 211,
+      "size_codes": {
+        "0": 48,
+        "1": 24,
+        "2": 41
+      },
+      "switches": 70
+    },
+    "current": {
+      "cost": {
+        "gates": {
+          "combinational": 221,
+          "depth": 12,
+          "flops": 91
+        },
+        "rtlil": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        },
+        "sv": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        },
+        "v": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        }
+      },
+      "files": [
+        "current/io/ahb_lite.xdl",
+        "current/io/single_target.xdl"
+      ]
+    },
+    "edges": 211,
+    "faults": {
+      "advance_wait": {
+        "edits": [
+          {
+            "file": "current/io/single_target.xdl",
+            "new": "let take = (ready | stalled)",
+            "old": "let take = ready"
+          }
+        ],
+        "first": [
+          8,
+          "after",
+          "hready",
+          0,
+          1
+        ],
+        "observed_at": [
+          "dual.xdl",
+          25,
+          28
+        ]
+      },
+      "commit_error": {
+        "edits": [
+          {
+            "file": "current/io/single_target.xdl",
+            "new": "drive write_fire = finish & writing",
+            "old": "drive write_fire = finish & writing & !denied"
+          }
+        ],
+        "first": [
+          14,
+          "after",
+          "image0",
+          287454020,
+          305419896
+        ],
+        "observed_at": [
+          "dual.xdl",
+          28,
+          29
+        ]
+      },
+      "new_target": {
+        "edits": [
+          {
+            "file": "dual.xdl",
+            "new": "let selected = bit_at(haddr, 10) ?",
+            "old": "let selected = target ?"
+          }
+        ],
+        "first": [
+          5,
+          "before",
+          "hrdata",
+          287454020,
+          1432778632
+        ],
+        "observed_at": [
+          "dual.xdl",
+          27,
+          38
+        ]
+      },
+      "short_error": {
+        "edits": [
+          {
+            "file": "current/io/single_target.xdl",
+            "new": "let ready = !stalled",
+            "old": "let ready = !stalled & !first"
+          }
+        ],
+        "first": [
+          12,
+          "after",
+          "hready",
+          0,
+          1
+        ],
+        "observed_at": [
+          "dual.xdl",
+          25,
+          28
+        ]
+      },
+      "widen_byte": {
+        "edits": [
+          {
+            "file": "current/io/single_target.xdl",
+            "new": "let word = (hsize == 2) | byte_access",
+            "old": "let word = hsize == 2"
+          }
+        ],
+        "first": [
+          37,
+          "after",
+          "image0",
+          287454148,
+          3789738948
+        ],
+        "observed_at": [
+          "dual.xdl",
+          28,
+          29
+        ]
+      }
+    },
+    "missing": "dual.xdl:1:8: E_IMPORT: unbound library io.ahb_lite. Supply --library io.ahb_lite=FILE (end column 19)",
+    "original": {
+      "gates": {
+        "combinational": 221,
+        "depth": 12,
+        "flops": 91
+      },
+      "rtlil": {
+        "combinational": 226,
+        "depth": 12,
+        "flops": 91
+      },
+      "sv": {
+        "combinational": 226,
+        "depth": 12,
+        "flops": 91
+      },
+      "v": {
+        "combinational": 226,
+        "depth": 12,
+        "flops": 91
+      }
+    },
+    "packed": {
+      "cost": {
+        "gates": {
+          "combinational": 227,
+          "depth": 12,
+          "flops": 90
+        },
+        "rtlil": {
+          "combinational": 232,
+          "depth": 13,
+          "flops": 90
+        },
+        "sv": {
+          "combinational": 240,
+          "depth": 16,
+          "flops": 91
+        },
+        "v": {
+          "combinational": 240,
+          "depth": 16,
+          "flops": 91
+        }
+      },
+      "files": [
+        "packed/io/ahb_lite.xdl",
+        "packed/io/single_target.xdl"
+      ]
+    },
+    "restore": {
+      "cost": {
+        "gates": {
+          "combinational": 221,
+          "depth": 12,
+          "flops": 91
+        },
+        "rtlil": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        },
+        "sv": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        },
+        "v": {
+          "combinational": 226,
+          "depth": 12,
+          "flops": 91
+        }
+      },
+      "files": [
+        "current/io/ahb_lite.xdl",
+        "current/io/single_target.xdl"
+      ]
+    }
+  },
+  "packed_revision": "c3cff599",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "xdl": "xdl 1.0.1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

@@ -19,7 +19,7 @@ from experiments.syntax.verify_rtl import ROOT
 from .oracle import DUAL, SENSOR, SENSOR_FIRST, sensor_rows
 
 HERE = Path(__file__).resolve().parent
-FIRST_LIB = "29a8c099"
+PACKED_LIB = "c3cff599"
 BUS = "io$ahb_lite$$single_target$T$1$D$2"
 SOURCE = "io/single_target.xdl"
 
@@ -28,8 +28,8 @@ def setup(work):
     shutil.copytree(HERE / "lib", work / "current")
     for entry in ("io/ahb_lite.xdl", SOURCE):
         path = HERE.relative_to(ROOT) / "lib" / entry
-        original = subprocess.check_output(["git", "show", f"{FIRST_LIB}:{path}"], cwd=ROOT)
-        destination = work / "first" / entry
+        original = subprocess.check_output(["git", "show", f"{PACKED_LIB}:{path}"], cwd=ROOT)
+        destination = work / "packed" / entry
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(original)
     for path in (*HERE.glob("*.xdl"), *(ROOT / "examples/ahb").glob("*.xdl")):
@@ -63,8 +63,8 @@ def mutations(case):
             "new_target": ("dual.xdl", "let selected = target ?", "let selected = bit_at(haddr, 10) ?"),
             "advance_wait": (module, "let take = ready", "let take = (ready | stalled)"),
             "short_error": (module, "let ready = !stalled & !first", "let ready = !stalled"),
-            "commit_error": (module, "drive write_fire = finish & writing",
-                             "drive write_fire = (finish | (phase == ERROR_END)) & writing"),
+            "commit_error": (module, "drive write_fire = finish & writing & !denied",
+                             "drive write_fire = finish & writing"),
             "widen_byte": (module, "let word = hsize == 2", "let word = (hsize == 2) | byte_access"),
         }
         for name, change in edits.items():
@@ -90,15 +90,15 @@ def run_client(work, compiler, case, libs, graph, bits):
         raise ValueError(f"expected an unbound dependency: {missing.stderr}")
     results = dict(missing=missing.stderr.strip(), edges=len(case.vectors), faults={})
     first = None
-    for revision, library in (("first", "first"), ("current", "current"), ("restore", "first")):
+    for revision, library in (("current", "current"), ("packed", "packed"), ("restore", "current")):
         cmd = [*command, "--library-root", library]
         sources = json.loads(success(invoke(work, cmd, "--emit", "sources")))
         members = {p["path"] for p in sources["files"] if p["library"] == "ahb_lite"}
         expected = {library + "/io/ahb_lite.xdl", library + "/" + SOURCE}
         if members != expected or [b["key"] for b in sources["bindings"]] != ["io.ahb_lite"]:
             raise ValueError(sources)
-        cost, outputs = run_design(work, cmd, case, graph, bits + int(library == "first"))
-        if revision == "first":
+        cost, outputs = run_design(work, cmd, case, graph, bits - int(library == "packed"))
+        if revision == "current":
             first = outputs
         elif (outputs == first) != (revision == "restore"):
             raise ValueError(f"{case.name}: stale or misbound outputs on {revision}")
@@ -131,12 +131,15 @@ def run():
                                  case, targets.GRAPH, 91)
         dual = run_client(work, compiler, interface(DUAL, rows), ["AhbWord.xdl"],
                           {"dual": dict(bus=BUS, left="AhbWord", right="AhbWord"),
-                           BUS: {}, "AhbWord": {}}, 90)
+                           BUS: {}, "AhbWord": {}}, 91)
         dual.update(coverage=coverage(), original=original)
         rows = list(sensor_rows())
+        short = vectors_text(interface(SENSOR, rows[:13]))
+        if short != (HERE / "short.jsonl").read_text():
+            raise ValueError("short.jsonl no longer matches the sensor collision")
         sensor = run_client(work, compiler, interface(SENSOR, rows), ["AhbBridge.xdl", "sampler.xdl"],
                             {"capture_loop": dict(host="AhbBridge", device="sampler"),
-                             "AhbBridge": {}, "sampler": dict(bus=BUS), BUS: {}}, 122)
+                             "AhbBridge": {}, "sampler": dict(bus=BUS), BUS: {}}, 123)
         active = [(p, post, pre) for p, post, pre in rows[1:] if not p["rst"]]
         sensor.update(coverage=dict(
             accepted=sum(p["req_valid"] and pre["req_ready"] for p, _, pre in active),
@@ -146,7 +149,7 @@ def run():
             backpressure=sum(pre["rsp_valid"] and not p["rsp_ready"] for p, _, pre in active),
             consumptions=[n for n, (_, post, pre) in enumerate(rows, 1) if post["consumed"] > pre["consumed"]],
             resets=[n for n, (p, _, _) in enumerate(rows, 1) if p["rst"]]))
-    return dict(tools=versions, first_revision=FIRST_LIB, dual=dual, capture_loop=sensor)
+    return dict(tools=versions, packed_revision=PACKED_LIB, dual=dual, capture_loop=sensor)
 
 
 if __name__ == "__main__":
