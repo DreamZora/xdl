@@ -1,0 +1,16 @@
+module first_fault(in clk: clock, in rst: bit, sink item: batch) {
+    interface batch {
+        out code: uint[4], out target: uint[4], out inspect: bit, out ack: bit,
+        in pending: bit, in saved: uint[4]
+    }
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg saved: uint[4] = 0
+        let hold = pending & !item.ack
+        let fault = item.inspect & (item.code != item.target)
+        next pending = hold | fault
+        next saved = hold ? saved : (fault ? item.code : 0)
+        drive item.pending = pending
+        drive item.saved = saved
+    }
+}

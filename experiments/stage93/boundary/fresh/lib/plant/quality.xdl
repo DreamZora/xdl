@@ -1,0 +1,3 @@
+library quality {
+    export first_fault from "first_fault.xdl"
+}

@@ -1,0 +1,25 @@
+import plant.quality
+
+module inspection(
+    in clk: clock, in rst: bit, in ack_all: bit,
+    sink east: batch, sink west: batch
+) {
+    interface batch {
+        out code: uint[4], out target: uint[4], out inspect: bit, out ack: bit,
+        in pending: bit, in saved: uint[4]
+    }
+    sync rising(clk) reset high(rst) {
+        let clear_east = east.ack | ack_all
+        let clear_west = west.ack | ack_all
+        inst left = quality.first_fault(clk = clk, rst = rst,
+            item.code = east.code, item.target = east.target,
+            item.inspect = east.inspect, item.ack = clear_east)
+        inst right = quality.first_fault(clk = clk, rst = rst,
+            item.code = west.code, item.target = west.target,
+            item.inspect = west.inspect, item.ack = clear_west)
+        drive east.pending = left.item.pending
+        drive east.saved = left.item.saved
+        drive west.pending = right.item.pending
+        drive west.saved = right.item.saved
+    }
+}

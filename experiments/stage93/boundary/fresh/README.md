@@ -17,3 +17,33 @@
 - 合法调换具名实参顺序。改为共单时，单独把 `inspection.right.item.target` 的来源改为 `east.target`，交换合同和功能预期应双向失败。
 - 子模块误把编码 0 排除在错料之外，检查接线合同能否代替功能测试。
 - 每次撤销后在同一路径核对原合同全报告并重放分单预期。
+
+## 使用与结果
+
+从仓库根用默认 release 与 Python 3.10+ 复测。第一条 Python 命令只检查当前接线，第二条还会在临时目录逐项编辑、运行解释器和恢复，向标准输出写入 JSON。
+
+```sh
+cargo build --release --locked --bin xdl
+d=experiments/stage93/boundary/fresh
+python3 -m xdl_tools wiring check "$d/wiring.json" "$d/inspection.xdl" \
+  --library-root "$d/lib" --compiler target/release/xdl
+python3 -m experiments.stage93.boundary.fresh --compiler target/release/xdl
+```
+
+[首次登记](README.md#预登记的改动)于 `4141d4d0`。首稿把局部结清条件命名为 `east_ack`、`west_ack`，与方向接口的展开引脚冲突，首错为 `inspection.xdl:12:13 E_DUP`。在[顶层](inspection.xdl)及合同改名为 `clear_east`、`clear_west` 后通过。重放保留了原始失败。
+
+[逐项诊断和首差](../../../../docs/measurements/stage-93/boundary/fresh.json)中，接线成功时记录检查项数，失败时保留诊断文本，临时目录前缀已去除。分单和共单各通过 14 次沿后、13 次沿前检查。顶层 15 个端口、两份[子实例](lib/plant/first_fault.xdl)各 8 个端口，加两个结清条件，共 33 项。首稿和 9 次修改撤回后，完整接线报告与逐拍结果均恢复。
+
+| 修改 | 接线结果与顶层表达式位置 | 解释器首差，均为沿后，预期 → 实际 |
+| --- | --- | --- |
+| 西侧来料接东侧 | 拒绝，18:30–34 | 第 2 拍 `west_pending` 0 → 1 |
+| 西侧抽检接东侧 | 拒绝，19:33–40 | 第 3 拍 `west_pending` 0 → 1 |
+| 东侧结清接西侧 | 拒绝，16:53–63 | 第 5 拍 `east_saved` 9 → 0 |
+| 西侧回读接东侧 | 拒绝，23:33–43 | 第 4 拍 `west_saved` 2 → 0 |
+| 西侧结清条件读东侧确认 | 拒绝，13:31–34；删去 `clear_west` 的 `bind` 后漏报 | 第 5 拍 `west_saved` 2 → 3 |
+| 子模块把编码 0 排除在错料之外 | 33 项通过，未检查内部判错算法 | 第 2 拍 `east_pending` 1 → 0 |
+| 西侧结清的或运算交换操作数 | 旧合同拒绝，13:26–33；同步表达式后通过 | 无 |
+| 互换具名实参顺序 | 原合同通过 | 无 |
+| 西侧改用东侧工单 | 分单合同拒绝，18:55–61；共单合同通过 | 用分单预期第 2 拍 `west_pending` 0 → 1；反向错配也被拒，1 → 0 |
+
+`complete` 只保证每个端口有检查，遇到中间量仍要用 `bind` 明确来源。表达式按树和参数顺序比较，交换或运算的操作数对功能而言是误报，对结构合同而言是差异。工单合法切换时同时改来源和逐拍预期，保留对其余端口的检查。

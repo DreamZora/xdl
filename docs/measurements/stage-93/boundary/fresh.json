@@ -1,0 +1,116 @@
+{
+  "endpoints": 33,
+  "sink_fields": 24,
+  "separate": {
+    "checked": 14,
+    "engine": "interpreter",
+    "samples": 14,
+    "status": "ok"
+  },
+  "edits": {
+    "code": {
+      "change": [
+        "west.code",
+        "east.code"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.right.item.code declared at lib/plant/first_fault.xdl:1:53-57, expression at inspection.xdl:18:30-34: expected inspection.west.code (inspection.xdl:5:28-32, field at inspection.xdl:8:13-17), got inspection.east.code (inspection.xdl:5:10-14, field at inspection.xdl:8:13-17)",
+      "simulation": "inspection.xdl:22:36: E_MISMATCH: sample 2 phase=after signal=west_pending expected=0 actual=1 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":0,\"east_inspect\":1,\"east_target\":5,\"rst\":0,\"west_ack\":0,\"west_code\":7,\"west_inspect\":1,\"west_target\":7} in inspection {} (end column 48)",
+      "restored": true
+    },
+    "inspect": {
+      "change": [
+        "west.inspect",
+        "east.inspect"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.right.item.inspect declared at lib/plant/first_fault.xdl:1:53-57, expression at inspection.xdl:19:33-40: expected inspection.west.inspect (inspection.xdl:5:28-32, field at inspection.xdl:8:53-60), got inspection.east.inspect (inspection.xdl:5:10-14, field at inspection.xdl:8:53-60)",
+      "simulation": "inspection.xdl:22:36: E_MISMATCH: sample 3 phase=after signal=west_pending expected=0 actual=1 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":8,\"east_inspect\":1,\"east_target\":8,\"rst\":0,\"west_ack\":0,\"west_code\":3,\"west_inspect\":0,\"west_target\":1} in inspection {} (end column 48)",
+      "restored": true
+    },
+    "ack": {
+      "change": [
+        "item.ack = clear_east",
+        "item.ack = clear_west"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.left.item.ack declared at lib/plant/first_fault.xdl:1:53-57, expression at inspection.xdl:16:53-63: expected inspection.clear_east (inspection.xdl:12:13-23), got inspection.clear_west (inspection.xdl:13:13-23)",
+      "simulation": "inspection.xdl:21:33: E_MISMATCH: sample 5 phase=after signal=east_saved expected=9 actual=0 inputs={\"ack_all\":0,\"east_ack\":1,\"east_code\":9,\"east_inspect\":1,\"east_target\":8,\"rst\":0,\"west_ack\":0,\"west_code\":3,\"west_inspect\":1,\"west_target\":1} in inspection {} (end column 43)",
+      "restored": true
+    },
+    "readback": {
+      "change": [
+        "right.item.saved",
+        "left.item.saved"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.west.saved declared at inspection.xdl:5:28-32, expression at inspection.xdl:23:33-43: expected inspection.right.item.saved (lib/plant/first_fault.xdl:1:53-57, field at lib/plant/first_fault.xdl:4:29-34), got inspection.left.item.saved (lib/plant/first_fault.xdl:1:53-57, field at lib/plant/first_fault.xdl:4:29-34)",
+      "simulation": "inspection.xdl:23:33: E_MISMATCH: sample 4 phase=after signal=west_saved expected=2 actual=0 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":9,\"east_inspect\":1,\"east_target\":8,\"rst\":0,\"west_ack\":0,\"west_code\":2,\"west_inspect\":1,\"west_target\":1} in inspection {} (end column 43)",
+      "restored": true
+    },
+    "indirect": {
+      "change": [
+        "west.ack | ack_all",
+        "east.ack | ack_all"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.clear_west declared at inspection.xdl:13:13-23, expression at inspection.xdl:13:31-34: expected inspection.west.ack (inspection.xdl:5:28-32, field at inspection.xdl:8:71-74), got inspection.east.ack (inspection.xdl:5:10-14, field at inspection.xdl:8:71-74)",
+      "simulation": "inspection.xdl:23:34: E_MISMATCH: sample 5 phase=after signal=west_saved expected=2 actual=3 inputs={\"ack_all\":0,\"east_ack\":1,\"east_code\":9,\"east_inspect\":1,\"east_target\":8,\"rst\":0,\"west_ack\":0,\"west_code\":3,\"west_inspect\":1,\"west_target\":1} in inspection {} (end column 44)",
+      "without_west_bind": 32,
+      "restored": true
+    },
+    "equivalent": {
+      "change": [
+        "west.ack | ack_all",
+        "ack_all | west.ack"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.clear_west declared at inspection.xdl:13:13-23, expression at inspection.xdl:13:26-33: expected inspection.west.ack (inspection.xdl:5:28-32, field at inspection.xdl:8:71-74), got inspection.ack_all (inspection.xdl:4:36-43)",
+      "simulation": {
+        "checked": 14,
+        "engine": "interpreter",
+        "samples": 14,
+        "status": "ok"
+      },
+      "reordered_contract": 33,
+      "restored": true
+    },
+    "arguments": {
+      "change": [
+        "item.code = west.code, item.target = west.target",
+        "item.target = west.target, item.code = west.code"
+      ],
+      "wiring": 33,
+      "simulation": {
+        "checked": 14,
+        "engine": "interpreter",
+        "samples": 14,
+        "status": "ok"
+      },
+      "restored": true
+    },
+    "common": {
+      "change": [
+        "west.target",
+        "east.target"
+      ],
+      "wiring": "E_WIRING: wiring.json: inspection.right.item.target declared at lib/plant/first_fault.xdl:1:53-57, expression at inspection.xdl:18:55-61: expected inspection.west.target (inspection.xdl:5:28-32, field at inspection.xdl:8:32-38), got inspection.east.target (inspection.xdl:5:10-14, field at inspection.xdl:8:32-38)",
+      "simulation": "inspection.xdl:22:36: E_MISMATCH: sample 2 phase=after signal=west_pending expected=0 actual=1 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":0,\"east_inspect\":1,\"east_target\":5,\"rst\":0,\"west_ack\":0,\"west_code\":7,\"west_inspect\":1,\"west_target\":7} in inspection {} (end column 48)",
+      "common_contract": 33,
+      "common_simulation": {
+        "checked": 14,
+        "engine": "interpreter",
+        "samples": 14,
+        "status": "ok"
+      },
+      "reverse_wiring": "E_WIRING: common.json: inspection.right.item.target declared at lib/plant/first_fault.xdl:1:53-57, expression at inspection.xdl:18:55-61: expected inspection.east.target (inspection.xdl:5:10-14, field at inspection.xdl:8:32-38), got inspection.west.target (inspection.xdl:5:28-32, field at inspection.xdl:8:32-38)",
+      "reverse_simulation": "inspection.xdl:22:36: E_MISMATCH: sample 2 phase=after signal=west_pending expected=1 actual=0 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":0,\"east_inspect\":1,\"east_target\":5,\"rst\":0,\"west_ack\":0,\"west_code\":7,\"west_inspect\":1,\"west_target\":7} in inspection {} (end column 48)",
+      "restored": true
+    },
+    "zero": {
+      "change": [
+        "(item.code != item.target)",
+        "(item.code != item.target) & (item.code != 0)"
+      ],
+      "wiring": 33,
+      "simulation": "inspection.xdl:20:35: E_MISMATCH: sample 2 phase=after signal=east_pending expected=1 actual=0 inputs={\"ack_all\":0,\"east_ack\":0,\"east_code\":0,\"east_inspect\":1,\"east_target\":5,\"rst\":0,\"west_ack\":0,\"west_code\":7,\"west_inspect\":1,\"west_target\":7} in inspection {} (end column 47)",
+      "restored": true
+    }
+  },
+  "first_draft": "E_WIRING: wiring.json: inspection.xdl:12:13: E_DUP: duplicate declaration of east_ack in inspection {} (end column 21)",
+  "first_draft_restored": true
+}
