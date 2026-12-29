@@ -1,0 +1,7 @@
+        let count: uint[bits(B)] = Q - 1
+        let unit: uint[B + 1] = 1
+        let negative = (unit -% 1) -% shl(unit, count)
+        let positive = shl(unit, count) -% 1
+        let overflow = less ? difference < negative : difference > positive
+        let limited = overflow ? (less ? negative : positive) : difference
+        let result = slice(limited, Q - 1, 0)

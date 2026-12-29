@@ -1,0 +1,26 @@
+// P=1 fixed low-first, P=2 rotate on delivery. Sources hold until acknowledged.
+// No data storage: the caller routes payload using winner and consumes on taken.
+module arbitrate[N: pos = 5, P: pos = 2](
+    in clk: clock, in rst: bit, in online: bit, in requests: uint[N], in ready: bit,
+    out winner: uint[N], out offered: bit, out taken: uint[N]
+) where P <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg preferred: uint[N] = 0
+        let zeros: uint[N] = 0
+        let first = requests & preferred
+        let candidates = first != 0 ? first : requests
+        let chosen = candidates & (zeros -% candidates)
+        // Inclusive on a stall: retain the winner despite new lower requests.
+        let inclusive = zeros -% chosen
+        if P == 1 {
+            let following = zeros
+        } else {
+            let following = inclusive ^ chosen
+        }
+        let valid = online & (requests != 0)
+        next preferred = valid ? (ready ? following : inclusive) : preferred
+        drive winner = online ? chosen : zeros
+        drive offered = valid
+        drive taken = (online & ready) ? chosen : zeros
+    }
+}

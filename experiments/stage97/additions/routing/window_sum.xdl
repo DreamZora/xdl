@@ -1,0 +1,33 @@
+import std.numeric
+
+// Each hit contributes to the unsigned sum, including duplicate indices.
+module window_sum[N: pos = 5, M: pos = 3, W: pos = 6, Q: pos = 8, S: pos = 3](
+    in clk: clock, in rst: bit, in flush: bit, in stop: uint[S],
+    in words: uint[N * W], in indices: uint[M * bits(N - 1)],
+    in target: uint[W + bits(M - 1)], in send_data: bit, in take_data: bit,
+    out space: bit, out valid: bit, out hits: uint[M], out below: bit,
+    out clipped: bit, out delta: uint[Q]
+) where Q <= W + bits(M - 1) + 1 {
+    const B = W + bits(M - 1)
+    const K = bits(N - 1)
+    const FRAME = M + 2 + Q
+    sync rising(clk) reset high(rst) {
+        inst choose = crossbar[N = N, M = M, W = W, K = K](words = words, indices = indices)
+        inst sum = sum_tree[N = M, W = W](words = choose.picked)
+        let zero: bit = 0
+        let difference = cat(zero, sum.total) -% cat(zero, target)
+        let less = sum.total < target
+        inst boundary = numeric.narrow[W = B + 1, N = Q](data_in = difference)
+        let overflow = boundary.clipped
+        let result = boundary.saturated
+        let frame = cat(cat(choose.hit, less), cat(overflow, result))
+        inst line = pipeline[N = S, W = FRAME](clk = clk, rst = rst,
+            flush = flush, stop = stop, src.valid = send_data, src.data = frame, dst.ready = take_data)
+        drive space = line.src.ready
+        drive valid = line.dst.valid
+        drive hits = slice(line.dst.data, FRAME - 1, Q + 2)
+        drive below = bit_at(line.dst.data, Q + 1)
+        drive clipped = bit_at(line.dst.data, Q)
+        drive delta = slice(line.dst.data, Q - 1, 0)
+    }
+}

@@ -1,0 +1,18 @@
+// Bridge the two-input trial's raw ready lines to delivery pulses.
+module pair[W: pos = 8](
+    in clk: clock, in rst: bit, in online: bit, in requests: uint[2], in words: uint[2 * W], in ready: bit,
+    out winner: uint[2], out offered: bit, out taken: uint[2], out payload: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        let a = online & bit_at(requests, 0)
+        let b = online & bit_at(requests, 1)
+        inst arb = XRoundRobin[W = W](
+            clk = clk, rst = rst, valid_a = a, data_a = slice(words, W - 1, 0),
+            valid_b = b, data_b = slice(words, 2 * W - 1, W), sink_ready = ready)
+        let valid = arb.offer
+        drive winner = valid ? cat(arb.source_b, !arb.source_b) : 0
+        drive offered = valid
+        drive taken = cat(arb.take_b & b, arb.take_a & a)
+        drive payload = valid ? arb.payload : 0
+    }
+}
