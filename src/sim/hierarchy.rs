@@ -397,6 +397,12 @@ impl<'a> Frame<'a> {
             let mut memory = source.clone();
             memory.name.insert_str(0, &self.prefix);
             memory.read.name.insert_str(0, &self.prefix);
+            #[cfg(feature = "named-data")]
+            if let Some(layout) = self.design.layouts.get(&source.read.name) {
+                model
+                    .layouts
+                    .insert(memory.read.name.clone(), layout.clone());
+            }
             memory.domain = self.roots[source.domain.as_str()].into();
             memory.read.domain = self.roots[source.read.domain.as_str()].into();
             remap_ports(&mut memory, &self.ids);

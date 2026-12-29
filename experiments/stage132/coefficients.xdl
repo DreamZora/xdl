@@ -1,0 +1,21 @@
+// The control port updates a pair as one logical word. The filter reads
+// one signed coefficient at a time, using a falling edge in its own domain.
+module coefficients(
+    in clk: clock, in clear: reset, in enable: bit @filter, in addr: uint[3] @filter,
+    in cfg_clk: clock, in cfg_rst: reset, in update: bit @cfg, in row: uint[2] @cfg,
+    in pair: Pair @cfg, in mask: uint[10] @cfg, out value: sint[5] @filter
+) {
+    struct Pair { odd: sint[5], even: sint[5] }
+    domain filter = falling(clk) reset sync low(clear)
+    domain cfg = rising(cfg_clk) reset sync high(cfg_rst)
+    sync filter {
+        reg odd: bit = 0
+        port active = read_disjoint(taps, slice(addr, 2, 1), enable)
+        next odd = enable ? bit_at(addr, 0) : odd
+        drive value = odd ? active.odd : active.even
+    }
+    sync cfg {
+        ram taps: Pair depth 3
+        write taps(row, pair, update, mask)
+    }
+}
