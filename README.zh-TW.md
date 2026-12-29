@@ -266,6 +266,7 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **檢查接線與時序行為**：用[來源檢查](docs/stage-106.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-109.md)重播反例。
 - **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
 - **依型別計算位元寬度**：用[參數列常數、`const fn` 和 `$packed_width`](docs/compile-time.md)將[記錄補齊到整數個位元組](examples/compile_time/frame.xdl)。
+- **檢查介面與函式庫**：看[具名取樣資料](examples/sampling/typed/README.md)如何在編譯時找出行列誤接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核對公開簽章。
 - **建立專案**：用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 載入[廠商或自訂的原語套件](docs/stage-55.md)。即使放在原始碼所在的目錄，這兩類相依項目也不會自動載入。
 - **整合編輯器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果和模擬計畫，透過[原始碼對照表](docs/rtl-readability.md)追蹤產生的訊號。
 - **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [三類系統驗證](docs/stage-112-systems.md)。

@@ -266,6 +266,7 @@ Of these four arbiter implementations, XDL used the fewest LUT4s and SpinalHDL h
 - **Check wiring and timing behavior:** [Trace signal sources](docs/stage-106.md) to catch swapped wires of the same width, or [check a response deadline](docs/stage-109.md) and replay a counterexample.
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
 - **Size a packed record:** Use [derived constants, `const fn` and `$packed_width`](docs/compile-time.md) to [pad a record to a byte boundary](examples/compile_time/frame.xdl).
+- **Check interfaces and libraries:** See how [typed frames](examples/sampling/typed/README.md) catch transposed dimensions at compile time. Run [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) to check public signatures directly.
 - **Build a project:** Pass [source library](docs/logical-libraries.md) roots with `--library-root` and [vendor or custom primitive packages](docs/stage-55.md) with `--extension`. XDL does not automatically search beside your source files.
 - **Connect an editor or AI agent:** Reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作). Follow generated signals back to the design with [source maps](docs/rtl-readability.md).
 - **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [System tests](docs/stage-112-systems.md).

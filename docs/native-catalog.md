@@ -13,6 +13,17 @@ xdl=target/release/xdl
 
 第一行查询的 FIFO 有 17 位输入和输出，深度沿用 3。批量检查直接读取[标准库清单](../stdlib/catalog.toml)。当前结果为 `Checked 22 public signatures in 6 libraries (33 files)`，文件数含库索引和私有模块。
 
+## 同宽引脚也能看出布局
+
+从明确给出的[用户库索引](../examples/sampling/samples.xdl)查询：
+
+```sh
+target/release/xdl catalog show demo.samples.readout \
+  --library demo.samples=examples/sampling/samples.xdl
+```
+
+`request_words` 的物理类型是 `uint[24]`，同一行还列出 `request.words: Grid[2,3]: sint[4]`。另传 `-P ROWS=3 -P COLS=2` 时仍是 24 位，但两轴已变。具名类型的文本提示在 `be9e8d3a` 加入；机器调用仍从 `--json` 的 `signature.inputs.request_words.layout` 取得完整结构。查询者不必导入库里的声明。
+
 ## 选择作用域
 
 - `--library-root DIR` 配合显式键使用。如 `show std.queues.fifo` 先查 `DIR/std/queues.xdl`，再按它的声明加载成员。允许传多个根，歧义和精确绑定规则与[普通源码库](logical-libraries.md)相同。只有根而没有键时不扫描目录。
