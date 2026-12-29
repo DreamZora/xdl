@@ -30,8 +30,10 @@ def build(rev, out):
             subprocess.run(["cargo", "build", "--locked", "--offline", "--release", "--bin", "xdl",
                             "--target", TARGET, "-j4"], check=True, env=env)
             binary = root / "target" / TARGET / "release/xdl"
-            elf = subprocess.check_output(["readelf", "-d", "-l", binary], env=dict(os.environ, LC_ALL="C"))
+            elf = subprocess.check_output(["readelf", "-h", "-d", "-l", binary], env=dict(os.environ, LC_ALL="C"))
             require(b"NEEDED" not in elf and b"INTERP" not in elf, "not a standalone executable")
+            require(b"DYN (Position-Independent Executable file)" in elf and b"(RELR)" in elf
+                    and b"PIE" in elf, "expected static PIE with packed relative relocations")
             compiler = binary.read_bytes()
             rustc = subprocess.check_output(["rustc", "-V"], text=True).strip()
     blob = compose(rev, sources, lock, compiler, deps, rustc)
