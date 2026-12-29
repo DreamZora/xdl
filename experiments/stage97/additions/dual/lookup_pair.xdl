@@ -1,0 +1,27 @@
+import trial.tables
+
+// Compare two table entries. A write or a rejected request never counts as a match.
+module lookup_pair[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst_n: reset,
+    in req_a: bit @service, in we_a: bit @service,
+    in addr_a: uint[bits(D - 1)] @service, in data_a: uint[W] @service,
+    in req_b: bit @service, in we_b: bit @service,
+    in addr_b: uint[bits(D - 1)] @service, in data_b: uint[W] @service,
+    out ok_a: bit @service, out ok_b: bit @service,
+    out q_a: uint[W] @service, out q_b: uint[W] @service, out equal_pair: bit @service
+) {
+    domain service = rising(clk) reset async_sync low(rst_n)
+    sync service {
+        reg compare: bit = 0
+        inst store = tables.dual_rw[W = W, D = D](
+            clk = clk, rst_n = rst_n,
+            req_a = req_a, we_a = we_a, addr_a = addr_a, data_a = data_a,
+            req_b = req_b, we_b = we_b, addr_b = addr_b, data_b = data_b)
+        next compare = !we_a & !we_b
+        drive ok_a = store.ok_a
+        drive ok_b = store.ok_b
+        drive q_a = store.q_a
+        drive q_b = store.q_b
+        drive equal_pair = compare & store.ok_a & store.ok_b & (store.q_a == store.q_b)
+    }
+}

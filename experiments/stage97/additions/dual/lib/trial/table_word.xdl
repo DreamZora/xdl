@@ -1,0 +1,11 @@
+module table_word[W: pos = 8](
+    in clk: clock, in rst_n: reset, in load: bit @local,
+    in d: uint[W] @local, out q: uint[W] @local
+) {
+    domain local = rising(clk) reset async_sync low(rst_n)
+    sync local {
+        reg saved: uint[W] = 0
+        next saved = load ? d : saved
+        drive q = saved
+    }
+}

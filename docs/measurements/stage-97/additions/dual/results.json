@@ -1,0 +1,106 @@
+{
+  "read_old": {
+    "events": 17,
+    "mapped": {
+      "v": {
+        "cells": 99,
+        "flops": 32
+      },
+      "sv": {
+        "cells": 99,
+        "flops": 32
+      },
+      "rtlil": {
+        "cells": 99,
+        "flops": 32
+      },
+      "gates": {
+        "cells": 97,
+        "flops": 32
+      }
+    }
+  },
+  "pair_1_1": {
+    "events": 114,
+    "mapped": {
+      "v": {
+        "cells": 38,
+        "flops": 8
+      },
+      "sv": {
+        "cells": 38,
+        "flops": 8
+      },
+      "rtlil": {
+        "cells": 38,
+        "flops": 8
+      },
+      "gates": {
+        "cells": 38,
+        "flops": 8
+      }
+    }
+  },
+  "pair_8_3": {
+    "events": 330,
+    "mapped": {
+      "v": {
+        "cells": 226,
+        "flops": 45
+      },
+      "sv": {
+        "cells": 226,
+        "flops": 45
+      },
+      "rtlil": {
+        "cells": 226,
+        "flops": 45
+      },
+      "gates": {
+        "cells": 232,
+        "flops": 45
+      }
+    }
+  },
+  "pair_17_8": {
+    "events": 1194,
+    "mapped": {
+      "v": {
+        "cells": 985,
+        "flops": 175
+      },
+      "sv": {
+        "cells": 985,
+        "flops": 175
+      },
+      "rtlil": {
+        "cells": 985,
+        "flops": 175
+      },
+      "gates": {
+        "cells": 989,
+        "flops": 175
+      }
+    }
+  },
+  "errors": {
+    "missing_root": "lookup_pair.xdl:1:8: E_IMPORT",
+    "two_acks": {
+      "event": 15,
+      "signal": "ok_b"
+    },
+    "lost_write": {
+      "event": 21,
+      "signal": "q_a"
+    },
+    "forward": {
+      "event": 23,
+      "signal": "q_a"
+    },
+    "mixed_release": "lookup_pair.xdl:17:32: E_RESET",
+    "early_release": {
+      "event": 6,
+      "signal": "ok_a"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+// Two independent operations per rising edge. A wins same-word write conflicts.
+// A conflicting B write has ok_b=0 and is not buffered. Reads return the old word.
+module dual_rw[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst_n: reset,
+    in req_a: bit @local, in we_a: bit @local,
+    in addr_a: uint[bits(D - 1)] @local, in data_a: uint[W] @local,
+    in req_b: bit @local, in we_b: bit @local,
+    in addr_b: uint[bits(D - 1)] @local, in data_b: uint[W] @local,
+    out ok_a: bit @local, out ok_b: bit @local,
+    out q_a: uint[W] @local, out q_b: uint[W] @local
+)
+  @verified(W == 1, D == 1)
+  @verified(W == 8, D == 3)
+  @verified(W == 17, D == 8) {
+    domain local = rising(clk) reset async_sync low(rst_n)
+    sync local {
+        reg ack_a: bit = 0
+        reg ack_b: bit = 0
+        reg result_a: uint[W] = 0
+        reg result_b: uint[W] = 0
+        let valid_a = req_a & (addr_a <= D - 1)
+        let conflict = valid_a & we_a & we_b & (addr_a == addr_b)
+        let valid_b = req_b & (addr_b <= D - 1) & !conflict
+
+        for i in D {
+            let hit_a[i] = addr_a == i
+            let hit_b[i] = addr_b == i
+            let put_a[i] = valid_a & we_a & hit_a[i]
+            let put_b[i] = valid_b & we_b & hit_b[i]
+            inst row[i] = table_word[W = W](clk = clk, rst_n = rst_n,
+                load = put_a[i] | put_b[i], d = put_a[i] ? data_a : data_b)
+            let word_a[i] = hit_a[i] ? row[i].q : 0
+            let word_b[i] = hit_b[i] ? row[i].q : 0
+            if i == 0 {
+                let read_a[i] = word_a[i]
+                let read_b[i] = word_b[i]
+            } else {
+                let read_a[i] = read_a[i - 1] | word_a[i]
+                let read_b[i] = read_b[i - 1] | word_b[i]
+            }
+        }
+
+        next ack_a = valid_a
+        next ack_b = valid_b
+        next result_a = valid_a & !we_a ? read_a[D - 1] : 0
+        next result_b = valid_b & !we_b ? read_b[D - 1] : 0
+        drive ok_a = ack_a
+        drive ok_b = ack_b
+        drive q_a = result_a
+        drive q_b = result_b
+    }
+}
