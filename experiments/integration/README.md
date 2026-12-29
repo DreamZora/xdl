@@ -39,3 +39,28 @@ python3 -m experiments.integration.profiles
 ## 一条命令复核归档
 
 在仓库根运行 `python3 -m experiments.integration`。该命令从同一份构建记录复核工程、硬件、编辑、混合仿真和交付的原始样本，显示各自结论。归档缺失、程序被替换、输入、预期与回复不一致时中止。性能是否达标查看输出中的各个 `passed`、`risks` 和 `stops`，复算成功只能说明证据一致。此命令不启动新的计时窗口，也不代表其他修订的性能。
+
+## 仿真与存储边界
+
+[预解码探针](probe.py)只对已冻结开发版的副本插桩。编译和使用 XDL 本身不需要它。先按本文开头得到 `target/production`，再运行下列命令。探针源码变化、静态程序摘要不同、观察值、沿前值、错误位置或首差之前的输出不一致都会停止。第二条命令会用原目录再跑一遍，不改归档。四套系统使用 2,048 行前缀，其余十项见[原输入](../stage74probe/README.md)。
+
+```sh
+python3 -m experiments.integration.probe target/production target/production/probe-74
+python3 -m experiments.integration.probe target/production target/production/probe-74 --verify-only
+```
+
+常规 Rust 回归使用 `cargo test --locked --all-targets`，装有 LLVM 21 时另加 `--features llvm-orc` 再跑。下面导出存储输入，并补跑默认忽略的十项。层次探针在仓库根使用内置向量，只检验自身的功能。
+
+```sh
+export XDL_STORAGE_DIR="$PWD/target/production/storage"
+export XDL_STORAGE_MCU="$PWD/target/production/storage-mcu.json"
+python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
+python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
+check_ignored_xdl_tests() {
+    cargo test --locked "$@" --test expansion_limits --test hierarchy_perf \
+        --test sim_expansion --test storage_mcu --test storage_vectors \
+        --test timing_preflight --test timing_scale -- --ignored --test-threads=1
+}
+check_ignored_xdl_tests
+check_ignored_xdl_tests --features llvm-orc
+```
