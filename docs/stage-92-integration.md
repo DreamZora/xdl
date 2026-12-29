@@ -1,6 +1,6 @@
 # 第 92 阶段 · 标准库候选兼容性与组合执行
 
-固定旧根 `601edc18:stdlib` 和[候选根](../experiments/stage92/candidate/) `9f303f4d:experiments/stage92/candidate`。首轮核对三个组件同时接入时的行为，单项收录由各自工程证据决定。完整修订、程序摘要、锁、来源和逐项结果见[冻结候选归档](../experiments/stage92/integration/results.json)和[新掩码归档](../experiments/stage92/integration/adoption.json)。
+固定旧根 `601edc18:stdlib` 和[候选根](../experiments/stage92/candidate/) `9f303f4d:experiments/stage92/candidate`。首轮核对三个组件同时接入时的行为，单项收录由各自工程证据决定。完整修订、程序摘要、锁、来源和逐项结果见[冻结候选](../experiments/stage92/integration/results.json)、[只更新掩码](../experiments/stage92/integration/adoption.json)和[正式库](../experiments/stage92/integration/release.json)三份归档。
 
 **旧工程无需修改调用代码。** 使用 `std.numeric` 的工程若采用本轮候选，需要更新依赖锁。回退时同时恢复旧库和旧锁。仅扩充同一逻辑库的索引也会改变锁和构建缓存键。
 
@@ -33,19 +33,27 @@
 
 ## 收录前后分开核对
 
-相对冻结候选，收录版只替换 `std/XMaskMerge.xdl`，对应[逐位选择与向量实现](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)。测试按路径和摘要逐项核验整个待测根，拒绝误用原掩码。组合测试通过临时符号链接读取待测根，保持导出文件内的路径稳定。另直接传入待测根的绝对路径，核对两版程序的 netmap 所列 8 份库来源、顶层源码、签名和波形。升级和回退仍在隔离工程中复制来源并原地切换。
+相对冻结候选，中间版只替换 [XMaskMerge](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)，正式版再采用[先截取保留段的 XDelay](../experiments/stage92/delay/optimization/std/XDelay.xdl)。测试按路径和摘要核验整个待测根，拒绝误用原掩码或原延迟线。组合测试通过临时符号链接读取待测根，保持导出文件内的路径稳定。另直接传入正式库的绝对路径，核对两版程序的 netmap 所列 8 份库来源、顶层源码、签名和波形。升级和回退仍在隔离工程中复制来源并原地切换。
 
-单独在 V1 下对待测根的真实绝对成员路径做一次未保存的编辑。依次覆盖为旧掩码、切换新掩码、原样重复、撤回旧掩码。两版解释与显式 ORC 都用独立冷进程核对每次产物和 64 行波形。源码摘要和 IR 随编辑变化，切换及撤回只重建掩码与顶层，保留舍入和延迟定义。只有原样重复能复用执行计划。V1 按[词法路径](stage-54roots.md)匹配覆盖文件，传入的绝对路径须与该次请求的库根对应。
+V1 在正式根的绝对成员路径上分别覆盖旧掩码和旧延迟线。每次先覆盖为旧实现，切换到新实现，原样重复，再撤回。两版解释与显式 ORC 都用独立冷进程核对每次产物和 64 行波形。源码摘要和 IR 随编辑变化，子模块签名与延迟线的 `stages` 状态身份保持不变。切换及撤回只重建变更成员与顶层，保留另两个定义。只有原样重复能复用执行计划。V1 按[词法路径](stage-54roots.md)匹配覆盖文件，传入的绝对路径须与该次请求的库根对应。
 
 原先 6 个参数点的观察值、诊断、宽值重试和复用范围均保持一致。掩码结构与来源发生变化，分别保留两版组合产物摘要。在相同编译器下，新旧根的 `LimitStage` 产物仍一致。编译器修订 `8896eae0` 为其 `slot.data_in` 拼接添加了显式 9 位转换，跨构建时 SV 文本及其 netmap 列号成对变化。复测只接受两份档案中实际记录的配对，混用一新一旧会失败。
 
-增加三组 `F=3, N=1` 的位宽编辑，检查选择树的最后一位与进入向量实现的第一位。两版程序各自用解释器完成 9 × 64 行常规轨迹，再单独重放 129 位输入。显式 ORC 完成其中 7 × 64 行。两次新增拒绝都发生在 `Blend.pipe`。当前 `XDelay` 拼接含有效位的旧状态与新输入，中间值宽度为 `(B+1) × (N+1)`。仅查看输入位宽不足以判断 ORC 是否可执行。
+### 消除可避免的临时位宽
 
-| 输入 W | 掩码 B | 选择方式 | 延迟拼接宽度 | 显式 ORC |
-| ---: | ---: | --- | ---: | --- |
-| 65 | 63 | 逐位选择 | 128 | 64 行通过 |
-| 66 | 64 | 逐位选择 | 130 | `E_TARGET`，空轨迹，显式解释重试通过 |
-| 67 | 65 | 向量逻辑 | 132 | `E_TARGET`，空轨迹，显式解释重试通过 |
+`B = W - F + 1` 位数据加 1 位有效标志组成一帧。原延迟线先在全部状态后面拼接一帧，再丢掉最早一帧。状态需要 `(B+1) × N` 位，中间值需要 `(B+1) × (N+1)` 位。中间版用 `F=3, N=1` 在逐位选择和向量实现的分界两侧复测。两版程序的解释器各通过 9 × 64 行常规轨迹，ORC 只通过 7 × 64 行。64 位和 65 位数据都在 `Blend.pipe` 触发临时值超宽。
+
+正式版 `34b3450e` 在 N=1 时直接采用新帧，其余配置只保留 N−1 帧再拼接。暂停、复位、空泡和输出规则不变，`@verified` 仍只有 `W=8,N=2`。逐组读取 IR 检查寄存器名称、状态位宽和节点最大宽度。表中 N=2 的两行在正式版新增。
+
+| 输入 W | 数据 B | 级数 N | 原版节点最大宽度 | 正式版节点最大宽度 | 正式版显式 ORC |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 65 | 63 | 1 | 128 | 64 | 64 行通过 |
+| 66 | 64 | 1 | 130 | 65 | 64 行通过 |
+| 67 | 65 | 1 | 132 | 66 | 64 行通过 |
+| 65 | 63 | 2 | 未测 | 128 | 64 行通过 |
+| 66 | 64 | 2 | 未测 | 130 | `E_TARGET`，空轨迹，解释重试通过 |
+
+正式路径 `--library-root stdlib` 中，两版程序的解释器各通过 11 × 64 行常规轨迹，ORC 通过 10 × 64 行。末行的寄存器本身需要 130 位，依然受 ORC 128 位上限约束。另有 129 位输入的独立保护用例，解释器各通过 64 行，ORC 在 `Blend.rnd` 明确拒绝。完整归档与拟收录临时根逐字节相同。
 
 ## 旧工程的等待时间
 
@@ -72,13 +80,14 @@
 
 ```sh
 python3 -m unittest experiments.stage92.integration.test_integration
-CARGO_TARGET_DIR=target/stage92/default cargo build --locked --release --bin xdl
-CARGO_TARGET_DIR=target/stage92/orc cargo build --locked --release --features llvm-orc --bin xdl
+cargo build --locked --release --bin xdl
+CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xdl
 python3 -m experiments.stage92.integration
+python3 -m experiments.stage92.integration --mask-only
 python3 -m experiments.stage92.integration --library-root stdlib
 python3 -m experiments.stage92.integration.measure
 python3 -m experiments.stage92.integration.measure --read experiments/stage92/integration/repeat.json
-python3 -m experiments.stage92.integration.measure --out target/stage92/other.json
+python3 -m experiments.stage92.integration.measure --compiler target/release/xdl --out target/stage92/other.json
 ```
 
-联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--library-root stdlib` 选择含新掩码的实际库根，需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
+联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--mask-only` 临时组装中间版。`--library-root stdlib` 读取正式版。后两项需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
