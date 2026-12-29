@@ -1,0 +1,21 @@
+import std.numeric
+import std.bits as B
+import std.queues
+
+module CalReceipt(
+    in clk: clock, in rst: bit, in step_en: bit, in offer: bit,
+    in sample: uint[11], in probe: uint[3], in suspect: bit,
+    in prior: uint[13], in allow: uint[13],
+    out done: bit, out report: uint[14]
+) {
+    sync rising(clk) reset high(rst) {
+        inst scale = numeric.XRoundEven[W = 11, F = 4](data_in = sample)
+        let record = cat(cat(probe, suspect), cat(scale.inexact, scale.rounded))
+        inst patch = B.XMaskMerge[W = 13](prior = prior, replacement = record, mask = allow)
+        let packed_word = cat(patch.changed, patch.merged)
+        inst align = queues.XDelay[W = 14, N = 3](clk = clk, rst = rst,
+            advance = step_en, valid_in = offer, data_in = packed_word)
+        drive done = align.valid_out
+        drive report = align.data_out
+    }
+}

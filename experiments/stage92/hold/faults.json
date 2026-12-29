@@ -1,0 +1,50 @@
+{
+  "half_up": {
+    "sample": 5,
+    "phase": "after",
+    "wanted": {
+      "done": 1,
+      "report": 9984
+    },
+    "got": {
+      "done": 1,
+      "report": 9985
+    }
+  },
+  "mask_bit": {
+    "sample": 5,
+    "phase": "after",
+    "wanted": {
+      "done": 1,
+      "report": 9984
+    },
+    "got": {
+      "done": 1,
+      "report": 9985
+    }
+  },
+  "short": {
+    "sample": 4,
+    "phase": "after",
+    "wanted": {
+      "done": 0,
+      "report": 0
+    },
+    "got": {
+      "done": 1,
+      "report": 9984
+    }
+  },
+  "free_run": {
+    "sample": 4,
+    "phase": "after",
+    "wanted": {
+      "done": 0,
+      "report": 0
+    },
+    "got": {
+      "done": 1,
+      "report": 9984
+    }
+  }
+}

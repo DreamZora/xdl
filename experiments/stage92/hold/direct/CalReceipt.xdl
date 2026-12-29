@@ -1,0 +1,26 @@
+module CalReceipt(
+    in clk: clock, in rst: bit, in step_en: bit, in offer: bit,
+    in sample: uint[11], in probe: uint[3], in suspect: bit,
+    in prior: uint[13], in allow: uint[13],
+    out done: bit, out report: uint[14]
+) {
+    sync rising(clk) reset high(rst) {
+        reg first: uint[15] = 0
+        reg second: uint[15] = 0
+        reg third: uint[15] = 0
+
+        let whole = cat(bit_at(sample, 10), slice(sample, 10, 4))
+        let fraction = slice(sample, 3, 0)
+        let up = (fraction > 8) | ((fraction == 8) & bit_at(whole, 0))
+        let ticks = up ? whole +% 1 : whole
+        let record = cat(cat(probe, suspect), cat(fraction != 0, ticks))
+        let patched = (allow & record) | ((allow ^ 8191) & prior)
+        let packed_word = cat(patched != prior, patched)
+
+        next first = step_en ? cat(offer, packed_word) : first
+        next second = step_en ? first : second
+        next third = step_en ? second : third
+        drive done = bit_at(third, 14)
+        drive report = bit_at(third, 14) ? slice(third, 13, 0) : 0
+    }
+}
