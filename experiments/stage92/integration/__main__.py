@@ -1,5 +1,6 @@
 """Replay the committed library candidate and compare the archived behavior."""
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +11,18 @@ from .check import (FROZEN, LIBRARY, checkout, engines, entrypoints, equal,
                     lock_upgrade, prepare)
 
 ARCHIVE = HERE / 'results.json'
+
+
+def behavior(report, cross_build):
+    if not cross_build:
+        return report
+    # Project keys incorporate the compiler digest. Require actual invalidation
+    # on both runs, but compare the exact key only for the same executable.
+    data = deepcopy(report)
+    before, after = [data['migration'][p].pop('key') for p in ('before', 'after')]
+    if before == after:
+        raise ValueError('candidate did not invalidate project cache')
+    return data
 
 
 def main():
@@ -34,7 +47,8 @@ def main():
         ARCHIVE.write_text(json.dumps(dict(programs=ids, checks=report), indent=2, sort_keys=True) + '\n')
     else:
         archive = json.loads(ARCHIVE.read_text())
-        equal(archive['checks'], report, 'archive')
+        cross_build = archive['programs']['compiler'] != ids['compiler']
+        equal(behavior(archive['checks'], cross_build), behavior(report, cross_build), 'archive')
         if archive['programs'] != ids:
             print('Alternative executable hashes', ids)
     print('PASS: imports, lock upgrade/rollback, cold/hot specialization, interpreter and ORC')

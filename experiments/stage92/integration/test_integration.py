@@ -49,6 +49,18 @@ class OracleTests(unittest.TestCase):
 
 
 class AuditTests(unittest.TestCase):
+    def test_keys_across_compiler_rebuilds(self):
+        from .__main__ import behavior
+
+        def report(key):
+            return {'migration': {'before': {'key': 'old'}, 'after': {'key': key, 'lock': 'pin'}}}
+
+        self.assertNotEqual(behavior(report('new'), False), behavior(report('other'), False))
+        self.assertEqual(behavior(report('new'), True), behavior(report('other'), True))
+        self.assertEqual(behavior(report('new'), True)['migration']['after'], {'lock': 'pin'})
+        with self.assertRaises(ValueError):
+            behavior(report('old'), True)
+
     def test_samples(self):
         from .measure import LABELS, PHASES, summary
 
