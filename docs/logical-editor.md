@@ -4,7 +4,22 @@
 
 使用支持编译期 `$` 调用的开发版时，请同步更新编辑器工具。旧格式化器会把 `$bits(N)` 拆成 `$ bits(N)`。[新版排版](../experiments/editor/test_format.py)保留整个调用名，`/` 两侧加空格，`//` 仍开始行注释。导入[标准库](../stdlib/README.md)时，`import std.bits` 可直接写 `bits.mask_merge`，原有 `as bit_ops` 也可继续用。[显式别名改名](../experiments/stage47e/test_rename.py)只改声明和限定引用，不能把 `$bits` 当作对应的别名。
 
-以下记录逻辑库首次接入时的范围。
+## 定位编译期表达式
+
+使用支持[派生常量与编译期函数](compile-time.md)的程序，在 `const K = fit(N)` 上选择 `fit`，即可跳到同模块稍后定义的 `const fn fit`。选择 `$packed_width(Point)` 中的 `Point`，可查本模块的记录、枚举定义及其类型引用。函数形参和局部 `let` 只在各自函数内绑定。`$uint_bits` 等内建调用不跳到同名用户声明。排版保留 `$`、调用名、`->` 和行注释；大纲只在 `const fn = 1` 中列出名为 fn 的常量。
+
+[本地导航](../xdl_tools/editor/constants.py)只索引 Rust 已检查的模块。可以预览派生常量、模块体常量、编译期函数及其局部名字和数据类型的重命名；可覆盖的公开参数名仅支持本模块的定义和引用查询。仍按[原有版本与锁检查](stage-47e.md)在内存中验证整组修改。以下情况不会返回部分修改：
+
+- 未选分支出现同名局部绑定时，无法确定所有值引用的归属，暂不索引这一常量。不要只替换当前生效分支中的名字。
+- 已有旧式调用 `bits(N)` 时，把另一个函数改名为 `bits` 可能照样编译，却把输出从 22 改成 34。检查前后引用归属可以拒绝这次修改。若该调用本意是求数值位宽，先改成 `$uint_bits(N)`。
+
+[真实标准流回归](../experiments/editor/test_constant_names.py)覆盖了未保存的 CRLF 文档、同名字段与构造参数、时序声明中的 `hz` 和用户函数 `hz`、分母改为零后撤回。初版曾把声明中的 `fn` 多列一次，误把未展开分支内的局部引用和时序关键字当成待修改处。`0a9f75bb` 修正后，这些反例和原编辑器相关用例共 92 项通过。只查当前工作区，不搜索未打开的外部工程。
+
+```sh
+XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest experiments.editor.test_constant_names
+```
+
+## 逻辑库首次接入的范围
 
 沿用[源码库编辑入口](import-editor.md)的受信工作区、UTF-16 区间和未保存文档处理。支持单段 `import Trial`、多段 `import common.math` 和局部名 `import common.math as M`。映射来自显式参数或工程清单，库成员仍在库文件中按相对路径声明。
 
