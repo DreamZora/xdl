@@ -1,0 +1,23 @@
+// Preserve the two logical shapes through the port connection.
+module transpose[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: Grid, out columns: Columns
+) {
+    array Grid[R, C]: uint[W]
+    array Columns[C, R]: uint[W]
+    for c in C {
+        for r in R {
+            let lane[r][c] = words[r][c]
+            if r == 0 {
+                let column[c][r] = lane[r][c]
+            } else {
+                let column[c][r] = cat(lane[r][c], column[c][r - 1])
+            }
+        }
+        if c == 0 {
+            let acc[c] = column[c][R - 1]
+        } else {
+            let acc[c] = cat(column[c][R - 1], acc[c - 1])
+        }
+    }
+    drive columns = Columns(acc[C - 1])
+}

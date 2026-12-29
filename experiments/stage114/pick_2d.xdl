@@ -1,0 +1,11 @@
+// Low word at (0, 0). A valid zero and an invalid index have distinct valid bits.
+module pick_2d[R: pos = 3, C: pos = 5, W: pos = 2](
+    in words: uint[R * C * W],
+    in row: uint[$uint_bits(R - 1)], in col: uint[$uint_bits(C - 1)],
+    out value: uint[W], out valid: bit
+) {
+    array Grid[R, C]: uint[W]
+    let tile = Grid(words)
+    drive value = tile[row][col]
+    drive valid = in_bounds(tile, row, col)
+}
