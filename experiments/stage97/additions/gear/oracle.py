@@ -16,16 +16,16 @@ class Stream:
         self.capacity = incoming + outgoing - 1
         self.bits = deque()
 
-    def sample(self, rst, ready):
+    def sample(self, ready):
         width = self.outgoing
         size = len(self.bits)
         pending = bool(size and self.bits[-1][1])
-        visible = not rst and (pending or size >= width)
+        visible = pending or size >= width
         n = min(width, size) if visible else 0
         tail = bool(n and self.bits[n - 1][1])
         data = sum(self.bits[i][0] << i for i in range(n))
         free = self.capacity - size + (n if ready else 0)
-        can_write = not rst and free >= self.incoming and (not pending or (tail and ready))
+        can_write = free >= self.incoming and (not pending or (tail and ready))
         return dict(ready_in=int(can_write), valid_out=int(visible), data_out=data,
                     count_out=n, last_out=int(tail))
 
@@ -52,9 +52,9 @@ def vectors(incoming, outgoing, loop=False):
 
     def observe(ports):
         if not sink:
-            return source.sample(ports["rst"], ports["ready_out"]), None
-        rx = sink.sample(ports["rst"], ports["ready_out"])
-        tx = source.sample(ports["rst"], rx["ready_in"])
+            return source.sample(ports["ready_out"]), None
+        rx = sink.sample(ports["ready_out"])
+        tx = source.sample(rx["ready_in"])
         return dict(rx, ready_in=tx["ready_in"]), (tx, rx)
 
     def bits(pins):
@@ -81,7 +81,7 @@ def vectors(incoming, outgoing, loop=False):
         ports = dict(clk=0, rst=int(reset), valid_in=int(held is not None or reset),
                      data_in=data, last_in=last, ready_out=consume)
         pins, pair = observe(ports)
-        rows.append((ports, bits(pins)))
+        rows.append((ports, bits(pins) if cycle else {k: "x" * w for k, w in outputs.items()}))
         present = len(source.bits) + (len(sink.bits) if sink else 0)
         if reset:
             stats["cancelled_bits"] += present
@@ -94,7 +94,7 @@ def vectors(incoming, outgoing, loop=False):
             stats["delivered_bits"] += pins["count_out"]
             stats["tails"] += pins["last_out"]
             stats["partial"] += pins["count_out"] < outgoing
-        if ports["valid_in"] and pins["ready_in"]:
+        if not reset and ports["valid_in"] and pins["ready_in"]:
             if loop:
                 words.append((data, last))
             stats["accepted_bits"] += incoming
