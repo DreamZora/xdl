@@ -1,0 +1,14 @@
+// Heap nodes 1..N-1 are sums. Leaves N..2*N-1 hold every word exactly once.
+module sum_tree[N: pos = 5, W: pos = 3](
+    in words: uint[N * W],
+    out total: uint[W + bits(N - 1)]
+) {
+    let zeros: uint[bits(N - 1)] = 0
+    for i in N {
+        let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i))
+    }
+    for j in N - 1 {
+        let node[N - 1 - j] = node[2 * (N - 1 - j)] +% node[2 * (N - 1 - j) + 1]
+    }
+    drive total = node[1]
+}

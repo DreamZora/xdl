@@ -1,0 +1,24 @@
+module pipeline[N: pos = 3, W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: uint[N],
+    sink src: Link, source dst: Link
+) {
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            if i == 0 {
+                let d[i] = src.data
+                let v[i] = src.valid
+            } else {
+                let d[i] = u[i - 1].dst.data
+                let v[i] = u[i - 1].dst.valid
+            }
+            if i == N - 1 { let back[i] = dst.ready }
+            else { let back[i] = u[i + 1].src.ready }
+            inst u[i] = slot[W = W](clk = clk, rst = rst, flush = flush,
+                stop = bit_at(stop, i), src.data = d[i], src.valid = v[i], dst.ready = back[i])
+        }
+        drive src.ready = u[0].src.ready
+        drive dst.data = u[N - 1].dst.data
+        drive dst.valid = u[N - 1].dst.valid
+    }
+}

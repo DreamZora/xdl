@@ -1,0 +1,21 @@
+module slot[W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: bit,
+    sink src: Link, source dst: Link
+) {
+    struct Word { valid: bit, data: uint[W] }
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    fn choose(old: Word, x: uint[W], clear: bit, refill: bit, pop: bit) -> Word {
+        let empty = Word(valid = 0, data = 0)
+        let fresh = Word(valid = 1, data = x)
+        return clear ? empty : refill ? fresh : pop ? empty : old
+    }
+    sync rising(clk) reset high(rst) {
+        reg held: Word = Word(valid = 0, data = 0)
+        let open = !flush & !stop & (!held.valid | dst.ready)
+        let load = open & src.valid
+        next held = choose(held, src.data, flush, load, dst.ready)
+        drive src.ready = open
+        drive dst.data = held.data
+        drive dst.valid = held.valid & !flush
+    }
+}
