@@ -181,7 +181,7 @@ def audit(compiler, suite, params):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/stage92/post/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--save", action="store_true")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
