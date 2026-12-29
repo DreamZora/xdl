@@ -11,7 +11,28 @@
 | bus0 | 89 | 12 | 4 | 2 / 4 | 20 / 51 | 0xdb | 0x40 |
 | bus1 | 123 | 17 | 7 | 3 / 6 | 25 / 79 | 0x1a8 | 0x20 |
 
-表中等待和成功写读只计外设。回放直接载入冻结的机器字。要从源码另行核对，在仓库根执行：
+表中等待和成功写读只计外设。将 bus1 模块接到 bus0 固件应在第 19 拍沿后首先看到 `err=1`，这时第一条写请求刚出现，尚未被接受。
+
+## 单独复测
+
+从仓库根运行，需 Python 3.10+、Icarus 12 及[公共合同](../README.md)指定的基线 XDL。以已生成两档设计的目录为参数。只编译一次公共核，每档的 `cpu.log` 按[测试台](bench.sv)的信号顺序记录拍号、沿前（0）或沿后（1）及引脚值。
+
+```sh
+python3 - target/stage94/chisel/sv <<'PY'
+import sys
+from pathlib import Path
+from experiments.stage94.cpu import build, run
+out = Path("target/stage94/cpu")
+out.mkdir(parents=True, exist_ok=True)
+core = build(Path("target/stage94/xdl/target/release/xdl"), out)
+for key in ("bus0", "bus1"):
+    work = out / key
+    work.mkdir(exist_ok=True)
+    print(key, run(Path(sys.argv[1]) / f"{key}.sv", key, core, work))
+PY
+```
+
+回放直接载入冻结的机器字。要用 Clang 和 LLVM 从源码另行核对，在仓库根执行：
 
 ```sh
 mkdir -p target/stage94/cpu
