@@ -389,7 +389,7 @@ impl<'a> Snapshot<'a> {
                     vectors::orc::<true>(plan, events, text.as_bytes(), &mut out, false)?;
                 } else {
                     plan_reused = plan.has_program(events);
-                    vectors::planned_to(plan, events, text, bytes, expectations)?;
+                    vectors::planned_with_expectations(plan, events, text, bytes, expectations)?;
                 }
             }
             Ok(())

@@ -2,6 +2,7 @@
 //! draft, against one immutable set of expectations.
 mod differences;
 mod lookup;
+mod workspace;
 
 use super::trace::{Graph, Options};
 use crate::session::v1::{self, digest};
@@ -17,11 +18,12 @@ use xdl::project::Project;
 
 const FORMAT: &str = "xdl-assist-v1";
 const HELP: &str =
-    "Usage: xdl assist TOP.xdl [--lib FILE] [--library KEY=FILE] [--library-root DIR]
+    "Usage: xdl assist TOP.xdl|xdl.toml [--lib FILE] [--library KEY=FILE] [--library-root DIR]
        [-P NAME=VALUE] [--image NAME=FILE] [--timing FILE]
        [--sim FILE | --events FILE] [--replace SOURCE=DRAFT]... [--baseline REPORT]
        [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
+Workspace design options come from the manifest. Dependencies require a matching lock.
 Supply a signal path or a checked JSONL stimulus. Reports are JSON; paths and captures
 refer to the original design. --replace replays the same inputs without writing sources.
 Exit: 0 query or all expectations met, 1 remaining differences, 2 invalid request.";
@@ -84,6 +86,9 @@ impl Config {
             if !matches!(arg.as_str(), "--extension" | "--extension-lock")
                 && design.option(&arg, &mut take)?
             {
+                if top.ends_with(".toml") {
+                    return Err("use the workspace's own design options".into());
+                }
                 continue;
             }
             let key = match arg.as_str() {
@@ -253,7 +258,8 @@ fn capture(path: &str, bundle: &Value) -> Result<(), Value> {
     Ok(())
 }
 
-fn assess(cfg: Config) -> Result<Value, Value> {
+fn assess(mut cfg: Config) -> Result<Value, Value> {
+    let workspace = workspace::Workspace::resolve(&mut cfg.request)?;
     let mut project = Project::default();
     let mut report = json!({"format":FORMAT,"compiler":compiler_identity()?});
     let mut request = cfg.request.clone();
@@ -273,8 +279,15 @@ fn assess(cfg: Config) -> Result<Value, Value> {
             report["stimulus"] = json!(digest(text));
             inputs["stimulus"] = report["stimulus"].clone();
         }
-        let context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
+        let mut context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
             "compiler":report["compiler"],"cwd":std::env::current_dir().map_err(io_error)?});
+        if let Some(ws) = &workspace {
+            ws.verify_inputs(sources, &inputs["images"], &inputs["timing"])?;
+            context["workspace"] = ws.identity.clone();
+            if !ws.images.as_object().unwrap().is_empty() {
+                report["images"] = ws.images.clone();
+            }
+        }
         report["snapshot"] = json!(digest(context.to_string()));
         if let Some(path) = &cfg.baseline {
             let previous: Baseline =
@@ -291,6 +304,9 @@ fn assess(cfg: Config) -> Result<Value, Value> {
         dependencies = inputs;
         Ok(())
     })?;
+    if let Some(ws) = &workspace {
+        ws.check(&original.ir)?;
+    }
     report["sources"] = original.sources.clone();
     let graph = Graph::new(
         &original.ir,
@@ -306,9 +322,11 @@ fn assess(cfg: Config) -> Result<Value, Value> {
     }
     let old = differences::summarize(&cfg, &original, &graph, &mut report["simulation"])?;
     if !original.diagnostic.is_null() {
-        report["diagnostic"] = original.diagnostic.clone();
+        report["diagnostic"] = original.diagnostic;
     }
     if !cfg.changes.is_empty() {
+        // Only the difference keys and values need to outlive the first replay.
+        drop((graph, original.ir, original.rows, original.trace));
         let mut planned = file_hashes(&original.sources);
         let (replacements, changes) = overlays(&cfg, &mut planned)?;
         request["overlays"] = replacements;
@@ -329,6 +347,9 @@ fn assess(cfg: Config) -> Result<Value, Value> {
             }
             Ok(())
         })?;
+        if let Some(ws) = &workspace {
+            ws.check(&candidate.ir)?;
+        }
         let graph = Graph::new(
             &candidate.ir,
             None,

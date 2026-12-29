@@ -222,3 +222,64 @@ fn events_keep_null_separate_from_wrong_bits_and_follow_the_last_edge() {
     assert_eq!(result["candidate"]["bits"]["unknown_observations"], 1);
     assert_eq!(result["candidate"]["bits"]["remaining"]["count"], 1);
 }
+
+#[test]
+fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
+    let work = Work::new("workspace");
+    fs::create_dir(work.0.join("table")).unwrap();
+    for name in [
+        "Pair.xdl",
+        "xdl.toml",
+        "code.hex",
+        "table/xdl.toml",
+        "table/Table.xdl",
+        "table/data words.mem",
+    ] {
+        fs::copy(
+            format!("experiments/stage31editor/fixture/{name}"),
+            work.0.join(name),
+        )
+        .unwrap();
+    }
+    let manifest = work.0.join("xdl.toml");
+    let manifest = manifest.to_str().unwrap();
+    let events = work.write(
+        "test.jsonl",
+        r#"{"inputs":{"clk":0,"rst":0,"addr":1},"expect":{"code":2,"data":3}}"#,
+    );
+    let args = ["assist", manifest, "--events", &events, "--path", "data"];
+    assert_eq!(cli(2, &args)["diagnostic"]["code"], "E_LOCK");
+    cli(0, &["project", manifest, "--write-lock"]);
+    let report = cli(0, &args);
+    assert_eq!(report["images"]["DATA"]["path"], "table/data words.mem");
+    let boundary = &report["query"]["rows"].as_array().unwrap().last().unwrap()["boundary"];
+    assert_eq!(boundary["image"], "DATA");
+    assert_eq!(boundary["init"]["line"], 3);
+    let source = work.0.join("table/Table.xdl");
+    let draft = work.write(
+        "draft.xdl",
+        &fs::read_to_string(&source)
+            .unwrap()
+            .replace("init DATA", "init CODE"),
+    );
+    // Every word fits, but CODE belongs to the parent, not Table.
+    let changed = cli(
+        2,
+        &[
+            args.as_slice(),
+            &["--replace", &format!("{}={draft}", source.display())],
+        ]
+        .concat(),
+    );
+    assert_eq!(changed["diagnostic"]["code"], "E_IMAGE");
+    assert_eq!(changed["diagnostic"]["unit"], "table");
+    let baseline = work.write("old.json", &report.to_string());
+    let saved = fs::read_to_string(manifest).unwrap();
+    work.write("xdl.toml", &format!("{saved}\n"));
+    assert_eq!(
+        cli(2, &[args.as_slice(), &["--baseline", &baseline]].concat())["diagnostic"]["code"],
+        "E_STALE"
+    );
+    work.write("code.hex", "01\n02\n04\n");
+    assert_eq!(cli(2, &args)["diagnostic"]["code"], "E_LOCK");
+}
