@@ -1,0 +1,13 @@
+module frame[T: type = Pair, K: pos = 4](
+    in take_b: bit, in a: T, in b: T,
+    in ta: uint[K], in tb: uint[K],
+    out chosen: T, out frame: widened(T, K)
+) {
+    const fn widened(payload: type, extra: pos) -> type { return uint[$packed_width(payload) + extra] }
+    struct Pair { upper: uint[5], lower: uint[3] }
+    enum Mark { Start, Data, End }
+    struct Flags { ok: bit, fresh: bit }
+    let item: T = take_b ? b : a
+    drive chosen = item
+    drive frame = cat(pack(item), take_b ? tb : ta)
+}
