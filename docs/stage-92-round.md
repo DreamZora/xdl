@@ -66,3 +66,9 @@ python3 -m unittest discover -s experiments/stage92/round -t .
 python3 -m experiments.stage92.round --check
 python3 -m experiments.stage92.round.orc
 ```
+
+### 修复实例端口宽度后的对照
+
+[实参位宽修复](stage-92-port-widths.md) `8896eae0` 后，使用 `target/stage92/post/release/xdl`（摘要前缀 `00b635c73774`）重跑上述十组组合电路、六个完整工程、SAT、静态拒绝与故障注入。复测结果和原归档逐字节一致，SHA-256 均为 `727d907c6b6f386e7f058d6fd0ef815898c13bb984fbb61a94d6243c7e13a3bd`。另用 `target/stage92/postorc/release/xdl`（`cbbf94199f31`）复核 ORC，10,736 个样本和三次受控拒绝均复现。
+
+十组 Pair 和六个工程写法分别导出四种格式，64 份新旧输出只有 MeterTx 库写法的 SystemVerilog 文本变化。舍入器实参从 `.data_in({z, span})` 变成 `.data_in(10'({z, span}))`，用显式位宽保护拼接结果。该例修改前已经能正确综合，本次回放未观察到功能或通用单元成本变化。
