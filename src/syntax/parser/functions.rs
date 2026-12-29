@@ -23,6 +23,11 @@ impl Parser<'_> {
             }
         }
         self.need(")")?;
+        self.arrow("the function result type")?;
+        Ok(inputs)
+    }
+
+    pub(super) fn arrow(&mut self, before_what: &str) -> Result<()> {
         let before = self.here().at;
         self.need("-")?;
         let after = self.here().at;
@@ -30,11 +35,10 @@ impl Parser<'_> {
             return Err(Error::new(
                 before,
                 "E_SYNTAX",
-                "expected -> before the function result type",
+                format!("expected -> before {before_what}"),
             ));
         }
-        self.need(">")?;
-        Ok(inputs)
+        self.need(">")
     }
 
     fn const_type(&mut self) -> Result<ConstType> {

@@ -1,0 +1,16 @@
+module control(
+    in clk: clock, in rst: bit, in trip_a: bit, in trip_b: bit,
+    sink left: Panel, sink right: Panel
+) {
+    interface Panel { out start: bit, out cancel: bit, in active: bit, in blocked: bit }
+    sync rising(clk) reset high(rst) {
+        inst a = interlock(clk = clk, rst = rst, trip = trip_a,
+            cmd.start = left.start, cmd.cancel = left.cancel)
+        inst b = interlock(clk = clk, rst = rst, trip = trip_b,
+            cmd.start = right.start, cmd.cancel = right.cancel)
+        drive left.active = a.cmd.active
+        drive left.blocked = a.cmd.blocked
+        drive right.active = b.cmd.active
+        drive right.blocked = b.cmd.blocked
+    }
+}
