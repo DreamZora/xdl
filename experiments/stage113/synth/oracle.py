@@ -33,3 +33,39 @@ def addresses(swapped):
         pins = dict(east=e, west=w, use_east=side, offset=bias)
         rows.append(dict(inputs=pins, expect=dict(address=(table[side]+bias) % 8)))
     return "redirect", inputs, dict(address=3), rows
+
+
+def memory(depth):
+    width = (depth - 1).bit_length()
+    inputs = dict(clk=1, rst=1, re=1, raddr=width, we=1, waddr=width, wdata=8, mask=8)
+    cells = [None] * depth
+    rows = []
+    held = None
+
+    def sample(rst, re, read, we, write, value, mask):
+        nonlocal held
+        pins = dict(rst=rst, re=re, raddr=read, we=we, waddr=write, wdata=value, mask=mask)
+        row = dict(inputs=pins)
+        if rows:
+            row["before"] = dict(q=held)
+        if rst:
+            held = 0
+        elif re:
+            held = cells[read]
+        if we and not rst:
+            prior = 0 if mask == 255 else cells[write]
+            cells[write] = (value & mask) | (prior & ~mask)
+        row["expect"] = dict(q=held)
+        rows.append(row)
+
+    sample(1, 0, 0, 0, 0, 0, 0)
+    for i in range(depth):
+        sample(0, 0, 0, 1, i, 11*i + 9, 255)
+    for i in range(depth):
+        sample(0, 1, i, 1, i, 255, 0x55)
+        sample(0, 0, i, 0, i, 0, 0)
+        sample(0, 1, i, 0, i, 0, 0)
+    sample(1, 1, 0, 1, 0, 0, 255)
+    for i in range(depth):
+        sample(0, 1, i, 0, 0, 0, 0)
+    return "Ram", inputs, dict(q=8), rows

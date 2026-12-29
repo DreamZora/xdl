@@ -1,0 +1,137 @@
+{
+  "axis": {
+    "first_difference": {
+      "new": 0,
+      "old": 37,
+      "phase": "after",
+      "sample": 2,
+      "signal": "pan_cmd"
+    },
+    "new": {
+      "comb_cells": 0,
+      "comb_depth": 0,
+      "comb_levels": 0,
+      "flop_bits": 25,
+      "latch_bits": 0,
+      "logic_ops": 0,
+      "observations": 513,
+      "samples": 257
+    },
+    "old": {
+      "comb_cells": 0,
+      "comb_depth": 0,
+      "comb_levels": 0,
+      "flop_bits": 17,
+      "latch_bits": 0,
+      "logic_ops": 0,
+      "observations": 513,
+      "samples": 257
+    },
+    "synthesis_delta": {
+      "comb_cells": 0,
+      "comb_levels": 0,
+      "flop_bits": 8,
+      "latch_bits": 0
+    },
+    "warnings": [
+      "latency"
+    ]
+  },
+  "controls": {
+    "command": "read_verilog -sv dut.sv; hierarchy -check -auto-top; synth -flatten -noabc; check -assert; scc -expect 0; write_json cells.json; write_verilog -noattr mapped.v",
+    "relocation_changed": false,
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "neutral": {
+    "first_difference": null,
+    "new": {
+      "comb_cells": 12,
+      "comb_depth": 3,
+      "comb_levels": 5,
+      "flop_bits": 0,
+      "latch_bits": 0,
+      "logic_ops": 3,
+      "observations": 1024,
+      "samples": 1024
+    },
+    "old": {
+      "comb_cells": 12,
+      "comb_depth": 2,
+      "comb_levels": 5,
+      "flop_bits": 0,
+      "latch_bits": 0,
+      "logic_ops": 2,
+      "observations": 1024,
+      "samples": 1024
+    },
+    "synthesis_delta": {
+      "comb_cells": 0,
+      "comb_levels": 0,
+      "flop_bits": 0,
+      "latch_bits": 0
+    },
+    "warnings": []
+  },
+  "storage": {
+    "new": {
+      "comb_cells": 110,
+      "comb_levels": 8,
+      "flop_bits": 48,
+      "latch_bits": 0,
+      "observations": 53,
+      "ram_bits": 40,
+      "samples": 27
+    },
+    "old": {
+      "comb_cells": 67,
+      "comb_levels": 5,
+      "flop_bits": 32,
+      "latch_bits": 0,
+      "observations": 33,
+      "ram_bits": 24,
+      "samples": 17
+    },
+    "synthesis_delta": {
+      "comb_cells": 43,
+      "comb_levels": 3,
+      "flop_bits": 16,
+      "latch_bits": 0
+    }
+  },
+  "swap": {
+    "first_difference": {
+      "new": 0,
+      "old": 1,
+      "phase": "after",
+      "sample": 17,
+      "signal": "address"
+    },
+    "new": {
+      "comb_cells": 12,
+      "comb_depth": 2,
+      "comb_levels": 5,
+      "flop_bits": 0,
+      "latch_bits": 0,
+      "logic_ops": 2,
+      "observations": 1024,
+      "samples": 1024
+    },
+    "old": {
+      "comb_cells": 12,
+      "comb_depth": 2,
+      "comb_levels": 5,
+      "flop_bits": 0,
+      "latch_bits": 0,
+      "logic_ops": 2,
+      "observations": 1024,
+      "samples": 1024
+    },
+    "synthesis_delta": {
+      "comb_cells": 0,
+      "comb_levels": 0,
+      "flop_bits": 0,
+      "latch_bits": 0
+    },
+    "warnings": []
+  }
+}
