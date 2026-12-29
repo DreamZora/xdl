@@ -9,3 +9,5 @@
 ```sh
 python3 -m experiments.stage114.unknown --compiler target/release/xdl > target/array-unknown.json
 ```
+
+[七档结果](results.json)：23,733 组输入中 22,869 组含 X。11,893 组坐标一定合法，3,466 组一定非法，8,374 组取决于未知位的实际值。本次使用 Icarus 12.0 与 Yosys 0.52。九条路径的 `extra_unknown_rows` 为空，表示两项输出都与逐位判据一致。与第 105 阶段已归档的[两级选择器](../../stage105/unknown/results.json)得到相同的已知位范围。这里没有重新计入第 105 阶段的测试，也没有测量器件库或布线后的未知位行为。
