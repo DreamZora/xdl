@@ -1,0 +1,23 @@
+import std.flow
+
+module Merge(
+    in clk: clock, in rst: bit, in req: uint[2], in a: uint[3], in b: uint[3], in ro: bit,
+    out grant: uint[2], out vo: bit, out dout: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        reg favor_b: bit = 0
+        let has_a = bit_at(req, 0)
+        let has_b = bit_at(req, 1)
+        let choose_b = has_b & (!has_a | favor_b)
+        let pending = has_a | has_b
+        let payload = choose_b ? b : a
+        inst slot = flow.stored[W = 3](clk = clk, rst = rst,
+            valid_in = pending, data_in = payload, ready_out = ro)
+        let admitted = slot.ready_in & pending
+
+        next favor_b = admitted ? !choose_b : favor_b
+        drive grant = admitted ? cat(choose_b, !choose_b) : 0
+        drive vo = slot.valid_out
+        drive dout = slot.data_out
+    }
+}
