@@ -1,6 +1,6 @@
 # 第 92 阶段　按推进沿对齐数据和有效位
 
-**建议保留 `std.queues.XDelay` 的原接口，用一个实例描述整条同使能延迟线。** 帧标签需要停顿，排序网络每拍前进。两种工程都能用这个接口，综合成本与采用同一输出约定的手写实现相同。调用时应复用末端已有的空载置零逻辑。逐级串接和重复屏蔽都实测产生了额外组合单元。
+**[正式库](../stdlib/std/XDelay.xdl)保留 `std.queues.XDelay` 的原接口，用一个实例描述整条同使能延迟线。** 帧标签需要停顿，排序网络每拍前进。两种工程都能用这个接口，综合成本与采用同一输出约定的手写实现相同。调用时应复用末端已有的空载置零逻辑。逐级串接和重复屏蔽都实测产生了额外组合单元。
 
 ## 候选与使用边界
 
@@ -22,6 +22,23 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 [用例](../experiments/stage92/delay/__init__.py) `5a90c964` 按推进计数为每个有效输入登记到期时刻。[独立调用](../experiments/stage92/delay/DelayProbe.xdl)覆盖 (W,N) 为 (1,1)、(1,2)、(1,3)、(8,2)、(3,5)、(65,2)。当 W=1，每次复位后用 N 次推进填入所有有效位和数据位组合，包含空泡中的两种底层数据。交叉每种复位、推进、有效和数据输入，再连续移入 N 个空泡排空。三档共 64 + 256 + 1,024 = **1,344 个状态与输入组合**。宽数据另测逐位移入、带载停顿、停顿期间复位和排空。
 
 六档四种输出均得到 (W+1)×N 个触发器、W 个组合单元、一级组合深度。W=65、N=2 的状态达 132 位，显式事件解释和四种输出均能运行，强制 ORC 会报 `E_TARGET`，当前上限 128 位。这是引擎限制，未缩窄参数域，也未把拒绝计为执行通过。
+
+## 正式库复测与 ORC 宽度边界
+
+[新版实现](../experiments/stage92/delay/optimization/std/XDelay.xdl) `34b3450e` 先保留仍会进入下一级的位，再拼入新帧。N=1 直接取新帧。原实现先拼入再截断，临时值 `shifted` 比状态多一帧。两版都保持相同的寄存器、推进和输出语义。W=64、N=1 本来只需 65 位状态，却因 130 位临时值在强制 ORC 时被拒绝。现在所有中间节点都在实际状态宽度内。
+
+[新增配对证据](../experiments/stage92/delay/optimization/results.json) `b62c8f49` 记录十组新旧实例。逐一从 IR 读取寄存器、临时信号和最大节点宽度，分别对照独立预期。每组新旧版本各跑九路并核对映射、状态、事件、提示和四种输出的综合结果。每组仍得到 (W+1)×N 个触发器、W 个组合单元、一级组合深度。
+
+| W、N | 状态位 | 旧 → 新临时位宽 | 强制 ORC 的结果 |
+| --- | ---: | --- | --- |
+| 63、1 | 64 | 128 → 64 | 两版均通过 112 拍 |
+| 64、1 和 65、1 | 65、66 | 130 → 65，132 → 66 | 由拒绝转为通过 113、114 拍 |
+| 127、1 和 63、2 | 128 | 256 → 128，192 → 128 | 由拒绝转为通过 218、114 拍 |
+| 31、4 和 15、8 | 128 | 160 → 128，144 → 128 | 由拒绝转为通过 66、50 拍 |
+| 128、1 和 42、3 | 129 | 258 → 129，172 → 129 | 两版均在 129 位寄存器处拒绝 |
+| 64、2 | 130 | 195 → 130 | 两版均在 130 位寄存器处拒绝 |
+
+正式根及拟收录根各通过 32 例、47,098 个显式事件的九路核对。强制 ORC 通过 28 例、18,216 拍，另有 4 例在 129、130 或 132 位状态处正确拒绝。上表中的旧实现对照不重复计入。原 22 例的调用、成本、三条故障轨迹与四项预期诊断保持不变。归档用旧报告的完整摘要关联原始记录。真实状态超过 128 位仍需使用解释执行。
 
 ## 工程一　帧标签随下游消费推进
 
@@ -61,12 +78,14 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 
 每个错误先与独立模型比较，再核对 `--sim` 的 `E_MISMATCH` 与显式事件首差一致。四种输出综合前后还须逐位重现完整错误轨迹。正常用例合计 44,694 个事件，分别对照解释执行、双 RTL 和两级 RTLIL 综合前后九条路径，包含首次复位前的未知输出。另有 21 例共 17,429 个上升沿通过强制 ORC 的二态采样核对，首拍沿前返回空值。没有用这些二态输入推断任意未知控制位的等价性。
 
-行数只计调用方非空、非整行注释的源码。通用成本来自 Yosys 0.52 的 `synth -flatten -noabc`，不计层次标记。Icarus 12.0 直接回放双 RTL，RTLIL 先经 Yosys 转写。未推断物理面积和频率。收录还需结合[独立保留任务](stage-92-hold.md)和独立修改评审。
+行数只计调用方非空、非整行注释的源码。通用成本来自 Yosys 0.52 的 `synth -flatten -noabc`，不计层次标记。Icarus 12.0 直接回放双 RTL，RTLIL 先经 Yosys 转写。未推断物理面积和频率。另见[独立保留任务](stage-92-hold.md)和独立修改评审。
 
-从仓库根使用 Python 3.11+ 复测。外部工具需在 PATH 中，ORC 需 LLVM 21 共享库。默认用启用 ORC 的同一个程序。可选 `--compiler` 与 `--orc` 分别传普通版和 ORC 版。默认核对冻结根，另传 `--library-root stdlib` 可核对收录后的正式根。比对时允许程序摘要变化，其余归档内容逐项一致。
+从仓库根使用 Python 3.11+ 复测。外部工具需在 PATH 中，ORC 需 LLVM 21 共享库。默认核对冻结根，传 `--library-root stdlib` 核对正式根，或用 `--library-root experiments/stage92/delay/optimization` 单独复测新版。按 XDelay 源码摘要选择归档。普通版和 ORC 版的程序摘要可随构建变化，运行中须保持稳定。仅新版支持 `--write`，先核对原 22 例，再写入单独的配对结果。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/delay -t .
-cargo build --locked --release --features llvm-orc --bin xdl
-python3 -m experiments.stage92.delay
+cargo build --locked --release --bin xdl
+CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xdl
+python3 -m experiments.stage92.delay --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl
+python3 -m experiments.stage92.delay --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl --library-root stdlib
 ```
