@@ -4,7 +4,7 @@ mod behavior;
 mod objects;
 mod paths;
 
-use crate::commands::{resources, verify};
+use crate::commands::{physical, resources, verify};
 use crate::{extensions, DesignArgs, Files};
 use serde_json::{json, Value};
 use std::fmt::Write as _;
@@ -22,6 +22,9 @@ tool failure, incomparable inputs and uncovered rules respectively.
   --budget FILE                              enforce resource limits
   --equiv --equiv-yosys PATH                 check equivalence
     [--equiv-target sv|v|rtlil|gates] [--equiv-depth N] [--equiv-timeout SEC]
+  --target FILE --toolchain FILE --physical-out NEW_DIR
+    Compare physical results. Physical budget failure returns 1 unless a
+    synthesis budget has already set a more specific exit code.
 Replay common inputs: --sim FILE or --events FILE (use - for stdin).
   --observe PIN                    restrict raw comparison to selected outputs
   --state PATH                     also sample a signal relative to the top
@@ -82,6 +85,7 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let mut machine = false;
     let mut behavior = behavior::DiffOptions::default();
     let mut synthesis = resources::DiffOptions::default();
+    let mut physical = physical::DiffOptions::default();
     let mut equivalence = verify::DiffOptions::default();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -105,6 +109,7 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 };
                 if !behavior.option(&arg, &mut take)?
                     && !synthesis.option(&arg, &mut take)?
+                    && !physical.option(&arg, &mut take)?
                     && !equivalence.option(&arg, &mut take)?
                     && !inputs.option(&arg, take)?
                 {
@@ -124,6 +129,7 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     behavior.compare(&a, &b, &mut report)?;
     synthesis.compare(&a, &b, &mut report)?;
     equivalence.compare(&a, &b, &mut report)?;
+    physical.compare(&a, &b, &mut report)?;
     for (name, build) in [("old", a), ("new", b)] {
         for notice in build.notices() {
             eprintln!("{name}: {notice}");
@@ -180,6 +186,11 @@ fn structural(a: &Build, b: &Build, left: Value, right: Value) -> Value {
 
 fn deliver(report: Value, machine: bool) -> Result<ExitCode, String> {
     let code = resources::status(&report);
+    let code = if code == ExitCode::SUCCESS {
+        physical::status(&report)
+    } else {
+        code
+    };
     let result = if machine {
         report
     } else {
@@ -190,6 +201,9 @@ fn deliver(report: Value, machine: bool) -> Result<ExitCode, String> {
         out.push_str(&resources::render(&report));
         if let Some(check) = report.get("equivalence") {
             writeln!(out, "Equivalence: {check}").unwrap();
+        }
+        if let Some(mapped) = report.get("physical") {
+            out.push_str(&physical::render(mapped));
         }
         Value::String(out)
     };

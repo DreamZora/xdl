@@ -61,11 +61,11 @@ impl Lowering {
 
 impl Capability {
     fn validate(&self, key: &str, version: u32) -> Result<(), String> {
-        let allowed = match (key, &self.sign_parameters) {
+        let allowed: &[&str] = match (key, &self.sign_parameters) {
             ("product", Some([a, b])) if identifier(a) && identifier(b) && a != b => {
-                ["umul", "smul"]
+                &["umul", "smul"]
             }
-            ("ram", None) => ["read_old", "read_new"],
+            ("ram", None) => &["read_old", "read_new", "read_disjoint"],
             _ => return Err(format!("invalid capability or sign parameters: {key}")),
         };
         if !identifier(&self.cell)

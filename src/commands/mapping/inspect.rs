@@ -71,6 +71,7 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
                 let mode = match mem.read.mode {
                     ReadMode::Old => "read_old",
                     ReadMode::New => "read_new",
+                    ReadMode::Disjoint => "read_disjoint",
                     ReadMode::Now => "read_now",
                 };
                 add("ram", mode, [mem.width, mem.depth], mem.at)?;
