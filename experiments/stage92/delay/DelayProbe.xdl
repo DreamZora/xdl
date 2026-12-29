@@ -1,0 +1,13 @@
+import std.queues as Q
+
+module DelayProbe[W: pos = 8, N: pos = 2](
+    in clk: clock, in rst: bit, in advance: bit, in valid_in: bit, in data_in: uint[W],
+    out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst line = Q.XDelay[W = W, N = N](clk = clk, rst = rst, advance = advance,
+            valid_in = valid_in, data_in = data_in)
+        drive valid_out = line.valid_out
+        drive data_out = line.data_out
+    }
+}
