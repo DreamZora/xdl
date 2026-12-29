@@ -1,0 +1,20 @@
+module window[W: pos = 3](
+    in first: Row, in middle: Row, in last: Row, in repair: Pixel,
+    out columns: Columns, out crop: Crop, out stripe: Stripe
+) {
+    struct Pixel { saturated: bit, level: uint[W] }
+    array Row[4]: Pixel
+    array Tile[3,4]: Pixel
+    array Columns[4,3]: Pixel
+    array Crop[2,3]: Pixel
+    array Stripe[3]: Pixel
+
+    let frame = array_of(Tile,
+        first[0], first[1], first[2], first[3],
+        middle[0], middle[1], middle[2], middle[3],
+        last[0], last[1], last[2], last[3])
+    let fixed = array_set(frame, 1, 2, repair)
+    drive columns = array_permute(Columns, fixed, 1, 0)
+    drive crop = array_slice(Crop, fixed, 1, 1)
+    drive stripe = array_slice(Stripe, fixed, 0, 1)
+}

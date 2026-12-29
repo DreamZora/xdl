@@ -1,0 +1,18 @@
+module bank[W: pos = 3](
+    in clk: clock, in rst: bit, in ai: uint[2], in a: Slot,
+    in bi: uint[2], in b: Slot, in rd: uint[2],
+    out locked: bit, out value: uint[W], out snapshot: Bank
+) {
+    struct Slot { locked: bit, word: uint[W] }
+    array Bank[3]: Slot
+
+    sync rising(clk) reset high(rst) {
+        reg slots: Bank = Bank(0)
+        inst writes = patch[T = Slot](prior = slots, ai = ai, a = a, bi = bi, b = b)
+        let chosen = slots[rd]
+        next slots = writes.planned
+        drive locked = chosen.locked
+        drive value = chosen.word
+        drive snapshot = slots
+    }
+}

@@ -1,0 +1,12 @@
+// Specialize the same stateless priority logic used by bank.
+module overlay(
+    in prior: uint[12], in ai: uint[2], in a: uint[4], in bi: uint[2], in b: uint[4],
+    out planned: uint[12]
+) {
+    struct Slot { locked: bit, word: uint[3] }
+    array Bank[3]: Slot
+    inst writes = patch[T = Slot](prior = Bank(prior),
+        ai = ai, a = Slot(locked = bit_at(a, 3), word = slice(a, 2, 0)),
+        bi = bi, b = Slot(locked = bit_at(b, 3), word = slice(b, 2, 0)))
+    drive planned = pack(writes.planned)
+}

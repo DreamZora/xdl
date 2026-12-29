@@ -1,0 +1,16 @@
+// Hold clk low so only the selected index bits are unknown.
+module probe(
+    in clk: clock, in rst: bit, in prior: uint[12],
+    in ai: uint[2], in ax: uint[2], in a: uint[4],
+    in bi: uint[2], in bx: uint[2], in b: uint[4], out planned: uint[12]
+) {
+    sync rising(clk) reset high(rst) {
+        reg ua: uint[2] = 0
+        reg ub: uint[2] = 0
+        inst writes = overlay(prior = prior, ai = ai | (ax & ua), a = a,
+                              bi = bi | (bx & ub), b = b)
+        next ua = ua
+        next ub = ub
+        drive planned = writes.planned
+    }
+}
