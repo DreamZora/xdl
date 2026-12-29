@@ -229,3 +229,96 @@ fn shared_literal_is_charged_once_even_in_a_diamond() {
         }
     }
 }
+
+#[test]
+fn probes_sample_the_same_commit_and_leave_the_delivery_graph_alone() {
+    let b = build(
+        "module Root(in c:clock,in r:bit,in d:bit,out y:bit){
+        sync rising(c) reset high(r){inst u=Leaf(c=c,r=r,d=d) drive y=u.y}
+    }",
+        "module Leaf(in c:clock,in r:bit,in d:bit,out y:bit){
+        sync rising(c) reset high(r){
+            reg q:bit=0
+            let t=q ^ d
+            next q=d
+            drive y=!q
+        }
+    }",
+    );
+    let taps = ["Root.u.q", "Root.u.t", "Root.u.y", "Root.d", "Root.y"].map(String::from);
+    let plan = b.probed_simulation_plan(&taps).unwrap();
+    let mut events = plan.event_interpreter().unwrap();
+    for (c, r) in [(0, 1), (1, 1), (0, 0)] {
+        let (before, after) = events
+            .event_phases(&pins([("c", c), ("r", r), ("d", 0)]))
+            .unwrap();
+        if r == 1 {
+            assert_eq!(before["Root.u.q"], None);
+        }
+        if c == 1 {
+            assert_eq!(after["Root.u.q"], Some(0u32.into()));
+        }
+    }
+    let (before, after) = events
+        .event_phases(&pins([("c", 1), ("r", 0), ("d", 1)]))
+        .unwrap();
+    let mut sim = plan.interpreter().unwrap();
+    let reset = pins([("r", 1), ("d", 0)]);
+    let load = pins([("r", 0), ("d", 1)]);
+    sim.step(&reset).unwrap();
+    let sample = sim.step(&load).unwrap();
+    for (i, path) in taps.iter().enumerate() {
+        let old = [0u32, 1, 1, 1, 1][i];
+        let new = [1u32, 0, 0, 1, 0][i];
+        assert_eq!(before[path], Some(old.into()));
+        assert_eq!(after[path], Some(new.into()));
+        assert_eq!(sample.before.as_ref().unwrap()[path], old.into());
+        assert_eq!(sample.after[path], new.into());
+    }
+    #[cfg(feature = "llvm-orc")]
+    {
+        let mut jit = plan.orc().unwrap();
+        jit.step(&reset).unwrap();
+        assert_eq!(jit.step(&load).unwrap(), sample);
+    }
+    assert_eq!(
+        b.simulation_plan()
+            .unwrap()
+            .interpreter()
+            .unwrap()
+            .outputs()
+            .count(),
+        1
+    );
+    for paths in [
+        vec!["Root.u.no".into()],
+        vec!["Root.c".into()],
+        vec!["Root.y".into(); 2],
+    ] {
+        assert_eq!(
+            b.probed_simulation_plan(&paths).unwrap_err().code,
+            "E_PROBE"
+        );
+    }
+}
+
+#[test]
+fn event_phases_retain_partial_unknowns_across_the_reset_edge() {
+    let d = xdl::compile(
+        "main",
+        "module Root(in c:clock,in r:bit,in d:bit,out y:uint[2]){
+        sync rising(c) reset high(r){reg q:bit=1 next q=d drive y=cat(q,d)}
+    }",
+        &Values::new(),
+    )
+    .unwrap();
+    let mut sim = xdl::sim::EventInterpreter::new(&d).unwrap();
+    sim.event(&pins([("c", 0), ("r", 1), ("d", 0)])).unwrap();
+    let (before, after) = sim
+        .event_bits_phases(&pins([("c", 1), ("r", 1), ("d", 1)]))
+        .unwrap();
+    assert_eq!(before["y"].known, 1u32.into());
+    assert_eq!(before["y"].value, 1u32.into());
+    assert_eq!(after["y"].known, 3u32.into());
+    assert_eq!(after["y"].value, 3u32.into());
+}

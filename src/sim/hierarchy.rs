@@ -40,6 +40,18 @@ impl Build {
                 cache.get_or_init(|| Box::new(SimulationPlan::shared(definition.graph.clone())))
             );
         }
+        let plan = self.expanded_plan(symbol, &[])?;
+        Ok(cache.get_or_init(|| Box::new(plan)))
+    }
+
+    /// Create a separate plan with the requested signals as extra observations.
+    /// Paths include the top module and name flattened signals, e.g. Top.u.count.
+    /// Never changes the shared hardware definitions or the cached normal plan.
+    pub fn probed_simulation_plan(&self, paths: &[String]) -> Result<SimulationPlan> {
+        self.expanded_plan(&self.top, paths)
+    }
+
+    fn expanded_plan(&self, symbol: &str, paths: &[String]) -> Result<SimulationPlan> {
         // Top and child exports can share a definition but have different
         // symbols in expansion diagnostics. Only cache successful expansions.
         // Only an original definition can identify the source of an inlined
@@ -51,7 +63,7 @@ impl Build {
         let inspect = |child: &Design, path: &str| {
             if unsupported.is_none() {
                 if let Err(e) = super::orc::check_width(child) {
-                    let root = &definition.design.module;
+                    let root = &self.definitions[symbol].design.module;
                     let instance = format!("{root}.{}", path.trim_end_matches('.'));
                     unsupported = Some(e.in_instance(&instance, &child.parameters));
                 }
@@ -59,15 +71,16 @@ impl Build {
         };
         #[cfg(not(feature = "llvm-orc"))]
         let inspect = |_: &Design, _: &str| {};
-        let design = self.expand(symbol, inspect)?;
-        Ok(cache.get_or_init(|| {
-            let plan = SimulationPlan::new(design);
-            #[cfg(feature = "llvm-orc")]
-            if let Some(error) = unsupported {
-                plan.native.set(Err(error)).expect("new simulation plan");
-            }
-            Box::new(plan)
-        }))
+        let mut design = self.expand(symbol, inspect)?;
+        if !paths.is_empty() {
+            add_probes(&mut design, paths)?;
+        }
+        let plan = SimulationPlan::new(design);
+        #[cfg(feature = "llvm-orc")]
+        if let Some(error) = unsupported {
+            plan.native.set(Err(error)).expect("new simulation plan");
+        }
+        Ok(plan)
     }
 
     fn expand(&self, symbol: &str, mut inspect: impl FnMut(&Design, &str)) -> Result<Design> {
@@ -537,5 +550,60 @@ fn schedule(model: &mut Design) -> Result<()> {
             target.swap(i, dest);
         }
     }
+    Ok(())
+}
+
+fn add_probes(design: &mut Design, paths: &[String]) -> Result<()> {
+    let index: HashMap<_, _> = design
+        .signals
+        .iter()
+        .map(|s| (s.name.as_str(), s))
+        .collect();
+    let mut requested = BTreeSet::new();
+    let mut taps = Vec::with_capacity(paths.len());
+    for path in paths {
+        if !requested.insert(path) {
+            return Err(Error::new(
+                design.at,
+                "E_PROBE",
+                format!("duplicate probe {path}"),
+            ));
+        }
+        let signal = path
+            .strip_prefix(&design.module)
+            .and_then(|tail| tail.strip_prefix('.'))
+            .and_then(|name| index.get(name))
+            .filter(|s| s.ty != crate::ir::Type::Clock)
+            .ok_or_else(|| {
+                Error::new(
+                    design.at,
+                    "E_PROBE",
+                    format!(
+                        "expected a signal under {} other than a clock, got {path}",
+                        design.module
+                    ),
+                )
+            })?;
+        let drive = match signal.role {
+            Role::Output { drive } => drive,
+            Role::Let { bind } => bind,
+            _ => {
+                design.nodes.push(Node {
+                    at: signal.at,
+                    ty: signal.ty,
+                    op: Op::Ref(signal.name.clone()),
+                });
+                design.nodes.len() - 1
+            }
+        };
+        taps.push(Signal {
+            name: path.clone(),
+            at: signal.at,
+            ty: signal.ty,
+            domain: signal.domain.clone(),
+            role: Role::Output { drive },
+        });
+    }
+    design.signals.extend(taps);
     Ok(())
 }
