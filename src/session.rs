@@ -97,6 +97,9 @@ fn request(project: &mut Project, files: &Files, line: &[u8]) -> Result<Value, S
         )
         .map_err(|e| files.diagnostic(e))?;
     }
+    if !build.notices().is_empty() {
+        reply["notices"] = json!(build.notices());
+    }
     Ok(reply)
 }
 

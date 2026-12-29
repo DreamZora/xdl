@@ -58,6 +58,8 @@ capture=true embeds source, timing, image and stimulus files on failure. seed re
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.
 --session accepts one JSON object per line with optional params, emit (default check)
 and no_source_comments. Each request replaces the complete parameter override set.
+Legal parameters outside @verified coverage produce N_UNVERIFIED_PARAMS on success.
+Notices go to stderr, or to a nonempty notices array in either session protocol.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
 The default engine is interpreter. orc requires an llvm-orc build and implicit
@@ -726,10 +728,17 @@ fn run() -> Result<ExitCode, String> {
             .filter(|file| file.as_str() != "-"),
     );
     let (build, members) = files.build(&mut Project::default(), &params, other_inputs)?;
+    // Wait for the complete operation, including the last vector or output write.
+    let completed = |status| {
+        for notice in build.notices() {
+            eprintln!("{notice}");
+        }
+        status
+    };
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;
-        return Ok(ExitCode::SUCCESS);
+        return Ok(completed(ExitCode::SUCCESS));
     }
     let bound = if let Some(device) = device {
         let dialect = if vectors.is_some() {
@@ -752,13 +761,15 @@ fn run() -> Result<ExitCode, String> {
         None
     };
     if let Some(mode) = vectors {
-        return files.replay(
-            &build,
-            orc,
-            mode,
-            known_bits,
-            batch.unwrap_or(NonZeroUsize::MIN),
-        );
+        return files
+            .replay(
+                &build,
+                orc,
+                mode,
+                known_bits,
+                batch.unwrap_or(NonZeroUsize::MIN),
+            )
+            .map(completed);
     }
     let artifact = match bound {
         Some(value) => value,
@@ -779,6 +790,7 @@ fn run() -> Result<ExitCode, String> {
             .chain(files.timing.iter().map(String::as_str))
             .chain(files.images.values().map(String::as_str)),
     )
+    .map(completed)
 }
 
 fn deliver<'a>(

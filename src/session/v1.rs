@@ -371,6 +371,7 @@ impl<'a> Snapshot<'a> {
         })?;
         Ok(Success {
             artifacts,
+            notices: build.notices(),
             ok: true,
             plan_reused,
             rebuilt: &build.rebuilt,
@@ -387,6 +388,8 @@ impl<'a> Snapshot<'a> {
 #[derive(Serialize)]
 struct Success<'a> {
     artifacts: serde_json::Map<String, Value>,
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    notices: &'a [xdl::ParameterNotice],
     ok: bool,
     plan_reused: bool,
     rebuilt: &'a [String],
