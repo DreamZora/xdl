@@ -1,0 +1,11 @@
+module conveyor(
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[8],
+    in ready_out: bit, out ready_in: bit, out valid_out: bit, out data_out: uint[8],
+    out hops: uint[3], out counts: uint[4]
+) {
+    drive ready_in = 0
+    drive valid_out = 0
+    drive data_out = 0
+    drive hops = 0
+    drive counts = 0
+}
