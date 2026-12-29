@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 
 from xdl_tools.project import digest
-from . import ARCHIVE, check_edits, check_joint, check_long, mappings, read, review
+from . import ARCHIVE, FINAL, check_edits, check_joint, check_long, mappings, read, review
 
 
 class Projects(unittest.TestCase):
@@ -29,6 +29,24 @@ class Projects(unittest.TestCase):
         self.assertEqual(len(session["paired"]["risks"]), 20)
         self.assertEqual(session["isolated"]["risks"], [])
         self.assertEqual(session["isolated"]["dirty_kib"], [4388, 4764])
+
+    def test_production(self):
+        self.assertEqual(digest(FINAL), "2d07bfe53e59aba9bc12ac82ea307a8469409e2c3767a05263fc43aade5b80af")
+        actual = read(FINAL)
+        result = review(actual, production=True)
+        self.assertEqual(result["dense"]["risks"], [])
+        self.assertEqual(len(result["session"]["paired"]["risks"]), 22)
+        self.assertEqual(result["session"]["isolated"]["risks"], [])
+        self.assertEqual(actual["edits"], self.record["edits"])
+        self.assertEqual(actual["joint"]["hardware"], self.record["joint"]["hardware"])
+        for row, old in zip(actual["session"]["paired"], self.record["session"]["paired"], strict=True):
+            self.assertEqual(row["hashes"], old["hashes"])
+
+    def test_build_selection(self):
+        with self.assertRaisesRegex(ValueError, "wrong build or tools"):
+            review(self.record, production=True)
+        with self.assertRaisesRegex(ValueError, "wrong build or tools"):
+            review(read(FINAL))
 
     def test_wrong_binary_or_editor(self):
         for key in ("build", "tools"):
@@ -93,6 +111,14 @@ class Mappings(unittest.TestCase):
         result = mappings.review(self.record)
         self.assertEqual(result["after_same"], result["copy"])
         self.assertGreater(result["same"]["elf_shared"], result["alone"]["elf_shared"])
+
+    def test_production(self):
+        actual = read(mappings.FINAL)
+        result = mappings.review(actual, production=True)
+        self.assertEqual(actual["stream"], self.record["stream"])
+        self.assertEqual(result["same"]["elf_shared"], 3808)
+        with self.assertRaisesRegex(ValueError, "program or replies"):
+            mappings.review(actual)
 
     def test_wrong_file(self):
         self.record["peers"]["copy"] = self.record["peers"]["same"]

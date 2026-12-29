@@ -22,7 +22,7 @@ from ...stage87cold import edges
 from ...stage87long import isolated
 from ...stage87long.run import release
 from ...stage90resident import fingerprint as editor_hash
-from . import (ARCHIVE, FINAL, receipt_for, check_edits, check_joint, check_long, dense, joint, review)
+from . import ARCHIVE, FINAL, check_edits, check_joint, check_long, dense, joint, receipt_for, review
 
 
 def disk_sessions(exe, steps):
@@ -96,7 +96,8 @@ def collect(root, *, production=False):
         result["session"] = dict(paired=release(Path(tmp), exe), isolated=isolated.collect(exe))
     print("Long sessions", check_long(result["session"], compiler)["outcomes"], flush=True)
     result["joint"] = combined(rc2, exe, compiler)
-    require(identity(root, production=production) == build and joint.serial.tools() == result["tools"], "build changed")
+    require(identity(root, production=production) == build and joint.serial.tools() == result["tools"],
+            "build changed")
     return result
 
 
