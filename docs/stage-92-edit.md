@@ -39,16 +39,25 @@
 
 [冻结结果](../experiments/stage92/edit/results.json)和[替换回放](../experiments/stage92/edit/replacement.json)提交于 `0940052e`。后者仅把库里的 XMaskMerge 换成[同接口的新实现](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)。核对实际来源图中的三个模块摘要，手写版无导入。复用版第二稿与终稿的 Verilog 不再逐字等于历史日志，轨迹、提示和故障首差均保持一致。临时目录把所选库映射到原相对位置，便于逐字比较日志，具体实现按来源图摘要识别。这里没有独立作答者使用新版实现的证据，也未对这两份答卷做外部 RTL 或器件验收。
 
+## 正式库替换核对
+
+在 `634febb8` 增加[三套库对照](../experiments/stage92/edit/upgrade.py)。冻结实验库、仅替换 XMaskMerge 的副本、正式 [stdlib](../stdlib/) 都使用相同的两份原答卷和同一冻结预期。正式目录采用新版 [XMaskMerge](../stdlib/std/XMaskMerge.xdl) 与 [XDelay](../stdlib/std/XDelay.xdl)，[XRoundEven](../stdlib/std/XRoundEven.xdl) 摘要未变。按来源图检查三个实际模块，只有新版掩码的副本不能通过完整替换检查。
+
+复核时使用的两份程序分别为 `target/stage92/post/release/xdl` 和 `target/release/xdl`，SHA-256 前 16 位分别是 `00b635c7377456d1` 与 `b2cb48346dbcce65`。两份程序都重现旧归档，且显式传入 `--library-root stdlib` 得到同一份[联合回放结果](../experiments/stage92/edit/upgrade.json)。逐项比较实际特化参数、端口类型、方向、位宽、时钟域和复位，三套库一致。对每份答卷，3,116 拍、8 类故障的首差和原有提示均保持一致。复用侧第二稿及终稿的 Verilog 日志仍与历史原件不同。
+
+本题中 `XDelay[W=10,N=3]` 的寄存器 stages 恒为 33 位。IR 的组合中间值 shifted 从 44 位降到 33 位。该项只证明本题特化下的中间位宽变化，不能推断 64、65 位单级 ORC 结果或综合收益。两次库替换均只计作回放。
+
 ## 从仓库根复测
 
-使用 Python 3.10+ 标准库。第一条只离线查归档和判据，第二条默认使用冻结实验库和 `target/stage92/post/release/xdl`。可用 `--compiler` 指定程序，或用 `--library-root` 指定含全部三个逻辑库的目录重放。默认冻结路径还核对历史编译输出和归档结果。
+使用 Python 3.10+ 标准库。第一条只离线查归档和判据，第二条默认使用冻结实验库和 `target/release/xdl`，并核对历史编译输出和归档结果。第三条联合比较三套库，最后一套取正式目录。均可用 `--compiler` 覆盖复测程序路径，离线检查除外。
 
 ```sh
 python3 -m unittest experiments.stage92.edit.test_edit
 python3 -m experiments.stage92.edit
+python3 -m experiments.stage92.edit.upgrade --library-root stdlib
 ```
 
-只替换 XMaskMerge 的复测如下。临时根复制冻结索引再替换单个文件，不影响工作树。若正式库已含三个组件，可以直接运行 `python3 -m experiments.stage92.edit --library-root stdlib`，该结果仍归入回放。
+单独重放正式目录可用 `python3 -m experiments.stage92.edit --library-root stdlib`。只替换 XMaskMerge 时，以下命令在临时根复制冻结索引再替换单个文件，不影响工作树。
 
 ```sh
 work=$(mktemp -d)
