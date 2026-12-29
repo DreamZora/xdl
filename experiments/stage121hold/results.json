@@ -1,0 +1,1149 @@
+{
+  "scalar": [
+    {
+      "params": {
+        "BASE": 5,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 150,
+      "state": 12,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 655,
+          "ff": 10,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 952,
+          "ff": 10,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1605,
+          "ff": 10,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 4663,
+          "ff": 10,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 1,
+        "GROUP": 1
+      },
+      "cycles": 314,
+      "state": 8,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 648,
+          "ff": 6,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 945,
+          "ff": 6,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1589,
+          "ff": 6,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 3500,
+          "ff": 6,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 2,
+        "GROUP": 3
+      },
+      "cycles": 314,
+      "state": 6,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 642,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 933,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1581,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 2924,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 314,
+      "state": 10,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 655,
+          "ff": 6,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 958,
+          "ff": 6,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1595,
+          "ff": 6,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 4071,
+          "ff": 6,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 4,
+        "GROUP": 1
+      },
+      "cycles": 314,
+      "state": 6,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 642,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 933,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1581,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 2924,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 6,
+        "PROFILE": 2,
+        "GROUP": 3
+      },
+      "cycles": 155,
+      "state": 13,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 661,
+          "ff": 9,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 964,
+          "ff": 9,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1607,
+          "ff": 9,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 4956,
+          "ff": 9,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 6,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 155,
+      "state": 14,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 661,
+          "ff": 11,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 964,
+          "ff": 11,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1610,
+          "ff": 11,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 5250,
+          "ff": 11,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 3,
+        "PROFILE": 4,
+        "GROUP": 7
+      },
+      "cycles": 141,
+      "state": 6,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 646,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 937,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1585,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 2928,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 31,
+        "PROFILE": 3,
+        "GROUP": 8
+      },
+      "cycles": 278,
+      "state": 38,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 660,
+          "ff": 36,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 957,
+          "ff": 36,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1637,
+          "ff": 36,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 12261,
+          "ff": 36,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 64,
+        "PROFILE": 2,
+        "GROUP": 9
+      },
+      "cycles": 440,
+      "state": 69,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 662,
+          "ff": 67,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 959,
+          "ff": 67,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1670,
+          "ff": 67,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 21353,
+          "ff": 67,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 65,
+        "PROFILE": 3,
+        "GROUP": 16
+      },
+      "cycles": 444,
+      "state": 74,
+      "nodes": 30,
+      "costs": {
+        "sv": {
+          "bytes": 669,
+          "ff": 70,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 972,
+          "ff": 70,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1680,
+          "ff": 70,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 22828,
+          "ff": 70,
+          "logic": 0
+        }
+      }
+    }
+  ],
+  "list": [
+    {
+      "params": {
+        "BASE": 5,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 150,
+      "state": 12,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 827,
+          "ff": 10,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1262,
+          "ff": 10,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1878,
+          "ff": 10,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 4936,
+          "ff": 10,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 1,
+        "GROUP": 1
+      },
+      "cycles": 314,
+      "state": 8,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 820,
+          "ff": 6,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1255,
+          "ff": 6,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1862,
+          "ff": 6,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 3773,
+          "ff": 6,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 2,
+        "GROUP": 3
+      },
+      "cycles": 314,
+      "state": 6,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 814,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1243,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1854,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 3197,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 314,
+      "state": 10,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 827,
+          "ff": 6,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1268,
+          "ff": 6,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1868,
+          "ff": 6,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 4344,
+          "ff": 6,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 1,
+        "PROFILE": 4,
+        "GROUP": 1
+      },
+      "cycles": 314,
+      "state": 6,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 814,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1243,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1854,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 3197,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 6,
+        "PROFILE": 2,
+        "GROUP": 3
+      },
+      "cycles": 155,
+      "state": 13,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 833,
+          "ff": 9,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1274,
+          "ff": 9,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1880,
+          "ff": 9,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 5229,
+          "ff": 9,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 6,
+        "PROFILE": 3,
+        "GROUP": 3
+      },
+      "cycles": 155,
+      "state": 14,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 833,
+          "ff": 11,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1274,
+          "ff": 11,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1883,
+          "ff": 11,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 5523,
+          "ff": 11,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 3,
+        "PROFILE": 4,
+        "GROUP": 7
+      },
+      "cycles": 141,
+      "state": 6,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 818,
+          "ff": 4,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1247,
+          "ff": 4,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1858,
+          "ff": 4,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 3201,
+          "ff": 4,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 31,
+        "PROFILE": 3,
+        "GROUP": 8
+      },
+      "cycles": 278,
+      "state": 38,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 832,
+          "ff": 36,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1267,
+          "ff": 36,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1910,
+          "ff": 36,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 12534,
+          "ff": 36,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 64,
+        "PROFILE": 2,
+        "GROUP": 9
+      },
+      "cycles": 440,
+      "state": 69,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 834,
+          "ff": 67,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1269,
+          "ff": 67,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1943,
+          "ff": 67,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 21626,
+          "ff": 67,
+          "logic": 0
+        }
+      }
+    },
+    {
+      "params": {
+        "BASE": 65,
+        "PROFILE": 3,
+        "GROUP": 16
+      },
+      "cycles": 444,
+      "state": 74,
+      "nodes": 33,
+      "costs": {
+        "sv": {
+          "bytes": 841,
+          "ff": 70,
+          "logic": 0
+        },
+        "v": {
+          "bytes": 1282,
+          "ff": 70,
+          "logic": 0
+        },
+        "rtlil": {
+          "bytes": 1953,
+          "ff": 70,
+          "logic": 0
+        },
+        "gates": {
+          "bytes": 23101,
+          "ff": 70,
+          "logic": 0
+        }
+      }
+    }
+  ],
+  "faults": {
+    "PROFILE=5": "E_RANGE",
+    "PROFILE=0": "E_PARAM",
+    "SIZES=4": "E_PARAM",
+    "SIZE=12": "E_PARAM",
+    "first": {
+      "index": 14,
+      "phase": "after",
+      "signal": "stamp",
+      "expected": 2,
+      "actual": 3
+    },
+    "flags": {
+      "index": 5,
+      "phase": "after",
+      "signal": "stamp",
+      "expected": 0,
+      "actual": 256
+    },
+    "pause": {
+      "index": 4,
+      "phase": "after",
+      "signal": "stamp",
+      "expected": 4095,
+      "actual": 0
+    },
+    "index": {
+      "code": "E_RANGE",
+      "token": "$len",
+      "at": {
+        "column": 26,
+        "end_column": 30,
+        "file": "crop.xdl",
+        "line": 6
+      }
+    },
+    "runtime": {
+      "code": "E_CONST",
+      "token": "take",
+      "at": {
+        "column": 54,
+        "end_column": 58,
+        "file": "crop.xdl",
+        "line": 17
+      }
+    }
+  },
+  "edit": {
+    "list": {
+      "drafts": [
+        {
+          "ns": 6411761541,
+          "added": 2,
+          "removed": 2,
+          "outside": false,
+          "diagnostic": ""
+        }
+      ],
+      "elapsed_ns": 6411761541,
+      "passed": true,
+      "cases": [
+        {
+          "params": {
+            "BASE": 4
+          },
+          "cycles": 142,
+          "state": 20,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1127,
+              "ff": 16,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1831,
+              "ff": 16,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2460,
+              "ff": 16,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 7998,
+              "ff": 16,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 1
+          },
+          "cycles": 149,
+          "state": 11,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1120,
+              "ff": 7,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1818,
+              "ff": 7,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2439,
+              "ff": 7,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 5286,
+              "ff": 7,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 2
+          },
+          "cycles": 129,
+          "state": 14,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1126,
+              "ff": 10,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1830,
+              "ff": 10,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2449,
+              "ff": 10,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 6193,
+              "ff": 10,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 7
+          },
+          "cycles": 164,
+          "state": 29,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1134,
+              "ff": 25,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1838,
+              "ff": 25,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2475,
+              "ff": 25,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 10704,
+              "ff": 25,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 17
+          },
+          "cycles": 234,
+          "state": 59,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1139,
+              "ff": 55,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1843,
+              "ff": 55,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2512,
+              "ff": 55,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 19729,
+              "ff": 55,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 43
+          },
+          "cycles": 416,
+          "state": 137,
+          "nodes": 41,
+          "costs": {
+            "sv": {
+              "bytes": 1145,
+              "ff": 133,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1849,
+              "ff": 133,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2601,
+              "ff": 133,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 43552,
+              "ff": 133,
+              "logic": 0
+            }
+          }
+        }
+      ]
+    },
+    "scalar": {
+      "drafts": [
+        {
+          "ns": 8680620335,
+          "added": 10,
+          "removed": 8,
+          "outside": false,
+          "diagnostic": ""
+        }
+      ],
+      "elapsed_ns": 8680620335,
+      "passed": true,
+      "cases": [
+        {
+          "params": {
+            "BASE": 4
+          },
+          "cycles": 142,
+          "state": 20,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 768,
+              "ff": 16,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1166,
+              "ff": 16,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1926,
+              "ff": 16,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 7464,
+              "ff": 16,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 1
+          },
+          "cycles": 149,
+          "state": 11,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 761,
+              "ff": 7,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1153,
+              "ff": 7,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1906,
+              "ff": 7,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 4753,
+              "ff": 7,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 2
+          },
+          "cycles": 129,
+          "state": 14,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 767,
+              "ff": 10,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1165,
+              "ff": 10,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1916,
+              "ff": 10,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 5660,
+              "ff": 10,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 7
+          },
+          "cycles": 164,
+          "state": 29,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 773,
+              "ff": 25,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1171,
+              "ff": 25,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1940,
+              "ff": 25,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 10169,
+              "ff": 25,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 17
+          },
+          "cycles": 234,
+          "state": 59,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 778,
+              "ff": 55,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1176,
+              "ff": 55,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 1977,
+              "ff": 55,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 19194,
+              "ff": 55,
+              "logic": 0
+            }
+          }
+        },
+        {
+          "params": {
+            "BASE": 43
+          },
+          "cycles": 416,
+          "state": 137,
+          "nodes": 37,
+          "costs": {
+            "sv": {
+              "bytes": 783,
+              "ff": 133,
+              "logic": 0
+            },
+            "v": {
+              "bytes": 1181,
+              "ff": 133,
+              "logic": 0
+            },
+            "rtlil": {
+              "bytes": 2065,
+              "ff": 133,
+              "logic": 0
+            },
+            "gates": {
+              "bytes": 43016,
+              "ff": 133,
+              "logic": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
