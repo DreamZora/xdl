@@ -1,9 +1,12 @@
-//! Data-only package inputs for the xdl driver. No tool or vendor dispatch.
+//! Shared package data and validation. Only explicit commands launch tools.
 mod bind;
 mod contract;
+pub(crate) mod output;
 mod registry;
 mod schema;
 mod scope;
+mod tool;
+pub(crate) use tool::native_tool;
 
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -57,11 +60,11 @@ fn hex(bytes: &[u8]) -> String {
     result
 }
 
-fn hash(bytes: impl AsRef<[u8]>) -> String {
+pub(crate) fn hash(bytes: impl AsRef<[u8]>) -> String {
     hex(&Sha256::digest(bytes))
 }
 
-fn digest(path: &Path) -> Result<String, String> {
+pub(crate) fn digest(path: &Path) -> Result<String, String> {
     let mut input = std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut section = vec![0u8; 65536];
     let mut h = Sha256::new();
@@ -133,6 +136,17 @@ impl Registry {
 
     pub(crate) fn check_lock(&self, path: &str) -> Result<(), String> {
         registry::check_lock(&self.lock, path)
+    }
+
+    pub(crate) fn recheck(&self, dirs: &[String], locked: Option<&str>) -> Result<(), String> {
+        let again = registry::load(dirs).map_err(|e| format!("E_CHANGED: {e}"))?;
+        if again.lock != self.lock {
+            return Err("E_CHANGED: extension package changed during execution".into());
+        }
+        if let Some(path) = locked {
+            again.check_lock(path)?;
+        }
+        Ok(())
     }
 
     /// Include even unused models and tool inputs in overwrite protection.

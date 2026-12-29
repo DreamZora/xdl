@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    bind => "deliver logical and physical RTL with optional model verification",
 }
