@@ -14,16 +14,9 @@ from experiments.stage18.source import revision
 from experiments.stage72 import digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree
 
-from . import KIT, MATERIALS, VERSION, build_kit, isolate, materials, upgrade, verify
+from . import KIT, MATERIALS, VERSION, isolate, materials, upgrade, verify
 
 RECEIPT = Path(__file__).resolve().parents[3] / "docs/measurements/stage-103/delivery/receipt.json"
-
-
-def build_once(rev, out, cache):
-    kit = build_kit(rev, out)
-    print("Installed", out / "kit/xdl", flush=True)
-    blob = materials.build(rev, kit, cache)
-    (out / MATERIALS).write_bytes(blob)
 
 
 def audit(rev, out, old, previous):
@@ -51,7 +44,7 @@ def build(rev, old, out):
         install({k: v for k, v in read_members(old_materials).items() if k.startswith("glibc/")}, root / "cache")
         destinations = [out, root / "repeat"]
         with ProcessPoolExecutor(max_workers=2) as pool:
-            tasks = [pool.submit(build_once, rev, dest, root / "cache/glibc") for dest in destinations]
+            tasks = [pool.submit(materials.build_once, rev, dest, root / "cache/glibc") for dest in destinations]
             for task in tasks:
                 task.result()
         for path in (KIT, MATERIALS):

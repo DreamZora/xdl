@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from experiments.release_bom import BASE, glibc_files, safe
 from experiments.release_bom.__main__ import HERE, instructions, link, rebuild
 from experiments.stage72 import TARGET, archive, digest, encode
-from . import CODE, VERSION, extract
+from . import CODE, MATERIALS, VERSION, build_kit, extract
 
 
 def build(rev, kit, cache):
@@ -30,3 +30,10 @@ def build(rev, kit, cache):
         files["inventory.json"] = encode(report)
         safe(files)
         return archive(files)
+
+
+def build_once(rev, out, cache):
+    kit = build_kit(rev, out)
+    print("Installed", out / "kit/xdl", flush=True)
+    blob = build(rev, kit, cache)
+    (out / MATERIALS).write_bytes(blob)
