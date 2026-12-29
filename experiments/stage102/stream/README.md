@@ -27,3 +27,27 @@
 3. 注入同宽来源错接、阻塞时提前消费、单侧复位丢弃半笔、前缀就算完成。记录可编译反例首差，撤回后产物和行为须与原工程一致。
 
 所有用户库按显式根接入。长轨迹不充当实例规模，按[规模约定](../../../docs/scale-plan.md#怎样计算规模)另报实际层次和状态。数字行为验证不涵盖物理 CDC 或无限时间活性。
+
+## 使用与复测
+
+从仓库根运行。先用默认 release 或直接替换为候选程序的绝对路径。下面的工程本身只需一个 `xdl` 和 [design](design) 下的文件。
+
+```sh
+p=experiments/stage102/stream/design
+target/release/xdl "$p/monitor.xdl" --library-root "$p/sensor" --library-root "$p/wire" \
+    --library-root "$p/link" -P BINS=64 -P D=16 -P TAG=9 --emit sv
+```
+
+[`monitor`](design/monitor.xdl) 显式导入 [`telemetry.capture`](design/sensor/telemetry/capture.xdl) 和 [`framing.codec`](design/wire/framing/codec.xdl)，前者另需 [`transit.queue`](design/link/transit/queue.xdl)。同一桶计数与序号、样值一起穿过队列，`TAG` 同时决定两路计数位宽、队列字宽、发送缓冲和顶层引脚。桶号取样值低位，`BINS` 要求 2 至 256 之间的二次幂。队列深度 `D` 遵守原生通道规则。
+
+完整验证需要 Linux、Python 3.10+、Icarus 和 Yosys，临时目录需约 400 MiB 可用空间。从输入产生到核对结束保留同一工程副本，每种故障只改副本，目录随运行结束释放。
+
+```sh
+python3 -m unittest -v experiments.stage102.stream.test_oracle
+python3 -m experiments.stage102.stream --compiler target/release/xdl --quick
+python3 -m experiments.stage102.stream --compiler target/release/xdl --json target/stream.json
+```
+
+- [判据](oracle.py)按[预登记的账目](../../../docs/measurements/stage-102/stream/expected.json)检查八组样本。短测每档 24,576 个显式事件，含原工程、局部改动、跨包改宽及回退。`--quick` 验证解释、原工程逐位已知性、来源、层次、首错和映射，不调外部 EDA 工具。
+- 完整模式在两档原工程和两种修改版上各用[四路输出](delivery.py)重放完整短测。双 RTL 各按本语言单独解析。字级与门级由 Yosys 读回。用 [8c 的外部测试台](../../stage8c/bench.py)分别检查通用综合前后同一批输入。回退后复核原映射及四份产物。
+- 两档各另跑 786,432 个事件的[连续解释](trace.py)。逐行检查所有输出，并按沿前实际引脚独立统计接收、交付和字节总数。第 4,096、393,216、782,336 行读取解释器进程的 `VmRSS` 和 `VmHWM`，单位 KiB。时间包含 JSON 输入输出和逐行外部核对，不用作引擎速度比较。
