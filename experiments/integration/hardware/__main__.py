@@ -6,10 +6,11 @@ from pathlib import Path
 from ...stage72 import encode
 from ...stage74.report import require
 from ...stage82delivery import read
-from ...stage88equiv import SYSTEMS
+from ...stage88equiv import FORMATS, SYSTEMS
 from ...stage88equivd.review import RESULT as REFERENCE, hardware, review as validate_reference
 from ...stage88release.prepare import save
 from .. import RECEIPT
+from .. import delivery
 from . import RESULT, guards
 
 
@@ -22,6 +23,15 @@ def outputs(data):
             data["programs"]["B"] not in old["programs"].values(), "stale executable")
     for field in ("exports", "mapping", "edges", "probes"):
         require(encode(data[field]) == encode(old[field]), field)
+    controls = read(delivery.HERE / "results/controls.json.gz")
+    delivery.validate(controls)
+    for name in SYSTEMS:
+        system = controls["systems"][name]
+        require(data["mapping"][name]["inputs"] ==
+                {k: v["sha256"] for k, v in system["inputs"].items()}, f"{name} sources")
+        files = data["exports"][name]["B"]["files"]
+        for fmt in (*FORMATS, "map", "netmap"):
+            require(files[fmt] == system["files"][fmt]["sha256"], f"{name}/{fmt} delivery")
     guards.review(data["guards"])
     return old
 

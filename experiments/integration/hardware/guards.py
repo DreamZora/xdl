@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ...stage72 import encode
 from ...stage74.report import require
 from ...stage82delivery import read
 from ...stage88equive.matrix import collect
@@ -29,4 +30,5 @@ def probe(programs, work):
 def review(guards):
     original = read(GUARD / "results/extra.json.gz")
     validate(original)
-    require(guards == {key: original[key] for key in ("rows", "matrix")}, "changed guard replies")
+    require(encode(guards) == encode({key: original[key] for key in ("rows", "matrix")}),
+            "changed guard replies")
