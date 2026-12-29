@@ -1,0 +1,754 @@
+{
+  "decode": {
+    "cost": {
+      "always_put": {
+        "gates": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cell_high": {
+        "gates": {
+          "combinational": 52,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 52,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 52,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 52,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cell_low": {
+        "gates": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cursor_shift": {
+        "gates": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "dots_shift": {
+        "gates": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "glyph_high": {
+        "gates": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 51,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "glyph_low": {
+        "gates": {
+          "combinational": 49,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 49,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 49,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 49,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "normal": {
+        "gates": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 4,
+          "flops": 0
+        }
+      }
+    },
+    "definitions": 3,
+    "lines": 31,
+    "nodes": 189,
+    "widest": 36
+  },
+  "differences": {
+    "always_put": [
+      [
+        730,
+        "store_en",
+        {
+          "known": 1,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ],
+      [
+        732,
+        "store_en",
+        {
+          "known": 1,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ]
+    ],
+    "cell_high": [
+      [
+        11,
+        "store_en",
+        {
+          "known": 1,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ],
+      [
+        12,
+        "store_en",
+        {
+          "known": 0,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ]
+    ],
+    "cell_low": [
+      [
+        1,
+        "store_en",
+        {
+          "known": 1,
+          "value": 1
+        },
+        {
+          "known": 1,
+          "value": 0
+        }
+      ],
+      [
+        3,
+        "store_en",
+        {
+          "known": 1,
+          "value": 1
+        },
+        {
+          "known": 1,
+          "value": 0
+        }
+      ]
+    ],
+    "cursor_shift": [
+      [
+        1,
+        "cursor",
+        {
+          "known": 31,
+          "value": 1
+        },
+        {
+          "known": 31,
+          "value": 2
+        }
+      ],
+      [
+        3,
+        "cursor",
+        {
+          "known": 28,
+          "value": 0
+        },
+        {
+          "known": 25,
+          "value": 0
+        }
+      ]
+    ],
+    "dots_shift": [
+      [
+        28,
+        "dots",
+        {
+          "known": 63,
+          "value": 1
+        },
+        {
+          "known": 63,
+          "value": 2
+        }
+      ],
+      [
+        30,
+        "dots",
+        {
+          "known": 63,
+          "value": 1
+        },
+        {
+          "known": 63,
+          "value": 2
+        }
+      ]
+    ],
+    "glyph_high": [
+      [
+        325,
+        "store_en",
+        {
+          "known": 1,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ],
+      [
+        327,
+        "store_en",
+        {
+          "known": 1,
+          "value": 0
+        },
+        {
+          "known": 1,
+          "value": 1
+        }
+      ]
+    ],
+    "glyph_low": [
+      [
+        1,
+        "store_en",
+        {
+          "known": 1,
+          "value": 1
+        },
+        {
+          "known": 1,
+          "value": 0
+        }
+      ],
+      [
+        3,
+        "store_en",
+        {
+          "known": 1,
+          "value": 1
+        },
+        {
+          "known": 1,
+          "value": 0
+        }
+      ]
+    ]
+  },
+  "explicit": {
+    "cost": {
+      "always_put": {
+        "gates": {
+          "combinational": 56,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 56,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 56,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 56,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cell_high": {
+        "gates": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cell_low": {
+        "gates": {
+          "combinational": 53,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cursor_shift": {
+        "gates": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "dots_shift": {
+        "gates": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "glyph_high": {
+        "gates": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "glyph_low": {
+        "gates": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "normal": {
+        "gates": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 59,
+          "depth": 5,
+          "flops": 0
+        }
+      }
+    },
+    "definitions": 1,
+    "lines": 33,
+    "nodes": 107,
+    "widest": 36
+  },
+  "files": {
+    "binary_to_gray.xdl": "332852afaae26b335a07191b1a32a4e831d8d3ac57a14c3df54c39f1cdec5db6",
+    "coding.xdl": "abae6bcb9b3214a5bfd09fe16356a159665f99c6213bc607037199360b5213a1",
+    "compiler": "b2cb48346dbcce65fd9d3886b63a0ded92197e1046b427e0b460012a8c31f49d",
+    "count8.xdl": "13e59128ae405cbb652a1899d08c24a1d9d083dc16c1a5c15597185ed55de6af",
+    "gray_to_binary.xdl": "d238805506e3cd11ff1960c4999e5695a4224261f177289b2c04e52d5f74fb5f",
+    "index_valid.xdl": "1f7e76d15160d818fa52cbbbaf8d5b3acea30f16e2a1fd002923cded9dd4d98b",
+    "jit": "2bffdfcef4ddc8797ad70f61e6784711926495bac634d846f10b6c55b01589bb",
+    "mux.xdl": "190b3fcfa9fcbf12c0b38bffe2fcad88a536877ec1a04e6ef333b39fd07bfa2f",
+    "one_hot_decode.xdl": "1218f7d335cee926d64cdcce3f003851034e9989e2ac8fc6cb3d6c1d7b60c52d",
+    "one_hot_encode.xdl": "1567b951ae75a37bf99761c49715b08839c38bc6b2916d6296a0bfbcf667486b",
+    "pad64.xdl": "90cc6b276ff3e34de304b1758f7bf26b54774f3b6806812cb96e55ae5a036b4f",
+    "pop_count.xdl": "4648ac9c322f73edae40607c594c33f4e411415e651e452276c4c816e0a949f9",
+    "reduce.xdl": "bbb2e65e58bb2f9467e23829cff41fa029ec9c5958de97956ba1ff15bdc27716",
+    "zero_count.xdl": "51f886f756bafd836a8eaa33cacbe6002d59897fb49daaead451b5ee3cd30659"
+  },
+  "select": {
+    "cost": {
+      "always_put": {
+        "gates": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 54,
+          "depth": 4,
+          "flops": 0
+        }
+      },
+      "cell_high": {
+        "gates": {
+          "combinational": 52,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 52,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 52,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 52,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "cell_low": {
+        "gates": {
+          "combinational": 50,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 50,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 50,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 50,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "cursor_shift": {
+        "gates": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "dots_shift": {
+        "gates": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "glyph_high": {
+        "gates": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 53,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "glyph_low": {
+        "gates": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 52,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "normal": {
+        "gates": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 57,
+          "depth": 5,
+          "flops": 0
+        }
+      }
+    },
+    "definitions": 3,
+    "lines": 30,
+    "nodes": 254,
+    "widest": 36
+  }
+}

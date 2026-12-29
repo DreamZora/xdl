@@ -1,0 +1,114 @@
+{
+  "first/explicit": {
+    "cost": {
+      "gates": {
+        "combinational": 43,
+        "depth": 4,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 43,
+        "depth": 4,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 43,
+        "depth": 4,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 43,
+        "depth": 4,
+        "flops": 0
+      }
+    },
+    "known": 24,
+    "lines": 16,
+    "nodes": 65,
+    "rows": 135
+  },
+  "first/library": {
+    "cost": {
+      "gates": {
+        "combinational": 49,
+        "depth": 3,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 49,
+        "depth": 3,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 49,
+        "depth": 3,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 49,
+        "depth": 3,
+        "flops": 0
+      }
+    },
+    "known": 24,
+    "lines": 10,
+    "nodes": 262,
+    "rows": 135
+  },
+  "start/explicit": {
+    "cost": {
+      "gates": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "known": 12,
+    "lines": 11,
+    "nodes": 37,
+    "rows": 45
+  },
+  "start/library": {
+    "cost": {
+      "gates": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 14,
+        "depth": 2,
+        "flops": 0
+      }
+    },
+    "known": 12,
+    "lines": 10,
+    "nodes": 154,
+    "rows": 45
+  }
+}
