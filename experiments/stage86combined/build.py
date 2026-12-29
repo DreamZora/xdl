@@ -10,7 +10,7 @@ from ..stage72 import encode
 from ..stage86first import PATCH
 from ..stage86phases.build import binary
 from ..stage88generate.build import REV, compile_tree, source
-from ..stage88verify.build import extract
+from ..stage88guard.build import extract
 from . import GUARD, HERE
 
 
@@ -19,11 +19,7 @@ def build(root):
     original = json.loads(PATCH.with_name("build.json").read_bytes())
     root.mkdir(parents=True)
     extract(root, "B")
-    for delta in (GUARD, PATCH):
-        subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], cwd=root, input=delta.read_bytes(), check=True)
-        if delta == GUARD:
-            require(source(root) == "79a0c92f1652f149f8f497dfd70f27b718259c91dddae8f7a6dfbe66196a5cd7",
-                    "wrong verifier")
+    subprocess.run(["patch", "--batch", "--fuzz=0", "-p1"], cwd=root, input=PATCH.read_bytes(), check=True)
     require(original["commit"] == REV and original["patch"] == digest(PATCH) and
             all(digest(root / k) == h for k, h in original["changed"].items()), "changed session code")
     compile_tree(root)
