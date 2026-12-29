@@ -1,8 +1,41 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 6 个库键下有 22 个公开模块。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 27 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
+
+## 传递带类型的数据
+
+在调用者里定义载荷，整组连接 `data`、`valid` 和反向的 `ready`。下面的两级流水每级可独立暂停。给 `Reading` 增加字段不必同步更改两级的位宽或切片。
+
+```xdl
+import std.stream
+
+module sensor(in clk: clock, in rst: bit, in pause: uint[2],
+              sink src: Link, source dst: Link) {
+    struct Reading { tag: uint[3], sample: sint[12] }
+    interface Link { out data: Reading, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst path = stream.pipeline[T = Reading](clk = clk, rst = rst, stop = pause)
+        connect src -> path.src
+        connect path.dst -> dst
+    }
+}
+```
+
+`T` 必须显式给出，可传本地具名类型或 `bit`、`uint[W]`、`sint[W]`。以下 B 是一项的位数。按非复位上升沿前的 `valid & ready` 计交付，受阻时源保持载荷和有效。同步高复位沿取消未交付项；无效输出数据为零。全部组件组合反传就绪；增加流水级不会切断这条路径。
+
+| 组件 | 交付与停顿 | 声明的状态位 |
+| --- | --- | ---: |
+| [stream.slot](std/stream/slot.xdl) | 无直通，下一沿可交付，可同沿换入 | B+1 |
+| [stream.fifo](std/stream/fifo.xdl) | 深度 D 默认 3，须为正。无直通，满时可同沿出入，`used` 含队首 | D×B + `$uint_bits(D)` |
+| [stream.pipeline](std/stream/pipeline.xdl) | 级数 N 默认 2，须为正。无停顿延迟 N 拍。`stop` 第 i 位暂停第 i 级接收，首级为 0，不阻止已有效的数据交付 | N×(B+1) |
+| [stream.merge](std/stream/merge.xdl) | 两路直通轮询，复位后同时竞争先选 a，受阻锁定，交付后另一路优先 | 1 |
+| [stream.broadcast](std/stream/broadcast.xdl) | 无直通，a、b 分别确认，最后一份交付时可同沿换入 | B+2 |
+
+`stream.fifo` 用寄存器而非 RAM。深队列可考虑下方的 [`queues.fifo` 和 `queues.sync_fifo`](#选择流控组件)，只在存储边界打包。保留原来的位串接口时注意 `flow.stored` 空槽保留旧数据，`flow.broadcast` 则可配置接收端数量。见[迁移、逐拍验证与成本](../docs/stage-126.md)及[独立修改结果](../docs/stage-126-hold.md)。
+
+## 按位宽选择组件
 
 **位宽由调用方决定。** 满足结构条件的参数可以例化。在模块声明的验证范围外会收到 `NOTICE N_UNVERIFIED_PARAMS`，仍可编译、仿真和导出。下列范围对已知输入成立，时序模块从首次复位后使用。工具容量和目标后端限制仍适用。
 
