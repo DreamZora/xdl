@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    verify => "Compare hardware with a reference; generate and score deterministic trials.",
 }

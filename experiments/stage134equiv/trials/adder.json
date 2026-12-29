@@ -1,0 +1,19 @@
+{
+  "seed": 2501,
+  "monitor": {
+    "when": {"inputs.cin":1},
+    "check": {"carry":"expected", "sum_out":"expected"}
+  },
+  "coverage": {
+    "no_cin": {"inputs.cin":0},
+    "cin": {"inputs.cin":1},
+    "carry": {"after.carry":1}
+  },
+  "frames": [
+    {"after":{"sum_out":125, "carry":0}},
+    {"after":{"sum_out":167, "carry":0}},
+    {"after":{"sum_out":43,  "carry":0}},
+    {"after":{"sum_out":47,  "carry":1}},
+    {"after":{"sum_out":79,  "carry":1}}
+  ]
+}
