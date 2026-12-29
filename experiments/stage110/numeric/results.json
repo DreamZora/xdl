@@ -1,0 +1,736 @@
+{
+  "balance_W1": {
+    "samples": 8,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 27,
+        "depth": 6
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 27,
+        "depth": 6
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 27,
+        "depth": 6
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 23,
+        "depth": 6
+      }
+    },
+    "mutations": []
+  },
+  "balance_W3": {
+    "samples": 128,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 80,
+        "depth": 10
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 80,
+        "depth": 10
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 80,
+        "depth": 10
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 61,
+        "depth": 8
+      }
+    },
+    "mutations": [
+      {
+        "replace": "add.signed_sat",
+        "with": "add.unsigned_sat",
+        "difference": "sample 8 phase=after signal=plus_signed expected=3 actual=4"
+      },
+      {
+        "replace": "sub.signed_sat",
+        "with": "sub.unsigned_sat",
+        "difference": "sample 2 phase=after signal=minus_signed expected=7 actual=0"
+      },
+      {
+        "replace": "carry_in = extra",
+        "with": "carry_in = 0",
+        "difference": "sample 2 phase=after signal=plus expected=1 actual=0"
+      },
+      {
+        "replace": "borrow_in = extra",
+        "with": "borrow_in = 0",
+        "difference": "sample 2 phase=after signal=minus expected=7 actual=0"
+      },
+      {
+        "replace": "mag.magnitude",
+        "with": "a",
+        "difference": "sample 81 phase=after signal=absolute expected=3 actual=5"
+      },
+      {
+        "replace": "order.less",
+        "with": "a < b",
+        "difference": "sample 9 phase=after signal=less expected=0 actual=1"
+      }
+    ]
+  },
+  "balance_W5": {
+    "samples": 2048,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 134,
+        "depth": 12
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 134,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 134,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 99,
+        "depth": 10
+      }
+    },
+    "mutations": []
+  },
+  "balance_W17": {
+    "samples": 162,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 490,
+        "depth": 16
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 490,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 490,
+        "depth": 16
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 327,
+        "depth": 22
+      }
+    },
+    "mutations": []
+  },
+  "balance_W65": {
+    "samples": 162,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 1962,
+        "depth": 24
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 1962,
+        "depth": 24
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 1962,
+        "depth": 24
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 1239,
+        "depth": 70
+      }
+    },
+    "mutations": []
+  },
+  "balance_W129": {
+    "samples": 162,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 3938,
+        "depth": 28
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 3938,
+        "depth": 28
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 3938,
+        "depth": 28
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 2455,
+        "depth": 134
+      }
+    },
+    "mutations": []
+  },
+  "Quantize_W2_F1_N1": {
+    "samples": 4,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 5,
+        "depth": 3
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 5,
+        "depth": 3
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 5,
+        "depth": 3
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 5,
+        "depth": 3
+      }
+    },
+    "mutations": []
+  },
+  "Quantize_W5_F1_N4": {
+    "samples": 32,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 21,
+        "depth": 6
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 21,
+        "depth": 6
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 21,
+        "depth": 6
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 20,
+        "depth": 7
+      }
+    },
+    "mutations": []
+  },
+  "Quantize_W6_F2_N3": {
+    "samples": 64,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 28,
+        "depth": 9
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 28,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 28,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 27,
+        "depth": 10
+      }
+    },
+    "mutations": []
+  },
+  "Quantize_W10_F3_N7": {
+    "samples": 1024,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 37,
+        "depth": 8
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 37,
+        "depth": 8
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 37,
+        "depth": 8
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 36,
+        "depth": 10
+      }
+    },
+    "mutations": [
+      {
+        "replace": "sat.saturated",
+        "with": "sat.low_bits",
+        "difference": "sample 509 phase=after signal=result expected=63 actual=64"
+      },
+      {
+        "replace": "data_in = rnd.rounded",
+        "with": "data_in = slice(sar(raw, F), W - F, 0)",
+        "difference": "sample 6 phase=after signal=result expected=1 actual=0"
+      }
+    ]
+  },
+  "Quantize_W34_F8_N13": {
+    "samples": 32,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 170,
+        "depth": 16
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 170,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 170,
+        "depth": 16
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 151,
+        "depth": 34
+      }
+    },
+    "mutations": []
+  },
+  "Quantize_W129_F3_N64": {
+    "samples": 32,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 752,
+        "depth": 22
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 752,
+        "depth": 22
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 752,
+        "depth": 22
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 639,
+        "depth": 136
+      }
+    },
+    "mutations": []
+  },
+  "reversible_N1": {
+    "samples": 32,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 7,
+        "depth": 4
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 7,
+        "depth": 4
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 7,
+        "depth": 4
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 7,
+        "depth": 4
+      }
+    },
+    "mutations": []
+  },
+  "modulo_N1": {
+    "samples": 8,
+    "costs": {
+      "sv": {
+        "flops": 0,
+        "combinational": 2,
+        "depth": 2
+      },
+      "v": {
+        "flops": 0,
+        "combinational": 2,
+        "depth": 2
+      },
+      "rtlil": {
+        "flops": 0,
+        "combinational": 2,
+        "depth": 2
+      },
+      "gates": {
+        "flops": 0,
+        "combinational": 2,
+        "depth": 2
+      }
+    },
+    "mutations": []
+  },
+  "reversible_N2": {
+    "samples": 80,
+    "costs": {
+      "sv": {
+        "flops": 1,
+        "combinational": 15,
+        "depth": 5
+      },
+      "v": {
+        "flops": 1,
+        "combinational": 15,
+        "depth": 5
+      },
+      "rtlil": {
+        "flops": 1,
+        "combinational": 15,
+        "depth": 5
+      },
+      "gates": {
+        "flops": 1,
+        "combinational": 15,
+        "depth": 5
+      }
+    },
+    "mutations": []
+  },
+  "modulo_N2": {
+    "samples": 20,
+    "costs": {
+      "sv": {
+        "flops": 1,
+        "combinational": 6,
+        "depth": 3
+      },
+      "v": {
+        "flops": 1,
+        "combinational": 6,
+        "depth": 3
+      },
+      "rtlil": {
+        "flops": 1,
+        "combinational": 6,
+        "depth": 3
+      },
+      "gates": {
+        "flops": 1,
+        "combinational": 6,
+        "depth": 3
+      }
+    },
+    "mutations": []
+  },
+  "bounded_counter_LIMIT1": {
+    "samples": 40,
+    "costs": {
+      "sv": {
+        "flops": 1,
+        "combinational": 9,
+        "depth": 4
+      },
+      "v": {
+        "flops": 1,
+        "combinational": 9,
+        "depth": 4
+      },
+      "rtlil": {
+        "flops": 1,
+        "combinational": 9,
+        "depth": 4
+      },
+      "gates": {
+        "flops": 1,
+        "combinational": 9,
+        "depth": 4
+      }
+    },
+    "mutations": []
+  },
+  "reversible_N5": {
+    "samples": 320,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 35,
+        "depth": 6
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 35,
+        "depth": 6
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 35,
+        "depth": 6
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 34,
+        "depth": 7
+      }
+    },
+    "mutations": [
+      {
+        "replace": "up & !down",
+        "with": "up",
+        "difference": "sample 8 phase=after signal=index expected=0 actual=1"
+      },
+      {
+        "replace": "lower ? N - 1",
+        "with": "lower ? 0",
+        "difference": "sample 4 phase=after signal=index expected=4 actual=0"
+      },
+      {
+        "replace": "clear ? 0",
+        "with": "clear ? position",
+        "difference": "sample 47 phase=after signal=index expected=0 actual=1"
+      }
+    ]
+  },
+  "modulo_N5": {
+    "samples": 80,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 15,
+        "depth": 4
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 15,
+        "depth": 4
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 15,
+        "depth": 4
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 15,
+        "depth": 5
+      }
+    },
+    "mutations": []
+  },
+  "bounded_counter_LIMIT4": {
+    "samples": 160,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 23,
+        "depth": 8
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 23,
+        "depth": 8
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 23,
+        "depth": 8
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 24,
+        "depth": 6
+      }
+    },
+    "mutations": []
+  },
+  "reversible_N8": {
+    "samples": 704,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 36,
+        "depth": 7
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 36,
+        "depth": 7
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 36,
+        "depth": 7
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 35,
+        "depth": 7
+      }
+    },
+    "mutations": []
+  },
+  "modulo_N8": {
+    "samples": 176,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 16,
+        "depth": 5
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 16,
+        "depth": 5
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 16,
+        "depth": 5
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 16,
+        "depth": 5
+      }
+    },
+    "mutations": []
+  },
+  "bounded_counter_LIMIT7": {
+    "samples": 352,
+    "costs": {
+      "sv": {
+        "flops": 3,
+        "combinational": 25,
+        "depth": 9
+      },
+      "v": {
+        "flops": 3,
+        "combinational": 25,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 3,
+        "combinational": 25,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 3,
+        "combinational": 24,
+        "depth": 6
+      }
+    },
+    "mutations": []
+  },
+  "reversible_N17": {
+    "samples": 2720,
+    "costs": {
+      "sv": {
+        "flops": 5,
+        "combinational": 59,
+        "depth": 8
+      },
+      "v": {
+        "flops": 5,
+        "combinational": 59,
+        "depth": 8
+      },
+      "rtlil": {
+        "flops": 5,
+        "combinational": 59,
+        "depth": 8
+      },
+      "gates": {
+        "flops": 5,
+        "combinational": 53,
+        "depth": 8
+      }
+    },
+    "mutations": []
+  },
+  "modulo_N17": {
+    "samples": 680,
+    "costs": {
+      "sv": {
+        "flops": 5,
+        "combinational": 24,
+        "depth": 5
+      },
+      "v": {
+        "flops": 5,
+        "combinational": 24,
+        "depth": 5
+      },
+      "rtlil": {
+        "flops": 5,
+        "combinational": 24,
+        "depth": 5
+      },
+      "gates": {
+        "flops": 5,
+        "combinational": 23,
+        "depth": 6
+      }
+    },
+    "mutations": []
+  },
+  "bounded_counter_LIMIT16": {
+    "samples": 1360,
+    "costs": {
+      "sv": {
+        "flops": 5,
+        "combinational": 38,
+        "depth": 11
+      },
+      "v": {
+        "flops": 5,
+        "combinational": 38,
+        "depth": 11
+      },
+      "rtlil": {
+        "flops": 5,
+        "combinational": 38,
+        "depth": 11
+      },
+      "gates": {
+        "flops": 5,
+        "combinational": 39,
+        "depth": 7
+      }
+    },
+    "mutations": []
+  }
+}

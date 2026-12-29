@@ -1,0 +1,34 @@
+import trial.math
+
+// Simultaneously evaluate the two interpretations of an external data word.
+// extra is a carry on addition and a borrow on subtraction.
+module balance[W: pos = 8](
+    in a: uint[W], in b: uint[W], in extra: bit,
+    out plus: uint[W], out carry: bit, out plus_over: bit,
+    out plus_unsigned: uint[W], out plus_signed: uint[W],
+    out minus: uint[W], out borrow: bit, out minus_over: bit,
+    out minus_unsigned: uint[W], out minus_signed: uint[W],
+    out negative: bit, out absolute: uint[W],
+    out less: bit, out lower: uint[W], out upper: uint[W]
+) {
+    inst add = math.add_carry[W = W](a = a, b = b, carry_in = extra)
+    inst sub = math.sub_borrow[W = W](a = a, b = b, borrow_in = extra)
+    inst mag = math.magnitude[W = W](data_in = a)
+    inst order = math.signed_order[W = W](a = a, b = b)
+
+    drive plus = add.sum
+    drive carry = add.carry_out
+    drive plus_over = add.overflow
+    drive plus_unsigned = add.unsigned_sat
+    drive plus_signed = add.signed_sat
+    drive minus = sub.difference
+    drive borrow = sub.borrow_out
+    drive minus_over = sub.overflow
+    drive minus_unsigned = sub.unsigned_sat
+    drive minus_signed = sub.signed_sat
+    drive negative = mag.negative
+    drive absolute = mag.magnitude
+    drive less = order.less
+    drive lower = order.minimum
+    drive upper = order.maximum
+}

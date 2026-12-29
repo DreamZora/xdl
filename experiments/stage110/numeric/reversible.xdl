@@ -1,0 +1,20 @@
+// Wrapping position. Use crossing before an edge only when not in reset.
+// Up and down together cancel; synchronous reset takes precedence over clear.
+module reversible[N: pos = 5](
+    in clk: clock, in rst: bit, in clear: bit, in up: bit, in down: bit,
+    out index: uint[$uint_bits(N - 1)], out crossing: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg position: uint[$uint_bits(N - 1)] = 0
+        let upper = position == N - 1
+        let lower = position == 0
+        let forward = up & !down
+        let backward = down & !up
+
+        next position = clear ? 0 :
+                        forward ? (upper ? 0 : position +% 1) :
+                        backward ? (lower ? N - 1 : position -% 1) : position
+        drive index = position
+        drive crossing = !clear & ((forward & upper) | (backward & lower))
+    }
+}
