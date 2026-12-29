@@ -1,10 +1,31 @@
-# XDL
+<h1 align="center">XDL</h1>
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md)
+<p align="center">
+  <a href="README.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <strong>English</strong> ·
+  <a href="README.ja.md">日本語</a>
+</p>
 
-**XDL is a standalone hardware description language for parameterized circuits.** One executable, `xdl`, checks and simulates your design and emits synthesizable RTL or a generic gate-level netlist.
+<p align="center">
+  <strong>XDL is a standalone hardware description language for parameterized circuits.</strong><br>
+  One executable, <code>xdl</code>, checks and simulates your design and emits synthesizable RTL or a generic gate-level netlist.
+</p>
 
-[Language reference](docs/syntax.md) · [Standard library](stdlib/README.md) · [Examples](examples/) · [Roadmap](docs/roadmap.md) · [Download 1.0.1](docs/1.0.1.md)
+<p align="center">
+  <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub repository"></a>
+  <a href="https://github.com/DreamZora/xdl/releases/tag/v1.0.1"><img src="docs/badges/release.svg" height="24" alt="Release v1.0.1"></a>
+  <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="Report an issue"></a>
+</p>
+
+<p align="center">
+  <a href="#run-blink">Build and simulate</a> ·
+  <a href="docs/syntax.md">Language reference</a> ·
+  <a href="stdlib/README.md">Standard library</a> ·
+  <a href="examples/">Examples</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="docs/1.0.1.md">Installation</a>
+</p>
 
 ## Why XDL?
 
@@ -12,13 +33,24 @@ XDL aims to shorten the time between an edit and a verified result for engineers
 
 XDL borrows the idea of describing a family of circuits with parameters from [Chisel and SpinalHDL](docs/hdl-lessons.md). You specify widths, clock edges and state updates directly in the HDL. The compiler and simulator share one hardware model. After an edit, replay the same inputs, find the first signal that differs from what you expected, and trace it back to the source.
 
-## Blink an LED
+## Blink: one LED, four ways
 
 Divide a **50 MHz** input clock to blink an LED at **2 Hz**. One full blink takes 25,000,000 cycles: 250 ms on and 250 ms off. The LED toggles every **12,500,000** rising edges.
 
 ![After reset the LED turns on at 250 and 750 ms and off at 500 and 1000 ms](examples/blink/cycle.svg)
 
-Here's the [Blink module](examples/blink/next.xdl) with the default value of `BLINK_HZ` set to `2`:
+All four designs use a rising-edge clock and an active-high synchronous reset. In simulation at 50 MHz, each turned the LED on at rising edge **12,500,000** after reset and off at edge **25,000,000**.
+
+| Language | Counter width | Toggle or hold |
+| :---: | --- | --- |
+| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
+| [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
+| [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
+
+When `tick` is false, the last three examples rely on the register holding its value. XDL spells out both outcomes in a single `next` equation.
+
+<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -39,6 +71,87 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 ```
 
 `tick` tells the LED when to toggle. The only clock is `clk`. Both `next` equations read the values just before the rising edge, then update their registers together. `drive` connects the current value of `lit` to the output pin without adding another cycle.
+
+<h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
+
+```systemverilog
+module Blink #(
+    parameter int CLK_HZ = 50_000_000, BLINK_HZ = 2
+) (
+    input logic clk, rst, output logic led
+);
+    localparam int DIVISOR = 2 * BLINK_HZ;
+    localparam int HALF = CLK_HZ / DIVISOR;
+    localparam int WIDTH = HALF > 1 ? $clog2(HALF) : 1;
+
+    if (BLINK_HZ <= 0 || BLINK_HZ > CLK_HZ / 2 || CLK_HZ % DIVISOR != 0)
+        initial $fatal(1, "Expected a positive, exact divider");
+
+    logic [WIDTH-1:0] count;
+    logic lit;
+    wire tick = count == WIDTH'(HALF - 1);
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            count <= '0;
+            lit <= 1'b0;
+        end else begin
+            count <= tick ? '0 : count + 1'b1;
+            if (tick) lit <= !lit;
+        end
+    end
+    assign led = lit;
+endmodule
+```
+
+<h3 align="center"><a name="blink-chisel" href="examples/blink/compare/Chisel.scala">Chisel</a></h3>
+
+```scala
+import chisel3._
+import chisel3.util.log2Ceil
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends RawModule {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk = IO(Input(Clock()))
+  val rst = IO(Input(Bool()))
+  val led = IO(Output(Bool()))
+
+  withClockAndReset(clk, rst) {
+    val count = RegInit(0.U(log2Ceil(half).max(1).W))
+    val lit = RegInit(false.B)
+    val tick = count === (half - 1).U
+    count := Mux(tick, 0.U, count + 1.U)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<h3 align="center"><a name="blink-spinalhdl" href="examples/blink/compare/SpinalHDL.scala">SpinalHDL</a></h3>
+
+```scala
+import spinal.core._
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk, rst = in Bool()
+  val led = out Bool()
+  val domain = ClockDomain(clk, rst, config = ClockDomainConfig(resetKind = SYNC))
+
+  val logic = new ClockingArea(domain) {
+    val count = Reg(UInt(log2Up(half).max(1) bits)) init 0
+    val lit = Reg(Bool()) init False
+    val tick = count === half - 1
+    count := Mux(tick, U(0), count + 1)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<a name="run-blink"></a>
 
 ## Generate RTL and netlists
 
@@ -70,19 +183,6 @@ target/release/xdl examples/blink/next.xdl \
 For a quick simulation, lower just the input clock parameter to 12 Hz. The blink rate stays at 2 Hz, so the LED toggles every three cycles. The [seven-cycle test](examples/blink/cycle.jsonl) resets the circuit on the first rising edge. The LED turns on at edge 4 and off at edge 7. Look for `"checked":7` and `"status":"ok"` on the last line.
 
 Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. Rather than silently rounding and changing the blink rate, `exact_div` reports `E_DIV` on [line 4](examples/blink/next.xdl#L4).
-
-## One LED, four ways
-
-All four designs use a rising-edge clock and an active-high synchronous reset. In simulation at 50 MHz, each turned the LED on at rising edge **12,500,000** after reset and off at edge **25,000,000**. Select a language to see the full module.
-
-| Language | Counter width | Toggle or hold |
-| --- | --- | --- |
-| [XDL](examples/blink/next.xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
-| [SystemVerilog](examples/blink/compare/Blink.sv) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
-| [Chisel](examples/blink/compare/Chisel.scala) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
-| [SpinalHDL](examples/blink/compare/SpinalHDL.scala) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
-
-The last three implementations rely on the register holding its value when `tick` is false. In XDL, both outcomes appear in the same `next` equation. One line shows every way `lit` can change outside reset.
 
 ## Where to go next
 

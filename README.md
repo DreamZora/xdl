@@ -1,10 +1,31 @@
-# XDL
+<h1 align="center">XDL</h1>
 
-**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md)
+<p align="center">
+  <strong>简体中文</strong> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a>
+</p>
 
-**XDL 是一门独立的参数化硬件描述语言。** 一个 `xdl` 程序就能检查设计、运行仿真，直接生成可综合的 RTL 或通用门级网表。
+<p align="center">
+  <strong>XDL 是一门独立的参数化硬件描述语言。</strong><br>
+  一个 <code>xdl</code> 程序就能检查设计、运行仿真，直接生成可综合的 RTL 或通用门级网表。
+</p>
 
-[语法](docs/syntax.md) · [标准库](stdlib/README.md) · [示例](examples/) · [路线图](docs/roadmap.md) · [下载 1.0.1](docs/1.0.1.md)
+<p align="center">
+  <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub 仓库"></a>
+  <a href="https://github.com/DreamZora/xdl/releases/tag/v1.0.1"><img src="docs/badges/release.svg" height="24" alt="发行版 v1.0.1"></a>
+  <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="问题反馈"></a>
+</p>
+
+<p align="center">
+  <a href="#run-blink">编译与仿真</a> ·
+  <a href="docs/syntax.md">语法</a> ·
+  <a href="stdlib/README.md">标准库</a> ·
+  <a href="examples/">示例</a> ·
+  <a href="docs/roadmap.md">路线图</a> ·
+  <a href="docs/1.0.1.md">安装指南</a>
+</p>
 
 ## 为什么做 XDL
 
@@ -12,13 +33,24 @@ XDL 的出发点是缩短人和 AI 从修改设计到验证电路的时间。哪
 
 XDL 借鉴了 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 用参数描述一族电路的思路，让设计者直接在 HDL 里写明位宽、时钟边沿和状态更新。编译和仿真共用一份硬件模型。改完一行，可以立即重放相同的输入，找到第一个与预期不符的信号，再沿着源码位置查回去。
 
-## 第一盏灯：Blink
+## Blink：同一盏灯，四种写法
 
 把 **50 MHz** 的输入时钟分频，让 LED 以 **2 Hz** 闪烁。一个亮灭周期是 25,000,000 拍，亮、灭各 250 ms。因此每隔 **12,500,000** 拍就要翻转一次。
 
 ![复位释放后，LED 在 250 ms 和 750 ms 点亮，在 500 ms 和 1000 ms 熄灭](examples/blink/cycle.svg)
 
-下面把 [Blink 模块](examples/blink/next.xdl)的 `BLINK_HZ` 默认值设为 `2`：
+这四个实现都在上升沿触发，采用高电平有效的同步复位。用 50 MHz 输入逐拍仿真，解除复位后都在第 **12,500,000** 拍点亮，第 **25,000,000** 拍熄灭。
+
+| 语言 | 计数器位宽 | 翻转或保持 |
+| :---: | --- | --- |
+| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
+| [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
+| [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
+
+当 `tick` 为假时，后三种写法依靠寄存器保持原值。XDL 把翻转和保持都写在同一条 `next` 方程中。
+
+<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -39,6 +71,87 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 ```
 
 `tick` 是翻转条件，整个电路只有 `clk` 一个时钟。两个 `next` 都读取上升沿前的值，在同一个沿更新寄存器。`drive` 把 `lit` 的当前值接到引脚，不再多等一拍。
+
+<h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
+
+```systemverilog
+module Blink #(
+    parameter int CLK_HZ = 50_000_000, BLINK_HZ = 2
+) (
+    input logic clk, rst, output logic led
+);
+    localparam int DIVISOR = 2 * BLINK_HZ;
+    localparam int HALF = CLK_HZ / DIVISOR;
+    localparam int WIDTH = HALF > 1 ? $clog2(HALF) : 1;
+
+    if (BLINK_HZ <= 0 || BLINK_HZ > CLK_HZ / 2 || CLK_HZ % DIVISOR != 0)
+        initial $fatal(1, "Expected a positive, exact divider");
+
+    logic [WIDTH-1:0] count;
+    logic lit;
+    wire tick = count == WIDTH'(HALF - 1);
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            count <= '0;
+            lit <= 1'b0;
+        end else begin
+            count <= tick ? '0 : count + 1'b1;
+            if (tick) lit <= !lit;
+        end
+    end
+    assign led = lit;
+endmodule
+```
+
+<h3 align="center"><a name="blink-chisel" href="examples/blink/compare/Chisel.scala">Chisel</a></h3>
+
+```scala
+import chisel3._
+import chisel3.util.log2Ceil
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends RawModule {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk = IO(Input(Clock()))
+  val rst = IO(Input(Bool()))
+  val led = IO(Output(Bool()))
+
+  withClockAndReset(clk, rst) {
+    val count = RegInit(0.U(log2Ceil(half).max(1).W))
+    val lit = RegInit(false.B)
+    val tick = count === (half - 1).U
+    count := Mux(tick, 0.U, count + 1.U)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<h3 align="center"><a name="blink-spinalhdl" href="examples/blink/compare/SpinalHDL.scala">SpinalHDL</a></h3>
+
+```scala
+import spinal.core._
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk, rst = in Bool()
+  val led = out Bool()
+  val domain = ClockDomain(clk, rst, config = ClockDomainConfig(resetKind = SYNC))
+
+  val logic = new ClockingArea(domain) {
+    val count = Reg(UInt(log2Up(half).max(1) bits)) init 0
+    val lit = Reg(Bool()) init False
+    val tick = count === half - 1
+    count := Mux(tick, U(0), count + 1)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<a name="run-blink"></a>
 
 ## 生成 RTL 与网表
 
@@ -70,19 +183,6 @@ target/release/xdl examples/blink/next.xdl \
 快速仿真只把输入时钟参数缩到 12 Hz，闪烁频率仍是 2 Hz。现在每 3 拍翻转一次。[七拍测试](examples/blink/cycle.jsonl)的第 1 拍同步复位，第 4 拍亮，第 7 拍灭。最后一行应显示 `"checked":7` 和 `"status":"ok"`。
 
 把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，`exact_div` 会在[第 4 行](examples/blink/next.xdl#L4)报 `E_DIV`，避免取整后悄悄改变闪烁频率。
-
-## 同一盏灯，四种写法
-
-四个实现都在上升沿触发，采用高电平有效的同步复位。用 50 MHz 输入逐拍仿真，解除复位后都在第 **12,500,000** 拍点亮，第 **25,000,000** 拍熄灭。点击语言名查看完整模块。
-
-| 语言 | 计数器位宽 | 翻转或保持 |
-| --- | --- | --- |
-| [XDL](examples/blink/next.xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
-| [SystemVerilog](examples/blink/compare/Blink.sv) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
-| [Chisel](examples/blink/compare/Chisel.scala) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
-| [SpinalHDL](examples/blink/compare/SpinalHDL.scala) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
-
-在后三个实现中，条件不成立时，寄存器自然保持原值。XDL 把翻转和保持都写在同一条 `next` 方程里。读这一行就能看完 `lit` 在非复位时的所有更新路径。
 
 ## 接下来做什么
 

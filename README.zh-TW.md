@@ -1,10 +1,31 @@
-# XDL
+<h1 align="center">XDL</h1>
 
-[简体中文](README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md)
+<p align="center">
+  <a href="README.md">简体中文</a> ·
+  <strong>繁體中文</strong> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a>
+</p>
 
-**XDL 是一種獨立的參數化硬體描述語言。** 只要一個 `xdl` 執行檔，就能檢查設計、執行模擬，並直接產生可合成的 RTL 或通用閘級網表。
+<p align="center">
+  <strong>XDL 是一種獨立的參數化硬體描述語言。</strong><br>
+  只要一個 <code>xdl</code> 執行檔，就能檢查設計、執行模擬，並直接產生可合成的 RTL 或通用閘級網表。
+</p>
 
-[語法](docs/syntax.md) · [標準函式庫](stdlib/README.md) · [範例](examples/) · [開發藍圖](docs/roadmap.md) · [下載 1.0.1](docs/1.0.1.md)
+<p align="center">
+  <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub 儲存庫"></a>
+  <a href="https://github.com/DreamZora/xdl/releases/tag/v1.0.1"><img src="docs/badges/release.svg" height="24" alt="發行版 v1.0.1"></a>
+  <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="回報問題"></a>
+</p>
+
+<p align="center">
+  <a href="#run-blink">編譯與模擬</a> ·
+  <a href="docs/syntax.md">語法</a> ·
+  <a href="stdlib/README.md">標準函式庫</a> ·
+  <a href="examples/">範例</a> ·
+  <a href="docs/roadmap.md">開發藍圖</a> ·
+  <a href="docs/1.0.1.md">安裝指南</a>
+</p>
 
 ## 為什麼要開發 XDL
 
@@ -12,13 +33,24 @@ XDL 希望縮短工程師和 AI 從修改設計到驗證電路所需的時間。
 
 XDL 借鏡 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 的做法，用參數描述一系列電路，讓設計者直接在 HDL 中寫明位元寬度、時脈觸發邊緣和狀態更新規則。編譯和模擬共用同一份硬體模型。改完一行，就能立刻用相同的輸入重跑模擬，找出第一個不符預期的訊號，再回頭查看對應的原始碼。
 
-## 點亮第一顆 LED：Blink
+## Blink：同一顆 LED，四種寫法
 
 將 **50 MHz** 的輸入時脈分頻，讓 LED 以 **2 Hz** 閃爍。一次完整的亮滅需要 25,000,000 個時脈週期，亮、滅各 250 ms。因此每經過 **12,500,000** 個時脈正緣，LED 就會切換一次狀態。
 
 ![解除重設後，LED 在 250 ms 和 750 ms 亮起，在 500 ms 和 1000 ms 熄滅](examples/blink/cycle.svg)
 
-以下將 [Blink 模組](examples/blink/next.xdl)的 `BLINK_HZ` 預設值設為 `2`：
+四種寫法都在時脈正緣觸發，並在 `rst` 為高電位時同步重設。以 50 MHz 輸入逐週期模擬，解除重設後，四種電路的 LED 都在第 **12,500,000** 個正緣亮起，第 **25,000,000** 個正緣熄滅。
+
+| 語言 | 計數器位元寬度 | 反相或維持原值 |
+| :---: | --- | --- |
+| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
+| [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
+| [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
+
+當 `tick` 不成立時，後三種寫法的暫存器會自動維持原值。XDL 把反相和維持原值兩種情況都寫進同一條 `next` 方程式。
+
+<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -39,6 +71,87 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 ```
 
 `tick` 是切換條件，整個電路只有 `clk` 一個時脈。兩個 `next` 都讀取正緣前的值，在同一個正緣更新暫存器。`drive` 把 `lit` 的目前值直接接到輸出腳位，不必再等一個時脈週期。
+
+<h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
+
+```systemverilog
+module Blink #(
+    parameter int CLK_HZ = 50_000_000, BLINK_HZ = 2
+) (
+    input logic clk, rst, output logic led
+);
+    localparam int DIVISOR = 2 * BLINK_HZ;
+    localparam int HALF = CLK_HZ / DIVISOR;
+    localparam int WIDTH = HALF > 1 ? $clog2(HALF) : 1;
+
+    if (BLINK_HZ <= 0 || BLINK_HZ > CLK_HZ / 2 || CLK_HZ % DIVISOR != 0)
+        initial $fatal(1, "Expected a positive, exact divider");
+
+    logic [WIDTH-1:0] count;
+    logic lit;
+    wire tick = count == WIDTH'(HALF - 1);
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            count <= '0;
+            lit <= 1'b0;
+        end else begin
+            count <= tick ? '0 : count + 1'b1;
+            if (tick) lit <= !lit;
+        end
+    end
+    assign led = lit;
+endmodule
+```
+
+<h3 align="center"><a name="blink-chisel" href="examples/blink/compare/Chisel.scala">Chisel</a></h3>
+
+```scala
+import chisel3._
+import chisel3.util.log2Ceil
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends RawModule {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk = IO(Input(Clock()))
+  val rst = IO(Input(Bool()))
+  val led = IO(Output(Bool()))
+
+  withClockAndReset(clk, rst) {
+    val count = RegInit(0.U(log2Ceil(half).max(1).W))
+    val lit = RegInit(false.B)
+    val tick = count === (half - 1).U
+    count := Mux(tick, 0.U, count + 1.U)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<h3 align="center"><a name="blink-spinalhdl" href="examples/blink/compare/SpinalHDL.scala">SpinalHDL</a></h3>
+
+```scala
+import spinal.core._
+
+class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
+  require(clkHz > 0 && blinkHz > 0 && clkHz % (2L * blinkHz) == 0)
+  val half = clkHz / (2 * blinkHz)
+  val clk, rst = in Bool()
+  val led = out Bool()
+  val domain = ClockDomain(clk, rst, config = ClockDomainConfig(resetKind = SYNC))
+
+  val logic = new ClockingArea(domain) {
+    val count = Reg(UInt(log2Up(half).max(1) bits)) init 0
+    val lit = Reg(Bool()) init False
+    val tick = count === half - 1
+    count := Mux(tick, U(0), count + 1)
+    when(tick) { lit := !lit }
+    led := lit
+  }
+}
+```
+
+<a name="run-blink"></a>
 
 ## 產生 RTL 與網表
 
@@ -70,19 +183,6 @@ target/release/xdl examples/blink/next.xdl \
 快速模擬時，只將輸入時脈參數降為 12 Hz，閃爍頻率仍為 2 Hz，LED 每 3 個時脈週期切換一次。[這組測試](examples/blink/cycle.jsonl)涵蓋七個正緣：第 1 個正緣同步重設，第 4 個正緣亮起，第 7 個正緣熄滅。最後一行應顯示 `"checked":7` 和 `"status":"ok"`。
 
 試著把測試指令中的 `12` 換成 `13`。這時半週期需要 3.25 個時脈週期，`exact_div` 會在[第 4 行](examples/blink/next.xdl#L4)回報 `E_DIV`，避免因取整而改變閃爍頻率。
-
-## 同一顆 LED，四種寫法
-
-四種寫法都在時脈正緣觸發，並在 `rst` 為高電位時同步重設。以 50 MHz 輸入逐週期模擬，解除重設後，四種電路的 LED 都在第 **12,500,000** 個正緣亮起，第 **25,000,000** 個正緣熄滅。點選語言名稱即可查看完整模組。
-
-| 語言 | 計數器位元寬度 | 反相或維持原值 |
-| --- | --- | --- |
-| [XDL](examples/blink/next.xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
-| [SystemVerilog](examples/blink/compare/Blink.sv) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
-| [Chisel](examples/blink/compare/Chisel.scala) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
-| [SpinalHDL](examples/blink/compare/SpinalHDL.scala) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
-
-後三種寫法在條件不成立時，暫存器會自動維持原值。XDL 把反相和維持原值兩種情況都寫進同一條 `next` 方程式。只看這一行，就知道未重設時 `lit` 如何更新。
 
 ## 下一步
 
