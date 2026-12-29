@@ -1,0 +1,42 @@
+from copy import deepcopy
+import unittest
+
+from ..stage83legacy import read
+from . import BASE
+from .delivery import REFERENCE, STEPS, verify
+from .report import throughput
+
+
+def one_delivery():
+    systems = {}
+    for name, expected in read(REFERENCE)["systems"].items():
+        rows = {k: dict(reply=[0, "", ""], peak_kib=31+i, wall_ns=10+i) for i, k in enumerate(STEPS)}
+        rows["verify"]["reply"] = expected["replies"]["netmap"]["verify"]
+        systems[name] = dict(inputs=expected["inputs"], commands=rows,
+                             outputs={k: expected["files"][k] for k in STEPS[:-1]})
+    from ..stage74 import digest
+    return dict(compiler=BASE, oracle=digest(REFERENCE), cpu=2, systems=systems)
+
+
+class Integrity(unittest.TestCase):
+    def test_delivery_clock_sum_but_peak_max(self):
+        sample = one_delivery()
+        self.assertEqual(verify(sample, BASE)["n4b"], dict(wall_ns=75, peak_kib=36))
+        for field, key in (("inputs", "x"), ("outputs", "netmap"), ("commands", "verify")):
+            copy = deepcopy(sample)
+            copy["systems"]["n4b"][field][key] = {}
+            with self.assertRaises((KeyError, ValueError)):
+                verify(copy, BASE)
+
+    def test_false_success_or_missing_peak(self):
+        for field, value in (("reply", [0, "", ""]), ("peak_kib", 0), ("wall_ns", True)):
+            copy = one_delivery()
+            copy["systems"]["r6c"]["commands"]["verify"][field] = value
+            with self.assertRaisesRegex(ValueError, "wrong output"):
+                verify(copy, BASE)
+
+    def test_minimum_single_request_and_current_program(self):
+        rows = [dict(cpu=cpu, case="mixed", timings={"again": {"wall": seconds * 10**9}}, label=label)
+                for cpu, label, seconds in [(10, "base", 4), (12, "fast", 5), (10, "fast", 1), (10, "fast", 2)]]
+        self.assertEqual(throughput(dict(samples=rows), "10", "mixed", "again"),
+                         dict(minimum_rows_s=2048, median_rows_s=3072))

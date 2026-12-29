@@ -11,3 +11,22 @@
 5. 吞吐按每次长请求的完整行数除以写入至收完全部回复的实际秒数。每种电路和请求分别列发行程序的最低观测值与中位数，包含读取、解析、采样、比较和传输。最低观测值只覆盖本次样本，不保证任意环境下的下限。
 
 实跑要求 Linux x86-64、Python 3.14、读 ELF 的 readelf、已构建的三个程序、LLVM 21 共享库及原两个系统的固件工具，具体输入由既有脚本生成。离线复核不启动计时。
+
+## 三工程交付观察
+
+编辑、混合回放结束后仅用正式程序做独立的一次交付，每工程按 SV、Verilog、字级 RTLIL、门级 RTLIL、netmap、联合核验运行六个命令。固定 CPU 2，每个命令另起 GNU time 收集峰值。墙钟包含启动 GNU time 至退出，包括写文件和核验，不包含在父进程另算的外部摘要。各程序的执行耗时相加，峰值取最大值。输入、产物和核验回复均与[既有完整交付基准](../integration/delivery/production/controls.json.gz)逐项比对。单轮无性能方向结论，不能将前次开发版的双窗结果归给本次实包。
+
+## 从仓库根执行
+
+先[重建对照程序](../integration/README.md)，准备发行包程序和选配的 LLVM 版。以下 `work` 使用尚不存在的目录。第二条 Python 命令需要独立窗口，第一条只核对功能。省略复核命令的目录参数时读取本目录下的 `results`。
+
+```sh
+base=target/production/B/target/x86_64-unknown-linux-gnu/release/xdl
+release=target/v1/one/dist/kit/xdl
+llvm=target/v1/one/jit/release/xdl
+work=target/v1/perf
+python3 -m experiments.release_perf control "$work" "$base" "$release" "$llvm"
+python3 -m experiments.release_perf measure "$work" "$base" "$release" "$llvm"
+python3 -m experiments.release_perf.report "$work"
+python3 -m unittest discover -s experiments/release_perf -t .
+```
