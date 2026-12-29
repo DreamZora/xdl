@@ -1,0 +1,19 @@
+module fragment[WORD_BITS: pos = 32, BYTES: pos = 23, PAST: pos = 6, BEATS: pos = 6](
+    in clk: clock, in rst: reset, in take: bit,
+    in beat: uint[bits(BEATS)], out complete: bit, out tail: bit
+) where BYTES >= (PAST - 1) * exact_div(WORD_BITS, 8)
+  where BYTES < PAST * exact_div(WORD_BITS, 8)
+  where (BEATS - 1) * exact_div(WORD_BITS, 8) < BYTES
+  where BEATS * exact_div(WORD_BITS, 8) >= BYTES {
+    const WHOLE = PAST - 1
+    const TOTAL = BEATS
+    sync rising(clk) reset high(rst) {
+        reg complete_q: bit = 0
+        reg tail_q: bit = 0
+
+        next complete_q = take ? (beat < WHOLE) : complete_q
+        next tail_q = take ? (beat == TOTAL - 1) : tail_q
+        drive complete = complete_q
+        drive tail = tail_q
+    }
+}

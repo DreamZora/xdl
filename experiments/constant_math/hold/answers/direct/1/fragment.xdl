@@ -1,0 +1,17 @@
+module fragment[WORD_BITS: pos = 32, BYTES: pos = 23](
+    in clk: clock, in rst: reset, in take: bit,
+    in beat: uint[$bits($ceil_div(BYTES, WORD_BITS / 8))], out complete: bit, out tail: bit
+) {
+    const WORD_BYTES = WORD_BITS / 8
+    const WHOLE = $floor_div(BYTES, WORD_BYTES)
+    const TOTAL = $ceil_div(BYTES, WORD_BYTES)
+    sync rising(clk) reset high(rst) {
+        reg complete_q: bit = 0
+        reg tail_q: bit = 0
+
+        next complete_q = take ? (beat < WHOLE) : complete_q
+        next tail_q = take ? (beat == TOTAL - 1) : tail_q
+        drive complete = complete_q
+        drive tail = tail_q
+    }
+}
