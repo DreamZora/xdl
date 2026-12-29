@@ -51,8 +51,10 @@ def vectors(table: Map):
     yield step(1)  # An unaligned read must fail, even when offset zero exists.
     for r in regs.values():
         yield step(r.offset)
+        write = dict(wr=1, data=r.mask ^ r.reset, lanes=1)
         if r.access in ("rc", "w1c"):
-            yield step(r.offset, ready=0, **{f"set_{r.name}": r.mask})
-        yield step(r.offset, wr=1, data=r.mask ^ r.reset, lanes=1)
+            # Keep the same command through a stall, even on the denied RC write.
+            yield step(r.offset, ready=0, **write, **{f"set_{r.name}": r.mask})
+        yield step(r.offset, **write)
         yield step(r.offset)
         yield step(r.offset)

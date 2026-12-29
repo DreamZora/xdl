@@ -1,0 +1,26 @@
+# Sparse control window for a sample recorder.
+module = "capture"
+
+[[register]]
+name = "start_addr"
+offset = 0x40
+access = "rw"
+reset = 0xa5a5_5a5a
+
+[[register]]
+name = "overflow"
+offset = 0x44
+width = 1
+access = "w1c"
+
+[[register]]
+name = "triggers"
+offset = 0x50
+width = 17
+access = "rc"
+reset = 0x10001
+
+[[register]]
+name = "position"
+offset = 0xffff_fffc
+access = "ro"

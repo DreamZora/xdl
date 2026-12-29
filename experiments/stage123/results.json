@@ -1,0 +1,29 @@
+{
+  "smoke": {
+    "panel": 20,
+    "capture": 20
+  },
+  "samples": 179,
+  "hardware": {
+    "v": {
+      "flops": 50,
+      "combinational": 420,
+      "depth": 12
+    },
+    "sv": {
+      "flops": 50,
+      "combinational": 420,
+      "depth": 12
+    },
+    "rtlil": {
+      "flops": 50,
+      "combinational": 420,
+      "depth": 12
+    },
+    "gates": {
+      "flops": 50,
+      "combinational": 420,
+      "depth": 12
+    }
+  }
+}
