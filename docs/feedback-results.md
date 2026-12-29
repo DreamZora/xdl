@@ -1,6 +1,6 @@
 # 工程反馈逐项处理结果
 
-[F61](language-feedback.md#f61-直接网表的核验选项与追踪行错误) 在[隔离程序](stage-88guard.md)定位后已合入开发版。见[实际程序复验](hardware-validation.md)。[F60](language-feedback.md#f60-首次请求时间包含进程启动余量) 仍开放。87f 长重放均达标，首次冷建 P95 有一项超线。[单独复测](stage-87g.md)未重现，下一轮回到长短交错任务。
+[F61](language-feedback.md#f61-直接网表的核验选项与追踪行错误) 在[隔离程序](stage-88guard.md)定位后已合入开发版。见[实际程序复验](hardware-validation.md)。[F60](language-feedback.md#f60-首次请求时间包含进程启动余量) 由首次开发版复现。调整发布配置后，[完整复测](replay-validation.md)的请求尾部和含启动时间均回到原限内，按测量范围关闭。
 
 [F59](language-feedback.md#f59-首错前的重复快照检查) 的[当前程序复验](development-validation.md#编辑到正确结果)通过，24 项有效修改省时 11.56%～16.56%，两套工程的首次报错均无回退。
 
