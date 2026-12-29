@@ -1,0 +1,47 @@
+import trial.flow
+import trial.streams
+
+// Merge compressed symbols before zipping with an independent metadata stream.
+// Metadata (MSB first): end, suppress, invert symbol, two-bit dictionary number.
+module code_frames[W: pos = 3, O: pos = 7, N: pos = 2](
+    in clk: clock, in rst: bit,
+    in requests: uint[2], in symbols: uint[2 * W],
+    in meta_valid: bit, in meta: uint[5],
+    in stop: uint[N], in flush: bit, in take_data: bit,
+    out taken: uint[2], out source_b: bit, out ready_meta: bit, out filtered: bit,
+    out valid: bit, out data: uint[O], out count: uint[$uint_bits(O)], out last: bit
+) {
+    const C = $uint_bits(O)
+    sync rising(clk) reset high(rst) {
+        let a = bit_at(requests, 0)
+        let b = bit_at(requests, 1)
+        inst arb = flow.merge[W = W](
+            clk = clk, rst = rst, valid_a = a, data_a = slice(symbols, W - 1, 0),
+            valid_b = b, data_b = slice(symbols, 2 * W - 1, W), ready_out = pair.ready_a)
+        // A suppressed final symbol still terminates the frame and must be sent.
+        let tail = bit_at(pair.data_out, 4)
+        let skip = bit_at(pair.data_out, 3) & !tail
+        inst pair = flow.join[A = W, B = 5](
+            clk = clk, rst = rst, valid_a = arb.valid_out, data_a = arb.data_out,
+            valid_b = meta_valid, data_b = meta, ready_out = skip | packer.ready_in)
+        let token = slice(pair.data_out, W + 4, 5)
+        let adjusted = token ^ repeat(bit_at(pair.data_out, 2), W)
+        let item = cat(adjusted, slice(pair.data_out, 1, 0))
+        inst packer = streams.gearbox[I = W + 2, O = O](
+            clk = clk, rst = rst, valid_in = pair.valid_out & !skip, data_in = item,
+            last_in = tail, ready_out = line.src.ready)
+        let beat = cat(packer.last_out, cat(packer.count_out, packer.data_out))
+        // Only flush the publication slots once upstream and gearbox are empty.
+        inst line = pipeline[N = N, W = O + C + 1](
+            clk = clk, rst = rst, stop = stop, flush = flush,
+            src.data = beat, src.valid = packer.valid_out, dst.ready = take_data)
+        drive taken = cat(b & arb.ready_b, a & arb.ready_a)
+        drive source_b = arb.source_b
+        drive ready_meta = pair.ready_b
+        drive filtered = pair.valid_out & skip
+        drive valid = line.dst.valid
+        drive data = slice(line.dst.data, O - 1, 0)
+        drive count = slice(line.dst.data, O + C - 1, O)
+        drive last = bit_at(line.dst.data, O + C)
+    }
+}
