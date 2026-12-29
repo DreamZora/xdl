@@ -1,11 +1,13 @@
 """Verify new records against independently validated RC2 replays and 88d controls."""
+import argparse
 from copy import deepcopy
 import json
+from pathlib import Path
 
 from ..stage74.report import require
 from ..stage88equiv import FORMATS, SYSTEMS
-from ..stage88generate import PROGRAMS
 from ..stage88equiv.review import ARCHIVE, read, review as reference
+from ..stage88generate import PROGRAMS
 from . import HERE
 
 RESULT = HERE / "results.json.gz"
@@ -79,5 +81,7 @@ def review(data):
 
 
 if __name__ == "__main__":
-    review(read(RESULT))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", nargs="?", type=Path, default=RESULT)
+    review(read(parser.parse_args().archive))
     print("88d: 24 identical files, 24 candidate replays, 6 fault probes, 14 output errors")
