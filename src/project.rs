@@ -51,6 +51,20 @@ fn locate(mut e: Error, file: &str) -> Error {
 #[derive(Debug, Default)]
 pub struct Project {
     previous: Option<Build>,
+    // Only the project owns the bounded cross-edit cache. No old Build
+    // snapshot can keep it alive after a successful replacement.
+    cones: connections::Summaries,
+    replay: ReplayArgs,
+}
+
+// Repeated requests must never retain an extra copy of an unbounded key map.
+// The root design already has the full effective parameter list.
+#[derive(Debug, Default)]
+enum ReplayArgs {
+    #[default]
+    Ineligible,
+    Defaults,
+    AllExplicit,
 }
 
 /// Checked hardware is shared regardless of board and instance constraints.
@@ -86,6 +100,7 @@ pub struct Build {
     pub order: Vec<String>,
     pub rebuilt: Vec<String>,
     pub reused: Vec<String>,
+    plain: bool,
     sources: BTreeMap<String, Arc<Source>>,
     library_files: Arc<BTreeMap<String, String>>,
     /// Explicit logical names and exact contents. No filesystem lookup in elaboration.
@@ -96,7 +111,80 @@ pub struct Build {
     rendered: BTreeMap<String, Renders>,
 }
 
+// Same module headers and paths let a normal edit reuse the index comparison.
+// Anything that might change lookup or diagnostic order uses the full index.
+enum Revision {
+    Identical,
+    Edited(BTreeMap<String, Arc<Source>>),
+    Reindex,
+}
+
 impl Build {
+    // The previous request's rebuilt/reused lists are observations, not
+    // snapshot state. Don't retain or copy them again on every replay.
+    fn snapshot(&self) -> Self {
+        Self {
+            timing: Arc::clone(&self.timing),
+            timing_rebound: false,
+            top: self.top.clone(),
+            definitions: self.definitions.clone(),
+            order: self.order.clone(),
+            rebuilt: Vec::new(),
+            reused: Vec::new(),
+            plain: self.plain,
+            sources: self.sources.clone(),
+            library_files: Arc::clone(&self.library_files),
+            images: Arc::clone(&self.images),
+            external: Arc::clone(&self.external),
+            rendered: self.rendered.clone(),
+        }
+    }
+
+    fn compare_sources(&self, files: &BTreeMap<String, String>) -> Revision {
+        if self.sources.len() + self.library_files.len() != files.len() {
+            return Revision::Reindex;
+        }
+        let mut edits = Vec::new();
+        for (name, source) in &self.sources {
+            let Some(text) = files.get(&source.path) else {
+                return Revision::Reindex;
+            };
+            if *text == source.text {
+                continue;
+            }
+            if !self.plain
+                || !imports::ordinary(text)
+                || !syntax::module_name(text).is_ok_and(|header| header.text == *name)
+            {
+                return Revision::Reindex;
+            }
+            edits.push((name, source, text));
+        }
+        if self
+            .library_files
+            .iter()
+            .any(|(p, t)| files.get(p) != Some(t))
+        {
+            return Revision::Reindex;
+        }
+        if edits.is_empty() {
+            return Revision::Identical;
+        }
+        // Check every header before copying the index. A later rename or
+        // duplicate must report the ordinary full-index diagnostic first.
+        let mut current = self.sources.clone();
+        for (name, source, text) in edits {
+            *current.get_mut(name).expect("key from this same index") = Arc::new(Source {
+                path: source.path.clone(),
+                text: text.clone(),
+                scope: imports::Scope::default(),
+                module: OnceLock::new(),
+                rtl_path: OnceLock::new(),
+            });
+        }
+        Revision::Edited(current)
+    }
+
     /// Exact input text for this snapshot. Use Project::build_with_images
     /// to replace an image and invalidate its consumers.
     pub fn images(&self) -> &BTreeMap<String, String> {
@@ -180,7 +268,8 @@ impl Build {
             .flat_map(|b| b.sources.iter())
             .map(|(name, src)| (src.path.as_str(), (name, src)))
             .collect();
-        let mut index = if has_imports(sources) {
+        self.plain = !has_imports(sources);
+        let mut index = if !self.plain {
             let catalog = imports::Catalog::index(sources, libraries, None)?;
             catalog.check_top(top_path)?;
             catalog
@@ -416,25 +505,72 @@ impl Project {
     ) -> Result<Build> {
         let start = profile.as_ref().map(|_| Instant::now());
         let old = self.previous.as_ref();
+        let eligible = old.filter(|b| {
+            !matches!(self.replay, ReplayArgs::Ineligible)
+                && sources.libraries.is_empty()
+                && b.sources[&b.top].path == top_path
+        });
+        let revision = eligible.map_or(Revision::Reindex, |b| b.compare_sources(sources.files));
+        let same_images = old.filter(|b| b.images.as_ref() == images);
+        if let Some(hit) = eligible.filter(|b| {
+            matches!(revision, Revision::Identical)
+                && same_images.is_some()
+                && match self.replay {
+                    ReplayArgs::Ineligible => false,
+                    ReplayArgs::Defaults => params.is_empty(),
+                    ReplayArgs::AllExplicit => b.root().design.parameters == *params,
+                }
+                && b.external
+                    .iter()
+                    .map(|(p, t)| (p.as_str(), t.as_str()))
+                    .eq(files.iter().copied())
+        }) {
+            let mut result = hit.snapshot();
+            result.reused.clone_from(&hit.order);
+            if let (Some(times), Some(start)) = (profile, start) {
+                times.hardware = start.elapsed();
+                times.timing = Duration::ZERO;
+            }
+            return Ok(result);
+        }
         let mut next = Build {
-            images: old
-                .filter(|b| b.images.as_ref() == images)
-                .map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
+            images: same_images.map_or_else(|| Arc::new(images.clone()), |b| b.images.clone()),
             ..Build::default()
         };
-        next.index(sources.files, top_path, old, sources.libraries)?;
+        match (eligible, revision) {
+            (Some(b), Revision::Edited(sources)) => {
+                next.sources = sources;
+                next.plain = true;
+                next.top.clone_from(&b.top);
+            }
+            (Some(b), Revision::Identical) => {
+                next.sources.clone_from(&b.sources);
+                next.library_files = Arc::clone(&b.library_files);
+                next.plain = b.plain;
+                next.top.clone_from(&b.top);
+            }
+            _ => next.index(sources.files, top_path, old, sources.libraries)?,
+        }
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
             #[cfg(feature = "static-generate")]
             budget: Budget::default(),
             next,
             old,
+            prior: &self.cones,
+            transferred: 0,
             clean,
             stack: Vec::new(),
             active: BTreeSet::new(),
             cones: BTreeMap::new(),
         };
         walk.run(params)?;
+        // Include late siblings even if the last cycle check was nested.
+        let replace_cache =
+            !walk.next.rebuilt.is_empty() || old.is_none_or(|b| b.top != walk.next.top);
+        if replace_cache {
+            walk.transfer();
+        }
         let mut result = walk.next;
         let bound = start.map(|_| Instant::now());
 
@@ -475,7 +611,24 @@ impl Project {
                     .collect(),
             )
         };
-        self.previous = Some(result.clone());
+        self.replay = if !sources.libraries.is_empty() {
+            ReplayArgs::Ineligible
+        } else if params.is_empty() {
+            ReplayArgs::Defaults
+        } else if result.root().design.parameters == *params {
+            ReplayArgs::AllExplicit
+        } else {
+            ReplayArgs::Ineligible
+        };
+        // Keep the last good table intact until both checks succeed.
+        // Importing an unchanged top skipped even copying that table.
+        if replace_cache {
+            if !walk.cones.is_empty() {
+                connections::bound(&mut walk.cones, &result);
+            }
+            self.cones = walk.cones;
+        }
+        self.previous = Some(result.snapshot());
         Ok(result)
     }
 }
@@ -506,7 +659,9 @@ struct Walk<'a> {
     clean: BTreeSet<String>,
     stack: Vec<Frame>,
     active: BTreeSet<String>,
-    cones: BTreeMap<String, connections::Summary>,
+    prior: &'a connections::Summaries,
+    transferred: usize,
+    cones: connections::Summaries,
 }
 
 impl Walk<'_> {
@@ -603,6 +758,21 @@ impl Walk<'_> {
             self.budget = budget;
         }
         true
+    }
+
+    // Visit each reused definition only once, and only after a forward
+    // reference needs its summary or a successful traversal is complete.
+    fn transfer(&mut self) {
+        let Some(old) = self.old else { return };
+        for key in &self.next.reused[self.transferred..] {
+            if let Some(summary) = self.prior.get(key) {
+                let def = &self.next.definitions[key];
+                if Arc::ptr_eq(def, &old.definitions[key]) {
+                    self.cones.insert(key.clone(), Arc::clone(summary));
+                }
+            }
+        }
+        self.transferred = self.next.reused.len();
     }
 
     fn enter(
@@ -719,6 +889,7 @@ impl Walk<'_> {
         let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
         let forward = connections::has_forward(&design);
         if forward {
+            self.transfer();
             connections::check(&self.next, &design, &frame.path, &mut self.cones)
                 .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
         }

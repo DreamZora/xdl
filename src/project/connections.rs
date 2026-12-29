@@ -5,6 +5,7 @@ use crate::ir::{Design, Id, Op, Role};
 use crate::{Error, Result, Span};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
+use std::sync::Arc;
 
 pub(super) fn has_forward(d: &Design) -> bool {
     if d.instances.is_empty() {
@@ -24,6 +25,7 @@ pub(super) fn has_forward(d: &Design) -> bool {
     })
 }
 
+#[derive(Debug)]
 struct Pin {
     name: String,
     at: Span,
@@ -31,13 +33,44 @@ struct Pin {
 
 // Each reachable pin occurs at most once per output. A chain shared by
 // many inputs must not be copied into every input/output pair.
-#[derive(Default)]
+#[derive(Debug, Default)]
 struct Cone {
     steps: Vec<(Id, usize)>, // local pin, parent step towards the output
     inputs: BTreeMap<String, usize>,
 }
 
+pub(super) type Summaries = BTreeMap<String, Arc<Summary>>;
+
+// Estimate retained payload, not the allocator's resident pages. Charge
+// map entries for their keys, values and a share of node overhead. Never
+// trim the working graph or a diagnostic to fit this optional cache.
+const BUDGET: usize = 256 * 1024;
+
+pub(super) fn bound(summaries: &mut Summaries, build: &Build) {
+    let mut remaining = BUDGET;
+    for key in &build.order {
+        if let Some(summary) = summaries.get(key) {
+            let charge = summary.weight.saturating_add(key.capacity());
+            // A cycle route through a cached parent needs every child.
+            // Children have already been admitted or dropped in postorder.
+            if charge <= remaining
+                && build.definitions[key]
+                    .design
+                    .instances
+                    .iter()
+                    .all(|call| summaries.contains_key(&call.definition))
+            {
+                remaining -= charge;
+            } else {
+                summaries.remove(key);
+            }
+        }
+    }
+}
+
+#[derive(Debug)]
 pub(super) struct Summary {
+    weight: usize,
     pins: Vec<Pin>,
     outputs: BTreeMap<String, Cone>,
 }
@@ -69,7 +102,7 @@ struct Graph {
 }
 
 impl Graph {
-    fn build(d: &Design, summaries: &BTreeMap<String, Summary>) -> Self {
+    fn build(d: &Design, summaries: &Summaries) -> Self {
         let mut pins = vec![];
         let mut inputs = BTreeSet::new();
         let mut outputs = vec![];
@@ -147,6 +180,11 @@ impl Graph {
     fn summary(self) -> Summary {
         let mut outputs = BTreeMap::new();
         let mut visited = vec![None; self.pins.len()];
+        let mut weight =
+            256usize.saturating_add(self.pins.capacity().saturating_mul(size_of::<Pin>()));
+        for pin in &self.pins {
+            weight = weight.saturating_add(pin.name.capacity());
+        }
         for output in self.outputs {
             let mut cone = Cone::default();
             let mut stack = vec![(output, 0)];
@@ -158,13 +196,25 @@ impl Graph {
                 let step = cone.steps.len();
                 cone.steps.push((id, parent));
                 if self.inputs.contains(&id) {
+                    weight = weight
+                        .saturating_add(96)
+                        .saturating_add(self.pins[id].name.len());
                     cone.inputs.insert(self.pins[id].name.clone(), step);
                 }
                 stack.extend(self.deps[id].iter().map(|&n| (n, step)));
             }
+            weight = weight
+                .saturating_add(160)
+                .saturating_add(self.pins[output].name.len())
+                .saturating_add(
+                    cone.steps
+                        .capacity()
+                        .saturating_mul(size_of::<(Id, usize)>()),
+                );
             outputs.insert(self.pins[output].name.clone(), cone);
         }
         Summary {
+            weight,
             pins: self.pins,
             outputs,
         }
@@ -175,7 +225,7 @@ pub(super) fn check(
     build: &Build,
     d: &Design,
     path: &str,
-    summaries: &mut BTreeMap<String, Summary>,
+    summaries: &mut Summaries,
 ) -> Result<()> {
     // Only compute summaries for the fan-in of a forward reference. Include
     // previously checked, cached children in this bottom-up traversal.
@@ -199,7 +249,7 @@ pub(super) fn check(
             );
         } else {
             let summary = Graph::build(child, summaries).summary();
-            summaries.insert(name.to_string(), summary);
+            summaries.insert(name.to_string(), Arc::new(summary));
         }
     }
     let graph = Graph::build(d, summaries);
