@@ -1,0 +1,16 @@
+// Extended Hamming (8,4), even parity.
+// Bit 0 to 7: p1, p2, d0, p4, d1, d2, d3, overall parity.
+module secded_encode(in data_in: uint[4], out word: uint[8]) {
+    let d0 = bit_at(data_in, 0)
+    let d1 = bit_at(data_in, 1)
+    let d2 = bit_at(data_in, 2)
+    let d3 = bit_at(data_in, 3)
+    let p1 = d0 ^ d1 ^ d3
+    let p2 = d0 ^ d2 ^ d3
+    let p4 = d1 ^ d2 ^ d3
+    // d3 occurs four times in the first seven positions.
+    let p8 = d0 ^ d1 ^ d2
+    let upper = cat(p8, slice(data_in, 3, 1))
+    let lower = cat(cat(p4, d0), cat(p2, p1))
+    drive word = cat(upper, lower)
+}

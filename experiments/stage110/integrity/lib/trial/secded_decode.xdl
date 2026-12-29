@@ -1,0 +1,25 @@
+// Bit 0 to 7: p1, p2, d0, p4, d1, d2, d3, overall parity.
+// A single flip anywhere is corrected; a double flip suppresses the payload.
+// Three or more flips can report a valid or corrected but wrong payload.
+module secded_decode(
+    in received: uint[8],
+    out data_out: uint[4], out corrected: bit, out uncorrectable: bit
+) {
+    let d0 = bit_at(received, 2)
+    let d1 = bit_at(received, 4)
+    let d2 = bit_at(received, 5)
+    let d3 = bit_at(received, 6)
+    let s1 = (bit_at(received, 0) ^ d0) ^ (d1 ^ d3)
+    let s2 = (bit_at(received, 1) ^ d0) ^ (d2 ^ d3)
+    let s4 = (bit_at(received, 3) ^ d1) ^ (d2 ^ d3)
+    let syndrome = cat(s4, cat(s2, s1))
+    let halves = slice(received, 7, 4) ^ slice(received, 3, 0)
+    let pairs = slice(halves, 3, 2) ^ slice(halves, 1, 0)
+    let odd = bit_at(pairs, 1) ^ bit_at(pairs, 0)
+    let bad_pair = !odd & (syndrome != 0)
+    let upper = cat(d3 ^ (syndrome == 7), d2 ^ (syndrome == 6))
+    let lower = cat(d1 ^ (syndrome == 5), d0 ^ (syndrome == 3))
+    drive data_out = bad_pair ? 0 : cat(upper, lower)
+    drive corrected = odd
+    drive uncorrectable = bad_pair
+}
