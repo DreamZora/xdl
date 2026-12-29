@@ -121,7 +121,7 @@ def archive(files):
 
 def static_flags(root, version):
     flags = f"-C target-feature=+crt-static --remap-path-prefix={root}=."
-    if version == "1.0.0":
+    if version in ("1.0.0", "1.0.1"):
         for name in ("cargo", "rustup"):
             origin = Path(os.environ.get(name.upper() + "_HOME", Path.home() / ("." + name)))
             flags += f" --remap-path-prefix={origin}=/{name}"
