@@ -27,11 +27,14 @@ def cases():
     baseline, candidate = sources()
     for n, w in SHAPES:
         address, depth, rows = trace(n, w)
+        # First reverse read is the last physical word: reset, writes, read.
+        witness = dict(sample=depth + 2, phase="after", signal="q", actual=0,
+                       expected=rows[depth + 1]["expect"]["q"])
         yield dict(name=f"page-{n}-{w}", top="Page", params=dict(N=n, W=w),
                    baseline_params=dict(N=n, W=w, ROWS=depth),
                    baseline=baseline, candidate=candidate,
                    inputs=dict(clk=1, rst=1, row=address, re=1, we=1, data=w),
-                   outputs=dict(q=w), rows=rows)
+                   outputs=dict(q=w), rows=rows, witness=witness)
 
 
 def fault(case):
