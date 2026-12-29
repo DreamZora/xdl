@@ -15,3 +15,17 @@
 首次联合验证在首份程序的 SerialPort `sequence` 停止。原始项目、修改版、关闭服务位三处 `project.build` 摘要不同。其余修改、诊断与锁记录逐字段相同。构建报告会记入 `compiler_sha256`，每个单元的缓存键还依赖编译器摘要。因此即使所有输出相同，不同程序的整份报告也必须可区分。
 
 新增[身份核对](identity.py)。对两份工程快照各使用一份空缓存，先后用 RC2、联合程序、RC2、联合程序完整构建。前两次都必须重新编译，后两次各自复用。用单元名、编译输入记录、目标、实际程序摘要和事件模式按工程键格式独立重算，逐一核对，再比较其余所有字段。对照原始报告摘要、实际报告摘要、三份单元的全部签名和产物散列、四次构建的实体内容和锁。身份不符、不同程序命中对方缓存或遗漏任何产物都失败。
+
+## 从仓库根复测
+
+沿用 [86d 的构建依赖](../stage86bounded/README.md#从仓库根复测)，另需 Icarus、Yosys。预备未修改的 RC2 实包程序及全新目录，第一版只用于重现已知问题。先核对两个合并结果的全部 Rust 源码、可执行文件和三个独立实验的原始证据，然后执行联合功能对照。
+
+```sh
+python3 -m experiments.stage86joint.build target/joint-first --revision first
+python3 -m experiments.stage86joint.build target/joint-current
+python3 -m experiments.stage86joint --first target/joint-first --bounded target/joint-current \
+  --compiler target/p83build/one/dist/kit/xdl --out target/joint.json.gz
+cmp target/joint.json.gz experiments/stage86joint/results.json.gz
+```
+
+离线复算用 `python3 -m experiments.stage86joint`。身份差异检查用 `python3 -m unittest discover -s experiments/stage86joint -t .`。按 [SerialPort 源任务](../stage86accept/)的口径检查每份未保存更改、修改后再撤销和三条硬件轨迹。两次运行引用同一题目。

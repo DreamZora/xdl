@@ -7,3 +7,30 @@
 - 从 `4332b874` 生成全新源码，仅应用 [session.patch](session.patch)。三份修改文件分别与已验过的项目合并、86d 的查环、87d 的字值转换核对。重复构建应有相同的静态二进制。先做 Rust 格式、Clippy、默认测试、可选 LLVM ORC、第五阶段和额外嵌套宽度检查。静态包不需要 LLVM。
 - 沿用[构造与峰值](../stage86bounded/README.md)和[回放反例](../stage87cold/README.md)。原错锁及撤销、三类共 15 项宽图、两套系统连续两轮的标记都要相同。再查累计预算和不完整子树的 27 步。原 RC2、无插桩版和计数版的回复必须一致。
 - 使用与 86d 相同的全部 11 步和 A、R、B 交错，两窗分别固定 CPU 10、12，各 102 轮。沿用 86c 的[双窗判据](../stage86reuse/README.md)，24 项有效修改、全部首错和修复 P95 与峰值逐项审查。在一分钟负载低于 12 且没有本项目其他编译或正式采集时启动。保留全部样本。另由 87e 以这份同一程序执行混合重放，原停止线分别判断。两组不互相折抵。只在两组均通过时推荐扩大到开发版实用验证，不承诺冷建、其他工程或发行性能。
+
+## 从仓库根构建
+
+需要与原 [RC2](../stage83build/) 相同的 Linux x86-64、Rust 1.99、离线 Cargo 依赖、完整 Git 历史和 Python 3.14。使用普通用户新目录。保留两个独立目录，避免复用原发行程序和临时产物。
+
+```sh
+python3 -m experiments.stage86session.build target/session-first
+python3 -m experiments.stage86session.build target/session-repeat
+cmp target/session-first/build.json target/session-repeat/build.json
+trial=target/session-first/target/x86_64-unknown-linux-gnu/release/xdl
+cmp "$trial" target/session-repeat/target/x86_64-unknown-linux-gnu/release/xdl
+python3 -m experiments.stage5 --compiler "$trial" --json target/session-stage5.json
+python3 -m experiments.stage5.check_extra --compiler "$trial"
+```
+
+构建目录不含 Rust 测试。回归时在独立的 `4332b874` 源码里用 `patch --batch --fuzz=0 -p1` 读入本目录的 `session.patch`。执行 `cargo fmt --all --check`、`cargo clippy --locked --offline --all-targets -- -D warnings` 和 `cargo test --locked --offline --all-targets`。带 LLVM 21 的主机另跑同一测试加 `--features llvm-orc`，不要向该构建传入静态链接参数。
+
+## 功能和时间
+
+```sh
+rc=target/p83build/one/dist/kit/xdl
+python3 -m experiments.stage86session.check --compiler "$rc" --work target/session-first --out target/session-check
+python3 -m experiments.stage86session --compiler "$rc" --work target/session-first --out target/session-pairs
+python3 -m experiments.stage86session --check target/session-pairs
+```
+
+按[混合请求](../stage87paired/README.md)另测仿真和绑定切换，两个计时过程不得重叠。原始归档离线复算用 `python3 -m experiments.stage86session.check`、`python3 -m experiments.stage86session --check`。不要根据测量结果改写原始样本。
