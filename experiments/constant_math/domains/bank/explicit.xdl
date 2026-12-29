@@ -1,0 +1,18 @@
+module Page[N: pos = 9, W: pos = 32, ROWS: pos = 3](
+    in clk: clock, in rst: bit, in row: uint[bits(ROWS - 1)],
+    in re: bit, in we: bit, in data: uint[W], out q: uint[W]
+) where W * ROWS >= 8 * N where W * (ROWS - 1) < 8 * N {
+    const LANES = exact_div(W, 8)
+    const LAST = ROWS - 1
+    const PAD = (LANES * ROWS - N) * 8
+    sync rising(clk) reset high(rst) {
+        let one: bit = 1
+        let mask = repeat(one, W)
+        let hit = row <= LAST
+        let word = row == LAST ? data & shr(mask, PAD) : data
+        inst page_ram = Ram[W = W, D = ROWS](
+            clk = clk, rst = rst, re = re & hit, raddr = row,
+            we = we & hit, waddr = row, wdata = word, mask = mask)
+        drive q = page_ram.q
+    }
+}
