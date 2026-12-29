@@ -1,0 +1,12 @@
+module Bucket[START: pos = 7, STRIDE: pos = 3](
+    in clk: clock, in rst: bit, in enable: bit, in value: uint[8],
+    out total: uint[8], out preview: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg acc: uint[8] = START
+        inst stepper = Fold(prior = acc, delta = value +% STRIDE)
+        next acc = enable ? stepper.q : acc
+        drive total = acc
+        drive preview = stepper.q
+    }
+}

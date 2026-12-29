@@ -1,0 +1,3 @@
+module Fold(in prior: uint[8], in delta: uint[8], out q: uint[8]) {
+    drive q = prior +% delta
+}
