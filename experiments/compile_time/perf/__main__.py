@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from ...stage78lang import require
 from ...stage93.increment.replay import ALL, TARGETS, experiment
 from . import LEAF, TOP, cases
+from .budget import check_boundary
 
 
 def diagnostic(edit, d, modern):
@@ -73,7 +74,8 @@ def main():
     new, direct = checked(programs[1], True)
     require(old == same, "compiler changed old diagnostics, reuse or outputs")
     require(reference == original == direct, "raw hardware changed without source comments")
-    print(json.dumps(dict(original=old, direct=new, compared=len(reference)), indent=2, sort_keys=True))
+    result = dict(original=old, direct=new, compared=len(reference), budget=check_boundary(programs[1]))
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

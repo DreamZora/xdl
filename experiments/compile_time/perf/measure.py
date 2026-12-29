@@ -62,7 +62,7 @@ def sequence(work, exe, frames, reference):
     return out
 
 
-def measure(base, candidate, reference, runs):
+def measure(base, candidate, reference):
     samples = {}
     for group in COMPARISONS:
         with TemporaryDirectory() as temp:
@@ -77,7 +77,7 @@ def measure(base, candidate, reference, runs):
                 work.mkdir()
                 jobs[role] = (work, exe, list(packets(modern)), reference["direct" if modern else "original"])
             samples[group] = []
-            for order in ORDERS[:runs]:
+            for order in ORDERS:
                 samples[group].append({role: sequence(*jobs[role]) for role in order})
     return samples
 
@@ -87,14 +87,12 @@ def main():
     p.add_argument("base", type=Path)
     p.add_argument("candidate", type=Path)
     p.add_argument("reference", type=Path)
-    p.add_argument("--pilot", action="store_true", help="check the six orders, not a measurement")
     args = p.parse_args()
     info = dict(cpu=sorted(os.sched_getaffinity(0)), load_start=os.getloadavg()[0], units=METRICS)
     require(len(info["cpu"]) == 1, "pin the run to one CPU")
-    if not args.pilot:
-        require(info["load_start"] < 12, info)
+    require(info["load_start"] < 12, info)
     info["samples"] = measure(args.base.resolve(strict=True), args.candidate.resolve(strict=True),
-                              json.loads(args.reference.read_text()), 6 if args.pilot else len(ORDERS))
+                              json.loads(args.reference.read_text()))
     info["load_end"] = os.getloadavg()[0]
     print(json.dumps(info, separators=(",", ":")))
 

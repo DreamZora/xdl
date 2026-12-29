@@ -1,0 +1,51 @@
+{
+  "distinct_leaves": 21,
+  "control_definitions": [
+    23,
+    23
+  ],
+  "faults": [
+    {
+      "code": "E_LIMIT",
+      "event": null,
+      "instance": null,
+      "message": "project compile-time evaluation budget exceeded in instance array.unit$gen$21 called from array.xdl:8:18",
+      "params": {
+        "N": 1
+      },
+      "primary": {
+        "column": 8,
+        "end_column": 12,
+        "file": "slot.xdl",
+        "line": 1
+      },
+      "secondary": {
+        "column": 18,
+        "end_column": 22,
+        "file": "array.xdl",
+        "line": 8
+      }
+    },
+    {
+      "code": "E_LIMIT",
+      "event": null,
+      "instance": null,
+      "message": "project compile-time evaluation budget exceeded in instance array.unit$gen$21 called from array.xdl:9:18",
+      "params": {
+        "N": 5
+      },
+      "primary": {
+        "column": 8,
+        "end_column": 12,
+        "file": "slot.xdl",
+        "line": 1
+      },
+      "secondary": {
+        "column": 18,
+        "end_column": 22,
+        "file": "array.xdl",
+        "line": 9
+      }
+    }
+  ]
+}

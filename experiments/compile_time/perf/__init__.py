@@ -5,7 +5,7 @@ HERE = Path(__file__).resolve().parent
 TOP, LEAF = "array.xdl", "slot.xdl"
 
 
-def vectors(n, mode):
+def vectors(n, mode, count=4):
     """Round by counting complete groups and any nonempty tail, then update each byte."""
     tags = bytearray(64)
     steps = []
@@ -18,7 +18,7 @@ def vectors(n, mode):
             tags = bytearray(64)
         elif pins["enable"]:
             for lane in range(64):
-                groups, rem = divmod(n + lane % 4, 4)
+                groups, rem = divmod(n + lane % count, 4)
                 extra = int(mode == "up" and rem != 0)
                 tags[lane] = (pins["data"] + lane + groups + extra) % 256
         row["expect"] = dict(tags=int.from_bytes(tags, "little"))
