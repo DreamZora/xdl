@@ -1,0 +1,14 @@
+// Sample an already synchronized input. Ignore all transitions between scans.
+module debounce[K: pos = 3, const LIMIT = K - 1](
+    in clk: clock, in rst: bit, in scan: bit, in pressed: bit, out stable: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: bit = 0
+        reg count: uint[$uint_bits(LIMIT)] = 0
+        let changed = pressed != held
+        let last = count == LIMIT
+        next held = scan & last ? pressed : held
+        next count = scan ? (changed & !last ? count +% 1 : 0) : count
+        drive stable = held
+    }
+}
