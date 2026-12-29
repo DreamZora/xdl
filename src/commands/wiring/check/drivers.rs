@@ -2,6 +2,7 @@
 //! emitter at that hop. Registers and instance outputs terminate the walk.
 use super::{display, location, Design, Endpoint};
 use serde_json::{json, Value};
+use std::collections::VecDeque;
 
 struct Hop<'r> {
     key: Endpoint,
@@ -41,7 +42,7 @@ impl Design<'_> {
             };
             want = Some(expr);
         }
-        let mut pending = Vec::new();
+        let mut pending = VecDeque::new();
         let mut report = self.one(
             target,
             key,
@@ -50,10 +51,11 @@ impl Design<'_> {
         )?;
         if origin {
             let mut through = serde_json::Map::new();
-            while let Some(Hop { key, want, at }) = pending.pop() {
+            let source = report["declaration"].as_str().unwrap();
+            while let Some(Hop { key, want, at }) = pending.pop_front() {
                 let (scope, name) = &key;
                 let alias = display(&format!("{scope}.{name}"));
-                let site = format!("{target}, expression at {at} via {alias}");
+                let site = format!("{target} declared at {source}, expression at {at} via {alias}");
                 let (unit, _) = self.unit(scope)?;
                 let width = unit["signals"][name]["width"].as_u64().unwrap();
                 let rule = Rule {
@@ -74,7 +76,7 @@ impl Design<'_> {
         target: &str,
         key: &Endpoint,
         rule: Rule<'r>,
-        pending: Option<&mut Vec<Hop<'r>>>,
+        pending: Option<&mut VecDeque<Hop<'r>>>,
     ) -> Result<Value, String> {
         let (path, name) = key;
         let (unit, mapped) = self.unit(path)?;
@@ -115,7 +117,10 @@ impl Design<'_> {
         }
         let mut report = json!({"role":role,"width":width,"declaration":source});
         if let Some(field) = unit["interface_pins"].get(name) {
-            report["field"] = json!({"path":field["path"],"role":field["role"],"declaration":location(unit,&field["field_at"])});
+            report["field"] = json!({
+                "path": field["path"], "role": field["role"],
+                "declaration": location(unit, &field["field_at"])
+            });
         }
 
         let mut scope = path.as_str();
@@ -153,7 +158,7 @@ impl Design<'_> {
             let (owner, _) = self.unit(scope)?;
             let expr = location(owner, position);
             let refs = if let Some(control) = control {
-                if want != control {
+                if want != control || pending.is_some() {
                     return Err(format!(
                         "{site}, binding at {expr}: expected control {want}, got {control}"
                     ));
@@ -191,7 +196,7 @@ impl Design<'_> {
         index: usize,
         want: &'r Value,
         site: &str,
-        mut pending: Option<&mut Vec<Hop<'r>>>,
+        mut pending: Option<&mut VecDeque<Hop<'r>>>,
     ) -> Result<Vec<&'a str>, String> {
         let (unit, _) = self.unit(scope)?;
         let nodes = &unit["nodes"];
@@ -206,7 +211,7 @@ impl Design<'_> {
             if let (Some(queue), Some(name)) = (pending.as_deref_mut(), got) {
                 if op == "ref" && unit["signals"][name]["role"] == "wire" {
                     refs.push(name);
-                    queue.push(Hop {
+                    queue.push_back(Hop {
                         key: (scope.into(), name.into()),
                         want,
                         at: here,
