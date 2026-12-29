@@ -74,6 +74,12 @@ pub(super) fn layout_detail(left: &Layout, right: &Layout) -> String {
             (LayoutBody::Array { .. }, _) | (_, LayoutBody::Array { .. }) => {
                 format!("{path} (array and non-array)")
             }
+            (LayoutBody::Parameter(_), _) | (_, LayoutBody::Parameter(_)) => {
+                format!("{path} (opaque payload)")
+            }
+            (LayoutBody::Word(_), _) | (_, LayoutBody::Word(_)) => {
+                format!("{path} ({:?} vs {:?})", left.carrier(), right.carrier())
+            }
             (LayoutBody::Enum(_), _) => format!("{path} (enum vs struct)"),
             (LayoutBody::Struct(_), _) => format!("{path} (struct vs enum)"),
         }
@@ -176,41 +182,7 @@ fn arguments<'a>(layout: &Layout, args: &'a [Expr], at: Span) -> Result<Vec<&'a 
 }
 
 impl Builder {
-    pub(super) fn bind_payload(
-        &mut self,
-        module: &Module,
-        argument: Option<&(Name, SharedLayout)>,
-    ) -> Result<()> {
-        let (formal, layout) = match (&module.type_param, argument) {
-            (None, None) => return Ok(()),
-            (Some(formal), Some((actual, layout))) if formal.text == actual.text => {
-                (formal, layout)
-            }
-            (Some(formal), _) => {
-                return Err(Error::new(
-                    formal.at,
-                    "E_PARAM",
-                    format!(
-                        "{} requires {} = a named payload type",
-                        module.name.text, formal.text
-                    ),
-                ))
-            }
-            (None, Some((actual, _))) => {
-                return Err(Error::new(
-                    module.name.at,
-                    "E_PARAM",
-                    format!("{} has no type parameter {}", module.name.text, actual.text),
-                ))
-            }
-        };
-        self.declare_type(formal)?;
-        self.type_param = Some(formal.text.clone());
-        self.types.insert(formal.text.clone(), layout.clone());
-        Ok(())
-    }
-
-    fn declare_type(&mut self, name: &Name) -> Result<()> {
+    pub(super) fn declare_type(&mut self, name: &Name) -> Result<()> {
         if matches!(
             name.text.as_str(),
             "pack" | "enum_valid" | "umul" | "smul" | "sar" | "shl" | "shr" | "repeat"
@@ -225,9 +197,7 @@ impl Builder {
     }
 
     pub(super) fn payload(&self, layout: &Layout) -> bool {
-        self.type_param
-            .as_ref()
-            .is_some_and(|name| self.types[name].as_ref() == layout)
+        matches!(layout.body, LayoutBody::Parameter(_))
     }
 
     pub(super) fn layout(&self, name: &Name) -> Result<SharedLayout> {
@@ -392,7 +362,7 @@ impl Builder {
 
     pub(super) fn packed_init(&self, e: &Expr, layout: &Layout) -> Result<BigUint> {
         if self.payload(layout) {
-            let formal = self.type_param.as_deref().unwrap();
+            let formal = layout.name.as_str();
             if matches!(&e.kind, ExprKind::Ref(path) if path.split_once('.') == Some((formal, "zero")))
             {
                 return Ok(BigUint::ZERO);
@@ -459,7 +429,7 @@ impl Builder {
     pub(super) fn data_reference(&mut self, path: &str, at: Span) -> Result<Option<Value>> {
         if let Some((name, label)) = path.split_once('.') {
             if let Some(layout) = self.types.get(name).cloned() {
-                let bits = if self.type_param.as_deref() == Some(name) {
+                let bits = if self.payload(&layout) {
                     if label != "zero" {
                         return Err(Error::new(
                             at,
@@ -471,7 +441,7 @@ impl Builder {
                 } else {
                     variant(&layout, label, at)?
                 };
-                let id = self.node(at, Type::Uint(layout.width), Op::Const(bits));
+                let id = self.node(at, layout.carrier(), Op::Const(bits));
                 return Ok(Some(Value::Packed(id, layout)));
             }
         }
@@ -582,7 +552,15 @@ impl Builder {
             return Err(Error::new(x.at, "E_TYPE", "expected named data"));
         };
         if !valid {
-            return Ok(id);
+            return Ok(if matches!(layout.carrier(), Type::Uint(_)) {
+                id
+            } else {
+                self.node(
+                    at,
+                    Type::Uint(layout.width),
+                    Op::Slice { value: id, low: 0 },
+                )
+            });
         }
         if self.payload(&layout) {
             return Err(Error::new(

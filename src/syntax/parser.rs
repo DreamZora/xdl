@@ -48,7 +48,7 @@ struct Parser<'a> {
     // Header ports can refer to types declared later in the module. Only
     // build the lookahead index if a non-builtin type is actually parsed.
     #[cfg(feature = "named-data")]
-    type_param: Option<Name>,
+    type_params: std::collections::BTreeSet<&'a str>,
     #[cfg(feature = "named-data")]
     type_names: std::cell::OnceCell<std::collections::BTreeSet<&'a str>>,
     // Keep the parsed declarations available for error hints, then move
@@ -69,7 +69,7 @@ impl<'a> Parser<'a> {
             all: tokens,
             signed_words: false,
             #[cfg(feature = "named-data")]
-            type_param: None,
+            type_params: Default::default(),
             #[cfg(feature = "named-data")]
             type_names: Default::default(),
             #[cfg(feature = "named-data")]
@@ -168,12 +168,18 @@ impl<'a> Parser<'a> {
         let (name, _) = self.module_header()?;
         let mut params = vec![];
         let mut derived = vec![];
+        #[cfg(feature = "named-data")]
+        let mut payloads = vec![];
+        #[cfg(feature = "named-data")]
+        let mut type_constraints = std::collections::BTreeMap::new();
         if self.eat("[") {
             loop {
                 let is_const = self.eat("const");
                 if !is_const && !derived.is_empty() {
                     return Err(self.expected("E_SYNTAX", "const after a derived constant"));
                 }
+                #[cfg(feature = "named-data")]
+                let token = self.here();
                 let param = self.name()?;
                 if is_const {
                     self.need("=")?;
@@ -182,14 +188,27 @@ impl<'a> Parser<'a> {
                     self.need(":")?;
                     #[cfg(feature = "named-data")]
                     if self.eat("type") {
-                        if self.type_param.is_some() {
+                        if !self.type_params.insert(token.text) {
                             return Err(Error::new(
                                 param.at,
-                                "E_PARAM",
-                                "only one payload type parameter per module",
+                                "E_DUP",
+                                format!("duplicate type parameter {}", param.text),
                             ));
                         }
-                        self.type_param = Some(param);
+                        if self.eat("(") {
+                            if !matches!(
+                                self.here().text,
+                                "word" | "bit" | "uint" | "sint" | "enum" | "struct" | "array"
+                            ) {
+                                return Err(self.expected(
+                                    "E_CONSTRAINT",
+                                    "word, bit, uint, sint, enum, struct or array",
+                                ));
+                            }
+                            type_constraints.insert(param.text.clone(), self.take().name());
+                            self.need(")")?;
+                        }
+                        payloads.push(param);
                         if self.eat(",") {
                             continue;
                         }
@@ -327,9 +346,15 @@ impl<'a> Parser<'a> {
                 check(&t.name)?;
             }
         }
+        #[cfg(feature = "named-data")]
+        let mut payloads = payloads.into_iter();
         Ok(Module {
             #[cfg(feature = "named-data")]
-            type_param: self.type_param,
+            type_param: payloads.next(),
+            #[cfg(feature = "named-data")]
+            additional_type_params: payloads.collect(),
+            #[cfg(feature = "named-data")]
+            type_constraints,
             #[cfg(feature = "named-data")]
             data: self.data,
             name,
@@ -484,10 +509,7 @@ impl<'a> Parser<'a> {
         if self.here().identifier()
             && !self.here().reserved()
             && self.tokens[1].text != "["
-            && (self
-                .type_param
-                .as_ref()
-                .is_some_and(|t| t.text == self.here().text)
+            && (self.type_params.contains(self.here().text)
                 || self
                     .type_names
                     .get_or_init(|| {
@@ -770,7 +792,22 @@ impl<'a> Parser<'a> {
             #[cfg(feature = "interfaces")]
             let name = self.field_name(name, close == ")")?;
             self.need("=")?;
-            args.push((name, self.expr()?));
+            #[cfg(feature = "named-data")]
+            let word = close == "]"
+                && (matches!(self.here().text, "bit" | "uint")
+                    || self.here().text == "sint" && self.tokens[1].text == "[");
+            #[cfg(feature = "named-data")]
+            let arg = if word {
+                Expr {
+                    at: self.here().at,
+                    kind: ExprKind::WordArgument(Box::new(self.ty(false)?)),
+                }
+            } else {
+                self.expr()?
+            };
+            #[cfg(not(feature = "named-data"))]
+            let arg = self.expr()?;
+            args.push((name, arg));
             if !self.eat(",") {
                 break;
             }

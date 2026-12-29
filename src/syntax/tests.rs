@@ -91,6 +91,8 @@ fn precedence_and_associativity() {
             ExprKind::Binary(op, l, r) => format!("({} {op} {})", repr(l), repr(r)),
             ExprKind::Not(v) => format!("!{}", repr(v)),
             ExprKind::Mux(c, t, f) => format!("({} ? {} : {})", repr(c), repr(t), repr(f)),
+            #[cfg(feature = "named-data")]
+            ExprKind::WordArgument(_) => panic!(),
             ExprKind::Call(_, _) | ExprKind::PackedWidth(_) => panic!(),
         }
     }

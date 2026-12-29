@@ -57,9 +57,26 @@ impl Build {
             "xdl-signature-v1"
         });
         #[cfg(feature = "named-data")]
-        if let Some(layout) = &self.definitions[symbol].type_argument {
-            let formal = &self.module(symbol).type_param.as_ref().unwrap().text;
-            result["type_parameters"] = json!({formal: super::data_layout(layout)});
+        if let Some(layouts) = &self.definitions[symbol].type_arguments {
+            let arguments = layouts
+                .iter()
+                .map(|(formal, layout)| (formal.clone(), super::data_layout(layout)))
+                .collect();
+            result["type_parameters"] = Value::Object(arguments);
+            let constraints = &self.module(symbol).type_constraints;
+            if !constraints.is_empty() {
+                result["type_constraints"] = Value::Object(
+                    constraints
+                        .iter()
+                        .map(|(name, kind)| {
+                            (
+                                name.clone(),
+                                json!({"kind": kind.text, "at": location(kind.at)}),
+                            )
+                        })
+                        .collect(),
+                );
+            }
         }
         result["inputs"] = Value::Object(inputs);
         result["outputs"] = Value::Object(outputs);
@@ -76,8 +93,10 @@ impl Build {
             if !self.module(symbol).constraints.is_empty() {
                 graph["constraints"] = signature["constraints"].clone();
             }
-            if let Some(args) = signature.get("type_parameters") {
-                graph["type_parameters"] = args.clone();
+            for field in ["type_parameters", "type_constraints"] {
+                if let Some(args) = signature.get(field) {
+                    graph[field] = args.clone();
+                }
             }
             graph["signature"] = signature;
             definitions.insert(symbol.clone(), graph);

@@ -287,7 +287,7 @@ pub(crate) fn dependency_order(
     Ok(order)
 }
 /// Logical identity survives specialization. Hardware operations and storage
-/// see only the packed unsigned width after all connections have been checked.
+/// see the scalar type or the packed unsigned width of a composite.
 #[cfg(feature = "named-data")]
 pub type SharedLayout = std::sync::Arc<Layout>;
 
@@ -311,13 +311,28 @@ pub enum LayoutBody {
     },
     Enum(Vec<String>),
     Struct(Vec<Field>),
+    /// A scalar word can act as a whole, opaque payload during elaboration.
+    Word(Type),
+    /// Local-only identity. Replaced by the actual layout at module boundaries.
+    Parameter(SharedLayout),
 }
 
 #[cfg(feature = "named-data")]
-#[derive(Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Field {
     pub name: String,
     pub ty: Type,
     pub low: usize,
     pub nested: Option<SharedLayout>,
+}
+
+#[cfg(feature = "named-data")]
+impl Layout {
+    pub(crate) fn carrier(&self) -> Type {
+        match &self.body {
+            LayoutBody::Word(ty) => *ty,
+            LayoutBody::Parameter(actual) => actual.carrier(),
+            _ => Type::Uint(self.width),
+        }
+    }
 }

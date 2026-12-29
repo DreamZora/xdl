@@ -87,7 +87,9 @@ impl std::ops::Deref for Definition {
 #[derive(Debug)]
 pub struct Definition {
     #[cfg(feature = "named-data")]
-    pub(crate) type_argument: Option<crate::ir::SharedLayout>,
+    pub(crate) type_arguments: Option<Box<crate::elab::Payloads>>,
+    #[cfg(feature = "named-data")]
+    port_templates: crate::elab::Payloads,
     eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
     expansion_cost: Option<Budget>,
@@ -695,7 +697,7 @@ struct Request {
 
 struct Frame {
     #[cfg(feature = "named-data")]
-    type_argument: Option<crate::ir::SharedLayout>,
+    type_arguments: Option<Box<crate::elab::Payloads>>,
     #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
     builder: Builder,
@@ -848,13 +850,13 @@ impl Walk<'_> {
     ) -> Result<String> {
         let m = source.parse()?;
         #[cfg(feature = "named-data")]
-        let payload = caller.and_then(|call| call.args.payload.as_deref());
+        let payloads = caller.and_then(|call| call.args.payloads.as_deref());
         let mut builder = Builder::start_in(
             &source.path,
             m,
             params,
             #[cfg(feature = "named-data")]
-            payload,
+            payloads,
             &mut self.programs,
             &source.checked,
         )?;
@@ -870,7 +872,8 @@ impl Walk<'_> {
                 .unwrap();
             }
             #[cfg(feature = "named-data")]
-            if let Some((formal, layout)) = payload {
+            for formal in m.type_parameters() {
+                let layout = &payloads.unwrap()[&formal.text];
                 use std::hash::{DefaultHasher, Hash, Hasher};
                 // Keep emitted identifiers compact even for nested records.
                 // A tag alone is not sufficient for reusing a specialization.
@@ -893,14 +896,12 @@ impl Walk<'_> {
             specialized()
         };
         #[cfg(feature = "named-data")]
-        let type_argument = payload.map(|(_, layout)| layout.clone());
-        #[cfg(feature = "named-data")]
-        if type_argument.is_some() {
+        if payloads.is_some() {
             for previous in std::iter::once(&self.next).chain(self.old) {
                 if previous
                     .definitions
                     .get(&symbol)
-                    .is_some_and(|d| d.type_argument != type_argument)
+                    .is_some_and(|d| d.type_arguments.as_deref() != payloads)
                 {
                     return Err(Error::new(
                         m.name.at,
@@ -974,7 +975,7 @@ impl Walk<'_> {
             path,
             call_at: caller.map(|request| request.site.at),
             #[cfg(feature = "named-data")]
-            type_argument,
+            type_arguments: payloads.cloned().map(Box::new),
             source,
             requests: requests.into_iter(),
             children: BTreeMap::new(),
@@ -991,6 +992,22 @@ impl Walk<'_> {
         #[cfg(not(feature = "static-generate"))]
         let expanded: Option<Box<Module>> = None;
         let m = expanded.as_deref().unwrap_or(m);
+        let builder = frame.builder;
+        #[cfg(feature = "named-data")]
+        let builder = {
+            let mut builder = builder;
+            if frame.type_arguments.is_some() {
+                for item in m.blocks.iter().flat_map(|b| &b.bindings) {
+                    if let Binding::Instance(call) = item {
+                        let child = &self.next.definitions[&frame.children[&call.name.text]];
+                        if !child.port_templates.is_empty() {
+                            builder.forward_payloads(call, &child.port_templates);
+                        }
+                    }
+                }
+            }
+            builder
+        };
         let children = frame
             .children
             .iter()
@@ -1002,14 +1019,23 @@ impl Walk<'_> {
             })
             .collect();
         #[cfg(feature = "interfaces")]
-        let connected = frame
-            .builder
+        let connected = builder
             .connect(m, &children)
-            .map_err(|e| e.in_instance(&frame.path, &frame.builder.design.parameters))?;
+            .map_err(|e| e.in_instance(&frame.path, &builder.design.parameters))?;
         #[cfg(feature = "interfaces")]
         let m = connected.as_deref().unwrap_or(m);
-        let unverified = frame.builder.unverified;
-        let (design, constants, eval_cost) = frame.builder.finish(m, &frame.path, &children)?;
+        let unverified = builder.unverified;
+        let (design, constants, eval_cost) = builder.finish(m, &frame.path, &children)?;
+        #[cfg(feature = "named-data")]
+        let (design, port_templates) = {
+            let mut design = design;
+            let templates = if frame.type_arguments.is_some() {
+                crate::elab::publish(&mut design)
+            } else {
+                Default::default()
+            };
+            (design, templates)
+        };
         self.eval_cost
             .charge_project(eval_cost, design.at)
             .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
@@ -1029,7 +1055,9 @@ impl Walk<'_> {
             frame.symbol.clone(),
             Arc::new(Definition {
                 #[cfg(feature = "named-data")]
-                type_argument: frame.type_argument,
+                type_arguments: frame.type_arguments,
+                #[cfg(feature = "named-data")]
+                port_templates,
                 eval_cost,
                 #[cfg(feature = "static-generate")]
                 expansion_cost,

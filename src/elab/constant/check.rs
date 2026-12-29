@@ -159,6 +159,8 @@ impl<'a> Body<'a> {
                 };
                 (Load(i), ty)
             }
+            #[cfg(feature = "named-data")]
+            ExprKind::WordArgument(_) => return Err(invalid()),
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 syntax::Type::Bit => (Literal(1u32.into()), Nat),
                 syntax::Type::Uint(w) | syntax::Type::Sint(w) => {

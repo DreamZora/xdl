@@ -60,6 +60,9 @@ pub enum ExprKind {
     Ref(String),
     Call(String, Vec<Expr>),
     PackedWidth(Box<Type>),
+    /// Only a module instance's explicit parameter list admits a data type.
+    #[cfg(feature = "named-data")]
+    WordArgument(Box<Type>),
     Not(Box<Expr>),
     Binary(String, Box<Expr>, Box<Expr>),
     Mux(Box<Expr>, Box<Expr>, Box<Expr>),
@@ -334,9 +337,14 @@ pub struct ConstFunction {
 
 #[derive(Debug, Clone)]
 pub struct Module {
-    /// A required named payload layout, bound explicitly at the instance.
+    /// First explicit payload, retained for single-parameter API consumers.
     #[cfg(feature = "named-data")]
     pub type_param: Option<Name>,
+    #[cfg(feature = "named-data")]
+    pub additional_type_params: Vec<Name>,
+    /// Optional kind test for an explicit payload, indexed by formal name.
+    #[cfg(feature = "named-data")]
+    pub type_constraints: std::collections::BTreeMap<String, Name>,
     #[cfg(feature = "named-data")]
     pub data: Vec<DataDecl>,
     pub name: Name,
@@ -365,6 +373,13 @@ pub struct Module {
     pub latch: Option<Latch>,
     pub blocks: Vec<Block>,
     pub end: Span,
+}
+
+#[cfg(feature = "named-data")]
+impl Module {
+    pub fn type_parameters(&self) -> impl Iterator<Item = &Name> {
+        self.type_param.iter().chain(&self.additional_type_params)
+    }
 }
 
 #[cfg(test)]

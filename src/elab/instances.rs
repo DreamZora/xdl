@@ -9,6 +9,13 @@ impl fmt::Display for Expr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match &self.kind {
             ExprKind::Number(s) | ExprKind::Ref(s) => f.write_str(s),
+            #[cfg(feature = "named-data")]
+            ExprKind::WordArgument(ty) => match ty.as_ref() {
+                syntax::Type::Bit => f.write_str("bit"),
+                syntax::Type::Sint(n) => write!(f, "sint[{n}]"),
+                syntax::Type::Uint(n) => write!(f, "uint[{n}]"),
+                _ => Err(fmt::Error),
+            },
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 syntax::Type::Bit => f.write_str("$packed_width(bit)"),
                 syntax::Type::Sint(n) => write!(f, "$packed_width(sint[{n}])"),
@@ -145,9 +152,9 @@ impl Builder {
         for (param, expr) in &call.params {
             #[cfg(feature = "named-data")]
             let duplicate_type = args
-                .payload
-                .as_deref()
-                .is_some_and(|(name, _)| name.text == param.text);
+                .payloads
+                .as_ref()
+                .is_some_and(|types| types.contains_key(&param.text));
             #[cfg(not(feature = "named-data"))]
             let duplicate_type = false;
             if duplicate_type || values.contains_key(&param.text) {
@@ -165,21 +172,12 @@ impl Builder {
                 error.context_mut().parameters = Some(args.values);
                 return Err(error);
             }
-            // Only a bare, locally visible data type (or a forwarded payload)
-            // can bind a type parameter. No declaration lookup in other modules.
             #[cfg(feature = "named-data")]
-            if let ExprKind::Ref(name) = &expr.kind {
-                if let Some(layout) = self.types.get(name) {
-                    if args.payload.is_some() {
-                        return Err(Error::new(
-                            param.at,
-                            "E_PARAM",
-                            "only one payload type argument per instance",
-                        ));
-                    }
-                    args.payload = Some(Box::new((param.clone(), layout.clone())));
-                    continue;
-                }
+            if let Some(layout) = self.payload_argument(expr)? {
+                args.payloads
+                    .get_or_insert_with(Default::default)
+                    .insert(param.text.clone(), layout);
+                continue;
             }
             let value = self.natural(expr).map_err(|e| {
                 let mut error = Error::new(
@@ -380,7 +378,9 @@ impl Builder {
                             self.owner = out.domain.as_ref().map(|k| binding.domains[k].clone());
                         }
                         #[cfg(feature = "named-data")]
-                        if let Some(layout) = child.layouts.get(&out.name) {
+                        if let Some(layout) =
+                            self.port_layout(Some(&call.name.text), child, &out.name)
+                        {
                             self.design
                                 .layouts
                                 .insert(name.text.clone(), layout.clone());
@@ -452,8 +452,11 @@ impl Builder {
                     self.owner = Some(domains[domain].clone());
                 }
                 #[cfg(feature = "named-data")]
-                let input = match child.layouts.get(&port.name) {
-                    Some(layout) => self.packed_operand(expr, layout),
+                let input = match self
+                    .port_layout(Some(&call.name.text), child, &port.name)
+                    .cloned()
+                {
+                    Some(layout) => self.packed_operand(expr, &layout),
                     None => self.operand(expr, port.ty),
                 };
                 #[cfg(not(feature = "named-data"))]
