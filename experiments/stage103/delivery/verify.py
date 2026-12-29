@@ -9,6 +9,7 @@ from experiments.release_bom import LIBC, SOURCES, safe
 from experiments.stage72 import TARGET, digest, encode, read_members, require
 
 from . import CODE, FEATURES, KIT, MATERIALS, PUBLIC, SHIPPED, TARGET_DEPS, VERSION, extract
+from .isolate import DESIGNS, FORMATS
 
 
 def sources(rev):
@@ -114,10 +115,34 @@ def controls(rev, kit, other):
     return failed
 
 
+def check_coverage(receipt):
+    """Do not accept a complete pair with missing or mismatched audit rows."""
+    run = receipt["isolation"]
+    migration = receipt["migration"]
+    link = receipt["relink"]
+    require(receipt["builds"] == run["installs"] == 2 and link["compiler"] == receipt["inventory"]["compiler"]
+            and link["changed_object_refused"] and link["blink_samples"] == [5, 5], "build/relink evidence")
+    require(migration["restored"] and migration["points"] == 20 and migration["samples_per_phase"] == 178
+            and len(migration["upgrade"]) == len(migration["downgrade"]) == 4, "migration evidence")
+    commands = run["transcript"]
+    require(len(commands) == run["commands"] and sum(c["exit"] for c in commands) == run["rejected"]
+            and all(c["exit"] == int(c["error"] is not None) for c in commands), "isolation transcript")
+    require(set(run["hardware"]) == set(DESIGNS), "missing design")
+    accepted = [c["args"] for c in commands if not c["exit"]]
+    for top, (stem, samples, _, _, inputs, outputs) in DESIGNS.items():
+        args = [f"examples/std/{top}.xdl", "--library-root", "stdlib"]
+        total = 2 * samples - 1 if "clk" in inputs else samples
+        require(run["hardware"][top] == dict(ports=outputs, observations_per_path=total,
+                                             raw=sorted(FORMATS), synthesized=sorted(FORMATS)), top)
+        require([*args, "--sim", f"examples/std/{stem}.jsonl"] in accepted
+                and all([*args, "--emit", name] in accepted for name in (*FORMATS, "netmap")), top)
+
+
 def read_pair(dist, receipt):
     """Receipt is supplied by a separate trusted checkout, never by the candidate directory."""
     kit, materials = [(dist / path).read_bytes() for path in (KIT, MATERIALS)]
     require(receipt["archives"] == {KIT: digest(kit), MATERIALS: digest(materials)}, "unrecognized archive")
     report = review(receipt["revision"], read_members(kit), read_members(materials))
     require(receipt["inventory"] == report, "signed-off scope differs")
+    check_coverage(receipt)
     return report

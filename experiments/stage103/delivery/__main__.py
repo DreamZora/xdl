@@ -60,6 +60,7 @@ def build(rev, old, out):
         require(reports[0] == reports[1], "audit drift")
         check_tree(root / "old", previous)
     receipt = dict(reports[0], builds=len(reports))
+    verify.check_coverage(receipt)
     (out / "receipt.json").write_bytes(encode(receipt))
     return receipt["inventory"]
 
