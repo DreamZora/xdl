@@ -36,3 +36,7 @@ python3 -m experiments.stage86session --check target/session-pairs
 按[混合请求](../stage87paired/README.md)另测仿真和绑定切换，两个计时过程不得重叠。原始归档离线复算用 `python3 -m experiments.stage86session.check`、`python3 -m experiments.stage86session --check`。不要根据测量结果改写原始样本。
 
 完整测量前再检查一分钟负载，使用原调度组和逻辑 CPU。解释器和 ORC 的 Rust 功能回归分别使用默认与可选特性编译。双窗只用无插桩、无 LLVM 的静态程序。离线测试另用 `python3 -m unittest discover -s experiments/stage86session -t .`。
+
+## 首错补充定位
+
+`e7d3f871` 的 24 项有效修改通过。另见 N4b 两窗首错中位比为 1.0387、1.0259，高于同版波动 1.0331、1.0204。仅对这项观察另做定位。保留原始两窗，不能用追加采集替换。预先固定同一合并源码的插桩版，仍从初始构建开始，在两核各执行 102 次原样 11 步。测完全相同快照的比较时间、访问文件数、在判错前实际转入的摘要数量及其时间。仅解释为何错误路径可能多做工作。命中后拷贝 Build、文件读取、原有构建或进程调度不在该分段内，不能从新采样扣减推断未测补丁的收益。
