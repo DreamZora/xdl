@@ -1,0 +1,7 @@
+// Repeat the field's MSB-first bit pattern and keep the first eight bits.
+module expand8[W: pos = 5, const COPIES = $ceil_div(8, W), const BITS = W * COPIES](
+    in component: uint[W], out octet: uint[8]
+) {
+    let pattern = repeat(component, COPIES)
+    drive octet = slice(pattern, BITS - 1, BITS - 8)
+}

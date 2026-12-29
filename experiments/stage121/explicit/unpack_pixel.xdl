@@ -1,0 +1,17 @@
+module unpack_pixel[const N = 3](
+    in pixel: uint[start(N)], out octets: uint[8 * N]
+) {
+    const fn start(i: nat) -> nat {
+        return i == 0 ? 0 : i == 1 ? 5 : i == 2 ? 11 : 16
+    }
+    for i in N {
+        let field[i] = slice(pixel, start(i + 1) - 1, start(i))
+        inst convert[i] = expand8[W = start(i + 1) - start(i)](component = field[i])
+        if i == 0 {
+            let bytes[i] = convert[i].octet
+        } else {
+            let bytes[i] = cat(convert[i].octet, bytes[i - 1])
+        }
+    }
+    drive octets = bytes[N - 1]
+}
