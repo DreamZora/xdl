@@ -1,0 +1,4 @@
+{"inputs":{"words":50,"index":0},"expect":{"data_out":2,"one_hot":1,"word_valid":1,"line_valid":1}}
+{"inputs":{"words":50,"index":1},"expect":{"data_out":0,"one_hot":2,"word_valid":1,"line_valid":1}}
+{"inputs":{"words":50,"index":2},"expect":{"data_out":3,"one_hot":4,"word_valid":1,"line_valid":1}}
+{"inputs":{"words":50,"index":3},"expect":{"data_out":0,"one_hot":0,"word_valid":0,"line_valid":0}}

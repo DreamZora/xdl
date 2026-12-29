@@ -1,0 +1,15 @@
+import std.coding
+
+// Three 2-bit words. Lane zero occupies bits 1:0. Index 3 is unused.
+module readout(
+    in words: uint[6], in index: uint[2],
+    out data_out: uint[2], out one_hot: uint[3],
+    out word_valid: bit, out line_valid: bit
+) {
+    inst lane = coding.mux[N = 3, W = 2](words = words, index = index)
+    inst lines = coding.one_hot_decode[N = 3](index = index)
+    drive data_out = lane.data_out
+    drive one_hot = lines.one_hot
+    drive word_valid = lane.valid
+    drive line_valid = lines.valid
+}

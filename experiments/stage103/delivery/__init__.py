@@ -19,22 +19,22 @@ KIT = "xdl-stage103-linux-x86_64.tar.gz"
 MATERIALS = "xdl-stage103-linux-x86_64-materials.tar.gz"
 CODE = ("Cargo.toml", "Cargo.lock", "build.rs", "src", "examples/*.rs", "RIGHTS.md")
 LOCAL = {
-    "README.md": "START.md",
-    "examples/std/conveyor.jsonl": "examples/std/conveyor.jsonl",
-    "examples/std/LimitStage.xdl": "examples/std/LimitStage.xdl",
-    "examples/user/Use.xdl": "examples/user/Use.xdl",
-    "examples/user/libs/demo/logic.xdl": "examples/user/libs/demo/logic.xdl",
-    "examples/user/libs/demo/probe.xdl": "examples/user/libs/demo/probe.xdl",
+    "examples/std/LimitStage.xdl", "examples/std/conveyor.jsonl", "examples/std/field.jsonl",
+    "examples/std/readout.xdl", "examples/std/readout.jsonl", "examples/user/Use.xdl",
+    "examples/user/libs/demo/logic.xdl", "examples/user/libs/demo/probe.xdl",
 }
 SHIPPED = {
+    "examples/std/Field.xdl": "experiments/stage95/range/Field.xdl",
     "examples/std/conveyor.xdl": "experiments/stage93/flow/edit/usinglib/first.xdl",
     **{k: k for k in EXAMPLES | {"RIGHTS.md", "examples/std/Blend.xdl", "examples/std/blend.jsonl"}},
-    **{k: "experiments/stage103/delivery/" + v for k, v in LOCAL.items()},
+    "README.md": "experiments/stage103/delivery/START.md",
+    **{k: "experiments/stage103/delivery/" + k for k in LOCAL},
     **{k: "experiments/patchkit/" + k for k in ("examples/std/short.jsonl", "examples/user/short.jsonl")},
 }
 # This is the public interface allowlist, independent of the archive and compiler.
 PUBLIC = {
-    "std.bits": ["mask_merge"],
+    "std.bits": ["mask_merge", "select_range"],
+    "std.coding": ["mux", "one_hot_decode"],
     "std.flow": ["cut_ready", "skid", "stored"],
     "std.numeric": ["extend", "narrow", "round_even"],
     "std.queues": ["delay", "fifo", "sync_fifo"],

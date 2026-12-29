@@ -17,6 +17,11 @@ from . import VERSION
 
 
 DESIGNS = {
+    "Field": ("field", 7, {"bits"}, {"read_bits": "select_range"},
+              dict(data=8, offset=3), dict(value=3, valid=1)),
+    "readout": ("readout", 4, {"coding"},
+                {"lane": "mux", "lines": "one_hot_decode", "lane.check": "index_valid", "lines.check": "index_valid"},
+                dict(words=6, index=2), dict(data_out=2, one_hot=3, word_valid=1, line_valid=1)),
     "conveyor": ("conveyor", 20, {"flow", "queues"},
                  {"a": "skid", "b": "cut_ready", "c": "fifo", "c.storage": "fifo_pair", "d": "sync_fifo"},
                  dict(clk=1, rst=1, valid_in=1, data_in=8, ready_out=1),
