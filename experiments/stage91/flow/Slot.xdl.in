@@ -1,0 +1,14 @@
+import std.KEY
+
+module Slot[W: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst slot = KEY.COMPONENT[W = W](clk = clk, rst = rst, valid_in = valid_in,
+            data_in = data_in, ready_out = ready_out)
+        drive ready_in = slot.ready_in
+        drive valid_out = slot.valid_out
+        drive data_out = slot.data_out
+    }
+}

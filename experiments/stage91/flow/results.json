@@ -1,0 +1,266 @@
+{
+  "cases": {
+    "1": {
+      "cases": {
+        "XCutReady": {
+          "edges": 384,
+          "source": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+          "stimulus": "0e1ebc97a4a63b0263451c8c89bf7e30718d8ddc99f714fe1cf3d73492874dcb",
+          "synthesized": {
+            "data": false,
+            "ff_bits": 4,
+            "ready": false,
+            "valid": false
+          }
+        },
+        "XSkid": {
+          "edges": 128,
+          "source": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+          "stimulus": "13bfa9021c56b229be3213580b0fbf7018b027d3b565cb2c5a678be8557324bd",
+          "synthesized": {
+            "data": true,
+            "ff_bits": 2,
+            "ready": false,
+            "valid": true
+          }
+        },
+        "XStored": {
+          "edges": 192,
+          "source": "00d46e6293813d569015a84d4f9556c17924719a3d97b4550c880a107cf3bf65",
+          "stimulus": "56b938000440da6c7186569a828cc4993c75f259c7d47fd4c2f965999074c818",
+          "synthesized": {
+            "data": false,
+            "ff_bits": 2,
+            "ready": true,
+            "valid": false
+          }
+        }
+      },
+      "interface": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "domain": "default",
+            "type": "uint[1]",
+            "width": 1
+          },
+          "ready_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "data_out": {
+            "domain": "default",
+            "type": "uint[1]",
+            "width": 1
+          },
+          "ready_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        }
+      }
+    },
+    "8": {
+      "cases": {
+        "XCutReady": {
+          "accepted": [
+            2,
+            5,
+            6,
+            8,
+            9
+          ],
+          "against_stored": "E_MISMATCH: sample 3 phase=after signal=data_out expected=165 actual=0",
+          "delivered": [
+            [
+              3,
+              165
+            ],
+            [
+              6,
+              165
+            ],
+            [
+              10,
+              165
+            ]
+          ],
+          "edges": 11,
+          "idle": 0,
+          "source": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+          "stimulus": "c91f4cef3db0b60c1475af0d02ce1d9202a47fb6ecf590309f8a2658138e4959",
+          "synthesized": {
+            "data": false,
+            "ff_bits": 18,
+            "ready": false,
+            "valid": false
+          }
+        },
+        "XSkid": {
+          "accepted": [
+            2,
+            5,
+            8
+          ],
+          "against_stored": "E_MISMATCH: sample 2 phase=before signal=valid_out expected=0 actual=1",
+          "delivered": [
+            [
+              2,
+              165
+            ],
+            [
+              6,
+              165
+            ],
+            [
+              10,
+              165
+            ]
+          ],
+          "edges": 11,
+          "idle": 0,
+          "source": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+          "stimulus": "af9eb84c33c8fc1f5397c3cc0113d6ce84e7e5c4419430586528de90e22cc4fd",
+          "synthesized": {
+            "data": true,
+            "ff_bits": 9,
+            "ready": false,
+            "valid": true
+          }
+        },
+        "XStored": {
+          "accepted": [
+            2,
+            5,
+            6,
+            8,
+            10
+          ],
+          "delivered": [
+            [
+              3,
+              165
+            ],
+            [
+              6,
+              165
+            ],
+            [
+              10,
+              165
+            ]
+          ],
+          "edges": 11,
+          "idle": 165,
+          "source": "00d46e6293813d569015a84d4f9556c17924719a3d97b4550c880a107cf3bf65",
+          "stimulus": "15aa286ad9963c50609b462b924dd711c1fc73200553acd37de63f3b28bd59b7",
+          "synthesized": {
+            "data": false,
+            "ff_bits": 9,
+            "ready": true,
+            "valid": false
+          }
+        }
+      },
+      "interface": {
+        "domains": {
+          "default": {
+            "clock": "clk",
+            "edge": "rising",
+            "reset": {
+              "active_high": true,
+              "mode": "sync",
+              "priority": "before_update",
+              "release_stages": 0,
+              "signal": "rst"
+            }
+          }
+        },
+        "inputs": {
+          "clk": {
+            "domain": null,
+            "type": "clock",
+            "width": 1
+          },
+          "data_in": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "rst": {
+            "domain": null,
+            "type": "bit",
+            "width": 1
+          },
+          "valid_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        },
+        "outputs": {
+          "data_out": {
+            "domain": "default",
+            "type": "uint[8]",
+            "width": 8
+          },
+          "ready_in": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          },
+          "valid_out": {
+            "domain": "default",
+            "type": "bit",
+            "width": 1
+          }
+        }
+      }
+    }
+  },
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "kit": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
+  "ordinary": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
