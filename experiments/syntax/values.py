@@ -41,8 +41,23 @@ def mux(cond, yes, no, at, hint=None):
     return Expr("mux", yes.kind, at, (cond, yes, no))
 
 
+def divide(op, a, b):
+    a, b = natural(a, a.at), natural(b, b.at)
+    if not b:
+        op.error("E_DIV", f"division by zero: {a} / {b}")
+    quotient, remainder = divmod(a, b)
+    if remainder:
+        if op.text in ("/", "exact_div"):
+            op.error("E_DIV", f"expected exact division, got {a} / {b}")
+        if op.text == "$ceil_div":
+            quotient += 1
+    return Integer(quotient, op)
+
+
 def binary(op, a, b):
     symbol = op.text
+    if symbol == "/":
+        return divide(op, a, b)
     if symbol in ("+", "-", "*"):
         a, b = natural(a, op), natural(b, op)
         if symbol == "-":
@@ -61,19 +76,21 @@ def binary(op, a, b):
     return Expr(symbol, kind, op, (a, b))
 
 
+ARITY = {
+    "bits": 1, "$bits": 1, "exact_div": 2, "$floor_div": 2, "$ceil_div": 2,
+    "cat": 2, "slice": 3, "bit_at": 2,
+}
+
+
 def builtin(fn, args):
     name = fn.text
-    arity = {"bits": 1, "exact_div": 2, "cat": 2, "slice": 3, "bit_at": 2}
-    if name not in arity or len(args) != arity[name]:
+    if len(args) != ARITY.get(name):
         fn.error("E_CALL", f"unknown function or incorrect argument count ({len(args)})")
     a = args[0]
-    if name == "bits":
+    if name in ("bits", "$bits"):
         return Integer(max(1, natural(a, fn).bit_length()), fn)
-    if name == "exact_div":
-        a, b = natural(a, fn), natural(args[1], fn)
-        if not b or a % b:
-            fn.error("E_DIV", f"expected exact division, got {a} / {b}")
-        return Integer(a // b, fn)
+    if name in ("exact_div", "$floor_div", "$ceil_div"):
+        return divide(fn, a, args[1])
     if not isinstance(a, Expr):
         fn.error("E_TYPE", "expected hardware data")
     if name == "cat":

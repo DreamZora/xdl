@@ -10,18 +10,18 @@ from .verify_ir import verify
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 LEX = re.compile(
-    rf"//[^\n]*|{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
+    rf"//[^\n]*|\$?{IDENT.pattern}|[0-9]+(?:_[0-9]+)*|[+-]%|\+&|<-|[=!<>]=|\S"
 )
 KEYWORDS = set("""
 module inst in out pos where const domain none async sync rising falling both reset high low latch follow reg let state step if else
-comb emit next drive clock bit uint bits exact_div bit_at slice cat async_sync sync_level
+comb emit next drive clock bit uint bit_at slice cat async_sync sync_level
 ram depth port read_old read_new read_now write
 channel event_bridge async_fifo from to send accept
 """.split())
 PRECEDENCE = {
     "|": 2, "^": 3, "&": 4,
     "==": 5, "!=": 5, "<": 5, "<=": 5, ">": 5, ">=": 5,
-    "+": 6, "-": 6, "+&": 6, "+%": 6, "-%": 6, "*": 7,
+    "+": 6, "-": 6, "+&": 6, "+%": 6, "-%": 6, "*": 7, "/": 7,
 }
 
 
@@ -92,10 +92,11 @@ class Parser:
         if at.text[0].isdigit():
             self.index += 1
             return Integer(int(at.text), at)
-        if not IDENT.fullmatch(at.text):
+        if not IDENT.fullmatch(at.text.removeprefix("$")):
             at.error("E_SYNTAX", "expected an expression")
         self.index += 1
-        if self.eat("("):
+        if self.here.text == "(" or at.text.startswith("$"):
+            self.need("(")
             args = [self.expr()]
             while self.eat(","):
                 args.append(self.expr())

@@ -24,6 +24,21 @@ class ValueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "E_RANGE"):
             fit(Integer(256, bits), 8, bits)
 
+    def test_division_modes_do_not_round_through_float(self):
+        for a, b in [(0, 7), (1, 9), (10, 2), (2**129 + 1, 2), (2**130, 2**65)]:
+            for op, expected in (("$floor_div", a // b), ("$ceil_div", (a + b - 1) // b)):
+                at = Token(op, 1, 5)
+                result = builtin(at, [Integer(a, at), Integer(b, at)])
+                self.assertEqual(result, Integer(expected, at))
+        for op in ("$floor_div", "$ceil_div"):
+            at = Token(op, 3, 5)
+            with self.assertRaisesRegex(ValueError, "3:5: E_DIV"):
+                builtin(at, [Integer(7, at), Integer(0, at)])
+        at = Token("/", 3, 7)
+        for b in (0, 2):
+            with self.assertRaisesRegex(ValueError, "3:7: E_DIV"):
+                binary(at, Integer(7, at), Integer(b, at))
+
     def test_slices(self):
         fn = Token("slice", 5, 2)
         arg = Expr("ref", 8, fn, value="a")
