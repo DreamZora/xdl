@@ -43,7 +43,7 @@ impl Pin for Option<BigUint> {
     }
 }
 
-struct Pins<T = BigUint>(BTreeMap<String, T>);
+pub(crate) struct Pins<T = BigUint>(pub(crate) BTreeMap<String, T>);
 
 // Reading into a generic JSON map would silently discard duplicate keys.
 // Raw numbers keep their full decimal precision and reject booleans and floats.
