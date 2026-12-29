@@ -15,14 +15,27 @@ from . import CASES, HERE, SOURCE
 from .original import baseline
 
 ENTRY = "fragment.xdl"
+CONTROL = {"named": "inline", "derived": "inline", "policy": "manual", "packed": "record"}
 
 
 def sources():
     old = SOURCE.read_text()
     derived, policy, record = ((HERE / kind / ENTRY).read_text()
                                for kind in ("derived", "policy", "record"))
+    named = edit(old, "$bits(", "$uint_bits(")
+    # Keep exactly the same generated bindings as policy, but use only F66 arithmetic.
+    manual = edit(old, "    sync rising", "    const LAST = TOTAL - 1\n    sync rising")
+    manual = edit(manual, "        next complete_q = take ? (beat < WHOLE) : complete_q",
+                  """        if WHOLE == TOTAL {
+            let full = beat < TOTAL
+        } else {
+            let full = beat < LAST
+        }
+        next complete_q = take ? full : complete_q""")
+    manual = edit(manual, "beat == TOTAL - 1", "beat == LAST")
     packed = edit(record, "marks_q: uint[2]", "marks_q: uint[$packed_width(Marks)]")
-    return dict(inline=old, derived=derived, policy=policy, record=record, packed=packed)
+    return dict(inline=old, named=named, derived=derived, manual=manual, policy=policy,
+                record=record, packed=packed)
 
 
 def replay(work, exe, source, scenarios):
@@ -95,8 +108,8 @@ def compare(work, old, exe):
         # Only the record transition changes named registers and output slicing.
         records = kind in ("record", "packed")
         scenarios = ([replace(c, registers={"marks_q": 2}) for c in CASES] if records else CASES)
-        compiler = old if kind in ("inline", "record") else exe
-        key = "record" if records else "inline"
+        key = CONTROL.get(kind, kind)
+        compiler = old if kind == key else exe
         generated = []
         for row, (outputs, metrics) in zip(cases, replay(work, compiler, text, scenarios), strict=True):
             row["variants"][kind] = metrics
@@ -111,12 +124,10 @@ def compare(work, old, exe):
                     require(outputs[fmt] == fresh, (kind, case.params, fmt))
         else:
             for row, ref, current in zip(cases, controls[key], generated, strict=True):
-                unchanged = [f for f in FORMATS if ref[f] == current[f]]
-                row["variants"][kind]["same_formats"] = unchanged
-                if kind != "policy":
-                    require(len(unchanged) == 4, (kind, row["params"], unchanged))
-                control = row["variants"][key]["costs"]
-                require(row["variants"][kind]["costs"] == control, (kind, row))
+                require(ref == current and row["variants"][key] == row["variants"][kind],
+                        (kind, key, row["params"]))
+                # Link to measured values only after checking the emitted text and cost.
+                row["variants"][kind] = dict(same_as=key)
     return report
 
 
