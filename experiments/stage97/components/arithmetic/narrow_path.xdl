@@ -1,0 +1,47 @@
+// The extra word in the direct rotation and the fixed 64-bit barrel
+// in the trial shift are unnecessary. No intermediate here exceeds max(W,K).
+module narrow_path[W: pos = 128, N: pos = 7, K: pos = bits(W) + 1](
+    in value: uint[W], in distance: uint[K], in signed_mode: bit, in patch: uint[N],
+    out short_l: uint[W], out short_r: uint[W], out full_l: uint[W], out full_r: uint[W],
+    out aligned: bit, out to_left: uint[W], out to_right: uint[W],
+    out valid: bit, out old: uint[N], out updated: uint[W]
+) where K >= bits(W) where N <= W {
+    let amount = slice(distance, bits(W) - 1, 0)
+    // Compare the full distance against each constant, keeping decisions
+    // that are independent of uninitialized input bits.
+    let final_position: uint[K] = W - 1
+    let final_start: uint[K] = W - N
+    for i in K {
+        if i == 0 {
+            let was_out[i]: bit = 0
+            let was_past[i]: bit = 0
+        } else {
+            let was_out[i] = outside[i - 1]
+            let was_past[i] = past[i - 1]
+        }
+        let digit[i] = bit_at(distance, i)
+        let outside[i] = bit_at(final_position, i) ? (digit[i] & was_out[i]) : (digit[i] | was_out[i])
+        let past[i] = bit_at(final_start, i) ? (digit[i] & was_past[i]) : (digit[i] | was_past[i])
+    }
+    let rotate_ok = !outside[K - 1]
+    let in_range = !past[K - 1]
+    let back = W -% distance
+    let data = slice(shr(value, distance), N - 1, 0)
+    if W == N {
+        let diff = data ^ patch
+    } else {
+        let padding: uint[W - N] = 0
+        let diff = cat(padding, data ^ patch)
+    }
+
+    drive short_l = shl(value, amount)
+    drive short_r = signed_mode ? sar(value, amount) : shr(value, amount)
+    drive full_l = shl(value, distance)
+    drive full_r = signed_mode ? sar(value, distance) : shr(value, distance)
+    drive aligned = rotate_ok
+    drive to_left = rotate_ok ? shl(value, distance) | shr(value, back) : value
+    drive to_right = rotate_ok ? shr(value, distance) | shl(value, back) : value
+    drive valid = in_range
+    drive old = in_range ? data : 0
+    drive updated = in_range ? value ^ shl(diff, distance) : value
+}

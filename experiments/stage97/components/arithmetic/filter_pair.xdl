@@ -1,0 +1,31 @@
+import trial.math
+import trial.product
+
+// Keep the signed lower sample with a strict selection tag. Keep the full
+// product and the unsigned magnitude before taking a fixed scale.
+module filter_pair[A: pos = 5, B: pos = 3, N: pos = 2](
+    in a: uint[A], in b: uint[A], in coeff: uint[B],
+    out from_a: bit, out lower: uint[A], out upper: uint[A],
+    out negative: bit, out amplitude: uint[A],
+    out full: uint[A + B], out coarse: uint[A + B], out boosted: uint[A + B]
+) where N <= A + B {
+    const W = A + B
+    inst sort = math.signed_order[W = A](a = a, b = b)
+    let sample = sort.minimum
+
+    inst measure = math.magnitude[W = A](data_in = sample)
+
+    inst gain = product.signed_product[A = A, B = B](a = sample, b = coeff)
+    let raw = gain.product
+
+    inst scale = math.shift_by[W = W, N = N](data_in = raw, arithmetic = 1)
+
+    drive from_a = sort.less
+    drive lower = sample
+    drive upper = sort.maximum
+    drive negative = measure.negative
+    drive amplitude = measure.magnitude
+    drive full = raw
+    drive coarse = scale.right
+    drive boosted = scale.left
+}

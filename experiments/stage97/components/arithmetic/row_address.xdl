@@ -1,0 +1,33 @@
+import trial.math
+import trial.product
+
+// Compute both the forward address and the unused budget at this stride.
+// Both outputs expose the wrapped value. A caller can also choose saturation.
+module row_address[A: pos = 3, B: pos = 2](
+    in row: uint[A], in stride: uint[B], in base: uint[A + B], in extra: bit,
+    out offset: uint[A + B],
+    out forward: uint[A + B], out carry: bit, out plus_over: bit,
+    out plus_limit: uint[A + B], out plus_sat: uint[A + B],
+    out budget: uint[A + B], out borrow: bit, out minus_over: bit,
+    out minus_limit: uint[A + B], out minus_sat: uint[A + B]
+) {
+    const W = A + B
+    inst stride_unit = product.unsigned_product[A = A, B = B](a = row, b = stride)
+    let delta = stride_unit.product
+
+    inst add = math.add_carry[W = W](a = base, b = delta, carry_in = extra)
+
+    inst sub = math.sub_borrow[W = W](a = base, b = delta, borrow_in = extra)
+
+    drive offset = delta
+    drive forward = add.sum
+    drive carry = add.carry_out
+    drive plus_over = add.overflow
+    drive plus_limit = add.unsigned_sat
+    drive plus_sat = add.signed_sat
+    drive budget = sub.difference
+    drive borrow = sub.borrow_out
+    drive minus_over = sub.overflow
+    drive minus_limit = sub.unsigned_sat
+    drive minus_sat = sub.signed_sat
+}

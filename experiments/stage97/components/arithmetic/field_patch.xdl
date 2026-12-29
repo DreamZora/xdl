@@ -1,0 +1,31 @@
+import trial.math
+import trial.words
+
+// The full offset selects a non-wrapping field. The narrow shift also shows
+// what would be lost by dropping the upper control bits.
+module field_patch[W: pos = 11, N: pos = 3, K: pos = bits(W) + 1](
+    in value: uint[W], in distance: uint[K], in signed_mode: bit, in patch: uint[N],
+    out short_l: uint[W], out short_r: uint[W], out full_l: uint[W], out full_r: uint[W],
+    out aligned: bit, out to_left: uint[W], out to_right: uint[W],
+    out valid: bit, out old: uint[N], out updated: uint[W]
+) where K >= bits(W) where N <= W {
+    let amount = slice(distance, bits(W) - 1, 0)
+    inst short = math.shift[W = W](data_in = value, amount = amount, arithmetic = signed_mode)
+
+    inst complete = words.wide_shift[W = W, K = K](data_in = value, amount = distance, arithmetic = signed_mode)
+
+    inst turn = words.rotate[W = W, K = K](data_in = value, amount = distance)
+
+    inst field = words.window[W = W, K = K, N = N](data_in = value, offset = distance, replacement = patch)
+
+    drive short_l = short.left
+    drive short_r = short.right
+    drive full_l = complete.left
+    drive full_r = complete.right
+    drive aligned = turn.valid
+    drive to_left = turn.left
+    drive to_right = turn.right
+    drive valid = field.valid
+    drive old = field.extracted
+    drive updated = field.updated
+}

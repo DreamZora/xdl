@@ -1,0 +1,25 @@
+// Expose unknown distance bits through an uninitialized register. Never clock it.
+module cold(
+    in clk: clock, in rst: bit, in unknown: uint[3],
+    in value: uint[3], in distance: uint[3], in signed_mode: bit, in patch: uint[2],
+    out short_l: uint[3], out short_r: uint[3], out full_l: uint[3], out full_r: uint[3],
+    out aligned: bit, out to_left: uint[3], out to_right: uint[3],
+    out valid: bit, out old: uint[2], out updated: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seed: uint[3] = 0
+        let d = distance | (seed & unknown)
+        inst dut = field_patch[W = 3, N = 2, K = 3](value = value, distance = d, signed_mode = signed_mode, patch = patch)
+        next seed = seed
+        drive short_l = dut.short_l
+        drive short_r = dut.short_r
+        drive full_l = dut.full_l
+        drive full_r = dut.full_r
+        drive aligned = dut.aligned
+        drive to_left = dut.to_left
+        drive to_right = dut.to_right
+        drive valid = dut.valid
+        drive old = dut.old
+        drive updated = dut.updated
+    }
+}
