@@ -1,0 +1,73 @@
+module Trial(
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in va: bit @src, in a_data: uint[8] @src,
+    in a_tag: uint[6] @src, in a_error: bit @src, in a_last: bit @src,
+    in vb: bit @src, in b_data: uint[8] @src,
+    in b_tag: uint[6] @src, in b_error: bit @src, in b_last: bit @src,
+    in stop: bit @src, out ra: bit @src, out rb: bit @src,
+    in take: bit @dst, out valid: bit @dst, out data: uint[8] @dst,
+    out tag: uint[6] @dst, out error: bit @dst, out last: bit @dst
+) {
+    struct Item { data: uint[8], tag: uint[6], error: bit, last: bit }
+
+    domain src = rising(clk_src) reset async_sync low(rst_n)
+    domain dst = rising(clk_dst) reset async_sync low(rst_n)
+    channel link: async_fifo[$packed_width(Item), 2] from src to dst
+
+    sync src {
+        reg a: Item = Item(data = 0, tag = 0, error = 0, last = 0)
+        reg b: Item = Item(data = 0, tag = 0, error = 0, last = 0)
+        reg has_a: bit = 0
+        reg has_b: bit = 0
+        reg prefer_b: bit = 0
+        reg stage: Item = Item(data = 0, tag = 0, error = 0, last = 0)
+        reg occupied: bit = 0
+
+        let item_a = Item(data = a_data, tag = a_tag, error = a_error, last = a_last)
+        let item_b = Item(data = b_data, tag = b_tag, error = b_error, last = b_last)
+        let offered = has_a | has_b
+        let pick_b = has_b & (prefer_b | !has_a)
+        let load = offered & !stop & (!occupied | link.ready)
+        let ready_a = !has_a | (load & !pick_b)
+        let ready_b = !has_b | (load & pick_b)
+        send link(occupied, pack(stage))
+
+        next has_a = ready_a ? va : has_a
+        next has_b = ready_b ? vb : has_b
+        next a = (ready_a & va) ? item_a : a
+        next b = (ready_b & vb) ? item_b : b
+        // Keep a stalled grant even if the other input fills in the meantime.
+        next prefer_b = offered ? (load ? !pick_b : pick_b) : prefer_b
+        next occupied = load | (occupied & !link.ready)
+        next stage = load ? (pick_b ? b : a) : stage
+        drive ra = ready_a
+        drive rb = ready_b
+    }
+
+    sync dst {
+        reg front: Item = Item(data = 0, tag = 0, error = 0, last = 0)
+        reg rear: Item = Item(data = 0, tag = 0, error = 0, last = 0)
+        reg nonempty: bit = 0
+        reg full: bit = 0
+
+        let incoming = Item(data = slice(link.data, 15, 8), tag = slice(link.data, 7, 2),
+                            error = bit_at(link.data, 1), last = bit_at(link.data, 0))
+        let pop = nonempty & take
+        let ready = !full | pop
+        let push = link.valid & ready
+        // If an old item remains, it owns the front after this edge.
+        let retained = full | (nonempty & !pop)
+        let append = push & retained
+        accept link(ready)
+
+        next nonempty = retained | push
+        next full = (full & !pop) | append
+        next front = (full & pop) ? rear : ((push & !retained) ? incoming : front)
+        next rear = append ? incoming : rear
+        drive valid = nonempty
+        drive data = nonempty ? front.data : 0
+        drive tag = nonempty ? front.tag : 0
+        drive error = nonempty ? front.error : 0
+        drive last = nonempty ? front.last : 0
+    }
+}
