@@ -20,6 +20,21 @@ from .review import check_release
 
 HERE = Path(__file__).resolve().parent
 
+# Fat LTO merges crate objects. Ask only the final rustc process for its
+# resolved libraries and forward its JSON artifact notifications to Cargo.
+OBSERVER = """#!/bin/sh
+case " $* " in *" --crate-name xdl "*) ;; *) exec "$@" ;; esac
+case " $* " in
+  *" --crate-type bin "*)
+    RUSTC_LOG=rustc_metadata::creader=info "$@" 2>"$XDL_RUST_LOG"
+    status=$?
+    if [ "$status" -ne 0 ]; then cat "$XDL_RUST_LOG" >&2; exit "$status"; fi
+    grep '^{' "$XDL_RUST_LOG" >&2 || :
+    ;;
+  *) exec "$@" ;;
+esac
+"""
+
 
 def rebuild(work, tree, expected, version):
     from ..stage18.__main__ import static_environment
@@ -30,6 +45,11 @@ def rebuild(work, tree, expected, version):
     env = dict(static_environment(tree, version), CARGO_TARGET_DIR=str(tree / "target"), XDL_REAL_CC=shutil.which("cc"),
                PATH=f'{driver.parent}:{os.environ["PATH"]}', XDL_SYSROOT=str(sysroot()),
                XDL_MAP=str(work / "link.map"), XDL_OBJECTS=str(work / "objects"))
+    if version == "1.0.1":
+        observer = driver.with_name("observe")
+        observer.write_text(OBSERVER)
+        observer.chmod(0o755)
+        env.update(RUSTC_WRAPPER=str(observer), XDL_RUST_LOG=str(work / "rustc.log"))
     with (work / "cargo.jsonl").open("xb") as log:
         subprocess.run(["cargo", "build", "--offline", "--locked", "--release", "--bin", "xdl",
                         "--target", TARGET, "-j2", "--message-format=json"],
@@ -37,7 +57,15 @@ def rebuild(work, tree, expected, version):
     require((tree / "target" / TARGET / "release/xdl").read_bytes() == expected, "compiler mismatch")
 
 
-def link(work, tree, dependencies, entries, notices):
+def resolved_archives(work):
+    """Only use resolved rlibs, excluding search candidates and unloaded crates."""
+    log = (work / "rustc.log").read_text(errors="replace")
+    _, header, resolved = log.partition("rustc_metadata::creader resolved crates:")
+    require(header, "missing rustc resolved crate log")
+    return {Path(m[1]) for m in re.finditer(r"^ +rlib: (/[^\n]+\.rlib)$", resolved, re.MULTILINE)}
+
+
+def link(work, tree, dependencies, entries, notices, version):
     keys, project = inventory(tree, dependencies, notices)
     with (work / "cargo.jsonl").open() as log:
         roles, archives = artifacts(map(json.loads, log), tree / "target", keys, project)
@@ -64,8 +92,17 @@ def link(work, tree, dependencies, entries, notices):
     closure = {p.stem.removeprefix("lib"): key for p, key in archives.items()}
     rust_inputs = {}
     components = {}
+    combined = version == "1.0.1"
+    if combined:
+        require("-Wl,-z,pack-relative-relocs" in args, "missing packed relocation flag")
+        for path in resolved_archives(work):
+            if path.parent == runtime:
+                rust_inputs[path.stem.removeprefix("lib")] = digest(path.read_bytes())
     for key in sorted(objects):
         entries[key] = (work / key).read_bytes()
+        if combined:
+            components[key] = dict(origin="fat-lto", sections=sections_by_object.get(key, 0))
+            continue
         name = key.split(".")[1]
         if name in rlibs:
             rust_inputs[name] = digest(rlibs[name].read_bytes())
@@ -92,15 +129,27 @@ def link(work, tree, dependencies, entries, notices):
                 cargo={k: dict(v, artifacts=sorted(roles[k])) for k, v in dependencies.items()})
 
 
+def instructions(version):
+    template = (HERE / "README.md").read_text()
+    if version == "1.0.0":
+        return template.encode()
+    preamble, _, _ = template.partition("## 从编译器源码构建")
+    preamble = (preamble.replace("XDL 1.0.0 ", f"XDL {version} ", 1)
+                .replace("库存清单", "物料清单").replace("ThinLTO", "全程序链接优化后的"))
+    return (preamble + (HERE / "SOURCE-1.0.1.md").read_text()).encode()
+
+
 def companion(work, rev, compiler, cache, tree, entries, version):
     dependencies = json.loads((compiler.parent / "dependencies.json").read_bytes())
     notices = {}
-    links = link(work, tree, dependencies, entries, notices)
+    links = link(work, tree, dependencies, entries, notices, version)
     entries.update({"notices/" + name: data for name, data in notices.items()})
     entries.update(glibc_files(cache))
-    for name in ("README.md", "relink.py"):
-        entries[name] = (HERE / name).read_bytes()
-    entries["README.md"] = entries["README.md"].replace(b"XDL 1.0.0 ", f"XDL {version} ".encode(), 1)
+    entries["relink.py"] = (HERE / "relink.py").read_bytes()
+    entries["README.md"] = instructions(version)
+    if version == "1.0.1":
+        links["profile"] = dict(lto="fat", opt_level=2, codegen_units=1, panic="unwind",
+                                relocations="RELR")
     report = dict(schema=1, version=version, revision=rev, target=TARGET, compiler=digest(compiler.read_bytes()),
                   glibc_source=BASE, link=links, files={k: digest(v) for k, v in entries.items()})
     entries["inventory.json"] = encode(report)

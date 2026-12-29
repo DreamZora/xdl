@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture inputs to the final Linux ThinLTO link without changing rustc's linker setting."""
+"""Capture inputs to the final Linux static PIE link without changing rustc's linker setting."""
 import json
 import os
 from pathlib import Path

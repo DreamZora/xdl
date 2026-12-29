@@ -59,6 +59,13 @@ def review(kit, materials, *, version="1.0.0"):
     require(dependencies == {k: {f: v[f] for f in ("checksum", "license", "source")}
                              for k, v in links["cargo"].items()}, "different dependencies")
     args = json.loads(files["args.json"])
+    if version == "1.0.1":
+        require(links["profile"] == dict(lto="fat", opt_level=2, codegen_units=1, panic="unwind",
+                                         relocations="RELR")
+                and "-Wl,-z,pack-relative-relocs" in args and "-static-pie" in args
+                and any(k.startswith("std-") for k in links["rust_runtime"])
+                and all(obj["origin"] == "fat-lto" for obj in links["objects"].values()),
+                "release link profile")
     inputs = [k for k in args if k.endswith(".rcgu.o")]
     require(inputs and len(inputs) == len(set(inputs)) and
             set(inputs) == set(links["objects"]) == {s for s in files if s.startswith("objects/")} and

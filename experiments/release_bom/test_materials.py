@@ -6,12 +6,40 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from ..stage18.__main__ import static_environment
 from ..stage72 import TARGET, digest, encode
 from . import PACKAGE, glibc_files, package_name, safe
+from .__main__ import instructions, resolved_archives
 from .review import check_release, receipt_path
 
 
 class ReleaseMaterials(unittest.TestCase):
+    def test_final_link_inputs_and_documentation_are_versioned(self):
+        self.assertIn(b"ThinLTO", instructions("1.0.0"))
+        doc = instructions("1.0.1")
+        self.assertNotIn(b"ThinLTO", doc)
+        env = static_environment(Path.cwd(), "1.0.1")
+        profile = dict(LTO="fat", OPT_LEVEL="2", CODEGEN_UNITS="1", PANIC="unwind")
+        for suffix, value in profile.items():
+            key = "CARGO_PROFILE_RELEASE_" + suffix
+            self.assertEqual(env[key], value)
+            self.assertIn(f"export {key}={value}".encode(), doc)
+        self.assertIn("-C link-arg=-Wl,-z,pack-relative-relocs", env["RUSTFLAGS"])
+        self.assertIn(b"-C link-arg=-Wl,-z,pack-relative-relocs", doc)
+
+    def test_only_resolved_archives_are_recorded(self):
+        with TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "rustc.log").write_text("      rlib: /unavailable.rlib\n")
+            with self.assertRaises(ValueError):
+                resolved_archives(root)
+            (root / "rustc.log").write_text(
+                "      rlib: /unavailable.rlib\n"
+                " INFO rustc_metadata::creader resolved crates:\n"
+                "      rlib: /libstd-abc.rlib\n"
+                "      rmeta: /ignored.rmeta\n")
+            self.assertEqual(resolved_archives(root), {Path("/libstd-abc.rlib")})
+
     def test_material_versions_have_separate_artifacts_and_evidence(self):
         self.assertEqual(package_name("1.0.0"), PACKAGE)
         self.assertEqual(receipt_path("1.0.0").name, "receipt.json")
