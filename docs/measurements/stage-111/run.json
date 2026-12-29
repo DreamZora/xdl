@@ -1,0 +1,273 @@
+{
+  "command": "measure",
+  "cpus": [
+    10
+  ],
+  "kernel": "7.0.0-48-generic",
+  "python": "3.14.4",
+  "rejected": {
+    "cdc94": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 3072,
+      "source": {
+        "column": 8,
+        "end_column": 13,
+        "file": "cdc.xdl",
+        "line": 1
+      }
+    },
+    "child": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC supports values up to 128 bits, got 129 bits",
+      "retry": "sim",
+      "samples": 4,
+      "source": {
+        "column": 6,
+        "end_column": 10,
+        "file": "leaf.xdl",
+        "line": 2
+      }
+    },
+    "clocks": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 59,
+      "source": {
+        "column": 8,
+        "end_column": 19,
+        "file": "level.xdl",
+        "line": 1
+      }
+    },
+    "disabled": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "ORC requires a build with --features llvm-orc",
+      "retry": "sim",
+      "samples": 2,
+      "source": {
+        "column": 8,
+        "end_column": 18,
+        "file": "rising.xdl",
+        "line": 1
+      }
+    },
+    "events": {
+      "actual": "interpreter",
+      "mode": "events",
+      "reason": "ORC does not support explicit clock events",
+      "retry": "events",
+      "samples": 4,
+      "source": {
+        "column": 8,
+        "end_column": 18,
+        "file": "rising.xdl",
+        "line": 1
+      }
+    },
+    "implicit": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "ORC requires combinational logic or one edge with synchronous reset",
+      "retry": "events",
+      "samples": 59,
+      "source": {
+        "column": 18,
+        "end_column": 24,
+        "file": "level.xdl",
+        "line": 6
+      }
+    },
+    "memory": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC does not support memory cells. Use the interpreter",
+      "retry": "sim",
+      "samples": 256,
+      "source": {
+        "column": 13,
+        "end_column": 18,
+        "file": "fifo.xdl",
+        "line": 11
+      }
+    },
+    "width": {
+      "actual": "interpreter",
+      "mode": "sim",
+      "reason": "LLVM ORC supports values up to 128 bits, got 129 bits",
+      "retry": "sim",
+      "samples": 49,
+      "source": {
+        "column": 8,
+        "end_column": 9,
+        "file": "word.xdl",
+        "line": 2
+      }
+    }
+  },
+  "reversal": {
+    "code": "E_MISMATCH",
+    "event": {
+      "actual": 2147483648,
+      "expected": 1,
+      "index": 33,
+      "inputs": {
+        "advance": 4294967295,
+        "data": 2147483648,
+        "rst": 0
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "delayed"
+    },
+    "instance": "history",
+    "message": "sample 33 phase=after signal=delayed expected=1 actual=2147483648 inputs={\"advance\":4294967295,\"data\":2147483648,\"rst\":0} in history {\"D\": 32, \"W\": 32}",
+    "params": {
+      "D": 32,
+      "W": 32
+    },
+    "primary": {
+      "column": 25,
+      "end_column": 26,
+      "file": "history.xdl",
+      "line": 17
+    },
+    "secondary": {
+      "column": 1,
+      "end_column": 106,
+      "file": "block",
+      "line": 33
+    }
+  },
+  "revision": "b2a5c61f5cdf4306b99b0f7105fa4727cf10be3827d51ca6b837c35cf45f464e",
+  "sizes": {
+    "interpreter": 4582248,
+    "old": 4486848,
+    "orc": 4582248,
+    "plain": 4503944
+  },
+  "windows": [
+    {
+      "end": 1798553998802317009,
+      "end_cpu": {
+        "cpu10": [
+          2150566,
+          33730,
+          445386,
+          13538861,
+          13759,
+          0,
+          552,
+          0
+        ],
+        "cpu26": [
+          1655547,
+          44824,
+          323075,
+          14146059,
+          11902,
+          0,
+          515,
+          0
+        ]
+      },
+      "end_load": [
+        7.13818359375,
+        7.314453125,
+        4.1318359375
+      ],
+      "start": 1798553894685794191,
+      "start_cpu": {
+        "cpu10": [
+          2141582,
+          33730,
+          444129,
+          13538695,
+          13759,
+          0,
+          551,
+          0
+        ],
+        "cpu26": [
+          1655341,
+          44824,
+          323013,
+          14135955,
+          11902,
+          0,
+          515,
+          0
+        ]
+      },
+      "start_load": [
+        12.3857421875,
+        7.70849609375,
+        3.85009765625
+      ]
+    },
+    {
+      "end": 1798554094281072287,
+      "end_cpu": {
+        "cpu10": [
+          2158788,
+          33730,
+          446540,
+          13539026,
+          13759,
+          0,
+          552,
+          0
+        ],
+        "cpu26": [
+          1655570,
+          44824,
+          323078,
+          14155575,
+          11902,
+          0,
+          515,
+          0
+        ]
+      },
+      "end_load": [
+        4.8212890625,
+        6.47802734375,
+        4.1435546875
+      ],
+      "start": 1798553998802567389,
+      "start_cpu": {
+        "cpu10": [
+          2150566,
+          33730,
+          445386,
+          13538861,
+          13759,
+          0,
+          552,
+          0
+        ],
+        "cpu26": [
+          1655547,
+          44824,
+          323075,
+          14146059,
+          11902,
+          0,
+          515,
+          0
+        ]
+      },
+      "start_load": [
+        7.13818359375,
+        7.314453125,
+        4.1318359375
+      ]
+    }
+  ]
+}
