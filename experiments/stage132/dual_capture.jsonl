@@ -1,0 +1,8 @@
+{"inputs":{"wc":0,"wrst":1,"we":0,"wa":0,"wd":0,"mask":0,"rc":0,"rrst":1,"re":0,"ra":17},"expect":{"q":null}}
+{"inputs":{"wc":1,"wrst":1,"we":0,"wa":0,"wd":0,"mask":0,"rc":1,"rrst":1,"re":0,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":0,"wrst":0,"we":1,"wa":34,"wd":171,"mask":255,"rc":0,"rrst":0,"re":0,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":1,"wrst":0,"we":1,"wa":34,"wd":171,"mask":255,"rc":0,"rrst":0,"re":0,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":0,"wrst":0,"we":1,"wa":35,"wd":205,"mask":255,"rc":0,"rrst":0,"re":0,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":1,"wrst":0,"we":1,"wa":35,"wd":205,"mask":255,"rc":0,"rrst":0,"re":0,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":0,"wrst":0,"we":1,"wa":34,"wd":0,"mask":0,"rc":0,"rrst":0,"re":1,"ra":17},"expect":{"q":0}}
+{"inputs":{"wc":1,"wrst":0,"we":1,"wa":34,"wd":0,"mask":0,"rc":1,"rrst":0,"re":1,"ra":17},"expect":{"q":52651}}

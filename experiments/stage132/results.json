@@ -1,0 +1,382 @@
+{
+  "isolated": {
+    "mixed_events": 8,
+    "recovered": true,
+    "typed_samples": 6
+  },
+  "runs": {
+    "coefficients": {
+      "costs": {
+        "gates": {
+          "combinational": 84,
+          "depth": 5,
+          "flops": 41
+        },
+        "rtlil": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "sv": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "v": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        }
+      },
+      "events": 540,
+      "reads": 194,
+      "simultaneous": 91,
+      "state": {
+        "ram_bits": 30,
+        "read_register_bits": 10,
+        "register_bits": 1
+      },
+      "writes": 136
+    },
+    "dma-1-1": {
+      "costs": {
+        "gates": {
+          "combinational": 206,
+          "depth": 5,
+          "flops": 98
+        },
+        "rtlil": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        },
+        "sv": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        },
+        "v": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 91,
+      "same_row": 22,
+      "state": {
+        "ram_bits": 72,
+        "read_register_bits": 24,
+        "register_bits": 2
+      },
+      "writes": 107
+    },
+    "dma-1-2": {
+      "costs": {
+        "gates": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "rtlil": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "sv": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "v": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 91,
+      "same_row": 22,
+      "state": {
+        "ram_bits": 72,
+        "read_register_bits": 24,
+        "register_bits": 50
+      },
+      "writes": 107
+    },
+    "dma-3-1": {
+      "costs": {
+        "gates": {
+          "combinational": 206,
+          "depth": 5,
+          "flops": 98
+        },
+        "rtlil": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        },
+        "sv": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        },
+        "v": {
+          "combinational": 208,
+          "depth": 5,
+          "flops": 98
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 91,
+      "same_row": 22,
+      "state": {
+        "ram_bits": 72,
+        "read_register_bits": 24,
+        "register_bits": 2
+      },
+      "writes": 107
+    },
+    "dma-3-2": {
+      "costs": {
+        "gates": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "rtlil": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "sv": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        },
+        "v": {
+          "combinational": 335,
+          "depth": 6,
+          "flops": 146
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 91,
+      "same_row": 22,
+      "state": {
+        "ram_bits": 72,
+        "read_register_bits": 24,
+        "register_bits": 50
+      },
+      "writes": 107
+    },
+    "flags-1-2": {
+      "costs": {
+        "gates": {
+          "combinational": 24,
+          "depth": 8,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 26,
+          "depth": 8,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 4
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 54,
+      "same_row": 14,
+      "state": {
+        "ram_bits": 3,
+        "read_register_bits": 1,
+        "register_bits": 0
+      },
+      "writes": 73
+    },
+    "line_cache-1-1": {
+      "costs": {
+        "gates": {
+          "combinational": 134,
+          "depth": 5,
+          "flops": 60
+        },
+        "rtlil": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        },
+        "sv": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        },
+        "v": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        }
+      },
+      "events": 550,
+      "held": 46,
+      "invalid_read": 54,
+      "same_row": 15,
+      "state": {
+        "ram_bits": 45,
+        "read_register_bits": 15,
+        "register_bits": 0
+      },
+      "writes": 87
+    },
+    "line_cache-1-2": {
+      "costs": {
+        "gates": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "rtlil": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "sv": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "v": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        }
+      },
+      "events": 550,
+      "held": 46,
+      "invalid_read": 54,
+      "same_row": 15,
+      "state": {
+        "ram_bits": 45,
+        "read_register_bits": 15,
+        "register_bits": 30
+      },
+      "writes": 87
+    },
+    "line_cache-3-1": {
+      "costs": {
+        "gates": {
+          "combinational": 134,
+          "depth": 5,
+          "flops": 60
+        },
+        "rtlil": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        },
+        "sv": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        },
+        "v": {
+          "combinational": 136,
+          "depth": 5,
+          "flops": 60
+        }
+      },
+      "events": 550,
+      "held": 46,
+      "invalid_read": 54,
+      "same_row": 15,
+      "state": {
+        "ram_bits": 45,
+        "read_register_bits": 15,
+        "register_bits": 0
+      },
+      "writes": 87
+    },
+    "line_cache-3-2": {
+      "costs": {
+        "gates": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "rtlil": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "sv": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        },
+        "v": {
+          "combinational": 218,
+          "depth": 6,
+          "flops": 80
+        }
+      },
+      "events": 550,
+      "held": 46,
+      "invalid_read": 54,
+      "same_row": 15,
+      "state": {
+        "ram_bits": 45,
+        "read_register_bits": 15,
+        "register_bits": 30
+      },
+      "writes": 87
+    },
+    "routing-1-2": {
+      "costs": {
+        "gates": {
+          "combinational": 110,
+          "depth": 8,
+          "flops": 32
+        },
+        "rtlil": {
+          "combinational": 112,
+          "depth": 8,
+          "flops": 32
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        }
+      },
+      "events": 538,
+      "held": 40,
+      "invalid_read": 54,
+      "same_row": 22,
+      "state": {
+        "ram_bits": 24,
+        "read_register_bits": 8,
+        "register_bits": 0
+      },
+      "writes": 107
+    }
+  }
+}

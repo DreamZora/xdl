@@ -1,0 +1,10 @@
+// A condition is a bit. It is not the uint[1] write mask.
+module flags(in clk: clock, in rst: bit, in we: bit, in wa: uint[2],
+             in wd: bit, in mask: uint[1], in re: bit, in ra: uint[2], out q: bit) {
+    sync rising(clk) reset high(rst) {
+        ram entries: bit depth 3
+        port selected = read_new(entries, ra, re)
+        write entries(wa, wd, we, mask)
+        drive q = selected
+    }
+}
