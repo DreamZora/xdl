@@ -148,7 +148,10 @@ pub(super) fn buffered(
         &mut writer,
         format,
     ))?;
-    writer.flush()
+    // Transfer the serializer's bytes without flushing stdout's line buffer.
+    // The session adds the JSONL terminator, then performs the only flush.
+    // An early flush here splits even tiny replies into two pipe writes.
+    writer.into_inner().map(|_| ()).map_err(|e| e.into_error())
 }
 
 #[cfg(test)]
@@ -174,6 +177,23 @@ mod tests {
         let mut short = [0; 12];
         let err = buffered(&mut short.as_mut_slice(), &fields, Some(vec![])).unwrap_err();
         assert_eq!(err.kind(), io::ErrorKind::WriteZero);
+    }
+
+    #[test]
+    fn short_replies_reach_the_pipe_with_their_terminator() {
+        for ok in [false, true] {
+            let mut pipe = Vec::new();
+            let mut out = io::LineWriter::new(&mut pipe);
+            let fields = serde_json::json!({"ok": ok});
+            buffered(&mut out, &fields, Some(b"{}\n".to_vec())).unwrap();
+            assert!(out.get_ref().is_empty(), "premature write before newline");
+            writeln!(out).unwrap();
+            out.flush().unwrap();
+            assert_eq!(
+                out.get_ref().as_slice(),
+                format!("{{\"ok\":{ok},\"trace\":[{{}}]}}\n").as_bytes()
+            );
+        }
     }
 
     #[test]
