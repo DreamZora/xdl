@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"psel":0,"penable":0,"pwrite":0,"paddr":0,"pwdata":0,"pstrb":0,"pprot":0,"gpio_in":3449321044,"ready_in":1},"expect":{"pready":1,"pslverr":0,"prdata":0,"gpio_out":0}}
+{"inputs":{"rst":0,"psel":1,"penable":0,"pwrite":1,"paddr":0,"pwdata":3405691582,"pstrb":15,"pprot":0,"gpio_in":3449321044,"ready_in":1},"expect":{"pready":1,"pslverr":0,"prdata":0,"gpio_out":0},"before":{"pready":1,"pslverr":0,"prdata":0,"gpio_out":0}}
+{"inputs":{"rst":0,"psel":1,"penable":1,"pwrite":1,"paddr":0,"pwdata":3405691582,"pstrb":15,"pprot":0,"gpio_in":3449321044,"ready_in":0},"expect":{"pready":0,"pslverr":0,"prdata":0,"gpio_out":0},"before":{"pready":0,"pslverr":0,"prdata":0,"gpio_out":0}}
+{"inputs":{"rst":0,"psel":1,"penable":1,"pwrite":1,"paddr":0,"pwdata":3405691582,"pstrb":15,"pprot":0,"gpio_in":3449321044,"ready_in":1},"expect":{"pready":1,"pslverr":0,"prdata":0,"gpio_out":3405691582},"before":{"pready":1,"pslverr":0,"prdata":0,"gpio_out":0}}

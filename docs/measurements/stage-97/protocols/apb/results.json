@@ -1,0 +1,380 @@
+{
+  "lib": {
+    "1": 64,
+    "17": 96,
+    "32": 96,
+    "65": 96
+  },
+  "v2": {
+    "1": 64,
+    "17": 96,
+    "32": 96,
+    "65": 96
+  },
+  "Gpio": {
+    "zero_wait": {
+      "reads": 36,
+      "writes": 18,
+      "errors": 52,
+      "resets": 2,
+      "samples": 216,
+      "original": {
+        "v": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 12
+        },
+        "sv": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 12
+        },
+        "rtlil": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 12
+        },
+        "gates": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 12
+        }
+      }
+    },
+    "variable_wait": {
+      "setups": 52,
+      "reads": 33,
+      "writes": 18,
+      "errors": 1,
+      "stalls": 123,
+      "longest_stall": 4,
+      "cancelled": 1,
+      "samples": 228,
+      "inline": {
+        "v": {
+          "flops": 32,
+          "combinational": 123,
+          "depth": 12
+        },
+        "sv": {
+          "flops": 32,
+          "combinational": 123,
+          "depth": 12
+        },
+        "rtlil": {
+          "flops": 32,
+          "combinational": 123,
+          "depth": 12
+        },
+        "gates": {
+          "flops": 32,
+          "combinational": 123,
+          "depth": 12
+        }
+      },
+      "costs": {
+        "v": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 13
+        },
+        "sv": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 13
+        },
+        "rtlil": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 13
+        },
+        "gates": {
+          "flops": 32,
+          "combinational": 122,
+          "depth": 13
+        }
+      }
+    },
+    "mutations": {
+      "trace": {
+        "missing": "sample 2 penable: access without setup",
+        "changed": "sample 3 paddr: APB command changed before completion",
+        "repeated": "sample 5 penable: access without setup"
+      },
+      "endpoint": {
+        "setup": "E_MISMATCH: sample 2 phase=after signal=gpio_out expected=0 actual=3405691582",
+        "waiting": "E_MISMATCH: sample 3 phase=after signal=gpio_out expected=0 actual=3405691582",
+        "ignore_error": "E_MISMATCH: sample 223 phase=before signal=pslverr expected=1 actual=0"
+      }
+    },
+    "paired": {
+      "axi": {
+        "samples": 124,
+        "resets": 2,
+        "cancelled": {
+          "read": 0,
+          "write": 1
+        },
+        "handshakes": {
+          "aw": 6,
+          "w": 6,
+          "b": 5,
+          "ar": 6,
+          "r": 6
+        },
+        "stalls": {
+          "aw": 0,
+          "w": 0,
+          "b": 20,
+          "ar": 0,
+          "r": 10
+        },
+        "longest_stall": {
+          "aw": 0,
+          "w": 0,
+          "b": 4,
+          "ar": 0,
+          "r": 2
+        },
+        "responses": {
+          "b": {
+            "00": 3,
+            "01": 0,
+            "10": 2,
+            "11": 0
+          },
+          "r": {
+            "00": 5,
+            "01": 0,
+            "10": 1,
+            "11": 0
+          }
+        },
+        "first_valid_order": {
+          "aw_first": 5,
+          "w_first": 0,
+          "together": 1
+        },
+        "handshake_order": {
+          "aw_first": 5,
+          "w_first": 0,
+          "together": 1
+        }
+      },
+      "apb": {
+        "setups": 12,
+        "reads": 6,
+        "writes": 5,
+        "errors": 3,
+        "stalls": 16,
+        "longest_stall": 3,
+        "cancelled": 1
+      },
+      "costs": {
+        "v": {
+          "flops": 251,
+          "combinational": 356,
+          "depth": 16
+        },
+        "sv": {
+          "flops": 251,
+          "combinational": 356,
+          "depth": 16
+        },
+        "rtlil": {
+          "flops": 249,
+          "combinational": 343,
+          "depth": 19
+        },
+        "gates": {
+          "flops": 249,
+          "combinational": 342,
+          "depth": 19
+        }
+      }
+    }
+  },
+  "Timer": {
+    "zero_wait": {
+      "reads": 21,
+      "writes": 15,
+      "errors": 68,
+      "resets": 2,
+      "samples": 212,
+      "original": {
+        "v": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 29
+        },
+        "sv": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 29
+        },
+        "rtlil": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 29
+        },
+        "gates": {
+          "flops": 34,
+          "combinational": 279,
+          "depth": 26
+        }
+      }
+    },
+    "variable_wait": {
+      "setups": 50,
+      "reads": 16,
+      "writes": 33,
+      "errors": 21,
+      "stalls": 118,
+      "longest_stall": 4,
+      "cancelled": 1,
+      "samples": 219,
+      "inline": {
+        "v": {
+          "flops": 34,
+          "combinational": 420,
+          "depth": 29
+        },
+        "sv": {
+          "flops": 34,
+          "combinational": 420,
+          "depth": 29
+        },
+        "rtlil": {
+          "flops": 34,
+          "combinational": 420,
+          "depth": 29
+        },
+        "gates": {
+          "flops": 34,
+          "combinational": 280,
+          "depth": 26
+        }
+      },
+      "costs": {
+        "v": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 31
+        },
+        "sv": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 31
+        },
+        "rtlil": {
+          "flops": 34,
+          "combinational": 419,
+          "depth": 31
+        },
+        "gates": {
+          "flops": 34,
+          "combinational": 279,
+          "depth": 26
+        }
+      }
+    },
+    "mutations": {
+      "trace": {
+        "missing": "sample 2 penable: access without setup",
+        "changed": "sample 3 paddr: APB command changed before completion",
+        "repeated": "sample 5 penable: access without setup"
+      },
+      "endpoint": {
+        "setup": "E_MISMATCH: sample 2 phase=before signal=prdata expected=0 actual=16",
+        "waiting": "E_MISMATCH: sample 3 phase=before signal=prdata expected=0 actual=16",
+        "ignore_error": "E_MISMATCH: sample 67 phase=before signal=pslverr expected=1 actual=0"
+      }
+    },
+    "paired": {
+      "axi": {
+        "samples": 124,
+        "resets": 2,
+        "cancelled": {
+          "read": 0,
+          "write": 1
+        },
+        "handshakes": {
+          "aw": 6,
+          "w": 6,
+          "b": 5,
+          "ar": 6,
+          "r": 6
+        },
+        "stalls": {
+          "aw": 0,
+          "w": 0,
+          "b": 20,
+          "ar": 0,
+          "r": 10
+        },
+        "longest_stall": {
+          "aw": 0,
+          "w": 0,
+          "b": 4,
+          "ar": 0,
+          "r": 2
+        },
+        "responses": {
+          "b": {
+            "00": 3,
+            "01": 0,
+            "10": 2,
+            "11": 0
+          },
+          "r": {
+            "00": 6,
+            "01": 0,
+            "10": 0,
+            "11": 0
+          }
+        },
+        "first_valid_order": {
+          "aw_first": 5,
+          "w_first": 0,
+          "together": 1
+        },
+        "handshake_order": {
+          "aw_first": 5,
+          "w_first": 0,
+          "together": 1
+        }
+      },
+      "apb": {
+        "setups": 12,
+        "reads": 6,
+        "writes": 5,
+        "errors": 2,
+        "stalls": 16,
+        "longest_stall": 3,
+        "cancelled": 1
+      },
+      "costs": {
+        "v": {
+          "flops": 237,
+          "combinational": 621,
+          "depth": 34
+        },
+        "sv": {
+          "flops": 237,
+          "combinational": 621,
+          "depth": 34
+        },
+        "rtlil": {
+          "flops": 235,
+          "combinational": 608,
+          "depth": 37
+        },
+        "gates": {
+          "flops": 235,
+          "combinational": 467,
+          "depth": 27
+        }
+      }
+    }
+  }
+}
