@@ -1,0 +1,94 @@
+{
+  "initial": {
+    "rebuilt": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5",
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": []
+  },
+  "steady": {
+    "rebuilt": [],
+    "reused": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5",
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "notes": []
+  },
+  "missing": {
+    "code": "E_IMPORT",
+    "at": {
+      "column": 8,
+      "end_column": 18,
+      "file": "dispatch.xdl",
+      "line": 3
+    }
+  },
+  "illegal": {
+    "code": "E_PARAM",
+    "at": {
+      "column": 18,
+      "end_column": 19,
+      "file": "lib/trial/broadcast.xdl",
+      "line": 3
+    }
+  },
+  "recovered": {
+    "rebuilt": [],
+    "reused": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5",
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "notes": []
+  },
+  "other_width": {
+    "rebuilt": [
+      "trial$arb$$round_robin$W$9",
+      "trial$queues$$join2$A$10$B$5",
+      "trial$flow$$broadcast$N$2$W$15",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": [
+      "N_UNVERIFIED_PARAMS"
+    ]
+  },
+  "reset_width": {
+    "rebuilt": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5",
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [],
+    "notes": []
+  },
+  "edit_leaf": {
+    "rebuilt": [
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5"
+    ],
+    "notes": []
+  },
+  "undo_leaf": {
+    "rebuilt": [
+      "trial$flow$$broadcast$N$2$W$14",
+      "dispatch"
+    ],
+    "reused": [
+      "trial$arb$$round_robin$W$8",
+      "trial$queues$$join2$A$9$B$5"
+    ],
+    "notes": []
+  }
+}

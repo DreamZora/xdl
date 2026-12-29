@@ -1,0 +1,181 @@
+{
+  "calibrate": {
+    "direct": {
+      "cycles": 33,
+      "costs": {
+        "sv": {
+          "flops": 12,
+          "combinational": 35,
+          "depth": 6
+        },
+        "v": {
+          "flops": 12,
+          "combinational": 35,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 35,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 33,
+          "depth": 6
+        }
+      }
+    },
+    "submitted": {
+      "cycles": 33,
+      "costs": {
+        "sv": {
+          "flops": 12,
+          "combinational": 52,
+          "depth": 6
+        },
+        "v": {
+          "flops": 12,
+          "combinational": 52,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 52,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 52,
+          "depth": 6
+        }
+      }
+    },
+    "two_masks": {
+      "cycles": 33,
+      "costs": {
+        "sv": {
+          "flops": 12,
+          "combinational": 54,
+          "depth": 6
+        },
+        "v": {
+          "flops": 12,
+          "combinational": 54,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 54,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 52,
+          "depth": 6
+        }
+      }
+    },
+    "edge_only": {
+      "cycles": 33,
+      "costs": {
+        "sv": {
+          "flops": 12,
+          "combinational": 34,
+          "depth": 6
+        },
+        "v": {
+          "flops": 12,
+          "combinational": 34,
+          "depth": 6
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 34,
+          "depth": 6
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 32,
+          "depth": 6
+        }
+      }
+    }
+  },
+  "dispatch": {
+    "direct": {
+      "cycles": 129,
+      "costs": {
+        "sv": {
+          "flops": 7,
+          "combinational": 27,
+          "depth": 10
+        },
+        "v": {
+          "flops": 7,
+          "combinational": 27,
+          "depth": 10
+        },
+        "rtlil": {
+          "flops": 7,
+          "combinational": 27,
+          "depth": 10
+        },
+        "gates": {
+          "flops": 7,
+          "combinational": 27,
+          "depth": 10
+        }
+      }
+    },
+    "submitted": {
+      "cycles": 129,
+      "costs": {
+        "sv": {
+          "flops": 7,
+          "combinational": 36,
+          "depth": 7
+        },
+        "v": {
+          "flops": 7,
+          "combinational": 36,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 7,
+          "combinational": 36,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 7,
+          "combinational": 36,
+          "depth": 7
+        }
+      }
+    },
+    "edge_only": {
+      "cycles": 129,
+      "costs": {
+        "sv": {
+          "flops": 7,
+          "combinational": 26,
+          "depth": 7
+        },
+        "v": {
+          "flops": 7,
+          "combinational": 26,
+          "depth": 7
+        },
+        "rtlil": {
+          "flops": 7,
+          "combinational": 26,
+          "depth": 7
+        },
+        "gates": {
+          "flops": 7,
+          "combinational": 26,
+          "depth": 7
+        }
+      }
+    }
+  }
+}
