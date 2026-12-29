@@ -396,10 +396,17 @@ impl Graph {
                 let mut info = json!({"definition":name,"role":s.role,"width":s.width,"declaration":unit.at(&s.at)?});
                 let meta = scope.map.map(|m| &m["signals"][pin]);
                 if let Some(m) = meta {
+                    let role = match s.role.as_str() {
+                        "register" => "reg",
+                        "wire" => "let",
+                        role => role,
+                    };
                     if m["source"] != s.at
+                        || m["role"] != role
                         || m["lsb"] != 0
                         || m["msb"] != s.width - 1
                         || !m["gates"]["name"].is_string()
+                        || m["gates"]["name"] != m["rtlil"]["name"]
                         || !m["gates"]["line"].is_u64()
                     {
                         return Err(format!("E_STALE_MAP: signal differs at {key}"));

@@ -239,7 +239,11 @@ impl Graph {
             let row = &mut rows[id];
             if row["role"] == "read_port" {
                 stopped.insert("memory");
-                point.sample = None;
+                // The age of a possible write is unknown. Users of the read
+                // port, however, see its value in the current sample.
+                if !forward {
+                    point.sample = None;
+                }
             } else if row["role"] == "released" {
                 stopped.insert("release_chain");
                 continue;

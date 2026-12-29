@@ -132,6 +132,20 @@ fn projected_bits_carry_and_memory_boundary() {
     assert_eq!(r["query"]["known_diff"], "0xaa");
     assert_eq!(r["stopped"], json!(["memory"]));
     assert_eq!(r["rows"][1]["boundary"]["mode"], "read_old");
+    let read = success(&[
+        "trace",
+        ram,
+        "--path",
+        "result",
+        "--sample",
+        "3",
+        "--direction",
+        "downstream",
+        "--bit",
+        "6",
+        "--json",
+    ]);
+    assert_eq!(row(&read, "Ram.q", 3, "after")["bits"], "0x40");
     rejected(
         &[
             "trace",
