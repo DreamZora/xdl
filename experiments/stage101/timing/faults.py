@@ -7,7 +7,8 @@ import subprocess
 from experiments.stage57sta.reference import CORNERS, require
 from experiments.stage61faults.__main__ import edits, observed
 from extensions.ihp.sg13g2_v13.engine.dual import report as original
-from extensions.ihp.sg13g2_v13.engine.timing.sg13g2 import LIBRARY_PREFIX
+from extensions.ihp.sg13g2_v131.engine.dual import report as candidate
+from extensions.ihp.sg13g2_v131.engine.timing.sg13g2 import LIBRARY_PREFIX
 
 
 def mutations(module, reviewed):
@@ -34,7 +35,13 @@ def check(parser, arguments):
     return None
 
 
-def run(folder, libs, work, candidate):
+def path_times(log):
+    rows = re.findall(r"^CHECK (.+)\nOBSERVED .+\nPATH_SECONDS (.+)$", log, re.M)
+    require(len(rows) == len(dict(rows)) == observed(log)["measured"], "ambiguous path identity")
+    return dict(rows)
+
+
+def run(folder, libs, work):
     report = json.loads((folder/"report.json").read_bytes())
     module = json.loads((folder/"cells.json").read_bytes())["modules"]["EventMeter"]
     reviewed = report["relation"]["kind"] == "asynchronous"
@@ -68,21 +75,21 @@ def run(folder, libs, work, candidate):
             require(before == (None if blind else code), (name, corner, before))
             require(same_six == (blind or name.startswith("sub_") or not code)
                     and same_twelve == (not code), (name, corner, same_six, same_twelve))
-            if candidate:
-                after = check(candidate, args)
-                require(after == code, (name, corner, after))
-            times = [re.findall("^PATH_SECONDS (.*)$", text, re.M) for text in (baseline, log)]
-            changed_times = sum(a != b for a, b in zip(*times, strict=True))
+            after = check(candidate, args)
+            require(after == code, (name, corner, after))
+            base_times, times = path_times(baseline), path_times(log)
+            common = base_times.keys() & times.keys()
+            changed_times = sum(base_times[key] != times[key] for key in common)
             if name == "same_count":
-                require(actual["measured"] == 120 and actual["missing"] != observed(baseline)["missing"],
-                        "waiver swap did not change pins")
+                require(len(common) == 118 and actual["measured"] == 120 and not changed_times,
+                        "waiver swap must drop two observations and reinstate two")
+            else:
+                require(len(common) == actual["measured"] == 124, "path inventory changed")
             if name in ("same_float", "no_connection", "phase"):
                 require(log == baseline, f"{name} should not change measurements")
             elif not reviewed:
                 require(changed_times, f"{name} must alter raw time observations")
             results[name][corner] = dict(same_six=same_six, same_twelve=same_twelve,
-                                          old=before, changed_seconds_rows=changed_times,
-                                          observed=actual["measured"])
-            if candidate:
-                results[name][corner]["new"] = after
+                                          old=before, new=after, changed_seconds_rows=changed_times,
+                                          observed=actual["measured"], common=len(common))
     return results

@@ -1,0 +1,905 @@
+{
+  "cases": {
+    "attribute": {
+      "sources": [
+        "attribute"
+      ],
+      "status": "met",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "file": {
+      "sources": [
+        "file"
+      ],
+      "status": "met",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "hold": {
+      "sources": [
+        "file"
+      ],
+      "status": "violated",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 10,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "-1.312334"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 10,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "-1.050539"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 10,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "-1.222474"
+          }
+        }
+      }
+    },
+    "merged": {
+      "sources": [
+        "attribute",
+        "module",
+        "file"
+      ],
+      "status": "met",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "module": {
+      "sources": [
+        "module"
+      ],
+      "status": "met",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "reviewed": {
+      "sources": [
+        "file"
+      ],
+      "status": "met",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 120,
+          "violations": 0,
+          "waived": 4,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 120,
+          "violations": 0,
+          "waived": 4,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 120,
+          "violations": 0,
+          "waived": 4,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "setup": {
+      "sources": [
+        "file"
+      ],
+      "status": "violated",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 6,
+          "waived": 0,
+          "worst_ns": {
+            "max": "-0.239554",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 6,
+          "waived": 0,
+          "worst_ns": {
+            "max": "-0.556344",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 6,
+          "waived": 0,
+          "worst_ns": {
+            "max": "-0.353110",
+            "min": "0.192339"
+          }
+        }
+      }
+    },
+    "unknown": {
+      "sources": [
+        "file"
+      ],
+      "status": "unresolved",
+      "views": {
+        "fast_1p32V_m40C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "9.137250",
+            "min": "0.137666"
+          }
+        },
+        "slow_1p08V_125C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "7.808515",
+            "min": "0.233965"
+          }
+        },
+        "typ_1p20V_25C": {
+          "missing": 0,
+          "observed": 124,
+          "violations": 0,
+          "waived": 0,
+          "worst_ns": {
+            "max": "8.645625",
+            "min": "0.192339"
+          }
+        }
+      }
+    }
+  },
+  "constant_pins": {
+    "cases": {
+      "mode1-related": {
+        "counts": {
+          "constant": 2,
+          "missing": 0,
+          "timed": 15,
+          "unused": 1
+        },
+        "observed": 588,
+        "waived": 0
+      },
+      "mode1-reviewed": {
+        "counts": {
+          "constant": 2,
+          "missing": 0,
+          "timed": 15,
+          "unused": 1
+        },
+        "observed": 576,
+        "waived": 12
+      },
+      "mode2-related": {
+        "counts": {
+          "constant": 1,
+          "missing": 0,
+          "timed": 16,
+          "unused": 1
+        },
+        "observed": 660,
+        "waived": 0
+      },
+      "mode2-reviewed": {
+        "counts": {
+          "constant": 1,
+          "missing": 0,
+          "timed": 16,
+          "unused": 1
+        },
+        "observed": 648,
+        "waived": 12
+      },
+      "mode3-related": {
+        "counts": {
+          "constant": 0,
+          "missing": 0,
+          "timed": 18,
+          "unused": 0
+        },
+        "observed": 696,
+        "waived": 0
+      },
+      "mode3-reviewed": {
+        "counts": {
+          "constant": 0,
+          "missing": 0,
+          "timed": 18,
+          "unused": 0
+        },
+        "observed": 684,
+        "waived": 12
+      }
+    },
+    "cold_known": {
+      "abandoned": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "uncertain": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "control_pins": {
+    "checks": {
+      "base": {
+        "observed": 14,
+        "violations": []
+      },
+      "cut": {
+        "E_CTRL_COVERAGE": [
+          "held[0]:recovery",
+          "held[0]:removal"
+        ],
+        "observed": 12,
+        "violations": [
+          "held[1]:recovery",
+          "held[1]:removal"
+        ]
+      },
+      "default": {
+        "E_CTRL_COVERAGE": [
+          "enable:high",
+          "enable:low"
+        ],
+        "observed": 12,
+        "violations": []
+      },
+      "gate": {
+        "observed": 14,
+        "violations": [
+          "enable:fall:hold",
+          "enable:fall:setup",
+          "enable:rise:hold",
+          "enable:rise:setup"
+        ]
+      },
+      "native": {
+        "E_CTRL_UNVERIFIED": [
+          "enable:high",
+          "enable:low",
+          "held[0]:high",
+          "held[0]:low",
+          "held[1]:high",
+          "held[1]:low"
+        ],
+        "observed": 8,
+        "violations": []
+      },
+      "override": {
+        "E_CTRL_INEFFECTIVE": [
+          "enable:fall:hold",
+          "enable:fall:setup",
+          "enable:rise:hold",
+          "enable:rise:setup"
+        ],
+        "observed": 14,
+        "violations": []
+      },
+      "release": {
+        "observed": 14,
+        "violations": [
+          "held[0]:recovery",
+          "held[0]:removal",
+          "held[1]:recovery",
+          "held[1]:removal"
+        ]
+      },
+      "short_high": {
+        "observed": 14,
+        "violations": [
+          "enable:high",
+          "held[0]:high",
+          "held[1]:high"
+        ]
+      },
+      "short_low": {
+        "observed": 14,
+        "violations": [
+          "enable:low",
+          "held[0]:low",
+          "held[1]:low"
+        ]
+      }
+    },
+    "slacks_ns": {
+      "fast_1p32V_m40C": {
+        "base": {
+          "enable:fall:hold": 2.009402,
+          "enable:fall:setup": 6.96629,
+          "enable:high": 4.249924,
+          "enable:low": 3.749949,
+          "enable:rise:hold": 2.035803,
+          "enable:rise:setup": 6.934912,
+          "held[0]:high": 4.235182,
+          "held[0]:low": 3.764622,
+          "held[0]:recovery": 6.909104,
+          "held[0]:removal": 2.077251,
+          "held[1]:high": 4.235182,
+          "held[1]:low": 3.764622,
+          "held[1]:recovery": 6.909104,
+          "held[1]:removal": 2.077251
+        },
+        "gate": {
+          "enable:fall:hold": -0.990598,
+          "enable:fall:setup": -1.03371,
+          "enable:rise:hold": -0.964196,
+          "enable:rise:setup": -1.065088
+        },
+        "release": {
+          "held[0]:recovery": -1.090897,
+          "held[0]:removal": -0.922749,
+          "held[1]:recovery": -1.090897,
+          "held[1]:removal": -0.922749
+        }
+      },
+      "slow_1p08V_125C": {
+        "base": {
+          "enable:fall:hold": 2.030973,
+          "enable:fall:setup": 6.911888,
+          "enable:high": 4.249953,
+          "enable:low": 3.749965,
+          "enable:rise:hold": 2.079955,
+          "enable:rise:setup": 6.86208,
+          "held[0]:high": 4.218378,
+          "held[0]:low": 3.781245,
+          "held[0]:recovery": 6.780757,
+          "held[0]:removal": 2.184236,
+          "held[1]:high": 4.218378,
+          "held[1]:low": 3.781245,
+          "held[1]:recovery": 6.780757,
+          "held[1]:removal": 2.184236
+        },
+        "gate": {
+          "enable:fall:hold": -0.969027,
+          "enable:fall:setup": -1.088113,
+          "enable:rise:hold": -0.920045,
+          "enable:rise:setup": -1.137921
+        },
+        "release": {
+          "held[0]:recovery": -1.219243,
+          "held[0]:removal": -0.815765,
+          "held[1]:recovery": -1.219243,
+          "held[1]:removal": -0.815765
+        }
+      },
+      "typ_1p20V_25C": {
+        "base": {
+          "enable:fall:hold": 2.020296,
+          "enable:fall:setup": 6.944023,
+          "enable:high": 4.249935,
+          "enable:low": 3.749958,
+          "enable:rise:hold": 2.051094,
+          "enable:rise:setup": 6.908951,
+          "held[0]:high": 4.228448,
+          "held[0]:low": 3.771405,
+          "held[0]:recovery": 6.866191,
+          "held[0]:removal": 2.114571,
+          "held[1]:high": 4.228448,
+          "held[1]:low": 3.771405,
+          "held[1]:recovery": 6.866191,
+          "held[1]:removal": 2.114571
+        },
+        "gate": {
+          "enable:fall:hold": -0.979704,
+          "enable:fall:setup": -1.055978,
+          "enable:rise:hold": -0.948906,
+          "enable:rise:setup": -1.091049
+        },
+        "release": {
+          "held[0]:recovery": -1.133809,
+          "held[0]:removal": -0.885429,
+          "held[1]:recovery": -1.133809,
+          "held[1]:removal": -0.885429
+        }
+      }
+    },
+    "sources": {
+      "c": {
+        "column": 8,
+        "end_column": 9,
+        "line": 2
+      },
+      "clear_n": {
+        "column": 21,
+        "end_column": 28,
+        "line": 2
+      },
+      "clock": {
+        "column": 19,
+        "end_column": 25,
+        "line": 5
+      },
+      "driver": {
+        "column": 28,
+        "end_column": 29,
+        "line": 8
+      },
+      "enable": {
+        "column": 40,
+        "end_column": 46,
+        "line": 2
+      },
+      "held": {
+        "column": 13,
+        "end_column": 17,
+        "line": 7
+      }
+    }
+  },
+  "errors": {
+    "duplicate_reset": "E_BUDGET",
+    "input": "merged/board.xdlt:6:5: E_TIMING_CONFLICT: EventMeter.offer: rising(tx_clk) min 1/10ns max 201/1000ns (direct) at changed.xdlt:1:25 conflicts with rising(tx_clk) min 1/10ns max 1/5ns (direct) at merged/board.xdlt:6:5 (end column 10)",
+    "missing_port": "E_BUDGET",
+    "old_lock": "changed extension lock",
+    "old_report": "E_STALE",
+    "period": "changed.xdlt:1:25: E_TIMING_CONFLICT: EventMeter.tx_clk: 10ns (100000000Hz, rise 0ns, fall 5ns) at merged/EventMeter.xdl:3:22 conflicts with 10000001/1000000ns (1000000000000000/10000001Hz, rise 0ns, fall 10000001/2000000ns) at changed.xdlt:1:25 (parameters {}) (end column 30)",
+    "phase": "changed.xdlt:1:25: E_TIMING_CONFLICT: EventMeter.rx_clk: 20ns (50000000Hz, rise 0ns, fall 10ns) at merged/EventMeter.xdl:3:57 conflicts with 20ns (50000000Hz, rise 1ns, fall 10ns) at changed.xdlt:1:25 (parameters {}) (end column 30)",
+    "reset": "changed.xdlt:1:54: E_TIMING_TARGET: tx_rst: expected reset budget relative to rising(tx_clk) (end column 60)",
+    "target": "changed.xdlt:1:31: E_TIMING_TARGET: expected clock input EventMeter.offer, got input of type Bit at merged/EventMeter.xdl:4:8 (end column 36)",
+    "unit": "changed.xdlt:1:47: E_TIMING_UNIT: expected time unit, got MHz (end column 53)"
+  },
+  "mutations": {
+    "merged": {
+      "data": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 4,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 4,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 4,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        }
+      },
+      "no_connection": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": false,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": false,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": false,
+          "same_twelve": false
+        }
+      },
+      "output": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 2,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 2,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 2,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        }
+      },
+      "phase": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        }
+      },
+      "reset": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 6,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 6,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 6,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": false
+        }
+      },
+      "same_float": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": null,
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": true
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": null,
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": true
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 0,
+          "common": 124,
+          "new": null,
+          "observed": 124,
+          "old": null,
+          "same_six": true,
+          "same_twelve": true
+        }
+      },
+      "sub_load": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 17,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 23,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 24,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        }
+      },
+      "sub_slew": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 17,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 12,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 12,
+          "common": 124,
+          "new": "E_SDC",
+          "observed": 124,
+          "old": "E_SDC",
+          "same_six": true,
+          "same_twelve": false
+        }
+      }
+    },
+    "reviewed": {
+      "same_count": {
+        "fast_1p32V_m40C": {
+          "changed_seconds_rows": 0,
+          "common": 118,
+          "new": "E_COVERAGE",
+          "observed": 120,
+          "old": "E_COVERAGE",
+          "same_six": false,
+          "same_twelve": false
+        },
+        "slow_1p08V_125C": {
+          "changed_seconds_rows": 0,
+          "common": 118,
+          "new": "E_COVERAGE",
+          "observed": 120,
+          "old": "E_COVERAGE",
+          "same_six": false,
+          "same_twelve": false
+        },
+        "typ_1p20V_25C": {
+          "changed_seconds_rows": 0,
+          "common": 118,
+          "new": "E_COVERAGE",
+          "observed": 120,
+          "old": "E_COVERAGE",
+          "same_six": false,
+          "same_twelve": false
+        }
+      }
+    }
+  },
+  "other_tasks": {
+    "equal": {
+      "observed": 246,
+      "status": "met"
+    },
+    "generated": {
+      "observed": 12,
+      "status": "checked"
+    },
+    "single": {
+      "observed": 246,
+      "status": "met"
+    }
+  },
+  "tools": {
+    "sta": {
+      "sha256": "7b9994f6e26be12db7285c4fdfb0a8e3dbac0a65de328dd1b448005cc9b0edd8",
+      "version": "2.0.17"
+    },
+    "xdl": {
+      "sha256": "b2cb48346dbcce65fd9d3886b63a0ded92197e1046b427e0b460012a8c31f49d",
+      "version": "xdl 1.0.1"
+    },
+    "yosys": {
+      "sha256": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f",
+      "version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+    },
+    "yosys-abc": {
+      "sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a"
+    }
+  }
+}
