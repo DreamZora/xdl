@@ -1,0 +1,16 @@
+// APB transfer completion to one local read or write enable. Reset lives in the target.
+module endpoint[W: pos = 32](
+    in psel: bit, in penable: bit, in pwrite: bit,
+    in ready_in: bit, in fault: bit, in read_data: uint[W],
+    out pready: bit, out pslverr: bit, out prdata: uint[W],
+    out write_fire: bit, out read_fire: bit
+) {
+    let complete = psel & penable & ready_in
+    let success = complete & !fault
+    let reading = success & !pwrite
+    drive pready = ready_in
+    drive pslverr = complete & fault
+    drive prdata = reading ? read_data : 0
+    drive write_fire = success & pwrite
+    drive read_fire = reading
+}

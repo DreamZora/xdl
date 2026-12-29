@@ -1,0 +1,47 @@
+import io.apb
+
+// Periodic timer. Expiry uses the old period and wins over a simultaneous W1C.
+module timer_target(
+    in clk: clock, in rst: bit, in ready_in: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out timer_irq: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg enabled: bit = 0
+        reg period: uint[16] = 16
+        reg count: uint[16] = 0
+        reg done: bit = 0
+        let control = paddr == 0
+        let interval = paddr == 4
+        let status = paddr == 12
+        let readable = (pstrb == 0) & (control | interval | (paddr == 8) | status)
+        let valid_period = (pwdata != 0) & (pwdata < 65536)
+        let writable = (pstrb == 15) & (((control | status) & (pwdata < 2)) |
+                                         (interval & valid_period))
+        let zeros = paddr & 0
+        let ticks = cat(slice(zeros, 15, 0), interval ? period : count)
+        let readback = control ? (enabled ? 1 : zeros) : status ? (done ? 1 : zeros) : ticks
+        inst bus = apb.endpoint(
+            psel = psel, penable = penable, pwrite = pwrite, ready_in = ready_in,
+            fault = !(pwrite ? writable : readable), read_data = readback
+        )
+        let update = bus.write_fire
+        let run = (update & control) ? bit_at(pwdata, 0) : enabled
+        let reload = update & interval
+        let clear = update & status & bit_at(pwdata, 0)
+        let advance = count +% 1
+        let expire = enabled & (advance == period)
+
+        next enabled = run
+        next period = reload ? slice(pwdata, 15, 0) : period
+        next count = (enabled & run & !reload & !expire) ? advance : 0
+        next done = expire | (done & !clear)
+
+        drive pready = bus.pready
+        drive pslverr = bus.pslverr
+        drive prdata = bus.prdata
+        drive timer_irq = done
+    }
+}

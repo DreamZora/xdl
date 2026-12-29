@@ -1,0 +1,3 @@
+{"inputs":{"psel":1,"penable":1,"pwrite":0,"ready_in":1,"fault":0,"read_data":123},"expect":{"pready":1,"pslverr":0,"prdata":123,"write_fire":0,"read_fire":1}}
+{"inputs":{"psel":1,"penable":1,"pwrite":0,"ready_in":1,"fault":1,"read_data":123},"expect":{"pready":1,"pslverr":1,"prdata":0,"write_fire":0,"read_fire":0}}
+{"inputs":{"psel":1,"penable":1,"pwrite":0,"ready_in":0,"fault":0,"read_data":123},"expect":{"pready":0,"pslverr":0,"prdata":0,"write_fire":0,"read_fire":0}}
