@@ -118,6 +118,8 @@ def run(work, exe, name, variant, old):
     for fmt in FORMATS:
         cmd = [exe, *args, "--no-source-comments"]
         costs[fmt], sources = gate_cost(work, cmd, top, fmt, inputs, outputs)
+        ports = json.loads((work / "generic.json").read_bytes())["modules"][top]["ports"]
+        require(list(ports) == [*inputs, *outputs], (name, variant, fmt, "port order"))
         exports[fmt] = (work / ("dut."+fmt)).read_bytes()
         if variant in ("inline", "plain"):
             prior = call(work, old, *args, "--emit", fmt, "--no-source-comments")
@@ -174,7 +176,7 @@ def main():
         work = Path(tmp)
         raw = call(work, exe, SOURCE, "--emit", "signature", fails=True)
         require("E_SYNTAX" in raw, raw)
-        report["not_native"] = raw.split(str(SOURCE))[-1]
+        report["not_native"] = raw.replace(str(SOURCE), SOURCE.name)
         (work / "frame_pair.xdl").write_text(render())
         legacy = call(work, old, "frame_pair.xdl", "--emit", "signature", fails=True)
         require("E_CALL" in legacy and "$packed_width" in legacy, legacy)
@@ -185,7 +187,8 @@ def main():
         report["override"] = invalid.replace(str(HERE), ".")
         for name in ("sort", "stream4", "stream17", "mixed"):
             result = report[name] = {}
-            variants = ["generic"] if name == "mixed" else ["inline", "plain", "query", "derived", "generic"]
+            variants = ["generic"] if name == "mixed" else [
+                "inline", "plain", "query", "derived", "generic"]
             for variant in variants:
                 out, sig, exports = run(work, exe, name, variant, old)
                 if variant == "inline":
@@ -196,6 +199,8 @@ def main():
                 if name != "mixed" and variant in ("query", "derived", "generic"):
                     require(sig == expected and exports == plain, (name, variant, "different outputs"))
                 result[variant] = out
+            if name != "mixed":
+                require(all(r["costs"] == result["inline"]["costs"] for r in result.values()), name)
             _, req, *_ = prepare(work, name, "generic")
             result["faults"] = check_edits(work, exe, name, req)
             if name == "mixed":

@@ -31,7 +31,8 @@ def specialize(source, actual=None, *, prune=True):
     if actual is None:
         actual = header["default"]
     if header["default"] not in names or actual not in names:
-        raise ValueError("E_TYPE_BIND: default and argument must both name a local data declaration")
+        raise ValueError(f"E_TYPE_BIND at line 1: expected one of {', '.join(names)}, "
+                         f"got default {header['default']!r} and argument {actual!r}")
 
     specs = [(i, m) for i, line in enumerate(lines) if (m := CONSTRUCTOR.fullmatch(line))]
     if len(specs) != 1:
@@ -90,4 +91,8 @@ def render(actual=None):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("layout", nargs="?")
-    print(render(cli.parse_args().layout), end="")
+    args = cli.parse_args()
+    try:
+        print(render(args.layout), end="")
+    except ValueError as error:
+        cli.error(f"{SOURCE.name}: {error}")
