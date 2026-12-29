@@ -35,7 +35,7 @@
 
 九次故障的首差位置在上述各条路径一致。第 1 组输入就抓到乘数行对调。末列错误回到首列时，两种形状分别在第 7、9 组暴露；越界列别名在第 37、36 组暴露。准入字段偏移加一在第 5 拍沿后把 5 读成 2。把上限从 10 放宽到 12，在第 98 拍沿前错误提交。忽略加载优先级则在第 3 拍沿后错误拉高提交信号。直接读取函数返回记录的字段仍会报 `E_SYNTAX`，定位在 `Trial.xdl:26:58` 和 `Admission.xdl:34:54` 的点号，提示先用 `let` 绑定。详见[逐项记录](../experiments/stage95/clients/results.json)。
 
-[预登记](../experiments/stage95/clients/README.md)为 `d05ec18d`，原始阵列 `4a5e4b75`，组件 `890cf455`，两份调用 `4a09f186`。从仓库根使用 Python 3.10+、Icarus 12.0 和 Yosys 0.52。默认比较冻结的实验根；传入 `--library-root` 时核对实际绑定位置。三种组件配置均超出冻结版的验证标记，编译提示后继续执行。
+[预登记](../experiments/stage95/clients/README.md)为 `d05ec18d`，原始阵列 `4a5e4b75`，组件 `890cf455`，两份调用 `4a09f186`。从仓库根使用 Python 3.10+、Icarus 12.0 和 Yosys 0.52。本表对应冻结的实验根，传入 `--library-root` 时须使用同一实现。正式库改为并行判断高位，[收录版复测](stage-95.md#实际调用和独立复验)单列单元变化。三种组件配置均超出冻结版的验证标记，编译提示后继续执行。
 
 ```sh
 cargo build --release --locked --bin xdl

@@ -1,0 +1,353 @@
+{
+  "admission": {
+    "component": {
+      "gates": {
+        "combinational": 141,
+        "depth": 14,
+        "flops": 64
+      },
+      "rtlil": {
+        "combinational": 143,
+        "depth": 14,
+        "flops": 64
+      },
+      "sv": {
+        "combinational": 143,
+        "depth": 14,
+        "flops": 64
+      },
+      "v": {
+        "combinational": 143,
+        "depth": 14,
+        "flops": 64
+      }
+    },
+    "explicit": {
+      "gates": {
+        "combinational": 147,
+        "depth": 14,
+        "flops": 64
+      },
+      "rtlil": {
+        "combinational": 149,
+        "depth": 14,
+        "flops": 64
+      },
+      "sv": {
+        "combinational": 149,
+        "depth": 14,
+        "flops": 64
+      },
+      "v": {
+        "combinational": 149,
+        "depth": 14,
+        "flops": 64
+      }
+    }
+  },
+  "array0": {
+    "aligned": {
+      "gates": {
+        "combinational": 1181,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1594,
+        "depth": 19,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1589,
+        "depth": 19,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1587,
+        "depth": 19,
+        "flops": 0
+      }
+    },
+    "dense": {
+      "gates": {
+        "combinational": 1523,
+        "depth": 16,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1958,
+        "depth": 22,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1949,
+        "depth": 22,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1961,
+        "depth": 23,
+        "flops": 0
+      }
+    },
+    "original": {
+      "gates": {
+        "combinational": 1248,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      }
+    },
+    "record": {
+      "gates": {
+        "combinational": 1248,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1650,
+        "depth": 19,
+        "flops": 0
+      }
+    }
+  },
+  "array1": {
+    "aligned": {
+      "gates": {
+        "combinational": 1125,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1540,
+        "depth": 20,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1527,
+        "depth": 20,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1527,
+        "depth": 20,
+        "flops": 0
+      }
+    },
+    "dense": {
+      "gates": {
+        "combinational": 1421,
+        "depth": 16,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1824,
+        "depth": 22,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1843,
+        "depth": 23,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1829,
+        "depth": 22,
+        "flops": 0
+      }
+    },
+    "original": {
+      "gates": {
+        "combinational": 1179,
+        "depth": 14,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      }
+    },
+    "record": {
+      "gates": {
+        "combinational": 1179,
+        "depth": 14,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 1553,
+        "depth": 20,
+        "flops": 0
+      }
+    }
+  },
+  "loom": {
+    "area": {
+      "gates": {
+        "combinational": 98,
+        "depth": 8,
+        "flops": 30
+      },
+      "rtlil": {
+        "combinational": 98,
+        "depth": 8,
+        "flops": 30
+      },
+      "sv": {
+        "combinational": 98,
+        "depth": 8,
+        "flops": 30
+      },
+      "v": {
+        "combinational": 98,
+        "depth": 8,
+        "flops": 30
+      }
+    },
+    "nodes": 143
+  },
+  "reader_128": {
+    "area": {
+      "gates": {
+        "combinational": 456,
+        "depth": 12,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 456,
+        "depth": 12,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 456,
+        "depth": 12,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 456,
+        "depth": 12,
+        "flops": 0
+      }
+    },
+    "nodes": 158
+  },
+  "reader_17": {
+    "area": {
+      "gates": {
+        "combinational": 110,
+        "depth": 15,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 111,
+        "depth": 14,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 111,
+        "depth": 14,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 111,
+        "depth": 14,
+        "flops": 0
+      }
+    },
+    "nodes": 119
+  },
+  "reader_5": {
+    "area": {
+      "gates": {
+        "combinational": 71,
+        "depth": 16,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 70,
+        "depth": 14,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 70,
+        "depth": 14,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 70,
+        "depth": 14,
+        "flops": 0
+      }
+    },
+    "nodes": 71
+  },
+  "reader_67": {
+    "area": {
+      "gates": {
+        "combinational": 275,
+        "depth": 13,
+        "flops": 0
+      },
+      "rtlil": {
+        "combinational": 275,
+        "depth": 13,
+        "flops": 0
+      },
+      "sv": {
+        "combinational": 275,
+        "depth": 13,
+        "flops": 0
+      },
+      "v": {
+        "combinational": 275,
+        "depth": 13,
+        "flops": 0
+      }
+    },
+    "nodes": 151
+  }
+}

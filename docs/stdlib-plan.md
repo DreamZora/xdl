@@ -6,19 +6,17 @@
 
 ## 当前收录范围
 
-正式根 [stdlib](../stdlib/README.md) 有 4 个库键、6 个组件。[第 92 阶段](stage-92.md)加入有符号舍入、逐位选择和使能延迟。开发版现名分别为 `round_even`、`mask_merge`、`delay`，见[组件改名表](../stdlib/README.md#组件改名与迁移)。开发版按[第 91 阶段的参数规则](stage-91-parameters.md)接受结构上合法的位宽，每个组件声明覆盖点，范围外只提示。组件作者用 `where` 表示必须满足的关系，用可选的 `@verified` 记录验证覆盖，附实测证据。已发布的 1.0.1 仍按旧范围检查。
+开发版[标准库](../stdlib/README.md)现有 **5 个库键、13 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。三项私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
 
-[实验根](../experiments/stdlib/README.md)需显式传入。按[逐项盘点](stage-91-library.md)归并后有 45 个逻辑组件，当时 42 个为实验独有。第 92 阶段后有 6 个与正式组件职责对应，余 39 个为实验独有。实验根沿用历史名称，不得把试用文件当成正式实现。两个目录没有自动回退关系。需要多个字宽操作时先核对进位、掩码未知值及使能对齐，详见[实际调用](stage-92-integration.md)。流控与队列另核[空槽可见值、组合路径](stage-91-flow.md)和[调用层成本](stage-91-projects.md)。
+用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[独立交付验收](stage-103-delivery.md)在无 Python 的环境用五组调用例覆盖所有公开组件。
 
-[实验版 F54 修复](f54-fix.md)已核对部分未知下标下的可确定有效位和四种输出的综合成本，不自动扩大收录范围。
+[原实验根](../experiments/stdlib/README.md)按[第 91 阶段口径](stage-91-library.md)有 45 个不同职责。第 92 阶段后有 39 个实验独有，其中 4 个通过[缓冲验收](stage-93-flow.md)，另 2 个通过[选字与译码验收](stage-97-components.md)。其余 33 个的替代写法、保留原因和成本分组列在下方。按任意位偏移读取的 `select_range` 没有写回口，单独计入，不抵消 `window` 的写回需求。
 
 ## 第 93 至 97 阶段的组件清单
 
-按[路线图](roadmap.md)先做流控与队列，其余组可独立准备调用者和反例。对照基线固定为 `728c782b`。现行 `stored`、`extend`、`narrow`、`round_even`、`mask_merge`、`delay` 逐项保留端口、参数域、声明覆盖外的合法参数、组合调用及升级回退回归。
+下表是与 `728c782b` 比较的原始清单。[35 项小写试用根](../experiments/stage97/components/lib/trial/)使用 `trial.*` 键，显式指定 `--library-root experiments/stage97/components/lib`。历史 `XSkid` 等名称只按旧修订重放。现行公开入口以[正式目录](../stdlib/README.md)为准。
 
-**统一用小写 `snake_case`。** 库键各段、库声明、组件与实现文件同一风格。名称表达硬件职责，不加语言前缀。下表给出 39 项拟用名，按[实验目录](../experiments/stdlib/catalog.toml)的公开职责去重。查询历史实验时，`cut_ready` 对应 `XCutReady`，其余同理。`event_bridge` 和 `async_fifo` 为保留字，`XEventBridge` 与 `XAsyncFifo` 分别拟用 `event_sync` 和 `async_queue`。清单中的拟用名尚不可从正式根导入。
-
-| 次序与用途 | 组件拟用名 | 调用者和最易漏掉的区别 |
+| 次序与用途 | 对照组件 | 调用者和最易漏掉的区别 |
 | --- | --- | --- |
 | 93　缓冲和队列 | `skid`、`cut_ready`、`fifo`、`sync_fifo` | UART 和变长输出。与 `stored`、原生队列及手写版分开比较。查空槽直通、切断就绪路径、同步读延迟、满槽替换、无效载荷与复位 |
 | 97　选择与编码 | `first_one`、`binary_to_gray`、`gray_to_binary`、`one_hot_decode`、`one_hot_encode`、`mux`、`pop_count`、`zero_count`、`reduce` | 中断选择和阵列选列。查零输入、多位命中、非二次幂、部分未知下标、有效位与选择树深度 |
@@ -29,17 +27,17 @@
 | 97　存储 | `bank_split`、`masked_read_old`、`masked_read_new` | 行缓冲和共享存储。查银行冲突、掩码旧值与新值、读口保持、额外复制、物理 RAM 推断 |
 | 97　跨域 | `level_sync`、`event_sync`、`async_queue`、`reset_ready` | 采集与双域整机。对照原生跨域结构，查稳定电平、停钟、同时沿、启动等待、单侧复位与在途项，保留同步约束 |
 
-首批先复现[同引脚缓冲](stage-91-flow.md)的时序差异和 [UART 换队列](stage-91-projects.md)的调用成本。总单元从 112 增至 123，其中触发器从 33 增至 36。相同实现的不同导入名只算一次。为 `stored`、`skid` 和 `cut_ready` 各写一份逐拍选型示例，不能按端口相同自动替换。`mux` 与 `one_hot_decode` 的[独立任务](language-feedback.md#f54-下标部分未知时的有效位)保持封存，符合条件的下一版冻结后再开。
+### 如何从清单选到可用实现
 
-**补齐目录外需求。** 用实际调用检查缺项。优先做宽度转换与串并转换、可变路数的优先和轮询仲裁、分发与汇聚、交叉选择、加法树和带停顿的流水组合。再核对比较与饱和运算、双端口存储封装和复位释放。现有模块、表达式或原生端口足够时交付组合示例和成本证据。缺少可复用接口时在 `experiments/` 提交普通 XDL 实现。双口冲突、排空条件和额外状态必须显式。
-
-**协议生态单独交付。** 从既有 [AXI4-Lite](stage-r4a.md)、[AHB-Lite](stage-r5.md) 和 [APB](stage-r4c.md) 工程提取可选的端点、适配器与协议检查。先验证各自支持的子集，用至少两个独立消费者做显式导入、错误响应、背压、复位、互操作和版本切换。完整协议另列缺项，不把简化子集算作完整兼容。工具检查和器件映射分别交给可选工具与扩展包。
-
-**验收账目。** 按[收录步骤](#从样例到标准库)为每项给出调用前后对照、四轮证据、代码位置及结论。正式收录的同步交付文档、正反例、参数范围和迁移测试。其余逐项说明由现有机制覆盖、归入可选库、保留实验或撤回的理由。另报尚无可用方案的需求和阻碍。以独立调用方能完成的任务统计覆盖，不能用组件个数充当达标率。
+- **缓冲。** [11 拍选型例](../experiments/stage93/flow/compare_slots.xdl)区分直通、背压反传与空载。UART 的两槽队列从 123 个单元、36 位触发器恢复到手写的 112 和 33。需要切断 ready 路径须接受满槽弹出同拍不能换入，不能仅按端口替换。
+- **位段。** 整字编号选 `coding.mux`，使能选 `coding.one_hot_decode`。F54 的保留题已在 `285609ab` 冻结后打开。任意位偏移用 `bit_ops.select_range`。需要写回或旋转见[算术与位段](stage-97-components-arithmetic.md)。`window` 和 `rotate` 已修复部分未知偏移的有效性，仍在试用。
+- **控制、存储与跨域。** 见[编码](stage-97-components.md)、[控制和流控](stage-97-components-state.md)、[存储与同步](stage-97-components-domain.md)。普通表达式与原生队列能覆盖的场景不重复要求库依赖。工程调用要另查组合链、初值、冲突和在途项归属。
+- **清单外需求。** [位宽转换、串并转换、分发、汇聚、仲裁与双口](stage-97-additions.md)新增五个试用组件，另有[归约树、互连、可停顿流水](stage-96.md)的普通 XDL 组合。先分清位序、部分尾字、读写冲突和额外状态。试用项未取得独立迁移和修改的完整依据。
+- **可选协议。** [三种协议子集](stage-97-protocols.md)各有两个消费者，另有 AXI 到两个 APB 目标的互操作。显式传入库路径。协议子集及其验证脚本不进入语言核心或正式标准库。
 
 ## 早期验证记录
 
-[XMux 与 XOneHotDecode 的首轮评估](stage-80select.md)发现下标含未知位时可能损失有效位精度。两项仍试用。[F54](language-feedback.md#f54-下标部分未知时的有效位) 的[单根候选](stage-80direct.md)保留原导入键，在 87 档验证普通 XDL 实现。保留工程的有效位只做过事后补测。新任务已封存，尚未打开。另见 [F55](language-feedback.md#f55-共享模块的私有依赖遗漏) 对第二个导出键的修复和每个目录分别实例化的验收。
+[XMux 与 XOneHotDecode 的首轮评估](stage-80select.md)发现下标含未知位时可能损失有效位精度。两项仍试用。[F54](language-feedback.md#f54-下标部分未知时的有效位) 的[单根候选](stage-80direct.md)保留原导入键，在 87 档验证普通 XDL 实现。保留工程的有效位只做过事后补测。封存的新任务在[第 97 阶段](stage-97-components.md)完成。另见 [F55](language-feedback.md#f55-共享模块的私有依赖遗漏) 对第二个导出键的修复和每个目录分别实例化的验收。
 
 [第 80 阶段](stage-80.md)新增四个全已知输入的兼容参数点，已用[第二候选的实际程序与标准库](stage-83mig.md)重验。当时验证的 XExtend (W,E) 为 (8,3)、(16,3)，XNarrow (W,N) 为 (9,8)、(13,8)。该阶段的默认参数均在新增范围之外，1.0.1 已调整默认值。
 
