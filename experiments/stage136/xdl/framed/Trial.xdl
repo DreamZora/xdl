@@ -1,0 +1,81 @@
+module Trial(
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in va: bit @src, in a_data: uint[8] @src,
+    in a_tag: uint[6] @src, in a_error: bit @src, in a_last: bit @src,
+    in vb: bit @src, in b_data: uint[8] @src,
+    in b_tag: uint[6] @src, in b_error: bit @src, in b_last: bit @src,
+    in stop: bit @src, out ra: bit @src, out rb: bit @src,
+    in take: bit @dst, out valid: bit @dst, out data: uint[8] @dst,
+    out tag: uint[6] @dst, out error: bit @dst, out last: bit @dst
+) {
+    struct Item { data: uint[8], tag: uint[6], error: bit, last: bit }
+
+    // A single FIFO word carries exactly one Item.
+    array Frame[1]: Item
+    array Pair[2]: Item
+
+    domain src = rising(clk_src) reset async_sync low(rst_n)
+    domain dst = rising(clk_dst) reset async_sync low(rst_n)
+    channel link: async_fifo[$packed_width(Frame), 2] from src to dst
+
+    sync src {
+        reg cache: Pair = Pair(0)
+        reg has_a: bit = 0
+        reg has_b: bit = 0
+        reg prefer_b: bit = 0
+        reg stage: Frame = Frame(0)
+        reg occupied: bit = 0
+
+        let a = cache[0]
+        let b = cache[1]
+        let item_a = Item(data = a_data, tag = a_tag, error = a_error, last = a_last)
+        let item_b = Item(data = b_data, tag = b_tag, error = b_error, last = b_last)
+        let offered = has_a | has_b
+        let pick_b = has_b & (prefer_b | !has_a)
+        let selected = pick_b ? b : a
+        let load = offered & !stop & (!occupied | link.ready)
+        let ready_a = !has_a | (load & !pick_b)
+        let ready_b = !has_b | (load & pick_b)
+        send link(occupied, pack(stage))
+
+        next has_a = ready_a ? va : has_a
+        next has_b = ready_b ? vb : has_b
+        next cache = array_of(Pair, (ready_a & va) ? item_a : a,
+                                    (ready_b & vb) ? item_b : b)
+        // Keep a stalled grant even if the other input fills in the meantime.
+        next prefer_b = offered ? (load ? !pick_b : pick_b) : prefer_b
+        next occupied = load | (occupied & !link.ready)
+        next stage = load ? array_of(Frame, selected) : stage
+        drive ra = ready_a
+        drive rb = ready_b
+    }
+
+    sync dst {
+        reg store: Pair = Pair(0)
+        reg nonempty: bit = 0
+        reg full: bit = 0
+
+        let front = store[0]
+        let rear = store[1]
+        let frame = Frame(link.data)
+        let incoming = frame[0]
+        let pop = nonempty & take
+        let ready = !full | pop
+        let push = link.valid & ready
+        // If an old item remains, it owns the front after this edge.
+        let retained = full | (nonempty & !pop)
+        let append = push & retained
+        accept link(ready)
+
+        next nonempty = retained | push
+        next full = (full & !pop) | append
+        next store = array_of(Pair,
+            (full & pop) ? rear : ((push & !retained) ? incoming : front),
+            append ? incoming : rear)
+        drive valid = nonempty
+        drive data = nonempty ? front.data : 0
+        drive tag = nonempty ? front.tag : 0
+        drive error = nonempty ? front.error : 0
+        drive last = nonempty ? front.last : 0
+    }
+}
