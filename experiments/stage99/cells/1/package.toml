@@ -1,0 +1,25 @@
+schema = 1
+name = "panel.cells"
+version = "1.0.0"
+
+[files]
+index = "flags.xdl"
+logic = "alarm.xdl"
+model = "alarm_v1.v"
+
+[libraries]
+flags = "index"
+
+[bindings.alarm]
+logical = "panel.cells.flags.alarm"
+device = "panel"
+cell = "alarm_v1"
+model = "model"
+parameters = {}
+inputs = { primary = 1, secondary = 1 }
+outputs = { fault = 1 }
+latency = 0
+state_bits = 0
+behavior = { kind = "combinational", dependencies = { fault = ["primary", "secondary"] } }
+input_pins = { A = "primary", B = "secondary" }
+output_pins = { Y = "fault" }

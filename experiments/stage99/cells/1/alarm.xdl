@@ -1,0 +1,3 @@
+module alarm(in primary: bit, in secondary: bit, out fault: bit) {
+    drive fault = primary & secondary
+}

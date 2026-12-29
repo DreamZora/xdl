@@ -1,0 +1,4 @@
+module convert(in raw: uint[8], in delta: uint[8], out result: uint[8]) {
+    inst shift_value = adjust(raw = raw, delta = delta)
+    drive result = shift_value.result
+}

@@ -1,0 +1,30 @@
+import sensor.scaling
+import io.apb
+import panel.cells.flags
+
+// One APB byte register for a shared trim; address selects a ROM word on reads.
+module calibrator(
+    in clk: clock, in rst: bit, in psel: bit, in penable: bit, in pwrite: bit,
+    in paddr: uint[2], in pwdata: uint[8], in ready_in: bit,
+    in too_hot: bit, in low_supply: bit,
+    out pready: bit, out pslverr: bit, out prdata: uint[8], out offset: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg trim: uint[8] = 0
+        rom levels: uint[8] depth 4 init LEVELS
+        port base = read_now(levels, paddr)
+
+        inst gate = flags.alarm(primary = too_hot, secondary = low_supply)
+        inst scaled = scaling.convert(raw = base, delta = trim)
+        inst bus = apb.endpoint[W = 8](
+            psel = psel, penable = penable, pwrite = pwrite, ready_in = ready_in,
+            fault = gate.fault, read_data = scaled.result
+        )
+
+        next trim = bus.write_fire ? pwdata : trim
+        drive pready = bus.pready
+        drive pslverr = bus.pslverr
+        drive prdata = bus.prdata
+        drive offset = trim
+    }
+}
