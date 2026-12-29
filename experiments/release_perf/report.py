@@ -12,7 +12,7 @@ from ..stage86reuse import CPUS, EDITS
 from ..stage86reuse.report import audit as audit_edits
 from ..stage87mixed import LENGTHS
 from ..stage87mixed.report import LONG, audit as audit_mixed
-from . import BASE, HERE, verify_engines
+from . import BASE, HERE, PINNED, verify_engines
 from .delivery import verify as verify_delivery
 
 
@@ -75,9 +75,7 @@ def replay(data, ids, after):
 def review(root):
     manifest = read(root / "manifest.json")
     ids = manifest["programs"]
-    require(ids.keys() == {"base", "repeat", "fast", "llvm"} and ids["base"] == ids["repeat"] == BASE
-            and len(set(ids.values())) == 3 and all(len(bytes.fromhex(k)) == 32 for k in ids.values()),
-            "programs")
+    require(ids == PINNED, "programs")
     expected = ("control.json.gz", "edits.json.gz", "mixed.json.gz", "delivery.json.gz")
     require({k: digest(root / k) for k in expected} == manifest["files"], "sample identity")
     control = read(root / expected[0])

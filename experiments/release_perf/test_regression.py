@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 
 from ..stage83legacy import read
-from . import BASE
+from . import BASE, HERE, PINNED, verify_engines
 from .delivery import REFERENCE, STEPS, verify
 from .report import throughput
 
@@ -19,6 +19,18 @@ def one_delivery():
 
 
 class Integrity(unittest.TestCase):
+    def test_orc_rejection_and_recovery_are_not_successful_jit(self):
+        capture = read(HERE / "results/control.json.gz")
+        self.assertEqual(capture["programs"], PINNED)
+        data = capture["engines"]
+        self.assertEqual(verify_engines(data), 229)
+        data["narrow"]["llvm"]["long"] = data["narrow"]["fast"]["long"]
+        with self.assertRaisesRegex(ValueError, "wrong engine"):
+            verify_engines(data)
+        data["limits"]["llvm"]["retry"] = False
+        with self.assertRaisesRegex(ValueError, "boundaries"):
+            verify_engines(data)
+
     def test_delivery_clock_sum_but_peak_max(self):
         sample = one_delivery()
         self.assertEqual(verify(sample, BASE)["n4b"], dict(wall_ns=75, peak_kib=36))

@@ -15,6 +15,9 @@ from ..stage87mixed.checks import fingerprints, sequence
 
 HERE = Path(__file__).resolve().parent
 BASE = read(FINAL)["programs"]["B"]
+PINNED = dict(base=BASE, repeat=BASE,
+              fast="c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+              llvm="9c78efc513818c678b00ca9d4669b882a0350ceab9f960ee01a8ecda3c395719")
 ENGINES = {"pipe": "orc", "alu": "orc", "narrow": "orc", "mixed": "reject",
            "event": "interpreter", "held": "interpreter"}
 
@@ -25,8 +28,7 @@ def programs(base, release, llvm):
 
 def identity(tools):
     hashes = {k: digest(v) for k, v in tools.items()}
-    require(hashes["base"] == hashes["repeat"] == BASE and len(set(hashes.values())) == 3,
-            "wrong or identical programs")
+    require(hashes == PINNED, "unexpected compiler build")
     for name, path in tools.items():
         version = "1.0.0-rc.2" if name in ("base", "repeat") else "1.0.0"
         require(subprocess.check_output([path, "--version"]) == f"xdl {version}\n".encode(),
