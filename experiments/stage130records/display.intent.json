@@ -1,0 +1,6 @@
+{
+  "top": "display",
+  "checks": {
+    "display.stage.value": ["input", 8, "mem.q"]
+  }
+}

@@ -44,12 +44,12 @@ def isolated_run(root, compiler, *, runtime=RUNTIME):
     prefix += ["--ro-bind", compiler, "/xdl", "--ro-bind", root, "/project",
                "--chdir", "/project", "/xdl"]
 
-    def run(*args, data=b"", error=None, status=0):
+    def run(*args, data=b"", error=None, status=0, empty_stdout=False):
         result = subprocess.run([*prefix, *args], input=data, capture_output=True, timeout=60)
         if error is not None:
             if result.returncode != 1 or error.encode() not in result.stderr or result.stdout:
                 raise ValueError((args, result))
-        elif result.returncode != status or result.stderr or not result.stdout:
+        elif result.returncode != status or result.stderr or (not result.stdout) != empty_stdout:
             raise ValueError((args, result.returncode, result.stderr[:500]))
         return result.stdout
 
