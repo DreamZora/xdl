@@ -1,0 +1,33 @@
+module plot[
+    X: pos = 14, Y: pos = 16, PITCH: pos = 3, MODE: pos = 2,
+    const X_LAST = last_index(X - 1, PITCH, with_end(MODE)),
+    const Y_LAST = last_index(Y - 1, PITCH, with_end(MODE)),
+    const XW = $uint_bits(X_LAST),
+    const YW = $uint_bits(Y_LAST)
+](
+    in clk: clock, in rst: reset,
+    in col: uint[XW], in row: uint[YW],
+    out stamp: uint[$packed_width(Point)]
+) where MODE <= 2 {
+    const fn with_end(mode: pos) -> bool {
+        return mode == 2
+    }
+    const fn last_index(distance: nat, pitch: pos, extra: bool) -> nat {
+        return extra ? $ceil_div(distance, pitch) : $floor_div(distance, pitch)
+    }
+    const fn multiple(last: nat) -> bool {
+        return last > 0
+    }
+    struct Point { valid: bit, reverse: bit, y: uint[YW], x: uint[XW] }
+    sync rising(clk) reset high(rst) {
+        reg held: Point = Point(valid = 0, reverse = 0, y = 0, x = 0)
+        let ok = (col <= X_LAST) & (row <= Y_LAST)
+        if multiple(Y_LAST) {
+            let back = ok & bit_at(row, 0)
+        } else {
+            let back: bit = 0
+        }
+        next held = Point(valid = ok, reverse = back, y = row, x = col)
+        drive stamp = pack(held)
+    }
+}
