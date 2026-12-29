@@ -1,12 +1,12 @@
 # 工程反馈逐项处理结果
 
-[F61](language-feedback.md#f61-直接网表的核验选项与追踪行错误) 已在 [88f 隔离程序](stage-88guard.md)修复，保留原库级误接受与 32 个生成异常的对照。[F60](language-feedback.md#f60-首次请求时间包含进程启动余量) 仍开放。87f 长重放均达标，首次冷建 P95 有一项超线。[单独复测](stage-87g.md)未重现，下一轮回到长短交错任务。
+[F61](language-feedback.md#f61-直接网表的核验选项与追踪行错误) 在[隔离程序](stage-88guard.md)定位后已合入开发版。见[实际程序复验](hardware-validation.md)。[F60](language-feedback.md#f60-首次请求时间包含进程启动余量) 仍开放。87f 长重放均达标，首次冷建 P95 有一项超线。[单独复测](stage-87g.md)未重现，下一轮回到长短交错任务。
 
-[F59](language-feedback.md#f59-首错前的重复快照检查) 在 [86f](stage-86f.md) 的首错时间已回到同版波动内。24 项有效修改均过线。另验[长会话](stage-87long.md)和[多包未保存编辑](stage-86editor.md)，未替换默认实现。
+[F59](language-feedback.md#f59-首错前的重复快照检查) 的[当前程序复验](development-validation.md#编辑到正确结果)通过，24 项有效修改省时 11.56%～16.56%，两套工程的首次报错均无回退。
 
-[F52](language-feedback.md#f52-仿真与编译进程峰值被启动器放大) 的[四格式交付峰值](stage-88d.md)降低 42.39%～43.46%。[88e](stage-88e.md) 相对 88d 再降 55.55%～58.66%。对 88d 的[双 RTL 复测](stage-88repeat.md)仍有一项未能证明耗时等效。
+[F52](language-feedback.md#f52-仿真与编译进程峰值被启动器放大) 按[独立进程复测](delivery-validation.md)确认三套工程完整四格式交付的峰值比 RC2 低 74.50%～76.66%。计时和峰值分开判定。
 
-[F58](language-feedback.md#f58-重复请求保存整张库绑定表) 记录大清单在重复构建时的内存回退。去掉额外复制后，五档清单的 25 项峰值通过。[F57](language-feedback.md#f57-组合依赖摘要在特化换代时的峰值) 的[受限复用](stage-86d.md)已通过 15 项宽图、24 项有效修改和[失败恢复](stage-86rollback.md)。这两项是隔离实现，原候选未变。
+[F58](language-feedback.md#f58-重复请求保存整张库绑定表) 与 [F57](language-feedback.md#f57-组合依赖摘要在特化换代时的峰值) 已合入开发版。分别核对[五档换表](replay-validation.md)、[宽图和失败恢复](project-validation.md)。RC2 原包不变。
 
 [F56](language-feedback.md#f56-常驻工程遍历延迟释放) 已在开发工具移除自引用遍历闭包。[长时序列](stage-90d.md)定位原因，[开发版复测](stage-90active.md)确认两窗私有页增长均低于复核线。
 
