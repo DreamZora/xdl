@@ -1,0 +1,22 @@
+module meter[W: pos = 5](
+    in clk: clock, in rst: bit, sink feed: Sample, source view: Sample
+) {
+    interface Sample {
+        out valid: bit, out label: uint[3], out value: sint[W],
+        out bias: sint[W], in ready: bit, in alarm: bit
+    }
+    sync rising(clk) reset high(rst) {
+        inst first = row[W = W](clk = clk, rst = rst,
+            a.valid = feed.valid, a.label = feed.label, a.value = feed.value,
+            a.bias = feed.bias, b.ready = last.a.ready, b.alarm = last.a.alarm)
+        inst last = row[W = W](clk = clk, rst = rst,
+            a.valid = first.b.valid, a.label = first.b.label, a.value = first.b.value,
+            a.bias = first.b.bias, b.ready = view.ready, b.alarm = view.alarm)
+        drive feed.ready = first.a.ready
+        drive feed.alarm = first.a.alarm
+        drive view.valid = last.b.valid
+        drive view.label = last.b.label
+        drive view.value = last.b.value
+        drive view.bias = last.b.bias
+    }
+}

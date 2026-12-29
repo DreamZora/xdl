@@ -1,0 +1,15 @@
+module meter[W: pos = 5](
+    in clk: clock, in rst: bit, sink feed: Sample, source view: Sample
+) {
+    interface Sample {
+        out valid: bit, out label: uint[3], out value: sint[W],
+        out bias: sint[W], in ready: bit, in alarm: bit
+    }
+    sync rising(clk) reset high(rst) {
+        inst first = row[W = W](clk = clk, rst = rst)
+        inst last = row[W = W](clk = clk, rst = rst)
+        connect feed -> first.a
+        connect first.b -> last.a
+        connect last.b -> view
+    }
+}

@@ -1,0 +1,27 @@
+// One elastic stage. The reverse alarm is independent of the ready path.
+module row[W: pos = 5](
+    in clk: clock, in rst: bit, sink a: Record, source b: Record
+) {
+    interface Record {
+        in alarm: bit, out value: sint[W], out label: uint[3],
+        in ready: bit, out bias: sint[W], out valid: bit
+    }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg value: sint[W] = 0
+        reg bias: sint[W] = 0
+        reg label: uint[3] = 0
+        let open_slot = !full | b.ready
+        let push = open_slot & a.valid
+        next full = open_slot ? a.valid : full
+        next value = push ? a.value : value
+        next bias = push ? a.bias : bias
+        next label = push ? a.label : label
+        drive a.ready = open_slot
+        drive a.alarm = b.alarm
+        drive b.valid = full
+        drive b.label = full ? label : 0
+        drive b.bias = full ? bias : 0
+        drive b.value = full ? value : 0
+    }
+}

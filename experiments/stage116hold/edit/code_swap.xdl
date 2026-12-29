@@ -1,0 +1,11 @@
+module code_swap(sink a: Parcel, source b: Parcel) {
+    interface Parcel {
+        in reject: bit, out code: uint[4], out valid: bit,
+        in ack: bit, out marker: bit
+    }
+    drive b.code = cat(slice(a.code, 1, 0), slice(a.code, 3, 2))
+    drive b.valid = a.valid
+    drive b.marker = a.marker
+    drive a.reject = b.reject
+    drive a.ack = b.ack
+}

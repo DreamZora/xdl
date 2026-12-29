@@ -1,0 +1,13 @@
+module router(
+    sink red: Ticket, sink blue: Ticket,
+    source main: Ticket, source spare: Ticket
+) {
+    interface Ticket {
+        out valid: bit, out marker: bit, in ack: bit,
+        out code: uint[4], in reject: bit
+    }
+    inst swapper = code_swap()
+    connect blue -> main
+    connect red -> swapper.a
+    connect swapper.b -> spare
+}

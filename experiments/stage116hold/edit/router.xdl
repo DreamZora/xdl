@@ -1,0 +1,19 @@
+module router(
+    sink red: Ticket, sink blue: Ticket,
+    source main: Ticket, source spare: Ticket
+) {
+    interface Ticket {
+        out valid: bit, out marker: bit, in ack: bit,
+        out code: uint[4], in reject: bit
+    }
+    drive main.code = red.code
+    drive main.valid = red.valid
+    drive main.marker = red.marker
+    drive red.ack = main.ack
+    drive red.reject = main.reject
+    drive spare.code = blue.code
+    drive spare.valid = blue.valid
+    drive spare.marker = blue.marker
+    drive blue.ack = spare.ack
+    drive blue.reject = spare.reject
+}
