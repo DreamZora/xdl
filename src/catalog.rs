@@ -494,7 +494,10 @@ fn describe(member: &str, entry: &Export<'_>, sig: &Value) -> String {
                 let path = sig["interface_pins"][name]["path"].as_str().unwrap_or(name);
                 write!(text, "  {path}: {}", layout["name"].as_str().unwrap()).unwrap();
                 if let Some(shape) = layout.get("shape") {
-                    write!(text, "{shape}: {}", layout["element"].as_str().unwrap()).unwrap();
+                    let element = layout["element_layout"]["name"]
+                        .as_str()
+                        .unwrap_or_else(|| layout["element"].as_str().unwrap());
+                    write!(text, "{shape}: {element}").unwrap();
                 }
             }
             text.push('\n');

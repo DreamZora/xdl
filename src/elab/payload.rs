@@ -153,6 +153,24 @@ fn substitute(layout: &SharedLayout, actuals: &Payloads) -> Option<SharedLayout>
             }
             return (!matches!(actual.body, LayoutBody::Word(_))).then(|| actual.clone());
         }
+        LayoutBody::Array {
+            shape,
+            element,
+            nested: Some(inner),
+        } => {
+            let nested = substitute(inner, actuals);
+            if nested
+                .as_ref()
+                .is_some_and(|n| SharedLayout::ptr_eq(n, inner))
+            {
+                return Some(layout.clone());
+            }
+            LayoutBody::Array {
+                shape: shape.clone(),
+                element: *element,
+                nested,
+            }
+        }
         LayoutBody::Struct(fields) => {
             let mut updated = None;
             for (i, field) in fields.iter().enumerate() {

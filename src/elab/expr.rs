@@ -456,11 +456,21 @@ impl Builder {
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             (syntax::ARRAY_READ, [source, indices @ ..]) => {
-                self.array_access(source, indices, false, at)?
+                return self.array_access(source, indices, false, at);
             }
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             ("in_bounds", [source, indices @ ..]) => {
-                self.array_access(source, indices, true, at)?
+                return self.array_access(source, indices, true, at);
+            }
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            ("array_of", [target, values @ ..]) => return self.array_of(target, values, at),
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            ("array_set", [source, indices @ .., value]) => {
+                return self.array_set(source, indices, value, at);
+            }
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            ("array_slice" | "array_permute", [target, source, axes @ ..]) => {
+                return self.array_rewire(target, source, axes, name == "array_permute", at);
             }
             ("as_sint" | "as_uint", [x]) => {
                 let value = self.expr(x, None)?.node(x.at)?;

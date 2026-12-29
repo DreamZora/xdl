@@ -220,9 +220,11 @@ fn signed_words(design: &Design) -> bool {
     #[cfg(feature = "named-data")]
     fn signed_layout(layout: &crate::ir::SharedLayout) -> bool {
         match &layout.body {
-            crate::ir::LayoutBody::Array { element, .. } => matches!(element, Type::Sint(_)),
             crate::ir::LayoutBody::Parameter(actual) => signed_layout(actual),
             crate::ir::LayoutBody::Word(ty) => matches!(ty, Type::Sint(_)),
+            crate::ir::LayoutBody::Array {
+                element, nested, ..
+            } => matches!(element, Type::Sint(_)) || nested.as_ref().is_some_and(signed_layout),
             crate::ir::LayoutBody::Enum(_) => false,
             crate::ir::LayoutBody::Struct(fields) => fields.iter().any(|f| {
                 matches!(f.ty, Type::Sint(_)) || f.nested.as_ref().is_some_and(signed_layout)
@@ -357,9 +359,16 @@ pub fn data_layout(layout: &crate::ir::Layout) -> Value {
     use crate::ir::LayoutBody;
     let mut value = json!({"name":layout.name,"width":layout.width});
     match &layout.body {
-        LayoutBody::Array { shape, element } => {
+        LayoutBody::Array {
+            shape,
+            element,
+            nested,
+        } => {
             value["shape"] = json!(shape);
             value["element"] = json!(label(*element));
+            if let Some(inner) = nested {
+                value["element_layout"] = data_layout(inner);
+            }
         }
         LayoutBody::Parameter(actual) => return data_layout(actual),
         LayoutBody::Word(ty) => value["type"] = json!(label(*ty)),
