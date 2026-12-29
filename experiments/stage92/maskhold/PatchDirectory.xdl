@@ -1,0 +1,52 @@
+module PatchDirectory[W: pos = 73](
+    in clk: clock, in rst: bit,
+    in offer: bit, in addr: uint[2], in payload: uint[W], in patch_bits: uint[W],
+    in take: bit, in lookup: uint[2],
+    out ready: bit, out write_en: uint[4],
+    out response: bit, out record_addr: uint[2],
+    out record_word: uint[W], out did_change: bit,
+    out decoded: uint[W], out revision: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg entry0: uint[W] = 0
+        reg entry1: uint[W] = 0
+        reg entry2: uint[W] = 0
+        reg entry3: uint[W] = 0
+        reg pending: bit = 0
+        reg tag: uint[2] = 0
+        reg word: uint[W] = 0
+        reg dirty: bit = 0
+        reg serial: uint[8] = 0
+
+        let open_slot = !pending | take
+        let fire = open_slot & offer
+        let old = addr == 0 ? entry0 : addr == 1 ? entry1 : addr == 2 ? entry2 : entry3
+        let select_bits = patch_bits
+        let result = old ^ ((old ^ payload) & select_bits)
+        let different = result != old
+        let modify = fire & different
+        let w0 = modify & (addr == 0)
+        let w1 = modify & (addr == 1)
+        let w2 = modify & (addr == 2)
+        let w3 = modify & (addr == 3)
+
+        next entry0 = w0 ? result : entry0
+        next entry1 = w1 ? result : entry1
+        next entry2 = w2 ? result : entry2
+        next entry3 = w3 ? result : entry3
+        next pending = fire | (pending & !take)
+        next tag = fire ? addr : tag
+        next word = fire ? result : word
+        next dirty = fire ? different : dirty
+        next serial = modify ? serial +% 1 : serial
+
+        drive ready = open_slot
+        drive write_en = cat(w3,cat(w2,cat(w1,w0)))
+        drive response = pending
+        drive record_addr = tag
+        drive record_word = word
+        drive did_change = dirty
+        drive decoded = lookup == 0 ? entry0 : lookup == 1 ? entry1 : lookup == 2 ? entry2 : entry3
+        drive revision = serial
+    }
+}
