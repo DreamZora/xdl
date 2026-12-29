@@ -16,9 +16,72 @@ pub(super) fn need_pack(at: Span, layout: &Layout) -> Error {
     )
 }
 
+// Distinct modules may declare the same name with different layouts. Report
+// only the first differing declaration, not every field shifted by that edit.
+fn layout_detail(left: &Layout, right: &Layout) -> String {
+    fn field_type(field: &Field) -> String {
+        match (&field.nested, field.ty) {
+            (Some(layout), _) => layout.name.clone(),
+            (None, Type::Uint(w)) => format!("uint[{w}]"),
+            (None, Type::Bit) => "bit".into(),
+            (None, Type::Clock) => "clock".into(),
+            (None, Type::Reset) => "reset".into(),
+        }
+    }
+
+    fn difference(path: &str, left: &Layout, right: &Layout) -> String {
+        match (&left.body, &right.body) {
+            (LayoutBody::Enum(a), LayoutBody::Enum(b)) => {
+                for (i, (x, y)) in a.iter().zip(b).enumerate() {
+                    if x != y {
+                        return format!("{path} code {i} ({x} vs {y})");
+                    }
+                }
+                format!("{path} variant count ({} vs {})", a.len(), b.len())
+            }
+            (LayoutBody::Struct(a), LayoutBody::Struct(b)) => {
+                for (i, (x, y)) in a.iter().zip(b).enumerate() {
+                    if x.name != y.name {
+                        return format!("{path} field {} ({} vs {})", i + 1, x.name, y.name);
+                    }
+                    if x.ty != y.ty || x.nested != y.nested {
+                        if let (Some(l), Some(r)) = (&x.nested, &y.nested) {
+                            if l.name == r.name {
+                                return difference(&format!("{path}.{}", x.name), l, r);
+                            }
+                        }
+                        return format!(
+                            "{path}.{} ({} vs {})",
+                            x.name,
+                            field_type(x),
+                            field_type(y)
+                        );
+                    }
+                }
+                format!("{path} field count ({} vs {})", a.len(), b.len())
+            }
+            (LayoutBody::Enum(_), _) => format!("{path} (enum vs struct)"),
+            (LayoutBody::Struct(_), _) => format!("{path} (struct vs enum)"),
+        }
+    }
+
+    if left.name != right.name {
+        return String::new();
+    }
+    format!(" at {}", difference(&left.name, left, right))
+}
+
 pub(super) fn common(a: &Value, b: &Value, at: Span) -> Result<Option<(Id, Id, SharedLayout)>> {
     match (a, b) {
         (Value::Packed(x, l), Value::Packed(y, r)) if l == r => Ok(Some((*x, *y, l.clone()))),
+        (Value::Packed(_, l), Value::Packed(_, r)) => Err(Error::new(
+            at,
+            "E_TYPE",
+            format!(
+                "expected two values with the same named layout{}",
+                layout_detail(l, r)
+            ),
+        )),
         (Value::Packed(..), _) | (_, Value::Packed(..)) => Err(Error::new(
             at,
             "E_TYPE",
@@ -202,8 +265,10 @@ impl Builder {
                 e.at,
                 "E_TYPE",
                 format!(
-                    "expected {} with matching layout, got {}",
-                    expected.name, actual.name
+                    "expected {} with matching layout, got {}{}",
+                    expected.name,
+                    actual.name,
+                    layout_detail(expected, &actual)
                 ),
             )),
             _ => Err(Error::new(
