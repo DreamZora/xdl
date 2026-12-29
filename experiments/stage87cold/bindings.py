@@ -89,12 +89,13 @@ def review(data, record=HERE):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("file", type=Path, nargs="?", default=HERE / "bindings.json")
+    cli.add_argument("file", type=Path, nargs="?")
     cli.add_argument("--build", type=Path)
     cli.add_argument("--base", type=Path)
     cli.add_argument("--bounded", action="store_true")
     args = cli.parse_args()
     variant = HERE / "bounded" if args.bounded else HERE
+    args.file = args.file or variant / "bindings.json"
     if args.build and args.base:
         with args.file.open("xb") as stream:
             stream.write(encode(collect(args.build.resolve(), args.base.resolve(), variant)))

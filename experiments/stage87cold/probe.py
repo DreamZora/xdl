@@ -133,10 +133,13 @@ def summarize(data, record=HERE):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--build", type=Path)
-    cli.add_argument("samples", type=Path, nargs="?", default=HERE / "probe.json.gz")
+    cli.add_argument("samples", type=Path, nargs="?")
     cli.add_argument("--bounded", action="store_true")
     args = cli.parse_args()
     variant = HERE / "bounded" if args.bounded else HERE
+    args.samples = args.samples or variant / "probe.json.gz"
     if args.build:
+        if args.samples.exists():
+            cli.error("use a new archive for collection")
         collect(args.build.resolve(), args.samples, variant)
     print(encode(summarize(read(args.samples), variant)).decode(), end="")

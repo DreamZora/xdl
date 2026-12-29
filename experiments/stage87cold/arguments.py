@@ -85,6 +85,8 @@ if __name__ == "__main__":
     cli.add_argument("--programs", nargs=2, type=Path)
     args = cli.parse_args()
     if args.programs:
+        if args.archive.exists():
+            cli.error("use a new archive for collection")
         signal.signal(signal.SIGALRM, edges.timeout)
         binaries = dict(zip(("rc2", "candidate"), (p.resolve() for p in args.programs), strict=True))
         data = edges.collect(binaries)
