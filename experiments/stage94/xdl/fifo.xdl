@@ -1,0 +1,33 @@
+// POLICY 1: wait for space. POLICY 2: a pop frees a slot on the same edge.
+module Trial[W: pos = 8, D: pos = 2, POLICY: pos = 1](
+    in clk: clock, in rst: bit, in vi: bit, in di: uint[W], in ro: bit,
+    out ri: bit, out vo: bit, out dout: uint[W]
+) where POLICY <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg slots: uint[D * W] = 0
+        reg used: uint[bits(D)] = 0
+        let valid = used != 0
+        let pop = valid & ro
+        if POLICY == 2 {
+            let ready = used != D | pop
+        } else {
+            let ready = used != D
+        }
+        let push = vi & ready
+        let tail = pop ? used -% 1 : used
+        let shifted = pop ? shr(slots, W) : slots
+        for i in D {
+            let word[i] = push & tail == i ? di : slice(shifted, W * (i + 1) - 1, W * i)
+            if i == 0 {
+                let queue[i] = word[i]
+            } else {
+                let queue[i] = cat(word[i], queue[i - 1])
+            }
+        }
+        next slots = queue[D - 1]
+        next used = push ? tail +% 1 : tail
+        drive ri = ready
+        drive vo = valid
+        drive dout = valid ? slice(slots, W - 1, 0) : 0
+    }
+}

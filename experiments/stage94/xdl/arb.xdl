@@ -1,0 +1,18 @@
+module Trial[N: pos = 2](
+    in clk: clock, in rst: bit, in req: uint[N], in ro: bit,
+    out grant: uint[N]
+) {
+    sync rising(clk) reset high(rst) {
+        // Thermometer pointer: skip the prefix through the previous winner.
+        reg skip: uint[N] = 0
+        reg held: uint[N] = 0
+        let zero: uint[N] = 0
+        let suffix = req & (skip ^ (zero -% 1))
+        let pending = suffix != 0 ? suffix : req
+        let first = pending & (zero -% pending)
+        let winner = held != 0 ? held : first
+        next skip = ro & winner != 0 ? winner | (winner -% 1) : skip
+        next held = ro ? 0 : winner
+        drive grant = winner
+    }
+}

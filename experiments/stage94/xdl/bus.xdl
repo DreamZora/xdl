@@ -1,0 +1,30 @@
+module Trial[B: pos = 32, N: pos = 2](
+    in clk: clock, in rst: bit, in req: bit, in wr: bit,
+    in addr: uint[8], in wd: uint[8], in allow: bit,
+    out ack: bit, out err: bit, out rd: uint[8], out irq: bit
+) where B + 4 * (N - 1) <= 255 {
+    sync rising(clk) reset high(rst) {
+        reg slots: uint[8 * N] = 0
+        let accepted = req & allow
+        let update: uint[8] = wr ? wd : 0
+        for i in N {
+            let match_addr[i] = addr == B + 4 * i
+            let value[i] = slice(slots, 8 * i + 7, 8 * i)
+            let changed[i] = accepted & match_addr[i] ? update : value[i]
+            if i == 0 {
+                let data[i] = match_addr[i] ? value[i] : 0
+                let hit[i] = match_addr[i]
+                let bank[i] = changed[i]
+            } else {
+                let data[i] = match_addr[i] ? value[i] : data[i - 1]
+                let hit[i] = match_addr[i] | hit[i - 1]
+                let bank[i] = cat(changed[i], bank[i - 1])
+            }
+        }
+        next slots = bank[N - 1]
+        drive ack = accepted
+        drive err = accepted & !hit[N - 1]
+        drive rd = accepted & !wr ? data[N - 1] : 0
+        drive irq = slots != 0
+    }
+}

@@ -1,0 +1,16 @@
+module Trial(
+    in clk_src: clock, in clk_dst: clock, in rst_n: reset,
+    in vi: bit @src, in ro: bit @dst, out ri: bit @src, out vo: bit @dst
+) {
+    domain src = rising(clk_src) reset async_sync low(rst_n)
+    domain dst = rising(clk_dst) reset async_sync low(rst_n)
+    channel link: event_bridge from src to dst
+    sync src {
+        send link(vi)
+        drive ri = link.ready
+    }
+    sync dst {
+        accept link(ro)
+        drive vo = link.valid
+    }
+}

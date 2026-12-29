@@ -1,0 +1,41 @@
+module Trial[R: pos = 4, C: pos = 4](
+    in lhs: uint[6 * R], in rhs: uint[6 * C], in col: uint[3],
+    out partial: uint[6 * R * C], out total: uint[7 * R * C],
+    out picked: uint[7 * R], out hit: bit
+) where C <= 8 {
+    for c in C {
+        let b0[c] = slice(rhs, 3 * c + 2, 3 * c)
+        let b1[c] = slice(rhs, 3 * (C + c) + 2, 3 * (C + c))
+    }
+    for r in R {
+        let a0[r] = slice(lhs, 6 * r + 2, 6 * r)
+        let a1[r] = slice(lhs, 6 * r + 5, 6 * r + 3)
+        for c in C {
+            let p[r][c] = umul(a0[r], b0[c])
+            let t[r][c] = p[r][c] +& umul(a1[r], b1[c])
+            let pick[r][c] = col == c ? t[r][c] : 0
+            if c == 0 {
+                let products[r][c] = p[r][c]
+                let totals[r][c] = t[r][c]
+                let selected[r][c] = pick[r][c]
+            } else {
+                let products[r][c] = cat(p[r][c], products[r][c - 1])
+                let totals[r][c] = cat(t[r][c], totals[r][c - 1])
+                let selected[r][c] = pick[r][c] | selected[r][c - 1]
+            }
+        }
+        if r == 0 {
+            let prows[r] = products[r][C - 1]
+            let trows[r] = totals[r][C - 1]
+            let picks[r] = selected[r][C - 1]
+        } else {
+            let prows[r] = cat(products[r][C - 1], prows[r - 1])
+            let trows[r] = cat(totals[r][C - 1], trows[r - 1])
+            let picks[r] = cat(selected[r][C - 1], picks[r - 1])
+        }
+    }
+    drive partial = prows[R - 1]
+    drive total = trows[R - 1]
+    drive picked = picks[R - 1]
+    drive hit = col <= C - 1
+}
