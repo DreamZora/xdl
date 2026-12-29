@@ -56,7 +56,48 @@ struct Bindings {
     controls: BTreeMap<String, String>,
 }
 
+fn compare(op: &str, left: &BigUint, right: &BigUint) -> bool {
+    match op {
+        "==" => left == right,
+        "!=" => left != right,
+        "<" => left < right,
+        "<=" => left <= right,
+        ">" => left > right,
+        ">=" => left >= right,
+        _ => false,
+    }
+}
+
 impl Builder {
+    // Check every clause, including those following an already matching
+    // alternative. A miss is advisory. A malformed declaration is an error.
+    pub(super) fn covered(&self, module: &Module) -> Result<bool> {
+        let mut covered = false;
+        for group in &module.verified {
+            let mut matches = true;
+            for expr in group {
+                let ExprKind::Binary(op, lhs, rhs) = &expr.kind else {
+                    return Err(Error::new(
+                        expr.at,
+                        "E_VERIFIED",
+                        "expected a parameter comparison",
+                    ));
+                };
+                let left = self.natural(lhs).map_err(|_| {
+                    Error::new(
+                        lhs.at,
+                        "E_VERIFIED",
+                        format!("expected a declared module parameter, got {lhs}"),
+                    )
+                })?;
+                let right = self.natural(rhs)?;
+                matches &= compare(op, &left, &right);
+            }
+            covered |= matches;
+        }
+        Ok(covered)
+    }
+
     pub(super) fn constraint(&mut self, e: &Expr) -> Result<()> {
         let fail =
             |message: String| Error::new(e.at, "E_CONSTRAINT", format!("{e} failed ({message})"));
@@ -65,15 +106,7 @@ impl Builder {
         };
         let left = self.natural(a).map_err(|e| fail(e.message))?;
         let right = self.natural(b).map_err(|e| fail(e.message))?;
-        let ok = match op.as_str() {
-            "==" => left == right,
-            "!=" => left != right,
-            "<" => left < right,
-            "<=" => left <= right,
-            ">" => left > right,
-            ">=" => left >= right,
-            _ => false,
-        };
+        let ok = compare(op, &left, &right);
         if ok {
             Ok(())
         } else {

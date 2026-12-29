@@ -62,6 +62,8 @@ pub type Result<T> = std::result::Result<T, Error>;
 
 mod dump;
 mod elab;
+mod notices;
+pub use notices::ParameterNotice;
 pub mod rtl;
 mod rtlil;
 mod verify_map;
@@ -80,6 +82,7 @@ pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> 
 pub struct Compilation {
     pub design: ir::Design,
     pub timing: timing::TimingIr,
+    pub notices: Vec<ParameterNotice>,
 }
 
 /// Files are explicitly selected (path, contents) pairs. No directory scan or I/O.
@@ -90,8 +93,17 @@ pub fn compile_with_timing(
     files: &[(&str, &str)],
 ) -> Result<Compilation> {
     let module = syntax::parse_standalone(text)?;
-    let (design, constants) = elab::build(source, &module, params)?;
+    let (design, constants, unverified) = elab::build(source, &module, params)?;
     let timing = timing::check(&design, &module, &constants, files)
         .map_err(|error| error.in_instance(&design.module, &design.parameters))?;
-    Ok(Compilation { design, timing })
+    let notices = if unverified {
+        vec![ParameterNotice::new(&design, &module, &design.module)]
+    } else {
+        Vec::new()
+    };
+    Ok(Compilation {
+        design,
+        timing,
+        notices,
+    })
 }

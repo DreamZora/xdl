@@ -24,20 +24,23 @@ pub fn build(
     source: &str,
     module: &Module,
     overrides: &BTreeMap<String, BigUint>,
-) -> Result<(Design, BTreeMap<String, BigUint>)> {
+) -> Result<(Design, BTreeMap<String, BigUint>, bool)> {
     let mut b = Builder::start(source, module, overrides)?;
     b.prepare(module)?;
     #[cfg(feature = "static-generate")]
     let expanded = b.expand(module, &module.name.text, &mut generate::Budget::default())?;
     #[cfg(feature = "static-generate")]
     let module = expanded.as_ref().map_or(module, |e| &e.module);
-    b.finish(module, &module.name.text, &BTreeMap::new())
+    let unverified = b.unverified;
+    let (design, constants) = b.finish(module, &module.name.text, &BTreeMap::new())?;
+    Ok((design, constants, unverified))
 }
 
 pub(crate) struct Builder {
     #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
+    pub(crate) unverified: bool,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
     names: BTreeMap<String, Span>,
     constants: BTreeMap<String, BigUint>,
@@ -102,6 +105,7 @@ impl Builder {
         let mut b = Self {
             #[cfg(feature = "named-data")]
             types: Default::default(),
+            unverified: false,
             design: Design {
                 #[cfg(feature = "interfaces")]
                 interface_pins: module.interface_pins.clone(),
@@ -189,6 +193,9 @@ impl Builder {
     fn interface(&mut self, m: &Module) -> Result<()> {
         for constraint in &m.constraints {
             self.constraint(constraint)?;
+        }
+        if !m.verified.is_empty() {
+            self.unverified = !self.covered(m)?;
         }
         // Header widths see parameters only. Layout and interface fields
         // are declared in the body and can additionally use local constants.

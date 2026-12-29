@@ -89,6 +89,7 @@ pub struct Definition {
     expanded: Option<Expanded>,
     pub(crate) graph: Arc<DefinitionIr>,
     pub(crate) constants: Params,
+    pub(crate) unverified: bool,
     pub(crate) forward: bool,
     /// Local and transitive users of a shared synchronous-release chain.
     pub(crate) release_domains: BTreeSet<String>,
@@ -115,6 +116,7 @@ pub struct Build {
     pub order: Vec<String>,
     pub rebuilt: Vec<String>,
     pub reused: Vec<String>,
+    notices: Vec<crate::ParameterNotice>,
     plain: bool,
     sources: BTreeMap<String, Arc<Source>>,
     library_files: Arc<BTreeMap<String, String>>,
@@ -194,6 +196,11 @@ impl Build {
     /// to replace an image and invalidate its consumers.
     pub fn images(&self) -> &BTreeMap<String, String> {
         &self.images
+    }
+
+    /// Stable across cold, hot and replay builds for the same snapshot.
+    pub fn notices(&self) -> &[crate::ParameterNotice] {
+        &self.notices
     }
 
     pub fn root(&self) -> &Definition {
@@ -611,6 +618,7 @@ impl Project {
             walk.transfer();
         }
         let mut result = walk.next;
+        result.notices = result.collect_notices();
         let bound = start.map(|_| Instant::now());
 
         // A reused top means every reachable dependency was reused too. Track
@@ -924,6 +932,7 @@ impl Walk<'_> {
                 )
             })
             .collect();
+        let unverified = frame.builder.unverified;
         let (design, constants) = frame.builder.finish(m, &frame.path, &children)?;
         let forward = connections::has_forward(&design);
         if forward {
@@ -943,6 +952,7 @@ impl Walk<'_> {
                 #[cfg(feature = "static-generate")]
                 expanded: frame.expanded,
                 graph: Arc::new(DefinitionIr { design }),
+                unverified,
                 constants,
                 forward,
                 release_domains,
