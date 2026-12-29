@@ -1,0 +1,488 @@
+{
+  "edits": {
+    "group": {
+      "drafts": [
+        {
+          "added": 4,
+          "diagnostic": null,
+          "elapsed_ns": 44034438069,
+          "outside": false,
+          "removed": 10
+        }
+      ],
+      "result": {
+        "costs": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          }
+        },
+        "paths": {
+          "router": "router",
+          "router.swapper": "code_swap"
+        },
+        "samples": 4096
+      }
+    },
+    "plain": {
+      "drafts": [
+        {
+          "added": 14,
+          "diagnostic": null,
+          "elapsed_ns": 39908497039,
+          "outside": false,
+          "removed": 10
+        }
+      ],
+      "result": {
+        "costs": {
+          "gates": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 0
+          }
+        },
+        "paths": {
+          "router": "router",
+          "router.swapper": "code_swap"
+        },
+        "samples": 4096
+      }
+    }
+  },
+  "faults": {
+    "duplicate": {
+      "code": "E_DUP",
+      "event": null,
+      "instance": "meter.first",
+      "message": "duplicate binding first.a.bias binding meter.first to row$W$5 (row.xdl:2:8) in meter {\"W\": 5}",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 31,
+        "end_column": 32,
+        "file": "meter.xdl",
+        "line": 12
+      },
+      "secondary": {
+        "column": 31,
+        "end_column": 32,
+        "file": "meter.xdl",
+        "line": 11
+      }
+    },
+    "missing": {
+      "code": "E_PORT",
+      "event": null,
+      "instance": "meter.last",
+      "message": "last missing inputs [\"b.alarm\", \"b.ready\"] binding meter.last to row$W$5 (row.xdl:2:8) in meter {\"W\": 5}",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 14,
+        "end_column": 18,
+        "file": "meter.xdl",
+        "line": 10
+      },
+      "secondary": {
+        "column": 56,
+        "end_column": 57,
+        "file": "row.xdl",
+        "line": 3
+      }
+    },
+    "reverse": {
+      "code": "E_INTERFACE",
+      "event": null,
+      "instance": "meter",
+      "message": "expected source a, got sink",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 23,
+        "end_column": 24,
+        "file": "meter.xdl",
+        "line": 11
+      },
+      "secondary": null
+    },
+    "signedness": {
+      "code": "E_TYPE",
+      "event": null,
+      "instance": "meter",
+      "message": "connect feed.value (Uint(5)) to a.value (Sint(5)) requires identical types",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 31,
+        "end_column": 32,
+        "file": "meter.xdl",
+        "line": 11
+      },
+      "secondary": null
+    },
+    "swap_payload": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 13,
+        "expected": 12,
+        "index": 3,
+        "inputs": {
+          "feed_bias": 0,
+          "feed_label": 6,
+          "feed_valid": 0,
+          "feed_value": 1,
+          "rst": 0,
+          "view_alarm": 1,
+          "view_ready": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "view_value"
+      },
+      "instance": "meter",
+      "message": "sample 3 phase=after signal=view_value expected=12 actual=13 inputs={\"feed_bias\":0,\"feed_label\":6,\"feed_valid\":0,\"feed_value\":1,\"rst\":0,\"view_alarm\":1,\"view_ready\":0} in meter {\"W\": 5}",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 22,
+        "end_column": 23,
+        "file": "meter.xdl",
+        "line": 13
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 312,
+        "file": "rows.jsonl",
+        "line": 3
+      }
+    },
+    "swap_return": {
+      "code": "E_MISMATCH",
+      "event": {
+        "actual": 1,
+        "expected": 0,
+        "index": 1,
+        "inputs": {
+          "feed_bias": 19,
+          "feed_label": 5,
+          "feed_valid": 1,
+          "feed_value": 30,
+          "rst": 1,
+          "view_alarm": 0,
+          "view_ready": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "feed_alarm"
+      },
+      "instance": "meter",
+      "message": "sample 1 phase=after signal=feed_alarm expected=0 actual=1 inputs={\"feed_bias\":19,\"feed_label\":5,\"feed_valid\":1,\"feed_value\":30,\"rst\":1,\"view_alarm\":0,\"view_ready\":0} in meter {\"W\": 5}",
+      "params": {
+        "W": 5
+      },
+      "primary": {
+        "column": 31,
+        "end_column": 32,
+        "file": "meter.xdl",
+        "line": 11
+      },
+      "secondary": {
+        "column": 1,
+        "end_column": 212,
+        "file": "rows.jsonl",
+        "line": 1
+      }
+    },
+    "two_swaps": {
+      "identical_trace": true,
+      "samples": 267
+    }
+  },
+  "meter": {
+    "1": {
+      "ledger": {
+        "accepted": 135,
+        "blocked": 102,
+        "cancelled": 4,
+        "delivered": 131
+      },
+      "results": {
+        "group": {
+          "costs": {
+            "gates": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "rtlil": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "sv": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "v": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$1",
+            "meter.last": "row$W$1"
+          },
+          "samples": 267
+        },
+        "plain": {
+          "costs": {
+            "gates": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "rtlil": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "sv": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            },
+            "v": {
+              "combinational": 16,
+              "depth": 4,
+              "flops": 12
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$1",
+            "meter.last": "row$W$1"
+          },
+          "samples": 267
+        }
+      }
+    },
+    "13": {
+      "ledger": {
+        "accepted": 131,
+        "blocked": 87,
+        "cancelled": 4,
+        "delivered": 127
+      },
+      "results": {
+        "group": {
+          "costs": {
+            "gates": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "rtlil": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "sv": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "v": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$13",
+            "meter.last": "row$W$13"
+          },
+          "samples": 267
+        },
+        "plain": {
+          "costs": {
+            "gates": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "rtlil": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "sv": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            },
+            "v": {
+              "combinational": 64,
+              "depth": 4,
+              "flops": 60
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$13",
+            "meter.last": "row$W$13"
+          },
+          "samples": 267
+        }
+      }
+    },
+    "5": {
+      "ledger": {
+        "accepted": 121,
+        "blocked": 88,
+        "cancelled": 5,
+        "delivered": 116
+      },
+      "results": {
+        "group": {
+          "costs": {
+            "gates": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "rtlil": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "sv": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "v": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$5",
+            "meter.last": "row$W$5"
+          },
+          "samples": 267
+        },
+        "plain": {
+          "costs": {
+            "gates": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "rtlil": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "sv": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            },
+            "v": {
+              "combinational": 32,
+              "depth": 4,
+              "flops": 28
+            }
+          },
+          "paths": {
+            "meter": "meter",
+            "meter.first": "row$W$5",
+            "meter.last": "row$W$5"
+          },
+          "samples": 267
+        }
+      }
+    }
+  },
+  "starter": {
+    "code": "E_MISMATCH",
+    "event": {
+      "actual": 0,
+      "expected": 5,
+      "index": 1,
+      "inputs": {
+        "blue_code": 5,
+        "blue_marker": 0,
+        "blue_valid": 0,
+        "main_ack": 0,
+        "main_reject": 0,
+        "red_code": 0,
+        "red_marker": 0,
+        "red_valid": 0,
+        "spare_ack": 0,
+        "spare_reject": 0
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "main_code"
+    },
+    "instance": "router",
+    "message": "sample 1 phase=after signal=main_code expected=5 actual=0 inputs={\"blue_code\":5,\"blue_marker\":0,\"blue_valid\":0,\"main_ack\":0,\"main_reject\":0,\"red_code\":0,\"red_marker\":0,\"red_valid\":0,\"spare_ack\":0,\"spare_reject\":0} in router {}",
+    "params": {},
+    "primary": {
+      "column": 27,
+      "end_column": 31,
+      "file": "router.xdl",
+      "line": 9
+    },
+    "secondary": {
+      "column": 1,
+      "end_column": 320,
+      "file": "rows.jsonl",
+      "line": 1
+    }
+  }
+}
