@@ -1,0 +1,21 @@
+import trial.flow
+
+module dispatch[W: pos = 5](
+    in clk: clock, in rst: bit, in active: bit,
+    in offered: bit, in token: uint[W],
+    in enabled: uint[2], in take: uint[2],
+    out room: bit, out visible: uint[2],
+    out first: uint[W], out second: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst send_to = flow.broadcast[N = 2, W = W](
+            clk = clk, rst = rst, valid_in = offered, data_in = token,
+            ready_out = enabled & take
+        )
+        let shown = active ? (send_to.valid_out & enabled) : 0
+        drive room = active & send_to.ready_in
+        drive visible = shown
+        drive first = bit_at(shown, 0) ? slice(send_to.data_out, W - 1, 0) : 0
+        drive second = bit_at(shown, 1) ? slice(send_to.data_out, 2 * W - 1, W) : 0
+    }
+}

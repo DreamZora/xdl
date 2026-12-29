@@ -1,0 +1,21 @@
+module dispatch[W: pos = 5](
+    in clk: clock, in rst: bit,
+    in offered: bit, in token: uint[W],
+    in enabled: uint[2], in take: uint[2],
+    out room: bit, out visible: uint[2],
+    out first: uint[W], out second: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        reg live: bit = 0
+        let ready = !live | (bit_at(enabled, 0) & bit_at(take, 0))
+        let incoming = offered & ready
+        let shown = live & bit_at(enabled, 0) & !rst
+        next live = incoming | (live & !ready)
+        next saved = incoming ? token : saved
+        drive room = !rst & ready
+        drive visible = cat(shown & 0, shown)
+        drive first = shown ? saved : 0
+        drive second = 0
+    }
+}
