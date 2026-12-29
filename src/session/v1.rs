@@ -250,10 +250,10 @@ impl<'a> Snapshot<'a> {
         exists: impl FnMut(&str, &str, Span) -> Result<bool, E>,
         mut read: impl FnMut(Input<'_>, &str) -> Result<String, E>,
     ) -> Result<Self, E> {
-        let mut sources = req
-            .sources()
-            .map(|p| Ok((p.clone(), read(Input::Source, p)?)))
-            .collect::<Result<Texts, E>>()?;
+        let mut sources = Texts::new();
+        for path in req.sources() {
+            sources.insert(path.clone(), read(Input::Source, path)?);
+        }
         let selection = libraries::Selection::load(
             &mut sources,
             &req.libraries,
@@ -261,19 +261,19 @@ impl<'a> Snapshot<'a> {
             exists,
             |p, parent, at| read(Input::Import(parent, at), p),
         )?;
+        let mut timing = Texts::new();
+        for path in &req.timing {
+            timing.insert(path.clone(), read(Input::Timing, path)?);
+        }
+        let mut images = Texts::new();
+        for (name, path) in &req.images {
+            images.insert(name.clone(), read(Input::Data, path)?);
+        }
         Ok(Self {
             selection,
             sources,
-            timing: req
-                .timing
-                .iter()
-                .map(|p| Ok((p.clone(), read(Input::Timing, p)?)))
-                .collect::<Result<_, E>>()?,
-            images: req
-                .images
-                .iter()
-                .map(|(name, path)| read(Input::Data, path).map(|text| (name.clone(), text)))
-                .collect::<Result<_, E>>()?,
+            timing,
+            images,
             stimulus: req.stimulus().map(|p| read(Input::Data, p)).transpose()?,
         })
     }
@@ -600,12 +600,20 @@ pub fn run() -> io::Result<ExitCode> {
     let mut project = Project::default();
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
-    for line in io::stdin().lock().split(b'\n') {
-        if !request(&mut project, &line?, &mut out)? {
+    let mut input = io::stdin().lock();
+    let mut line = Vec::new();
+    while input.read_until(b'\n', &mut line)? != 0 {
+        let bytes = line.strip_suffix(b"\n").unwrap_or(&line);
+        if !request(&mut project, bytes, &mut out)? {
             status = ExitCode::FAILURE;
         }
         writeln!(out)?;
         out.flush()?;
+        line.clear();
+        // Do not retain a one-off large overlay for the life of the session.
+        if line.capacity() > 64 * 1024 {
+            line = Vec::new();
+        }
     }
     Ok(status)
 }
