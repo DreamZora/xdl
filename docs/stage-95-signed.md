@@ -1,6 +1,8 @@
 # 第 95 阶段　补码全积传到比较和端口
 
-**当前工程用 `uint` 传递位型，按补码解释时显式处理符号位。** 需要共享比较器时可选用普通 XDL 的 [`signed_order`](../experiments/stage97/components/lib/trial/signed_order.xdl)。原生 `sint[W]` 在[独立探针](../experiments/stage95/signed/README.md)中可用。它能拦截混合符号运算和端口误接，但首版放过了同名记录，还会让旧工具把有符号的宽加当成无符号溢出。修订版修复了这些问题，改变了哪些声明合法及输出格式。原独立题已经公开，不能代替修订版的独立验收，本轮保留实验。
+开发版已在[第 104 阶段](stage-104.md)正式支持 `sint[W]`。以下保留第 95 阶段原有写法和未采纳首版的原因。
+
+**当时的工程用 `uint` 传递位型，按补码解释时显式处理符号位。** 需要共享比较器时可选用普通 XDL 的 [`signed_order`](../experiments/stage97/components/lib/trial/signed_order.xdl)。原生 `sint[W]` 在[独立探针](../experiments/stage95/signed/README.md)中可用。它能拦截混合符号运算和端口误接，但首版放过了同名记录，还会让旧工具把有符号的宽加当成无符号溢出。修订版修复了这些问题，改变了哪些声明合法及输出格式。原独立题已经公开，不能代替修订版的独立验收，本轮保留实验。
 
 ## 现有工程怎样写
 

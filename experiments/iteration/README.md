@@ -11,4 +11,60 @@
 | 110 | 循环位置读出与分区报警 | 分开核对码字变换、反向解码及边界，避免编解码互相抵消错误 |
 | 111、112 | 设备日志采样与刷新 | 按可见提交检查回放、启动、停顿、末次写；计时、仿真结果和物理证据分列 |
 
-详细激励、注错点与答案由独立人员在候选冻结前隔离。只有拟正式收录的语义与模块在通过公开试验后进入独立迁移。对照题和候选题使用相同的公开任务、文档权限、编译工具和预算，分别交给未参与设计的新会话。固定默认模型设置，交错分配，首稿后最多两次公开反馈修正，限时每份 15 分钟。隐藏输入只用于评分。记录首稿、首错、修复、修改范围、用时与未通过项；不可观察的 token 与模型修订记为未测。交卷后核对独立预期、硬件代价与恢复。一次作答不外推总体效率。
+任务和判据摘要在候选冻结前登记。独立会话隔离详细激励、注错点与答案，不向设计者提前公开。详细文件保存与候选提交的先后见[排班台](../../docs/stage-105-107-hold.md)和[位置报警](../stage110hold/README.md)。只有拟正式收录的语义与模块在通过公开试验后进入独立迁移。对照题和候选题使用相同的公开任务、文档权限、编译工具和预算，分别交给未参与设计的新会话。固定默认模型设置，交错分配，首稿后最多两次公开反馈修正，限时每份 15 分钟。隐藏输入只用于评分。记录首稿、首错、修复、修改范围、用时与未通过项；不可观察的 token 与模型修订记为未测。交卷后核对独立预期、硬件代价与恢复。一次作答不外推总体效率。
+
+## 同一程序的合并验收
+
+使用 `b2a5c61f` 的默认 release 及[本轮正式库](../../stdlib/README.md)，从仓库根执行。四语言联合回放需要[第 94 阶段的离线依赖](../stage94/README.md#复测完整矩阵)和新的输出目录。三类整机的固定上游与输入见[独立入口](systems/README.md)。
+
+```sh
+set -eu
+cargo build --locked --release --bin xdl
+compiler=target/release/xdl
+python3 -m experiments.stage94 target/iteration/matrix --compiler "$compiler"
+python3 -m experiments.stage94.review target/iteration/matrix/report.json
+python3 -m xdl_tools catalog check --std --compiler "$compiler"
+python3 -m experiments.iteration.standalone "$compiler" >target/iteration/standalone.json
+cmp experiments/iteration/standalone.json target/iteration/standalone.json
+```
+
+[隔离测试](standalone.py)在 Linux x86-64 使用 bubblewrap。只挂载实际可执行文件、动态加载器和三份系统库、明确传入的标准库及六个调用工程和向量。命名空间没有 Python、源码仓库、网络或外部 EDA。每个工程均先验证缺根拒绝，再核对导入、实例、引脚、源码映射、CLI 和连续两次会话回放。主机侧用 Yosys、Icarus 和 vvp 对隔离环境实际生成的四份文件分别做综合前后回放。[逐项记录](standalone.json)中模块按公开名去重，私有叶不算新组件。
+
+正式根的组件复测需要同一源码的 LLVM ORC 构建。将其路径赋给 `jit` 后继续：
+
+```sh
+python3 -m experiments.stage108 --compiler "$compiler" --orc "$jit" \
+  --library-root stdlib >target/iteration/broadcast.json
+python3 -m experiments.stage110.coding --compiler "$compiler" \
+  --standard stdlib >target/iteration/gray.json
+python3 -m experiments.stage110.coding.switch --compiler "$compiler" \
+  --jit "$jit" --standard stdlib >target/iteration/switch.json
+cmp experiments/stage110/coding/results.json target/iteration/gray.json
+cmp experiments/stage110/coding/switch.json target/iteration/switch.json
+python3 - <<'PY'
+import json
+from pathlib import Path
+before = json.loads(Path('experiments/stage108/results.json').read_text())
+after = json.loads(Path('target/iteration/broadcast.json').read_text())
+assert (before.pop('key'), after.pop('key')) == ('trial.flow', 'std.flow')
+assert before == after
+PY
+```
+
+## 本轮结果
+
+- 四语言各 4,462 步、11 项错误与恢复，`changed reports: []`。沿用原来两档阵列的 24 项引脚超限，不算布线通过。
+- 正式根的七档广播结果除导入键由 `trial.flow` 改为 `std.flow` 外，逐项与冻结结果一致。两项格雷码的逐位检查、两个工程和 80 次会话记录与试用根相同。正式目录独立校验 5 个库键、16 个公开签名。
+- `cargo fmt --check`、`cargo clippy --locked --all-targets -- -D warnings` 通过。默认 `cargo test --locked --all-targets` 通过 560 项，另加 `--features llvm-orc` 通过 581 项。两版重复项不相加。默认构建的 11 项专项测试按下列命令单独通过；关闭默认特性的四套语法、展开、库和有符号回归通过 21 项。
+
+```sh
+out=$(mktemp -d)
+export XDL_STORAGE_DIR="$out/banks" XDL_STORAGE_MCU="$out/mcu.json"
+python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
+python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
+cargo test --locked --release --test expansion_limits --test timing_scale \
+  --test timing_preflight --test sim_expansion --test storage_vectors \
+  --test storage_mcu --test hierarchy_perf --test port_widths -- --ignored --test-threads=1
+cargo test --locked --no-default-features --test signed_words \
+  --test syntax_regressions --test elab_regressions --test library_regressions
+```
