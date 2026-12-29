@@ -291,6 +291,9 @@ pub struct Module {
     pub unused_interface_types: Vec<Type>,
     /// One comparison per clause. The outer expression points to `where`.
     pub constraints: Vec<Expr>,
+    /// Alternative verified configurations. Each group is a nonempty conjunction
+    /// of parameter-to-literal comparisons, separate from mandatory constraints.
+    pub verified: Vec<Vec<Expr>>,
     pub constants: Vec<(Name, Expr)>,
     #[cfg(feature = "pure-functions")]
     pub functions: Vec<Function>,

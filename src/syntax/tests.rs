@@ -1,6 +1,7 @@
 use super::*;
 
 mod headers;
+mod verified;
 
 #[test]
 fn stage5_examples_keep_locations_and_domains() {

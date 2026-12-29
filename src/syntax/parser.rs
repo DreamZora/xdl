@@ -170,6 +170,10 @@ impl<'a> Parser<'a> {
         while self.here().text == "where" {
             constraints.push(self.constraint()?);
         }
+        let mut verified = vec![];
+        while self.at_verified() {
+            verified.push(self.verified_group()?);
+        }
         self.need("{")?;
         let constants = self.equations("const")?;
         #[cfg(feature = "named-data")]
@@ -248,6 +252,7 @@ impl<'a> Parser<'a> {
             #[cfg(feature = "interfaces")]
             unused_interface_types,
             constraints,
+            verified,
             constants,
             #[cfg(feature = "pure-functions")]
             functions,
@@ -277,12 +282,12 @@ impl<'a> Parser<'a> {
                 .map_err(|e| if e.code == "E_LIMIT" { e } else { invalid() })
         };
         let (left, lh) = operand(self)?;
-        if !matches!(self.here().text, "==" | "!=" | "<" | "<=" | ">" | ">=") {
+        if !self.here().comparison() {
             return Err(invalid());
         }
         let op = self.take();
         let (right, rh) = operand(self)?;
-        if !matches!(self.here().text, "where" | "{") {
+        if !matches!(self.here().text, "where" | "{") && !self.at_verified() {
             return Err(invalid());
         }
         check_depth(at, 1 + lh.max(rh))?;
@@ -290,6 +295,55 @@ impl<'a> Parser<'a> {
             at,
             kind: ExprKind::Binary(op.text.into(), Box::new(left), Box::new(right)),
         })
+    }
+
+    fn at_verified(&self) -> bool {
+        self.here().text == "@" && self.tokens[1].text == "verified"
+    }
+
+    fn verified_group(&mut self) -> Result<Vec<Expr>> {
+        self.need("@")?;
+        self.need("verified")?;
+        if !self.eat("(") {
+            return Err(self.expected("E_VERIFIED", "( after @verified"));
+        }
+        let mut group = Vec::new();
+        loop {
+            // Keep matching total. Operations like subtraction or exact_div
+            // could otherwise fail for a legal but unverified configuration.
+            let param = self.here();
+            if !param.identifier() || param.reserved() {
+                return Err(self.expected("E_VERIFIED", "a parameter name in @verified"));
+            }
+            self.take();
+            if !self.here().comparison() {
+                return Err(self.expected("E_VERIFIED", "a comparison operator in @verified"));
+            }
+            let op = self.take();
+            let value = self.here();
+            if !decimal(value.text) {
+                return Err(self.expected("E_VERIFIED", "a natural number in @verified"));
+            }
+            self.take();
+            let left = Expr {
+                at: param.at,
+                kind: ExprKind::Ref(param.text.into()),
+            };
+            let right = Expr {
+                at: value.at,
+                kind: ExprKind::Number(value.text.replace('_', "")),
+            };
+            group.push(Expr {
+                at: op.at,
+                kind: ExprKind::Binary(op.text.into(), Box::new(left), Box::new(right)),
+            });
+            if self.eat(")") {
+                return Ok(group);
+            }
+            if !self.eat(",") {
+                return Err(self.expected("E_VERIFIED", "a comma or ) in @verified"));
+            }
+        }
     }
 
     fn port(&mut self, timing: &mut Vec<Timing>) -> Result<Port> {
@@ -621,7 +675,7 @@ impl<'a> Parser<'a> {
                 "|" => 2,
                 "^" => 3,
                 "&" => 4,
-                "==" | "!=" | "<" | "<=" | ">" | ">=" => 5,
+                _ if self.here().comparison() => 5,
                 "+" | "-" | "+&" | "+%" | "-%" => 6,
                 "*" => 7,
                 _ => break,
@@ -743,6 +797,10 @@ impl Name {
 }
 
 impl Token<'_> {
+    fn comparison(self) -> bool {
+        matches!(self.text, "==" | "!=" | "<" | "<=" | ">" | ">=")
+    }
+
     fn name(self) -> Name {
         Name {
             text: self.text.to_owned(),
