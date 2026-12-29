@@ -22,4 +22,7 @@ macro_rules! commands {
 }
 
 commands! {
+    timing => "Export constraints and check mapped endpoint coverage with OpenSTA",
+    clockpaths => "Check synchronizer chains against explicit clock relations",
+    coverage => "Audit mapped models, routed connectivity and timing coverage",
 }
