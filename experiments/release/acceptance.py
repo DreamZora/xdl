@@ -16,6 +16,9 @@ def smoke_command(work):
 
 
 REPORT = HERE / "acceptance.json.gz"
+# Stage 77 permits growth over RC1. Freeze the full report for this one source,
+# including the other four executables, exact counts, aliases and Python groups.
+MATRIX_SHA256 = "b993e8b2a00833a5c3c9bf1ad5bacffdda753f0ec83a610af519de0565efc6f4"
 DEVICE = ("timing/stage69", "timing/stage69multi", "forward", "banked")
 CHECKS = ("language", "edits", "mismatch", "quick", "timing", "forward", "banked")
 
@@ -74,6 +77,7 @@ def audit(data, info):
 
 def verify_matrix(matrix, data, info):
     check_matrix(info["package"], info["f45"], matrix, f45=encode(data["f45"]))
+    require(digest(encode(matrix)) == MATRIX_SHA256, "different 1.0 matrix")
     return {name: case["passed"] + case["rerun"] for name, case in matrix["profiles"].items()}
 
 

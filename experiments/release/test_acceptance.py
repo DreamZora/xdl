@@ -3,7 +3,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from .acceptance import HERE, REPORT, audit, read
+from .acceptance import HERE, REPORT, audit, read, verify_matrix
 
 
 class Receipt(unittest.TestCase):
@@ -16,6 +16,18 @@ class Receipt(unittest.TestCase):
         self.assertEqual(len(summary["language"]), 11)
         self.assertEqual(len(summary["timing_and_memory"]), 4)
         self.assertEqual(summary["edits"], list("ABCD"))
+
+    def test_exact_release_matrix_and_all_executable_identities(self):
+        matrix = read(HERE / "matrix.json")
+        self.assertEqual(sum(verify_matrix(matrix, self.data, self.info).values()), 3048)
+        for name in ("legacy", "forward", "word", "combined"):
+            with self.subTest(name):
+                swapped = dict(matrix, hashes={**matrix["hashes"], name: matrix["static"]})
+                with self.assertRaisesRegex(ValueError, "different 1.0 matrix"):
+                    verify_matrix(swapped, self.data, self.info)
+        matrix["profiles"]["default"]["passed"] -= 1
+        with self.assertRaisesRegex(ValueError, "different 1.0 matrix"):
+            verify_matrix(matrix, self.data, self.info)
 
     def test_incomplete_kit_cannot_start_parallel_rebuild(self):
         launcher = HERE.parent / "stage83systems/matrix.sh"
