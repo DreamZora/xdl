@@ -1,0 +1,3 @@
+    fn choose(enable: bit, fresh: Word, old: Word) -> Word {
+        return enable ? fresh : old
+    }

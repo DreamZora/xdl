@@ -1,5 +1,5 @@
 """Bounded build-time templates with ordinary XDL and topology source maps."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 from keyword import iskeyword
@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from ..topology import repeat
+from .declarations import Shared, resolve
 from .expr import NAME, decimal, expression, number, value
 
 MAX_INPUT = 1 << 20
@@ -22,11 +23,19 @@ class Expansion:
     digest: str
     parameters: dict
     spans: list
+    shared: dict[int, Shared] = field(default_factory=dict)
 
     def sidecar(self, filename: str) -> str:
         report = dict(version=1, file=filename, sha256=sha256(self.text.encode()).hexdigest(),
                       templates={self.template: self.digest}, parameters=self.parameters,
                       spans=self.spans)
+        if self.shared:
+            report["root_template"] = self.template
+            report["declarations"] = [
+                dict(key=d.key, line=d.line, source=d.source, parameters=list(d.parameters))
+                for d in self.shared.values()
+            ]
+            report["templates"].update({d.source: d.digest for d in self.shared.values()})
         return json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n"
 
 
@@ -99,6 +108,11 @@ class Parser:
                     raise ValueError(f"E_TEMPLATE: expected #end for line {line}")
                 self.line += 1
                 result.append(Statement("loop" if loop else "if", line, arg, axis, body, otherwise))
+            elif command.startswith("#use ") or command.startswith("#use\t"):
+                if depth:
+                    raise ValueError("E_SHARE: #use cannot be conditional or repeated")
+                started = True
+                result.append(Statement("use", line, command))
             elif command.startswith("#"):
                 raise ValueError(f"E_TEMPLATE: unsupported directive {command!r}")
             else:
@@ -130,7 +144,15 @@ class Renderer:
         if self.remaining < 0:
             raise ValueError(f"E_QUOTA: exceeded {MAX_WORK} statements and iterations")
 
-    def render(self, statements, parameters, bounds):
+    def emit(self, line, origin):
+        self.bytes += len(line.encode())
+        if self.bytes > MAX_OUTPUT:
+            raise ValueError(f"E_QUOTA: exceeded {MAX_OUTPUT} output bytes")
+        self.lines.append(line)
+        n = len(self.lines)
+        self.spans.append(dict(start=n, end=n, **origin))
+
+    def render(self, statements, parameters, bounds, shared):
         for item in statements:
             self.line = item.line
             self.coordinates = {k: parameters[k] for k in bounds}
@@ -141,24 +163,25 @@ class Renderer:
                     raise ValueError(f"E_QUOTA: dimension {item.axis} exceeds {MAX_AXIS}")
                 self.charge(size)
                 for i in repeat(size):
-                    self.render(item.body, parameters | {item.axis: i}, bounds | {item.axis: size})
+                    self.render(item.body, parameters | {item.axis: i}, bounds | {item.axis: size}, shared)
             elif item.kind == "if":
                 branch = item.body if value(item.argument, parameters, bounds) else item.otherwise
-                self.render(branch, parameters, bounds)
+                self.render(branch, parameters, bounds, shared)
+            elif item.kind == "use":
+                decl = shared[item.line]
+                self.charge(len(decl.lines))
+                for n, text in enumerate(decl.lines, 1):
+                    self.emit(text + "\n", dict(template=decl.source, line=n,
+                              role=f"{decl.key}_{n}", axes=[], coordinate=[], use=item.line))
             else:
                 line = "".join(part if isinstance(part, str) else str(value(part, parameters, bounds))
                                for part in item.argument) + "\n"
-                self.bytes += len(line.encode())
-                if self.bytes > MAX_OUTPUT:
-                    raise ValueError(f"E_QUOTA: exceeded {MAX_OUTPUT} output bytes")
-                self.lines.append(line)
-                n = len(self.lines)
-                self.spans.append(dict(start=n, end=n, line=item.line, role=f"line_{item.line}",
-                                       axes=list(bounds), coordinate=list(self.coordinates.values())))
+                self.emit(line, dict(line=item.line, role=f"line_{item.line}",
+                                     axes=list(bounds), coordinate=list(self.coordinates.values())))
 
 
-def expand(template: Path, parameters=None, *, root=Path(".")) -> Expansion:
-    """Expand one root-relative template in memory without accessing other sources."""
+def expand(template: Path, parameters=None, *, root=Path("."), library_roots=()) -> Expansion:
+    """Render a template with explicit declaration dependencies and no implicit search."""
     template = template.resolve(strict=True)
     name = template.relative_to(root.resolve()).as_posix()
     with template.open("rb") as handle:
@@ -172,13 +195,15 @@ def expand(template: Path, parameters=None, *, root=Path(".")) -> Expansion:
     renderer = Renderer()
     try:
         body = parser.parse()
-        renderer.render(body, parser.params, {})
+        uses = [(row.line, row.argument) for row in body if row.kind == "use"]
+        shared = resolve(uses, library_roots, root.resolve(), MAX_INPUT - len(data))
+        renderer.render(body, parser.params, {}, shared)
         if not renderer.lines:
             raise ValueError("E_TEMPLATE: expansion is empty")
     except ValueError as exc:
         line = renderer.line or parser.line or 1
         raise ValueError(f"{name}:{line}: {exc} {renderer.coordinates}") from exc
     for span in renderer.spans:
-        span["template"] = name
+        span.setdefault("template", name)
     return Expansion("".join(renderer.lines), name, sha256(data).hexdigest(),
-                     parser.params, renderer.spans)
+                     parser.params, renderer.spans, shared)

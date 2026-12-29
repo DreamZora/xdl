@@ -63,9 +63,15 @@ def origin(path: Path, line: int, *, root: Path = Path(".")) -> dict:
     if len(matches) != 1:
         raise ValueError(f"E_ORIGIN: {path}:{line} expected one origin, got {len(matches)}")
     result = matches[0]
-    template = result["template"]
-    source = (root / template).resolve()
-    if (not source.is_relative_to(root.resolve()) or not source.is_file()
-            or report["templates"][template] != sha256(source.read_bytes()).hexdigest()):
-        raise ValueError(f"E_STALE: template {template} changed")
+    dependencies = {result["template"]}
+    if "declarations" in report:
+        dependencies.add(report["root_template"])
+        dependencies.update(d["source"] for d in report["declarations"])
+        if dependencies != report["templates"].keys():
+            raise ValueError("E_STALE: declaration dependencies changed")
+    for template in sorted(dependencies):
+        source = (root / template).resolve()
+        if (not source.is_relative_to(root.resolve()) or not source.is_file()
+                or report["templates"][template] != sha256(source.read_bytes()).hexdigest()):
+            raise ValueError(f"E_STALE: template {template} changed")
     return result

@@ -10,7 +10,7 @@ COMMANDS = {
     "catalog": "list, inspect or select explicit XDL source libraries",
     "editor": "format XDL or run the stdio language server",
     "trace": "trace possible sources of an observed mismatch",
-    "expand": "expand bounded loops and recover source coordinates",
+    "expand": "share declarations and expand bounded loops with source maps",
     "records": "pack fields or check and connect instance ports",
     "enums": "generate decoders with explicit invalid-code handling",
     "contracts": "check holds, deliveries and cancellations in event traces",

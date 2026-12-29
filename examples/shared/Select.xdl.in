@@ -1,0 +1,7 @@
+module Select[W: pos = 8](
+    in take: bit, in a: Word, in b: Word, out result: Word
+) {
+    #use demo.word[W]
+    #use demo.choose
+    drive result = choose(take, a, b)
+}

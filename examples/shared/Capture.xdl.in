@@ -1,0 +1,11 @@
+module Capture[W: pos = 8](
+    in clk: clock, in rst: bit, in take: bit, in data_in: Word, out result: Word
+) {
+    #use demo.word[W]
+    #use demo.choose
+    sync rising(clk) reset high(rst) {
+        reg saved: Word = Word(valid=0, data=0)
+        next saved = choose(take, data_in, saved)
+        drive result = saved
+    }
+}
