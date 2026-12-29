@@ -280,6 +280,25 @@ def delay_width(point, bounded):
     return frame * (n if bounded else n + 1)
 
 
+def prior_state_limits(work, jit, requests, actual):
+    """Pair the two new boundary points without rewriting the original archive."""
+    prior = work / 'frozen' / DELAY
+    for point, first_width in zip(STATE_LIMIT, (192, 130), strict=True):
+        request = dict(requests[point], library_roots=[str(actual)],
+                       overlays={str(actual / DELAY): prior.read_text()})
+        error, restored = v1(work, jit, [dict(request, engine='orc'), request], failures=True)
+        fault = error['diagnostic']
+        equal((fault['code'], fault['instance'], error['trace']), ('E_TARGET', 'Blend.pipe', []),
+              'original two-stage refusal')
+        require(f'got {first_width} bits' in fault['message'], 'wrong first over-limit delay value')
+        equal(restored['trace'], expected(list(rows(*point)), 'interpreter'), 'two-stage fallback')
+        artifacts = restored['artifacts']
+        equal(artifacts['netmap']['sources'][str(actual / DELAY)], digest(prior), 'original delay')
+        delay = artifacts['ir']['definitions'][names(point)[2]]
+        equal(max(n['width'] for n in delay['nodes']), delay_width(point, False), 'original peak')
+        equal(delay['signals']['stages']['width'], delay_width(point, True), 'original stored bits')
+
+
 def exercise(work, exe, requests, engine, points):
     jobs = [dict(requests[p], engine=engine) for p in points]
     initial = jobs[0]

@@ -10,7 +10,7 @@ from xdl_tools.project import digest
 from . import HERE, ROOT, BASE, POINTS
 from .check import (BOUNDARIES, DELAY, FROZEN, LIBRARY, MASK, OPTIMIZED, STATE_LIMIT, adopted,
                     checkout, engines, entrypoints, equal, lock_upgrade, manifest, prepare,
-                    sources, switch_source)
+                    prior_state_limits, sources, switch_source)
 
 ARCHIVE = HERE / 'results.json'
 ADOPTION = HERE / 'adoption.json'
@@ -86,6 +86,8 @@ def main():
             for exe, engine in ((normal, 'interpreter'), (jit, 'interpreter'), (jit, 'orc')):
                 for member in ((MASK,) if args.mask_only else (MASK, DELAY)):
                     switch_source(work, exe, job, live, engine, member)
+            if not args.mask_only:
+                prior_state_limits(work, jit, requests, live)
             equal(manifest(live), accepted, 'live source mutation')
         equal(ids, dict(compiler=digest(normal), jit=digest(jit)), 'binary changed')
     if args.write:
