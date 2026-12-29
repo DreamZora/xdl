@@ -1,0 +1,15 @@
+module axis_pair[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in pan: uint[W], in tilt: uint[W], in launch: bit,
+    out pan_cmd: uint[W], out tilt_cmd: uint[W], out execute: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg valid: bit = 0
+        inst horizontal = sample_word[W = W](clk = clk, rst = rst, command = pan)
+        inst vertical = sample_word[W = W](clk = clk, rst = rst, command = tilt)
+        next valid = launch
+        drive pan_cmd = horizontal.value
+        drive tilt_cmd = vertical.value
+        drive execute = valid
+    }
+}

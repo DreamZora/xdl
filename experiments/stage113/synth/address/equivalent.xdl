@@ -1,0 +1,7 @@
+module redirect[W: pos = 3](
+    in east: uint[W], in west: uint[W],
+    in use_east: bit, in offset: uint[W], out address: uint[W]
+) {
+    let selected = use_east ? east : west
+    drive address = (selected ^ 0) +% offset
+}

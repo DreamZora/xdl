@@ -1,0 +1,11 @@
+// One independent command register per axis.
+module sample_word[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in command: uint[W], out value: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        next held = command
+        drive value = held
+    }
+}
