@@ -1,0 +1,498 @@
+{
+  "code_frames_W3_O7_N2": {
+    "samples": 397,
+    "counts": {
+      "reset_symbols": 3,
+      "reset_tags": 2,
+      "reset_bits": 20,
+      "stalled_output": 34,
+      "stalled_input": 174,
+      "double_refill": 166,
+      "filtered": 65,
+      "filtered_while_blocked": 25,
+      "lane_0": 100,
+      "accepted_tags": 199,
+      "kept": 132,
+      "protected_tails": 33,
+      "flush_bits": 5,
+      "lane_1": 100,
+      "delivered_bits": 635,
+      "frames": 48,
+      "short_tails": 48,
+      "contested_grants": 64
+    },
+    "faults": {
+      "wrong_lane": [
+        26,
+        "after",
+        "data",
+        57,
+        58
+      ],
+      "lost_tail": [
+        2,
+        "after",
+        "filtered",
+        0,
+        1
+      ],
+      "unpaired": [
+        5,
+        "after",
+        "valid",
+        1,
+        0
+      ],
+      "ignore_stop": [
+        97,
+        "after",
+        "taken",
+        0,
+        1
+      ],
+      "no_withdrawal": [
+        9,
+        "before",
+        "valid",
+        0,
+        1
+      ],
+      "padded_count": [
+        5,
+        "after",
+        "count",
+        5,
+        7
+      ]
+    },
+    "legacy": {
+      "sv": {
+        "flops": 51,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 51,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 51,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 51,
+        "combinational": 196,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    },
+    "current": {
+      "sv": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 51,
+        "combinational": 198,
+        "depth": 16,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 51,
+        "combinational": 200,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    },
+    "idle_probes": {
+      "unmasked_data": {
+        "sv": 195,
+        "v": 195,
+        "rtlil": 195,
+        "gates": 197
+      },
+      "idle_a_only": {
+        "sv": 197,
+        "v": 197,
+        "rtlil": 197,
+        "gates": 199
+      }
+    }
+  },
+  "code_frames_W3_O7_N1": {
+    "samples": 374,
+    "counts": {
+      "reset_symbols": 3,
+      "reset_tags": 2,
+      "reset_bits": 18,
+      "stalled_output": 37,
+      "stalled_input": 157,
+      "double_refill": 170,
+      "filtered": 60,
+      "filtered_while_blocked": 21,
+      "lane_0": 100,
+      "accepted_tags": 198,
+      "kept": 136,
+      "protected_tails": 26,
+      "flush_bits": 5,
+      "lane_1": 99,
+      "delivered_bits": 657,
+      "frames": 48,
+      "short_tails": 48,
+      "contested_grants": 63
+    },
+    "legacy": {
+      "sv": {
+        "flops": 39,
+        "combinational": 175,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "v": {
+        "flops": 39,
+        "combinational": 175,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "rtlil": {
+        "flops": 39,
+        "combinational": 175,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "gates": {
+        "flops": 39,
+        "combinational": 177,
+        "depth": 13,
+        "ack_depth": [
+          9,
+          9
+        ]
+      }
+    },
+    "current": {
+      "sv": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "v": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "rtlil": {
+        "flops": 39,
+        "combinational": 179,
+        "depth": 16,
+        "ack_depth": [
+          9,
+          9
+        ]
+      },
+      "gates": {
+        "flops": 39,
+        "combinational": 181,
+        "depth": 13,
+        "ack_depth": [
+          9,
+          9
+        ]
+      }
+    },
+    "idle_probes": {
+      "unmasked_data": {
+        "sv": 176,
+        "v": 176,
+        "rtlil": 176,
+        "gates": 178
+      },
+      "idle_a_only": {
+        "sv": 178,
+        "v": 178,
+        "rtlil": 178,
+        "gates": 180
+      }
+    }
+  },
+  "code_frames_W1_O8_N2": {
+    "samples": 365,
+    "counts": {
+      "reset_symbols": 3,
+      "reset_tags": 2,
+      "reset_bits": 24,
+      "stalled_output": 28,
+      "stalled_input": 114,
+      "double_refill": 184,
+      "filtered": 79,
+      "filtered_while_blocked": 18,
+      "lane_0": 113,
+      "accepted_tags": 222,
+      "kept": 141,
+      "protected_tails": 27,
+      "flush_bits": 3,
+      "lane_1": 110,
+      "delivered_bits": 396,
+      "frames": 52,
+      "short_tails": 52,
+      "contested_grants": 74
+    },
+    "legacy": {
+      "sv": {
+        "flops": 52,
+        "combinational": 183,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 52,
+        "combinational": 183,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 52,
+        "combinational": 183,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 52,
+        "combinational": 190,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    },
+    "current": {
+      "sv": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "v": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "rtlil": {
+        "flops": 52,
+        "combinational": 185,
+        "depth": 15,
+        "ack_depth": [
+          11,
+          11
+        ]
+      },
+      "gates": {
+        "flops": 52,
+        "combinational": 192,
+        "depth": 13,
+        "ack_depth": [
+          11,
+          11
+        ]
+      }
+    },
+    "idle_probes": {
+      "unmasked_data": {
+        "sv": 184,
+        "v": 184,
+        "rtlil": 184,
+        "gates": 191
+      },
+      "idle_a_only": {
+        "sv": 184,
+        "v": 184,
+        "rtlil": 184,
+        "gates": 191
+      }
+    }
+  },
+  "code_frames_W6_O3_N3": {
+    "samples": 568,
+    "counts": {
+      "reset_symbols": 3,
+      "reset_tags": 2,
+      "reset_bits": 24,
+      "stalled_output": 48,
+      "stalled_input": 417,
+      "double_refill": 113,
+      "filtered": 45,
+      "filtered_while_blocked": 37,
+      "lane_0": 67,
+      "accepted_tags": 129,
+      "kept": 82,
+      "protected_tails": 21,
+      "flush_bits": 8,
+      "lane_1": 63,
+      "delivered_bits": 624,
+      "frames": 31,
+      "short_tails": 21,
+      "contested_grants": 44
+    },
+    "legacy": {
+      "sv": {
+        "flops": 50,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "v": {
+        "flops": 50,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "rtlil": {
+        "flops": 50,
+        "combinational": 194,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "gates": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 15,
+        "ack_depth": [
+          14,
+          14
+        ]
+      }
+    },
+    "current": {
+      "sv": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "v": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "rtlil": {
+        "flops": 50,
+        "combinational": 201,
+        "depth": 16,
+        "ack_depth": [
+          14,
+          14
+        ]
+      },
+      "gates": {
+        "flops": 50,
+        "combinational": 208,
+        "depth": 15,
+        "ack_depth": [
+          14,
+          14
+        ]
+      }
+    },
+    "idle_probes": {
+      "unmasked_data": {
+        "sv": 195,
+        "v": 195,
+        "rtlil": 195,
+        "gates": 202
+      },
+      "idle_a_only": {
+        "sv": 200,
+        "v": 200,
+        "rtlil": 200,
+        "gates": 207
+      }
+    }
+  }
+}
