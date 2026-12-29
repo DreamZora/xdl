@@ -27,6 +27,7 @@ struct Source {
     text: String,
     scope: imports::Scope,
     module: OnceLock<Result<Module>>,
+    checked: constant::Checked,
     rtl_path: OnceLock<String>,
 }
 
@@ -187,6 +188,7 @@ impl Build {
                 text: text.clone(),
                 scope: imports::Scope::default(),
                 module: OnceLock::new(),
+                checked: constant::Checked::new(),
                 rtl_path: OnceLock::new(),
             });
         }
@@ -327,6 +329,7 @@ impl Build {
                         text: text.clone(),
                         scope,
                         module: OnceLock::new(),
+                        checked: constant::Checked::new(),
                         rtl_path: OnceLock::new(),
                     }),
                 )
@@ -841,7 +844,8 @@ impl Walk<'_> {
         call_at: Option<Span>,
     ) -> Result<String> {
         let m = source.parse()?;
-        let mut builder = Builder::start_in(&source.path, m, params, &mut self.programs)?;
+        let mut builder =
+            Builder::start_in(&source.path, m, params, &mut self.programs, &source.checked)?;
         let top = self.stack.is_empty();
         let specialized = || {
             let mut key = m.name.text.clone();

@@ -34,7 +34,7 @@ pub(super) fn kind(actual: ConstType, boolean: bool, at: Span) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn compile(m: &Module, names: &BTreeSet<String>) -> Result<Program> {
+pub(super) fn compile(m: &Module, names: &BTreeSet<String>) -> Result<Plan> {
     let decls = &m.const_functions;
     let ids = decls
         .iter()
@@ -108,11 +108,7 @@ pub(super) fn compile(m: &Module, names: &BTreeSet<String>) -> Result<Program> {
         }
         depths[id] = depth;
     }
-    Ok(Program {
-        ids,
-        functions,
-        memo: Default::default(),
-    })
+    Ok(Plan { ids, functions })
 }
 
 struct Body<'a> {
@@ -153,96 +149,95 @@ impl<'a> Body<'a> {
                 "const fn accepts only its arguments, locals and compile-time operations",
             )
         };
-        let (op, ty) =
-            match &e.kind {
-                ExprKind::Number(raw) => (Literal(limits::literal(raw, at)?), Nat),
-                ExprKind::Ref(name) => {
-                    let &(i, ty) =
-                        self.locals.get(name.as_str()).ok_or_else(|| {
-                            Error::new(at, "E_CONST",
-                        format!("unknown const fn local {name}; pass it as an explicit parameter"))
-                        })?;
-                    (Load(i), ty)
+        let (op, ty) = match &e.kind {
+            ExprKind::Number(raw) => (Literal(limits::literal(raw, at)?), Nat),
+            ExprKind::Ref(name) => {
+                let Some(&(i, ty)) = self.locals.get(name.as_str()) else {
+                    let message =
+                        format!("unknown const fn local {name}; pass it as an explicit parameter");
+                    return Err(Error::new(at, "E_CONST", message));
+                };
+                (Load(i), ty)
+            }
+            ExprKind::PackedWidth(ty) => match ty.as_ref() {
+                syntax::Type::Bit => (Literal(1u32.into()), Nat),
+                syntax::Type::Uint(w) => {
+                    self.number(w)?;
+                    (Width, Nat)
                 }
-                ExprKind::PackedWidth(ty) => match ty.as_ref() {
-                    syntax::Type::Bit => (Literal(1u32.into()), Nat),
-                    syntax::Type::Uint(w) => {
-                        self.number(w)?;
-                        (Width, Nat)
+                _ => return Err(invalid()),
+            },
+            ExprKind::Binary(op, a, b) => {
+                self.number(a)?;
+                self.number(b)?;
+                if comparison(op) {
+                    (Compare(op.clone()), Bool)
+                } else if expr::natural_operator(op) {
+                    (Arithmetic(super::Arithmetic::from_token(op).unwrap()), Nat)
+                } else {
+                    return Err(invalid());
+                }
+            }
+            ExprKind::Not(v) => {
+                kind(self.expr(v)?, true, v.at)?;
+                (Not, Bool)
+            }
+            ExprKind::Mux(c, yes, no) => {
+                kind(self.expr(c)?, true, c.at)?;
+                let branch = self.code.len();
+                self.code.push((at, Branch(0)));
+                let yes_ty = self.expr(yes)?;
+                let jump = self.code.len();
+                self.code.push((at, Jump(0)));
+                self.code[branch].1 = Branch(self.code.len());
+                let no_ty = self.expr(no)?;
+                kind(no_ty, yes_ty == Bool, no.at)?;
+                self.code[jump].1 = Jump(self.code.len());
+                return Ok(if yes_ty == Bool { Bool } else { Nat });
+            }
+            ExprKind::Call(name, args) => {
+                if let Some(&id) = self.ids.get(name) {
+                    let target = &self.decls[id];
+                    arity(name, target.inputs.len(), args.len(), at)?;
+                    for (arg, (_, want)) in args.iter().zip(&target.inputs) {
+                        kind(self.expr(arg)?, *want == Bool, arg.at)?;
                     }
-                    _ => return Err(invalid()),
-                },
-                ExprKind::Binary(op, a, b) => {
-                    self.number(a)?;
-                    self.number(b)?;
-                    if comparison(op) {
-                        (Compare(op.clone()), Bool)
-                    } else if expr::natural_operator(op) {
-                        (Arithmetic(super::Arithmetic::from_token(op).unwrap()), Nat)
-                    } else {
-                        return Err(invalid());
-                    }
+                    (Call(id), target.output)
+                } else if self.names.contains(name)
+                    || matches!(
+                        name.as_str(),
+                        "cat"
+                            | "bit_at"
+                            | "slice"
+                            | "shl"
+                            | "shr"
+                            | "sar"
+                            | "repeat"
+                            | "umul"
+                            | "smul"
+                            | "pack"
+                            | "enum_valid"
+                    )
+                {
+                    return Err(invalid());
+                } else if matches!(name.as_str(), "$uint_bits" | "$bits" | "bits") {
+                    arity(name, 1, args.len(), at)?;
+                    self.number(&args[0])?;
+                    (Bits, Nat)
+                } else if let Some(op) = super::Arithmetic::from_token(name) {
+                    arity(name, 2, args.len(), at)?;
+                    self.number(&args[0])?;
+                    self.number(&args[1])?;
+                    (Arithmetic(op), Nat)
+                } else {
+                    return Err(Error::new(
+                        at,
+                        "E_CALL",
+                        format!("expected a const fn, got {name}"),
+                    ));
                 }
-                ExprKind::Not(v) => {
-                    kind(self.expr(v)?, true, v.at)?;
-                    (Not, Bool)
-                }
-                ExprKind::Mux(c, yes, no) => {
-                    kind(self.expr(c)?, true, c.at)?;
-                    let branch = self.code.len();
-                    self.code.push((at, Branch(0)));
-                    let yes_ty = self.expr(yes)?;
-                    let jump = self.code.len();
-                    self.code.push((at, Jump(0)));
-                    self.code[branch].1 = Branch(self.code.len());
-                    let no_ty = self.expr(no)?;
-                    kind(no_ty, yes_ty == Bool, no.at)?;
-                    self.code[jump].1 = Jump(self.code.len());
-                    return Ok(if yes_ty == Bool { Bool } else { Nat });
-                }
-                ExprKind::Call(name, args) => {
-                    if let Some(&id) = self.ids.get(name) {
-                        let target = &self.decls[id];
-                        arity(name, target.inputs.len(), args.len(), at)?;
-                        for (arg, (_, want)) in args.iter().zip(&target.inputs) {
-                            kind(self.expr(arg)?, *want == Bool, arg.at)?;
-                        }
-                        (Call(id), target.output)
-                    } else if self.names.contains(name)
-                        || matches!(
-                            name.as_str(),
-                            "cat"
-                                | "bit_at"
-                                | "slice"
-                                | "shl"
-                                | "shr"
-                                | "sar"
-                                | "repeat"
-                                | "umul"
-                                | "smul"
-                                | "pack"
-                                | "enum_valid"
-                        )
-                    {
-                        return Err(invalid());
-                    } else if matches!(name.as_str(), "$uint_bits" | "$bits" | "bits") {
-                        arity(name, 1, args.len(), at)?;
-                        self.number(&args[0])?;
-                        (Bits, Nat)
-                    } else if let Some(op) = super::Arithmetic::from_token(name) {
-                        arity(name, 2, args.len(), at)?;
-                        self.number(&args[0])?;
-                        self.number(&args[1])?;
-                        (Arithmetic(op), Nat)
-                    } else {
-                        return Err(Error::new(
-                            at,
-                            "E_CALL",
-                            format!("expected a const fn, got {name}"),
-                        ));
-                    }
-                }
-            };
+            }
+        };
         self.code.push((at, op));
         Ok(ty)
     }

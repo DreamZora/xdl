@@ -114,6 +114,7 @@ impl Builder {
             module,
             overrides,
             &mut constant::Programs::default(),
+            &constant::Checked::new(),
         )
     }
 
@@ -122,6 +123,7 @@ impl Builder {
         module: &Module,
         overrides: &BTreeMap<String, BigUint>,
         programs: &mut constant::Programs,
+        checked: &constant::Checked,
     ) -> Result<Self> {
         let mut b = Self {
             #[cfg(feature = "named-data")]
@@ -164,7 +166,7 @@ impl Builder {
         b.callables
             .extend(module.data.iter().map(|d| d.name.text.clone()));
 
-        programs.for_module(module, &mut b)?;
+        programs.for_module(module, &mut b, checked)?;
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
             // Retain invalid overrides as well as already evaluated defaults.

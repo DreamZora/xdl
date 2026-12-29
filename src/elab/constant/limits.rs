@@ -6,7 +6,7 @@ const MAX_BITS: u64 = 1 << 20;
 const MAX_STEPS: u64 = 1 << 22;
 const MAX_WORK: u64 = 1 << 30;
 
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Cost {
     steps: u64,
     work: u64,

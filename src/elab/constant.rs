@@ -6,11 +6,15 @@ pub(super) use limits::literal;
 
 use super::*;
 use crate::syntax::{ConstType, ExprKind};
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::RefCell,
+    rc::Rc,
+    sync::{Arc, OnceLock},
+};
 
 pub(crate) use limits::{Cost, Meter};
 
-#[derive(Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub(super) enum Arithmetic {
     Add,
     Sub,
@@ -34,6 +38,7 @@ impl Arithmetic {
     }
 }
 
+#[derive(Debug)]
 enum Instruction {
     Literal(BigUint),
     Load(usize),
@@ -47,6 +52,7 @@ enum Instruction {
     Call(usize),
 }
 
+#[derive(Debug)]
 struct Function {
     name: Name,
     inputs: Vec<(Name, ConstType)>,
@@ -59,9 +65,18 @@ struct Function {
 #[derive(Default)]
 pub(crate) struct Programs(BTreeMap<String, Rc<Program>>);
 
-pub(super) struct Program {
+// Instructions depend only on the parsed source and its lexical scope.
+// The source may share these across replays, but never the result cache.
+#[derive(Debug)]
+pub(crate) struct Plan {
     ids: BTreeMap<String, usize>,
     functions: Vec<Function>,
+}
+
+pub(crate) type Checked = OnceLock<Arc<Plan>>;
+
+pub(super) struct Program {
+    plan: Arc<Plan>,
     memo: RefCell<Memo>,
 }
 
@@ -72,7 +87,12 @@ struct Memo {
 }
 
 impl Programs {
-    pub(super) fn for_module(&mut self, m: &Module, builder: &mut Builder) -> Result<()> {
+    pub(super) fn for_module(
+        &mut self,
+        m: &Module,
+        builder: &mut Builder,
+        checked: &Checked,
+    ) -> Result<()> {
         if m.const_functions.is_empty() {
             return Ok(());
         }
@@ -88,8 +108,20 @@ impl Programs {
         }
         let name = &m.name.text;
         if !self.0.contains_key(name) {
-            let program = check::compile(m, &builder.callables)?;
-            self.0.insert(name.clone(), Rc::new(program));
+            let plan = match checked.get() {
+                Some(plan) => Arc::clone(plan),
+                None => {
+                    let code = check::compile(m, &builder.callables)?;
+                    Arc::clone(checked.get_or_init(|| Arc::new(code)))
+                }
+            };
+            self.0.insert(
+                name.clone(),
+                Rc::new(Program {
+                    plan,
+                    memo: RefCell::default(),
+                }),
+            );
         }
         builder.program = Some(Rc::clone(&self.0[name]));
         Ok(())
@@ -98,7 +130,7 @@ impl Programs {
 
 impl Builder {
     pub(super) fn const_id(&self, name: &str) -> Option<usize> {
-        self.program.as_ref()?.ids.get(name).copied()
+        self.program.as_ref()?.plan.ids.get(name).copied()
     }
 
     pub(super) fn const_invoke(
@@ -109,7 +141,7 @@ impl Builder {
         boolean: bool,
     ) -> Result<BigUint> {
         let program = self.program.as_ref().expect("resolved const function");
-        let f = &program.functions[id];
+        let f = &program.plan.functions[id];
         check::arity(&f.name.text, f.inputs.len(), args.len(), at)?;
         check::kind(f.output, boolean, at)?;
         let mut values = Vec::with_capacity(args.len());
@@ -141,7 +173,7 @@ impl Builder {
 
 impl Program {
     fn run(&self, id: usize, args: Vec<BigUint>, meter: &Meter, site: Span) -> Result<BigUint> {
-        let f = &self.functions[id];
+        let f = &self.plan.functions[id];
         let key = (id, args);
         if let Some((value, cost)) = self.memo.borrow().entries.get(&key) {
             // Replay when close to the limit to recover the same first fault
@@ -237,7 +269,7 @@ impl Program {
                     continue;
                 }
                 Instruction::Call(callee) => {
-                    let n = self.functions[*callee].inputs.len();
+                    let n = self.plan.functions[*callee].inputs.len();
                     let values = stack.split_off(stack.len() - n);
                     self.run(*callee, values, meter, *at)?
                 }
@@ -255,5 +287,44 @@ impl Program {
             ));
         }
         Ok(result)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shared_instructions_never_share_results_across_builds() {
+        let source = "module T[N:pos=7, W:pos=f(N)](out q:uint[W]) {
+            const fn f(n:nat)->pos { return $uint_bits(n) }
+            drive q=N
+        }";
+        let m = syntax::parse(source).unwrap();
+        let checked = Checked::new();
+        let mut programs = Programs::default();
+        let instantiate = |ps: &mut Programs, n: u32| {
+            Builder::start_in(
+                "t.xdl",
+                &m,
+                &BTreeMap::from([("N".into(), n.into())]),
+                ps,
+                &checked,
+            )
+            .unwrap()
+        };
+        let first = instantiate(&mut programs, 7);
+        let second = instantiate(&mut programs, 7);
+        let program = first.program.as_ref().unwrap();
+        assert!(Rc::ptr_eq(program, second.program.as_ref().unwrap()));
+        assert_eq!(first.meter.cost(), second.meter.cost());
+        assert_eq!(program.memo.borrow().entries.len(), 1);
+        let changed = instantiate(&mut Programs::default(), 8);
+        let new_program = changed.program.unwrap();
+        assert!(Arc::ptr_eq(&program.plan, &new_program.plan));
+        assert!(!Rc::ptr_eq(program, &new_program));
+        assert_eq!(new_program.memo.borrow().entries.len(), 1);
+        assert_eq!(changed.design.parameters["W"], 4u32.into());
+        assert_eq!(first.design.parameters["W"], 3u32.into());
     }
 }
