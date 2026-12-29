@@ -139,10 +139,18 @@ impl Builder {
         }
     }
 
-    pub(crate) fn arguments(&mut self, call: &Call) -> Result<BTreeMap<String, BigUint>> {
-        let mut values = BTreeMap::new();
+    pub(crate) fn arguments(&mut self, call: &Call) -> Result<Arguments> {
+        let mut args = Arguments::default();
+        let values = &mut args.values;
         for (param, expr) in &call.params {
-            if values.contains_key(&param.text) {
+            #[cfg(feature = "named-data")]
+            let duplicate_type = args
+                .payload
+                .as_deref()
+                .is_some_and(|(name, _)| name.text == param.text);
+            #[cfg(not(feature = "named-data"))]
+            let duplicate_type = false;
+            if duplicate_type || values.contains_key(&param.text) {
                 let previous = call
                     .params
                     .iter()
@@ -154,8 +162,24 @@ impl Builder {
                     format!("duplicate parameter {}", param.text),
                 )
                 .related(&self.design.source, previous.0.at);
-                error.context_mut().parameters = Some(values);
+                error.context_mut().parameters = Some(args.values);
                 return Err(error);
+            }
+            // Only a bare, locally visible data type (or a forwarded payload)
+            // can bind a type parameter. No declaration lookup in other modules.
+            #[cfg(feature = "named-data")]
+            if let ExprKind::Ref(name) = &expr.kind {
+                if let Some(layout) = self.types.get(name) {
+                    if args.payload.is_some() {
+                        return Err(Error::new(
+                            param.at,
+                            "E_PARAM",
+                            "only one payload type argument per instance",
+                        ));
+                    }
+                    args.payload = Some(Box::new((param.clone(), layout.clone())));
+                    continue;
+                }
             }
             let value = self.natural(expr).map_err(|e| {
                 let mut error = Error::new(
@@ -175,7 +199,7 @@ impl Builder {
             })?;
             values.insert(param.text.clone(), value);
         }
-        Ok(values)
+        Ok(args)
     }
 
     // Data ownership comes from the connected domain of each formal pin,

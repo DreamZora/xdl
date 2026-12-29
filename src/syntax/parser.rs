@@ -48,6 +48,8 @@ struct Parser<'a> {
     // Header ports can refer to types declared later in the module. Only
     // build the lookahead index if a non-builtin type is actually parsed.
     #[cfg(feature = "named-data")]
+    type_param: Option<Name>,
+    #[cfg(feature = "named-data")]
     type_names: std::cell::OnceCell<std::collections::BTreeSet<&'a str>>,
     // Keep the parsed declarations available for error hints, then move
     // them into Module. No second symbol table or speculative parsing.
@@ -66,6 +68,8 @@ impl<'a> Parser<'a> {
             tokens,
             all: tokens,
             signed_words: false,
+            #[cfg(feature = "named-data")]
+            type_param: None,
             #[cfg(feature = "named-data")]
             type_names: Default::default(),
             #[cfg(feature = "named-data")]
@@ -171,13 +175,30 @@ impl<'a> Parser<'a> {
                     return Err(self.expected("E_SYNTAX", "const after a derived constant"));
                 }
                 let param = self.name()?;
-                if !is_const {
+                if is_const {
+                    self.need("=")?;
+                    derived.push((param, self.expr()?));
+                } else {
                     self.need(":")?;
+                    #[cfg(feature = "named-data")]
+                    if self.eat("type") {
+                        if self.type_param.is_some() {
+                            return Err(Error::new(
+                                param.at,
+                                "E_PARAM",
+                                "only one payload type parameter per module",
+                            ));
+                        }
+                        self.type_param = Some(param);
+                        if self.eat(",") {
+                            continue;
+                        }
+                        break;
+                    }
                     self.need("pos")?;
+                    self.need("=")?;
+                    params.push((param, self.expr()?));
                 }
-                self.need("=")?;
-                let entries = if is_const { &mut derived } else { &mut params };
-                entries.push((param, self.expr()?));
                 if !self.eat(",") {
                     break;
                 }
@@ -307,6 +328,8 @@ impl<'a> Parser<'a> {
             }
         }
         Ok(Module {
+            #[cfg(feature = "named-data")]
+            type_param: self.type_param,
             #[cfg(feature = "named-data")]
             data: self.data,
             name,
@@ -461,16 +484,20 @@ impl<'a> Parser<'a> {
         if self.here().identifier()
             && !self.here().reserved()
             && self.tokens[1].text != "["
-            && self
-                .type_names
-                .get_or_init(|| {
-                    self.all
-                        .windows(3)
-                        .filter(|t| matches!(t[0].text, "struct" | "enum") && t[2].text == "{")
-                        .map(|t| t[1].text)
-                        .collect()
-                })
-                .contains(self.here().text)
+            && (self
+                .type_param
+                .as_ref()
+                .is_some_and(|t| t.text == self.here().text)
+                || self
+                    .type_names
+                    .get_or_init(|| {
+                        self.all
+                            .windows(3)
+                            .filter(|t| matches!(t[0].text, "struct" | "enum") && t[2].text == "{")
+                            .map(|t| t[1].text)
+                            .collect()
+                    })
+                    .contains(self.here().text))
         {
             return Ok(Some((Type::Named(self.name()?), 0)));
         }
