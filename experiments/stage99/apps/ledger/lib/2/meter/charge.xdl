@@ -1,0 +1,4 @@
+// Round each packet up to whole 4-byte words, modulo the counter width.
+module charge(in length: uint[32], out amount: uint[32]) {
+    drive amount = (length +% 3) & 4294967292
+}

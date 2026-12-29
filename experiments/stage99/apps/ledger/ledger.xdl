@@ -1,0 +1,37 @@
+import io.apb
+import meter.tariff
+import panel.cells.flags
+
+// APB packet ledger. A successful write posts one packet of pwdata bytes.
+module ledger(
+    in clk: clock, in rst: bit, in ready_in: bit,
+    in psel: bit, in penable: bit, in pwrite: bit,
+    in paddr: uint[4], in pwdata: uint[32],
+    in crc_bad: bit, in length_bad: bit,
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out billed_bytes: uint[32], out packets: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg total: uint[32] = 0
+        reg count: uint[32] = 0
+        inst gate = flags.alarm(primary = crc_bad, secondary = length_bad)
+        inst fee = tariff.charge(length = pwdata)
+
+        let posting = paddr == 0
+        let writable = posting & (pwdata != 0) & !gate.fault
+        let readable = posting | (paddr == 4)
+        inst bus = apb.endpoint(
+            psel = psel, penable = penable, pwrite = pwrite,
+            ready_in = ready_in, fault = !(pwrite ? writable : readable),
+            read_data = posting ? total : count
+        )
+
+        next total = bus.write_fire ? total +% fee.amount : total
+        next count = bus.write_fire ? count +% 1 : count
+        drive pready = bus.pready
+        drive pslverr = bus.pslverr
+        drive prdata = bus.prdata
+        drive billed_bytes = total
+        drive packets = count
+    }
+}
