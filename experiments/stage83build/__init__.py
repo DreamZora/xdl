@@ -49,14 +49,15 @@ def verify_evidence(commit, meta, release, cross, isolation):
             and meta["rejected"] == original["intentional_errors"], "isolated replay")
 
 
-def verify_quick(meta, mcu, npu, fpga, short):
+def verify_quick(meta, mcu, npu, fpga, short, *, version=VERSION):
     """Check the three smoke runs separately from the mandatory full-suite records."""
+    require(meta["version"] == version, "wrong quick version")
     sha = meta["compiler"]
     for report in (mcu, npu, fpga):
         require(report["quick"] is True, "not a smoke test")
     for report in (mcu, npu):
         require(report["compiler_sha256"] == sha and report["static_verified"] is True
-                and report["version"] == "xdl " + VERSION, "quick compiler")
+                and report["version"] == "xdl " + version, "quick compiler")
     ref = read(ROOT / "stage72mcu/candidate/results.json")["runs"]["short"]
     # The R7 check digest includes the actual compiler, including for identical traces.
     checked = check_mcu("short", short, sha, mcu["version"])
@@ -69,6 +70,6 @@ def verify_quick(meta, mcu, npu, fpga, short):
             and npu["short"] == read(ROOT / "stage72npu/rc.json")["short"], "N4b poll")
     require(fpga["package"] == {k: meta[k] for k in ("commit", "version", "channel", "compiler", "sha256")}
             and fpga["binary"]["sha256"] == sha and fpga["binary"]["static"] is True
-            and fpga["binary"]["version"] == "xdl " + VERSION
+            and fpga["binary"]["version"] == "xdl " + version
             and fpga["short"] == dict(read(ROOT / "stage72fpga/candidate/results.json")["short"],
                                      compiler=sha), "R8 firmware")
