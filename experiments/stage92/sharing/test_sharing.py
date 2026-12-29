@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.expand import expand
+from ..shared_tool import expand
 
 from . import HERE, POINTS, stimuli
 from .hardware import FORMATS

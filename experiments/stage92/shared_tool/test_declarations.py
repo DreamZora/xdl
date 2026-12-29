@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.expand.__main__ import build
-from xdl_tools.topology import origin
+from .__main__ import build
+from .mapping import origin
 
 COMPILER = Path("target/release/xdl").resolve()
 
@@ -19,7 +19,7 @@ class SharedTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        shutil.copytree("examples/shared", self.root, dirs_exist_ok=True)
+        shutil.copytree(Path(__file__).parent / "examples", self.root, dirs_exist_ok=True)
         self.lib = self.root / "lib"
         self.word = self.lib / "demo/word.xdld"
         self.choose = self.lib / "demo/choose.xdld"
@@ -157,7 +157,7 @@ class SharedTest(unittest.TestCase):
     def test_source_modified_during_compilation(self):
         def mutate(*args):
             self.word.write_text("// changed")
-        with patch("xdl_tools.expand.__main__.validate", side_effect=mutate):
+        with patch("experiments.stage92.shared_tool.__main__.validate", side_effect=mutate):
             with self.assertRaisesRegex(ValueError, "E_STALE"):
                 self.publish()
         self.assertFalse(self.output.exists())
@@ -167,7 +167,7 @@ class SharedTest(unittest.TestCase):
     def test_cli_and_module_import(self):
         self.input.write_text("import std.numeric as Q\n" + self.template.replace(
             "    drive", "    inst v = Q.XNarrow[W=W,N=W](data_in=a.data)\n    drive"))
-        args = [sys.executable, "-m", "xdl_tools", "expand", self.input, "-o", self.output,
+        args = [sys.executable, "-m", "experiments.stage92.shared_tool", self.input, "-o", self.output,
                 "--root", self.root, "--compiler", COMPILER, "--library-root", self.lib,
                 "--library-root", "stdlib"]
         for flags in [[], ["--check"]]:

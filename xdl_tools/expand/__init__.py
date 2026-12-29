@@ -1,5 +1,5 @@
 """Bounded build-time templates with ordinary XDL and topology source maps."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from keyword import iskeyword
@@ -7,8 +7,6 @@ from pathlib import Path
 import re
 
 from ..topology import repeat
-from ..topology.source import map_digest
-from .declarations import Shared, resolve
 from .expr import NAME, decimal, expression, number, value
 
 MAX_INPUT = 1 << 20
@@ -24,20 +22,11 @@ class Expansion:
     digest: str
     parameters: dict
     spans: list
-    shared: dict[int, Shared] = field(default_factory=dict)
 
     def sidecar(self, filename: str) -> str:
         report = dict(version=1, file=filename, sha256=sha256(self.text.encode()).hexdigest(),
                       templates={self.template: self.digest}, parameters=self.parameters,
                       spans=self.spans)
-        if self.shared:
-            report["root_template"] = self.template
-            report["declarations"] = [
-                dict(key=d.key, line=d.line, source=d.source, parameters=list(d.parameters))
-                for d in self.shared.values()
-            ]
-            report["templates"].update({d.source: d.digest for d in self.shared.values()})
-            report["map_sha256"] = map_digest(report)
         return json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n"
 
 
@@ -110,11 +99,6 @@ class Parser:
                     raise ValueError(f"E_TEMPLATE: expected #end for line {line}")
                 self.line += 1
                 result.append(Statement("loop" if loop else "if", line, arg, axis, body, otherwise))
-            elif command.startswith("#use ") or command.startswith("#use\t"):
-                if depth:
-                    raise ValueError("E_SHARE: #use cannot be conditional or repeated")
-                started = True
-                result.append(Statement("use", line, command))
             elif command.startswith("#"):
                 raise ValueError(f"E_TEMPLATE: unsupported directive {command!r}")
             else:
@@ -154,7 +138,7 @@ class Renderer:
         n = len(self.lines)
         self.spans.append(dict(start=n, end=n, **origin))
 
-    def render(self, statements, parameters, bounds, shared):
+    def render(self, statements, parameters, bounds):
         for item in statements:
             self.line = item.line
             self.coordinates = {k: parameters[k] for k in bounds}
@@ -165,16 +149,10 @@ class Renderer:
                     raise ValueError(f"E_QUOTA: dimension {item.axis} exceeds {MAX_AXIS}")
                 self.charge(size)
                 for i in repeat(size):
-                    self.render(item.body, parameters | {item.axis: i}, bounds | {item.axis: size}, shared)
+                    self.render(item.body, parameters | {item.axis: i}, bounds | {item.axis: size})
             elif item.kind == "if":
                 branch = item.body if value(item.argument, parameters, bounds) else item.otherwise
-                self.render(branch, parameters, bounds, shared)
-            elif item.kind == "use":
-                decl = shared[item.line]
-                self.charge(len(decl.lines))
-                for n, text in enumerate(decl.lines, 1):
-                    self.emit(text + "\n", dict(template=decl.source, line=n,
-                              role=f"{decl.key}_{n}", axes=[], coordinate=[], use=item.line))
+                self.render(branch, parameters, bounds)
             else:
                 line = "".join(part if isinstance(part, str) else str(value(part, parameters, bounds))
                                for part in item.argument) + "\n"
@@ -182,8 +160,8 @@ class Renderer:
                                      axes=list(bounds), coordinate=list(self.coordinates.values())))
 
 
-def expand(template: Path, parameters=None, *, root=Path("."), library_roots=()) -> Expansion:
-    """Render a template with explicit declaration dependencies and no implicit search."""
+def read_template(template: Path, root: Path):
+    """Read one root-relative input and check byte and character limits."""
     template = template.resolve(strict=True)
     name = template.relative_to(root.resolve()).as_posix()
     with template.open("rb") as handle:
@@ -193,28 +171,23 @@ def expand(template: Path, parameters=None, *, root=Path("."), library_roots=())
     text = data.decode("utf8").replace("\r\n", "\n")
     if re.search(r"[\x00-\x08\x0b-\x1f\x7f\x85\u2028\u2029]", text):
         raise ValueError("E_TEMPLATE: unsupported control character or line break")
+    return name, data, text
+
+
+def expand(template: Path, parameters=None, *, root=Path(".")) -> Expansion:
+    """Expand one root-relative template in memory without accessing other sources."""
+    name, data, text = read_template(template, root)
     parser = Parser(text, parameters if parameters is not None else {})
     renderer = Renderer()
     try:
         body = parser.parse()
-        uses = [row for row in body if row.kind == "use"]
-        shared = {}
-        if uses:
-            # Keep the diagnostic cursor on the directive being resolved.
-            def requests():
-                for row in uses:
-                    renderer.line = row.line
-                    yield row.line, row.argument
-
-            renderer.line = uses[0].line
-            shared = resolve(requests(), library_roots, root.resolve(), MAX_INPUT - len(data))
-        renderer.render(body, parser.params, {}, shared)
+        renderer.render(body, parser.params, {})
         if not renderer.lines:
             raise ValueError("E_TEMPLATE: expansion is empty")
     except ValueError as exc:
         line = renderer.line or parser.line or 1
         raise ValueError(f"{name}:{line}: {exc} {renderer.coordinates}") from exc
     for span in renderer.spans:
-        span.setdefault("template", name)
+        span["template"] = name
     return Expansion("".join(renderer.lines), name, sha256(data).hexdigest(),
-                     parser.params, renderer.spans, shared)
+                     parser.params, renderer.spans)

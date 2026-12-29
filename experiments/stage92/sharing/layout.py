@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 from experiments.stage91.composition import FIXTURE, TOP, STAGE, REG
-from xdl_tools.expand.__main__ import build
+from ..shared_tool.__main__ import build
 
 from . import HERE
 
