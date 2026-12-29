@@ -1,0 +1,407 @@
+{
+  "falling": {
+    "counterexamples": {
+      "ignore_enable": {
+        "at": {
+          "column": 19,
+          "end_column": 25,
+          "file": "case.xdl",
+          "line": 7
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 6,
+          "inputs": {
+            "clk": 0,
+            "d": 0,
+            "enable": 0,
+            "rst_n": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "sample"
+      },
+      "polarity": {
+        "at": {
+          "column": 19,
+          "end_column": 25,
+          "file": "case.xdl",
+          "line": 7
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": null,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "clk": 0,
+            "d": 1,
+            "enable": 1,
+            "rst_n": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "sample"
+      }
+    },
+    "events": 264,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ]
+  },
+  "high": {
+    "counterexamples": {
+      "invert": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "d": 0,
+            "gate": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "!"
+      },
+      "polarity": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": null,
+          "index": 1,
+          "inputs": {
+            "d": 0,
+            "gate": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "d"
+      },
+      "take_on_close": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 20,
+          "inputs": {
+            "d": 1,
+            "gate": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "d"
+      }
+    },
+    "events": 102,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ]
+  },
+  "level": {
+    "counterexamples": {
+      "bypass": {
+        "at": {
+          "column": 23,
+          "end_column": 27,
+          "file": "case.xdl",
+          "line": 16
+        },
+        "code": "E_CDC",
+        "event": null,
+        "expression": "held"
+      },
+      "direct_release": {
+        "at": {
+          "column": 26,
+          "end_column": 33,
+          "file": "case.xdl",
+          "line": 17
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 10,
+          "inputs": {
+            "clk_dst": 0,
+            "clk_src": 1,
+            "data_in": 1,
+            "rst_dst_n": 1,
+            "rst_src": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "seen_out"
+        },
+        "expression": "sampled"
+      },
+      "hidden": {
+        "at": {
+          "column": 27,
+          "end_column": 31,
+          "file": "case.xdl",
+          "line": 17
+        },
+        "code": "E_CDC",
+        "event": null,
+        "expression": "held"
+      },
+      "pulse_required": {
+        "at": {
+          "column": 26,
+          "end_column": 33,
+          "file": "case.xdl",
+          "line": 17
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 31,
+          "inputs": {
+            "clk_dst": 0,
+            "clk_src": 1,
+            "data_in": 0,
+            "rst_dst_n": 1,
+            "rst_src": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "seen_out"
+        },
+        "expression": "sampled"
+      },
+      "src_async": {
+        "at": {
+          "column": 26,
+          "end_column": 30,
+          "file": "case.xdl",
+          "line": 12
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": null,
+          "index": 1,
+          "inputs": {
+            "clk_dst": 1,
+            "clk_src": 0,
+            "data_in": 1,
+            "rst_dst_n": 1,
+            "rst_src": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "held_out"
+        },
+        "expression": "held"
+      },
+      "wrong_edge": {
+        "at": {
+          "column": 26,
+          "end_column": 33,
+          "file": "case.xdl",
+          "line": 17
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 14,
+          "inputs": {
+            "clk_dst": 0,
+            "clk_src": 1,
+            "data_in": 1,
+            "rst_dst_n": 1,
+            "rst_src": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "seen_out"
+        },
+        "expression": "sampled"
+      }
+    },
+    "events": 59,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ]
+  },
+  "low": {
+    "counterexamples": {
+      "invert": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 1,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "d": 0,
+            "gate": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "!"
+      },
+      "polarity": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": null,
+          "index": 1,
+          "inputs": {
+            "d": 0,
+            "gate": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "d"
+      },
+      "take_on_close": {
+        "at": {
+          "column": 20,
+          "end_column": 21,
+          "file": "case.xdl",
+          "line": 3
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 18,
+          "inputs": {
+            "d": 1,
+            "gate": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "d"
+      }
+    },
+    "events": 102,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ]
+  },
+  "rising": {
+    "counterexamples": {
+      "ignore_enable": {
+        "at": {
+          "column": 19,
+          "end_column": 25,
+          "file": "case.xdl",
+          "line": 7
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 1,
+          "index": 6,
+          "inputs": {
+            "clk": 1,
+            "d": 0,
+            "enable": 0,
+            "rst_n": 1
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "sample"
+      },
+      "polarity": {
+        "at": {
+          "column": 19,
+          "end_column": 25,
+          "file": "case.xdl",
+          "line": 7
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": null,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "clk": 1,
+            "d": 1,
+            "enable": 1,
+            "rst_n": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "q"
+        },
+        "expression": "sample"
+      }
+    },
+    "events": 264,
+    "formats": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates"
+    ]
+  }
+}
