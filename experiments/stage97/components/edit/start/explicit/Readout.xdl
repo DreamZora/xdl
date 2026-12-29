@@ -1,0 +1,11 @@
+module Readout(in words: uint[12], in index: uint[2],
+    out data_out: uint[3], out one_hot: uint[4], out valid: bit) {
+    let lo = bit_at(index, 0)
+    let hi = bit_at(index, 1)
+    let a = lo ? slice(words, 5, 3) : slice(words, 2, 0)
+    let b = lo ? slice(words, 11, 9) : slice(words, 8, 6)
+    let pair = cat(lo, !lo)
+    drive data_out = hi ? b : a
+    drive one_hot = hi ? cat(pair, pair & 0) : cat(pair & 0, pair)
+    drive valid = 1
+}
