@@ -15,8 +15,11 @@ from .review import review
 
 def replay(kit, materials, version, libdir):
     review(kit, materials, version=version)
-    program = read_members(kit)
-    files = read_members(materials)
+    return replay_verified(read_members(kit), read_members(materials), version, libdir)
+
+
+def replay_verified(program, files, version, libdir):
+    """Relink already authenticated kit and material files, with no archive or receipt lookup."""
     links = json.loads(files["inventory.json"])["link"]
     with TemporaryDirectory() as work:
         root = Path(work).resolve()
