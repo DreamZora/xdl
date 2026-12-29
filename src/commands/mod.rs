@@ -22,5 +22,6 @@ macro_rules! commands {
 }
 
 commands! {
+    process => "run or replay an explicitly authorized tool in a fresh directory",
     ranges => "check finite input domains and witness overflows on checked IR",
 }
