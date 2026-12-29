@@ -20,6 +20,21 @@ impl<'a> Staging<'a> {
                 out.display()
             ));
         }
+        Self::prepare(out)
+    }
+
+    /// Rebuild beside an existing delivery without publishing a replacement.
+    pub(crate) fn rebuild(out: &'a Path) -> Result<Self, String> {
+        if !out.symlink_metadata().is_ok_and(|m| m.is_dir()) {
+            return Err(format!(
+                "E_OUTPUT: expected an existing directory {}",
+                out.display()
+            ));
+        }
+        Self::prepare(out)
+    }
+
+    fn prepare(out: &'a Path) -> Result<Self, String> {
         let parent = crate::containing_dir(out);
         fs::create_dir_all(parent).map_err(output_error)?;
         let scratch = parent

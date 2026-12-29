@@ -17,6 +17,7 @@ mod extensions;
 mod mapping;
 mod memory;
 pub(crate) mod physical;
+mod placement;
 mod process;
 mod project;
 mod properties;
@@ -65,6 +66,7 @@ tools! {
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Report logical storage, port clocks, masks and shared write buses",
     physical => "Check physical comparison inputs for xdl diff --target",
+    placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",
     project => "Build and test an xdl.toml workspace; inspect or lock its dependencies",
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses",

@@ -1,6 +1,6 @@
 schema = 2
 name = "ice40.product"
-version = "2.0.0"
+version = "2.1.0"
 
 [files]
 profile = "up5k.toml"
@@ -8,6 +8,9 @@ external = "external.toml"
 registered = "registered.ys"
 routed = "routed.ys"
 probe = "probe.xdl"
+placement = "placement.toml"
+default_target = "auto.toml"
+default_timing = "sdf.txt"
 
 [[tasks.map.steps]]
 tool = "xdl"
@@ -16,7 +19,10 @@ args = [
   "mapping", "${input.source}", "--target", "${file.profile}", "--require", "product",
   "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
 ]
-outputs = ["map/mapped.json", "map/mapped.v", "map/report.json"]
+outputs = [
+  "map/design.il", "map/ir.json", "map/mapped.json", "map/mapped.v",
+  "map/raw.json", "map/report.json", "map/sources.json",
+]
 
 [[tasks.external.steps]]
 tool = "xdl"
@@ -25,35 +31,40 @@ args = [
   "mapping", "${input.source}", "--target", "${file.external}", "--require", "product",
   "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
 ]
-outputs = ["map/mapped.json", "map/mapped.v", "map/report.json"]
+outputs = [
+  "map/design.il", "map/ir.json", "map/mapped.json", "map/mapped.v",
+  "map/raw.json", "map/report.json", "map/sources.json",
+]
 
 [tasks.place]
 alias = "iceproduct"
 defaults = { seed = 41 }
+identifiers = { layout = "auto" }
+optional_inputs = { target = "default_target", timing = "default_timing" }
+transient = ["route.log", "registered.log", "routed.log"]
+
+[[tasks.place.steps]]
+tool = "xdl"
+args = [
+  "placement", "${input.netlist}", "--target", "${input.target}",
+  "--profile", "${file.placement}", "--layout", "${param.layout}",
+  "--timing", "${input.timing}", "--nextpnr", "${tool.nextpnr}",
+  "--seed", "${param.seed}", "--out", ".",
+]
+outputs = ["net.json", "routed.json", "test.asc", "report.json", "timing.sdf", "route.log", "paths.json", "setup.json"]
 
 [[tasks.place.steps]]
 tool = "yosys"
 args = ["-Q", "-f", "json", "${input.netlist}", "-s", "${file.registered}"]
 stdout = "registered.log"
 
-# 50 MHz is also the signed bypass limit (DS-02008-2.4, table 4.17).
-[[tasks.place.steps]]
-tool = "nextpnr"
-args = [
-  "--up5k", "--package", "sg48", "--seed", "${param.seed}", "--freq", "50",
-  "--json", "${input.netlist}", "--write", "routed.json", "--asc", "test.asc",
-  "--report", "report.json", "--sdf", "timing.sdf", "--detailed-timing-report",
-  "--log", "route.log",
-]
-outputs = ["routed.json", "test.asc", "report.json", "timing.sdf", "route.log"]
-[tasks.place.steps.contains]
-"timing.sdf" = ["(IOPATH A_0 O_0 ", "(IOPATH B_0 O_0 ", "(IOPATH A_7 O_15 ", "(IOPATH B_7 O_15 "]
-"route.log" = ["Max frequency for clock", "PASS at 50.00 MHz"]
-
 [[tasks.place.steps]]
 tool = "yosys"
 args = ["-Q", "-f", "json", "routed.json", "-s", "${file.routed}"]
 stdout = "routed.log"
+
+[tasks.build]
+transient = ["device.log", "route.log", "routed.log"]
 
 # Qualify a supplied tool build. The architecture self-test alone does not
 # exercise combinational DSP paths; route a signed product as a second check.
@@ -69,7 +80,10 @@ args = [
   "mapping", "${file.probe}", "--target", "${file.profile}", "--require", "product",
   "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",
 ]
-outputs = ["map/mapped.json", "map/report.json"]
+outputs = [
+  "map/design.il", "map/ir.json", "map/mapped.json", "map/mapped.v",
+  "map/raw.json", "map/report.json", "map/sources.json",
+]
 
 [[tasks.build.steps]]
 tool = "nextpnr"
