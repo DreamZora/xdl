@@ -140,16 +140,18 @@ impl Builder {
             return Err(Error::new(at, "E_NAME", "invalid indexed reference"));
         };
         #[cfg(feature = "named-data")]
-        if !name.contains('.')
-            && self
-                .design
-                .layouts
-                .get(name)
-                .is_some_and(|l| matches!(l.body, crate::ir::LayoutBody::Array { .. }))
         {
-            return self
-                .array_access(&args[0], indices, false, at)
-                .map(expr::Value::Hardware);
+            let base = name.split('.').next().unwrap();
+            if self.design.layouts.get(base).is_some_and(|l| {
+                matches!(l.body, crate::ir::LayoutBody::Array { .. }) || self.payload(l)
+            }) {
+                let source = Expr {
+                    at: args[0].at,
+                    kind: ExprKind::Ref(base.into()),
+                };
+                let element = self.array_access(&source, indices, false, at)?;
+                return self.fields(element, &name[base.len()..], name, at);
+            }
         }
         let name = self.indexed_name(name, indices)?;
         #[cfg(feature = "named-data")]

@@ -77,15 +77,7 @@ impl Parser<'_> {
                 }
                 self.need("]")?;
                 self.need(":")?;
-                let at = self.here().at;
                 let element = self.ty(false)?;
-                if !matches!(element, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
-                    return Err(Error::new(
-                        at,
-                        "E_TYPE",
-                        "array elements must be bit, uint or sint",
-                    ));
-                }
                 self.data.push(DataDecl {
                     name,
                     fields: Vec::new(),

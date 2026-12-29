@@ -63,6 +63,8 @@ pub(crate) struct Builder {
     type_param: Option<String>,
     #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    array_pieces: usize,
     pub(crate) design: Design,
     pub(crate) unverified: bool,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
@@ -171,6 +173,8 @@ impl Builder {
             type_param: None,
             #[cfg(feature = "named-data")]
             types: Default::default(),
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            array_pieces: 0,
             unverified: false,
             design: Design {
                 #[cfg(feature = "interfaces")]

@@ -125,8 +125,10 @@ mod named {
                         for extent in &array.shape {
                             references(extent, &mut reference);
                         }
-                        if let Ty::Uint(w) | Ty::Sint(w) = &array.element {
-                            references(w, &mut reference);
+                        match &array.element {
+                            Ty::Named(n) => reference(&n.text, n.at, false),
+                            Ty::Uint(w) | Ty::Sint(w) => references(w, &mut reference),
+                            _ => {}
                         }
                     }
                     for (_, field) in &decl.fields {

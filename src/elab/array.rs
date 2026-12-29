@@ -3,7 +3,41 @@
 //! subarray at each axis; never flatten an out-of-range column into the next row.
 use super::expr::Value;
 use super::*;
-use crate::ir::{Bin, LayoutBody};
+use crate::ir::{Bin, Layout, LayoutBody, SharedLayout};
+use crate::syntax::ExprKind;
+
+mod transform;
+
+struct Array<'a> {
+    shape: &'a [usize],
+    element: Type,
+    nested: Option<&'a SharedLayout>,
+}
+
+impl Array<'_> {
+    fn check_count(&self, values: &[Expr], at: Span) -> Result<()> {
+        let count = self.shape.iter().product::<usize>();
+        if values.len() != count {
+            return Err(Error::new(
+                at,
+                "E_TYPE",
+                format!(
+                    "shape {:?} requires {count} elements, got {}",
+                    self.shape,
+                    values.len()
+                ),
+            ));
+        }
+        Ok(())
+    }
+
+    fn operand(&self, builder: &mut Builder, e: &Expr) -> Result<Id> {
+        match self.nested {
+            Some(inner) => builder.packed_operand(e, inner),
+            None => builder.operand(e, self.element),
+        }
+    }
+}
 
 enum Index {
     Known(usize),
@@ -11,27 +45,111 @@ enum Index {
 }
 
 impl Builder {
-    pub(super) fn array_access(
-        &mut self,
-        source: &Expr,
-        indices: &[Expr],
-        valid: bool,
-        at: Span,
-    ) -> Result<Id> {
-        let expected = || Error::new(source.at, "E_TYPE", "expected an array");
-        let Value::Packed(mut value, layout) = self.expr(source, None)? else {
-            return Err(expected());
-        };
-        if self.payload(&layout) {
+    // A single operation may fan out to many coordinates. Bound expansion
+    // across a whole specialization, including unrolled calls and functions.
+    fn charge_array(&mut self, count: usize, at: Span) -> Result<()> {
+        self.array_pieces += count;
+        if self.array_pieces > 65_536 {
             return Err(Error::new(
-                source.at,
+                at,
+                "E_LIMIT",
+                "array expansion exceeds 65536 pieces",
+            ));
+        }
+        Ok(())
+    }
+
+    fn array_source(&mut self, source: &Expr) -> Result<(Id, SharedLayout)> {
+        match self.expr(source, None)? {
+            Value::Packed(value, layout) => Ok((value, layout)),
+            _ => Err(Error::new(source.at, "E_TYPE", "expected an array")),
+        }
+    }
+
+    fn array_target(&self, target: &Expr) -> Result<SharedLayout> {
+        let ExprKind::Ref(name) = &target.kind else {
+            return Err(Error::new(
+                target.at,
+                "E_TYPE",
+                "expected an array type name",
+            ));
+        };
+        self.layout(&Name {
+            text: name.clone(),
+            at: target.at,
+        })
+    }
+
+    fn array<'a>(&self, layout: &'a Layout, at: Span) -> Result<Array<'a>> {
+        if self.payload(layout) {
+            return Err(Error::new(
+                at,
                 "E_TYPE",
                 "a generic payload has no visible axes; index it in the caller",
             ));
         }
-        let LayoutBody::Array { shape, element } = &layout.body else {
-            return Err(expected());
+        let LayoutBody::Array {
+            shape,
+            element,
+            nested,
+        } = &layout.body
+        else {
+            return Err(Error::new(
+                at,
+                "E_TYPE",
+                format!("{} is not an array", layout.name),
+            ));
         };
+        Ok(Array {
+            shape,
+            element: *element,
+            nested: nested.as_ref(),
+        })
+    }
+
+    pub(super) fn array_of(&mut self, target: &Expr, values: &[Expr], at: Span) -> Result<Value> {
+        let layout = self.array_target(target)?;
+        let array = self.array(&layout, target.at)?;
+        array.check_count(values, at)?;
+        self.charge_array(values.len(), at)?;
+        let mut pieces = Vec::with_capacity(values.len());
+        for item in values {
+            pieces.push(array.operand(self, item)?);
+        }
+        pieces.reverse();
+        Ok(Value::Packed(self.concatenate(pieces, at), layout))
+    }
+
+    pub(super) fn array_init(&self, expected: &Layout, args: &[Expr], at: Span) -> Result<BigUint> {
+        let (target, values) = args.split_first().unwrap();
+        let layout = self.array_target(target)?;
+        let array = self.array(&layout, target.at)?;
+        if layout.as_ref() != expected {
+            return Err(Error::new(
+                target.at,
+                "E_TYPE",
+                format!("expected {}, got {}", expected.name, layout.name),
+            ));
+        }
+        array.check_count(values, at)?;
+        let mut bits = BigUint::ZERO;
+        for (i, arg) in values.iter().enumerate() {
+            let value = match array.nested {
+                Some(inner) => self.packed_init(arg, inner)?,
+                None => self.constant_bits(arg, array.element)?,
+            };
+            bits |= value << (i * array.element.width());
+        }
+        Ok(bits)
+    }
+
+    fn check_axes(
+        &self,
+        layout: &Layout,
+        shape: &[usize],
+        indices: &[Expr],
+        at: Span,
+    ) -> Result<()> {
         if shape.len() != indices.len() {
             return Err(Error::new(
                 at,
@@ -44,41 +162,70 @@ impl Builder {
                 ),
             ));
         }
+        Ok(())
+    }
+
+    fn array_index(
+        &mut self,
+        layout: &Layout,
+        i: usize,
+        count: usize,
+        arg: &Expr,
+    ) -> Result<Index> {
+        let pos = arg.at;
+        let outside = || {
+            Error::new(
+                pos,
+                "E_RANGE",
+                format!("{} axis {i} requires an index in 0..{count}", layout.name),
+            )
+        };
+        let index = match self.expr(arg, None)? {
+            Value::Natural(n, _) => {
+                Index::Known(n.to_usize().filter(|&k| k < count).ok_or_else(outside)?)
+            }
+            Value::Negative(..) => return Err(outside()),
+            v => {
+                let id = v.node(pos)?;
+                let Type::Uint(bits) = self.design.nodes[id].ty else {
+                    return Err(Error::new(
+                        pos,
+                        "E_TYPE",
+                        "expected an unsigned array index",
+                    ));
+                };
+                Index::Wire {
+                    id: self.word_wire("index", id, pos)?,
+                    bits,
+                }
+            }
+        };
+        Ok(index)
+    }
+
+    pub(super) fn array_access(
+        &mut self,
+        source: &Expr,
+        indices: &[Expr],
+        valid: bool,
+        at: Span,
+    ) -> Result<Value> {
+        let (mut value, layout) = self.array_source(source)?;
+        let Array {
+            shape,
+            element,
+            nested,
+        } = self.array(&layout, source.at)?;
+        self.check_axes(&layout, shape, indices, at)?;
         let mut stride = layout.width;
         let mut bounds = None;
         let mut start = 0;
         for (i, (&count, arg)) in shape.iter().zip(indices).enumerate() {
             stride /= count;
             let pos = arg.at;
-            let outside = || {
-                Error::new(
-                    pos,
-                    "E_RANGE",
-                    format!("{} axis {i} requires an index in 0..{count}", layout.name),
-                )
-            };
-            let index = match self.expr(arg, None)? {
-                Value::Natural(n, _) => {
-                    Index::Known(n.to_usize().filter(|&k| k < count).ok_or_else(outside)?)
-                }
-                Value::Negative(..) => return Err(outside()),
-                v => {
-                    let id = v.node(pos)?;
-                    let Type::Uint(bits) = self.design.nodes[id].ty else {
-                        return Err(Error::new(
-                            pos,
-                            "E_TYPE",
-                            "expected an unsigned array index",
-                        ));
-                    };
-                    Index::Wire {
-                        id: self.word_wire("index", id, pos)?,
-                        bits,
-                    }
-                }
-            };
+            let index = self.array_index(&layout, i, count, arg)?;
             let ty = if i + 1 == shape.len() {
-                *element
+                element
             } else {
                 Type::Uint(stride)
             };
@@ -106,12 +253,17 @@ impl Builder {
             }
         }
         if valid {
-            return Ok(bounds.unwrap_or_else(|| self.node(at, Type::Bit, Op::Const(1u8.into()))));
+            return Ok(Value::Hardware(bounds.unwrap_or_else(|| {
+                self.node(at, Type::Bit, Op::Const(1u8.into()))
+            })));
         }
-        if self.design.nodes[value].ty != *element {
-            value = self.node(at, *element, Op::Slice { value, low: start });
+        if self.design.nodes[value].ty != element {
+            value = self.node(at, element, Op::Slice { value, low: start });
         }
-        Ok(value)
+        Ok(match nested {
+            Some(inner) => Value::Packed(value, inner.clone()),
+            None => Value::Hardware(value),
+        })
     }
 
     // Bits above the address field denote invalid codes even on singleton axes.

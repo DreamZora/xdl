@@ -65,12 +65,32 @@ pub(super) fn layout_detail(left: &Layout, right: &Layout) -> String {
                 LayoutBody::Array {
                     shape: a,
                     element: x,
+                    nested: l,
                 },
                 LayoutBody::Array {
                     shape: b,
                     element: y,
+                    nested: r,
                 },
-            ) => format!("{path} ({a:?} of {x:?} vs {b:?} of {y:?})"),
+            ) => {
+                if a == b {
+                    if let (Some(l), Some(r)) = (l, r) {
+                        if l.name == r.name {
+                            return difference(&format!("{path}[]"), l, r);
+                        }
+                    }
+                }
+                let element = |ty, inner: &Option<SharedLayout>| {
+                    inner
+                        .as_ref()
+                        .map_or_else(|| format!("{ty:?}"), |v| v.name.clone())
+                };
+                format!(
+                    "{path} ({a:?} of {} vs {b:?} of {})",
+                    element(x, l),
+                    element(y, r)
+                )
+            }
             (LayoutBody::Array { .. }, _) | (_, LayoutBody::Array { .. }) => {
                 format!("{path} (array and non-array)")
             }
@@ -260,6 +280,19 @@ impl Builder {
         self.declare_type(name)?;
         if let Some(array) = &decl.array {
             let element = self.ty(&array.element)?;
+            let nested = match &array.element {
+                syntax::Type::Named(t) => Some(self.layout(t)?),
+                _ => None,
+            };
+            let depth = nested.as_ref().map_or(1, |n| n.depth + 1);
+            let size = nested.as_ref().map_or(1, |n| n.size + 1);
+            if depth > 16 || size > 65536 {
+                return Err(Error::new(
+                    name.at,
+                    "E_LIMIT",
+                    "nested layout exceeds 16 levels or 65536 fields",
+                ));
+            }
             let mut width = element.width();
             let mut shape = Vec::with_capacity(array.shape.len());
             for dim in &array.shape {
@@ -285,9 +318,13 @@ impl Builder {
                 SharedLayout::new(Layout {
                     name: name.text.clone(),
                     width,
-                    body: LayoutBody::Array { shape, element },
-                    depth: 1,
-                    size: 1,
+                    body: LayoutBody::Array {
+                        shape,
+                        element,
+                        nested,
+                    },
+                    depth,
+                    size,
                 }),
             );
             return Ok(());
@@ -403,6 +440,12 @@ impl Builder {
                 format!("use {formal}.zero for the payload reset value"),
             ));
         }
+        #[cfg(feature = "static-generate")]
+        if let ExprKind::Call(name, args) = &e.kind {
+            if name == "array_of" && !self.callables.contains(name) {
+                return self.array_init(layout, args, e.at);
+            }
+        }
         match (&layout.body, &e.kind) {
             (LayoutBody::Array { .. }, ExprKind::Call(name, args)) if *name == layout.name => {
                 let raw = array_input(layout, args, e.at)?;
@@ -479,40 +522,10 @@ impl Builder {
         let mut prefix = path;
         loop {
             if let Some(layout) = self.signal_layout(prefix).cloned() {
-                let mut id = self.reference(prefix, at)?;
-                let mut current = Some(layout);
-                for field in path[prefix.len()..].split('.').skip(1) {
-                    let missing =
-                        || Error::new(at, "E_FIELD", format!("unknown field {field} in {path}"));
-                    let layout = current.ok_or_else(missing)?;
-                    if self.payload(&layout) {
-                        return Err(Error::new(
-                            at,
-                            "E_FIELD",
-                            "payload fields are private to the caller",
-                        ));
-                    }
-                    let LayoutBody::Struct(fields) = &layout.body else {
-                        return Err(missing());
-                    };
-                    let f = fields
-                        .iter()
-                        .find(|f| f.name == field)
-                        .ok_or_else(missing)?;
-                    id = self.node(
-                        at,
-                        f.ty,
-                        Op::Slice {
-                            value: id,
-                            low: f.low,
-                        },
-                    );
-                    current = f.nested.clone();
-                }
-                return Ok(Some(match current {
-                    Some(t) => Value::Packed(id, t),
-                    None => Value::Hardware(id),
-                }));
+                let id = self.reference(prefix, at)?;
+                return self
+                    .fields(Value::Packed(id, layout), &path[prefix.len()..], path, at)
+                    .map(Some);
             }
             let Some((short, _)) = prefix.rsplit_once('.') else {
                 break;
@@ -521,6 +534,49 @@ impl Builder {
         }
         Ok(None)
     }
+
+    pub(super) fn fields(
+        &mut self,
+        mut value: Value,
+        suffix: &str,
+        path: &str,
+        at: Span,
+    ) -> Result<Value> {
+        for field in suffix.split('.').skip(1) {
+            let missing = || Error::new(at, "E_FIELD", format!("unknown field {field} in {path}"));
+            let Value::Packed(id, layout) = value else {
+                return Err(missing());
+            };
+            if self.payload(&layout) {
+                return Err(Error::new(
+                    at,
+                    "E_FIELD",
+                    "payload fields are private to the caller",
+                ));
+            }
+            let LayoutBody::Struct(fields) = &layout.body else {
+                return Err(missing());
+            };
+            let f = fields
+                .iter()
+                .find(|f| f.name == field)
+                .ok_or_else(missing)?;
+            let id = self.node(
+                at,
+                f.ty,
+                Op::Slice {
+                    value: id,
+                    low: f.low,
+                },
+            );
+            value = match &f.nested {
+                Some(t) => Value::Packed(id, t.clone()),
+                None => Value::Hardware(id),
+            };
+        }
+        Ok(value)
+    }
+
     pub(super) fn construct(
         &mut self,
         layout: &SharedLayout,
@@ -552,7 +608,13 @@ impl Builder {
             };
             pieces.push(id);
         }
-        // Pair adjacent words to avoid a linear-depth concatenation chain.
+        let id = self.concatenate(pieces, at);
+        Ok(Value::Packed(id, layout.clone()))
+    }
+
+    // Inputs are most significant first. Pair adjacent words to avoid a
+    // linear-depth concatenation chain in both records and array expressions.
+    pub(super) fn concatenate(&mut self, mut pieces: Vec<Id>, at: Span) -> Id {
         while pieces.len() > 1 {
             pieces = pieces
                 .chunks(2)
@@ -570,11 +632,11 @@ impl Builder {
         if !matches!(self.design.nodes[id].ty, Type::Uint(_)) {
             id = self.node(
                 at,
-                Type::Uint(layout.width),
+                Type::Uint(self.design.nodes[id].ty.width()),
                 Op::Slice { value: id, low: 0 },
             );
         }
-        Ok(Value::Packed(id, layout.clone()))
+        id
     }
 
     pub(super) fn pack_data(&mut self, x: &Expr, at: Span, valid: bool) -> Result<Id> {

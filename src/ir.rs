@@ -308,6 +308,8 @@ pub enum LayoutBody {
     Array {
         shape: Vec<usize>,
         element: Type,
+        /// Named element identity, stored once regardless of element count.
+        nested: Option<SharedLayout>,
     },
     Enum(Vec<String>),
     Struct(Vec<Field>),
