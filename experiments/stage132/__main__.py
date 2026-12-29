@@ -19,8 +19,8 @@ ROOTS = ["--library-root", "lib", "--library-root", "stdlib"]
 
 
 def synchronous(top, banks=1, policy=2):
-    pixels, typed = top == "line_cache", top in ("routing", "flags")
-    width = {"line_cache": 5, "dma": 8, "routing": 8, "flags": 1}[top]
+    pixels, typed = top == "line_cache", top in ("routing", "flags", "bitstore")
+    width = {"line_cache": 5, "dma": 8, "routing": 8, "flags": 1, "bitstore": 1}[top]
     count = 1 if typed else 3
     incoming = width if pixels else count * width
     outgoing = count * width if pixels else width
@@ -143,7 +143,10 @@ def exercise(compiler, job):
         report = json.loads(run_xdl(work, compiler, "memory", *cmd[1:], notice=job.notice))
         require(len(report["banks"]) == job.params.get("BANKS", 1), report)
         require(report["ram_bits"] == dict(line_cache=45, dma=72,
-                    routing=24, coefficients=30, flags=3)[job.top], report)
+                    routing=24, coefficients=30, flags=3, bitstore=3)[job.top], report)
+        if job.top in ("bitstore", "flags"):
+            bank, = report["banks"]
+            require(bank["word"] == {"type": "bit"} and bank["write"]["mask_bits"] == 1, bank)
         for fmt, language in (("sv", "-g2012"), ("v", "-g2005")):
             source = run_xdl(work, *cmd, "--emit", fmt, notice=job.notice)
             (work/"unit").write_text(source)
