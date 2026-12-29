@@ -1,0 +1,6 @@
+module decoder[LIMIT: pos = 12, W: pos = 5](
+    in request: bit, in addr: uint[W], out permit: bit, out final_word: bit
+) where W >= $bits(LIMIT) {
+    drive permit = request & (addr < LIMIT)
+    drive final_word = request & (addr == LIMIT - 1)
+}

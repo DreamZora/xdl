@@ -1,0 +1,22 @@
+import blocks.sampling
+import blocks.address
+
+module observer[T: pos = 8, A: pos = 12, Q: pos = 4,
+    PERIOD: pos = 8, CAPACITY: pos = 12](
+    in clk: clock, in rst: bit, in advance: bit,
+    in request: bit, in addr: uint[$bits(A + Q)],
+    out phase: uint[$bits(T + Q)], out pulse: bit,
+    out permit: bit, out final_word: bit
+) where PERIOD == $ceil_div(T, Q) * Q
+  where CAPACITY == $ceil_div(A, Q) * Q {
+    sync rising(clk) reset high(rst) {
+        inst cadence = sampling.timer[LIMIT = PERIOD, W = $bits(T + Q)](
+            clk = clk, rst = rst, advance = advance)
+        inst region = address.decoder[LIMIT = CAPACITY, W = $bits(A + Q)](
+            request = request, addr = addr)
+        drive phase = cadence.phase
+        drive pulse = cadence.pulse
+        drive permit = region.permit
+        drive final_word = region.final_word
+    }
+}
