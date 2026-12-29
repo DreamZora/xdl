@@ -1,0 +1,5 @@
+{
+  "invisible": "fragment.xdl:3:25: E_NAME: unknown or unreadable value TOTAL in fragment {\"BYTES\": 32, \"WORD_BITS\": 32} (end column 30)",
+  "too-small": "fragment.xdl:12:42: E_RANGE: 8 does not fit Uint(3) in fragment {\"BYTES\": 32, \"WORD_BITS\": 32} (end column 47)",
+  "wrong-total": "fragment.xdl:14:22: E_MISMATCH: sample 4 phase=after signal=tail expected=0 actual=1 inputs={\"beat\":8,\"rst\":0,\"take\":1} in fragment {\"BYTES\": 32, \"TOTAL\": 9, \"WORD_BITS\": 32} (end column 28)"
+}
