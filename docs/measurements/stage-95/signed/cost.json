@@ -1,0 +1,52 @@
+[
+  {
+    "explicit_zero": {
+      "gates": 17,
+      "rtlil": 21,
+      "sv": 21,
+      "v": 21
+    },
+    "proofs": 4,
+    "width": 1
+  },
+  {
+    "explicit_zero": {
+      "gates": 60,
+      "rtlil": 74,
+      "sv": 74,
+      "v": 74
+    },
+    "proofs": 4,
+    "width": 3
+  },
+  {
+    "explicit_zero": {
+      "gates": 393,
+      "rtlil": 546,
+      "sv": 546,
+      "v": 546
+    },
+    "proofs": 4,
+    "width": 17
+  },
+  {
+    "explicit_zero": {
+      "gates": 1667,
+      "rtlil": 2338,
+      "sv": 2338,
+      "v": 2338
+    },
+    "proofs": 4,
+    "width": 65
+  },
+  {
+    "explicit_zero": {
+      "gates": 3329,
+      "rtlil": 4699,
+      "sv": 4699,
+      "v": 4699
+    },
+    "proofs": 4,
+    "width": 129
+  }
+]
