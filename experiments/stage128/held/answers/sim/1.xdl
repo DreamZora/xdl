@@ -1,0 +1,35 @@
+module sorter[W: pos = 5](
+    in clk: clock, in rst: bit,
+    in offer: bit, in ticket: uint[W], in bay: uint[2], in reject: bit,
+    in clear: bit,
+    out ready: bit, out shown: bit, out commit: bit,
+    out receipt: uint[W], out chute: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg busy: bit = 0
+        reg parcel: uint[W] = 0
+        reg dest: uint[2] = 0
+        reg staged: bit = 0
+        reg pending: uint[W] = 0
+        reg route: uint[2] = 0
+
+        let open = !busy | clear
+        let advance = staged & open
+        let space = !staged | open
+        let take = offer & space
+        let target = reject ? 3 : bay
+
+        next staged = take | (staged & !open)
+        next pending = take ? ticket : pending
+        next route = take ? target : route
+        next busy = advance | (busy & !clear)
+        next parcel = advance ? pending : parcel
+        next dest = advance ? route : dest
+
+        drive ready = space
+        drive shown = busy
+        drive commit = busy & clear
+        drive receipt = busy ? parcel : 0
+        drive chute = busy ? dest : 0
+    }
+}
