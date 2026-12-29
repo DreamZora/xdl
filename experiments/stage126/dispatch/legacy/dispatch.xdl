@@ -1,0 +1,42 @@
+import std.flow
+import std.queues
+
+// Same external pin order. The old components see a width, not the Job layout.
+module dispatch[W: pos = 5, D: pos = 3, N: pos = 2](
+    in clk: clock, in rst: bit, in stop: uint[N],
+    sink service: Command, sink maintenance: Command,
+    source apply: Word, source audit: Word,
+    out from_maintenance: bit, out used: uint[$uint_bits(D)]
+) {
+    enum Opcode { Hold, Arm, Send }
+    struct Job { op: Opcode, tag: uint[3], delta: sint[W] }
+    interface Command { out data: Job, out valid: bit, in ready: bit }
+    interface Word { out data: uint[$packed_width(Job)], out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst select = flow.merge[W = $packed_width(Job)](
+            clk = clk, rst = rst, valid_a = service.valid, data_a = pack(service.data),
+            valid_b = maintenance.valid, data_b = pack(maintenance.data),
+            ready_out = buffer.ready_in)
+        inst buffer = flow.stored[W = $packed_width(Job)](
+            clk = clk, rst = rst, valid_in = select.valid_out, data_in = select.data_out,
+            ready_out = queue.ready_in)
+        inst queue = queues.fifo[W = $packed_width(Job), D = D](
+            clk = clk, rst = rst, valid_in = buffer.valid_out, data_in = buffer.data_out,
+            ready_out = path.src.ready)
+        inst path = pipeline[W = $packed_width(Job), N = N](
+            clk = clk, rst = rst, flush = 0, stop = stop,
+            src.valid = queue.valid_out, src.data = queue.data_out, dst.ready = fork.ready_in)
+        inst fork = flow.broadcast[W = $packed_width(Job), N = 2](
+            clk = clk, rst = rst, valid_in = path.dst.valid, data_in = path.dst.data,
+            ready_out = cat(audit.ready, apply.ready))
+        drive service.ready = select.ready_a
+        drive maintenance.ready = select.ready_b
+        drive apply.valid = bit_at(fork.valid_out, 0)
+        drive audit.valid = bit_at(fork.valid_out, 1)
+        drive apply.data = slice(fork.data_out, $packed_width(Job) - 1, 0)
+        drive audit.data = slice(fork.data_out, 2 * $packed_width(Job) - 1, $packed_width(Job))
+        drive from_maintenance = select.source_b
+        drive used = queue.used
+    }
+}

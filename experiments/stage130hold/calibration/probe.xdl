@@ -1,0 +1,28 @@
+// Hold clk low: each masked control bit comes from an uninitialized register.
+module probe(
+    in clk: clock, in rst: bit,
+    in a: Cell, in b: Cell, in c: Cell, in d: Cell, in e: Cell, in f: Cell,
+    in value: Cell, in bank: uint[2], in tap: uint[2], in blank: bit,
+    in bank_x: uint[2], in tap_x: uint[2], in blank_x: bit,
+    out prior: uint[30], out patched: uint[30], out scan: uint[30],
+    out window: uint[10], out trim: uint[4], out alarm: bit
+) {
+    struct Cell { alarm: bit, trim: uint[4] }
+    sync rising(clk) reset high(rst) {
+        reg bmask: uint[2] = 0
+        reg tmask: uint[2] = 0
+        reg zmask: bit = 0
+        inst dut = calibration(a = a, b = b, c = c, d = d, e = e, f = f,
+            value = value, bank = bank | (bank_x & bmask), tap = tap | (tap_x & tmask),
+            blank = blank | (blank_x & zmask))
+        next bmask = bmask
+        next tmask = tmask
+        next zmask = zmask
+        drive prior = dut.prior
+        drive patched = dut.patched
+        drive scan = dut.scan
+        drive window = dut.window
+        drive trim = dut.trim
+        drive alarm = dut.alarm
+    }
+}
