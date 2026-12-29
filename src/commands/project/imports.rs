@@ -88,7 +88,7 @@ impl Extensions {
                     continue;
                 };
                 let index = PathBuf::from(path);
-                if !index.starts_with(&dir) {
+                if package["files"].get(relative(&dir, &index)).is_none() {
                     continue;
                 }
                 let local = format!("{alias}.{short}");
@@ -168,13 +168,14 @@ impl Extensions {
     }
 }
 
-fn snapshot(texts: &mut BTreeMap<PathBuf, String>, path: &Path) -> Result<String> {
-    if let Some(existing) = texts.get(path) {
-        return Ok(existing.clone());
-    }
-    let data = fs::read_to_string(path).map_err(|e| Error::at("E_INPUT", path, e))?;
-    texts.insert(path.to_owned(), data.clone());
-    Ok(data)
+fn snapshot<'a>(texts: &'a mut BTreeMap<PathBuf, String>, path: &Path) -> Result<&'a str> {
+    use std::collections::btree_map::Entry;
+    Ok(match texts.entry(path.to_owned()) {
+        Entry::Occupied(entry) => entry.into_mut(),
+        Entry::Vacant(entry) => {
+            entry.insert(fs::read_to_string(path).map_err(|e| Error::at("E_INPUT", path, e))?)
+        }
+    })
 }
 
 fn inventory(
@@ -186,7 +187,10 @@ fn inventory(
     let mut exact = absolute(&unit.libraries);
     let mut sources = BTreeMap::new();
     for path in unit.sources() {
-        sources.insert(path.to_str().unwrap().to_owned(), snapshot(texts, path)?);
+        sources.insert(
+            path.to_str().unwrap().to_owned(),
+            snapshot(texts, path)?.to_owned(),
+        );
     }
     if let Some(ext) = extensions {
         if let Some(registry) = &ext.registry {
@@ -236,7 +240,7 @@ fn inventory(
                     ),
                 ));
             }
-            snapshot(texts, path)
+            snapshot(texts, path).map(str::to_owned)
         },
     )?;
     let fail = |e: xdl::Error| {
@@ -322,7 +326,7 @@ pub(super) fn discover(ws: &mut Workspace, extensions: Option<&Extensions>) -> R
                 }
                 unit.imports.insert(path, row.take());
             }
-            let mut bindings = graph["bindings"].as_array_mut().unwrap().split_off(0);
+            let mut bindings = std::mem::take(graph["bindings"].as_array_mut().unwrap());
             // v1 locks order edges by caller spelling in the declaring unit.
             bindings.sort_by_cached_key(|row| {
                 relative(unit.base(), Path::new(row["source"].as_str().unwrap()))
@@ -349,7 +353,18 @@ pub(super) fn discover(ws: &mut Workspace, extensions: Option<&Extensions>) -> R
         }
     }
     for (path, text) in &ws.texts {
-        ws.hashes.insert(path.clone(), hash(text.as_bytes()));
+        let checksum = hash(text.as_bytes());
+        if ws
+            .hashes
+            .insert(path.clone(), checksum.clone())
+            .is_some_and(|old| old != checksum)
+        {
+            return Err(Error::at(
+                "E_CHANGED",
+                path,
+                "package input changed during discovery",
+            ));
+        }
     }
     if let Some(ext) = extensions {
         for (path, expected) in &ext.files {

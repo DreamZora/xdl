@@ -289,3 +289,13 @@ pub(crate) fn build(manifest: &Path, events: bool) -> std::result::Result<Value,
     })
     .map_err(|e| e.0.to_string())
 }
+
+/// Resolve explicitly selected timing packages using the project lock schema.
+pub(crate) fn target_lock(
+    manifest: &Path,
+    selection: &BTreeMap<String, String>,
+) -> std::result::Result<Value, String> {
+    targets::resolve(manifest, selection)
+        .map(|target| target.lock)
+        .map_err(|e| e.0.to_string())
+}
