@@ -1,0 +1,13 @@
+module mixed(
+    in take_b: bit, in a: Mark, in b: Mark, in x: Flags, in y: Flags,
+    out framed: uint[3], out reverse: uint[3], out control: uint[3]
+) {
+    enum Mark { Start, Data, End }
+    struct Flags { ok: bit, fresh: bit }
+    inst one = frame_mark[K = 1](take_b = take_b, a = a, b = b, ta = 0, tb = 1)
+    inst two = frame_mark[K = 1](take_b = take_b, a = b, b = a, ta = 1, tb = 0)
+    inst other = frame_flags[K = 1](take_b = take_b, a = x, b = y, ta = 1, tb = 0)
+    drive framed = one.frame
+    drive reverse = two.frame
+    drive control = other.frame
+}
