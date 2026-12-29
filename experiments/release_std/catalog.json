@@ -1,0 +1,807 @@
+{
+  "components": {
+    "std.arb.XRoundRobin": {
+      "cells": {
+        "$_AND_": 3,
+        "$_MUX_": 9,
+        "$_NOT_": 2,
+        "$_OR_": 2,
+        "$_SDFFE_PP0P_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage13",
+      "limit": "补并发源撤回与迁移对照",
+      "scope": [],
+      "signature": "65df8cc9c36dab4647f066ac09ddc3013899a46160295d4833739eb7555fdc10",
+      "source": "87af34f1fd61b71ad352dd18719acb9e8691e7556f73e40c323e8e4fa1256edd",
+      "structure": "一位偏好，停顿锁源，交付后轮转。组合输出，take须与对应valid同采，不存载荷",
+      "timing": "S"
+    },
+    "std.bits.XFirstOne": {
+      "cells": {
+        "$_AND_": 17,
+        "$_NOT_": 7,
+        "$_OR_": 21,
+        "$_XOR_": 14
+      },
+      "decision": "trial",
+      "evidence": "stage22",
+      "limit": "补宽路径和锁定仲裁调用对照",
+      "scope": [],
+      "signature": "962b754078adb719d2abaed1a1621eef21dcb19c9d63c70ab3e0c97d5b20ebec",
+      "source": "b25e3db4f9d254f7b6b37100ec1d74aaa26d3076f92c1ba87e7f0129b49b22be",
+      "structure": "模减与归约。选择最低置位，空输入全零，多个置位另报",
+      "timing": "C"
+    },
+    "std.bits.XMaskMerge": {
+      "cells": {
+        "$_AND_": 24,
+        "$_NOT_": 8,
+        "$_OR_": 23,
+        "$_XOR_": 8
+      },
+      "decision": "trial",
+      "evidence": "stage13",
+      "limit": "等值位遇未知掩码应保持已知。整字 changed 由调用方决定是否用于提交",
+      "scope": [],
+      "signature": "e99b56efb2324ec0e8c479ddbcfe02a6b215de5c0bf6c8b4171df2d1943881a6",
+      "source": "1544c3dca817dd8172125788671f174122394596e2fa73e4db2c7a5a8980dfdf",
+      "structure": "异或、与、非零归约。mask置位才替换，changed比较整字，提交由外部决定",
+      "timing": "C"
+    },
+    "std.cdc.XLevelSync": {
+      "cells": {
+        "$_DFF_NN1_": 2,
+        "$_DFF_NP0_": 2,
+        "$_SDFF_PP0_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage13",
+      "limit": "补复位与边沿不兼容的迁移反例",
+      "scope": [],
+      "signature": "1ebfa393fa204192bfda43de9ef62dbe9fc6a6389f5c7d551b7c55e15bef93f3",
+      "source": "b8b5761e21ef4c988a0cf2681f61d794f7676ce55b81c964e800d2f6d9ae1a67",
+      "structure": "源寄存一位，目的两级同步。仅稳态单比特，短脉冲可丢",
+      "timing": "L"
+    },
+    "std.coding.XBinaryToGray": {
+      "cells": {
+        "$_XOR_": 7
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补独立计数器迁移和保留工程",
+      "scope": [],
+      "signature": "1c79e4abe1316349eafda4d14b6db1fb467b712e5a1e6887e5879d2bc5820929",
+      "source": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
+      "structure": "相邻位异或。无时钟隔离，跨域仍需同步",
+      "timing": "C"
+    },
+    "std.coding.XGrayToBinary": {
+      "cells": {
+        "$_XOR_": 17
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补跨工程逆变换与深度对照",
+      "scope": [],
+      "signature": "f25eb5ca7971e2fb5ba99de57cfa2a79f9c0eb3a5f11a02a5d3e112d59c08b80",
+      "source": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
+      "structure": "前缀异或还原二进制，不校验跨样本跳变",
+      "timing": "C"
+    },
+    "std.coding.XMux": {
+      "cells": {
+        "$_AND_": 1,
+        "$_MUX_": 24,
+        "$_NOT_": 1,
+        "$_OR_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "F54 部分未知下标时 valid 可能丢失可确定位。数据与有效位须同时检查",
+      "scope": [],
+      "signature": "5a83aab7ad1477fa3a438904e25e24b0437368c723e25d5aac076d4d960cf431",
+      "source": "9eb28e64a523a2e19eacdbd91c8cc89d1121997768decbb9b55f5e1a4efcf872",
+      "structure": "选择网络。低字编号零，越界输出零且无效",
+      "timing": "C"
+    },
+    "std.coding.XOneHotDecode": {
+      "cells": {
+        "$_MUX_": 12,
+        "$_NOT_": 1,
+        "$scopeinfo": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "F54 部分未知下标时 valid 可能丢失可确定位。非法地址与未知地址分开",
+      "scope": [],
+      "signature": "198d89e96fe1a1dedaa4621ad241e2f3107be6159b797f8055a340e90634337a",
+      "source": "801790730ff6321b091eb0cfdeb1b3bf5d27bc473f2c7d534b42585aa3b1fc4c",
+      "structure": "移位与比较。最低位编号零，越界输出零且无效",
+      "timing": "C"
+    },
+    "std.coding.XOneHotEncode": {
+      "cells": {
+        "$_AND_": 4,
+        "$_MUX_": 3,
+        "$_NOT_": 1,
+        "$_OR_": 17,
+        "$scopeinfo": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补非法多选处理修改",
+      "scope": [],
+      "signature": "06659576af9eeef32edc4fa85684a8114d032d371451039b9b68e047810c4133",
+      "source": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
+      "structure": "按位置归约。零或多选时索引零且无效，多选另报",
+      "timing": "C"
+    },
+    "std.coding.XPopCount": {
+      "cells": {
+        "$_AND_": 11,
+        "$_OR_": 4,
+        "$_XOR_": 11,
+        "$scopeinfo": 9
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补独立宽字计数调用",
+      "scope": [],
+      "signature": "f1987a050ed4fc890e624afed7cd4834e05c2fee80a627a9a77c6818fdd133e7",
+      "source": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
+      "structure": "分块加法树，输出置位数",
+      "timing": "C"
+    },
+    "std.coding.XReduce": {
+      "cells": {
+        "$_NOT_": 9,
+        "$_OR_": 14,
+        "$_XOR_": 7,
+        "$scopeinfo": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补只消费部分结果的保留工程",
+      "scope": [],
+      "signature": "37a32b0e200c05819d39a5750d02f9b208d25e856ad8d639dcc32761f5062cce",
+      "source": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
+      "structure": "归约树，报告任一、全体、奇校验",
+      "timing": "C"
+    },
+    "std.coding.XZeroCount": {
+      "cells": {
+        "$_MUX_": 38,
+        "$_NOT_": 8,
+        "$_OR_": 26,
+        "$scopeinfo": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46b",
+      "limit": "补规格化与掩码场景迁移",
+      "scope": [],
+      "signature": "70a52a77c4ec370fa903354c1a60f2caf09d62e2c776d5566c5add0b7d44465a",
+      "source": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
+      "structure": "两端优先编码，全零时两端都返回W",
+      "timing": "C"
+    },
+    "std.control.XBoundedCounter": {
+      "cells": {
+        "$_AND_": 8,
+        "$_NOT_": 9,
+        "$_OR_": 10,
+        "$_SDFFE_PP0P_": 4,
+        "$_XOR_": 6
+      },
+      "decision": "trial",
+      "evidence": "stage46c",
+      "limit": "补上下界取消迁移",
+      "scope": [],
+      "signature": "8a2d7936419704624787df6a31cca93e464bd8dc343da1c934277ccf83b7a7c6",
+      "source": "9361653235d6acdfb2ba357c33ff701bdad35237dc1a71c377aa8aabdaf8365b",
+      "structure": "bits(LIMIT)位，clear优先。双请求抵消，单向到界饱和",
+      "timing": "S"
+    },
+    "std.control.XEdges": {
+      "cells": {
+        "$_AND_": 4,
+        "$_NOT_": 2,
+        "$_SDFFE_PP0P_": 1,
+        "$_SDFF_PP0_": 2
+      },
+      "decision": "trial",
+      "evidence": "stage46c",
+      "limit": "补采样使能的保留工程",
+      "scope": [],
+      "signature": "0b6474907a2fc299bcfb4ea91db5995a23920605475e1a3c1233fc82bf93692e",
+      "source": "9762f107dabd457c80082950bd0db454f54d16103bdc0fdf29364ffaf70dbe24",
+      "structure": "三位。比较使能样本，变化沿后输出一拍，即使下拍停用也清除",
+      "timing": "S"
+    },
+    "std.control.XModulo": {
+      "cells": {
+        "$_AND_": 3,
+        "$_MUX_": 3,
+        "$_NOT_": 5,
+        "$_OR_": 3,
+        "$_SDFFE_PP0P_": 3,
+        "$_XOR_": 2
+      },
+      "decision": "trial",
+      "evidence": "stage46c",
+      "limit": "补清零与回绕同沿的独立修改",
+      "scope": [],
+      "signature": "98ae7b9e7a3cb506e9c55dee2b6e88450481e2f974584debc8a96d75060cdfd8",
+      "source": "325cff9761058d4aae762fc5a8b8bb026e9a8587904b63772100c48c2f6ff27c",
+      "structure": "bits(N−1)位，clear优先。wrap为本沿组合使能，复位不屏蔽引脚",
+      "timing": "S"
+    },
+    "std.control.XPulseStretch": {
+      "cells": {
+        "$_MUX_": 4,
+        "$_NOT_": 2,
+        "$_OR_": 2,
+        "$_SDFF_PP0_": 2,
+        "$_XOR_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46c",
+      "limit": "补取消与重触发迁移",
+      "scope": [],
+      "signature": "29cefb70d3cf5c1c5d4bfb4bd4d599341b7affbfc354e4818396c70cf8eb2cc6",
+      "source": "7ae7324b4f325635c31586b9519333b172b373f9fa2934eff2bab413ddf41ee2",
+      "structure": "bits(LENGTH)位，cancel优先。接受沿起保持LENGTH拍，重触发重计",
+      "timing": "S"
+    },
+    "std.control.XStickyBits": {
+      "cells": {
+        "$_AND_": 8,
+        "$_NOT_": 8,
+        "$_OR_": 8,
+        "$_SDFF_PP0_": 8
+      },
+      "decision": "trial",
+      "evidence": "stage46c",
+      "limit": "补竞争确认与清除修改",
+      "scope": [],
+      "signature": "ac38e4bddec539cc0332fd88b9b48772bb1567eb279afd8904e90d03bd448b7d",
+      "source": "f66b239630369ebe576fbfa8578d188b4d31c77d9c4952e471e1d36cd4fb1189",
+      "structure": "W位。逐位记录，置位与清除同时发生时置位胜出",
+      "timing": "S"
+    },
+    "std.crossing.XAsyncFifo": {
+      "cells": {
+        "$_AND_": 17,
+        "$_DFFE_PP0P_": 10,
+        "$_DFFE_PP_": 32,
+        "$_DFF_PN1_": 4,
+        "$_DFF_PP0_": 16,
+        "$_MUX_": 32,
+        "$_NOT_": 7,
+        "$_OR_": 4,
+        "$_XOR_": 14
+      },
+      "decision": "trial",
+      "evidence": "stage46e",
+      "limit": "补跨域停钟和重启迁移",
+      "scope": [],
+      "signature": "3ba3839139a18337378f667f69a26c8076d6ffb8aa11d7932ee164995599938b",
+      "source": "f283030def17b00359d2bde2fbcffe0e4e0d790309a147f8cb78db9bdb1df80d",
+      "structure": "D为至少2的二次幂。D×W存储，8×bits(D)+4控制位，空读零，复位清队不擦数据",
+      "timing": "A"
+    },
+    "std.crossing.XEventBridge": {
+      "cells": {
+        "$_AND_": 6,
+        "$_DFFE_PP0P_": 2,
+        "$_DFF_PN1_": 4,
+        "$_DFF_PP0_": 8,
+        "$_NOT_": 4,
+        "$_XOR_": 2
+      },
+      "decision": "trial",
+      "evidence": "stage46e",
+      "limit": "补错误重发的独立修改",
+      "scope": [],
+      "signature": "ecba14edad3eda0f4a1ebcd41633fa479eace6cc06473c2b20023f1ae5e7e7a9",
+      "source": "4e1bc0f71d7dbccfeba010001cf642de7a3fa6284854a34df92bae00102237dc",
+      "structure": "请求应答和两向同步共10位。最多一件在途，保持到确认，复位丢弃",
+      "timing": "A"
+    },
+    "std.crossing.XResetReady": {
+      "cells": {
+        "$_DFF_PN1_": 2,
+        "$_DFF_PP0_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46e",
+      "limit": "补就绪误接复位反例",
+      "scope": [],
+      "signature": "e34326a0c9f3e3999e4bfea3ad946d00e418744a6c36304c7349ccdb6576d4ca",
+      "source": "220609e8e7859537c1ecc97b066f90f9e5a9fc26faaf005e1f1ce2da09005def",
+      "structure": "bits(N)位。释放后本地再计N个上升沿才置位，只作数据",
+      "timing": "A"
+    },
+    "std.flow.XCutReady": {
+      "cells": {
+        "$_AND_": 8,
+        "$_MUX_": 16,
+        "$_NOT_": 3,
+        "$_OR_": 4,
+        "$_SDFFE_PP0P_": 16,
+        "$_SDFF_PP0_": 2
+      },
+      "decision": "trial",
+      "evidence": "stage22",
+      "limit": "满槽释放沿仍阻塞输入。不可按单槽的同沿替换合同迁移",
+      "scope": [],
+      "signature": "de506b4c1ce05c7110cac7e15b71c67641d8b71dc5789d3264b2f566a9256fe4",
+      "source": "be1d3da1b2bc5af95dc03df63f4c72ab21aefdadde36c4d273954e11ed93aee6",
+      "structure": "2W+2位。两槽，最早下一沿交付，空输出零，满释放沿输入停顿，无ready反传",
+      "timing": "S"
+    },
+    "std.flow.XStored": {
+      "cells": {
+        "$_AND_": 1,
+        "$_NOT_": 1,
+        "$_OR_": 1,
+        "$_SDFFE_PP0P_": 9
+      },
+      "decision": "retain",
+      "evidence": "stage13",
+      "limit": "首次同步复位后，输入已知，空槽可保留旧值",
+      "scope": [
+        {
+          "W": 1
+        },
+        {
+          "W": 2
+        },
+        {
+          "W": 3
+        },
+        {
+          "W": 4
+        },
+        {
+          "W": 5
+        },
+        {
+          "W": 6
+        },
+        {
+          "W": 7
+        },
+        {
+          "W": 8
+        },
+        {
+          "W": 9
+        },
+        {
+          "W": 10
+        },
+        {
+          "W": 11
+        },
+        {
+          "W": 12
+        },
+        {
+          "W": 13
+        },
+        {
+          "W": 14
+        },
+        {
+          "W": 15
+        },
+        {
+          "W": 16
+        }
+      ],
+      "signature": "edad5868c0691f2069d5e098dd0191b3f7b5ef88e0399734ca2209f75ac5d2f7",
+      "source": "e34f3d027bddf9839afe1be6cce714cb02a338b9d70eb805e9a6797d484bb2fb",
+      "structure": "W+1位。单槽无旁路，最早下一沿交付。满可同拍替换，ready反传，空保留末值",
+      "timing": "S"
+    },
+    "std.math.XAddCarry": {
+      "cells": {
+        "$_AND_": 25,
+        "$_MUX_": 16,
+        "$_NOT_": 2,
+        "$_OR_": 12,
+        "$_XOR_": 17
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "补进位与溢出误用修改",
+      "scope": [],
+      "signature": "73b4ce3cd8e47bc09a294931abb2b11c91e087100d2ae5faa5d8ab18951b3f5b",
+      "source": "abdc8eba951d08a2f20a184a9b4ec50bd684575a529a4cbe8e2468f6f402b3a3",
+      "structure": "扩宽加法与选择。低W位回绕，进位和补码溢出分列，同时给两种饱和",
+      "timing": "C"
+    },
+    "std.math.XMagnitude": {
+      "cells": {
+        "$_AND_": 8,
+        "$_MUX_": 7,
+        "$_NOT_": 8,
+        "$_XOR_": 7
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "补最小负值迁移",
+      "scope": [],
+      "signature": "cb127b299c4363d9c6c63ce89d95ccd35bd278fbfbc910245dac7eeb7031d9f6",
+      "source": "e19ebe27b240b8e878c61a5c5e9453c7792ddfb8bc6cee4c6b825a4f5bd62e4d",
+      "structure": "求负与选择，补码最小值的幅度为无符号最高位置位",
+      "timing": "C"
+    },
+    "std.math.XShift": {
+      "cells": {
+        "$_AND_": 1,
+        "$_MUX_": 64
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "与XWideShift比较后再决定迁移",
+      "scope": [],
+      "signature": "5891bd54f622fd4b99a222f9f6c28d4f183a2346fe3980c80d8e29191bcc75d9",
+      "source": "15c234cfe8b327a855498343d7d9760bcc1df3bd8c5e5e0e2a397bda0851620e",
+      "structure": "分级选择。按完整距离，越宽全填充，左补零，右可取符号",
+      "timing": "C"
+    },
+    "std.math.XShiftBy": {
+      "cells": {
+        "$_AND_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "补固定移位替换的保留工程",
+      "scope": [],
+      "signature": "59a37d865b27134ee1c5ffb4e1ed00026220ac1f347da913fb30ebac4384e808",
+      "source": "ade1c168e3df35f48e98bcc1a915cf5878affcc80d754f87cc8716dcdc0c8887",
+      "structure": "固定接线与填充。左补零，右由arithmetic选符号或零",
+      "timing": "C"
+    },
+    "std.math.XSignedOrder": {
+      "cells": {
+        "$_AND_": 19,
+        "$_MUX_": 17,
+        "$_NOT_": 9,
+        "$_OR_": 8,
+        "$_XOR_": 9
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "补等值与符号错用修改",
+      "scope": [],
+      "signature": "dc69307d1e4742ef21ebf66472d8a2ebdacd81032777d353d769ac5df13a2a4c",
+      "source": "6e3c703a3564deb05ba38c72218069a22cba9b2e7da5ba3413d055ab46d874e7",
+      "structure": "补码比较和选择，给出严格小于、最小与最大值",
+      "timing": "C"
+    },
+    "std.math.XSubBorrow": {
+      "cells": {
+        "$_AND_": 25,
+        "$_MUX_": 16,
+        "$_NOT_": 12,
+        "$_OR_": 12,
+        "$_XOR_": 17,
+        "$scopeinfo": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46d",
+      "limit": "补借位极性迁移",
+      "scope": [],
+      "signature": "c191f1338d3b4c2c2a225dcbf02e4e5dea7ec31360780b38af3d08f90d4d1e21",
+      "source": "52349762a12ea500c400e2a8dd995f6f46154c5b77173f9a5d4b199cfe6ac327",
+      "structure": "补码加法与选择。低W位回绕，借位与补码溢出分列，同时给两种饱和",
+      "timing": "C"
+    },
+    "std.memory.XBankSplit": {
+      "cells": {
+        "$_AND_": 5,
+        "$_NOT_": 2,
+        "$_OR_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46i",
+      "limit": "补非等长分区迁移",
+      "scope": [],
+      "signature": "eb0341df077a31ba420da01a868ccade1d037ffc0b1145eec4950416b57dde2c",
+      "source": "97d4d9b693cebdb0841971cfb68b47e91e3b5882bc18191582ae6aab96e031d7",
+      "structure": "比较与偏移减法。禁用或越界不选，行号仅选中时有效",
+      "timing": "C"
+    },
+    "std.memory.XMaskedReadNew": {
+      "cells": {
+        "$_AND_": 93,
+        "$_DFFE_PP_": 64,
+        "$_MUX_": 72,
+        "$_NOT_": 12,
+        "$_OR_": 10,
+        "$_SDFFE_PP0P_": 8,
+        "$_XOR_": 3
+      },
+      "decision": "trial",
+      "evidence": "stage46i",
+      "limit": "补独立同址转发修改及器件映射",
+      "scope": [],
+      "signature": "a2667307f186b95fc2296acf6c981cee3701d9a0c08637458f559757f17dfd23",
+      "source": "3724652b0aab866ad387f92901e379421eda58c99c6195015b211bdd6fdebd8d",
+      "structure": "D×W存储与W位同步读口和转发。同址取合并值，禁读保持，复位清读口并禁写，不擦数据",
+      "timing": "S"
+    },
+    "std.memory.XMaskedReadOld": {
+      "cells": {
+        "$_AND_": 77,
+        "$_DFFE_PP_": 64,
+        "$_MUX_": 64,
+        "$_NOT_": 4,
+        "$_SDFFE_PP0P_": 8
+      },
+      "decision": "trial",
+      "evidence": "stage46i",
+      "limit": "补独立部分写修改及器件映射",
+      "scope": [],
+      "signature": "8262346463bc300584d075ecb139cd20f609f65a4f821608a5ee7c0365771daa",
+      "source": "956735ce7267da84faa6ecccdf1764889fe73dd538d1711d76b55ff27f4014f0",
+      "structure": "D×W存储与W位同步读口。同址取旧，禁读保持，复位清读口并禁写，不擦数据",
+      "timing": "S"
+    },
+    "std.numeric.XExtend": {
+      "cells": {},
+      "decision": "retain",
+      "evidence": "stage13",
+      "limit": "仅列出的已知输入参数，默认参数仍试用",
+      "scope": [
+        {
+          "E": 3,
+          "W": 8
+        },
+        {
+          "E": 3,
+          "W": 16
+        }
+      ],
+      "signature": "bfc10da1150c6590ec51bae542b703bc43e43a9ad54526001b9f66e11e07f43b",
+      "source": "8f73ee2a556180f1ce03eb6e68b2c3cf81dc763176136aa6c371e189d4a9e0cf",
+      "structure": "高位接零或复制符号，两种结果并列",
+      "timing": "C"
+    },
+    "std.numeric.XNarrow": {
+      "cells": {
+        "$_AND_": 1,
+        "$_MUX_": 8,
+        "$_NOT_": 3,
+        "$_OR_": 4
+      },
+      "decision": "retain",
+      "evidence": "stage13",
+      "limit": "仅列出的已知输入参数，默认参数仍试用",
+      "scope": [
+        {
+          "N": 8,
+          "W": 9
+        },
+        {
+          "N": 8,
+          "W": 13
+        }
+      ],
+      "signature": "86b4cb80d688c0a25cc2155ab53214b8eb12e7d21a188379f8a7f3eacf0dfce7",
+      "source": "c2a52af3ea0694e598f4d04e4e2f5bf44c11dbbdf71b1515c38233844a98798c",
+      "structure": "比较和选择。取低N位与补码饱和并列，clipped仅指饱和发生",
+      "timing": "C"
+    },
+    "std.numeric.XRoundEven": {
+      "cells": {
+        "$_AND_": 9,
+        "$_MUX_": 8,
+        "$_NOT_": 1,
+        "$_OR_": 3,
+        "$_XOR_": 7
+      },
+      "decision": "trial",
+      "evidence": "stage22",
+      "limit": "补负半值和进位修改",
+      "scope": [],
+      "signature": "94434b151a1ea09270d22d4f826ed04403d420a4ee649d11d89429432b52bbe7",
+      "source": "9393bd5aea5ef32231e8803210a11c83fea6ff4508ee14b7337e0d34ac1db47e",
+      "structure": "低位归约与加一，补码除以2^F就近取偶，余数非零报inexact",
+      "timing": "C"
+    },
+    "std.product.XSignedProduct": {
+      "cells": {
+        "$_AND_": 179,
+        "$_MUX_": 72,
+        "$_NOT_": 24,
+        "$_OR_": 78,
+        "$_XOR_": 161,
+        "$scopeinfo": 16
+      },
+      "decision": "trial",
+      "evidence": "stage46h",
+      "limit": "补有符号边界独立修改",
+      "scope": [],
+      "signature": "95876a01077688abf4e4f9f521ef7fe19da9d189b88ac767fa6fc14b6845bdd4",
+      "source": "92e800d91aa272665722488f375429bc3d846acf533e3b016b99c9ea63f399e6",
+      "structure": "部分积树与修正，补码全积，不保证推断硬乘法器",
+      "timing": "C"
+    },
+    "std.product.XUnsignedProduct": {
+      "cells": {
+        "$_AND_": 162,
+        "$_MUX_": 64,
+        "$_OR_": 66,
+        "$_XOR_": 119,
+        "$scopeinfo": 15
+      },
+      "decision": "trial",
+      "evidence": "stage46h",
+      "limit": "补跨目标映射和调用迁移",
+      "scope": [],
+      "signature": "5a15506ef7ebb129f929542cfc81788b9c02f4de62307deed1cc50f53c0fd70d",
+      "source": "694cae721b9f6f0abe88cf85ad4287c5e22ef6c19392af1c4d091fb0b41f14b9",
+      "structure": "无符号部分积树，保留全积，不保证推断硬乘法器",
+      "timing": "C"
+    },
+    "std.queues.XDelay": {
+      "cells": {
+        "$_MUX_": 8,
+        "$_SDFFE_PP0P_": 18
+      },
+      "decision": "trial",
+      "evidence": "stage46a",
+      "limit": "保留级联开销反例，补独立修改",
+      "scope": [],
+      "signature": "448082b95fa58fbf2fb4be1db0430e8fbac355ec77e6cbcea0494d92a5f48197",
+      "source": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
+      "structure": "N×(W+1)位。第N个推进沿后可见，冻结整链，空读零，不自动反压",
+      "timing": "S"
+    },
+    "std.queues.XFork2": {
+      "cells": {
+        "$_AND_": 4,
+        "$_MUX_": 16,
+        "$_NOT_": 4,
+        "$_OR_": 2,
+        "$_SDFFE_PP0P_": 8,
+        "$_SDFF_PP0_": 2
+      },
+      "decision": "trial",
+      "evidence": "stage46a",
+      "limit": "补两端错时消费迁移",
+      "scope": [],
+      "signature": "3edb7f866ab76bbef32bb9e975d4f564ce4f4bb0280a66ae6e15a0d4b4791b01",
+      "source": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
+      "structure": "W+2位。每端单独确认，最早下一沿交付，末份取走时可替换",
+      "timing": "S"
+    },
+    "std.queues.XJoin2": {
+      "cells": {
+        "$_AND_": 4,
+        "$_MUX_": 16,
+        "$_NOT_": 2,
+        "$_OR_": 2,
+        "$_SDFFE_PP0P_": 18
+      },
+      "decision": "trial",
+      "evidence": "stage46a",
+      "limit": "补跨来源配对修改",
+      "scope": [],
+      "signature": "a29664ab88fd87f51a9e1a249bb1cbb138ab4ed54b9d35f03dc6c7193184fd77",
+      "source": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
+      "structure": "A+B+2位。每路一槽，收齐后下一沿可原子交付，A在高位，可重填",
+      "timing": "S"
+    },
+    "std.queues.XSkid": {
+      "cells": {
+        "$_AND_": 3,
+        "$_MUX_": 16,
+        "$_NOT_": 2,
+        "$_OR_": 1,
+        "$_SDFFE_PP0P_": 8,
+        "$_SDFF_PP0_": 1
+      },
+      "decision": "trial",
+      "evidence": "stage46a",
+      "limit": "补旁路与背压组合环反例",
+      "scope": [],
+      "signature": "723d78e4ba2ebab7b7ce2bc1492606886c84f9afb29659905c14e5f6c8ab11c8",
+      "source": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
+      "structure": "W+1位。空时组合旁路，阻塞捕捉，满释放沿输入停顿，不反传ready",
+      "timing": "S"
+    },
+    "std.queues.XSyncFifo": {
+      "cells": {
+        "$_AND_": 30,
+        "$_DFFE_PP_": 24,
+        "$_MUX_": 46,
+        "$_NOT_": 12,
+        "$_OR_": 15,
+        "$_SDFFE_PP0P_": 4,
+        "$_SDFF_PP0_": 10,
+        "$_XOR_": 6
+      },
+      "decision": "trial",
+      "evidence": "stage46a",
+      "limit": "补同址预取迁移",
+      "scope": [],
+      "signature": "000a91e6c1efaa7ad14d77a8ad5bf85898b9d154863327822795dcdadd288812",
+      "source": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
+      "structure": "D×W存储、计数、双指针、同步预取。预取不加容量，满可同拍替换，空读零，最早下一沿交付",
+      "timing": "S"
+    },
+    "std.storage.XFifo": {
+      "cells": {
+        "$_AND_": 14,
+        "$_DFFE_PP_": 24,
+        "$_MUX_": 38,
+        "$_NOT_": 11,
+        "$_OR_": 6,
+        "$_SDFFE_PP0P_": 6,
+        "$_SDFF_PP0_": 2,
+        "$_XOR_": 4
+      },
+      "decision": "trial",
+      "evidence": "stage13",
+      "limit": "补异步读代价与深度迁移",
+      "scope": [],
+      "signature": "587e8d591a8afe0fbacbb1a232dfa5fe2e03440f45878144332ee276105bc3cd",
+      "source": "3c533a9cbb832029e8d6e7cf758b80483e51438a6b1d7c8e5394d7582d61f8f1",
+      "structure": "D×W存储、计数、双指针。组合读同步写，最早下一沿交付，满可同拍替换，空读零",
+      "timing": "S"
+    },
+    "std.words.XRotate": {
+      "cells": {
+        "$_AND_": 3,
+        "$_MUX_": 116,
+        "$_NOT_": 2,
+        "$_OR_": 16
+      },
+      "decision": "trial",
+      "evidence": "stage48e",
+      "limit": "补超距循环策略迁移",
+      "scope": [],
+      "signature": "b72a9f59d416a50cc49d6a6219db54def2aa2080e0c1fdec14e53e7a30b828e7",
+      "source": "2a8ae986e9b8761e856133281c46963589a7cca3f8cdba606bee52117240b0c4",
+      "structure": "双移位与合并，距离不小于W则无效且保留原字",
+      "timing": "C"
+    },
+    "std.words.XWideShift": {
+      "cells": {
+        "$_AND_": 1,
+        "$_MUX_": 64
+      },
+      "decision": "trial",
+      "evidence": "stage48e",
+      "limit": "与XShift比较任意K下的迁移",
+      "scope": [],
+      "signature": "df783efee731bff3a43c168f64bc9b7b3f936fd07ae22445884218ba0f7f7d7d",
+      "source": "eee0f40f71b585aeac1ca045e48b2abebcfc8118c8f166dd340b8dd2db40a4ba",
+      "structure": "移位网络按完整距离，越宽全填充，左补零，右可取符号",
+      "timing": "C"
+    },
+    "std.words.XWindow": {
+      "cells": {
+        "$_AND_": 12,
+        "$_MUX_": 58,
+        "$_NOT_": 11,
+        "$_OR_": 10
+      },
+      "decision": "trial",
+      "evidence": "stage48e",
+      "limit": "补读改写独立修改",
+      "scope": [],
+      "signature": "cae176b41a0c7ae786d21c3c71aed5ba7eae7151ce5d61bb25e2db77d017d252",
+      "source": "398c485e2b892886076b1795ce1555c5076d9dda8d8cec4160d5b9516cc17d6a",
+      "structure": "移位与掩码。提取旧字段，越界返回零且原字不变，写回由外部决定",
+      "timing": "C"
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
