@@ -1,0 +1,427 @@
+{
+  "fields": {
+    "files": {
+      "changes": [
+        "blocks/demo/Stage.xdl",
+        "storage/parts/Register.xdl"
+      ],
+      "choose": 1,
+      "files": 5,
+      "link": 2,
+      "removed": [],
+      "source_hash": "0b619f111c43d2059cd611c55ed94885125c5fa20089b66a1412b0a30eb761f1",
+      "word": 1
+    },
+    "sizes": {
+      "1x1": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 2
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 2
+          },
+          "files": [
+            "storage/parts/Register.xdl"
+          ],
+          "second_word": "11"
+        },
+        "miswire": {
+          "actual": 2,
+          "expected": 3,
+          "sample": 3
+        },
+        "paths": 5,
+        "second_word": "11",
+        "signature": "df5bfe71fefa5e4da37fc1ed0e00ec503962c2e26390e30752f15f5c734c8766",
+        "state_bits": 5,
+        "trace": "4893fde4ba4bed39696dd0bbee95158b6bd2e1c8cccab28fbdf6dbde4706ed8f"
+      },
+      "3x3": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 12
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 12
+          },
+          "files": [
+            "storage/parts/Register.xdl"
+          ],
+          "second_word": "1011"
+        },
+        "mapping": {
+          "bank_signals": [
+            "clk",
+            "d",
+            "d_data",
+            "d_valid",
+            "load",
+            "q_data",
+            "q_valid",
+            "rst",
+            "saved",
+            "xdl$fn$choose$9$$result",
+            "xdl$fn$choose$9$enable",
+            "xdl$fn$choose$9$fresh",
+            "xdl$fn$choose$9$old"
+          ],
+          "choose_result": "xdl$fn$choose$9$$result",
+          "definitions": 5,
+          "line": 7,
+          "paths": 9,
+          "saved": "u$gen$0.bank.saved",
+          "source": "storage/parts/Register.xdl",
+          "stage_signals": [
+            "a_data",
+            "a_ready",
+            "a_valid",
+            "b_data",
+            "b_ready",
+            "b_valid",
+            "bank.q_data",
+            "bank.q_valid",
+            "clk",
+            "rst"
+          ],
+          "state_bits": 17
+        },
+        "miswire": {
+          "actual": 10,
+          "expected": 13,
+          "sample": 3
+        },
+        "old_caller": "blocks/demo/Stage.xdl:7:13: E_PORT: parts$regbank$$Register$W$3 has no input d binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18 (end column 14)",
+        "paths": 9,
+        "second_word": "1101",
+        "signature": "571d7026b1f672346c76af77814fbfc69234eed4991b87be500b314c3b30920e",
+        "state_bits": 17,
+        "trace": "cf202b61bf41bd04b48c1604b1a57b37a0777d19325800524081c71a3fc31187",
+        "unreadable": {
+          "bank.q": "blocks/demo/Stage.xdl:7:28: E_NAME: unknown or unreadable value bank.q in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18 (end column 29)",
+          "mirror.r": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.r in Top {\"N\": 3, \"W\": 3} (end column 35)",
+          "mirror.saved": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.saved in Top {\"N\": 3, \"W\": 3} (end column 39)"
+        }
+      },
+      "4x33": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 136
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 136
+          },
+          "files": [
+            "storage/parts/Register.xdl"
+          ],
+          "second_word": "0000000000000000000000000000001011"
+        },
+        "miswire": {
+          "actual": 8589934602,
+          "expected": 8589934597,
+          "sample": 3
+        },
+        "paths": 11,
+        "second_word": "1000000000000000000000000000000101",
+        "signature": "d7e4a829222950ba4f456172904d58795d42db56ecf021ccc5cc9c7ba08da700",
+        "state_bits": 171,
+        "trace": "b32088494439d397a3d4818be50072c2f650dc74750ba16dc4b7f12d3069fc71"
+      }
+    }
+  },
+  "manual": {
+    "files": {
+      "changes": [],
+      "choose": 1,
+      "files": 5,
+      "link": 2,
+      "removed": [],
+      "source_hash": "370c1c0fb58359ec10c1084b3156c07e7bad1bbc97aad78c19a601fa68d31632",
+      "word": 2
+    },
+    "sizes": {
+      "1x1": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 2
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 2
+          },
+          "files": [
+            "blocks/demo/Stage.xdl",
+            "storage/parts/Register.xdl"
+          ],
+          "one_sided": "blocks/demo/Stage.xdl:7:15: E_TYPE: expected Word with matching layout, got Word at Word field 1 (data vs valid) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$1 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 1} in instance Top.u$gen$0 called from Top.xdl:13:18 (end column 19)",
+          "second_word": "11"
+        },
+        "miswire": {
+          "actual": 2,
+          "expected": 3,
+          "sample": 3
+        },
+        "paths": 5,
+        "second_word": "11",
+        "signature": "df5bfe71fefa5e4da37fc1ed0e00ec503962c2e26390e30752f15f5c734c8766",
+        "state_bits": 5,
+        "trace": "4893fde4ba4bed39696dd0bbee95158b6bd2e1c8cccab28fbdf6dbde4706ed8f"
+      },
+      "3x3": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 12
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 12
+          },
+          "files": [
+            "blocks/demo/Stage.xdl",
+            "storage/parts/Register.xdl"
+          ],
+          "one_sided": "blocks/demo/Stage.xdl:7:15: E_TYPE: expected Word with matching layout, got Word at Word field 1 (data vs valid) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$3 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 3} in instance Top.u$gen$0 called from Top.xdl:13:18 (end column 19)",
+          "second_word": "1011"
+        },
+        "mapping": {
+          "bank_signals": [
+            "clk",
+            "d",
+            "load",
+            "q",
+            "rst",
+            "saved",
+            "xdl$fn$choose$6$$result",
+            "xdl$fn$choose$6$enable",
+            "xdl$fn$choose$6$fresh",
+            "xdl$fn$choose$6$old"
+          ],
+          "choose_result": "xdl$fn$choose$6$$result",
+          "definitions": 5,
+          "line": 5,
+          "paths": 9,
+          "saved": "u$gen$0.bank.saved",
+          "source": "storage/parts/Register.xdl",
+          "stage_signals": [
+            "a_data",
+            "a_ready",
+            "a_valid",
+            "b_data",
+            "b_ready",
+            "b_valid",
+            "bank.q",
+            "clk",
+            "r",
+            "rst"
+          ],
+          "state_bits": 17
+        },
+        "miswire": {
+          "actual": 10,
+          "expected": 13,
+          "sample": 3
+        },
+        "paths": 9,
+        "second_word": "1101",
+        "signature": "571d7026b1f672346c76af77814fbfc69234eed4991b87be500b314c3b30920e",
+        "state_bits": 17,
+        "trace": "cf202b61bf41bd04b48c1604b1a57b37a0777d19325800524081c71a3fc31187",
+        "unreadable": {
+          "mirror.r": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.r in Top {\"N\": 3, \"W\": 3} (end column 35)",
+          "mirror.saved": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.saved in Top {\"N\": 3, \"W\": 3} (end column 39)"
+        }
+      },
+      "4x33": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 136
+        },
+        "definitions": 5,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 136
+          },
+          "files": [
+            "blocks/demo/Stage.xdl",
+            "storage/parts/Register.xdl"
+          ],
+          "one_sided": "blocks/demo/Stage.xdl:7:15: E_TYPE: expected Word with matching layout, got Word at Word field 1 (data vs valid) for bank.d at storage/parts/Register.xdl:1:68 binding Top.u$gen$0.bank to parts$regbank$$Register$W$33 (storage/parts/Register.xdl:1:8) in demo$pipe$$Stage {\"W\": 33} in instance Top.u$gen$0 called from Top.xdl:13:18 (end column 19)",
+          "second_word": "0000000000000000000000000000001011"
+        },
+        "miswire": {
+          "actual": 8589934602,
+          "expected": 8589934597,
+          "sample": 3
+        },
+        "paths": 11,
+        "second_word": "1000000000000000000000000000000101",
+        "signature": "d7e4a829222950ba4f456172904d58795d42db56ecf021ccc5cc9c7ba08da700",
+        "state_bits": 171,
+        "trace": "b32088494439d397a3d4818be50072c2f650dc74750ba16dc4b7f12d3069fc71"
+      }
+    }
+  },
+  "merged": {
+    "files": {
+      "changes": [
+        "Top.xdl",
+        "blocks/demo/Stage.xdl"
+      ],
+      "choose": 1,
+      "files": 3,
+      "link": 1,
+      "removed": [
+        "storage/parts/Register.xdl",
+        "storage/parts/regbank.xdl"
+      ],
+      "source_hash": "6e28d2ab4993424723a6be5cdea85fa0f68604b0efcbeac712c8afa46036dd98",
+      "word": 1
+    },
+    "sizes": {
+      "1x1": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 2
+        },
+        "definitions": 3,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 2
+          },
+          "files": [
+            "blocks/demo/Stage.xdl"
+          ],
+          "second_word": "11"
+        },
+        "miswire": {
+          "actual": 2,
+          "expected": 3,
+          "sample": 3
+        },
+        "paths": 3,
+        "second_word": "11",
+        "signature": "df5bfe71fefa5e4da37fc1ed0e00ec503962c2e26390e30752f15f5c734c8766",
+        "state_bits": 5,
+        "trace": "4893fde4ba4bed39696dd0bbee95158b6bd2e1c8cccab28fbdf6dbde4706ed8f"
+      },
+      "3x3": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 12
+        },
+        "definitions": 3,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 12
+          },
+          "files": [
+            "blocks/demo/Stage.xdl"
+          ],
+          "second_word": "1011"
+        },
+        "mapping": {
+          "bank_signals": [],
+          "choose_result": "xdl$fn$choose$10$$result",
+          "definitions": 3,
+          "line": 8,
+          "paths": 5,
+          "saved": "u$gen$0.saved",
+          "source": "blocks/demo/Stage.xdl",
+          "stage_signals": [
+            "a_data",
+            "a_ready",
+            "a_valid",
+            "b_data",
+            "b_ready",
+            "b_valid",
+            "clk",
+            "d",
+            "rst",
+            "saved",
+            "xdl$fn$choose$10$$result",
+            "xdl$fn$choose$10$enable",
+            "xdl$fn$choose$10$fresh",
+            "xdl$fn$choose$10$old"
+          ],
+          "state_bits": 17
+        },
+        "miswire": {
+          "actual": 10,
+          "expected": 13,
+          "sample": 3
+        },
+        "old_caller": "Top.xdl:12:41: E_NAME: unknown or unreadable value u$gen$1.a.ready (source u[1].a.ready) in Top {\"N\": 3, \"W\": 3} (end column 46)",
+        "paths": 5,
+        "second_word": "1101",
+        "signature": "571d7026b1f672346c76af77814fbfc69234eed4991b87be500b314c3b30920e",
+        "state_bits": 17,
+        "trace": "cf202b61bf41bd04b48c1604b1a57b37a0777d19325800524081c71a3fc31187",
+        "unreadable": {
+          "mirror.r": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.r in Top {\"N\": 3, \"W\": 3} (end column 35)",
+          "mirror.saved": "Top.xdl:21:34: E_NAME: unknown or unreadable value mirror.saved in Top {\"N\": 3, \"W\": 3} (end column 39)"
+        }
+      },
+      "4x33": {
+        "cost": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 136
+        },
+        "definitions": 3,
+        "layout": {
+          "cost": {
+            "combinational": 0,
+            "depth": 0,
+            "flops": 136
+          },
+          "files": [
+            "blocks/demo/Stage.xdl"
+          ],
+          "second_word": "0000000000000000000000000000001011"
+        },
+        "miswire": {
+          "actual": 8589934602,
+          "expected": 8589934597,
+          "sample": 3
+        },
+        "paths": 6,
+        "second_word": "1000000000000000000000000000000101",
+        "signature": "d7e4a829222950ba4f456172904d58795d42db56ecf021ccc5cc9c7ba08da700",
+        "state_bits": 171,
+        "trace": "b32088494439d397a3d4818be50072c2f650dc74750ba16dc4b7f12d3069fc71"
+      }
+    }
+  }
+}

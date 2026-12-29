@@ -1,0 +1,11 @@
+import parts.regbank as R
+module Stage[W:pos=3](in clk:clock, in rst:bit, sink a:Link, source b:Link) {
+    interface Link { out data:uint[W], out valid:bit, in ready:bit }
+    sync rising(clk) reset high(rst) {
+        inst bank=R.Register[W=W](clk=clk, rst=rst, load=b.ready,
+            d_valid=a.valid, d_data=a.data)
+        drive b.valid=bank.q_valid
+        drive b.data=bank.q_data
+        drive a.ready=b.ready
+    }
+}

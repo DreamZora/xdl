@@ -1,0 +1,15 @@
+module Stage[W:pos=3](in clk:clock, in rst:bit,
+    in a_valid:bit, in a_data:uint[W], out a_ready:bit,
+    out b_valid:bit, out b_data:uint[W], in b_ready:bit
+) {
+    struct Word { valid:bit, data:uint[W] }
+    fn choose(enable:bit, fresh:Word, old:Word) -> Word { return enable ? fresh : old }
+    sync rising(clk) reset high(rst) {
+        reg saved:Word=Word(valid=0,data=0)
+        let d=Word(valid=a_valid,data=a_data)
+        next saved=choose(b_ready,d,saved)
+        drive b_valid=saved.valid
+        drive b_data=saved.data
+        drive a_ready=b_ready
+    }
+}
