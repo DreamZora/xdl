@@ -8,7 +8,7 @@ from random import Random
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DEFAULT = HERE.parent / "candidate"
-WIDTHS = (1, 2, 3, 8, 32, 65)
+WIDTHS = (1, 2, 3, 7, 8, 9, 13, 31, 32, 33, 63, 64, 65, 129)
 
 
 @cache
@@ -63,8 +63,7 @@ def gpio():
         address = (0, 0, 4, 8)[(cycle // 5) % 4]
         strobe = cycle % 16 if write or cycle % 4 == 0 else 0
         if cycle < 65:
-            # Every strobe occurs with and without a write, including the
-            # same data written again on the next edge.
+            # Each strobe is followed by a repeat write and two reads.
             active = enable = 1
             write = int((cycle - 1) % 4 < 2)
             address = 0

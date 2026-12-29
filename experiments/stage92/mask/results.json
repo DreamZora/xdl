@@ -1,0 +1,2190 @@
+{
+  "already_revealed": {
+    "library": {
+      "gates": {
+        "cones": "674bc025b5bcb6cd662f65ebbcb7e66d8f148e5e54bfb89b5a5a417a9fd6be03",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 139,
+        "lut4": 56,
+        "lut_depth": 5
+      },
+      "rtlil": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "sv": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 56,
+        "lut_depth": 5
+      },
+      "v": {
+        "cones": "e6b5a7a52ac366c3f31c0a847262fd7d7631f878185f3faf0f74f8177afe5740",
+        "depth": 12,
+        "ff_bits": 45,
+        "generic": 141,
+        "lut4": 55,
+        "lut_depth": 5
+      }
+    },
+    "mask": {
+      "gates": {
+        "cones": "15a47cae5cba32cbe7ce2ad62d3d4538e71b9fd88a05802ae7215f5d4f7bf580",
+        "depth": 14,
+        "ff_bits": 45,
+        "generic": 145,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "rtlil": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 55,
+        "lut_depth": 5
+      },
+      "sv": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 53,
+        "lut_depth": 5
+      },
+      "v": {
+        "cones": "61582df8c695165d1998d6c5c5b46671a65bfb595b82aca8424421519bdac9f2",
+        "depth": 13,
+        "ff_bits": 45,
+        "generic": 148,
+        "lut4": 54,
+        "lut_depth": 5
+      }
+    }
+  },
+  "cases": {
+    "1": {
+      "changed": {
+        "0": 13,
+        "1": 2,
+        "x": 12
+      },
+      "count": 27,
+      "fingerprint": "f01ccff7ce40a565f158190f78ec6af0a61c5546f351ec68468b71a48b287449",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 7,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "rtlil": {
+            "combinational": 7,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "sv": {
+            "combinational": 7,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "v": {
+            "combinational": 7,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          }
+        },
+        "export_bytes": {
+          "gates": 5192,
+          "rtlil": 5004,
+          "sv": 1070,
+          "v": 1173
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 7,
+            "merged": 6
+          },
+          "rtlil": {
+            "changed": 7,
+            "merged": 6
+          },
+          "sv": {
+            "changed": 7,
+            "merged": 6
+          },
+          "v": {
+            "changed": 7,
+            "merged": 6
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 3,
+            "depth": 2,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "rtlil": {
+            "combinational": 3,
+            "depth": 2,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "sv": {
+            "combinational": 3,
+            "depth": 2,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          },
+          "v": {
+            "combinational": 3,
+            "depth": 2,
+            "flops": 0,
+            "lut4": 2,
+            "lut_depth": 1
+          }
+        },
+        "export_bytes": {
+          "gates": 7754,
+          "rtlil": 7737,
+          "sv": 2531,
+          "v": 3781
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 7,
+            "merged": 6
+          },
+          "rtlil": {
+            "changed": 7,
+            "merged": 6
+          },
+          "sv": {
+            "changed": 7,
+            "merged": 6
+          },
+          "v": {
+            "changed": 7,
+            "merged": 6
+          }
+        },
+        "signals": 32
+      },
+      "unknown": 19
+    },
+    "129": {
+      "changed": {
+        "0": 142,
+        "1": 772,
+        "x": 141
+      },
+      "count": 1055,
+      "fingerprint": "2f36ec7ed015e2ae2664c147d3628f1bca7613ddd76e4a3a4dd8f76cdf1840de",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 300,
+            "lut_depth": 5
+          },
+          "rtlil": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 294,
+            "lut_depth": 5
+          },
+          "sv": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 294,
+            "lut_depth": 5
+          },
+          "v": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 294,
+            "lut_depth": 5
+          }
+        },
+        "export_bytes": {
+          "gates": 433992,
+          "rtlil": 5496,
+          "sv": 1170,
+          "v": 1279
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 521,
+            "merged": 520
+          },
+          "rtlil": {
+            "changed": 521,
+            "merged": 520
+          },
+          "sv": {
+            "changed": 521,
+            "merged": 520
+          },
+          "v": {
+            "changed": 521,
+            "merged": 520
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 300,
+            "lut_depth": 5
+          },
+          "rtlil": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 299,
+            "lut_depth": 5
+          },
+          "sv": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 294,
+            "lut_depth": 5
+          },
+          "v": {
+            "combinational": 1031,
+            "depth": 10,
+            "flops": 0,
+            "lut4": 294,
+            "lut_depth": 5
+          }
+        },
+        "export_bytes": {
+          "gates": 437325,
+          "rtlil": 5615,
+          "sv": 1220,
+          "v": 1364
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 521,
+            "merged": 520
+          },
+          "rtlil": {
+            "changed": 521,
+            "merged": 520
+          },
+          "sv": {
+            "changed": 521,
+            "merged": 520
+          },
+          "v": {
+            "changed": 521,
+            "merged": 520
+          }
+        },
+        "signals": 8
+      },
+      "unknown": 662
+    },
+    "13": {
+      "changed": {
+        "0": 30,
+        "1": 455,
+        "x": 106
+      },
+      "count": 591,
+      "fingerprint": "e2d505c79424e5c84a2584a4ef4512a29de4300218e236d0ee03f576324c02fb",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 103,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 103,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 103,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 103,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 44626,
+          "rtlil": 5094,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 208,
+            "merged": 278
+          },
+          "rtlil": {
+            "changed": 208,
+            "merged": 278
+          },
+          "sv": {
+            "changed": 208,
+            "merged": 278
+          },
+          "v": {
+            "changed": 208,
+            "merged": 278
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 51,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 51,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 51,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 51,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 30,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 29325,
+          "rtlil": 17132,
+          "sv": 3937,
+          "v": 7845
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 208,
+            "merged": 278
+          },
+          "rtlil": {
+            "changed": 208,
+            "merged": 278
+          },
+          "sv": {
+            "changed": 208,
+            "merged": 278
+          },
+          "v": {
+            "changed": 208,
+            "merged": 278
+          }
+        },
+        "signals": 44
+      },
+      "unknown": 314
+    },
+    "2": {
+      "changed": {
+        "0": 169,
+        "1": 104,
+        "x": 456
+      },
+      "count": 729,
+      "fingerprint": "b1eb0a8482b3e7b484f5111b63dad5bba889cfb24d96889beb5a0b04e82fbd23",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "rtlil": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "sv": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "v": {
+            "combinational": 15,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          }
+        },
+        "export_bytes": {
+          "gates": 8502,
+          "rtlil": 5007,
+          "sv": 1136,
+          "v": 1245
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 209,
+            "merged": 288
+          },
+          "rtlil": {
+            "changed": 209,
+            "merged": 288
+          },
+          "sv": {
+            "changed": 209,
+            "merged": 288
+          },
+          "v": {
+            "changed": 209,
+            "merged": 288
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 7,
+            "depth": 3,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "rtlil": {
+            "combinational": 7,
+            "depth": 3,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "sv": {
+            "combinational": 7,
+            "depth": 3,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          },
+          "v": {
+            "combinational": 7,
+            "depth": 3,
+            "flops": 0,
+            "lut4": 4,
+            "lut_depth": 2
+          }
+        },
+        "export_bytes": {
+          "gates": 9371,
+          "rtlil": 8340,
+          "sv": 2648,
+          "v": 4086
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 209,
+            "merged": 288
+          },
+          "rtlil": {
+            "changed": 209,
+            "merged": 288
+          },
+          "sv": {
+            "changed": 209,
+            "merged": 288
+          },
+          "v": {
+            "changed": 209,
+            "merged": 288
+          }
+        },
+        "signals": 32
+      },
+      "unknown": 665
+    },
+    "3": {
+      "changed": {
+        "0": 2197,
+        "1": 4058,
+        "x": 13428
+      },
+      "count": 19683,
+      "fingerprint": "2e9233e0564993253807f19e4900b2469f247553103899ef8190a4af0ec86baa",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 23,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "rtlil": {
+            "combinational": 23,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "sv": {
+            "combinational": 23,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "v": {
+            "combinational": 23,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          }
+        },
+        "export_bytes": {
+          "gates": 11748,
+          "rtlil": 5010,
+          "sv": 1136,
+          "v": 1245
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "rtlil": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "sv": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "v": {
+            "changed": 5743,
+            "merged": 10422
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "rtlil": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "sv": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          },
+          "v": {
+            "combinational": 11,
+            "depth": 4,
+            "flops": 0,
+            "lut4": 7,
+            "lut_depth": 2
+          }
+        },
+        "export_bytes": {
+          "gates": 10973,
+          "rtlil": 8932,
+          "sv": 2699,
+          "v": 4319
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "rtlil": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "sv": {
+            "changed": 5743,
+            "merged": 10422
+          },
+          "v": {
+            "changed": 5743,
+            "merged": 10422
+          }
+        },
+        "signals": 32
+      },
+      "unknown": 19171
+    },
+    "31": {
+      "changed": {
+        "0": 44,
+        "1": 550,
+        "x": 69
+      },
+      "count": 663,
+      "fingerprint": "3f5c7b20f33e0d9bfd68a76273f2976c4f8e2b658348cb14dfe9a89fcbe6a728",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 247,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 72,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 247,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 69,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 247,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 70,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 247,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 70,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 104447,
+          "rtlil": 5148,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 299,
+            "merged": 324
+          },
+          "rtlil": {
+            "changed": 299,
+            "merged": 324
+          },
+          "sv": {
+            "changed": 299,
+            "merged": 324
+          },
+          "v": {
+            "changed": 299,
+            "merged": 324
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 123,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 72,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 123,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 72,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 123,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 72,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 123,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 72,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 63203,
+          "rtlil": 32452,
+          "sv": 6317,
+          "v": 14437
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 299,
+            "merged": 324
+          },
+          "rtlil": {
+            "changed": 299,
+            "merged": 324
+          },
+          "sv": {
+            "changed": 299,
+            "merged": 324
+          },
+          "v": {
+            "changed": 299,
+            "merged": 324
+          }
+        },
+        "signals": 68
+      },
+      "unknown": 368
+    },
+    "32": {
+      "changed": {
+        "0": 45,
+        "1": 562,
+        "x": 60
+      },
+      "count": 667,
+      "fingerprint": "240bc7e2764ab73a169b3e1f7e1ab99ed29ceda4d8fc18f55532e2983d41e47b",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 255,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 255,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 74,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 255,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 255,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 107771,
+          "rtlil": 5151,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 311,
+            "merged": 326
+          },
+          "rtlil": {
+            "changed": 311,
+            "merged": 326
+          },
+          "sv": {
+            "changed": 311,
+            "merged": 326
+          },
+          "v": {
+            "changed": 311,
+            "merged": 326
+          }
+        },
+        "signals": 7
+      },
+      "notice": false,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 127,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 74,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 127,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 127,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 127,
+            "depth": 7,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 64850,
+          "rtlil": 33060,
+          "sv": 6371,
+          "v": 14673
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 311,
+            "merged": 326
+          },
+          "rtlil": {
+            "changed": 311,
+            "merged": 326
+          },
+          "sv": {
+            "changed": 311,
+            "merged": 326
+          },
+          "v": {
+            "changed": 311,
+            "merged": 326
+          }
+        },
+        "signals": 68
+      },
+      "unknown": 371
+    },
+    "33": {
+      "changed": {
+        "0": 46,
+        "1": 558,
+        "x": 67
+      },
+      "count": 671,
+      "fingerprint": "902f085f2633706a0a7365207d5a8adb25d28d5a21a370578aeaedcda2dfaa27",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 263,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 76,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 263,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 76,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 263,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 77,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 263,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 74,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 111096,
+          "rtlil": 5154,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 307,
+            "merged": 328
+          },
+          "rtlil": {
+            "changed": 307,
+            "merged": 328
+          },
+          "sv": {
+            "changed": 307,
+            "merged": 328
+          },
+          "v": {
+            "changed": 307,
+            "merged": 328
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 131,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 131,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 131,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 74,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 131,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 75,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 68685,
+          "rtlil": 35856,
+          "sv": 7129,
+          "v": 16081
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 307,
+            "merged": 328
+          },
+          "rtlil": {
+            "changed": 307,
+            "merged": 328
+          },
+          "sv": {
+            "changed": 307,
+            "merged": 328
+          },
+          "v": {
+            "changed": 307,
+            "merged": 328
+          }
+        },
+        "signals": 80
+      },
+      "unknown": 374
+    },
+    "63": {
+      "changed": {
+        "0": 76,
+        "1": 637,
+        "x": 78
+      },
+      "count": 791,
+      "fingerprint": "7a4891e565adc78ebb1375d976fd72abed4a82a4799dcb29e365fe4e3360c9a0",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 503,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 503,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 503,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 503,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 210831,
+          "rtlil": 5244,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 386,
+            "merged": 388
+          },
+          "rtlil": {
+            "changed": 386,
+            "merged": 388
+          },
+          "sv": {
+            "changed": 386,
+            "merged": 388
+          },
+          "v": {
+            "changed": 386,
+            "merged": 388
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 251,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 251,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 251,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 251,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 147,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 124659,
+          "rtlil": 60660,
+          "sv": 10861,
+          "v": 26677
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 386,
+            "merged": 388
+          },
+          "rtlil": {
+            "changed": 386,
+            "merged": 388
+          },
+          "sv": {
+            "changed": 386,
+            "merged": 388
+          },
+          "v": {
+            "changed": 386,
+            "merged": 388
+          }
+        },
+        "signals": 116
+      },
+      "unknown": 464
+    },
+    "64": {
+      "changed": {
+        "0": 77,
+        "1": 642,
+        "x": 76
+      },
+      "count": 795,
+      "fingerprint": "ec16f63a022ba135f3df6eeb95f45346b9b41aee74c9f5dc619aa2c4b0855a72",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 511,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 511,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 511,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 511,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 214155,
+          "rtlil": 5247,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 391,
+            "merged": 390
+          },
+          "rtlil": {
+            "changed": 391,
+            "merged": 390
+          },
+          "sv": {
+            "changed": 391,
+            "merged": 390
+          },
+          "v": {
+            "changed": 391,
+            "merged": 390
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 255,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 255,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 255,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 255,
+            "depth": 8,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 4
+          }
+        },
+        "export_bytes": {
+          "gates": 126299,
+          "rtlil": 61261,
+          "sv": 10915,
+          "v": 26913
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 391,
+            "merged": 390
+          },
+          "rtlil": {
+            "changed": 391,
+            "merged": 390
+          },
+          "sv": {
+            "changed": 391,
+            "merged": 390
+          },
+          "v": {
+            "changed": 391,
+            "merged": 390
+          }
+        },
+        "signals": 116
+      },
+      "unknown": 467
+    },
+    "65": {
+      "changed": {
+        "0": 78,
+        "1": 643,
+        "x": 78
+      },
+      "count": 799,
+      "fingerprint": "6008b8b1d0bc93f8eb74dbe136ff61d0fce40c1bbe004b49402a38ec60633b8a",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          },
+          "rtlil": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          },
+          "sv": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          },
+          "v": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          }
+        },
+        "export_bytes": {
+          "gates": 217480,
+          "rtlil": 5250,
+          "sv": 1153,
+          "v": 1262
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 392,
+            "merged": 392
+          },
+          "rtlil": {
+            "changed": 392,
+            "merged": 392
+          },
+          "sv": {
+            "changed": 392,
+            "merged": 392
+          },
+          "v": {
+            "changed": 392,
+            "merged": 392
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          },
+          "rtlil": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 150,
+            "lut_depth": 5
+          },
+          "sv": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          },
+          "v": {
+            "combinational": 519,
+            "depth": 9,
+            "flops": 0,
+            "lut4": 149,
+            "lut_depth": 5
+          }
+        },
+        "export_bytes": {
+          "gates": 219212,
+          "rtlil": 5368,
+          "sv": 1202,
+          "v": 1346
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 392,
+            "merged": 392
+          },
+          "rtlil": {
+            "changed": 392,
+            "merged": 392
+          },
+          "sv": {
+            "changed": 392,
+            "merged": 392
+          },
+          "v": {
+            "changed": 392,
+            "merged": 392
+          }
+        },
+        "signals": 8
+      },
+      "unknown": 470
+    },
+    "7": {
+      "changed": {
+        "0": 55,
+        "1": 348,
+        "x": 164
+      },
+      "count": 567,
+      "fingerprint": "ded515de821bea117a5f04706a483baaaeee0ca16c49bb917ede90c38d6afcac",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 55,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 16,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 55,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 55,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 55,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 24742,
+          "rtlil": 5022,
+          "sv": 1136,
+          "v": 1245
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 132,
+            "merged": 232
+          },
+          "rtlil": {
+            "changed": 132,
+            "merged": 232
+          },
+          "sv": {
+            "changed": 132,
+            "merged": 232
+          },
+          "v": {
+            "changed": 132,
+            "merged": 232
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 27,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 16,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 27,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 27,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 27,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 15,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 17403,
+          "rtlil": 11306,
+          "sv": 2903,
+          "v": 5251
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 132,
+            "merged": 232
+          },
+          "rtlil": {
+            "changed": 132,
+            "merged": 232
+          },
+          "sv": {
+            "changed": 132,
+            "merged": 232
+          },
+          "v": {
+            "changed": 132,
+            "merged": 232
+          }
+        },
+        "signals": 32
+      },
+      "unknown": 296
+    },
+    "8": {
+      "changed": {
+        "0": 60,
+        "1": 357,
+        "x": 154
+      },
+      "count": 571,
+      "fingerprint": "4f5fd4f5ce437f61de36b3565277fb5f51a976ccce84ab607876a0fcac60309f",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 63,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 63,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 63,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 63,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 28030,
+          "rtlil": 5025,
+          "sv": 1136,
+          "v": 1245
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 145,
+            "merged": 235
+          },
+          "rtlil": {
+            "changed": 145,
+            "merged": 235
+          },
+          "sv": {
+            "changed": 145,
+            "merged": 235
+          },
+          "v": {
+            "changed": 145,
+            "merged": 235
+          }
+        },
+        "signals": 7
+      },
+      "notice": false,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 31,
+            "depth": 5,
+            "flops": 0,
+            "lut4": 18,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 19025,
+          "rtlil": 11908,
+          "sv": 2954,
+          "v": 5484
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 145,
+            "merged": 235
+          },
+          "rtlil": {
+            "changed": 145,
+            "merged": 235
+          },
+          "sv": {
+            "changed": 145,
+            "merged": 235
+          },
+          "v": {
+            "changed": 145,
+            "merged": 235
+          }
+        },
+        "signals": 32
+      },
+      "unknown": 299
+    },
+    "9": {
+      "changed": {
+        "0": 42,
+        "1": 390,
+        "x": 143
+      },
+      "count": 575,
+      "fingerprint": "4cb18b7d723db7bc056dc60f0bab41cf51a1e340724e2685f0d48ef57fc11187",
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 71,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 71,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 71,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 71,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 31335,
+          "rtlil": 5028,
+          "sv": 1136,
+          "v": 1245
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 159,
+            "merged": 259
+          },
+          "rtlil": {
+            "changed": 159,
+            "merged": 259
+          },
+          "sv": {
+            "changed": 159,
+            "merged": 259
+          },
+          "v": {
+            "changed": 159,
+            "merged": 259
+          }
+        },
+        "signals": 7
+      },
+      "notice": true,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "rtlil": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "sv": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          },
+          "v": {
+            "combinational": 35,
+            "depth": 6,
+            "flops": 0,
+            "lut4": 20,
+            "lut_depth": 3
+          }
+        },
+        "export_bytes": {
+          "gates": 22829,
+          "rtlil": 14698,
+          "sv": 3709,
+          "v": 6889
+        },
+        "lut_x_loss": {
+          "gates": {
+            "changed": 159,
+            "merged": 259
+          },
+          "rtlil": {
+            "changed": 159,
+            "merged": 259
+          },
+          "sv": {
+            "changed": 159,
+            "merged": 259
+          },
+          "v": {
+            "changed": 159,
+            "merged": 259
+          }
+        },
+        "signals": 44
+      },
+      "unknown": 302
+    }
+  },
+  "clients": {
+    "ApbGpio": {
+      "explicit": {
+        "costs": {
+          "gates": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          }
+        },
+        "lines": 24,
+        "source": "90f03cae1a1cb2f98a6e82e6ae10bd12565c9c2ed363d22ff77e7931d78a894b"
+      },
+      "fault": {
+        "first": "E_MISMATCH: sample 6 phase=after signal=gpio_out expected=84 actual=340",
+        "source": "7ed1e8a9a317a8cac79b215b4d3bad748c03c47fb659cf50ac987ab086bf2149"
+      },
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 250,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 82,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 250,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 82,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 250,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 82,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 250,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 82,
+            "lut_depth": 4
+          }
+        },
+        "lines": 27,
+        "source": "7480670dc0e142e123af6f77e58b2663a2dcc56cf942e45f3082a8c1c2fe7441"
+      },
+      "observations": 639,
+      "samples": 320,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 122,
+            "depth": 12,
+            "flops": 32,
+            "lut4": 53,
+            "lut_depth": 4
+          }
+        },
+        "lines": 27,
+        "source": "7480670dc0e142e123af6f77e58b2663a2dcc56cf942e45f3082a8c1c2fe7441"
+      },
+      "vectors": "4b2b27c0c6c87700fd5422944a74973dbcb5e7a74a21a9e1cc6460cf1a46b3ac"
+    },
+    "MaskedPick": {
+      "explicit": {
+        "costs": {
+          "gates": {
+            "combinational": 78,
+            "depth": 12,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 31,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          }
+        },
+        "lines": 26,
+        "source": "132e3bc04318a3fb7fcfd2be1100d9743a2867113febc8357d441bc2a43c43ce"
+      },
+      "fault": {
+        "first": "E_MISMATCH: sample 1 phase=after signal=changed expected=0 actual=1",
+        "source": "b67ae6ec2e6c5953cf15f491939d2b83f78d8339ca1e7e0d7e6cb998e67be3ea"
+      },
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 110,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 122,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 122,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 122,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          }
+        },
+        "lines": 20,
+        "source": "ba06f5d015b1f0b89c4f7dd648b4513f6c487391f3b520c23ecfd0a5a510e0e0"
+      },
+      "observations": 1024,
+      "samples": 1024,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 78,
+            "depth": 12,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "rtlil": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "sv": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          },
+          "v": {
+            "combinational": 90,
+            "depth": 15,
+            "flops": 0,
+            "lut4": 32,
+            "lut_depth": 4
+          }
+        },
+        "lines": 20,
+        "source": "ba06f5d015b1f0b89c4f7dd648b4513f6c487391f3b520c23ecfd0a5a510e0e0"
+      },
+      "vectors": "2bc62a09e124823e8af385c226fb6b071b223ba0eeaa551b326eab3d2f75af74"
+    },
+    "ProductView": {
+      "explicit": {
+        "costs": {
+          "gates": {
+            "combinational": 197,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 94,
+            "lut_depth": 8
+          },
+          "rtlil": {
+            "combinational": 264,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 100,
+            "lut_depth": 8
+          },
+          "sv": {
+            "combinational": 260,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 95,
+            "lut_depth": 8
+          },
+          "v": {
+            "combinational": 260,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 93,
+            "lut_depth": 8
+          }
+        },
+        "lines": 29,
+        "source": "1a7d70705a64c59cc8f029e615e4b54a52a643a0ae258ae085b97f569dca1835"
+      },
+      "fault": {
+        "first": "E_MISMATCH: sample 50 phase=after signal=updated expected=0 actual=64",
+        "source": "c7576c5458328bfb87c5b038580a0f2880f9794946365b1b7e572c313c53dd44"
+      },
+      "frozen": {
+        "costs": {
+          "gates": {
+            "combinational": 213,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 88,
+            "lut_depth": 8
+          },
+          "rtlil": {
+            "combinational": 278,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 90,
+            "lut_depth": 8
+          },
+          "sv": {
+            "combinational": 276,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 90,
+            "lut_depth": 8
+          },
+          "v": {
+            "combinational": 278,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 90,
+            "lut_depth": 8
+          }
+        },
+        "lines": 32,
+        "source": "37b94e35be47094c5b30f6e7734f6e725980186cadd7b2fbb9cef80da306c330"
+      },
+      "observations": 65536,
+      "samples": 65536,
+      "tree": {
+        "costs": {
+          "gates": {
+            "combinational": 181,
+            "depth": 18,
+            "flops": 0,
+            "lut4": 89,
+            "lut_depth": 8
+          },
+          "rtlil": {
+            "combinational": 246,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 93,
+            "lut_depth": 8
+          },
+          "sv": {
+            "combinational": 248,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 99,
+            "lut_depth": 8
+          },
+          "v": {
+            "combinational": 253,
+            "depth": 22,
+            "flops": 0,
+            "lut4": 96,
+            "lut_depth": 8
+          }
+        },
+        "lines": 32,
+        "source": "37b94e35be47094c5b30f6e7734f6e725980186cadd7b2fbb9cef80da306c330"
+      },
+      "vectors": "83b679a3755241cb0cea25e7cee1cd9dda129428dd0c1bed9cdaf12f9f649248"
+    }
+  },
+  "compilers": [
+    "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d",
+    "0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d"
+  ],
+  "diagnostics": {
+    "unbound": [
+      "E_IMPORT",
+      1,
+      8
+    ],
+    "width": [
+      "E_TYPE",
+      7,
+      86
+    ],
+    "zero": [
+      "E_PARAM",
+      3,
+      13
+    ]
+  },
+  "formats": [
+    "v",
+    "sv",
+    "rtlil",
+    "gates"
+  ],
+  "modules": {
+    "frozen": "0183040e31afd0b83c2dbb3b256864315091318ff607f62a97d15d5a8f7254e0",
+    "tree": "10d547022fd6101e152dde5de5ee72e5f158564aec0e4f1946e3de1e584cd527"
+  }
+}

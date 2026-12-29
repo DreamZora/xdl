@@ -123,7 +123,7 @@ def pack(row, ports):
     return [format(row[k], f"0{w}b") for k, w in ports.items() if k != "clk"]
 
 
-def client(work, exe, root, top):
+def client(work, exe, orc, root, top, explicit=True):
     vectors, inputs, outputs = CLIENTS[top]
     rows = list(vectors())
     (work / "sim.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
@@ -134,6 +134,8 @@ def client(work, exe, root, top):
     result = dict(samples=len(rows), observations=len(observations), vectors=fingerprint(rows))
     for label in ("explicit", "library", "fault"):
         use = label != "explicit"
+        if not use and not explicit:
+            continue
         source = top+".xdl"
         extra, origin = circuit(work, top, use, label == "fault")
         if use:
@@ -147,9 +149,14 @@ def client(work, exe, root, top):
             require(proc.returncode == 1 and witness, (top, proc.stderr[-300:]))
             result[label] = dict(source=origin, first=witness.group())
             continue
-        trace = call(work, *cmd, "--sim", "sim.jsonl", "--batch-size", "128").splitlines()
+        sample = ["--sim", "sim.jsonl", "--batch-size", "128"]
+        trace = call(work, *cmd, *sample).splitlines()
+        jit = call(work, orc, *cmd[1:], *sample, "--engine", "orc").splitlines()
+        require(json.loads(jit.pop()) == dict(status="ok", engine="orc",
+                                               samples=len(rows), checked=len(rows)), top)
         require(json.loads(trace.pop()) == dict(status="ok", engine="interpreter",
                                                 samples=len(rows), checked=len(rows)), top)
+        require(jit == trace, (top, "ORC differs from interpreter"))
         for i, (row, line) in enumerate(zip(rows, trace, strict=True), 1):
             observed = json.loads(line)
             require(observed["sample"] == i and observed["after"] == row["expect"], (top, i, row))
@@ -162,5 +169,7 @@ def client(work, exe, root, top):
                 log = simulate(work, file, top)
                 for i, (want, line) in enumerate(zip(observations, log, strict=True), 1):
                     require(want == line.split(), (top, label, fmt, file, i, want, line))
-        result[label] = dict(source=origin, costs=costs)
+        result[label] = dict(source=origin, costs=costs, lines=sum(
+            bool(line.strip()) and not line.strip().startswith("//")
+            for f in work.glob("*.xdl") for line in f.read_text().splitlines()))
     return result

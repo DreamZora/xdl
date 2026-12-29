@@ -77,6 +77,9 @@ def gate_cost(work, cmd, top, fmt, inputs, outputs, notice=False, lut=False):
         require(all(k in ("$lut", "$scopeinfo") or "DFF" in k for k in types), types)
         require(sum(v for k, v in types.items() if "DFF" in k) == costs["flops"], types)
         costs["lut4"] = types["$lut"]
+        log = call(work, "yosys", "-p", "read_json lut.json; ltp -noff")
+        level, = re.findall(r"Longest topological path in \w+ \(length=(\d+)\)", log)
+        costs["lut_depth"] = int(level)
         sources.append("lut.v")
     return costs, sources
 
@@ -88,6 +91,26 @@ def simulate(work, source, top):
     return call(work, "vvp", "sim").splitlines()
 
 
+def prove_binary_lut(work, w):
+    # Independently compare every binary assignment after mapping. This
+    # does not assert four-state behavior of the external LUT encoding.
+    (work / "truth.v").write_text(f"""module Truth(
+  input [{w-1}:0] prior, replacement, mask, output mismatch
+);
+  wire [{w-1}:0] merged, ideal;
+  wire changed;
+  Unit u(.prior(prior), .replacement(replacement), .mask(mask), .merged(merged), .changed(changed));
+  genvar i;
+  generate for (i=0; i<{w}; i=i+1) begin : lane
+    assign ideal[i] = mask[i] ? replacement[i] : prior[i];
+  end endgenerate
+  assign mismatch = (ideal != merged) || (changed != (ideal != prior));
+endmodule
+""")
+    call(work, "yosys", "-qp", "read_json lut.json; read_verilog truth.v; "
+         "prep -flatten -top Truth; sat -verify -prove mismatch 0")
+
+
 def component(work, exe, root, w):
     flags = ["--library-root", root, "-P", f"W={w}"]
     rows = [(ins, expected(*ins)) for ins in words(w)]
@@ -97,18 +120,52 @@ def component(work, exe, root, w):
     outputs = dict(merged=w, changed=1)
     (work / "bench.v").write_text(bench(inputs, outputs, "Unit", len(rows)))
     (work / "rows.txt").write_text("".join("".join(ins)+"\n" for ins, _ in rows))
+    mapping = json.loads(run(work, exe, HERE/"Unit.xdl", *flags, "--emit", "map", notice=notice))
+    unit = mapping["definitions"]["Unit"]["instances"]["unit"]
+    module = mapping["definitions"][unit["definition"]]
+    src = root / "std/XMaskMerge.xdl"
+    require(module["source"] == str(src) and mapping["sources"][str(src)] == digest(src), w)
+    for pin in inputs:
+        require(unit["pins"][pin]["references"] == [pin], (w, pin))
+    for name in (*inputs, *outputs, "delta"):
+        sig = module["signals"][name]
+        at = sig["source"]
+        text = src.read_text().splitlines()[at["line"] - 1]
+        require(text[at["column"] - 1:at["end_column"] - 1] == name, name)
     costs = {}
+    sizes = {}
+    lut_diff = {}
     for fmt in FORMATS:
         costs[fmt], sources = gate_cost(work, [exe, HERE/"Unit.xdl", *flags], "Unit", fmt,
-                                        inputs, outputs, notice)
-        for source in sources:
+                                        inputs, outputs, notice, lut=True)
+        prove_binary_lut(work, w)
+        artifact = (work / ("dut." + fmt)).read_text()
+        sizes[fmt] = len(artifact.replace(str(src), "std/XMaskMerge.xdl").replace(
+            str(HERE / "Unit.xdl"), "Unit.xdl").encode())
+        if fmt in ("v", "sv"):
+            lines = (work / ("dut." + fmt)).read_text().splitlines()
+            for pin in unit["pins"]:
+                at = unit["pins"][pin][fmt]
+                text = lines[at["line"] - 1]
+                require(text[at["column"] - 1:at["end_column"] - 1] == pin, (w, pin))
+        for source in sources[:-1]:
             actual = simulate(work, source, "Unit")
             for i, ((ins, want), got) in enumerate(zip(rows, actual, strict=True), 1):
                 require(got.split() == list(want.values()), (w, fmt, source, i, ins, want, got))
-    require(all(c == costs["v"] for c in costs.values()), costs)
+        # ABC optimizes binary truth tables. Report X propagation separately,
+        # but no known-input discrepancy or wrong known output bit is acceptable.
+        lut_diff[fmt] = dict(merged=0, changed=0)
+        for (ins, want), line in zip(rows, simulate(work, "lut.v", "Unit"), strict=True):
+            for (pin, bits), actual in zip(want.items(), line.split(), strict=True):
+                if actual != bits:
+                    require("x" in "".join(ins) and all(a == "x" or a == b for a, b in zip(
+                            actual, bits, strict=True)), (w, fmt, ins, pin, bits, actual))
+                    lut_diff[fmt][pin] += 1
+    require(all(c["flops"] == 0 for c in costs.values()), costs)
     return dict(count=len(rows), unknown=sum("x" in "".join(ins) for ins, _ in rows),
                 changed=Counter(out["changed"] for _, out in rows), fingerprint=fingerprint(rows),
-                notice=notice, costs=costs["v"])
+                notice=notice, costs=costs, lut_x_loss=lut_diff,
+                signals=len(module["signals"]), export_bytes=sizes)
 
 
 def diagnostics(work, exe, root):
