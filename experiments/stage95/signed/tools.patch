@@ -1,0 +1,51 @@
+--- a/xdl_tools/ranges/__init__.py
++++ b/xdl_tools/ranges/__init__.py
+@@ -64,0 +65,5 @@
++
++    def is_signed(self, item):
++        # --signed is an explicit interpretation of legacy uint data.
++        # New sint nodes carry their own arithmetic intent across bitcasts.
++        return item["type"].startswith("sint[") or (self.signed and item["type"] != "bit")
+@@ -94 +99 @@
+-            signed = self.signed and src["type"] != "bit" and name not in unsigned
++            signed = self.is_signed(src) and name not in unsigned
+@@ -111 +116 @@
+-            if value != _decode(value, bits, self.signed and node["type"] != "bit"):
++            if value != _decode(value, bits, self.is_signed(node)):
+@@ -123 +128 @@
+-            signed = self.signed and n["type"] != "bit"
++            signed = self.is_signed(n)
+@@ -163 +168 @@
+-        return exact, site, _decode(raw(i), self.nodes[i]["width"], self.signed)
++        return exact, site, _decode(raw(i), self.nodes[i]["width"], self.is_signed(self.nodes[i]))
+@@ -176,0 +182 @@
++    signed = signed or cone.is_signed(cone.nodes[cone.root])
+@@ -198,2 +204,4 @@
+-        if cone.signals[numerator]["type"] == "bit" or (signed and numerator in unsigned):
+-            raise ValueError("numerator must be a uint with the result's interpretation")
++        operand = cone.signals[numerator]
++        if (operand["type"] == "bit" or cone.is_signed(operand) != signed
++                or (signed and numerator in unsigned)):
++            raise ValueError("numerator must be a word with the result's interpretation")
+--- a/xdl_tools/records/__init__.py
++++ b/xdl_tools/records/__init__.py
+@@ -57 +57 @@
+-            match = re.fullmatch(r"bit|uint\[([1-9][0-9]{0,3})\]", kind)
++            match = re.fullmatch(r"bit|[su]int\[([1-9][0-9]{0,3})\]", kind)
+--- a/xdl_tools/wiring/__init__.py
++++ b/xdl_tools/wiring/__init__.py
+@@ -101,0 +102,2 @@
++        if word == "sint[1]":
++            word = "uint[1]"
+@@ -103 +105,4 @@
+-    body = [f"    drive packed_word = {_packed(list(fields))}"]
++    packed = _packed(list(fields))
++    if len(types) == 1 and next(iter(types.values())).startswith("sint["):
++        packed = f"as_uint({packed})"
++    body = [f"    drive packed_word = {packed}"]
+@@ -107 +112 @@
+-        require(typ in (kind(size), f"uint[{size}]"), field.origin, "field type and width differ")
++        require(typ in (kind(size), f"uint[{size}]", f"sint[{size}]"), field.origin, "field type and width differ")
+@@ -111,0 +117,2 @@
++        if typ == f"sint[{size}]":
++            extract = f"as_sint({extract})"
