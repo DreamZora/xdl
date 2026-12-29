@@ -19,9 +19,10 @@ CHECKS: --field OUTPUT ... [--valid VALID_OUT] [--ready READY_OUT] [--reset-vali
         or --observe DOMAIN for reference checks without a stream
         [--clear PIN] [--match VALID compare|zero|ignore FIELD] ...
         [--completion pulse|sticky FIELD] [--drain EDGES]
-Each JSONL row needs inputs. Optional expect and (with --sim) before check output pins.
+Each JSONL row needs inputs. Optional expect and before check output pins.
 With --completion or --drain supply trigger or drain:{credit,debit,premise} on each
-non-reset edge. --events uses the preceding observation for the before phase.
+non-reset edge. --events with --field uses the preceding event as setup; only
+--observe accepts explicit before values in event mode.
 Replay requires the same local source, dependencies, arguments and executable.";
 
 #[derive(Default, Deserialize, Serialize)]

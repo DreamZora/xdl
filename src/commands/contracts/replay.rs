@@ -9,6 +9,7 @@ use serde_json::{json, value::RawValue, Map, Value};
 use sha2::{Digest, Sha256};
 use std::{env, fs, io, num::NonZeroUsize};
 use xdl::project::{Build, Project};
+use xdl::sim::{ObservedBits, Values};
 
 const FORMAT: &str = "xdl-stream-prefix-v1";
 const LIMIT: usize = 100_000;
@@ -131,12 +132,10 @@ fn check_expect(expected: &Value, outputs: &Value, events: bool) -> Result<(), S
     Ok(())
 }
 
-fn stimuli(rows: &[Value], spec: &Spec, outputs: &Value, events: bool) -> Result<String, String> {
-    use std::fmt::Write;
+fn validate(rows: &[Value], spec: &Spec, outputs: &Value, events: bool) -> Result<(), String> {
     if !(1..=LIMIT).contains(&rows.len()) {
         return Err(format!("need 1..{LIMIT} samples or events"));
     }
-    let mut text = String::new();
     for (i, row) in rows.iter().enumerate() {
         let n = i + 1;
         if !row["inputs"].is_object() {
@@ -145,7 +144,9 @@ fn stimuli(rows: &[Value], spec: &Spec, outputs: &Value, events: bool) -> Result
         for (key, value) in row.as_object().unwrap() {
             match key.as_str() {
                 "inputs" => {}
-                "before" if i == 0 || events => return Err(format!("no before field at row {n}")),
+                "before" if i == 0 || events && spec.observe.is_none() => {
+                    return Err(format!("no before field at row {n}"))
+                }
                 "before" | "expect" => {
                     check_expect(value, outputs, events).map_err(|e| format!("row {n}: {e}"))?
                 }
@@ -160,55 +161,102 @@ fn stimuli(rows: &[Value], spec: &Spec, outputs: &Value, events: bool) -> Result
                 _ => return Err(format!("row {n}: invalid or unexpected {key}")),
             }
         }
-        // Stream obligations take precedence over independent pin expectations.
-        writeln!(&mut text, "{{\"inputs\":{}}}", row["inputs"]).unwrap();
     }
-    Ok(text)
+    Ok(())
 }
 
-fn simulate(
+fn phase(row: &mut Value, bits: ObservedBits, outputs: &Value, name: &str, masks: &str) {
+    let mut pins = Map::new();
+    let mut partial = Map::new();
+    for (key, value) in bits {
+        let pin = if value.known.count_ones() == outputs[&key]["width"].as_u64().unwrap() {
+            number(&value.value)
+        } else {
+            partial.insert(
+                key.clone(),
+                json!({"known":number(&value.known),"value":number(&value.value)}),
+            );
+            Value::Null
+        };
+        pins.insert(key, pin);
+    }
+    row[name] = Value::Object(pins);
+    if !partial.is_empty() {
+        row[masks] = Value::Object(partial);
+    }
+}
+
+fn events(
     files: &Files,
     build: &Build,
-    text: &str,
-    events: bool,
-    engine: &str,
+    rows: &[Value],
     outputs: &Value,
+    both: bool,
 ) -> Result<Vec<Value>, String> {
-    let plan = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
-    let mut bytes = vec![];
-    let mut out = vectors::Trace::new(&mut bytes, NonZeroUsize::MIN);
-    if engine == "orc" {
-        vectors::orc::<false>(plan, events, text.as_bytes(), &mut out, false)
-    } else if events {
-        vectors::events_known(plan.design(), text.as_bytes(), &mut out)
-    } else {
-        vectors::planned_to(plan, false, text, &mut bytes)
-    }
-    .map_err(|e| files.diagnostic(e))?;
-    let mut trace = vec![];
-    for line in bytes.split(|&b| b == b'\n') {
-        let mut row: Value = serde_json::from_slice(line).map_err(|e| e.to_string())?;
-        if row["status"] == "ok" {
-            break;
-        }
-        if events {
-            let mut partial = Map::new();
-            for (name, bits) in row["after"].as_object_mut().unwrap() {
-                if unsigned(&bits["known"]).unwrap().count_ones()
-                    == outputs[name]["width"].as_u64().unwrap()
-                {
-                    *bits = bits["value"].take();
-                } else {
-                    partial.insert(name.clone(), bits.take());
-                }
-            }
-            if !partial.is_empty() {
-                row["partial"] = Value::Object(partial);
-            }
-        }
+    let mut sim = build
+        .simulation_plan()
+        .and_then(|plan| plan.event_interpreter())
+        .map_err(|e| files.diagnostic(e))?;
+    let mut trace = Vec::with_capacity(rows.len());
+    for (i, request) in rows.iter().enumerate() {
+        let index = i + 1;
+        let inputs = request["inputs"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(name, v)| {
+                let n = unsigned(v).ok_or_else(|| format!("event {index}: invalid {name}={v}"))?;
+                Ok((name.clone(), n))
+            })
+            .collect::<Result<Values, String>>()?;
+        let mut row = json!({"event":index});
+        let diagnostic = |e| format!("event {index}: {}", files.diagnostic(e));
+        let after = if both {
+            let (before, after) = sim.event_bits_phases(&inputs).map_err(diagnostic)?;
+            phase(&mut row, before, outputs, "before", "before_partial");
+            after
+        } else {
+            sim.event_bits(&inputs).map_err(diagnostic)?
+        };
+        phase(&mut row, after, outputs, "after", "partial");
         trace.push(row);
     }
     Ok(trace)
+}
+
+fn samples(
+    files: &Files,
+    build: &Build,
+    rows: &[Value],
+    engine: &str,
+) -> Result<Vec<Value>, String> {
+    use std::fmt::Write;
+    let mut text = String::new();
+    for row in rows {
+        // Stream obligations take precedence over independent pin expectations.
+        writeln!(&mut text, "{{\"inputs\":{}}}", row["inputs"]).unwrap();
+    }
+    let plan = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
+    let mut bytes = vec![];
+    if engine == "orc" {
+        let mut out = vectors::Trace::new(&mut bytes, NonZeroUsize::MIN);
+        vectors::orc::<false>(plan, false, text.as_bytes(), &mut out, false)
+    } else {
+        vectors::planned_to(plan, false, &text, &mut bytes)
+    }
+    .map_err(|e| files.diagnostic(e))?;
+    let mut trace = Vec::with_capacity(rows.len());
+    for line in bytes.split(|&b| b == b'\n') {
+        let row: Value = serde_json::from_slice(line).map_err(|e| e.to_string())?;
+        if row == json!({"status":"ok","engine":engine,"samples":rows.len(),"checked":0}) {
+            return Ok(trace);
+        }
+        if row["sample"] != trace.len() + 1 {
+            return Err("invalid sample order".into());
+        }
+        trace.push(row);
+    }
+    Err("incomplete simulation".into())
 }
 
 fn prefix(path: &str, revision: &Value) -> Result<Value, String> {
@@ -301,11 +349,24 @@ pub(super) fn execute(opts: Options) -> Result<Value, String> {
         let (mode, rows) = supplied.ok_or("missing timeline")?;
         (mode, rows, opts.spec)
     };
-    let events = mode == "events";
-    let binding = monitor::bind(&signature, &spec, events)?;
-    let text = stimuli(&rows, &spec, &signature["outputs"], events)?;
+    let explicit = mode == "events";
     let engine = opts.engine.as_deref().unwrap_or("interpreter");
-    let trace = simulate(&files, &build, &text, events, engine, &signature["outputs"])?;
+    if explicit && engine == "orc" {
+        return Err("E_TARGET: ORC does not support explicit clock events".into());
+    }
+    let binding = monitor::bind(&signature, &spec, explicit)?;
+    validate(&rows, &spec, &signature["outputs"], explicit)?;
+    let trace = if explicit {
+        events(
+            &files,
+            &build,
+            &rows,
+            &signature["outputs"],
+            spec.observe.is_some(),
+        )?
+    } else {
+        samples(&files, &build, &rows, engine)?
+    };
     if trace.len() != rows.len() {
         return Err("incomplete simulation".into());
     }
@@ -316,7 +377,7 @@ pub(super) fn execute(opts: Options) -> Result<Value, String> {
     {
         return Err("inputs changed during replay".into());
     }
-    let result = monitor::inspect(&signature, &spec, &binding, events, &rows, &trace)?;
+    let result = monitor::inspect(&signature, &spec, &binding, explicit, &rows, &trace)?;
     let stop = result["bound"]["rows"].as_u64().unwrap() as usize;
     let stimulus = digest(&rows);
     let mut report = json!({"kind":"finite_trace","engine":engine,"mode":mode,"revision":revision,

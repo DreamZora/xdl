@@ -429,6 +429,7 @@ pub(super) fn inspect(
         .filter(|(_, port)| port["type"] != "clock")
         .map(|(name, _)| name)
         .collect();
+    let setup = events && spec.observe.is_none();
     let mut monitor = Monitor::default();
     let mut phases = json!({"after":0,"before":0,"between":0,"asynchronous":0});
     let (mut edges, mut release, mut rows) = (0, 0, 0);
@@ -461,7 +462,7 @@ pub(super) fn inspect(
             if !initialized && !active {
                 return Err("first sampled edge must establish reset".into());
             }
-            if before && events && data.iter().any(|name| prior[*name] != pins[*name]) {
+            if before && setup && data.iter().any(|name| prior[*name] != pins[*name]) {
                 return Err(format!(
                     "event {rows}: need stable non-clock pins before edge"
                 ));
@@ -471,13 +472,16 @@ pub(super) fn inspect(
         } else {
             "between"
         };
-        // For explicit clocks the previous event is the only actual pre-edge
-        // observation. Keep its index separate from the row proving the edge.
+        if !before && request.get("before").is_some() {
+            return Err(format!("row {rows}: no before observation"));
+        }
+        // Stream prefixes identify the previous setup event. --observe instead
+        // samples the settled current inputs immediately before the joint commit.
         for pre in [true, false] {
             if pre && !before {
                 continue;
             }
-            let at = i - usize::from(pre && events);
+            let at = i - usize::from(pre && setup);
             let phase = if pre { "before" } else { phase };
             if initialized {
                 phases[phase] = json!(phases[phase].as_u64().unwrap() + 1);
@@ -489,9 +493,13 @@ pub(super) fn inspect(
                 phase,
                 pins: &requests[at]["inputs"],
                 request,
-                out: &trace[at][if pre && !events { "before" } else { "after" }],
-                partial: &trace[at]["partial"],
-                expected: &requests[at][if pre && !events { "before" } else { "expect" }],
+                out: &trace[at][if pre && !setup { "before" } else { "after" }],
+                partial: &trace[at][if pre && !setup {
+                    "before_partial"
+                } else {
+                    "partial"
+                }],
+                expected: &requests[at][if pre && !setup { "before" } else { "expect" }],
                 reset: (active && (tick || asynchronous)) || release > 0,
             };
             match monitor.observe(&point, &signature["outputs"], spec, initialized) {
