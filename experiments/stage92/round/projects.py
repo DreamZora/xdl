@@ -87,15 +87,20 @@ def emit_and_replay(work, cmd, case, fmt):
     return logic(flat)
 
 
-def evaluate(work, exe, root, name, arm):
-    work.mkdir()
-    case = setup(work, name, arm)
+def command(work, exe, root, name, arm):
     cmd = [exe, name + ".xdl"]
     for path in sorted(work.glob("*.xdl")):
         if path.stem != name:
             cmd.extend(["--lib", path.name])
     if arm != "original" and not (name == "MeterTx" and arm == "manual"):
         cmd.extend(["--library-root", root])
+    return cmd
+
+
+def evaluate(work, exe, root, name, arm):
+    work.mkdir()
+    case = setup(work, name, arm)
+    cmd = command(work, exe, root, name, arm)
     ir = json.loads(execute(work, cmd, "--emit", "ir", notices=case.notices))
     check_hierarchy(ir["definitions"], case.graph)
     vectors = work / "vectors.jsonl"

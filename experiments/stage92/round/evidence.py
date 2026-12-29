@@ -9,7 +9,7 @@ from experiments.stage91.projects.__main__ import measure, yosys
 
 from . import HERE, quant
 from .precision import POINTS, expected_notices
-from .projects import execute, setup
+from .projects import command, execute, setup
 
 
 def proof(w, f, n):
@@ -100,12 +100,9 @@ def inject(work, exe, root):
         case = setup(folder, name, "library")
         file = folder / f"{fn}.xdl"
         file.write_text(edit(file.read_text(), before, after))
-        command = [exe, name + ".xdl", "--library-root", root]
-        for path in sorted(folder.glob("*.xdl")):
-            if path.stem != name:
-                command.extend(["--lib", path.name])
+        cmd = command(folder, exe, root, name, "library")
         (folder / "vectors.jsonl").write_text(vectors_text(case))
-        proc = subprocess.run([*command, "--sim", "vectors.jsonl", "--batch-size", "64"],
+        proc = subprocess.run([*cmd, "--sim", "vectors.jsonl", "--batch-size", "64"],
                               cwd=folder, capture_output=True, text=True, timeout=60)
         fault = (f"{name}.xdl:{location}: E_MISMATCH: sample {sample} phase=after signal={pin} "
                  f"expected={expected} actual={actual}")
