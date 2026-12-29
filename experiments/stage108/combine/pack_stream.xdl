@@ -1,0 +1,39 @@
+import demo.service
+import trial.streams
+
+// Arbitrate first. A rejected request consumes its turn but no frame space.
+// Hold each request, drop flag and payload until taken. Disable online during reset.
+module pack_stream[I: pos = 3, O: pos = 8, P: pos = 2](
+    in clk: clock, in rst: bit, in online: bit,
+    in requests: uint[2], in words: uint[2 * I], in drop: uint[2],
+    in stop: uint[2], in take_data: bit,
+    out winner: uint[2], out taken: uint[2], out filtered: bit,
+    out valid: bit, out data: uint[O], out count: uint[$uint_bits(O)], out last: bit
+) {
+    const C = $uint_bits(O)
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = 0
+        let discard = (arb.winner & drop) != 0
+        inst arb = service.arbitrate[N = 2, P = P](
+            clk = clk, rst = rst, online = online, requests = requests,
+            ready = discard | packer.ready_in)
+        let payload = bit_at(arb.winner, 0) ? slice(words, I - 1, 0) : slice(words, 2 * I - 1, I)
+        let keep = arb.offered & !discard
+        let tail = phase == 2
+        inst packer = streams.gearbox[I = I, O = O](
+            clk = clk, rst = rst, valid_in = keep, data_in = payload,
+            last_in = tail, ready_out = line.src.ready)
+        let beat = cat(packer.last_out, cat(packer.count_out, packer.data_out))
+        inst line = pipeline[N = 2, W = O + C + 1](
+            clk = clk, rst = rst, stop = stop, flush = 0,
+            src.data = beat, src.valid = packer.valid_out, dst.ready = take_data)
+        next phase = (keep & packer.ready_in) ? (tail ? 0 : phase +% 1) : phase
+        drive winner = arb.winner
+        drive taken = arb.taken
+        drive filtered = discard
+        drive valid = line.dst.valid
+        drive data = slice(line.dst.data, O - 1, 0)
+        drive count = slice(line.dst.data, O + C - 1, O)
+        drive last = bit_at(line.dst.data, O + C)
+    }
+}
