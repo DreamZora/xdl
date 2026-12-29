@@ -1,0 +1,18 @@
+module column[R: pos = 6](
+    in clk: clock, in rst: bit, in update: bit, in first: bit,
+    in values: uint[R * 8], in weight: uint[8], out sums: uint[R * 32]
+) {
+    sync rising(clk) reset high(rst) {
+        for r in R {
+            let a[r] = slice(values, r * 8 + 7, r * 8)
+            inst pe[r] = mac(clk = clk, rst = rst, update = update, first = first,
+                a = a[r], b = weight)
+            if r == 0 {
+                let words[r] = pe[r].sum
+            } else {
+                let words[r] = cat(pe[r].sum, words[r - 1])
+            }
+        }
+        drive sums = words[R - 1]
+    }
+}

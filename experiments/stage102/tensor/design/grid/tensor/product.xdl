@@ -1,0 +1,4 @@
+module product(in a: uint[8], in b: uint[8], out term: uint[32]) {
+    let pair = smul(a, b)
+    drive term = cat(repeat(bit_at(pair, 15), 16), pair)
+}

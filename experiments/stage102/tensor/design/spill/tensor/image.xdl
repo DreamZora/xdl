@@ -1,0 +1,20 @@
+module image[B: pos = 3, U: pos = 2, D: pos = 26](
+    in clk: clock, in rst: bit, in put: bit,
+    in address: uint[bits(D - 1)], in row_data: uint[32 * U * B],
+    in scan: uint[bits(D - 1)], out data: uint[32 * U * B]
+) {
+    const W = U * 32
+    sync rising(clk) reset high(rst) {
+        for i in B {
+            inst mem[i] = bank[U = U, D = D](clk = clk, rst = rst, put = put,
+                address = address, payload = slice(row_data, W * (i + 1) - 1, W * i),
+                scan = scan)
+            if i == 0 {
+                let lanes[i] = mem[i].data
+            } else {
+                let lanes[i] = cat(mem[i].data, lanes[i - 1])
+            }
+        }
+        drive data = lanes[B - 1]
+    }
+}

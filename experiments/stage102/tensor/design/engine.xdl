@@ -1,0 +1,77 @@
+import tensor.compute
+import tensor.results
+import std.queues
+
+// Matrix dimensions M x K and K x N; X and Y are the horizontal and
+// vertical tile counts. R = B * U rows across B physical banks.
+module engine[M: pos = 11, K: pos = 23, N: pos = 13,
+              B: pos = 3, U: pos = 2, C: pos = 5, P: pos = 2,
+              X: pos = 3, Y: pos = 2](
+    in clk: clock, in rst: bit, in valid_in: bit, in ready_out: bit,
+    in a_in: uint[B * U * 8], in b_in: uint[C * 8], in scan: uint[bits(Y * N - 1)],
+    out ready_in: bit, out partial: uint[B * U * C * 32],
+    out valid_out: bit, out write_addr: uint[bits(Y * N - 1)],
+    out write_data: uint[B * U * 32], out last: bit,
+    out finished: bit, out read_data: uint[B * U * 32]
+) where X * C >= N where (X - 1) * C < N
+  where Y * B * U >= M where (Y - 1) * B * U < M {
+    const R = B * U
+    const D = Y * N
+    const HR = M - (Y - 1) * R
+    const HC = N - (X - 1) * C
+    const V = (R + C) * 8
+
+    sync rising(clk) reset high(rst) {
+        reg inner: uint[bits(K - 1)] = 0
+        reg block_x: uint[bits(X - 1)] = 0
+        reg block_y: uint[bits(Y - 1)] = 0
+        reg col: uint[bits(C - 1)] = 0
+        reg address: uint[bits(D - 1)] = 0
+        reg sealed: bit = 0
+        reg draining: bit = 0
+        reg done: bit = 0
+
+        let ready = !sealed & !done
+        let accept_in = ready & valid_in
+        let final_k = inner == K - 1
+        let token = cat(cat(final_k, inner == 0), cat(b_in, a_in))
+        inst pipe = queues.delay[W = V + 2, N = P](
+            clk = clk, rst = rst, advance = 1, valid_in = accept_in, data_in = token)
+        let full = pipe.valid_out & bit_at(pipe.data_out, V + 1)
+        let right = block_x == X - 1
+        let bottom = block_y == Y - 1
+        inst mesh = compute.panel[R = R, C = C, HR = HR, HC = HC](
+            clk = clk, rst = rst, update = pipe.valid_out, first = bit_at(pipe.data_out, V),
+            bottom = bottom, right = right, select_col = col,
+            activations = slice(pipe.data_out, R * 8 - 1, 0),
+            weights = slice(pipe.data_out, V - 1, R * 8))
+
+        // Reserve every cell until the last *accepted* column of this tile.
+        let offer = draining
+        let take = offer & ready_out
+        let end_col = right ? col == HC - 1 : col == C - 1
+        let retire = take & end_col
+        let final_word = offer & bottom & right & end_col
+        inst store = results.image[B = B, U = U, D = D](
+            clk = clk, rst = rst, put = take, address = address,
+            row_data = mesh.selected, scan = scan)
+
+        next inner = accept_in ? (final_k ? 0 : inner +% 1) : inner
+        next sealed = retire ? 0 : sealed | (accept_in & final_k)
+        next draining = retire ? 0 : draining | full
+        next col = take ? (end_col ? 0 : col +% 1) : col
+        next address = take & !final_word ? address +% 1 : address
+        next block_x = retire ? (right ? 0 : block_x +% 1) : block_x
+        next block_y = retire & right & !bottom ? block_y +% 1 : block_y
+        next done = done | (final_word & take)
+
+        drive ready_in = ready
+        drive partial = mesh.partial
+        drive valid_out = offer
+        drive write_addr = offer ? address : 0
+        drive write_data = offer ? mesh.selected : 0
+        drive last = final_word
+        drive finished = done
+        drive read_data = done ? store.data : 0
+    }
+}

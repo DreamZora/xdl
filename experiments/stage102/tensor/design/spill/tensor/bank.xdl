@@ -1,0 +1,13 @@
+// One word covers U adjacent INT32 coordinates at the same column.
+module bank[D: pos = 26, U: pos = 2](
+    in clk: clock, in rst: bit, in put: bit,
+    in address: uint[bits(D - 1)], in payload: uint[32 * U],
+    in scan: uint[bits(D - 1)], out data: uint[32 * U]
+) {
+    sync rising(clk) reset high(rst) {
+        ram words: uint[32 * U] depth D
+        port sample = read_now(words, scan)
+        write words(address, payload, put)
+        drive data = sample
+    }
+}

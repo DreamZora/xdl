@@ -1,0 +1,43 @@
+// Keep one independent accumulator per output coordinate.
+// The host need not zero inactive rows or columns of the two edge tiles.
+module panel[R: pos = 6, C: pos = 5, HR: pos = 5, HC: pos = 3](
+    in clk: clock, in rst: bit, in update: bit, in first: bit,
+    in bottom: bit, in right: bit, in select_col: uint[bits(C - 1)],
+    in activations: uint[R * 8], in weights: uint[C * 8],
+    out partial: uint[C * R * 32], out selected: uint[R * 32]
+) where HR <= R where HC <= C {
+    sync rising(clk) reset high(rst) {
+        for r in R {
+            let slot[r] = slice(activations, r * 8 + 7, r * 8)
+            if r < HR {
+                let lane[r] = slot[r]
+            } else {
+                let lane[r] = bottom ? 0 : slot[r]
+            }
+            if r == 0 {
+                let vector[r] = lane[r]
+            } else {
+                let vector[r] = cat(lane[r], vector[r - 1])
+            }
+        }
+        for c in C {
+            let word[c] = slice(weights, c * 8 + 7, c * 8)
+            if c < HC {
+                let factor[c] = word[c]
+            } else {
+                let factor[c] = right ? 0 : word[c]
+            }
+            inst col[c] = column[R = R](clk = clk, rst = rst, update = update,
+                first = first, values = vector[R - 1], weight = factor[c])
+            if c == 0 {
+                let bundle[c] = col[c].sums
+                let chosen[c] = col[c].sums
+            } else {
+                let bundle[c] = cat(col[c].sums, bundle[c - 1])
+                let chosen[c] = select_col == c ? col[c].sums : chosen[c - 1]
+            }
+        }
+        drive partial = bundle[C - 1]
+        drive selected = chosen[C - 1]
+    }
+}

@@ -1,0 +1,12 @@
+module mac(
+    in clk: clock, in rst: bit, in update: bit, in first: bit,
+    in a: uint[8], in b: uint[8], out sum: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg accumulator: uint[32] = 0
+        inst mult = product(a = a, b = b)
+        let total = first ? mult.term : accumulator +% mult.term
+        next accumulator = update ? total : accumulator
+        drive sum = accumulator
+    }
+}
