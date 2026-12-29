@@ -25,7 +25,7 @@ def extract(text, at):
     return text.splitlines()[at["line"]-1][at["column"]-1:at["end_column"]-1]
 
 
-def structural(art, source, params, inputs, outputs, swapped):
+def structural(art, source, params, inputs, outputs, swapped, wide):
     sig = art["signature"]
     n, w = params["N"], params["W"]
     for kind, expected in (("inputs", inputs), ("outputs", outputs)):
@@ -41,9 +41,11 @@ def structural(art, source, params, inputs, outputs, swapped):
                 require((p["role"], p["kind"], p["path"]) == (role, typ, group+"."+fld), p)
                 require(extract(source, p["field_at"]) == fld, p)
     layout = ir["signals"]["result"]["layout"]
-    require(layout["width"] == w+1 and layout["name"] == "Result", layout)
+    require(layout["width"] == outputs["dst_data"] and layout["name"] == "Result", layout)
     members = [(f["name"], f["low"], f["width"]) for f in layout["fields"]]
-    expected = [("value", 1, w), ("fault", 0, 1)] if swapped else [("fault", w, 1), ("value", 0, w)]
+    expected = [("fault", w, 2 if wide else 1), ("value", 0, w)]
+    if swapped:
+        expected = [("value", 1, w), ("fault", 0, 1)]
     require(members == expected, members)
     for i in range(n):
         symbol = f"lane$gen${i}"
@@ -80,11 +82,16 @@ def hardware(work, art, inputs, outputs, rows):
     return costs
 
 
-def compile_case(work, exe, source, params, *, swapped=False):
+def compile_case(work, exe, source, params, *, swapped=False, wide=False):
     n, w = params["N"], params["W"]
     tagged = params.get("LAYOUT") == 2
     rows = list(vectors(n, w, tagged))
     inputs, outputs = pins(n, w, tagged)
+    if wide:
+        outputs["dst_data"] += 1
+        for r in rows:
+            if r["expect"]["dst_data"] >> w:
+                r["expect"]["dst_data"] = 3 << w
     if swapped:
         # Same bits, but fault becomes bit zero instead of bit W.
         for r in rows:
@@ -101,7 +108,7 @@ def compile_case(work, exe, source, params, *, swapped=False):
     for i, (got, row) in enumerate(zip(trace, rows, strict=True), 1):
         require(got == dict(sample=i, before=None, after=row["expect"]), got)
     art = reply["artifacts"]
-    structural(art, source, params, inputs, outputs, swapped)
+    structural(art, source, params, inputs, outputs, swapped, wide)
     result = dict(samples=len(rows), pins=inputs["src_data"], outputs=outputs["dst_data"],
                   costs=hardware(work, art, inputs, outputs, rows))
     return {k: art[k] for k in FORMATS}, result

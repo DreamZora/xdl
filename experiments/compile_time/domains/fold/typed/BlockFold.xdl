@@ -1,0 +1,49 @@
+// Mode codes 0, 1, 2 select minimum, maximum, xor. Code 3 reports a fault.
+// LAYOUT=2 adds a channel number above the payload, then pads each slot to whole bytes.
+module BlockFold[N: pos = 3, W: pos = 4, LAYOUT: pos = 1,
+                 const TAG = $uint_bits(N - 1),
+                 const SLOT = slot_bits(W, TAG, tagged(LAYOUT))](
+    sink src: Block, in mode: Mode, source dst: Reply
+) where N <= 16 where LAYOUT <= 2 {
+    const fn slot_bits(width: pos, channel: nat, numbered: bool) -> pos {
+        let bytes = $ceil_div(width + channel, 8)
+        return numbered ? bytes * 8 : width
+    }
+    const fn tagged(layout: pos) -> bool {
+        return layout == 2
+    }
+    enum Mode { Minimum, Maximum, Xor }
+    struct Result { fault: bit, value: uint[W] }
+    interface Block { out valid: bit, out data: uint[SLOT * N], in ready: bit }
+    interface Reply { out valid: bit, out data: uint[$packed_width(Result)], in ready: bit }
+
+    fn combine(a: uint[W], b: uint[W], op: Mode) -> uint[W] {
+        let lo = a < b ? a : b
+        let hi = a > b ? a : b
+        return op == Mode.Minimum ? lo : (op == Mode.Maximum ? hi : a ^ b)
+    }
+    fn checked(v: uint[W], op: Mode, tags_ok: bit) -> Result {
+        let ok = enum_valid(op) & tags_ok
+        return Result(fault = !ok, value = ok ? v : 0)
+    }
+
+    for i in N {
+        let lane[i] = slice(src.data, SLOT * i + W - 1, SLOT * i)
+        if tagged(LAYOUT) {
+            let pass[i] = slice(src.data, SLOT * i + W + TAG - 1, SLOT * i + W) == i
+        } else {
+            let pass[i]: bit = 1
+        }
+        if i == 0 {
+            let good[i] = pass[i]
+            let acc[i] = lane[i]
+        } else {
+            let good[i] = good[i - 1] & pass[i]
+            let acc[i] = combine(acc[i - 1], lane[i], mode)
+        }
+    }
+    let result: Result = checked(acc[N - 1], mode, good[N - 1])
+    drive src.ready = dst.ready
+    drive dst.valid = src.valid
+    drive dst.data = src.valid ? pack(result) : 0
+}
