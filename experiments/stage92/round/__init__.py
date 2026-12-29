@@ -21,12 +21,6 @@ def nearest(value, fractional):
     return (-magnitude if value < 0 else magnitude), int(remainder != 0)
 
 
-def convert(word, w, f):
-    signed = word - (1 << w) if word >= 1 << (w - 1) else word
-    result, lost = nearest(signed, f)
-    return dict(rounded=result % (1 << (w - f + 1)), inexact=lost)
-
-
 def quant(arm):
     """Change precision, then rounding alone. Bias, scaling and publication stay put."""
     source = (ROOT / "examples/conv/Quant.xdl").read_text()
@@ -96,7 +90,7 @@ def uart_rows():
                     interval=interval, inexact=inexact)
 
     held = False
-    for i in range(3100):
+    for i in range(4100):
         reset = int(i in (0, 197, 2588))
         valid = int(held or i < 2510 or 2589 <= i < 2593)
         launch = len(wire) <= 1 and bool(queue)
@@ -121,3 +115,5 @@ def uart_rows():
                 queue.append(payload)
                 payload = (payload + 179) % 256
         yield inputs, pins(), before if i else None
+    if held or wire or queue:
+        raise ValueError("undrained serial traffic")

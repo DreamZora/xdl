@@ -1,0 +1,1545 @@
+{
+  "errors": {
+    "F=0": "XRoundEven.xdl:3:32: E_PARAM: expected positive F, got 0 (default 3) in XRoundEven {\"W\": 10} (end column 33)",
+    "F=10": "XRoundEven.xdl:5:3: E_CONSTRAINT: F < W failed (10 < 10) in XRoundEven {\"F\": 10, \"W\": 10} (end column 8)",
+    "F=13": "XRoundEven.xdl:5:3: E_CONSTRAINT: F < W failed (13 < 10) in XRoundEven {\"F\": 13, \"W\": 10} (end column 8)",
+    "W=0": "XRoundEven.xdl:3:19: E_PARAM: expected positive W, got 0 (default 10) in XRoundEven {} (end column 20)",
+    "carry": "Pair.xdl:9:27: E_TYPE: expected Uint(7), got Uint(8) in Pair {\"F\": 3, \"N\": 7, \"W\": 10} (end column 34)"
+  },
+  "files": {
+    "Pair.xdl": "fb029fe4e526ac2cd684bb98d76c2e583ab62cf0bd612debb974d94cda02c160",
+    "Probe.xdl": "92c58d757727b87e22bc7dc99975f85690af4add84600c1c8620aff29be77805",
+    "XNarrow.xdl": "f102c9e4e12e6bad887c8c8a47f4ce82c56a8a319d036b085dafcc01e97e95e0",
+    "XRoundEven.xdl": "af55e94d5ba5af4963e3ceb3ffb10c4c058481a1ddf197faca65fd32533907c1"
+  },
+  "inject": {
+    "drive q = limit.low_bits": "Conv.xdl:54:32: E_MISMATCH: sample 144 phase=after signal=out_value expected=127 actual=66 inputs={\"a_in\":2155905152,\"b_in\":1515870720,\"ready_out\":1,\"rst\":0,\"valid_in\":1} in Conv {} (end column 41)",
+    "let divisor = cat(z, slice(span, 8, 3))": "MeterTx.xdl:44:26: E_MISMATCH: sample 23 phase=after signal=interval expected=4 actual=3 inputs={\"data_in\":115,\"elapsed\":28,\"rst\":0,\"valid_in\":1} in MeterTx {} (end column 38)",
+    "let lost = !estimate.inexact": "MeterTx.xdl:45:25: E_MISMATCH: sample 3 phase=after signal=inexact expected=1 actual=0 inputs={\"data_in\":13,\"elapsed\":20,\"rst\":0,\"valid_in\":1} in MeterTx {} (end column 35)",
+    "let rounded = cat(bit_at(scaled, 33), slice(scaled, 33, 8))": "Conv.xdl:54:32: E_MISMATCH: sample 424 phase=after signal=out_value expected=31 actual=30 inputs={\"a_in\":3577371671,\"b_in\":4027446014,\"ready_out\":1,\"rst\":0,\"valid_in\":1} in Conv {} (end column 41)"
+  },
+  "precision": [
+    {
+      "cost": {
+        "gates": {
+          "combinational": 5,
+          "depth": 3,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 5,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 5,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 5,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "count": 9,
+      "expected": "53882d87a04da03a22519e26f0e7b141882db92bd717c10fb7f709f1e84eeb6e",
+      "inputs": "38f9025decff00ea7e89752b75b371b76d93d915fe1ef2ea8da12cc4ceea460a",
+      "known": 4,
+      "params": [
+        2,
+        1,
+        1
+      ],
+      "paths": {
+        "gates-flat": "d019d716ab92fc8ddbf0b82f0d7313863dfbaf92f1b243f2a41353f39bc350f6",
+        "gates-raw": "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f",
+        "interpreter": "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f",
+        "rtlil-flat": "d019d716ab92fc8ddbf0b82f0d7313863dfbaf92f1b243f2a41353f39bc350f6",
+        "rtlil-raw": "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f",
+        "sv-flat": "d019d716ab92fc8ddbf0b82f0d7313863dfbaf92f1b243f2a41353f39bc350f6",
+        "sv-raw": "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f",
+        "v-flat": "d019d716ab92fc8ddbf0b82f0d7313863dfbaf92f1b243f2a41353f39bc350f6",
+        "v-raw": "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f"
+      },
+      "profiles": {
+        "b5be57e54ffd3b8699561b1974e26f02762ac0bcb53be76499fbb6b2c815de8f": {
+          "first": {
+            "clipped": [
+              "0x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x1",
+              "0",
+              "x"
+            ],
+            "rounded": [
+              "0x",
+              "00",
+              "0x"
+            ]
+          },
+          "missing": {
+            "clipped": 5,
+            "inexact": 0,
+            "limited": 1,
+            "rounded": 2
+          }
+        },
+        "d019d716ab92fc8ddbf0b82f0d7313863dfbaf92f1b243f2a41353f39bc350f6": {
+          "first": {
+            "clipped": [
+              "1x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x1",
+              "0",
+              "x"
+            ],
+            "rounded": [
+              "x1",
+              "00",
+              "xx"
+            ]
+          },
+          "missing": {
+            "clipped": 4,
+            "inexact": 0,
+            "limited": 1,
+            "rounded": 1
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 5,
+          "flops": 0
+        }
+      },
+      "count": 27,
+      "expected": "1797d02f254d4f19bad54f450b76a8191b2ba5ec9393d047a96a81bad6487b00",
+      "inputs": "ab7695111cd6e8611054fd99fdd817bb2dfbdea3ebcfe7b1f832b99b17774b5b",
+      "known": 8,
+      "params": [
+        3,
+        1,
+        2
+      ],
+      "paths": {
+        "gates-flat": "5b0208ac4aeb931c0bcd39af1496e8712c1980fd6c2dabf342de6cbd38803d68",
+        "gates-raw": "7ef7d21444e18188ab21e77e3072ef3ade07d198ee069639c29c5381ec420c17",
+        "interpreter": "85f35c223906b82f08b46dc7da62bcc48997ba13fb63af4b62ea92a8aecf80ad",
+        "rtlil-flat": "5b0208ac4aeb931c0bcd39af1496e8712c1980fd6c2dabf342de6cbd38803d68",
+        "rtlil-raw": "85f35c223906b82f08b46dc7da62bcc48997ba13fb63af4b62ea92a8aecf80ad",
+        "sv-flat": "5b0208ac4aeb931c0bcd39af1496e8712c1980fd6c2dabf342de6cbd38803d68",
+        "sv-raw": "85f35c223906b82f08b46dc7da62bcc48997ba13fb63af4b62ea92a8aecf80ad",
+        "v-flat": "5b0208ac4aeb931c0bcd39af1496e8712c1980fd6c2dabf342de6cbd38803d68",
+        "v-raw": "85f35c223906b82f08b46dc7da62bcc48997ba13fb63af4b62ea92a8aecf80ad"
+      },
+      "profiles": {
+        "5b0208ac4aeb931c0bcd39af1496e8712c1980fd6c2dabf342de6cbd38803d68": {
+          "first": {
+            "clipped": [
+              "11x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "01x",
+              "01",
+              "xx"
+            ],
+            "rounded": [
+              "0x1",
+              "0x0",
+              "0xx"
+            ]
+          },
+          "missing": {
+            "clipped": 8,
+            "inexact": 0,
+            "limited": 9,
+            "rounded": 4
+          }
+        },
+        "7ef7d21444e18188ab21e77e3072ef3ade07d198ee069639c29c5381ec420c17": {
+          "first": {
+            "clipped": [
+              "11x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00x",
+              "00",
+              "0x"
+            ],
+            "rounded": [
+              "00x",
+              "000",
+              "00x"
+            ]
+          },
+          "missing": {
+            "clipped": 8,
+            "inexact": 0,
+            "limited": 11,
+            "rounded": 7
+          }
+        },
+        "85f35c223906b82f08b46dc7da62bcc48997ba13fb63af4b62ea92a8aecf80ad": {
+          "first": {
+            "clipped": [
+              "11x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00x",
+              "00",
+              "0x"
+            ],
+            "rounded": [
+              "00x",
+              "000",
+              "00x"
+            ]
+          },
+          "missing": {
+            "clipped": 8,
+            "inexact": 0,
+            "limited": 11,
+            "rounded": 8
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 24,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 25,
+          "depth": 7,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 25,
+          "depth": 7,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 25,
+          "depth": 7,
+          "flops": 0
+        }
+      },
+      "count": 729,
+      "expected": "63bdba925447398e13d168897b95ae24c7c1c38ec49011e14bc7dd92d6fa780d",
+      "inputs": "d1eb7aa59eab964bbafcb948c77a82a18c88e0c79401c348fe59ee79f568f0e7",
+      "known": 64,
+      "params": [
+        6,
+        1,
+        5
+      ],
+      "paths": {
+        "gates-flat": "eca85c7a927271916ffd7ecb5f4b654989c733bb6290ee8bd6683165ab574cfd",
+        "gates-raw": "a643f65a25ecbee579c308e507c35851884e3780324d11dff9711c32f05fe58a",
+        "interpreter": "3c4af2ae0481fa055164519f0496f70f25ac8946474d6e3c3426b4c38aab9c16",
+        "rtlil-flat": "67c2f76696de8660ef6d6640668b1138dd60d9201bb3982069de40b11b9ab258",
+        "rtlil-raw": "3c4af2ae0481fa055164519f0496f70f25ac8946474d6e3c3426b4c38aab9c16",
+        "sv-flat": "67c2f76696de8660ef6d6640668b1138dd60d9201bb3982069de40b11b9ab258",
+        "sv-raw": "3c4af2ae0481fa055164519f0496f70f25ac8946474d6e3c3426b4c38aab9c16",
+        "v-flat": "67c2f76696de8660ef6d6640668b1138dd60d9201bb3982069de40b11b9ab258",
+        "v-raw": "3c4af2ae0481fa055164519f0496f70f25ac8946474d6e3c3426b4c38aab9c16"
+      },
+      "profiles": {
+        "3c4af2ae0481fa055164519f0496f70f25ac8946474d6e3c3426b4c38aab9c16": {
+          "first": {
+            "clipped": [
+              "0000x1",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00000x",
+              "00000",
+              "0000x"
+            ],
+            "rounded": [
+              "00000x",
+              "000000",
+              "00000x"
+            ]
+          },
+          "missing": {
+            "clipped": 404,
+            "inexact": 0,
+            "limited": 421,
+            "rounded": 328
+          }
+        },
+        "67c2f76696de8660ef6d6640668b1138dd60d9201bb3982069de40b11b9ab258": {
+          "first": {
+            "clipped": [
+              "11111x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "0000x1",
+              "000x0",
+              "000xx"
+            ],
+            "rounded": [
+              "0000x1",
+              "0000x0",
+              "0000xx"
+            ]
+          },
+          "missing": {
+            "clipped": 242,
+            "inexact": 0,
+            "limited": 281,
+            "rounded": 82
+          }
+        },
+        "a643f65a25ecbee579c308e507c35851884e3780324d11dff9711c32f05fe58a": {
+          "first": {
+            "clipped": [
+              "011x0x",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00000x",
+              "00000",
+              "0000x"
+            ],
+            "rounded": [
+              "00000x",
+              "000000",
+              "00000x"
+            ]
+          },
+          "missing": {
+            "clipped": 316,
+            "inexact": 0,
+            "limited": 377,
+            "rounded": 211
+          }
+        },
+        "eca85c7a927271916ffd7ecb5f4b654989c733bb6290ee8bd6683165ab574cfd": {
+          "first": {
+            "clipped": [
+              "01x011",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "0000x1",
+              "000x0",
+              "000xx"
+            ],
+            "rounded": [
+              "0000x1",
+              "0000x0",
+              "0000xx"
+            ]
+          },
+          "missing": {
+            "clipped": 290,
+            "inexact": 0,
+            "limited": 323,
+            "rounded": 130
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 20,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 19,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 19,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 19,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "count": 729,
+      "expected": "ef4ac123cac769c2c60dc3354f5d190aa3e3058b70d1558c69fba107528e0725",
+      "inputs": "d1eb7aa59eab964bbafcb948c77a82a18c88e0c79401c348fe59ee79f568f0e7",
+      "known": 64,
+      "params": [
+        6,
+        3,
+        3
+      ],
+      "paths": {
+        "gates-flat": "e134dfa5b3768d15592282708fd54731c44574d7719aaff1e0027b77843c89bb",
+        "gates-raw": "fedd90361f8cabd4b80b8b07959ec7f25204a03dc99a6aa11ee58e4bb128873c",
+        "interpreter": "2f9cc7d725145b9c3cbb6086b5d3c53f788d70eb8f6b94429b4cfd86255c2502",
+        "rtlil-flat": "773c37f995b9fcb0f95ddd68f8eedad39d8b882342ba9f1caad0f050749bcd77",
+        "rtlil-raw": "2f9cc7d725145b9c3cbb6086b5d3c53f788d70eb8f6b94429b4cfd86255c2502",
+        "sv-flat": "773c37f995b9fcb0f95ddd68f8eedad39d8b882342ba9f1caad0f050749bcd77",
+        "sv-raw": "2f9cc7d725145b9c3cbb6086b5d3c53f788d70eb8f6b94429b4cfd86255c2502",
+        "v-flat": "773c37f995b9fcb0f95ddd68f8eedad39d8b882342ba9f1caad0f050749bcd77",
+        "v-raw": "2f9cc7d725145b9c3cbb6086b5d3c53f788d70eb8f6b94429b4cfd86255c2502"
+      },
+      "profiles": {
+        "2f9cc7d725145b9c3cbb6086b5d3c53f788d70eb8f6b94429b4cfd86255c2502": {
+          "first": {
+            "clipped": [
+              "00x100",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00011x",
+              "001",
+              "00x"
+            ],
+            "rounded": [
+              "00011x",
+              "0001",
+              "000x"
+            ]
+          },
+          "missing": {
+            "clipped": 304,
+            "inexact": 0,
+            "limited": 290,
+            "rounded": 217
+          }
+        },
+        "773c37f995b9fcb0f95ddd68f8eedad39d8b882342ba9f1caad0f050749bcd77": {
+          "first": {
+            "clipped": [
+              "111x00",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00x100",
+              "0x0",
+              "0xx"
+            ],
+            "rounded": [
+              "00x100",
+              "00x0",
+              "00xx"
+            ]
+          },
+          "missing": {
+            "clipped": 234,
+            "inexact": 0,
+            "limited": 210,
+            "rounded": 18
+          }
+        },
+        "e134dfa5b3768d15592282708fd54731c44574d7719aaff1e0027b77843c89bb": {
+          "first": {
+            "clipped": [
+              "0x0101",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "00x100",
+              "0x0",
+              "0xx"
+            ],
+            "rounded": [
+              "00x100",
+              "00x0",
+              "00xx"
+            ]
+          },
+          "missing": {
+            "clipped": 266,
+            "inexact": 0,
+            "limited": 242,
+            "rounded": 50
+          }
+        },
+        "fedd90361f8cabd4b80b8b07959ec7f25204a03dc99a6aa11ee58e4bb128873c": {
+          "first": {
+            "clipped": [
+              "0x0101",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "0001x1",
+              "001",
+              "00x"
+            ],
+            "rounded": [
+              "0001x1",
+              "0001",
+              "000x"
+            ]
+          },
+          "missing": {
+            "clipped": 268,
+            "inexact": 0,
+            "limited": 252,
+            "rounded": 66
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 12,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "count": 729,
+      "expected": "be9cee6313bf8cdac4fe9d4c8600b65da21d5a46a75495a537652e18444ef9eb",
+      "inputs": "d1eb7aa59eab964bbafcb948c77a82a18c88e0c79401c348fe59ee79f568f0e7",
+      "known": 64,
+      "params": [
+        6,
+        5,
+        2
+      ],
+      "paths": {
+        "gates-flat": "9e0009621105eae59a2725f4ff53842da25afded0e4ecec81e55d18ef929bcdd",
+        "gates-raw": "da5f3c42cdae3761618ffcc71d257f82836cc2ab4858193a5d148ef634bc93d0",
+        "interpreter": "c6257252ef132fcbc4390505abff71f878796e1dcf03fcf63e1b5ff812127edc",
+        "rtlil-flat": "9e0009621105eae59a2725f4ff53842da25afded0e4ecec81e55d18ef929bcdd",
+        "rtlil-raw": "c6257252ef132fcbc4390505abff71f878796e1dcf03fcf63e1b5ff812127edc",
+        "sv-flat": "9e0009621105eae59a2725f4ff53842da25afded0e4ecec81e55d18ef929bcdd",
+        "sv-raw": "c6257252ef132fcbc4390505abff71f878796e1dcf03fcf63e1b5ff812127edc",
+        "v-flat": "9e0009621105eae59a2725f4ff53842da25afded0e4ecec81e55d18ef929bcdd",
+        "v-raw": "c6257252ef132fcbc4390505abff71f878796e1dcf03fcf63e1b5ff812127edc"
+      },
+      "profiles": {
+        "9e0009621105eae59a2725f4ff53842da25afded0e4ecec81e55d18ef929bcdd": {
+          "first": {
+            "limited": [
+              "x10000",
+              "00",
+              "xx"
+            ],
+            "rounded": [
+              "x10000",
+              "00",
+              "xx"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 16,
+            "rounded": 16
+          }
+        },
+        "c6257252ef132fcbc4390505abff71f878796e1dcf03fcf63e1b5ff812127edc": {
+          "first": {
+            "limited": [
+              "01001x",
+              "01",
+              "0x"
+            ],
+            "rounded": [
+              "01001x",
+              "01",
+              "0x"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 132,
+            "rounded": 132
+          }
+        },
+        "da5f3c42cdae3761618ffcc71d257f82836cc2ab4858193a5d148ef634bc93d0": {
+          "first": {
+            "limited": [
+              "0100x1",
+              "01",
+              "0x"
+            ],
+            "rounded": [
+              "0100x1",
+              "01",
+              "0x"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 95,
+            "rounded": 95
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 36,
+          "depth": 10,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 37,
+          "depth": 8,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 37,
+          "depth": 8,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 37,
+          "depth": 8,
+          "flops": 0
+        }
+      },
+      "count": 2560,
+      "expected": "42e8954fa9d771a5f20e0df520b5d750af2fe158f62e96d03ba6eb16eddd7bc9",
+      "inputs": "524e20c4682515fb42dd5631c11f2cc28c17becc2d348ab398e58f0cfca4544e",
+      "known": 1024,
+      "params": [
+        10,
+        3,
+        7
+      ],
+      "paths": {
+        "gates-flat": "15767653f8dbbec47edc006dc8513f89351705d1e533d2112570697c0c6ea8b4",
+        "gates-raw": "f758c9a85f3e991d51bc1646c41921a187d9af7cde343f4b21673499b3a021fa",
+        "interpreter": "7cb7289b018ea82d7622b78d1c32d72aa0eeedc8aeb41f85d7765395260f5031",
+        "rtlil-flat": "15767653f8dbbec47edc006dc8513f89351705d1e533d2112570697c0c6ea8b4",
+        "rtlil-raw": "7cb7289b018ea82d7622b78d1c32d72aa0eeedc8aeb41f85d7765395260f5031",
+        "sv-flat": "15767653f8dbbec47edc006dc8513f89351705d1e533d2112570697c0c6ea8b4",
+        "sv-raw": "7cb7289b018ea82d7622b78d1c32d72aa0eeedc8aeb41f85d7765395260f5031",
+        "v-flat": "15767653f8dbbec47edc006dc8513f89351705d1e533d2112570697c0c6ea8b4",
+        "v-raw": "7cb7289b018ea82d7622b78d1c32d72aa0eeedc8aeb41f85d7765395260f5031"
+      },
+      "profiles": {
+        "15767653f8dbbec47edc006dc8513f89351705d1e533d2112570697c0c6ea8b4": {
+          "first": {
+            "clipped": [
+              "x000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x000000000",
+              "x000000",
+              "xxxxxxx"
+            ],
+            "rounded": [
+              "x111111100",
+              "0x000000",
+              "xx000000"
+            ]
+          },
+          "missing": {
+            "clipped": 512,
+            "inexact": 0,
+            "limited": 516,
+            "rounded": 4
+          }
+        },
+        "7cb7289b018ea82d7622b78d1c32d72aa0eeedc8aeb41f85d7765395260f5031": {
+          "first": {
+            "clipped": [
+              "x000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x000000000",
+              "x000000",
+              "xxxxxxx"
+            ],
+            "rounded": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 512,
+            "inexact": 0,
+            "limited": 644,
+            "rounded": 352
+          }
+        },
+        "f758c9a85f3e991d51bc1646c41921a187d9af7cde343f4b21673499b3a021fa": {
+          "first": {
+            "clipped": [
+              "x000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x000000000",
+              "x000000",
+              "xxxxxxx"
+            ],
+            "rounded": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 512,
+            "inexact": 0,
+            "limited": 580,
+            "rounded": 68
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 27,
+          "depth": 8,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 28,
+          "depth": 6,
+          "flops": 0
+        }
+      },
+      "count": 2560,
+      "expected": "9f26ea3c31c2daf72b82f5d2c07c1dcd509d6c4e1c6ce6117b31aea9361f6e67",
+      "inputs": "524e20c4682515fb42dd5631c11f2cc28c17becc2d348ab398e58f0cfca4544e",
+      "known": 1024,
+      "params": [
+        10,
+        3,
+        8
+      ],
+      "paths": {
+        "gates-flat": "ea1aebc15e8e7580b90779f453305f0ee9bf6f934d6a8fc926d104f5a93ca461",
+        "gates-raw": "41232930d75fb2eef4c1c4b41cd12495b506d1c799cf31b7145ccb3dd0ed4787",
+        "interpreter": "ff2feeb268704b0c48eedd20e09f3501b2a40190c984d00ca284de5d65c4fc66",
+        "rtlil-flat": "ea1aebc15e8e7580b90779f453305f0ee9bf6f934d6a8fc926d104f5a93ca461",
+        "rtlil-raw": "ff2feeb268704b0c48eedd20e09f3501b2a40190c984d00ca284de5d65c4fc66",
+        "sv-flat": "ea1aebc15e8e7580b90779f453305f0ee9bf6f934d6a8fc926d104f5a93ca461",
+        "sv-raw": "ff2feeb268704b0c48eedd20e09f3501b2a40190c984d00ca284de5d65c4fc66",
+        "v-flat": "ea1aebc15e8e7580b90779f453305f0ee9bf6f934d6a8fc926d104f5a93ca461",
+        "v-raw": "ff2feeb268704b0c48eedd20e09f3501b2a40190c984d00ca284de5d65c4fc66"
+      },
+      "profiles": {
+        "41232930d75fb2eef4c1c4b41cd12495b506d1c799cf31b7145ccb3dd0ed4787": {
+          "first": {
+            "limited": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ],
+            "rounded": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 68,
+            "rounded": 68
+          }
+        },
+        "ea1aebc15e8e7580b90779f453305f0ee9bf6f934d6a8fc926d104f5a93ca461": {
+          "first": {
+            "limited": [
+              "x111111100",
+              "0x000000",
+              "xx000000"
+            ],
+            "rounded": [
+              "x111111100",
+              "0x000000",
+              "xx000000"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 4,
+            "rounded": 4
+          }
+        },
+        "ff2feeb268704b0c48eedd20e09f3501b2a40190c984d00ca284de5d65c4fc66": {
+          "first": {
+            "limited": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ],
+            "rounded": [
+              "0000000x00",
+              "00000000",
+              "0000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 0,
+            "inexact": 0,
+            "limited": 352,
+            "rounded": 352
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 161,
+          "depth": 35,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 180,
+          "depth": 16,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 180,
+          "depth": 16,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 180,
+          "depth": 16,
+          "flops": 0
+        }
+      },
+      "count": 604,
+      "expected": "4e0cece79a004af6d420b1ad7e9223422a95bfce79a681afb158405ed028bac1",
+      "inputs": "7f50b1509822825da4d541600eed8e34de5ffb9220fa41abe7f5e8231804377c",
+      "known": 162,
+      "params": [
+        34,
+        8,
+        8
+      ],
+      "paths": {
+        "gates-flat": "9fb16537eb3d4f4af74dde2eedf24df9689a82d543b9d9b0a1a7ac38510fcefc",
+        "gates-raw": "703ffab91fd05a151c62e10c9e74dd0cc06078d9e0bd29612791da5243388fe9",
+        "interpreter": "bbbbd7fd36effb15ecd0873944b675ac8b265ba424c21a18ad7166008164b6ee",
+        "rtlil-flat": "9fb16537eb3d4f4af74dde2eedf24df9689a82d543b9d9b0a1a7ac38510fcefc",
+        "rtlil-raw": "bbbbd7fd36effb15ecd0873944b675ac8b265ba424c21a18ad7166008164b6ee",
+        "sv-flat": "9fb16537eb3d4f4af74dde2eedf24df9689a82d543b9d9b0a1a7ac38510fcefc",
+        "sv-raw": "bbbbd7fd36effb15ecd0873944b675ac8b265ba424c21a18ad7166008164b6ee",
+        "v-flat": "9fb16537eb3d4f4af74dde2eedf24df9689a82d543b9d9b0a1a7ac38510fcefc",
+        "v-raw": "bbbbd7fd36effb15ecd0873944b675ac8b265ba424c21a18ad7166008164b6ee"
+      },
+      "profiles": {
+        "703ffab91fd05a151c62e10c9e74dd0cc06078d9e0bd29612791da5243388fe9": {
+          "first": {
+            "clipped": [
+              "01111111111111111111111111x0000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x000000000000000000000000000000000",
+              "x0000000",
+              "xxxxxxxx"
+            ],
+            "rounded": [
+              "00000000000000000000000000x0000000",
+              "000000000000000000000000000",
+              "00000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 6,
+            "inexact": 0,
+            "limited": 38,
+            "rounded": 11
+          }
+        },
+        "9fb16537eb3d4f4af74dde2eedf24df9689a82d543b9d9b0a1a7ac38510fcefc": {
+          "first": {
+            "clipped": [
+              "01111111111111111111111111x0000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x000000000000000000000000000000000",
+              "x0000000",
+              "xxxxxxxx"
+            ],
+            "rounded": [
+              "x111111111111111111111111110000000",
+              "0x0000000000000000000000000",
+              "xx0000000000000000000000000"
+            ]
+          },
+          "missing": {
+            "clipped": 6,
+            "inexact": 0,
+            "limited": 34,
+            "rounded": 2
+          }
+        },
+        "bbbbd7fd36effb15ecd0873944b675ac8b265ba424c21a18ad7166008164b6ee": {
+          "first": {
+            "clipped": [
+              "x000000000000000000111111110000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x000000000000000000000000000000000",
+              "x0000000",
+              "xxxxxxxx"
+            ],
+            "rounded": [
+              "00000000000000000000000000x0000000",
+              "000000000000000000000000000",
+              "00000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 67,
+            "inexact": 0,
+            "limited": 38,
+            "rounded": 113
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 260,
+          "depth": 67,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 317,
+          "depth": 14,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 317,
+          "depth": 14,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 317,
+          "depth": 14,
+          "flops": 0
+        }
+      },
+      "count": 347,
+      "expected": "f451dd0d96528d6c43250e908ae1dd6c641f282ba3539d3044b1e729c0f9a495",
+      "inputs": "cb1a50b5c5e9df50299d74503c7b3c8f826632cd475ebcac7cdc8b66dc2e13d0",
+      "known": 122,
+      "params": [
+        65,
+        1,
+        64
+      ],
+      "paths": {
+        "gates-flat": "96119f6105e51b4752fbd50c6aa3855c5ef3a186a14682edd1791aed2eb5f5db",
+        "gates-raw": "6b531b38997aa07edcc06c1cd2fb930b2b87b3190d48e3cf9eea123fdd56a0a6",
+        "interpreter": "f653e4f5cc8c61bb4f7f115f8ba05b99e754e98f7131423f2fd148f92d842973",
+        "rtlil-flat": "96119f6105e51b4752fbd50c6aa3855c5ef3a186a14682edd1791aed2eb5f5db",
+        "rtlil-raw": "f653e4f5cc8c61bb4f7f115f8ba05b99e754e98f7131423f2fd148f92d842973",
+        "sv-flat": "96119f6105e51b4752fbd50c6aa3855c5ef3a186a14682edd1791aed2eb5f5db",
+        "sv-raw": "f653e4f5cc8c61bb4f7f115f8ba05b99e754e98f7131423f2fd148f92d842973",
+        "v-flat": "96119f6105e51b4752fbd50c6aa3855c5ef3a186a14682edd1791aed2eb5f5db",
+        "v-raw": "f653e4f5cc8c61bb4f7f115f8ba05b99e754e98f7131423f2fd148f92d842973"
+      },
+      "profiles": {
+        "6b531b38997aa07edcc06c1cd2fb930b2b87b3190d48e3cf9eea123fdd56a0a6": {
+          "first": {
+            "clipped": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "x000000000000000000000000000000000000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "0000000000000000000000000000000000000000000000000000000000000000x",
+              "00000000000000000000000000000000000000000000000000000000000000000",
+              "0000000000000000000000000000000000000000000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 113,
+            "inexact": 0,
+            "limited": 166,
+            "rounded": 53
+          }
+        },
+        "96119f6105e51b4752fbd50c6aa3855c5ef3a186a14682edd1791aed2eb5f5db": {
+          "first": {
+            "clipped": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "x000000000000000000000000000000000000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "x1111111111111111111111111111111111111111111111111111111111111111",
+              "0x000000000000000000000000000000000000000000000000000000000000000",
+              "xx000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "missing": {
+            "clipped": 113,
+            "inexact": 0,
+            "limited": 114,
+            "rounded": 1
+          }
+        },
+        "f653e4f5cc8c61bb4f7f115f8ba05b99e754e98f7131423f2fd148f92d842973": {
+          "first": {
+            "clipped": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "0",
+              "x"
+            ],
+            "limited": [
+              "x0000000000000000000000000000000000000000000000000000000000000000",
+              "x000000000000000000000000000000000000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "0000000000000000000000000000000000000000000000000000000000000000x",
+              "00000000000000000000000000000000000000000000000000000000000000000",
+              "0000000000000000000000000000000000000000000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 113,
+            "inexact": 0,
+            "limited": 166,
+            "rounded": 85
+          }
+        }
+      }
+    },
+    {
+      "cost": {
+        "gates": {
+          "combinational": 459,
+          "depth": 75,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 516,
+          "depth": 20,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 516,
+          "depth": 20,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 516,
+          "depth": 20,
+          "flops": 0
+        }
+      },
+      "count": 604,
+      "expected": "b6c263043e6205155fa3818ca91e8027a154597b5b43801e69bd0b68e193c3f5",
+      "inputs": "7f8caadffa46998ae72040329760fb31aed53c67403c81751d76be8001810f5f",
+      "known": 162,
+      "params": [
+        129,
+        64,
+        32
+      ],
+      "paths": {
+        "gates-flat": "8938b2fe7e8ab3dcec3416011c04dff843d996a798d2d58576aecf9a6b4fe14a",
+        "gates-raw": "6fe06db182638dc7021b94c405b643ca67adfcd4c603cc69ee2c84e90e7ba6f5",
+        "interpreter": "d28c0431c741ff7cafb050426c37c24bd7dd4a54eb2181541bcfc7d2753031de",
+        "rtlil-flat": "8938b2fe7e8ab3dcec3416011c04dff843d996a798d2d58576aecf9a6b4fe14a",
+        "rtlil-raw": "d28c0431c741ff7cafb050426c37c24bd7dd4a54eb2181541bcfc7d2753031de",
+        "sv-flat": "8938b2fe7e8ab3dcec3416011c04dff843d996a798d2d58576aecf9a6b4fe14a",
+        "sv-raw": "d28c0431c741ff7cafb050426c37c24bd7dd4a54eb2181541bcfc7d2753031de",
+        "v-flat": "8938b2fe7e8ab3dcec3416011c04dff843d996a798d2d58576aecf9a6b4fe14a",
+        "v-raw": "d28c0431c741ff7cafb050426c37c24bd7dd4a54eb2181541bcfc7d2753031de"
+      },
+      "profiles": {
+        "6fe06db182638dc7021b94c405b643ca67adfcd4c603cc69ee2c84e90e7ba6f5": {
+          "first": {
+            "clipped": [
+              "01111111111111111111111111111111111111111111111111111111111111111x000000000000000000000000000000000000000000000000000000000000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "x0000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "00000000000000000000000000000000000000000000000000000000000000000x000000000000000000000000000000000000000000000000000000000000000",
+              "000000000000000000000000000000000000000000000000000000000000000000",
+              "00000000000000000000000000000000000000000000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 6,
+            "inexact": 0,
+            "limited": 38,
+            "rounded": 10
+          }
+        },
+        "8938b2fe7e8ab3dcec3416011c04dff843d996a798d2d58576aecf9a6b4fe14a": {
+          "first": {
+            "clipped": [
+              "01111111111111111111111111111111111111111111111111111111111111111x000000000000000000000000000000000000000000000000000000000000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "x0000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "x11111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000",
+              "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "xx0000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "missing": {
+            "clipped": 6,
+            "inexact": 0,
+            "limited": 34,
+            "rounded": 2
+          }
+        },
+        "d28c0431c741ff7cafb050426c37c24bd7dd4a54eb2181541bcfc7d2753031de": {
+          "first": {
+            "clipped": [
+              "x00000000000000000000000000000000011111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000",
+              "1",
+              "x"
+            ],
+            "limited": [
+              "x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "x0000000000000000000000000000000",
+              "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            ],
+            "rounded": [
+              "00000000000000000000000000000000000000000000000000000000000000000x000000000000000000000000000000000000000000000000000000000000000",
+              "000000000000000000000000000000000000000000000000000000000000000000",
+              "00000000000000000000000000000000000000000000000000000000000000000x"
+            ]
+          },
+          "missing": {
+            "clipped": 58,
+            "inexact": 0,
+            "limited": 38,
+            "rounded": 92
+          }
+        }
+      }
+    }
+  ],
+  "projects": {
+    "Conv": {
+      "library": {
+        "files": {
+          "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+          "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+          "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+          "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+          "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+          "Quant.xdl": "0d67e913a06d67a9e0ba7651b070db970986a716236e76c8c5422b29f34146e6",
+          "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+          "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+          "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+          "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 10791,
+            "depth": 57,
+            "flops": 3029,
+            "ready_depth": null
+          },
+          "rtlil": {
+            "combinational": 16743,
+            "depth": 52,
+            "flops": 3030,
+            "ready_depth": null
+          },
+          "sv": {
+            "combinational": 16830,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          },
+          "v": {
+            "combinational": 16884,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          }
+        },
+        "samples": 6770,
+        "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+      },
+      "manual": {
+        "files": {
+          "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+          "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+          "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+          "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+          "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+          "Quant.xdl": "d3f55dcdbe5554e4762f4aadfde5c505279019a7ac37be101883cf29d0e5a5b5",
+          "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+          "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+          "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+          "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 10791,
+            "depth": 57,
+            "flops": 3029,
+            "ready_depth": null
+          },
+          "rtlil": {
+            "combinational": 16743,
+            "depth": 52,
+            "flops": 3030,
+            "ready_depth": null
+          },
+          "sv": {
+            "combinational": 16830,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          },
+          "v": {
+            "combinational": 16866,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          }
+        },
+        "samples": 6770,
+        "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+      },
+      "narrow": {
+        "files": {
+          "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+          "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+          "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+          "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+          "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+          "Quant.xdl": "808d179534cab28c422b08f3aed7f1cc0fde9cc2ad2b608e8be43c8caa131b55",
+          "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+          "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+          "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+          "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 10785,
+            "depth": 56,
+            "flops": 3029,
+            "ready_depth": null
+          },
+          "rtlil": {
+            "combinational": 16736,
+            "depth": 52,
+            "flops": 3030,
+            "ready_depth": null
+          },
+          "sv": {
+            "combinational": 16823,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          },
+          "v": {
+            "combinational": 16859,
+            "depth": 52,
+            "flops": 3032,
+            "ready_depth": null
+          }
+        },
+        "samples": 6770,
+        "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+      },
+      "original": {
+        "files": {
+          "Accumulate.xdl": "9824d5faf5efe5f36bab803890267a592dc30c494254750e4d89ccb506f40301",
+          "Array4.xdl": "ae75c0a520a8b47f3891d224e977eb319439eb69741c143949f289e2299462db",
+          "Controller4.xdl": "39aca003670b0a11b23af1243d93b1f39381640fbb8061cc8e9f1813ba64daeb",
+          "Conv.xdl": "8f6249b40a2f13c89fc1dcbd555e71b46fe0fa400307888b3701a964ed582a7c",
+          "Input4.xdl": "f478dcf582aac9241f048e181c500cfd0d54ca107999764d0dc8a9913f6adc3c",
+          "Mul8.xdl": "2f4ccc6b55942ab8fe3f1dea42e87b79e1151f58062c8de39dace792b4f1c091",
+          "Pe.xdl": "1ce06c3a9902d63de941a12bd523c9b95027f1a39dc6c793ab4fc69c28302462",
+          "Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
+          "Result4.xdl": "d89026a7265a72c59a5ce29b7647a79327b6d458902e7e818fef2462b2049738",
+          "TileQueue.xdl": "1e01483642c44d01bdae2e0730903dddff7f39e65f5a5de22f399bd70c80c019",
+          "TinyTpu.xdl": "1d55d4c7ed7d97b474fb61e3bd72cc7bb14dd3de9b7b9f19ce6f2f4feff8580e",
+          "Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 10845,
+            "depth": 58,
+            "flops": 3029,
+            "ready_depth": null
+          },
+          "rtlil": {
+            "combinational": 16793,
+            "depth": 58,
+            "flops": 3030,
+            "ready_depth": null
+          },
+          "sv": {
+            "combinational": 16880,
+            "depth": 58,
+            "flops": 3032,
+            "ready_depth": null
+          },
+          "v": {
+            "combinational": 16916,
+            "depth": 58,
+            "flops": 3032,
+            "ready_depth": null
+          }
+        },
+        "samples": 6770,
+        "vectors": "a11b8f05f5595cc542a4c13f61a2d5b934a6f465eaad8c324c9144dfcffa31b1"
+      }
+    },
+    "MeterTx": {
+      "library": {
+        "files": {
+          "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+          "MeterTx.xdl": "be569838ef58911677518c5c4aa4fbbc7222e9bd227df8dfb217bee776d4055b"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 164,
+            "depth": 21,
+            "flops": 46
+          },
+          "rtlil": {
+            "combinational": 181,
+            "depth": 23,
+            "flops": 46
+          },
+          "sv": {
+            "combinational": 181,
+            "depth": 23,
+            "flops": 46
+          },
+          "v": {
+            "combinational": 181,
+            "depth": 23,
+            "flops": 46
+          }
+        },
+        "samples": 4100,
+        "vectors": "5d5a1c7c7dc405d6f7980f9887e6b8e70d6f26771a57e93da7cc9811d0b30371"
+      },
+      "manual": {
+        "files": {
+          "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+          "MeterTx.xdl": "a4445af0721ec8cd21f24cf0b5c2890043d312bf14c6373d365c16eb85c985b3"
+        },
+        "hardware": {
+          "gates": {
+            "combinational": 170,
+            "depth": 21,
+            "flops": 46
+          },
+          "rtlil": {
+            "combinational": 188,
+            "depth": 23,
+            "flops": 46
+          },
+          "sv": {
+            "combinational": 188,
+            "depth": 23,
+            "flops": 46
+          },
+          "v": {
+            "combinational": 188,
+            "depth": 23,
+            "flops": 46
+          }
+        },
+        "samples": 4100,
+        "vectors": "5d5a1c7c7dc405d6f7980f9887e6b8e70d6f26771a57e93da7cc9811d0b30371"
+      }
+    }
+  },
+  "prove": {
+    "Quant": {
+      "library": {
+        "cells": 670,
+        "flip_flops": 0,
+        "sat_equivalent": true
+      },
+      "manual": {
+        "cells": 670,
+        "flip_flops": 0,
+        "sat_equivalent": true
+      },
+      "narrow": {
+        "cells": 663,
+        "flip_flops": 0,
+        "sat_equivalent": true
+      },
+      "original": {
+        "cells": 720,
+        "flip_flops": 0
+      }
+    },
+    "pair": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        6,
+        1,
+        5
+      ],
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        6,
+        5,
+        2
+      ],
+      [
+        10,
+        3,
+        7
+      ],
+      [
+        10,
+        3,
+        8
+      ],
+      [
+        34,
+        8,
+        8
+      ],
+      [
+        65,
+        1,
+        64
+      ],
+      [
+        129,
+        64,
+        32
+      ]
+    ]
+  }
+}
