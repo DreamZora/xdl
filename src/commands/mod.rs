@@ -36,6 +36,7 @@ commands! {
     rtl_ip => "Inspect external RTL, bind one XDL instance and replay both hardware views",
     topology => "Locate generated lines or build an XDL layout from a table",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
+    vendor => "Install locked XDL sources offline or explicitly fetch Git commits",
     verify => "Compare hardware with a reference; generate and score deterministic trials.",
     wiring => "Check endpoint intent and generate field layouts",
 }

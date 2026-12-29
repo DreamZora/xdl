@@ -39,7 +39,7 @@ def repository(repo, algorithm):
 
 
 @contextmanager
-def tls_origin(root, repo):
+def tls_origin(root, repo, *, on_request=None):
     cert, key = root / "cert.pem", root / "key.pem"
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
                     "-subj", "/CN=localhost", "-addext", "subjectAltName=IP:127.0.0.1",
@@ -63,6 +63,8 @@ def tls_origin(root, repo):
         def do_GET(self):
             url = urlsplit(self.path)
             requests.append(self.command)
+            if on_request:
+                on_request()
             if url.path not in ("/repo/info/refs", "/repo/git-upload-pack"):
                 self.send_error(404)
                 return
