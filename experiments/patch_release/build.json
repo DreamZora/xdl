@@ -1281,17 +1281,17 @@
   "package": {
     "channel": "stable",
     "commands": 92,
-    "commit": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
-    "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+    "commit": "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69",
+    "compiler": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
     "files": 37,
     "isolation": "8f96cedbb6168139ffd4f7e6f2c07c4970ee283bdae21e6e5a3bc4fb6f6cf4e1",
     "rejected": 33,
-    "sha256": "66253c185165d717d390023eda06a037475340cbf0b63d217c3217c56aee7602",
+    "sha256": "708fcb5f8327958378b92d55ea05920671bb9c9f695ff6cd2440e8241f89101c",
     "version": "1.0.1"
   },
   "python": {
     "default": {
-      "compiler": "4af3233de0f507e2d26c543d20eb93b2e88a8c40bf55ee6bd9b20551618f2471",
+      "compiler": "454dab159d3d76253c7a7444b8c318a5f7cf928cb5bf94581619ed6130a6b12f",
       "complete": true,
       "groups": [
         {
@@ -1341,7 +1341,7 @@
       "tests": 3357
     },
     "static": {
-      "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+      "compiler": "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34",
       "complete": true,
       "groups": [
         {
