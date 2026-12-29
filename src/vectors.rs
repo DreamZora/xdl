@@ -14,7 +14,7 @@ use xdl::sim::{EventInterpreter, Interpreter, SimulationPlan, Values};
 use xdl::{Error, Result};
 
 // Only event expectations can specify an unknown port. Inputs stay two-state.
-trait Pin: From<BigUint> + PartialEq {
+pub(crate) trait Pin: From<BigUint> + PartialEq {
     const UNKNOWN: Option<Self> = None;
     fn number(&self) -> Option<&BigUint>;
     fn json(&self) -> Value {
@@ -43,7 +43,7 @@ impl Pin for Option<BigUint> {
     }
 }
 
-struct Pins<T = BigUint>(BTreeMap<String, T>);
+pub(crate) struct Pins<T = BigUint>(pub(crate) BTreeMap<String, T>);
 
 // Reading into a generic JSON map would silently discard duplicate keys.
 // Raw numbers keep their full decimal precision and reject booleans and floats.
@@ -99,20 +99,20 @@ impl<'de, T: Pin> Deserialize<'de> for Pins<T> {
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Row {
-    inputs: Pins,
+pub(crate) struct Row {
+    pub(crate) inputs: Pins,
     #[serde(default, deserialize_with = "present")]
-    before: Option<Pins>,
+    pub(crate) before: Option<Pins>,
     #[serde(default, deserialize_with = "present")]
-    expect: Option<Pins>,
+    pub(crate) expect: Option<Pins>,
 }
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Event {
-    inputs: Pins,
+pub(crate) struct Event {
+    pub(crate) inputs: Pins,
     #[serde(default, deserialize_with = "present")]
-    expect: Option<Pins<Option<BigUint>>>,
+    pub(crate) expect: Option<Pins<Option<BigUint>>>,
 }
 
 // An omitted expectation is distinct from explicitly supplying a null map.
@@ -122,7 +122,7 @@ fn present<'de, T: Pin, D: Deserializer<'de>>(
     Pins::deserialize(d).map(Some)
 }
 
-fn numbers<T: Pin>(pins: &BTreeMap<String, T>) -> Value {
+pub(crate) fn numbers<T: Pin>(pins: &BTreeMap<String, T>) -> Value {
     Value::Object(
         pins.iter()
             .map(|(name, value)| (name.clone(), value.json()))

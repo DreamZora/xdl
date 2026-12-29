@@ -22,7 +22,9 @@ mod ports;
 mod products;
 mod unknown;
 mod word;
-pub use events::{EventInterpreter, Observed};
+pub use events::{
+    Action as ClockAction, Clock as SamplingClock, EventInterpreter, Observed, ObservedBits,
+};
 use plan::Program;
 use word::{with_bank, Bank, Word};
 
