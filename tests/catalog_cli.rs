@@ -19,6 +19,32 @@ fn query(cwd: &Path, args: &[&str]) -> Value {
     serde_json::from_slice(&out.stdout).unwrap()
 }
 
+#[cfg(feature = "native")]
+#[test]
+fn show_distinguishes_equal_width_shapes_from_the_same_library() {
+    let cwd = Path::new(".");
+    for (rows, cols) in [(2, 3), (3, 2)] {
+        let args = [
+            "show",
+            "demo.samples.readout",
+            "--library",
+            "demo.samples=examples/sampling/samples.xdl",
+            "-P",
+            &format!("ROWS={rows}"),
+            "-P",
+            &format!("COLS={cols}"),
+        ];
+        let pin = &query(cwd, &args)["signature"]["inputs"]["request_words"];
+        assert_eq!(pin["type"], "uint[24]");
+        assert_eq!(pin["layout"]["shape"], json!([rows, cols]));
+        let output = run(cwd, &[&["catalog"][..], &args].concat());
+        assert!(output.status.success());
+        let text = String::from_utf8(output.stdout).unwrap();
+        assert!(text.contains(&format!("request.words: Grid[{rows},{cols}]: sint[4]")));
+        assert!(text.contains("request.cursor: Cursor"));
+    }
+}
+
 fn reject(cwd: &Path, args: &[&str], code: &str) -> String {
     let out = run(cwd, &[&["catalog"][..], args].concat());
     assert_eq!(out.status.code(), Some(1), "{args:?}: {out:?}");

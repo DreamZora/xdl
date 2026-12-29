@@ -1,0 +1,5 @@
+library samples {
+    export readout from "typed/readout.xdl"
+    private pick from "typed/pick.xdl"
+    private slot from "slot.xdl"
+}

@@ -6,7 +6,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 src=examples/sampling
 mkdir "$work/input"
-cp "$src/typed/"*.xdl "$src/slot.xdl" "$src/short.jsonl" "$work/input/"
+mkdir "$work/input/typed"
+cp "$src/typed/"*.xdl "$work/input/typed/"
+cp "$src/samples.xdl" "$src/slot.xdl" "$src/short.jsonl" "$work/input/"
 cp stdlib/catalog.toml "$work/input/"
 cp -R stdlib/std "$work/input/"
 sed 's/Grid\[ROWS, COLS\]/Grid[COLS, ROWS]/' "$src/typed/pick.xdl" >"$work/input/swapped.xdl"
@@ -37,13 +39,15 @@ grep -Fq 'std.flow=std/flow.xdl' "$work/select"
 reject E_VISIBILITY catalog show std.memory.read_copy --library-root .
 reject E_CATALOG catalog list --std
 run catalog check --std --library-root .
-reject E_TYPE readout.xdl --lib slot.xdl --lib swapped.xdl --emit sv
+run catalog show demo.samples.readout --library demo.samples=samples.xdl >"$work/member"
+grep -Fq 'request.words: Grid[2,3]: sint[4]' "$work/member"
+reject E_TYPE typed/readout.xdl --lib slot.xdl --lib swapped.xdl --emit sv
 grep -Fq 'Grid' "$work/error"
 for format in v sv rtlil gates; do
-    run readout.xdl --lib slot.xdl --lib pick.xdl --emit "$format" >"$work/$format"
+    run typed/readout.xdl --lib slot.xdl --lib typed/pick.xdl --emit "$format" >"$work/$format"
     grep -Fq 'request_words' "$work/$format"
 done
 for engine in interpreter orc; do
-    run readout.xdl --lib slot.xdl --lib pick.xdl --sim short.jsonl --engine "$engine" >"$work/trace"
+    run typed/readout.xdl --lib slot.xdl --lib typed/pick.xdl --sim short.jsonl --engine "$engine" >"$work/trace"
     tail -1 "$work/trace" | grep -F "\"checked\":9,\"engine\":\"$engine\""
 done

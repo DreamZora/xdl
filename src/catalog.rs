@@ -481,13 +481,23 @@ fn describe(member: &str, entry: &Export<'_>, sig: &Value) -> String {
                 .as_str()
                 .map(|d| format!(" @{d}"))
                 .unwrap_or_default();
-            writeln!(
+            write!(
                 text,
                 "  {label:3} {name}: {}{tag}  (line {})",
                 pin["type"].as_str().unwrap(),
                 pin["at"]["line"]
             )
             .unwrap();
+            // A physical uint alone cannot distinguish a frame from a
+            // transposed frame, or an enum from an unrelated record.
+            if let Some(layout) = pin.get("layout") {
+                let path = sig["interface_pins"][name]["path"].as_str().unwrap_or(name);
+                write!(text, "  {path}: {}", layout["name"].as_str().unwrap()).unwrap();
+                if let Some(shape) = layout.get("shape") {
+                    write!(text, "{shape}: {}", layout["element"].as_str().unwrap()).unwrap();
+                }
+            }
+            text.push('\n');
         }
     }
     text
