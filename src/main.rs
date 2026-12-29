@@ -1,4 +1,5 @@
 mod catalog;
+mod commands;
 mod diff;
 mod extensions;
 mod session;
@@ -508,16 +509,19 @@ impl DesignArgs {
 fn run() -> Result<ExitCode, String> {
     let mut args = env::args().skip(1).peekable();
     // Files named after subcommands remain valid positional inputs.
-    if let Some(command @ ("catalog" | "diff")) = args.peek().map(String::as_str) {
-        let dispatch = env::args().nth(2).map_or_else(
-            || !Path::new(command).is_file(),
-            |next| !next.starts_with('-') || matches!(next.as_str(), "--help" | "-h"),
-        );
-        if dispatch {
-            return match command {
-                "catalog" => catalog::run(args.skip(1)),
-                _ => diff::run(args.skip(1)),
-            };
+    if let Some(command) = args.peek() {
+        if let Some(handler) = commands::lookup(command) {
+            let dispatch = env::args().nth(2).map_or_else(
+                || !Path::new(command).is_file(),
+                |next| {
+                    !Path::new(command).is_file()
+                        || !next.starts_with('-')
+                        || matches!(next.as_str(), "--help" | "-h")
+                },
+            );
+            if dispatch {
+                return handler(env::args().skip(2));
+            }
         }
     }
     if args.peek().is_some_and(|a| a == "--session-v1") {
@@ -558,6 +562,9 @@ fn run() -> Result<ExitCode, String> {
         match arg.as_str() {
             "--help" | "-h" => {
                 println!("{USAGE}");
+                for (name, description) in commands::TOOLS {
+                    println!("  {name:14} {description}");
+                }
                 return Ok(ExitCode::SUCCESS);
             }
             "--version" => {
