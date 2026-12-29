@@ -1,0 +1,286 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -765,6 +765,11 @@
+     }
+     let artifact = match bound {
+         Some(value) => value,
++        None if target == "netmap" => Value::String(
++            build
++                .netmap_text(comments)
++                .map_err(|e| files.diagnostic(e))?,
++        ),
+         None => Files::artifact(files.libs.is_empty(), &build, target, comments, sim_rtl)
+             .map_err(|e| files.diagnostic(e))?,
+     };
+--- a/src/rtl.rs
++++ b/src/rtl.rs
+@@ -113,7 +113,15 @@
+                 "--sim-rtl does not apply to direct netlists",
+             ));
+         }
+-        return crate::rtlil::render(d, symbol, target, path, None, 0, None);
++        return crate::rtlil::render(
++            d,
++            symbol,
++            target,
++            path,
++            None,
++            0,
++            crate::rtlil::Rows::Json(None),
++        );
+     }
+     Ok(render(d, symbol, target, path, simulation, false)?.text)
+ }
+--- a/src/rtl/mapping.rs
++++ b/src/rtl/mapping.rs
+@@ -81,6 +81,28 @@
+     item
+ }
+
++type Tables = BTreeMap<String, BTreeMap<&'static str, crate::rtlil::Tables>>;
++
++#[derive(serde::Serialize)]
++#[serde(untagged)]
++enum Part<'a, T> {
++    Meta(&'a Value),
++    Section(T),
++}
++
++// Serialize all ordinary fields by reference and substitute a typed
++// section at its original sorted position, without cloning the JSON tree.
++fn section<'a, T>(object: &'a Value, key: &'static str, part: T) -> BTreeMap<&'a str, Part<'a, T>> {
++    let mut fields: BTreeMap<_, _> = object
++        .as_object()
++        .unwrap()
++        .iter()
++        .map(|(k, v)| (k.as_str(), Part::Meta(v)))
++        .collect();
++    fields.insert(key, Part::Section(part));
++    fields
++}
++
+ impl Build {
+     fn origins(&self, symbol: &str) -> Value {
+         let mut physical = self.output_design(symbol);
+@@ -288,16 +310,38 @@
+     /// Extend the original two-dialect map only when requested. Direct
+     /// netlists have no behavioral dual-edge mode.
+     pub fn netmap(&self, comments: bool) -> Result<Value> {
+-        self.netmap_inner(comments, None)
++        self.netmap_inner(comments, None, None)
++    }
++
++    /// Render in memory before the CLI opens its destination. Trace rows
++    /// are sorted once and serialized directly, never expanded to Value.
++    pub fn netmap_text(&self, comments: bool) -> Result<String> {
++        let mut tables = Tables::new();
++        let map = self.netmap_inner(comments, None, Some(&mut tables))?;
++        let definitions: BTreeMap<_, _> = map["definitions"]
++            .as_object()
++            .unwrap()
++            .iter()
++            .map(|(name, def)| (name, section(def, "netlists", &tables[name])))
++            .collect();
++        let mut output = serde_json::to_string_pretty(&section(&map, "definitions", definitions))
++            .expect("serializable netmap with string keys");
++        output.push('\n');
++        Ok(output)
+     }
+
+     // Consume only the CLI's private copy, after strict JSON validation.
+     pub fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
+-        let current = self.netmap_inner(comments, Some(&mut saved))?;
++        let current = self.netmap_inner(comments, Some(&mut saved), None)?;
+         self.compare_map(&saved, current)
+     }
+
+-    fn netmap_inner(&self, comments: bool, mut saved: Option<&mut Value>) -> Result<Value> {
++    fn netmap_inner(
++        &self,
++        comments: bool,
++        mut saved: Option<&mut Value>,
++        mut tables: Option<&mut Tables>,
++    ) -> Result<Value> {
+         let mut map = self.rtl_map(comments, false)?;
+         map["format"] = json!("xdl-netmap-v1");
+         for target in ["rtlil", "gates"] {
+@@ -322,7 +366,15 @@
+                     self.comment_path(d, comments),
+                     Some(&mut map["definitions"][symbol]),
+                     lines,
+-                    previous,
++                    match tables.as_deref_mut() {
++                        None => crate::rtlil::Rows::Json(previous),
++                        Some(all) => crate::rtlil::Rows::Compact(
++                            all.entry(symbol.clone())
++                                .or_default()
++                                .entry(target)
++                                .or_default(),
++                        ),
++                    },
+                 )
+                 .map_err(|mut e| {
+                     e.source = Some(d.source.clone());
+--- a/src/rtlil.rs
++++ b/src/rtlil.rs
+@@ -57,6 +57,53 @@
+     }
+ }
+
++// The compact representation is for direct pretty-printed CLI output.
++// Field declaration order must equal serde_json::Value's sorted key order.
++#[derive(serde::Serialize)]
++struct Source {
++    column: usize,
++    end_column: usize,
++    line: usize,
++}
++
++impl From<Span> for Source {
++    fn from(at: Span) -> Self {
++        Self {
++            column: at.column,
++            end_column: at.end_column,
++            line: at.line,
++        }
++    }
++}
++
++#[derive(serde::Serialize)]
++struct Wire {
++    line: usize,
++    lsb: usize,
++    msb: usize,
++    source: Source,
++}
++
++#[derive(serde::Serialize)]
++struct Cell {
++    line: usize,
++    output: String,
++    source: Source,
++    #[serde(rename = "type")]
++    kind: String,
++}
++
++#[derive(Default, serde::Serialize)]
++pub(crate) struct Tables {
++    cells: std::collections::BTreeMap<String, Cell>,
++    wires: std::collections::BTreeMap<String, Wire>,
++}
++
++pub(crate) enum Rows<'a> {
++    Json(Option<Value>),
++    Compact(&'a mut Tables),
++}
++
+ struct Writer<'a> {
+     text: String,
+     path: Option<String>,
+@@ -64,7 +111,7 @@
+     serial: usize,
+     line: usize,
+     trace: Option<&'a mut Value>,
+-    previous: Option<Value>,
++    rows: Rows<'a>,
+ }
+
+ impl Writer<'_> {
+@@ -110,14 +157,28 @@
+         self.declare_wire(sig, at, "", sync);
+         let target = self.target();
+         if let Some(def) = self.trace.as_deref_mut() {
+-            record(
+-                def,
+-                target,
+-                self.previous.as_ref(),
+-                "wires",
+-                sig.text.trim_start_matches('\\').to_owned(),
+-                json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
+-            );
++            let name = sig.text.trim_start_matches('\\').to_owned();
++            match &mut self.rows {
++                Rows::Compact(tables) => {
++                    tables.wires.insert(
++                        name,
++                        Wire {
++                            line: self.line,
++                            lsb: 0,
++                            msb: sig.width - 1,
++                            source: at.into(),
++                        },
++                    );
++                }
++                Rows::Json(old) => record(
++                    def,
++                    target,
++                    old.as_ref(),
++                    "wires",
++                    name,
++                    json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
++                ),
++            }
+         }
+     }
+
+@@ -139,14 +200,29 @@
+         let line = self.line;
+         let target = self.target();
+         if let Some(def) = self.trace.as_deref_mut() {
+-            record(
+-                def,
+-                target,
+-                self.previous.as_ref(),
+-                "cells",
+-                format!("$xdl$c{serial}"),
+-                json!({"type":kind,"line":self.line,"source":at,"output":pins.last().unwrap().1}),
+-            );
++            let name = format!("$xdl$c{serial}");
++            let output = pins.last().unwrap().1;
++            match &mut self.rows {
++                Rows::Compact(tables) => {
++                    tables.cells.insert(
++                        name,
++                        Cell {
++                            line,
++                            output: output.to_owned(),
++                            source: at.into(),
++                            kind: kind.to_owned(),
++                        },
++                    );
++                }
++                Rows::Json(old) => record(
++                    def,
++                    target,
++                    old.as_ref(),
++                    "cells",
++                    name,
++                    json!({"type":kind,"line":line,"source":at,"output":output}),
++                ),
++            }
+         }
+         for (key, value) in params {
+             self.line(format_args!("    parameter \\{key} {value}"));
+@@ -358,7 +434,7 @@
+     path: Option<&str>,
+     trace: Option<&mut Value>,
+     offset: usize,
+-    previous: Option<Value>,
++    rows: Rows<'_>,
+ ) -> Result<String> {
+     let gates = target == "gates";
+     check(d, gates)?;
+@@ -368,11 +444,11 @@
+         line: offset,
+         gates,
+         trace,
+-        previous,
++        rows,
+         path: path.map(|s| s.replace('\\', "\\\\").replace('"', "\\\"")),
+     };
+     writer.module(d, symbol);
+-    if let Some(old) = writer.previous {
++    if let Rows::Json(Some(old)) = writer.rows {
+         let current = &mut writer.trace.unwrap()["netlists"][target];
+         // compare_map still owns error ordering. Only a match may equal
+         // the null left by Value::take, even for a malformed saved value.
