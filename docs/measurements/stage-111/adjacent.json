@@ -1,0 +1,43 @@
+{
+  "diagnostic": {
+    "code": "E_MISMATCH",
+    "event": {
+      "actual": 2,
+      "expected": 1,
+      "index": 33,
+      "inputs": {
+        "advance": 4294967295,
+        "data": 2147483648,
+        "rst": 0
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "delayed"
+    },
+    "instance": "history",
+    "message": "sample 33 phase=after signal=delayed expected=1 actual=2 inputs={\"advance\":4294967295,\"data\":2147483648,\"rst\":0} in history {\"D\": 32, \"W\": 32}",
+    "params": {
+      "D": 32,
+      "W": 32
+    },
+    "primary": {
+      "column": 25,
+      "end_column": 26,
+      "file": "history.xdl",
+      "line": 17
+    },
+    "secondary": {
+      "column": 1,
+      "end_column": 106,
+      "file": "block",
+      "line": 33
+    }
+  },
+  "prefix": 32,
+  "restored": {
+    "checked": 256,
+    "engine": "interpreter",
+    "samples": 256,
+    "status": "ok"
+  }
+}

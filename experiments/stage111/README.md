@@ -5,7 +5,7 @@
 ## 预先固定的工作负载
 
 - 复用[第 100 阶段](../stage100/orc/README.md)乘加 `mac1` 和移位队列 `fifo2`，增加等价握手的 RAM 队列及双域事件桥。前两者可选 ORC。后两者必须明确拒绝、显式重试，不能把解释结果当 ORC。分别核对有效位、占用数、沿前和沿后，事件按两个日历含停钟和同时沿。长输入循环完整分段，保留复位沿前的上段末状态。
-- [32 路独立使能的历史窗](design/history.xdl)有 1,024 个共享同一叶定义的单比特子实例。各路每接受 32 项依次移出，沿前后旧值由各路的独立队列预期，全体复位清零，穿插逐路停顿。首段以单热点穿过各级，颠倒输入位序须有首差。该受控压力电路不代表完整系统。
+- [32 路独立使能的历史窗](design/history.xdl)有 1,024 个共享同一叶定义的单比特子实例。各路每接受 32 项依次移出，沿前后旧值由各路的独立队列预期，全体复位清零，穿插逐路停顿。首段以单热点穿过各级，交换相邻输入和颠倒输入位序都须有首差。该受控压力电路不代表完整系统。
 - 每项首次两步后交替换为两步、256、8,192、16,384 步。完整回包逐字节对照独立预期并确认计划命中。第 1,025 步翻转一个预期位，后跟坏行；首错、1,024 步前缀和重试成功缺一不可。另按第 100 阶段复查未知值、超宽、存储和多钟等引擎边界。
 
 ## 取样与判定
@@ -21,11 +21,12 @@
 ```sh
 set -eu
 d="$PWD/target/stage111-rerun"
-mkdir "$d"
+mkdir -p "$d"
 git archive b9e43c1a Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$d"
 cargo build --manifest-path "$d/Cargo.toml" --locked --release --bin xdl
 LLVM_CONFIG=llvm-config-21 sh experiments/stage111/kernel/build.sh b2a5c61f "$d/candidate"
 old="$d/target/release/xdl"
+python3 -m experiments.stage111.lanes "$d/candidate/plain/xdl"
 python3 -m experiments.stage111 check "$old" "$d/candidate" "$d/check"
 taskset -c 10 python3 -m experiments.stage111 measure "$old" "$d/candidate" "$d/data"
 python3 -m experiments.stage111 report "$d/data"
