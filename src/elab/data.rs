@@ -168,84 +168,89 @@ impl Builder {
 
     pub(super) fn data_types(&mut self, m: &Module) -> Result<()> {
         for decl in &m.data {
-            let name = &decl.name;
-            if matches!(
-                name.text.as_str(),
-                "pack" | "enum_valid" | "umul" | "smul" | "sar" | "shl" | "shr" | "repeat"
-            ) {
+            self.data_type(decl)?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn data_type(&mut self, decl: &syntax::DataDecl) -> Result<()> {
+        let name = &decl.name;
+        if matches!(
+            name.text.as_str(),
+            "pack" | "enum_valid" | "umul" | "smul" | "sar" | "shl" | "shr" | "repeat"
+        ) {
+            return Err(Error::new(
+                name.at,
+                "E_DUP",
+                "type conflicts with a builtin",
+            ));
+        }
+        self.declare(name)?;
+        let mut names = BTreeMap::new();
+        let mut fields = Vec::new();
+        let mut width = 0usize;
+        let mut depth = 1;
+        let mut size = 0;
+        for (field, annotation) in &decl.fields {
+            if let Some(old) = names.insert(&field.text, field.at) {
                 return Err(Error::new(
-                    name.at,
+                    field.at,
                     "E_DUP",
-                    "type conflicts with a builtin",
-                ));
+                    format!("duplicate member {}", field.text),
+                )
+                .related(&self.design.source, old));
             }
-            self.declare(name)?;
-            let mut names = BTreeMap::new();
-            let mut fields = Vec::new();
-            let mut width = 0usize;
-            let mut depth = 1;
-            let mut size = 0;
-            for (field, annotation) in &decl.fields {
-                if let Some(old) = names.insert(&field.text, field.at) {
+            if let Some(annotation) = annotation {
+                let ty = self.ty(annotation)?;
+                let nested = match annotation {
+                    syntax::Type::Named(t) => Some(self.layout(t)?),
+                    _ => None,
+                };
+                if let Some(previous) = &nested {
+                    depth = depth.max(1 + previous.depth);
+                    size += previous.size;
+                }
+                size += 1;
+                if depth > 16 || size > 65536 {
                     return Err(Error::new(
                         field.at,
-                        "E_DUP",
-                        format!("duplicate member {}", field.text),
-                    )
-                    .related(&self.design.source, old));
+                        "E_LIMIT",
+                        "nested layout exceeds 16 levels or 65536 fields",
+                    ));
                 }
-                if let Some(annotation) = annotation {
-                    let ty = self.ty(annotation)?;
-                    let nested = match annotation {
-                        syntax::Type::Named(t) => Some(self.layout(t)?),
-                        _ => None,
-                    };
-                    if let Some(previous) = &nested {
-                        depth = depth.max(1 + previous.depth);
-                        size += previous.size;
-                    }
-                    size += 1;
-                    if depth > 16 || size > 65536 {
-                        return Err(Error::new(
-                            field.at,
-                            "E_LIMIT",
-                            "nested layout exceeds 16 levels or 65536 fields",
-                        ));
-                    }
-                    width = width
-                        .checked_add(ty.width())
-                        .filter(|n| *n <= 1_048_576)
-                        .ok_or_else(|| {
-                            Error::new(field.at, "E_LIMIT", "packed layout exceeds 1048576 bits")
-                        })?;
-                    fields.push(Field {
-                        name: field.text.clone(),
-                        ty,
-                        low: width,
-                        nested,
-                    });
-                }
+                width = width
+                    .checked_add(ty.width())
+                    .filter(|n| *n <= 1_048_576)
+                    .ok_or_else(|| {
+                        Error::new(field.at, "E_LIMIT", "packed layout exceeds 1048576 bits")
+                    })?;
+                fields.push(Field {
+                    name: field.text.clone(),
+                    ty,
+                    low: width,
+                    nested,
+                });
             }
-            let body = if fields.is_empty() {
-                width = (usize::BITS - (decl.fields.len() - 1).leading_zeros()).max(1) as usize;
-                LayoutBody::Enum(decl.fields.iter().map(|(n, _)| n.text.clone()).collect())
-            } else {
-                for f in &mut fields {
-                    f.low = width - f.low;
-                }
-                LayoutBody::Struct(fields)
-            };
-            self.types.insert(
-                name.text.clone(),
-                SharedLayout::new(Layout {
-                    name: name.text.clone(),
-                    width,
-                    body,
-                    depth,
-                    size,
-                }),
-            );
         }
+        let body = if fields.is_empty() {
+            width = (usize::BITS - (decl.fields.len() - 1).leading_zeros()).max(1) as usize;
+            LayoutBody::Enum(decl.fields.iter().map(|(n, _)| n.text.clone()).collect())
+        } else {
+            for f in &mut fields {
+                f.low = width - f.low;
+            }
+            LayoutBody::Struct(fields)
+        };
+        self.types.insert(
+            name.text.clone(),
+            SharedLayout::new(Layout {
+                name: name.text.clone(),
+                width,
+                body,
+                depth,
+                size,
+            }),
+        );
         Ok(())
     }
 
