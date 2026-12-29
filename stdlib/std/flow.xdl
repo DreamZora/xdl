@@ -1,4 +1,3 @@
 library Flow {
-    export XStored from "../trial/XStored.xdl"
-    export XCutReady from "XCutReady.xdl"
+    export XStored from "XStored.xdl"
 }

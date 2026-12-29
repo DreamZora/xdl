@@ -14,7 +14,7 @@ from ..project.manifest import library_flags
 
 def arguments():
     parser = argparse.ArgumentParser(prog="python3 -m xdl_tools catalog", description=__doc__,
-                                     epilog="Example: python3 -m xdl_tools catalog show --std std.coding.XPopCount -P W=32")
+                                     epilog="Example: python3 -m xdl_tools catalog show --std std.flow.XStored -P W=16")
     actions = parser.add_subparsers(dest="action", required=True)
     for name, info in (("list", "list public exports from library headers"),
                        ("show", "compile one export and print its interface"),

@@ -1,0 +1,16 @@
+# The same opt-in mapping format is available for any collection of XDL libraries.
+[libraries]
+"std.arb" = "std/arb.xdl"
+"std.bits" = "std/bits.xdl"
+"std.cdc" = "std/cdc.xdl"
+"std.coding" = "std/coding.xdl"
+"std.control" = "std/control.xdl"
+"std.crossing" = "std/crossing.xdl"
+"std.flow" = "std/flow.xdl"
+"std.math" = "std/math.xdl"
+"std.memory" = "std/memory.xdl"
+"std.numeric" = "std/numeric.xdl"
+"std.product" = "std/product.xdl"
+"std.queues" = "std/queues.xdl"
+"std.storage" = "std/storage.xdl"
+"std.words" = "std/words.xdl"
