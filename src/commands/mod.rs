@@ -27,6 +27,7 @@ commands! {
     assist => "Compare complete checked replays with unsaved source changes",
     bind => "deliver logical and physical RTL with optional model verification",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation.",
+    editor => "fmt [FILE|-] [--check|--write] | lsp [--project xdl.toml]",
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
     expand => "Expand a bounded XDL template and check its source map",
     extensions => "inspect or lock package roots and run a trusted declarative task",
