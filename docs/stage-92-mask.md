@@ -68,14 +68,14 @@ W 依次取 1、2、3、7、8、9、13、31、32、33、63、64、65、129。前
 
 W 为 32 时模块映射信号从 7 到 68，归一化两份路径后的 SV 从 1,153 到 6,371 字节。W 为 64 时为 7 到 116 个信号、1,153 到 10,915 字节。W 为 65 时切回向量公式，信号数为 8。
 
-[计时原始值](../experiments/stage92/mask/latency.json)来自同一带 LLVM 的 release 程序，绑在逻辑核 27，未独占，单次运行起止一分钟负载 11.25 和 10.75。各操作先预热，再做 32 对交替先后顺序的全新进程，包含进程启动、库解析、编译、执行和输出传输。模拟使用解释器，2,048 个二态样本逐个检查，输出摘要一致。表中为毫秒中位数，末列为前后各 16 对的配对耗时比中位数。两个半段属于同一轮，未跨独立时间窗口复核。
+[首次计时](../experiments/stage92/mask/latency.json)和约三分钟后的[复测](../experiments/stage92/mask/repeat.json)使用摘要相同的带 LLVM 的 release 程序，绑在逻辑核 27，未独占。两次起止的一分钟负载分别为 11.25 到 10.75 和 6.41 到 6.62。各操作先预热，再做 32 对交替先后顺序的全新进程，包含进程启动、库解析、编译、执行和输出传输。模拟使用解释器，2,048 个二态样本逐个检查，输出摘要一致。表中为毫秒中位数，末列为两个窗口各 32 对的配对耗时比中位数。W 为 64 时，检查同一批输入分别多等 1.634 和 2.259 毫秒，两轮的相对增量都约 15%。两轮绝对时间有较大差异，不能据此给出固定延迟保证。
 
-| W | 导出 SV，冻结 → 树 | 检查 2,048 组，冻结 → 树 | 解释运行比值 |
-| --- | --- | --- | --- |
-| 8 | 9.077 → 9.132 | 10.112 → 10.439 | 1.03 / 1.03 |
-| 32 | 8.750 → 9.075 | 10.238 → 11.145 | 1.08 / 1.09 |
-| 64 | 9.189 → 9.799 | 10.786 → 12.420 | 1.15 / 1.15 |
-| 65 | 9.302 → 9.378 | 12.171 → 12.253 | 1.02 / 1.01 |
+| W | 首次导出 SV，冻结 → 树 | 首次检查 2,048 组 | 复测检查 2,048 组 | 解释运行比值 |
+| --- | --- | --- | --- | --- |
+| 8 | 9.077 → 9.132 | 10.112 → 10.439 | 9.953 → 10.239 | 1.029 / 1.026 |
+| 32 | 8.750 → 9.075 | 10.238 → 11.145 | 10.364 → 11.117 | 1.088 / 1.085 |
+| 64 | 9.189 → 9.799 | 10.786 → 12.420 | 15.664 → 17.923 | 1.153 / 1.149 |
+| 65 | 9.302 → 9.378 | 12.171 → 12.253 | 13.052 → 12.799 | 1.013 / 1.010 |
 
 ## 从仓库根复测
 
@@ -83,9 +83,10 @@ W 为 32 时模块映射信号从 7 到 68，归一化两份路径后的 SV 从 
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/mask -t .
-python3 -m experiments.stage92.mask --compiler target/release/xdl --jobs 4
+cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/mask-orc
+python3 -m experiments.stage92.mask --compiler target/mask-orc/release/xdl --jobs 4
 python3 -m experiments.stage92.mask.latency
-taskset -c 27 python3 -m experiments.stage92.mask.latency --run target/mask-latency.json
+taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xdl --run target/mask-latency.json
 ```
 
 计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测用 `--write` 才更新实验归档。两版均为普通 XDL，未添加核心特例。

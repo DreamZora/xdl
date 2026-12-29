@@ -72,8 +72,7 @@ def summarize(report):
             if op == "sim":
                 require(len(set(data[op]["sha256"].values())) == 1, w)
             print(w, op, "medians ms", *(round(median(row)/1e6, 3) for row in zip(*pairs)),
-                  "half ratios", *(round(median(b/a for a, b in part), 2)
-                                   for part in (pairs[:PAIRS//2], pairs[PAIRS//2:])))
+                  "paired ratio", round(median(b/a for a, b in pairs), 3))
 
 
 def main():
@@ -91,9 +90,11 @@ def main():
         report["load_1m"].append(os.getloadavg()[0])
         require(report["compiler"] == digest(exe), "compiler changed")
         args.run.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+        summarize(report)
     else:
-        report = json.loads(REPORT.read_text())
-    summarize(report)
+        for path in (REPORT, HERE / "repeat.json"):
+            print(path.name)
+            summarize(json.loads(path.read_text()))
 
 
 if __name__ == "__main__":

@@ -108,11 +108,18 @@ class RecordedTests(TestCase):
 
     def test_latency_observes_same_trajectory(self):
         report = json.loads(latency.REPORT.read_text())
+        repeat = json.loads((HERE / "repeat.json").read_text())
+        for field in ("compiler", "affinity", "samples"):
+            self.assertEqual(report[field], repeat[field])
         for w in latency.WIDTHS:
             case = report["cases"][str(w)]
             input_text = "".join(json.dumps(row)+"\n" for row in latency.vectors(w))
             self.assertEqual(case["input"], sha256(input_text.encode()).hexdigest())
+            other = repeat["cases"][str(w)]
+            self.assertEqual(other["input"], case["input"])
             self.assertEqual(len(set(case["sim"]["sha256"].values())), 1)
             for op in ("sim", "sv"):
-                self.assertEqual(len(case[op]["pairs_ns"]), latency.PAIRS)
-                self.assertTrue(all(a > 0 and b > 0 for a, b in case[op]["pairs_ns"]))
+                self.assertEqual(other[op]["sha256"], case[op]["sha256"])
+                for row in (case[op], other[op]):
+                    self.assertEqual(len(row["pairs_ns"]), latency.PAIRS)
+                    self.assertTrue(all(a > 0 and b > 0 for a, b in row["pairs_ns"]))
