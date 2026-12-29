@@ -135,6 +135,22 @@ class Catalog(unittest.TestCase):
         self.assertEqual(before, {p: digest(p) for p in self.root.parent.rglob("*") if p.is_file()})
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
+    def test_library_name_is_distinct_from_compile_time_bits(self):
+        flags = json.loads(self.cli("select", "--std", "std.bits", "--json"))
+        source = self.root / "User.xdl"
+        for alias in ("bits", "bit_ops"):
+            key = "std.bits" if alias == "bits" else "std.bits as bit_ops"
+            source.write_text(f"""import {key}
+module User(in x:uint[8],out q:uint[8]) {{
+    inst op={alias}.mask_merge[W=$bits(255)](prior=0,replacement=x,mask=255)
+    drive q=op.merged
+}}
+""")
+            result = subprocess.check_output([XDL, source, *flags, "--sim", "-"],
+                                             input=b'{"inputs":{"x":247},"expect":{"q":247}}\n', timeout=10)
+            self.assertEqual(json.loads(result.splitlines()[-1])["checked"], 1)
+
+    @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_shipped_components_require_no_experimental_catalog(self):
         result = json.loads(self.cli("check", "--std", "--json"))
         self.assertEqual(set(result["checked"]), {
@@ -166,7 +182,8 @@ class Catalog(unittest.TestCase):
 
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_reserved_segment_visibility_and_negative_cli_cases(self):
-        out = self.cli("list", "std.bits", "--catalog", self.map)
+        out = self.cli("list", "std.module", "--library", f"std.module={self.top}",
+                       "--library", f"other.bits={self.root/'other.xdl'}")
         self.assertIn("Cell", out)
         self.assertNotIn("Helper", out)
         self.assertNotIn("other.bits", out)

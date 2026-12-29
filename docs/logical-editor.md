@@ -1,6 +1,10 @@
 # 20b · 在编辑器中使用逻辑库
 
-启动时可选择[编译器进程的寿命](stage-90b.md)。最新入口见[选区排版](stage-45fmt.md)与[跨文件定义、引用和重命名预览](stage-47e.md)。下文记录逻辑库首次接入时的范围。
+启动时可选择[编译器进程的寿命](stage-90b.md)。最新入口见[选区排版](stage-45fmt.md)与[跨文件定义、引用和重命名预览](stage-47e.md)。
+
+使用支持编译期 `$` 调用的开发版时，请同步更新编辑器工具。旧格式化器会把 `$bits(N)` 拆成 `$ bits(N)`。[新版排版](../experiments/editor/test_format.py)保留整个调用名，`/` 两侧加空格，`//` 仍开始行注释。导入[标准库](../stdlib/README.md)时，`import std.bits` 可直接写 `bits.mask_merge`，原有 `as bit_ops` 也可继续用。[显式别名改名](../experiments/stage47e/test_rename.py)只改声明和限定引用，不能把 `$bits` 当作对应的别名。
+
+以下记录逻辑库首次接入时的范围。
 
 沿用[源码库编辑入口](import-editor.md)的受信工作区、UTF-16 区间和未保存文档处理。支持单段 `import Trial`、多段 `import common.math` 和局部名 `import common.math as M`。映射来自显式参数或工程清单，库成员仍在库文件中按相对路径声明。
 

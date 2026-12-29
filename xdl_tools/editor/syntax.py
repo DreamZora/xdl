@@ -8,7 +8,7 @@ from .text import line_range
 # Keep in sync with src/syntax/lexer.rs, notably 1.2ns and +% / -% / +&.
 IDENT = r"[A-Za-z_][A-Za-z_0-9]*"
 # A compile-time builtin is one word for layout, never a user identifier.
-WORD = rf"\$?{IDENT}"
+WORD = rf"(?:{IDENT}|\$[A-Za-z_0-9]*)"
 TOKEN = re.compile(rf'//.*|"[^"]*"?|{WORD}|[0-9][A-Za-z0-9_.]*|[+-]%|\+&|[=!<>]=|->|\S')
 PAIRS = {"(": ")", "[": "]", "{": "}"}
 

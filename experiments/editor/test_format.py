@@ -41,8 +41,9 @@ class Layout(unittest.TestCase):
                     "const H = N / (2 * $floor_div(N, 4)) // $bits stays here\r\n")
         self.assertEqual(format_text(raw), expected)
         self.assertEqual(format_text(expected), expected)
-        # Never turn an invalid separated sigil into a valid call.
+        # Keep invalid names intact for diagnostics. Don't repair a separated sigil.
         self.assertEqual(format_text("let x=$ bits(1)"), "let x = $ bits(1)")
+        self.assertEqual(format_text("let x=$1bits(1)"), "let x = $1bits(1)")
 
     def test_examples(self):
         paths = sorted(p for p in Path("examples").rglob("*.xdl")

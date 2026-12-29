@@ -113,11 +113,13 @@ class Projects(WorkspaceCase):
         self.assertNotIn("key", record["imports"]["lib/Join.xdl"])
 
     def test_reserved_key_with_alias(self):
-        self.change("PipeAdd.xdl", "common.pack", "common.bits")
-        self.change("xdl.toml", "common.pack", "common.bits")
+        self.change("PipeAdd.xdl", "common.pack", "common.module")
+        self.change("xdl.toml", "common.pack", "common.module")
         result = build(self.path, COMPILER, write_lock=True)
-        self.assertEqual(result.report["libraries"]["common.bits"], "lib/pack.xdl")
-        self.assertIn("common$bits$$Join", result.artifacts["ir"]["definitions"])
+        self.assertEqual(result.report["libraries"]["common.module"], "lib/pack.xdl")
+        self.assertIn("common$module$$Join", result.artifacts["ir"]["definitions"])
+        self.change("PipeAdd.xdl", "common.module as Pack", "common.module")
+        self.cli("project", self.path, "--write-lock", failure="E_NAME")
 
     def test_private_member_denied_before_cache_publish(self):
         self.change("low/Lower.xdl", "Calc.Sum", "Calc.Leaf")

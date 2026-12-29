@@ -70,6 +70,37 @@ class Rename(Session):
     def disk(self):
         return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
 
+    def test_builtin_calls_do_not_belong_to_the_import_alias(self):
+        source = ("import vendor.first as bits\n"
+                  "module Top[W:pos=12](in floor_div:uint[$floor_div(W,12)],out q:bit){\n"
+                  "const N=W/2\n"
+                  "const K=$bits($ceil_div(N,4)-1)\n"
+                  "fn ceil_div(x:uint[K])->bit{return bit_at(x,0)}\n"
+                  "inst u=bits.Cell(d=ceil_div(floor_div))\n"
+                  "drive q=u.q\n}")
+        self.start("--project", self.manifest)
+        uri = self.top.as_uri()
+        self.open(uri, source)
+        self.clean((self.top, 1))
+        doc = dict(uri=uri)
+        outline = self.request("textDocument/documentSymbol", textDocument=doc)
+        self.assertEqual([s["name"] for s in outline],
+                         ["bits", "Top", "W", "floor_div", "q", "N", "K", "ceil_div", "x", "u"])
+        edit, = self.request("textDocument/rangeFormatting", textDocument=doc,
+                             range=selection((3, 9), (3, 10)), options=dict(tabSize=2, insertSpaces=True))
+        self.assertEqual(edit["newText"], "  const K = $bits($ceil_div(N, 4) - 1)")
+        self.assertIsNone(self.request("textDocument/definition", **self.at(self.top, 3, 9)))
+        alias = self.at(self.top, 5, 7)
+        self.assertEqual(self.request("textDocument/definition", **alias), self.loc(self.top, 0, 23, 27))
+        changed = self.preview(alias, "bits", "parts", {self.top: (1, source)})
+        self.assertEqual(changed[self.top], source.replace("as bits", "as parts").replace("bits.", "parts."))
+        self.change(uri, 2, dict(text=source.replace("W/2", "W/5")))
+        issue, = self.diagnostics(uri, 2)
+        self.assertEqual((issue["code"], issue["range"]), ("E_DIV", self.loc(self.top, 2, 9, 10)["range"]))
+        self.change(uri, 3, dict(text=changed[self.top]))
+        self.clean((self.top, 3))
+        self.shutdown()
+
     def test_alias_then_cross_file_member_versions_and_format(self):
         before = self.disk()
         self.start_top()
