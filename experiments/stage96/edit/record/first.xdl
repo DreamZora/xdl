@@ -1,0 +1,22 @@
+// Stop blocks admission only. Once valid, the outgoing item stays visible until taken.
+module slot[W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: bit,
+    sink src: Link, source dst: Link
+) {
+    struct Word { valid: bit, data: uint[W] }
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg held: Word = Word(valid = 0, data = 0)
+        let open = !flush & !stop & (!held.valid | dst.ready)
+        let load = open & src.valid
+        let send = held.valid & !flush & dst.ready
+        let delta = (src.data >= held.data) ? (src.data -% held.data) : (held.data -% src.data)
+        let empty = Word(valid = 0, data = 0)
+        let fresh = Word(valid = 1, data = src.data)
+        let replaced = Word(valid = 1, data = delta)
+        next held = flush ? empty : (load & send) ? replaced : load ? fresh : send ? empty : held
+        drive src.ready = open
+        drive dst.data = held.data
+        drive dst.valid = held.valid & !flush
+    }
+}

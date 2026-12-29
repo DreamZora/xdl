@@ -1,0 +1,20 @@
+module slot[W: pos = 8](
+    in clk: clock, in rst: bit, in flush: bit, in stop: bit,
+    sink src: Link, source dst: Link
+) {
+    interface Link { out data: uint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg stored: uint[W] = 0
+        let open = !flush & !stop & (!full | dst.ready)
+        let load = open & src.valid
+        let unload = full & !flush & dst.ready
+        let load_and_unload = load & unload
+        let diff = src.data < stored ? stored -% src.data : src.data -% stored
+        next full = flush ? 0 : load ? 1 : unload ? 0 : full
+        next stored = flush ? 0 : load_and_unload ? diff : load ? src.data : unload ? 0 : stored
+        drive src.ready = open
+        drive dst.data = stored
+        drive dst.valid = full & !flush
+    }
+}
