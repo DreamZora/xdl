@@ -1,0 +1,11 @@
+module holder(
+    in clk: clock, in rst: bit, in take: bit, in word: uint[4],
+    out alarm: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg always: uint[4] = 0
+        let large = bit_at(always, 3)
+        next always = take ? word : always
+        drive alarm = large
+    }
+}

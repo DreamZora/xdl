@@ -1,0 +1,10 @@
+module panel(
+    in clk: clock, in rst: bit, in x: bit, in y: bit, in word: uint[4],
+    out alarms: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        inst buf = holder(clk = clk, rst = rst, take = x, word = word)
+        inst peer = holder(clk = clk, rst = rst, take = y, word = word)
+        drive alarms = cat(peer.alarm, buf.alarm)
+    }
+}
