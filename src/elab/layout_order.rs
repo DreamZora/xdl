@@ -32,7 +32,7 @@ mod named {
     fn references(e: &Expr, visit: &mut impl FnMut(&str, Span, bool)) {
         match &e.kind {
             ExprKind::Ref(name) => visit(name, e.at, false),
-            ExprKind::PackedWidth(ty) => match ty.as_ref() {
+            ExprKind::PackedWidth(ty) | ExprKind::WordArgument(ty) => match ty.as_ref() {
                 Ty::Named(t) => visit(&t.text, t.at, true),
                 Ty::Uint(width) | Ty::Sint(width) => references(width, visit),
                 _ => {}

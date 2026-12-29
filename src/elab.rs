@@ -8,6 +8,10 @@ mod connect;
 pub(crate) mod constant;
 #[cfg(feature = "named-data")]
 mod data;
+#[cfg(feature = "named-data")]
+mod payload;
+#[cfg(feature = "named-data")]
+pub(crate) use payload::publish;
 mod expr;
 #[cfg(feature = "pure-functions")]
 mod functions;
@@ -55,12 +59,15 @@ pub(crate) struct Arguments {
     pub values: BTreeMap<String, BigUint>,
     #[cfg(feature = "named-data")]
     // Keep numeric-only calls small: projects can have 65,536 of them.
-    pub payload: Option<Box<(Name, crate::ir::SharedLayout)>>,
+    pub payloads: Option<Box<Payloads>>,
 }
+
+#[cfg(feature = "named-data")]
+pub(crate) type Payloads = BTreeMap<String, crate::ir::SharedLayout>;
 
 pub(crate) struct Builder {
     #[cfg(feature = "named-data")]
-    type_param: Option<String>,
+    forwarded: BTreeMap<String, Payloads>,
     #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
@@ -135,7 +142,7 @@ impl Builder {
                 }
             }
             #[cfg(feature = "named-data")]
-            syntax::Type::Named(name) => Type::Uint(self.layout(name)?.width),
+            syntax::Type::Named(name) => self.layout(name)?.carrier(),
             syntax::Type::Bit => Type::Bit,
             syntax::Type::Clock => Type::Clock,
             syntax::Type::Reset => Type::Reset,
@@ -162,13 +169,13 @@ impl Builder {
         source: &str,
         module: &Module,
         overrides: &BTreeMap<String, BigUint>,
-        #[cfg(feature = "named-data")] payload: Option<&(Name, crate::ir::SharedLayout)>,
+        #[cfg(feature = "named-data")] payloads: Option<&Payloads>,
         programs: &mut constant::Programs,
         checked: &constant::Checked,
     ) -> Result<Self> {
         let mut b = Self {
             #[cfg(feature = "named-data")]
-            type_param: None,
+            forwarded: Default::default(),
             #[cfg(feature = "named-data")]
             types: Default::default(),
             unverified: false,
@@ -211,7 +218,7 @@ impl Builder {
             .extend(module.data.iter().map(|d| d.name.text.clone()));
 
         #[cfg(feature = "named-data")]
-        b.bind_payload(module, payload)?;
+        b.bind_payloads(module, payloads)?;
         programs.for_module(module, &mut b, checked)?;
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);

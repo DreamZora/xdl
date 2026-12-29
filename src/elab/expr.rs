@@ -198,6 +198,10 @@ impl Builder {
             ExprKind::Number(raw) if raw.starts_with('-') => {
                 return Ok(Value::Negative(self.negative_magnitude(raw, at)?, at));
             }
+            #[cfg(feature = "named-data")]
+            ExprKind::WordArgument(_) => {
+                return Err(Error::new(at, "E_TYPE", "a type is not a signal"))
+            }
             ExprKind::Number(_) | ExprKind::PackedWidth(_) => {
                 return Ok(Value::Natural(self.natural(e)?, at))
             }
@@ -230,7 +234,7 @@ impl Builder {
                 let no = self.expr(b, hint)?;
                 #[cfg(feature = "named-data")]
                 if let Some((y, n, layout)) = super::data::common(&yes, &no, at)? {
-                    let id = self.node(at, Type::Uint(layout.width), Op::Mux(cond, y, n));
+                    let id = self.node(at, layout.carrier(), Op::Mux(cond, y, n));
                     return Ok(Value::Packed(id, layout));
                 }
                 let (yes, no, ty) = self.pair(yes, no, hint, "?", at)?;

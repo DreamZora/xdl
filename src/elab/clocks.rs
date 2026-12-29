@@ -5,6 +5,14 @@ impl Builder {
     fn control(&self, name: &Name, types: &[Type]) -> Result<()> {
         if let Some(&i) = self.index.get(&name.text) {
             let s = &self.design.signals[i];
+            #[cfg(feature = "named-data")]
+            if self.design.layouts.contains_key(&s.name) {
+                return Err(Error::new(
+                    name.at,
+                    "E_CLOCK",
+                    format!("{} is data, not a control input", name.text),
+                ));
+            }
             if matches!(s.role, Role::Input) && types.contains(&s.ty) {
                 return Ok(());
             }
@@ -192,6 +200,10 @@ impl Builder {
                 }
                 let valid = self.index.get(&source.text).is_some_and(|&i| {
                     let s = &self.design.signals[i];
+                    #[cfg(feature = "named-data")]
+                    if self.design.layouts.contains_key(&s.name) {
+                        return false;
+                    }
                     s.ty == Type::Bit
                         && s.domain != self.owner
                         && (matches!(s.role, Role::Reg { .. })

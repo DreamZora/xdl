@@ -221,6 +221,8 @@ fn signed_words(design: &Design) -> bool {
     fn signed_layout(layout: &crate::ir::SharedLayout) -> bool {
         match &layout.body {
             crate::ir::LayoutBody::Array { element, .. } => matches!(element, Type::Sint(_)),
+            crate::ir::LayoutBody::Parameter(actual) => signed_layout(actual),
+            crate::ir::LayoutBody::Word(ty) => matches!(ty, Type::Sint(_)),
             crate::ir::LayoutBody::Enum(_) => false,
             crate::ir::LayoutBody::Struct(fields) => fields.iter().any(|f| {
                 matches!(f.ty, Type::Sint(_)) || f.nested.as_ref().is_some_and(signed_layout)
@@ -359,6 +361,8 @@ pub fn data_layout(layout: &crate::ir::Layout) -> Value {
             value["shape"] = json!(shape);
             value["element"] = json!(label(*element));
         }
+        LayoutBody::Parameter(actual) => return data_layout(actual),
+        LayoutBody::Word(ty) => value["type"] = json!(label(*ty)),
         LayoutBody::Enum(fields) => value["variants"] = json!(fields),
         LayoutBody::Struct(fields) => {
             value["fields"]=Value::Array(fields.iter().map(|field|{

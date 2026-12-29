@@ -141,11 +141,9 @@ impl Builder {
         };
         #[cfg(feature = "named-data")]
         if !name.contains('.')
-            && self
-                .design
-                .layouts
-                .get(name)
-                .is_some_and(|l| matches!(l.body, crate::ir::LayoutBody::Array { .. }))
+            && self.design.layouts.get(name).is_some_and(|l| {
+                matches!(l.body, crate::ir::LayoutBody::Array { .. }) || self.payload(l)
+            })
         {
             return self
                 .array_access(&args[0], indices, false, at)
@@ -177,6 +175,12 @@ impl Expansion<'_> {
         let mut bytes = 0;
         match &mut expr.kind {
             ExprKind::Number(s) => bytes = s.len(),
+            #[cfg(feature = "named-data")]
+            ExprKind::WordArgument(ty) => {
+                if let syntax::Type::Uint(width) | syntax::Type::Sint(width) = ty.as_mut() {
+                    self.substitute(width)?;
+                }
+            }
             ExprKind::PackedWidth(ty) => match ty.as_mut() {
                 syntax::Type::Uint(n) | syntax::Type::Sint(n) => self.substitute(n)?,
                 #[cfg(feature = "named-data")]

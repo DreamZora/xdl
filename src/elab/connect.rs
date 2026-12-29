@@ -199,8 +199,8 @@ impl Builder {
                     // not imply equal shapes, enum codes or nested fields.
                     #[cfg(feature = "named-data")]
                     {
-                        let l = a.design.layouts.get(&lhs.name);
-                        let r = b.design.layouts.get(&rhs.name);
+                        let l = self.port_layout(a.instance.as_deref(), a.design, &lhs.name);
+                        let r = self.port_layout(b.instance.as_deref(), b.design, &rhs.name);
                         if l != r {
                             let detail = match (l, r) {
                                 (Some(x), Some(y)) => super::data::layout_detail(x, y),
