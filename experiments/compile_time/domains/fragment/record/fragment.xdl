@@ -1,0 +1,17 @@
+module fragment[WORD_BITS: pos = 32, BYTES: pos = 23](
+    in clk: clock, in rst: reset, in take: bit,
+    in beat: uint[$bits($ceil_div(BYTES, WORD_BITS / 8))], out complete: bit, out tail: bit
+) {
+    const WORD_BYTES = WORD_BITS / 8
+    const WHOLE = $floor_div(BYTES, WORD_BYTES)
+    const TOTAL = $ceil_div(BYTES, WORD_BYTES)
+    struct Marks { complete: bit, tail: bit }
+    sync rising(clk) reset high(rst) {
+        reg marks_q: uint[2] = 0
+        let flags = Marks(complete = beat < WHOLE, tail = beat == TOTAL - 1)
+
+        next marks_q = take ? pack(flags) : marks_q
+        drive complete = bit_at(marks_q, 1)
+        drive tail = bit_at(marks_q, 0)
+    }
+}

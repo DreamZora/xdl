@@ -1,0 +1,29 @@
+module fragment[WORD_BITS: pos = 32, BYTES: pos = 23,
+                const WORD_BYTES = WORD_BITS / 8,
+                const LAST = last_index(BYTES, WORD_BYTES),
+                const TOTAL = LAST + 1](
+    in clk: clock, in rst: reset, in take: bit,
+    in beat: uint[$uint_bits(TOTAL)], out complete: bit, out tail: bit
+) {
+    const fn last_index(n: pos, size: pos) -> nat {
+        let quotient = $floor_div(n, size)
+        return aligned(n, size) ? n / size - 1 : quotient
+    }
+    const fn aligned(n: nat, size: pos) -> bool {
+        return $floor_div(n, size) * size == n
+    }
+    sync rising(clk) reset high(rst) {
+        reg complete_q: bit = 0
+        reg tail_q: bit = 0
+
+        if aligned(BYTES, WORD_BYTES) {
+            let full = beat < TOTAL
+        } else {
+            let full = beat < LAST
+        }
+        next complete_q = take ? full : complete_q
+        next tail_q = take ? (beat == LAST) : tail_q
+        drive complete = complete_q
+        drive tail = tail_q
+    }
+}
