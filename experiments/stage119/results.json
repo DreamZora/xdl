@@ -1,0 +1,552 @@
+{
+  "1x1x1_1": {
+    "bank": {
+      "gates": {
+        "combinational": 7,
+        "depth": 5,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 7,
+        "depth": 5,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 6,
+        "depth": 4,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 6,
+        "depth": 4,
+        "flops": 2
+      }
+    },
+    "counts": {
+      "accepted_writes": 38,
+      "collisions": 9,
+      "held_reads": 77,
+      "invalid_reads": 30,
+      "invalid_writes": 39,
+      "reads": 43,
+      "reset": 13,
+      "uninitialized_output": 3
+    },
+    "cycles": 163,
+    "registers": {
+      "gates": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 9,
+        "depth": 3,
+        "flops": 2
+      }
+    }
+  },
+  "1x1x1_2": {
+    "bank": {
+      "gates": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 4
+      },
+      "rtlil": {
+        "combinational": 16,
+        "depth": 5,
+        "flops": 4
+      },
+      "sv": {
+        "combinational": 15,
+        "depth": 5,
+        "flops": 4
+      },
+      "v": {
+        "combinational": 15,
+        "depth": 5,
+        "flops": 4
+      }
+    },
+    "counts": {
+      "accepted_writes": 38,
+      "collisions": 9,
+      "held_reads": 77,
+      "invalid_reads": 30,
+      "invalid_writes": 39,
+      "reads": 43,
+      "reset": 13,
+      "uninitialized_output": 3
+    },
+    "cycles": 163,
+    "registers": {
+      "gates": {
+        "combinational": 10,
+        "depth": 5,
+        "flops": 2
+      },
+      "rtlil": {
+        "combinational": 10,
+        "depth": 5,
+        "flops": 2
+      },
+      "sv": {
+        "combinational": 10,
+        "depth": 5,
+        "flops": 2
+      },
+      "v": {
+        "combinational": 10,
+        "depth": 5,
+        "flops": 2
+      }
+    }
+  },
+  "2x3x3_1": {
+    "bank": {
+      "gates": {
+        "combinational": 39,
+        "depth": 5,
+        "flops": 15
+      },
+      "rtlil": {
+        "combinational": 42,
+        "depth": 5,
+        "flops": 15
+      },
+      "sv": {
+        "combinational": 42,
+        "depth": 5,
+        "flops": 15
+      },
+      "v": {
+        "combinational": 42,
+        "depth": 5,
+        "flops": 15
+      }
+    },
+    "counts": {
+      "accepted_writes": 1592,
+      "collisions": 402,
+      "held_reads": 2199,
+      "invalid_reads": 545,
+      "invalid_writes": 528,
+      "partial_collisions": 300,
+      "reads": 1662,
+      "reset": 15,
+      "uninitialized_output": 7
+    },
+    "cycles": 2218,
+    "registers": {
+      "gates": {
+        "combinational": 77,
+        "depth": 5,
+        "flops": 15
+      },
+      "rtlil": {
+        "combinational": 77,
+        "depth": 5,
+        "flops": 15
+      },
+      "sv": {
+        "combinational": 77,
+        "depth": 5,
+        "flops": 15
+      },
+      "v": {
+        "combinational": 77,
+        "depth": 5,
+        "flops": 15
+      }
+    }
+  },
+  "2x3x3_2": {
+    "bank": {
+      "gates": {
+        "combinational": 84,
+        "depth": 6,
+        "flops": 27
+      },
+      "rtlil": {
+        "combinational": 85,
+        "depth": 6,
+        "flops": 27
+      },
+      "sv": {
+        "combinational": 85,
+        "depth": 6,
+        "flops": 27
+      },
+      "v": {
+        "combinational": 85,
+        "depth": 6,
+        "flops": 27
+      }
+    },
+    "counts": {
+      "accepted_writes": 1592,
+      "collisions": 402,
+      "held_reads": 2199,
+      "invalid_reads": 545,
+      "invalid_writes": 528,
+      "partial_collisions": 300,
+      "reads": 1662,
+      "reset": 15,
+      "uninitialized_output": 7
+    },
+    "cycles": 2218,
+    "registers": {
+      "gates": {
+        "combinational": 86,
+        "depth": 8,
+        "flops": 15
+      },
+      "rtlil": {
+        "combinational": 86,
+        "depth": 8,
+        "flops": 15
+      },
+      "sv": {
+        "combinational": 86,
+        "depth": 8,
+        "flops": 15
+      },
+      "v": {
+        "combinational": 86,
+        "depth": 8,
+        "flops": 15
+      }
+    }
+  },
+  "2x8x4_1": {
+    "bank": {
+      "gates": {
+        "combinational": 96,
+        "depth": 4,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 96,
+        "depth": 4,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 96,
+        "depth": 4,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 96,
+        "depth": 4,
+        "flops": 48
+      }
+    },
+    "counts": {
+      "accepted_writes": 72,
+      "collisions": 19,
+      "held_reads": 153,
+      "partial_collisions": 18,
+      "reads": 159,
+      "reset": 15,
+      "uninitialized_output": 8
+    },
+    "cycles": 171,
+    "registers": {
+      "gates": {
+        "combinational": 220,
+        "depth": 6,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 220,
+        "depth": 6,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 220,
+        "depth": 6,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 220,
+        "depth": 6,
+        "flops": 48
+      }
+    }
+  },
+  "2x8x4_2": {
+    "bank": {
+      "gates": {
+        "combinational": 191,
+        "depth": 6,
+        "flops": 80
+      },
+      "rtlil": {
+        "combinational": 190,
+        "depth": 6,
+        "flops": 80
+      },
+      "sv": {
+        "combinational": 190,
+        "depth": 6,
+        "flops": 80
+      },
+      "v": {
+        "combinational": 190,
+        "depth": 6,
+        "flops": 80
+      }
+    },
+    "counts": {
+      "accepted_writes": 72,
+      "collisions": 19,
+      "held_reads": 153,
+      "partial_collisions": 18,
+      "reads": 159,
+      "reset": 15,
+      "uninitialized_output": 8
+    },
+    "cycles": 171,
+    "registers": {
+      "gates": {
+        "combinational": 252,
+        "depth": 9,
+        "flops": 48
+      },
+      "rtlil": {
+        "combinational": 252,
+        "depth": 9,
+        "flops": 48
+      },
+      "sv": {
+        "combinational": 252,
+        "depth": 9,
+        "flops": 48
+      },
+      "v": {
+        "combinational": 252,
+        "depth": 9,
+        "flops": 48
+      }
+    }
+  },
+  "3x5x7_1": {
+    "bank": {
+      "gates": {
+        "combinational": 163,
+        "depth": 6,
+        "flops": 50
+      },
+      "rtlil": {
+        "combinational": 171,
+        "depth": 6,
+        "flops": 50
+      },
+      "sv": {
+        "combinational": 171,
+        "depth": 6,
+        "flops": 50
+      },
+      "v": {
+        "combinational": 171,
+        "depth": 6,
+        "flops": 50
+      }
+    },
+    "counts": {
+      "accepted_writes": 86,
+      "collisions": 19,
+      "held_reads": 241,
+      "invalid_reads": 35,
+      "invalid_writes": 16,
+      "partial_collisions": 16,
+      "reads": 234,
+      "reset": 11,
+      "uninitialized_output": 11
+    },
+    "cycles": 181,
+    "registers": {
+      "gates": {
+        "combinational": 347,
+        "depth": 9,
+        "flops": 50
+      },
+      "rtlil": {
+        "combinational": 347,
+        "depth": 10,
+        "flops": 50
+      },
+      "sv": {
+        "combinational": 347,
+        "depth": 10,
+        "flops": 50
+      },
+      "v": {
+        "combinational": 347,
+        "depth": 10,
+        "flops": 50
+      }
+    }
+  },
+  "3x5x7_2": {
+    "bank": {
+      "gates": {
+        "combinational": 266,
+        "depth": 7,
+        "flops": 80
+      },
+      "rtlil": {
+        "combinational": 274,
+        "depth": 7,
+        "flops": 80
+      },
+      "sv": {
+        "combinational": 274,
+        "depth": 7,
+        "flops": 80
+      },
+      "v": {
+        "combinational": 274,
+        "depth": 7,
+        "flops": 80
+      }
+    },
+    "counts": {
+      "accepted_writes": 86,
+      "collisions": 19,
+      "held_reads": 241,
+      "invalid_reads": 35,
+      "invalid_writes": 16,
+      "partial_collisions": 16,
+      "reads": 234,
+      "reset": 11,
+      "uninitialized_output": 11
+    },
+    "cycles": 181,
+    "registers": {
+      "gates": {
+        "combinational": 382,
+        "depth": 12,
+        "flops": 50
+      },
+      "rtlil": {
+        "combinational": 382,
+        "depth": 13,
+        "flops": 50
+      },
+      "sv": {
+        "combinational": 382,
+        "depth": 13,
+        "flops": 50
+      },
+      "v": {
+        "combinational": 382,
+        "depth": 13,
+        "flops": 50
+      }
+    }
+  },
+  "cross_domain": "unsafe_clock.xdl:17:18: E_CDC:",
+  "dual_client": {
+    "costs": {
+      "gates": {
+        "combinational": 216,
+        "depth": 10,
+        "flops": 81
+      },
+      "rtlil": {
+        "combinational": 215,
+        "depth": 10,
+        "flops": 81
+      },
+      "sv": {
+        "combinational": 215,
+        "depth": 10,
+        "flops": 81
+      },
+      "v": {
+        "combinational": 215,
+        "depth": 10,
+        "flops": 81
+      }
+    },
+    "counts": {
+      "a": 93,
+      "b": 93,
+      "different": 88,
+      "same": 89
+    },
+    "cycles": 190
+  },
+  "edits": {
+    "invalid_policy": {
+      "column": 3,
+      "error": "E_CONSTRAINT",
+      "line": 9
+    },
+    "missing": {
+      "column": 8,
+      "error": "E_IMPORT",
+      "line": 1
+    },
+    "new": {
+      "events": 342,
+      "notices": [],
+      "rebuilt": 3,
+      "reused": 1
+    },
+    "old": {
+      "events": 342,
+      "notices": [],
+      "rebuilt": 3,
+      "reused": 0
+    },
+    "resize": {
+      "events": 362,
+      "notices": [],
+      "rebuilt": 3,
+      "reused": 0
+    },
+    "restored": {
+      "events": 342,
+      "notices": [],
+      "rebuilt": 3,
+      "reused": 0
+    },
+    "steady": {
+      "events": 342,
+      "notices": [],
+      "rebuilt": 0,
+      "reused": 3
+    },
+    "two_writes": {
+      "column": 15,
+      "error": "E_RAM",
+      "line": 10
+    },
+    "untested": {
+      "events": 342,
+      "notices": [
+        "N_UNVERIFIED_PARAMS"
+      ],
+      "rebuilt": 3,
+      "reused": 0
+    },
+    "zero_ports": {
+      "column": 13,
+      "error": "E_PARAM",
+      "line": 3
+    }
+  }
+}

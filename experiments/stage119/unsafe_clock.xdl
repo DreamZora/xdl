@@ -1,0 +1,20 @@
+import trial.memory
+
+// Incorrect: the write enable is sampled on another clock.
+module unsafe_clock(
+    in clk: clock, in other: clock, in rst: reset,
+    in request: bit @sender, out q: uint[16] @receiver
+) {
+    domain sender = rising(other) reset none
+    domain receiver = rising(clk) reset sync high(rst)
+    sync sender {
+        reg offer: bit
+        next offer = request
+    }
+    sync receiver {
+        inst table = memory.multi_read(
+            clk = clk, rst = rst, re = 3, raddr = 0,
+            we = offer, waddr = 0, wdata = 255, mask = 255)
+        drive q = table.q
+    }
+}

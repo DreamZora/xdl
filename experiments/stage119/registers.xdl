@@ -1,0 +1,54 @@
+// Same pin behavior for small tables. rst is data, not an array reset.
+// Keep one copy, and pay for a separate read mux on each port.
+module registers[R: pos = 2, W: pos = 8, D: pos = 4, POLICY: pos = 1,
+                 const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit @local,
+    in re: uint[R] @local, in raddr: uint[R * A] @local,
+    in we: bit @local, in waddr: uint[A] @local,
+    in wdata: uint[W] @local, in mask: uint[W] @local,
+    out q: uint[R * W] @local
+) where POLICY <= 2 {
+    domain local = rising(clk) reset none
+    sync local {
+        reg words: uint[D * W]
+        reg result: uint[R * W]
+        let one: bit = 1
+        let preserve = repeat(one, W) ^ mask
+        for j in D {
+            let prior[j] = slice(words, (j + 1) * W - 1, j * W)
+            let hit[j] = !rst & we & (waddr == j)
+            let merged[j] = (prior[j] & preserve) | (wdata & mask)
+            let updated[j] = hit[j] ? merged[j] : prior[j]
+            if j == 0 {
+                let joined[j] = updated[j]
+            } else {
+                let joined[j] = cat(updated[j], joined[j - 1])
+            }
+        }
+        for i in R {
+            let addr[i] = slice(raddr, (i + 1) * A - 1, i * A)
+            for j in D {
+                if POLICY == 1 {
+                    let lane[i][j] = addr[i] == j ? prior[j] : 0
+                } else {
+                    let lane[i][j] = addr[i] == j ? updated[j] : 0
+                }
+                if j == 0 {
+                    let found[i][j] = lane[i][j]
+                } else {
+                    let found[i][j] = lane[i][j] | found[i][j - 1]
+                }
+            }
+            let held[i] = slice(result, (i + 1) * W - 1, i * W)
+            let value[i] = bit_at(re, i) ? found[i][D - 1] : held[i]
+            if i == 0 {
+                let outwords[i] = value[i]
+            } else {
+                let outwords[i] = cat(value[i], outwords[i - 1])
+            }
+        }
+        next result = rst ? 0 : outwords[R - 1]
+        next words = joined[D - 1]
+        drive q = result
+    }
+}

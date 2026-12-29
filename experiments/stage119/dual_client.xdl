@@ -1,0 +1,25 @@
+import trial.memory
+
+// A single write issue slot, shared fairly. Request and payload must
+// remain stable until a non-reset edge with the corresponding grant.
+module dual_client(
+    in clk: clock, in rst: bit, in re: uint[2], in raddr: uint[4],
+    in requests: uint[2], in addresses: uint[4], in data: uint[16], in masks: uint[16],
+    out grant: uint[2], out q: uint[16]
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        let a = bit_at(requests, 0)
+        let b = bit_at(requests, 1)
+        let take_b = b & (!a | prefer_b)
+        let take_a = a & !take_b
+        inst table = memory.multi_read[R = 2, W = 8, D = 4, POLICY = 2](
+            clk = clk, rst = rst, re = re, raddr = raddr, we = a | b,
+            waddr = take_b ? slice(addresses, 3, 2) : slice(addresses, 1, 0),
+            wdata = take_b ? slice(data, 15, 8) : slice(data, 7, 0),
+            mask = take_b ? slice(masks, 15, 8) : slice(masks, 7, 0))
+        next prefer_b = take_a ? 1 : (take_b ? 0 : prefer_b)
+        drive grant = cat(take_b, take_a)
+        drive q = table.q
+    }
+}
