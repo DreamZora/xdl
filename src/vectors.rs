@@ -63,7 +63,13 @@ impl<'de, T: Pin> Deserialize<'de> for Pins<T> {
                 while let Some(name) = map.next_key::<String>()? {
                     let raw = map.next_value::<&RawValue>()?.get();
                     let value = if raw.bytes().all(|c| c.is_ascii_digit()) {
-                        T::from(raw.parse::<BigUint>().map_err(de::Error::custom)?)
+                        if raw.len() <= 19 {
+                            T::from(BigUint::from(
+                                raw.parse::<u64>().map_err(de::Error::custom)?,
+                            ))
+                        } else {
+                            T::from(raw.parse::<BigUint>().map_err(de::Error::custom)?)
+                        }
                     } else if let ("null", Some(unknown)) = (raw, T::UNKNOWN) {
                         unknown
                     } else {
