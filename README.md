@@ -160,7 +160,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## 生成 RTL 与网表
 
-在仓库根目录用 Rust 和 Cargo 构建。构建后，普通 XDL 工程的编译和解释仿真无需 Scala、Python 或外部仿真器。
+在仓库根目录用 Rust 和 Cargo 构建。编译、仿真、[工程管理和编辑器服务](docs/python-independence.md)都由同一个 `xdl` 提供，无需 Scala 或 Python。只有选择综合、形式求解或物理实现等外部流程时，才需提供对应的工具。
 
 以下命令使用当前源码构建的开发版。示例默认就是 50 MHz 输入、2 Hz 输出。
 
@@ -204,6 +204,8 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 报告显示 `register_bits: 25 -> 26 (+1)`。半周期从 12,500,000 拍变为 25,000,000 拍，`count` 从 24 位增到 25 位，`lit` 仍是 1 位。这是逻辑寄存器位数，实际器件占用要看综合与布局。
 
 用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比较两个工程，加 `--json` 供脚本读取。[多文件采样例](examples/sampling/README.md)把数组、载荷泛型、编译期列表和 `connect` 放在一起：只改一个叶模块，寄存器从 28 位减至 6 位，综合后的最长组合路径多一级。
+
+加 `--sim` 可以[比较同一组激励](docs/stage-128.md)。在写端口示例中，改错一处同宽接线，第 2 拍内部状态就变了，第 6 拍才真正写错，最后一次读回却相同。再加 [综合预算、等价或布线检查](docs/stage-136.md#同一次改动的五类证据)，就能分别查看功能和硬件代价。
 
 <a name="comparison"></a>
 
@@ -259,16 +261,21 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 
 这四份仲裁器实现中，XDL 用的 LUT4 最少，SpinalHDL 的估算频率最高。频率范围取自三个布局布线种子，只考虑同一时钟域内寄存器之间的建立时间。查看[开发版复评、P95 与原始数据](docs/hdl-review.md)和[六类电路的完整对照](docs/stage-94.md)。
 
+### 给两路数据都加上标签，哪里最容易漏改？
+
+[双钟记录器](experiments/stage136/README.md)把 8 位数据扩为带标签、错误和尾标的 16 位记录。四种实现都多了 56 位触发器。故意漏接一路尾标时，XDL 和 SpinalHDL 在生成 RTL 前报错，另外两份实现在回放时暴露差异。XDL 版本在 HX8K 上用了全部 8 个全局缓冲。详见[四份源码、故障注入、冷启动与热改参](docs/stage-136-compare.md)。
+
 ## 接下来做什么
 
-- **接入已有工程**：用[外部 RTL 核对](docs/stage-120.md)验证现有 IP；用[寄存器表](docs/stage-123.md)同步生成 XDL、C/C++ 和 Rust 接口。
+- **传递带类型的数据**：用 [`std.stream`](docs/stage-126.md) 串起仲裁、单槽、FIFO、流水和广播。运行[九拍示例](examples/std/README.md#一条命令两个接收端)观察两个接收端分别确认。
+- **接入已有工程**：用[外部 RTL 核对](docs/stage-133.md)验证现有 IP；用[寄存器表](docs/stage-131-regmap.md)同步生成 XDL、C/C++ 和 Rust 接口。
 - **处理补码**：用 [`sint[W]`](docs/stage-104.md) 让乘积传到比较和端口时保留符号。看[位置读出](examples/std/README.md#一个位置两路独立读取)怎样把同一个修正值分别交付给两个接收端。
-- **检查接线和时序行为**：用[来源检查](docs/stage-106.md)发现同宽错接，用[响应期限检查](docs/stage-109.md)重放反例。
+- **检查接线和时序行为**：用[来源检查](docs/stage-126-wiring.md)发现同宽错接，用[响应期限检查](docs/stage-127.md)重放反例。
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。
 - **按类型算位宽**：用[签名常量、`const fn` 和 `$packed_width`](docs/compile-time.md)给[记录补齐到整字节](examples/compile_time/frame.xdl)。
 - **检查接口与库**：看[具名采样帧](examples/sampling/typed/README.md)如何在编译时发现行列错接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核对公开签名。
-- **组工程**：用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 接入[厂商或自定义原语包](docs/stage-55.md)。这两类依赖都不会从源码旁自动加载。
-- **接入编辑器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划，用[源码映射](docs/rtl-readability.md)追踪生成的信号。
+- **组工程**：用 [`xdl project`](docs/stage-131-project.md) 构建测试。用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 指定[原语包](docs/stage-133-packages.md)，不从源码旁自动加载。
+- **接入编辑器或 AI**：用 [`xdl editor lsp`](docs/stage-136-editor.md) 比较未保存的硬件修改，用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划。
 - **查看实测**：[编译与仿真性能](docs/stage-111.md) · [三类整机复测](docs/stage-112-systems.md)。
 
 ## 版本与使用范围

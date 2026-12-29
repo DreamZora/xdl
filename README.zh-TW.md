@@ -160,7 +160,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## 產生 RTL 與網表
 
-在儲存庫根目錄用 Rust 和 Cargo 建置 `xdl`。建置完成後，編譯一般 XDL 專案或使用內建直譯器模擬，都不需要 Scala、Python 或外部模擬器。
+在儲存庫根目錄用 Rust 和 Cargo 建置。編譯、模擬、[專案管理和編輯器服務](docs/python-independence.md)都由同一個 `xdl` 提供，不需要 Scala 或 Python。選用合成、形式驗證或實體實作等外部流程時，才需要提供對應的工具。
 
 以下指令使用從目前原始碼建置的開發版。範例預設為 50 MHz 輸入、2 Hz 輸出。
 
@@ -204,6 +204,8 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 報告顯示 `register_bits: 25 -> 26 (+1)`。半週期從 12,500,000 拍變成 25,000,000 拍，`count` 從 24 位元增加到 25 位元，`lit` 仍是 1 位元。這是邏輯暫存器的位元數，實際資源用量要看合成與佈局。
 
 用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比較兩個專案，加上 `--json` 方便程式讀取。[多檔案取樣範例](examples/sampling/README.md)結合陣列、泛型資料、編譯期串列和 `connect`：只改一個子模組，暫存器從 28 位元減為 6 位元，合成後最長的組合路徑多一級。
+
+加上 `--sim` 就能[用同一組輸入比對行為](docs/stage-128.md)。在寫入埠範例中，接錯一條等寬訊號線，第 2 拍內部狀態就改變了，第 6 拍才真的寫錯，最後一次讀回的值卻相同。還能加上[合成預算、等價或繞線檢查](docs/stage-136.md#同一次改动的五类证据)，分別查看功能和硬體成本。
 
 <a name="comparison"></a>
 
@@ -259,16 +261,21 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 
 在這四份仲裁器實作中，XDL 用的 LUT4 最少，SpinalHDL 的估計頻率最高。頻率範圍取自三個佈局繞線種子，只考慮同一時脈域內暫存器之間的建立時間。詳見[開發版評估、P95 與原始資料](docs/hdl-review.md)及[六類電路的完整比較](docs/stage-94.md)。
 
+### 兩路資料都加上標籤，哪裡最容易漏改？
+
+[雙時脈記錄器](experiments/stage136/README.md)將 8 位元資料擴成含標籤、錯誤和結尾旗標的 16 位元記錄。四種實作都多了 56 個正反器位元。刻意漏接一路結尾旗標時，XDL 和 SpinalHDL 在產生 RTL 前就報錯，另外兩份實作在重播時才發現差異。XDL 版本用完了 HX8K 的 8 個全域緩衝器。詳見[四份原始碼、故障注入、冷啟動與暖機後的參數變更](docs/stage-136-compare.md)。
+
 ## 下一步
 
-- **整合既有專案**：用[外部 RTL 比對](docs/stage-120.md)驗證既有 IP；用[暫存器表](docs/stage-123.md)同步產生 XDL、C/C++ 與 Rust 介面。
+- **傳遞具型別的資料**：用 [`std.stream`](docs/stage-126.md) 串接仲裁、單槽、FIFO、管線和廣播。執行[九拍範例](examples/std/README.md#一条命令两个接收端)觀察兩個接收端各自確認。
+- **整合既有專案**：用[外部 RTL 比對](docs/stage-133.md)驗證既有 IP；用[暫存器表](docs/stage-131-regmap.md)同步產生 XDL、C/C++ 與 Rust 介面。
 - **處理二補數**：用 [`sint[W]`](docs/stage-104.md) 在乘積比較和連接埠之間保留符號。參考[位置讀取範例](examples/std/README.md#一个位置两路独立读取)，將同一個修正值分別交給兩個接收端。
-- **檢查接線與時序行為**：用[來源檢查](docs/stage-106.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-109.md)重播反例。
+- **檢查接線與時序行為**：用[來源檢查](docs/stage-126-wiring.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-127.md)重播反例。
 - **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
 - **依型別計算位元寬度**：用[參數列常數、`const fn` 和 `$packed_width`](docs/compile-time.md)將[記錄補齊到整數個位元組](examples/compile_time/frame.xdl)。
 - **檢查介面與函式庫**：看[具名取樣資料](examples/sampling/typed/README.md)如何在編譯時找出行列誤接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核對公開簽章。
-- **建立專案**：用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 載入[廠商或自訂的原語套件](docs/stage-55.md)。即使放在原始碼所在的目錄，這兩類相依項目也不會自動載入。
-- **整合編輯器或 AI**：用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果和模擬計畫，透過[原始碼對照表](docs/rtl-readability.md)追蹤產生的訊號。
+- **建立專案**：用 [`xdl project`](docs/stage-131-project.md) 建置與測試。用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 指定[原語套件](docs/stage-133-packages.md)，不會自動從原始碼所在的目錄載入。
+- **整合編輯器或 AI**：用 [`xdl editor lsp`](docs/stage-136-editor.md) 比對尚未儲存的硬體修改，用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果與模擬計畫。
 - **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [三類系統驗證](docs/stage-112-systems.md)。
 
 ## 版本與使用範圍

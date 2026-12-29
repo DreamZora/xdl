@@ -160,7 +160,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## Generate RTL and netlists
 
-Build from the repository root with Rust and Cargo. Once built, `xdl` can compile and simulate ordinary XDL designs without Scala, Python or an external simulator.
+Build from the repository root with Rust and Cargo. The same `xdl` binary provides compilation, simulation, [project management and editor support](docs/python-independence.md) without Scala or Python. Supply external tools only for the workflows you choose, such as synthesis, formal verification or place and route.
 
 These commands use the development build. The example defaults to a 50 MHz input and a 2 Hz output.
 
@@ -204,6 +204,8 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 The report shows `register_bits: 25 -> 26 (+1)`. A half-period now takes 25,000,000 cycles instead of 12,500,000. The counter grows from 24 bits to 25, while `lit` stays at one bit. These are logical register bits. Device utilization depends on synthesis and placement.
 
 Use [`xdl diff old.xdl new.xdl`](docs/stage-113.md) to compare two designs, or add `--json` for scripts. The [multi-file sampling example](examples/sampling/README.md) combines arrays, generic payloads, compile-time lists and `connect`. Changing one leaf cuts register bits from 28 to 6 at the cost of one extra logic level after synthesis.
+
+Add `--sim` to [compare behavior on the same inputs](docs/stage-128.md). In the write-port example, a swapped connection changes internal state in cycle 2 and corrupts a write in cycle 6. The final readback still matches. Add [synthesis budgets, equivalence or routing checks](docs/stage-136.md#同一次改动的五类证据) to compare hardware costs alongside behavior.
 
 <a name="comparison"></a>
 
@@ -259,16 +261,21 @@ The 9-bit implementations use similar resources on an iCE40 HX8K. A five-way arb
 
 Of these four arbiter implementations, XDL used the fewest LUT4s and SpinalHDL had the highest estimated clock frequency. The ranges span three place-and-route seeds and reflect only setup timing between registers in the same clock domain. See the [development build review, P95 and raw samples](docs/hdl-review.md) and [all six circuit comparisons](docs/stage-94.md).
 
+### What can go wrong when you add tags to two streams?
+
+The [dual-clock recorder](experiments/stage136/README.md) grows an 8-bit word into a 16-bit record with a tag, an error bit and a last bit. All four designs needed 56 more flip-flop bits. When we deliberately omitted one last bit, XDL and SpinalHDL caught it before RTL generation. The other two implementations showed the error during replay. The XDL design used all eight HX8K global buffers. See the [four designs, injected faults, cold builds and warm parameter changes](docs/stage-136-compare.md).
+
 ## Where to go next
 
-- **Integrate existing designs:** [Check external RTL](docs/stage-120.md) against its model or [generate XDL, C/C++ and Rust interfaces](docs/stage-123.md) from a register map.
+- **Pass typed data:** Connect an arbiter, a slot, a FIFO, a pipeline and a broadcaster with [`std.stream`](docs/stage-126.md). The [nine-cycle example](examples/std/README.md#一条命令两个接收端) shows two consumers acknowledging the same item independently.
+- **Integrate existing designs:** [Check external RTL](docs/stage-133.md) against its model or [generate XDL, C/C++ and Rust interfaces](docs/stage-131-regmap.md) from a register map.
 - **Work with signed values:** Use [`sint[W]`](docs/stage-104.md) to preserve signedness across products, comparisons and ports. The [position readout](examples/std/README.md#一个位置两路独立读取) delivers each corrected value to two independent readers.
-- **Check wiring and timing behavior:** [Trace signal sources](docs/stage-106.md) to catch swapped wires of the same width, or [check a response deadline](docs/stage-109.md) and replay a counterexample.
+- **Check wiring and timing behavior:** [Trace signal sources](docs/stage-126-wiring.md) to catch swapped wires of the same width, or [check a response deadline](docs/stage-127.md) and replay a counterexample.
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
 - **Size a packed record:** Use [derived constants, `const fn` and `$packed_width`](docs/compile-time.md) to [pad a record to a byte boundary](examples/compile_time/frame.xdl).
 - **Check interfaces and libraries:** See how [typed frames](examples/sampling/typed/README.md) catch transposed dimensions at compile time. Run [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) to check public signatures directly.
-- **Build a project:** Pass [source library](docs/logical-libraries.md) roots with `--library-root` and [vendor or custom primitive packages](docs/stage-55.md) with `--extension`. XDL does not automatically search beside your source files.
-- **Connect an editor or AI agent:** Reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作). Follow generated signals back to the design with [source maps](docs/rtl-readability.md).
+- **Build a project:** Run tests with [`xdl project`](docs/stage-131-project.md). Pass [source libraries](docs/logical-libraries.md) with `--library-root` and [primitive packages](docs/stage-133-packages.md) with `--extension`. XDL does not search beside source files automatically.
+- **Connect an editor or AI agent:** Inspect unsaved hardware changes with [`xdl editor lsp`](docs/stage-136-editor.md) or reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作).
 - **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [System tests](docs/stage-112-systems.md).
 
 ## Versions and access
