@@ -34,3 +34,13 @@ python3 -m experiments.integration.projects --out target/projects-new.json.gz
 ## 追查共享程序映射（实跑前登记）
 
 在同一文件系统取两份字节相同、inode 不同的 B 副本。主进程按长会话的前 25 步完成首轮修复，保持阻塞于标准输入，直到所有采样结束才关闭。依次记录独处、同 inode 对照进程完成同一轮、对照退出、另一 inode 对照完成同一轮、对照退出。每个对照均在单独工程目录执行。核对同一 PID、启动时间、描述符、RSS、请求、源码和逐步回复。每次读 `smaps` 和 `smaps_rollup`，按实际程序设备号及 inode 区分只读及可写映射，另看堆及所有映射的匿名页。期望仅同 inode 共存时，私有页降幅与程序只读映射转为共享的页数相同，PSS 下降，RSS、堆和匿名页不变。退出后应恢复，另一个 inode 应无影响。不据此回填原配对组缺失的分项。
+
+首条命令缺少 Rust 环境，尚未启动程序。补齐 PATH 后[首次采集](unclassified.json.gz)未分出程序映射。本机 Btrfs 子卷中，`stat` 与 `smaps` 可能显示不同设备号。保持进程间的设备号及 inode 比较不变，改按 `/proc/PID/exe` 的绝对路径归类映射，再完整采集一次。[正式记录](mappings.json)五次的私有页、私有脏页、PSS 和 RSS 均与首次采集相同。首次采集缺项，离线复核应拒绝。
+
+以下先离线复核，再在独立窗口用已构建的程序重新采集。需要读取本进程所启动子进程的 `syscall`、`smaps` 和 `smaps_rollup`。实跑使用逻辑 CPU 4～7。
+
+```sh
+python3 -m experiments.integration.projects.mappings
+taskset -c 4-7 python3 -m experiments.integration.projects.mappings \
+  --work target/projects-build --out target/projects-mappings.json
+```

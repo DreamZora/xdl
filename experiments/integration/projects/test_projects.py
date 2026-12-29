@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 
 from xdl_tools.project import digest
-from . import ARCHIVE, check_edits, check_joint, check_long, read, review
+from . import ARCHIVE, check_edits, check_joint, check_long, mappings, read, review
 
 
 class Projects(unittest.TestCase):
@@ -83,3 +83,32 @@ class Projects(unittest.TestCase):
         data["isolated"]["samples"][-1]["memory"]["start"] += 1
         with self.assertRaisesRegex(ValueError, "restarted session"):
             check_long(data, self.compiler)
+
+
+class Mappings(unittest.TestCase):
+    def setUp(self):
+        self.record = read(mappings.ARCHIVE)
+
+    def test_return_to_baseline(self):
+        result = mappings.review(self.record)
+        self.assertEqual(result["after_same"], result["copy"])
+        self.assertGreater(result["same"]["elf_shared"], result["alone"]["elf_shared"])
+
+    def test_wrong_file(self):
+        self.record["peers"]["copy"] = self.record["peers"]["same"]
+        with self.assertRaisesRegex(ValueError, "inode control"):
+            mappings.review(self.record)
+
+    def test_anonymous_charge_changed(self):
+        self.record["rows"]["same"]["groups"]["heap"]["Anonymous"] -= 4
+        with self.assertRaisesRegex(ValueError, "drop not explained"):
+            mappings.review(self.record)
+
+    def test_unclassified_sample(self):
+        old = read(mappings.ARCHIVE.with_name("unclassified.json.gz"))
+        with self.assertRaisesRegex(ValueError, "incomplete mapping groups"):
+            mappings.review(old)
+        for label, row in old["rows"].items():
+            current = self.record["rows"][label]
+            for key in ("private", "pss", "rss", "dirty"):
+                self.assertEqual(current["memory"][key], row["memory"][key])

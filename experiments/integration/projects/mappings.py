@@ -38,12 +38,14 @@ def sample(proc):
     ready(proc)
     root = Path(f"/proc/{proc.pid}")
     exe = inode(root / "exe")
+    # On this Btrfs subvolume smaps and stat use different device numbers.
+    path = os.readlink(root / "exe")
     groups = {}
     for line in (root / "smaps").read_text().splitlines():
         fields = line.split(None, 5)
         if "-" in fields[0]:
-            _, flags, _, dev, number, *name = fields
-            if [os.makedev(*(int(n, 16) for n in dev.split(":"))), int(number)] == exe:
+            _, flags, _, _, _, *name = fields
+            if name == [path]:
                 group = "elf_rw" if "w" in flags else "elf_ro"
             else:
                 group = "heap" if name == ["[heap]"] else "other"
@@ -92,6 +94,7 @@ def review(data):
         m, groups = row["memory"], row["groups"]
         require(row["exe"] == first["exe"] and all(m[k] == first["memory"][k]
                 for k in ("pid", "start", "fds", "rss")), "session changed")
+        require(set(groups) == {"elf_ro", "elf_rw", "heap", "other"}, "incomplete mapping groups")
         all_pages = Counter()
         for pages in groups.values():
             require(set(pages) == set(FIELDS) and pages["Rss"] == sum(pages[k] for k in FIELDS[3:]),
@@ -122,6 +125,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.work:
         require(not args.out.exists(), "choose a new file")
+        report = collect(args.work.resolve())
         with args.out.open("xb") as out:
-            out.write(encode(collect(args.work.resolve())))
+            out.write(encode(report))
     print(json.dumps(review(read(args.out)), indent=2))
