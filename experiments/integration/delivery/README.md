@@ -9,3 +9,24 @@
 3. 每条路径各按[独立复测](../../stage88repeat/README.md)最多三组完整双窗。只按环境选首个合格的整组，合格后停止，不按性能或方向重选。每窗一次 15 秒预检，逻辑 CPU 10 和 12 依次计时，监测线程对调，私有调度组仅约束本任务。记录全部预检及运行时监测。两窗均须一分钟负载严格低于 8、未见监测工具、预检本核与运行期同核线程占用严格低于 10%、每项每身份的累计调度等待占比严格低于 1%。第一组六轮与包含补充样本的全窗均须满足等待要求。保留所有窗口，不合格的单列共享主机观测。
 4. 原六轮为正式判据。三工程共 30 项，沿用原[配对、等效和停止线](../../stage88release/README.md#新测量的停止线)。四格式交付、原图、重排和仅旧追踪表要求加速，生成与截断查回退。双 RTL 交付、map 生成、原图和重排都要求等效。墙钟与 CPU 分算。六个 B/√(AR) 中第 2～5 小值均须严格位于 (0.95, 1.05) 才满足等效范围。各项同版噪声上限 1.10，沿用原中位比、两窗重复 P95 和独立峰值判据。
 5. 双 RTL 补充观测另报每窗全部 30 轮的配对比中位数、每身份 P50 和最近秩 P95、低于或等于 0.95 及高于或等于 1.05 的轮数。同版噪声、中位回退与重复 P95 越线也须单列并停止推荐。补充结果不能冲销原六轮、替代低干扰要求或抵消任一未定项。
+
+## 从仓库根运行
+
+使用 [Linux x86-64 原拓扑与核心调度](../../stage88repeat/README.md#从仓库根复测)、Python 3.14、原静态构建工具、GNU time 和[工程镜像工具](../../stage74/README.md)。先在空目录完成[双程序构建](../build.py)。准备步骤只读两棵源码与静态程序，用相对文件名重新生成所有工程输入，随后在 CPU 2 测独立峰值。两次正式计时彼此错开，并避开其他构建、回放和性能测试。
+
+```sh
+set -eu
+work=target/integration-delivery
+python3 -m experiments.integration.build target/integration
+taskset -c 2 python3 -m experiments.integration.delivery.prepare target/integration "$work"
+python3 -m experiments.integration.delivery "$work" map
+python3 -m experiments.integration.delivery "$work" netmap
+python3 -m experiments.integration.delivery.review "$work" --save
+```
+
+`series/路径/G-I.json.gz` 是第 G 组第 I 窗，含窗口内各进程和监测记录。每个工程的双 RTL 按六轮一个区段，依次保留原六轮和四次补充观测。调度等待分别对原六轮和全部三十轮求各项上界，环境取两者中更高的值。复核新目录时使用对应的 `controls.json.gz` 和 `series`，不要用其他构建或另一次运行的峰值替换。离线复核无需静态程序。
+
+```sh
+python3 -m experiments.integration.delivery.review
+python3 -m unittest discover -s experiments/integration/delivery -t .
+```
