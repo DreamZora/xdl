@@ -1,0 +1,11 @@
+// Never clock or reset this register. Apply exactly the requested unknown bit mask.
+module cold[W: pos = 5](
+    in clk: clock, in rst: bit, in data: uint[W], in mask: uint[W], out data_out: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg seed: uint[W] = 0
+        inst dut = scanline[W = W](data_in = data | (mask & seed))
+        next seed = seed
+        drive data_out = dut.data_out
+    }
+}

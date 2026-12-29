@@ -1,0 +1,7 @@
+import rewire.order
+
+// Preserve the upper three status bits; convert only the payload to network byte order.
+module frame[W: pos = 27](in data_in: uint[W], out data_out: uint[W]) where W >= 11 {
+    inst endian = order.reverse_groups[W = W - 3, G = 8](data_in = slice(data_in, W - 4, 0))
+    drive data_out = cat(slice(data_in, W - 1, W - 3), endian.data_out)
+}

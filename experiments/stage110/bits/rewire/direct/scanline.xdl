@@ -1,0 +1,5 @@
+module scanline[W: pos = 5](in data_in: uint[W], out data_out: uint[W]) where W == 5 {
+    let left_pair = cat(bit_at(data_in, 0), bit_at(data_in, 1))
+    let right_pair = cat(bit_at(data_in, 3), bit_at(data_in, 4))
+    drive data_out = cat(cat(left_pair, bit_at(data_in, 2)), right_pair)
+}

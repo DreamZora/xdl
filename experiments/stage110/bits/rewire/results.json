@@ -1,0 +1,100 @@
+{
+  "points": [
+    {
+      "top": "scanline",
+      "width": 5,
+      "direct": true,
+      "rows": 243,
+      "unknown": 211
+    },
+    {
+      "top": "scanline",
+      "width": 5,
+      "direct": false,
+      "rows": 243,
+      "unknown": 211
+    },
+    {
+      "top": "scanline",
+      "width": 1,
+      "direct": false,
+      "rows": 3,
+      "unknown": 1
+    },
+    {
+      "top": "scanline",
+      "width": 13,
+      "direct": false,
+      "rows": 30,
+      "unknown": 15
+    },
+    {
+      "top": "scanline",
+      "width": 65,
+      "direct": false,
+      "rows": 134,
+      "unknown": 67
+    },
+    {
+      "top": "scanline",
+      "width": 129,
+      "direct": false,
+      "rows": 262,
+      "unknown": 131
+    },
+    {
+      "top": "frame",
+      "width": 27,
+      "direct": true,
+      "rows": 58,
+      "unknown": 29
+    },
+    {
+      "top": "frame",
+      "width": 27,
+      "direct": false,
+      "rows": 58,
+      "unknown": 29
+    },
+    {
+      "top": "frame",
+      "width": 11,
+      "direct": false,
+      "rows": 26,
+      "unknown": 13
+    },
+    {
+      "top": "frame",
+      "width": 19,
+      "direct": false,
+      "rows": 42,
+      "unknown": 21
+    },
+    {
+      "top": "frame",
+      "width": 75,
+      "direct": false,
+      "rows": 154,
+      "unknown": 77
+    },
+    {
+      "top": "frame",
+      "width": 131,
+      "direct": false,
+      "rows": 266,
+      "unknown": 133
+    }
+  ],
+  "formats": [
+    "sv",
+    "v",
+    "rtlil",
+    "gates"
+  ],
+  "all_wiring_only": true,
+  "faults": {
+    "scanline": "scanline.xdl:6:29: E_MISMATCH: sample 2 phase=after signal=data_out expected=16 actual=1 inputs={\"data_in\":1} in scanline {\"W\": 5} (end column 37)",
+    "frame": "frame.xdl:6:22: E_MISMATCH: sample 2 phase=after signal=data_out expected=65536 actual=8388608 inputs={\"data_in\":1} in frame {\"W\": 27} (end column 25)",
+    "partial_byte": "E_DIV at frame.endian, reverse_groups.xdl:3:17"
+  }
+}

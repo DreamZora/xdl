@@ -1,0 +1,5 @@
+module frame[W: pos = 27](in data_in: uint[W], out data_out: uint[W]) where W == 27 {
+    let head = cat(slice(data_in, 26, 24), slice(data_in, 7, 0))
+    let tail = cat(slice(data_in, 15, 8), slice(data_in, 23, 16))
+    drive data_out = cat(head, tail)
+}

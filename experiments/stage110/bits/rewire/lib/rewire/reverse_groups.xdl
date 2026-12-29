@@ -1,0 +1,10 @@
+// G = 1 mirrors bits. G = 8 swaps whole bytes without reversing their bits.
+module reverse_groups[W: pos = 8, G: pos = 1](in data_in: uint[W], out data_out: uint[W]) {
+    const N = W / G
+    for i in N {
+        let group[i] = slice(data_in, (i + 1) * G - 1, i * G)
+        if i == 0 { let packed[i] = group[i] }
+        else { let packed[i] = cat(packed[i - 1], group[i]) }
+    }
+    drive data_out = packed[N - 1]
+}

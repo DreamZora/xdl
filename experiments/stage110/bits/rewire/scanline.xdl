@@ -1,0 +1,7 @@
+import rewire.order
+
+// Mirror a row of monochrome pixels.
+module scanline[W: pos = 5](in data_in: uint[W], out data_out: uint[W]) {
+    inst mirror = order.reverse_groups[W = W, G = 1](data_in = data_in)
+    drive data_out = mirror.data_out
+}
