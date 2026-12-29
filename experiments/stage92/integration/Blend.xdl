@@ -1,0 +1,26 @@
+import std.numeric as Numeric
+import std.bits as Bits
+import std.queues as Queues
+
+// Keep all combinational outputs visible while the pipeline is held.
+module Blend[W: pos = 10, F: pos = 3, N: pos = 2](
+    in clk: clock, in rst: bit, in advance: bit, in valid_in: bit,
+    in data_in: uint[W], in prior: uint[W - F + 1], in mask: uint[W - F + 1],
+    out rounded: uint[W - F + 1], out inexact: bit,
+    out merged: uint[W - F + 1], out changed: bit,
+    out valid_out: bit, out data_out: uint[W - F + 1]
+) where F < W {
+    const B = W - F + 1
+    sync rising(clk) reset high(rst) {
+        inst rnd = Numeric.XRoundEven[W = W, F = F](data_in = data_in)
+        inst mix = Bits.XMaskMerge[W = B](prior = prior, replacement = rnd.rounded, mask = mask)
+        inst pipe = Queues.XDelay[W = B, N = N](clk = clk, rst = rst, advance = advance,
+            valid_in = valid_in, data_in = mix.merged)
+        drive rounded = rnd.rounded
+        drive inexact = rnd.inexact
+        drive merged = mix.merged
+        drive changed = mix.changed
+        drive valid_out = pipe.valid_out
+        drive data_out = pipe.data_out
+    }
+}
