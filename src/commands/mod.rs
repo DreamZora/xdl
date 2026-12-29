@@ -22,4 +22,6 @@ macro_rules! commands {
 }
 
 commands! {
+    expand => "Expand a bounded XDL template and check its source map",
+    topology => "Locate generated lines or build an XDL layout from a table",
 }

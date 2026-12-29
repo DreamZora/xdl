@@ -1,0 +1,37 @@
+# Three 4-bit cells in the first row, two in the second; skip bit 0.
+[layout.window]
+signal = "pixels"
+lengths = [3, 2]
+width = 4
+offset = 1
+
+[index.column]
+signal = "col"
+bits = 2
+
+[[emit]]
+role = "interface"
+text = """
+module window(
+    in pixels: uint[21], in col: uint[2],
+    out valid: bit, out selected: uint[4], out transposed: uint[${width}]
+) {"""
+expr.width = {op = "bits", layout = "window"}
+
+[[emit]]
+role = "read"
+coordinate = [0]
+text = """
+    drive valid = ${valid}
+    drive selected = ${value}"""
+expr.valid = {op = "valid", index = "column", count = {layout = "window", row = 0}}
+expr.value = {op = "select", index = "column", items = {layout = "window", row = 0}, default = "0", indent = 8}
+
+[[emit]]
+role = "transpose"
+text = """
+    drive transposed = ${joined}
+}"""
+[emit.expr.joined]
+op = "pack"
+items = {layout = "window", coordinates = [[0,0], [1,0], [0,1], [1,1], [0,2]]}
