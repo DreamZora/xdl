@@ -89,12 +89,27 @@ impl Builder {
 
     fn ty(&self, ty: &syntax::Type) -> Result<Type> {
         Ok(match ty {
-            syntax::Type::Uint(expr) => {
+            syntax::Type::Uint(expr) | syntax::Type::Sint(expr) => {
                 let w = self.natural(expr)?;
                 let width = w.to_usize().filter(|n| *n > 0).ok_or_else(|| {
-                    Error::new(expr.at, "E_RANGE", format!("invalid uint width {w}"))
+                    Error::new(
+                        expr.at,
+                        "E_RANGE",
+                        format!(
+                            "invalid {} width {w}",
+                            if matches!(ty, syntax::Type::Sint(_)) {
+                                "sint"
+                            } else {
+                                "uint"
+                            }
+                        ),
+                    )
                 })?;
-                Type::Uint(width)
+                if matches!(ty, syntax::Type::Sint(_)) {
+                    expr::signed_width(width, 0, expr.at)?
+                } else {
+                    Type::Uint(width)
+                }
             }
             #[cfg(feature = "named-data")]
             syntax::Type::Named(name) => Type::Uint(self.layout(name)?.width),
@@ -399,8 +414,8 @@ impl Builder {
                         Some(self.node(init.at, ty, Op::Const(bits)))
                     }
                     (true, Some(init)) => {
-                        let value = self.natural(init)?;
-                        Some(self.fit(expr::Value::Natural(value, init.at), ty, init.at)?)
+                        let value = self.constant_bits(init, ty)?;
+                        Some(self.node(init.at, ty, Op::Const(value)))
                     }
                     (false, Some(init)) => {
                         return Err(Error::new(

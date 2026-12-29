@@ -43,6 +43,8 @@ struct Parser<'a> {
     tokens: &'a [Token<'a>],
     // Retain the start of the input for rename suggestions on the error path.
     all: &'a [Token<'a>],
+    // A type occurrence, never an identifier or indexed signal named sint.
+    signed_words: bool,
     // Header ports can refer to types declared later in the module. Only
     // build the lookahead index if a non-builtin type is actually parsed.
     #[cfg(feature = "named-data")]
@@ -63,6 +65,7 @@ impl<'a> Parser<'a> {
         Self {
             tokens,
             all: tokens,
+            signed_words: false,
             #[cfg(feature = "named-data")]
             type_names: Default::default(),
             #[cfg(feature = "named-data")]
@@ -281,6 +284,28 @@ impl<'a> Parser<'a> {
         if !self.here().text.is_empty() {
             return Err(self.expected("E_SYNTAX", "end of file"));
         }
+        // Old, unsigned-only modules may already define these functions.
+        // Migrating such a module must not silently shadow a bitcast.
+        if self.signed_words {
+            let check = |name: &Name| {
+                if matches!(name.text.as_str(), "as_uint" | "as_sint") {
+                    return Err(Error::new(name.at, "E_NAME",
+                        format!("{} conflicts with a signed conversion; rename this declaration and its callers before using sint", name.text)));
+                }
+                Ok(())
+            };
+            for f in &self.const_functions {
+                check(&f.name)?;
+            }
+            #[cfg(feature = "pure-functions")]
+            for f in &self.functions {
+                check(&f.name)?;
+            }
+            #[cfg(feature = "named-data")]
+            for t in &self.data {
+                check(&t.name)?;
+            }
+        }
         Ok(Module {
             #[cfg(feature = "named-data")]
             data: self.data,
@@ -416,9 +441,9 @@ impl<'a> Parser<'a> {
             return Ok(ty);
         }
         let choices = if allow_control {
-            "clock, reset, bit or uint[width]"
+            "clock, reset, bit, uint[width] or sint[width]"
         } else {
-            "bit or uint[width]"
+            "bit, uint[width] or sint[width]"
         };
         let error = self.expected("E_SYNTAX", choices);
         #[cfg(feature = "named-data")]
@@ -435,6 +460,7 @@ impl<'a> Parser<'a> {
         #[cfg(feature = "named-data")]
         if self.here().identifier()
             && !self.here().reserved()
+            && self.tokens[1].text != "["
             && self
                 .type_names
                 .get_or_init(|| {
@@ -448,13 +474,22 @@ impl<'a> Parser<'a> {
         {
             return Ok(Some((Type::Named(self.name()?), 0)));
         }
-        if !self.eat("uint") {
+        let signed = self.here().text == "sint" && self.tokens[1].text == "[";
+        if signed {
+            self.signed_words = true;
+            self.take();
+        } else if !self.eat("uint") {
             return Ok(None);
         }
         self.need("[")?;
         let (width, height) = self.expression(1, depth)?;
         self.need("]")?;
-        Ok(Some((Type::Uint(width), height)))
+        let ty = if signed {
+            Type::Sint(width)
+        } else {
+            Type::Uint(width)
+        };
+        Ok(Some((ty, height)))
     }
 
     fn domain(&mut self, name: Name, named: bool) -> Result<Domain> {
@@ -773,6 +808,16 @@ impl<'a> Parser<'a> {
             let (arg, h) = self.expression(8, depth)?;
             height = h + 1;
             ExprKind::Not(Box::new(arg))
+        } else if self.eat("-") {
+            let n = self.here();
+            if !decimal(n.text) {
+                return Err(self.expected("E_SYNTAX", "decimal digits after unary minus"));
+            }
+            if n.at.line == at.line {
+                at.end_column = n.at.end_column;
+            }
+            self.take();
+            ExprKind::Number(format!("-{}", n.text.replace('_', "")))
         } else if token.text.starts_with(|c: char| c.is_ascii_digit()) {
             if !decimal(token.text) {
                 return Err(Error::new(

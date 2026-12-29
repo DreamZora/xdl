@@ -87,10 +87,18 @@ impl Parser<'_> {
                 ));
             }
             self.need(":")?;
-            if !matches!(self.here().text, "bit" | "uint") {
-                return Err(self.expected("E_INTERFACE", "bit or uint[width]"));
+            if !matches!(self.here().text, "bit" | "uint" | "sint") {
+                return Err(self.expected("E_INTERFACE", "bit, uint[width] or sint[width]"));
             }
+            let location = self.here().at;
             let ty = self.ty(false)?;
+            if !matches!(ty, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
+                return Err(Error::new(
+                    location,
+                    "E_INTERFACE",
+                    "expected bit, uint[width] or sint[width]; unpack named fields explicitly",
+                ));
+            }
             fields.push(Port {
                 name: field,
                 input,

@@ -23,6 +23,7 @@ fn layout_detail(left: &Layout, right: &Layout) -> String {
         match (&field.nested, field.ty) {
             (Some(layout), _) => layout.name.clone(),
             (None, Type::Uint(w)) => format!("uint[{w}]"),
+            (None, Type::Sint(w)) => format!("sint[{w}]"),
             (None, Type::Bit) => "bit".into(),
             (None, Type::Clock) => "clock".into(),
             (None, Type::Reset) => "reset".into(),
@@ -298,6 +299,8 @@ impl Builder {
                 for (field, arg) in fields.iter().zip(arguments(layout, values, e.at)?) {
                     let value = if let Some(nested) = &field.nested {
                         self.packed_init(arg, nested)?
+                    } else if matches!(field.ty, Type::Sint(_)) {
+                        self.constant_bits(arg, field.ty)?
                     } else {
                         self.natural(arg)?
                     };
@@ -402,8 +405,12 @@ impl Builder {
                 .collect();
         }
         let mut id = pieces[0];
-        if self.design.nodes[id].ty == Type::Bit {
-            id = self.node(at, Type::Uint(1), Op::Slice { value: id, low: 0 });
+        if !matches!(self.design.nodes[id].ty, Type::Uint(_)) {
+            id = self.node(
+                at,
+                Type::Uint(layout.width),
+                Op::Slice { value: id, low: 0 },
+            );
         }
         Ok(Value::Packed(id, layout.clone()))
     }

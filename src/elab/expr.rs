@@ -1,4 +1,4 @@
-//! Naturals stay unsized until connected to hardware of a known type.
+//! Integer literals stay unsized until connected to hardware of a known type.
 use super::*;
 use crate::ir::{Bin, Node};
 use crate::syntax::ExprKind;
@@ -7,6 +7,7 @@ pub(super) enum Value {
     #[cfg(feature = "named-data")]
     Packed(Id, crate::ir::SharedLayout),
     Natural(BigUint, Span),
+    Negative(BigUint, Span),
     Hardware(Id),
 }
 
@@ -37,6 +38,26 @@ impl Builder {
         self.const_id(name).is_some()
             || syntax::constant_builtin(name)
             || (matches!(name, "bits" | "exact_div") && !self.callables.contains(name))
+    }
+
+    // Avoid duplicate subexpressions in recursive RTL printers. '$' cannot
+    // occur in identifiers from source. Preserve the call span and domain.
+    pub(super) fn word_wire(&mut self, label: &str, bind: Id, at: Span) -> Result<Id> {
+        let node = &self.design.nodes[bind];
+        if matches!(node.op, Op::Ref(_) | Op::Const(_)) {
+            return Ok(bind);
+        }
+        let ty = node.ty;
+        let text = format!("xdl${label}${}", self.design.signals.len());
+        self.signal(
+            &Name {
+                text: text.clone(),
+                at,
+            },
+            ty,
+            Role::Let { bind },
+        )?;
+        Ok(self.node(at, ty, Op::Ref(text)))
     }
 
     // The same constant operations are legal inside a data expression and
@@ -95,6 +116,8 @@ impl Builder {
                     self.natural(y)?,
                     at,
                 ),
+                ("as_sint" | "as_uint", [_]) => Err(Error::new(at, "E_CONST",
+                    format!("{name} converts a typed hardware word; use a representable integer constant here"))),
                 #[cfg(feature = "full-product")]
                 ("umul" | "smul", [_, _]) => Err(nonconstant()),
                 #[cfg(feature = "static-generate")]
@@ -108,16 +131,28 @@ impl Builder {
         }
     }
 
+    fn negative_magnitude(&self, raw: &str, at: Span) -> Result<BigUint> {
+        self.meter.step(at)?;
+        let n = constant::literal(&raw[1..], at)?;
+        self.meter.value(&n, at)?;
+        Ok(n)
+    }
+
+    pub(super) fn constant_bits(&self, e: &Expr, ty: Type) -> Result<BigUint> {
+        match &e.kind {
+            ExprKind::Number(raw) if raw.starts_with('-') => {
+                encode(self.negative_magnitude(raw, e.at)?, true, ty, e.at)
+            }
+            _ => encode(self.natural(e)?, false, ty, e.at),
+        }
+    }
+
     pub(super) fn fit(&mut self, v: Value, ty: Type, at: Span) -> Result<Id> {
         match v {
             #[cfg(feature = "named-data")]
             Value::Packed(_, layout) => Err(super::data::need_pack(at, &layout)),
-            Value::Natural(n, loc) if n.bits() > ty.width() as u64 => Err(Error::new(
-                loc,
-                "E_RANGE",
-                format!("{n} does not fit {ty:?}"),
-            )),
-            Value::Natural(n, loc) => Ok(self.node(loc, ty, Op::Const(n))),
+            Value::Natural(n, loc) => Ok(self.node(loc, ty, Op::Const(encode(n, false, ty, loc)?))),
+            Value::Negative(n, loc) => Ok(self.node(loc, ty, Op::Const(encode(n, true, ty, loc)?))),
             Value::Hardware(i) if self.design.nodes[i].ty == ty => Ok(i),
             Value::Hardware(i) => Err(Error::new(
                 at,
@@ -156,6 +191,9 @@ impl Builder {
     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
         let at = e.at;
         let id = match &e.kind {
+            ExprKind::Number(raw) if raw.starts_with('-') => {
+                return Ok(Value::Negative(self.negative_magnitude(raw, at)?, at));
+            }
             ExprKind::Number(_) | ExprKind::PackedWidth(_) => {
                 return Ok(Value::Natural(self.natural(e)?, at))
             }
@@ -220,11 +258,37 @@ impl Builder {
                         return Err(Error::new(
                             at,
                             "E_TYPE",
-                            "arithmetic requires uint operands",
+                            "arithmetic requires uint or sint operands",
                         ))
                     }
                     "+%" => (Bin::AddWrap, ty),
                     "-%" => (Bin::SubWrap, ty),
+                    "+&" if matches!(ty, Type::Sint(_)) => {
+                        let width = ty.width();
+                        let wide = signed_width(width, 1, at)?;
+                        // Both extensions use a shared wire for sign and data,
+                        // preventing exponential RTL in chains of wide additions.
+                        let mut extend = |id: Id| -> Result<Id> {
+                            let value =
+                                self.word_wire("signed_add", id, self.design.nodes[id].at)?;
+                            let sign = self.node(
+                                at,
+                                Type::Bit,
+                                Op::Slice {
+                                    value,
+                                    low: width - 1,
+                                },
+                            );
+                            Ok(self.node(at, wide, Op::Binary(Bin::Cat, sign, value)))
+                        };
+                        let a = extend(a)?;
+                        let b = extend(b)?;
+                        return Ok(Value::Hardware(self.node(
+                            at,
+                            wide,
+                            Op::Binary(Bin::AddWrap, a, b),
+                        )));
+                    }
                     "+&" => (Bin::AddWide, widen(ty.width(), 1, at)?),
                     "&" => (Bin::And, ty),
                     "|" => (Bin::Or, ty),
@@ -237,10 +301,66 @@ impl Builder {
                     ">=" => (Bin::Ge, Type::Bit),
                     _ => return Err(Error::new(at, "E_TYPE", format!("invalid operator {op}"))),
                 };
+                if let Type::Sint(width) = ty {
+                    if matches!(kind, Bin::Lt | Bin::Le | Bin::Gt | Bin::Ge) {
+                        return self
+                            .signed_order(at, kind, a, b, width)
+                            .map(Value::Hardware);
+                    }
+                }
                 self.node(at, result, Op::Binary(kind, a, b))
             }
         };
         Ok(Value::Hardware(id))
+    }
+
+    fn signed_order(&mut self, at: Span, op: Bin, a: Id, b: Id, width: usize) -> Result<Id> {
+        // Keep 0 < x and x > 0 on the same path for both area and unknown bits.
+        let zero = |i: Id| matches!(&self.design.nodes[i].op, Op::Const(n) if n.is_zero());
+        let (a, b, op) = if zero(a) {
+            let swapped = match op {
+                Bin::Lt => Bin::Gt,
+                Bin::Le => Bin::Ge,
+                Bin::Gt => Bin::Lt,
+                Bin::Ge => Bin::Le,
+                _ => unreachable!(),
+            };
+            (b, a, swapped)
+        } else {
+            (a, b, op)
+        };
+        if zero(b) {
+            let value = self.word_wire("signed_order", a, self.design.nodes[a].at)?;
+            let sign = self.node(
+                at,
+                Type::Bit,
+                Op::Slice {
+                    value,
+                    low: width - 1,
+                },
+            );
+            return Ok(match op {
+                Bin::Lt => sign,
+                Bin::Ge => self.node(at, Type::Bit, Op::Not(sign)),
+                Bin::Gt => {
+                    let positive_sign = self.node(at, Type::Bit, Op::Not(sign));
+                    let nonzero = self.node(at, Type::Bit, Op::Binary(Bin::Ne, value, b));
+                    self.node(at, Type::Bit, Op::Binary(Bin::And, positive_sign, nonzero))
+                }
+                Bin::Le => {
+                    let zero = self.node(at, Type::Bit, Op::Binary(Bin::Eq, value, b));
+                    self.node(at, Type::Bit, Op::Binary(Bin::Or, sign, zero))
+                }
+                _ => unreachable!(),
+            });
+        }
+        // Flipping the high bit maps signed order to unsigned order at
+        // the same width, including the most negative representable value.
+        let bits = Type::Uint(width);
+        let mask = self.node(at, bits, Op::Const(BigUint::from(1u8) << (width - 1)));
+        let a = self.node(at, bits, Op::Binary(Bin::Xor, a, mask));
+        let b = self.node(at, bits, Op::Binary(Bin::Xor, b, mask));
+        Ok(self.node(at, Type::Bit, Op::Binary(op, a, b)))
     }
 
     fn call(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
@@ -255,17 +375,35 @@ impl Builder {
             ("shl" | "shr" | "sar" | "repeat", [x, k]) => self.word_call(name, x, k, at)?,
             #[cfg(feature = "full-product")]
             ("umul" | "smul", [x, y]) => {
-                let mut operand = |v: &Expr| -> Result<(Id, usize)> {
+                let mut operand = |v: &Expr| -> Result<(Id, usize, bool)> {
                     let id = self.expr(v, None)?.node(v.at)?;
                     match self.design.nodes[id].ty {
-                        Type::Uint(w) => Ok((id, w)),
+                        Type::Uint(w) => Ok((id, w, false)),
+                        Type::Sint(w) if name == "smul" => Ok((id, w, true)),
+                        _ if name == "smul" => Err(Error::new(
+                            v.at,
+                            "E_TYPE",
+                            "smul needs two sint or two uint operands; bit is not a word",
+                        )),
                         _ => Err(Error::new(v.at, "E_TYPE", "product operands must be uint")),
                     }
                 };
-                let (a, aw) = operand(x)?;
-                let (b, bw) = operand(y)?;
+                let (a, aw, sa) = operand(x)?;
+                let (b, bw, sb) = operand(y)?;
+                if sa != sb {
+                    return Err(Error::new(
+                        y.at,
+                        "E_TYPE",
+                        "smul needs two sint or two uint operands; convert explicitly",
+                    ));
+                }
                 let op = if name == "smul" { Bin::SMul } else { Bin::UMul };
-                self.node(at, widen(aw, bw, at)?, Op::Binary(op, a, b))
+                let out = if sa {
+                    signed_width(aw, bw, at)?
+                } else {
+                    widen(aw, bw, at)?
+                };
+                self.node(at, out, Op::Binary(op, a, b))
             }
             #[cfg(feature = "static-generate")]
             (syntax::INDEXED, args) => return self.indexed_ref(at, args),
@@ -305,10 +443,62 @@ impl Builder {
             }
             #[cfg(feature = "pure-functions")]
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
+            ("as_sint" | "as_uint", [x]) => {
+                let value = self.expr(x, None)?.node(x.at)?;
+                let out = match (name, self.design.nodes[value].ty) {
+                    ("as_sint", Type::Uint(w)) => signed_width(w, 0, at)?,
+                    ("as_uint", Type::Sint(w)) => Type::Uint(w),
+                    _ => {
+                        return Err(Error::new(
+                            x.at,
+                            "E_TYPE",
+                            format!("{name} requires the opposite signedness"),
+                        ))
+                    }
+                };
+                self.node(at, out, Op::Slice { value, low: 0 })
+            }
             _ => return Err(invalid_call(at, name, args)),
         };
         Ok(Value::Hardware(id))
     }
+}
+
+fn encode(n: BigUint, negative: bool, ty: Type, at: Span) -> Result<BigUint> {
+    let w = ty.width();
+    let sign = matches!(ty, Type::Sint(_));
+    if negative {
+        if !sign {
+            return Err(Error::new(at, "E_TYPE", "a negative literal requires sint"));
+        }
+        if n.is_zero() {
+            return Ok(n);
+        }
+        let limit = BigUint::from(1u8) << (w - 1);
+        if n > limit {
+            return Err(Error::new(
+                at,
+                "E_RANGE",
+                format!("-{n} does not fit {ty:?}"),
+            ));
+        }
+        return Ok((limit << 1) - n);
+    }
+    if n.bits() > (w - usize::from(sign)) as u64 {
+        return Err(Error::new(
+            at,
+            "E_RANGE",
+            format!("{n} does not fit {ty:?}"),
+        ));
+    }
+    Ok(n)
+}
+
+pub(super) fn signed_width(a: usize, b: usize, at: Span) -> Result<Type> {
+    a.checked_add(b)
+        .filter(|w| *w <= 1 << 20)
+        .map(Type::Sint)
+        .ok_or_else(|| Error::new(at, "E_LIMIT", "sint exceeds 1048576 bits"))
 }
 
 pub(super) fn natural_operator(op: &str) -> bool {

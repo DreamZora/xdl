@@ -43,6 +43,13 @@ pub(crate) fn display(n: &BigUint) -> String {
 }
 
 pub(in crate::elab) fn literal(raw: &str, at: Span) -> Result<BigUint> {
+    if raw.starts_with('-') {
+        return Err(Error::new(
+            at,
+            "E_CONST",
+            "expected a compile-time natural number",
+        ));
+    }
     let digits = raw.trim_start_matches('0');
     // Avoid converting an unbounded decimal string before checking its size.
     if digits.len() > 315_653 {

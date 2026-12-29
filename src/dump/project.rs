@@ -51,7 +51,11 @@ impl Build {
             .map(|expr| json!({"text": expr.to_string(), "at": location(expr.at)}))
             .collect();
         let mut result = interface(design);
-        result["format"] = json!("xdl-signature-v1");
+        result["format"] = json!(if super::signed_words(design) {
+            "xdl-signature-v2"
+        } else {
+            "xdl-signature-v1"
+        });
         result["inputs"] = Value::Object(inputs);
         result["outputs"] = Value::Object(outputs);
         result["constraints"] = Value::Array(constraints);
@@ -70,7 +74,15 @@ impl Build {
             graph["signature"] = signature;
             definitions.insert(symbol.clone(), graph);
         }
-        let mut result = json!({"format": "xdl-project-v1", "top": self.top});
+        let signed = definitions
+            .values()
+            .any(|item| item["format"] == "xdl-ir-v2");
+        let format = if signed {
+            "xdl-project-v2"
+        } else {
+            "xdl-project-v1"
+        };
+        let mut result = json!({"format": format, "top": self.top});
         result["definitions"] = Value::Object(definitions);
         result
     }

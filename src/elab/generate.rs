@@ -166,7 +166,7 @@ impl Expansion<'_> {
         match &mut expr.kind {
             ExprKind::Number(s) => bytes = s.len(),
             ExprKind::PackedWidth(ty) => match ty.as_mut() {
-                syntax::Type::Uint(n) => self.substitute(n)?,
+                syntax::Type::Uint(n) | syntax::Type::Sint(n) => self.substitute(n)?,
                 #[cfg(feature = "named-data")]
                 syntax::Type::Named(t) => bytes = t.text.len(),
                 _ => (),
@@ -295,7 +295,7 @@ impl Expansion<'_> {
                 name
             }
             Binding::TypedLet(name, ty, e) => {
-                if let syntax::Type::Uint(width) = ty {
+                if let syntax::Type::Uint(width) | syntax::Type::Sint(width) = ty {
                     self.substitute(width)?;
                 }
                 self.substitute(e)?;

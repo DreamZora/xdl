@@ -169,7 +169,7 @@ pub(super) fn contract(
     binding: &Value,
     lang: &str,
 ) -> Result<Value, String> {
-    if block["format"] != "xdl-ir-v1"
+    if !matches!(block["format"].as_str(), Some("xdl-ir-v1" | "xdl-ir-v2"))
         || ["source", "module", "parameters", "at"]
             .iter()
             .any(|&k| block[k].is_null() || block[k] != mapping[k])
@@ -451,6 +451,13 @@ mod tests {
             )
         };
         check(REGISTER, &spec).unwrap();
+        // Physical bindings carry bit patterns; changing a data pin's
+        // interpretation must not change the enable, clock or reset contract.
+        let signed = REGISTER
+            .replace("data: bit", "data: sint[1]")
+            .replace("q: bit", "q: sint[1]")
+            .replace("stored: bit", "stored: sint[1]");
+        check(&signed, &spec).unwrap();
         let flipped = REGISTER.replace("enable ? data : stored", "enable ? stored : data");
         assert!(check(&flipped, &spec)
             .unwrap_err()

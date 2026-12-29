@@ -10,12 +10,13 @@ pub enum Type {
     Reset,
     Bit,
     Uint(usize),
+    Sint(usize),
 }
 
 impl Type {
     pub fn width(self) -> usize {
         match self {
-            Self::Uint(w) => w,
+            Self::Uint(w) | Self::Sint(w) => w,
             _ => 1,
         }
     }

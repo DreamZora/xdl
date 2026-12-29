@@ -161,9 +161,14 @@ impl<'a> Body<'a> {
             }
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 syntax::Type::Bit => (Literal(1u32.into()), Nat),
-                syntax::Type::Uint(w) => {
+                syntax::Type::Uint(w) | syntax::Type::Sint(w) => {
                     self.number(w)?;
-                    (Width, Nat)
+                    (
+                        Width {
+                            signed: matches!(ty.as_ref(), syntax::Type::Sint(_)),
+                        },
+                        Nat,
+                    )
                 }
                 _ => return Err(invalid()),
             },

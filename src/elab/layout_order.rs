@@ -34,7 +34,7 @@ mod named {
             ExprKind::Ref(name) => visit(name, e.at, false),
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 Ty::Named(t) => visit(&t.text, t.at, true),
-                Ty::Uint(width) => references(width, visit),
+                Ty::Uint(width) | Ty::Sint(width) => references(width, visit),
                 _ => {}
             },
             ExprKind::Call(_, args) => {
@@ -62,7 +62,7 @@ mod named {
             references(e, &mut |_, _, layout| found |= layout);
             found
         }
-        let width = |ty: &Ty| matches!(ty, Ty::Uint(w) if query(w));
+        let width = |ty: &Ty| matches!(ty, Ty::Uint(w) | Ty::Sint(w) if query(w));
         m.derived.iter().chain(&m.constants).any(|(_, e)| query(e))
             || m.constraints.iter().any(query)
             || m.ports.iter().any(|p| width(&p.ty))
@@ -121,7 +121,7 @@ mod named {
                     for (_, field) in &decl.fields {
                         match field {
                             Some(Ty::Named(n)) => reference(&n.text, n.at, false),
-                            Some(Ty::Uint(w)) => references(w, &mut reference),
+                            Some(Ty::Uint(w) | Ty::Sint(w)) => references(w, &mut reference),
                             _ => {}
                         }
                     }

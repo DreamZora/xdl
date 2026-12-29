@@ -27,7 +27,7 @@ fn type_hints_distinguish_unknown_names_and_qualified_references() {
         qualified.contains("R.Word") && qualified.contains("unqualified"),
         "{qualified}"
     );
-    for wrong in ["sint[3]", "", "R.", "R.0", "a.b.c"] {
+    for wrong in ["int[3]", "", "R.", "R.0", "a.b.c"] {
         let message = parse(&format!("module T(in a:{wrong}){{ }}"))
             .unwrap_err()
             .message;

@@ -64,6 +64,7 @@ pub enum Type {
     Named(Name),
     Bit,
     Uint(Expr),
+    Sint(Expr),
     Clock,
     Reset,
 }

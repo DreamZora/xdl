@@ -70,7 +70,8 @@ impl IoBudget {
         let pin = pin
             .filter(|s| {
                 (reset.is_some()
-                    || (control.is_none() && matches!(s.ty, Type::Bit | Type::Uint(_))))
+                    || (control.is_none()
+                        && matches!(s.ty, Type::Bit | Type::Uint(_) | Type::Sint(_))))
                     && matches!(
                         (&s.role, spec.input),
                         (Role::Input, true) | (Role::Output { .. }, false)

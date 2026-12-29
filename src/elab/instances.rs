@@ -11,6 +11,7 @@ impl fmt::Display for Expr {
             ExprKind::Number(s) | ExprKind::Ref(s) => f.write_str(s),
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 syntax::Type::Bit => f.write_str("$packed_width(bit)"),
+                syntax::Type::Sint(n) => write!(f, "$packed_width(sint[{n}])"),
                 syntax::Type::Uint(n) => write!(f, "$packed_width(uint[{n}])"),
                 #[cfg(feature = "named-data")]
                 syntax::Type::Named(t) => write!(f, "$packed_width({})", t.text),

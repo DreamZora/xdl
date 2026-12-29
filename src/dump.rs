@@ -28,6 +28,7 @@ fn label(ty: Type) -> String {
         Type::Clock => "clock".into(),
         Type::Reset => "reset".into(),
         Type::Uint(width) => format!("uint[{width}]"),
+        Type::Sint(width) => format!("sint[{width}]"),
     }
 }
 
@@ -214,6 +215,25 @@ fn signal_type(s: &Signal) -> Value {
     })
 }
 
+// Signed graphs must not be interpreted as unsigned v1 IR.
+fn signed_words(design: &Design) -> bool {
+    #[cfg(feature = "named-data")]
+    fn signed_layout(layout: &crate::ir::SharedLayout) -> bool {
+        match &layout.body {
+            crate::ir::LayoutBody::Enum(_) => false,
+            crate::ir::LayoutBody::Struct(fields) => fields.iter().any(|f| {
+                matches!(f.ty, Type::Sint(_)) || f.nested.as_ref().is_some_and(signed_layout)
+            }),
+        }
+    }
+    #[cfg(feature = "named-data")]
+    if design.layouts.values().any(signed_layout) {
+        return true;
+    }
+    design.signals.iter().any(|s| matches!(s.ty, Type::Sint(_)))
+        || design.nodes.iter().any(|n| matches!(n.ty, Type::Sint(_)))
+}
+
 pub fn dump(design: &Design) -> Value {
     let mut nodes: Vec<_> = design
         .nodes
@@ -310,7 +330,11 @@ pub fn dump(design: &Design) -> Value {
         signals.insert(s.name.clone(), record);
     }
     let mut result = interface(design);
-    result["format"] = json!("xdl-ir-v1");
+    result["format"] = json!(if signed_words(design) {
+        "xdl-ir-v2"
+    } else {
+        "xdl-ir-v1"
+    });
     result["at"] = location(design.at);
     result["variant"] = json!("next");
     if !design.instances.is_empty() {

@@ -45,7 +45,7 @@ enum Instruction {
     Arithmetic(Arithmetic),
     Compare(String),
     Bits,
-    Width,
+    Width { signed: bool },
     Not,
     Branch(usize),
     Jump(usize),
@@ -246,14 +246,18 @@ impl Program {
                     instances::compare(op, &left, &right).into()
                 }
                 Instruction::Bits => stack.pop().unwrap().bits().max(1).into(),
-                Instruction::Width => {
+                Instruction::Width { signed } => {
                     let w = stack.pop().unwrap();
-                    if w.is_zero() || w.to_usize().is_none() {
+                    let Some(width) = w.to_usize().filter(|&width| width > 0) else {
+                        let kind = if *signed { "sint" } else { "uint" };
                         return Err(Error::new(
                             *at,
                             "E_RANGE",
-                            "invalid uint width in $packed_width",
+                            format!("invalid {kind} width in $packed_width"),
                         ));
+                    };
+                    if *signed {
+                        expr::signed_width(width, 0, *at)?;
                     }
                     w
                 }

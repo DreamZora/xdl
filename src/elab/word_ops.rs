@@ -7,6 +7,40 @@ impl Builder {
     pub(super) fn word_call(&mut self, name: &str, x: &Expr, k: &Expr, at: Span) -> Result<Id> {
         let value = self.expr(x, None)?.node(x.at)?;
         let ty = self.design.nodes[value].ty;
+        if let Type::Sint(width) = ty {
+            if name == "shr" {
+                return Err(Error::new(
+                    x.at,
+                    "E_TYPE",
+                    "use sar for sint or explicitly convert to uint",
+                ));
+            }
+            let raw = self.node(at, Type::Uint(width), Op::Slice { value, low: 0 });
+            let bits = self.word_bits(name, raw, x.at, k, at)?;
+            if name == "repeat" {
+                return Ok(bits);
+            }
+            return Ok(self.node(
+                at,
+                ty,
+                Op::Slice {
+                    value: bits,
+                    low: 0,
+                },
+            ));
+        }
+        self.word_bits(name, value, x.at, k, at)
+    }
+
+    fn word_bits(
+        &mut self,
+        name: &str,
+        value: Id,
+        operand: Span,
+        k: &Expr,
+        at: Span,
+    ) -> Result<Id> {
+        let ty = self.design.nodes[value].ty;
         if name == "repeat" {
             let count = self
                 .natural(k)?
@@ -22,9 +56,16 @@ impl Builder {
             return self.copies(value, count, at);
         }
         let Type::Uint(width) = ty else {
-            return Err(Error::new(x.at, "E_TYPE", "shift data must be uint"));
+            return Err(Error::new(operand, "E_TYPE", "shift data must be uint"));
         };
         let distance = self.expr(k, None)?;
+        if matches!(distance, Value::Negative(..)) {
+            return Err(Error::new(
+                k.at,
+                "E_TYPE",
+                "shift distance must be a natural or uint",
+            ));
+        }
         if matches!(&distance, Value::Natural(n, _) if n.is_zero()) {
             return Ok(value);
         }
@@ -95,26 +136,6 @@ impl Builder {
         }
         Ok(current)
     }
-    // Avoid duplicate subexpressions in recursive RTL printers. '$' cannot
-    // occur in identifiers from source. Preserve the call span and domain.
-    fn word_wire(&mut self, label: &str, bind: Id, at: Span) -> Result<Id> {
-        let node = &self.design.nodes[bind];
-        if matches!(node.op, Op::Ref(_) | Op::Const(_)) {
-            return Ok(bind);
-        }
-        let ty = node.ty;
-        let text = format!("xdl${label}${}", self.design.signals.len());
-        self.signal(
-            &Name {
-                text: text.clone(),
-                at,
-            },
-            ty,
-            Role::Let { bind },
-        )?;
-        Ok(self.node(at, ty, Op::Ref(text)))
-    }
-
     // Every intermediate width is bounded by the checked result width.
     fn copies(&mut self, mut block: Id, mut count: usize, at: Span) -> Result<Id> {
         if count == 1 && self.design.nodes[block].ty == Type::Bit {

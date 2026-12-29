@@ -4,6 +4,8 @@ from itertools import product
 from math import prod
 import operator
 
+from ..ir import MODULE_FORMATS, PROJECT_FORMATS
+
 DEFAULT_LIMIT = 262144
 _BINARY = {
     "&": operator.and_, "|": operator.or_, "^": operator.xor,
@@ -46,10 +48,10 @@ class _Cone:
     """Follow combinational dependencies. Register references mean old values."""
 
     def __init__(self, graph, signal, signed):
-        if graph["format"] == "xdl-project-v1":
+        if graph["format"] in PROJECT_FORMATS:
             graph = graph["definitions"][graph["top"]]
-        if graph["format"] != "xdl-ir-v1":
-            raise ValueError("expected xdl-ir-v1 or xdl-project-v1")
+        if graph["format"] not in MODULE_FORMATS:
+            raise ValueError("expected checked XDL module or project IR (v1 or v2)")
         self.signals, self.nodes = graph["signals"], graph["nodes"]
         item = self.signals.get(signal, {})
         self.root = next((item[k] for k in ("bind", "drive", "next") if k in item), None)
@@ -62,6 +64,11 @@ class _Cone:
                          **_site(self.nodes[self.root]))
         self.sources = {}
         self.references = {}
+
+    def is_signed(self, item):
+        # --signed is an explicit interpretation of legacy uint data.
+        # New sint nodes carry their own arithmetic intent across bitcasts.
+        return item["type"].startswith("sint[") or (self.signed and item["type"] != "bit")
 
     def collect(self):
         pending, seen = [self.root], set()
@@ -91,7 +98,7 @@ class _Cone:
             raise ValueError(f"not an input or current register of this expression: {sorted(unused)}")
         domains = {}
         for name, src in sorted(self.sources.items()):
-            signed = self.signed and src["type"] != "bit" and name not in unsigned
+            signed = self.is_signed(src) and name not in unsigned
             full = _limits(src["width"], signed)
             span = _interval(name, assume[name], full) if name in assume else full
             domains[name] = dict(role=src["role"], bits=src["width"], signed=signed,
@@ -108,7 +115,7 @@ class _Cone:
             value, site = visit(i)
             node = self.nodes[i]
             bits = node["width"]
-            if value != _decode(value, bits, self.signed and node["type"] != "bit"):
+            if value != _decode(value, bits, self.is_signed(node)):
                 raise _Unknown("intermediate wrap", site)
             return value % (1 << bits)
 
@@ -120,7 +127,7 @@ class _Cone:
         def compute(n):
             op, args = n["op"], n["args"]
             bits = n["width"]
-            signed = self.signed and n["type"] != "bit"
+            signed = self.is_signed(n)
             if op == "ref":
                 name = n["signal"]
                 s = self.signals[name]
@@ -160,7 +167,7 @@ class _Cone:
         if numerator is None:
             return exact, site, None
         i = self.references[numerator]
-        return exact, site, _decode(raw(i), self.nodes[i]["width"], self.signed)
+        return exact, site, _decode(raw(i), self.nodes[i]["width"], self.is_signed(self.nodes[i]))
 
 
 def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
@@ -174,6 +181,7 @@ def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
     if type(limit) is not int or limit < 1:
         raise ValueError("expected positive enumeration limit")
     bits = cone.bits if bits is None else bits
+    signed = signed or cone.is_signed(cone.nodes[cone.root])
     target = _limits(bits, signed)
     if intentional_wrap and (bits != cone.bits or allowed is not None or round_even is not None):
         raise ValueError("intentional wrap requires actual width and no extra contract")
@@ -195,8 +203,10 @@ def check(graph, signal, *, bits=None, signed=False, unsigned=(), assume=None,
         numerator, shift = round_even
         if numerator not in cone.references or type(shift) is not int or not 1 <= shift <= 65536:
             raise ValueError("expected a referenced numerator and 1..65536 fractional bits")
-        if cone.signals[numerator]["type"] == "bit" or (signed and numerator in unsigned):
-            raise ValueError("numerator must be a uint with the result's interpretation")
+        operand = cone.signals[numerator]
+        if (operand["type"] == "bit" or cone.is_signed(operand) != signed
+                or (signed and numerator in unsigned)):
+            raise ValueError("numerator must be a word with the result's interpretation")
         scale = 1 << shift
         result["round_even"] = dict(numerator=numerator, fractional_bits=shift)
     if count > limit:
