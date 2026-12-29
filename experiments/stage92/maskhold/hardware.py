@@ -24,6 +24,8 @@ def bench(work, rows, width):
     inputs, outputs = ports(o.INPUTS), ports(o.OUTPUTS)
     vectors = [word(inputs, r["inputs"]) for r in rows]
     expected = [word(outputs, r[phase]) for r in rows for phase in ("before", "expect") if phase in r]
+    if work is None:
+        return expected
     (work/"inputs.hex").write_text("\n".join(vectors)+"\n")
     declarations = "\n".join(f"{kind} [{n-1}:0] {k};" for kind, ports in (
         ("reg", inputs), ("wire", outputs)) for k, n in ports.items())
@@ -64,7 +66,22 @@ def play(work, name, expected):
     actual = run.stdout.splitlines()
     check(len(actual) == len(expected), f"{name}: incomplete hardware observations")
     first = next((i for i, (a,b) in enumerate(zip(expected, actual)) if a != b), None)
-    return dict(samples=len(actual), sha256=o.sha(run.stdout.encode()), first=first)
+    result = dict(samples=len(actual), sha256=o.sha(run.stdout.encode()), first=first)
+    if first is not None:
+        result["actual"] = actual[first]
+    return result
+
+
+def check_fault(report, expected, fault, width):
+    n, phase, key, want, got = fault
+    index = 2*n - 2 - int(phase == "before")
+    ordered = list(o.OUTPUTS)
+    offset = sum(width if o.OUTPUTS[k] == o.W else o.OUTPUTS[k]
+                 for k in ordered[ordered.index(key)+1:])
+    actual = int(expected[index], 16) ^ ((want ^ got) << offset)
+    check(report["samples"] == len(expected) and report["first"] == index
+          and report["actual"] == format(actual, f"0{len(expected[index])}x"),
+          "wrong first corrupt output word")
 
 
 def cells(path, width, depth):
