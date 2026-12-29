@@ -193,17 +193,43 @@ Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycle
 
 ## Four HDLs: turnaround time and hardware cost
 
-### How long does it take to build and check 256 steps?
+### How long does a parameter change take?
 
-Each implementation of the same [fixed-point multiply–accumulate unit](experiments/stage94/README.md) emits SystemVerilog for a common Icarus testbench. These are median end-to-end times in milliseconds for the **9-bit, two-stage** configuration.
+When switching the [fixed-point multiply–accumulate unit](experiments/stage94/README.md) from 5 bits back to **9 bits and two stages**, a resident XDL session produced SystemVerilog (SV) in **0.206 ms** at the median. Including compilation and all 256 testbench steps in Icarus, the median was **8.696 ms** and the 95th percentile was **9.126 ms**.
 
-| Operation | XDL | Chisel | SpinalHDL | Veryl |
+The table shows the 9-bit results. Both times are medians. The total includes SV generation and all 256 checks.
+
+| Workflow | Language | SV ready (ms) | Total (ms) | Peak generation RSS (MiB) |
+| --- | --- | ---: | ---: | ---: |
+| Warm process | XDL | 0.206 | 8.696 | 5.73 |
+| Warm process | Chisel | 11.470 | 20.005 | 168.61 |
+| Warm process | SpinalHDL | 4.537 | 13.461 | 186.93 |
+| Fresh CLI | XDL | 1.505 | 9.843 | 5.79 |
+| Fresh CLI | Veryl | 7.082 | 15.233 | 24.08 |
+| Cold build | XDL | 1.744 | 10.547 | 5.71 |
+| Cold build | Chisel | 2592.908 | 2602.278 | 267.52 |
+| Cold build | SpinalHDL | 2460.082 | 2469.705 | 267.86 |
+| Cold build | Veryl | 7.617 | 16.580 | 24.02 |
+
+- [Parameter changes](docs/measurements/hdl-review/warm.csv) alternated between 5 and 9 bits, with 101 runs per configuration. Warm runs reused XDL’s `--session-v1` or precompiled Scala classes and a resident JVM. Chisel still invoked firtool each time. Veryl ran only as a fresh CLI, so compare it with XDL in that group.
+- [Cold builds](docs/measurements/hdl-review/edits.csv) started fresh processes for 7 runs, recompiling Scala into an empty class directory each time.
+- **Memory** is the highest peak RSS of any generation process, excluding the simulator. Resident processes report their high-water mark since launch.
+
+<details>
+<summary>Source edits, error diagnostics and recovery</summary>
+
+Each edit ran 7 times under the same cold-build conditions. The error case stops at the first diagnostic naming the missing variable. The other timings include all 256 testbench steps.
+
+| Edit (median ms) | XDL | Chisel | SpinalHDL | Veryl |
 | --- | ---: | ---: | ---: | ---: |
-| Cold start: full build from source | 10.547 | 2602.278 | 2469.705 | 16.580 |
-| Warm: change parameters in a resident process | 8.696 | 20.005 | 13.461 | — |
-| Control: change parameters with a fresh CLI | 9.843 | — | — | 15.233 |
+| Swap the operands | 10.520 | 2657.070 | 2540.503 | 15.675 |
+| Rename a port | 10.521 | 2600.978 | 2518.398 | 15.952 |
+| First undefined-name diagnostic | 3.288 | 1241.710 | 1188.292 | 7.867 |
+| Recheck after the fix | 10.776 | 2583.598 | 2493.971 | 16.842 |
 
-Each of the 7 cold runs recompiles Scala from source. Parameter changes alternate between 5 and 9 bits, with 101 runs per configuration. Warm runs reuse XDL’s `--session-v1` or a resident JVM. Chisel still invokes firtool. Veryl starts a new CLI each time, so compare it with XDL in the last row. A dash means that path was not measured.
+</details>
+
+[Test setup and method](docs/hdl-review.md#复测环境): two fixed physical cores, XDL `02b79c42`, Chisel 7.17.0, SpinalHDL 1.15.1 and Veryl 0.23.0.
 
 ### What about the hardware?
 
