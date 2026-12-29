@@ -1,0 +1,511 @@
+{
+  "archives": {
+    "xdl-1.0.0-linux-x86_64-materials.tar.gz": "5788466f074b8a090d078ad95e05069fb35c155f696e38e628e57708a22abb46",
+    "xdl-1.0.0-linux-x86_64.tar.gz": "56d37aead98eb689a57c6aabadf69b443b2d4867350324d46d7e77f2479270d8"
+  },
+  "channel": "stable",
+  "checks": {
+    "aliases": {
+      "data": 5,
+      "functions": 8,
+      "generate": 10,
+      "interfaces": 7,
+      "local-types": 8,
+      "native": 1,
+      "product": 3,
+      "reset-budgets": 7,
+      "word-ops": 4
+    },
+    "edits": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "isolation": 35,
+    "language": [
+      "arithmetic",
+      "compat",
+      "edits",
+      "errors",
+      "memory",
+      "multiclock",
+      "names",
+      "public",
+      "ranges",
+      "source_map",
+      "widths"
+    ],
+    "library": {
+      "stable": {
+        "std.flow.XStored": [
+          {
+            "W": 1
+          },
+          {
+            "W": 2
+          },
+          {
+            "W": 3
+          },
+          {
+            "W": 4
+          },
+          {
+            "W": 5
+          },
+          {
+            "W": 6
+          },
+          {
+            "W": 7
+          },
+          {
+            "W": 8
+          },
+          {
+            "W": 9
+          },
+          {
+            "W": 10
+          },
+          {
+            "W": 11
+          },
+          {
+            "W": 12
+          },
+          {
+            "W": 13
+          },
+          {
+            "W": 14
+          },
+          {
+            "W": 15
+          },
+          {
+            "W": 16
+          }
+        ],
+        "std.numeric.XExtend": [
+          {
+            "E": 3,
+            "W": 8
+          },
+          {
+            "E": 3,
+            "W": 16
+          }
+        ],
+        "std.numeric.XNarrow": [
+          {
+            "N": 8,
+            "W": 9
+          },
+          {
+            "N": 8,
+            "W": 13
+          }
+        ]
+      },
+      "trial": 42
+    },
+    "migration": {
+      "checked_per_engine": 74496,
+      "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+      "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+      "lsp_cases": 12,
+      "phases": 4,
+      "signatures": 45
+    },
+    "mismatch": 4,
+    "performance": {
+      "delivery": {
+        "n4b": {
+          "peak_kib": 315704,
+          "wall_ns": 1764832050
+        },
+        "r6c": {
+          "peak_kib": 107064,
+          "wall_ns": 561239135
+        },
+        "r8": {
+          "peak_kib": 126264,
+          "wall_ns": 657394994
+        }
+      },
+      "diagnostic_processes": 3672,
+      "edits": {
+        "10.n4b": {
+          "flags": [],
+          "p95": [],
+          "peak": false,
+          "requests": 3369
+        },
+        "10.r6c": {
+          "flags": [],
+          "p95": [],
+          "peak": false,
+          "requests": 3369
+        },
+        "12.n4b": {
+          "flags": [],
+          "p95": [],
+          "peak": false,
+          "requests": 3369
+        },
+        "12.r6c": {
+          "flags": [],
+          "p95": [],
+          "peak": false,
+          "requests": 3369
+        }
+      },
+      "engines": 229,
+      "mixed": {
+        "not_faster": [
+          [
+            "10",
+            "event",
+            "long",
+            "wall"
+          ],
+          [
+            "10",
+            "event",
+            "long",
+            "cpu"
+          ],
+          [
+            "10",
+            "event",
+            "again",
+            "wall"
+          ],
+          [
+            "10",
+            "event",
+            "again",
+            "cpu"
+          ],
+          [
+            "10",
+            "held",
+            "long",
+            "wall"
+          ],
+          [
+            "10",
+            "held",
+            "long",
+            "cpu"
+          ],
+          [
+            "10",
+            "held",
+            "again",
+            "wall"
+          ],
+          [
+            "10",
+            "held",
+            "again",
+            "cpu"
+          ],
+          [
+            "10",
+            "mixed",
+            "long",
+            "wall"
+          ],
+          [
+            "10",
+            "mixed",
+            "long",
+            "cpu"
+          ],
+          [
+            "10",
+            "mixed",
+            "again",
+            "wall"
+          ],
+          [
+            "10",
+            "mixed",
+            "again",
+            "cpu"
+          ],
+          [
+            "12",
+            "event",
+            "long",
+            "wall"
+          ],
+          [
+            "12",
+            "event",
+            "long",
+            "cpu"
+          ],
+          [
+            "12",
+            "event",
+            "again",
+            "wall"
+          ],
+          [
+            "12",
+            "event",
+            "again",
+            "cpu"
+          ],
+          [
+            "12",
+            "held",
+            "long",
+            "wall"
+          ],
+          [
+            "12",
+            "held",
+            "long",
+            "cpu"
+          ],
+          [
+            "12",
+            "held",
+            "again",
+            "wall"
+          ],
+          [
+            "12",
+            "held",
+            "again",
+            "cpu"
+          ],
+          [
+            "12",
+            "mixed",
+            "long",
+            "wall"
+          ],
+          [
+            "12",
+            "mixed",
+            "long",
+            "cpu"
+          ],
+          [
+            "12",
+            "mixed",
+            "again",
+            "wall"
+          ],
+          [
+            "12",
+            "mixed",
+            "again",
+            "cpu"
+          ]
+        ],
+        "observations": 88381368,
+        "p95_or_peak": [
+          [
+            "10",
+            "alu",
+            "cold",
+            "tail"
+          ],
+          [
+            "10",
+            "event",
+            "reuse",
+            "tail"
+          ],
+          [
+            "10",
+            "mixed",
+            "reuse",
+            "tail"
+          ],
+          [
+            "12",
+            "pipe",
+            "source",
+            "tail"
+          ],
+          [
+            "12",
+            "pipe",
+            "cold",
+            "tail"
+          ],
+          [
+            "12",
+            "alu",
+            "cold",
+            "tail"
+          ],
+          [
+            "12",
+            "event",
+            "source",
+            "tail"
+          ]
+        ],
+        "repeated": [
+          [
+            "alu",
+            "cold",
+            "tail"
+          ],
+          [
+            "event",
+            "again",
+            "cpu"
+          ],
+          [
+            "event",
+            "again",
+            "wall"
+          ],
+          [
+            "held",
+            "again",
+            "cpu"
+          ]
+        ],
+        "requests": 21420,
+        "slower": [
+          [
+            "10",
+            "event",
+            "again",
+            "wall"
+          ],
+          [
+            "10",
+            "event",
+            "again",
+            "cpu"
+          ],
+          [
+            "10",
+            "held",
+            "again",
+            "wall"
+          ],
+          [
+            "10",
+            "held",
+            "again",
+            "cpu"
+          ],
+          [
+            "12",
+            "event",
+            "again",
+            "wall"
+          ],
+          [
+            "12",
+            "event",
+            "again",
+            "cpu"
+          ],
+          [
+            "12",
+            "held",
+            "long",
+            "wall"
+          ],
+          [
+            "12",
+            "held",
+            "long",
+            "cpu"
+          ],
+          [
+            "12",
+            "held",
+            "again",
+            "cpu"
+          ]
+        ]
+      }
+    },
+    "python": {
+      "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+      "groups": [
+        572,
+        537,
+        569,
+        563,
+        544,
+        506
+      ],
+      "module_list_sha256": "b18b16a2f40c174204c8a44df6308b38f6693ecd491766c73e8982072e5f3b24",
+      "modules": 793,
+      "passed": 3291
+    },
+    "rust": {
+      "combined": 528,
+      "default": 509,
+      "forward": 509,
+      "jit": 528,
+      "legacy": 465,
+      "word": 509
+    },
+    "systems": {
+      "layers": [
+        "mcu",
+        "npu",
+        "fpga",
+        "scale",
+        "projects",
+        "stream"
+      ],
+      "reports": 11
+    },
+    "timing_and_memory": [
+      "timing/stage69",
+      "timing/stage69multi",
+      "forward",
+      "banked"
+    ],
+    "tools": {
+      "lsp": 22,
+      "reports": [
+        "clocks",
+        "debug",
+        "hx1k",
+        "mapped",
+        "project",
+        "routed",
+        "workspace"
+      ]
+    }
+  },
+  "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+  "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+  "platform": "x86_64-unknown-linux-gnu",
+  "receipts": {
+    "experiments/release/acceptance.json.gz": "f7292d22e81137a62b0ff55e796da6d270cda3930b120127504cfc023ddbc220",
+    "experiments/release/build.json": "32f1007f002c625098e635963c56757dd3499a036e7e576d1b0c1a9754b68733",
+    "experiments/release/matrix.json": "b993e8b2a00833a5c3c9bf1ad5bacffdda753f0ec83a610af519de0565efc6f4",
+    "experiments/release_bom/receipt.json": "ddae6c8e17e26b5c441b58f2fd0d04af5122a82bae9ad8b4de129e6412cb0c5e",
+    "experiments/release_migration/results.json": "5c45feab99494f518980d6c6852494623e579bb9e61b1fb3f172833e42553757",
+    "experiments/release_perf/results/cold.json.gz": "24f5a42d9a3898c014e84a0597e0762c433d48752e5572675b31db1dda310ff2",
+    "experiments/release_perf/results/manifest.json": "9684a8a9c1d687c708fee7471a51e194fbefaa5c1a3143ad3cf78c4504184279",
+    "experiments/release_std/first-timeout.json": "40496253bf683d4e9d101dbd43acf500c07a3ee9cb3e69b1e4b0cc2cd44a3d76",
+    "experiments/release_std/results.json": "0cab65a8b390bd238a8ab11b8199ac5d4b38afeb1be127c2d198e01fa1e5ccda",
+    "experiments/release_std/timeout.json": "99928f7dce392e9578920314cee120546cf89a5c3fb1e744daf27ec20d87d279",
+    "experiments/release_systems/first-attempt.json": "c2eefb106302115f2e4e27bb2331e12804f067c49df3485747efff782ea2d037",
+    "experiments/release_systems/results/summary.json": "59f6483c732e359dd080696710106fcbb0c7efbab5642d24b2576f692ef2415b",
+    "experiments/release_tools/results.json": "8f7cccfd6118f0fbf22c70365d43c035148620d6763eb4809579ff8420ca5815",
+    "experiments/release_tools/timeout.json": "c27fcba388b31667201c6dfffefb1b8c92f3e336fc63a4ab55c545679067322f"
+  },
+  "version": "1.0.0"
+}

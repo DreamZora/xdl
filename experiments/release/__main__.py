@@ -6,6 +6,7 @@ from .. import release_migration as migration
 from .. import release_tools as tools
 from ..release_bom import PACKAGE as MATERIALS, review as materials
 from ..release_perf import report as perf
+from ..release_perf.diagnose import diagnose
 from ..release_std import archive as library
 from ..release_systems import archive as systems
 from ..stage72 import digest, encode, require, verify
@@ -60,8 +61,13 @@ def audit_release():
     require(summary == read(folder / "summary.json"), "system evidence")
     checks["systems"] = dict(layers=list(systems.LAYERS), reports=len(summary["reports"]))
     timings = perf.review(perf.HERE / "results")
+    cold_path = perf.HERE / "results/cold.json.gz"
+    cold = read(cold_path)
+    diagnose(cold)
     keys = ("requests", "observations", "p95_or_peak", "slower", "repeated", "not_faster")
     checks["performance"] = dict(engines=timings["engine_replies"],
+                                 delivery=timings["delivery"],
+                                 diagnostic_processes=len(cold["rows"]),
                                  mixed={k: timings["mixed"][k] for k in keys},
                                  edits={k: {n: v[n] for n in ("flags", "p95", "peak", "requests")}
                                         for k, v in timings["edits"].items()})
@@ -72,7 +78,7 @@ def audit_release():
                 library.HERE / "first-timeout.json", library.HERE / "timeout.json",
                 systems.HERE / "first-attempt.json", tools.HERE / "timeout.json",
                 migration.HERE / "results.json", tools.HERE / "results.json", folder / "summary.json",
-                perf.HERE / "results/manifest.json", materials.HERE / "receipt.json"]
+                perf.HERE / "results/manifest.json", cold_path, materials.HERE / "receipt.json"]
     return dict(version=meta["version"], commit=meta["commit"], channel=meta["channel"],
                 platform="x86_64-unknown-linux-gnu", compiler=sha, checks=checks,
                 archives={KIT: meta["sha256"], MATERIALS: companion["archive"]},
