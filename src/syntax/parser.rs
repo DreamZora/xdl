@@ -159,13 +159,21 @@ impl<'a> Parser<'a> {
     fn module(mut self) -> Result<Module> {
         let (name, _) = self.module_header()?;
         let mut params = vec![];
+        let mut derived = vec![];
         if self.eat("[") {
             loop {
+                let is_const = self.eat("const");
+                if !is_const && !derived.is_empty() {
+                    return Err(self.expected("E_SYNTAX", "const after a derived constant"));
+                }
                 let param = self.name()?;
-                self.need(":")?;
-                self.need("pos")?;
+                if !is_const {
+                    self.need(":")?;
+                    self.need("pos")?;
+                }
                 self.need("=")?;
-                params.push((param, self.expr()?));
+                let entries = if is_const { &mut derived } else { &mut params };
+                entries.push((param, self.expr()?));
                 if !self.eat(",") {
                     break;
                 }
@@ -277,6 +285,7 @@ impl<'a> Parser<'a> {
             data: self.data,
             name,
             params,
+            derived,
             ports,
             #[cfg(feature = "interfaces")]
             interface_pins,
@@ -768,7 +777,9 @@ impl<'a> Parser<'a> {
             // such as the generated-index marker are not source functions.
             if token.text.starts_with('$') {
                 if !super::constant_builtin(token.text) {
-                    return Err(self.expected("E_CALL", "$bits, $floor_div or $ceil_div"));
+                    return Err(
+                        self.expected("E_CALL", "$uint_bits, $bits, $floor_div or $ceil_div")
+                    );
                 }
                 if self.tokens[1].text != "(" {
                     return Err(self.expected("E_SYNTAX", "a compile-time function call"));

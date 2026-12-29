@@ -8,7 +8,7 @@ pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
 pub(crate) fn constant_builtin(name: &str) -> bool {
-    matches!(name, "$bits" | "$floor_div" | "$ceil_div")
+    matches!(name, "$uint_bits" | "$bits" | "$floor_div" | "$ceil_div")
 }
 
 #[derive(Debug, Clone)]
@@ -288,6 +288,8 @@ pub struct Module {
     pub data: Vec<DataDecl>,
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
+    /// Private, non-overridable constants following the public parameters.
+    pub derived: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,
     #[cfg(feature = "interfaces")]
     pub interface_pins: std::collections::BTreeMap<String, crate::ir::InterfacePin>,
