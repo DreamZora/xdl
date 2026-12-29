@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
+from ..notices import parameter_notices
 from .manifest import ProjectError, digest, encoded, resolve
 
 EMITS = ("ir", "signature", "sv", "v", "timing")
@@ -178,15 +179,38 @@ def _compile(unit, compiler, events):
     check_boundaries(unit, artifacts["ir"])
     traces = {name: _trace(path, reply["trace"], events)
               for (name, path), reply in zip(unit.tests.items(), answers[1:])}
-    return dict(artifacts=artifacts, traces=traces)
+    # Emission and every test elaborate the same unit. Keep each reported
+    # specialization once, with unit-relative paths for relocatable reuse.
+    notices = {}
+    try:
+        for answer in answers:
+            for item in parameter_notices(answer):
+                source = unit.relative(unit.manifest.parent / item["source"])
+                notice = dict(item, source=source)
+                notices[encoded(notice)] = notice
+    except ValueError as error:
+        raise ProjectError("E_TOOL", f"{unit.name}: {error}") from error
+    # In the private cache an empty list records that we checked for notices.
+    # The public report and the wire protocol omit the field when empty.
+    return dict(artifacts=artifacts, traces=traces, notices=list(notices.values()))
 
 
-def _cached(path, key):
+def _cached(path, key, unit):
     try:
         record = json.loads(path.read_bytes())
         value = record["result"]
         if record["sha256"] != _hash([key, value]) or set(value["artifacts"]) != set(EMITS):
             raise ValueError("checksum or artifact mismatch")
+        if "notices" not in value:
+            # An older Python driver could have used this same compiler but
+            # discarded all notices. A lexical hint can only force a rebuild.
+            sources = (unit.source, *unit.libs, *unit.imports)
+            for source in sources:
+                data = source.read_bytes()
+                if b"@" in data and b"verified" in data:
+                    return None
+        elif value["notices"] != []:
+            parameter_notices(value)
         return value
     except (KeyError, TypeError, ValueError) as error:
         raise ProjectError("E_CACHE", f"{path}: invalid cached unit: {error}") from error
@@ -200,7 +224,9 @@ def _reuse_candidate(cache, hints, records, cache_key):
     entry = cache / (key + ".json")
     if not entry.exists():
         return None
-    candidate = _cached(entry, key)
+    candidate = _cached(entry, key, hints.unit)
+    if candidate is None:
+        return None
     ir = candidate["artifacts"]["ir"]
     if not hints.accepts(ir):
         return None
@@ -208,7 +234,7 @@ def _reuse_candidate(cache, hints, records, cache_key):
     return candidate
 
 
-def _build(project, compiler, cache, events, reuse_unused):
+def _build(project, compiler, cache, events, reuse_unused, report_root):
     identity = digest(compiler)
     results, pending, checked = {}, {}, {}
     for name, unit in project.units().items():
@@ -220,7 +246,7 @@ def _build(project, compiler, cache, events, reuse_unused):
         entry = cache / (key + ".json") if cache else None
         value = hints = None
         if entry and entry.exists():
-            value = _cached(entry, key)
+            value = _cached(entry, key, unit)
         elif entry and reuse_unused:
             from .reuse import Hints
             hints = Hints(unit, cache, compiler, checked)
@@ -241,6 +267,13 @@ def _build(project, compiler, cache, events, reuse_unused):
                              sha256={kind: sha256(data.encode()).hexdigest()
                                      if isinstance(data, str) else _hash(data)
                                      for kind, data in artifacts.items()})
+        if value.get("notices"):
+            # Cache entries belong to the unit. Reports use the requested
+            # manifest as the common base, including when passed --unit.
+            results[name]["notices"] = [
+                dict(item, source=report_root.relative(unit.manifest.parent / item["source"]))
+                for item in value["notices"]
+            ]
         if unit.images:
             results[name]["images"] = unit.image_paths()
         if unit.libraries:
@@ -293,7 +326,8 @@ def build(manifest, compiler, *, cache=None, locked=False, write_lock=False, eve
         if unit and unit not in copied.units():
             raise ProjectError("E_PACKAGE", f"unknown unit {unit}")
         selected = copied.units()[unit] if unit else copied
-        result = _build(selected, compiler, Path(cache) if cache else None, events, reuse_unused)
+        result = _build(selected, compiler, Path(cache) if cache else None, events,
+                        reuse_unused, report_root=copied)
         if write_lock:
             _publish(project.lockfile, encoded(copied.lock()))
         return result

@@ -6,6 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from ..notices import parameter_notices
 from .session import CompilerSession
 from .syntax import header
 from .text import Document, end_position, line_range
@@ -109,7 +110,7 @@ class Workspace:
             seen[key] = path
 
     def check(self, session: CompilerSession, root: Path, members: set[Path], *, require_module=None,
-              navigation=None):
+              navigation=None, notices=None):
         project = self.project if self.project and root == self.project.source else None
         try:
             if project and self.images:
@@ -170,6 +171,13 @@ class Workspace:
                 reply = session.run(scratch, request)
                 result = self._diagnostic(reply, project, root, names, request["top"],
                                           require_module=require_module, navigation=navigation)
+                # Only the actual linked design determines verification coverage.
+                # Import and image probes can use unrelated default parameters.
+                if result is None and notices is not None:
+                    for notice in parameter_notices(reply):
+                        diag = dict(notice, params=notice["parameters"], secondary=None,
+                                    primary=dict(file=notice["source"], **notice["at"]))
+                        notices.append(self._issue(diag, root, names, request["top"], severity=3))
                 if result or not project or not self.images:
                     return result
                 # Check the linked design first so malformed words preserve the
@@ -281,7 +289,9 @@ class Workspace:
             if project and reply["top"] != project.top:
                 raise ValueError(f"expected top {project.top}, got {reply['top']}")
             return None
-        diag = reply["diagnostic"]
+        return self._issue(reply["diagnostic"], root, names, top, severity=1)
+
+    def _issue(self, diag, root, names, top, *, severity):
         paths = {name: path for path, name in names.items()}
 
         def locate(location):
@@ -314,7 +324,7 @@ class Workspace:
             message = message.replace(top, str(root))
         if diag["instance"] and diag["instance"] not in message:
             message = f"{diag['instance']} — {message}"
-        item = {"source": "xdl", "severity": 1, "code": diag["code"], "message": message,
+        item = {"source": "xdl", "severity": severity, "code": diag["code"], "message": message,
                 "range": span, "data": {"instance": diag["instance"], "params": diag["params"]}}
         related = locate(diag["secondary"]) if diag["secondary"] else None
         # A nonexistent file has no editable location. Point at its import

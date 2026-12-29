@@ -127,19 +127,19 @@ class Server:
             if old == new and path not in new:
                 continue
             affected.update((old | new) & self.docs.keys())
-            previous = self.issues.pop(root, None)
-            if previous and previous[0] != path:
-                affected.add(previous[0])
+            for target, _ in self.issues.pop(root, ()):
+                if target != path:
+                    affected.add(target)
             if not new:
                 continue
-            issue = workspace.check(self.session, root, new)
-            if issue:
-                target, diagnostic, related = issue
+            notices = []
+            issue = workspace.check(self.session, root, new, notices=notices)
+            for target, diagnostic, related in ([issue] if issue else notices):
                 if related:
                     source, span = related
                     location = {"uri": self.uri(source), "range": span}
                     diagnostic["relatedInformation"] = [{"location": location, "message": "Related source"}]
-                self.issues[root] = target, diagnostic
+                self.issues.setdefault(root, []).append((target, diagnostic))
                 affected.add(target)
         self.groups = groups
         # Include teardown in the time to the first diagnostic. Other LSP
@@ -148,7 +148,8 @@ class Server:
             self.session.close()
         # More than one open caller can depend on the same library file.
         for source in sorted(affected):
-            items = [item for _, (target, item) in sorted(self.issues.items()) if source == target]
+            items = [item for _, issues in sorted(self.issues.items())
+                     for target, item in issues if source == target]
             self.publish(source, items)
 
     def document(self, method, params):

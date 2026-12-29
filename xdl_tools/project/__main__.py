@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -40,6 +41,19 @@ def main():
                            write_lock=args.write_lock, events=args.events, unit=args.unit,
                            extensions=args.extension)
             output = result.artifacts[args.emit] if args.emit else result.report
+            # Keep stdout usable as raw RTL or JSON. Only published builds
+            # contribute notices, never input discovery or speculative probes.
+            root = args.manifest.resolve().parent
+            seen = set()
+            for unit in result.report["units"].values():
+                for item in unit.get("notices", ()):
+                    at = item["at"]
+                    source = os.path.normpath(root / item["source"])
+                    line = (f'{source}:{at["line"]}:{at["column"]}: '
+                            f'NOTICE {item["code"]}: {item["message"]}')
+                    if line not in seen:
+                        print(line, file=sys.stderr)
+                        seen.add(line)
         if isinstance(output, str):
             sys.stdout.write(output)
         else:

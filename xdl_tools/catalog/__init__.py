@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 import tomllib
@@ -61,7 +62,7 @@ class Selection:
             self.groups[key] = dict(name=index.name, source=str(mapping[key]),
                                     sha256=index.sha256, exports=exports)
 
-    def signature(self, member, params=(), images=()):
+    def signature(self, member, params=(), images=(), *, notices=None):
         if member not in self.public:
             raise ProjectError("E_VISIBILITY", f"{member}: not a public export")
         path = self.public[member]
@@ -82,6 +83,10 @@ class Selection:
                 or any(not isinstance(data.get(n), dict) for n in ("inputs", "outputs", "domains", "parameters"))
                 or not isinstance(data.get("constraints"), list)):
             raise ProjectError("E_SIGNATURE", f"{member}: inconsistent compiler signature")
+        if notices is not None:
+            for line in result.stderr.decode(errors="replace").splitlines():
+                if re.fullmatch(r".+:[0-9]+:[0-9]+: NOTICE N_UNVERIFIED_PARAMS: .+", line):
+                    notices.append(line)
         return dict(member=member, sha256=self.graph[path].sha256, signature=data)
 
 

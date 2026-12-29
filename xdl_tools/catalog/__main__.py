@@ -82,7 +82,7 @@ def describe(result):
     return "\n".join(lines)
 
 
-def query(args):
+def query(args, *, notices=None):
     mapping = bindings(([STANDARD] if args.std else [])+args.catalog, args.library)
     if args.action == "show":
         key, _, name = args.member.rpartition(".")
@@ -93,7 +93,7 @@ def query(args):
         keys = args.keys
     with select(args.compiler, mapping, keys) as chosen:
         if args.action == "show":
-            result = chosen.signature(args.member, args.P, args.image)
+            result = chosen.signature(args.member, args.P, args.image, notices=notices)
             return result if args.json else describe(result)
         if args.action == "select":
             if args.toml:
@@ -107,7 +107,7 @@ def query(args):
                              for k, v in chosen.groups.items())
         checked = {}
         for member in sorted(chosen.public):
-            result = chosen.signature(member, images=args.image)
+            result = chosen.signature(member, images=args.image, notices=notices)
             checked[member] = result["sha256"]
         count = len(chosen.graph)-1  # Do not count the temporary importer.
         if args.json:
@@ -118,7 +118,10 @@ def query(args):
 def main():
     args = arguments()
     try:
-        output = query(args)
+        notices = []
+        output = query(args, notices=notices)
+        for line in dict.fromkeys(notices):
+            print(line, file=sys.stderr)
         print(json.dumps(output, indent=2, ensure_ascii=False, sort_keys=True) if args.json else output)
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
         print(json.dumps(dict(status="failed", code=getattr(exc, "code", "E_CATALOG"),
