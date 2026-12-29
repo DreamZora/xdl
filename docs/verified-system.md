@@ -2,7 +2,7 @@
 
 **主验证器件为 iCE40 HX8K-CT256。** [本工程](../experiments/verified_system/Board.xdl)把原有的 [RV32I 多周期核](../examples/rv32/Core32.xdl)、寄存器组、译码、立即数、运算单元和字节通路接到[单笔总线](../experiments/verified_system/Fabric.xdl)、共享启动与数据 RAM 和 [APB GPIO](../examples/mcu/ApbGpio.xdl)。这套单钟系统可以完整放入器件，装载真实固件，使用原始器件模型和位流解码双重验证。没有援引 R8 上的 ECP5 适配结果。R8 的双钟、缓存、DMA 与加速器另做逻辑验证，不计入这里的数字器件覆盖。
 
-[正式包复验](../experiments/verified_system/results.json)取自修订 `23a663c5` 的 `xdl 1.0.1`，静态程序 SHA-256 为 `435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f`。重新汇编和链接固件，从 XDL 解释、导出、映射和布线一直运行到位流故障注入与恢复。与[1.0.0 对照](../experiments/verified_system/rehearsal.json)逐项比对，除程序身份外的归档字段完全一致。1.0.1 的 25 MHz 约束、两块 RAM 的 8,192 位内容、全部正常与故障轨迹都通过。
+[正式包复验](../experiments/verified_system/results.json)使用冻结修订 `d01722c3` 的 `xdl 1.0.1` 工程包 `66253c18` 重新执行，结果与初测修订 `23a663c5` 逐字节一致。静态程序 SHA-256 为 `435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f`。重新汇编和链接固件，从 XDL 解释、导出、映射和布线一直运行到位流故障注入与恢复。与[1.0.0 对照](../experiments/verified_system/rehearsal.json)逐项比对，除程序身份外的归档字段完全一致。1.0.1 的 25 MHz 约束、两块 RAM 的 8,192 位内容、全部正常与故障轨迹都通过。
 
 ## 观察到什么
 
@@ -44,4 +44,4 @@ python3 -m experiments.verified_system --compiler "$compiler" --work target/hx8k
 python3 -m experiments.verified_system.audit --compiler "$compiler" --record target/hx8k-system/results.json
 ```
 
-另行重现已拒绝的进位配置可在最后一条命令换用独立工作目录并加 `--carry-diagnostic`。此时检查器只确认特定故障按原样重现。该诊断退出零不代表布线网表通过。
+另行重现已拒绝的进位配置可在运行 `experiments.verified_system` 时换用独立工作目录并加 `--carry-diagnostic`。此时检查器只确认特定故障按原样重现。该诊断退出零不代表布线网表通过。
