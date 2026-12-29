@@ -1,6 +1,7 @@
 //! Two-state input generation and scoring of fresh interpreter observations.
 use super::formal::{values, Interface};
 use num_bigint::BigUint;
+use num_traits::Zero;
 use serde::de::{self, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
@@ -94,7 +95,7 @@ impl Generator {
 }
 
 // Never let a repeated key replace an earlier pin, bin or monitor condition.
-struct Table<T>(BTreeMap<String, T>);
+pub(super) struct Table<T>(pub(super) BTreeMap<String, T>);
 
 impl<'de, T: Deserialize<'de>> Deserialize<'de> for Table<T> {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -123,7 +124,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Table<T> {
     }
 }
 
-type Fields = Table<Box<RawValue>>;
+pub(super) type Fields = Table<Box<RawValue>>;
 
 fn number(pin: &str, raw: &RawValue) -> Result<BigUint, String> {
     raw.get()
@@ -131,7 +132,7 @@ fn number(pin: &str, raw: &RawValue) -> Result<BigUint, String> {
         .map_err(|_| format!("expected an unsigned integer for {pin}, got {}", raw.get()))
 }
 
-fn pins(fields: Fields) -> Result<Values, String> {
+pub(super) fn pins(fields: Fields) -> Result<Values, String> {
     fields
         .0
         .into_iter()
@@ -205,10 +206,37 @@ impl Pin {
     }
 }
 
-enum Right {
+enum Operand {
     Constant(BigUint),
     Pin(Pin),
     Expected,
+}
+
+impl Operand {
+    fn value<'a>(
+        &'a self,
+        now: &'a Observed,
+        previous: Option<&'a Observed>,
+        expected: Option<&'a BigUint>,
+    ) -> Option<&'a BigUint> {
+        match self {
+            Self::Constant(n) => Some(n),
+            Self::Pin(pin) => pin.value(now, previous),
+            Self::Expected => expected,
+        }
+    }
+}
+
+enum Mask {
+    Include(Operand),
+    Exclude(Operand),
+}
+
+struct Test {
+    lhs: Pin,
+    rhs: Operand,
+    unequal: bool,
+    masks: Vec<Mask>,
 }
 
 enum Use {
@@ -217,9 +245,9 @@ enum Use {
     Assertion,
 }
 
-type Predicate = Vec<(Pin, Right)>;
+type Predicate = Vec<Test>;
 
-// All equalities are conjoined. Monitor consequents always compare a real
+// All tests are conjoined. Monitor consequents always compare a real
 // current output at the SAT observation phase, never a stored success flag.
 fn bind(fields: Fields, top: &Interface, kind: Use) -> Result<Predicate, String> {
     let monitor = !matches!(kind, Use::Coverage);
@@ -238,24 +266,62 @@ fn bind(fields: Fields, top: &Interface, kind: Use) -> Result<Predicate, String>
             path = format!("{phase}.{path}");
         }
         let lhs = Pin::bind(&path, top, monitor)?;
-        let rhs = if let Ok(name) = serde_json::from_str::<String>(raw.get()) {
-            if check && name == "expected" {
-                Right::Expected
-            } else {
+        let operand = |raw: &RawValue, allow_expected: bool| {
+            if let Ok(name) = serde_json::from_str::<String>(raw.get()) {
+                if allow_expected && name == "expected" {
+                    return Ok(Operand::Expected);
+                }
                 let pin = Pin::bind(&name, top, monitor)?;
                 if pin.width != lhs.width {
                     return Err(format!("width mismatch between {path} and {name}"));
                 }
-                Right::Pin(pin)
+                Ok(Operand::Pin(pin))
+            } else {
+                let n = number(&path, raw)?;
+                if n.bits() > lhs.width as u64 {
+                    return Err(format!("{n} does not fit {} bits for {path}", lhs.width));
+                }
+                Ok(Operand::Constant(n))
             }
-        } else {
-            let n = number(&path, &raw)?;
-            if n.bits() > lhs.width as u64 {
-                return Err(format!("{n} does not fit {} bits for {path}", lhs.width));
-            }
-            Right::Constant(n)
         };
-        terms.push((lhs, rhs));
+        let mut masks = vec![];
+        let (right, unequal) = if raw.get().starts_with('{') {
+            let Table(mut options) =
+                serde_json::from_str::<Fields>(raw.get()).map_err(|e| format!("{path}: {e}"))?;
+            let comparison = match (options.remove("eq"), options.remove("ne")) {
+                (Some(value), None) => (value, false),
+                (None, Some(value)) => (value, true),
+                _ => return Err(format!("{path}: expected exactly one of eq or ne")),
+            };
+            for (key, source) in options {
+                let mode = match key.as_str() {
+                    "mask" => Mask::Include,
+                    "exclude" => Mask::Exclude,
+                    _ => return Err(format!("{path}: unexpected comparison key {key:?}")),
+                };
+                let parts: Vec<&RawValue> = if source.get().starts_with('[') {
+                    serde_json::from_str(source.get()).map_err(|e| format!("{path}: {e}"))?
+                } else {
+                    vec![&source]
+                };
+                if parts.is_empty() {
+                    return Err(format!("{path}: empty {key}"));
+                }
+                for part in parts {
+                    masks.push(mode(operand(part, false)?));
+                }
+            }
+            comparison
+        } else {
+            (raw, false)
+        };
+        let rhs = operand(&right, check)?;
+        terms.push(Test {
+            lhs,
+            rhs,
+            unequal,
+            masks,
+        });
     }
     Ok(terms)
 }
@@ -266,13 +332,26 @@ fn evaluate(
     previous: Option<&Observed>,
     expected: Option<&Values>,
 ) -> Option<bool> {
-    for (lhs, rhs) in terms {
-        let want = match rhs {
-            Right::Constant(n) => n,
-            Right::Pin(pin) => pin.value(now, previous)?,
-            Right::Expected => &expected?[&lhs.name],
+    for test in terms {
+        let actual = test.lhs.value(now, previous)?;
+        let want = test
+            .rhs
+            .value(now, previous, expected.map(|v| &v[&test.lhs.name]))?;
+        let unequal = if test.masks.is_empty() {
+            actual != want
+        } else {
+            // Work on the differing bits. Excluding a set removes its intersection
+            // without constructing a width-dependent complement of a BigUint.
+            let mut diff = actual ^ want;
+            for mask in &test.masks {
+                match mask {
+                    Mask::Include(m) => diff &= m.value(now, previous, None)?,
+                    Mask::Exclude(m) => diff ^= &diff & m.value(now, previous, None)?,
+                }
+            }
+            !diff.is_zero()
         };
-        if lhs.value(now, previous)? != want {
+        if unequal != test.unequal {
             return Some(false);
         }
     }

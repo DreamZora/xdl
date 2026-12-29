@@ -1,0 +1,49 @@
+{
+  "monitor": {
+    "when": {
+      "previous.inputs.rst": 0,
+      "previous.before.power_pending": {"ne":0, "mask":"previous.inputs.ack_power"}
+    },
+    "check": {
+      "power_pending": {
+        "eq": "previous.inputs.power",
+        "mask": ["previous.before.power_pending", "previous.inputs.ack_power"]
+      }
+    }
+  },
+  "coverage": {
+    "raise_and_ack": {"inputs.rst":0, "inputs.power":{"ne":0, "mask":"inputs.ack_power"}},
+    "clear": {
+      "inputs.rst": 0,
+      "before.power_pending": {"ne":0, "mask":"inputs.ack_power", "exclude":"inputs.power"}
+    },
+    "separate": {"inputs.rst":0, "inputs.ack_power":{"ne":"inputs.ack_thermal"}},
+    "both": {"inputs.rst":0, "inputs.power":{"ne":0}, "inputs.thermal":{"ne":0}}
+  },
+  "frames": [
+    {
+      "inputs": {"rst":1, "power":0, "thermal":0, "ack_power":0, "ack_thermal":0},
+      "after":  {"power_pending":0, "thermal_pending":0}
+    },
+    {
+      "inputs": {"rst":0, "power":7, "thermal":8, "ack_power":0, "ack_thermal":0},
+      "before": {"power_pending":0, "thermal_pending":0},
+      "after":  {"power_pending":7, "thermal_pending":8}
+    },
+    {
+      "inputs": {"rst":0, "power":2, "thermal":0, "ack_power":3, "ack_thermal":8},
+      "before": {"power_pending":7, "thermal_pending":8},
+      "after":  {"power_pending":6, "thermal_pending":0}
+    },
+    {
+      "inputs": {"rst":0, "power":2, "thermal":1, "ack_power":2, "ack_thermal":0},
+      "before": {"power_pending":6, "thermal_pending":0},
+      "after":  {"power_pending":6, "thermal_pending":1}
+    },
+    {
+      "inputs": {"rst":1, "power":0, "thermal":0, "ack_power":0, "ack_thermal":0},
+      "before": {"power_pending":6, "thermal_pending":1},
+      "after":  {"power_pending":0, "thermal_pending":0}
+    }
+  ]
+}

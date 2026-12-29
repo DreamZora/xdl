@@ -4,6 +4,8 @@ use std::{fs, process::Command};
 const ADDER: &str = "examples/adder/next.xdl";
 const ELASTIC: &str = "examples/elastic/next.xdl";
 const SEED: &str = "experiments/stage134equiv/trials/adder.json";
+const ALARMS: &str = "examples/imports/AlarmPanel.xdl";
+const ACK: &str = "experiments/stage134equiv/trials/alarmpanel.json";
 const STALL: &str = "experiments/stage134equiv/trials/elastic.json";
 
 fn verify(args: &[&str], status: i32) -> Value {
@@ -99,6 +101,47 @@ fn first_post_edge_error_precedes_failed_hold_on_the_next_pre_edge() {
 }
 
 #[test]
+fn acknowledgement_mask_selects_previously_pending_bits() {
+    let pass = verify(&["score", ALARMS, "--trials", ACK], 0);
+    assert_eq!(pass["counts"]["activation"], 2);
+    assert_eq!(
+        pass["coverage"],
+        json!({
+            "raise_and_ack":{"hits":2,"first":3}, "clear":{"hits":1,"first":3},
+            "separate":{"hits":2,"first":3}, "both":{"hits":2,"first":2}
+        })
+    );
+    let path = std::env::temp_dir().join(format!("xdl ack {}.xdl", std::process::id()));
+    let mutant = fs::read_to_string(ALARMS)
+        .unwrap()
+        .replace(
+            "import Alerts from \"alerts.xdl\"",
+            "import platform.alerts as Alerts",
+        )
+        .replace("ack = ack_power", "ack = ack_thermal");
+    fs::write(&path, mutant).unwrap();
+    let result = verify(
+        &[
+            "score",
+            path.to_str().unwrap(),
+            "--trials",
+            ACK,
+            "--library",
+            "platform.alerts=examples/imports/alerts.xdl",
+        ],
+        1,
+    );
+    fs::remove_file(&path).unwrap();
+    assert_eq!(result["counts"]["assertion_failures"], 1);
+    assert_eq!(result["first"]["assertion"]["step"], 4);
+    assert_eq!(result["first"]["difference"]["actual"]["power_pending"], 7);
+    assert_eq!(
+        result["first"]["difference"]["expected"]["power_pending"],
+        6
+    );
+}
+
+#[test]
 fn missed_bins_empty_activation_and_invalid_contracts_are_not_passes() {
     let path = std::env::temp_dir().join(format!("xdl verify cases {}.json", std::process::id()));
     let file = fs::read_to_string(SEED).unwrap();
@@ -128,6 +171,13 @@ fn missed_bins_empty_activation_and_invalid_contracts_are_not_passes() {
         file.replace("\"sum_out\":125", "\"sum_out\":null"),
         file.replace("inputs.cin", "inputs.missing"),
         file.replace("after.carry", "before.carry"),
+        file.replace(r#""inputs.cin":1"#, r#""inputs.cin":{"eq":1,"ne":0}"#),
+        file.replace(r#""inputs.cin":1"#, r#""inputs.cin":{"eq":1,"mask":[]}"#),
+        file.replace(
+            r#""inputs.cin":1"#,
+            r#""inputs.cin":{"eq":1,"mask":"inputs.a"}"#,
+        ),
+        file.replace(r#""inputs.cin":1"#, r#""inputs.cin":{"eq":1,"exclude":2}"#),
     ] {
         assert_eq!(run(&bad, 2)["status"], "error");
     }

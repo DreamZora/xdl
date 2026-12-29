@@ -1,5 +1,6 @@
 //! Explicit formal equivalence and independent sampled scoreboards.
 pub(crate) mod formal;
+mod replay;
 mod sat;
 mod trials;
 
@@ -13,6 +14,7 @@ use xdl::project::{Build, Project};
 
 const HELP: &str = "Usage: xdl verify SOURCE --spec FILE --yosys PATH [options]
        xdl verify OLD --equiv NEW --yosys PATH [options]
+       xdl verify replay SOURCE --report REPORT
 Use a trusted local Verilog Reference and Monitor, or compare two XDL designs.
 --target sv|v|rtlil|gates (default sv), --depth N (default 8, range 2..4096),
 --timeout SECONDS (default 120). Synchronous comparisons cover steps 2..N
@@ -132,7 +134,8 @@ fn elaborate(top: String, mut args: DesignArgs) -> Result<Build, String> {
 
 fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Value, String> {
     let trial = matches!(first.as_str(), "score" | "stimulus");
-    let top = if trial {
+    let replay = first == "replay";
+    let top = if trial || replay {
         args.next().ok_or(HELP)?
     } else {
         first.clone()
@@ -140,6 +143,7 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
     let mut design = DesignArgs::default();
     let mut options = DiffOptions::default();
     let mut trial_args = Vec::new();
+    let mut saved = None;
     let mut spec = None;
     let mut second = None;
     while let Some(arg) = args.next() {
@@ -152,6 +156,8 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         }
         match arg.as_str() {
             _ if trial => trial_args.extend([arg.clone(), take()?]),
+            "--report" if replay && saved.is_none() => saved = Some(take()?),
+            _ if replay => return Err("E_VERIFY: expected --report FILE".into()),
             "--spec" if spec.is_none() && second.is_none() => spec = Some(take()?),
             "--equiv" if spec.is_none() && second.is_none() => {
                 second = Some(take()?);
@@ -173,7 +179,9 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         Ok(report["equivalence"].take())
     } else {
         let build = elaborate(top, design)?;
-        if trial {
+        if replay {
+            replay::run(&build, &saved.ok_or("E_VERIFY: expected --report FILE")?)
+        } else if trial {
             trials::run(&first, &build, &formal::Interface::new(&build)?, trial_args)
         } else {
             options.check(
