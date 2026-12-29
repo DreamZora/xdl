@@ -1,0 +1,379 @@
+{
+  "after": {
+    "direct_gates": {
+      "available": 1280,
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 3985
+      },
+      "needed": 8099,
+      "observations": 2089
+    },
+    "feedback": {
+      "checked": {
+        "arrivals": 182,
+        "critical": 3,
+        "endpoints": 179
+      },
+      "clocks": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 206.31317138671875,
+          "constraint": 25
+        }
+      },
+      "file": "experiments/stage112/after/try1.xdl",
+      "gaps": [
+        "min_delay",
+        "clock_skew",
+        "io_pad",
+        "cross_domain",
+        "control_pin_model"
+      ],
+      "io_bits": 68,
+      "name_coverage": {
+        "no_complete_name": 2,
+        "no_exact_span": 10
+      },
+      "published": {
+        "end": "published[4]$sb_io/D_OUT_0",
+        "model_ps": "4110",
+        "setup_ps": 4110,
+        "slack_ps": null,
+        "start": "report_SB_DFFSR_Q_10_DFFLC/O"
+      },
+      "ram": {
+        "column": 13,
+        "end_column": 20,
+        "line": 9
+      },
+      "ram_arcs": {
+        "default_hold_ps": 0,
+        "default_setup_ps": 100,
+        "iopath": 16,
+        "setuphold": 104
+      },
+      "ram_to_register": 16,
+      "read": {
+        "end": "report_SB_DFFSR_Q_1_DFFLC/I0",
+        "model_ps": "4847.12",
+        "setup_ps": 4847,
+        "slack_ps": "35152.88",
+        "start": "entries.0.0_RAM/RDATA_7"
+      },
+      "register": {
+        "column": 13,
+        "end_column": 19,
+        "line": 8
+      },
+      "register_to_pad": 31,
+      "registers_with_multiple_data_inputs": 0,
+      "same_domain": {
+        "end": "report_SB_DFFSR_Q_1_DFFLC/I0",
+        "model_ps": "4847.12",
+        "setup_ps": 4847,
+        "slack_ps": "35152.88",
+        "start": "entries.0.0_RAM/RDATA_7"
+      },
+      "status": "incomplete",
+      "summary": {
+        "by_kind": {
+          "input": 102,
+          "internal": 133,
+          "output": 95
+        },
+        "clock_pins": 61,
+        "constants": 3,
+        "control_estimates": 54,
+        "ends": 182,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 330,
+        "per_clock": {
+          "clk": {
+            "count": 133,
+            "min_slack_ps": "35152.88",
+            "model_max_ps": "4847.12",
+            "negative": 0,
+            "period_ps": "40000",
+            "sdf_max_ps": 4847
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 378
+      },
+      "support": 31,
+      "xor": {
+        "column": 34,
+        "end_column": 35,
+        "line": 14
+      }
+    },
+    "mapped": {
+      "SB_DFF": 25,
+      "SB_DFFE": 17,
+      "SB_DFFESR": 1,
+      "SB_DFFSR": 16,
+      "SB_LUT4": 45,
+      "SB_RAM40_4K": 1
+    },
+    "physical": {
+      "ICESTORM_LC": 104,
+      "ICESTORM_RAM": 1,
+      "SB_GB": 3,
+      "SB_IO": 69
+    },
+    "replay": {
+      "chip": {
+        "at_reset": 1,
+        "observations": 2089,
+        "writes": 515
+      },
+      "init_fault_cycle": 175,
+      "recovered": true,
+      "routed": 2089
+    },
+    "samples": {
+      "gates": 2089,
+      "mapped": 2089,
+      "rtlil": 2089,
+      "sv": 2089,
+      "v": 2089
+    },
+    "site": "X10/Y5/ram"
+  },
+  "before": {
+    "direct_gates": {
+      "available": 1280,
+      "cells": {
+        "SB_DFFE": 4096,
+        "SB_DFFESR": 16,
+        "SB_DFFSR": 16,
+        "SB_LUT4": 3993
+      },
+      "needed": 8092,
+      "observations": 2089
+    },
+    "feedback": {
+      "checked": {
+        "arrivals": 229,
+        "critical": 3,
+        "endpoints": 225
+      },
+      "clocks": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 228.93772888183594,
+          "constraint": 25
+        }
+      },
+      "file": "experiments/stage112/before/try1.xdl",
+      "gaps": [
+        "min_delay",
+        "clock_skew",
+        "io_pad",
+        "cross_domain",
+        "control_pin_model"
+      ],
+      "io_bits": 68,
+      "name_coverage": {
+        "no_complete_name": 2,
+        "no_exact_span": 10
+      },
+      "published": {
+        "end": "published[10]$sb_io/D_OUT_0",
+        "model_ps": "2829",
+        "setup_ps": 2829,
+        "slack_ps": null,
+        "start": "report_SB_DFFSR_Q_5_D_SB_LUT4_O_LC/O"
+      },
+      "ram": {
+        "column": 13,
+        "end_column": 20,
+        "line": 9
+      },
+      "ram_arcs": {
+        "default_hold_ps": 0,
+        "default_setup_ps": 100,
+        "iopath": 16,
+        "setuphold": 104
+      },
+      "ram_to_register": 31,
+      "read": {
+        "end": "report_SB_DFFSR_Q_15_D_SB_LUT4_O_LC/I3",
+        "model_ps": "4343.12",
+        "setup_ps": 4343,
+        "slack_ps": "35656.88",
+        "start": "entries.0.0_RAM/RDATA_8"
+      },
+      "register": {
+        "column": 13,
+        "end_column": 19,
+        "line": 8
+      },
+      "register_to_pad": 16,
+      "registers_with_multiple_data_inputs": 15,
+      "same_domain": {
+        "end": "entries.0.0_WDATA_SB_DFFE_D_Q_SB_DFFE_Q_D_SB_LUT4_O_LC/I3",
+        "model_ps": "4368",
+        "setup_ps": 4368,
+        "slack_ps": "35632",
+        "start": "slot_SB_DFF_D_2_DFFLC/O"
+      },
+      "status": "incomplete",
+      "summary": {
+        "by_kind": {
+          "input": 103,
+          "internal": 209,
+          "output": 80
+        },
+        "clock_pins": 61,
+        "constants": 3,
+        "control_estimates": 54,
+        "ends": 228,
+        "hold": "unverified",
+        "pad_delay": "unverified",
+        "pairs": 392,
+        "per_clock": {
+          "clk": {
+            "count": 209,
+            "min_slack_ps": "35632",
+            "model_max_ps": "4368",
+            "negative": 0,
+            "period_ps": "40000",
+            "sdf_max_ps": 4368
+          }
+        },
+        "skew": "unverified",
+        "starts": 114,
+        "wires": 428
+      },
+      "support": 31,
+      "xor": {
+        "column": 28,
+        "end_column": 29,
+        "line": 12
+      }
+    },
+    "mapped": {
+      "SB_DFF": 25,
+      "SB_DFFE": 17,
+      "SB_DFFESR": 1,
+      "SB_DFFSR": 16,
+      "SB_LUT4": 60,
+      "SB_RAM40_4K": 1
+    },
+    "physical": {
+      "ICESTORM_LC": 104,
+      "ICESTORM_RAM": 1,
+      "SB_GB": 3,
+      "SB_IO": 69
+    },
+    "replay": {
+      "chip": {
+        "at_reset": 1,
+        "observations": 2089,
+        "writes": 515
+      },
+      "init_fault_cycle": 175,
+      "recovered": true,
+      "routed": 2089
+    },
+    "samples": {
+      "gates": 2089,
+      "mapped": 2089,
+      "rtlil": 2089,
+      "sv": 2089,
+      "v": 2089
+    },
+    "site": "X10/Y5/ram"
+  },
+  "controls": {
+    "missing_budget": "rejected",
+    "read_new": "rejected",
+    "tight": {
+      "failed_clocks": [
+        "clk$SB_IO_IN_$glb_clk"
+      ],
+      "negative_estimates": 133,
+      "seed": 41,
+      "status": "violated"
+    }
+  },
+  "counts": {
+    "collisions": 258,
+    "cycles": 1045,
+    "freezes": 6,
+    "reads": 1032,
+    "resets": 4,
+    "writes": 515
+  },
+  "faults": {
+    "drop_write": {
+      "actual": {
+        "current": 42598,
+        "published": 35575
+      },
+      "cycle": 260,
+      "expected": {
+        "current": 4660,
+        "published": 35575
+      },
+      "inputs": {
+        "freeze": 0,
+        "index": 83,
+        "offer": 0,
+        "refresh": 1,
+        "rst": 0,
+        "sample": 0,
+        "slot": 0
+      }
+    },
+    "forward": {
+      "actual": {
+        "current": 65535,
+        "published": 6958
+      },
+      "cycle": 265,
+      "expected": {
+        "current": 4660,
+        "published": 6958
+      },
+      "inputs": {
+        "freeze": 0,
+        "index": 83,
+        "offer": 1,
+        "refresh": 1,
+        "rst": 0,
+        "sample": 65535,
+        "slot": 83
+      }
+    },
+    "freeze_publication": {
+      "actual": {
+        "current": 4660,
+        "published": 35575
+      },
+      "cycle": 261,
+      "expected": {
+        "current": 4660,
+        "published": 6958
+      },
+      "inputs": {
+        "freeze": 1,
+        "index": 39,
+        "offer": 1,
+        "refresh": 1,
+        "rst": 0,
+        "sample": 17185,
+        "slot": 83
+      }
+    }
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.9-3)",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

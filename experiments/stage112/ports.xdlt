@@ -1,0 +1,12 @@
+timing for event_log {
+    clock clk = 40ns
+    reset rst relative rising(clk) min 0.1ns max 0.2ns
+    input refresh relative rising(clk) min 0.1ns max 0.2ns
+    input index relative rising(clk) min 0.1ns max 0.2ns
+    input offer relative rising(clk) min 0.1ns max 0.2ns
+    input slot relative rising(clk) min 0.1ns max 0.2ns
+    input sample relative rising(clk) min 0.1ns max 0.2ns
+    input freeze relative rising(clk) min 0.1ns max 0.2ns
+    output current relative rising(clk) min -0.05ns max 0.15ns
+    output published relative rising(clk) min -0.05ns max 0.15ns
+}
