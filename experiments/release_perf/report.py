@@ -75,7 +75,10 @@ def replay(data, ids, after):
 def review(root):
     manifest = read(root / "manifest.json")
     ids = manifest["programs"]
-    require(ids == PINNED, "programs")
+    release = read(HERE.parent / "release/build.json")
+    require(ids == PINNED and release["programs"]["static"] == release["package"]["compiler"] == ids["fast"]
+            and release["programs"]["orc"] == ids["llvm"] and release["package"]["channel"] == "stable"
+            and release["package"]["version"] == "1.0.0", "programs")
     expected = ("control.json.gz", "edits.json.gz", "mixed.json.gz", "delivery.json.gz")
     require({k: digest(root / k) for k in expected} == manifest["files"], "sample identity")
     control = read(root / expected[0])
