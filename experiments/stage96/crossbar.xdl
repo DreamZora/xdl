@@ -17,15 +17,17 @@ module crossbar[N: pos = 5, M: pos = 3, W: pos = 7, L: pos = 1, K: pos = 3](
         if K < bits(N) { let valid[j]: bit = 1 }
         else { let valid[j] = sel[j] < N }
         for i in N {
-            let term[j][i]: uint[W] = sel[j] == i ? word[i] : 0
-            if i == 0 { let value[j][i] = term[j][i] }
-            else { let value[j][i] = term[j][i] | value[j][i - 1] }
+            if i == 0 {
+                let term[j][i]: uint[W] = sel[j] == N - 1 ? word[N - 1] : 0
+            } else {
+                let term[j][i] = sel[j] == N - 1 - i ? word[N - 1 - i] : term[j][i - 1]
+            }
         }
         if j == 0 {
-            let data[j] = value[j][N - 1]
+            let data[j] = term[j][N - 1]
             let mask[j] = repeat(valid[j], 1)
         } else {
-            let data[j] = cat(value[j][N - 1], data[j - 1])
+            let data[j] = cat(term[j][N - 1], data[j - 1])
             let mask[j] = cat(valid[j], mask[j - 1])
         }
     }
