@@ -156,6 +156,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn buffered_trace_follows_the_outer_object_and_preserves_encoded_rows() {
+        let fields = serde_json::json!({"artifacts":{"text":"{\n}","other":[{}]},"ok":true});
+        let rows =
+            b"{\"after\":{\"q\":340282366920938463463374607431768211456}}\n{\"checked\":1}\n";
+        for (trace, suffix) in [
+            (None, ""),
+            (Some(vec![]), ",\"trace\":[]"),
+            (Some(rows.to_vec()), ",\"trace\":[{\"after\":{\"q\":340282366920938463463374607431768211456}},{\"checked\":1}]"),
+        ] {
+            let mut buf = Vec::new();
+            buffered(&mut buf, &fields, trace).unwrap();
+            let mut expected = fields.to_string();
+            expected.insert_str(expected.len() - 1, suffix);
+            assert_eq!(buf, expected.as_bytes());
+        }
+        let mut short = [0; 12];
+        let err = buffered(&mut short.as_mut_slice(), &fields, Some(vec![])).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::WriteZero);
+    }
+
+    #[test]
     fn a_failed_chunk_cannot_be_completed_as_a_valid_reply() {
         let mut short = [0; 31];
         let mut live = Array::new(short.as_mut_slice(), true);
