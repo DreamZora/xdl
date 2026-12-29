@@ -597,9 +597,9 @@
       "samples": 61
     },
     "candidate": {
-      "definitions": 2,
+      "definitions": 3,
       "events": false,
-      "nodes": 126,
+      "nodes": 169,
       "params": {
         "K": 4,
         "W": 8
@@ -828,9 +828,9 @@
       "samples": 181
     },
     "candidate": {
-      "definitions": 2,
+      "definitions": 3,
       "events": false,
-      "nodes": 122,
+      "nodes": 165,
       "params": {
         "K": 4,
         "N": 1,
