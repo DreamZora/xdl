@@ -57,6 +57,7 @@ def run(folder, releases, probes):
         for step, _, _ in schedule():
             files, request = step.files, wire(step.request)
             row = dict(name=step.name, inputs=fingerprint([step.request, files]))
+            frames = {}
             for key, proc in sessions.items():
                 for stale in previous - files.keys():
                     (folder/key/stale).unlink()
@@ -64,8 +65,7 @@ def run(folder, releases, probes):
                 raw = exchange(proc, request)
                 if key in probes:
                     row[key] = read_markers(proc)
-                require(row.setdefault("hot", sha(raw)) == sha(raw), ("hot response", key, step.name))
-                replies[sha(raw)] = raw.decode()
+                require(frames.setdefault("hot", raw) == raw, ("hot response", key, step.name))
             previous = files.keys()
             for path in releases.values():
                 with TemporaryDirectory(dir=folder) as tmp:
@@ -73,8 +73,10 @@ def run(folder, releases, probes):
                     with launch(path, tmp) as proc:
                         raw = exchange(proc, request)
                         finish(proc, not decode(raw)["ok"])
-                        require(row.setdefault("cold", sha(raw)) == sha(raw), ("cold response", step.name))
-                        replies[sha(raw)] = raw.decode()
+                        require(frames.setdefault("cold", raw) == raw, ("cold response", step.name))
+            for mode, raw in frames.items():
+                row[mode] = sha(raw)
+                replies[row[mode]] = raw.decode()
             rows.append(row)
         for proc in sessions.values():
             finish(proc, True)

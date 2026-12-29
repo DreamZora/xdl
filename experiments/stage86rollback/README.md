@@ -14,3 +14,32 @@
 | 叶的两种特化都直连，直接改成增端口版，再撤销 | 顶层查环失败后立即进行有效编辑，不插入原状态重放 | A 均 5 份，B 为 4、0、0 |
 
 工程工具另跑同一子树故障。缓存与干净构建都须先拒绝旧锁，变更字段为 `imports/cells/Gate.xdl/sha256`。显式申请更新后应报出与 V1 相同的组合环，原锁不得改变。恢复原件后重新验锁，查缓存命中和冷建结果。工程锁不经过 V1，两者分列。
+
+## 从仓库根复核
+
+离线核对 [34 步归档](responses.json.gz)和[结果](../../docs/stage-86rollback.md)只需 Python 与仓库。
+
+```sh
+python3 -m experiments.stage86rollback
+python3 -m unittest discover -s experiments/stage86rollback -t .
+```
+
+实跑需准备与[静态 RC2](../stage83build/)相同的程序和[86d 构建环境](../stage86bounded/README.md)。以下示例在新目录分别生成试验程序和两份计数程序。若手头已有计数程序，直接沿用最后一条命令并传入正确路径。
+
+```sh
+python3 -m experiments.stage86bounded.build target/rollback-release
+python3 - <<'PY'
+from pathlib import Path
+from experiments.stage86bounded import PATCH
+from experiments.stage86reuse.count import compile_probe
+for name, trial in (("original", False), ("bounded", True)):
+    compile_probe(Path("target", "rollback-" + name).resolve(), trial, PATCH)
+PY
+python3 -m experiments.stage86rollback \
+  --rc2 target/p83build/one/dist/kit/xdl \
+  --candidate target/rollback-release/target/x86_64-unknown-linux-gnu/release/xdl \
+  --original target/rollback-original/target/debug/xdl \
+  --bounded target/rollback-bounded/target/debug/xdl
+```
+
+实跑逐字节核对同模式回复，再验证[预先固定的 RC2 应答指纹](./__init__.py)。归档按回复摘要去重，两份调试程序因路径嵌入允许二进制摘要变化，三份带标记的源码摘要保持固定。两个静态程序摘要必须与记录相符。加 `--out target/rollback-new.json.gz` 可将通过验证的结果另存到新文件。

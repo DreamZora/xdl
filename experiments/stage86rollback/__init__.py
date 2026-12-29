@@ -5,6 +5,7 @@ from pathlib import Path
 from xdl_tools.coverage import decode, require
 from xdl_tools.project import digest, encoded
 from .. import stage86late as late
+from ..stage86bounded import PATCH
 from ..stage86edges import CELL, GATE, LAYER, TOP, fingerprint, snapshot
 from ..stage86edges.__main__ import RESULTS, compilers
 from ..stage86edges.cases import LEAF, ROOT, Step
@@ -12,7 +13,6 @@ from ..stage86edges.verify import check_pair
 from ..stage86edits import sha
 from ..stage86phases import COMMIT
 
-PATCH = Path(__file__).parents[1]/"stage86bounded/bounded.patch"
 ARCHIVE = Path(__file__).with_name("responses.json.gz")
 # Pinned before trying the new executable. The reference binds the ordered
 # inputs plus hot and cold RC2 replies. The probe binds marked Rust sources.
