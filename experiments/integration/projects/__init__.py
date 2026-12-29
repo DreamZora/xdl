@@ -4,6 +4,7 @@ from pathlib import Path
 
 from xdl_tools.coverage import decode, require
 from .. import RECEIPT
+from ..build import FINAL as PRODUCTION_RECEIPT
 from ... import stage86latef as late, stage87long as long
 from ...stage83legacy import read
 from ...stage86editor import review as editor
@@ -17,6 +18,11 @@ from ...stage90resident import fingerprint as editor_hash
 from . import dense
 
 ARCHIVE = Path(__file__).with_name("results.json.gz")
+FINAL = ARCHIVE.parent / "production" / ARCHIVE.name
+
+
+def receipt_for(production):
+    return read(PRODUCTION_RECEIPT if production else RECEIPT)
 
 
 def check_edits(data):
@@ -70,8 +76,8 @@ def check_joint(data, compiler):
                 hardware=sum(2 * len(row["outputs"]) for row in hardware.values()))
 
 
-def review(data):
-    receipt = read(RECEIPT)
+def review(data, *, production=False):
+    receipt = receipt_for(production)
     require(data["build"] == receipt and receipt["programs"]["A"] == RC2
             and data["tools"] == joint.serial.UNIT_TRAVERSAL, "wrong build or tools")
     compiler = receipt["programs"]["B"]

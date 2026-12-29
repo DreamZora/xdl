@@ -44,3 +44,7 @@ python3 -m experiments.integration.projects.mappings
 taskset -c 4-7 python3 -m experiments.integration.projects.mappings \
   --work target/projects-build --out target/projects-mappings.json
 ```
+
+## 更改 release 配置后复验
+
+修订 `61333101` 使用[另一份构建记录](../production.json)。按上述全部输入、预期、交错顺序及阈值复测，保留原档。配对会话仍与其他进程共用实际程序文件，独立会话及定向映射对照各用新副本。两个复核入口加 `--production` 选择本次构建与对应归档。重新采集时使用 `python3 -m experiments.integration.build --production target/production` 构建的新目录，另传 `--work target/production --out target/new-projects.json.gz` 或映射复核的 `--work target/production --out target/new-mappings.json`。本次实跑使用逻辑 CPU 4、5、8、9。

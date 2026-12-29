@@ -17,9 +17,10 @@ from ...stage87long import hashes, packet, schedule
 from ...stage87long.isolated import inode
 from ...stage87long.run import memory, save, send
 from ...stage87startup.__main__ import ready
-from . import RECEIPT, read
+from . import read, receipt_for
 
 ARCHIVE = Path(__file__).with_name("mappings.json")
+FINAL = ARCHIVE.parent / "production" / ARCHIVE.name
 PHASES = ("alone", "same", "after_same", "copy", "after_copy")
 FIELDS = ("Rss", "Pss", "Anonymous", "Shared_Clean", "Shared_Dirty", "Private_Clean", "Private_Dirty")
 
@@ -55,8 +56,8 @@ def sample(proc):
     return dict(exe=exe, groups=groups, memory=memory(proc.pid, details=True))
 
 
-def collect(root):
-    compiler = identity(root)["programs"]["B"]
+def collect(root, *, production=False):
+    compiler = identity(root, production=production)["programs"]["B"]
     with TemporaryDirectory(dir=root) as tmp:
         work = Path(tmp)
         first, control = work / "xdl", work / "other"
@@ -80,10 +81,10 @@ def collect(root):
     return dict(compiler=compiler, stream=stream, peers=peers, rows=rows)
 
 
-def review(data):
+def review(data, *, production=False):
     rows = data["rows"]
     first = rows["alone"]
-    require(data["compiler"] == read(RECEIPT)["programs"]["B"]
+    require(data["compiler"] == receipt_for(production)["programs"]["B"]
             and data["stream"] == [hashes(*packet(i, step))[:3] for i, step in islice(schedule(), 25)],
             "program or replies")
     require(set(rows) == set(PHASES) and data["peers"]["same"] == first["exe"]
@@ -121,11 +122,13 @@ def review(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path)
-    parser.add_argument("--out", type=Path, default=ARCHIVE)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--production", action="store_true")
     args = parser.parse_args()
+    args.out = args.out or (FINAL if args.production else ARCHIVE)
     if args.work:
         require(not args.out.exists(), "choose a new file")
-        report = collect(args.work.resolve())
+        report = collect(args.work.resolve(), production=args.production)
         with args.out.open("xb") as out:
             out.write(encode(report))
-    print(json.dumps(review(read(args.out)), indent=2))
+    print(json.dumps(review(read(args.out), production=args.production), indent=2))

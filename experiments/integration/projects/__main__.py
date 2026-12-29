@@ -22,7 +22,7 @@ from ...stage87cold import edges
 from ...stage87long import isolated
 from ...stage87long.run import release
 from ...stage90resident import fingerprint as editor_hash
-from . import (ARCHIVE, RECEIPT, check_edits, check_joint, check_long, dense, joint, review)
+from . import (ARCHIVE, FINAL, receipt_for, check_edits, check_joint, check_long, dense, joint, review)
 
 
 def disk_sessions(exe, steps):
@@ -80,9 +80,9 @@ def combined(rc2, exe, compiler):
     return result
 
 
-def collect(root):
-    build = identity(root)
-    require(build == read(RECEIPT), "different archived build")
+def collect(root, *, production=False):
+    build = identity(root, production=production)
+    require(build == receipt_for(production), "different archived build")
     rc2, exe = (binary(root, role) for role in "AB")
     compiler = build["programs"]["B"]
     result = dict(build=build, tools=joint.serial.tools())
@@ -96,22 +96,24 @@ def collect(root):
         result["session"] = dict(paired=release(Path(tmp), exe), isolated=isolated.collect(exe))
     print("Long sessions", check_long(result["session"], compiler)["outcomes"], flush=True)
     result["joint"] = combined(rc2, exe, compiler)
-    require(identity(root) == build and joint.serial.tools() == result["tools"], "build changed")
+    require(identity(root, production=production) == build and joint.serial.tools() == result["tools"], "build changed")
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, help="freshly built A and B trees")
-    parser.add_argument("--out", type=Path, default=ARCHIVE)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--production", action="store_true")
     args = parser.parse_args()
+    args.out = args.out or (FINAL if args.production else ARCHIVE)
     if args.work:
         require(not args.out.exists() and args.out.suffix == ".gz", "choose a new .gz archive")
-        report = collect(args.work.resolve(strict=True))
-        review(report)
+        report = collect(args.work.resolve(strict=True), production=args.production)
+        review(report, production=args.production)
         with args.out.open("xb") as stream:
             stream.write(gzip.compress(encoded(report), mtime=0))
-    print(json.dumps(review(read(args.out)), indent=2))
+    print(json.dumps(review(read(args.out), production=args.production), indent=2))
 
 
 if __name__ == "__main__":
