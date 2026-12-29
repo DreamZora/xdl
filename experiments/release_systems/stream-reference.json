@@ -1,0 +1,36 @@
+{
+  "accepted": 71680,
+  "blocked": 21324,
+  "compiler": "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09",
+  "fault": {
+    "actual": 67,
+    "expected": 66,
+    "index": 107384,
+    "inputs": {
+      "pixel": 41,
+      "ready_out": 1,
+      "rst": 0,
+      "valid_in": 1
+    },
+    "kind": "sample",
+    "phase": "before",
+    "signal": "strength"
+  },
+  "frames": 2048,
+  "outputs": 30720,
+  "samples": 107429,
+  "seed": 106428,
+  "sources": {
+    "VideoEdge.xdl": "b60530bb8b6eb1f3316470028dcfab2e4a57a73abba64ed785aeb44c4a8aac97",
+    "Window.xdl": "0bdecbb7e3a1fba7d95791ff3f87dcb6bf95d0f877336fd2fb20c054b987819f",
+    "next.xdl": "825415925c7f8af50600011e6c5e75d2ca4925cad6469ba985f1ec67c5d4d99e"
+  },
+  "stalls": 30422,
+  "tail_stalls": 1907,
+  "traces": {
+    "initial": "2330f7bcef992a2be7ec0f4fe7a6e6da46fe559ca1c55c6f885d650ad4e76cb2",
+    "prefix": "d8c81c045bc3b4436a1be7f35165001b72d601aa4407ddc5ee69167b9644392e",
+    "repair": "2330f7bcef992a2be7ec0f4fe7a6e6da46fe559ca1c55c6f885d650ad4e76cb2"
+  },
+  "vectors": "0da0f780ba7ba0256910a25cee7c5977a199ec91de626ea9ac4a0d200256f08c"
+}
