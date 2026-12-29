@@ -1,0 +1,154 @@
+--- a/src/rtlil.rs
++++ b/src/rtlil.rs
+@@ -112,6 +112,8 @@
+     line: usize,
+     trace: Option<&'a mut Value>,
+     rows: Rows<'a>,
++    // A later row with the same key cannot undo a generator error.
++    trace_error: Option<Error>,
+ }
+
+ impl Writer<'_> {
+@@ -158,7 +160,7 @@
+         let target = self.target();
+         if let Some(def) = self.trace.as_deref_mut() {
+             let name = sig.text.trim_start_matches('\\').to_owned();
+-            match &mut self.rows {
++            let result = match &mut self.rows {
+                 Rows::Compact(tables) => {
+                     tables.wires.insert(
+                         name,
+@@ -169,6 +171,7 @@
+                             source: at.into(),
+                         },
+                     );
++                    Ok(())
+                 }
+                 Rows::Json(old) => record(
+                     def,
+@@ -177,7 +180,11 @@
+                     "wires",
+                     name,
+                     json!({"source":at,"line":self.line,"msb":sig.width-1,"lsb":0}),
++                    at,
+                 ),
++            };
++            if let Err(err) = result {
++                self.trace_error.get_or_insert(err);
+             }
+         }
+     }
+@@ -202,7 +209,7 @@
+         if let Some(def) = self.trace.as_deref_mut() {
+             let name = format!("$xdl$c{serial}");
+             let output = pins.last().unwrap().1;
+-            match &mut self.rows {
++            let result = match &mut self.rows {
+                 Rows::Compact(tables) => {
+                     tables.cells.insert(
+                         name,
+@@ -213,6 +220,7 @@
+                             kind: kind.to_owned(),
+                         },
+                     );
++                    Ok(())
+                 }
+                 Rows::Json(old) => record(
+                     def,
+@@ -221,7 +229,11 @@
+                     "cells",
+                     name,
+                     json!({"type":kind,"line":line,"source":at,"output":output}),
++                    at,
+                 ),
++            };
++            if let Err(err) = result {
++                self.trace_error.get_or_insert(err);
+             }
+         }
+         for (key, value) in params {
+@@ -312,12 +324,19 @@
+     table: &str,
+     name: String,
+     row: Value,
+-) {
++    at: Span,
++) -> Result<()> {
++    let incompatible = || {
++        Error::new(
++            at,
++            "E_TARGET",
++            format!("incompatible generated {target} {table} trace for {name}"),
++        )
++    };
+     let value = match previous {
+         None => row,
+         Some(old) => {
+-            let packed = crate::verify_map::pack(row, table)
+-                .expect("generated trace row must match its schema");
++            let packed = crate::verify_map::pack(row, table).ok_or_else(incompatible)?;
+             Value::Bool(old[table].get(&name) == Some(&packed))
+         }
+     };
+@@ -325,16 +344,20 @@
+         .and_then(|nets| nets.get_mut(target))
+         .and_then(|net| net.get_mut(table))
+         .and_then(Value::as_object_mut)
+-        .expect("initialized netlist trace")
++        .ok_or_else(incompatible)?
+         .insert(name, value);
++    Ok(())
+ }
+
+ // Equal keys and complete row values in both tables, no third member.
+ // Count distinct keys so renaming or adding a key cannot pass.
+ fn matches_trace(old: &Value, current: &Value) -> bool {
+     old.as_object().is_some_and(|o| o.len() == 2)
++        && current.as_object().is_some_and(|o| o.len() == 2)
+         && ["cells", "wires"].into_iter().all(|field| {
+-            let checks = current[field].as_object().unwrap();
++            let Some(checks) = current[field].as_object() else {
++                return false;
++            };
+             old[field]
+                 .as_object()
+                 .is_some_and(|rows| rows.len() == checks.len())
+@@ -449,11 +472,19 @@
+         gates,
+         trace,
+         rows,
++        trace_error: None,
+         path: path.map(|s| s.replace('\\', "\\\\").replace('"', "\\\"")),
+     };
+     writer.module(d, symbol);
++    if let Some(err) = writer.trace_error {
++        return Err(err);
++    }
+     if let Rows::Json(Some(old)) = writer.rows {
+-        let current = &mut writer.trace.unwrap()["netlists"][target];
++        let current = writer
++            .trace
++            .and_then(|def| def.get_mut("netlists"))
++            .and_then(|nets| nets.get_mut(target))
++            .ok_or_else(|| Error::new(d.at, "E_TARGET", "missing generated netlist trace"))?;
+         // compare_map still owns error ordering. Only a match may equal
+         // the null left by Value::take, even for a malformed saved value.
+         *current = if matches_trace(&old, current) {
+--- a/src/verify_map.rs
++++ b/src/verify_map.rs
+@@ -22,6 +22,15 @@
+         simulation: bool,
+     ) -> crate::Result<()> {
+         if self.direct() {
++            // The CLI checks this before formatting command-line diagnostics.
++            // Library callers must get the same refusal independently.
++            if simulation {
++                let top = &build.root().design;
++                let mut err =
++                    crate::Error::new(top.at, "E_TARGET", "--sim-rtl does not apply to netmap");
++                err.source = Some(top.source.clone());
++                return Err(err);
++            }
+             build.verify_owned_netmap(self.0, comments)
+         } else {
+             build.verify_rtl_map(&self.0, comments, simulation)
