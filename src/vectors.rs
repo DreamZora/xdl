@@ -77,8 +77,17 @@ impl<'de, T: Pin> Deserialize<'de> for Pins<T> {
                             "expected unsigned integer for {name}, got {raw}"
                         )));
                     };
-                    if values.insert(name.clone(), value).is_some() {
-                        return Err(de::Error::custom(format!("duplicate port {name}")));
+                    use std::collections::btree_map::Entry;
+                    match values.entry(name) {
+                        Entry::Vacant(slot) => {
+                            slot.insert(value);
+                        }
+                        Entry::Occupied(slot) => {
+                            return Err(de::Error::custom(format!(
+                                "duplicate port {}",
+                                slot.key()
+                            )));
+                        }
                     }
                 }
                 Ok(Pins(values))
@@ -380,9 +389,26 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
                 "empty vector stream",
             ));
         }
-        let end =
-            json!({"engine":engine,"status":"ok",format!("{}s",self.kind):count,"checked":checked});
-        let mut line = Vec::new();
+        // Keep the JSON map's lexical order without allocating its keys or
+        // round-tripping the two counts through arbitrary-precision numbers.
+        #[derive(serde::Serialize)]
+        struct End<'a> {
+            checked: usize,
+            engine: &'a str,
+            #[serde(skip_serializing_if = "Option::is_none")]
+            events: Option<usize>,
+            #[serde(skip_serializing_if = "Option::is_none")]
+            samples: Option<usize>,
+            status: &'static str,
+        }
+        let end = End {
+            checked,
+            engine,
+            events: (self.kind == "event").then_some(count),
+            samples: (self.kind == "sample").then_some(count),
+            status: "ok",
+        };
+        let mut line = Vec::with_capacity(96);
         encode(&mut line, &end);
         out.record(0, &line).map_err(|e| self.io(e))
     }

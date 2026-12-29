@@ -562,7 +562,9 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
                 ))
             })
         } else {
-            snapshot.execute(project, &req, artifacts, || trace.insert(Vec::new()))
+            snapshot.execute(project, &req, artifacts, || {
+                trace.insert(Vec::with_capacity(256))
+            })
         };
         result.map_err(|e| {
             let mut reply = diagnostic(&req, e);
