@@ -43,25 +43,25 @@ XDL は、ひとつの記述からパラメータの異なる回路を生成す�
 
 | 言語 | カウンタのビット幅 | 反転または保持 |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
 
 後の 3 つの例では、`tick` が偽のとき、レジスタは暗黙に値を保持します。XDL では反転と保持を 1 つの `next` 式に書きます。
 
-<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
+<h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**`exact_div` と `bits` はコンパイル時に評価される組み込み関数です。除算回路は生成されません。** コンパイラはまず `HALF` の値を 12,500,000 と求め、次に `bits(HALF - 1)` でカウンタの幅を 24 ビットに決めます。除数が 0 の場合や割り切れない場合は、`exact_div` が `E_DIV` を返します。
+**`/` と `$bits` はコンパイル時に評価されるため、除算回路は生成されません。** `/` は割り切れる場合にのみ使えます。`$bits` は非負整数を表すのに必要な最小ビット幅を求めます。ここでは `HALF` が 12,500,000 となり、カウンタの幅は 24 ビットです。
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
-    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(HALF - 1)] = 0
+        reg count: uint[$bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -71,6 +71,8 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     }
 }
 ```
+
+接頭辞 `$` は、[コンパイル時の組み込み関数](docs/syntax.md#编译期运算)とユーザー定義関数を区別します。`$floor_div(13, 4)` は 3、`$ceil_div(13, 4)` は 4 を返します。Blink では点滅周波数を正確に保つため、丸めずに `/` を使います。
 
 `tick` は LED を反転させる条件で、クロックは `clk` だけです。2 つの `next` はどちらも立ち上がり直前の値を参照し、同じエッジでレジスタを更新します。`drive` は `lit` の現在値を出力ピンに接続するので、余分な 1 サイクルの遅延は生じません。
 
@@ -159,15 +161,14 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 リポジトリのルートで Rust と Cargo を使ってビルドします。ビルド後は、通常の XDL プロジェクトのコンパイルとインタプリタによるシミュレーションに Scala、Python、外部シミュレータは不要です。
 
-リポジトリ内のサンプルは既定値が 1 Hz です。`-P` で上記の値を指定すれば、ファイルを編集せずに試せます。
+以下のコマンドでは現在のソースからビルドした開発版を使います。サンプルの既定値は入力 50 MHz、出力 2 Hz です。
 
 ```sh
 cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
+target/release/xdl examples/blink/compare/Blink.xdl --emit sv
 ```
 
-生成された SystemVerilog では、`count == 24'd12499999` で LED を反転させるタイミングを判定します。反転処理の横にある `// xdl:12:25` が[ソースの 12 行目](examples/blink/next.xdl#L12)の 25 列目を指します。
+生成された SystemVerilog では、`count == 24'd12499999` で LED を反転させるタイミングを判定します。反転処理の横にある `// xdl:12:25` が[ソースの 12 行目](examples/blink/compare/Blink.xdl#L12)の 25 列目を指します。
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25
@@ -178,13 +179,13 @@ lit <= (tick ? (!lit) : lit);  // xdl:12:25
 ### ボードなしで点滅を 1 周期分シミュレーションする
 
 ```sh
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=12 -P BLINK_HZ=2 --sim examples/blink/cycle.jsonl
+target/release/xdl examples/blink/compare/Blink.xdl \
+  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
 ```
 
 短時間で確認するために、入力クロックのパラメータだけを 12 Hz に下げます。点滅周波数は 2 Hz のままなので、3 サイクルごとに LED が反転します。[7 サイクルのテスト](examples/blink/cycle.jsonl)では、1 回目の立ち上がりで同期リセットがかかり、4 回目で点灯、7 回目で消灯します。最終行に `"checked":7` と `"status":"ok"` が表示されれば成功です。
 
-テストの `12` を `13` に変えてみてください。半周期が 3.25 サイクルになるため、[4 行目](examples/blink/next.xdl#L4)の `exact_div` が `E_DIV` を返します。端数の切り捨てで意図せず点滅周波数が変わるのを防げます。
+テストの `12` を `13` に変えてみてください。半周期が 3.25 サイクルになるため、コンパイラは[4 行目の除算演算子](examples/blink/compare/Blink.xdl#L4)で `E_DIV` を報告します。これにより、丸めで点滅周波数が変わるのを防げます。
 
 ## 次のステップ
 
@@ -195,6 +196,6 @@ target/release/xdl examples/blink/next.xdl \
 
 ## バージョンと利用条件
 
-上の 7 サイクルの例は、このリポジトリの現行ソースを使います。[限定配布版 1.0.1](docs/1.0.1.md) には Linux x86-64 用の静的リンク済み実行ファイルと 5 サイクルの短いテストが付属します。開発版では標準ライブラリのコンポーネント名を小文字に統一しました。アップグレードの際は[移行ガイド](docs/stage-103-delivery-upgrade.md)に従い、呼び出し側、ライブラリのルートディレクトリ、ロックファイルを一緒に更新してください。
+新しい構文には現在のソースからビルドした `xdl` が必要です。[限定配布版 1.0.1](docs/1.0.1.md) には Linux x86-64 用の静的リンク済み実行ファイルと、[従来の `exact_div` と `bits` を使う例](examples/blink/next.xdl)の 5 サイクルのテストが付属します。開発版では標準ライブラリのコンポーネント名を小文字に統一しました。アップグレードの際は[移行ガイド](docs/stage-103-delivery-upgrade.md)に従い、呼び出し側、ライブラリのルートディレクトリ、ロックファイルを一緒に更新してください。
 
 XDL プロジェクト独自の成果物に関するすべての権利は各権利者に帰属します。利用は非公開リポジトリの現メンバーによる内部利用に限られます。詳しくは[利用範囲と第三者の権利に関する表記](RIGHTS.md)をご覧ください。

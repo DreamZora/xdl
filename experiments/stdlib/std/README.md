@@ -12,7 +12,7 @@ target/release/xdl examples/std/MaskedPick.xdl \
   --library std.bits=experiments/stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
 ```
 
-`import std.bits as B` 使本文件可写 `B.XFirstOne[W = W]`。`bits` 是保留字，末段作局部名时须另取简称。普通末段可直接用，如 `import std.flow` 后写 `flow.XStored`。绑定键决定库身份，声明名 `Bits`、局部名 `B` 和键 `std.bits` 各有用途。命令末尾改成 `--emit sources` 查看实际文件、摘要及绑定。
+`import std.bits as B` 使本文件可写 `B.XFirstOne[W = W]`。旧版编译器把 `bits` 作为保留字，开发版也可省略别名，直接写 `bits.XFirstOne`。普通末段可直接用，如 `import std.flow` 后写 `flow.XStored`。绑定键决定库身份，声明名 `Bits`、局部名 `B` 和键 `std.bits` 各有用途。命令末尾改成 `--emit sources` 查看实际文件、摘要及绑定。
 
 ## 硬件索引
 

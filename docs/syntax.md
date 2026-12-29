@@ -8,7 +8,26 @@
 
 **[局部类型](stage-43.md)已在 Rust 默认构建启用。** 局部绑定可写作 `let name = expr`，或在名字后指定结果类型，例如 `let stride: uint[W] = 5` 和 `let ready: bit = busy ? 0 : 1`。标注可传给嵌套选择的分支，`let x: uint[8] = 1 +% 2` 仍因两个操作数均未定宽而被拒绝。检查常量范围与表达式宽度，参数改窄可能报错。没有新增定宽后缀或从下游使用点反推宽度。见[完整规则和正反例](stage-12c.md)。
 
-Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的现有原型示例不依赖新增语法。
+Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的编译期除法与带前缀函数使用开发版语法。
+
+## 编译期运算
+
+**分频必须精确，分组需要决定如何处理尾项。** 在参数和常量表达式里直接用 `/` 表示整除。必须保留不足一组的尾项时选 `$ceil_div`，只数完整组时选 `$floor_div`。下表的计算都在展开时完成，不会在 RTL 或网表里生成除法器。
+
+| 需求 | 写法 | 结果 |
+| --- | --- | --- |
+| 50 MHz 输入，每秒亮灭两次 | `50_000_000 / (2 * 2)` | 每 12,500,000 拍翻转一次 |
+| 整除失败 | `13 / 4` | 在 `/` 处报 `E_DIV`，不截断 |
+| 13 字节里有几个完整的 4 字节字 | `$floor_div(13, 4)` | 3 |
+| 容纳 13 字节需要几个 4 字节字 | `$ceil_div(13, 4)` | 4，最后一个字只有 1 字节有效 |
+| 表示最大值 n 的无符号宽度 | `$bits(12_499_999)`、`$bits(0)` | 24 位、1 位 |
+
+- **运算域。** 展开期值是任意精度的非负整数。`+`、`-`、`*`、`/` 只接受编译期操作数；减法结果不能为负，三种除法都拒绝零除数。`*` 与 `/` 优先级相同，从左到右计算。写 `CLK_HZ / (2 * BLINK_HZ)` 时不能省略括号。省略后会先除以 2 再乘闪烁频率。`//` 仍是行注释。
+- **使用位置。** 参数默认值、子模块参数、`const`、`where` 比较两侧、位宽、存储深度、静态生成边界、静态索引及硬件表达式中的常量部分共用这些规则。结果可以为 0，但 `pos` 和位宽仍要求正值。未选中的静态分支不求值。`@verified` 只比较参数和字面量。约束中的求值失败仍由 `E_CONSTRAINT` 报告，子模块参数仍由 `E_CONST` 报告。
+- **硬件边界。** `data / 2` 中的 data 如果是输入端口或寄存器，编译器会拒绝。需要定宽逻辑时显式使用 `+%`、`+&`、`-%`、`umul`、`smul` 等运算。即使实参都是字面量，模块内的 `fn` 也仍是组合硬件函数，不能拿来计算位宽。
+- **名称。** `$` 必须和函数名连写。`$bits`、`$floor_div`、`$ceil_div` 是编译期内建函数，无需导入。未加前缀的 `bits`、`exact_div`、`floor_div`、`ceil_div` 均可作用户标识符。`floor_div` 和 `ceil_div` 没有无前缀的内建写法。
+
+旧程序的 `bits(n)` 和 `exact_div(a,b)` 继续可用。模块内若有同名函数或具名数据类型，裸调用由该声明解析，包括出现在声明之前的调用。添加这种声明之前，先把旧内建调用改为 `$bits(n)` 和 `(a) / (b)`，在乘除链里替换整个调用时保留外层括号。普通信号和库简称不占用函数名。见[同名切换与回退](constant-math-session.md)和[完整验收](constant-math.md)。
 
 ## 开发版的参数约束与提示
 
@@ -93,7 +112,7 @@ module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
 `shl(x,k)` 左移，`shr(x,k)` 逻辑右移，`sar(x,k)` 按原符号位填充右移。x 为定宽 uint，结果同宽。k 是硬件 uint 或编译期自然数。完整距离达到字宽后全部填充。需要截取低位时调用方显式切片。`repeat(x,N)` 将硬件 bit 或 uint 拼接 N 份，N 必须是编译期正整数，结果为 uint。四个名字仍可作普通标识符。见[四轮验证及硬件取舍](stage-48.md)。
 
 ```xdl
-module Align[W: pos = 8](in data: uint[W], in distance: uint[bits(W)],
+module Align[W: pos = 8](in data: uint[W], in distance: uint[$bits(W)],
     in enable: bit, out aligned: uint[W]) {
     let mask = repeat(enable, W)
     drive aligned = sar(data, distance) & mask
@@ -117,16 +136,16 @@ module Gain(in sample: uint[12], out product: uint[20]) {
 
 ## 从分频 Blink 看差别
 
-以下是[可直接编译的 next 实现](../examples/blink/next.xdl)。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
+以下是[50 MHz 到 2 Hz 的 Blink](../examples/blink/compare/Blink.xdl)。[早期 next 版本](../examples/blink/next.xdl)仍用旧式函数，默认 1 Hz。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
 
-```text
-module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 1](
+```xdl
+module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
-    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(HALF - 1)] = 0
+        reg count: uint[$bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -137,7 +156,7 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 1](
 }
 ```
 
-输入时钟是唯一时钟。同步高有效复位把两个寄存器清零。解除复位后，每经过 HALF 个上升沿翻转一次 LED，完整亮灭周期要两次翻转。默认 HALF 为 25,000,000，计数器宽 25 位。若 HALF 为 1，每拍翻转，计数器仍有一位。无法整除、频率为零或负数会在生成 RTL 前报错。
+输入时钟是唯一时钟。同步高有效复位把两个寄存器清零。解除复位后，每经过 HALF 个上升沿翻转一次 LED，完整亮灭周期要两次翻转。上例 HALF 为 12,500,000，计数器宽 24 位。若 HALF 为 1，每拍翻转，计数器仍有一位。无法整除、频率为零或负数会在生成 RTL 前报错。
 
 例如用 12 Hz 输入得到 2 Hz 输出，HALF 为 3。下表在每次上升沿更新完成后采样。
 
@@ -189,10 +208,10 @@ binding = "let" id "=" expr ;
 reg     = "reg" id ":" type "=" constant ;
 ```
 
-- 参数支持通过 `-P 名称=正整数` 覆盖。先声明再引用。常量使用非负整数和 `+`、`-`、`*`、`exact_div(a,b)`、`bits(x)`。减法不能得到负数。精确除法拒绝零除数和余数。`bits(x)` 是表示 x 所需的最小无符号位宽，最少一位。
+- 参数支持通过 `-P 名称=正整数` 覆盖。先声明再引用。常量表达式及旧式调用见[编译期运算](#编译期运算)。
 - `let` 绑定组合表达式，不引入状态。表达式能读输入、常量、旧寄存器值和前面的绑定。不能把时钟当成数据，不能读输出或正在更新的下一拍值。此处的单域简写只允许一个时钟输入。
 - `bit` 表示逻辑位，`uint[W]` 表示无符号向量，W 必须为正。即使 W 为 1，二者也有不同类型。字面量由目标或另一操作数确定类型，超界报错。没有隐式窄化。没有足够类型信息的表达式需改为常量或提供有类型的操作数。
-- 组合条件需要 `bit`，两分支类型一致。优先级由高到低为 `!`、`*`、加减类、比较类、`&`、`^`、`|`、`?:`。三元条件右结合。位运算和比较的两侧类型一致。
+- 组合条件需要 `bit`，两分支类型一致。优先级由高到低为 `!`、乘除类（`*`、`/`）、加减类、比较类、`&`、`^`、`|`、`?:`。三元条件右结合。位运算和比较的两侧类型一致。
 
 | 操作 | 结果 |
 | --- | --- |

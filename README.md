@@ -43,25 +43,25 @@ XDL 借鉴了 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 用参数描述一族�
 
 | 语言 | 计数器位宽 | 翻转或保持 |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
 
 当 `tick` 为假时，后三种写法依靠寄存器保持原值。XDL 把翻转和保持都写在同一条 `next` 方程中。
 
-<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
+<h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**`exact_div` 和 `bits` 是编译期内建函数，不会生成硬件除法器。** 编译器先算出 `HALF` 为 12,500,000，再用 `bits(HALF - 1)` 确定计数器宽度为 24 位。除数为零或有余数时，`exact_div` 报 `E_DIV`。
+**`/`、`$bits` 都在编译期求值，不会生成硬件除法器。** `/` 要求整除，`$bits` 求表示一个非负整数所需的最小位宽。这里 `HALF` 是 12,500,000，计数器需要 24 位。
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
-    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(HALF - 1)] = 0
+        reg count: uint[$bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -71,6 +71,8 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     }
 }
 ```
+
+`$` 前缀区分[编译期内建函数](docs/syntax.md#编译期运算)和用户函数。比如 `$floor_div(13, 4)` 得 3，`$ceil_div(13, 4)` 得 4。Blink 要求频率准确，所以用 `/`，不取整。
 
 `tick` 是翻转条件，整个电路只有 `clk` 一个时钟。两个 `next` 都读取上升沿前的值，在同一个沿更新寄存器。`drive` 把 `lit` 的当前值接到引脚，不再多等一拍。
 
@@ -159,15 +161,14 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 在仓库根目录用 Rust 和 Cargo 构建。构建后，普通 XDL 工程的编译和解释仿真无需 Scala、Python 或外部仿真器。
 
-仓库里的通用示例默认闪烁频率为 1 Hz。用 `-P` 指定上面的参数，无需修改文件：
+以下命令使用当前源码构建的开发版。示例默认就是 50 MHz 输入、2 Hz 输出。
 
 ```sh
 cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
+target/release/xdl examples/blink/compare/Blink.xdl --emit sv
 ```
 
-生成的 SystemVerilog 用 `count == 24'd12499999` 判断何时翻转 LED。翻转逻辑旁的 `// xdl:12:25` 指向[原文件第 12 行](examples/blink/next.xdl#L12)第 25 列。
+生成的 SystemVerilog 用 `count == 24'd12499999` 判断何时翻转 LED。翻转逻辑旁的 `// xdl:12:25` 指向[原文件第 12 行](examples/blink/compare/Blink.xdl#L12)第 25 列。
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25
@@ -178,13 +179,13 @@ lit <= (tick ? (!lit) : lit);  // xdl:12:25
 ### 不用板卡，跑完一次亮灭
 
 ```sh
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=12 -P BLINK_HZ=2 --sim examples/blink/cycle.jsonl
+target/release/xdl examples/blink/compare/Blink.xdl \
+  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
 ```
 
 快速仿真只把输入时钟参数缩到 12 Hz，闪烁频率仍是 2 Hz。现在每 3 拍翻转一次。[七拍测试](examples/blink/cycle.jsonl)的第 1 拍同步复位，第 4 拍亮，第 7 拍灭。最后一行应显示 `"checked":7` 和 `"status":"ok"`。
 
-把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，`exact_div` 会在[第 4 行](examples/blink/next.xdl#L4)报 `E_DIV`，避免取整后悄悄改变闪烁频率。
+把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，编译器会在[第 4 行的除号](examples/blink/compare/Blink.xdl#L4)报 `E_DIV`，避免悄悄改变闪烁频率。
 
 ## 接下来做什么
 
@@ -195,6 +196,6 @@ target/release/xdl examples/blink/next.xdl \
 
 ## 版本与使用范围
 
-上面的七拍示例使用当前仓库源码。[私有发行版 1.0.1](docs/1.0.1.md) 提供 Linux x86-64 静态程序，包内附五拍短测。开发版的标准库组件已改用小写命名，升级时请按[迁移指南](docs/stage-103-delivery-upgrade.md)一起更新调用方、库根和锁文件。
+新语法需要当前源码构建的 `xdl`。[私有发行版 1.0.1](docs/1.0.1.md) 提供 Linux x86-64 静态程序，使用 [`exact_div` 和 `bits` 的旧写法](examples/blink/next.xdl)，包内附五拍短测。开发版的标准库组件已改用小写命名，升级时请按[迁移指南](docs/stage-103-delivery-upgrade.md)一起更新调用方、库根和锁文件。
 
 XDL 项目自有材料保留所有权利，仅供现有私有仓库成员内部使用。详见[使用范围与第三方声明](RIGHTS.md)。

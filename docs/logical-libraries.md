@@ -22,6 +22,7 @@ inst mix = bit_ops.mask_merge[W = B](prior = prior, replacement = rnd.rounded, m
 ```xdl
 library bit_ops {
     export mask_merge from "mask_merge.xdl"
+    export select_range from "select_range.xdl"
 }
 ```
 
@@ -42,7 +43,7 @@ target/release/xdl examples/std/Blend.xdl --library-root stdlib --emit sv
 | --- | --- | --- |
 | `std.bits` | 工程 | 库在该次构建中的身份，区分大小写。一个或多个点分段，每段按 `[A-Za-z_][A-Za-z0-9_]*` 解析 |
 | `bit_ops` | 索引作者 | 库声明名，允许与键和文件名不同。旧式路径导入继续核对这个名字 |
-| `bit_ops` | 当前模块 | 文件局部简称。`import common.math` 默认使用 `math`。若末段是保留字，如 `bits`，应显式给出合法简称 |
+| `bit_ops` | 当前模块 | 文件局部简称。`import common.math` 默认使用 `math`。开发版可直接写 `import std.bits`，调用 `bits.mask_merge`，或保留旧别名。若末段是保留字，用 `import common.module as cells` 这样的显式简称 |
 | `mask_merge` | 库作者 | 公开模块，外部只能通过导入的限定名实例化。库内部可以直接引用私有模块 |
 | 包名及版本 | 工程清单 | 选择依赖和核对版本。一个包可以提供或使用多个库 |
 

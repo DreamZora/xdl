@@ -1,6 +1,6 @@
 # 第 97 阶段　独立试用组件
 
-从 `728c782b` 取 [std](../../stdlib/std/) 的十一个库键和实际实现，按[组件表](../../../docs/stdlib-plan.md)排除已正式发布的同职责组件和第 93 阶段的四个缓冲。检查剩余 35 个公开组件。基线用原逻辑键、原参数，迁移时仅在独立目录显式指定 `--library-root experiments/stage97/components/lib`。新键用 `trial.` 前缀；保留字 bits 以 `import trial.bits as bit_ops` 访问。正式目录和用户工程不应搜索此处。
+从 `728c782b` 取 [std](../../stdlib/std/) 的十一个库键和实际实现，按[组件表](../../../docs/stdlib-plan.md)排除已正式发布的同职责组件和第 93 阶段的四个缓冲。检查剩余 35 个公开组件。基线用原逻辑键、原参数，迁移时仅在独立目录显式指定 `--library-root experiments/stage97/components/lib`。新键用 `trial.` 前缀；当时的保留字 bits 以 `import trial.bits as bit_ops` 访问。正式目录和用户工程不应搜索此处。
 
 ## 选择与编码的预期
 

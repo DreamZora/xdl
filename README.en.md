@@ -43,25 +43,25 @@ All four designs use a rising-edge clock and an active-high synchronous reset. I
 
 | Language | Counter width | Toggle or hold |
 | :---: | --- | --- |
-| [XDL](#blink-xdl) | `bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
+| [XDL](#blink-xdl) | `$bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
 | [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
 | [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
 | [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
 
 When `tick` is false, the last three examples rely on the register holding its value. XDL spells out both outcomes in a single `next` equation.
 
-<h3 align="center"><a name="blink-xdl" href="examples/blink/next.xdl">XDL</a></h3>
+<h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
 
-**`exact_div` and `bits` are compile-time built-ins. No hardware divider is generated.** The compiler computes `HALF` as 12,500,000 and uses `bits(HALF - 1)` to size the counter at 24 bits. A zero divisor or a nonzero remainder causes `exact_div` to report `E_DIV`.
+**XDL evaluates `/` and `$bits` at compile time. No hardware divider is generated.** Division must be exact. `$bits` gives the minimum width needed to represent a nonnegative integer. Here `HALF` is 12,500,000 and the counter needs 24 bits.
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
-    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(HALF - 1)] = 0
+        reg count: uint[$bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 
@@ -71,6 +71,8 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     }
 }
 ```
+
+The `$` prefix distinguishes [compile-time built-ins](docs/syntax.md#编译期运算) from user functions. For example, `$floor_div(13, 4)` gives 3 and `$ceil_div(13, 4)` gives 4. Blink uses `/` because rounding would change the frequency.
 
 `tick` tells the LED when to toggle. The only clock is `clk`. Both `next` equations read the values just before the rising edge, then update their registers together. `drive` connects the current value of `lit` to the output pin without adding another cycle.
 
@@ -159,15 +161,14 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 Build from the repository root with Rust and Cargo. Once built, `xdl` can compile and simulate ordinary XDL designs without Scala, Python or an external simulator.
 
-The example file defaults to 1 Hz. Pass the parameters above with `-P` to try this design without editing the file:
+These commands use the development build. The example defaults to a 50 MHz input and a 2 Hz output.
 
 ```sh
 cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=50_000_000 -P BLINK_HZ=2 --emit sv
+target/release/xdl examples/blink/compare/Blink.xdl --emit sv
 ```
 
-The generated SystemVerilog uses `count == 24'd12499999` to decide when to toggle the LED. The comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/next.xdl#L12), column 25 of the XDL source.
+The generated SystemVerilog uses `count == 24'd12499999` to decide when to toggle the LED. The comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/compare/Blink.xdl#L12), column 25 of the XDL source.
 
 ```systemverilog
 lit <= (tick ? (!lit) : lit);  // xdl:12:25
@@ -178,13 +179,13 @@ Use `--emit v` for Verilog-2001, `--emit rtlil` for word-level RTLIL or `--emit 
 ### Run a full blink without a board
 
 ```sh
-target/release/xdl examples/blink/next.xdl \
-  -P CLK_HZ=12 -P BLINK_HZ=2 --sim examples/blink/cycle.jsonl
+target/release/xdl examples/blink/compare/Blink.xdl \
+  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
 ```
 
 For a quick simulation, lower just the input clock parameter to 12 Hz. The blink rate stays at 2 Hz, so the LED toggles every three cycles. The [seven-cycle test](examples/blink/cycle.jsonl) resets the circuit on the first rising edge. The LED turns on at edge 4 and off at edge 7. Look for `"checked":7` and `"status":"ok"` on the last line.
 
-Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. Rather than silently rounding and changing the blink rate, `exact_div` reports `E_DIV` on [line 4](examples/blink/next.xdl#L4).
+Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. The compiler reports `E_DIV` at the [division operator on line 4](examples/blink/compare/Blink.xdl#L4) rather than silently changing the blink rate.
 
 ## Where to go next
 
@@ -195,6 +196,6 @@ Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycle
 
 ## Versions and access
 
-The seven-cycle example uses the current source tree. The [private 1.0.1 release](docs/1.0.1.md) ships a static Linux x86-64 binary and a five-cycle smoke test. The development branch uses lowercase names for standard library components. Follow the [migration guide](docs/stage-103-delivery-upgrade.md) to update callers, library roots and lockfiles together.
+The new syntax requires an `xdl` built from the current source tree. The [private 1.0.1 release](docs/1.0.1.md) ships a static Linux x86-64 binary and a five-cycle smoke test using the [older `exact_div` and `bits` syntax](examples/blink/next.xdl). The development branch uses lowercase names for standard library components. Follow the [migration guide](docs/stage-103-delivery-upgrade.md) to update callers, library roots and lockfiles together.
 
 All rights reserved for XDL's own materials. Internal use is limited to current members of the private repository. See [usage terms and third-party notices](RIGHTS.md).
