@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    rtl_ip => "Inspect external RTL, bind one XDL instance and replay both hardware views",
 }
