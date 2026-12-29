@@ -1,0 +1,5 @@
+{"inputs":{"rst":1,"sample":0,"slot":0,"pair":0,"lanes":0,"patch":0,"byte_id":0,"value":0,"bits_on":0,"play":0,"offset":0,"inspect":0,"probe":0},"expect":{"grant":0,"stream":0,"view":0}}
+{"inputs":{"rst":0,"sample":1,"slot":0,"pair":14634,"lanes":65535,"patch":0,"byte_id":0,"value":0,"bits_on":0,"play":0,"offset":0,"inspect":0,"probe":0},"expect":{"grant":1,"stream":0,"view":0}}
+{"inputs":{"rst":0,"sample":0,"slot":0,"pair":0,"lanes":0,"patch":1,"byte_id":1,"value":5,"bits_on":207,"play":1,"offset":1,"inspect":1,"probe":0},"expect":{"grant":2,"stream":57,"view":42}}
+{"inputs":{"rst":0,"sample":1,"slot":0,"pair":0,"lanes":0,"patch":1,"byte_id":1,"value":0,"bits_on":255,"play":1,"offset":1,"inspect":0,"probe":1},"expect":{"grant":1,"stream":53,"view":42}}
+{"inputs":{"rst":0,"sample":0,"slot":0,"pair":0,"lanes":0,"patch":0,"byte_id":0,"value":0,"bits_on":0,"play":0,"offset":0,"inspect":1,"probe":1},"expect":{"grant":0,"stream":53,"view":53}}

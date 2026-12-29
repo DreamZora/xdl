@@ -1,0 +1,31 @@
+import trial.ports
+
+module recorder[D: pos = 8, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit,
+    in sample: bit, in slot: uint[A], in pair: uint[16], in lanes: uint[16],
+    in patch: bit, in byte_id: uint[A + 1], in value: uint[8], in bits_on: uint[8],
+    in play: bit, in offset: uint[A + 1], in inspect: bit, in probe: uint[A + 1],
+    out grant: uint[2], out stream: uint[8], out view: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg accepted: uint[2] = 0
+        let take = sample
+        let odd = bit_at(byte_id, 0)
+        let row = take ? slot : slice(byte_id, A, 1)
+        let data = take ? pair : cat(value, value)
+        let empty: uint[8] = 0
+        let mask = take ? lanes : (odd ? cat(bits_on, empty) : cat(empty, bits_on))
+        let store = sample | patch
+
+        inst playback = ports.wide_write[W = 8, N = 2, D = D, POLICY = 1](
+            clk = clk, rst = rst, we = store, wa = row, wd = data, mask = mask,
+            re = play, ra = slice(offset, A, 1), lane = slice(offset, 0, 0))
+        inst audit = ports.wide_write[W = 8, N = 2, D = D, POLICY = 1](
+            clk = clk, rst = rst, we = store, wa = row, wd = data, mask = mask,
+            re = inspect, ra = slice(probe, A, 1), lane = slice(probe, 0, 0))
+        next accepted = cat(patch & !take, take)
+        drive grant = accepted
+        drive stream = playback.q
+        drive view = audit.q
+    }
+}
