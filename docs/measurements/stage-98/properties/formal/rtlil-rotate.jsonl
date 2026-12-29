@@ -1,0 +1,4 @@
+{"expect": {"dout": 0, "grant": 0, "vo": 0}, "inputs": {"a": 0, "b": 0, "req": 0, "ro": 1, "rst": 1}}
+{"before": {"dout": 0, "grant": 1, "vo": 0}, "expect": {"dout": 0, "grant": 0, "vo": 1}, "inputs": {"a": 0, "b": 0, "req": 3, "ro": 0, "rst": 0}}
+{"before": {"dout": 0, "grant": 0, "vo": 1}, "expect": {"dout": 0, "grant": 0, "vo": 1}, "inputs": {"a": 0, "b": 0, "req": 2, "ro": 0, "rst": 0}}
+{"before": {"dout": 0, "grant": 2, "vo": 1}, "expect": {"dout": 0, "grant": 1, "vo": 1}, "inputs": {"a": 0, "b": 0, "req": 3, "ro": 1, "rst": 0}}

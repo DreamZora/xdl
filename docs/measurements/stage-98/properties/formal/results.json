@@ -1,0 +1,170 @@
+{
+  "checks": {
+    "reset": "-seq 2 -set-at 1 rst 1 -prove-skip 1 -prove state_equal 1",
+    "step": "-seq 2 -set-at 1 state_equal 1 -prove-skip 1 -prove state_equal 1",
+    "pins": "-seq 1 -set state_equal 1 -prove pins_equal 1",
+    "exclusion": "-seq 1 -prove exclusive 1",
+    "accounting": "-seq 2 -prove-skip 1 -prove transition_ok 1",
+    "bounded": "-seq 8 -set-at 1 rst 1 -prove-skip 1 -prove pins_equal 1 -prove exclusive 1 -prove transition_ok 1"
+  },
+  "formats": {
+    "v": {
+      "proven": [
+        "reset",
+        "step",
+        "pins",
+        "exclusion",
+        "accounting",
+        "bounded"
+      ],
+      "counterexamples": {
+        "double": {
+          "property": "exclusive",
+          "depth": 2,
+          "failure": "E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=3",
+          "restored": 2,
+          "proven": [],
+          "trace": "v-double.jsonl"
+        },
+        "swap": {
+          "property": "transition_ok",
+          "depth": 3,
+          "failure": "E_MISMATCH: sample 2 phase=after signal=dout expected=2 actual=0",
+          "restored": 3,
+          "proven": [],
+          "trace": "v-swap.jsonl"
+        },
+        "rotate": {
+          "property": "pins_equal",
+          "depth": 4,
+          "failure": "E_MISMATCH: sample 4 phase=before signal=grant expected=2 actual=1",
+          "restored": 4,
+          "proven": [
+            "exclusion",
+            "accounting"
+          ],
+          "trace": "v-rotate.jsonl"
+        }
+      }
+    },
+    "sv": {
+      "proven": [
+        "reset",
+        "step",
+        "pins",
+        "exclusion",
+        "accounting",
+        "bounded"
+      ],
+      "counterexamples": {
+        "double": {
+          "property": "exclusive",
+          "depth": 2,
+          "failure": "E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=3",
+          "restored": 2,
+          "proven": [],
+          "trace": "sv-double.jsonl"
+        },
+        "swap": {
+          "property": "transition_ok",
+          "depth": 3,
+          "failure": "E_MISMATCH: sample 2 phase=after signal=dout expected=2 actual=0",
+          "restored": 3,
+          "proven": [],
+          "trace": "sv-swap.jsonl"
+        },
+        "rotate": {
+          "property": "pins_equal",
+          "depth": 4,
+          "failure": "E_MISMATCH: sample 4 phase=before signal=grant expected=2 actual=1",
+          "restored": 4,
+          "proven": [
+            "exclusion",
+            "accounting"
+          ],
+          "trace": "sv-rotate.jsonl"
+        }
+      }
+    },
+    "rtlil": {
+      "proven": [
+        "reset",
+        "step",
+        "pins",
+        "exclusion",
+        "accounting",
+        "bounded"
+      ],
+      "counterexamples": {
+        "double": {
+          "property": "exclusive",
+          "depth": 2,
+          "failure": "E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=3",
+          "restored": 2,
+          "proven": [],
+          "trace": "rtlil-double.jsonl"
+        },
+        "swap": {
+          "property": "transition_ok",
+          "depth": 3,
+          "failure": "E_MISMATCH: sample 2 phase=after signal=dout expected=2 actual=0",
+          "restored": 3,
+          "proven": [],
+          "trace": "rtlil-swap.jsonl"
+        },
+        "rotate": {
+          "property": "pins_equal",
+          "depth": 4,
+          "failure": "E_MISMATCH: sample 4 phase=before signal=grant expected=2 actual=1",
+          "restored": 4,
+          "proven": [
+            "exclusion",
+            "accounting"
+          ],
+          "trace": "rtlil-rotate.jsonl"
+        }
+      }
+    },
+    "gates": {
+      "proven": [
+        "reset",
+        "step",
+        "pins",
+        "exclusion",
+        "accounting",
+        "bounded"
+      ],
+      "counterexamples": {
+        "double": {
+          "property": "exclusive",
+          "depth": 2,
+          "failure": "E_MISMATCH: sample 2 phase=before signal=grant expected=1 actual=3",
+          "restored": 2,
+          "proven": [],
+          "trace": "gates-double.jsonl"
+        },
+        "swap": {
+          "property": "transition_ok",
+          "depth": 3,
+          "failure": "E_MISMATCH: sample 2 phase=after signal=dout expected=2 actual=0",
+          "restored": 3,
+          "proven": [],
+          "trace": "gates-swap.jsonl"
+        },
+        "rotate": {
+          "property": "pins_equal",
+          "depth": 4,
+          "failure": "E_MISMATCH: sample 4 phase=before signal=grant expected=2 actual=1",
+          "restored": 4,
+          "proven": [
+            "exclusion",
+            "accounting"
+          ],
+          "trace": "gates-rotate.jsonl"
+        }
+      }
+    }
+  },
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "xdl": "xdl 1.0.1"
+}
