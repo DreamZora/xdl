@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from types import SimpleNamespace
 
+from ..legacy_release import source
 from ..import_usage.cases import COMPONENTS, EXAMPLES, MODULES, TRIAL, meter
 from ..stage6a.oracle import vectors_text, verify_trace
 from ..stage7a.runner import check_hierarchy, invoke, success
@@ -39,7 +40,7 @@ def fixture(work, top):
     if top == AUDIO:
         case = meter(10, 8)
         paths = case.sources | case.declarations | {MODULES["Trial$$" + c] for c in COMPONENTS}
-        files = {p: (ROOT / p).read_text() for p in sorted(paths)}
+        files = {p: source(p).read_text() for p in sorted(paths)}
         keys = {"board.Samples": EXAMPLES / "samples.xdl",
                 "board.Alerts": EXAMPLES / "alerts.xdl", TRIAL_KEY: TRIAL}
         return case.path, files, keys, case, case.design
