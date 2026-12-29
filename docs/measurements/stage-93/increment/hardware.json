@@ -1,0 +1,188 @@
+{
+  "irq": {
+    "baseline": {
+      "bytes": {
+        "sv": 30233,
+        "v": 33992,
+        "rtlil": 191048,
+        "gates": 1197194
+      },
+      "samples": 9
+    },
+    "leaf": {
+      "bytes": {
+        "sv": 30233,
+        "v": 33992,
+        "rtlil": 191048,
+        "gates": 1197194
+      },
+      "samples": 9
+    },
+    "param": {
+      "bytes": {
+        "sv": 30234,
+        "v": 33993,
+        "rtlil": 191048,
+        "gates": 1197194
+      },
+      "samples": 9
+    },
+    "bad_route": {
+      "bytes": {
+        "sv": 30234,
+        "v": 33993,
+        "rtlil": 191048,
+        "gates": 1197194
+      },
+      "first_mismatch": {
+        "index": 2,
+        "phase": "after",
+        "signal": "pending",
+        "expected": 2147483648,
+        "actual": 1
+      }
+    },
+    "reroute": {
+      "bytes": {
+        "sv": 30234,
+        "v": 33993,
+        "rtlil": 191048,
+        "gates": 1197194
+      },
+      "samples": 9
+    },
+    "port": {
+      "bytes": {
+        "sv": 31491,
+        "v": 35250,
+        "rtlil": 192320,
+        "gates": 1199618
+      },
+      "samples": 9
+    }
+  },
+  "conv": {
+    "baseline": {
+      "bytes": {
+        "sv": 47983,
+        "v": 61027,
+        "rtlil": 206838,
+        "gates": 2396266
+      },
+      "samples": 151
+    },
+    "leaf": {
+      "bytes": {
+        "sv": 47983,
+        "v": 61027,
+        "rtlil": 206838,
+        "gates": 2396266
+      },
+      "samples": 151
+    },
+    "param": {
+      "bytes": {
+        "sv": 47983,
+        "v": 61027,
+        "rtlil": 206838,
+        "gates": 2396266
+      },
+      "samples": 151
+    },
+    "bad_route": {
+      "bytes": {
+        "sv": 47983,
+        "v": 61027,
+        "rtlil": 206838,
+        "gates": 2396266
+      },
+      "first_mismatch": {
+        "index": 124,
+        "phase": "after",
+        "signal": "raw0",
+        "expected": 135,
+        "actual": 405
+      }
+    },
+    "reroute": {
+      "bytes": {
+        "sv": 47983,
+        "v": 61027,
+        "rtlil": 206838,
+        "gates": 2396266
+      },
+      "samples": 151
+    },
+    "port": {
+      "bytes": {
+        "sv": 48107,
+        "v": 61151,
+        "rtlil": 207633,
+        "gates": 2397021
+      },
+      "samples": 151
+    }
+  },
+  "hold": {
+    "baseline": {
+      "bytes": {
+        "sv": 7885,
+        "v": 9125,
+        "rtlil": 25841,
+        "gates": 52888
+      },
+      "samples": 74
+    },
+    "leaf": {
+      "bytes": {
+        "sv": 7905,
+        "v": 9145,
+        "rtlil": 26484,
+        "gates": 54841
+      },
+      "samples": 74
+    },
+    "param": {
+      "bytes": {
+        "sv": 7905,
+        "v": 9145,
+        "rtlil": 26484,
+        "gates": 54841
+      },
+      "samples": 74
+    },
+    "wire": {
+      "bytes": {
+        "sv": 7905,
+        "v": 9145,
+        "rtlil": 26484,
+        "gates": 54841
+      },
+      "samples": 74
+    },
+    "port": {
+      "bytes": {
+        "sv": 8387,
+        "v": 9627,
+        "rtlil": 27560,
+        "gates": 55991
+      },
+      "samples": 74
+    },
+    "miswire": {
+      "bytes": {
+        "sv": 8387,
+        "v": 9627,
+        "rtlil": 27560,
+        "gates": 55991
+      },
+      "first_mismatch": {
+        "index": 4,
+        "phase": "after",
+        "signal": "row2",
+        "expected": 2,
+        "actual": 3
+      }
+    }
+  }
+}
