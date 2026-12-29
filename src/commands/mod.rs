@@ -25,4 +25,5 @@ macro_rules! commands {
 
 commands! {
     enums => "Generate a checked decoder and trace its branches to an encoding table.",
+    wiring => "Check endpoint intent and generate field layouts",
 }
