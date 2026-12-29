@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"pause":0,"a_en":1,"b_en":1,"a":16,"b":16},"expect":{"low_a":0,"low_b":0}}
+{"inputs":{"rst":0,"pause":0,"a_en":1,"b_en":1,"a":30,"b":31},"before":{"low_a":0,"low_b":0},"expect":{"low_a":30,"low_b":31}}
+{"inputs":{"rst":0,"pause":1,"a_en":1,"b_en":1,"a":28,"b":29},"before":{"low_a":30,"low_b":31},"expect":{"low_a":30,"low_b":31}}
+{"inputs":{"rst":1,"pause":1,"a_en":1,"b_en":1,"a":15,"b":15},"before":{"low_a":30,"low_b":31},"expect":{"low_a":0,"low_b":0}}
+{"inputs":{"rst":0,"pause":0,"a_en":1,"b_en":1,"a":1,"b":15},"before":{"low_a":0,"low_b":0},"expect":{"low_a":0,"low_b":0}}
+{"inputs":{"rst":0,"pause":0,"a_en":1,"b_en":0,"a":16,"b":16},"before":{"low_a":0,"low_b":0},"expect":{"low_a":16,"low_b":0}}
+{"inputs":{"rst":0,"pause":0,"a_en":0,"b_en":1,"a":0,"b":16},"before":{"low_a":16,"low_b":0},"expect":{"low_a":16,"low_b":16}}
+{"inputs":{"rst":1,"pause":0,"a_en":0,"b_en":0,"a":31,"b":31},"before":{"low_a":16,"low_b":16},"expect":{"low_a":0,"low_b":0}}

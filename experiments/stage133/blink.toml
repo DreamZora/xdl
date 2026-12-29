@@ -1,0 +1,10 @@
+version = 1
+module = "Blink"
+rtl = ["../../examples/blink/compare/Blink.sv"]
+clock = "clk"
+reset = "rst"
+
+[ports]
+clk = { direction = "input", width = 1 }
+rst = { direction = "input", width = 1 }
+led = { direction = "output", width = 1 }

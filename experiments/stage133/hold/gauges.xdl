@@ -1,0 +1,17 @@
+module gauges[W: pos = 4](
+    in clk: clock, in rst: bit, in pause: bit,
+    in a_en: bit, in b_en: bit,
+    in a: sint[W+2], in b: sint[W+2],
+    out low_a: sint[W+2], out low_b: sint[W+2]
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = probe[N=W+1](
+            clk=clk, rst=rst, valid=a_en, pause=pause, reading=a
+        )
+        inst right = probe[N=W+1](
+            clk=clk, rst=rst, valid=b_en, pause=pause, reading=b
+        )
+        drive low_a = left.trough
+        drive low_b = right.trough
+    }
+}

@@ -1,0 +1,11 @@
+module probe[N: pos = 5](
+    in clk: clock, in rst: bit, in valid: bit, in pause: bit,
+    in reading: sint[N+1], out trough: sint[N+1]
+) {
+    sync rising(clk) reset high(rst) {
+        inst monitor = valley[BITS=N+1](
+            clk=clk, rst=rst, take=valid & !pause, sample=reading
+        )
+        drive trough = monitor.bottom
+    }
+}

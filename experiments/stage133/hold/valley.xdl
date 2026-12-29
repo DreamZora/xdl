@@ -1,0 +1,10 @@
+module valley[BITS: pos = 6](
+    in clk: clock, in rst: bit, in take: bit,
+    in sample: sint[BITS], out bottom: sint[BITS]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: sint[BITS] = 0
+        next saved = take & (sample < saved) ? sample : saved
+        drive bottom = saved
+    }
+}
