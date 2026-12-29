@@ -213,8 +213,17 @@ impl Files {
     }
 
     fn load(&self) -> Result<Loaded<'_>, String> {
+        self.load_with_overlay(None)
+    }
+
+    fn load_with_overlay(&self, top_text: Option<&str>) -> Result<Loaded<'_>, String> {
         let mut sources = BTreeMap::new();
-        for path in self.sources() {
+        let top = match top_text {
+            Some(text) => text.to_owned(),
+            None => read_source(&self.top)?,
+        };
+        sources.insert(self.top.clone(), top);
+        for path in &self.libs {
             if sources.insert(path.clone(), read_source(path)?).is_some() {
                 return Err(format!("{path}: E_MODULE: duplicate source"));
             }
@@ -264,12 +273,24 @@ impl Files {
         params: &BTreeMap<String, BigUint>,
         other_inputs: impl Iterator<Item = &'a String>,
     ) -> Result<(Build, Members), String> {
+        self.build_with_overlay(project, params, other_inputs, None)
+    }
+
+    /// Resolve imports relative to the intended source, without publishing
+    /// generated XDL until it has passed the caller's checks.
+    fn build_with_overlay<'a>(
+        &'a self,
+        project: &mut Project,
+        params: &BTreeMap<String, BigUint>,
+        other_inputs: impl Iterator<Item = &'a String>,
+        top_text: Option<&str>,
+    ) -> Result<(Build, Members), String> {
         images::distinct(
             &self.images,
             self.sources().chain(&self.timing).chain(other_inputs),
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
-        let (sources, selection, members) = self.load()?;
+        let (sources, selection, members) = self.load_with_overlay(top_text)?;
         if sources.len() > 1 + self.libs.len() {
             images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }

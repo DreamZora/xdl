@@ -72,7 +72,7 @@ pub use dump::data_layout;
 pub use dump::dump;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-pub use verify_map::SavedMap;
+pub use verify_map::{strict_json, SavedMap};
 
 /// Parse and type-check one XDL module. The path is used only for source mapping.
 pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> Result<ir::Design> {
