@@ -56,6 +56,11 @@ impl Build {
         } else {
             "xdl-signature-v1"
         });
+        #[cfg(feature = "named-data")]
+        if let Some(layout) = &self.definitions[symbol].type_argument {
+            let formal = &self.module(symbol).type_param.as_ref().unwrap().text;
+            result["type_parameters"] = json!({formal: super::data_layout(layout)});
+        }
         result["inputs"] = Value::Object(inputs);
         result["outputs"] = Value::Object(outputs);
         result["constraints"] = Value::Array(constraints);
@@ -70,6 +75,9 @@ impl Build {
             let signature = self.definition_signature(symbol);
             if !self.module(symbol).constraints.is_empty() {
                 graph["constraints"] = signature["constraints"].clone();
+            }
+            if let Some(args) = signature.get("type_parameters") {
+                graph["type_parameters"] = args.clone();
             }
             graph["signature"] = signature;
             definitions.insert(symbol.clone(), graph);

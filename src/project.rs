@@ -86,6 +86,8 @@ impl std::ops::Deref for Definition {
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
+    #[cfg(feature = "named-data")]
+    pub(crate) type_argument: Option<crate::ir::SharedLayout>,
     eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
     expansion_cost: Option<Budget>,
@@ -688,10 +690,12 @@ impl Project {
 struct Request {
     site: Name,
     module: Name,
-    params: Params,
+    args: crate::elab::Arguments,
 }
 
 struct Frame {
+    #[cfg(feature = "named-data")]
+    type_argument: Option<crate::ir::SharedLayout>,
     #[cfg(feature = "static-generate")]
     expanded: Option<Expanded>,
     builder: Builder,
@@ -737,7 +741,7 @@ impl Walk<'_> {
                             .source
                             .scope
                             .missing_module(&call.module, &path)
-                            .in_instance(&path, &call.params),
+                            .in_instance(&path, &call.args.values),
                         &from,
                     )
                 })?;
@@ -748,19 +752,19 @@ impl Walk<'_> {
                             "E_CYCLE",
                             format!("recursive instance {path} -> {name}"),
                         )
-                        .in_instance(&path, &call.params)
+                        .in_instance(&path, &call.args.values)
                         .related(&child.path, child.parse()?.name.at),
                         &from,
                     ));
                 }
                 let parent_index = self.stack.len() - 1;
                 let symbol = self
-                    .enter(child.clone(), path.clone(), &call.params, Some(at))
+                    .enter(child.clone(), path.clone(), &call.args.values, Some(&call))
                     .map_err(|e| {
                         let mut e = locate(e, &child.path);
                         e.message
                             .push_str(&format!(" at {path} ({from}:{}:{})", at.line, at.column));
-                        e.related(&from, at).in_instance(&path, &call.params)
+                        e.related(&from, at).in_instance(&path, &call.args.values)
                     })?;
                 self.stack[parent_index]
                     .children
@@ -840,11 +844,20 @@ impl Walk<'_> {
         source: Arc<Source>,
         path: String,
         params: &Params,
-        call_at: Option<Span>,
+        caller: Option<&Request>,
     ) -> Result<String> {
         let m = source.parse()?;
-        let mut builder =
-            Builder::start_in(&source.path, m, params, &mut self.programs, &source.checked)?;
+        #[cfg(feature = "named-data")]
+        let payload = caller.and_then(|call| call.args.payload.as_deref());
+        let mut builder = Builder::start_in(
+            &source.path,
+            m,
+            params,
+            #[cfg(feature = "named-data")]
+            payload,
+            &mut self.programs,
+            &source.checked,
+        )?;
         let top = self.stack.is_empty();
         let specialized = || {
             let mut key = m.name.text.clone();
@@ -856,6 +869,22 @@ impl Walk<'_> {
                 )
                 .unwrap();
             }
+            #[cfg(feature = "named-data")]
+            if let Some((formal, layout)) = payload {
+                use std::hash::{DefaultHasher, Hash, Hasher};
+                // Keep emitted identifiers compact even for nested records.
+                // A tag alone is not sufficient for reusing a specialization.
+                let mut tag = DefaultHasher::new();
+                layout.hash(&mut tag);
+                write!(
+                    key,
+                    "${}${}${:016x}",
+                    formal.text,
+                    layout.name,
+                    tag.finish()
+                )
+                .unwrap();
+            }
             key
         };
         let symbol = if top {
@@ -863,6 +892,24 @@ impl Walk<'_> {
         } else {
             specialized()
         };
+        #[cfg(feature = "named-data")]
+        let type_argument = payload.map(|(_, layout)| layout.clone());
+        #[cfg(feature = "named-data")]
+        if type_argument.is_some() {
+            for previous in std::iter::once(&self.next).chain(self.old) {
+                if previous
+                    .definitions
+                    .get(&symbol)
+                    .is_some_and(|d| d.type_argument != type_argument)
+                {
+                    return Err(Error::new(
+                        m.name.at,
+                        "E_LIMIT",
+                        "ambiguous payload specialization key",
+                    ));
+                }
+            }
+        }
         if self.next.definitions.contains_key(&symbol) {
             return Ok(symbol);
         }
@@ -909,7 +956,7 @@ impl Walk<'_> {
                             &builder.design.parameters,
                         )
                     })?,
-                    params: builder.arguments(call).map_err(|mut e| {
+                    args: builder.arguments(call).map_err(|mut e| {
                         let instance = format!("{path}.{}", call.name.text);
                         e.message.push_str(&format!(" at {instance}"));
                         e.context_mut().instance = Some(instance);
@@ -925,7 +972,9 @@ impl Walk<'_> {
             builder,
             symbol: symbol.clone(),
             path,
-            call_at,
+            call_at: caller.map(|request| request.site.at),
+            #[cfg(feature = "named-data")]
+            type_argument,
             source,
             requests: requests.into_iter(),
             children: BTreeMap::new(),
@@ -979,6 +1028,8 @@ impl Walk<'_> {
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
+                #[cfg(feature = "named-data")]
+                type_argument: frame.type_argument,
                 eval_cost,
                 #[cfg(feature = "static-generate")]
                 expansion_cost,

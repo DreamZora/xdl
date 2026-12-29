@@ -334,6 +334,9 @@ pub struct ConstFunction {
 
 #[derive(Debug, Clone)]
 pub struct Module {
+    /// A required named payload layout, bound explicitly at the instance.
+    #[cfg(feature = "named-data")]
+    pub type_param: Option<Name>,
     #[cfg(feature = "named-data")]
     pub data: Vec<DataDecl>,
     pub name: Name,

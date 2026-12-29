@@ -4,7 +4,7 @@ use crate::Span;
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Type {
     Clock,
     Reset,
@@ -292,7 +292,7 @@ pub(crate) fn dependency_order(
 pub type SharedLayout = std::sync::Arc<Layout>;
 
 #[cfg(feature = "named-data")]
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Hash)]
 pub struct Layout {
     pub name: String,
     pub width: usize,
@@ -302,7 +302,7 @@ pub struct Layout {
 }
 
 #[cfg(feature = "named-data")]
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Hash)]
 pub enum LayoutBody {
     /// Row-major, last axis varies fastest, zero coordinates at the LSB.
     Array {
@@ -314,7 +314,7 @@ pub enum LayoutBody {
 }
 
 #[cfg(feature = "named-data")]
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Hash)]
 pub struct Field {
     pub name: String,
     pub ty: Type,

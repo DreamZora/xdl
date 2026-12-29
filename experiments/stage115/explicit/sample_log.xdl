@@ -1,0 +1,19 @@
+// Keep the priority channel if health matches, otherwise record the healthy one.
+module sample_log(
+    in clk: clock, in rst: bit, in tick: bit,
+    in primary: Frame, in backup: Frame, in prefer_backup: bit,
+    out reading: uint[$packed_width(Frame)], out negative: bit, out alarm: bit
+) {
+    struct Reading { value: sint[3] }
+    struct Frame { warn: bit, sample: Reading }
+    sync rising(clk) reset high(rst) {
+        let same = primary.warn == backup.warn
+        let divert = same ? prefer_backup : primary.warn
+        inst log = capture_frame(clk = clk, rst = rst, enable = tick,
+            take_b = divert, a = primary, b = backup)
+        let head = log.data
+        drive reading = pack(head)
+        drive negative = head.sample.value < 0
+        drive alarm = head.warn
+    }
+}

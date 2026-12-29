@@ -312,6 +312,8 @@ mod tests {
                 "t.xdl",
                 &m,
                 &BTreeMap::from([("N".into(), n.into())]),
+                #[cfg(feature = "named-data")]
+                None,
                 ps,
                 &checked,
             )

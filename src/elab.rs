@@ -50,7 +50,17 @@ pub fn build(
     Ok((design, constants, unverified))
 }
 
+#[derive(Default)]
+pub(crate) struct Arguments {
+    pub values: BTreeMap<String, BigUint>,
+    #[cfg(feature = "named-data")]
+    // Keep numeric-only calls small: projects can have 65,536 of them.
+    pub payload: Option<Box<(Name, crate::ir::SharedLayout)>>,
+}
+
 pub(crate) struct Builder {
+    #[cfg(feature = "named-data")]
+    type_param: Option<String>,
     #[cfg(feature = "named-data")]
     types: BTreeMap<String, crate::ir::SharedLayout>,
     pub(crate) design: Design,
@@ -141,6 +151,8 @@ impl Builder {
             source,
             module,
             overrides,
+            #[cfg(feature = "named-data")]
+            None,
             &mut constant::Programs::default(),
             &constant::Checked::new(),
         )
@@ -150,10 +162,13 @@ impl Builder {
         source: &str,
         module: &Module,
         overrides: &BTreeMap<String, BigUint>,
+        #[cfg(feature = "named-data")] payload: Option<&(Name, crate::ir::SharedLayout)>,
         programs: &mut constant::Programs,
         checked: &constant::Checked,
     ) -> Result<Self> {
         let mut b = Self {
+            #[cfg(feature = "named-data")]
+            type_param: None,
             #[cfg(feature = "named-data")]
             types: Default::default(),
             unverified: false,
@@ -195,6 +210,8 @@ impl Builder {
         b.callables
             .extend(module.data.iter().map(|d| d.name.text.clone()));
 
+        #[cfg(feature = "named-data")]
+        b.bind_payload(module, payload)?;
         programs.for_module(module, &mut b, checked)?;
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
