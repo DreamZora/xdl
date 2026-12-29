@@ -1,0 +1,8 @@
+#ifndef ENERGY_H
+#define ENERGY_H
+#include <stdint.h>
+#define ENERGY_CAPTURE_OFFSET UINT32_C(40)
+#define ENERGY_SCALE_OFFSET UINT32_C(44)
+#define ENERGY_SCALE_RESET UINT32_C(9)
+#define ENERGY_FAULT_OFFSET UINT32_C(48)
+#endif

@@ -1,0 +1,90 @@
+{
+  "fault": {
+    "gates": {
+      "bytes": 118323,
+      "ff": 64,
+      "logic": 481
+    },
+    "rtlil": {
+      "bytes": 11850,
+      "ff": 64,
+      "logic": 481
+    },
+    "sv": {
+      "bytes": 2546,
+      "ff": 64,
+      "logic": 481
+    },
+    "v": {
+      "bytes": 3481,
+      "ff": 64,
+      "logic": 481
+    }
+  },
+  "rd": {
+    "gates": {
+      "bytes": 120412,
+      "ff": 64,
+      "logic": 417
+    },
+    "rtlil": {
+      "bytes": 11716,
+      "ff": 64,
+      "logic": 417
+    },
+    "sv": {
+      "bytes": 2580,
+      "ff": 64,
+      "logic": 417
+    },
+    "v": {
+      "bytes": 3565,
+      "ff": 64,
+      "logic": 417
+    }
+  },
+  "scale": {
+    "gates": {
+      "bytes": 118481,
+      "ff": 64,
+      "logic": 517
+    },
+    "rtlil": {
+      "bytes": 11853,
+      "ff": 64,
+      "logic": 517
+    },
+    "sv": {
+      "bytes": 2549,
+      "ff": 64,
+      "logic": 517
+    },
+    "v": {
+      "bytes": 3484,
+      "ff": 64,
+      "logic": 517
+    }
+  },
+  "together": {
+    "gates": {
+      "bytes": 119494,
+      "ff": 64,
+      "logic": 453
+    },
+    "rtlil": {
+      "bytes": 11658,
+      "ff": 64,
+      "logic": 453
+    },
+    "sv": {
+      "bytes": 2553,
+      "ff": 64,
+      "logic": 453
+    },
+    "v": {
+      "bytes": 3438,
+      "ff": 64,
+      "logic": 453
+    }
+  }
+}

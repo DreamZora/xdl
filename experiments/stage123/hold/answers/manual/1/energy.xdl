@@ -1,0 +1,31 @@
+module energy(
+    in clk: clock, in rst: bit, in req: bit, in wr: bit, in addr: uint[32],
+    in wdata: uint[32], in wstrb: uint[4], in ready: bit,
+    in hw_capture: uint[32], in set_fault: uint[32],
+    out ack: bit, out err: bit, out rdata: uint[32],
+    out q_scale: uint[32], out q_fault: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        reg scale: uint[32] = 9
+        reg fault: uint[32] = 0
+        let capture_sel = addr == 40
+        let scale_sel = addr == 44
+        let fault_sel = addr == 48
+        let take = req & ready
+        let writable = scale_sel | fault_sel
+        let readable = capture_sel | writable
+        let first = cat(repeat(bit_at(wstrb, 1), 8), repeat(bit_at(wstrb, 0), 8))
+        let second = cat(repeat(bit_at(wstrb, 3), 8), repeat(bit_at(wstrb, 2), 8))
+        let lanes = cat(second, first)
+        let scale_mask = take & wr & scale_sel ? lanes : 0
+        let fault_mask = take & wr & fault_sel ? (lanes & wdata) : 0
+        let rd: uint[32] = capture_sel ? hw_capture : (scale_sel ? scale : (fault_sel ? fault : 0))
+        next scale = (scale & (scale_mask ^ 4294967295)) | (scale_mask & wdata)
+        next fault = (fault & (fault_mask ^ 4294967295)) | set_fault
+        drive ack = take
+        drive err = take & !(wr ? writable : readable)
+        drive rdata = take & !wr ? rd : 0
+        drive q_scale = scale
+        drive q_fault = fault
+    }
+}

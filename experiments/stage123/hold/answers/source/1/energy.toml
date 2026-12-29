@@ -1,0 +1,17 @@
+module = "energy"
+
+[[register]]
+name = "capture"
+offset = 40
+access = "ro"
+
+[[register]]
+name = "scale"
+offset = 44
+access = "rw"
+reset = 9
+
+[[register]]
+name = "fault"
+offset = 48
+access = "w1c"

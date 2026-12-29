@@ -1,0 +1,247 @@
+{
+  "manual": {
+    "added": 15,
+    "context": [
+      "energy.h",
+      "energy.md",
+      "energy.rs",
+      "energy.xdl"
+    ],
+    "first_answer": {
+      "accesses": {
+        "cancel": 0,
+        "read_front": 17,
+        "read_gain": 16,
+        "read_limit": 32,
+        "rejected": 17,
+        "reset": 17,
+        "write_gain": 16,
+        "write_limit": 16
+      },
+      "cycles": 131,
+      "hardware": {
+        "gates": {
+          "bytes": 107411,
+          "ff": 64,
+          "logic": 453
+        },
+        "rtlil": {
+          "bytes": 10734,
+          "ff": 64,
+          "logic": 453
+        },
+        "sv": {
+          "bytes": 2353,
+          "ff": 64,
+          "logic": 453
+        },
+        "v": {
+          "bytes": 3092,
+          "ff": 64,
+          "logic": 453
+        }
+      },
+      "software": {
+        "addresses": {
+          "capture": 40,
+          "fault": 48,
+          "scale": 44
+        },
+        "constants": {
+          "CAPTURE_OFFSET": 40,
+          "FAULT_OFFSET": 48,
+          "SCALE_OFFSET": 44,
+          "SCALE_RESET": 9
+        },
+        "hosts": [
+          "C11",
+          "C++17",
+          "Rust 2021"
+        ],
+        "reset": {
+          "fault": 0,
+          "scale": 9
+        }
+      }
+    },
+    "first_original": {
+      "actual": 0,
+      "addr": 0,
+      "expected": 1,
+      "phase": "after",
+      "pin": "err",
+      "sample": 1
+    },
+    "removed": 15,
+    "seconds": 10.382
+  },
+  "meter": {
+    "accesses": {
+      "cancel": 7,
+      "read_arrival": 41,
+      "read_front": 7,
+      "read_gain": 21,
+      "read_limit": 25,
+      "read_rear": 12,
+      "rejected": 118,
+      "reset": 9,
+      "waiting": 191,
+      "write_gain": 25,
+      "write_limit": 21
+    },
+    "cycles": 470,
+    "first_faults": {
+      "clear_wrong_word": {
+        "actual": 4294967272,
+        "addr": 16,
+        "expected": 4294967295,
+        "phase": "after",
+        "pin": "q_limit",
+        "sample": 6
+      },
+      "ignore_wait": {
+        "actual": 1,
+        "addr": 16,
+        "expected": 0,
+        "phase": "before",
+        "pin": "ack",
+        "sample": 4
+      },
+      "swap": {
+        "actual": 4294967041,
+        "addr": 40,
+        "expected": 542,
+        "phase": "before",
+        "pin": "rdata",
+        "sample": 2
+      }
+    },
+    "generated_smoke": 24,
+    "hardware": {
+      "gates": {
+        "bytes": 171297,
+        "ff": 96,
+        "logic": 686
+      },
+      "rtlil": {
+        "bytes": 15655,
+        "ff": 96,
+        "logic": 686
+      },
+      "sv": {
+        "bytes": 3080,
+        "ff": 96,
+        "logic": 686
+      },
+      "v": {
+        "bytes": 4143,
+        "ff": 96,
+        "logic": 686
+      }
+    },
+    "software": {
+      "addresses": {
+        "arrival": 24,
+        "front": 40,
+        "gain": 16,
+        "limit": 20,
+        "rear": 44
+      },
+      "constants": {
+        "ARRIVAL_OFFSET": 24,
+        "ARRIVAL_RESET": 0,
+        "FRONT_OFFSET": 40,
+        "GAIN_OFFSET": 16,
+        "GAIN_RESET": 287454020,
+        "LIMIT_OFFSET": 20,
+        "LIMIT_RESET": 0,
+        "REAR_OFFSET": 44
+      },
+      "hosts": [
+        "C11",
+        "C++17",
+        "Rust 2021"
+      ],
+      "reset": {
+        "arrival": 0,
+        "gain": 287454020,
+        "limit": 0
+      }
+    }
+  },
+  "source": {
+    "added": 4,
+    "context": [
+      "energy.toml"
+    ],
+    "first_answer": {
+      "accesses": {
+        "cancel": 0,
+        "read_front": 17,
+        "read_gain": 16,
+        "read_limit": 32,
+        "rejected": 17,
+        "reset": 17,
+        "write_gain": 16,
+        "write_limit": 16
+      },
+      "cycles": 131,
+      "generated_smoke": 15,
+      "hardware": {
+        "gates": {
+          "bytes": 118844,
+          "ff": 64,
+          "logic": 481
+        },
+        "rtlil": {
+          "bytes": 11879,
+          "ff": 64,
+          "logic": 481
+        },
+        "sv": {
+          "bytes": 2561,
+          "ff": 64,
+          "logic": 481
+        },
+        "v": {
+          "bytes": 3546,
+          "ff": 64,
+          "logic": 481
+        }
+      },
+      "software": {
+        "addresses": {
+          "capture": 40,
+          "fault": 48,
+          "scale": 44
+        },
+        "constants": {
+          "CAPTURE_OFFSET": 40,
+          "FAULT_OFFSET": 48,
+          "FAULT_RESET": 0,
+          "SCALE_OFFSET": 44,
+          "SCALE_RESET": 9
+        },
+        "hosts": [
+          "C11",
+          "C++17",
+          "Rust 2021"
+        ],
+        "reset": {
+          "fault": 0,
+          "scale": 9
+        }
+      }
+    },
+    "first_original": {
+      "actual": 0,
+      "addr": 0,
+      "expected": 1,
+      "phase": "after",
+      "pin": "err",
+      "sample": 1
+    },
+    "removed": 4,
+    "seconds": 5.926
+  }
+}

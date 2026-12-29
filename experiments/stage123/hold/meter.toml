@@ -1,0 +1,27 @@
+module = "meter"
+
+[[register]]
+name = "gain"
+offset = 0x10
+access = "rw"
+reset = 0x11223344
+
+[[register]]
+name = "limit"
+offset = 0x14
+access = "w1c"
+
+[[register]]
+name = "arrival"
+offset = 0x18
+access = "rc"
+
+[[register]]
+name = "front"
+offset = 0x28
+access = "ro"
+
+[[register]]
+name = "rear"
+offset = 0x2c
+access = "ro"
