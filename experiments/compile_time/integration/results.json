@@ -1,0 +1,382 @@
+{
+  "narrow": {
+    "derived": {
+      "bytes": {
+        "gates": 1269100,
+        "rtlil": 34832,
+        "sv": 12033,
+        "v": 15300
+      },
+      "children": 71,
+      "definitions": 8,
+      "files": 15,
+      "lines": 78,
+      "memory_bits": 4992,
+      "plan": false,
+      "public": {
+        "B": 3,
+        "C": 5,
+        "K": 23,
+        "M": 11,
+        "N": 13,
+        "P": 2,
+        "U": 2
+      },
+      "rebuilt": [
+        "engine"
+      ],
+      "register_bits": 1161,
+      "reuse": 7,
+      "stale": true
+    },
+    "division": {
+      "code": "E_DIV",
+      "column": 27,
+      "line": 22,
+      "site": "/"
+    },
+    "function": {
+      "bytes": {
+        "gates": 1269100,
+        "rtlil": 34832,
+        "sv": 12033,
+        "v": 15300
+      },
+      "children": 71,
+      "definitions": 8,
+      "files": 15,
+      "lines": 83,
+      "memory_bits": 4992,
+      "plan": false,
+      "public": {
+        "B": 3,
+        "C": 5,
+        "K": 23,
+        "M": 11,
+        "N": 13,
+        "P": 2,
+        "U": 2
+      },
+      "rebuilt": [
+        "engine"
+      ],
+      "register_bits": 1161,
+      "reuse": 7,
+      "stale": true
+    },
+    "leaf": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$column$R$6",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$6$C$5$HR$5$HC$3",
+        "tensor$compute$$product"
+      ],
+      "reuse": 3,
+      "stale": true
+    },
+    "lost_column": {
+      "code": "E_MISMATCH",
+      "column": 30,
+      "column_index": 2,
+      "line": 75,
+      "output": "partial",
+      "sample": 89,
+      "site": "partial"
+    },
+    "missing_root": {
+      "code": "E_IMPORT",
+      "column": 8,
+      "line": 2,
+      "site": "tensor.results"
+    },
+    "original": {
+      "bytes": {
+        "gates": 1269100,
+        "rtlil": 34832,
+        "sv": 12033,
+        "v": 15300
+      },
+      "children": 71,
+      "definitions": 8,
+      "files": 15,
+      "lines": 77,
+      "memory_bits": 4992,
+      "plan": false,
+      "public": {
+        "B": 3,
+        "C": 5,
+        "K": 23,
+        "M": 11,
+        "N": 13,
+        "P": 2,
+        "U": 2,
+        "X": 3,
+        "Y": 2
+      },
+      "rebuilt": [
+        "engine",
+        "std$queues$$delay$W$90$N$2",
+        "tensor$compute$$column$R$6",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$6$C$5$HR$5$HC$3",
+        "tensor$compute$$product",
+        "tensor$results$$bank$D$26$U$2",
+        "tensor$results$$image$B$3$U$2$D$26"
+      ],
+      "register_bits": 1161,
+      "reuse": 0,
+      "stale": false
+    },
+    "override_D": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 12,
+      "site": "D"
+    },
+    "override_X": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 10,
+      "site": "X"
+    },
+    "override_Y": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 11,
+      "site": "Y"
+    },
+    "repair": {
+      "plan": true,
+      "rebuilt": [],
+      "reuse": 8,
+      "stale": false
+    },
+    "repair_leaf": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$column$R$6",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$6$C$5$HR$5$HC$3",
+        "tensor$compute$$product"
+      ],
+      "reuse": 3,
+      "stale": true
+    },
+    "repair_tail": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$panel$R$6$C$5$HR$5$HC$3"
+      ],
+      "reuse": 6,
+      "stale": false
+    },
+    "repeat": {
+      "plan": true,
+      "rebuilt": [],
+      "reuse": 8,
+      "stale": false
+    },
+    "rollback": {
+      "plan": false,
+      "rebuilt": [
+        "engine"
+      ],
+      "reuse": 7,
+      "stale": true
+    }
+  },
+  "wide": {
+    "derived": {
+      "bytes": {
+        "gates": 1583330,
+        "rtlil": 42545,
+        "sv": 15166,
+        "v": 19593
+      },
+      "children": 130,
+      "definitions": 8,
+      "files": 15,
+      "lines": 78,
+      "memory_bits": 13056,
+      "plan": false,
+      "public": {
+        "B": 8,
+        "C": 7,
+        "K": 31,
+        "M": 19,
+        "N": 17,
+        "P": 4,
+        "U": 1
+      },
+      "rebuilt": [
+        "engine"
+      ],
+      "register_bits": 2305,
+      "reuse": 7,
+      "stale": true
+    },
+    "division": {
+      "code": "E_DIV",
+      "column": 27,
+      "line": 22,
+      "site": "/"
+    },
+    "function": {
+      "bytes": {
+        "gates": 1583330,
+        "rtlil": 42545,
+        "sv": 15166,
+        "v": 19593
+      },
+      "children": 130,
+      "definitions": 8,
+      "files": 15,
+      "lines": 83,
+      "memory_bits": 13056,
+      "plan": false,
+      "public": {
+        "B": 8,
+        "C": 7,
+        "K": 31,
+        "M": 19,
+        "N": 17,
+        "P": 4,
+        "U": 1
+      },
+      "rebuilt": [
+        "engine"
+      ],
+      "register_bits": 2305,
+      "reuse": 7,
+      "stale": true
+    },
+    "leaf": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$column$R$8",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$8$C$7$HR$3$HC$3",
+        "tensor$compute$$product"
+      ],
+      "reuse": 3,
+      "stale": true
+    },
+    "lost_column": {
+      "code": "E_MISMATCH",
+      "column": 30,
+      "column_index": 2,
+      "line": 75,
+      "output": "partial",
+      "sample": 126,
+      "site": "partial"
+    },
+    "missing_root": {
+      "code": "E_IMPORT",
+      "column": 8,
+      "line": 2,
+      "site": "tensor.results"
+    },
+    "original": {
+      "bytes": {
+        "gates": 1583330,
+        "rtlil": 42545,
+        "sv": 15166,
+        "v": 19593
+      },
+      "children": 130,
+      "definitions": 8,
+      "files": 15,
+      "lines": 77,
+      "memory_bits": 13056,
+      "plan": false,
+      "public": {
+        "B": 8,
+        "C": 7,
+        "K": 31,
+        "M": 19,
+        "N": 17,
+        "P": 4,
+        "U": 1,
+        "X": 3,
+        "Y": 3
+      },
+      "rebuilt": [
+        "engine",
+        "std$queues$$delay$W$122$N$4",
+        "tensor$compute$$column$R$8",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$8$C$7$HR$3$HC$3",
+        "tensor$compute$$product",
+        "tensor$results$$bank$D$51$U$1",
+        "tensor$results$$image$B$8$U$1$D$51"
+      ],
+      "register_bits": 2305,
+      "reuse": 0,
+      "stale": false
+    },
+    "override_D": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 12,
+      "site": "D"
+    },
+    "override_X": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 10,
+      "site": "X"
+    },
+    "override_Y": {
+      "code": "E_PARAM",
+      "column": 21,
+      "line": 11,
+      "site": "Y"
+    },
+    "repair": {
+      "plan": true,
+      "rebuilt": [],
+      "reuse": 8,
+      "stale": false
+    },
+    "repair_leaf": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$column$R$8",
+        "tensor$compute$$mac",
+        "tensor$compute$$panel$R$8$C$7$HR$3$HC$3",
+        "tensor$compute$$product"
+      ],
+      "reuse": 3,
+      "stale": true
+    },
+    "repair_tail": {
+      "plan": false,
+      "rebuilt": [
+        "engine",
+        "tensor$compute$$panel$R$8$C$7$HR$3$HC$3"
+      ],
+      "reuse": 6,
+      "stale": false
+    },
+    "repeat": {
+      "plan": true,
+      "rebuilt": [],
+      "reuse": 8,
+      "stale": false
+    },
+    "rollback": {
+      "plan": false,
+      "rebuilt": [
+        "engine"
+      ],
+      "reuse": 7,
+      "stale": true
+    }
+  }
+}
