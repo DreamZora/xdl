@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    resources => "Inventory hardware, compare reports and check optional Yosys budgets",
 }
