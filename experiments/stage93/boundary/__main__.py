@@ -19,7 +19,8 @@ from experiments.stage92.wrappers import sources
 from xdl_tools.wiring import read_contract
 from xdl_tools.wiring.check import verify
 
-HERE = Path(__file__).resolve().parent
+from . import HERE
+
 CONTRACT = HERE.parents[1] / "stage92/wiring/pipeline.json"
 INDEX = "blocks/demo/devices.xdl"
 HELPER = "blocks/demo/in_range.xdl"

@@ -31,21 +31,18 @@ def exports(compiler, top, libs=(), params=(), images=(), *, libraries=(), libra
                     notices.append(line)
         return json.loads(result.stdout)
 
-    sources = [top, *libs]
-    if libraries or library_roots:
-        # Include the resolved manifests and private dependencies in both snapshots.
-        declared = {entry["path"]: entry["sha256"] for entry in emit("sources")["files"]}
-        require(all(str(path) in declared for path in sources), top, "missing project input")
-        sources = list(declared)
-        require(declared == digest(), "sources", "changed while resolving libraries")
+    # Explicit path imports can pull in private dependencies even when the
+    # caller supplied no library flags. Let xdl resolve the complete graph.
+    sources = {entry["path"]: entry["sha256"] for entry in emit("sources")["files"]}
+    require(all(str(path) in sources for path in [top, *libs]), top, "missing project input")
+    require(sources == digest(), "sources", "changed while resolving libraries")
     # The inventory indexes headers only. Parameters and images are inputs
     # to the two elaborations, not accepted by --emit sources.
     for option, values in (("-P", params), ("--image", images)):
         for value in values:
             command.extend([option, value])
-    before = digest()
     ir, mapping = emit("ir"), emit("map")
-    require(before == mapping["sources"] == digest(), "sources", "changed while compiling")
+    require(sources == mapping["sources"] == digest(), "sources", "changed while compiling")
     return ir, mapping
 
 
