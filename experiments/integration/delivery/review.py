@@ -53,7 +53,11 @@ def thirty(values):
     ratios = [b / sqrt(a*r) for a, b, r in values]
     noise = exp(median(abs(log(a/r)) for a, _, r in values))
     p = {k: [median(v), sorted(v)[28]] for k, v in zip("ABR", zip(*values))}
+    ordered = sorted(ratios)
+    low, high = ordered[9], ordered[20]
+    band = "below" if high < 1.05 else "above" if low > 1.05 else "touch_or_cross"
     return dict(ratio=median(ratios), noise=noise, p50_p95=p,
+                rank_10_21=[low, high], band_vs_105=band,
                 low=sum(t <= .95 for t in ratios), high=sum(t >= 1.05 for t in ratios),
                 risk=noise > 1.10 or median(ratios) > max(1.05, noise),
                 tail=p["B"][1] > max(p["A"][1], p["R"][1]) * max(1.10, noise))

@@ -49,6 +49,15 @@ class Supplemental(unittest.TestCase):
             with self.subTest(variant=variant), self.assertRaises(ValueError):
                 assess(row, "map", 1)
 
+    def test_ordered_supplemental_range_is_only_descriptive(self):
+        values = [[100, v, 100] for v in range(114, 84, -1)]
+        result = thirty(values)
+        self.assertEqual(result["rank_10_21"], [.94, 1.05])
+        self.assertEqual(result["band_vs_105"], "touch_or_cross")
+        self.assertEqual(thirty([[100, 90, 100]]*30)["band_vs_105"], "below")
+        self.assertEqual(thirty([[100, 106, 100]]*30)["band_vs_105"], "above")
+        self.assertEqual(thirty([[100, 105, 100]]*30)["band_vs_105"], "touch_or_cross")
+
     def test_nearest_rank_tail_and_both_directions(self):
         values = [[100, 100, 100]]*26 + [[100, v, 100] for v in (95, 105, 110, 200)]
         checked = thirty(values)
