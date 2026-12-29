@@ -1,0 +1,25 @@
+import trial.memory
+
+// Columns 0..4 are active pixels, 5..6 are border samples. A stalled
+// advance holds the last response and cannot update the previous line.
+module LineTap(
+    in clk: clock, in rst: bit, in advance: bit, in column: uint[3],
+    in replace: bit, in pixel: uint[8], in mask: uint[8],
+    out hit: bit, out previous: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg border: bit = 0
+        inst col = memory.bank_split[L = 5, H = 2](enable = advance, addr = column)
+        inst line = memory.masked_read_old[W = 8, D = 5](
+            clk = clk, rst = rst, re = col.lo, raddr = col.lo_row,
+            we = col.lo & replace, waddr = col.lo_row, wdata = pixel, mask = mask)
+        inst edge = memory.masked_read_old[W = 8, D = 2](
+            clk = clk, rst = rst, re = col.hi, raddr = col.hi_row,
+            we = col.hi & replace, waddr = col.hi_row, wdata = pixel, mask = mask)
+        next active = advance ? col.lo : active
+        next border = advance ? col.hi : border
+        drive hit = active | border
+        drive previous = active ? line.q : (border ? edge.q : 0)
+    }
+}

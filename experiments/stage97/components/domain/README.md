@@ -9,3 +9,17 @@
 | [LevelBridge](../../../stage6b/cases.py) | `level_sync` 在目的下降沿采样源上升沿保存的值。仅稳定电平，停钟间脉冲可以丢失。单独复位源与目的，核对两级释放、同时沿采旧值。翻转源数据应在事件 6 首差，绕过同步器须拒绝。 |
 
 正常与注错都核对解释器、双 RTL 和两级 RTLIL 综合前后。统一取 `synth -flatten -noabc` 的触发器、组合单元与最长组合级数，核对存储份数及跨域采样链，撤销后重放首差前缀。另对 16 位、256 行的两种掩码 RAM 做 HX1K 目标映射，分开记录实际块 RAM 推断、门级展开和原始数字模型的读写行为。工程回归不能当成封存工程或独立作答。此处不做时序签核。
+
+## 从仓库根复测
+
+需要包含 `728c782b` 与历史样例的完整 Git 历史、Python 3.12+、Icarus、Yosys 及其 ABC 和原始数字模型。编译与解释仿真本身用单个 `xdl`。结果见[第 97 阶段记录](../../../../docs/stage-97-components-domain.md)。
+
+```sh
+d=experiments/stage97/components
+target/release/xdl "$d/domain/Forward.xdl" --library-root "$d/lib" --emit rtlil -o target/forward.il
+python3 -m experiments.stage97.components.domain --compiler target/release/xdl \
+  --model "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --json target/domain.json
+cmp target/domain.json "$d/domain/results.json"
+```
+
+先按独立判据检查行为、网表和拒绝，再逐项比较归档。工具版本、诊断或面积变化时查看 JSON 差异。

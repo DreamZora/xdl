@@ -1,0 +1,23 @@
+import trial.memory
+
+// Same pin timing as masked_read_new. Save only the sideband needed to
+// forward a masked write alongside an old-data synchronous read.
+module Forward[W: pos = 16, D: pos = 256](
+    in clk: clock, in rst: bit,
+    in re: bit, in raddr: uint[bits(D - 1)],
+    in we: bit, in waddr: uint[bits(D - 1)],
+    in wdata: uint[W], in mask: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg lanes: uint[W] = 0
+        reg replacement: uint[W] = 0
+        inst bank = memory.masked_read_old[W = W, D = D](
+            clk = clk, rst = rst, re = re, raddr = raddr,
+            we = we, waddr = waddr, wdata = wdata, mask = mask)
+        let conflict = we & (waddr == raddr) & (raddr <= D - 1)
+        let ones = (lanes & 0) -% 1
+        next lanes = re ? (conflict ? mask : 0) : lanes
+        next replacement = re ? wdata : replacement
+        drive q = (bank.q & (lanes ^ ones)) | (replacement & lanes)
+    }
+}
