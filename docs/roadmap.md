@@ -2,7 +2,7 @@
 
 ## 从 1.0 候选到正式版
 
-[1.0.0 安装与六项验收](1.0.md)对应冻结修订 `3739ef93`。工程包由该修订生成。[复核工具和记录](../experiments/release/README.md)后续提交到主分支。详见[标准库参数合同](1.0-stdlib.md)、[系统覆盖边界](1.0-systems.md)、[反馈处理结果](feedback-results.md)和[迁移方法](1.0-migration.md)。
+**[XDL 1.0.0](https://github.com/DreamZora/xdl/releases/tag/v1.0.0) 已在私有仓库正式发行。** [安装与六项验收](1.0.md)对应冻结修订 `3739ef93`。四个附件均已[回下载验证](1.0.md#发布与回读)。短请求性能风险见 [F62](language-feedback.md#f62-首次创建仿真计划的短请求尾延迟)。[复核工具和记录](../experiments/release/README.md)后续提交到主分支。详见[标准库参数合同](1.0-stdlib.md)、[系统覆盖边界](1.0-systems.md)、[反馈处理结果](feedback-results.md)和[迁移方法](1.0-migration.md)。
 
 ## 1.0 正式发行执行顺序
 
