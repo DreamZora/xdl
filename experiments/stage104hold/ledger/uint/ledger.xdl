@@ -1,0 +1,23 @@
+module ledger[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in net: uint[W], in trim: uint[W], in limit: uint[W+1],
+    out total: uint[W+1], out up: bit, out down: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg history: uint[W+1] = 0
+        reg rise_q: bit = 0
+        reg fall_q: bit = 0
+        inst delta = adjust[W = W](net = net, trim = trim)
+
+        let old_key = cat(!bit_at(history, W), slice(history, W-1, 0))
+        let now_key = cat(!bit_at(delta.amount, W), slice(delta.amount, W-1, 0))
+        let cut = cat(!bit_at(limit, W), slice(limit, W-1, 0))
+        next history = take ? delta.amount : history
+        next rise_q = take & (old_key <= cut) & (now_key > cut)
+        next fall_q = take & (old_key >= cut) & (now_key < cut)
+
+        drive total = history
+        drive up = rise_q
+        drive down = fall_q
+    }
+}

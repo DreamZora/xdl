@@ -1,0 +1,20 @@
+module align_point[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in anchor_a: sint[W], in anchor_b: sint[W], in probe: sint[W],
+    out chosen: sint[W], out tie: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg selected: sint[W] = 0
+        reg equal_q: bit = 0
+
+        let anchor_sum = anchor_a +& anchor_b
+        let twice_probe = probe +& probe
+        let closer_b = ((anchor_a < anchor_b) & (twice_probe > anchor_sum)) | ((anchor_a > anchor_b) & (twice_probe < anchor_sum))
+        let same_distance = (anchor_a == anchor_b) | (twice_probe == anchor_sum)
+        next selected = take ? (closer_b ? anchor_b : anchor_a) : selected
+        next equal_q = take ? same_distance : equal_q
+
+        drive chosen = selected
+        drive tie = equal_q
+    }
+}

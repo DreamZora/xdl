@@ -1,0 +1,20 @@
+module ledger[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in net: sint[W], in trim: sint[W], in limit: sint[W+1],
+    out total: sint[W+1], out up: bit, out down: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg history: sint[W+1] = 0
+        reg rise_q: bit = 0
+        reg fall_q: bit = 0
+        inst delta = adjust[W = W](net = net, trim = trim)
+
+        next history = take ? delta.amount : history
+        next rise_q = take & (history <= limit) & (delta.amount > limit)
+        next fall_q = take & (history >= limit) & (delta.amount < limit)
+
+        drive total = history
+        drive up = rise_q
+        drive down = fall_q
+    }
+}

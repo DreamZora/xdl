@@ -1,0 +1,26 @@
+module align_point[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in anchor_a: uint[W], in anchor_b: uint[W], in probe: uint[W],
+    out chosen: uint[W], out tie: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg selected: uint[W] = 0
+        reg equal_q: bit = 0
+
+        let neg_a = bit_at(anchor_a, W - 1)
+        let neg_b = bit_at(anchor_b, W - 1)
+        let a_lower = (neg_a ^ neg_b) ? neg_a : (anchor_a < anchor_b)
+        let sum_ab = cat(neg_a, anchor_a) +% cat(neg_b, anchor_b)
+        let twice_probe = probe +& probe
+        let neg_sum = bit_at(sum_ab, W)
+        let neg_probe = bit_at(twice_probe, W)
+        let below_mid = (neg_probe ^ neg_sum) ? neg_probe : (twice_probe < sum_ab)
+        let same_distance = (anchor_a == anchor_b) | (twice_probe == sum_ab)
+        let pick_a = same_distance | (a_lower == below_mid)
+        next selected = take ? (pick_a ? anchor_a : anchor_b) : selected
+        next equal_q = take ? same_distance : equal_q
+
+        drive chosen = selected
+        drive tie = equal_q
+    }
+}

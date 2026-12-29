@@ -1,0 +1,16 @@
+module align_point[W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit,
+    in anchor_a: sint[W], in anchor_b: sint[W], in probe: sint[W],
+    out chosen: sint[W], out tie: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg selected: sint[W] = 0
+        reg equal_q: bit = 0
+
+        next selected = take ? anchor_a : selected
+        next equal_q = take ? (anchor_a == anchor_b) : equal_q
+
+        drive chosen = selected
+        drive tie = equal_q
+    }
+}

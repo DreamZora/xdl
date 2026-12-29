@@ -1,0 +1,7 @@
+module adjust[W: pos = 3](
+    in net: uint[W], in trim: uint[W], out amount: uint[W+1]
+) {
+    let a = cat(bit_at(net, W-1), net)
+    let b = cat(bit_at(trim, W-1), trim)
+    drive amount = a +% b
+}

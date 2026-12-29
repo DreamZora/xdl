@@ -1,0 +1,5 @@
+module adjust[W: pos = 3](
+    in net: sint[W], in trim: sint[W], out amount: sint[W+1]
+) {
+    drive amount = net +& trim
+}
