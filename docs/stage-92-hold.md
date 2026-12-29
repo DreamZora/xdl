@@ -76,7 +76,9 @@ python3 -m experiments.stage92.hold --compiler target/release/xdl
 
 只替换掩码与三项组合各减少 52 个通用单元。只替换延迟时成本不变。三项组合的 LUT4 变化分别为 +2、+3、−2、0，未显示一致下降。这里检查已知输入和综合结构，不推断未知位行为或实际器件频率。
 
+默认从 Git 读取收录修订 `e7146ae8` 的正式库。显式传入的库也必须匹配这份历史输入。
+
 ```sh
 python3 -m unittest experiments.stage92.hold.test_hold experiments.stage92.hold.test_replay
-python3 -m experiments.stage92.hold.replay --library-root stdlib
+python3 -m experiments.stage92.hold.replay
 ```

@@ -41,9 +41,9 @@
 
 ## 正式库替换核对
 
-在 `634febb8` 增加[三套库对照](../experiments/stage92/edit/upgrade.py)。冻结实验库、仅替换 XMaskMerge 的副本、正式 [stdlib](../stdlib/) 都使用相同的两份原答卷和同一冻结预期。正式目录采用新版 [XMaskMerge](../stdlib/std/XMaskMerge.xdl) 与 [XDelay](../stdlib/std/XDelay.xdl)，[XRoundEven](../stdlib/std/XRoundEven.xdl) 摘要未变。按来源图检查三个实际模块，只有新版掩码的副本不能通过完整替换检查。
+在 `634febb8` 增加[三套库对照](../experiments/stage92/edit/upgrade.py)。冻结实验库、仅替换 XMaskMerge 的副本、正式 [stdlib](../stdlib/) 都使用相同的两份原答卷和同一冻结预期。正式目录采用新版 [XMaskMerge（现名 mask_merge）](../stdlib/std/mask_merge.xdl) 与 [XDelay（现名 delay）](../stdlib/std/delay.xdl)，[XRoundEven（现名 round_even）](../stdlib/std/round_even.xdl) 摘要未变。按来源图检查三个实际模块，只有新版掩码的副本不能通过完整替换检查。
 
-复核时使用的两份程序分别为 `target/stage92/post/release/xdl` 和 `target/release/xdl`，SHA-256 前 16 位分别是 `00b635c7377456d1` 与 `b2cb48346dbcce65`。两份程序都重现旧归档，且显式传入 `--library-root stdlib` 得到同一份[联合回放结果](../experiments/stage92/edit/upgrade.json)。逐项比较实际特化参数、端口类型、方向、位宽、时钟域和复位，三套库一致。对每份答卷，3,116 拍、8 类故障的首差和原有提示均保持一致。复用侧第二稿及终稿的 Verilog 日志仍与历史原件不同。
+复核时使用的两份程序分别为 `target/stage92/post/release/xdl` 和 `target/release/xdl`，SHA-256 前 16 位分别是 `00b635c7377456d1` 与 `b2cb48346dbcce65`。两份程序都重现旧归档，且显式传入收录修订 `e7146ae8` 的库得到同一份[联合回放结果](../experiments/stage92/edit/upgrade.json)。逐项比较实际特化参数、端口类型、方向、位宽、时钟域和复位，三套库一致。对每份答卷，3,116 拍、8 类故障的首差和原有提示均保持一致。复用侧第二稿及终稿的 Verilog 日志仍与历史原件不同。
 
 本题中 `XDelay[W=10,N=3]` 的寄存器 stages 恒为 33 位。IR 的组合中间值 shifted 从 44 位降到 33 位。该项只证明本题特化下的中间位宽变化，不能推断 64、65 位单级 ORC 结果或综合收益。两次库替换均只计作回放。
 
@@ -54,10 +54,12 @@
 ```sh
 python3 -m unittest experiments.stage92.edit.test_edit
 python3 -m experiments.stage92.edit
-python3 -m experiments.stage92.edit.upgrade --library-root stdlib
+old=$(mktemp -d)
+git archive e7146ae8 stdlib | tar -x -C "$old"
+python3 -m experiments.stage92.edit.upgrade --library-root "$old/stdlib"
 ```
 
-单独重放正式目录可用 `python3 -m experiments.stage92.edit --library-root stdlib`。只替换 XMaskMerge 时，以下命令在临时根复制冻结索引再替换单个文件，不影响工作树。
+单独重放正式目录可用 `python3 -m experiments.stage92.edit --library-root "$old/stdlib"`。只替换 XMaskMerge 时，以下命令在临时根复制冻结索引再替换单个文件，不影响工作树。
 
 ```sh
 work=$(mktemp -d)

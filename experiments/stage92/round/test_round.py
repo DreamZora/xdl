@@ -8,7 +8,8 @@ import unittest
 from experiments.stage6a.oracle import vectors_text
 from experiments.stage78lang.replay import digest, fingerprint
 
-from . import CANDIDATE, HERE, ROOT, nearest, uart_rows
+from .. import ADOPTED, snapshot
+from . import CANDIDATE, HERE, nearest, uart_rows
 from .__main__ import PROJECTS, inputs, validate
 from .precision import POINTS, common, expected, losses, words
 from .projects import setup
@@ -57,7 +58,10 @@ class Rounding(unittest.TestCase):
         archive = json.loads((HERE / "results.json").read_bytes())
         validate(archive)
         self.assertEqual(archive["files"], inputs(CANDIDATE))
-        self.assertEqual(archive["files"]["XNarrow.xdl"], digest(ROOT / "stdlib/std/XNarrow.xdl"))
+        with TemporaryDirectory() as directory:
+            released = Path(directory)
+            snapshot(released, ADOPTED, "stdlib")
+            self.assertEqual(archive["files"], inputs(released))
         for (w, f, n), row in zip(POINTS, archive["precision"], strict=True):
             samples = words(w, f, n)
             self.assertEqual(row["inputs"], fingerprint(samples))

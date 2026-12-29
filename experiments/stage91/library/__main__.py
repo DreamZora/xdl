@@ -105,8 +105,12 @@ def examples(exe, canonical):
     members = {Path(r["source"]).resolve(): key for key, r in canonical.items()}
     sites = {}
     dependencies = {"alerts": "Flags", "samples": "Clip"}
-    files = run("git", "ls-files", "--", "examples/*.xdl").decode().splitlines()
+    # Only consumers shipped at 1.0.1 use the catalog audited here. Later
+    # examples such as Blend target the development library.
+    files = run("git", "ls-tree", "-r", "--name-only", REV, "--", "examples").decode().splitlines()
     for path in map(Path, files):
+        if path.suffix != ".xdl":
+            continue
         if not re.search(r'^\s*import\s+(?:std\.|trial\b|native\.coding\b|.*experiments/stdlib/)',
                          (ROOT / path).read_text(), re.M):
             continue

@@ -14,7 +14,7 @@ def compare(compiler, work):
     (work / "test.jsonl").write_text("".join(json.dumps(row) + "\n" for row in inputs))
     original = (ROOT / "examples/conv/Quant.xdl").read_text()
     result = {}
-    for tag, source, lib in variants("conv", original):
+    for tag, source, lib in variants("conv", original, narrow_member="narrow"):
         if tag not in ("original", "narrow"):
             continue
         (work / "Quant.xdl").write_text(source)
@@ -29,7 +29,7 @@ def compare(compiler, work):
             if proc.returncode or len(proc.stderr.splitlines()) != int(bool(lib)):
                 raise ValueError((label, proc.stderr))
             if lib and any(s not in proc.stderr for s in ("NOTICE N_UNVERIFIED_PARAMS:",
-                                                         "std.numeric.XNarrow", '"W": 26')):
+                                                         "std.numeric.narrow", '"W": 26')):
                 raise ValueError(proc.stderr)
             if label == "sim":
                 check_log(proc.stdout, len(inputs))

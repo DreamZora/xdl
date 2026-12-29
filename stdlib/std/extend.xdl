@@ -1,5 +1,5 @@
 // E counts extra bits. Both outputs represent the same input bit pattern.
-module XExtend[W: pos = 8, E: pos = 3](
+module extend[W: pos = 8, E: pos = 3](
     in data_in: uint[W], out zero_ext: uint[W + E], out sign_ext: uint[W + E]
 )
   @verified(W == 8, E == 3)

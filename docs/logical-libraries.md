@@ -6,32 +6,32 @@
 
 ## 运行一个例子
 
-[调用方](../examples/std/MaskedPick.xdl)先用掩码合并两个输入，再选最低置位。以下是它的导入和两处实例。
+[组合调用](../examples/std/Blend.xdl)使用三个库。库名和成员名统一小写，多词用下划线分隔。以下是其中两项。旧工程按[改名表](../stdlib/README.md#组件改名与迁移)更新。
 
 ```xdl
-import std.bits as B
+import std.numeric
+import std.bits as bit_ops
 
 // 在模块体内
-inst merged = B.XMaskMerge[W = W](prior = prior, replacement = replacement, mask = mask)
-inst pick = B.XFirstOne[W = W](req = merged.merged)
+inst rnd = numeric.round_even[W = W, F = F](data_in = data_in)
+inst mix = bit_ops.mask_merge[W = B](prior = prior, replacement = rnd.rounded, mask = mask)
 ```
 
-[索引](../experiments/stdlib/std/bits.xdl)决定成员的可见性和位置。成员路径相对于索引。
+[索引](../stdlib/std/bits.xdl)决定成员的可见性和位置。成员路径相对于索引。
 
 ```xdl
-library Bits {
-    export XMaskMerge from "../trial/XMaskMerge.xdl"
-    export XFirstOne from "XFirstOne.xdl"
+library bit_ops {
+    export mask_merge from "mask_merge.xdl"
 }
 ```
 
-在仓库根用默认构建即可运行。第三条命令检查四个样本，最后一条展示实例和源码位置。
+在仓库根用默认构建即可运行。第三条命令检查六个样本，最后一条展示实例和源码位置。
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --emit sources
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl --emit sv
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --emit sources
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --emit sv
 ```
 
 去掉映射会在第 1 行报 `E_IMPORT`。把索引和成员按原布局整体移动时，只需改映射。单独移动成员时只改索引。已有工程可继续使用 `import Trial from "../../experiments/stdlib/trial.xdl"` 或 `--lib`。同一成员只能归属于一个库，不能同时通过两个索引纳入同一份工程。
@@ -41,24 +41,24 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=experiments/st
 | 名字 | 谁决定 | 作用 |
 | --- | --- | --- |
 | `std.bits` | 工程 | 库在该次构建中的身份，区分大小写。一个或多个点分段，每段按 `[A-Za-z_][A-Za-z0-9_]*` 解析 |
-| `Bits` | 索引作者 | 库声明名，允许与键和文件名不同。旧式路径导入继续核对这个名字 |
-| `B` | 当前模块 | 文件局部简称。`import common.math` 默认使用 `math`。若末段是保留字，如 `bits`，应显式给出合法简称 |
-| `XFirstOne` | 库作者 | 公开模块，外部只能通过导入的限定名实例化。库内部可以直接引用私有模块 |
+| `bit_ops` | 索引作者 | 库声明名，允许与键和文件名不同。旧式路径导入继续核对这个名字 |
+| `bit_ops` | 当前模块 | 文件局部简称。`import common.math` 默认使用 `math`。若末段是保留字，如 `bits`，应显式给出合法简称 |
+| `mask_merge` | 库作者 | 公开模块，外部只能通过导入的限定名实例化。库内部可以直接引用私有模块 |
 | 包名及版本 | 工程清单 | 选择依赖和核对版本。一个包可以提供或使用多个库 |
 
 - 每个模块在 `module` 前单独导入。简称不传给子模块，不能重名或隐藏循环。不提供通配导入、自动重导出或隐式搜索。
-- 两份索引均可声明 `library Math`，只要分别绑定到不同的键。例如 `left.math` 和 `right.math` 中的 `Cell` 生成 `left$math$$Cell` 和 `right$math$$Cell`。改简称不改变模块身份。切换实际映射必须重新核对来源。
+- 两份索引均可声明 `library math`，只要分别绑定到不同的键。例如 `left.math` 和 `right.math` 中的 `sum` 生成 `left$math$$sum` 和 `right$math$$sum`。改简称不改变模块身份。切换实际映射必须重新核对来源。
 - 同一构建中，两个不同模块可以分别按相对路径和逻辑键引用同一索引。编译器只读一次，并以实际使用的逻辑键作为身份。同名库的识别与导入顺序无关。多包工程还需遵守[各包单独验锁的约束](logical-project.md)。
 - CLI 重复传 `--library KEY=PATH`，每个键只绑定一次。路径相对于工作目录，也可用绝对路径。两个实际使用的键不能指向同一索引。只加载可达的库，未用映射也受到输出覆盖保护。默认编译不读环境中的库路径或清单，不联网。
 - `--emit sources` 只检查声明头和导入关系，不能代替完整编译。逻辑库文件有 `key`，`bindings` 逐条列出 `source`、`line`、`column`、`key`、`local`、`path` 和 `library`。纯路径工程沿用原有报告格式。
 
 ## 外部构建工具直接调用
 
-目录布局符合逻辑键时，可以一次给出整个[源码根](stage-54roots.md)。例如下面的命令只在 `experiments/stdlib/std/bits.xdl` 查找 `std.bits` 的索引，再按索引读成员。显式相对导入仍相对于声明文件。传入多个根时，若不同路径同时命中同一键，构建会列出冲突文件并失败。精确绑定优先，指定文件缺失时不会回退到目录。
+目录布局符合逻辑键时，可以一次给出整个[源码根](stage-54roots.md)。例如下面的命令只在 `stdlib/std/bits.xdl` 查找 `std.bits` 的索引，再按索引读成员。显式相对导入仍相对于声明文件。传入多个根时，若不同路径同时命中同一键，构建会列出冲突文件并失败。精确绑定优先，指定文件缺失时不会回退到目录。
 
 ```sh
-target/release/xdl examples/std/MaskedPick.xdl --library-root experiments/stdlib --emit source-graph
-target/release/xdl examples/std/MaskedPick.xdl --library-root experiments/stdlib --sim examples/std/MaskedPick.jsonl
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --emit source-graph
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
 当文件布局不对应逻辑名，或调用方已经选定索引，可按下面的方式传精确映射。

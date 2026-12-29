@@ -1,6 +1,6 @@
 # 第 92 阶段　有符号舍入与饱和
 
-**建议保留 `XRoundEven` 的进位位和 `inexact`，继续让调用方选择是否接 `XNarrow`。** 量化器要在舍入后裁到有符号范围，定时器要保留完整的正数周期并记录测量余数。两者共用纯组合舍入，无需语言或后端特例。结合[保留工程](stage-92-hold.md)和[独立修改](stage-92-edit.md)，该接口已进入[正式库](../stdlib/std/XRoundEven.xdl)。
+**建议保留 `XRoundEven` 的进位位和 `inexact`，继续让调用方选择是否接 `XNarrow`。** 量化器要在舍入后裁到有符号范围，定时器要保留完整的正数周期并记录测量余数。两者共用纯组合舍入，无需语言或后端特例。结合[保留工程](stage-92-hold.md)和[独立修改](stage-92-edit.md)，该接口已进入[正式库，现名 round_even](../stdlib/std/round_even.xdl)。
 
 ## 位宽和符号
 
@@ -36,7 +36,7 @@ inst limit = Q.XNarrow[W = W - F + 1, N = N](data_in = shift.rounded)
 
 [工程改写](../experiments/stage92/round/__init__.py)保持原例不变，在临时目录生成各组源码。每个写法都用[完整工程](../experiments/stage92/round/projects.py)回放解释器、双 RTL 和两级 RTLIL 综合前后，检查层次、端口和每拍沿后输出，从第二拍起也查沿前输出。第一拍复位前的状态未指定。
 
-**卷积输出量化。** [原始 Quant](../examples/conv/Quant.xdl)把补偏后的 32 位值乘 3，在 34 位下除以 256 并舍入。原工程的取值范围允许 26 位结果。为区分换饱和器、保留进位以及换舍入器三种影响，先用 [XNarrow](../stdlib/std/XNarrow.xdl) 替换饱和逻辑，再把手写舍入扩至 27 位，最后换成库舍入。26→8 和 27→8 都在 `XNarrow` 声明覆盖之外，均检查到提醒。三种改写与原始 Quant 的 Verilog 均通过全输入 SAT，独立组合单元数依次为 663、670、670，原始为 720。四个完整 Conv 各自重放[独立参考](../experiments/conv/oracle.py)的 6,770 拍，并核对队列存储结构。
+**卷积输出量化。** [原始 Quant](../examples/conv/Quant.xdl)把补偏后的 32 位值乘 3，在 34 位下除以 256 并舍入。原工程的取值范围允许 26 位结果。为区分换饱和器、保留进位以及换舍入器三种影响，先用 [XNarrow（现名 narrow）](../stdlib/std/narrow.xdl) 替换饱和逻辑，再把手写舍入扩至 27 位，最后换成库舍入。26→8 和 27→8 都在 `XNarrow` 声明覆盖之外，均检查到提醒。三种改写与原始 Quant 的 Verilog 均通过全输入 SAT，独立组合单元数依次为 663、670、670，原始为 720。四个完整 Conv 各自重放[独立参考](../experiments/conv/oracle.py)的 6,770 拍，并核对队列存储结构。
 
 **发送符号定时。** 在[原有串口发送器](../examples/uart/UartTx.xdl)和双槽 FIFO 上新增 `MeterTx`。这是本轮新增的定时需求，原发送器的分频值固定。外部提供 8 个符号用去的 9 位周期数，先把小于 8 的值钳到 8，再补零送至 (10,3) 舍入器。只在发帧时锁定 1～64 拍的符号间隔与余数标志，帧中输入变化不改动当前周期。独立参考用队列和逐位重复的串行线电平，不复用相位计数器。两组各 4,100 拍，含 35 次接收、3,193 拍有效受阻和 3 次复位，末尾排空队列和串行线。
 
@@ -59,7 +59,7 @@ inst limit = Q.XNarrow[W = W - F + 1, N = N](data_in = shift.rounded)
 
 [工程对照](../experiments/stage92/round/projects.py) `1712b816`、[验证与归档](../experiments/stage92/round/results.json) `687163eb`、[强制 ORC](../experiments/stage92/round/orc.py) `97d1ca5c`。实跑使用 Python 3.14.4、Yosys 0.52、Icarus 12.0 和启用 ORC 的 `target/release/xdl`，程序 SHA-256 为 `0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d`。ORC 在 9 组组合电路的 2,536 个全知样本及两个 MeterTx 各 4,100 拍通过。129 位超出 ORC 限额，两个带存储的 Conv 版本均在 TileQueue 的 act0 处拒绝。这三次 `E_TARGET` 单列，不计入仿真通过。
 
-从仓库根运行，外部工具需在 PATH 中。默认使用冻结候选根，收录后可传 `--root stdlib`。两条实跑命令均支持 `--compiler 路径`，最后一条需要启用 LLVM ORC 的构建。完整回放耗时较长，加 `--quick` 可省略六次整机回放，保留组合电路、证明、拒绝和故障定位。
+从仓库根运行，外部工具需在 PATH 中。默认使用冻结候选根，若按[第 92 阶段复测步骤](stage-92.md#复测)提取当时的正式库，可传 `--root "$old/stdlib"`。两条实跑命令均支持 `--compiler 路径`，最后一条需要启用 LLVM ORC 的构建。完整回放耗时较长，加 `--quick` 可省略六次整机回放，保留组合电路、证明、拒绝和故障定位。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/round -t .

@@ -53,7 +53,7 @@ V1 在正式根的绝对成员路径上分别覆盖旧掩码和旧延迟线。�
 | 65 | 63 | 2 | 192 | 128 | 64 行通过 |
 | 66 | 64 | 2 | 195 | 130 | `E_TARGET`，空轨迹，解释重试通过 |
 
-正式路径 `--library-root stdlib` 中，两版程序的解释器各通过 11 × 64 行常规轨迹，ORC 通过 10 × 64 行。末行的寄存器本身需要 130 位，依然受 ORC 128 位上限约束。另有 129 位输入的独立保护用例，解释器各通过 64 行，ORC 在 `Blend.rnd` 明确拒绝。完整归档与拟收录临时根逐字节相同。
+收录修订 `e7146ae8` 中，两版程序的解释器各通过 11 × 64 行常规轨迹，ORC 通过 10 × 64 行。末行的寄存器本身需要 130 位，依然受 ORC 128 位上限约束。另有 129 位输入的独立保护用例，解释器各通过 64 行，ORC 在 `Blend.rnd` 明确拒绝。完整归档与拟收录临时根逐字节相同。
 
 ## 旧工程的等待时间
 
@@ -84,10 +84,12 @@ cargo build --locked --release --bin xdl
 CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xdl
 python3 -m experiments.stage92.integration
 python3 -m experiments.stage92.integration --mask-only
-python3 -m experiments.stage92.integration --library-root stdlib
+old=$(mktemp -d)
+git archive e7146ae8 stdlib | tar -x -C "$old"
+python3 -m experiments.stage92.integration --library-root "$old/stdlib"
 python3 -m experiments.stage92.integration.measure
 python3 -m experiments.stage92.integration.measure --read experiments/stage92/integration/repeat.json
 python3 -m experiments.stage92.integration.measure --compiler target/release/xdl --out target/stage92/other.json
 ```
 
-联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--mask-only` 临时组装中间版。`--library-root stdlib` 读取正式版。后两项需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
+联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--mask-only` 临时组装中间版。`--library-root "$old/stdlib"` 读取收录修订 `e7146ae8` 的正式版。后两项需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。

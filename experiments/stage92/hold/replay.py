@@ -7,7 +7,9 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from .. import ADOPTED, snapshot
 from .__main__ import ARCHIVE, CANDIDATE, FROZEN, HERE, ROOT, check, git_data, run
 
 
@@ -58,15 +60,21 @@ def summarize(result, sources):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--library-root", type=Path, default=ROOT / "stdlib")
+    parser.add_argument("--library-root", type=Path, help="stage 92 library root (default: Git at e7146ae8)")
     parser.add_argument("--record", action="store_true")
     args = parser.parse_args()
-    compiler, library = args.compiler.resolve(), args.library_root.resolve()
+    compiler = args.compiler.resolve()
     compiler_id = sha256(compiler.read_bytes()).hexdigest()
-    sources = source_ids(library)
-    result = run(compiler, library)
-    check(compiler_id == result["tools"]["compiler"], "compiler changed during replay")
-    check(sources == source_ids(library), "library changed during replay")
+    with TemporaryDirectory() as tmp:
+        if args.library_root is None:
+            library = Path(tmp)
+            snapshot(library, ADOPTED, "stdlib")
+        else:
+            library = args.library_root.resolve(strict=True)
+        sources = source_ids(library)
+        result = run(compiler, library)
+        check(compiler_id == result["tools"]["compiler"], "compiler changed during replay")
+        check(sources == source_ids(library), "library changed during replay")
     record = summarize(result, sources)
     if args.record:
         REPLAY.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")

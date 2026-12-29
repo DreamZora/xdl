@@ -1,5 +1,5 @@
 // Replace selected bits. The caller chooses whether and when to commit the word.
-module XMaskMerge[W: pos = 8](
+module mask_merge[W: pos = 8](
     in prior: uint[W], in replacement: uint[W], in mask: uint[W],
     out merged: uint[W], out changed: bit
 )

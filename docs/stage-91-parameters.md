@@ -1,6 +1,6 @@
 # 第 91 阶段　参数可用范围和验证范围
 
-**处理结果**　当前开发版的三个正式组件均已去掉只由验证点构成的限制。可用范围、默认值与已验证范围分列在[标准库](../stdlib/README.md)。未落入声明范围的合法参数仍可使用。既有 1.0.1 安装包未修改。
+**处理结果**　本阶段的三个正式组件均已去掉只由验证点构成的限制。可用范围、默认值与已验证范围分列在[标准库](../stdlib/README.md)。未落入声明范围的合法参数仍可使用。既有 1.0.1 安装包未修改。
 
 ## 26 位为什么被拒绝
 
@@ -34,7 +34,7 @@ module Tap[W: pos = 4, N: pos = 1](in data_in: uint[W], out q: uint[N])
 开发版编译 [Limit](../experiments/stage91/widths/Limit.xdl) 时，未改默认参数的实际诊断如下。
 
 ```text
-stdlib/std/XNarrow.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.numeric.XNarrow {"N": 8, "W": 26} at Limit.narrow is outside declared verification coverage (W == 9, N == 8 or W == 13, N == 8)
+stdlib/std/narrow.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.numeric.narrow {"N": 8, "W": 26} at Limit.narrow is outside declared verification coverage (W == 9, N == 8 or W == 13, N == 8)
 ```
 
 | 入口 | 可观察行为 |
@@ -51,8 +51,8 @@ stdlib/std/XNarrow.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.numeric.XNarrow {"N
 | 检查 | 结果与边界 |
 | --- | --- |
 | [窄化引脚](../experiments/stage91/widths/__main__.py) | 1…13 位全部合法组合和 11 个附加点共 102 组。Yosys 对生成 Verilog 和独立有符号上下界比较做全部二态输入证明，检查低位、饱和、标志三个输出。包括 26→8、27→8、129→8、257→129。把饱和输出误接低位时 +4096 检出错误。0 位或 N>W 共 3 次正确拒绝 |
-| [实际卷积](../experiments/stage91/widths/conv.py) | 保留原舍入，仅将限幅改用正式 XNarrow。两种实现分别核对 22,424 个样本，Quant 的二态全输入等价检查通过。Yosys 0.52 的通用单元数从 720 降到 663，调用层 Writeback 从 1962 降到 1905，525 个触发器不变。调用层只查结构，未声称整机等价 |
-| [三组件逐位与成本](../experiments/stage91/widths/cost.md) | 37 组，42,506 条输入或事件。解释与四种输出综合前后共九路对照，含部分未知。原 20 组无提示，另 17 组有提示。30 组可与旧实现配对，综合结构指标相同。扩位 E>W 直接拼接定宽高位，窄化 N=1 与 N=W 另有边界实现 |
+| [实际卷积](../experiments/stage91/widths/conv.py) | 保留原舍入，仅将限幅改用正式 `numeric.narrow`。两种实现分别核对 22,424 个样本，Quant 的二态全输入等价检查通过。Yosys 0.52 的通用单元数从 720 降到 663，调用层 Writeback 从 1962 降到 1905，525 个触发器不变。调用层只查结构，未声称整机等价 |
+| [三组件逐位与成本](../experiments/stage91/widths/cost.md) | 以 `ad0f7a13` 的原名组件复测 37 组，42,506 条输入或事件。解释与四种输出综合前后共九路对照，含部分未知。原 20 组无提示，另 17 组有提示。30 组可与旧实现配对，综合结构指标相同。扩位 E>W 直接拼接定宽高位，窄化 N=1 与 N=W 另有边界实现 |
 | [标注前后对照](../experiments/stage91/metadata/README.md) | UART、三层用户库和独立仲裁小例共 8 对合法配置，每侧 294 个样本，六种产物一致。7 对错误保留原诊断。另测形参误拼 |
 | [独立修改](../experiments/stage91/widths/Tap.xdl) | 未参加设计的 AI 得到属性规则和原先限制 W=4、N≤2 的 Tap，要求保留 N≤W 并新增一组验证覆盖。首稿与终稿一致。[独立验收](../experiments/stage91/widths/test_widths.py)对 W=1…32、N=1…W+1 共 560 组复跑，3 组静默、525 组提醒、32 组拒绝。不外推真人效率或评审结论 |
 
@@ -60,9 +60,9 @@ stdlib/std/XNarrow.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.numeric.XNarrow {"N
 
 ## 更新与复测
 
-1.0.1 不认识新属性。请同时更新程序和正式库。导入源码改动会使旧工程锁失效，应先在副本中核对来源和参数，再用 `project` 的 `--write-lock` 更新、`--locked` 验证。保留原程序、原库和原锁可回退。只比较版本字符串无法区分当前开发构建和已发行包，复测以程序摘要为准。
+1.0.1 不认识新属性。请同时更新程序和正式库，按[改名表](../stdlib/README.md#组件改名与迁移)调整实例引用。导入源码改动会使旧工程锁失效，应先在副本中核对来源和参数，再用 `project` 的 `--write-lock` 更新、`--locked` 验证。保留原调用源码、原程序、原库和原锁可回退。只比较版本字符串无法区分当前开发构建和已发行包，复测以程序摘要为准。
 
-[升级和回退实测](../experiments/stage91/widths/migration.py)在同一路径先后使用 1.0.1、当前程序和库、原安装。LimitStage 的公开签名和 10 拍预期保持一致。切换后旧锁在冷热构建与两种验锁模式下共拒绝 8 次，工程和缓存均未被改写。更新锁后冷、热产物相同，恢复原锁和原程序、原库后可回退。
+[升级和回退实测](../experiments/stage91/widths/migration.py)在同一路径先后使用 1.0.1、当前程序和库、原安装。把 LimitStage 对窄化、扩位和单槽的引用同步改为小写后，公开签名和 10 拍预期保持一致。切换后旧锁在冷热构建与两种验锁模式下共拒绝 8 次，工程和缓存均未被改写。更新锁后冷、热产物相同，恢复原锁和原程序、原库后可回退。
 
 从仓库根运行。逐位硬件对照另需 Git 历史、1.0.1 发布程序、Icarus 12.0 和 Yosys 0.52。旧发布程序可用 `--baseline` 指定。
 

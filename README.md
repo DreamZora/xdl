@@ -6,7 +6,7 @@ XDL 是面向人和 AI 迭代的独立参数化硬件描述语言。首轮选择
 
 **升级前请检查 [XExtend 和 XNarrow 的默认位宽及旧锁](docs/patch-migration.md)。** 1.0.1 发行包中的标准库含三个组件。试用组件移至 [experiments/stdlib](experiments/stdlib/README.md)，需显式选用。[性能报告](docs/f62-final.md)逐项列出等待时间。硬 RAM 采用 [HX1K 双块与双域](docs/verified-ram.md)和 [HX8K 固件启动](docs/verified-system.md)的原始可执行模型。另见[支持范围](experiments/patchkit/SUPPORT.md)、[复验命令](experiments/patch_release/README.md)、[路线图](docs/roadmap.md)及[旧版 1.0.0](docs/1.0.md)。
 
-**[开发版](docs/stage-92.md)** 配套的[标准库](stdlib/README.md)已增至 6 个组件，新增有符号舍入、逐位掩码合并和使能延迟。使用当前 `xdl` 并传入 `--library-root stdlib`，例如 `XNarrow[W = 26, N = 8]`。超出声明覆盖只提示，结构约束照常检查，见[参数规则](docs/stage-91-parameters.md)。升级 `std.numeric` 后请刷新工程锁。复用电路可通过[源码库](docs/logical-libraries.md)显式例化模块。另可用[同宽错接检查](docs/stage-92-wiring.md)核对信号来源。
+**开发版的[标准库组件已统一为小写](stdlib/README.md#组件改名与迁移)。** 例如 `import std.numeric` 后使用 `numeric.narrow[W = 26, N = 8]`。库键不变，原组件名和实现文件名需要更新，已使用锁的工程需重新核对来源并制锁。运行[标准库组合示例](examples/std/Blend.xdl)时传入 `--library-root stdlib`。超出声明覆盖只提示，结构约束照常检查，见[参数规则](docs/stage-91-parameters.md)。另可用[同宽错接检查](docs/stage-92-wiring.md)核对信号来源。
 
 **[第 93～103 阶段计划](docs/roadmap.md#第-93-至-103-阶段)** 从多文件局部修改与[四语言同题对照](docs/hdl-comparison.md)开始，优先补齐数值类型、参数化生成和[常用组件](docs/stdlib-plan.md#第-93-至-97-阶段的组件清单)。再用独立工程检验验证、调试、性能与器件支持。
 
@@ -26,7 +26,7 @@ RC2 减少了[映射生成与核验](docs/stage-83map.md)的重复工作，保�
 
 **[第 63～64 阶段](docs/roadmap.md#第-63-至-64-阶段)** 同步复位预算可以写成 `reset tx_rst relative rising(tx_clk) min 100ps max 0.2ns`，见[完整示例](docs/stage-63.md)。[双时钟缓冲工程](docs/stage-64.md)对照停钟、反压、复位时的取消和两种 RAM 映射。当前翻转位握手要求联合复位，单独复位一侧可能导致虚假交付。
 
-**[第 60～62 阶段](docs/roadmap.md#第-60-至-62-阶段)** 新增[映射后数字回放](docs/stage-60.md)和[双时钟工程的三角静态时序检查](docs/stage-61.md)。[参数化状态对照](docs/stage-62.md)说明何时选择移位、静态生成或现有的 `std.queues.XDelay`，列出了逻辑成本和修改后重建时间。
+**[第 60～62 阶段](docs/roadmap.md#第-60-至-62-阶段)** 新增[映射后数字回放](docs/stage-60.md)和[双时钟工程的三角静态时序检查](docs/stage-61.md)。[参数化状态对照](docs/stage-62.md)说明何时选择移位、静态生成或当时的 `std.queues.XDelay`（现为 `std.queues.delay`），列出了逻辑成本和修改后重建时间。
 
 **[第 57～59 阶段](docs/roadmap.md#第-57-至-59-阶段)** 现可从显式目录加载 [SG13G2 时序任务](docs/stage-57.md)，用同一个 `xdl` 绑定[多路同步流水线](docs/stage-58.md)。[UP5K 多级乘积](docs/stage-59.md)有独立的外部寄存器映射任务。两份固定版本的综合工具在默认 DSP 推断下会把一种移位寄存器写法错误地优化成零，详见[复现与首差](docs/stage-59packed.md)。
 
@@ -59,13 +59,13 @@ target/release/xdl "$@" --extension extensions/ice40/register --device ice40 --e
 
 **第 12 至 18 阶段本地验收**覆盖了[24 条工程反馈](docs/feedback-results.md)、[七个试用库模块](experiments/stdlib/README.md)、[五个迁移工程](docs/stage-17.md)和[第二轮性能测试](docs/stage-16.md)。默认 Rust 二进制不依赖 Python 或 LLVM。[局部类型](docs/stage-12c.md)当时单独试验，经[第 43 阶段复核](docs/stage-43.md)后进入默认构建。[本地打包及限制](docs/stage-18.md)列出已测平台、旧故障包兼容范围与未完成的外部验收。
 
-**[用名字导入自己的库](docs/logical-libraries.md)**。用 `export` 和 `private` 声明成员。调用方写 `import common.math as M`，用 `M.Sum` 实例化。库的位置由命令行或[工程清单](docs/logical-project.md)指定。用户库和[标准库](stdlib/README.md)共用这套规则，也支持[相对路径](docs/source-libraries.md)。[示例与运行方法](docs/import-usage.md)覆盖组合逻辑、状态和同名模块。
+**[用名字导入自己的库](docs/logical-libraries.md)**。用 `export` 和 `private` 声明成员。调用方写 `import common.math`，用 `math.sum` 实例化。库的位置由命令行或[工程清单](docs/logical-project.md)指定。用户库和[标准库](stdlib/README.md)共用这套规则，也支持[相对路径](docs/source-libraries.md)。[示例与运行方法](docs/import-usage.md)覆盖组合逻辑、状态和同名模块。
 
 ```sh
 cargo build --locked --release
 target/release/xdl examples/native/BlockFold.xdl --sim examples/native/short.jsonl
 target/release/xdl examples/word_view/ProductView.xdl --library-root experiments/stdlib --sim examples/word_view/short.jsonl
-target/release/xdl examples/std/MaskedPick.xdl --library-root experiments/stdlib --sim examples/std/MaskedPick.jsonl
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
 target/release/xdl examples/imports/AudioMeter.xdl --emit sources
 target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioMeter.jsonl
 ```
@@ -78,7 +78,7 @@ target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioM
 python3 -m xdl_tools --help
 python3 -m xdl_tools extensions --extension examples/stage54bind/local --extension extensions/ice40/register
 python3 -m xdl_tools catalog list --std
-python3 -m xdl_tools catalog show --std std.numeric.XExtend -P W=16 -P E=3
+python3 -m xdl_tools catalog show --std std.numeric.extend -P W=16 -P E=3
 python3 -m xdl_tools project experiments/logical_project/workspace/xdl.toml --locked --compiler target/release/xdl
 python3 -m xdl_tools editor fmt examples/blink/next.xdl
 ```

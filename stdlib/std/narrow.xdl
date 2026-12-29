@@ -1,6 +1,6 @@
 // Two's-complement saturation. The retained sign and every discarded bit
 // must agree for the value to fit. Low bits are also available unconditionally.
-module XNarrow[W: pos = 9, N: pos = 8](
+module narrow[W: pos = 9, N: pos = 8](
     in data_in: uint[W], out low_bits: uint[N], out saturated: uint[N], out clipped: bit
 ) where N <= W
   @verified(W == 9, N == 8)

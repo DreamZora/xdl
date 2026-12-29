@@ -23,8 +23,8 @@
 
 ## 两个可复现的替换错误
 
-- **卷积量化。** 保留原舍入时，26 位结果传入正式 [XNarrow](../stdlib/std/XNarrow.xdl#L3-L6)，展开报 `E_CONSTRAINT`，指出 `26 <= 13` 不成立。正式输入只允许 9 或 13 位。另一次完整替换用[试用 XRoundEven](../experiments/stdlib/std/XRoundEven.xdl#L1-L15) 处理 34 位、8 位小数，结果为 27 位，保留进位后交给试用 XNarrow。两次实验分别回答旧接口能否直接用、新组合与原算法是否等价。不能把减少的 50 个单元归功于其中一个组件。
-- **路由器空槽。** 复位、接收 1445、无新输入时消费，第三拍沿后 `active=0`。直接接出正式 [XStored](../stdlib/std/XStored.xdl#L1-L15) 的载荷会报 `E_MISMATCH`，`packet` 期待 0，实际 1445。旧值可见符合该组件的合同。边界改为 `buf.valid_out ? buf.data_out : 0` 后通过。Fabric 内四个 Slot 只算一处设计选择。
+- **卷积量化。** 保留原舍入时，26 位结果传入正式 [XNarrow（现名 narrow）](../stdlib/std/narrow.xdl#L3-L6)，展开报 `E_CONSTRAINT`，指出 `26 <= 13` 不成立。正式输入只允许 9 或 13 位。另一次完整替换用[试用 XRoundEven](../experiments/stdlib/std/XRoundEven.xdl#L1-L15) 处理 34 位、8 位小数，结果为 27 位，保留进位后交给试用 XNarrow。两次实验分别回答旧接口能否直接用、新组合与原算法是否等价。不能把减少的 50 个单元归功于其中一个组件。
+- **路由器空槽。** 复位、接收 1445、无新输入时消费，第三拍沿后 `active=0`。直接接出正式 [XStored（现名 stored）](../stdlib/std/stored.xdl#L1-L15) 的载荷会报 `E_MISMATCH`，`packet` 期待 0，实际 1445。旧值可见符合该组件的合同。边界改为 `buf.valid_out ? buf.data_out : 0` 后通过。Fabric 内四个 Slot 只算一处设计选择。
 
 ## 第 92 阶段选型依据
 

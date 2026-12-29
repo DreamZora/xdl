@@ -83,10 +83,10 @@ class Boundary(unittest.TestCase):
         shutil.copytree("xdl_tools", self.root / "xdl_tools",
                         ignore=shutil.ignore_patterns("__pycache__"))
         self.template.write_text("""#param N=1
-import std.numeric as Q
+import std.numeric
 module Boundary(in a:uint[26], out q:uint[8]) {
 #if N == 1
-    inst v=Q.XNarrow[W=26,N=8](data_in=a)
+    inst v=numeric.narrow[W=26,N=8](data_in=a)
     drive q=v.saturated
 #end
 }

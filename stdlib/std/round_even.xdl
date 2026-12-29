@@ -1,6 +1,6 @@
 // Two's-complement round-to-nearest, ties to even. Extend before adding the
 // carry, e.g. the largest positive input can round to +2^(W - F - 1).
-module XRoundEven[W: pos = 10, F: pos = 3](
+module round_even[W: pos = 10, F: pos = 3](
     in data_in: uint[W], out rounded: uint[W - F + 1], out inexact: bit
 ) where F < W
   @verified(W == 10, F == 3)

@@ -157,10 +157,10 @@ def hardware(work, exe, top, params, rows, notice):
 
 
 def source(top, location):
-    if location == "current":
-        return (ROOT / "stdlib/std" / (top + ".xdl")).read_bytes()
-    folder = "stdlib/std" if location == "std" else "experiments/stdlib/trial"
-    return subprocess.check_output(["git", "show", f"v1.0.1:{folder}/{top}.xdl"], cwd=ROOT)
+    # "current" identifies the original width expansion in the archived report.
+    revision = "ad0f7a13" if location == "current" else "v1.0.1"
+    folder = "experiments/stdlib/trial" if location == "trial" else "stdlib/std"
+    return subprocess.check_output(["git", "show", f"{revision}:{folder}/{top}.xdl"], cwd=ROOT)
 
 
 def read_cost(work, compiler, top, params, rows, location, notice):

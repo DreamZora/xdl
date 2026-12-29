@@ -38,7 +38,7 @@ def scan():
     return dict(files=len(paths), sha256=digest.hexdigest(), line_starts=counts)
 
 
-def variants(name, src):
+def variants(name, src, *, narrow_member="XNarrow"):
     yield 'original', src, None
     if name == 'pair':
         narrow = Path('examples/fft/Narrow8.xdl').read_text()
@@ -95,10 +95,10 @@ def variants(name, src):
     let rounded = rnd.rounded
 """
             width = 26
-        def narrow(w):
-            return f'    inst sat = Lib.XNarrow[W = {w}, N = 8](data_in = rounded)\n' + tail
-        yield 'narrow', pre + src[:src.index('    let negative')] + narrow(width), 'stdlib'
-        yield 'trial', rounded + narrow(9 if name == 'fft' else 27), TRIAL
+        def narrow(member, w):
+            return f'    inst sat = Lib.{member}[W = {w}, N = 8](data_in = rounded)\n' + tail
+        yield 'narrow', pre + src[:src.index('    let negative')] + narrow(narrow_member, width), 'stdlib'
+        yield 'trial', rounded + narrow('XNarrow', 9 if name == 'fft' else 27), TRIAL
 
 
 def streaming(name):

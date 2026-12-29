@@ -48,7 +48,7 @@ def prove(work, compiler, width, n):
     if output.returncode or len(output.stderr.splitlines()) != int(notice):
         raise ValueError((width, n, output.stderr))
     if notice and not all(piece in output.stderr for piece in (
-            "NOTICE N_UNVERIFIED_PARAMS:", "std.numeric.XNarrow", "Limit.narrow",
+            "NOTICE N_UNVERIFIED_PARAMS:", "std.numeric.narrow", "Limit.narrow",
             f'"W": {width}', f'"N": {n}')):
         raise ValueError(output.stderr)
     (work / "test.v").write_text(output.stdout + "\n" + oracle(width, n))

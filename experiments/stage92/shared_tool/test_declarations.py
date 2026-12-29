@@ -165,8 +165,8 @@ class SharedTest(unittest.TestCase):
 
     @unittest.skipUnless(COMPILER.is_file(), "build release xdl for CLI")
     def test_cli_and_module_import(self):
-        self.input.write_text("import std.numeric as Q\n" + self.template.replace(
-            "    drive", "    inst v = Q.XNarrow[W=W,N=W](data_in=a.data)\n    drive"))
+        self.input.write_text("import std.numeric\n" + self.template.replace(
+            "    drive", "    inst v = numeric.narrow[W=W,N=W](data_in=a.data)\n    drive"))
         args = [sys.executable, "-m", "experiments.stage92.shared_tool", self.input, "-o", self.output,
                 "--root", self.root, "--compiler", COMPILER, "--library-root", self.lib,
                 "--library-root", "stdlib"]

@@ -1,6 +1,6 @@
 # 第 91 阶段　同引脚缓冲级能否互换
 
-[同一个调用者](../experiments/stage91/flow/Slot.xdl.in)只改变导入键和被调模块。正式的 [XStored](../stdlib/std/XStored.xdl) 与实验的 [XSkid](../experiments/stdlib/std/XSkid.xdl)、[XCutReady](../experiments/stdlib/std/XCutReady.xdl) 在 W=1 和 8 时，端口名、方向、类型、位宽、域、上升沿与同步高复位均一致。签名中的源码位置、模块名、参数约束不在相等条件内。三者不能直接替换。
+[同一个调用者](../experiments/stage91/flow/Slot.xdl.in)只改变导入键和被调模块。正式的 [XStored（现名 stored）](../stdlib/std/stored.xdl) 与实验的 [XSkid](../experiments/stdlib/std/XSkid.xdl)、[XCutReady](../experiments/stdlib/std/XCutReady.xdl) 在 W=1 和 8 时，端口名、方向、类型、位宽、域、上升沿与同步高复位均一致。签名中的源码位置、模块名、参数约束不在相等条件内。三者不能直接替换。
 
 | 缓冲级 | 空时有输入且下游就绪 | 满时弹出并有新输入 | valid_out 低时载荷 | 综合后同拍组合路径 | W=8 触发器位 |
 | --- | --- | --- | --- | --- | ---: |

@@ -1,4 +1,15 @@
-# 在工程里组合试用库
+# 在工程里组合标准库
+
+当前标准库示例 [Blend](Blend.xdl) 使用 `numeric.round_even`、`bit_ops.mask_merge` 和 `queues.delay`，检查复位、停顿、推进和空泡。默认示例的六拍全部带预期。其他旧名见[迁移表](../../stdlib/README.md#组件改名与迁移)。
+
+```sh
+cargo build --release --locked --bin xdl
+target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+```
+
+## 历史试用库示例
+
+以下示例显式选择 `experiments/stdlib`，沿用实验时的名称。
 
 从仓库根运行 `cargo build --release --locked`。每条命令只绑定调用者实际导入的库。把 `--sim 文件` 或 `--events 文件` 换成 `--emit signature` 查顶层端口与时钟，换成 `--emit netmap` 查实例、参数和实现来源。
 

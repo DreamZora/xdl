@@ -1,5 +1,5 @@
-library Numeric {
-    export XExtend from "XExtend.xdl"
-    export XNarrow from "XNarrow.xdl"
-    export XRoundEven from "XRoundEven.xdl"
+library numeric {
+    export extend from "extend.xdl"
+    export narrow from "narrow.xdl"
+    export round_even from "round_even.xdl"
 }

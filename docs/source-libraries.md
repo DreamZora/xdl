@@ -20,42 +20,42 @@ target/release/xdl examples/imports/AudioMeter.xdl --emit sv
 
 ## 从零创建库
 
-在同一个目录建立以下四份文件。文件名可以不同于声明名。
+在同一个目录建立以下四份文件。新库建议遵循[标准库命名](../stdlib/README.md)，库名、模块名和对应的文件名均采用小写 `snake_case`。语言仍允许其他合法标识符。
 
 ```xdl
 // blocks.xdl
-library Blocks {
-    export Buffer from "Buffer.xdl"
-    private Cell from "Cell.xdl"
+library blocks {
+    export buffer from "buffer.xdl"
+    private cell from "cell.xdl"
 }
 ```
 
 ```xdl
-// Cell.xdl
-module Cell(in d: bit, out q: bit) {
+// cell.xdl
+module cell(in d: bit, out q: bit) {
     drive q = !d
 }
 ```
 
 ```xdl
-// Buffer.xdl
-module Buffer(in d: bit, out q: bit) {
-    inst a = Cell(d = d)
-    inst b = Cell(d = a.q)
+// buffer.xdl
+module buffer(in d: bit, out q: bit) {
+    inst a = cell(d = d)
+    inst b = cell(d = a.q)
     drive q = b.q
 }
 ```
 
 ```xdl
-// Top.xdl
-import Blocks from "blocks.xdl"
-module Top(in d: bit, out q: bit) {
-    inst u = Blocks.Buffer(d = d)
+// top.xdl
+import blocks from "blocks.xdl"
+module top(in d: bit, out q: bit) {
+    inst u = blocks.buffer(d = d)
     drive q = u.q
 }
 ```
 
-执行 `xdl Top.xdl --emit v`。两次取反是这里检查层次关系的最小例，综合可能把两次取反都消去。把顶层的 `Blocks.Buffer` 改为 `Blocks.Cell` 将在调用处报 `E_VISIBILITY`。
+执行 `xdl top.xdl --emit v`。两次取反是这里检查层次关系的最小例，综合可能把两次取反都消去。把顶层的 `blocks.buffer` 改为 `blocks.cell` 将在调用处报 `E_VISIBILITY`。
 
 ## 作用域与依赖
 

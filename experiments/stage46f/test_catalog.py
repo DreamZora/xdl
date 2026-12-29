@@ -138,11 +138,21 @@ class Catalog(unittest.TestCase):
     def test_shipped_components_require_no_experimental_catalog(self):
         result = json.loads(self.cli("check", "--std", "--json"))
         self.assertEqual(set(result["checked"]), {
-            "std.flow.XStored", "std.numeric.XExtend", "std.numeric.XNarrow",
-            "std.bits.XMaskMerge", "std.numeric.XRoundEven", "std.queues.XDelay"})
-        for key, fingerprint in result["checked"].items():
-            name = key.rsplit(".", 1)[1]
-            self.assertEqual(fingerprint, digest(Path("stdlib/std") / (name + ".xdl")))
+            "std.flow.stored", "std.numeric.extend", "std.numeric.narrow",
+            "std.bits.mask_merge", "std.numeric.round_even", "std.queues.delay"})
+        groups = json.loads(self.cli("list", "--std", "--json"))
+        snake_case = r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+        for key, group in groups.items():
+            for part in (*key.split("."), group["name"], *group["exports"]):
+                self.assertRegex(part, snake_case)
+            index = Path("stdlib").joinpath(*key.split(".")).with_suffix(".xdl")
+            self.assertEqual(Path(group["source"]), index.resolve())
+            for name, export in group["exports"].items():
+                path = index.with_name(name + ".xdl")
+                self.assertEqual(Path(export["source"]), path.resolve())
+                self.assertEqual(result["checked"][f"{key}.{name}"], digest(path))
+        self.assertEqual(self.cli("show", "--std", "std.flow.XStored", failure=True)["code"],
+                         "E_VISIBILITY")
         for key in ("std.coding", "std.words"):
             self.assertEqual(self.cli("select", "--std", key, failure=True)["code"], "E_LIBRARY")
 

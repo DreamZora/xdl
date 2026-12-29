@@ -8,6 +8,7 @@ import subprocess
 from xdl_tools.coverage import require
 from xdl_tools.project import build, digest, ProjectError
 from ...stage76 import inventory
+from .. import snapshot
 from . import BASE, HERE, ROOT, MEMBERS, POINTS, WIDE, expected, mutate, rows
 
 EMIT = ['signature', 'ir', 'sv', 'v', 'rtlil', 'gates', 'netmap']
@@ -29,16 +30,6 @@ def equal(a, b, label):
 
 def fingerprint(obj):
     return sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
-
-
-def snapshot(work, revision, prefix):
-    def git(*args):
-        return subprocess.check_output(['git', *args], cwd=ROOT)
-    for path in git('ls-tree', '-r', '--name-only', revision, prefix).decode().splitlines():
-        if path.endswith('.xdl'):
-            dest = work / Path(path).relative_to(prefix)
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            dest.write_bytes(git('show', f'{revision}:{path}'))
 
 
 def fixture(work):

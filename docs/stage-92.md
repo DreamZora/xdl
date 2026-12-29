@@ -1,5 +1,7 @@
 # 第 92 阶段　跨文件复用、接线检查与标准库
 
+以下按收录时的组件名记录结果。当前调用请看[小写命名与迁移](../stdlib/README.md#组件改名与迁移)。
+
 主分支完成[第 91 阶段提出的三项工作](stage-91.md#建议的下一步)。使用当前仓库构建的 Rust 程序，配合当前标准库。1.0.1 的程序、库和发布附件保持不变。
 
 ## 对写工程的影响
@@ -46,7 +48,7 @@ python3 -m xdl_tools catalog check --std --compiler "$x"
 
 ## 复测
 
-使用完整 Git 历史。工程回放需 Icarus、Yosys 与 ABC，ORC 需 LLVM 21。各专项报告给出固定输入、程序摘要和完整复现方法。可从根目录运行下列检查。
+使用完整 Git 历史。重放已冻结的接口时，从收录修订 `e7146ae8` 提取当时的库，避免与当前入口混用。工程回放需 Icarus、Yosys 与 ABC，ORC 需 LLVM 21。各专项报告给出固定输入、程序摘要和完整复现方法。可从根目录运行下列检查。
 
 ```sh
 cargo fmt --check
@@ -58,12 +60,14 @@ cargo build --locked --release --bin xdl
 cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/stage92/finalorc
 x=target/release/xdl
 jit=target/stage92/finalorc/release/xdl
-python3 -m experiments.stage92.integration --compiler "$x" --jit "$jit" --library-root stdlib
+old=$(mktemp -d)
+git archive e7146ae8 stdlib | tar -x -C "$old"
+python3 -m experiments.stage92.integration --compiler "$x" --jit "$jit" --library-root "$old/stdlib"
 python3 -m experiments.stage92.sharing --compiler "$x"
 python3 -m experiments.stage92.sharing.ownership --compiler "$x"
 python3 -m experiments.stage92.wiring --compiler "$x"
-python3 -m experiments.stage92.hold.replay --library-root stdlib
-python3 -m experiments.stage92.edit.upgrade --library-root stdlib
+python3 -m experiments.stage92.hold.replay --library-root "$old/stdlib"
+python3 -m experiments.stage92.edit.upgrade --library-root "$old/stdlib"
 python3 -m unittest discover -s experiments/stage92 -t .
 python3 -m experiments.stage34 --jobs 6
 ```

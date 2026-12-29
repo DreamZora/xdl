@@ -1,4 +1,4 @@
-"""Swap both the executable and the library under an existing LimitStage lock."""
+"""Migrate the 1.0.1 LimitStage caller, executable and library, then roll back."""
 
 import argparse
 import json
@@ -50,6 +50,10 @@ def check(work, kit, current):
     saved = lock.read_bytes()
     (project / "stdlib").rename(work / "old")
     copytree(ROOT / "stdlib", project / "stdlib")
+    source = project / "LimitStage.xdl"
+    previous_text = source.read_text()
+    source.write_text(previous_text.replace("Q.XNarrow", "Q.narrow")
+                      .replace("Q.XExtend", "Q.extend").replace("flow.XStored", "flow.stored"))
     stale(current)
     updated = run(current, True)
     require(lock.read_bytes() != saved and previous["key"] != updated["key"], "no update")
@@ -60,6 +64,7 @@ def check(work, kit, current):
             "missing checked samples")
     (project / "stdlib").rename(work / "updated")
     (work / "old").rename(project / "stdlib")
+    source.write_text(previous_text)
     stale(kit / "xdl")
     lock.write_bytes(saved)
     require(run(kit / "xdl", False) == previous, "rollback drift")

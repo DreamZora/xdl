@@ -1,5 +1,5 @@
 // Empty slots expose the last accepted data. Qualify data_out with valid_out.
-module XStored[W: pos = 8](
+module stored[W: pos = 8](
     in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W], in ready_out: bit,
     out ready_in: bit, out valid_out: bit, out data_out: uint[W]
 )
