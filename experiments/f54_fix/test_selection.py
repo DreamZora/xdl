@@ -71,8 +71,8 @@ class Coding(unittest.TestCase):
 
 
 class Patch(unittest.TestCase):
-    compiler = "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f"
-    orc = "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66"
+    compiler = "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
+    orc = "5030c046b8f8c4a9c8b5b0986095d9719f8a136894a6ff91c539be5a43549145"
 
     def test_replay_and_locks_match_the_prior_controls(self):
         summary = audit_patch(self.compiler, self.orc)
@@ -80,7 +80,9 @@ class Patch(unittest.TestCase):
         self.assertEqual(summary["std.coding"]["recovered"], 19146)
 
     def test_wrong_build_or_engine(self):
-        for pair in ((self.orc, self.compiler), (self.compiler, self.compiler),
+        unflushed = ("435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+                     "cabe213820000de6dbe8291155c6d72e129da559abd77da32e6ec37cd1178e66")
+        for pair in (unflushed, (self.orc, self.compiler), (self.compiler, self.compiler),
                      (read(HERE / "results.json.gz")["compiler"], self.orc)):
             with self.subTest(pair), self.assertRaises(ValueError):
                 audit_patch(*pair)
