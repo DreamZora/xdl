@@ -7,6 +7,16 @@ cargo build --release --locked --bin xdl
 target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
+## 一条命令，两个接收端
+
+[命令派发器](dispatch.xdl)用 `std.stream` 将仲裁、弹性槽、FIFO、两级流水和广播接在一起。`Job` 里的操作码、标签和补码增量保持为一条记录。用 `connect` 连接端点时，数据与有效位向前，`ready` 向后。
+
+```sh
+target/release/xdl examples/std/dispatch.xdl --library-root stdlib --sim examples/std/dispatch.jsonl
+```
+
+[九拍预期](dispatch.jsonl)中，第 2、3 拍分别接收 13、5。第 7 拍只有执行端接收 13，审计端停顿。第 8 拍审计端补收 13 后，两个接收端都能看见 5，第 9 拍同时取走。查看[各级状态与代价](../../docs/stage-126.md#选择缓冲还是流水)时，注意 `used` 只计 FIFO 里的命令。
+
 ## 一个位置，两路独立读取
 
 [位置读出器](position_log.xdl)把 8 位格雷码解为位置，加上 7 位有符号偏移后按 256 回绕。用 `+& 0` 将偏移符号扩展到 8 位，`as_uint` 保留位型。广播槽向两端各交付一次：低路直接读位置，高路读修正后的格雷码。两路同一时钟，不能靠格雷码转换跨域。

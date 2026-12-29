@@ -1,10 +1,10 @@
 # 第 126 阶段：带类型的握手、队列与分发
 
-**把载荷类型传给组件，交付规则留在握手端口。** [命令派发](../experiments/stage126/dispatch/dispatch.xdl)中，一条含枚举、标签和补码字段的 `Job` 经过仲裁、弹性槽、FIFO、流水和广播。给它增加 `alarm: bit` 只需改调用者的记录，五个组件都保留新布局，执行端和审计端可以独立停顿。
+**把载荷类型传给组件，交付规则留在握手端口。** [命令派发](../examples/std/dispatch.xdl)中，一条含枚举、标签和补码字段的 `Job` 经过仲裁、弹性槽、FIFO、流水和广播。给它增加 `alarm: bit` 只需改调用者的记录，五个组件都保留新布局，执行端和审计端可以独立停顿。
 
 ## 从一个端点接到另一个端点
 
-使用正式根时写 `import std.stream`，编译和仿真都传 `--library-root stdlib`。下面的 FIFO 在本域最多缓存两条命令。接口按照发送者的视角声明，`ready` 反向连接。
+使用正式根时写 `import std.stream`，编译和仿真都传 `--library-root stdlib`。先运行[九拍示例](../examples/std/README.md#一条命令两个接收端)。下面的 FIFO 在本域最多缓存两条命令。接口按照发送者的视角声明，`ready` 反向连接。
 
 ```xdl
 import std.stream
@@ -50,7 +50,7 @@ target/release/xdl "$d/audio/monitor.xdl" --library-root "$d/lib" --sim "$d/audi
 
 - **保留旧接口。** `std.flow.stored`、`merge`、`broadcast` 和 `std.queues.fifo` 仍可按位宽调用。旧 `stored` 空时保留上一次数据，`stream.slot` 空时输出零；`flow.broadcast` 可有 N 个接收端，`stream.broadcast` 固定两端。`queues.delay` 的整链推进也不等同于逐级反压。
 - **在真实边界换型。** [原监测器](../experiments/stage126/audio/legacy/monitor.xdl)为两路补码输入分别调用 `as_uint`，广播后再按位段分离、调用 `as_sint`。[新监测器](../experiments/stage126/audio/monitor.xdl)直接传 `T = sint[W]`，末端比较 `copies.a.data < 0`。保留逐脚工程时用 `src.data = value, src.valid = offer, dst.ready = take`，从 `src.ready` 读取输入就绪，从 `dst.data` 和 `dst.valid` 读取输出。外部编码不同才转换，不把同宽当同型。
-- **同步切换依赖。** 按[库绑定](logical-libraries.md)把新键加入实际调用包，查 `--emit sources`、`--emit signature` 与实例路径。先复核绑定、来源和传递依赖，再按[工程锁流程](logical-project.md)更新并验锁。旧工程可继续使用原调用、根和锁；回退时一起恢复，不把新索引塞进旧锁。
+- **同步切换依赖。** 按[库绑定](logical-libraries.md)把新键加入实际调用包，查 `--emit sources`、`--emit signature` 与实例路径。先复核绑定、来源和传递依赖，再按[工程锁流程](stage-131-project.md)更新并验锁。旧工程可继续使用原调用、根和锁；回退时一起恢复，不把新索引塞进旧锁。
 - **跨域只在存储口打包。** [相机到显示端](../experiments/stage126/imaging/README.md)发送时 `pack` 一次，读出后 `Grid(link.data)` 一次还原行列和符号。两域要求异步断言、各自同步释放。直接例化同步复位版会在 `show.rst` 报 `E_RESET`。工程内 `async_slot[T]` 配合真实异步 FIFO，通用同步原件另按每域释放后的握手记录重放。
 
 ## 类型检查能提前发现什么

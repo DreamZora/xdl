@@ -111,15 +111,9 @@ def check_history(root, compiler, *, trace=None):
 def examples():
     files = {}
     for top, (stem, *_) in CASES.items():
-        if top == "dispatch":
-            continue
         for name in (f"{top}.xdl", f"{stem}.jsonl"):
             path = f"examples/std/{name}"
             files[path] = Path(SHIPPED.get(path, path)).read_bytes()
-    dispatch = Path("experiments/stage126/dispatch")
-    files["examples/std/dispatch.xdl"] = (dispatch / "dispatch.xdl").read_bytes().replace(
-        b"import trial.stream", b"import std.stream", 1)
-    files["examples/std/dispatch.jsonl"] = (dispatch / "short.jsonl").read_bytes()
     return files
 
 
