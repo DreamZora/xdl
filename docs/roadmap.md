@@ -2,6 +2,8 @@
 
 ## 1.0.1 的交付与复核
 
+**[XDL 1.0.1](https://github.com/DreamZora/xdl/releases/tag/v1.0.1) 已在私有仓库正式发布。** [四个附件与两轮回读](1.0.1.md#正式发布与回读)均已验证。
+
 [本版](1.0.1.md)在同一轮处理正式库、反馈延迟和 RAM 验证。先将试用内容移入显式实验目录，修复 [F54](f54-fix.md)，再用冻结安装包核对[升级与回退](patch-migration.md)、[六配置](patch-matrix.md)及[四类系统](patch-systems.md)。器件主验固定为使用原始模型的 [HX1K](verified-ram.md) 和 [HX8K](verified-system.md)。带缺失原语的器件只留作外部对照。最后在独立窗口逐项复核 [F62](f62-final.md)，按[同版验收记录](../experiments/patch_release/README.md)检查程序和配套材料。
 
 ## 从 1.0 候选到正式版
