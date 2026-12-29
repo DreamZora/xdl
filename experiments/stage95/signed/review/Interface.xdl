@@ -1,0 +1,5 @@
+module Interface(sink a: Link, out result: uint[3]) {
+    struct sint { field: uint[3] }
+    interface Link { out data: sint }
+    drive result = a.data
+}

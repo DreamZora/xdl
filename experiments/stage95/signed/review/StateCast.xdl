@@ -1,0 +1,9 @@
+module State[W: pos = 3](in clk: clock, in rst: bit, in store: bit, in data: sint[W],
+    out raw: uint[W], out negative: bit) {
+    sync rising(clk) reset high(rst) {
+        reg saved: sint[W] = as_sint(1)
+        next saved = store ? data : saved
+        drive raw = as_uint(saved)
+        drive negative = saved < 0
+    }
+}

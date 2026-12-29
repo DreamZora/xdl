@@ -1,0 +1,166 @@
+--- a/src/dump/project.rs
++++ b/src/dump/project.rs
+@@ -54 +54,5 @@
+-        result["format"] = json!("xdl-signature-v1");
++        result["format"] = json!(if super::signed_words(design) {
++            "xdl-signed-signature-probe"
++        } else {
++            "xdl-signature-v1"
++        });
+@@ -73 +77,9 @@
+-        let mut result = json!({"format": "xdl-project-v1", "top": self.top});
++        let signed = definitions
++            .values()
++            .any(|item| item["format"] == "xdl-signed-ir-probe");
++        let format = if signed {
++            "xdl-signed-project-probe"
++        } else {
++            "xdl-project-v1"
++        };
++        let mut result = json!({"format": format, "top": self.top});
+--- a/src/dump.rs
++++ b/src/dump.rs
+@@ -215,0 +216,19 @@
++}
++
++// Experimental signed graphs must not be interpreted as unsigned v1 IR.
++fn signed_words(design: &Design) -> bool {
++    #[cfg(feature = "named-data")]
++    fn signed_layout(layout: &crate::ir::SharedLayout) -> bool {
++        match &layout.body {
++            crate::ir::LayoutBody::Enum(_) => false,
++            crate::ir::LayoutBody::Struct(fields) => fields.iter().any(|f| {
++                matches!(f.ty, Type::Sint(_)) || f.nested.as_ref().is_some_and(signed_layout)
++            }),
++        }
++    }
++    #[cfg(feature = "named-data")]
++    if design.layouts.values().any(signed_layout) {
++        return true;
++    }
++    design.signals.iter().any(|s| matches!(s.ty, Type::Sint(_)))
++        || design.nodes.iter().any(|n| matches!(n.ty, Type::Sint(_)))
+@@ -314 +333,5 @@
+-    result["format"] = json!("xdl-ir-v1");
++    result["format"] = json!(if signed_words(design) {
++        "xdl-signed-ir-probe"
++    } else {
++        "xdl-ir-v1"
++    });
+--- a/src/elab/expr.rs
++++ b/src/elab/expr.rs
+@@ -36,0 +37,20 @@
++    // Avoid duplicate subexpressions in recursive RTL printers. '$' cannot
++    // occur in identifiers from source. Preserve the call span and domain.
++    pub(super) fn word_wire(&mut self, label: &str, bind: Id, at: Span) -> Result<Id> {
++        let node = &self.design.nodes[bind];
++        if matches!(node.op, Op::Ref(_) | Op::Const(_)) {
++            return Ok(bind);
++        }
++        let ty = node.ty;
++        let text = format!("xdl${label}${}", self.design.signals.len());
++        self.signal(
++            &Name {
++                text: text.clone(),
++                at,
++            },
++            ty,
++            Role::Let { bind },
++        )?;
++        Ok(self.node(at, ty, Op::Ref(text)))
++    }
++
+@@ -43,0 +64,2 @@
++            ExprKind::Number(raw) if raw.starts_with('-') => Err(Error::new(
++                at,"E_CONST", format!("expected a compile-time natural number, got {raw}"))),
+@@ -79,0 +102,2 @@
++                ("as_sint" | "as_uint", [_]) => Err(Error::new(at, "E_CONST",
++                    format!("{name} converts a typed hardware word; use a representable integer constant here"))),
+@@ -248,0 +273,4 @@
++                            // Sign and data share the same driver. Emitting an
++                            // expression twice per level creates exponential RTL.
++                            let a = self.word_wire("signed_add", a, self.design.nodes[a].at)?;
++                            let b = self.word_wire("signed_add", b, self.design.nodes[b].at)?;
+@@ -309,0 +338,5 @@
++                        _ if name == "smul" => Err(Error::new(
++                            v.at,
++                            "E_TYPE",
++                            "smul needs two sint or two uint operands; bit is not a word",
++                        )),
+--- a/src/elab/word_ops.rs
++++ b/src/elab/word_ops.rs
+@@ -61,0 +62,7 @@
++        if matches!(distance, Value::Negative(..)) {
++            return Err(Error::new(
++                k.at,
++                "E_TYPE",
++                "shift distance must be a natural or uint",
++            ));
++        }
+@@ -132,20 +138,0 @@
+-    // Avoid duplicate subexpressions in recursive RTL printers. '$' cannot
+-    // occur in identifiers from source. Preserve the call span and domain.
+-    fn word_wire(&mut self, label: &str, bind: Id, at: Span) -> Result<Id> {
+-        let node = &self.design.nodes[bind];
+-        if matches!(node.op, Op::Ref(_) | Op::Const(_)) {
+-            return Ok(bind);
+-        }
+-        let ty = node.ty;
+-        let text = format!("xdl${label}${}", self.design.signals.len());
+-        self.signal(
+-            &Name {
+-                text: text.clone(),
+-                at,
+-            },
+-            ty,
+-            Role::Let { bind },
+-        )?;
+-        Ok(self.node(at, ty, Op::Ref(text)))
+-    }
+-
+--- a/src/syntax/parser/interfaces.rs
++++ b/src/syntax/parser/interfaces.rs
+@@ -92,0 +93 @@
++            let location = self.here().at;
+@@ -93,0 +95,7 @@
++            if !matches!(ty, Type::Bit | Type::Uint(_) | Type::Sint(_)) {
++                return Err(Error::new(
++                    location,
++                    "E_INTERFACE",
++                    "expected bit, uint[width] or sint[width]; unpack named fields explicitly",
++                ));
++            }
+--- a/src/syntax/parser.rs
++++ b/src/syntax/parser.rs
+@@ -46,0 +47,3 @@
++    // A type occurrence, never an identifier or indexed signal named sint.
++    #[cfg(feature = "pure-functions")]
++    signed_words: bool,
+@@ -65,0 +69,2 @@
++            #[cfg(feature = "pure-functions")]
++            signed_words: false,
+@@ -274,0 +280,11 @@
++        // Old, unsigned-only modules may already define these functions.
++        // Migrating such a module must not silently shadow a bitcast.
++        #[cfg(feature = "pure-functions")]
++        if self.signed_words {
++            for f in &self.functions {
++                if matches!(f.name.text.as_str(), "as_uint" | "as_sint") {
++                    return Err(Error::new(f.name.at, "E_NAME",
++                        format!("{} conflicts with a signed conversion; rename this function and its callers before using sint", f.name.text)));
++                }
++            }
++        }
+@@ -425,0 +442,4 @@
++            #[cfg(feature = "pure-functions")]
++            {
++                self.signed_words = true;
++            }
+--- a/xdl_tools/ranges/__init__.py
++++ b/xdl_tools/ranges/__init__.py
+@@ -49 +49 @@
+-        if graph["format"] == "xdl-project-v1":
++        if graph["format"] in ("xdl-project-v1", "xdl-signed-project-probe"):
+@@ -51 +51 @@
+-        if graph["format"] != "xdl-ir-v1":
++        if graph["format"] not in ("xdl-ir-v1", "xdl-signed-ir-probe"):

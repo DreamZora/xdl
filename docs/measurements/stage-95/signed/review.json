@@ -1,0 +1,160 @@
+{
+  "accepted": {
+    "casts": 8,
+    "comparisons": 11,
+    "ordinary_names": 8
+  },
+  "chain": [
+    {
+      "depth": 2,
+      "old_sv": 281,
+      "samples": 8,
+      "sizes": {
+        "gates": 6665,
+        "rtlil": 1749,
+        "sv": 319,
+        "v": 681
+      },
+      "wires": 1
+    },
+    {
+      "depth": 4,
+      "old_sv": 785,
+      "samples": 8,
+      "sizes": {
+        "gates": 15974,
+        "rtlil": 3448,
+        "sv": 563,
+        "v": 1419
+      },
+      "wires": 3
+    },
+    {
+      "depth": 6,
+      "old_sv": 2801,
+      "samples": 8,
+      "sizes": {
+        "gates": 27976,
+        "rtlil": 5151,
+        "sv": 807,
+        "v": 2157
+      },
+      "wires": 5
+    },
+    {
+      "depth": 8,
+      "old_sv": 10871,
+      "samples": 8,
+      "sizes": {
+        "gates": 42864,
+        "rtlil": 6873,
+        "sv": 1056,
+        "v": 2899
+      },
+      "wires": 7
+    },
+    {
+      "depth": 10,
+      "old_sv": 43158,
+      "samples": 8,
+      "sizes": {
+        "gates": 61022,
+        "rtlil": 8678,
+        "sv": 1316,
+        "v": 3660
+      },
+      "wires": 9
+    },
+    {
+      "depth": 32,
+      "old_sv": null,
+      "samples": 8,
+      "sizes": {
+        "gates": 447748,
+        "rtlil": 28703,
+        "sv": 4213,
+        "v": 12204
+      },
+      "wires": 31
+    },
+    {
+      "depth": 64,
+      "old_sv": null,
+      "samples": 8,
+      "sizes": {
+        "gates": 1633876,
+        "rtlil": 58927,
+        "sv": 8437,
+        "v": 24684
+      },
+      "wires": 63
+    }
+  ],
+  "errors": {
+    "Ambiguous": {
+      "at": {
+        "column": 8,
+        "end_column": 15,
+        "file": "Ambiguous.xdl",
+        "line": 2
+      },
+      "code": "E_NAME",
+      "original": "accepted",
+      "revised": "as_sint conflicts with a signed conversion; rename this function and its callers before using sint",
+      "token": "as_sint"
+    },
+    "BitProduct": {
+      "at": {
+        "column": 81,
+        "end_column": 82,
+        "file": "BitProduct.xdl",
+        "line": 1
+      },
+      "code": "E_TYPE",
+      "original": "product operands must be uint in BitProduct {}",
+      "revised": "smul needs two sint or two uint operands; bit is not a word in BitProduct {}",
+      "token": "y"
+    },
+    "Interface": {
+      "at": {
+        "column": 32,
+        "end_column": 36,
+        "file": "Interface.xdl",
+        "line": 3
+      },
+      "code": "E_INTERFACE",
+      "original": "accepted",
+      "revised": "expected bit, uint[width] or sint[width]; unpack named fields explicitly",
+      "token": "sint"
+    },
+    "NegShift": {
+      "at": {
+        "column": 67,
+        "end_column": 69,
+        "file": "NegShift.xdl",
+        "line": 1
+      },
+      "code": "E_TYPE",
+      "original": "expected hardware data, got a constant without a target width. Use a typed signal or assign the constant to a typed destination in NegShift {}",
+      "revised": "shift distance must be a natural or uint in NegShift {}",
+      "token": "-1"
+    },
+    "StateCast": {
+      "at": {
+        "column": 30,
+        "end_column": 37,
+        "file": "StateCast.xdl",
+        "line": 4
+      },
+      "code": "E_CONST",
+      "original": "unknown function or wrong arity: as_sint/1 in State {\"W\": 3}",
+      "revised": "as_sint converts a typed hardware word; use a representable integer constant here in State {\"W\": 3}",
+      "token": "as_sint"
+    }
+  },
+  "ranges": {
+    "false_reports": 28,
+    "revised": 0,
+    "wrapped": 16
+  }
+}

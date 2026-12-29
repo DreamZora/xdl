@@ -1,0 +1,5 @@
+module NoConflict(in a: uint[3], out raw: uint[3], out negative: bit) {
+    let x = as_sint(a)
+    drive raw = as_uint(x)
+    drive negative = x < 0
+}

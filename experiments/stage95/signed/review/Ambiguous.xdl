@@ -1,0 +1,6 @@
+module Ambiguous(in a: uint[3], out raw: uint[3], out negative: bit) {
+    fn as_sint(x: uint[3]) -> sint[3] { return 0 }
+    let x = as_sint(a)
+    drive raw = as_uint(x)
+    drive negative = x < 0
+}
