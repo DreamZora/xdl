@@ -38,3 +38,12 @@ python3 -m experiments.stage87paired "$@" --out "$work/windows" \
 python3 -m experiments.stage87paired.report "$work/windows" \
     --controls "$work/controls.json.gz" --edits "$edits"
 ```
+
+归档的完整离线复算无需运行编译器，须保留 86e 两窗中的第二份原始记录、87d 原始混合窗口及历次错误对照。报告的 `extra_peaks` 对应额外的 25 项显式库键峰值，`decision` 仅判本组七个位置的 70 项尾部、70 项峰值和两组各 20 项长请求。编辑复用结论须另看 86e。
+
+```sh
+python3 -m experiments.stage87paired.controls
+python3 -m experiments.stage87paired.report
+python3 -m unittest discover -s experiments/stage87paired -t .
+python3 -m unittest discover -s experiments/stage87cold -t .
+```

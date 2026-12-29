@@ -29,9 +29,9 @@ class PostMerge(unittest.TestCase):
         self.assertEqual(len(self.data["controls"]["arguments"]), 20)
 
     def test_reject_program_swaps(self):
-        with self.assertRaisesRegex(ValueError, "programs"):
+        with self.assertRaisesRegex(ValueError, "^program$"):
             arguments.verify(self.data["controls"])
-        with self.assertRaisesRegex(ValueError, "programs"):
+        with self.assertRaisesRegex(ValueError, "^programs$"):
             bindings.review(self.data["memory"], SECOND)
         with self.assertRaisesRegex(ValueError, "wrong program"):
             verify_controls(dict(tools=tools()))
