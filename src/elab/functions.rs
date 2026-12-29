@@ -72,9 +72,6 @@ fn calls(e: &Expr, indices: &BTreeMap<&str, usize>, out: &mut Vec<Id>) {
 
 impl Builder {
     pub(super) fn check_functions(&mut self, declarations: &[Function]) -> Result<()> {
-        if declarations.is_empty() {
-            return Ok(());
-        }
         let mut indices = BTreeMap::new();
         for (id, f) in declarations.iter().enumerate() {
             let name = &f.name;

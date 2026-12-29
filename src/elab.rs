@@ -215,7 +215,9 @@ impl Builder {
             self.local_constants(m)?;
         }
         #[cfg(feature = "named-data")]
-        self.data_types(m)?;
+        if !m.data.is_empty() {
+            self.data_types(m)?;
+        }
         #[cfg(feature = "interfaces")]
         let mut endpoints = BTreeSet::new();
         for port in &m.ports {
@@ -260,7 +262,9 @@ impl Builder {
             self.local_constants(m)?;
         }
         #[cfg(feature = "pure-functions")]
-        self.check_functions(&m.functions)?;
+        if !m.functions.is_empty() {
+            self.check_functions(&m.functions)?;
+        }
         #[cfg(feature = "interfaces")]
         for ty in &m.unused_interface_types {
             self.ty(ty)?;
@@ -302,8 +306,16 @@ impl Builder {
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
     ) -> Result<()> {
-        // All old register values exist before checking any update equation.
+        // Skip empty declaration passes while retaining the original
+        // register / crossing / memory order and all use-site diagnostics.
+        let mut levels = false;
+        let mut banks = false;
         for block in &m.blocks {
+            levels |= !block.levels.is_empty();
+            banks |= !block.memories.is_empty();
+            if block.regs.is_empty() {
+                continue;
+            }
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for reg in &block.regs {
                 #[cfg(feature = "named-data")]
@@ -348,9 +360,21 @@ impl Builder {
                 self.pending.insert(reg.name.text.clone());
             }
         }
-        self.levels(m)?;
-        let mut channels = channels::Ports::collect(self, m)?;
-        let mut memories = memory::Ports::collect(self, m)?;
+        if levels {
+            self.levels(m)?;
+        }
+        // An undeclared endpoint, read or write must still encounter the
+        // ordinary lookup failure, even if there are no declarations.
+        let mut channels = if m.channels.is_empty() {
+            channels::Ports::default()
+        } else {
+            channels::Ports::collect(self, m)?
+        };
+        let mut memories = if banks {
+            memory::Ports::collect(self, m)?
+        } else {
+            memory::Ports::default()
+        };
         // Only ownership is visible ahead of a let. Preserve normal declaration
         // order inside the block while diagnosing crossings in either order.
         if self.design.domains.len() > 1 {
@@ -372,7 +396,9 @@ impl Builder {
                 }
             }
         }
-        self.prepare_instances(m, path, children)?;
+        if !children.is_empty() {
+            self.prepare_instances(m, path, children)?;
+        }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
             for binding in &block.bindings {
@@ -437,7 +463,9 @@ impl Builder {
             for write in &block.writes {
                 memories.write(self, write)?;
             }
-            memories.finish_block(&mut self.design, block)?;
+            if !block.memories.is_empty() {
+                memories.finish_block(&mut self.design, block)?;
+            }
             for endpoint in &block.endpoints {
                 channels.bind(self, endpoint)?;
             }
@@ -448,7 +476,9 @@ impl Builder {
                 self.assign(name, expr, false)?;
             }
         }
-        channels.finish(self)?;
+        if !m.channels.is_empty() {
+            channels.finish(self)?;
+        }
         if !self.pending.is_empty() {
             return Err(Error::new(
                 m.blocks.last().map_or(m.end, |b| b.end),

@@ -157,8 +157,10 @@ impl Builder {
                     return Ok(Value::Natural(n.clone(), at));
                 }
                 #[cfg(feature = "named-data")]
-                if let Some(value) = self.data_reference(name, at)? {
-                    return Ok(value);
+                if !self.types.is_empty() || !self.design.layouts.is_empty() {
+                    if let Some(value) = self.data_reference(name, at)? {
+                        return Ok(value);
+                    }
                 }
                 self.reference(name, at)?
             }
