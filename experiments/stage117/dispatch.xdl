@@ -1,0 +1,34 @@
+import trial.flow as streams
+import std.flow
+
+// Arbitrate one command, pair with its argument and send copies to unit and log.
+module dispatch[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in valid_arg: bit, in arg: uint[P], in ready_unit: bit, in ready_log: bit,
+    out ready_a: bit, out ready_b: bit, out ready_arg: bit,
+    out valid_unit: bit, out data_unit: uint[W + P + 1],
+    out valid_log: bit, out data_log: uint[W + P + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        inst winner = streams.merge[W = W](
+            clk = clk, rst = rst, valid_a = valid_a, data_a = data_a,
+            valid_b = valid_b, data_b = data_b, ready_out = pair.ready_a)
+        inst pair = streams.join[A = W + 1, B = P](
+            clk = clk, rst = rst, valid_a = winner.valid_out,
+            data_a = cat(winner.source_b, winner.data_out),
+            valid_b = valid_arg, data_b = arg, ready_out = copies.ready_in)
+        inst copies = flow.broadcast[N = 2, W = W + P + 1](
+            clk = clk, rst = rst, valid_in = pair.valid_out, data_in = pair.data_out,
+            ready_out = cat(ready_log, ready_unit))
+
+        // The existing command interface advertises only A when both are idle.
+        drive ready_a = winner.ready_a
+        drive ready_b = winner.ready_b & valid_b
+        drive ready_arg = pair.ready_b
+        drive valid_unit = bit_at(copies.valid_out, 0)
+        drive data_unit = slice(copies.data_out, W + P, 0)
+        drive valid_log = bit_at(copies.valid_out, 1)
+        drive data_log = slice(copies.data_out, 2 * (W + P + 1) - 1, W + P + 1)
+    }
+}

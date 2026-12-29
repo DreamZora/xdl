@@ -1,0 +1,565 @@
+{
+  "key": "trial.flow",
+  "cases": {
+    "pair_words_A1_B1": {
+      "counts": {
+        "cancelled_inputs": 10,
+        "b": 108,
+        "a": 110,
+        "out": 104,
+        "replaced_2": 54,
+        "blocked": 63,
+        "replaced_1": 38,
+        "replaced_0": 12
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 4,
+            "combinational": 10,
+            "depth": 4
+          },
+          "v": {
+            "flops": 4,
+            "combinational": 10,
+            "depth": 4
+          },
+          "rtlil": {
+            "flops": 4,
+            "combinational": 10,
+            "depth": 4
+          },
+          "gates": {
+            "flops": 4,
+            "combinational": 10,
+            "depth": 4
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 2,
+          "ready_out->ready_b": 2
+        }
+      }
+    },
+    "pair_words_A3_B5": {
+      "counts": {
+        "cancelled_inputs": 10,
+        "b": 108,
+        "a": 110,
+        "out": 104,
+        "replaced_2": 54,
+        "blocked": 63,
+        "replaced_1": 38,
+        "replaced_0": 12
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 10,
+            "combinational": 16,
+            "depth": 4
+          },
+          "v": {
+            "flops": 10,
+            "combinational": 16,
+            "depth": 4
+          },
+          "rtlil": {
+            "flops": 10,
+            "combinational": 16,
+            "depth": 4
+          },
+          "gates": {
+            "flops": 10,
+            "combinational": 16,
+            "depth": 4
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 2,
+          "ready_out->ready_b": 2
+        }
+      }
+    },
+    "pair_words_A8_B8": {
+      "counts": {
+        "cancelled_inputs": 10,
+        "b": 108,
+        "a": 110,
+        "out": 104,
+        "replaced_2": 54,
+        "blocked": 63,
+        "replaced_1": 38,
+        "replaced_0": 12
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 18,
+            "combinational": 24,
+            "depth": 4
+          },
+          "v": {
+            "flops": 18,
+            "combinational": 24,
+            "depth": 4
+          },
+          "rtlil": {
+            "flops": 18,
+            "combinational": 24,
+            "depth": 4
+          },
+          "gates": {
+            "flops": 18,
+            "combinational": 24,
+            "depth": 4
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 2,
+          "ready_out->ready_b": 2
+        }
+      }
+    },
+    "pair_words_A9_B5": {
+      "counts": {
+        "cancelled_inputs": 10,
+        "b": 108,
+        "a": 110,
+        "out": 104,
+        "replaced_2": 54,
+        "blocked": 63,
+        "replaced_1": 38,
+        "replaced_0": 12
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 16,
+            "combinational": 22,
+            "depth": 4
+          },
+          "v": {
+            "flops": 16,
+            "combinational": 22,
+            "depth": 4
+          },
+          "rtlil": {
+            "flops": 16,
+            "combinational": 22,
+            "depth": 4
+          },
+          "gates": {
+            "flops": 16,
+            "combinational": 22,
+            "depth": 4
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 2,
+          "ready_out->ready_b": 2
+        }
+      }
+    },
+    "pair_words_A65_B64": {
+      "counts": {
+        "cancelled_inputs": 10,
+        "b": 108,
+        "a": 110,
+        "out": 104,
+        "replaced_2": 54,
+        "blocked": 63,
+        "replaced_1": 38,
+        "replaced_0": 12
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": "E_TARGET"
+        },
+        "costs": {
+          "sv": {
+            "flops": 131,
+            "combinational": 137,
+            "depth": 4
+          },
+          "v": {
+            "flops": 131,
+            "combinational": 137,
+            "depth": 4
+          },
+          "rtlil": {
+            "flops": 131,
+            "combinational": 137,
+            "depth": 4
+          },
+          "gates": {
+            "flops": 131,
+            "combinational": 137,
+            "depth": 4
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 2,
+          "ready_out->ready_b": 2
+        }
+      }
+    },
+    "alternate_W1": {
+      "counts": {
+        "cancelled_inputs": 0,
+        "blocked": 120,
+        "contended": 159,
+        "out": 140,
+        "b": 69,
+        "a": 71
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 1,
+            "combinational": 11,
+            "depth": 5
+          },
+          "v": {
+            "flops": 1,
+            "combinational": 11,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 1,
+            "combinational": 11,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 1,
+            "combinational": 11,
+            "depth": 5
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 1,
+          "ready_out->ready_b": 1
+        }
+      }
+    },
+    "alternate_W3": {
+      "counts": {
+        "cancelled_inputs": 0,
+        "blocked": 120,
+        "contended": 159,
+        "out": 140,
+        "b": 69,
+        "a": 71
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 1,
+            "combinational": 15,
+            "depth": 5
+          },
+          "v": {
+            "flops": 1,
+            "combinational": 15,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 1,
+            "combinational": 15,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 1,
+            "combinational": 15,
+            "depth": 5
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 1,
+          "ready_out->ready_b": 1
+        }
+      }
+    },
+    "alternate_W8": {
+      "counts": {
+        "cancelled_inputs": 0,
+        "blocked": 120,
+        "contended": 159,
+        "out": 140,
+        "b": 69,
+        "a": 71
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 1,
+            "combinational": 25,
+            "depth": 5
+          },
+          "v": {
+            "flops": 1,
+            "combinational": 25,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 1,
+            "combinational": 25,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 1,
+            "combinational": 25,
+            "depth": 5
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 1,
+          "ready_out->ready_b": 1
+        }
+      }
+    },
+    "alternate_W17": {
+      "counts": {
+        "cancelled_inputs": 0,
+        "blocked": 120,
+        "contended": 159,
+        "out": 140,
+        "b": 69,
+        "a": 71
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": 293
+        },
+        "costs": {
+          "sv": {
+            "flops": 1,
+            "combinational": 43,
+            "depth": 5
+          },
+          "v": {
+            "flops": 1,
+            "combinational": 43,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 1,
+            "combinational": 43,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 1,
+            "combinational": 43,
+            "depth": 5
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 1,
+          "ready_out->ready_b": 1
+        }
+      }
+    },
+    "alternate_W129": {
+      "counts": {
+        "cancelled_inputs": 0,
+        "blocked": 120,
+        "contended": 159,
+        "out": 140,
+        "b": 69,
+        "a": 71
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 293,
+          "orc": "E_TARGET"
+        },
+        "costs": {
+          "sv": {
+            "flops": 1,
+            "combinational": 267,
+            "depth": 5
+          },
+          "v": {
+            "flops": 1,
+            "combinational": 267,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 1,
+            "combinational": 267,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 1,
+            "combinational": 267,
+            "depth": 5
+          }
+        },
+        "gates_ready_depth": {
+          "ready_out->ready_a": 1,
+          "ready_out->ready_b": 1
+        }
+      }
+    },
+    "dispatch_W8_P5": {
+      "counts": {
+        "cancel_unit": 1,
+        "cancel_log": 3,
+        "a": 124,
+        "pairs": 245,
+        "b": 124,
+        "unit": 244,
+        "replace_unit": 164,
+        "log": 242,
+        "replace_log": 164,
+        "stalls": 216
+      },
+      "old": {
+        "simulation": {
+          "interpreter": 512,
+          "orc": 512
+        },
+        "costs": {
+          "sv": {
+            "flops": 33,
+            "combinational": 74,
+            "depth": 7
+          },
+          "v": {
+            "flops": 33,
+            "combinational": 74,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 33,
+            "combinational": 74,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 33,
+            "combinational": 74,
+            "depth": 7
+          }
+        },
+        "gates_ready_depth": {
+          "ready_unit->ready_a": 7,
+          "ready_log->ready_a": 7,
+          "ready_unit->ready_b": 7,
+          "ready_log->ready_b": 7,
+          "ready_unit->ready_arg": 6,
+          "ready_log->ready_arg": 6
+        }
+      },
+      "new": {
+        "simulation": {
+          "interpreter": 512,
+          "orc": 512
+        },
+        "costs": {
+          "sv": {
+            "flops": 33,
+            "combinational": 84,
+            "depth": 8
+          },
+          "v": {
+            "flops": 33,
+            "combinational": 84,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 33,
+            "combinational": 84,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 33,
+            "combinational": 84,
+            "depth": 8
+          }
+        },
+        "gates_ready_depth": {
+          "ready_unit->ready_a": 7,
+          "ready_log->ready_a": 7,
+          "ready_unit->ready_b": 8,
+          "ready_log->ready_b": 8,
+          "ready_unit->ready_arg": 6,
+          "ready_log->ready_arg": 6
+        }
+      }
+    }
+  },
+  "faults": {
+    "unpaired": [
+      2,
+      "after",
+      "valid_out",
+      0,
+      1
+    ],
+    "miss_refill": [
+      4,
+      "before",
+      "ready_b",
+      1,
+      0
+    ],
+    "reversed": [
+      3,
+      "after",
+      "data_out",
+      1540,
+      1030
+    ],
+    "preempt": [
+      3,
+      "before",
+      "data_out",
+      4,
+      6
+    ],
+    "mislabel": [
+      2,
+      "before",
+      "source_b",
+      1,
+      0
+    ],
+    "double_take": [
+      4,
+      "after",
+      "ready_b",
+      0,
+      1
+    ]
+  }
+}

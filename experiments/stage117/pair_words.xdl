@@ -1,0 +1,18 @@
+import trial.flow
+
+module pair_words[A: pos = 8, B: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[A], in valid_b: bit, in data_b: uint[B],
+    in ready_out: bit, out ready_a: bit, out ready_b: bit,
+    out valid_out: bit, out data_out: uint[A + B]
+) {
+    sync rising(clk) reset high(rst) {
+        inst pair = flow.join[A = A, B = B](
+            clk = clk, rst = rst, valid_a = valid_a, data_a = data_a,
+            valid_b = valid_b, data_b = data_b, ready_out = ready_out)
+        drive ready_a = pair.ready_a
+        drive ready_b = pair.ready_b
+        drive valid_out = pair.valid_out
+        drive data_out = pair.data_out
+    }
+}

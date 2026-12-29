@@ -1,0 +1,19 @@
+import trial.flow
+
+module alternate[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid_a: bit, in data_a: uint[W], in valid_b: bit, in data_b: uint[W],
+    in ready_out: bit, out ready_a: bit, out ready_b: bit,
+    out valid_out: bit, out data_out: uint[W], out source_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst winner = flow.merge[W = W](
+            clk = clk, rst = rst, valid_a = valid_a, data_a = data_a,
+            valid_b = valid_b, data_b = data_b, ready_out = ready_out)
+        drive ready_a = winner.ready_a
+        drive ready_b = winner.ready_b
+        drive valid_out = winner.valid_out
+        drive data_out = winner.data_out
+        drive source_b = winner.source_b
+    }
+}

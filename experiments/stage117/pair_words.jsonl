@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"ready_out":0,"valid_a":0,"data_a":0,"valid_b":0,"data_b":1},"expect":{"ready_a":1,"ready_b":1,"valid_out":0,"data_out":0}}
+{"inputs":{"rst":0,"ready_out":0,"valid_a":0,"data_a":3,"valid_b":1,"data_b":4},"expect":{"ready_a":1,"ready_b":0,"valid_out":0,"data_out":0},"before":{"ready_a":1,"ready_b":1,"valid_out":0,"data_out":0}}
+{"inputs":{"rst":0,"ready_out":0,"valid_a":1,"data_a":6,"valid_b":1,"data_b":7},"expect":{"ready_a":0,"ready_b":0,"valid_out":1,"data_out":1540},"before":{"ready_a":1,"ready_b":0,"valid_out":0,"data_out":0}}
+{"inputs":{"rst":0,"ready_out":1,"valid_a":1,"data_a":9,"valid_b":1,"data_b":7},"expect":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":2311},"before":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":1540}}
+{"inputs":{"rst":0,"ready_out":1,"valid_a":1,"data_a":12,"valid_b":1,"data_b":13},"expect":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":3085},"before":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":2311}}
+{"inputs":{"rst":0,"ready_out":1,"valid_a":1,"data_a":15,"valid_b":1,"data_b":16},"expect":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":3856},"before":{"ready_a":1,"ready_b":1,"valid_out":1,"data_out":3085}}
+{"inputs":{"rst":0,"ready_out":0,"valid_a":0,"data_a":18,"valid_b":0,"data_b":19},"expect":{"ready_a":0,"ready_b":0,"valid_out":1,"data_out":3856},"before":{"ready_a":0,"ready_b":0,"valid_out":1,"data_out":3856}}
+{"inputs":{"rst":1,"ready_out":0,"valid_a":0,"data_a":21,"valid_b":0,"data_b":22},"expect":{"ready_a":1,"ready_b":1,"valid_out":0,"data_out":0},"before":{"ready_a":0,"ready_b":0,"valid_out":1,"data_out":3856}}
