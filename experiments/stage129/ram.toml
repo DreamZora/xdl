@@ -1,0 +1,11 @@
+[[rule]]
+metric = "estimate.storage_bits"
+max = 40
+
+[[rule]]
+metric = "sv.mapped.flops"
+max = 40
+
+[[rule]]
+metric = "sv.mapped.comb_levels"
+max_delta = 2
