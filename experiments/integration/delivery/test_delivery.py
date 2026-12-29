@@ -103,3 +103,26 @@ class InputIdentity(unittest.TestCase):
             data["systems"]["r8"]["replies"]["netmap"]["both"][2] += " "
             with self.assertRaises(ValueError):
                 validate(data, production=production)
+
+
+class Archive(unittest.TestCase):
+    def test_all_windows_and_decisions(self):
+        from .review import HERE, inspect, read
+
+        path = HERE / "production"
+        summary = inspect(path)
+        self.assertEqual(summary["memory"], [])
+        self.assertEqual(summary["netmap"]["selected"], 2)
+        self.assertEqual(summary["map"]["selected"], 2)
+        self.assertTrue(summary["netmap"]["passed"])
+        self.assertFalse(summary["map"]["passed"])
+        self.assertEqual(list(summary["netmap"]["directions"].values()), ["faster"]*18)
+        self.assertEqual({k for k, v in summary["map"]["directions"].items() if v == "uncertain"},
+                         {"r6c/map/emit", "r6c/map/verify", "n4b/map/emit"})
+        self.assertEqual(list(summary["map"]["directions"].values()).count("faster"), 9)
+        self.assertEqual(len(summary["map"]["stops"][1]), 12)
+        for reason in summary["map"]["stops"][1].values():
+            self.assertEqual(reason, ["wall equivalence", "cpu_ns equivalence"])
+        rows = read(path / "summary.json.gz")["paths"]["map"]["groups"][1]["supplemental"]
+        self.assertTrue(all(item["band_vs_105"] == "below" and not item["tail"]
+                            for metrics in rows.values() for samples in metrics.values() for item in samples))
