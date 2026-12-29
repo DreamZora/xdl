@@ -64,7 +64,7 @@ def lost_column(job, case):
     raise ValueError("right boundary never activated")
 
 
-def verify(work, exe, params, a, expected_change):
+def verify(work, exe, params, a, changed):
     cmd = [exe, TOP, "--no-source-comments"]
     for root in ROOTS:
         cmd.extend(["--library-root", root])
