@@ -1,0 +1,13 @@
+import std.bits as B
+
+module ColdMerge(in clk: clock, in rst: bit, in payload: uint[3], in mask: uint[3],
+                 out merged: uint[1], out changed: bit) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[3] = 0
+        let pins = payload | (cold & mask)
+        inst item = B.XMaskMerge[W = 1](prior = slice(pins, 0, 0), replacement = slice(pins, 1, 1), mask = slice(pins, 2, 2))
+        next cold = cold
+        drive merged = item.merged
+        drive changed = item.changed
+    }
+}
