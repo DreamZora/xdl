@@ -1,0 +1,109 @@
+{
+  "cases": {
+    "n4b": {
+      "before": 8152,
+      "definitions": 32,
+      "exports": "6cc0868b39e94a8b7c85d33ca4fdcd234e62a1c8311d5caaf3adbe62a2b3b67a",
+      "first_error": "E_MISMATCH: sample 342 phase=after signal=a_word expected=1611170689 actual=1611170688",
+      "observations": "2e0a0ed50b68d2aaa5aabed63b39a4ebeffe463f076add111213c69963d794af",
+      "rows": 8153,
+      "signals": 174
+    },
+    "r6c": {
+      "before": 3030,
+      "definitions": 14,
+      "exports": "68a060d47a91bd3a8fb7ce02110278eba1afbe08d0493edde40ee40eb7fe7cf6",
+      "first_error": "E_MISMATCH: sample 122 phase=after signal=grant_dma expected=1 actual=0",
+      "observations": "fb3d7eb4beb526aa01b64ec509a37165d1b811fb708d49fef48903e4bb5cac15",
+      "rows": 3031,
+      "signals": 147
+    },
+    "r8": {
+      "before": 0,
+      "definitions": 20,
+      "exports": "ec17c3bf51fdae232b666cfb993cdbf3f5f8c0b1f9b56b28f089bb97f96b6333",
+      "first_error": "E_MISMATCH: event 258 signal=wd_reset expected=0 actual=1",
+      "observations": "9bd18fee5488a55e002c00c05590cab7fe153df784f1567074ae6adcc7bf686f",
+      "rows": 24001,
+      "signals": 6
+    },
+    "ram": {
+      "before": 9545,
+      "definitions": 1,
+      "exports": "16914861b0f8ce635d69fc14fe1be8aedb81bd4247b19392c95de0e827f6e227",
+      "first_error": "E_MISMATCH: sample 843 phase=after signal=q expected=23185 actual=23184",
+      "observations": "5aebb13faaa3a8f4769a825c03596ece375cb34e33e7e212f016d590746d41cc",
+      "rows": 9546,
+      "signals": 2
+    }
+  },
+  "limits": {
+    "n4b_poll": [
+      99,
+      100
+    ],
+    "r6c_matrix": [
+      24965,
+      24966
+    ],
+    "r8_handoff": [
+      155,
+      156
+    ],
+    "tree": [
+      110365,
+      110366
+    ]
+  },
+  "new": {
+    "channel": "stable",
+    "commit": "d01722c3f5461381ae1d513e356f00a68090c438a1538e5cc58554951597e871",
+    "compiler": "435753679542f7fb3eb21c759107b3742413fc41352154c8e3b70876067e2e4f",
+    "sha256": "66253c185165d717d390023eda06a037475340cbf0b63d217c3217c56aee7602",
+    "version": "1.0.1"
+  },
+  "old": {
+    "channel": "stable",
+    "commit": "3739ef936c1ba04fcf9b44056349732a91a2c67d9c84f86a8c0b7ff134420cdf",
+    "compiler": "c9aae0c8017465782528d9f90514e0f48e66c842c454067d98d0e266e18257f2",
+    "sha256": "56d37aead98eb689a57c6aabadf69b443b2d4867350324d46d7e77f2479270d8",
+    "version": "1.0.0"
+  },
+  "reports": {
+    "new": "6575360fa438ef2c3d38f7c6c78a357a6f7b5811f5edebb292f59036485af8e5",
+    "old": "48dc5c86940926cc39fe9914baf375219f53f8ab4aefadaf47182d97903c9753"
+  },
+  "steps": [
+    "build",
+    "first",
+    "full",
+    "short",
+    "repeat",
+    "fault",
+    "repair"
+  ],
+  "video": {
+    "fault": {
+      "actual": 67,
+      "expected": 66,
+      "index": 107384,
+      "inputs": {
+        "pixel": 41,
+        "ready_out": 1,
+        "rst": 0,
+        "valid_in": 1
+      },
+      "kind": "sample",
+      "phase": "before",
+      "signal": "strength"
+    },
+    "frames": 2048,
+    "outputs": 30720,
+    "samples": 107429,
+    "traces": {
+      "initial": "2330f7bcef992a2be7ec0f4fe7a6e6da46fe559ca1c55c6f885d650ad4e76cb2",
+      "prefix": "d8c81c045bc3b4436a1be7f35165001b72d601aa4407ddc5ee69167b9644392e",
+      "repair": "2330f7bcef992a2be7ec0f4fe7a6e6da46fe559ca1c55c6f885d650ad4e76cb2"
+    }
+  }
+}
