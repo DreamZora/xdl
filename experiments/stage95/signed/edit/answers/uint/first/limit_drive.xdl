@@ -1,0 +1,21 @@
+module limit_drive[A: pos = 3, B: pos = 2](
+    in reading: uint[A], in gain: uint[B],
+    in minimum: uint[A + B], in maximum: uint[A + B],
+    out raw: uint[A + B], out command: uint[A + B],
+    out code: uint[A + B], out clipped: bit, out fault: bit
+) {
+    let full = smul(reading, gain)
+    drive raw = full
+    let full_neg = bit_at(full, A + B - 1)
+    let min_neg = bit_at(minimum, A + B - 1)
+    let max_neg = bit_at(maximum, A + B - 1)
+    let invalid = (min_neg != max_neg) ? max_neg : (minimum > maximum)
+    let below = (full_neg != min_neg) ? full_neg : (full < minimum)
+    let above = (full_neg != max_neg) ? max_neg : (full > maximum)
+    let limited = below ? minimum : (above ? maximum : full)
+    let result = invalid ? 0 : limited
+    drive command = result
+    drive code = result
+    drive clipped = !invalid & (below | above)
+    drive fault = invalid
+}
