@@ -54,6 +54,7 @@ RAM 在此流程中全部展开为触发器。SV 比 Verilog 多 26 / 32 个组�
 set -eu -o pipefail
 root="$PWD"
 kit="$root/target/stage103/final/kit"
+mkdir -p "$root/target/stage102/tensor"
 run=$(mktemp -d "$root/target/stage102/tensor/recheck.XXXXXX")
 echo "$run"
 git archive 7348fd8b experiments | tar -x -C "$run"
