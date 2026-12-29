@@ -9,6 +9,13 @@ impl fmt::Display for Expr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match &self.kind {
             ExprKind::Number(s) | ExprKind::Ref(s) => f.write_str(s),
+            ExprKind::PackedWidth(ty) => match ty.as_ref() {
+                syntax::Type::Bit => f.write_str("$packed_width(bit)"),
+                syntax::Type::Uint(n) => write!(f, "$packed_width(uint[{n}])"),
+                #[cfg(feature = "named-data")]
+                syntax::Type::Named(t) => write!(f, "$packed_width({})", t.text),
+                syntax::Type::Clock | syntax::Type::Reset => Err(fmt::Error),
+            },
             ExprKind::Not(e) => write!(f, "!({e})"),
             ExprKind::Mux(c, y, n) => write!(f, "({c} ? {y} : {n})"),
             ExprKind::Call(name, args) => {

@@ -165,6 +165,12 @@ impl Expansion<'_> {
         let mut bytes = 0;
         match &mut expr.kind {
             ExprKind::Number(s) => bytes = s.len(),
+            ExprKind::PackedWidth(ty) => match ty.as_mut() {
+                syntax::Type::Uint(n) => self.substitute(n)?,
+                #[cfg(feature = "named-data")]
+                syntax::Type::Named(t) => bytes = t.text.len(),
+                _ => (),
+            },
             ExprKind::Ref(name) => {
                 if let Some(index) = self.active.get(name) {
                     let n = index.to_string();

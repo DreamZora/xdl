@@ -9,6 +9,7 @@ mod functions;
 #[cfg(feature = "static-generate")]
 pub(crate) mod generate;
 mod instances;
+mod layout_order;
 mod memory;
 #[cfg(feature = "word-ops")]
 mod word_ops;
@@ -209,7 +210,21 @@ impl Builder {
     }
 
     fn interface(&mut self, m: &Module) -> Result<()> {
-        self.define_constants(&m.derived)?;
+        let ordered = self.prepare_layouts(m)?;
+        // Computing a layout can require body constants. Keep their values
+        // out of the public header scope, even for nested width expressions.
+        let mut body_constants = Vec::new();
+        if ordered {
+            for (name, _) in &m.constants {
+                body_constants.push(
+                    self.constants
+                        .remove_entry(&name.text)
+                        .expect("ordered constant"),
+                );
+            }
+        } else {
+            self.define_constants(&m.derived)?;
+        }
         for constraint in &m.constraints {
             self.constraint(constraint)?;
         }
@@ -238,10 +253,14 @@ impl Builder {
                 }
                 header_types.insert(&p.name.text, self.ty(&p.ty)?);
             }
-            self.define_constants(&m.constants)?;
+            if ordered {
+                self.constants.extend(body_constants);
+            } else {
+                self.define_constants(&m.constants)?;
+            }
         }
         #[cfg(feature = "named-data")]
-        if !m.data.is_empty() {
+        if !ordered && !m.data.is_empty() {
             self.data_types(m)?;
         }
         #[cfg(feature = "interfaces")]

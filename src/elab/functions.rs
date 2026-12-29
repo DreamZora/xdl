@@ -48,7 +48,7 @@ impl Functions {
 // may be much deeper, so use the iterative hardware dependency walker.
 fn calls(e: &Expr, indices: &BTreeMap<&str, usize>, out: &mut Vec<Id>) {
     match &e.kind {
-        ExprKind::Number(_) | ExprKind::Ref(_) => (),
+        ExprKind::Number(_) | ExprKind::Ref(_) | ExprKind::PackedWidth(_) => (),
         ExprKind::Call(name, args) => {
             if let Some(&id) = indices.get(name.as_str()) {
                 out.push(id);

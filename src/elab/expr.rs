@@ -45,6 +45,7 @@ impl Builder {
         let at = e.at;
         let nonconstant = || Error::new(at, "E_CONST", "expected a compile-time natural number");
         match &e.kind {
+            ExprKind::PackedWidth(ty) => self.packed_width(ty, at),
             ExprKind::Number(raw) => raw
                 .parse()
                 .map_err(|_| Error::new(at, "E_CONST", "invalid number")),
@@ -153,7 +154,9 @@ impl Builder {
     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
         let at = e.at;
         let id = match &e.kind {
-            ExprKind::Number(_) => return Ok(Value::Natural(self.natural(e)?, at)),
+            ExprKind::Number(_) | ExprKind::PackedWidth(_) => {
+                return Ok(Value::Natural(self.natural(e)?, at))
+            }
             ExprKind::Ref(name) => {
                 if let Some(n) = self.constants.get(name) {
                     return Ok(Value::Natural(n.clone(), at));
