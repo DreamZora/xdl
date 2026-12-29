@@ -14,3 +14,27 @@
 ## 候选筛查
 
 仅在一颗逻辑 CPU 运行原顺序的前 12 轮，保留五电路与完整七条请求。每个请求位置每个程序只有 12 份数据，最近秩 P95 即最大值，易受干扰。评估时一起查看中位耗时和长请求方向。筛查用于决定后续修改或是否值得正式复测。它不具备第二窗口、全部 102 轮和 LLVM 对照，在文件格式及入口上与正式复核隔离。
+
+## 仓库根复测
+
+先用 Python 3.14 离线检查。首次执行命令只读原始归档，不调用编译器。原七项结果见[逐项分析](../../docs/f62-verification.md)。
+
+```sh
+python3 -m experiments.f62verify.report --released
+python3 -m unittest discover -s experiments/f62verify -t .
+```
+
+实跑使用 Linux x86-64，安装 `readelf` 与匹配的 LLVM 21 共享库。按[开发版构建说明](../integration/README.md)取得对照程序。以下 `static`、`llvm` 为同一修订的两个程序路径，`static_sha` 和 `llvm_sha` 来自独立构建记录。各采集命令须使用新目录。筛查可用未冻结静态程序。正式控制组和采集限 1.0.1。
+
+```sh
+base=target/production/B/target/x86_64-unknown-linux-gnu/release/xdl
+python3 -m experiments.f62verify screen target/f62-screen "$base" "$static" --cpu 10
+set -- "$base" "$static" "$llvm" --sha256 "$static_sha" --orc-sha256 "$llvm_sha"
+python3 -m experiments.f62verify control target/f62-control "$@"
+# 仅在独立窗口中执行下一条
+python3 -m experiments.f62verify measure target/f62-full "$@"
+python3 -m experiments.f62verify.report --run target/f62-full \
+    --sha256 "$static_sha" --orc-sha256 "$llvm_sha" >target/f62-report.json
+```
+
+筛查输出的两列百分比分别为墙钟中位数与最大值相对各自较大基线的变化。正式采集会重跑控制组。正式复核中 `comparison.seven` 保存两个版本在各自窗口的原七项绝对值及变化。键 `base`、`repeat`、`fast` 分别是 A、R、B，名字不表示实测快慢。`delta` 为 B 减去 A、R 的较大值。`current.points` 中 `wall_p95_ns`、`peak_kib`、`cpu_p95_ns` 和 `wait_p95_ns` 覆盖每个位置。长项另查 `long` 下逐轮配对统计。`current.no_detected_regression` 要求无尾部、峰值风险且未检测到长项变慢。`current.all_long_faster_without_risk` 还要求所有长项均证实提速。工具异常、缺样本或身份不符直接报错。命令正常输出 JSON 只表示观察可核验，性能结论必须读取上述判定。
