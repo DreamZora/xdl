@@ -22,4 +22,5 @@ macro_rules! commands {
 }
 
 commands! {
+    wiring => "Check endpoint intent and generate field layouts",
 }
