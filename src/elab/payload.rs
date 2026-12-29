@@ -17,6 +17,32 @@ fn kind(layout: &Layout) -> &'static str {
     }
 }
 
+impl Layout {
+    pub(crate) fn word(ty: Type, at: Span) -> Result<SharedLayout> {
+        let name = match ty {
+            Type::Uint(_) => "uint",
+            Type::Sint(_) => "sint",
+            Type::Bit => "bit",
+            _ => return Err(Error::new(at, "E_TYPE", "expected a payload word")),
+        };
+        match ty.width() {
+            0 => Err(Error::new(at, "E_RANGE", "invalid zero width")),
+            1..=1_048_576 => Ok(SharedLayout::new(Layout {
+                name: name.into(),
+                width: ty.width(),
+                body: LayoutBody::Word(ty),
+                depth: 0,
+                size: 0,
+            })),
+            _ => Err(Error::new(
+                at,
+                "E_LIMIT",
+                "packed payload exceeds 1048576 bits",
+            )),
+        }
+    }
+}
+
 impl Builder {
     pub(super) fn bind_payloads(
         &mut self,
@@ -84,26 +110,7 @@ impl Builder {
             })),
             ExprKind::WordArgument(word) => {
                 let ty = self.ty(word)?;
-                if ty.width() > 1 << 20 {
-                    return Err(Error::new(
-                        expr.at,
-                        "E_LIMIT",
-                        "packed payload exceeds 1048576 bits",
-                    ));
-                }
-                let name = match ty {
-                    Type::Uint(_) => "uint",
-                    Type::Sint(_) => "sint",
-                    Type::Bit => "bit",
-                    _ => unreachable!(),
-                };
-                Ok(Some(SharedLayout::new(Layout {
-                    name: name.into(),
-                    width: ty.width(),
-                    body: LayoutBody::Word(ty),
-                    depth: 0,
-                    size: 0,
-                })))
+                Layout::word(ty, expr.at).map(Some)
             }
             _ => Ok(None),
         }

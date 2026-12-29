@@ -1,0 +1,9 @@
+module fifo_cell[T: type](
+    in clk: clock, in rst: bit, in load: bit, in d: T, out q: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: T = T.zero
+        next held = load ? d : held
+        drive q = held
+    }
+}

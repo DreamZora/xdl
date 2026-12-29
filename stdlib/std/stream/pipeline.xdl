@@ -1,0 +1,17 @@
+// N elastic stages. Bit i blocks admission to stage i (0 is closest to src).
+module pipeline[T: type, N: pos = 2](
+    in clk: clock, in rst: bit, in stop: uint[N], sink src: Link, source dst: Link
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            inst lane[i] = stage[T = T](clk = clk, rst = rst, stop = bit_at(stop, i))
+            if i == 0 {
+                connect src -> lane[i].src
+            } else {
+                connect lane[i - 1].dst -> lane[i].src
+            }
+        }
+        connect lane[N - 1].dst -> dst
+    }
+}
