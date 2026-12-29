@@ -2,7 +2,9 @@
 import argparse
 from collections import defaultdict
 import gzip
+import json
 from pathlib import Path
+import shutil
 from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
@@ -16,12 +18,28 @@ from ..stage87mixed.checks import sequence
 from ..stage87startup.__main__ import ready
 from ..stage88release.build import binary
 from . import HERE, RECEIPT
+from .build import FINAL, compile_tree, identity
 
 PROFILES = {"thin": {"lto": "thin"}, "one": {"codegen-units": 1},
             "size": {"opt-level": "s", "lto": "thin"},
             "opt": {"lto": "thin", "opt-level": 2, "codegen-units": 1},
             "fat": {"lto": "fat", "codegen-units": 1}}
 CASES = ("pipe", "alu", "mixed")
+
+
+def build_options(build, options):
+    identity(build)
+    require((HERE.parents[1] / "target").resolve() in options.parents, "use a fresh directory under target/")
+    require(build not in options.parents, "keep options outside the reference build")
+    options.mkdir(parents=True)
+    for key, profile in PROFILES.items():
+        tree = options / key
+        shutil.copytree(build / "B", tree, ignore=shutil.ignore_patterns("target"))
+        with (tree / "Cargo.toml").open("a") as manifest:
+            manifest.write("\n[profile.release]\n")
+            for name, value in profile.items():
+                manifest.write(f"{name} = {json.dumps(value)}\n")
+        compile_tree(tree)
 
 
 def sample(directory, exe, steps):
@@ -76,15 +94,33 @@ def collect(build, options):
     return dict(programs=stats, rows=rows)
 
 
+def validate(data):
+    before, after = read(RECEIPT), read(FINAL)
+    keys = ["A", "B", *PROFILES]
+    require(set(data["programs"]) == set(keys), "profile names")
+    for key, info, label in (("A", before, "A"), ("B", before, "B"), ("opt", after, "B")):
+        program = data["programs"][key]
+        require(program["sha"] == info["programs"][label] and program["source"] == info["sources"][label],
+                "profile identity")
+    expected = [(i, name, key) for i in range(42) for name in CASES
+                for key in keys[i % len(keys):] + keys[:i % len(keys)]]
+    for (i, name, key, times), triplet in zip(data["rows"], expected, strict=True):
+        require((i, name, key) == triplet, "profile order")
+        fields = {"ready", "minor_faults", "source", "cold"}
+        if i % 6 == 0:
+            fields.update(("long", "again", "reuse", "error", "repair"))
+        require(times.keys() == fields and all(type(v) is int and v >= 0 for v in times.values()),
+                "profile sample")
+
+
 def review(data):
+    validate(data)
     cases = defaultdict(list)
     for _, name, key, times in data["rows"]:
         cases[name, key].append(times)
-    require(len(cases) == len(CASES) * (len(PROFILES)+2), "cases")
     for key in ("A", "B", *PROFILES):
         for name in CASES:
             rows = cases[name, key]
-            require(len(rows) == 42 and sum("long" in t for t in rows) == 7, "rounds")
             print(key, name, *(round(median(r[k] for r in rows if k in r) / scale, 1)
                                for k, scale in (("ready", 1000), ("minor_faults", 1), ("source", 1000),
                                                 ("cold", 1000), ("long", 1000))))
@@ -95,8 +131,11 @@ if __name__ == "__main__":
     cli.add_argument("--work", type=Path)
     cli.add_argument("--options", type=Path)
     cli.add_argument("--out", type=Path)
+    cli.add_argument("--build", action="store_true")
     args = cli.parse_args()
-    if all(vars(args).values()):
+    if args.build and args.work and args.options and not args.out:
+        build_options(args.work.resolve(), args.options.resolve())
+    elif not args.build and args.work and args.options and args.out:
         result = collect(args.work.resolve(), args.options.resolve())
         with args.out.open("xb") as stream:
             stream.write(gzip.compress(encoded(result), mtime=0))
@@ -104,4 +143,4 @@ if __name__ == "__main__":
     elif not any(vars(args).values()):
         review(read(HERE / "profiles.json.gz"))
     else:
-        cli.error("provide --work, --options, --out together")
+        cli.error("provide --work, --options and either --build or --out")

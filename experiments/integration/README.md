@@ -28,6 +28,14 @@ python3 -m experiments.integration.edits --production
 
 首次构建出现可复现的首次请求 CPU 开销。保留首轮完整记录，按[配置对比](profiles.py)选定 `opt-level = 2`、薄链接时优化和单代码生成单元。仅调整发布配置。新程序重新执行上述全部检查，沿用已有样本数、输入和原判据，不将配置探索数据计入正式结果。按[交付约定](delivery/README.md)分列超过等效区间的改善与回退。
 
+在已有首次构建的基础上，按下列命令复查[配置探索记录](profiles.json.gz)。七个程序在三个输入上轮换起点，各 42 次，合计启动 882 个进程。每六轮保留一轮完整长请求。最后一条命令独立读取原记录，列依次为配置、工程、等待首次读取标准输入的墙钟微秒、源码请求期间的次缺页次数、首次源码请求与两行激励和长激励的进程 CPU 微秒，均取中位数。等待就绪的值包含观察开销。
+
+```sh
+python3 -m experiments.integration.profiles --work target/integration --options target/profiles --build
+taskset -c 10 python3 -m experiments.integration.profiles --work target/integration --options target/profiles --out target/profiles/measurements.json.gz
+python3 -m experiments.integration.profiles
+```
+
 ## 一条命令复核归档
 
 在仓库根运行 `python3 -m experiments.integration`。该命令从同一份构建记录复核工程、硬件、编辑、混合仿真和交付的原始样本，显示各自结论。归档缺失、程序被替换、输入、预期与回复不一致时中止。性能是否达标查看输出中的各个 `passed`、`risks` 和 `stops`，复算成功只能说明证据一致。此命令不启动新的计时窗口，也不代表其他修订的性能。
