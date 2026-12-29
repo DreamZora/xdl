@@ -12,6 +12,29 @@
 
 [实验版 F54 修复](f54-fix.md)已核对部分未知下标下的可确定有效位和四种输出的综合成本，不自动扩大收录范围。
 
+## 第 93 至 97 阶段的组件清单
+
+按[路线图](roadmap.md)先做流控与队列，其余组可独立准备调用者和反例。基线固定为 `728c782b` 的[正式目录](../stdlib/README.md)与[实验目录](../experiments/stdlib/catalog.toml)。现有 `XStored`、`XExtend`、`XNarrow`、`XRoundEven`、`XMaskMerge`、`XDelay` 逐项保留接口、越出已验证范围的合法参数、组合调用及升级回退回归。下表只列其余 39 项，按公开职责去重。每行独立验证，最终按组件决定。
+
+| 次序与用途 | 实验组件 | 调用者和最易漏掉的区别 |
+| --- | --- | --- |
+| 93　缓冲和队列 | XSkid、XCutReady、XFifo、XSyncFifo | UART 和变长输出。与 XStored、原生队列及手写版分开比较。查空槽直通、切断就绪路径、同步读延迟、满槽替换、无效载荷与复位 |
+| 97　选择与编码 | XFirstOne、XBinaryToGray、XGrayToBinary、XOneHotDecode、XOneHotEncode、XMux、XPopCount、XZeroCount、XReduce | 中断选择和阵列选列。查零输入、多位命中、非二次幂、部分未知下标、有效位与选择树深度 |
+| 97　整数运算 | XAddCarry、XSubBorrow、XSignedOrder、XMagnitude、XShiftBy、XShift、XUnsignedProduct、XSignedProduct | 地址生成与滤波。核对混合位宽、进借位、最小负数、超宽移位和全积。对照 95 的原生表达式，避免引入重复的数值规则 |
+| 97　位段与重排 | XWideShift、XRotate、XWindow | 字节对齐和图像窗口。查非整字宽度、跨字边界、越界写入与未知位传播 |
+| 97　控制与计数 | XModulo、XBoundedCounter、XEdges、XPulseStretch、XStickyBits | 分频与帧控制。查模数 1、边界回绕、相邻脉冲、同时置位和清除、首次复位前后 |
+| 97　仲裁与分流 | XRoundRobin、XFork2、XJoin2 | DMA 竞争和视频分支。查独立停顿、来源锁定、重复接受、次序与公平性前提 |
+| 97　存储 | XBankSplit、XMaskedReadOld、XMaskedReadNew | 行缓冲和共享存储。查银行冲突、掩码旧值与新值、读口保持、额外复制、物理 RAM 推断 |
+| 97　跨域 | XLevelSync、XEventBridge、XAsyncFifo、XResetReady | 采集与双域整机。对照原生跨域结构，查稳定电平、停钟、同时沿、启动等待、单侧复位与在途项，保留同步约束 |
+
+首批先复现[同引脚缓冲](stage-91-flow.md)的时序差异和 [UART 换队列](stage-91-projects.md)的调用成本。总单元从 112 增至 123，其中触发器从 33 增至 36。相同实现的不同导入名只算一次。XStored、XSkid 和 XCutReady 各写一份逐拍选型示例，不能按端口相同自动替换。XMux 与 XOneHotDecode 的[独立任务](language-feedback.md#f54-下标部分未知时的有效位)保持封存，符合条件的下一版冻结后再开。
+
+**补齐目录外需求。** 用实际调用检查缺项。优先做宽度转换与串并转换、可变路数的优先和轮询仲裁、分发与汇聚、交叉选择、加法树和带停顿的流水组合。再核对比较与饱和运算、双端口存储封装和复位释放。现有模块、表达式或原生端口足够时交付组合示例和成本证据。缺少可复用接口时在 `experiments/` 提交普通 XDL 实现。双口冲突、排空条件和额外状态必须显式。
+
+**协议生态单独交付。** 从既有 [AXI4-Lite](stage-r4a.md)、[AHB-Lite](stage-r5.md) 和 [APB](stage-r4c.md) 工程提取可选的端点、适配器与协议检查。先验证各自支持的子集，用至少两个独立消费者做显式导入、错误响应、背压、复位、互操作和版本切换。完整协议另列缺项，不把简化子集算作完整兼容。工具检查和器件映射分别交给可选工具与扩展包。
+
+**验收账目。** 按[收录步骤](#从样例到标准库)为每项给出调用前后对照、四轮证据、代码位置及结论。正式收录的同步交付文档、正反例、参数范围和迁移测试。其余逐项说明由现有机制覆盖、归入可选库、保留实验或撤回的理由。另报尚无可用方案的需求和阻碍。以独立调用方能完成的任务统计覆盖，不能用组件个数充当达标率。
+
 ## 早期验证记录
 
 [XMux 与 XOneHotDecode 的首轮评估](stage-80select.md)发现下标含未知位时可能损失有效位精度。两项仍试用。[F54](language-feedback.md#f54-下标部分未知时的有效位) 的[单根候选](stage-80direct.md)保留原导入键，在 87 档验证普通 XDL 实现。保留工程的有效位只做过事后补测。新任务已封存，尚未打开。另见 [F55](language-feedback.md#f55-共享模块的私有依赖遗漏) 对第二个导出键的修复和每个目录分别实例化的验收。
