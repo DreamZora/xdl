@@ -193,6 +193,7 @@ fn parent_child_and_gate_origins_reject_modified_maps() {
     let r = success(&[&["trace", ir.as_str()][..], &query].concat());
     assert_eq!(r, success(&[&["trace"][..], &pair, &query].concat()));
     let pin = row(&r, "Pair.merge.a_ok", 3, "after");
+    assert_eq!(r["stopped"], json!(["history", "limit"]));
     assert_eq!(pin["driver"]["line"], 9);
     assert_eq!(pin["gates"]["name"], "a_ok");
     assert_eq!(
