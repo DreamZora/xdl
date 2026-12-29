@@ -10,6 +10,10 @@ XDL 是一门面向人和 AI 的独立硬件描述语言。目标是用简洁的
 - **标准库**用公开的语言机制组合可跨领域复用的组件。参数合法性与验证覆盖分开。用 `where` 限定硬件结构或算法确实要求的关系，用可选的 [`@verified`](docs/stage-91-parameters.md) 标注验证覆盖。不得仅因缺少验证样本拒绝其他合法参数。接口必须交代位宽、时序、额外状态、资源代价和副作用。编译器不得按库名或模块名赋予特殊语义。
 - **工程实现**决定具体功能、策略、结构和性能取舍。专用实现先留在工程中，领域内复用可提取为可选库，跨领域复用再按[标准库计划](docs/stdlib-plan.md)评估。生成和诊断交给工具，器件原语与时序模型交给目标包。
 
+**模块自包含，依赖显式。** 记录、枚举、方向接口、常量和纯函数在所属模块内完整定义。禁止通过头文件、声明片段拼接或前置声明共享这些定义。同目录、同库或同一工程不赋予其他模块隐式可见性。普通源码库的复用单位是模块，同库可显式例化私有模块，跨库只通过公开模块及具名端口连接。保留参数化、模块内局部定义与现有模块导入。
+
+**按变化原因决定复用。** 两处实现相似时，先分别验证“必须一起改”和“只改其中一处”。独立变化的规则允许局部重复。确实需要共同维护的电路优先封装为模块。调整边界时核对接口分组和方向、外部端口顺序、实例与状态路径、硬件成本及增量失效范围。见[第 92 阶段反向试验](docs/stage-92-sharing.md#反向试验)。
+
 **正式与试用隔离。** 试用组件只放在 `experiments/`，用显式目录接入。默认目录、正式库清单和发行包均不得带入试用组件或依赖。参数承诺在普通 XDL 中检查。正式器件验证采用与实际原语、端口、初始化和时钟行为对应的完整可执行数字模型，任何适配、缺项或未测路径都须另列。报告性能超线时给出受影响的用户操作、基线、实际等待、变化量、是否跨窗口复现及功能影响。
 
 **提案必须说明归属与替代方案。** 在[反馈清单](docs/language-feedback.md)登记显式写法、故障与证据。新语义正式采纳前按[四轮验证](docs/circuit-validation.md#四轮验证与收录条件)通过最小正反例、至少两个不同领域的工程、未参与设计的保留工程以及独立 AI 修改。第四轮真人评审因没有独立参与者暂不考虑，不排期、不作为推进条件、不计入通过。保留人工可读性和可排查性目标，不从 AI 或自动回放推断人类效率。按抽象实际解决的问题区分用途，核对电路行为、硬件代价、可读性与迭代效率。证据不足时保留实验或退回库和工程，不以实例数、代码缩短或单一项目的收益代替普适性。
@@ -216,7 +220,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 ## 第 41 至 51 阶段的入口
 
 - 先用 `cargo build --release --locked --bin xdl`。改[前端](docs/stage-44a.md)、[展开](docs/stage-44b.md)或[库身份](docs/stage-44c.md)跑 `cargo test --locked --test syntax_regressions --test elab_regressions --test library_regressions`。改表达式跑 `cargo test --locked --test local_types --test word_ops --test full_product`，另加 `--no-default-features` 核对旧入口。按[位操作](docs/stage-48.md)和[全积](docs/stage-50.md)复核双引擎与四种输出，单列超宽拒绝、未知位和门级预算。
-- 用[共享声明模板](docs/stage-92-declarations.md)时，对每个使用方执行 `python3 -m xdl_tools expand` 并显式指定 `--library-root` 和 `--compiler`。发出产物前用 `--check` 同查来源表和 XDL。接口重排另查外部 RTL 的位置连接。[同宽接线](docs/stage-92-wiring.md)用 `python3 -m xdl_tools wiring check` 对独立清单复核，保留逐拍行为测试。
+- [普通模板](docs/stage-47a.md)用 `python3 -m xdl_tools expand` 做有界展开，`--check` 同查来源表和 XDL。共享声明仅留[实验复测](docs/stage-92-declarations.md)。[同宽接线](docs/stage-92-wiring.md)用 `python3 -m xdl_tools wiring check` 对独立清单复核，保留逐拍行为测试。
 - 改[标准库](docs/stdlib-plan.md)用 `python3 -m xdl_tools catalog check --std` 核对全部公开签名。用 `target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl` 检查[组合调用](docs/stage-92-integration.md)。旧 ProductView 随实验根 `--library-root experiments/stdlib` 复测。工具用 Python 3.11+，按[八项入口](docs/stage-51.md#按工程问题查能力)选择相应模块。例 `python3 -m unittest discover -s experiments/stage47e -t .` 核对跨文件编辑。
 - 变更调用时序先核对[完整路径](docs/stage-41.md)和[交付时刻](docs/stage-41bind.md)。换目标、镜像或输出后重查[锁与实际交付物](docs/stage-42b.md)。[UP5K](docs/stage-51timing.md)用 `python3 -m experiments.stage51timing --compiler target/release/xdl --compare`，需对应模型、Icarus、Yosys 和 nextpnr-ice40。复现时序违例或缺失端点不能计作约束通过。
 - 1.0.1 按[工程包构建](experiments/patchkit/BUILD.md)在两个独立目录制包，在含验收记录的主分支用 `python3 -m experiments.patch_release --verify-assets "$dist"` 复核下载件。RAM 以[HX1K 双块与双域](docs/verified-ram.md)和[HX8K 启动系统](docs/verified-system.md)的原始可执行模型为准，逐项检查映射、布线、位流恢复、注错和还原。其他器件的模型缺口不替代这两项检查。

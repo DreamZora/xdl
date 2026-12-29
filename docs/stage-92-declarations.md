@@ -42,3 +42,7 @@ python3 -m experiments.stage92.shared_tool.origin "$out/Select.xdl" 6
 4. 每个片段、模板、产物均有内容摘要。共享映射也有独立的内容校验，用于发现误改行号等问题。它不能替代对输入来源的信任。来源表记录每个生成行、声明键、片段行和引用行。编译错误会追到片段及当前调用点。任一依赖失效或被替换为指向相同内容的符号链接后不能继续用旧表查来源。编译失败时保留先前可用的文件对，禁止覆盖手工改动过的产物。Python 的底层 `expand()` 只提供内存中的展开结果，由实验 CLI 或 `build()` 写出文件。
 
 [回归测试](../experiments/stage92/shared_tool/test_declarations.py)用 `python3 -m unittest discover -s experiments/stage92/shared_tool -t .`。原模板回归用 `python3 -m unittest discover -s experiments/stage47a -t .`。
+
+## 迁出后的核验
+
+迁移提交 `eb97896f` 保留第 92 阶段原始归档。[四项边界测试](../experiments/stage92/shared_tool/test_boundary.py)覆盖无效分支内的未知指令、库根中存在片段时的正式编译和仿真、旧映射防误读与防覆盖，以及只装正式工具时的普通模块导入。使用现有开发版 Rust 程序，迁移后第 92 阶段 74 项单测、6 组参数的 60 次硬件回放及[反向试验](stage-92-sharing.md#反向试验)均通过。`python3 -m experiments.stage34 --jobs 6` 覆盖 837 个测试模块、3,486 项，全部通过。
