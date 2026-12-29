@@ -62,6 +62,8 @@ stdlib/std/XNarrow.xdl:6:15: NOTICE N_UNVERIFIED_PARAMS: std.numeric.XNarrow {"N
 
 1.0.1 不认识新属性。请同时更新程序和正式库。导入源码改动会使旧工程锁失效，应先在副本中核对来源和参数，再用 `project` 的 `--write-lock` 更新、`--locked` 验证。保留原程序、原库和原锁可回退。只比较版本字符串无法区分当前开发构建和已发行包，复测以程序摘要为准。
 
+[升级和回退实测](../experiments/stage91/widths/migration.py)在同一路径先后使用 1.0.1、当前程序和库、原安装。LimitStage 的公开签名和 10 拍预期保持一致。切换后旧锁在冷热构建与两种验锁模式下共拒绝 8 次，工程和缓存均未被改写。更新锁后冷、热产物相同，恢复原锁和原程序、原库后可回退。
+
 从仓库根运行。逐位硬件对照另需 Git 历史、1.0.1 发布程序、Icarus 12.0 和 Yosys 0.52。旧发布程序可用 `--baseline` 指定。
 
 ```sh
@@ -70,6 +72,7 @@ cargo test --locked --test verified_parameters --test parameter_notices
 python3 -m xdl_tools catalog check --std --compiler target/release/xdl
 python3 -m experiments.stage91.widths
 python3 -m experiments.stage91.widths.conv
+python3 -m experiments.stage91.widths.migration
 python3 -m experiments.stage91.widths.cost --compiler target/release/xdl
 python3 -m experiments.stage91.metadata
 python3 -m unittest discover -s experiments/stage91 -t .
