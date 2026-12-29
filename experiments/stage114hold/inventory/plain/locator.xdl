@@ -1,0 +1,12 @@
+import std.coding
+
+module locator(in items: uint[90], in floor: uint[2], in aisle: uint[1], in bin: uint[2],
+    out hit: bit, out deficit: bit, out amount: uint[5], out corner: uint[5]) {
+    inst level_word = coding.mux[N = 3, W = 30](words = items, index = floor)
+    inst row_word = coding.mux[N = 2, W = 15](words = level_word.data_out, index = aisle)
+    inst cell_word = coding.mux[N = 3, W = 5](words = row_word.data_out, index = bin)
+    drive hit = level_word.valid & row_word.valid & cell_word.valid
+    drive deficit = as_sint(cell_word.data_out) < 0
+    drive amount = cell_word.data_out
+    drive corner = slice(items, 89, 85)
+}

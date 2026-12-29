@@ -1,0 +1,1 @@
+组合电路先定义局部类型，再写 let 和 inst，最后逐输出写 drive；每条语句不带分号。let q = a ? b : 0。bit 用 & 联合条件，uint 或 sint 必须同宽同号才能比较，可与范围内字面值比较。as_sint(word) 将定宽 uint 解释成等宽 sint；as_uint(word) 将 sint 还原 uint；slice(word, hi, lo) 读静态闭区间为 uint。

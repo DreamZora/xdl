@@ -1,0 +1,11 @@
+module inspect(in values: uint[48], in sample: uint[2], in lane: uint[2], in active: bit,
+    out ok: bit, out reading: uint[4], out colder: bit) {
+    array Samples[3, 4]: sint[4]
+    let samples = Samples(values)
+    let valid = active & in_bounds(samples, sample, lane)
+    let chosen = samples[sample][lane]
+    let baseline = samples[0][lane]
+    drive ok = valid
+    drive reading = valid ? as_uint(chosen) : 0
+    drive colder = valid & (chosen < baseline)
+}

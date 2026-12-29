@@ -1,0 +1,13 @@
+import std.coding
+
+module inspect(in values: uint[48], in sample: uint[2], in lane: uint[2], in active: bit,
+    out ok: bit, out reading: uint[4], out colder: bit) {
+    let first = slice(values, 15, 0)
+    inst batch = coding.mux[N = 3, W = 16](words = values, index = sample)
+    inst selected = coding.mux[N = 4, W = 4](words = batch.data_out, index = lane)
+    inst baseline = coding.mux[N = 4, W = 4](words = first, index = lane)
+    let enabled = active & batch.valid
+    drive ok = enabled
+    drive reading = enabled ? selected.data_out : 0
+    drive colder = enabled & (as_sint(selected.data_out) < as_sint(baseline.data_out))
+}

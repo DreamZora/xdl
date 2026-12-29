@@ -1,0 +1,9 @@
+module locator(in items: Rack, in floor: uint[2], in aisle: uint[1], in bin: uint[2],
+    out hit: bit, out deficit: bit, out amount: uint[5], out corner: uint[5]) {
+    array Rack[3, 2, 3]: sint[5]
+    let selected = items[floor][aisle][bin]
+    drive hit = in_bounds(items, floor, aisle, bin)
+    drive deficit = selected < 0
+    drive amount = as_uint(selected)
+    drive corner = as_uint(items[2][1][2])
+}

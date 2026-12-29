@@ -1,0 +1,1 @@
+用现有位串与标准库实现，不用 array 或 in_bounds。使用文件顶部 import std.coding，低字为 0 号，例：inst selected = coding.mux[N = 3, W = 16](words = values, index = sample)，selected.data_out 为同宽 uint[16]，selected.valid 为 bit，下标无效时均为 0。index 输入宽度为可表示 N-1 的最少无符号位数。

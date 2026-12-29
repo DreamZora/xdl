@@ -1,0 +1,8 @@
+module inventory(in stock: uint[90], in floor: uint[2], in aisle: uint[1], in bin: uint[2],
+    out hit: bit, out deficit: bit, out amount: uint[5], out corner: uint[5]) {
+    inst reader = locator(items = stock, floor = floor, aisle = aisle, bin = bin)
+    drive hit = reader.hit
+    drive deficit = reader.deficit
+    drive amount = reader.amount
+    drive corner = reader.corner
+}
