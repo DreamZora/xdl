@@ -24,7 +24,7 @@ def outputs(data):
     for field in ("exports", "mapping", "edges", "probes"):
         require(encode(data[field]) == encode(old[field]), field)
     controls = read(delivery.HERE / "results/controls.json.gz")
-    delivery.validate(controls)
+    delivery.validate(controls, production=False)
     for name in SYSTEMS:
         system = controls["systems"][name]
         require(data["mapping"][name]["inputs"] ==
