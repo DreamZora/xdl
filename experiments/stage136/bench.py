@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parent
 LANGS = ("xdl", "chisel", "spinal", "veryl")
 
 
-def bench(work, upgrade, rows):
+def bench(work, upgrade, rows, *, tag_bits=6):
     ins, outs = ports(upgrade)
+    if upgrade:
+        ins["a_tag"] = ins["b_tag"] = outs["tag"] = tag_bits
     width = sum(ins.values()) + 2 * sum(outs.values())
     with (work / "stim.hex").open("w") as stream:
         for step in rows:

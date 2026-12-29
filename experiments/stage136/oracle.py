@@ -51,7 +51,8 @@ class Recorder:
             if take and self.store:
                 if read and len(self.store) == 2:
                     stats["full_replace"] += 1
-                assert self.store.popleft() == ordered.popleft()
+                if self.store.popleft() != ordered.popleft():
+                    raise ValueError("destination FIFO reordered deliveries")
                 stats["delivered"] += 1
             if read:
                 self.store.append(self.cross.popleft())
@@ -69,7 +70,8 @@ class Recorder:
                     stats["contended_stall"] += 1
             if move is not None:
                 self.pipe = self.cache[move]
-                assert self.pipe == accepted[move].popleft()
+                if self.pipe != accepted[move].popleft():
+                    raise ValueError(f"cache {move} violated acceptance order")
                 ordered.append(self.pipe)
                 self.cache[move] = None
             for i in (0, 1):
