@@ -1,0 +1,18 @@
+module threshold[W: pos = 3](
+    in sample: uint[W], in gain: uint[2], in limit: uint[W + 2],
+    out code: uint[W + 2], out negative: bit, out above: bit
+) {
+    struct Signed { raw: uint[W + 2] }
+
+    fn greater(a: Signed, b: Signed) -> bit {
+        let sa = bit_at(a.raw, W + 1)
+        let sb = bit_at(b.raw, W + 1)
+        return sa != sb ? sb : a.raw > b.raw
+    }
+
+    inst mul = multiply[W = W](sample = sample, gain = gain)
+    let result: Signed = mul.product
+    drive code = pack(result)
+    drive negative = bit_at(result.raw, W + 1)
+    drive above = greater(result, Signed(raw = limit))
+}

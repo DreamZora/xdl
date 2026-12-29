@@ -1,0 +1,6 @@
+module multiply[W: pos = 3](
+    in sample: uint[W], in gain: uint[2], out product: Signed
+) {
+    struct Signed { raw: uint[W + 2] }
+    drive product = Signed(raw = smul(sample, gain))
+}

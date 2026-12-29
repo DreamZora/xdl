@@ -1,0 +1,5 @@
+{"inputs":{"sample":7,"gain":1,"limit":0},"expect":{"code":31,"negative":1,"above":0}}
+{"inputs":{"sample":7,"gain":1,"limit":30},"expect":{"code":31,"negative":1,"above":1}}
+{"inputs":{"sample":4,"gain":2,"limit":8},"expect":{"code":8,"negative":0,"above":0}}
+{"inputs":{"sample":4,"gain":2,"limit":31},"expect":{"code":8,"negative":0,"above":1}}
+{"inputs":{"sample":0,"gain":3,"limit":0},"expect":{"code":0,"negative":0,"above":0}}
