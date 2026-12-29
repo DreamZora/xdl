@@ -1,0 +1,20 @@
+import std.bits as B
+
+// Hold the clock at zero. Cold is X before any rising edge.
+module Unknown[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in a: uint[W], in b: uint[W], in m: uint[W],
+    in ax: uint[W], in bx: uint[W], in mx: uint[W],
+    out merged: uint[W], out changed: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg cold: uint[W] = 0
+        let old = a | (cold & ax)
+        let data = b | (cold & bx)
+        let select = m | (cold & mx)
+        inst unit = B.XMaskMerge[W = W](prior = old, replacement = data, mask = select)
+        next cold = cold
+        drive merged = unit.merged
+        drive changed = unit.changed
+    }
+}
