@@ -70,3 +70,29 @@ class Windows(unittest.TestCase):
             save(root / "1-1.json.gz", row)
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 review(root)
+
+
+class Archive(unittest.TestCase):
+    def test_original_stops_and_fresh_observations(self):
+        from . import HERE
+        result = review(HERE / "results")
+        self.assertEqual(result, read(HERE / "results/review.json.gz"))
+        self.assertEqual(result["selected"], 3)
+        self.assertFalse(result["equivalent"])
+        self.assertEqual(len(result["previous"]), 5)
+        self.assertEqual([len(g["stops"]) for g in result["groups"]], [3, 2, 1])
+        for i, group in enumerate(result["groups"], 1):
+            env = group["observed"]["windows"]
+            self.assertEqual([w["quiet"] for w in env], [True, i == 3])
+            self.assertEqual(group["quiet"], i == 3)
+            self.assertTrue(all(not w["tools"] for w in env))
+        last = result["groups"][-1]
+        self.assertEqual(last["stops"], {"n4b/map/emit": ["wall equivalence", "cpu_ns equivalence"]})
+        self.assertEqual(len(last["overlap"]["first_only"]), 4)
+        self.assertEqual(last["overlap"]["repeat_only"], [])
+        for i, window in enumerate(last["observed"]["windows"]):
+            for field in ("wall", "cpu_ns"):
+                value = window["results"]["n4b/map"]["emit"][field]
+                self.assertFalse(value["risk"] or value["tail"])
+                self.assertLess(value["bounds"][1], 1.05)
+                self.assertEqual(value["bounds"][0] < .95, i == 0)
