@@ -1,0 +1,32 @@
+module packet[W: pos = 4](
+    in clk: clock, in rst: bit, in load: bit,
+    in tag: uint[W], in incoming: uint[W],
+    out send_code: uint[W], out read_tag: uint[W], out agrees: bit
+) {
+    let inverted_tag = tag ^ ((tag & 0) -% 1)
+    let encoded_tag = inverted_tag ^ shr(inverted_tag, 1)
+
+    const N = $uint_bits(W - 1)
+    let one: uint[N] = 1
+    for i in N {
+        if i == 0 {
+            let v[i] = incoming
+        } else {
+            let v[i] = node[i - 1]
+        }
+        let node[i] = v[i] ^ shr(v[i], shl(one, i))
+    }
+    let decoded_tag = node[N - 1]
+
+    sync rising(clk) reset high(rst) {
+        reg tx: uint[W] = 0
+        reg rx: uint[W] = 0
+        reg valid: bit = 0
+        next tx = load ? encoded_tag : tx
+        next rx = load ? decoded_tag : rx
+        next valid = load ? (tag == decoded_tag) : valid
+        drive send_code = tx
+        drive read_tag = rx
+        drive agrees = valid
+    }
+}

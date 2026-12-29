@@ -1,0 +1,23 @@
+import trial.coding
+
+module packet[W: pos = 4](
+    in clk: clock, in rst: bit, in load: bit,
+    in tag: uint[W], in incoming: uint[W],
+    out send_code: uint[W], out read_tag: uint[W], out agrees: bit
+) {
+    let inverted_tag = tag ^ ((tag & 0) -% 1)
+    inst enc = coding.binary_to_gray[W = W](binary = inverted_tag)
+    inst dec = coding.gray_to_binary[W = W](gray = incoming)
+
+    sync rising(clk) reset high(rst) {
+        reg tx: uint[W] = 0
+        reg rx: uint[W] = 0
+        reg valid: bit = 0
+        next tx = load ? enc.gray : tx
+        next rx = load ? dec.binary : rx
+        next valid = load ? (tag == dec.binary) : valid
+        drive send_code = tx
+        drive read_tag = rx
+        drive agrees = valid
+    }
+}

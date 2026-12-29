@@ -1,0 +1,31 @@
+module ring[W: pos = 5](
+    in clk: clock, in rst: bit, in take: bit,
+    in command: uint[W], in feedback: uint[W],
+    in zone_lo: uint[W], in zone_hi: uint[W],
+    out issued: uint[W], out location: uint[W], out alarm: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg sent: uint[W] = 0
+        reg saved: uint[W] = 0
+        reg flagged: bit = 0
+        let to_issue = command +% 1
+        let code = to_issue ^ shr(to_issue, 1)
+        for i in W {
+            if i == 0 {
+                let decoded[i] = feedback
+            } else {
+                let decoded[i] = decoded[i - 1] ^ shr(feedback, i)
+            }
+        }
+        let loc = decoded[W - 1]
+        let left_ok = loc >= zone_lo
+        let right_ok = loc <= zone_hi
+        let hit = zone_lo <= zone_hi ? (left_ok & right_ok) : (left_ok | right_ok)
+        next sent = take ? code : sent
+        next saved = take ? loc : saved
+        next flagged = take ? hit : flagged
+        drive issued = sent
+        drive location = saved
+        drive alarm = flagged
+    }
+}

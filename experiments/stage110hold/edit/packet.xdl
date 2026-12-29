@@ -1,0 +1,17 @@
+module packet[W: pos = 4](
+    in clk: clock, in rst: bit, in load: bit,
+    in tag: uint[W], in incoming: uint[W],
+    out send_code: uint[W], out read_tag: uint[W], out agrees: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg tx: uint[W] = 0
+        reg rx: uint[W] = 0
+        reg valid: bit = 0
+        next tx = load ? tag : tx
+        next rx = load ? incoming : rx
+        next valid = load ? (tag == incoming) : valid
+        drive send_code = tx
+        drive read_tag = rx
+        drive agrees = valid
+    }
+}
