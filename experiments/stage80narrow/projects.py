@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from ..baselines import fir
 from ..stage5.runner import edit
@@ -95,7 +96,7 @@ def setup(work, top, arm):
                 case.graph[module] = {}
                 name = module.split("$")[0]+".xdl"
                 lib = "std" if name.startswith("XRound") else "trial"
-                (work/name).write_bytes((ROOT/"stdlib"/lib/name).read_bytes())
+                (work/name).write_bytes((V1/"stdlib"/lib/name).read_bytes())
         return case
     case = original(work, top)
     if arm != "direct":

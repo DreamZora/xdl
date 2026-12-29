@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from ...stage78lang.replay import call, digest, fingerprint, require
 from ...stage80extend import FORMATS
 from ...stage80select.__main__ import identify
-from .. import prepare_snapshot, BASE
+from .. import BASE, ORIGINAL, prepare_snapshot
 from . import EDGES, INPUTS, MANIFEST, ORACLE, ROWS, bits, compare, drafts, judge, software
 from .structure import netlist, structure
 
@@ -100,7 +100,7 @@ def run(compiler, orc, variant, text, supplement=False, original=False):
             copytree(compiler.parent/"stdlib", work/"lib")
             hashes = BASE
         else:
-            hashes = prepare_snapshot(Path("stdlib"), work/"lib")
+            hashes = prepare_snapshot(ORIGINAL, work/"lib")
         args = [] if variant == "explicit" else ["--library", "std.coding=lib/std/coding.xdl"]
         cmd = [compiler, path.name, *args]
         path.write_text(text)

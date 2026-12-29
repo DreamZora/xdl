@@ -7,8 +7,8 @@ import unittest
 
 from ...stage6a.oracle import vectors_text
 from ...stage78lang.replay import digest, fingerprint
-from ...stage80second import ROOT, cases, source
-from .. import prepare_snapshot
+from ...stage80second import cases, source
+from .. import ORIGINAL, prepare_snapshot
 from . import ARMS, HERE, PREVIOUS, graph
 
 
@@ -28,7 +28,7 @@ class DirectProjects(unittest.TestCase):
         for key in ("tools", "identity"):
             self.assertEqual(self.data[key], self.old[key])
         with TemporaryDirectory() as temp:
-            files = prepare_snapshot(ROOT/"stdlib", Path(temp)/"candidate")
+            files = prepare_snapshot(ORIGINAL, Path(temp)/"candidate")
         self.assertEqual(self.data["library"], fingerprint(files))
         self.assertEqual(self.locked["library"], self.data["library"])
         for top, case in self.examples.items():

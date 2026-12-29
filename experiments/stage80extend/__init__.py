@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 from random import Random
 
+from experiments.legacy_release import ROOT
 from ..stage13.hardware import logic
 from ..stage78lang.replay import bench, call, digest, fingerprint, interpreter, require
 from .holdout import oracle
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 STD = ROOT/"stdlib"
 SOURCE = STD/"trial/XExtend.xdl"
 PAIRS = ((8, 1), (8, 3), (16, 3), (32, 2))

@@ -12,7 +12,7 @@ from subprocess import PIPE, Popen, check_output
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from experiments.stage80direct import prepare_snapshot
+from experiments.stage80direct import ORIGINAL, prepare_snapshot
 from experiments.stage80pre import judge
 from xdl_tools.coverage import require
 
@@ -119,7 +119,7 @@ class Exposure:
 def collect(compiler):
     with TemporaryDirectory() as tmp, ExitStack() as stack:
         directory = Path(tmp)
-        lib = prepare_snapshot(Path("stdlib"), directory / "candidate")
+        lib = prepare_snapshot(ORIGINAL, directory / "candidate")
         (directory / "events").write_bytes(INPUT)
         cases = {k: Exposure(compiler, directory, k, stack) for k in TOPS}
         samples = [{k: cases[k].sample() for k in ORDERS[i % len(ORDERS)]}
@@ -137,7 +137,7 @@ def report(data):
     samples = data["samples"]
     require(data["inputs"] == inputs() and len(samples) == COUNT, "wrong sample inputs")
     with TemporaryDirectory() as tmp:
-        require(data["library"] == prepare_snapshot(Path("stdlib"), Path(tmp) / "candidate"),
+        require(data["library"] == prepare_snapshot(ORIGINAL, Path(tmp) / "candidate"),
                 "wrong candidate")
     keys = "emit_ns sim_ns swap_ns restore_ns same_ns emit_kib sim_kib".split()
     for i, sample in enumerate(samples):

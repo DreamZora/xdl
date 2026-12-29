@@ -11,7 +11,7 @@ from ....stage76 import inventory
 from ....stage78lang.replay import fingerprint
 from ....stage76.__main__ import identify
 from ....stage80second import cases
-from ... import BASE, prepare_snapshot
+from ... import BASE, ORIGINAL, prepare_snapshot
 from . import ARMS, SECOND, exercise, expected_lock
 
 
@@ -21,7 +21,7 @@ def run(exe, jobs):
             and {k: v for k, v in inventory(exe.parent/"stdlib").items() if k.endswith(".xdl")} == BASE, "wrong kit")
     with TemporaryDirectory() as tmp:
         direct = Path(tmp)/"direct"
-        files = prepare_snapshot(Path("stdlib"), direct)
+        files = prepare_snapshot(ORIGINAL, direct)
 
         def check(entry):
             case, arm = entry

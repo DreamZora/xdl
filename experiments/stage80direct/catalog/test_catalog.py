@@ -6,7 +6,7 @@ import unittest
 
 from xdl_tools.project import digest
 from ...stage86edits import RC2
-from .. import prepare, prepare_snapshot
+from .. import ORIGINAL, prepare, prepare_snapshot
 from . import HERE, LIBS, vectors
 
 
@@ -17,8 +17,8 @@ class Catalog(unittest.TestCase):
         self.assertEqual(data["source"], digest(HERE/"Duo.xdl"))
         with TemporaryDirectory() as tmp:
             before, after = Path(tmp)/"before", Path(tmp)/"after"
-            old = prepare_snapshot(HERE.parents[2]/"stdlib", before)
-            new = prepare(HERE.parents[2]/"stdlib", after)
+            old = prepare_snapshot(ORIGINAL, before)
+            new = prepare(ORIGINAL, after)
             self.assertEqual(new, {**old, "native/coding.xdl": data["after"]})
             self.assertNotEqual(data["before"], data["after"])
             self.assertEqual(old["native/coding.xdl"], data["before"])
@@ -32,7 +32,7 @@ class Catalog(unittest.TestCase):
                     self.assertEqual((file.parent/private[0].split('"')[1]).resolve(), after/"std/XIndexValid.xdl")
             self.assertEqual(owners, {f"{k}/coding.xdl" for k in LIBS})
             with self.assertRaises(FileExistsError):
-                prepare(HERE.parents[2]/"stdlib", after)
+                prepare(ORIGINAL, after)
 
     def test_lock_and_traces(self):
         results = json.loads((HERE/"results.json").read_bytes())["results"]

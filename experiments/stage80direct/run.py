@@ -12,7 +12,7 @@ from ..stage75 import check_catalog
 from ..stage78lang.replay import call, digest, fingerprint
 from ..stage80select.__main__ import component, faults, identify, tools
 from ..stage80select.parameterized import ALL, LIBRARY, verify
-from . import HERE, prepare_snapshot
+from . import HERE, ORIGINAL, prepare_snapshot
 
 
 def read(path):
@@ -28,7 +28,7 @@ def audit(report):
     require(len(report["signatures"]) == 45 and fingerprint(report["signatures"]) ==
             "0006943ae25a2ad1e7e3caf0c4029ff5a0443cffc9ce160fd375f383fa960000", "signatures")
     with TemporaryDirectory() as tmp:
-        expected = prepare_snapshot(HERE.parents[1] / "stdlib", Path(tmp) / "stdlib")
+        expected = prepare_snapshot(ORIGINAL, Path(tmp) / "stdlib")
     require(report["sources"] == expected, "wrong library")
     require(report["faults"] == dual["faults"] and set(report["errors"]) == set(dual["errors"]),
             "fault coverage")

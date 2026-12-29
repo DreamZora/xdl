@@ -13,7 +13,7 @@ from ...stage7a.runner import check_hierarchy, invoke, success
 from ...stage7d.measure import digest, version
 from ...stage22.hardware import FORMATS, replay
 from ...stage22.project import definition
-from ...syntax.verify_rtl import ROOT
+from experiments.legacy_release import ROOT
 from .oracle import FAULT, trace
 
 HERE = Path(__file__).resolve().parent

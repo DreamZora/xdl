@@ -3,9 +3,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
+ORIGINAL = V1 / "stdlib"
 BASE = json.loads((HERE / "base.json").read_bytes())
 REPLACEMENTS = {
     "XMux": "    drive valid = sel <= (N - 1)",

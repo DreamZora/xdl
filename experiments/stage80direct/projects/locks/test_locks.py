@@ -7,9 +7,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from ....stage78lang.replay import fingerprint as library_hash
-from ... import prepare_snapshot
-from . import (ARMS, HERE, PRIVATE, ROOT, SECOND, expected_lock,
-               project)
+from ... import ORIGINAL, prepare_snapshot
+from . import ARMS, HERE, PRIVATE, SECOND, expected_lock, project
 from ....stage80second import cases
 
 
@@ -20,7 +19,7 @@ class Locks(unittest.TestCase):
         self.assertEqual(data["compiler"], reference["identity"]["compiler"])
         with TemporaryDirectory() as folder:
             library = Path(folder)/"lib"
-            self.assertEqual(data["library"], library_hash(prepare_snapshot(ROOT/"stdlib", library)))
+            self.assertEqual(data["library"], library_hash(prepare_snapshot(ORIGINAL, library)))
             self.assertEqual(encoded(data["lock"]), expected_lock(library))
         self.assertEqual(len(data["projects"]), 6)
         for case, _ in cases():

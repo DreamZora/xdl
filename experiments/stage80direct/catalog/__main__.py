@@ -10,7 +10,7 @@ from xdl_tools.project import build, digest, encoded
 from ...stage76.recovery import edit
 from ...stage78lang.replay import call
 from ...stage86edits import RC2
-from .. import prepare, prepare_snapshot
+from .. import ORIGINAL, prepare, prepare_snapshot
 from ..projects.locks import PRIVATE, refuse
 from . import HERE, LIBS, project
 
@@ -71,8 +71,8 @@ def collect(exe):
     with TemporaryDirectory() as tmp:
         base = Path(tmp)
         current, previous = base/"fresh", base/"prior"
-        old = prepare_snapshot(HERE.parents[2]/"stdlib", previous)
-        new = prepare(HERE.parents[2]/"stdlib", current)
+        old = prepare_snapshot(ORIGINAL, previous)
+        new = prepare(ORIGINAL, current)
         require(old.keys() == new.keys() and [k for k in new if new[k] != old[k]] == ["native/coding.xdl"],
                 "unexpected component change")
         result = {key: check(base, exe, key, current, previous) for key in LIBS}

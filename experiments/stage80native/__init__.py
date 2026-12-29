@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..stage78lang.replay import digest, fingerprint, require
-from ..stage80direct import prepare
+from ..stage80direct import ORIGINAL, prepare
 from ..stage80direct.run import audit as audit_direct, read
 from ..stage80select import HERE as SELECT
 from ..stage80select.faults import SOURCES
@@ -30,7 +30,7 @@ def audit(report):
     require(report["errors"] == {k: v.replace("std$coding$$", "native$coding$$")
                                  for k, v in direct["errors"].items()}, "errors")
     with TemporaryDirectory() as tmp:
-        expected = prepare(HERE.parents[1] / "stdlib", Path(tmp) / "stdlib")
+        expected = prepare(ORIGINAL, Path(tmp) / "stdlib")
     require(report["sources"] == expected, "wrong library")
     require(expected.keys() == direct["sources"].keys() and
             {k for k, v in expected.items() if v != direct["sources"][k]} == {"native/coding.xdl"},

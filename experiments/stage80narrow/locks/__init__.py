@@ -5,13 +5,13 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from experiments.legacy_release import ROOT
 from xdl_tools.coverage import require
 from xdl_tools.project import ProjectError, build, digest, encoded
 from ...stage76 import fingerprint, inventory, lines
 from ...stage76.recovery import edit
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 WIDTHS = (9, 13, 26)
 SOURCE = "stdlib/trial/XNarrow.xdl"
 LIB = "stdlib/std/numeric.xdl"

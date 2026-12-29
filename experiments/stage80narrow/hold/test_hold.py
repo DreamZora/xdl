@@ -5,7 +5,7 @@ import unittest
 
 from ...stage6a.oracle import vectors_text
 from ...stage7d.measure import digest
-from ...syntax.verify_rtl import ROOT
+from experiments.legacy_release import ROOT
 from .__main__ import FORMATS, HERE, MODES, TOP, implementation
 from .oracle import FAULT, trace
 

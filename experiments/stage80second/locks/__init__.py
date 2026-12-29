@@ -1,13 +1,13 @@
 """Pinned consumers and independent output expectations for the migration."""
 from pathlib import Path
 
+from experiments.legacy_release import ROOT
 from xdl_tools.coverage import require
 from xdl_tools.project import digest
 from ...stage80select import Case, HERE as SELECT, addresses, ternary
 from ...stage80select.checked import LIBRARY
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 CASES = (Case(2, 16), Case(4, 8), Case(4, 24), Case(3, 2), Case(4), Case(3))
 PRIVATE = "extra/checked/IndexValid.xdl"
 DUAL = LIBRARY/"dual/IndexValid.xdl"

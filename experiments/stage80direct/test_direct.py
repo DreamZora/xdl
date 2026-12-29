@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from . import BASE, HERE, prepare_snapshot
+from . import BASE, HERE, ORIGINAL, prepare_snapshot
 from .run import audit, read, LIBRARY
 
 
@@ -22,11 +22,11 @@ class Direct(unittest.TestCase):
     def test_refuse_overwrite_and_changed_library(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp) / "candidate"
-            prepare_snapshot(HERE.parents[1] / "stdlib", root)
+            prepare_snapshot(ORIGINAL, root)
             marker = root / "std/XMux.xdl"
             marker.write_text("user edit")
             with self.assertRaises(FileExistsError):
-                prepare_snapshot(HERE.parents[1] / "stdlib", root)
+                prepare_snapshot(ORIGINAL, root)
             self.assertEqual(marker.read_text(), "user edit")
             with self.assertRaisesRegex(ValueError, "wrong library input"):
                 prepare_snapshot(root, root.parent / "second")
