@@ -9,6 +9,8 @@ use std::collections::BTreeMap;
 
 /// None means that at least one output bit is not yet initialized.
 pub type Observed = BTreeMap<String, Option<BigUint>>;
+/// Per-bit known masks and canonical unsigned values for every output.
+pub type ObservedBits = BTreeMap<String, Bits<BigUint>>;
 
 #[derive(Clone, Copy)]
 enum Action {
@@ -203,36 +205,59 @@ impl<'a> EventInterpreter<'a> {
             .collect())
     }
 
+    /// Settle the new inputs, observe all old state, then commit every
+    /// affected domain together and settle again. This is one event, not
+    /// two independent clock changes, even with asynchronous resets.
+    pub fn event_phases(&mut self, inputs: &Values) -> Result<(Observed, Observed)> {
+        let mut before = vec![None; self.slots.len()];
+        self.advance(inputs, |circuit, _, held| {
+            if let Some(slots) = held {
+                before.clone_from_slice(slots);
+            } else {
+                observe_slots(circuit, &mut before);
+            }
+        })?;
+        let observe = |slots: &[Option<BigUint>]| -> Observed {
+            self.outputs()
+                .zip(slots)
+                .map(|(s, v)| (s.name.clone(), v.clone()))
+                .collect()
+        };
+        Ok((observe(&before), observe(&self.slots)))
+    }
+
     /// Advance exactly one event and preserve each output's known-bit mask.
     /// A 1 in the mask means the corresponding bit of the value is known.
     /// Unknown positions have canonical zero data. A latch that has never
     /// opened has no known bits, even when its combinational driver is known.
-    pub fn event_bits(&mut self, inputs: &Values) -> Result<BTreeMap<String, Bits<BigUint>>> {
+    pub fn event_bits(&mut self, inputs: &Values) -> Result<ObservedBits> {
         self.event_slots(inputs)?;
-        let mut outputs = BTreeMap::new();
-        with_bank!(&self.circuit.bank, state => {
-            for &(signal, slot) in &self.circuit.outputs {
-                let bits = if self.observed {
-                    let full = (BigUint::one() << signal.ty.width()) - 1u32;
-                    let known = full ^ state.unknown[slot].snapshot();
-                    Bits { value: state.values[slot].snapshot() & &known, known }
-                } else {
-                    Bits { value: BigUint::ZERO, known: BigUint::ZERO }
-                };
-                outputs.insert(signal.name.clone(), bits);
-            }
-        });
-        Ok(outputs)
+        Ok(observe_bits(&self.circuit, self.observed))
+    }
+
+    /// Sample both phases of one event, retaining partial knowledge.
+    pub fn event_bits_phases(&mut self, inputs: &Values) -> Result<(ObservedBits, ObservedBits)> {
+        let before = self.advance(inputs, |circuit, valid, _| observe_bits(circuit, valid))?;
+        Ok((before, observe_bits(&self.circuit, self.observed)))
     }
 
     /// Borrow the current observation in [Self::outputs] order. A port with
     /// any unknown bit is `None`. A closed latch retains its last observation.
     pub fn event_slots(&mut self, inputs: &Values) -> Result<&[Option<BigUint>]> {
+        self.advance(inputs, |_, _, _| ())?;
+        Ok(&self.slots)
+    }
+
+    fn advance<T>(
+        &mut self,
+        inputs: &Values,
+        before: impl FnOnce(&Circuit<'_>, bool, Option<&[Option<BigUint>]>) -> T,
+    ) -> Result<T> {
         let circuit = &mut self.circuit;
         circuit.validate(inputs, false, |v| Some(v))?;
         if let Some(latch) = &circuit.design.latch {
             if inputs[&latch.gate].is_one() != latch.high {
-                return Ok(&self.slots);
+                return Ok(before(circuit, self.observed, Some(&self.slots)));
             }
         }
 
@@ -250,6 +275,7 @@ impl<'a> EventInterpreter<'a> {
             circuit.drive(inputs);
             circuit.settle_tracked();
         }
+        let snapshot = before(circuit, true, None);
         let changed = with_bank!(&mut circuit.bank, state => {
             let memory_changed = state.commit_memories(
                 circuit.design, &circuit.program,
@@ -279,17 +305,38 @@ impl<'a> EventInterpreter<'a> {
             circuit.settle_tracked();
         }
         self.settled = true;
-        with_bank!(&circuit.bank, state => {
-            for (slot, &(_, id)) in self.slots.iter_mut().zip(&circuit.outputs) {
-                if state.unknown[id].is_zero() {
-                    state.values[id].store(slot.get_or_insert(BigUint::ZERO));
-                } else {
-                    *slot = None;
-                }
-            }
-        });
-        Ok(&self.slots)
+        observe_slots(circuit, &mut self.slots);
+        Ok(snapshot)
     }
+}
+
+fn observe_bits(circuit: &Circuit<'_>, observed: bool) -> ObservedBits {
+    let mut outputs = BTreeMap::new();
+    with_bank!(&circuit.bank, state => {
+        for &(signal, slot) in &circuit.outputs {
+            let bits = if observed {
+                let full = (BigUint::one() << signal.ty.width()) - 1u32;
+                let known = full ^ state.unknown[slot].snapshot();
+                Bits { value: state.values[slot].snapshot() & &known, known }
+            } else {
+                Bits { value: BigUint::ZERO, known: BigUint::ZERO }
+            };
+            outputs.insert(signal.name.clone(), bits);
+        }
+    });
+    outputs
+}
+
+fn observe_slots(circuit: &Circuit<'_>, slots: &mut [Option<BigUint>]) {
+    with_bank!(&circuit.bank, state => {
+        for (slot, &(_, id)) in slots.iter_mut().zip(&circuit.outputs) {
+            if state.unknown[id].is_zero() {
+                state.values[id].store(slot.get_or_insert(BigUint::ZERO));
+            } else {
+                *slot = None;
+            }
+        }
+    });
 }
 
 impl<T: Word> State<T> {
