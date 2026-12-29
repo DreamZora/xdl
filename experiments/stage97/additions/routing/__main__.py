@@ -23,7 +23,7 @@ ROOT = HERE.parents[3]
 SHAPES = ROOT / "experiments/stage96"
 
 
-def hardware(work, case, fmt, reader, source):
+def hardware(work, case, fmt, reader, source, fault=None):
     if fmt in ("sv", "v"):
         write_dut(work, source, fmt)
     else:
@@ -37,10 +37,10 @@ def hardware(work, case, fmt, reader, source):
     if fmt not in ("sv", "v"):
         check_language(work, "v", "raw")
         (work / "raw.v").replace(work / "dut.v")
-    replay_hw(work, case, "sv" if fmt == "sv" else "v", None)
+    replay_hw(work, case, "sv" if fmt == "sv" else "v", fault)
     check_language(work, "v", "mapped")
     (work / "mapped.v").replace(work / "dut.v")
-    replay_hw(work, case, "v", None)
+    replay_hw(work, case, "v", fault)
     return logic(top)
 
 
@@ -73,22 +73,27 @@ def project(work, exe, case, explicit):
     return cmd, notice
 
 
-def faults(work, cmd, case):
+def faults(work, cmd, case, notice):
     if case.name == "collector":
         changes = [
-            ("early", "lib/demo/arbitrate.xdl", "ready ? following : inclusive", "following"),
-            ("reversed", "collector.xdl", "bit_at(mux.winner, i)", "bit_at(mux.winner, N-1-i)"),
+            ("early", "lib/demo/arbitrate.xdl", "ready ? following : inclusive", "following",
+             (3, "before", "winner", 16, 1)),
+            ("reversed", "collector.xdl", "bit_at(mux.winner, i)", "bit_at(mux.winner, N-1-i)",
+             (2, "before", "payload", 155, 0)),
         ]
     else:
         changes = [
-            ("wrap", "window_sum.xdl", "boundary.saturated", "boundary.low_bits"),
+            ("wrap", "window_sum.xdl", "boundary.saturated", "boundary.low_bits",
+             (4, "after", "delta", 127, 189)),
             ("omit_last", "sum_tree.xdl", "let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i))",
              "if i == N-1 { let node[N + i]: uint[W + bits(N - 1)] = 0 } "
-             "else { let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i)) }"),
-            ("ignore_stop", "window_sum.xdl", "stop = stop", "stop = 0"),
+             "else { let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i)) }",
+             (4, "after", "clipped", 1, 0)),
+            ("ignore_stop", "window_sum.xdl", "stop = stop", "stop = 0",
+             (12, "before", "space", 0, 1)),
         ]
     found = {}
-    for name, path, old, new in changes:
+    for name, path, old, new, fault in changes:
         file = work / path
         source = file.read_text()
         file.write_text(edit(source, old, new))
@@ -98,11 +103,15 @@ def faults(work, cmd, case):
                              r"expected=(\d+) actual=(\d+)", p.stderr)
         require(p.returncode == 1 and mismatch, (name, p.stderr[:500]))
         number, phase, signal, wanted, got = mismatch.groups()
+        require((int(number), phase, signal, int(wanted), int(got)) == fault, (name, mismatch.group()))
         require(len(p.stdout.splitlines()) + 1 == int(number), (number, name))
         require(case.vectors[int(number)-1][2 if phase == "before" else 1][signal] == int(wanted)
                 and wanted != got, (signal, name))
         found[name] = dict(file=path, line=source[:source.index(old)].count("\n") + 1,
                            mismatch=mismatch.group())
+        for fmt, reader in FORMATS.items():
+            artifact = run_xdl(work, *cmd, "--emit", fmt, notice=notice)
+            hardware(work, case, fmt, reader, artifact, fault)
         file.write_text(source)
     return found
 
@@ -116,7 +125,7 @@ def exercise(work, exe, case, counts, explicit, inject):
     result = dict(params=case.params, samples=len(case.vectors), state=data["state_bits"],
                   instances=len(data["instances"]), notice=notice, coverage=counts)
     if inject:
-        result["faults"] = faults(work, cmd, case)
+        result["faults"] = faults(work, cmd, case, notice)
     verify_trace(case, run_xdl(work, *cmd, "--sim", "vectors.jsonl", notice=notice))
     result["cost"] = {
         fmt: hardware(work, case, fmt, reader,
