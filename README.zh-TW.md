@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>XDL 是一種獨立的參數化硬體描述語言。</strong><br>
-  只要一個 <code>xdl</code> 執行檔，就能檢查設計、執行模擬，並直接產生可合成的 RTL 或通用閘級網表。
+  <strong>獨立的參數化硬體描述語言</strong><br>
+  讓工程師看懂硬體行為，讓 AI 快速建構、修改、驗證與最佳化電路。
 </p>
 
 <p align="center">
@@ -18,42 +18,23 @@
 </p>
 
 <p align="center">
-  <a href="#run-blink">編譯與模擬</a> ·
-  <a href="#hardware-diff">硬體差異</a> ·
-  <a href="#comparison">同題實測</a> ·
+  <a href="#run-blink">點燈</a> ·
+  <a href="#comparison">實測</a> ·
   <a href="docs/syntax.md">語法</a> ·
   <a href="stdlib/README.md">標準函式庫</a> ·
   <a href="examples/">範例</a> ·
-  <a href="docs/roadmap.md">開發藍圖</a> ·
-  <a href="docs/1.0.1.md">安裝指南</a>
+  <a href="docs/roadmap.md">藍圖</a>
 </p>
 
-## 為什麼要開發 XDL
+<a name="run-blink"></a>
 
-XDL 的目標是**讓工程師能直接讀懂硬體行為，讓 AI 能以低成本建構、修改、驗證和最佳化電路**。即使只改了 LED 的閃爍頻率，也要能回答：**LED 在第幾個時脈正緣切換？產生的 RTL 對應到哪一行原始碼？**
-
-XDL 借鏡 [Chisel 和 SpinalHDL](docs/hdl-lessons.md) 的做法，用參數描述一系列電路，讓設計者直接在 HDL 中寫明位元寬度、時脈觸發邊緣和狀態更新規則。編譯和模擬共用同一份硬體模型。改完一行，就能立刻用相同的輸入重跑模擬，找出第一個不符預期的訊號，再回頭查看對應的原始碼。
-
-## Blink：同一顆 LED，四種寫法
-
-將 **50 MHz** 的輸入時脈分頻，讓 LED 以 **2 Hz** 閃爍。一次完整的亮滅需要 25,000,000 個時脈週期，亮、滅各 250 ms。因此每經過 **12,500,000** 個時脈正緣，LED 就會切換一次狀態。
+## Blink · 50 MHz → 2 Hz
 
 ![解除重設後，LED 在 250 ms 和 750 ms 亮起，在 500 ms 和 1000 ms 熄滅](examples/blink/cycle.svg)
 
-四種寫法都在時脈正緣觸發，並在 `rst` 為高電位時同步重設。以 50 MHz 輸入逐週期模擬，解除重設後，四種電路的 LED 都在第 **12,500,000** 個正緣亮起，第 **25,000,000** 個正緣熄滅。
+[LED](examples/blink/compare/Blink.xdl) 每 **12,500,000** 個正緣切換一次，亮、滅各 250 ms。
 
-| 語言 | 計數器位元寬度 | 反相或維持原值 |
-| :---: | --- | --- |
-| [XDL](#blink-xdl) | `$uint_bits(HALF - 1)` | `next lit = tick ? !lit : lit` |
-| [SystemVerilog](#blink-systemverilog) | `HALF > 1 ? $clog2(HALF) : 1` | `if (tick) lit <= !lit;` |
-| [Chisel](#blink-chisel) | `log2Ceil(half).max(1)` | `when(tick) { lit := !lit }` |
-| [SpinalHDL](#blink-spinalhdl) | `log2Up(half).max(1)` | `when(tick) { lit := !lit }` |
-
-當 `tick` 不成立時，後三種寫法的暫存器會自動維持原值。XDL 把反相和維持原值兩種情況都寫進同一條 `next` 方程式。
-
-<h3 align="center"><a name="blink-xdl" href="examples/blink/compare/Blink.xdl">XDL</a></h3>
-
-**`/` 和 `$uint_bits` 都在編譯期求值，不會產生硬體除法器。** `/` 要求整除，`$uint_bits` 會算出表示非負整數所需的最少位元數。這裡 `HALF` 是 12,500,000，計數器需要 24 個位元。
+<a name="blink-xdl"></a>
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -73,13 +54,11 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 }
 ```
 
-前綴 `$` 用來區分[編譯期內建函式](docs/syntax.md#编译期运算)和使用者自訂函式。例如 `$floor_div(13, 4)` 得到 3，`$ceil_div(13, 4)` 得到 4。Blink 必須維持準確的閃爍頻率，因此用 `/` 要求整除。
+`/` 要求整除，內建函式 [`$uint_bits`](docs/syntax.md#编译期运算) 算出計數器需要 **24 位元**。兩者都在編譯期求值，不會產生硬體除法器。
 
-`tick` 是切換條件，整個電路只有 `clk` 一個時脈。兩個 `next` 都讀取正緣前的值，在同一個正緣更新暫存器。`drive` 把 `lit` 的目前值直接接到輸出腳位，不必再等一個時脈週期。
+<a name="hardware-diff"></a>
 
-<a name="run-blink"></a>
-
-**執行 Blink**（在儲存庫根目錄，需 Rust 和 Cargo）：
+在儲存庫根目錄建置 `xdl`，匯出 RTL 與網表並執行模擬，[不需要 Scala 或 Python](docs/python-independence.md)：
 
 ```sh
 cargo build --release --locked --bin xdl
@@ -89,11 +68,15 @@ target/release/xdl "$f" --emit v     -o target/Blink.v
 target/release/xdl "$f" --emit rtlil -o target/Blink.il
 target/release/xdl "$f" --emit gates -o target/Blink.gates.il
 target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
-最後一行用 12 Hz 時脈[模擬 7 拍](examples/blink/cycle.jsonl)：第 4 拍亮起，第 7 拍熄滅。
+[12 Hz 短測](examples/blink/cycle.jsonl)：第 4 拍亮起，第 7 拍熄滅。[閃爍頻率減半](docs/stage-113.md)：計數器從 24 位元增至 25 位元。
 
-<h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
+**同一電路的另外三種寫法**
+
+<details>
+<summary><a name="blink-systemverilog"></a><strong>SystemVerilog</strong></summary>
 
 ```systemverilog
 module Blink #(
@@ -125,7 +108,12 @@ module Blink #(
 endmodule
 ```
 
-<h3 align="center"><a name="blink-chisel" href="examples/blink/compare/Chisel.scala">Chisel</a></h3>
+[原始碼](examples/blink/compare/Blink.sv)
+
+</details>
+
+<details>
+<summary><a name="blink-chisel"></a><strong>Chisel</strong></summary>
 
 ```scala
 import chisel3._
@@ -149,7 +137,12 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends RawModule {
 }
 ```
 
-<h3 align="center"><a name="blink-spinalhdl" href="examples/blink/compare/SpinalHDL.scala">SpinalHDL</a></h3>
+[原始碼](examples/blink/compare/Chisel.scala)
+
+</details>
+
+<details>
+<summary><a name="blink-spinalhdl"></a><strong>SpinalHDL</strong></summary>
 
 ```scala
 import spinal.core._
@@ -172,105 +165,51 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 }
 ```
 
-<a name="hardware-diff"></a>
-
-### 閃爍頻率減半，硬體會變大嗎？
-
-```sh
-f=examples/blink/compare/Blink.xdl
-target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
-```
-
-從 2 Hz 改為 1 Hz，[`xdl diff`](docs/stage-113.md) 顯示 `register_bits: 25 -> 26 (+1)`：計數器多用 1 位元，LED 狀態仍占 1 位元。
-
-<a name="comparison"></a>
-
-## 四種 HDL 實測：修改、驗證與硬體成本
-
-[2026-12-30 比較報告與原始資料](docs/hdl-comparison-2026-12-30.md)：XDL 1.0.1 開發版（`abe0b15f`）、Chisel 7.17.0、SpinalHDL 1.15.1、Veryl 0.23.0。計時固定使用兩個實體核心，未獨占整台機器。
-
-### 改一次參數，要等多久？
-
-把[定點乘加器](experiments/stage94/README.md)從 5 位元切回 **9 位元、兩級管線**，XDL 常駐工作階段用 **0.248 ms** 產生 SystemVerilog（SV），到驗證通過共 **8.966 ms**（P95 為 10.157 ms）。大部分時間花在產生 SV 之後。
-
-兩個時間欄位皆為 9 位元組態的中位數。總耗時包括產生 SV、用 Icarus 編譯和跑完同一套 256 步測試。
-
-| 情境 | 語言 | 產生 SV（ms） | 驗證總耗時（ms） | 產生階段峰值 RSS（MiB） |
-| --- | --- | ---: | ---: | ---: |
-| 常駐程序改參數 | XDL | 0.248 | 8.966 | 8.14 |
-| 常駐程序改參數 | Chisel | 12.395 | 21.410 | 168.23 |
-| 常駐程序改參數 | SpinalHDL | 4.654 | 14.394 | 182.26 |
-| 重啟 CLI 變更參數 | XDL | 1.766 | 10.354 | 7.50 |
-| 重啟 CLI 變更參數 | Veryl | 7.402 | 15.732 | 24.08 |
-| 冷啟動完整建置 | XDL | 1.942 | 10.869 | 7.27 |
-| 冷啟動完整建置 | Chisel | 2520.711 | 2529.648 | 270.51 |
-| 冷啟動完整建置 | SpinalHDL | 2429.547 | 2439.354 | 264.91 |
-| 冷啟動完整建置 | Veryl | 7.750 | 16.052 | 24.20 |
-
-- [變更參數](docs/measurements/hdl-2026-12-30/warm.csv)：暖機後交替測試 5 位元與 9 位元，各 101 輪。常駐組沿用 XDL 的 `--session-v1` 或預先編譯的 Scala 類別和常駐 JVM，Chisel 每次仍呼叫 firtool。Veryl 只測了重啟 CLI，適合和同組的 XDL 比較。
-- [冷啟動](docs/measurements/hdl-2026-12-30/edits.csv)：相依套件已安裝，7 輪皆啟動新程序，Scala 每輪都從空的類別目錄重新編譯。
-- **記憶體**：取產生階段各程序的最高峰值，不含模擬器。常駐程序從啟動起統計。
-
-<details>
-<summary>首次請求、原始碼修改、錯誤診斷與修正後驗證</summary>
-
-常駐程序啟動後，從首次請求 9 位元組態到驗證完成，XDL 需 8.931 ms、Chisel 476.660 ms、SpinalHDL 554.512 ms。每項只有一次，不計入暖機後的中位數。
-
-以下修改各做 7 輪冷啟動測試。未定義變數一項計到首次指出變數名稱，其餘計到驗完 256 步。
-
-| 操作（中位數，ms） | XDL | Chisel | SpinalHDL | Veryl |
-| --- | ---: | ---: | ---: | ---: |
-| 交換乘數順序 | 10.587 | 2535.706 | 2425.987 | 16.298 |
-| 連接埠改名 | 10.807 | 2547.176 | 2554.429 | 16.117 |
-| 未定義變數的首次診斷 | 3.526 | 1238.122 | 1198.863 | 7.889 |
-| 修正後重新驗證 | 10.916 | 2552.429 | 2488.262 | 16.519 |
+[原始碼](examples/blink/compare/SpinalHDL.scala)
 
 </details>
 
-換成[雙時脈記錄器](experiments/stage136/README.md)，Veryl CLI 反而比兩種常駐 JVM 的實作更快。將標籤改回 6 位元並驗完 3,120 步，[11 輪的耗時中位數](docs/measurements/hdl-2026-12-30/recorder.csv)為 XDL 常駐 25.249 ms、XDL CLI 26.396 ms、Veryl CLI 35.927 ms、SpinalHDL 常駐 44.058 ms、Chisel 常駐 51.139 ms。
+<a name="comparison"></a>
 
-### 旗標放反了，第幾拍能發現？
+## 四種 HDL 實測
 
-在[三級取樣電路](experiments/hdl_history/README.md)中，13 位元資料和 1 位元的 `valid` 不論怎麼串接都是 14 位元。刻意把 `valid` 從最低位移到最高位，四種實作都能編譯。取樣時輸入 `valid=1, data=0`，第 4 拍的輸出卻都是 `8192`，而非預期的 `1`。
+### 暖機後變更參數：RTL 產生與驗證時間
 
-用 `xdl diff` 加上 `--sim` 和 `--state slots` 重播兩版，**第 2 拍**就能看到暫存器寫入了不同的值。再用 `xdl trace` 回查第 4 拍輸出的位元 13，發現它來自 `valid`，而非[原本的 `data`](experiments/hdl_history/Trial.xdl#L11)。
+[9 位元乘加器](experiments/stage94/README.md)變更參數 101 次，取中位數。左欄為產生 SV 的時間，右欄包含產生 SV、Icarus 編譯與 256 步驗證。XDL V1 與 JVM 常駐，CLI 每次重啟。
 
-交付同一電路時，Veryl 保留了 SV 參數，下游只要修改實例參數就能調整位元寬度、級數和旗標位置。這次 XDL、Chisel 和 SpinalHDL 匯出的 SV 已依指定組態展開。
+![XDL 常駐產生 SV 需 0.248 ms，完成驗證共 8.966 ms。常駐 SpinalHDL、Chisel 需 14.394、21.410 ms；重啟 CLI 時 XDL、Veryl 需 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
 
-### 面積較小，時序也較好嗎？
+<details>
+<summary>冷啟動、常駐程序首次請求與記憶體峰值</summary>
 
-在 iCE40 HX8K 上，[五路輪詢仲裁器](experiments/hdl_stream/README.md)只比對授權訊號。XDL 標準函式庫版占用的邏輯單元（LC）最少，SpinalHDL 版的內部路徑最短。
-
-| 五路仲裁器 | 正反器位元數 | LUT4 | LC | 最慢建立路徑（ns） |
+| HDL | 冷建置 (ms) | 首次請求 (ms) | 首次診斷 (ms) | 峰值 RSS (MiB) |
 | --- | ---: | ---: | ---: | ---: |
-| XDL [`std.stream.arbitrate`](stdlib/std/stream/arbitrate.xdl) | 5 | 28 | 33 | 10.539 |
-| [XDL 手寫版](experiments/stage94/xdl/arb.xdl) | 10 | 23 | 34 | 11.869 |
-| Chisel | 8 | 30 | 38 | 8.859 |
-| SpinalHDL | 7 | 41 | 46 | 8.320 |
-| Veryl | 10 | 33 | 43 | 11.680 |
+| XDL | 10.869 | 8.931 | 3.526 | 8.14 |
+| SpinalHDL | 2439.354 | 554.512 | 1198.863 | 182.26 |
+| Chisel | 2529.648 | 476.660 | 1238.122 | 168.23 |
+| Veryl | 16.052 | — | 7.889 | 24.08 |
 
-表中只統計同一時脈域內暫存器之間的建立時間，取三個佈局繞線種子中的最慢值。[雙時脈記錄器](docs/measurements/hdl-2026-12-30/dual-clock.json)的資料從 8 位元擴充為 16 位元時，四種實作都增加了 56 個正反器位元，XDL 版用完了 HX8K 的 8 個全域緩衝器。
+[冷建置與未定義變數診斷](docs/measurements/hdl-2026-12-30/edits.csv)各取 7 輪中位數，Scala 每輪重新編譯。冷建置和常駐程序首次請求均計時至驗證通過，首次請求只測一次。RSS 取[改參數產生 SV](docs/measurements/hdl-2026-12-30/warm.csv)時的常駐程序峰值，Veryl 只測 CLI。
 
-## 下一步
+</details>
 
-- **傳遞具型別的資料**：用 [`std.stream`](docs/stage-126.md) 串接仲裁、單槽、FIFO、管線和廣播。執行[九拍範例](examples/std/README.md#一条命令两个接收端)觀察兩個接收端各自確認。
-- **整合既有專案**：用[外部 RTL 比對](docs/stage-133.md)驗證既有 IP；用[暫存器表](docs/stage-131-regmap.md)同步產生 XDL、C/C++ 與 Rust 介面。
-- **處理二補數**：用 [`sint[W]`](docs/stage-104.md) 在乘積比較和連接埠之間保留符號。參考[位置讀取範例](examples/std/README.md#一个位置两路独立读取)，將同一個修正值分別交給兩個接收端。
-- **檢查接線與時序行為**：用[來源檢查](docs/stage-126-wiring.md)找出等寬訊號誤接，用[回應期限檢查](docs/stage-127.md)重播反例。
-- **修改電路**：參考[參數化加法器](examples/adder/next.xdl)、[時脈與重設](docs/clocking.md)、[記憶體與跨時脈域傳輸](docs/storage.md)。
-- **依型別計算位元寬度**：用[參數列常數、`const fn` 和 `$packed_width`](docs/compile-time.md)將[記錄補齊到整數個位元組](examples/compile_time/frame.xdl)。
-- **檢查介面與函式庫**：看[具名取樣資料](examples/sampling/typed/README.md)如何在編譯時找出行列誤接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核對公開簽章。
-- **傳送一組記錄**：用[分組收發與跨時脈佇列](examples/std/transport.xdl)傳送記錄；[雙時脈記錄器](docs/stage-137-recorder.md)展示欄位換序如何讓手寫的位元切片讀錯。
-- **建立專案**：用 [`xdl project`](docs/stage-131-project.md) 建置與測試。用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 指定[原語套件](docs/stage-133-packages.md)，不會自動從原始碼所在的目錄載入。
-- **用 Codex 寫電路**：呼叫 [`$xdl` 技能](.agents/skills/xdl/SKILL.md)，例如「`$xdl` 把 Blink 改成 5 Hz，先縮小參數驗證兩個完整週期，再產生輸入為 50 MHz 的 SystemVerilog」。技能附有[八組可執行範例](.agents/skills/xdl/assets/)。
-- **查詢目前版本的寫法**：執行 [`xdl explain sync`](docs/stage-157.md) 取得含預期結果的完整電路。參數可用 [`nat` 表示展開零次、`bool` 表示開關](docs/stage-158-params.md)。
-- **整合編輯器或 AI**：用 [`xdl editor edit` 或 LSP](docs/stage-162.md) 預覽跨檔案修改，透過 [`--session-v1`](docs/stage-159.md) 連續檢查草稿。
-- **排查錯誤**：用 [`assist --review --compact`](docs/stage-160.md) 查第一處差異，透過 [`trace`](docs/stage-161.md) 追查實際寫入，用 [`mutants`](docs/stage-163.md) 檢查現有測試會漏掉哪些錯誤。
-- **模擬**：[靜態連結 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [512 位元非同步 FIFO](experiments/stage143fifo/README.md) · [不需 Python 的工具鏈](docs/python-independence.md)。
-- **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [合併版冷啟動與暖機後的耗時](docs/stage-156.md#合并后实际等待) · [三類系統驗證](docs/stage-112-systems.md)。
+### 五路仲裁：面積與時序
 
-## 版本與使用範圍
+[XDL 標準函式庫版](experiments/hdl_stream/README.md)（std）比[手寫版](experiments/stage94/xdl/arb.xdl)（base）少用 1 個邏輯單元。比較三個繞線種子的最差值，SpinalHDL 的同時脈域建立路徑最短。
 
-新語法需要從目前原始碼建置的 `xdl`。[私有發行版 1.0.1](docs/1.0.1.md) 提供 Linux x86-64 靜態連結執行檔，沿用 [`exact_div` 和 `bits` 的舊寫法](examples/blink/next.xdl)，內附五個時脈週期的簡短測試。開發版的標準函式庫元件已改用小寫命名。升級時，請依照[移轉指南](docs/stage-103-delivery-upgrade.md)一併更新呼叫端、函式庫根目錄和鎖定檔。
+![五路仲裁：XDL 標準函式庫版 33 LC、10.539 ns，手寫版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
 
-XDL 專案自有的程式碼、文件和範例保留所有權利，僅供私有儲存庫的現有成員內部使用。詳見[使用範圍與第三方聲明](RIGHTS.md)。
+[完整報告與原始資料 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · XDL 1.0.1 開發版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
+
+## 繼續探索
+
+[等寬訊號誤接範例](experiments/hdl_history/README.md)：第 4 拍輸出才出錯，`xdl diff` 在第 2 拍就能找出狀態差異。用 [`xdl trace`](docs/stage-161.md) 追查寫入來源。
+
+[時脈與重設](docs/clocking.md) · [記憶體與跨時脈域](docs/storage.md) · [串流介面](stdlib/README.md#传递带类型的数据) · [多檔案專案](docs/stage-153.md)<br>
+[靜態連結 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [外部 RTL](docs/stage-133.md) · [編輯器](docs/stage-162.md) · [XDL 技能](.agents/skills/xdl/SKILL.md)
+
+---
+
+上例使用目前的原始碼。[私有版 1.0.1](docs/1.0.1.md) 使用[舊語法](examples/blink/next.xdl) · [移轉指南](docs/stage-103-delivery-upgrade.md)
+
+僅限私有儲存庫現有成員內部使用，保留所有權利。[使用範圍與第三方聲明](RIGHTS.md)
