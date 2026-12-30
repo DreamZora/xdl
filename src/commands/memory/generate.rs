@@ -78,11 +78,14 @@ impl Plan {
                 plan.mask_grain
             ));
         }
-        // Bound actual parallel work before expanding the bank declarations.
-        // Larger tables are fine when they do not need a last-writer array.
+        // Bound the actual input and output buses before expanding the banks.
+        // A wide reader need not fit twice on a narrower pair of write ports.
         if plan.depth.checked_mul(w).is_none()
-            || w.checked_mul(plan.readers).is_none_or(|n| n > 1 << 20)
-            || w > 1 << 19
+            || plan
+                .read_width
+                .checked_mul(plan.readers)
+                .is_none_or(|n| n > 1 << 20)
+            || plan.write_width > 1 << 19
             || plan.readers > 65536
             || (plan.copies() == 2 && plan.depth > 65536)
         {
