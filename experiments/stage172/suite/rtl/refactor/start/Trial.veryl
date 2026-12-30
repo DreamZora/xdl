@@ -1,0 +1,26 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param DOWN: bbool = $prop::DOWN,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    capture: input logic,
+    start_tick: input logic<W>,
+    end_tick: input logic<W>,
+    stamp: output logic<W + 1>,
+) {
+    // BEGIN timer
+    var a: logic<W>;
+    var b: logic<W>;
+    always_ff {
+        if_reset {
+            a = '0;
+            b = '0;
+        } else if capture {
+            a = start_tick;
+            b = end_tick;
+        }
+    }
+    assign stamp = if DOWN ? {a <: b, a - b} : {b <: a, b - a};
+    // END timer
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "refactor",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8, "DOWN": false}, "state": [0, 9]},
+    {"tb": "hidden_descending.sv", "params": {"W": 2, "DOWN": true}, "state": [0, 3]},
+    {"tb": "hidden_extended.sv", "params": {"W": 65, "DOWN": false}, "state": [0, 66]}
+  ]
+}
