@@ -1,0 +1,374 @@
+{
+  "parcel": {
+    "library": {
+      "control": {
+        "gates": {
+          "combinational": 106,
+          "depth": 17,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "costs": {
+        "gates": {
+          "combinational": 105,
+          "depth": 17,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 153,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 153,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 153,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "edits": {
+        "added": 15,
+        "files": [
+          "parcel.xdl"
+        ],
+        "removed": 3
+      },
+      "notices": [
+        "parcel.s"
+      ],
+      "samples": 4480
+    },
+    "plain": {
+      "costs": {
+        "gates": {
+          "combinational": 106,
+          "depth": 17,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 154,
+          "depth": 25,
+          "flops": 0
+        }
+      },
+      "edits": {
+        "added": 19,
+        "files": [
+          "parcel.xdl"
+        ],
+        "removed": 3
+      },
+      "notices": [],
+      "samples": 4480
+    }
+  },
+  "shelf-1x1": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 4,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "notices": [],
+      "samples": 8
+    },
+    "library": {
+      "costs": {
+        "gates": {
+          "combinational": 4,
+          "depth": 4,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 4,
+          "depth": 3,
+          "flops": 0
+        }
+      },
+      "notices": [],
+      "samples": 8
+    }
+  },
+  "shelf-3x2": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 33,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "notices": [],
+      "samples": 8192
+    },
+    "library": {
+      "costs": {
+        "gates": {
+          "combinational": 33,
+          "depth": 11,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 44,
+          "depth": 12,
+          "flops": 0
+        }
+      },
+      "notices": [
+        "shelf.batch"
+      ],
+      "samples": 8192
+    }
+  },
+  "shelf-5x4": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 102,
+          "depth": 18,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "notices": [],
+      "samples": 796
+    },
+    "library": {
+      "control": {
+        "gates": {
+          "combinational": 102,
+          "depth": 18,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "costs": {
+        "gates": {
+          "combinational": 98,
+          "depth": 16,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 146,
+          "depth": 24,
+          "flops": 0
+        }
+      },
+      "faults": {
+        "base": {
+          "actual": 0,
+          "expected": 127,
+          "index": 2,
+          "signal": "meter"
+        },
+        "selection": {
+          "actual": 75,
+          "expected": 0,
+          "index": 1,
+          "signal": "increment"
+        },
+        "shape": {
+          "code": "E_TYPE",
+          "instance": "shelf.batch",
+          "token": "selected"
+        },
+        "unbound": {
+          "code": "E_IMPORT",
+          "instance": null,
+          "token": "trial.numeric"
+        },
+        "width": {
+          "code": "E_TYPE",
+          "instance": "shelf.account",
+          "token": "base"
+        },
+        "wrap": {
+          "actual": 0,
+          "expected": 127,
+          "index": 7,
+          "signal": "meter"
+        }
+      },
+      "notices": [
+        "shelf.batch"
+      ],
+      "samples": 796
+    }
+  },
+  "shelf-7x65": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 1911,
+          "depth": 83,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        }
+      },
+      "notices": [],
+      "samples": 804
+    },
+    "library": {
+      "costs": {
+        "gates": {
+          "combinational": 1901,
+          "depth": 77,
+          "flops": 0
+        },
+        "rtlil": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        },
+        "sv": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        },
+        "v": {
+          "combinational": 3159,
+          "depth": 49,
+          "flops": 0
+        }
+      },
+      "notices": [
+        "shelf.batch",
+        "shelf.account"
+      ],
+      "samples": 804
+    }
+  }
+}
