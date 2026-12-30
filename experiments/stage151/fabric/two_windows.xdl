@@ -1,0 +1,141 @@
+import io.windows
+
+// AXI4-Lite ingress, local regmap targets. Both windows may transfer on one edge.
+module two_windows[END_A: pos = 4128, END_B: pos = 16416](
+    in clk: clock, in rst: bit,
+
+    in m0_awvalid: bit, out m0_awready: bit, in m0_awaddr: uint[32], in m0_awprot: uint[3],
+    in m0_wvalid: bit, out m0_wready: bit, in m0_wdata: uint[32], in m0_wstrb: uint[4],
+    out m0_bvalid: bit, in m0_bready: bit, out m0_bresp: uint[2],
+    in m0_arvalid: bit, out m0_arready: bit, in m0_araddr: uint[32], in m0_arprot: uint[3],
+    out m0_rvalid: bit, in m0_rready: bit, out m0_rdata: uint[32], out m0_rresp: uint[2],
+    out m0_violation: bit,
+
+    in m1_awvalid: bit, out m1_awready: bit, in m1_awaddr: uint[32], in m1_awprot: uint[3],
+    in m1_wvalid: bit, out m1_wready: bit, in m1_wdata: uint[32], in m1_wstrb: uint[4],
+    out m1_bvalid: bit, in m1_bready: bit, out m1_bresp: uint[2],
+    in m1_arvalid: bit, out m1_arready: bit, in m1_araddr: uint[32], in m1_arprot: uint[3],
+    out m1_rvalid: bit, in m1_rready: bit, out m1_rdata: uint[32], out m1_rresp: uint[2],
+    out m1_violation: bit,
+
+    in s0_ready: bit, in s0_version: uint[8],
+    in s0_pending: uint[12], in s0_errors: uint[8],
+    out s0_req: bit, out s0_wr: bit, out s0_addr: uint[32], out s0_prot: uint[3],
+    out s0_wdata: uint[32], out s0_wstrb: uint[4], out s0_owner: bit,
+    out s0_ack: bit, out s0_err: bit, out s0_rdata: uint[32],
+    out s0_q_gain: uint[12], out s0_q_pending: uint[12], out s0_q_errors: uint[8],
+
+    in s1_ready: bit, in s1_version: uint[8],
+    in s1_pending: uint[12], in s1_errors: uint[8],
+    out s1_req: bit, out s1_wr: bit, out s1_addr: uint[32], out s1_prot: uint[3],
+    out s1_wdata: uint[32], out s1_wstrb: uint[4], out s1_owner: bit,
+    out s1_ack: bit, out s1_err: bit, out s1_rdata: uint[32],
+    out s1_q_gain: uint[12], out s1_q_pending: uint[12], out s1_q_errors: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst port0 = windows.client[END_A = END_A, END_B = END_B](
+            clk = clk, rst = rst,
+            awvalid = m0_awvalid, awaddr = m0_awaddr, awprot = m0_awprot,
+            wvalid = m0_wvalid, wdata = m0_wdata, wstrb = m0_wstrb, bready = m0_bready,
+            arvalid = m0_arvalid, araddr = m0_araddr, arprot = m0_arprot, rready = m0_rready,
+            ack_a = mux0.done0, err_a = bank0.err, data_a = bank0.rdata,
+            ack_b = mux1.done0, err_b = bank1.err, data_b = bank1.rdata
+        )
+        inst port1 = windows.client[END_A = END_A, END_B = END_B](
+            clk = clk, rst = rst,
+            awvalid = m1_awvalid, awaddr = m1_awaddr, awprot = m1_awprot,
+            wvalid = m1_wvalid, wdata = m1_wdata, wstrb = m1_wstrb, bready = m1_bready,
+            arvalid = m1_arvalid, araddr = m1_araddr, arprot = m1_arprot, rready = m1_rready,
+            ack_a = mux0.done1, err_a = bank0.err, data_a = bank0.rdata,
+            ack_b = mux1.done1, err_b = bank1.err, data_b = bank1.rdata
+        )
+
+        inst mux0 = windows.select_port(
+            clk = clk, rst = rst,
+            request0 = port0.req_a, wr0 = port0.wr, addr0 = port0.addr,
+            data0 = port0.data, mask0 = port0.mask, prot0 = port0.prot,
+            request1 = port1.req_a, wr1 = port1.wr, addr1 = port1.addr,
+            data1 = port1.data, mask1 = port1.mask, prot1 = port1.prot,
+            ack = bank0.ack
+        )
+        inst bank0 = panel(
+            clk = clk, rst = rst, ready = s0_ready, req = mux0.req, wr = mux0.wr,
+            addr = mux0.addr & 31, wdata = mux0.data, wstrb = mux0.mask,
+            hw_version = s0_version, set_pending = s0_pending, set_errors = s0_errors
+        )
+
+        inst mux1 = windows.select_port(
+            clk = clk, rst = rst,
+            request0 = port0.req_b, wr0 = port0.wr, addr0 = port0.addr,
+            data0 = port0.data, mask0 = port0.mask, prot0 = port0.prot,
+            request1 = port1.req_b, wr1 = port1.wr, addr1 = port1.addr,
+            data1 = port1.data, mask1 = port1.mask, prot1 = port1.prot,
+            ack = bank1.ack
+        )
+        inst bank1 = panel(
+            clk = clk, rst = rst, ready = s1_ready, req = mux1.req, wr = mux1.wr,
+            addr = mux1.addr & 31, wdata = mux1.data, wstrb = mux1.mask,
+            hw_version = s1_version, set_pending = s1_pending, set_errors = s1_errors
+        )
+
+        inst guard0 = windows.ledger(
+            clk = clk, rst = rst,
+            issued_a = port0.issued_a, issued_b = port0.issued_b,
+            done_a = mux0.done0, done_b = mux1.done0
+        )
+
+        inst guard1 = windows.ledger(
+            clk = clk, rst = rst,
+            issued_a = port1.issued_a, issued_b = port1.issued_b,
+            done_a = mux0.done1, done_b = mux1.done1
+        )
+
+        drive m0_awready = port0.awready
+        drive m0_wready = port0.wready
+        drive m0_arready = port0.arready
+        drive m0_bvalid = port0.bvalid
+        drive m0_bresp = port0.bresp
+        drive m0_rvalid = port0.rvalid
+        drive m0_rdata = port0.rdata
+        drive m0_rresp = port0.rresp
+        drive m0_violation = guard0.violation
+
+        drive m1_awready = port1.awready
+        drive m1_wready = port1.wready
+        drive m1_arready = port1.arready
+        drive m1_bvalid = port1.bvalid
+        drive m1_bresp = port1.bresp
+        drive m1_rvalid = port1.rvalid
+        drive m1_rdata = port1.rdata
+        drive m1_rresp = port1.rresp
+        drive m1_violation = guard1.violation
+
+        drive s0_req = mux0.req
+        drive s0_wr = mux0.wr
+        drive s0_addr = mux0.addr
+        drive s0_prot = mux0.prot
+        drive s0_wdata = mux0.data
+        drive s0_wstrb = mux0.mask
+        drive s0_owner = mux0.owner
+        drive s0_ack = bank0.ack
+        drive s0_err = bank0.err
+        drive s0_rdata = bank0.rdata
+        drive s0_q_gain = bank0.q_gain
+        drive s0_q_pending = bank0.q_pending
+        drive s0_q_errors = bank0.q_errors
+
+        drive s1_req = mux1.req
+        drive s1_wr = mux1.wr
+        drive s1_addr = mux1.addr
+        drive s1_prot = mux1.prot
+        drive s1_wdata = mux1.data
+        drive s1_wstrb = mux1.mask
+        drive s1_owner = mux1.owner
+        drive s1_ack = bank1.ack
+        drive s1_err = bank1.err
+        drive s1_rdata = bank1.rdata
+        drive s1_q_gain = bank1.q_gain
+        drive s1_q_pending = bank1.q_pending
+        drive s1_q_errors = bank1.q_errors
+    }
+}

@@ -1,0 +1,82 @@
+import io.axi_lite
+
+// End addresses are exclusive, so page zero and the final page are both legal.
+module client[END_A: pos = 4128, END_B: pos = 16416,
+              const PAGE_A = END_A / 32 - 1, const PAGE_B = END_B / 32 - 1](
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awaddr: uint[32], in awprot: uint[3],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4],
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in araddr: uint[32], in arprot: uint[3],
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+
+    out req_a: bit, out req_b: bit, out wr: bit, out addr: uint[32],
+    out data: uint[32], out mask: uint[4], out prot: uint[3],
+    in ack_a: bit, in err_a: bit, in data_a: uint[32],
+    in ack_b: bit, in err_b: bit, in data_b: uint[32],
+    out issued_a: bit, out issued_b: bit
+) where END_A != END_B where END_A <= 4294967296 where END_B <= 4294967296 {
+    const IDLE = 0
+    const ACCESS = 1
+    const RESPONSE = 2
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[2] = IDLE
+        reg to_b: bit = 0
+        reg writing: bit = 0
+        reg address: uint[32] = 0
+        reg word: uint[32] = 0
+        reg strobe: uint[4] = 0
+        reg protection: uint[3] = 0
+        reg response: uint[2] = 0
+        reg result: uint[32] = 0
+
+        let offer = phase == RESPONSE
+        let issue = (phase == IDLE) & queue.pending
+        inst queue = axi_lite.inbox(
+            clk = clk, rst = rst, take = issue,
+            awvalid = awvalid, awaddr = awaddr, awprot = awprot,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
+            arvalid = arvalid, araddr = araddr, arprot = arprot, rready = rready,
+            return_read = offer & !writing, return_write = offer & writing,
+            code = response, value = result
+        )
+        let page = slice(queue.addr, 31, 5)
+        let a = page == PAGE_A
+        let b = page == PAGE_B
+        let miss = !(a | b)
+        let active = phase == ACCESS
+        let complete = active & (to_b ? ack_b : ack_a)
+        let rejected = to_b ? err_b : err_a
+        let reply = to_b ? data_b : data_a
+        let leave = offer & (writing ? bready : rready)
+
+        next phase = issue ? (miss ? RESPONSE : ACCESS) :
+                     complete ? RESPONSE : leave ? IDLE : phase
+        next to_b = issue ? b : to_b
+        next writing = issue ? queue.writing : writing
+        next address = issue ? queue.addr : address
+        next word = issue ? queue.data : word
+        next strobe = issue ? queue.mask : strobe
+        next protection = issue ? queue.prot : protection
+        next response = (issue & miss) ? 3 : complete ? (rejected ? 2 : 0) : response
+        next result = (issue & miss) ? 0 : complete ? (rejected ? 0 : reply) : result
+
+        drive awready = queue.awready
+        drive wready = queue.wready
+        drive arready = queue.arready
+        drive rvalid = queue.rvalid
+        drive rresp = queue.rresp
+        drive rdata = queue.rdata
+        drive bvalid = queue.bvalid
+        drive bresp = queue.bresp
+        drive issued_a = issue & a
+        drive issued_b = issue & b
+        drive req_a = active & !to_b
+        drive req_b = active & to_b
+        drive addr = address
+        drive wr = writing
+        drive data = word
+        drive mask = strobe
+        drive prot = protection
+    }
+}
