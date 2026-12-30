@@ -1,0 +1,30 @@
+// View both sides of a masked coefficient update and its independent calibration.
+module patch(
+    in clk: clock, in rst: bit, in update: bit, in take: bit,
+    in slot: uint[2], in addr: uint[2], in data: uint[257], in mask: uint[257],
+    out prior: uint[257], out refword: uint[512], out fresh: uint[257],
+    out tap: uint[257], out sampled: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[257] = 0
+        reg active: bit = 0
+
+        ram a: uint[257] depth 3 init COEFF
+        ram b: uint[257] depth 3 init COEFF
+        rom lut: uint[512] depth 3 init LEVEL
+
+        port before = read_old(a, addr, take)
+        port after = read_new(b, addr, take)
+        port level = read_now(lut, addr)
+
+        write a(slot, data, update, mask)
+        write b(slot, data, update, mask)
+        next saved = take ? after : saved
+        next active = take
+        drive prior = before
+        drive refword = level
+        drive fresh = after
+        drive tap = saved
+        drive sampled = active
+    }
+}

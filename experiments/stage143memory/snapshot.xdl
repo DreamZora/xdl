@@ -1,0 +1,19 @@
+// Slot ownership must prevent simultaneous reads and writes to the same address.
+module snapshot(
+    in wr: clock, in rst: reset, in rd: clock, in clear_n: reset,
+    in save: bit @producer, in slot: uint[2] @producer,
+    in item: uint[512] @producer, in mask: uint[512] @producer,
+    in fetch: bit @consumer, in addr: uint[2] @consumer,
+    out sample: uint[512] @consumer
+) {
+    domain producer = rising(wr) reset sync high(rst)
+    domain consumer = falling(rd) reset sync low(clear_n)
+    sync producer {
+        ram table: uint[512] depth 3
+        write table(slot, item, save, mask)
+    }
+    sync consumer {
+        port head = read_disjoint(table, addr, fetch)
+        drive sample = head
+    }
+}
