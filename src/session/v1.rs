@@ -483,7 +483,7 @@ enum Artifact {
 struct Success<'a> {
     artifacts: BTreeMap<String, Artifact>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    edit: Option<Value>,
+    edit: Option<Box<history::Report>>,
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     notices: &'a [xdl::ParameterNotice],
     ok: bool,
