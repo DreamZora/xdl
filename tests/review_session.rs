@@ -254,3 +254,112 @@ fn reject_malformed_or_mixed_protocols() {
         }
     });
 }
+
+#[test]
+fn intent_does_not_trust_labels_or_equate_a_local_success_with_a_full_review() {
+    let root = Path::new("experiments/stage164").canonicalize().unwrap();
+    let source = root.join("hold.xdl");
+    let query = json!({"version":1,"top":"hold.xdl","review":{"plan":"fix.json"}});
+    session(&root, |run| {
+        let mut req = query.clone();
+        req["review"]["baseline"] = run(&query)["snapshot"].take();
+        req["overlays"] =
+            json!({source.to_str().unwrap():fs::read_to_string(root.join("partial.xdl")).unwrap()});
+        let partial = run(&req);
+        let report = &partial["review"];
+        assert_eq!(partial["ok"], false, "{partial}");
+        assert_eq!(
+            report["tests"]["priority"]["diagnostic"]["event"]["actual"],
+            5
+        );
+        assert_eq!(
+            report["intent"]["evidence"]["stall"]["original"]["diagnostic"]["event"]["actual"],
+            9
+        );
+        assert_eq!(
+            report["intent"]["decisions"]["priority"]["run"],
+            "distinct_trace"
+        );
+        req["overlays"][source.to_str().unwrap()] =
+            json!(fs::read_to_string(root.join("fixed.xdl")).unwrap());
+        let fixed = run(&req);
+        let report = &fixed["review"];
+        assert_eq!(fixed["ok"], true, "{fixed}");
+        assert_eq!(report["selection"]["scope"], "focused");
+        assert_eq!(report["selection"]["deferred"], json!(["short"]));
+        assert_eq!(
+            report["intent"]["decisions"]["short"]["covered_by"],
+            "stall"
+        );
+        assert_eq!(
+            report["intent"]["evidence"]["stall"]["first_trigger"]["index"],
+            3
+        );
+        req["review"]["full"] = json!(true);
+        let full = run(&req);
+        assert_eq!(full["ok"], true);
+        assert_eq!(full["review"]["selection"]["scope"], "full");
+        assert_eq!(full["review"]["tests"]["short"]["checked"], 2);
+    });
+}
+
+#[test]
+fn independent_expectations_do_not_replace_a_fix_witness_or_refactor_comparison() {
+    let w = Work::copy(
+        "intent",
+        "experiments/stage164",
+        &["hold.xdl", "idle.jsonl"],
+    );
+    let top = w.0.join("hold.xdl");
+    let draft = fs::read_to_string(&top)
+        .unwrap()
+        .replace("take ? data : saved", "take ? data : 0");
+    let mut rows = fs::read_to_string(w.0.join("idle.jsonl")).unwrap();
+    // Only an unasserted row changes. A trusted old implementation must be
+    // compared on that row too when the request is an equivalent refactor.
+    rows.push_str("{\"inputs\":{\"rst\":0,\"flush\":0,\"take\":0,\"data\":0}}\n");
+    fs::write(w.0.join("all.jsonl"), rows).unwrap();
+    session(&w.0, |run| {
+        let mut compare = |intent: Value| {
+            let plan = json!({"intent":intent, "tests":[{"name":"idle","sim":"all.jsonl"}]});
+            fs::write(w.0.join("review.json"), plan.to_string()).unwrap();
+            let mut req = json!({"version":1,"top":"hold.xdl","review":{"plan":"review.json"}});
+            let base = run(&req);
+            if base["ok"] == false {
+                return base;
+            }
+            req["review"]["baseline"] = base["snapshot"].clone();
+            req["overlays"] = json!({top.to_str().unwrap():draft});
+            run(&req)
+        };
+        let r = compare(json!({"kind":"refactor"}));
+        assert_eq!(r["ok"], false);
+        assert_eq!(
+            r["review"]["intent"]["uncovered"][0]["first"],
+            json!({"sample":3,"phase":"after"})
+        );
+        let r = compare(json!({"kind":"fix","witness":"idle"}));
+        assert_eq!(
+            r["review"]["intent"]["uncovered"][0]["reason"],
+            "original_failure_not_reproduced"
+        );
+        let r = compare(
+            json!({"kind":"feature","witness":"idle","triggers":{"idle":{"inputs":{"take":1}}}}),
+        );
+        assert_eq!(r["ok"], true, "{r}");
+        let r = compare(
+            json!({"kind":"feature","witness":"idle","triggers":{"idle":{"inputs":{"take":0}}}}),
+        );
+        assert_eq!(
+            r["review"]["intent"]["uncovered"][0]["reason"],
+            "uncovered_trigger"
+        );
+        for intent in [
+            Value::Null,
+            json!({"kind":"feature"}),
+            json!({"kind":"fix","witness":"ghost"}),
+        ] {
+            assert_eq!(compare(intent)["diagnostic"]["code"], "E_ASSIST");
+        }
+    });
+}

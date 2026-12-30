@@ -2,6 +2,7 @@
 //! A draft only ever exists in a local Project; compare and check precisely
 //! that elaboration, without asking another process to reread sources.
 mod context;
+mod intent;
 
 use super::{digest, error, invalid, io_error, read_source, Config, Graph};
 use crate::commands::wiring;
@@ -19,6 +20,8 @@ use xdl::project::Build;
 #[serde(deny_unknown_fields)]
 struct Spec {
     tests: Vec<Case>,
+    #[serde(default, deserialize_with = "intent::parse")]
+    intent: Option<intent::Spec>,
     #[serde(default)]
     limits: BTreeMap<String, u64>,
     wiring: Option<String>,
@@ -53,6 +56,7 @@ pub(super) struct Stimulus {
 pub(super) type Stimuli = BTreeMap<PathBuf, Stimulus>;
 
 pub(super) struct Plan {
+    intent: Option<intent::Policy>,
     pub(super) stimuli: Stimuli,
     retained: usize,
     pub identity: Value,
@@ -130,7 +134,12 @@ impl Plan {
         } else {
             None
         };
+        let intent = spec
+            .intent
+            .map(|intent| intent.bind(base, &names, &spec.limits, &mut identity))
+            .transpose()?;
         Ok(Self {
+            intent,
             identity,
             stimuli,
             retained,
@@ -207,21 +216,28 @@ impl Plan {
             connections["unchecked_changes"] = json!(unchecked);
         }
 
+        let mut audit = self
+            .intent
+            .as_ref()
+            .map(|policy| policy.schedule(&self.tests, focus.as_ref(), &connections, cfg.full));
         let mut results = BTreeMap::new();
         let mut deferred = Vec::new();
         let mut selected = Vec::new();
         for test in &self.tests {
-            if !cfg.full
-                && !test.outputs.is_empty()
-                && focus
-                    .as_ref()
-                    .is_some_and(|pins| pins.is_disjoint(&test.outputs))
-            {
+            let skip = if let Some(audit) = &audit {
+                audit.deferred(&test.name)
+            } else {
+                !cfg.full && test.outside(focus.as_ref())
+            };
+            if skip {
                 deferred.push(&test.name);
             } else {
                 selected.push(&test.name);
                 let result = test.run(&next.build)?;
                 failed |= result["status"] != "passed";
+                if let Some(audit) = &mut audit {
+                    audit.check(test, &original.build, &next.build, &result)?;
+                }
                 results.insert(&test.name, result);
             }
         }
@@ -235,7 +251,8 @@ impl Plan {
         } else {
             "focused"
         };
-        Ok(json!({
+        failed |= audit.as_ref().is_some_and(|a| !a.gaps.is_empty());
+        let mut report = json!({
             "status":if failed {"rejected"} else {"checked"},
             "context":context,"overlays":changes,"diff":diff,
             "edit":{"rebuilt":next.build.rebuilt,"reused":next.build.reused},
@@ -243,7 +260,11 @@ impl Plan {
             "tests":results,"wiring":connections,
             "budget":{"basis":"logical_ir","limits":self.limits,"violations":violations},
             "draft":if failed {"discarded"} else {"preview"}
-        }))
+        });
+        if let Some(audit) = audit {
+            report["intent"] = audit.report();
+        }
+        Ok(report)
     }
 }
 
@@ -267,6 +288,10 @@ impl Write for LastRecord {
 }
 
 impl Test {
+    fn outside(&self, focus: Option<&BTreeSet<String>>) -> bool {
+        !self.outputs.is_empty() && focus.is_some_and(|pins| pins.is_disjoint(&self.outputs))
+    }
+
     fn run(&self, build: &Build) -> Result<Value, Value> {
         if self.text.lines().nth(100_000).is_some() {
             return Err(invalid(format!("{}: too many rows", self.name)));
