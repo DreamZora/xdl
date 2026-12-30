@@ -1,0 +1,16 @@
+{"inputs":{"clk":0,"rst":1,"re":3,"we":3,"ra":16,"wa":0,"data":0,"mask":15}}
+{"inputs":{"clk":1,"rst":1,"re":3,"we":3,"ra":16,"wa":0,"data":0,"mask":15},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":0,"we":3,"ra":16,"wa":0,"data":3053453477,"mask":9},"expect":{"grant":3,"collision":0,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":0,"we":3,"ra":16,"wa":0,"data":3053453477,"mask":9},"expect":{"grant":3,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":3,"ra":16,"wa":0,"data":3735900144,"mask":5},"expect":{"grant":0,"collision":1,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":3,"ra":16,"wa":0,"data":3735900144,"mask":5},"expect":{"grant":0,"collision":1,"q":46757}}
+{"inputs":{"clk":0,"rst":0,"re":2,"we":1,"ra":16,"wa":0,"data":20464,"mask":1},"expect":{"grant":1,"collision":0,"q":46757}}
+{"inputs":{"clk":1,"rst":0,"re":2,"we":1,"ra":16,"wa":0,"data":20464,"mask":1},"expect":{"grant":1,"collision":0,"q":46757}}
+{"inputs":{"clk":0,"rst":0,"re":1,"we":2,"ra":16,"wa":0,"data":3735879680,"mask":4},"expect":{"grant":2,"collision":0,"q":46757}}
+{"inputs":{"clk":1,"rst":0,"re":1,"we":2,"ra":16,"wa":0,"data":3735879680,"mask":4},"expect":{"grant":2,"collision":0,"q":46832}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":0,"ra":16,"wa":0,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":46832}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":0,"ra":16,"wa":0,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":46765}}
+{"inputs":{"clk":0,"rst":1,"re":3,"we":3,"ra":16,"wa":0,"data":0,"mask":15},"expect":{"grant":0,"collision":0,"q":46765}}
+{"inputs":{"clk":1,"rst":1,"re":3,"we":3,"ra":16,"wa":0,"data":0,"mask":15},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":0,"rst":0,"re":3,"we":0,"ra":16,"wa":0,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":0}}
+{"inputs":{"clk":1,"rst":0,"re":3,"we":0,"ra":16,"wa":0,"data":0,"mask":0},"expect":{"grant":0,"collision":0,"q":46765}}

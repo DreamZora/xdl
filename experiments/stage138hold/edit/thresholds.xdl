@@ -1,0 +1,41 @@
+module thresholds(
+    in clk: clock, in rst: bit @core,
+    in re: uint[2] @core, in we: uint[2] @core,
+    in ra: uint[8] @core, in wa: uint[8] @core,
+    in data: uint[24] @core, in mask: uint[2] @core,
+    out grant: uint[2] @core, out collision: bit @core, out q: uint[24] @core
+) {
+    domain core = rising(clk) reset none
+    sync core {
+        reg prefer_b: bit
+        reg valid: uint[2]
+        ram a: uint[12] depth 12
+        ram b: uint[12] depth 12
+
+        for i in 2 {
+            let row[i] = slice(wa, 4*i+3, 4*i)
+            let pending[i] = !rst & bit_at(we,i) & (row[i] <= 11) & bit_at(mask,i)
+        }
+        let take_b = pending[1] & (!pending[0] | prefer_b)
+        let take_a = pending[0] & !take_b
+        let accepted = take_a | take_b
+        let waddr = take_b ? row[1] : row[0]
+        let wdata = take_b ? slice(data,23,12) : slice(data,11,0)
+        for j in 2 {
+            let rd[j] = slice(ra,4*j+3,4*j)
+            let enable[j] = !rst & bit_at(re,j)
+        }
+
+        port first = read_old(a, rd[0], enable[0])
+        port second = read_old(b, rd[1], enable[1])
+        let x = bit_at(valid,0) ? first : 0
+        let y = bit_at(valid,1) ? second : 0
+        write a(waddr,wdata,accepted)
+        write b(waddr,wdata,accepted)
+        next prefer_b = rst ? 0 : (take_a ? 1 : (take_b ? 0 : prefer_b))
+        next valid = rst ? 0 : (valid | re)
+        drive grant = cat(take_b,take_a)
+        drive collision = pending[0] & pending[1] & (row[0] == row[1])
+        drive q = cat(y,x)
+    }
+}
