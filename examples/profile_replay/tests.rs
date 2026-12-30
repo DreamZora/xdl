@@ -4,6 +4,7 @@ use xdl::sim::Values;
 
 fn fixture(name: &str, width: u32) -> Case {
     Case {
+        images: Default::default(),
         sources: vec![format!(
             "{}/examples/{name}/next.xdl",
             env!("CARGO_MANIFEST_DIR")

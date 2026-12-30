@@ -13,6 +13,8 @@ pub(super) struct Case {
     pub(super) sources: Vec<String>,
     #[serde(deserialize_with = "pins")]
     pub(super) params: Values,
+    #[serde(default)]
+    pub(super) images: BTreeMap<String, String>,
 }
 
 #[derive(serde::Deserialize)]
@@ -199,10 +201,15 @@ pub(super) fn build_case(case: Case) -> Result<(Build, Instant, Instant), String
             return Err(format!("duplicate source {path}"));
         }
     }
+    let mut images = BTreeMap::new();
+    for (key, path) in case.images {
+        let text = fs::read_to_string(&path).map_err(|e| format!("{path} {e}"))?;
+        images.insert(key, text);
+    }
     let mut project = Project::default();
     let start = Instant::now();
     let build = project
-        .build(&sources, top, &case.params)
+        .build_with_images(&sources, top, &case.params, &[], &images)
         .map_err(|e| format!("{e:?}"))?;
     Ok((build, start, Instant::now()))
 }

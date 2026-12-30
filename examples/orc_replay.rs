@@ -194,6 +194,7 @@ mod tests {
 
     fn fixture(example: &str, width: u32) -> Case {
         Case {
+            images: Default::default(),
             sources: vec![format!(
                 "{}/examples/{example}/next.xdl",
                 env!("CARGO_MANIFEST_DIR")

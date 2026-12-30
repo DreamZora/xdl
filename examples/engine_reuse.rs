@@ -197,6 +197,7 @@ mod tests {
 
     fn counter() -> Case {
         Case {
+            images: Default::default(),
             sources: vec![format!(
                 "{}/examples/counter/next.xdl",
                 env!("CARGO_MANIFEST_DIR")

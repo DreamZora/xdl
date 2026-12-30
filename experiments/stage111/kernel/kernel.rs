@@ -6,10 +6,7 @@ mod common;
 use common::{build_case, check, decode, replay, Captures, Case, Vector};
 use serde_json::{json, Number};
 use std::{collections::BTreeMap, fs, time::Instant};
-use xdl::{
-    ir::Role,
-    sim::{EventInterpreter, Values},
-};
+use xdl::{ir::Role, sim::EventInterpreter};
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -72,18 +69,10 @@ fn main() -> Result<(), String> {
         params,
         events,
     } = serde_json::from_str(&read(input)?).map_err(|e| format!("{input}: {e}"))?;
-    let mut values = Values::new();
-    for (key, raw) in params {
-        let value = raw
-            .to_string()
-            .parse()
-            .map_err(|_| format!("bad parameter {key}"))?;
-        values.insert(key, value);
-    }
-    let (build, start, built) = build_case(Case {
-        sources,
-        params: values,
-    })?;
+    // Use the probe revision's decoder: old cases omit optional image bindings.
+    let spec = json!({"sources":sources, "params":params}).to_string();
+    let case: Case = serde_json::from_str(&spec).map_err(|e| format!("{input}: {e}"))?;
+    let (build, start, built) = build_case(case)?;
     let (plan, plan_ns) = timed(|| build.simulation_plan())?;
     let design = plan.design();
     let names: Vec<_> = design
