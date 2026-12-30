@@ -207,8 +207,12 @@ unsafe fn verify_entry(ctx: Handle, module: Handle) -> Result<(), String> {
 // optimization pipeline spends time on inlining and global analyses with
 // no internal callees. Keep scalar folding, loop-invariant motion and
 // common-load elimination, including for the paired value and X planes.
-const REPLAY_PASSES: &CStr = c"function-attrs,function(early-cse,instcombine,simplifycfg,\
-    loop-rotate,loop-mssa(licm),gvn,instcombine,simplifycfg)";
+// A single combine sweep need not reach a fixed point (e.g. masked
+// storage). LLVM's optional convergence assertion terminates the process
+// on such valid IR. Verify the module itself after the bounded sweeps.
+const REPLAY_PASSES: &CStr = c"function-attrs,function(early-cse,\
+    instcombine<no-verify-fixpoint>,simplifycfg,loop-rotate,loop-mssa(licm),\
+    gvn,instcombine<no-verify-fixpoint>,simplifycfg),verify";
 
 pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
     static INIT: Once = Once::new();
