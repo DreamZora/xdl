@@ -1,6 +1,6 @@
 //! Install only the declared, locked input closure. Keep the old closure
 //! beside the new one so a rollback switches sources and lock together.
-use super::{failure, invalid, locked, Result, FORMAT};
+use super::{failure, invalid, locked, Checked, Result, FORMAT};
 use crate::extensions::output::Staging;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -72,7 +72,7 @@ fn local(path: &Path, root: &Path) -> Result<PathBuf> {
 
 // Never enumerate or recursively copy the user's directory. Inputs are
 // paths reported by the native project resolver, not paths from the receipt.
-fn snapshot(root: &Path, manifest: &Path, events: bool, dest: &Path) -> Result<Value> {
+fn snapshot(root: &Path, manifest: &Path, events: bool, dest: &Path) -> Result<Checked> {
     let root = directory(root)?;
     let path = root.join(manifest);
     local(&path, &root)?;
@@ -80,7 +80,10 @@ fn snapshot(root: &Path, manifest: &Path, events: bool, dest: &Path) -> Result<V
     let base = path.parent().unwrap();
     let build = locked(&path, events)?;
     let mut files = BTreeSet::from([lock]);
-    for unit in build["inputs"].as_object().unwrap().values() {
+    for unit in build
+        .reports()
+        .flat_map(|report| report["inputs"].as_object().unwrap().values())
+    {
         for name in unit["sha256"].as_object().unwrap().keys() {
             files.insert(local(&base.join(name), &root)?);
         }
@@ -96,13 +99,17 @@ fn snapshot(root: &Path, manifest: &Path, events: bool, dest: &Path) -> Result<V
         fs::copy(root.join(file), copy).map_err(output)?;
     }
     let copy = locked(&dest.join(manifest), events)?;
-    for key in ["inputs", "lock", "units"] {
-        if copy[key] != build[key] {
-            return Err(failure(
-                "E_CHANGED",
-                format!("{key} changed when relocating {}", path.display()),
-            ));
-        }
+    if copy.configs.keys().ne(build.configs.keys())
+        || copy.reports().zip(build.reports()).any(|(copied, source)| {
+            ["inputs", "lock", "units"]
+                .iter()
+                .any(|&key| copied[key] != source[key])
+        })
+    {
+        return Err(failure(
+            "E_CHANGED",
+            format!("{} changed while relocating", path.display()),
+        ));
     }
     Ok(copy)
 }
@@ -221,26 +228,40 @@ pub(super) fn migrate(mut args: impl Iterator<Item = String>) -> Result<Value> {
     }
     let out = PathBuf::from(out.ok_or_else(|| invalid("expected --out DIR"))?);
     let stage = Staging::new(&out).map_err(output)?;
-    let mut before = snapshot(&old, &manifest, events, &stage.products.join("standby"))?;
-    let mut after = snapshot(&new, &manifest, events, &stage.products.join("active"))?;
-    compare(&before, &after)?;
-    if before["inputs"] == after["inputs"] {
+    let before = snapshot(&old, &manifest, events, &stage.products.join("standby"))?;
+    let after = snapshot(&new, &manifest, events, &stage.products.join("active"))?;
+    compare(&before.base, &after.base)?;
+    super::tasks::compare(&before.base, &after.base)?;
+    for (name, old) in &before.configs {
+        let new = after
+            .configs
+            .get(name)
+            .ok_or_else(|| incompatible(format!("missing configuration {name}")))?;
+        compare(old, new).map_err(|mut error| {
+            error["config"] = json!(name);
+            error
+        })?;
+    }
+    let previous_inputs = before.inventory();
+    let candidate_inputs = after.inventory();
+    if previous_inputs == candidate_inputs {
         return Err(incompatible("identical project inputs; no migration"));
     }
     let receipt = Receipt {
         format: "xdl-migration-v1".into(),
         manifest,
         events,
-        previous_inputs: before["inputs"].take(),
-        candidate_inputs: after["inputs"].take(),
+        previous_inputs,
+        candidate_inputs,
     };
     let record = serde_json::to_vec_pretty(&receipt).map_err(output)?;
     fs::write(stage.products.join("migration.json"), record).map_err(output)?;
     stage.publish().map_err(output)?;
-    Ok(
-        json!({"format":FORMAT,"status":"migrated","manifest":out.join("active").join(receipt.manifest),
-        "module":root(&after)["top"],"previous_tests":root(&before)["traces"],"candidate_tests":root(&after)["traces"]}),
-    )
+    Ok(json!({
+        "format":FORMAT, "status":"migrated", "manifest":out.join("active").join(receipt.manifest),
+        "module":root(&after.base)["top"], "configs":after.configs.keys().collect::<Vec<_>>(),
+        "previous_tests":root(&before.base)["traces"], "candidate_tests":root(&after.base)["traces"]
+    }))
 }
 
 #[cfg(target_os = "linux")]
@@ -263,10 +284,11 @@ pub(super) fn rollback(out: &Path) -> Result<Value> {
     local(&path, &standby)?;
     local(&path.with_extension("lock"), &standby)?;
     let checked = locked(&path, receipt.events)?;
-    if checked["inputs"] != receipt.previous_inputs {
+    let inputs = checked.inventory();
+    if inputs != receipt.previous_inputs {
         return Err(failure(
             "E_CHANGED",
-            if checked["inputs"] == receipt.candidate_inputs {
+            if inputs == receipt.candidate_inputs {
                 "standby is the candidate, not the previous revision"
             } else {
                 "previous inputs changed"
@@ -275,8 +297,9 @@ pub(super) fn rollback(out: &Path) -> Result<Value> {
     }
     // A broken candidate must not prevent recovery. Keep it intact in standby.
     renameat_with(CWD, &active, CWD, &standby, RenameFlags::EXCHANGE).map_err(output)?;
-    Ok(
-        json!({"format":FORMAT,"status":"rolled_back","manifest":active.join(receipt.manifest),
-        "module":root(&checked)["top"],"traces":root(&checked)["traces"]}),
-    )
+    Ok(json!({
+        "format":FORMAT, "status":"rolled_back", "manifest":active.join(receipt.manifest),
+        "module":root(&checked.base)["top"], "traces":root(&checked.base)["traces"],
+        "configs":checked.configs.keys().collect::<Vec<_>>()
+    }))
 }
