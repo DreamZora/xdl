@@ -64,8 +64,8 @@ fn reset_name(domain: &Domain) -> String {
 }
 
 #[derive(Default)]
-struct Bindings {
-    domains: BTreeMap<String, String>,
+pub(super) struct Bindings {
+    pub(super) domains: BTreeMap<String, String>,
     controls: BTreeMap<String, String>,
 }
 
@@ -203,7 +203,7 @@ impl Builder {
     // Data ownership comes from the connected domain of each formal pin,
     // never from the spelling of a domain or declaration order. A single
     // clocked child still has to match the surrounding sync block.
-    fn controls(&self, child: &Design, call: &Call) -> Result<Bindings> {
+    fn controls(&self, child: &Design, call: &Call, owner: Option<&str>) -> Result<Bindings> {
         // A root asynchronous input may feed its local synchronizer.
         // No raw input may cross a module boundary.
         if child
@@ -267,7 +267,7 @@ impl Builder {
                         && if explicit {
                             direct(clock) == Some(&parent.clock)
                         } else {
-                            self.owner.as_ref() == Some(*key)
+                            owner == Some(key.as_str())
                         }
                 })
                 .peekable();
@@ -325,12 +325,7 @@ impl Builder {
                 binding.controls.insert(formal.clone(), actual.clone());
             }
         }
-        if explicit
-            && !binding
-                .domains
-                .values()
-                .any(|k| Some(k) == self.owner.as_ref())
-        {
+        if explicit && !binding.domains.values().any(|k| Some(k.as_str()) == owner) {
             return Err(Error::new(
                 call.name.at,
                 "E_DOMAIN",
@@ -340,6 +335,36 @@ impl Builder {
         Ok(binding)
     }
 
+    // Resolve multiclock sites once, before lowering connect. Group links can
+    // add data arguments, but never affect a clock or reset binding.
+    pub(crate) fn bind_domains(
+        &mut self,
+        module: &Module,
+        path: &str,
+        children: &BTreeMap<String, (&str, &Design)>,
+    ) -> Result<()> {
+        if !children.values().any(|(_, d)| d.domains.len() > 1) {
+            return Ok(());
+        }
+        for block in &module.blocks {
+            for item in &block.bindings {
+                let Binding::Instance(call) = item else {
+                    continue;
+                };
+                let name = &call.name.text;
+                let child = children[name].1;
+                if child.domains.len() > 1 {
+                    let owner = block.domain.as_ref().map(|d| d.text.as_str());
+                    let bindings = self
+                        .controls(child, call, owner)
+                        .map_err(|e| e.in_instance(&format!("{path}.{name}"), &child.parameters))?;
+                    self.multi.insert(name.clone(), bindings);
+                }
+            }
+        }
+        Ok(())
+    }
+
     // All child outputs are visible before checking any call's arguments.
     // This permits, e.g., ready flowing from a later consumer into a FIFO
     // whose valid flows in the opposite direction. Pin-level cycle checks
@@ -347,7 +372,6 @@ impl Builder {
     pub(super) fn prepare_instances(
         &mut self,
         module: &Module,
-        path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
     ) -> Result<()> {
         for block in &module.blocks {
@@ -361,20 +385,14 @@ impl Builder {
                 };
                 self.owner = owner.clone();
                 self.declare(&call.name)?;
-                let multi = if child.domains.len() > 1 {
-                    Some(self.controls(child, call).map_err(|e| {
-                        e.in_instance(&format!("{path}.{}", call.name.text), &child.parameters)
-                    })?)
-                } else {
-                    None
-                };
                 for out in &child.signals {
                     if matches!(out.role, Role::Output { .. }) {
                         let name = Name {
                             text: format!("{}.{}", call.name.text, out.name),
                             at: call.name.at,
                         };
-                        if let Some(binding) = &multi {
+                        if child.domains.len() > 1 {
+                            let binding = &self.multi[&call.name.text];
                             self.owner = out.domain.as_ref().map(|k| binding.domains[k].clone());
                         }
                         #[cfg(feature = "named-data")]
@@ -405,7 +423,11 @@ impl Builder {
     ) -> Result<()> {
         let name = &call.name.text;
         let at = call.name.at;
-        let Bindings { controls, domains } = self.controls(child, call)?;
+        let Bindings { controls, domains } = if child.domains.len() > 1 {
+            self.multi.remove(name).expect("bound multiclock instance")
+        } else {
+            self.controls(child, call, self.owner.as_deref())?
+        };
         let mut ports: BTreeMap<_, _> = child
             .signals
             .iter()

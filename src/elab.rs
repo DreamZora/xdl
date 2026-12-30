@@ -95,6 +95,7 @@ pub(crate) struct Builder {
     index: BTreeMap<String, usize>,
     let_domains: BTreeMap<String, String>,
     owner: Option<String>,
+    multi: BTreeMap<String, instances::Bindings>,
     #[cfg(feature = "pure-functions")]
     functions: functions::Functions,
     // No unassigned output or register may leave elaboration.
@@ -219,6 +220,7 @@ impl Builder {
             let_domains: BTreeMap::new(),
             pending: BTreeSet::new(),
             owner: None,
+            multi: BTreeMap::new(),
             #[cfg(feature = "pure-functions")]
             functions: Default::default(),
         };
@@ -554,7 +556,7 @@ impl Builder {
             }
         }
         if !children.is_empty() {
-            self.prepare_instances(m, path, children)?;
+            self.prepare_instances(m, children)?;
         }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());

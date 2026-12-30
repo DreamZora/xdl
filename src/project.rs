@@ -1049,22 +1049,18 @@ impl Walk<'_> {
         #[cfg(not(feature = "static-generate"))]
         let expanded: Option<Box<Module>> = None;
         let m = expanded.as_deref().unwrap_or(m);
-        let builder = frame.builder;
+        let mut builder = frame.builder;
         #[cfg(feature = "named-data")]
-        let builder = {
-            let mut builder = builder;
-            if frame.type_arguments.is_some() {
-                for item in m.blocks.iter().flat_map(|b| &b.bindings) {
-                    if let Binding::Instance(call) = item {
-                        let child = &self.next.definitions[&frame.children[&call.name.text]];
-                        if !child.port_templates.is_empty() {
-                            builder.forward_payloads(call, &child.port_templates);
-                        }
+        if frame.type_arguments.is_some() {
+            for item in m.blocks.iter().flat_map(|b| &b.bindings) {
+                if let Binding::Instance(call) = item {
+                    let child = &self.next.definitions[&frame.children[&call.name.text]];
+                    if !child.port_templates.is_empty() {
+                        builder.forward_payloads(call, &child.port_templates);
                     }
                 }
             }
-            builder
-        };
+        }
         let children = frame
             .children
             .iter()
@@ -1075,6 +1071,7 @@ impl Walk<'_> {
                 )
             })
             .collect();
+        builder.bind_domains(m, &frame.path, &children)?;
         #[cfg(feature = "interfaces")]
         let connected = builder
             .connect(m, &children)
