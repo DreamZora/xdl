@@ -1,0 +1,18 @@
+// A completion is a pulse after a natural expiry, never after a cancel or reload.
+module indicator[W: pos = 5](
+    in clk: clock, in rst_n: reset,
+    in tick: bit @field, in trip: bit @field, in load: bit @field,
+    in span: uint[W] @field, out warning: bit @field, out done: bit @field
+) {
+    domain field = falling(clk) reset async_sync low(rst_n)
+    sync field {
+        reg mirror: uint[W] = 0
+        reg finished: bit = 0
+        let last_tick = mirror == 1
+        let count = tick & (mirror != 0)
+        next mirror = trip ? 0 : load ? span : count ? mirror -% 1 : mirror
+        next finished = !trip & !load & tick & last_tick
+        drive warning = last_tick
+        drive done = finished
+    }
+}
