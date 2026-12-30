@@ -25,3 +25,13 @@ set -- "$d/window.xdl" --lib "$w/regs/panel.xdl" --lib "$b/bus/apb_panel.xdl" \
 "$x" "$@" --sim "$d/short.jsonl"
 "$x" "$@" --emit sv
 ```
+
+## 独立复测
+
+从仓库根运行以下命令，`jit` 为[带 LLVM ORC 的构建](../../../docs/stage-7d3.md#使用)。宿主需要 Linux、Python 3.10+、bubblewrap、ldd、readelf、Yosys、Icarus 与 vvp。用 `--simulation-only` 可省略宿主综合与外部回放。操作本身在无 Python、仓库和网络的临时隔离区内执行。
+
+```sh
+python3 -m experiments.stage151.bridge "$x" --jit "$jit"
+```
+
+按[完整记录](results.json)核对两组地址表及故障，见[时序与成本](../../../docs/stage-151-bridge.md)。要单独检查[桥接监测器](lib/io/monitor.xdl)，把只含 `inputs` 的激励交给上述原生命令，将 `--sim "$d/short.jsonl"` 换成 `--verify --sim FILE`；短例未覆盖错误场景，不能用于全部覆盖项验收。
