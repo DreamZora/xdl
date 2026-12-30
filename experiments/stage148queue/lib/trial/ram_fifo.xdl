@@ -1,0 +1,39 @@
+// Prefetch the next head on every edge. The prefetched word counts toward D.
+// EMPTY=2 bypasses an empty queue. FULL=1 allows full replacement.
+module ram_fifo[T: type, D: pos = 16, EMPTY: pos = 1, FULL: pos = 1](
+    in clk: clock, in rst: bit, sink src: Link, source dst: Link,
+    out used: uint[$uint_bits(D)]
+) where EMPTY <= 2 where FULL <= 2 {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg count: uint[$uint_bits(D)] = 0
+        reg head: uint[$uint_bits(D - 1)] = 0
+        reg tail: uint[$uint_bits(D - 1)] = 0
+        ram cells: T depth D
+        let stored = count != 0
+        if FULL == 1 {
+            let ready = (count != D) | dst.ready
+        } else {
+            let ready = count != D
+        }
+        if EMPTY == 2 {
+            let forward = !stored & src.valid
+            let empty_data = src.valid ? src.data : T.zero
+        } else {
+            let forward: bit = 0
+            let empty_data = T.zero
+        }
+        let pop = stored & dst.ready
+        let push = src.valid & ready & !(forward & dst.ready)
+        let next_head = pop ? (head == D - 1 ? 0 : head +% 1) : head
+        port front = read_new(cells, next_head, 1)
+        write cells(tail, src.data, push)
+        next head = next_head
+        next tail = push ? (tail == D - 1 ? 0 : tail +% 1) : tail
+        next count = (push & !pop) ? count +% 1 : ((pop & !push) ? count -% 1 : count)
+        drive src.ready = ready
+        drive dst.valid = stored | forward
+        drive dst.data = stored ? front : empty_data
+        drive used = count
+    }
+}

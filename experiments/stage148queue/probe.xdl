@@ -1,0 +1,17 @@
+import trial.queue
+module probe[W: pos = 8, D: pos = 3, MODE: pos = 3,
+             EMPTY: pos = 1, FULL: pos = 1](
+    in clk: clock, in rst: bit, sink src: Link, source dst: Link,
+    out used: uint[$uint_bits(D)]
+) {
+    interface Link { out data: sint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst gate = queue.cut[T = sint[W], MODE = MODE](clk = clk, rst = rst)
+        inst queueing = queue.ram_fifo[T = sint[W], D = D, EMPTY = EMPTY,
+            FULL = FULL](clk = clk, rst = rst)
+        connect src -> gate.src
+        connect gate.dst -> queueing.src
+        connect queueing.dst -> dst
+        drive used = queueing.used
+    }
+}

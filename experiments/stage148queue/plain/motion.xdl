@@ -1,0 +1,24 @@
+import std.flow
+import std.queues
+
+module motion(
+    in clk: clock, in rst: bit, sink src: Sample, source dst: Sample,
+    out used: uint[2], out position: sint[8]
+) {
+    interface Sample { out data: sint[8], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg total: sint[8] = 0
+        inst gate = flow.cut_ready[W = 8](clk = clk, rst = rst, valid_in = src.valid,
+            data_in = as_uint(src.data), ready_out = line.ready_in)
+        inst line = queues.sync_fifo[W = 8, D = 3](clk = clk, rst = rst,
+            valid_in = gate.valid_out, data_in = gate.data_out, ready_out = dst.ready)
+        let delta = as_sint(line.data_out)
+        let step_now = line.valid_out & dst.ready
+        next total = step_now ? total +% delta : total
+        drive src.ready = gate.ready_in
+        drive dst.data = delta
+        drive dst.valid = line.valid_out
+        drive used = line.used
+        drive position = total
+    }
+}
