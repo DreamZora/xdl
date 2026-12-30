@@ -15,9 +15,11 @@ x=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
 
 ```sh
 python3 -m experiments.stage143compute "$x" --jit
+python3 -m experiments.stage143compute.distance "$x"
 python3 -m experiments.stage143compute "$x" --hardware
 ```
 
 - 不带选项只检查解释器。加 `--jit` 还要求 ORC 全部通过；若要复现旧问题，改用第 142 阶段的 ORC 程序和 `--baseline`，要求两个 ORC 模式均实际返回原位宽诊断。
 - 主机先生成[独立整数预期](arithmetic.py)。两类引擎分别按隐式采样和显式事件检查 V1 请求，按行核对结果、首错、错误前缀和计划复用。每个成功的配置打印一条 JSON。
+- [移距越界](distance.py)另将距离端口拓宽至数据字宽，显式要求两个引擎都检查移距的最高位，不能只取低位。
 - `--hardware` 可和 `--jit` 同用。它会读取实际导出的 Verilog、SystemVerilog、字级 RTLIL 和门级 RTLIL；各档综合范围见[验收报告](../../docs/stage-143-compute.md)。原始预登记见[判据](plan.md)。
