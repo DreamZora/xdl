@@ -95,9 +95,9 @@ def vectors(rgb, parallel):
     full = (mask_bits, mask_bits)
     cycle(rst=1, masks=full)
     if rgb:
-        cycle(wa=(0, 1), data=(0x12, 0x34), masks=full, re=0)
-        cycle(wa=(2, 3), data=(0x56, 0x78), masks=full, re=0)
-        cycle(ra=(0, 0), wa=(0, 2), data=(0xAB, 0xCD), masks=full)
+        transfer((0, 0), (0, 1), data=(0x12, 0x34), masks=full, re=0)
+        transfer((0, 0), (2, 3), data=(0x56, 0x78), masks=full, re=0)
+        transfer((0, 0), (0, 2), data=(0xAB, 0xCD), masks=full)
         transfer((0, 0), (2, 2), (0x55, 0x66), full, re=2)
     else:
         transfer((0, 0), (0, 1), (0x123, 0x456), full, re=0)
