@@ -46,7 +46,12 @@ def check(run, root, project, case, engine):
     if case == "capture":
         # On the third sample the old coarse bits are unknown BEFORE
         # the falling edge writes them. The good trace masks them.
-        queries += [request(case, engine, "trouble.jsonl"), demo_request]
+        trouble = list(map(json.loads, (root / "trouble.jsonl").read_bytes().splitlines()))
+        # A prior comparison failure must also win over a later hardware fault.
+        trouble[1]["expect"]["reading"] = 1
+        (root / "earlier").write_bytes(lines(trouble))
+        queries += [request(case, engine, "trouble.jsonl"), demo_request,
+                    request(case, engine, "earlier"), demo_request]
     else:
         # A stale JIT plan would continue producing the correct new shade.
         mutant = (root / "palette.xdl").read_text().replace("read_new", "read_old")
@@ -70,6 +75,12 @@ def check(run, root, project, case, engine):
                 and d["secondary"]["line"] == 3 and replies[3]["trace"] == observations(demo[:2]),
                 (case, engine, d))
         require(replies[4] == success(case, engine, demo, True), (case, engine, "unknown recovery"))
+        earlier = dict(kind="sample", index=2, phase="after", signal="reading",
+                       inputs=demo[1]["inputs"], actual=0, expected=1)
+        first = replies[5]["diagnostic"]
+        require(replies[5]["ok"] is False and first["code"] == "E_MISMATCH" and first["event"] == earlier
+                and replies[5]["trace"] == observations(demo[:1]), (case, engine, first))
+        require(replies[6] == replies[4], (case, engine, "prior mismatch recovery"))
     else:
         diff = dict(kind="sample", index=2, phase="after", signal="preview", inputs=demo[1]["inputs"],
                     actual=1, expected=2)
