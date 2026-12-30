@@ -24,7 +24,7 @@ def workloads():
         yield f'short{width}', source, params, 'sim', list(mac(width, 'sim'))[:8]
 
 
-def paired(root, name, exe, jobs, alternate):
+def paired(root, name, exe, jobs, alternate, all_pages):
     # The first request is cold. The next two execute on the same plan,
     # one with identical file contents and one forcing fresh decoding.
     path = root / (name + '.jsonl')
@@ -35,7 +35,8 @@ def paired(root, name, exe, jobs, alternate):
         for phase in ('first', *order):
             if phase == 'miss':
                 # Change the bytes, not the data or the supplied path.
-                path.write_bytes(b' ' + text)
+                replacement = b''.join(b' ' + line for line in text.splitlines(keepends=True)) if all_pages else b' ' + text
+                path.write_bytes(replacement)
             data, expected = jobs['orc', 'first' if phase == 'first' else 'hot']
             actual, stats = exchange(proc, data, False)
             require(actual == expected, (name, phase, actual[:200]))
@@ -47,7 +48,7 @@ def paired(root, name, exe, jobs, alternate):
     return times
 
 
-def collect(root, old, new, cpus):
+def collect(root, old, new, cpus, all_pages):
     trials = {name: fixtures(root, name, *spec) for name, *spec in workloads()}
     for arm, exe in [('a', old), ('b', new), ('r', old)]:
         copy(exe, root / arm)
@@ -58,9 +59,9 @@ def collect(root, old, new, cpus):
             for name in trials if index % 2 else reversed(trials):
                 for arm in schedules[(window + index) % len(schedules)]:
                     swap = bool((index + window) % 2)
-                    times = paired(root, name, root / arm, trials[name], swap)
+                    times = paired(root, name, root / arm, trials[name], swap, all_pages)
                     yield dict(cpu=cpu, trial=index+1, name=name, build=arm,
-                               miss_first=int(swap), **times)
+                               miss_first=int(swap), all_pages=int(all_pages), **times)
 
 
 def report(records):
@@ -77,18 +78,21 @@ def report(records):
                 unit = 1 if key == 'peak_kib' else 1e6
                 print(key, *(f'{median(v)/unit:.4f}' for v in (a, b, r)),
                       f'{100*(change-1):+.2f} {100*(noise-1):+.2f}')
+                if key != 'peak_kib':
+                    print(key, 'P95', *(f'{max(v)/unit:.4f}' for v in (a, b, r)))
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out', type=Path)
     p.add_argument('--run', nargs=2, type=Path, metavar=('OLD', 'NEW'))
+    p.add_argument('--all-pages', action='store_true', help='change every row instead of the first')
     args = p.parse_args()
     if args.run:
         cpus = sorted(os.sched_getaffinity(0))
         require(len(cpus) == 2, 'use taskset -c with two separate physical cores')
         with TemporaryDirectory() as tmp:
-            records = list(collect(Path(tmp), *args.run, cpus))
+            records = list(collect(Path(tmp), *args.run, cpus, args.all_pages))
         with args.out.open('x') as fp:
             writer = csv.DictWriter(fp, list(records[0]), lineterminator='\n')
             writer.writeheader()

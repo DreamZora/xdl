@@ -24,3 +24,21 @@ python3 -m experiments.stage147jit.measure target/stimuli.csv
 后两条测量与汇总命令使用[相同的公开负载](../stage147compile/README.md)。另加同一乘加器的 8 拍短序列和 2,048 个显式事件。每轮载入相同文件，接着两次热请求：一份与上次完全相同（hit），另一份只在首行前增加空格（miss），每轮交换先后。所有输出字节、引擎、检查计数与计划复用状态均以独立预期验收，不用 DUT 输出生成下一次期望。CSV 中 `a` 和 `r` 为两份独立的旧程序，`b` 为新程序；时间为 ns，峰值为进程第三次请求后的 KiB。
 
 [首版逐轮结果](maps.csv)对应 `1c6d362b`。虽复用时更快，逐行保留完整端口映射使输入改变后的热请求变慢。两窗 1,024 拍窄乘加较两份旧程序的配对基线慢 86.23%、62.62%，2,048 个显式事件慢 62.60%、81.48%。窄乘加进程高水位中位数也从约 42 MiB 上升到 44 MiB。因此改用按列名顺序记录的数据，移除反复持有的端口名和逐行映射。
+
+## 局部改动与全量更换
+
+修订 `d7f58aa8` 只保存一套端口名及连续数字，但任一行改动都会重建整份缓存。[两窗实测](packed.csv)中双钟案例只改文件第一行，热请求配对耗时仍增加 15.2% / 17.6%。修订 `13b5fe0d` 改为逐页核对，通过首个变化点后，未改的输入页继续复用，运行状态由这次仿真决定。每次成功才发布替换后的页；发生错误或只交付正确前缀时，不会把错误数据当作下一次基线。
+
+前面命令中的 `miss` 改的是首行，不改变测试值。若要验证所有页均失效，在 `measure` 命令末尾增加 `--all-pages`，为每行增加前导空格并换用空白输出路径。每个变体各自重新执行完整输入，不能把完全更新与完全命中相加。实际包含数值变化和错误的复测见上面的隔离命令。
+
+比较新进程、两次 V1 请求与显式打包、内核、转换的各自耗时，使用[同一套探针](../stage147compile/README.md)。`--builds` 的两个目录分别取旧版与当前源码对应的静态构建产物。不要将前一阶段的入口当成当前程序。
+
+```sh
+python3 -m experiments.stage147compile experiments/stage147jit/combined.csv
+python3 -m experiments.stage147jit.measure experiments/stage147jit/local.csv
+python3 -m experiments.stage147jit.measure experiments/stage147jit/replaced.csv
+```
+
+`combined.csv`、`local.csv`、`replaced.csv` 的候选为 `81d47839`，基线为 `3f2e46a8`，其中 `replaced.csv` 加 `--all-pages`。`isolated.csv` 仅把这份全量更换对照的基线换为已采用新 LLVM 编译策略、未缓存输入的 `89380e3a`。较早的 `maps.csv` 和 `packed.csv` 只测首行空格，表中无 `all_pages` 列。每窗 12 轮，P95 取第 12 小值。
+
+见[完整比较与适用范围](../../docs/stage-147-jit.md)。
