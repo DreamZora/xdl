@@ -29,7 +29,7 @@ target/release/xdl examples/std/quota.xdl --library-root stdlib --sim examples/s
 
 ## 在两个时钟之间按组传递记录
 
-[双钟通路](transport.xdl)用 `gather` 每两条记录组成一个数组，用 `crossing` 把整组送进异步 FIFO，再用 `scatter` 逐条交付。两端时钟都要显式驱动。按各自上升沿**之前**的 `valid & ready` 计算交付。
+[双钟通路](transport.xdl)用 `gather` 每两条记录组成一个数组，用 `crossing` 把整组送进异步 FIFO，再用 `scatter` 逐条交付。`path` 在发送块例化，但其输出属于接收域，所以把 `connect path.dst -> split.src` 写在 `sync rx`。仿真时显式驱动两端时钟。按各自上升沿**之前**的 `valid & ready` 计算交付。
 
 ```sh
 target/release/xdl examples/std/transport.xdl --library-root stdlib --events examples/std/transport.jsonl
