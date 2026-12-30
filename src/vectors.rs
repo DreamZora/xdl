@@ -43,6 +43,7 @@ impl Pin for Option<BigUint> {
     }
 }
 
+#[derive(Default)]
 pub(crate) struct Pins<T = BigUint>(pub(crate) BTreeMap<String, T>);
 
 // Reading into a generic JSON map would silently discard duplicate keys.
@@ -97,7 +98,7 @@ impl<'de, T: Pin> Deserialize<'de> for Pins<T> {
     }
 }
 
-#[derive(serde::Deserialize)]
+#[derive(Default, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Row {
     pub(crate) inputs: Pins,
@@ -107,7 +108,7 @@ pub(crate) struct Row {
     pub(crate) expect: Option<Pins>,
 }
 
-#[derive(serde::Deserialize)]
+#[derive(Default, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Event {
     pub(crate) inputs: Pins,

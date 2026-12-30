@@ -2,13 +2,15 @@
 //! a path, file metadata or a generation number. Only decoded inputs and
 //! user expectations survive; every new request gets a fresh runner.
 use super::*;
+mod packed;
+pub(super) use packed::Rows;
 
 #[derive(Default)]
 pub(crate) struct ReplayCache {
     pub(super) reused: bool,
     #[cfg(feature = "llvm-orc")]
-    pub(super) samples: Option<(Box<str>, Vec<jit::Chunk>)>,
-    events: Option<(Box<str>, Vec<Event>)>,
+    pub(super) samples: Option<(Box<str>, jit::Batches)>,
+    events: Option<(Box<str>, Rows<Event>)>,
 }
 
 impl ReplayCache {
@@ -91,18 +93,20 @@ pub(crate) fn orc_snapshot(
         .as_ref()
         .is_some_and(|(old, _)| old.as_ref() == text);
     if cache.reused() {
-        for row in &cache.events.as_ref().unwrap().1 {
-            step(row, out)?;
+        let rows = &mut cache.events.as_mut().unwrap().1;
+        let mut cursor = 0;
+        while cursor < rows.len() {
+            step(rows.next(&mut cursor), out)?;
         }
         stream.finish(count, checked, "orc", out)
     } else {
-        let mut rows = Vec::new();
+        let mut rows = Rows::<Event>::new();
         for (i, raw) in text.as_bytes().lines().enumerate() {
             let row = stream
                 .decode(i + 1, raw)
                 .map_err(|e| stream.fail(i + 1, e, out))?;
             step(&row, out)?;
-            rows.push(row);
+            rows.push(&row);
         }
         stream.finish(count, checked, "orc", out)?;
         cache.events = Some((text.into(), rows));
@@ -187,6 +191,44 @@ mod tests {
         let (prefix, e) = run(&mut cache, &build(2, "-%"), text, true);
         assert!(prefix.is_empty());
         assert_eq!(e.unwrap().code, "E_VECTOR");
+    }
+
+    #[test]
+    fn optional_checks_and_unknowns_survive_multiple_rewinds() {
+        let original = build(8, "+%");
+        let mut cache = ReplayCache::default();
+        let text =
+            "{\"inputs\":{\"a\":7}}\n{\"inputs\":{\"a\":8},\"expect\":{\"y\":9}}\n".repeat(37);
+        for events in [false, true] {
+            let (first, error) = run(&mut cache, &original, &text, events);
+            assert!(error.is_none() && !cache.reused());
+            for _ in 0..2 {
+                let (next, error) = run(&mut cache, &original, &text, events);
+                assert!(error.is_none() && cache.reused());
+                assert_eq!(next, first);
+            }
+        }
+        let source = "module t(in c: clock, in r: bit, out y:bit){
+            sync rising(c) reset high(r) { reg q:bit=0 next q=!q drive y=q }
+        }";
+        let clocked = Project::default()
+            .build(
+                &[("clk".into(), source.into())].into(),
+                "clk",
+                &Values::new(),
+            )
+            .unwrap();
+        let text = r#"{"inputs":{"r":1,"c":0},"expect":{"y":null}}
+{"inputs":{"r":1,"c":1},"expect":{"y":0}}
+{"inputs":{"r":0,"c":0}}
+{"inputs":{"r":0,"c":1},"expect":{"y":1}}"#;
+        let (first, error) = run(&mut cache, &clocked, text, true);
+        assert!(error.is_none() && !cache.reused());
+        for _ in 0..2 {
+            let (next, error) = run(&mut cache, &clocked, text, true);
+            assert!(error.is_none() && cache.reused());
+            assert_eq!(first, next);
+        }
     }
 
     #[test]

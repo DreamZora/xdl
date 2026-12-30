@@ -3,9 +3,14 @@
 use super::*;
 use xdl::sim::{Orc, OrcInputs};
 
-pub(super) struct Chunk {
-    batch: OrcInputs<'static>,
-    rows: Vec<Row>,
+pub(super) struct Batches {
+    chunks: Vec<OrcInputs<'static>>,
+    rows: snapshot::Rows<Row>,
+}
+
+enum Samples<'a> {
+    FromFile(&'a [Row]),
+    FromCache(&'a mut snapshot::Rows<Row>, &'a mut usize),
 }
 
 pub(super) fn run<const STRUCTURED: bool>(
@@ -29,13 +34,17 @@ pub(super) fn run<const STRUCTURED: bool>(
     let mut checked = 0;
     let mut execute = |sim: &mut Orc<'_>,
                        batch: &OrcInputs<'_>,
-                       rows: &[Row],
+                       mut rows: Samples<'_>,
                        count: &mut usize,
                        out: &mut Trace<_>| {
         let (trace, failure) = sim
             .replay_prefix(batch)
             .map_err(|e| stream.fail(*count + 1, e, out))?;
-        for (i, row) in rows.iter().take(trace.len()).enumerate() {
+        for i in 0..trace.len() {
+            let row = match &mut rows {
+                Samples::FromFile(rows) => &rows[i],
+                Samples::FromCache(rows, cursor) => rows.next(cursor),
+            };
             *count += 1;
             let old = trace.before(i).map(|v| {
                 trace.copy_outputs(v, &mut before);
@@ -55,14 +64,18 @@ pub(super) fn run<const STRUCTURED: bool>(
     };
 
     if let Some((state, text)) = cache.as_mut() {
-        if let Some((_, chunks)) = state.samples.as_ref().filter(|(old, chunks)| {
-            old.as_ref() == *text
-                && chunks
-                    .first()
-                    .is_some_and(|first| sim.accepts(&first.batch))
+        if let Some((_, saved)) = state.samples.as_mut().filter(|(old, saved)| {
+            old.as_ref() == *text && saved.chunks.first().is_some_and(|first| sim.accepts(first))
         }) {
-            for chunk in chunks {
-                execute(&mut sim, &chunk.batch, &chunk.rows, &mut count, out)?;
+            let mut cursor = 0;
+            for chunk in &saved.chunks {
+                execute(
+                    &mut sim,
+                    chunk,
+                    Samples::FromCache(&mut saved.rows, &mut cursor),
+                    &mut count,
+                    out,
+                )?;
             }
             state.reused = true;
             return stream.finish(count, checked, "orc", out);
@@ -73,7 +86,10 @@ pub(super) fn run<const STRUCTURED: bool>(
     // Do not let the decoded input and expectation maps evict each other
     // before comparison. Limit the packed cells as well as the row count.
     let cells = snapshot::cells(design);
-    let mut chunks = Vec::new();
+    let mut saved = Batches {
+        chunks: Vec::new(),
+        rows: snapshot::Rows::new(),
+    };
     let limit = if interactive {
         1
     } else {
@@ -102,15 +118,14 @@ pub(super) fn run<const STRUCTURED: bool>(
         let partial = batch.len() < limit;
         // A mismatch in the accepted prefix precedes any later parse error.
         if !batch.is_empty() {
-            execute(&mut sim, &batch, &rows, &mut count, out)?;
+            execute(&mut sim, &batch, Samples::FromFile(&rows), &mut count, out)?;
             if cache.is_some() {
-                chunks.push(Chunk {
-                    batch: batch.into_owned(),
-                    rows: std::mem::take(&mut rows),
-                });
-            } else {
-                rows.clear();
+                saved.chunks.push(batch.into_owned());
+                for row in &rows {
+                    saved.rows.push(row);
+                }
             }
+            rows.clear();
         }
         if let Some(e) = pending {
             return Err(stream.fail(count + 1, e, out));
@@ -121,7 +136,7 @@ pub(super) fn run<const STRUCTURED: bool>(
     }
     stream.finish(count, checked, "orc", out)?;
     if let Some((cache, text)) = cache {
-        cache.samples = Some((text.into(), chunks));
+        cache.samples = Some((text.into(), saved));
     }
     Ok(())
 }
