@@ -1,0 +1,19 @@
+module framed[W: pos = 4, L: pos = 2](
+    in clk: clock, in rst: bit, in offered: bit, in data: uint[W], in tail: bit,
+    out ready: bit, source dst: Token
+) {
+    interface Token { out payload: uint[W + 1], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst quote = byte_stuff[W = W](clk = clk, rst = rst, offered = offered, data = data, tail = tail)
+        for i in L {
+            inst lane[i] = buffer[W = W](clk = clk, rst = rst)
+            if i == 0 {
+                connect quote.dst -> lane[i].src
+            } else {
+                connect lane[i - 1].dst -> lane[i].src
+            }
+        }
+        connect lane[L - 1].dst -> dst
+        drive ready = quote.ready
+    }
+}

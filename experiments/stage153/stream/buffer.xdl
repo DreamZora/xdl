@@ -1,0 +1,15 @@
+module buffer[W: pos = 4](
+    in clk: clock, in rst: bit, sink src: Token, source dst: Token
+) {
+    interface Token { out payload: uint[W + 1], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[W + 1] = 0
+        let advance = !full | dst.ready
+        next full = advance ? src.valid : full
+        next held = (advance & src.valid) ? src.payload : held
+        drive src.ready = advance
+        drive dst.valid = full
+        drive dst.payload = full ? held : 0
+    }
+}
