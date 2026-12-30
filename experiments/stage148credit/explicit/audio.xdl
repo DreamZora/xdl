@@ -1,0 +1,31 @@
+// Reuse the three-slot readback path, with the error bit tied off.
+// Restore signedness explicitly after leaving the word-oriented table.
+module audio[W: pos = 8](
+    in clk: clock, in rst: bit, in req: bit, in ret: bit,
+    in addr: uint[2], in value: sint[W], in take: bit,
+    out ready: bit, out tag: uint[2], out can_return: bit, out bad: bit,
+    out valid: bit, out result: sint[W], out done: uint[2],
+    out available: uint[2], out outstanding: uint[2],
+    out filtered: sint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg level: sint[W] = 0
+        inst book = readback[W = W](
+            clk = clk, rst = rst, req = req, ret = ret,
+            addr = addr, value = as_uint(value), fault = 0, take = take)
+        let sample = as_sint(book.result)
+        let total = level +& sample
+        next level = book.valid & take ? as_sint(slice(total, W, 1)) : level
+
+        drive ready = book.ready
+        drive tag = book.tag
+        drive can_return = book.can_return
+        drive bad = book.bad
+        drive valid = book.valid
+        drive result = sample
+        drive done = book.done
+        drive available = book.available
+        drive outstanding = book.outstanding
+        drive filtered = level
+    }
+}
