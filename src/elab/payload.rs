@@ -5,8 +5,9 @@ use super::*;
 use crate::ir::{Layout, LayoutBody, SharedLayout};
 use crate::syntax::{ExprKind, Instance};
 
-fn kind(layout: &Layout) -> &'static str {
+pub(super) fn kind(layout: &Layout) -> &'static str {
     match &layout.body {
+        LayoutBody::Parameter(actual) => kind(actual),
         LayoutBody::Struct(_) => "struct",
         LayoutBody::Enum(_) => "enum",
         LayoutBody::Array { .. } => "array",
@@ -15,6 +16,10 @@ fn kind(layout: &Layout) -> &'static str {
         LayoutBody::Word(Type::Sint(_)) => "sint",
         _ => unreachable!("only concrete data types may be passed"),
     }
+}
+
+pub(super) fn accepts(required: &str, kind: &str) -> bool {
+    required == kind || required == "word" && matches!(kind, "bit" | "uint" | "sint")
 }
 
 impl Layout {
@@ -62,8 +67,7 @@ impl Builder {
                 ));
             };
             if let Some(required) = module.type_constraints.get(&formal.text) {
-                let word = required.text == "word" && matches!(actual.body, LayoutBody::Word(_));
-                if !word && required.text != kind(actual) {
+                if !accepts(&required.text, kind(actual)) {
                     return Err(Error::new(
                         required.at,
                         "E_CONSTRAINT",

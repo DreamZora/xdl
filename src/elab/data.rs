@@ -660,6 +660,8 @@ impl Builder {
         let Value::Packed(id, layout) = self.expr(x, None)? else {
             return Err(Error::new(x.at, "E_TYPE", "expected named data"));
         };
+        #[cfg(feature = "pure-functions")]
+        self.functions.require_concrete(&layout.name, x.at)?;
         if !valid {
             return Ok(if matches!(layout.carrier(), Type::Uint(_)) {
                 id

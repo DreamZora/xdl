@@ -161,6 +161,8 @@ impl<'a> Body<'a> {
             }
             #[cfg(feature = "named-data")]
             ExprKind::WordArgument(_) => return Err(invalid()),
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            ExprKind::GenericCall(..) => return Err(invalid()),
             ExprKind::PackedWidth(ty) => match ty.as_ref() {
                 syntax::Type::Bit => (Literal(1u32.into()), Nat),
                 syntax::Type::Uint(w) | syntax::Type::Sint(w) => {

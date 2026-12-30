@@ -1,0 +1,32 @@
+module motion[W: pos = 5](
+    in clk: clock, in rst: bit, in stop: bit, in load: bit,
+    in request: Destination, in rate: sint[W],
+    out position: Destination, out speed: sint[W], out reverse: bit
+) {
+    struct Destination { rail: uint[2], dock: bit }
+
+    fn latch_target(en: bit, prior: Destination, offered: Destination) -> Destination {
+        return en ? offered : prior
+    }
+    fn issue_target(halt: bit, en: bit, prior: Destination, offered: Destination) -> Destination {
+        let selected = latch_target(en, prior, offered)
+        return halt ? Destination(rail = 0, dock = 0) : selected
+    }
+    fn latch_velocity(en: bit, prior: sint[W], offered: sint[W]) -> sint[W] {
+        return en ? offered : prior
+    }
+    fn issue_velocity(halt: bit, en: bit, prior: sint[W], offered: sint[W]) -> sint[W] {
+        let selected = latch_velocity(en, prior, offered)
+        return halt ? 0 : selected
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg target: Destination = Destination(rail = 0, dock = 0)
+        reg velocity: sint[W] = 0
+        next target = issue_target(stop, load, target, request)
+        next velocity = issue_velocity(stop, load, velocity, rate)
+        drive position = target
+        drive speed = velocity
+        drive reverse = velocity < 0
+    }
+}

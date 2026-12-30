@@ -193,6 +193,15 @@ impl Builder {
     }
 
     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
+        let value = self.expression(e, hint)?;
+        #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+        if let Value::Packed(id, layout) = &value {
+            self.functions.record_type(*id, layout);
+        }
+        Ok(value)
+    }
+
+    fn expression(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
         let at = e.at;
         let id = match &e.kind {
             ExprKind::Number(raw) if raw.starts_with('-') => {
@@ -240,6 +249,8 @@ impl Builder {
                 let (yes, no, ty) = self.pair(yes, no, hint, "?", at)?;
                 self.node(at, ty, Op::Mux(cond, yes, no))
             }
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            ExprKind::GenericCall(f, types, args) => return self.invoke(f, types, args, at),
             ExprKind::Call(f, _) if self.constant_call(f) => {
                 return Ok(Value::Natural(self.natural(e)?, at));
             }
@@ -453,7 +464,7 @@ impl Builder {
                 self.node(at, out, Op::Binary(Bin::Cat, a, b))
             }
             #[cfg(feature = "pure-functions")]
-            _ if self.functions.contains(name) => return self.invoke(name, args, at),
+            _ if self.functions.contains(name) => return self.invoke(name, &[], args, at),
             #[cfg(feature = "named-data")]
             ("unpack", [target, raw]) => return self.unpack_record(target, raw),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]

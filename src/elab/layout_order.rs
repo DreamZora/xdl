@@ -7,6 +7,10 @@ impl Builder {
         if matches!(ty, syntax::Type::Clock | syntax::Type::Reset) {
             return Err(Error::new(at, "E_TYPE", "expected a packed data type"));
         }
+        #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+        if let syntax::Type::Named(name) = ty {
+            self.functions.require_concrete(&name.text, name.at)?;
+        }
         Ok(self.ty(ty)?.width().into())
     }
 
@@ -37,6 +41,8 @@ mod named {
                 Ty::Uint(width) | Ty::Sint(width) => references(width, visit),
                 _ => {}
             },
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            ExprKind::GenericCall(..) => (), // never a constant
             ExprKind::Call(op, args) => {
                 for (i, a) in args.iter().enumerate() {
                     // A projection reads the whole declaration. The field is

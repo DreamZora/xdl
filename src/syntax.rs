@@ -67,6 +67,8 @@ pub enum ExprKind {
     Number(String), // decimal, separators removed
     Ref(String),
     Call(String, Vec<Expr>),
+    #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+    GenericCall(String, Vec<(Name, Type)>, Vec<Expr>),
     PackedWidth(Box<Type>),
     /// Only a module instance's explicit parameter list admits a data type.
     #[cfg(feature = "named-data")]
@@ -321,6 +323,8 @@ pub struct ArrayDecl {
 #[derive(Debug, Clone)]
 pub struct Function {
     pub name: Name,
+    #[cfg(feature = "named-data")]
+    pub parameters: Vec<(Name, Option<Name>)>,
     pub inputs: Vec<(Name, Type)>,
     pub output: Type,
     pub locals: Vec<(Name, Option<Type>, Expr)>,
