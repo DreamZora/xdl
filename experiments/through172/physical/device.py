@@ -15,6 +15,8 @@ from .coverage import endpoints
 from .fixture import decl
 
 
+DRIVERS = ('read_verilog -lib +/ice40/cells_sim.v; read_verilog decoded.v; '
+           'hierarchy -check -top Chip; proc; check -assert; scc -expect 0')
 SHARE = Path(os.environ.get('XDL_ICE_ROOT', '/usr'), 'share').resolve()
 
 
@@ -107,8 +109,7 @@ def place(work, design, count, seed):
     decoded = run(work, 'icebox_vlog', '-d', 'ct256', '-c', '-p', 'decode.pcf',
                   '-n', 'Chip', 'unpacked.asc')
     (work/'decoded.v').write_text(decoded)
-    run(work, 'yosys', '-qp', 'read_verilog -lib +/ice40/cells_sim.v; read_verilog decoded.v; '
-        'hierarchy -check -top Chip; proc; check -assert; scc -expect 0', log='drivers.log')
+    run(work, 'yosys', '-qp', DRIVERS, log='drivers.log')
     blocks = physical['ICESTORM_RAM']
     replay = simulate(work, design, 'decoded', {'SB_RAM40_4K': blocks} if blocks else {})
     require(routed == replay, ('short replay', routed, replay))

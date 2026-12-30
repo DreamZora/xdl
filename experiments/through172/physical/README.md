@@ -13,4 +13,6 @@ python3 -B -m experiments.through172.physical "$x" "$out/device" --jobs 4
 - [器件台架](device.py)先比对带夹具的映射模型，再分别检查三个种子的布线网表和反解位流。原语库存按编译后 VVP 实际实例枚举。反解不改动 Verilog，用 Yosys `check -assert` 和 `scc -expect 0` 核对驱动与环路；IceStorm 的 `-D` 会把其正常输出的进位线误报为未驱动。
 - [端点检查](coverage.py)按放置结果核对有源 LC 寄存器引脚、SDF 的正负沿记录、寄存器输出弧与跨域同步级。详细路径和零保持记录不意味着有保持裕量或 I/O 与跨域签核。
 
+[三个反例](faults.py)只作用于种子 1 的副本：在五路帧的反解网表删掉一根真实进位驱动，另在接收侧互换授权位 0、4 的封装脚；在三窗独立域报告中删掉使能下降沿的检查弧。必须分别报出具体网名、首次错误和缺失弧。
+
 每项有 `socket.v`、`bench.v`、`drive.txt` 和 `result.json`。在种子目录查看 `pins.bin`、`decoded.v`、`placed.trace`、`decoded.trace`、`timing.json` 和 `timing.sdf`。总表 `report.json` 区分 `bare` 原电路映射、`mapped` 夹具映射和 `routes` 逐种子布线。缺少要求的弧、行为错误、超出资源或同域建立预算均不能通过。见[预登记判据](plan.md)。

@@ -9,6 +9,7 @@ from experiments.stage78lang import require
 from experiments.stage94.hx8k import MHZ, SEEDS
 from . import chain, fabric, ip, packet
 from .device import device
+from .faults import arc_fault, pin_faults
 
 
 CASES = {key: module.build for module in (fabric, packet, chain, ip) for key in module.names}
@@ -47,6 +48,10 @@ def main():
         work.mkdir()
         design = CASES[key](work, exe, key)
         data = device(work, design)
+        if key == 'frame_group':
+            data['faults'] = pin_faults(work/'1', design)
+        if key == 'remote':
+            data['faults'] = dict(missing_enable=arc_fault(work/'1'))
         (work/'result.json').write_text(json.dumps(data, indent=2) + '\n')
         print(key, data['mapped_samples'], 'observations,', len(data['routes']), 'replays', flush=True)
         return key, data
