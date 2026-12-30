@@ -1,0 +1,554 @@
+{
+  "hub": {
+    "plain": {
+      "1": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 3,
+          "hub.tx_b.saved": 3
+        },
+        "rebuilt": [
+          "frame$W$1",
+          "unframe$W$1",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$1"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "5": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 7,
+          "hub.tx_b.saved": 7
+        },
+        "rebuilt": [
+          "frame$W$5",
+          "unframe$W$5",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$5"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "9": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 11,
+          "hub.tx_b.saved": 11
+        },
+        "rebuilt": [
+          "frame$W$9",
+          "unframe$W$9",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$9"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "1": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 3,
+          "hub.tx_b.saved": 3
+        },
+        "rebuilt": [
+          "frame$W$1",
+          "unframe$W$1",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$1"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 6,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "5": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 7,
+          "hub.tx_b.saved": 7
+        },
+        "rebuilt": [
+          "frame$W$5",
+          "unframe$W$5",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$5"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 14,
+              "combinational": 5,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "9": {
+        "edited": [
+          "frame.xdl",
+          "unframe.xdl"
+        ],
+        "registers": {
+          "hub.tx_a.saved": 11,
+          "hub.tx_b.saved": 11
+        },
+        "rebuilt": [
+          "frame$W$9",
+          "unframe$W$9",
+          "hub"
+        ],
+        "reused": [
+          "bypass$W$9"
+        ],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 22,
+              "combinational": 9,
+              "depth": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "press": {
+    "plain": {
+      "1": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 2,
+          "press.left.sample": 1,
+          "press.right.sample": 1,
+          "press.right.history.held": 1
+        },
+        "rebuilt": [
+          "press_lane$W$1$STAGES$1",
+          "sample_delay$W$1",
+          "press_lane$W$1$STAGES$2",
+          "press_lane$W$2$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "4": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 5,
+          "press.left.sample": 4,
+          "press.right.sample": 4,
+          "press.right.history.held": 4
+        },
+        "rebuilt": [
+          "press_lane$W$4$STAGES$1",
+          "sample_delay$W$4",
+          "press_lane$W$4$STAGES$2",
+          "press_lane$W$5$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "9": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 10,
+          "press.left.sample": 9,
+          "press.right.sample": 9,
+          "press.right.history.held": 9
+        },
+        "rebuilt": [
+          "press_lane$W$9$STAGES$1",
+          "sample_delay$W$9",
+          "press_lane$W$9$STAGES$2",
+          "press_lane$W$10$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "1": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 2,
+          "press.left.sample": 1,
+          "press.right.sample": 1,
+          "press.right.history.held": 1
+        },
+        "rebuilt": [
+          "press_lane$W$1$STAGES$1",
+          "sample_delay$W$1",
+          "press_lane$W$1$STAGES$2",
+          "press_lane$W$2$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 5,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "4": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 5,
+          "press.left.sample": 4,
+          "press.right.sample": 4,
+          "press.right.history.held": 4
+        },
+        "rebuilt": [
+          "press_lane$W$4$STAGES$1",
+          "sample_delay$W$4",
+          "press_lane$W$4$STAGES$2",
+          "press_lane$W$5$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 17,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      },
+      "9": {
+        "edited": [
+          "press.xdl",
+          "press_lane.xdl"
+        ],
+        "registers": {
+          "press.detector.sample": 10,
+          "press.left.sample": 9,
+          "press.right.sample": 9,
+          "press.right.history.held": 9
+        },
+        "rebuilt": [
+          "press_lane$W$9$STAGES$1",
+          "sample_delay$W$9",
+          "press_lane$W$9$STAGES$2",
+          "press_lane$W$10$STAGES$1",
+          "press"
+        ],
+        "reused": [],
+        "hardware": {
+          "samples": 257,
+          "observations": 513,
+          "costs": {
+            "v": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "sv": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "rtlil": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            },
+            "gates": {
+              "flops": 37,
+              "combinational": 1,
+              "depth": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

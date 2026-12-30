@@ -16,3 +16,31 @@
 ```sh
 python3 -m experiments.stage156hold "$jit" --starting --orc
 ```
+
+## 对照首稿、终稿与故障
+
+[压机的原始题面](press/task.md)保留当时误写的 `FLAG: nat = 0`，仅用于解释两份首稿的相同失败。实际按 [press_lane 终稿](answers/press/review/3/press_lane.xdl)使用 `STAGES: pos = 1`，右路传 2，静态分支写在 `next` 前。
+
+```sh
+python3 -m experiments.stage156hold "$xdl"
+python3 -m experiments.stage156hold "$jit" --orc --simulation-only
+```
+
+第一条重放[冻结答案](answers/attempts.json)、[隐藏预期](oracle.py)、[全部硬件结果](hidden.json)和[局部及全量操作](safeguards.json)。第二条另查静态程序的两种引擎，跳过外部综合。两条都在临时目录重放原始设计、未保存修改、撤回和冷构建。检查同一个工程的实际状态路径与每项输出，不能由验收工具的 `checked` 状态推断独立题通过。
+
+要单独看转发器怎样从一条信号检查两个文件，进入此目录并使用绝对路径 `xdl`：
+
+```sh
+w=$(mktemp -d)
+cd hub
+set -- assist hub.xdl --lib frame.xdl --lib unframe.xdl --lib bypass.xdl \
+    --review review.json --path wire_a
+"$xdl" "$@" > "$w/start.json"
+d=../answers/hub/review/1
+set -- "$@" --baseline "$w/start.json" --replace frame.xdl="$d/frame.xdl" \
+    --replace unframe.xdl="$d/unframe.xdl"
+"$xdl" "$@"
+"$xdl" "$@" --full
+```
+
+[独立判读](review.py)另外构造未覆盖标志的反例。按原合同执行全量计划也不能检测未声明的同型来源，补足独立合同后拒绝。该反例不参与修订。完整测量口径见[第 156 阶段配对报告](../../docs/stage-156-hold.md)。
