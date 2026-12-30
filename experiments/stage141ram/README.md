@@ -1,0 +1,41 @@
+# 掩码写入后的旧值、新值与未知位
+
+从仓库根使用支持 LLVM ORC 的 `xdl`。下面两例直接运行，不需要 Python。把 `--engine orc` 换成 `--engine interpreter` 即可改用解释器。
+
+```sh
+d=experiments/stage141ram
+x=target/release/xdl
+"$x" "$d/palette.xdl" --image "COLORS=$d/colors.hex" --image "LEVELS=$d/levels.hex" \
+  --engine orc --sim "$d/short.jsonl"
+"$x" "$d/capture.xdl" --engine orc --sim "$d/samples.jsonl"
+```
+
+- [调色表](palette.xdl)：两个 13 字 RAM 接收相同的逐位写入，一个读旧值，一个读新值。另有同步和组合 ROM。第二拍对第 0 项写低两位，沿后 `prior=1`、`preview=2`、`intensity=9`、`delayed=5`。
+- [分段采样](capture.xdl)：7 字无镜像 RAM，下降沿独立更新两个 6 位半字。第三拍写高半字前，低半字已知，读回 35。改用 [trouble.jsonl](trouble.jsonl) 在该沿前读整字，必须在返回两拍后报 `E_UNINITIALIZED`。第五拍复位禁止新写入，不清空存储。
+
+## 复测
+
+Linux、Python 3.11+ 标准库；静态构建隔离另需 Bubblewrap。脚本在宿主机生成向量和独立预期。两个例子分别按[单表逐位模型和两段独立存储模型](oracle.py)计算每拍的沿前、沿后值，还检查无效地址、停读及复位。每题 2,053 拍，经 CLI 和 V1 各复跑两引擎。第 1,026 拍故意改错一个沿前预期，后接坏行，核对首错、完整前缀和恢复。
+
+```sh
+python3 -m experiments.stage141ram "$x"
+python3 -m experiments.stage141ram "$jit" --static-orc
+```
+
+`$jit` 为静态 ORC 的程序路径。第二条在只挂入程序与工程输入的环境中执行 CLI 和 V1，含未知位故障，以及用未保存编辑把 `read_new` 改错成 `read_old` 并撤回。第 2 拍必须发现 `preview` 从 2 变成 1，撤回后用新计划恢复。在隔离外另用同一程序测试文件原地改写：同名镜像换色、注入坏行、恢复后命中上次成功计划、撤回。每次有效请求比较 260 拍。
+
+## 比较冷、热等待
+
+选一颗空闲逻辑核。Linux 需要能读取子进程的 `/proc` 统计。结果路径须尚不存在。
+
+```sh
+taskset -c 10 python3 -m experiments.stage141ram.measure "$x" target/ram-windows.json
+```
+
+同一 release 程序、每轮相同的 4,096 拍、逐字节核对完整响应。两窗各 12 轮，轮换引擎先后，第二窗反转题目顺序。每轮先新启 CLI，再新开 V1 会话，连续发两次相同请求；第二次必须复用计划，状态仍从头开始。各项时间单位纳秒：
+
+- `cli.wall` 含启动、仿真、收包和退出；`cli.cpu` 是子进程的用户态和内核态 CPU 时间之和。
+- `launch` 到建立 V1 管道为止。`first.wall` 与 `hot.wall` 从发送请求计到收齐回复，首次含剩余启动和计划构建。两个请求另列首字节、余下回包、子进程 CPU 和调度等待；`peak_kib` 是常驻进程累计峰值。
+- 读文件、解码、执行、检查、编码和传输都在等待时间内；生成测试输入及宿主机对照不计入。不能据此推断纯执行速度或通用的引擎切换阈值。
+
+[原始样本](timings.json)使用 `b9d77807` 的动态 ORC release（Rust 1.99.0、LLVM 21.1.8、CPU 10）。两窗中调色表和采样的 ORC 热请求中位数都高于同程序的解释器，进程 CPU 时间也更长。短小存储电路优先用解释器；是否值得改用 ORC，应连同真实输入、比较和输出一起测。

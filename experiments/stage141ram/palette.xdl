@@ -1,0 +1,26 @@
+// A live palette update can be previewed without disturbing the previous shade.
+module palette(
+    in clk: clock, in rst: bit, in show: bit, in pixel: uint[4],
+    in paint: bit, in slot: uint[4], in shade: uint[4], in mask: uint[4],
+    out prior: uint[4], out preview: uint[4], out intensity: uint[8],
+    out delayed: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram displayed: uint[4] depth 13 init COLORS
+        ram edited: uint[4] depth 13 init COLORS
+        rom gamma: uint[8] depth 16 init LEVELS
+        rom history: uint[8] depth 16 init LEVELS
+
+        port shown = read_old(displayed, pixel, show)
+        port fresh = read_new(edited, pixel, show)
+        port adjusted = read_now(gamma, fresh)
+        port previous = read_old(history, shown, show)
+
+        write displayed(slot, shade, paint, mask)
+        write edited(slot, shade, paint, mask)
+        drive prior = shown
+        drive preview = fresh
+        drive intensity = adjusted
+        drive delayed = previous
+    }
+}
