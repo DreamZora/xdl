@@ -42,3 +42,24 @@ python3 -B -m experiments.stage157 target/none/debug/xdl --minimal
 候选 `590b34ba` 在普通调试构建中列出 8 个主题，发布的 14 组预期全部回放通过。另测 284 组：四位有符号比较全部 256 对、两位交换全部 16 种输入、4 项非默认参数以及三份原始诊断修复后的 8 拍。最小构建拒绝 `if` 和 `array_collect` 查询，其余 6 个主题共 11 组预期、265 组额外检查通过；不执行含静态分支的修复。两套构建都拒绝未知主题后恢复正确查询。
 
 [命令测试](../../tests/explain.rs)把三条诊断的改法反向应用，核对错误码与源区间。单元测试另将嵌入示例改成未定义引用或错误的输出预期，两者均被拒绝。
+
+## 第 165 阶段暴露的查询缺口
+
+用 `e5c589e8` 的程序在仓库根重放。盲测时查询过的下列 14 个词均报 `E_REQUEST`，标准输出为空：
+
+```sh
+for topic in concat bits ram where bit storage signed arithmetic array read_old memory arrays generate slice; do
+    "$x" explain "$topic"
+done
+for n in concat bit mode; do
+    "$x" "experiments/stage157/missed/$n.xdl"
+done
+```
+
+三个最小反例均在该版本的普通构建被拒绝。后续只扩充查阅入口：不能为了让示例跑通而新增语言别名或改变位宽推导。
+
+| 原始错误 | 首条诊断 | 要验证的修正 |
+| --- | --- | --- |
+| [拼接](missed/concat.xdl) | 2:15 `E_CALL` | 三位高字与两位低字合成五位，结果为高字 × 4 加低字 |
+| [整数字取位](missed/bit.xdl) | 2:19 `E_NAME` | 第 3 位为 1 的字返回真，不能把整数位当成数组元素 |
+| [参数比较](missed/mode.xdl) | 2:21 `E_TYPE` | 两档配置分别直通和取反，配置不引入运行时选择器 |

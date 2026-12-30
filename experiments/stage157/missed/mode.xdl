@@ -1,0 +1,3 @@
+module choose[MODE: pos = 1](in d: bit, out q: bit) where MODE <= 2 {
+    drive q = (MODE == 2) ? !d : d
+}

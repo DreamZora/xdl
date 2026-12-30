@@ -27,6 +27,9 @@ fn index_and_circuits_follow_the_build() {
     for (name, enabled) in [
         ("syntax", true),
         ("sync", true),
+        ("cat", true),
+        ("bit_at", true),
+        ("ram", true),
         ("parameters", true),
         ("if", cfg!(feature = "static-generate")),
         (
@@ -47,7 +50,7 @@ fn index_and_circuits_follow_the_build() {
             assert!(text.contains("\"expect\":"));
         }
     }
-    query(&["missing"], false);
+    assert!(query(&["missing"], false).contains(&index));
     query(&["sync", "syntax"], false);
 }
 
@@ -66,5 +69,54 @@ fn reversing_the_suggested_repairs_reproduces_each_diagnostic() {
         let error = xdl::compile("example.xdl", &source, &Default::default()).unwrap_err();
         assert_eq!(error.code, code);
         assert!(error.at.end_column > error.at.column);
+    }
+}
+
+#[test]
+fn search_terms_route_to_enabled_examples_not_new_builtins() {
+    let index = query(&[], true);
+    for (name, terms) in [
+        ("syntax", &["arithmetic"][..]),
+        ("parameters", &["where"]),
+        ("if", &["generate"]),
+        ("array_collect", &["array", "arrays"]),
+        ("cat", &["concat"]),
+        ("bit_at", &["bit", "bits", "slice"]),
+        ("ram", &["memory", "storage", "read_old"]),
+        ("E_TYPE", &["signed"]),
+    ] {
+        let enabled = index
+            .lines()
+            .any(|s| s.split_whitespace().next() == Some(name));
+        let search = format!("[{}]", terms.join(", "));
+        assert_eq!(index.contains(&search), enabled);
+        for term in terms {
+            let answer = query(&[term], enabled);
+            if enabled {
+                assert_eq!(answer, query(&[name], true));
+            }
+        }
+    }
+    for (bad, code) in [
+        (
+            include_str!("../experiments/stage157/missed/concat.xdl"),
+            "E_CALL",
+        ),
+        (
+            include_str!("../experiments/stage157/missed/mode.xdl"),
+            "E_TYPE",
+        ),
+        (
+            include_str!("../experiments/stage157/missed/bit.xdl"),
+            if cfg!(feature = "static-generate") {
+                "E_NAME"
+            } else {
+                "E_SYNTAX"
+            },
+        ),
+    ] {
+        let e = xdl::compile("bad.xdl", bad, &Default::default()).unwrap_err();
+        assert_eq!(e.code, code);
+        assert_eq!(e.at.line, 2);
     }
 }

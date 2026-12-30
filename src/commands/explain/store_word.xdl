@@ -1,0 +1,14 @@
+// read_old returns the pre-write word after the active edge.
+// A low re holds q. Reset clears q and blocks writes, not the array.
+// Write a word before reading it: unwritten bits are not guaranteed zero.
+module store_word(
+    in clk: clock, in rst: bit, in addr: uint[2],
+    in re: bit, in we: bit, in d: uint[8], out q: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram cells: uint[8] depth 4
+        port result = read_old(cells, addr, re)
+        write cells(addr, d, we)
+        drive q = result
+    }
+}

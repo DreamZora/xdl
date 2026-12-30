@@ -1,6 +1,6 @@
 // Pick a wire with pos, nat and bool module parameters.
 // Widths are positive. nat includes 0. Use true/false for bool, not 1/0.
-// Read the highest bit by default, or use -P HIGH=false -P INDEX=2.
+// The where clause bounds INDEX. To select bit 2 use -P HIGH=false -P INDEX=2.
 // The const fn computes PICK before hardware is built; PICK is not overridable.
 module top_bit[W: pos = 4, INDEX: nat = 0, HIGH: bool = true,
                const PICK = position(W, INDEX, HIGH)](

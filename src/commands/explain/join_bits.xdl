@@ -1,0 +1,6 @@
+// Use cat(upper, lower), not concat, to join two bit patterns.
+// The first argument supplies the high bits. The unsigned result is
+// as wide as both arguments combined. For three fields, nest cat calls.
+module join_bits(in upper: uint[3], in lower: uint[2], out q: uint[5]) {
+    drive q = cat(upper, lower)
+}
