@@ -37,6 +37,8 @@ set -- --library-root stdlib --library-root experiments/stage167/lib --library-r
 
 [独立模型](oracle.py)按[预登记预算](plan.md)计算输入和预期，不读取接线表。移除尾标时第 7 个事件 `final_item` 应为 1、实际 0；把同宽旁路接到第一个样本时第 4 个事件 `echo` 应为 197、实际 247；受阻的尾样本提前清零时第 70 个事件 `frame_sum` 应为 124、实际 41。前两项分别用逐段合同和[旁路合同](side.json)提前发现，第三项需要运行行为测试。每次撤回均重跑整个矩阵。
 
+[接线反例](../rejections.py)分别互换两路数据和反向就绪，检查诊断中第一个错误端点。再注入组合环、绕过邮箱直连、单段和总状态超限；每项必须拒绝，恢复后重新核对原方案。
+
 宿主复验用 Python 3.10+、Linux bubblewrap、Icarus 12 和 Yosys 0.52。隔离区只提供单个程序、显式硬件输入和库。复测同时比较交付源码和重新生成的结果，逐档对照两种 RTL 和两级 RTLIL 的综合前后行为及成本。`--jit` 传入带静态 ORC 的同修订程序，`--simulation-only` 可跳过外部硬件回放。
 
 ```sh

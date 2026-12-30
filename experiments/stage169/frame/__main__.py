@@ -11,6 +11,7 @@ from experiments.stage92.mask.clients import edit
 from experiments.stage132.score.hardware import hardware
 from experiments.stage141events.__main__ import sandbox
 from .oracle import HERE, MODES, OUTPUTS, encode, inputs, suite
+from ..rejections import audit
 
 
 ROOT = HERE.parents[2]
@@ -91,6 +92,7 @@ def faults(app, box):
             require("frame_path.pick.last" in diag, diag)
         file.write_text(correct)
         matrix(app, box, "xdl.toml")
+    errors["contracts"] = audit(app, box, LIBS)
     return errors
 
 
