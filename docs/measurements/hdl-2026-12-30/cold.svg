@@ -1,104 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
-  <title id="title">Cold build through verification and first diagnostic: medians in ms, log scale</title>
-  <desc id="desc">XDL: 10.869, 3.526; Veryl: 16.052, 7.889; SpinalHDL: 2439.354, 1198.863; Chisel: 2529.648, 1238.122</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
+  <title id="title">Cold edits: median milliseconds for XDL, Veryl, SpinalHDL and Chisel (log scale)</title>
+  <desc id="desc">Build: 10.869, 16.052, 2439.354, 2529.648; Swap: 10.587, 16.298, 2425.987, 2535.706; Rename: 10.807, 16.117, 2554.429, 2547.176; Diagnostic: 3.526, 7.889, 1198.863, 1238.122; Restore: 10.916, 16.519, 2488.262, 2552.429</desc>
   <style>
-    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
-    .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
-    .value { font: bold 22px "Liberation Mono", monospace; text-anchor: end }
-    .best { fill: #b3fc69 }
-    .unit { fill: #aabfd8; font-size: 18px; font-weight: 400 }
+    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }
+    .label { text-anchor: start }
+    .value { font: bold 22px "Liberation Mono", monospace }
+    .axis { font: 15px "Liberation Mono", monospace; fill: #aabfd8 }
     @media (max-width: 620px) {
-      text { font-size: 29px }
-      .unit, .mode { font-size: 24px }
-      .mode { transform: translateX(32px) }
-      .value { font-size: 31px }
-      .bars { transform: translateX(24px) scaleX(.74) }
-      .heading { transform: translateX(24px) }
+      text, .value { font-size: 28px }
+      .axis { font-size: 19px }
+      .label { font-size: 26px }
     }
   </style>
-  <rect width="920" height="340" rx="14" fill="#101b2c"/>
-  <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
-  <text x="90" y="39">Cold</text>
-  <path d="M30 61h860M566 19v300" stroke="#344960"/>
-  <style>
-    .axis { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: middle }
-    @media (max-width: 620px) {
-      .axis { font-size: 21px }
-      .value { font-size: 26px }
-    }
-  </style>
-  <g transform="translate(0 90)">
-    <text x="30" y="7">XDL</text>
+  <rect width="920" height="390" rx="14" fill="#101b2c"/>
+  <text class="label" x="26" y="39">Cold (ms)</text>
+  <path d="M26 61H894M177 16V372" stroke="#344960"/>
+  <text class="label" x="26" y="100">Build</text>
+  <text class="label" x="26" y="156">Swap</text>
+  <text class="label" x="26" y="212">Rename</text>
+  <text class="label" x="26" y="268">Diagnostic</text>
+  <text class="label" x="26" y="324">Restore</text>
+  <g transform="translate(274 0)">
+    <text y="39">XDL</text>
+    <text class="axis" x="-72" y="367">1</text>
+    <text class="axis" x="-36" y="367">10</text>
+    <text class="axis" x="0" y="367">100</text>
+    <text class="axis" x="36" y="367">1k</text>
+    <text class="axis" x="72" y="367">10k</text>
+    <g transform="translate(0 108)">
+      <text class="value" y="-12">10.869</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-34.70" r="6" fill="#b3fc69"/>
+    </g>
+    <g transform="translate(0 164)">
+      <text class="value" y="-12">10.587</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-35.11" r="6" fill="#b3fc69"/>
+    </g>
+    <g transform="translate(0 220)">
+      <text class="value" y="-12">10.807</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-34.79" r="6" fill="#b3fc69"/>
+    </g>
+    <g transform="translate(0 276)">
+      <text class="value" y="-12">3.526</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-52.30" r="6" fill="#b3fc69"/>
+    </g>
+    <g transform="translate(0 332)">
+      <text class="value" y="-12">10.916</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-34.63" r="6" fill="#b3fc69"/>
+    </g>
   </g>
-  <g transform="translate(0 141)">
-    <text x="30" y="7">Veryl</text>
+  <g transform="translate(452 0)">
+    <text y="39">Veryl</text>
+    <text class="axis" x="-72" y="367">1</text>
+    <text class="axis" x="-36" y="367">10</text>
+    <text class="axis" x="0" y="367">100</text>
+    <text class="axis" x="36" y="367">1k</text>
+    <text class="axis" x="72" y="367">10k</text>
+    <g transform="translate(0 108)">
+      <text class="value" y="-12">16.052</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-28.60" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 164)">
+      <text class="value" y="-12">16.298</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-28.36" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 220)">
+      <text class="value" y="-12">16.117</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-28.54" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 276)">
+      <text class="value" y="-12">7.889</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-39.71" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 332)">
+      <text class="value" y="-12">16.519</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="-28.15" r="6" fill="#63d8f3"/>
+    </g>
   </g>
-  <g transform="translate(0 192)">
-    <text x="30" y="7">SpinalHDL</text>
+  <g transform="translate(630 0)">
+    <text y="39">SpinalHDL</text>
+    <text class="axis" x="-72" y="367">1</text>
+    <text class="axis" x="-36" y="367">10</text>
+    <text class="axis" x="0" y="367">100</text>
+    <text class="axis" x="36" y="367">1k</text>
+    <text class="axis" x="72" y="367">10k</text>
+    <g transform="translate(0 108)">
+      <text class="value" y="-12">2439.354</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="49.94" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 164)">
+      <text class="value" y="-12">2425.987</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="49.86" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 220)">
+      <text class="value" y="-12">2554.429</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.66" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 276)">
+      <text class="value" y="-12">1198.863</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="38.84" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 332)">
+      <text class="value" y="-12">2488.262</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.25" r="6" fill="#63d8f3"/>
+    </g>
   </g>
-  <g transform="translate(0 243)">
-    <text x="30" y="7">Chisel</text>
-  </g>
-  <text class="heading" x="240" y="39">Build + test<tspan class="unit" dx="9">(ms)</tspan></text>
-  <path d="M240 70V270" stroke="#344960"/>
-  <text class="axis" x="240" y="302">1</text>
-  <path d="M280 70V270" stroke="#344960"/>
-  <text class="axis" x="280" y="302">10</text>
-  <path d="M320 70V270" stroke="#344960"/>
-  <text class="axis" x="320" y="302">100</text>
-  <path d="M360 70V270" stroke="#344960"/>
-  <text class="axis" x="360" y="302">1k</text>
-  <path d="M400 70V270" stroke="#344960"/>
-  <text class="axis" x="400" y="302">10k</text>
-  <g transform="translate(240 90)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="41.45" r="8" fill="#b3fc69"/>
-    <text class="value best" x="298" y="7">10.869</text>
-  </g>
-  <g transform="translate(240 141)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="48.22" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">16.052</text>
-  </g>
-  <g transform="translate(240 192)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="135.49" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">2439.354</text>
-  </g>
-  <g transform="translate(240 243)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="136.12" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">2529.648</text>
-  </g>
-  <text class="heading" x="590" y="39">Diagnostic<tspan class="unit" dx="9">(ms)</tspan></text>
-  <path d="M590 70V270" stroke="#344960"/>
-  <text class="axis" x="590" y="302">1</text>
-  <path d="M630 70V270" stroke="#344960"/>
-  <text class="axis" x="630" y="302">10</text>
-  <path d="M670 70V270" stroke="#344960"/>
-  <text class="axis" x="670" y="302">100</text>
-  <path d="M710 70V270" stroke="#344960"/>
-  <text class="axis" x="710" y="302">1k</text>
-  <path d="M750 70V270" stroke="#344960"/>
-  <text class="axis" x="750" y="302">10k</text>
-  <g transform="translate(590 90)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="21.89" r="8" fill="#b3fc69"/>
-    <text class="value best" x="298" y="7">3.526</text>
-  </g>
-  <g transform="translate(590 141)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="35.88" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">7.889</text>
-  </g>
-  <g transform="translate(590 192)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="123.15" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">1198.863</text>
-  </g>
-  <g transform="translate(590 243)">
-    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
-    <circle cx="123.71" r="8" fill="#63d8f3"/>
-    <text class="value" x="298" y="7">1238.122</text>
+  <g transform="translate(808 0)">
+    <text y="39">Chisel</text>
+    <text class="axis" x="-72" y="367">1</text>
+    <text class="axis" x="-36" y="367">10</text>
+    <text class="axis" x="0" y="367">100</text>
+    <text class="axis" x="36" y="367">1k</text>
+    <text class="axis" x="72" y="367">10k</text>
+    <g transform="translate(0 108)">
+      <text class="value" y="-12">2529.648</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.51" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 164)">
+      <text class="value" y="-12">2535.706</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.55" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 220)">
+      <text class="value" y="-12">2547.176</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.62" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 276)">
+      <text class="value" y="-12">1238.122</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="39.34" r="6" fill="#63d8f3"/>
+    </g>
+    <g transform="translate(0 332)">
+      <text class="value" y="-12">2552.429</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="50.65" r="6" fill="#63d8f3"/>
+    </g>
   </g>
 </svg>

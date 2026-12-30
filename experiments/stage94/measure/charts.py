@@ -1,4 +1,4 @@
-"""Render the README figures from the archived MAC and HX8K runs."""
+"""Render the README figures from the archived four-HDL comparison."""
 import csv
 import json
 from math import log10
@@ -13,9 +13,9 @@ LANES = (("xdl-v1", "XDL", "V1"), ("spinal", "SpinalHDL", "JVM"),
          ("veryl", "Veryl", "CLI"))
 
 
-def timings(path):
+def timings(path, case="mac1"):
     with path.open() as stream:
-        return [r for r in csv.DictReader(stream) if r["key"] == "mac1"]
+        return [r for r in csv.DictReader(stream) if r["key"] == case]
 
 
 def samples(rows, key, phase, count):
@@ -25,13 +25,68 @@ def samples(rows, key, phase, count):
     return group
 
 
-def cold(rows):
-    for key, name in (("xdl", "XDL"), ("veryl", "Veryl"),
-                      ("spinal", "SpinalHDL"), ("chisel", "Chisel")):
-        builds = samples(rows, key, "initial", 7)
-        diagnostics = samples(rows, key, "bad", 7)
-        yield (name, "", median(int(r["checked_us"]) for r in builds) / 1000,
-               median(int(r["generate_us"]) for r in diagnostics) / 1000)
+def cold_chart(path, rows):
+    """Five cold-build scenarios on a shared logarithmic time scale."""
+    operations = (("initial", "Build"), ("leaf", "Swap"), ("port", "Rename"),
+                  ("bad", "Diagnostic"), ("restore", "Restore"))
+    languages = (("xdl", "XDL"), ("veryl", "Veryl"), ("spinal", "SpinalHDL"), ("chisel", "Chisel"))
+    times = []
+    for phase, _ in operations:
+        field = "generate_us" if phase == "bad" else "checked_us"
+        times.append([median(int(r[field]) for r in samples(rows, key, phase, 7)) / 1000
+                      for key, _ in languages])
+    desc = "; ".join(label + ": " + ", ".join(f"{v:.3f}" for v in values)
+                     for (_, label), values in zip(operations, times))
+    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
+  <title id="title">Cold edits: median milliseconds for XDL, Veryl, SpinalHDL and Chisel (log scale)</title>
+  <desc id="desc">{desc}</desc>
+  <style>
+    text {{ font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }}
+    .label {{ text-anchor: start }}
+    .value {{ font: bold 22px "Liberation Mono", monospace }}
+    .axis {{ font: 15px "Liberation Mono", monospace; fill: #aabfd8 }}
+    @media (max-width: 620px) {{
+      text, .value {{ font-size: 28px }}
+      .axis {{ font-size: 19px }}
+      .label {{ font-size: 26px }}
+    }}
+  </style>
+  <rect width="920" height="390" rx="14" fill="#101b2c"/>
+  <text class="label" x="26" y="39">Cold (ms)</text>
+  <path d="M26 61H894M177 16V372" stroke="#344960"/>''']
+    for i, (_, label) in enumerate(operations):
+        svg.append(f'  <text class="label" x="26" y="{100 + i * 56}">{label}</text>')
+    for j, (_, name) in enumerate(languages):
+        svg.append(f'  <g transform="translate({274 + 178 * j} 0)">')
+        svg.append(f'    <text y="39">{name}</text>')
+        for k, tick in enumerate(("1", "10", "100", "1k", "10k")):
+            x = (k - 2) * 36
+            svg.append(f'    <text class="axis" x="{x}" y="367">{tick}</text>')
+        for i, values in enumerate(times):
+            value = values[j]
+            if not 1 <= value <= 10000:
+                raise ValueError(f"Outside log scale: {value} ms")
+            x = (log10(value) - 2) * 36
+            color = "#b3fc69" if value == min(values) else "#63d8f3"
+            svg.append(f'''    <g transform="translate(0 {108 + i * 56})">
+      <text class="value" y="-12">{value:.3f}</text>
+      <path d="M-72 0H72M-72 -4v8M-36 -4v8M0 -4v8M36 -4v8M72 -4v8" stroke="#496781" stroke-width="2"/>
+      <circle cx="{x:.2f}" r="6" fill="{color}"/>
+    </g>''')
+        svg.append('  </g>')
+    path.write_text("\n".join(svg) + "\n</svg>\n")
+
+
+def workloads(mac_rows, recorder_path):
+    with recorder_path.open() as stream:
+        recorder = [r for r in csv.DictReader(stream) if r["bits"] == "6" and r["round"] != "0"]
+    for key, name, mode in LANES:
+        mac = samples(mac_rows, key, "params", 101)
+        dual = [r for r in recorder if r["lane"] == key]
+        if sorted(int(r["round"]) for r in dual) != list(range(1, 12)):
+            raise ValueError(f"Incomplete or duplicate {key} recorder timings")
+        yield (name, mode, median(int(r["checked_us"]) for r in mac) / 1000,
+               median(int(r["checked_us"]) for r in dual) / 1000)
 
 
 def warm(rows):
@@ -70,7 +125,7 @@ def arbiters(path, baseline):
         yield name, kind, cells, max(paths)
 
 
-def chart(path, title, caption, columns, data, *, separate_cli=False, log_scale=False):
+def chart(path, title, caption, columns, data, *, separate_cli=False):
     rows = list(data)
     descriptions = []
     for name, mode, *values in rows:
@@ -101,14 +156,6 @@ def chart(path, title, caption, columns, data, *, separate_cli=False, log_scale=
   <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
   <text x="90" y="39">{caption}</text>
   <path d="M30 61h860M566 19v300" stroke="#344960"/>''']
-    if log_scale:
-        svg.append('''  <style>
-    .axis { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: middle }
-    @media (max-width: 620px) {
-      .axis { font-size: 21px }
-      .value { font-size: 26px }
-    }
-  </style>''')
     if separate_cli:
         svg.append('  <path d="M30 218h860" stroke="#425770" stroke-dasharray="4 5"/>')
     for (name, mode, *_), y in zip(rows, positions):
@@ -122,12 +169,6 @@ def chart(path, title, caption, columns, data, *, separate_cli=False, log_scale=
         svg.append(f'  <text class="heading" x="{x}" y="39">{label}<tspan class="unit" dx="9">({unit})</tspan></text>')
         values = [r[j + 2] for r in rows]
         minimum = min(v for v in values if v is not None)
-        if log_scale:
-            # A zero-based bar would make the shortest cold timings subpixel.
-            for k, tick in enumerate(("1", "10", "100", "1k", "10k")):
-                pos = x + k * 40
-                svg.append(f'  <path d="M{pos} 70V270" stroke="#344960"/>')
-                svg.append(f'  <text class="axis" x="{pos}" y="302">{tick}</text>')
         for value, y in zip(values, positions):
             if value is None:
                 svg.append(f'  <text class="value" x="{x+298}" y="{y+7}">—</text>')
@@ -138,20 +179,70 @@ def chart(path, title, caption, columns, data, *, separate_cli=False, log_scale=
             color = "#b3fc69" if best else "#63d8f3"
             style = "value best" if best else "value"
             svg.append(f'  <g transform="translate({x} {y})">')
-            if log_scale:
-                if value < 1:
-                    raise ValueError(f"Below log scale: {value} {unit}")
-                offset = 40 * log10(value)
-                svg.append('    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>')
-                svg.append(f'    <circle cx="{offset:.2f}" r="8" fill="{color}"/>')
-            else:
-                width = 200 * value / limit
-                svg.append(f'''    <g class="bars">
+            width = 200 * value / limit
+            svg.append(f'''    <g class="bars">
       <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
       <rect y="-7" width="{width:.2f}" height="14" fill="{color}" rx="2"/>
     </g>''')
             svg.append(f'    <text class="{style}" x="298" y="7">{value:.{digits}f}</text>')
             svg.append('  </g>')
+    path.write_text("\n".join(svg) + "\n</svg>\n")
+
+
+def language_chart(path, labels, omitted):
+    """Hand-reviewed sampling history idioms plus the recorder's observed diagnostics."""
+    extra, stages, output, missing, fixed, configurable, construction, elaboration, replay = labels
+    cases = (
+        ("xdl", "XDL", ("nat",), ("array_collect", "next"), fixed),
+        ("chisel", "Chisel", ("Int", "require"), ("ShiftRegister",), fixed),
+        ("spinal", "SpinalHDL", ("Int", "require"), ("foldLeft", "RegNextWhen"), fixed),
+        ("veryl", "Veryl", ("u32",), ("always_ff", "for"), configurable),
+    )
+    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="382" viewBox="0 0 920 382" role="img" aria-labelledby="title desc">
+  <title id="title">HDL · {extra} · {stages} · {output} · {missing}</title>
+  <desc id="desc">Sampling histories: experiments/hdl_history. Missing last: experiments/stage136.</desc>
+  <style>
+    text {{ text-anchor: middle; font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }}
+    .name {{ text-anchor: start }}
+    .code {{ font: 20px "Liberation Mono", monospace; fill: #63d8f3 }}
+    .note {{ font: 18px "Liberation Mono", monospace; fill: #b7cbe3 }}
+    @media (max-width: 620px) {{
+      text {{ font-size: 26px }}
+      .code {{ font-size: 24px }}
+      .note {{ font-size: 23px }}
+    }}
+  </style>
+  <rect width="920" height="382" rx="14" fill="#101b2c"/>
+  <path d="M26 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <path d="M26 61H894M26 138H894M26 215H894M26 292H894M694 18V364" stroke="#344960"/>
+  <text x="114" y="39">HDL</text>
+  <text x="240" y="39">{extra}</text>
+  <text x="430" y="39">{stages}</text>
+  <text x="610" y="39">{output}</text>
+  <text x="797" y="39">{missing}</text>''']
+    for i, (key, name, params, history, sv) in enumerate(cases):
+        fault = omitted[key]["after"]["omit"]
+        if not fault["rejected"]:
+            step, phase, signal, expected, actual = fault["first"]
+            if (phase, signal, expected, actual) != ("post", "last", 1, 0):
+                raise ValueError(fault)
+            stage, detail = replay, f"step {int(step)}"
+        elif fault["diagnostic"].startswith("E_FIELD: missing field"):
+            stage, detail = construction, "E_FIELD"
+        elif fault["diagnostic"].startswith("UNASSIGNED REGISTER"):
+            stage, detail = elaboration, "UNASSIGNED"
+        else:
+            raise ValueError(fault)
+        svg.append(f'  <g transform="translate(0 {100 + i * 77})">')
+        svg.append(f'    <text class="name" x="26" y="7">{name}</text>')
+        for x, lines in ((240, params), (430, history)):
+            for n, line in enumerate(lines):
+                y = 7 if len(lines) == 1 else -7 + 27 * n
+                svg.append(f'    <text class="code" x="{x}" y="{y}">{line}</text>')
+        svg.append(f'''    <text x="610" y="7">{sv}</text>
+    <text x="797" y="-7">{stage}</text>
+    <text class="note" x="797" y="21">{detail}</text>
+  </g>''')
     path.write_text("\n".join(svg) + "\n</svg>\n")
 
 
@@ -161,12 +252,24 @@ if __name__ == "__main__":
     chart(root / "mac.svg", "9-bit MAC: median time to SV and to 256 checked steps (ms)",
           "9-bit MAC", [("SV", "ms", 24, 3), ("SV + Icarus", "ms", 24, 3)],
           edits, separate_cli=True)
-    chart(root / "cold.svg", "Cold build through verification and first diagnostic: medians in ms, log scale",
-          "Cold", [("Build + test", "ms", 10000, 3), ("Diagnostic", "ms", 10000, 3)],
-          cold(timings(root / "edits.csv")), log_scale=True)
+    cold_chart(root / "cold.svg", timings(root / "edits.csv"))
+    chart(root / "workloads.svg", "Median time to verified output: 5-bit MAC and dual-clock recorder (ms)",
+          "Replay", [("5-bit MAC", "ms", 60, 3), ("Dual clock", "ms", 60, 3)],
+          workloads(timings(root / "warm.csv", "mac0"), root / "recorder.csv"), separate_cli=True)
     chart(root / "session.svg", "First verified resident request (ms) and peak RSS during warm SV generation (MiB)",
           "9-bit MAC", [("First request", "ms", 600, 3), ("Peak RSS", "MiB", 200, 2)],
           startup, separate_cli=True)
     chart(root / "arbiter.svg", "Five-way arbiter: logic cells and worst internal setup path (ns)",
           "HX8K", [("Area", "LC", 50, 0), ("Setup", "ns", 12, 3)],
           arbiters(root / "stream.json", root.parent / "stage-94" / "baseline.json"))
+
+    recorder = json.loads((root / "dual-clock.json").read_text())
+    language_chart(root / "language.svg",
+                   ("额外级数", "采样链", "SV 输出", "漏接 last", "已特化", "保留参数",
+                    "构造时", "展开时", "回放时"), recorder)
+    language_chart(root / "language.zh-TW.svg",
+                   ("額外級數", "取樣鏈", "SV 輸出", "漏接 last", "已特化", "保留參數",
+                    "建構時", "展開時", "重播時"), recorder)
+    language_chart(root / "language.en.svg",
+                   ("Extra stages", "History", "SV", "Missing last", "Specialized", "Parameters",
+                    "Construction", "Elaboration", "Replay"), recorder)

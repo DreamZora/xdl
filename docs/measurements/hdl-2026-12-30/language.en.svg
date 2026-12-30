@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="382" viewBox="0 0 920 382" role="img" aria-labelledby="title desc">
+  <title id="title">HDL · Extra stages · History · SV · Missing last</title>
+  <desc id="desc">Sampling histories: experiments/hdl_history. Missing last: experiments/stage136.</desc>
+  <style>
+    text { text-anchor: middle; font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
+    .name { text-anchor: start }
+    .code { font: 20px "Liberation Mono", monospace; fill: #63d8f3 }
+    .note { font: 18px "Liberation Mono", monospace; fill: #b7cbe3 }
+    @media (max-width: 620px) {
+      text { font-size: 26px }
+      .code { font-size: 24px }
+      .note { font-size: 23px }
+    }
+  </style>
+  <rect width="920" height="382" rx="14" fill="#101b2c"/>
+  <path d="M26 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <path d="M26 61H894M26 138H894M26 215H894M26 292H894M694 18V364" stroke="#344960"/>
+  <text x="114" y="39">HDL</text>
+  <text x="240" y="39">Extra stages</text>
+  <text x="430" y="39">History</text>
+  <text x="610" y="39">SV</text>
+  <text x="797" y="39">Missing last</text>
+  <g transform="translate(0 100)">
+    <text class="name" x="26" y="7">XDL</text>
+    <text class="code" x="240" y="7">nat</text>
+    <text class="code" x="430" y="-7">array_collect</text>
+    <text class="code" x="430" y="20">next</text>
+    <text x="610" y="7">Specialized</text>
+    <text x="797" y="-7">Construction</text>
+    <text class="note" x="797" y="21">E_FIELD</text>
+  </g>
+  <g transform="translate(0 177)">
+    <text class="name" x="26" y="7">Chisel</text>
+    <text class="code" x="240" y="-7">Int</text>
+    <text class="code" x="240" y="20">require</text>
+    <text class="code" x="430" y="7">ShiftRegister</text>
+    <text x="610" y="7">Specialized</text>
+    <text x="797" y="-7">Replay</text>
+    <text class="note" x="797" y="21">step 45</text>
+  </g>
+  <g transform="translate(0 254)">
+    <text class="name" x="26" y="7">SpinalHDL</text>
+    <text class="code" x="240" y="-7">Int</text>
+    <text class="code" x="240" y="20">require</text>
+    <text class="code" x="430" y="-7">foldLeft</text>
+    <text class="code" x="430" y="20">RegNextWhen</text>
+    <text x="610" y="7">Specialized</text>
+    <text x="797" y="-7">Elaboration</text>
+    <text class="note" x="797" y="21">UNASSIGNED</text>
+  </g>
+  <g transform="translate(0 331)">
+    <text class="name" x="26" y="7">Veryl</text>
+    <text class="code" x="240" y="7">u32</text>
+    <text class="code" x="430" y="-7">always_ff</text>
+    <text class="code" x="430" y="20">for</text>
+    <text x="610" y="7">Parameters</text>
+    <text x="797" y="-7">Replay</text>
+    <text class="note" x="797" y="21">step 45</text>
+  </g>
+</svg>

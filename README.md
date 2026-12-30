@@ -173,17 +173,27 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## 四种 HDL 实测
 
-### 改参后生成 RTL 和验证的耗时
+### 语言表达能力：同一需求，四种写法
+
+[采样链](experiments/hdl_history/README.md)对比级数配置、寄存器写法和 SV 输出。末列是[双时钟记录器](experiments/stage136/faults.py)漏接 `last` 时首次发现错误的阶段。两份 Scala 实现都先拆开整组连接才注入此故障。
+
+![XDL 用 nat 和 array_collect，构造时发现缺字段；Chisel 用 ShiftRegister，回放第 45 步发现；SpinalHDL 用 foldLeft、RegNextWhen，展开时报错；Veryl 用 always_ff 和循环，回放第 45 步发现。本例只有 Veryl 导出的 SV 保留参数。](docs/measurements/hdl-2026-12-30/language.svg)
+
+### 迭代性能：从改参到验证通过
 
 [9 位乘加器](experiments/stage94/README.md)，101 次改参的中位数。左列是生成 SV 的时间，右列包含生成、Icarus 编译和 256 步验证。XDL V1 和 JVM 常驻，CLI 每次重启。
 
 ![XDL 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 XDL、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
 
+[5 位乘加器](docs/measurements/hdl-2026-12-30/warm.csv)验 256 步，[双时钟记录器](docs/measurements/hdl-2026-12-30/recorder.csv)改回 6 位标签后验 3,120 步。两列分别取 101 次、11 次中位数，均为总耗时。
+
+![5 位乘加 / 双钟记录器（ms）：XDL 常驻 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，XDL CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/workloads.svg)
+
 ### 冷启动、常驻首次请求与峰值内存
 
-[冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。左列计到验证通过，右列计到首次报出未定义变量。Scala 每轮重新编译。
+[冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。构建、交换乘数、端口改名和修复均计到验证通过；诊断只计到首次报出未定义变量。Scala 每轮重新编译。
 
-![冷构建至验完 / 首次诊断（ms）：XDL 10.869 / 3.526，Veryl 16.052 / 7.889，SpinalHDL 2439.354 / 1198.863，Chisel 2529.648 / 1238.122。](docs/measurements/hdl-2026-12-30/cold.svg)
+![冷启动（ms），依图中行序： XDL 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/cold.svg)
 
 [常驻首次请求](docs/measurements/hdl-2026-12-30/warm.csv)计到验证通过，只测一次。CLI 每次重启，不适用（—）。右列为改参生成 SV 时的峰值内存。
 

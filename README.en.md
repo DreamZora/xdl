@@ -173,17 +173,27 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## Four HDLs compared
 
-### Warm edits: RTL generation and verification
+### How four HDLs express the same design
+
+The [sampling circuit](experiments/hdl_history/README.md) shows how each design sets its depth, creates registers and emits SV. The last shows when a missing `last` field surfaced in the [dual-clock recorder](experiments/stage136/faults.py). Injecting that fault required splitting both Scala designs’ whole-record connections.
+
+![XDL uses nat and array_collect and caught the omission at construction. Chisel uses ShiftRegister and failed at replay step 45. SpinalHDL uses foldLeft and RegNextWhen and failed during elaboration. Veryl uses always_ff and for and failed at step 45. Only Veryl kept SV parameters in this example.](docs/measurements/hdl-2026-12-30/language.en.svg)
+
+### Iteration time from parameter change to verified output
 
 Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV generation. Right: generation, Icarus compilation and 256 test steps. XDL V1 and JVM sessions stay open; each CLI run starts a new process.
 
 ![Resident XDL: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh XDL and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/mac.svg)
 
+Total time for a [5-bit MAC](docs/measurements/hdl-2026-12-30/warm.csv) over 256 steps and a [dual-clock recorder](docs/measurements/hdl-2026-12-30/recorder.csv) over 3,120 steps after switching back to a 6-bit tag. Medians of 101 and 11 runs, respectively.
+
+![5-bit MAC / dual-clock recorder (ms): resident XDL 8.628 / 25.249, SpinalHDL 13.645 / 44.058, Chisel 21.131 / 51.139, XDL CLI 9.944 / 26.396, Veryl CLI 15.627 / 35.927.](docs/measurements/hdl-2026-12-30/workloads.svg)
+
 ### Cold builds, first requests and peak memory
 
-[Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Left: time through verification. Right: time to the first undefined-name diagnostic. Scala recompiles each time.
+[Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Build, operand swap, port rename and repair include verification. Diagnostic stops at the first undefined-name error. Scala recompiles each time.
 
-![Cold build through verification / first diagnostic (ms): XDL 10.869 / 3.526, Veryl 16.052 / 7.889, SpinalHDL 2439.354 / 1198.863, Chisel 2529.648 / 1238.122.](docs/measurements/hdl-2026-12-30/cold.svg)
+![Cold runs (build / swap / rename / diagnostic / repair, ms): XDL 10.869 / 10.587 / 10.807 / 3.526 / 10.916; Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519; SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262; Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429.](docs/measurements/hdl-2026-12-30/cold.svg)
 
 [First request](docs/measurements/hdl-2026-12-30/warm.csv) includes verification, measured once per resident process. Fresh CLI runs have no resident request (—). Peak RSS covers SV generation during parameter changes.
 

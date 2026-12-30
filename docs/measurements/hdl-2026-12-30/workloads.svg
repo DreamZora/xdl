@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">Median time to verified output: 5-bit MAC and dual-clock recorder (ms)</title>
+  <desc id="desc">XDL V1: 8.628, 25.249; SpinalHDL JVM: 13.645, 44.058; Chisel JVM: 21.131, 51.139; XDL CLI: 9.944, 26.396; Veryl CLI: 15.627, 35.927</desc>
+  <style>
+    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
+    .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
+    .value { font: bold 22px "Liberation Mono", monospace; text-anchor: end }
+    .best { fill: #b3fc69 }
+    .unit { fill: #aabfd8; font-size: 18px; font-weight: 400 }
+    @media (max-width: 620px) {
+      text { font-size: 29px }
+      .unit, .mode { font-size: 24px }
+      .mode { transform: translateX(32px) }
+      .value { font-size: 31px }
+      .bars { transform: translateX(24px) scaleX(.74) }
+      .heading { transform: translateX(24px) }
+    }
+  </style>
+  <rect width="920" height="340" rx="14" fill="#101b2c"/>
+  <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <text x="90" y="39">Replay</text>
+  <path d="M30 61h860M566 19v300" stroke="#344960"/>
+  <path d="M30 218h860" stroke="#425770" stroke-dasharray="4 5"/>
+  <g transform="translate(0 90)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">V1</text>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="30" y="7">SpinalHDL</text>
+    <text class="mode" x="208" y="6">JVM</text>
+  </g>
+  <g transform="translate(0 192)">
+    <text x="30" y="7">Chisel</text>
+    <text class="mode" x="208" y="6">JVM</text>
+  </g>
+  <g transform="translate(0 253)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">CLI</text>
+  </g>
+  <g transform="translate(0 304)">
+    <text x="30" y="7">Veryl</text>
+    <text class="mode" x="208" y="6">CLI</text>
+  </g>
+  <text class="heading" x="240" y="39">5-bit MAC<tspan class="unit" dx="9">(ms)</tspan></text>
+  <g transform="translate(240 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="28.76" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">8.628</text>
+  </g>
+  <g transform="translate(240 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="45.48" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">13.645</text>
+  </g>
+  <g transform="translate(240 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="70.44" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">21.131</text>
+  </g>
+  <g transform="translate(240 253)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="33.15" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">9.944</text>
+  </g>
+  <g transform="translate(240 304)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="52.09" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">15.627</text>
+  </g>
+  <text class="heading" x="590" y="39">Dual clock<tspan class="unit" dx="9">(ms)</tspan></text>
+  <g transform="translate(590 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="84.16" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">25.249</text>
+  </g>
+  <g transform="translate(590 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="146.86" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">44.058</text>
+  </g>
+  <g transform="translate(590 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="170.46" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">51.139</text>
+  </g>
+  <g transform="translate(590 253)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="87.99" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">26.396</text>
+  </g>
+  <g transform="translate(590 304)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="119.76" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">35.927</text>
+  </g>
+</svg>
