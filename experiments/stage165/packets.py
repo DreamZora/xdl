@@ -40,9 +40,9 @@ def prepare(project, task, work):
     return spec
 
 
-def create(compiler, target):
+def create(compiler, target, *, jobs=None):
     target.mkdir(parents=True)
-    for job in schedule():
+    for job in schedule() if jobs is None else jobs:
         folder = target / job["id"]
         folder.mkdir()
         spec = prepare(HERE / job["domain"], job["task"], folder)
@@ -52,7 +52,7 @@ def create(compiler, target):
         shutil.copyfile(HERE / "trial.py", folder / "trial.py")
 
 
-def collect(source, target):
+def collect(source, target, *, jobs=None):
     target.mkdir(parents=True)
     records = []
     scores = {}
@@ -62,7 +62,7 @@ def collect(source, target):
         if key in scores:
             raise ValueError(f"duplicate score: {key}")
         scores[key] = score
-    for job in schedule():
+    for job in schedule() if jobs is None else jobs:
         directory = HERE / job["domain"] / job["task"]
         folder = source / job["id"]
         for name in PUBLIC:

@@ -1,0 +1,49 @@
+// Three sources share three independent single-entry egress queues.
+// Each source offers one unicast at a time and waits for its accepted bit.
+module switchboard[W: pos = 8, CW: pos = 5](
+    in clk: clock, in rst: bit,
+    in va: bit, in da: uint[2], in pa: uint[W],
+    in vb: bit, in db: uint[2], in pb: uint[W],
+    in vc: bit, in dc: uint[2], in pc: uint[W],
+    in pop_n: bit, in pop_e: bit, in pop_s: bit,
+    out accepted: uint[3],
+    out who_n: uint[3], out word_n: uint[W],
+    out who_e: uint[3], out word_e: uint[W],
+    out who_s: uint[3], out word_s: uint[W],
+    out count_a: uint[CW], out count_b: uint[CW], out count_c: uint[CW]
+) {
+    sync rising(clk) reset high(rst) {
+        inst a = unicast(valid = va, dst = da)
+        inst b = unicast(valid = vb, dst = db)
+        inst c = unicast(valid = vc, dst = dc)
+
+        inst north = endpoint[W = W](clk = clk, rst = rst, pop = pop_n,
+            ra = a.n, rb = b.n, rc = c.n, pa = pa, pb = pb, pc = pc)
+        inst east = endpoint[W = W, MODE = 2](clk = clk, rst = rst, pop = pop_e,
+            ra = a.e, rb = b.e, rc = c.e, pa = pa, pb = pb, pc = pc)
+        inst south = endpoint[W = W](clk = clk, rst = rst, pop = pop_s,
+            ra = a.s, rb = b.s, rc = c.s, pa = pa, pb = pb, pc = pc)
+
+        // One source can have outstanding words on several outputs.
+        let delivered_n = pop_n ? north.who : 0
+        let delivered_e = pop_e ? east.who : 0
+        let delivered_s = pop_s ? south.who : 0
+        for i in 3 {
+            inst ledger[i] = tally[CW = CW](clk = clk, rst = rst,
+                n = bit_at(delivered_n, i),
+                e = bit_at(delivered_e, i),
+                s = bit_at(delivered_s, i))
+        }
+
+        drive accepted = north.admit | east.admit | south.admit
+        drive who_n = north.who
+        drive word_n = north.word
+        drive who_e = east.who
+        drive word_e = east.word
+        drive who_s = south.who
+        drive word_s = south.word
+        drive count_a = ledger[0].q
+        drive count_b = ledger[1].q
+        drive count_c = ledger[2].q
+    }
+}
