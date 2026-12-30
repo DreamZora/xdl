@@ -45,3 +45,14 @@ python3 -B -m experiments.stage165.packets collect "$p" "$p/answers"
 ```
 
 在编号目录中先执行 `python3 -B trial.py open`。只能修改 `draft/` 中题目指定的源码；按需运行 `python3 -B trial.py more 文件名.xdl ...`、`python3 -B trial.py more public.jsonl` 或 `python3 -B trial.py explain 主题`。每份稿只用 `python3 -B trial.py submit` 提交。只根据退回的公开检查修正，不读其他目录、脚本、隐藏判据、其他答卷或外部工具。
+
+## 收卷后复查
+
+将完整收卷目录保留为 `experiments/stage165/answers/`。用支持紧凑审阅的候选程序重建各稿原工程，逐稿对照两种公开检查，再核对编译与独立验收状态。同一题中只有源码逐字节相同时才共享离线复验，一次隐藏检查不会变成多份作答。硬件复验仅针对公开与独立判据均通过的作答。
+
+```sh
+python3 -B -m experiments.stage165.replay "$x" --samples "$p/samples.csv"
+python3 -B -m experiments.stage165.replay "$jit" --static-orc --hardware --report "$p/replayed.json"
+```
+
+`attempts.jsonl` 每行一个会话；`at_ns`、`end_ns` 为各次操作相对读题的起止点。`samples.csv` 中 `first_compile` 指实际编译成功，`first_public` 指首稿通过公开检查，`first_verified` 还要求独立验收通过。`completed` 只计限时内完成全部上述条件的会话，超时和缺答仍保留。`elapsed_ns` 是第一份合格稿的独立验收结束时刻，`public_ns` 为最后一次公开检查结束时刻，`oracle_ns` 为末份稿的独立验收耗时。`visible_bytes` 含题干、显示的源码、补读与公开反馈；`tool_bytes` 是原生程序实际返回给宿主的输出字节，两者不相加。
