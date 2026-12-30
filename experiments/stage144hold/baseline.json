@@ -1,0 +1,157 @@
+{
+  "original": {
+    "1": {
+      "costs": {
+        "gates": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "rtlil": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "sv": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "v": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        }
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "nodes": 39,
+      "observations": 513,
+      "steps": 257
+    },
+    "17": {
+      "costs": {
+        "gates": {
+          "combinational": 707,
+          "depth": 6,
+          "flops": 136
+        },
+        "rtlil": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "sv": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "v": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        }
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "nodes": 412,
+      "observations": 513,
+      "steps": 257
+    },
+    "5": {
+      "costs": {
+        "gates": {
+          "combinational": 204,
+          "depth": 5,
+          "flops": 40
+        },
+        "rtlil": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "sv": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "v": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        }
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "faults": {
+        "identity": {
+          "at": {
+            "column": 54,
+            "end_column": 58,
+            "file": "board.xdl",
+            "line": 21
+          },
+          "code": "E_TYPE"
+        },
+        "mirror": {
+          "actual": 689872211332,
+          "expected": 569311141792,
+          "index": 3,
+          "signal": "display"
+        },
+        "priority": {
+          "actual": 569311141792,
+          "expected": 569311141632,
+          "index": 4,
+          "signal": "display"
+        },
+        "sign": {
+          "actual": 0,
+          "expected": 1,
+          "index": 3,
+          "signal": "last_late"
+        }
+      },
+      "nodes": 136,
+      "observations": 513,
+      "steps": 257
+    },
+    "9": {
+      "costs": {
+        "gates": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "rtlil": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "sv": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "v": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        }
+      },
+      "engines": [
+        "interpreter",
+        "orc"
+      ],
+      "nodes": 228,
+      "observations": 513,
+      "steps": 257
+    }
+  }
+}
