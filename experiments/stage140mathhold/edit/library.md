@@ -1,0 +1,1 @@
+在文件首行加 import trial.numeric，五项精确和、饱和加法必须分别调用 numeric.sum_tree 和 numeric.sat_add，不可手写替代。模块体声明 array Terms[5]: uint[4]，用 array_of(Terms, x0, x1, x2, x3, x4) 从低位向高位构造。inst s = numeric.sum_tree[N = 5, W = 4](terms = values) 输出 s.total 为 7 位；inst a = numeric.sat_add[W = 7](a = left, b = right) 输出 a.sum 同宽、a.clipped 为 bit。无需导入其他文件。
