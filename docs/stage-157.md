@@ -30,10 +30,13 @@ JSONL
 | `xdl explain bit_at` | 整数的第 i 位写 `bit_at(word, i)`，不是 `word[i]`。查 `bit`、`bits`、`slice` 也能看到静态切片 |
 | `xdl explain ram` | 查 `storage`、`memory`、`read_old` 可看到同址读写的结果。同步复位清读口并阻止写入，[保留存储内容](storage.md#rust-存储与镜像) |
 | `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
+| `xdl explain unpack` | 查 `pack` 也可。用 `unpack(Header, raw)` 解记录，用 `Pair(raw)` 构造数组；`pack(value)` 把两者还原为位串 |
 | `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
 | `xdl explain E_TYPE` | 区分位宽和有符号性 |
 | `xdl explain E_DIV` | 编译期整除与向上、向下取整；按字节计数不会产生硬件除法器 |
 
-[主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。静态分支需要 `static-generate`，按坐标收集另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
+[记录与数组对照](../src/commands/explain/layout.xdl)把四位的 13（二进制 1101）分成两个两位值。记录首字段在高位，值为 3；数组第 0 项在低位，值为 1。两种值打包后都等于 13。不能用 `unpack` 把数组当成记录。
+
+[主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。静态分支需要 `static-generate`，按坐标收集及记录与数组对照另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
 
 [复测方法、历史诊断和漏查词](../experiments/stage157/README.md) · [完整语法](syntax.md) · [为什么要验证示例](ai-edit-efficiency.md#首稿为什么失败)

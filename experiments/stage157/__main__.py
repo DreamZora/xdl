@@ -15,7 +15,7 @@ def check(exe, static, minimal):
         work = Path(tmp)
         run = isolated_run(work, exe, runtime=() if static else RUNTIME)
         topics = {"syntax", "parameters", "sync", "cat", "bit_at", "ram", "E_SYNTAX", "E_TYPE", "E_DIV"}
-        optional = {"array_collect", "if"}
+        optional = {"array_collect", "if", "unpack"}
         if minimal:
             for name in optional:
                 run("explain", name, error="E_REQUEST")
@@ -54,7 +54,7 @@ def check(exe, static, minimal):
             "cat": ["concat"], "bit_at": ["bit", "bits", "slice"],
             "parameters": ["where"], "syntax": ["arithmetic"], "E_TYPE": ["signed"],
             "ram": ["storage", "read_old", "memory"], "array_collect": ["array", "arrays"],
-            "if": ["generate"],
+            "if": ["generate"], "unpack": ["pack"],
         }
         for name, terms in searches.items():
             for term in terms:
@@ -81,6 +81,14 @@ def check(exe, static, minimal):
         independent += cases("syntax", [({"a": 31, "b": 31}, {"sum": 62})], "-P", "W=5")
         independent += cases("E_DIV", [({}, {"bytes": 1})], "-P", "BITS=8")
         if not minimal:
+            layout = (work/"unpack.xdl").read_text()
+            (work/"wrong.xdl").write_text(layout.replace("let items = Pair(raw)",
+                                                         "let items = unpack(Pair, raw)"))
+            run("wrong.xdl", error="E_TYPE: unpack requires a concrete record")
+            independent += cases("unpack", [
+                ({"raw": n}, dict(first_field=n//4, first_item=n % 4, from_record=n, from_array=n))
+                for n in range(16)
+            ])
             for mode in (1, 2):
                 params = ("-P", f"MODE={mode}")
                 independent += cases("if", [({"d": d}, {"q": d ^ (mode-1)}) for d in (0, 1)],
@@ -127,7 +135,7 @@ def check(exe, static, minimal):
         (work/"sign.xdl").write_text(sign.replace("a < b", "a < as_sint(b)"))
         independent += replay("sign.xdl", (HERE/"sign.jsonl").read_bytes())
         print(json.dumps(dict(topics=len(topics), published=published, independent=independent,
-                              corrections=3, rejected_sources=3)))
+                              corrections=3, rejected_sources=3 if minimal else 4)))
 
 
 if __name__ == "__main__":
