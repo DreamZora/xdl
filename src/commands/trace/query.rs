@@ -28,7 +28,7 @@ impl Default for Options<'_> {
     }
 }
 
-fn decode(word: &Value, width: usize) -> Result<(BigUint, BigUint), String> {
+pub(super) fn decode(word: &Value, width: usize) -> Result<(BigUint, BigUint), String> {
     let invalid = || format!("expected a canonical {width}-bit value and known mask");
     let unsigned = |v: &Value| {
         v.as_number()
@@ -66,7 +66,7 @@ fn decode(word: &Value, width: usize) -> Result<(BigUint, BigUint), String> {
     Ok((data, known))
 }
 
-fn selection(
+pub(super) fn selection(
     q: &mut Value,
     width: usize,
     opts: &Options<'_>,

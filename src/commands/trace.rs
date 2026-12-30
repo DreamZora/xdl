@@ -1,5 +1,6 @@
 //! Trace a logical bit through an elaborated design or an exported public IR.
-//! Queries are static: only the starting mismatch comes from a measurement.
+//! Static candidates and measured upstream replay are separate queries.
+mod dynamic;
 mod graph;
 mod query;
 mod timeline;
@@ -18,9 +19,14 @@ const HELP: &str = "Usage: xdl trace TOP.xdl|IR.json [design options] [--netmap 
          [--expected WORD --actual WORD] | --mismatch FILE)
        [--edge rising|falling] [--bit N] [--direction upstream|downstream]
        [--history 0..32] [--limit 1..4096] [--json]
-Trace static candidates, not measured internal values. Samples start at 1; bits at 0.
+       xdl trace TOP.xdl [design options] (--sim VECTORS | --events EVENTS)
+       (--path SIGNAL --sample N [--phase before|after] | --mismatch FILE)
+       [--reference WRITES.json] [--history 0..32] [--bit N] [--limit 1..4096] [--json]
+With stimuli, replay through sample or event N and inspect selected upstream data.
+Reference entries require path, sample and value for each intended write.
+Otherwise trace static candidates. Samples start at 1; bits at 0.
 WORD is an unsigned integer, 0b...x pattern or {\"value\":N,\"known\":MASK}.
---mismatch reads an E_MISMATCH from --sim or --session-v1.
+--mismatch reads E_MISMATCH or the first difference in an assist --compact report.
 Use source input to verify a saved netmap against the full build. Exported IR can
 only check shared structural fields. Use xdl assist --events for explicit clocks.";
 
@@ -70,15 +76,27 @@ struct Mismatch {
     phase: String,
     expected: Value,
     actual: Value,
+    inputs: Option<Value>,
 }
 
-fn mismatch(input: &str) -> Result<Mismatch, String> {
-    const ERR: &str = "expected a numeric --sim E_MISMATCH diagnostic";
+fn mismatch(input: &str, events: bool) -> Result<Mismatch, String> {
+    const ERR: &str = "expected a matching E_MISMATCH diagnostic or compact review difference";
     if let Ok(data) = serde_json::from_str::<Value>(input) {
         let diag = data.get("diagnostic").unwrap_or(&data);
-        if diag["code"] == "E_MISMATCH" && diag["event"]["kind"] == "sample" {
-            return serde_json::from_value(diag["event"].clone()).map_err(|_| ERR.into());
+        let first = if diag["code"] == "E_MISMATCH" {
+            &diag["event"]
+        } else if data["format"] == "xdl-assist-v1" {
+            &data["review"]["context"]["first"]
+        } else {
+            return Err(ERR.into());
+        };
+        if first["kind"] != if events { "event" } else { "sample" } {
+            return Err(ERR.into());
         }
+        return serde_json::from_value(first.clone()).map_err(|_| ERR.into());
+    }
+    if events {
+        return Err(ERR.into());
     }
     let (_, tail) = input.split_once("E_MISMATCH: sample ").ok_or(ERR)?;
     let mut fields = tail.split_whitespace();
@@ -103,6 +121,7 @@ fn mismatch(input: &str) -> Result<Mismatch, String> {
         signal,
         expected,
         actual,
+        inputs: None,
     })
 }
 
@@ -183,6 +202,9 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let mut options = Options::default();
     let (mut path, mut sample, mut phase, mut mismatch_file) = (None, None, None, None);
     let (mut expected, mut actual, mut edge, mut map) = (None, None, None, None);
+    let mut inputs = None;
+    let mut stimulus = None;
+    let mut reference = None;
     let mut direction = "upstream".to_owned();
     let mut machine = false;
     while let Some(arg) = args.next() {
@@ -191,6 +213,10 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 .ok_or_else(|| format!("missing argument after {arg}"))
         };
         match arg.as_str() {
+            "--sim" | "--events" if stimulus.is_none() => {
+                stimulus = Some((arg == "--events", take()?))
+            }
+            "--reference" if reference.is_none() => reference = Some(take()?),
             "--path" if path.is_none() => path = Some(take()?),
             "--sample" if sample.is_none() => sample = Some(count(&arg, take()?)?),
             "--phase" if phase.is_none() => phase = Some(take()?),
@@ -221,7 +247,8 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         {
             return Err("--mismatch supplies the path, sample, phase, expected and actual".into());
         }
-        let m = mismatch(&read_source(&name)?)?;
+        let m = mismatch(&read_source(&name)?, stimulus.as_ref().is_some_and(|s| s.0))?;
+        inputs = m.inputs;
         path = Some(m.signal);
         sample = Some(m.sample);
         phase = Some(m.phase);
@@ -235,6 +262,30 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     options.expected = expected.as_ref();
     options.actual = actual.as_ref();
     options.direction = &direction;
+    if let Some((events, input)) = stimulus {
+        if !file.ends_with(".xdl") || map.is_some() {
+            return Err("measured trace requires a .xdl source without --netmap".into());
+        }
+        let measured = dynamic::Stimulus {
+            events,
+            file: input,
+            reference,
+            inputs,
+        };
+        let result = measured.trace(&design.elaborate(file)?, &path, sample, phase, options)?;
+        return crate::deliver(
+            if machine {
+                result
+            } else {
+                Value::String(dynamic::render(&result))
+            },
+            None,
+            std::iter::empty(),
+        );
+    }
+    if reference.is_some() {
+        return Err("--reference requires --sim or --events".into());
+    }
     let raw = map.as_deref().map(read_source).transpose()?;
     let saved = raw
         .as_deref()

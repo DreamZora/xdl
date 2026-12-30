@@ -515,7 +515,7 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
 }
 
 impl Row {
-    fn validate(
+    pub(crate) fn validate(
         &self,
         design: &Design,
         index: usize,
