@@ -21,8 +21,8 @@ JSONL
 | 命令 | 要点 |
 | --- | --- |
 | `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位 |
-| `xdl explain parameters` | 模块参数、派生常量与编译期函数；改到一位时最高位下标是 0 |
-| `xdl explain sync` | 上升沿、同步高复位、使能与保持；先读旧值，沿后再看新值 |
+| `xdl explain parameters` | 用 `pos` 指定位宽、`nat` 指定下标、`bool` 选择模式。`-P HIGH=false -P INDEX=2` 读第 2 位，`HIGH=0` 不是布尔值 |
+| `xdl explain sync` | 寄存器先声明，随后可以交错写 `drive`、`let` 和 `next`；[局部值先定义后使用](stage-158-order.md)，同一沿仍同时更新 |
 | `xdl explain if` | 编译期选择与运行时 `?:` 的区别；用 `-P MODE=2` 选另一条分支 |
 | `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
 | `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
