@@ -1,0 +1,246 @@
+{
+  "hub": {
+    "1": {
+      "edited": [],
+      "registers": {
+        "hub.tx_a.saved": 3,
+        "hub.tx_b.saved": 3
+      },
+      "rebuilt": [],
+      "reused": [
+        "frame$W$1",
+        "unframe$W$1",
+        "bypass$W$1",
+        "hub"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 6,
+            "combinational": 1,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 6,
+            "combinational": 1,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 1,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 1,
+            "depth": 1
+          }
+        }
+      }
+    },
+    "5": {
+      "edited": [],
+      "registers": {
+        "hub.tx_a.saved": 7,
+        "hub.tx_b.saved": 7
+      },
+      "rebuilt": [],
+      "reused": [
+        "frame$W$5",
+        "unframe$W$5",
+        "bypass$W$5",
+        "hub"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 14,
+            "combinational": 5,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 14,
+            "combinational": 5,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 14,
+            "combinational": 5,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 14,
+            "combinational": 5,
+            "depth": 1
+          }
+        }
+      }
+    },
+    "9": {
+      "edited": [],
+      "registers": {
+        "hub.tx_a.saved": 11,
+        "hub.tx_b.saved": 11
+      },
+      "rebuilt": [],
+      "reused": [
+        "frame$W$9",
+        "unframe$W$9",
+        "bypass$W$9",
+        "hub"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 22,
+            "combinational": 9,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 22,
+            "combinational": 9,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 22,
+            "combinational": 9,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 22,
+            "combinational": 9,
+            "depth": 1
+          }
+        }
+      }
+    }
+  },
+  "press": {
+    "1": {
+      "edited": [],
+      "registers": {
+        "press.detector.sample": 2,
+        "press.left.sample": 1,
+        "press.right.sample": 1
+      },
+      "rebuilt": [],
+      "reused": [
+        "press_lane$W$1",
+        "press_lane$W$2",
+        "press"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 4,
+            "combinational": 1,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 4,
+            "combinational": 1,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 4,
+            "combinational": 1,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 4,
+            "combinational": 1,
+            "depth": 1
+          }
+        }
+      }
+    },
+    "4": {
+      "edited": [],
+      "registers": {
+        "press.detector.sample": 5,
+        "press.left.sample": 4,
+        "press.right.sample": 4
+      },
+      "rebuilt": [],
+      "reused": [
+        "press_lane$W$4",
+        "press_lane$W$5",
+        "press"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 13,
+            "combinational": 1,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 13,
+            "combinational": 1,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 13,
+            "combinational": 1,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 13,
+            "combinational": 1,
+            "depth": 1
+          }
+        }
+      }
+    },
+    "9": {
+      "edited": [],
+      "registers": {
+        "press.detector.sample": 10,
+        "press.left.sample": 9,
+        "press.right.sample": 9
+      },
+      "rebuilt": [],
+      "reused": [
+        "press_lane$W$9",
+        "press_lane$W$10",
+        "press"
+      ],
+      "hardware": {
+        "samples": 257,
+        "observations": 513,
+        "costs": {
+          "v": {
+            "flops": 28,
+            "combinational": 1,
+            "depth": 1
+          },
+          "sv": {
+            "flops": 28,
+            "combinational": 1,
+            "depth": 1
+          },
+          "rtlil": {
+            "flops": 28,
+            "combinational": 1,
+            "depth": 1
+          },
+          "gates": {
+            "flops": 28,
+            "combinational": 1,
+            "depth": 1
+          }
+        }
+      }
+    }
+  }
+}
