@@ -1,6 +1,8 @@
 # 编译、导入和输出
 
-下列示例从技能根目录执行。`x` 是实际使用的 `xdl` 绝对路径，`std` 是配套标准库根目录的绝对路径（含 `catalog.toml` 和 `std/`）。示例工程不依赖本仓库的其他源码。
+优先用工程指定的可信程序或 PATH 中的 `xdl`。在可信 XDL 编译器源码根，可先运行 `cargo build --locked --release --bin xdl`，设 `x="$PWD/target/release/xdl"`、`std="$PWD/stdlib"`。不要求电路工程构建编译器，也不用 Python 原型。旧发行版与开发版可能同号，用实际的 `--help`、`explain` 和工程回放核对能力。
+
+下列示例从技能根目录执行。`x` 是实际使用的 `xdl` 绝对路径，`std` 是配套标准库根目录的绝对路径（含 `catalog.toml` 和 `std/`）。仅在验收技能本身时才运行全部八例：`sh scripts/check-examples.sh "$x" "$std"`，使用 ORC 时在末尾加 `orc`。
 
 ## 单文件和多文件
 
