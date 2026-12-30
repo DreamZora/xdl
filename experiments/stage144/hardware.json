@@ -106,5 +106,250 @@
         "depth": 521
       }
     }
+  },
+  {
+    "bits": 64,
+    "arm": "chain",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "v": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "rtlil": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "gates": {
+        "flops": 65,
+        "combinational": 199,
+        "depth": 65
+      }
+    }
+  },
+  {
+    "bits": 64,
+    "arm": "collect",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "v": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "rtlil": {
+        "flops": 65,
+        "combinational": 496,
+        "depth": 22
+      },
+      "gates": {
+        "flops": 65,
+        "combinational": 199,
+        "depth": 65
+      }
+    }
+  },
+  {
+    "bits": 128,
+    "arm": "chain",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "v": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "rtlil": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "gates": {
+        "flops": 129,
+        "combinational": 399,
+        "depth": 129
+      }
+    }
+  },
+  {
+    "bits": 128,
+    "arm": "collect",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "v": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "rtlil": {
+        "flops": 129,
+        "combinational": 1013,
+        "depth": 26
+      },
+      "gates": {
+        "flops": 129,
+        "combinational": 399,
+        "depth": 129
+      }
+    }
+  },
+  {
+    "bits": 512,
+    "arm": "chain",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "v": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "rtlil": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "gates": {
+        "flops": 513,
+        "combinational": 1599,
+        "depth": 513
+      }
+    }
+  },
+  {
+    "bits": 512,
+    "arm": "collect",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "v": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "rtlil": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "gates": {
+        "flops": 513,
+        "combinational": 1599,
+        "depth": 513
+      }
+    }
+  },
+  {
+    "bits": 512,
+    "arm": "listed",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34,
+        "identical_to": "collect"
+      },
+      "v": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34,
+        "identical_to": "collect"
+      },
+      "rtlil": {
+        "flops": 513,
+        "combinational": 4127,
+        "depth": 34
+      },
+      "gates": {
+        "flops": 513,
+        "combinational": 1599,
+        "depth": 513
+      }
+    }
+  },
+  {
+    "bits": 520,
+    "arm": "chain",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "v": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "rtlil": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "gates": {
+        "flops": 521,
+        "combinational": 1624,
+        "depth": 521
+      }
+    }
+  },
+  {
+    "bits": 520,
+    "arm": "collect",
+    "observations_per_path": 800,
+    "outputs": {
+      "sv": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "v": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "rtlil": {
+        "flops": 521,
+        "combinational": 4189,
+        "depth": 34
+      },
+      "gates": {
+        "flops": 521,
+        "combinational": 1624,
+        "depth": 521
+      }
+    }
   }
 ]
