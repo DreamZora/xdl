@@ -1,0 +1,9 @@
+// E_NAME: low and high are reserved. Use lo and hi for signal names.
+// Rename the declaration and its uses; update callers if a port changes.
+// For an unknown local, check spelling and declare it before use.
+// Input 0xAB becomes 0xBA by placing the lower half first.
+module swap_halves(in word: uint[8], out q: uint[8]) {
+    let lo = slice(word, 3, 0)
+    let hi = slice(word, 7, 4)
+    drive q = cat(lo, hi)
+}
