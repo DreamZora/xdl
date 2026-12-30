@@ -57,6 +57,7 @@ def check(exe, static, minimal):
             "E_NAME": ["reserved", "keyword", "keywords", "low", "high"],
             "ram": ["storage", "read_old", "memory"], "array_collect": ["array", "arrays"],
             "if": ["generate"], "unpack": ["pack", "struct"], "sar": ["invert", "repeat"],
+            "sync": ["mux"],
         }
         for name, terms in searches.items():
             for term in terms:

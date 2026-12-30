@@ -16,6 +16,15 @@ impl Parser<'_> {
         let body = |p: &mut Self| -> Result<Vec<Binding>> {
             p.need("{")?;
             let bindings = p.binding_list(false, depth + 1)?;
+            if keyword.text == "if" && matches!(p.here().text, "reg" | "next" | "drive") {
+                let mut err = p.expected("E_SYNTAX", "}");
+                err.message.push_str(
+                    "; static branches bind local values. Declare reg at the start of sync; \
+                     keep next and drive outside the branch. Use let in each branch and \
+                     sel ? a : b for a signal; see xdl explain if",
+                );
+                return Err(err);
+            }
             p.need("}")?;
             Ok(bindings)
         };

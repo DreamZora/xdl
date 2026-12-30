@@ -3,6 +3,7 @@
 // may interleave. Define each local before reading it.
 // next reads old state; registers on this edge update together.
 // Reset wins over en. Otherwise en = 0 holds the old bit.
+// Use en ? d : saved for a hardware mux, not a call to mux(en, d, saved).
 module sample(in clk: clock, in rst: bit, in en: bit, in d: bit, out q: bit) {
     sync rising(clk) reset high(rst) {
         reg saved: bit = 0

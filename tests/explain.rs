@@ -83,6 +83,7 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
     let index = query(&[], true);
     for (name, terms) in [
         ("syntax", &["arithmetic", "+&"][..]),
+        ("sync", &["mux"]),
         ("parameters", &["where"]),
         ("if", &["generate"]),
         ("array_collect", &["array", "arrays"]),
@@ -206,4 +207,45 @@ fn combinational_bindings_cannot_sit_beside_a_clocked_body() {
         block.replace("drive q=v", &format!("{choose} drive q=v"))
     );
     xdl::compile("turn.xdl", &fixed, &Default::default()).unwrap();
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn static_state_mistakes_keep_the_first_span_and_name_a_legal_form() {
+    for (draft, line, code, hint) in [
+        (
+            include_str!("../experiments/stage172/answers/029/1/Trial.xdl"),
+            11,
+            "E_SYNTAX",
+            "reg at the start of sync",
+        ),
+        (
+            include_str!("../experiments/stage172/answers/068/3/Trial.xdl"),
+            21,
+            "E_CALL",
+            "sel ? a : b",
+        ),
+        (
+            include_str!("../experiments/stage172/answers/074/3/Trial.xdl"),
+            17,
+            "E_CONST",
+            "use -%",
+        ),
+    ] {
+        let e = xdl::compile("draft.xdl", draft, &Default::default()).unwrap_err();
+        assert_eq!((e.at.line, e.code), (line, code));
+        assert!(e.message.contains(hint), "{e:?}");
+    }
+    let fixed = include_str!("../experiments/stage172/suite/rtl/add/solution/Trial.xdl");
+    xdl::compile("fixed.xdl", fixed, &Default::default()).unwrap();
+}
+
+#[cfg(feature = "pure-functions")]
+#[test]
+fn mux_is_still_an_ordinary_user_function() {
+    let source = "module m(in a:bit, in b:bit, in s:bit, out y:bit) {
+        fn mux(sel:bit, x:bit, z:bit) -> bit { return sel ? x : z }
+        drive y = mux(s, a, b)
+    }";
+    xdl::compile("m.xdl", source, &Default::default()).unwrap();
 }

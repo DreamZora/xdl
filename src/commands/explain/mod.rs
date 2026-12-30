@@ -27,7 +27,7 @@ const TOPICS: &[Example] = &[
     },
     Example {
         name: "sync",
-        searches: &[],
+        searches: &["mux"],
         source: include_str!("sample.xdl"),
         samples: r#"{"inputs":{"rst":1,"en":1,"d":1},"expect":{"q":0}}
 {"inputs":{"rst":0,"en":1,"d":1},"before":{"q":0},"expect":{"q":1}}

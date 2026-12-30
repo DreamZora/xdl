@@ -24,8 +24,8 @@ JSONL
 | --- | --- |
 | `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位。在 shell 中查运算符时要加引号：`xdl explain '+&'` |
 | `xdl explain parameters` | 用 `pos` 指定位宽、`nat` 指定下标、`bool` 选择模式。`-P HIGH=false -P INDEX=2` 读第 2 位，`HIGH=0` 不是布尔值 |
-| `xdl explain sync` | 寄存器先声明，随后可以交错写 `drive`、`let` 和 `next`；[局部值先定义后使用](stage-158-order.md)，同一沿仍同时更新 |
-| `xdl explain if` | 参数条件写 `if MODE == 2`，不用 `generate` 前缀；带时钟的模块把静态绑定写进 `sync`，不能另起并列的组合主体。运行时条件用 `?:`；两个无硬件类型的常量不能直接作硬件比较 |
+| `xdl explain sync`、`xdl explain mux` | 信号选择用 `en ? d : saved`。寄存器先声明，随后可以交错写 `drive`、`let` 和 `next`；[局部值先定义后使用](stage-158-order.md)，同一沿仍同时更新 |
+| `xdl explain if` | 参数条件写 `if MODE == 2`，不用 `generate` 前缀；带时钟的模块把静态绑定写进 `sync`，寄存器声明、更新和输出在分支外。运行时条件用 `?:`；两个无硬件类型的常量不能直接作硬件比较 |
 | `xdl explain cat` | 拼接。高三位为 5、低两位为 2，输出为 22 |
 | `xdl explain bit_at` | 整数的第 i 位写 `bit_at(word, i)`，不是 `word[i]`。查 `bit`、`bits`、`slice` 也能看到静态切片 |
 | `xdl explain sar` | 补码算术右移与按位取反，也可查 `invert` 或 `repeat`。四位的 −3 右移一位得到 −2。取反用与字同型的全一掩码异或；`!` 只反转一位硬件信号，不用 `~` |

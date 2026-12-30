@@ -21,7 +21,7 @@ module tag_word[W: pos = 4, MARK: bool = true](in d: uint[W], out q: uint[W + 1]
 }
 ```
 
-参数用静态 `if`（同步电路写在 `sync` 内），硬件用 `sel ? a : b`。整数取位用 `bit_at(d, i)`，i 为静态下标；切片 `slice(d, hi, lo)` 含两端。`+%` 回绕，`+&` 留进位，`smul` 取补码全积。`nat` 含零；`bool` 不用 0/1 代替。
+静态 `if` 分支用 `let`，`reg` 写在 `sync` 开头，`next`、`drive` 留在分支外。信号选择用 `sel ? a : b`。整数取位用 `bit_at(d, i)`，i 为静态下标；切片 `slice(d, hi, lo)` 含两端。`+%` 回绕，`+&` 留进位，`smul` 取补码全积。`nat` 含零；`bool` 不用 0/1 代替。
 
 避开保留字 `low`、`high`、`step`、`send`、`accept`。`!` 只反转 `bit`，多位字与全 1 掩码异或。同沿读旧值，每个寄存器一条 `next`。握手看沿前的 `valid & ready`。
 

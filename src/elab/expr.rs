@@ -279,7 +279,15 @@ impl Builder {
             }
             ExprKind::Call(..) => return Ok(Value::Natural(self.natural(e)?, at)),
             ExprKind::Binary(op, _, _) if natural_operator(op) => {
-                return Ok(Value::Natural(self.natural(e)?, at));
+                let n = self.natural(e).map_err(|mut error| {
+                    if error.code == "E_CONST" && matches!(op.as_str(), "+" | "-") {
+                        error.message.push_str(&format!(
+                            "; {op} is compile-time arithmetic. For wrapping word arithmetic use {op}%"
+                        ));
+                    }
+                    error
+                })?;
+                return Ok(Value::Natural(n, at));
             }
             ExprKind::Binary(op, a, b) => {
                 let lhs = self.expr(a, None)?;
@@ -571,6 +579,13 @@ impl Builder {
                 error
                     .message
                     .push_str("; use cat(high, low) to join two hardware words");
+                return Err(error);
+            }
+            ("mux", [_, _, _]) => {
+                let mut error = invalid_call(at, name, args);
+                error
+                    .message
+                    .push_str("; for a bit selector use sel ? a : b; see xdl explain mux");
                 return Err(error);
             }
             _ => return Err(invalid_call(at, name, args)),

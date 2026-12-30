@@ -1,6 +1,6 @@
 // For a parameter use static if MODE == 2, not (MODE == 2) ? a : b.
 // No generate keyword is needed. Only the chosen branch becomes hardware.
-// In clocked modules, put this static if inside sync, after any registers.
+// In clocked modules, put reg at the start of sync, outside both branches.
 // Bind a local in each branch; use it in next or drive outside the if.
 // For a selector that changes while the circuit runs, use ?:.
 // MODE = 1 passes d unchanged; -P MODE=2 inverts it.

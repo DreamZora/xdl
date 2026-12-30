@@ -57,6 +57,16 @@ inline ../references/language.md word_ops <<'JSONL'
 {"inputs":{"d":3},"expect":{"inverted":252,"half":1}}
 JSONL
 
+inline ../references/language.md optional_sample <<'JSONL'
+{"inputs":{"rst":1,"en":1,"d":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"en":1,"d":71},"expect":{"q":71}}
+{"inputs":{"rst":0,"en":0,"d":84},"expect":{"q":71}}
+JSONL
+inline ../references/language.md optional_sample -P KEEP=false <<'JSONL'
+{"inputs":{"rst":1,"en":1,"d":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"en":1,"d":71},"expect":{"q":0}}
+JSONL
+
 check adder/adder.xdl --sim adder/test.jsonl
 check blink/blink.xdl --sim blink/eight_hz.jsonl -P CLK_HZ=8
 check lanes/lanes.xdl --sim lanes/test.jsonl

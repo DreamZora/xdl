@@ -32,6 +32,21 @@ module word_ops[W: pos = 8](in d: uint[W], out inverted: uint[W], out half: sint
 
 组合模块可以直接在模块体里写静态 `if`。如果当前模块使用 `sync`，就把这组局部绑定放到所属同步块里；不要在模块级写完组合主体后再另起同步块。
 
+例如需要用一个参数决定是否保留采样结果：寄存器放在 `sync` 开头，分支给局部值绑定同型结果。硬件使能用 `en ? d : saved`，没有内建 `mux()`。关闭时输出恒零，实际状态是否被消除要查综合结果。
+
+```xdl
+module optional_sample[KEEP: bool = true](
+    in clk: clock, in rst: bit, in en: bit, in d: uint[8], out q: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[8] = 0
+        if KEEP { let result = saved } else { let result: uint[8] = 0 }
+        next saved = en ? d : saved
+        drive q = result
+    }
+}
+```
+
 技能首页的 `tag_word` 给 4 位输入 9 加最高位标志，结果为 25；传 `-P MARK=false` 时仍输出 5 位，值为 9。下面的 `pick` 展示怎样约束下标：
 
 ```xdl
