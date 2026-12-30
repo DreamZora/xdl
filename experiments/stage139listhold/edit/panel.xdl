@@ -1,0 +1,12 @@
+module panel(in wire: uint[12], out lamps: uint[6]) {
+    const PINS = [1, 2, 4, 7, 9, 11]
+    for i in $len(PINS) {
+        let pin[i] = bit_at(wire, $at(PINS, i))
+        if i == 0 {
+            let acc[i] = cat(pin[i], pin[i])
+        } else {
+            let acc[i] = cat(pin[i], acc[i-1])
+        }
+    }
+    drive lamps = slice(acc[$len(PINS)-1], 6, 1)
+}
