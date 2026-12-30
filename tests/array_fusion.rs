@@ -125,3 +125,41 @@ fn inlined_results_feed_both_memory_ports_and_instance_inputs() {
         assert!(b.rtl(target, true, false).unwrap().contains("Top"));
     }
 }
+
+#[test]
+fn noncontiguous_writes_preserve_unknown_gaps_and_independent_masks() {
+    let src = "module Cold(in clk:clock,out q:Row @d) {
+        array Row[2,3]:uint[3]
+        domain d=rising(clk) reset none
+        sync d {
+            reg original:Row
+            let first=array_set(original,1,2,3)
+            let second=array_set(first,0,1,5)
+            let third=array_set(second,1,0,7)
+            next original=Row.zero
+            drive q=third
+        }
+    }";
+    let b = Project::default()
+        .build(&[("top".into(), src.into())].into(), "top", &Values::new())
+        .unwrap();
+    let plan = b
+        .probed_simulation_plan(&["Cold.first".into(), "Cold.second".into()])
+        .unwrap();
+    let check = |mut sim: xdl::sim::EventInterpreter<'_>| {
+        for clk in [0, 1] {
+            let bits = sim.event_bits(&row(&[("clk", clk)])).unwrap();
+            let mut k = if clk == 1 { (1 << 18) - 1u32 } else { 0 };
+            let mut v = 0u32;
+            for (name, i, item) in [("Cold.first", 5, 3), ("Cold.second", 1, 5), ("q", 3, 7)] {
+                k |= 7 << (3 * i);
+                v |= item << (3 * i);
+                assert_eq!(bits[name].value, v.into());
+                assert_eq!(bits[name].known, k.into());
+            }
+        }
+    };
+    check(plan.event_interpreter().unwrap());
+    #[cfg(feature = "llvm-orc")]
+    check(plan.orc_events().unwrap());
+}
