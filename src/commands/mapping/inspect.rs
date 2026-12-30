@@ -11,6 +11,8 @@ use xdl::project::Build;
 #[derive(Serialize)]
 pub(super) struct Operation {
     instance: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    bank: Option<String>,
     op: &'static str,
     shape: [usize; 2],
     source: String,
@@ -34,7 +36,12 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
         for child in &unit.instances {
             todo.push((format!("{path}.{}", child.name), &child.definition));
         }
-        let mut add = |key: &str, op: &'static str, shape, at: xdl::Span| -> Result<(), String> {
+        let mut add = |key: &str,
+                       op: &'static str,
+                       shape,
+                       at: xdl::Span,
+                       bank: Option<&str>|
+         -> Result<(), String> {
             let cap = &caps[key];
             if !cap.modes.iter().any(|mode| mode == op) || !cap.shapes.contains(&shape) {
                 return Err(format!(
@@ -44,6 +51,12 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
             }
             result.entry(key.into()).or_default().push(Operation {
                 instance: path.clone(),
+                bank: bank.filter(|_| cap.bank_suffix.is_some()).map(|name| {
+                    match path.split_once('.') {
+                        None => name.to_owned(),
+                        Some((_, parent)) => format!("{parent}.{name}"),
+                    }
+                }),
                 op,
                 shape,
                 at,
@@ -56,7 +69,7 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
                 if let Op::Binary(op @ (Bin::SMul | Bin::UMul), a, b) = node.op {
                     let shape = [unit.nodes[a].ty.width(), unit.nodes[b].ty.width()];
                     let mode = if op == Bin::SMul { "smul" } else { "umul" };
-                    add("product", mode, shape, node.at)?;
+                    add("product", mode, shape, node.at, None)?;
                 }
             }
         }
@@ -74,7 +87,7 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
                     ReadMode::Disjoint => "read_disjoint",
                     ReadMode::Now => "read_now",
                 };
-                add("ram", mode, [mem.width, mem.depth], mem.at)?;
+                add("ram", mode, [mem.width, mem.depth], mem.at, Some(&mem.name))?;
             }
         }
     }
@@ -85,10 +98,50 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
     }
     // The memory packer can erase source positions. Do not assign a physical
     // block to a specific memory if multiple origins would be possible.
-    if result.get("ram").is_some_and(|uses| uses.len() != 1) {
+    if result
+        .get("ram")
+        .is_some_and(|uses| uses.len() != 1 && caps["ram"].bank_suffix.is_none())
+    {
         return Err("expected a single RAM for unambiguous attribution".into());
     }
     Ok(result)
+}
+
+// Exact identity rather than sorted position: identical shapes can have
+// different writers. Pin/behavior checks are still required for connectivity.
+fn banks(
+    raw: &Module,
+    mapped: &Module,
+    cap: &Capability,
+    rows: &[Operation],
+    suffix: &str,
+) -> Result<(), String> {
+    let mut pending: BTreeMap<_, _> = rows
+        .iter()
+        .filter_map(|row| row.bank.as_deref().map(|bank| (bank, row.shape)))
+        .collect();
+    if pending.len() != rows.len() {
+        return Err("ambiguous RAM bank names".into());
+    }
+    for cell in raw.cells.values().filter(|c| c.kind == "$mem_v2") {
+        let bank = cell
+            .parameters
+            .get("MEMID")
+            .and_then(|s| s.strip_prefix('\\'))
+            .ok_or("missing RAM MEMID")?;
+        let shape = [parameter(cell, "WIDTH")?, parameter(cell, "SIZE")?];
+        if pending.remove(bank) != Some(shape) {
+            return Err(format!("unexpected RTLIL bank {bank} with shape {shape:?}"));
+        }
+        let block = format!("{bank}{suffix}");
+        if !mapped.cells.get(&block).is_some_and(|c| c.kind == cap.cell) {
+            return Err(format!("{bank}: expected {} at {block}", cap.cell));
+        }
+    }
+    if let Some((bank, _)) = pending.first_key_value() {
+        return Err(format!("missing RTLIL bank {bank}"));
+    }
+    Ok(())
 }
 
 fn parameter(cell: &Cell, key: &str) -> Result<usize, String> {
@@ -252,6 +305,9 @@ pub(super) fn inspect(
     for (key, cap) in &profile.capabilities {
         let rows = &uses[key];
         let mut origins = word_cells(raw, key, rows)?;
+        if let Some(suffix) = &cap.bank_suffix {
+            banks(raw, mapped, cap, rows, suffix)?;
+        }
         let cells: Vec<_> = mapped
             .cells
             .iter()
