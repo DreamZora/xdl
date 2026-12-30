@@ -89,14 +89,14 @@ pub(super) fn signal(
 
 /// The complete expression can span several lines, only some of which
 /// contribute to a selected output bit.
-pub(super) fn expression_lines(ir: &Value, row: &Value) -> Value {
+pub(super) fn driver_lines(ir: &Value, path: &str, row: &Value) -> Value {
     let driver = &row["driver"];
     let kind = driver["kind"].as_str().unwrap();
     if !matches!(kind, "drive" | "bind" | "next") {
         return json!([driver["line"]]);
     }
     let module = unit(ir, row["definition"].as_str().unwrap());
-    let pin = row["path"].as_str().unwrap().rsplit('.').next().unwrap();
+    let pin = path.rsplit('.').next().unwrap();
     // The dumper appends observation-only array expressions after the
     // physical nodes; their inputs can refer to either part of that space.
     let view = &module["array_views"];

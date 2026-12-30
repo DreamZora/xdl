@@ -1,7 +1,7 @@
 //! Use the union of both static fanouts. A driver removed in the edit
 //! may still have influenced the old outputs. Keep display limits out of
 //! this computation: the excerpt is never the test-selection boundary.
-use super::{invalid, Graph, Inspection};
+use super::{compact, invalid, Config, Graph, Inspection};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -66,7 +66,7 @@ pub(super) fn excerpt(
     graph: &Graph,
     base: &Inspection,
     focus: Option<&str>,
-    limit: usize,
+    cfg: &Config,
 ) -> Result<Value, Value> {
     let full_path = focus.map(|p| {
         if p.contains('.') {
@@ -92,8 +92,7 @@ pub(super) fn excerpt(
             .collect()
     };
     let mut seen = BTreeSet::new();
-    let mut sites = BTreeSet::new();
-    let mut signals = BTreeMap::new();
+    let mut visible = BTreeSet::new();
     let mut pending = VecDeque::new();
     for root in &roots {
         pending.push_back((*root, false));
@@ -104,12 +103,17 @@ pub(super) fn excerpt(
         if !seen.insert((path, forward)) {
             continue;
         }
-        if !signals.contains_key(path) && signals.len() >= limit {
+        if !visible.contains(path) && visible.len() >= cfg.limit {
             truncated = true;
             break;
         }
+        visible.insert(path);
+        pending.extend(graph.neighbors(path, forward).map(|next| (next, forward)));
+    }
+    let mut sites = BTreeSet::new();
+    let mut signals = BTreeMap::new();
+    for &path in &visible {
         let info = &graph.info[path];
-        let mut point = info.clone();
         for field in ["declaration", "driver"] {
             let span = &info[field];
             if let (Some(file), Some(line)) = (span["file"].as_str(), span["line"].as_u64()) {
@@ -117,30 +121,42 @@ pub(super) fn excerpt(
             }
         }
         if let Some(file) = info["driver"]["file"].as_str() {
-            point["path"] = json!(path);
-            let expression = crate::commands::assist::lookup::expression_lines(&base.ir, &point);
+            let expression = crate::commands::assist::lookup::driver_lines(&base.ir, path, info);
             for line in expression.as_array().unwrap() {
                 sites.insert((file, line.as_u64().unwrap()));
             }
-            point.as_object_mut().unwrap().remove("path");
         }
+        if cfg.compact {
+            signals.insert(path, compact::signal(graph, path, &visible));
+            continue;
+        }
+        let mut point = info.clone();
         if let Some(d) = info["definition"].as_str() {
             let unit = base.ir.get("definitions").map_or(&base.ir, |defs| &defs[d]);
             point["parameters"] = unit["parameters"].clone();
         }
         signals.insert(path, point);
-        pending.extend(graph.neighbors(path, forward).map(|next| (next, forward)));
     }
     let mut lines = Vec::new();
+    let mut files = BTreeMap::<_, Vec<_>>::new();
     let mut bytes = 0;
     for (path, text) in base.build.source_files() {
         for (i, s) in text.lines().enumerate() {
             if sites.contains(&(path, (i + 1) as u64)) {
-                lines.push(json!({"file":path,"line":i+1,"text":s}));
+                if cfg.compact {
+                    files.entry(path).or_default().push((i + 1, s));
+                } else {
+                    lines.push(json!({"file":path,"line":i+1,"text":s}));
+                }
                 bytes += s.len();
             }
         }
     }
+    let lines = if cfg.compact {
+        json!(files)
+    } else {
+        Value::Array(lines)
+    };
     Ok(
         json!({"roots":roots,"signals":signals,"lines":lines,"source_bytes":bytes,"truncated":truncated}),
     )
