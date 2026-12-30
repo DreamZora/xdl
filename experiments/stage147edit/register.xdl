@@ -1,0 +1,9 @@
+module register[T: type](
+    in clk: clock, in rst: bit, in save: bit, in item: T, out saved: T
+) {
+    sync rising(clk) reset high(rst) {
+        reg prior: T = T.zero
+        next prior = save ? item : prior
+        drive saved = prior
+    }
+}
