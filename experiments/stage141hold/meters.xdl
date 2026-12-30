@@ -1,0 +1,28 @@
+// Meter snapshots on both clocks must capture old values, even on a shared edge.
+module meters(
+    in ca: clock, in cb: clock,
+    in clear_a: reset, in clear_b: reset,
+    in run_a: bit @left, in delta_a: uint[5] @left,
+    in run_b: bit @right, in delta_b: uint[9] @right,
+    out a: uint[5] @left, out old_a: uint[5] @left,
+    out b: uint[9] @right, out old_b: uint[9] @right
+) {
+    domain left = rising(ca) reset sync high(clear_a)
+    domain right = rising(cb) reset sync high(clear_b)
+    sync left {
+        reg count_a: uint[5] = 0
+        reg prior_a: uint[5] = 0
+        next count_a = run_a ? count_a +% delta_a : count_a
+        next prior_a = count_a
+        drive a = count_a
+        drive old_a = prior_a
+    }
+    sync right {
+        reg count_b: uint[9] = 0
+        reg prior_b: uint[9] = 0
+        next count_b = run_b ? count_b +% delta_b : count_b
+        next prior_b = count_b
+        drive b = count_b
+        drive old_b = prior_b
+    }
+}
