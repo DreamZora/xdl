@@ -481,7 +481,7 @@ fn locals(
                 || matches!(next, "(" | ".")
                 || prev == ":"
                 || prev == ">" && before == "-"
-                || before == "$packed_width" && prev == "(")
+                || matches!(before, "$packed_width" | "unpack") && prev == "(")
         {
             types.get(name)
         } else if arrays.contains_key(name)

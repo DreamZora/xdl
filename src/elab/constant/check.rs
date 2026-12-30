@@ -225,6 +225,7 @@ impl<'a> Body<'a> {
                             | "umul"
                             | "smul"
                             | "pack"
+                            | "unpack"
                             | "enum_valid"
                     )
                 {
