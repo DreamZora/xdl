@@ -36,7 +36,17 @@ def catalog(run):
     sig = json.loads(run(*fifo, "-P", "D=5"))["signature"]
     require(sig["inputs"]["src_data"]["type"] == sig["outputs"]["dst_data"]["type"] == "sint[17]"
             and sig["outputs"]["used"]["width"] == 3, "incorrect specialization after recovery")
+    crossing = ("catalog", "show", "std.stream.crossing", *root, "--type", "T=sint[17]")
+    run(*crossing, "-P", "D=3", error="E_CHANNEL")
+    sig = json.loads(run(*crossing, "-P", "D=2"))["signature"]
+    require(sig["parameters"]["D"] == 2 and all(
+        sig[direction][pin]["type"] == "sint[17]" and sig[direction][pin]["domain"] == domain
+        and sig["domains"][domain]["clock"] == clock
+        for direction, pin, domain, clock in (
+            ("inputs", "src_data", "tx", "clk_src"), ("outputs", "dst_data", "rx", "clk_dst"))
+    ), "incorrect crossing payload or domains after recovery")
     return dict(keys=report["keys"], sources=report["sources"], samples=samples,
+                crossing_recovery="D=3: E_CHANNEL; D=2: sint[17], tx -> rx",
                 fifo_recovery="D=0: E_PARAM; D=5: sint[17], used:uint[3]")
 
 
