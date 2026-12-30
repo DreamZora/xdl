@@ -93,6 +93,11 @@ def reject(work, rtl, top, arguments):
     ys = run(work, "yosys", "-qp",
              "read_verilog -sv design.sv bad.sv; hierarchy -check -top Bad", fail=True)
 
+    if "FRAME" in arguments:
+        require("Cannot override localparam `FRAME`" in iv and
+                "does not have a parameter named 'FRAME'" in ys, (iv, ys))
+        return "Cannot override localparam FRAME", "No parameter named FRAME"
+
     def diagnostic(log):
         code = re.search(r"XDL_INVALID_\w+_L\d+_C\d+", log)
         require(code and code[0] in rtl, (top, arguments, log))

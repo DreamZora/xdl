@@ -21,6 +21,7 @@ REJECT = (
     ("Blink", {"CLK_HZ": 10, "BLINK_HZ": 2}, "E_DIV"),
     ("Blink", {"BLINK_HZ": 0}, "E_PARAM"),
     ("framed", {"W": 16}, "E_CONSTRAINT"),
+    ("framed", {"W": 15, "FRAME": 8}, "E_PARAM"),
     ("Trial", {"W": (1 << 64) + 8}, "E_RANGE"),
     ("Trial", {"TAG_MSB": (1 << 64) + 1}, "E_PARAM"),
     ("Blink", {"CLK_HZ": (1 << 64) + 12, "BLINK_HZ": 3}, "E_DIV"),
