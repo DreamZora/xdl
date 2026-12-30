@@ -8,3 +8,16 @@
 - 以 `sensor.measure` 求相邻差。MODE=1 取绝对变化；MODE=2 取向上变化，下降算 0。`peak` 显示全部已接受变化的最大值。`alarm` 是峰值严格大于当前门限，`odd` 是峰值的奇校验，`gauge` 原样显示峰值。无额外延迟或隐藏状态，路径 `sensor.last` 和 `sensor.best` 合计 2W 位。
 - 对照组先列所有绑定，再更新和输出；候选组必须在更新读数后实例化差值器、按静态分支选择并计算峰值，在输出后展开奇校验链。检查跨上升沿的旧值、同时提交、改参、修复与撤回。故意改为采样后再比较、停采不清空、两分支颠倒，均应出现真实首差。重复驱动、重复更新、前向引用未声明的局部值、越域引用、组合环均须拒绝。
 - 第四轮在各自第三轮源码上做[仪表改造](edit/task.md)。每组一个未见参考解的新会话，交错发放，相同公开输入、检查和 15 分钟期限。保留首稿和至多两次公开修正，隐藏输入不反馈；独立核对每份作答和终稿硬件。原模型按接受序列重算峰值，不从 XDL 或被测工具导出预期。
+
+## 冻结前复查
+
+从仓库根运行，`x` 与 `jit` 分别是 `4a0af7b5` 的普通与静态 ORC 程序。宿主需 Python 3.10+、bubblewrap、ldd、readelf；完整硬件检查另需 Yosys 0.52、Icarus 12 和 vvp。只把编译器、必要系统库和当前临时工程挂入只读沙箱，静态版不挂运行库；Python 在宿主提供预期和评分。
+
+```sh
+python3 -B -m experiments.stage158hold.order "$x" --baseline
+python3 -B -m experiments.stage158hold.order "$jit" --baseline --engine orc --simulation-only
+```
+
+[显式写法](explicit/sensor.xdl)六档各 137 拍，每档 273 个观察时刻。两套程序都通过独立[序列预期](oracle.py)，改参、失败、撤回和重新执行均与独立构建一致。第四轮的七拍[公开向量](edit/public.jsonl)在顶层旧版首拍沿后即报 `gauge` 期望 63、实际 0；显式参考解两种引擎均通过六档。两种 RTL 在接入测试台前按其语言模式独立解析，另有两级 RTLIL；六档四路径综合前后共 48 次回放成功。门数与深度见[基线](baseline.json)。`--simulation-only` 不跑外部硬件检查。
+
+旧程序对[交错写法](interleaved/sensor.xdl)报 `E_SYNTAX`，第 11 行实例位于 `next` 后。两份文件只移动已有语句。在候选冻结后，移除命令中的 `--baseline` 再验交错写法和两份参考解。

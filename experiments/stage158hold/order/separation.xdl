@@ -1,0 +1,9 @@
+module separation[W: pos = 6](
+    in observation: uint[W], in reference: uint[W],
+    out distance: uint[W], out rise: uint[W]
+) {
+    let up = observation > reference
+    let delta = observation -% reference
+    drive distance = up ? delta : reference -% observation
+    drive rise = up ? delta : 0
+}
