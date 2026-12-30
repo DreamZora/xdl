@@ -33,7 +33,7 @@ enum State {
         seen_req: Id,
     },
     Fifo {
-        width: usize,
+        word: Type,
         depth: usize,
         writer: Pointer,
         reader: Pointer,
@@ -88,13 +88,16 @@ impl<'a> Ports<'a> {
             )
             .related(&b.design.source, old.at));
         }
-        let mut operand = |e: &Expr, ty| {
-            let v = b.expr(e, Some(ty))?;
-            b.fit(v, ty, e.at)
-        };
-        let enable = operand(&endpoint.enable, Type::Bit)?;
+        let enable = b.operand(&endpoint.enable, Type::Bit)?;
         let payload = match (&endpoint.payload, &link.state, endpoint.sending) {
-            (Some(e), State::Fifo { width, .. }, true) => Some(operand(e, Type::Uint(*width))?),
+            (Some(e), State::Fifo { word, .. }, true) => {
+                // Check the sender against the same layout the receiver sees.
+                let data = Name {
+                    text: format!("{}.data", name.text),
+                    at: name.at,
+                };
+                Some(b.destination(&data, e, *word)?)
+            }
             (None, State::Fifo { .. }, true) => {
                 return Err(Error::new(
                     name.at,
@@ -145,7 +148,7 @@ impl<'a> Ports<'a> {
                     g.update(ack, pop, seen_req);
                 }
                 State::Fifo {
-                    width,
+                    word,
                     depth,
                     writer,
                     reader,
@@ -160,7 +163,7 @@ impl<'a> Ports<'a> {
                         name: g.name("slots"),
                         at: spec.name.at,
                         domain: spec.source.text.clone(),
-                        width,
+                        width: word.width(),
                         width_at: w.at,
                         depth,
                         depth_at: d.at,
@@ -306,6 +309,34 @@ impl<'m> Graph<'_, 'm> {
         self.update(pointer.gray, enable, encoded);
     }
 
+    fn fifo_word(&mut self, width: &Expr) -> Result<Type> {
+        // Keep formal T opaque until publish(). Both the memory and the
+        // valid-gated data signal must carry the same layout through hierarchy.
+        #[cfg(feature = "named-data")]
+        if let syntax::ExprKind::Ref(name) = &width.kind {
+            if let Some(layout) = self.b.types.get(name).cloned() {
+                for field in ["head", "data"] {
+                    self.b
+                        .design
+                        .layouts
+                        .insert(self.name(field), layout.clone());
+                }
+                return Ok(layout.carrier());
+            }
+        }
+        let w = self.b.natural(width)?;
+        w.to_usize()
+            .filter(|&v| v > 0)
+            .map(Type::Uint)
+            .ok_or_else(|| {
+                Error::new(
+                    width.at,
+                    "E_CHANNEL",
+                    format!("expected positive async_fifo width, got {w}"),
+                )
+            })
+    }
+
     fn declare(&mut self, bank: usize) -> Result<Link<'m>> {
         let spec = self.spec;
         let src = &spec.source;
@@ -356,15 +387,9 @@ impl<'m> Graph<'_, 'm> {
                 (State::Bridge { req, ack, seen_req }, available, pending)
             }
             Protocol::AsyncFifo { width, depth } => {
-                let w = self.b.natural(width)?;
+                let word = self.fifo_word(width)?;
+                let width = word.width();
                 let d = self.b.natural(depth)?;
-                let width = w.to_usize().filter(|&v| v > 0).ok_or_else(|| {
-                    Error::new(
-                        width.at,
-                        "E_CHANNEL",
-                        format!("expected positive async_fifo width, got {w}"),
-                    )
-                })?;
                 let depth = d.to_usize().filter(|&v| v >= 2 && v.is_power_of_two() && v.checked_mul(width).is_some())
                     .ok_or_else(|| Error::new(depth.at, "E_CHANNEL", format!("expected power-of-two async_fifo depth >= 2 fitting {width}-bit words, got {d}")))?;
                 let bits = (usize::BITS - depth.leading_zeros()) as usize;
@@ -381,7 +406,7 @@ impl<'m> Graph<'_, 'm> {
                 let pending = self.node(Type::Bit, Op::Binary(Bin::Ne, reader.gray, seen_w));
                 (
                     State::Fifo {
-                        width,
+                        word,
                         depth,
                         writer,
                         reader,
@@ -395,11 +420,10 @@ impl<'m> Graph<'_, 'm> {
         let present = self.node(Type::Bit, Op::Binary(Bin::And, active_rx, pending));
         let ready = self.output(src, "ready", open)?;
         let valid = self.output(dst, "valid", present)?;
-        if let State::Fifo { width, .. } = state {
-            let ty = Type::Uint(width);
-            let head = self.signal(dst, "head", ty, Role::Memory { index: bank })?;
-            let zero = self.node(ty, Op::Const(BigUint::zero()));
-            let gated = self.node(ty, Op::Mux(valid, head, zero));
+        if let State::Fifo { word, .. } = state {
+            let head = self.signal(dst, "head", word, Role::Memory { index: bank })?;
+            let zero = self.node(word, Op::Const(BigUint::zero()));
+            let gated = self.node(word, Op::Mux(valid, head, zero));
             self.output(dst, "data", gated)?;
         }
         Ok(Link {
