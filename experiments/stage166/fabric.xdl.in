@@ -1,0 +1,192 @@
+#param N
+#param BASE[N]
+#param ACCESS[N]
+#param DOMAIN[N]
+#param MONITOR
+#require MONITOR <= 1
+#for i in N
+#require BASE[i] % 32 == 0
+#require ACCESS[i] <= 3
+#require ACCESS[i] != 0
+#require DOMAIN[i] == 0
+#for j in N
+#if i < j
+#require BASE[i] != BASE[j]
+#end
+#end
+#end
+import io.axi_lite
+import io.windows
+
+module fabric(
+    in clk: clock, in rst: bit,
+#for m in 2
+    in m${m}_awvalid: bit, out m${m}_awready: bit, in m${m}_awaddr: uint[32], in m${m}_awprot: uint[3],
+    in m${m}_wvalid: bit, out m${m}_wready: bit, in m${m}_wdata: uint[32], in m${m}_wstrb: uint[4],
+    out m${m}_bvalid: bit, in m${m}_bready: bit, out m${m}_bresp: uint[2],
+    in m${m}_arvalid: bit, out m${m}_arready: bit, in m${m}_araddr: uint[32], in m${m}_arprot: uint[3],
+    out m${m}_rvalid: bit, in m${m}_rready: bit, out m${m}_rdata: uint[32], out m${m}_rresp: uint[2],
+#if MONITOR == 1
+    out m${m}_violation: bit,
+#end
+#end
+#for i in N
+    in s${i}_ready: bit, in s${i}_version: uint[8],
+    in s${i}_pending: uint[12], in s${i}_errors: uint[8],
+    out s${i}_req: bit, out s${i}_wr: bit, out s${i}_addr: uint[32], out s${i}_prot: uint[3],
+    out s${i}_wdata: uint[32], out s${i}_wstrb: uint[4], out s${i}_owner: bit,
+    out s${i}_ack: bit, out s${i}_err: bit, out s${i}_rdata: uint[32],
+    out s${i}_q_gain: uint[12], out s${i}_q_pending: uint[12],
+#if i + 1 < N
+    out s${i}_q_errors: uint[8],
+#else
+    out s${i}_q_errors: uint[8]
+#end
+#end
+) {
+#for i in N
+    const PAGE${i} = ${BASE[i]} / 32
+#end
+    sync rising(clk) reset high(rst) {
+#for m in 2
+        // Keep the selected operation stable while the other direction fills.
+        reg writing${m}: bit = 0
+        reg address${m}: uint[32] = 0
+        reg word${m}: uint[32] = 0
+        reg strobe${m}: uint[4] = 0
+        reg protection${m}: uint[3] = 0
+        reg offer${m}: bit = 0
+        reg response${m}: uint[2] = 0
+        reg result${m}: uint[32] = 0
+#for i in N
+        reg req${m}_${i}: bit = 0
+#end
+#if MONITOR == 1
+        reg broken${m}: bit = 0
+#for i in N
+        reg pending${m}_${i}: bit = 0
+#end
+#end
+#end
+
+#for m in 2
+        let issue${m} = queue${m}.pending & !offer${m}
+#for i in N
+                     & !req${m}_${i}
+#end
+        inst queue${m} = axi_lite.inbox(
+            clk = clk, rst = rst, take = issue${m},
+            awvalid = m${m}_awvalid, awaddr = m${m}_awaddr, awprot = m${m}_awprot,
+            wvalid = m${m}_wvalid, wdata = m${m}_wdata, wstrb = m${m}_wstrb, bready = m${m}_bready,
+            arvalid = m${m}_arvalid, araddr = m${m}_araddr, arprot = m${m}_arprot, rready = m${m}_rready,
+            return_read = offer${m} & !writing${m}, return_write = offer${m} & writing${m},
+            code = response${m}, value = result${m}
+        )
+        let page${m} = slice(queue${m}.addr, 31, 5)
+#for i in N
+#if ACCESS[i] != 2 - m
+        let issued${m}_${i} = issue${m} & (page${m} == PAGE${i})
+#else
+        let issued${m}_${i}: bit = 0
+#end
+        next req${m}_${i} = issued${m}_${i} | (req${m}_${i} & !mux${i}.done${m})
+#end
+        let miss${m} = issue${m}
+#for i in N
+                    & !issued${m}_${i}
+#end
+        let complete${m} = mux0.done${m}
+#for i in N
+#if i > 0
+                        | mux${i}.done${m}
+#end
+#end
+        let rejected${m} =
+#for i in N
+            req${m}_${i} ? bank${i}.err :
+#end
+            0
+        let reply${m} =
+#for i in N
+            req${m}_${i} ? bank${i}.rdata :
+#end
+            0
+        let ready${m} = writing${m} ? m${m}_bready : m${m}_rready
+        next writing${m} = issue${m} ? queue${m}.writing : writing${m}
+        next address${m} = issue${m} ? queue${m}.addr : address${m}
+        next word${m} = issue${m} ? queue${m}.data : word${m}
+        next strobe${m} = issue${m} ? queue${m}.mask : strobe${m}
+        next protection${m} = issue${m} ? queue${m}.prot : protection${m}
+        next offer${m} = miss${m} | complete${m} | (offer${m} & !ready${m})
+        next response${m} = miss${m} ? 3 : complete${m} ? (rejected${m} ? 2 : 0) : response${m}
+        next result${m} = miss${m} ? 0 : complete${m} ? (rejected${m} ? 0 : reply${m}) : result${m}
+
+        drive m${m}_awready = queue${m}.awready
+        drive m${m}_wready = queue${m}.wready
+        drive m${m}_arready = queue${m}.arready
+        drive m${m}_bvalid = queue${m}.bvalid
+        drive m${m}_bresp = queue${m}.bresp
+        drive m${m}_rvalid = queue${m}.rvalid
+        drive m${m}_rdata = queue${m}.rdata
+        drive m${m}_rresp = queue${m}.rresp
+
+#end
+#for i in N
+        inst mux${i} = windows.select_port(
+            clk = clk, rst = rst,
+#for m in 2
+            request${m} = req${m}_${i}, wr${m} = writing${m}, addr${m} = address${m},
+            data${m} = word${m}, mask${m} = strobe${m}, prot${m} = protection${m},
+#end
+            ack = bank${i}.ack
+        )
+        inst bank${i} = panel(
+            clk = clk, rst = rst, ready = s${i}_ready, req = mux${i}.req, wr = mux${i}.wr,
+            addr = mux${i}.addr & 31, wdata = mux${i}.data, wstrb = mux${i}.mask,
+            hw_version = s${i}_version, set_pending = s${i}_pending, set_errors = s${i}_errors
+        )
+        drive s${i}_req = mux${i}.req
+        drive s${i}_wr = mux${i}.wr
+        drive s${i}_addr = mux${i}.addr
+        drive s${i}_prot = mux${i}.prot
+        drive s${i}_wdata = mux${i}.data
+        drive s${i}_wstrb = mux${i}.mask
+        drive s${i}_owner = mux${i}.owner
+        drive s${i}_ack = bank${i}.ack
+        drive s${i}_err = bank${i}.err
+        drive s${i}_rdata = bank${i}.rdata
+        drive s${i}_q_gain = bank${i}.q_gain
+        drive s${i}_q_pending = bank${i}.q_pending
+        drive s${i}_q_errors = bank${i}.q_errors
+
+#end
+#if MONITOR == 1
+        // A completion must retire an earlier issue to exactly that window.
+#for m in 2
+#for i in N
+        let done${m}_${i} = mux${i}.done${m}
+        next pending${m}_${i} = issued${m}_${i} | (pending${m}_${i} & !done${m}_${i})
+#end
+        let busy${m} = pending${m}_0
+#for i in N
+#if i > 0
+                    | pending${m}_${i}
+#end
+#end
+        next broken${m} = broken${m} | (issue${m} & busy${m})
+#for i in N
+                       | (done${m}_${i} & !pending${m}_${i})
+#if ACCESS[i] == 2 - m
+                       | issued${m}_${i}
+#end
+#for j in N
+#if i < j
+                       | (issued${m}_${i} & issued${m}_${j})
+#end
+#end
+#end
+        drive m${m}_violation = broken${m}
+#end
+#end
+    }
+}

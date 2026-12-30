@@ -1,0 +1,29 @@
+#param N
+#param BASE[N]
+#param ACCESS[N]
+#param DOMAIN[N]
+#param MONITOR
+#require MONITOR <= 1
+#for i in N
+#require BASE[i] % 32 == 0
+#require ACCESS[i] <= 3
+#require ACCESS[i] != 0
+#require DOMAIN[i] == 0
+#for j in N
+#if i < j
+#require BASE[i] != BASE[j]
+#end
+#end
+#end
+##ifndef XDL_WINDOWS_H
+##define XDL_WINDOWS_H
+
+##define WINDOW_COUNT ${N}u
+##define WINDOW_SIZE 32u
+#for i in N
+##define WINDOW_${i}_BASE ${BASE[i]}u
+##define WINDOW_${i}_ACCESS ${ACCESS[i]}u
+##define WINDOW_${i}_DOMAIN ${DOMAIN[i]}u
+#end
+
+##endif
