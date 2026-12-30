@@ -533,7 +533,16 @@ fn locals(
                 || matches!(next, "(" | ".")
                 || prev == ":"
                 || prev == ">" && before == "-"
-                || matches!(before, "$packed_width" | "unpack" | "array_map") && prev == "(")
+                || matches!(
+                    before,
+                    "$packed_width"
+                        | "unpack"
+                        | "array_map"
+                        | "array_collect"
+                        | "array_of"
+                        | "array_slice"
+                        | "array_permute"
+                ) && prev == "(")
         {
             types.get(name)
         } else if arrays.contains_key(name)

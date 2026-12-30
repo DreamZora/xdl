@@ -59,6 +59,7 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/math.xdl\"}}.
 Use library_roots for explicit source roots, e.g. {\"library_roots\":[\"libs\"]}.
 Only version and top are required. Use events instead of sim for explicit clock levels.
+edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved XDL text and cannot be used with capture.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.

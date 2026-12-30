@@ -55,7 +55,7 @@ macro_rules! tools {
 }
 
 tools! {
-    assist => "Compare complete checked replays with unsaved source changes",
+    assist => "Trace failures and review drafts against selected tests, wiring and hardware budgets",
     bench => "Run seeded feedback stimuli, score transactions and reduce failures",
     bind => "Deliver logical and physical RTL with optional model verification",
     clock_model => "Check a multiplied clock against its digital and OpenSTA models",
@@ -68,11 +68,11 @@ tools! {
     expand => "Expand a bounded XDL template and check its source map",
     extensions => "Inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target",
-    memory => "Check logical banks and generate mixed-width two-writer storage",
+    memory => "Inspect banks and generate, compare or lock storage implementations",
     physical => "Check physical comparison inputs for xdl diff --target",
     placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",
-    project => "Build and test an xdl.toml workspace; inspect or lock its dependencies",
+    project => "Build and test workspaces or configuration matrices and inspect project locks",
     properties => "Check sampled properties, observe internal signals and replay SAT witnesses",
     ranges => "Check input ranges and report overflow witnesses",
     records => "Export fields, generate codecs and verify named instance connections",
@@ -84,6 +84,6 @@ tools! {
     topology => "Locate generated lines or build an XDL layout from a table",
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
     vendor => "Install locked XDL sources offline or explicitly fetch Git commits",
-    verify => "Check equivalence or generate and score deterministic trials",
-    wiring => "Check endpoint intent and generate field layouts",
+    verify => "Check equivalence and finite event calendars or score deterministic trials",
+    wiring => "Check endpoint intent and stream contracts; plan and emit adapters or layouts",
 }

@@ -356,7 +356,7 @@ mod tests {
         let mut b = Builder::start("m.xdl", &m, &BTreeMap::new())?;
         b.images = Arc::new(BTreeMap::from([("seed".into(), data.into())]));
         b.prepare(&m)?;
-        Ok(b.finish(&m, "M", &BTreeMap::new())?.design)
+        Ok(b.finish(&m, "M", &BTreeMap::new(), false)?.design)
     }
 
     #[test]
