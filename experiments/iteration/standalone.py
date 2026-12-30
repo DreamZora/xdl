@@ -18,8 +18,8 @@ PUBLIC = {
     "std.coding": [*LEGACY["std.coding"], "binary_to_gray", "gray_to_binary", "pop_count", "priority_encoder"],
     "std.flow": [*LEGACY["std.flow"], "broadcast", "join", "merge"],
     "std.memory": ["multi_read"],
-    "std.numeric": [*LEGACY["std.numeric"], "magnitude"],
-    "std.stream": ["broadcast", "fifo", "merge", "pipeline", "slot"],
+    "std.numeric": [*LEGACY["std.numeric"], "magnitude", "sat_add", "sum_tree"],
+    "std.stream": ["broadcast", "crossing", "fifo", "gather", "merge", "pipeline", "scatter", "slot"],
 }
 MEMBERS = {f"{key}.{name}" for key, exports in PUBLIC.items() for name in exports}
 CASES = {
@@ -40,6 +40,16 @@ CASES = {
              sample=8, consume=1, read_enable=2, addresses=6),
         dict(ready_a=1, ready_b=1, ready_sample=1, offered=1, count=4,
              index=3, write_request=1, readings=16),
+    ),
+    "quota": (
+        "quota", 8, {"numeric"}, {"batch": "sum_tree", "add": "sat_add"},
+        dict(clk=1, rst=1, clear=1, grants=3, requests=12),
+        dict(offered=6, used=6, exceeded=1),
+    ),
+    "transport": (
+        "transport", 58, {"stream"}, {"make": "gather", "path": "crossing", "split": "scatter"},
+        dict(clk_src=1, clk_dst=1, rst=1, src_valid=1, src_data=5, dst_ready=1),
+        dict(src_ready=1, dst_valid=1, dst_data=5),
     ),
     "dispatch": (
         "dispatch", 9, {"stream"},
@@ -80,13 +90,13 @@ def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
     return run
 
 
-def check_orc(run, top, stem, rows):
+def check_orc(run, top, stem, rows, mode):
     cmd = (f"examples/std/{top}.xdl", "--library-root", "stdlib", "--engine", "orc",
-           "--sim", f"examples/std/{stem}.jsonl")
-    if top in ("conveyor", "alert_log"):
-        run(*cmd, error="E_TARGET: LLVM ORC does not support memory")
-        return "E_TARGET"
-    require(run(*cmd) == complete(observations(rows), "orc", "sim"),
+           "--" + mode, f"examples/std/{stem}.jsonl")
+    if top == "dispatch":
+        # Its job has five control bits in addition to the parameterized delta.
+        run(*cmd, "-P", "W=124", error="E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits")
+    require(run(*cmd) == complete(observations(rows, mode), "orc", mode),
             f"{top}: ORC output differs from the expected trace")
     return len(rows)
 
@@ -128,9 +138,10 @@ def exercise(root, compiler, *, static_orc=False, trace=None):
     used = set()
     run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME, trace=trace)
     for top, (stem, _, imports, paths, *_) in CASES.items():
-        rows, artifacts = standard(root, run, top, designs=CASES)
+        mode = "events" if top == "transport" else "sim"
+        rows, artifacts = standard(root, run, top, designs=CASES, mode=mode)
         if static_orc:
-            orc[top] = check_orc(run, top, stem, rows)
+            orc[top] = check_orc(run, top, stem, rows, mode)
         # standard() checks the imported roots and the instantiated paths.
         # Every top-level call in these examples has a unique owner among its imports.
         for path, name in paths.items():

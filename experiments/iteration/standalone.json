@@ -19,13 +19,18 @@
     "std.numeric.magnitude",
     "std.numeric.narrow",
     "std.numeric.round_even",
+    "std.numeric.sat_add",
+    "std.numeric.sum_tree",
     "std.queues.delay",
     "std.queues.fifo",
     "std.queues.sync_fifo",
     "std.stream.broadcast",
+    "std.stream.crossing",
     "std.stream.fifo",
+    "std.stream.gather",
     "std.stream.merge",
     "std.stream.pipeline",
+    "std.stream.scatter",
     "std.stream.slot"
   ],
   "designs": {
@@ -169,6 +174,46 @@
         "readings": 16
       },
       "observations_per_path": 25,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "quota": {
+      "ports": {
+        "offered": 6,
+        "used": 6,
+        "exceeded": 1
+      },
+      "observations_per_path": 15,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "transport": {
+      "ports": {
+        "src_ready": 1,
+        "dst_valid": 1,
+        "dst_data": 5
+      },
+      "observations_per_path": 58,
       "raw": [
         "gates",
         "rtlil",
