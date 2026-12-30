@@ -14,7 +14,9 @@ x=target/release/xdl
 
 ## 怎样查当前状态
 
-开发版 `d2fe2bf1` 在 Linux x86-64 用[实际解包程序](stage-136.md)验证。以 `cf147b92` 的 [26 个旧命令](../xdl_tools/__main__.py)为起点，每个命令对应的用户操作都有原生入口。旧前缀 `python3 -m xdl_tools` 换成 `xdl`，不再传 `--compiler`。下表按实际任务列出变化，最后一列对应[分组复测](../experiments/through136/README.md#用解包的同一个程序复测)。旧工具和历史归档仍按各自版本复现，不把旧脚本当作新程序的运行依赖。
+[第 142 阶段](stage-142.md)用默认和静态 ORC 两套解包程序复核标准库、原生存储生成、显式多钟回放和跨文件编辑。见[分组复测](../experiments/through142/README.md#用解包程序分组复测)。
+
+第 136 阶段开发版 `d2fe2bf1` 在 Linux x86-64 用[实际解包程序](stage-136.md)验证。以 `cf147b92` 的 [26 个旧命令](../xdl_tools/__main__.py)为起点，每个命令对应的用户操作都有原生入口。旧前缀 `python3 -m xdl_tools` 换成 `xdl`，不再传 `--compiler`。下表按实际任务列出变化，最后一列对应[分组复测](../experiments/through136/README.md#用解包的同一个程序复测)。旧工具和历史归档仍按各自版本复现，不把旧脚本当作新程序的运行依赖。
 
 [核心 CLI](../src/main.rs)直接接受源码、参数、库根、扩展目录、镜像与时序约束。`--sim`、`--events`、`--session-v1`、故障重放、四种输出和映射核验不要求外部工具。[静态 ORC](stage-7d3.md#静态单文件构建)加速适用的二态隐式沿仿真；含 RAM 或多时钟事件的工程使用解释器。`--engine orc` 超出支持范围会明确报错。
 
