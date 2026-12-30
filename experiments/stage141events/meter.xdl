@@ -1,0 +1,35 @@
+// Count local pulses and windows that observe the synchronized phase.
+module meter(
+    in a: clock, in b: clock, in clear: reset, in reset_n: reset,
+    in issue: bit @pulses, in gate: bit @windows,
+    out issued: uint[5] @pulses, out tail: uint[5] @pulses,
+    out measured: uint[4] @windows, out parity: bit @windows
+) {
+    domain pulses = rising(a) reset sync high(clear)
+    domain windows = falling(b) reset async_sync low(reset_n)
+
+    sync pulses {
+        reg count: uint[5] = 0
+        reg phase: bit = 0
+        next count = issue ? count +% 1 : count
+        next phase = issue ? !phase : phase
+        drive issued = count
+        drive tail = count & 3
+    }
+    sync windows {
+        reg history: bit = 0
+        reg total: uint[4] = 0
+        sync_level level = phase
+        next history = level
+        next total = (gate & level) ? total +% 1 : total
+        drive measured = total
+        drive parity = level
+    }
+    verify rising(a) before reset high(clear) {
+        assert held: stable(issued) when !past(issue, 1)
+    }
+    verify falling(b) after reset low(reset_n) {
+        assert lag: history == past(level, 1)
+        cover sampled: level
+    }
+}
