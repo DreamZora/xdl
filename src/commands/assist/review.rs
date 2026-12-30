@@ -13,6 +13,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use xdl::project::Build;
 
 #[derive(Deserialize)]
@@ -39,10 +40,22 @@ struct Test {
     path: PathBuf,
     events: bool,
     outputs: BTreeSet<String>,
-    text: String,
+    text: Arc<str>,
 }
 
+// Deduplicate plan inputs by path only within a single immutable load.
+// Across requests equality of the entire text is required before reuse.
+#[derive(Clone)]
+pub(super) struct Stimulus {
+    text: Arc<str>,
+    digest: String,
+}
+
+pub(super) type Stimuli = BTreeMap<PathBuf, Stimulus>;
+
 pub(super) struct Plan {
+    pub(super) stimuli: Stimuli,
+    retained: usize,
     pub identity: Value,
     tests: Vec<Test>,
     limits: BTreeMap<String, u64>,
@@ -50,7 +63,12 @@ pub(super) struct Plan {
 }
 
 impl Plan {
-    pub fn load(file: &str) -> Result<Self, Value> {
+    pub(super) fn reuse(&self) -> Value {
+        json!({"read": self.stimuli.len(), "shared": self.tests.len() - self.stimuli.len(),
+               "retained": self.retained})
+    }
+
+    pub fn load(file: &str, previous: &Stimuli) -> Result<Self, Value> {
         let base = crate::containing_dir(Path::new(file));
         let text = read_source(file).map_err(invalid)?;
         let spec: Spec = serde_json::from_value(
@@ -63,6 +81,8 @@ impl Plan {
         let mut identity = json!({"file":file,"plan":digest(text)});
         let mut names = BTreeSet::new();
         let mut tests = Vec::new();
+        let mut stimuli = Stimuli::new();
+        let mut retained = 0;
         for case in spec.tests {
             if case.name.trim().is_empty() || !names.insert(case.name.clone()) {
                 return Err(invalid("review test names must be nonempty and unique"));
@@ -73,15 +93,31 @@ impl Plan {
                 _ => return Err(invalid(format!("{}: supply sim or events", case.name))),
             };
             let path = base.join(name);
-            let text = std::fs::read_to_string(&path)
-                .map_err(|e| error("E_IO", format!("{}: {e}", path.display())))?;
-            identity["tests"][&case.name] = json!(digest(&text));
+            use std::collections::btree_map::Entry;
+            let item = match stimuli.entry(path.clone()) {
+                Entry::Occupied(e) => e.into_mut(),
+                Entry::Vacant(e) => {
+                    let text = std::fs::read_to_string(&path)
+                        .map_err(|e| error("E_IO", format!("{}: {e}", path.display())))?;
+                    let item = if let Some(old) = previous.get(&path).filter(|s| *s.text == text) {
+                        retained += 1;
+                        old.clone()
+                    } else {
+                        Stimulus {
+                            digest: digest(&text),
+                            text: text.into(),
+                        }
+                    };
+                    e.insert(item)
+                }
+            };
+            identity["tests"][&case.name] = json!(item.digest);
             tests.push(Test {
                 name: case.name,
                 path,
                 events,
                 outputs: case.outputs,
-                text,
+                text: item.text.clone(),
             });
         }
         let wiring = if let Some(name) = spec.wiring {
@@ -97,6 +133,8 @@ impl Plan {
         };
         Ok(Self {
             identity,
+            stimuli,
+            retained,
             tests,
             limits: spec.limits,
             wiring,
