@@ -1,0 +1,12 @@
+module minimal(
+    in clk: clock, in rst: bit, in data: Cell, in mask: uint[3],
+    in we: bit, in re: bit, out q: Cell
+) {
+    struct Cell { change: sint[3] }
+    sync rising(clk) reset high(rst) {
+        ram single: uint[3] depth 1
+        port item = read_new(single, 0, re)
+        write single(0, pack(data), we, mask)
+        drive q = Cell(change = as_sint(item))
+    }
+}
