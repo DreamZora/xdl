@@ -1,0 +1,39 @@
+import trial.packet
+
+module scanner[N: pos = 3](
+    in clk: clock, in rst: bit, in online: bit,
+    in offered: uint[N], in chars: uint[N * 8],
+    in tails: uint[N], in marks: uint[N], in run: bit, in room: bit,
+    out grant: uint[N], out accepted: uint[N], out octet: uint[8],
+    out marked: bit, out result_valid: bit, out found: bit, out history: uint[2]
+) {
+    array Lanes[N]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg progress: uint[2] = 0
+        let active = online ? offered : 0
+        let flag = (select.grant & marks) != 0
+        let ending = select.final_item
+        let commit = ending & !flag
+        let ready = run & (!commit | room)
+        inst select = packet.group_arbiter[T = uint[8], N = N](
+            clk = clk, rst = rst, src.valid = active, src.data = Lanes(chars),
+            last = tails | marks, dst.ready = ready)
+        let symbol = select.dst.data
+        let took = select.dst.valid & ready
+        drive grant = select.grant
+        drive accepted = select.src.ready
+
+        // 1 = suffix A, 2 = suffix AB, 3 = ABA found anywhere.
+        let is_a = symbol == 65
+        let hit = (progress == 3) | ((progress == 2) & is_a)
+        let ab = (progress == 1) & (symbol == 66)
+        let advanced: uint[2] = hit ? 3 : (ab ? 2 : (is_a ? 1 : 0))
+        let report = run & commit
+        next progress = took ? (ending ? 0 : advanced) : progress
+        drive history = progress
+        drive octet = symbol
+        drive marked = flag
+        drive result_valid = report
+        drive found = report & hit
+    }
+}
