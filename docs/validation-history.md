@@ -93,7 +93,7 @@
 | [时序](stage-15.md)与[资源](stage-15-resources.md) | `python3 -m xdl_tools timing examples/stage10/xdl.toml --export-only --out target/sdc` 需要空输出目录。将 `--export-only` 换成 `--liberty "$libs"` 另需 SG13G2 三角库、Yosys、ABC、OpenSTA。资源用 `python3 -m xdl_tools resources examples/storage/ram.xdl -P D=3 --synth all`，需 Yosys |
 | [层次仿真](stage-16.md)、[时序规模](stage-16-timing.md)和[V1](stage-16-session.md) | `cargo test --locked --release --test hierarchy_perf --test timing_scale --test stream_trace -- --include-ignored`，`python3 -m experiments.stage16.summary`，`python3 -m unittest discover -s experiments/timing_scale -t .`。配对测量需 Linux 和 GNU time。ORC 测试另需 LLVM 21 |
 | [外部进程](stage-16-process.md)和[重启](stage-17-reset.md) | Linux、procfs、GNU time、硬件工具。用 `python3 -m unittest discover -s experiments/process_review -t .` 和 `python3 -m experiments.reset_review --quick --compare experiments/reset_review/results.json`。后者去掉 `--quick` 复测硬件 |
-| [历史交付](stage-18.md) | 在 v1.0.0 检出目录运行 `python3 -m unittest discover -s experiments/stage18 -t .`，`python3 -m experiments.stage18 --out target/xdl-trial.tar.gz`。后者从 Git HEAD 构建，需 x86-64 Linux、Python 3.12+、Cargo、readelf 和未占用的文件名 |
+| [历史交付](stage-18.md) | 在 `legacy_v1.0.0` 检出目录运行 `python3 -m unittest discover -s experiments/stage18 -t .`，`python3 -m experiments.stage18 --out target/xdl-trial.tar.gz`。后者从 Git HEAD 构建，需 x86-64 Linux、Python 3.12+、Cargo、readelf 和未占用的文件名 |
 
 ## 第 19 阶段的入口
 
@@ -146,5 +146,5 @@
 - [普通模板](stage-47a.md)用 `python3 -m xdl_tools expand` 做有界展开，`--check` 同查来源表和 XDL。共享声明仅留[实验复测](stage-92-declarations.md)。[同宽接线](stage-92-wiring.md)用 `python3 -m xdl_tools wiring check` 对独立清单复核，保留逐拍行为测试。
 - 改[标准库](stdlib-plan.md)用 `python3 -m xdl_tools catalog check --std` 核对全部公开签名。用 `target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl` 检查[组合调用](stage-92-integration.md)。旧 ProductView 随实验根 `--library-root experiments/stdlib` 复测。工具用 Python 3.11+，按[八项入口](stage-51.md#按工程问题查能力)选择相应模块。例 `python3 -m unittest discover -s experiments/stage47e -t .` 核对跨文件编辑。
 - 变更调用时序先核对[完整路径](stage-41.md)和[交付时刻](stage-41bind.md)。换目标、镜像或输出后重查[锁与实际交付物](stage-42b.md)。[UP5K](stage-51timing.md)用 `python3 -m experiments.stage51timing --compiler target/release/xdl --compare`，需对应模型、Icarus、Yosys 和 nextpnr-ice40。复现时序违例或缺失端点不能计作约束通过。
-- 1.0.1 按[工程包构建](../experiments/patchkit/BUILD.md)在两个独立目录制包，在含验收记录的主分支用 `python3 -m experiments.patch_release --verify-assets "$dist"` 复核下载件。RAM 以[HX1K 双块与双域](verified-ram.md)和[HX8K 启动系统](verified-system.md)的原始可执行模型为准，逐项检查映射、布线、位流恢复、注错和还原。其他器件的模型缺口不替代这两项检查。
-- 历史试用包合并复测在 v1.0.0 干净 Git 副本运行 `sh experiments/stage51/rebuild.sh`，需 Linux x86-64、Python 3.12+、LLVM 21、Rust、Icarus、Yosys 等，按[重建与试用](stage-51.md#重建与试用)准备环境。试用包从提交取源码，验证未提交的候选时不要把历史程序的结果算进来。[F45 修复](stage-71kit.md)后传入受信修订与独立构建凭据，包内自检不能替代跨构建验证。
+- 1.0.1 按[工程包构建](../experiments/patchkit/BUILD.md)在两个独立目录制包，在含验收记录的主分支用 `python3 -m experiments.patch_release --verify-assets "$dist"` 复核保存的原附件。RAM 以[HX1K 双块与双域](verified-ram.md)和[HX8K 启动系统](verified-system.md)的原始可执行模型为准，逐项检查映射、布线、位流恢复、注错和还原。其他器件的模型缺口不替代这两项检查。
+- 历史试用包合并复测在 `legacy_v1.0.0` 干净 Git 副本运行 `sh experiments/stage51/rebuild.sh`，需 Linux x86-64、Python 3.12+、LLVM 21、Rust、Icarus、Yosys 等，按[重建与试用](stage-51.md#重建与试用)准备环境。试用包从提交取源码，验证未提交的候选时不要把历史程序的结果算进来。[F45 修复](stage-71kit.md)后传入受信修订与独立构建凭据，包内自检不能替代跨构建验证。

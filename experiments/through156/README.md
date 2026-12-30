@@ -12,7 +12,7 @@
 
 ## 用两套解包程序复测
 
-在仓库根按[普通和静态构建](../../docs/stage-7d3.md#静态单文件构建)及[验收包步骤](../stage136delivery/README.md)准备 `out`。宿主为 Linux x86-64，需要 Python 3.11+、bubblewrap、Git、本仓库 `v1.0.1` 标签、jq、Yosys（含 ABC）、Icarus 和 vvp。隔离环境只接收试验明确传入的程序、运行库和工程输入。每组使用新目录，日志按工作负载分别保存，遇到失败即停止该组。
+在仓库根按[普通和静态构建](../../docs/stage-7d3.md#静态单文件构建)及[验收包步骤](../stage136delivery/README.md)准备 `out`。宿主为 Linux x86-64，需要 Python 3.11+、bubblewrap、Git、本仓库 `legacy_v1.0.1` 标签、jq、Yosys（含 ABC）、Icarus 和 vvp。隔离环境只接收试验明确传入的程序、运行库和工程输入。每组使用新目录，日志按工作负载分别保存，遇到失败即停止该组。
 
 ```sh
 for group in language simulation library storage system delivery; do

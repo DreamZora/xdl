@@ -8,7 +8,7 @@
 
 ```sh
 set -eu
-rev=$(git rev-parse 'v1.0.1^{commit}')
+rev=$(git rev-parse 'legacy_v1.0.1^{commit}')
 work=$(mktemp -d)
 python3 -m unittest discover -s experiments/patchkit -t .
 python3 -m experiments.patchkit --revision "$rev" --out "$work/one"

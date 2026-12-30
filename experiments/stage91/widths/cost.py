@@ -158,7 +158,7 @@ def hardware(work, exe, top, params, rows, notice):
 
 def source(top, location):
     # "current" identifies the original width expansion in the archived report.
-    revision = "ad0f7a13" if location == "current" else "v1.0.1"
+    revision = "ad0f7a13" if location == "current" else "refs/tags/legacy_v1.0.1"
     folder = "experiments/stdlib/trial" if location == "trial" else "stdlib/std"
     return subprocess.check_output(["git", "show", f"{revision}:{folder}/{top}.xdl"], cwd=ROOT)
 

@@ -1,13 +1,13 @@
 # XDL 1.0.0 发行复核
 
-正式源码和验收记录各有固定身份。归档中的 `release.json`、[构建收据](build.json)和标签 `v1.0.0` 指向同一份源码。验收脚本和后续报告在主分支。复核要保留包含该修订的完整 Git 历史。使用 Python 3.14，在仓库根运行。外部包先与独立取得的可信记录核对，再解压或运行。
+正式源码和验收记录各有固定身份。归档中的 `release.json`、[构建收据](build.json)和标签 `legacy_v1.0.0` 指向同一份源码。验收脚本和后续报告在主分支。复核要保留包含该修订的完整 Git 历史。使用 Python 3.14，在仓库根运行。GitHub 发布已撤下，复核时使用已保存的四个原附件或按下文重建。解压或运行前，先与独立取得的可信记录核对。
 
 ```sh
 python3 -m experiments.release | cmp - experiments/release/verification.json
-python3 -m experiments.release --verify-assets /path/to/downloads
+python3 -m experiments.release --verify-assets /path/to/archived-assets
 ```
 
-第一条命令重算已归档的工程、语言、设备、库、迁移、配置和性能证据，与[发行摘要](verification.json)逐字节核对。第二条命令还核验下载的两份归档、校验表与验收摘要，不会执行下载的程序。重放性能只用于观察，不能以单个比率取代正确性或逐项回归检查。
+第一条命令重算已归档的工程、语言、设备、库、迁移、配置和性能证据，与[发行摘要](verification.json)逐字节核对。第二条命令还核验保存的两份归档、校验表与验收摘要，不执行归档内的程序。重放性能只用于观察，不能以单个比率取代正确性或逐项回归检查。
 
 [校验表](SHA256SUMS)包含两份归档和 `verification.json`。正式交付只使用这三个文件与校验表本身。首次超时和重试保留独立记录。附加性能诊断单列，未改变事先约定的比较顺序或替代首次结果。
 

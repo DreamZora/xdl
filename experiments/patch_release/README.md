@@ -1,6 +1,6 @@
 # 从源码复核 1.0.1 的四个附件
 
-保留完整 Git 历史。验收脚本与记录使用主分支的发行验收提交，构建时才检出 `v1.0.1`。从仓库根运行。第一条命令从已提交的分项结果重新核算，第二条核对私有发行页下载目录。无需运行下载的程序。需要 Python 3.14 和 Git。
+保留完整 Git 历史。验收脚本与记录使用主分支的发行验收提交，构建时才检出 `legacy_v1.0.1`。从仓库根运行。第一条命令从已提交的分项结果重新核算，第二条核对原发行附件。GitHub 发布已撤下；将 `dist` 设为保存了四个原附件的目录，或按下文重建。验证不执行归档中的程序。需要 Python 3.14 和 Git。
 
 ```sh
 set -eu
@@ -18,7 +18,7 @@ python3 -m unittest experiments.patch_release.test_record
 
 ```sh
 set -eu
-rev=$(git rev-parse 'v1.0.1^{commit}')
+rev=$(git rev-parse 'legacy_v1.0.1^{commit}')
 work=$(mktemp -d)
 for part in one/tree two/tree py-default py-static
 do
