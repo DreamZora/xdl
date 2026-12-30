@@ -1,0 +1,18 @@
+module dispatch[W: pos = 4](
+    in pending: uint[W], in allowed: uint[W],
+    out valid: bit, out grant: uint[W], out blocked: bit
+) {
+    let eligible = pending & allowed
+    for i in W {
+        if i == 0 {
+            let winner[i] = slice(eligible, 0, 0)
+        } else {
+            let bit_i[i] = winner[i - 1] == 0 ? slice(eligible, i, i) : 0
+            let winner[i] = cat(bit_i[i], winner[i - 1])
+        }
+    }
+    let denied = pending ^ eligible
+    drive valid = eligible != 0
+    drive grant = winner[W - 1]
+    drive blocked = denied != 0
+}

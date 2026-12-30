@@ -1,0 +1,11 @@
+module swap(in clk: clock, in rst: bit, out x: bit, out y: bit) {
+    sync rising(clk) reset high(rst) {
+        reg a: bit = 0
+        reg b: bit = 1
+        next a = b
+        drive x = a
+        let prior = a
+        drive y = b
+        next b = prior
+    }
+}

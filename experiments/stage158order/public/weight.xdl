@@ -1,0 +1,5 @@
+module weight[W: pos = 4](in d: uint[W], in prior: uint[W], out result: uint[W + 2]) {
+    let doubled = d +& d
+    let pair = d +& prior
+    drive result = doubled +& pair
+}
