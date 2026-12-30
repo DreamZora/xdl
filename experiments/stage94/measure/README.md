@@ -45,4 +45,11 @@ python3 -m experiments.stage94.measure.summary target/stage94/warm/warm.csv
 python3 -m experiments.stage94.measure.charts docs/measurements/hdl-2026-12-30
 ```
 
-[绘图脚本](charts.py)从该目录的 `warm.csv` 取 9 位改参的 101 轮中位数，生成 `mac.svg`。两列同为 0～24 ms，右列已经包含左列的生成时间。五路仲裁的 `arbiter.svg` 用 `stream.json` 中的标准库实现和[原题](../../../docs/measurements/stage-94/baseline.json)四份实现，分列逻辑单元数和三个种子中最慢的同域建立路径。两图均从零起画，绿色标出各列最小值。换用另一轮数据时先核对[报告](../../../docs/hdl-comparison-2026-12-30.md)中的版本、原题结果和测试条件，再更新对应图表、替代文字及链接。
+[绘图脚本](charts.py)在同一目录写入四张 SVG。绿色表示该列最小值，横条从零起画；冷启动耗时跨越多个数量级，改用对数轴上的点表示。
+
+- `mac.svg`：从 `warm.csv` 取 9 位改参的 101 轮中位数。两列同为 0～24 ms，右列已包含生成 SV 的时间。
+- `cold.svg`：从 `edits.csv` 分别取全新构建至验完、未定义变量首次诊断的 7 轮中位数。横轴为 1～10,000 ms，相邻刻度相差 10 倍。
+- `session.svg`：从 `warm.csv` 取常驻进程首个 9 位请求验完的时间，以及随后 101 次 9 位改参中生成进程的最高 RSS。CLI 每次重启，不能把预热样本当作常驻首请求，左列显示“—”。
+- `arbiter.svg`：用 `stream.json` 中的标准库实现和[原题](../../../docs/measurements/stage-94/baseline.json)四份实现，分列五路仲裁器的逻辑单元数和三个种子中最慢的同域建立路径。
+
+换用另一轮数据时先核对[报告](../../../docs/hdl-comparison-2026-12-30.md)中的版本、原题结果和测试条件，再更新图表、替代文字及链接。

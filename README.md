@@ -182,14 +182,13 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 <details>
 <summary>冷启动、常驻首次请求与峰值内存</summary>
 
-| HDL | 冷构建 (ms) | 首次请求 (ms) | 首次诊断 (ms) | 峰值 RSS (MiB) |
-| --- | ---: | ---: | ---: | ---: |
-| XDL | 10.869 | 8.931 | 3.526 | 8.14 |
-| SpinalHDL | 2439.354 | 554.512 | 1198.863 | 182.26 |
-| Chisel | 2529.648 | 476.660 | 1238.122 | 168.23 |
-| Veryl | 16.052 | — | 7.889 | 24.08 |
+[冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。左列计到验证通过，右列计到首次报出未定义变量。Scala 每轮重新编译。
 
-[冷构建与未定义变量诊断](docs/measurements/hdl-2026-12-30/edits.csv)各取 7 轮中位数，Scala 每轮重新编译。冷构建和常驻首次请求均计到验证通过，首次请求只测一次。RSS 取[改参生成 SV](docs/measurements/hdl-2026-12-30/warm.csv)时的常驻进程峰值，Veryl 仅测 CLI。
+![冷构建至验完 / 首次诊断（ms）：XDL 10.869 / 3.526，Veryl 16.052 / 7.889，SpinalHDL 2439.354 / 1198.863，Chisel 2529.648 / 1238.122。](docs/measurements/hdl-2026-12-30/cold.svg)
+
+[常驻首次请求](docs/measurements/hdl-2026-12-30/warm.csv)计到验证通过，只测一次。CLI 每次重启，不适用（—）。右列为改参生成 SV 时的峰值内存。
+
+![常驻首次请求（ms）：XDL 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；XDL CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
 
 </details>
 

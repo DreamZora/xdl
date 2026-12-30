@@ -182,14 +182,13 @@ Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV 
 <details>
 <summary>Cold builds, first requests and peak memory</summary>
 
-| HDL | Cold build (ms) | First request (ms) | First diagnostic (ms) | Peak RSS (MiB) |
-| --- | ---: | ---: | ---: | ---: |
-| XDL | 10.869 | 8.931 | 3.526 | 8.14 |
-| SpinalHDL | 2439.354 | 554.512 | 1198.863 | 182.26 |
-| Chisel | 2529.648 | 476.660 | 1238.122 | 168.23 |
-| Veryl | 16.052 | — | 7.889 | 24.08 |
+[Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Left: time through verification. Right: time to the first undefined-name diagnostic. Scala recompiles each time.
 
-[Cold builds and undefined-name diagnostics](docs/measurements/hdl-2026-12-30/edits.csv) are medians of seven runs. Scala recompiles each time. Cold builds and first requests include verification. First requests are single observations. Peak RSS covers [warm SV generation](docs/measurements/hdl-2026-12-30/warm.csv) in resident processes, except for the Veryl CLI.
+![Cold build through verification / first diagnostic (ms): XDL 10.869 / 3.526, Veryl 16.052 / 7.889, SpinalHDL 2439.354 / 1198.863, Chisel 2529.648 / 1238.122.](docs/measurements/hdl-2026-12-30/cold.svg)
+
+[First request](docs/measurements/hdl-2026-12-30/warm.csv) includes verification, measured once per resident process. Fresh CLI runs have no resident request (—). Peak RSS covers SV generation during parameter changes.
+
+![First resident request (ms): XDL 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; XDL CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/session.svg)
 
 </details>
 

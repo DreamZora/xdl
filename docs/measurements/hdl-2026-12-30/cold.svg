@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">Cold build through verification and first diagnostic: medians in ms, log scale</title>
+  <desc id="desc">XDL: 10.869, 3.526; Veryl: 16.052, 7.889; SpinalHDL: 2439.354, 1198.863; Chisel: 2529.648, 1238.122</desc>
+  <style>
+    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
+    .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
+    .value { font: bold 22px "Liberation Mono", monospace; text-anchor: end }
+    .best { fill: #b3fc69 }
+    .unit { fill: #aabfd8; font-size: 18px; font-weight: 400 }
+    @media (max-width: 620px) {
+      text { font-size: 29px }
+      .unit, .mode { font-size: 24px }
+      .mode { transform: translateX(32px) }
+      .value { font-size: 31px }
+      .bars { transform: translateX(24px) scaleX(.74) }
+      .heading { transform: translateX(24px) }
+    }
+  </style>
+  <rect width="920" height="340" rx="14" fill="#101b2c"/>
+  <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <text x="90" y="39">Cold</text>
+  <path d="M30 61h860M566 19v300" stroke="#344960"/>
+  <style>
+    .axis { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: middle }
+    @media (max-width: 620px) {
+      .axis { font-size: 21px }
+      .value { font-size: 26px }
+    }
+  </style>
+  <g transform="translate(0 90)">
+    <text x="30" y="7">XDL</text>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="30" y="7">Veryl</text>
+  </g>
+  <g transform="translate(0 192)">
+    <text x="30" y="7">SpinalHDL</text>
+  </g>
+  <g transform="translate(0 243)">
+    <text x="30" y="7">Chisel</text>
+  </g>
+  <text class="heading" x="240" y="39">Build + test<tspan class="unit" dx="9">(ms)</tspan></text>
+  <path d="M240 70V270" stroke="#344960"/>
+  <text class="axis" x="240" y="302">1</text>
+  <path d="M280 70V270" stroke="#344960"/>
+  <text class="axis" x="280" y="302">10</text>
+  <path d="M320 70V270" stroke="#344960"/>
+  <text class="axis" x="320" y="302">100</text>
+  <path d="M360 70V270" stroke="#344960"/>
+  <text class="axis" x="360" y="302">1k</text>
+  <path d="M400 70V270" stroke="#344960"/>
+  <text class="axis" x="400" y="302">10k</text>
+  <g transform="translate(240 90)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="41.45" r="8" fill="#b3fc69"/>
+    <text class="value best" x="298" y="7">10.869</text>
+  </g>
+  <g transform="translate(240 141)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="48.22" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">16.052</text>
+  </g>
+  <g transform="translate(240 192)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="135.49" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">2439.354</text>
+  </g>
+  <g transform="translate(240 243)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="136.12" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">2529.648</text>
+  </g>
+  <text class="heading" x="590" y="39">Diagnostic<tspan class="unit" dx="9">(ms)</tspan></text>
+  <path d="M590 70V270" stroke="#344960"/>
+  <text class="axis" x="590" y="302">1</text>
+  <path d="M630 70V270" stroke="#344960"/>
+  <text class="axis" x="630" y="302">10</text>
+  <path d="M670 70V270" stroke="#344960"/>
+  <text class="axis" x="670" y="302">100</text>
+  <path d="M710 70V270" stroke="#344960"/>
+  <text class="axis" x="710" y="302">1k</text>
+  <path d="M750 70V270" stroke="#344960"/>
+  <text class="axis" x="750" y="302">10k</text>
+  <g transform="translate(590 90)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="21.89" r="8" fill="#b3fc69"/>
+    <text class="value best" x="298" y="7">3.526</text>
+  </g>
+  <g transform="translate(590 141)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="35.88" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">7.889</text>
+  </g>
+  <g transform="translate(590 192)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="123.15" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">1198.863</text>
+  </g>
+  <g transform="translate(590 243)">
+    <path d="M0 0H160" stroke="#476281" stroke-width="2"/>
+    <circle cx="123.71" r="8" fill="#63d8f3"/>
+    <text class="value" x="298" y="7">1238.122</text>
+  </g>
+</svg>
