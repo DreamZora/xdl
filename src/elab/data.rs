@@ -131,17 +131,43 @@ pub(super) fn common(a: &Value, b: &Value, at: Span) -> Result<Option<(Id, Id, S
     }
 }
 
-fn variant(layout: &Layout, name: &str, at: Span) -> Result<BigUint> {
+// A spelling such as Mode.zero may already designate a nonzero enum code.
+// Declaration order, rather than the spelling, always determines that value.
+fn type_member(layout: &Layout, label: &str, at: Span) -> Result<BigUint> {
     if let LayoutBody::Enum(fields) = &layout.body {
-        if let Some(n) = fields.iter().position(|s| s == name) {
-            return Ok(n.into());
-        }
+        fields
+            .iter()
+            .position(|s| s == label)
+            .map(BigUint::from)
+            .ok_or_else(|| {
+                Error::new(
+                    at,
+                    "E_FIELD",
+                    format!("unknown variant {}.{label}", layout.name),
+                )
+            })
+    } else if label == "zero" {
+        Ok(BigUint::ZERO)
+    } else {
+        Err(Error::new(
+            at,
+            "E_FIELD",
+            format!("{} has only the zero constant", layout.name),
+        ))
     }
-    Err(Error::new(
-        at,
-        "E_FIELD",
-        format!("unknown variant {}.{name}", layout.name),
-    ))
+}
+
+// The generic may move a whole T, but must not manufacture one by inserting
+// an untyped bit string into a local wrapper, even several levels down.
+fn contains_payload(layout: &Layout) -> bool {
+    match &layout.body {
+        LayoutBody::Parameter(_) => true,
+        LayoutBody::Struct(fields) => fields
+            .iter()
+            .any(|field| field.nested.as_deref().is_some_and(contains_payload)),
+        LayoutBody::Array { nested, .. } => nested.as_deref().is_some_and(contains_payload),
+        _ => false,
+    }
 }
 
 fn array_input<'a>(layout: &Layout, args: &'a [Expr], at: Span) -> Result<&'a Expr> {
@@ -398,12 +424,15 @@ impl Builder {
     }
 
     pub(super) fn packed_init(&self, e: &Expr, layout: &Layout) -> Result<BigUint> {
+        if let ExprKind::Ref(path) = &e.kind {
+            if let Some((name, label)) = path.split_once('.') {
+                if name == layout.name {
+                    return type_member(layout, label, e.at);
+                }
+            }
+        }
         if self.payload(layout) {
             let formal = layout.name.as_str();
-            if matches!(&e.kind, ExprKind::Ref(path) if path.split_once('.') == Some((formal, "zero")))
-            {
-                return Ok(BigUint::ZERO);
-            }
             return Err(Error::new(
                 e.at,
                 "E_TYPE",
@@ -420,13 +449,6 @@ impl Builder {
             (LayoutBody::Array { .. }, ExprKind::Call(name, args)) if *name == layout.name => {
                 let raw = array_input(layout, args, e.at)?;
                 return self.constant_bits(raw, Type::Uint(layout.width));
-            }
-            (LayoutBody::Enum(_), ExprKind::Ref(path)) => {
-                if let Some((name, label)) = path.split_once('.') {
-                    if name == layout.name {
-                        return variant(layout, label, e.at);
-                    }
-                }
             }
             (LayoutBody::Struct(fields), ExprKind::Call(name, values)) if *name == layout.name => {
                 let mut bits = BigUint::ZERO;
@@ -472,18 +494,7 @@ impl Builder {
     pub(super) fn data_reference(&mut self, path: &str, at: Span) -> Result<Option<Value>> {
         if let Some((name, label)) = path.split_once('.') {
             if let Some(layout) = self.types.get(name).cloned() {
-                let bits = if self.payload(&layout) {
-                    if label != "zero" {
-                        return Err(Error::new(
-                            at,
-                            "E_FIELD",
-                            "a payload type has only the zero constant",
-                        ));
-                    }
-                    BigUint::ZERO
-                } else {
-                    variant(&layout, label, at)?
-                };
+                let bits = type_member(&layout, label, at)?;
                 let id = self.node(at, layout.carrier(), Op::Const(bits));
                 return Ok(Some(Value::Packed(id, layout)));
             }
@@ -545,6 +556,42 @@ impl Builder {
             };
         }
         Ok(value)
+    }
+
+    pub(super) fn unpack_record(&mut self, target: &Expr, raw: &Expr) -> Result<Value> {
+        let ExprKind::Ref(name) = &target.kind else {
+            return Err(Error::new(
+                target.at,
+                "E_TYPE",
+                "unpack expects a record type name",
+            ));
+        };
+        let layout = self.layout(&Name {
+            text: name.clone(),
+            at: target.at,
+        })?;
+        if !matches!(layout.body, LayoutBody::Struct(_)) || contains_payload(&layout) {
+            return Err(Error::new(
+                target.at,
+                "E_TYPE",
+                format!("unpack requires a concrete record, got {name}"),
+            ));
+        }
+        // A representation view cannot supply implicit literal sizing, a
+        // sign conversion, or enum validation. Reuse the actual node and mask.
+        let bits = self.expr(raw, None)?;
+        if !matches!(bits, Value::Hardware(_) | Value::Packed(..)) {
+            return Err(Error::new(
+                raw.at,
+                "E_TYPE",
+                format!(
+                    "unpack expects a typed uint[{}] word for {name}",
+                    layout.width
+                ),
+            ));
+        }
+        let id = self.fit(bits, Type::Uint(layout.width), raw.at)?;
+        Ok(Value::Packed(id, layout))
     }
 
     pub(super) fn construct(

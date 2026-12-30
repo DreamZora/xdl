@@ -85,7 +85,7 @@ impl Builder {
                 Err(Error::new(
                     at,
                     "E_TYPE",
-                    format!("{name} is a named variant, use the enum type for this destination"),
+                    format!("{name} is a named value, not a compile-time natural number"),
                 ))
             }
             ExprKind::Ref(name) if self.lists.contains_key(name) => Err(lists::need_scalar(name, at)),
@@ -454,6 +454,8 @@ impl Builder {
             }
             #[cfg(feature = "pure-functions")]
             _ if self.functions.contains(name) => return self.invoke(name, args, at),
+            #[cfg(feature = "named-data")]
+            ("unpack", [target, raw]) => return self.unpack_record(target, raw),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             (syntax::ARRAY_READ, [source, indices @ ..]) => {
                 return self.array_access(source, indices, false, at);
