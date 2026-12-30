@@ -8,6 +8,7 @@ mod assist;
 mod bind;
 mod clock_model;
 mod clockpaths;
+mod compat;
 mod contracts;
 mod coverage;
 mod editor;
@@ -57,6 +58,7 @@ tools! {
     bind => "Deliver logical and physical RTL with optional model verification",
     clock_model => "Check a multiplied clock against its digital and OpenSTA models",
     clockpaths => "Check synchronizer chains against explicit clock relations",
+    compat => "Negotiate interface versions and check a locked project or extension task",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation",
     coverage => "Audit mapped models, routed connectivity and timing coverage",
     editor => "Format files or serve LSP with xdl editor fmt|lsp",
