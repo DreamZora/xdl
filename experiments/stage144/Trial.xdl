@@ -1,0 +1,22 @@
+module Trial[N: pos = 64, const W = 8 * N](
+    in clk: clock, in rst: bit, in take: bit,
+    in a: uint[W], in b: uint[W], in mask: uint[N],
+    out q: uint[W], out carry: bit
+) {
+    array Bytes[N]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg held: Bytes = Bytes.zero
+        reg overflow: bit = 0
+        let sum: uint[W + 1] = a +& b
+        let bytes = Bytes(slice(sum, W - 1, 0))
+        let row[0] = held
+        for i in N {
+            let lane[i] = bit_at(mask, i) ? bytes[i] : held[i]
+            let row[i + 1] = array_set(row[i], i, lane[i])
+        }
+        next held = take ? row[N] : held
+        next overflow = take ? bit_at(sum, W) : overflow
+        drive q = pack(held)
+        drive carry = overflow
+    }
+}
