@@ -27,10 +27,11 @@ const HELP: &str =
        [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
        xdl assist TOP.xdl|xdl.toml [design options] --review PLAN.json [--path SIGNAL]
-       [--compact [--history 0..32]] [--limit N] [--baseline BASE.json --replace SOURCE=DRAFT ...] [--full]
+       [--compact [--history 0..32]] [--limit N] [--baseline BASE.json [--replace SOURCE=DRAFT ... [--full]]]
 Review a bounded source context, then select replay tests by affected outputs.
 --compact shows numbered lines, the first mismatch and static sources (default limit 64).
-Raise --limit or --history with the same --baseline to expand; omit --compact for full JSON.
+Query the original until its first failure or show selected draft failures. Raise --limit
+or --history with the same --baseline to expand; omit --compact for full JSON.
 Save the context report as BASE.json before previewing replacements.
 Plans specify tests [{name, sim|events, outputs?}], optional wiring and logical limits.
 --full checks all tests. No draft is installed, even when all checks pass.
