@@ -1,4 +1,4 @@
-"""Verify the built-in examples and recover from three authoring mistakes in isolation."""
+"""Replay built-in circuits and recover from authoring mistakes in isolation."""
 import argparse
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ def check(exe, static, minimal):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         run = isolated_run(work, exe, runtime=() if static else RUNTIME)
-        topics = {"syntax", "parameters", "sync", "E_SYNTAX", "E_TYPE", "E_DIV"}
+        topics = {"syntax", "parameters", "sync", "cat", "bit_at", "ram", "E_SYNTAX", "E_TYPE", "E_DIV"}
         optional = {"array_collect", "if"}
         if minimal:
             for name in optional:
@@ -23,7 +23,7 @@ def check(exe, static, minimal):
             topics.update(optional)
         index = run("explain").decode().splitlines()
         require({line.split()[0] for line in index if line.startswith("  ")} == topics, index)
-        run("explain", "not_a_topic", error="E_REQUEST")
+        run("explain", "not_a_topic", error="Use cat(upper, lower), not concat")
 
         def replay(file, data, *args):
             trace = run(file, *args, "--sim", "-", data=data).splitlines()
@@ -45,11 +45,49 @@ def check(exe, static, minimal):
                                if line.startswith(b"// {"))
             require(samples, name)
             published += replay(file, samples)
-        independent = cases("parameters", [({"d": 1}, {"q": 1})], "-P", "W=1")
+        # A query is not a language alias. The original sources must still fail.
+        for name, code in [("concat", "E_CALL"), ("mode", "E_TYPE"),
+                           ("bit", "E_SYNTAX" if minimal else "E_NAME")]:
+            (work/"bad.xdl").write_bytes((HERE/"missed"/(name + ".xdl")).read_bytes())
+            run("bad.xdl", error=code)
+        searches = {
+            "cat": ["concat"], "bit_at": ["bit", "bits", "slice"],
+            "parameters": ["where"], "syntax": ["arithmetic"], "E_TYPE": ["signed"],
+            "ram": ["storage", "read_old", "memory"], "array_collect": ["array", "arrays"],
+            "if": ["generate"],
+        }
+        for name, terms in searches.items():
+            for term in terms:
+                if name in topics:
+                    require(run("explain", term) == (work/(name+".xdl")).read_bytes(), term)
+                else:
+                    run("explain", term, error="E_REQUEST")
+        independent = cases("cat", [
+            ({"upper": h, "lower": l}, {"q": h*4+l})
+            for h in range(8) for l in range(4)
+        ])
+        independent += cases("bit_at", [
+            ({"word": n}, {"valid": n//8 % 2, "part": n//8 % 8}) for n in range(256)
+        ])
+        independent += cases("ram", [
+            (dict(rst=rst, addr=addr, re=re, we=we, d=d), {"q": q})
+            for rst, addr, re, we, d, q in [
+                (1, 0, 0, 0, 0, 0), (0, 1, 0, 1, 42, 0), (0, 3, 0, 1, 7, 0),
+                (0, 1, 1, 1, 13, 42), (0, 3, 0, 0, 0, 42), (0, 3, 1, 0, 0, 7),
+                (1, 1, 1, 1, 255, 0), (0, 1, 1, 0, 0, 13),
+            ]
+        ])
+        independent += cases("parameters", [({"d": 1}, {"q": 1})], "-P", "W=1")
         independent += cases("syntax", [({"a": 31, "b": 31}, {"sum": 62})], "-P", "W=5")
         independent += cases("E_DIV", [({}, {"bytes": 1})], "-P", "BITS=8")
         if not minimal:
-            independent += cases("if", [({"d": 1}, {"q": 0})], "-P", "MODE=2")
+            for mode in (1, 2):
+                params = ("-P", f"MODE={mode}")
+                independent += cases("if", [({"d": d}, {"q": d ^ (mode-1)}) for d in (0, 1)],
+                                     *params)
+                ir = json.loads(run("if.xdl", *params, "--emit", "ir"))
+                require({node["op"] for node in ir["nodes"]} ==
+                        ({"ref", "!"} if mode == 2 else {"ref"}), ir)
             independent += cases("array_collect", [
                 ({"d": n}, {"q": (n % 4) * 4 + n // 4}) for n in range(16)
             ])
@@ -89,7 +127,7 @@ def check(exe, static, minimal):
         (work/"sign.xdl").write_text(sign.replace("a < b", "a < as_sint(b)"))
         independent += replay("sign.xdl", (HERE/"sign.jsonl").read_bytes())
         print(json.dumps(dict(topics=len(topics), published=published, independent=independent,
-                              corrections=3)))
+                              corrections=3, rejected_sources=3)))
 
 
 if __name__ == "__main__":
