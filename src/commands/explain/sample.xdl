@@ -1,5 +1,5 @@
 // Sample on a rising edge, clear on synchronous active-high reset.
-// Declare registers first. Separate let, inst, drive and next statements
+// Put local bindings inside sync, after any registers. let, inst, drive and next
 // may interleave. Define each local before reading it.
 // next reads old state; registers on this edge update together.
 // Reset wins over en. Otherwise en = 0 holds the old bit.

@@ -347,6 +347,20 @@ impl<'a> Parser<'a> {
         } else {
             blocks.push(self.block(None, false)?);
         }
+        let mixed_body = match self.here().text {
+            "sync" => domains.is_empty() && latch.is_none(),
+            "let" | "inst" | "drive" => !domains.is_empty(),
+            #[cfg(feature = "static-generate")]
+            "if" | "for" => !domains.is_empty(),
+            _ => false,
+        };
+        if mixed_body {
+            let mut e = self.expected("E_SYNTAX", "}");
+            e.message.push_str(
+                ". Put bindings inside sync after registers, not beside it; see xdl explain sync",
+            );
+            return Err(e);
+        }
         let mut verification = Vec::new();
         while self.eat("verify") {
             verification.push(self.verification()?);
@@ -1099,7 +1113,11 @@ impl<'a> Parser<'a> {
                 ExprKind::Ref(token.text.into())
             }
         } else {
-            return Err(self.expected("E_SYNTAX", "an expression"));
+            let mut e = self.expected("E_SYNTAX", "an expression");
+            if token.text == "~" {
+                e.message.push_str(super::inversion_hint());
+            }
+            return Err(e);
         };
         check_depth(at, height)?;
         Ok((Expr { at, kind }, height))

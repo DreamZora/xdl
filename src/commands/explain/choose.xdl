@@ -1,7 +1,7 @@
 // For a parameter use static if MODE == 2, not (MODE == 2) ? a : b.
 // No generate keyword is needed. Only the chosen branch becomes hardware.
-// Static if/for can follow drive or next. Bind a local in each branch,
-// then use it outside. Keep reg, next and drive outside the static block.
+// In clocked modules, put this static if inside sync, after any registers.
+// Bind a local in each branch; use it in next or drive outside the if.
 // For a selector that changes while the circuit runs, use ?:.
 // MODE = 1 passes d unchanged; -P MODE=2 inverts it.
 module choose[MODE: pos = 1](in d: bit, out q: bit) where MODE <= 2 {

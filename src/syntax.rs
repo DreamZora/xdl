@@ -16,6 +16,14 @@ pub(crate) const TABLE_LITERAL: &str = "$table";
 pub(crate) const ROW_LITERAL: &str = "$row";
 pub(crate) const LIST_LIMIT: usize = 65_536;
 
+pub(crate) fn inversion_hint() -> &'static str {
+    if cfg!(feature = "word-ops") {
+        "; ! negates a bit. Invert with word ^ mask (all ones); see xdl explain invert"
+    } else {
+        "; ! negates a bit. Invert with word ^ mask (all ones)"
+    }
+}
+
 pub(crate) fn list_transform(name: &str) -> bool {
     matches!(name, "$gather" | "$map" | "$range" | "$concat" | "$filter")
 }

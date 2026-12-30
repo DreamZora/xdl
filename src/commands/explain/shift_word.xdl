@@ -1,0 +1,8 @@
+// sar keeps the sign when shifting right. Invert a word with XOR, not ~ or !.
+// For -3 (1101), sar(d, 1) gives -2 (1110). The width stays at four bits.
+// repeat(flip, 4) is an all-ones mask when flip=1 and all zeros otherwise.
+// !flip negates one bit; it cannot invert uint[4] or sint[4].
+module shift_word(in d: sint[4], in flip: bit, out half: sint[4], out bits_out: uint[4]) {
+    drive half = sar(d, 1)
+    drive bits_out = as_uint(d) ^ repeat(flip, 4)
+}
