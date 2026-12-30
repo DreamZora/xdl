@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub repository"></a>
-  <a href="https://github.com/DreamZora/xdl/releases"><img src="docs/badges/release.svg" height="24" alt="Pre-release 0.1.0 Alpha"></a>
+  <a href="https://github.com/DreamZora/xdl/releases/tag/v0.1.0a"><img src="docs/badges/release.svg" height="24" alt="Pre-release 0.1.0 Alpha"></a>
   <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="Report an issue"></a>
 </p>
 
@@ -216,6 +216,6 @@ The [XDL library](experiments/hdl_stream/README.md) (std) used one fewer logic c
 
 ---
 
-The example uses the current source tree. [Private release 1.0.1](docs/1.0.1.md) uses the [older syntax](examples/blink/next.xdl) · [Migration guide](docs/stage-103-delivery-upgrade.md)
+[0.1.0 Alpha · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
 
-Development builds: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)
+XDL sources: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)
