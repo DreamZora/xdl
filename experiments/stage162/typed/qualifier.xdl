@@ -1,0 +1,9 @@
+module qualifier[COUNT: nat = 0, FLIP: bool = false](
+    in sample: bit, in en: bit,
+    out direct: bit, out span: uint[3], out flagged: bit
+) {
+    drive direct = sample
+    inst channel_a = input_gate[N = COUNT, INVERT = FLIP](d = sample, take = en)
+    drive flagged = channel_a.q
+    drive span = channel_a.span
+}

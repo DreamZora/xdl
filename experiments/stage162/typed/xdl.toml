@@ -1,0 +1,8 @@
+version = 1
+source = "qualifier.xdl"
+top = "qualifier"
+libs = ["input_gate.xdl"]
+
+[params]
+COUNT = 0
+FLIP = false

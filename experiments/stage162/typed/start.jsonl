@@ -1,0 +1,4 @@
+{"inputs":{"sample":0,"en":0},"expect":{"direct":0,"span":0,"flagged":0}}
+{"inputs":{"sample":0,"en":1},"expect":{"direct":0,"span":0,"flagged":0}}
+{"inputs":{"sample":1,"en":0},"expect":{"direct":1,"span":0,"flagged":1}}
+{"inputs":{"sample":1,"en":1},"expect":{"direct":1,"span":0,"flagged":1}}

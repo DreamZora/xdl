@@ -1,0 +1,7 @@
+{
+  "edits": [
+    { "op": "parameter", "instance": "qualifier.channel_a", "name": "N", "value": "3" },
+    { "op": "parameter", "instance": "qualifier.channel_a", "name": "INVERT", "value": "true" },
+    { "op": "drive", "module": "input_gate", "name": "q", "let": "qualified", "value": "sensed & take" }
+  ]
+}
