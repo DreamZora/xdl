@@ -1,0 +1,49 @@
+module selector[W: pos = 4](
+    in clk: clock, in rst: bit, in sample: bit, in prefer_spare: bit,
+    in online: uint[2], in live: Reading, in spare: Reading,
+    in live_bias: sint[W], in spare_bias: sint[W],
+    in estimate: uint[4], in last_tick: uint[4],
+    out recorded: Reading, out correction: sint[W], out negative: bit,
+    out age: uint[4], out stale: bit, out alarm: bit
+) {
+    struct Reading { station: uint[3], fault: bit }
+    struct Ticket { station: uint[3], fault: bit }
+
+    fn pick_reading(second: bit, a: Reading, b: Reading) -> Reading {
+        return second ? b : a
+    }
+    fn pick_bias(second: bit, a: sint[W], b: sint[W]) -> sint[W] {
+        return second ? b : a
+    }
+    fn pick_age(second: bit, a: uint[4], b: uint[4]) -> uint[4] {
+        return second ? b : a
+    }
+    fn keep_bias(valid: bit, prior: sint[W], value: sint[W]) -> sint[W] {
+        return valid ? value : prior
+    }
+    fn keep_age(valid: bit, prior: uint[4], value: uint[4]) -> uint[4] {
+        return valid ? value : prior
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg saved: Reading = Reading(station = 0, fault = 0)
+        reg bias: sint[W] = 0
+        reg tick: uint[4] = 0
+        reg empty: bit = 1
+        let found = online != 0
+        let second = bit_at(online, 1) & (prefer_spare | !bit_at(online, 0))
+        let info = pick_reading(second, live, spare)
+        let offset = pick_bias(second, live_bias, spare_bias)
+        let chosen_age = pick_age(second, estimate, last_tick)
+        next saved = (found & sample) ? info : saved
+        next bias = keep_bias(found & sample, bias, offset)
+        next tick = keep_age(found & sample, tick, chosen_age)
+        next empty = sample ? !found : empty
+        drive recorded = saved
+        drive correction = bias
+        drive negative = bias < 0
+        drive age = tick
+        drive stale = empty
+        drive alarm = !empty & saved.fault
+    }
+}
