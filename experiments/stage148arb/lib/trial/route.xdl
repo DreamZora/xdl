@@ -1,0 +1,21 @@
+// Combinational one-to-N delivery. An invalid index cannot consume an item.
+// The source must hold both the index and data until acceptance.
+module route[T: type, N: pos = 3](
+    in index: uint[$uint_bits(N - 1)], sink src: Link, source dst: Ports, out miss: bit
+) {
+    array Lanes[N]: T
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    interface Ports { out data: Lanes, out valid: uint[N], in ready: uint[N] }
+    let unit: uint[N] = 1
+    let addressed = shl(unit, index)
+    let selected = addressed & repeat(src.valid, N)
+    let words[0] = Lanes.zero
+    for i in N {
+        let item[i] = bit_at(selected, i) ? src.data : T.zero
+        let words[i + 1] = array_set(words[i], i, item[i])
+    }
+    drive src.ready = (selected & dst.ready) != 0
+    drive dst.valid = selected
+    drive dst.data = words[N]
+    drive miss = src.valid & (addressed == 0)
+}
