@@ -1,0 +1,30 @@
+// Each target is independent. Input requests remain stable until ack.
+// Drive the absolute byte address, including the selected window.
+module select_port(
+    in clk: clock, in rst: bit,
+    in request0: bit, in wr0: bit, in addr0: uint[32],
+    in data0: uint[32], in mask0: uint[4], in prot0: uint[3],
+    in request1: bit, in wr1: bit, in addr1: uint[32],
+    in data1: uint[32], in mask1: uint[4], in prot1: uint[3],
+    out req: bit, out wr: bit, out addr: uint[32], out prot: uint[3],
+    out data: uint[32], out mask: uint[4], out owner: bit,
+    in ack: bit, out done0: bit, out done1: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg prefer1: bit = 0
+        let selected = request0 | request1
+        let second = request1 & (prefer1 | !request0)
+        let writing = selected & (second ? wr1 : wr0)
+        next prefer1 = selected ? (ack ? !second : second) : prefer1
+
+        drive req = selected
+        drive owner = second
+        drive wr = writing
+        drive addr = selected ? (second ? addr1 : addr0) : 0
+        drive data = writing ? (second ? data1 : data0) : 0
+        drive mask = writing ? (second ? mask1 : mask0) : 0
+        drive prot = selected ? (second ? prot1 : prot0) : 0
+        drive done0 = ack & selected & !second
+        drive done1 = ack & second
+    }
+}

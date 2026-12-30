@@ -1,0 +1,49 @@
+import io.ahb_apb
+
+module window(
+    in clk: clock, in rst: bit,
+    in htrans: uint[2], in hsize: uint[3], in haddr: uint[32],
+    in hwrite: bit, in hwdata: uint[32], in hprot: uint[4],
+    in hburst: uint[3], in hmastlock: bit,
+    in ready_in: bit, in hw_version: uint[8],
+    in set_pending: uint[12], in set_errors: uint[8],
+    out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out psel: bit, out penable: bit, out pwrite: bit, out paddr: uint[32],
+    out pwdata: uint[32], out pstrb: uint[4], out pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    out q_gain: uint[12], out q_pending: uint[12], out q_errors: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        inst link = ahb_apb.bridge(
+            clk = clk, rst = rst, htrans = htrans, hsize = hsize,
+            haddr = haddr, hwrite = hwrite, hwdata = hwdata, hprot = hprot,
+            hburst = hburst, hmastlock = hmastlock,
+            pready = bank.pready, pslverr = bank.pslverr, prdata = bank.prdata)
+        inst bank = apb_panel(
+            clk = clk, rst = rst, ready_in = ready_in, hw_version = hw_version,
+            set_pending = set_pending, set_errors = set_errors,
+            psel = link.psel, penable = link.penable, pwrite = link.pwrite,
+            paddr = link.paddr, pwdata = link.pwdata, pstrb = link.pstrb, pprot = link.pprot)
+        inst check = ahb_apb.monitor(
+            clk = clk, rst = rst, hready = link.hready, hresp = link.hresp,
+            psel = link.psel, penable = link.penable, pwrite = link.pwrite,
+            paddr = link.paddr, pwdata = link.pwdata, pstrb = link.pstrb, pprot = link.pprot,
+            pready = bank.pready, pslverr = bank.pslverr)
+        drive hready = link.hready
+        drive hresp = link.hresp
+        drive hrdata = link.hrdata
+        drive psel = link.psel
+        drive penable = link.penable
+        drive pwrite = link.pwrite
+        drive paddr = link.paddr
+        drive pwdata = link.pwdata
+        drive pstrb = link.pstrb
+        drive pprot = link.pprot
+        drive pready = bank.pready
+        drive pslverr = bank.pslverr
+        drive prdata = bank.prdata
+        drive q_gain = bank.q_gain
+        drive q_pending = bank.q_pending
+        drive q_errors = bank.q_errors
+    }
+}

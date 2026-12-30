@@ -1,0 +1,12 @@
+{
+  "top": "audit",
+  "links": {"audit": [["left", "a.src"], ["right", "b.src"], ["pick.dst", "dst"]]},
+  "stream": {
+    "from": {"port": "left", "clock": "clk", "width": 64},
+    "to": {"port": "dst", "clock": "clk", "width": 64},
+    "reset": "rst",
+    "mode": "sync",
+    "capacity": 1,
+    "latency": [1, 1]
+  }
+}

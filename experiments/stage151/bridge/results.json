@@ -1,0 +1,214 @@
+{
+  "0": {
+    "samples": 866,
+    "interpreter": {
+      "ahb": {
+        "accepted": 214,
+        "completed": 212,
+        "cancelled": 2,
+        "errors": 23,
+        "waits": 624
+      },
+      "apb": {
+        "setups": 208,
+        "reads": 103,
+        "writes": 103,
+        "errors": 17,
+        "stalls": 416,
+        "longest_stall": 4,
+        "cancelled": 2
+      },
+      "overlap": 211,
+      "read_clear": 26,
+      "masks": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        15
+      ],
+      "faults": {
+        "unstable_data": {
+          "row": 5,
+          "rule": "command"
+        },
+        "next_address": "sample 7 phase=before signal=paddr expected=0 actual=12",
+        "aliased_high": "sample 61 phase=after signal=paddr expected=2147483648 actual=0",
+        "widen_write": "sample 19 phase=after signal=pstrb expected=1 actual=15",
+        "repeat_write": "sample 6 phase=after signal=hready expected=0 actual=1",
+        "repeat_write_monitor": {
+          "row": 7,
+          "rule": "follow_setup"
+        },
+        "twice_written": [
+          4078,
+          1
+        ],
+        "skip_tail": "sample 38 phase=after signal=hready expected=0 actual=1",
+        "skip_tail_monitor": {
+          "row": 39,
+          "rule": "fault"
+        }
+      }
+    },
+    "orc": {
+      "ahb": {
+        "accepted": 214,
+        "completed": 212,
+        "cancelled": 2,
+        "errors": 23,
+        "waits": 624
+      },
+      "apb": {
+        "setups": 208,
+        "reads": 103,
+        "writes": 103,
+        "errors": 17,
+        "stalls": 416,
+        "longest_stall": 4,
+        "cancelled": 2
+      },
+      "overlap": 211,
+      "read_clear": 26,
+      "masks": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        15
+      ],
+      "faults": {
+        "unstable_data": {
+          "row": 5,
+          "rule": "command"
+        },
+        "next_address": "sample 7 phase=before signal=paddr expected=0 actual=12",
+        "aliased_high": "sample 61 phase=after signal=paddr expected=2147483648 actual=0",
+        "widen_write": "sample 19 phase=after signal=pstrb expected=1 actual=15",
+        "repeat_write": "sample 6 phase=after signal=hready expected=0 actual=1",
+        "repeat_write_monitor": {
+          "row": 7,
+          "rule": "follow_setup"
+        },
+        "twice_written": [
+          4078,
+          1
+        ],
+        "skip_tail": "sample 38 phase=after signal=hready expected=0 actual=1",
+        "skip_tail_monitor": {
+          "row": 39,
+          "rule": "fault"
+        }
+      }
+    },
+    "hardware": {
+      "v": {
+        "flops": 72,
+        "combinational": 426,
+        "depth": 24
+      },
+      "sv": {
+        "flops": 72,
+        "combinational": 426,
+        "depth": 24
+      },
+      "rtlil": {
+        "flops": 70,
+        "combinational": 428,
+        "depth": 25
+      },
+      "gates": {
+        "flops": 70,
+        "combinational": 423,
+        "depth": 24
+      }
+    }
+  },
+  "16": {
+    "samples": 866,
+    "interpreter": {
+      "ahb": {
+        "accepted": 214,
+        "completed": 212,
+        "cancelled": 2,
+        "errors": 23,
+        "waits": 624
+      },
+      "apb": {
+        "setups": 208,
+        "reads": 103,
+        "writes": 103,
+        "errors": 17,
+        "stalls": 416,
+        "longest_stall": 4,
+        "cancelled": 2
+      },
+      "overlap": 211,
+      "read_clear": 26,
+      "masks": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        15
+      ]
+    },
+    "orc": {
+      "ahb": {
+        "accepted": 214,
+        "completed": 212,
+        "cancelled": 2,
+        "errors": 23,
+        "waits": 624
+      },
+      "apb": {
+        "setups": 208,
+        "reads": 103,
+        "writes": 103,
+        "errors": 17,
+        "stalls": 416,
+        "longest_stall": 4,
+        "cancelled": 2
+      },
+      "overlap": 211,
+      "read_clear": 26,
+      "masks": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        15
+      ]
+    },
+    "hardware": {
+      "v": {
+        "flops": 72,
+        "combinational": 428,
+        "depth": 24
+      },
+      "sv": {
+        "flops": 72,
+        "combinational": 428,
+        "depth": 24
+      },
+      "rtlil": {
+        "flops": 70,
+        "combinational": 430,
+        "depth": 25
+      },
+      "gates": {
+        "flops": 70,
+        "combinational": 426,
+        "depth": 25
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+// Passive one-outstanding observer per initiator. Separate issue, completion
+// and reply edges. A local address miss has neither issue nor completion.
+module ledger(
+    in clk: clock, in rst: bit, in issued_a: bit, in issued_b: bit,
+    in done_a: bit, in done_b: bit, out violation: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg a: bit = 0
+        reg b: bit = 0
+        reg broken: bit = 0
+        let duplicate = (issued_a | issued_b) & (a | b)
+        let orphan = (done_a & !a) | (done_b & !b)
+        next a = issued_a | (a & !done_a)
+        next b = issued_b | (b & !done_b)
+        next broken = broken | duplicate | orphan | (issued_a & issued_b)
+        drive violation = broken
+    }
+}
