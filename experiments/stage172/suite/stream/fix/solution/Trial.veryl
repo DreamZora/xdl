@@ -1,0 +1,47 @@
+module Trial #(
+    param W: u32 = $prop::W,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    a_valid: input logic,
+    a_last: input logic,
+    a_data: input logic<W>,
+    a_ready: output logic,
+    b_valid: input logic,
+    b_last: input logic,
+    b_data: input logic<W>,
+    b_ready: output logic,
+    out_ready: input logic,
+    out_valid: output logic,
+    out_last: output logic,
+    out_data: output logic<W>,
+    out_b: output logic,
+) {
+    var locked: logic;
+    var turn_b: logic;
+    let sel_b: logic = if locked ? turn_b : b_valid && (!a_valid || turn_b);
+    let present: logic = if sel_b ? b_valid : a_valid;
+    let tail: logic = if sel_b ? b_last : a_last;
+    assign out_valid = present;
+    assign out_last = present && tail;
+    assign out_data = if present ? (if sel_b ? b_data : a_data) : '0;
+    assign out_b = present && sel_b;
+    assign a_ready = present && !sel_b && out_ready;
+    assign b_ready = present && sel_b && out_ready;
+
+    // BEGIN control
+    let finish: logic = tail && out_ready;
+    let next_locked: logic = if present ? !finish : locked;
+    let next_turn_b: logic = if present ? (if finish ? !sel_b : sel_b) : turn_b;
+    // END control
+
+    always_ff {
+        if_reset {
+            locked = 0;
+            turn_b = 0;
+        } else {
+            locked = next_locked;
+            turn_b = next_turn_b;
+        }
+    }
+}

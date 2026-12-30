@@ -1,0 +1,8 @@
+{
+  "kind": "fix",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8}, "state": [2, 2], "comb_max": 72, "depth_max": 16},
+    {"tb": "hidden_gap.sv", "params": {"W": 1}, "state": [2, 2], "comb_max": 51, "depth_max": 16},
+    {"tb": "hidden_restart.sv", "params": {"W": 67}, "state": [2, 2], "comb_max": 249, "depth_max": 16}
+  ]
+}

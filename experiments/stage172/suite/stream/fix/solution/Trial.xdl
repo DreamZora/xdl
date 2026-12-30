@@ -1,0 +1,27 @@
+module Trial[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in a_valid: bit, in a_last: bit, in a_data: uint[W], out a_ready: bit,
+    in b_valid: bit, in b_last: bit, in b_data: uint[W], out b_ready: bit,
+    in out_ready: bit, out out_valid: bit, out out_last: bit,
+    out out_data: uint[W], out out_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg locked: bit = 0
+        reg turn_b: bit = 0
+        let sel_b = locked ? turn_b : (b_valid & (!a_valid | turn_b))
+        let present = sel_b ? b_valid : a_valid
+        let tail = sel_b ? b_last : a_last
+        drive out_valid = present
+        drive out_last = present & tail
+        drive out_data = present ? (sel_b ? b_data : a_data) : 0
+        drive out_b = present & sel_b
+        drive a_ready = present & !sel_b & out_ready
+        drive b_ready = present & sel_b & out_ready
+
+        // BEGIN control
+        let finish = tail & out_ready
+        next locked = present ? !finish : locked
+        next turn_b = present ? (finish ? !sel_b : sel_b) : turn_b
+        // END control
+    }
+}
