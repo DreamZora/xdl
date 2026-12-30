@@ -1,0 +1,20 @@
+module Trial[W: pos = 8, EXTRA: nat = 0, TAG_MSB: bool = true](
+    in clk: clock, in rst: bit, in flush: bit, in en: bit,
+    in valid: bit, in data: uint[W], out frame: uint[W + 1]
+) {
+    array History[EXTRA + 1]: uint[W + 1]
+    sync rising(clk) reset high(rst) {
+        reg slots: History = History.zero
+        if TAG_MSB {
+            let lane[0] = cat(valid, data)
+        } else {
+            let lane[0] = cat(data, valid)
+        }
+        for i in EXTRA {
+            let lane[i + 1] = slots[i]
+        }
+        let shifted = array_collect(History, lane)
+        next slots = flush ? History.zero : (en ? shifted : slots)
+        drive frame = slots[EXTRA]
+    }
+}

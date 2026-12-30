@@ -1,0 +1,34 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param EXTRA: u32 = $prop::EXTRA,
+    param TAG_MSB: bbool = $prop::TAG_MSB,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    flush: input logic,
+    en: input logic,
+    valid: input logic,
+    data: input logic<W>,
+    frame: output logic<W + 1>,
+) {
+    var history: logic<W + 1> [EXTRA + 1];
+
+    always_ff {
+        if_reset {
+            for i in 0..=EXTRA {
+                history[i] = '0;
+            }
+        } else if flush {
+            for i in 0..=EXTRA {
+                history[i] = '0;
+            }
+        } else if en {
+            history[0] = if TAG_MSB ? {valid, data} : {data, valid};
+            for i in 1..=EXTRA {
+                history[i] = history[i - 1];
+            }
+        }
+    }
+
+    assign frame = history[EXTRA];
+}

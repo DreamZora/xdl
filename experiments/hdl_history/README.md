@@ -18,3 +18,18 @@
 1. 在各语言源码中反转 TAG_MSB 的条件，仍应生成同宽端口，错误布局应在第 2+EXTRA 拍沿后暴露。
 2. 仅在测试台把 flush 接成 flush & en，保持原预期，第 5 拍沿后应首次出错。
 3. 恢复正确连接，核对整个轨迹与综合后的网表。
+
+## 复测
+
+在仓库根运行，输出目录必须尚不存在。使用 [Chisel](../stage94/chisel/README.md)、[SpinalHDL](../stage94/spinal/README.md)、[Veryl](../stage94/veryl/README.md) 的离线缓存（`target/stage94`）、JDK 21、Icarus 12、Yosys 0.52、Python 3.10+ 和启用 [LLVM ORC](../../docs/stage-7d3.md#静态单文件构建) 的 XDL 程序。Python 只用于对照实验。
+
+```sh
+x=target/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+out=target/history
+python3 -m experiments.hdl_history "$out" --compiler "$x" --orc "$jit"
+"$x" diff experiments/hdl_history/Trial.xdl "$out/xdl/mutant/Trial.xdl" \
+  -P W=13 -P EXTRA=2 -P TAG_MSB=false --sim "$out/xdl/mix/stim.jsonl" --state slots
+```
+
+[台架](__main__.py)从各自源码生成原版与错版，比较 SV 和 Yosys 通用网表。输出 `report.csv` 的 `tag`、`clear` 是“拍号（从 1 开始）：预期→实际”，`depth` 为通用网表的最长组合链。XDL 另核对解释器、ORC、Verilog、两级 RTLIL 和三种额外输出的通用网表，并要求 W=0、EXTRA=-1、TAG_MSB=1 报 `E_PARAM` 且不产生 SV。最后的 `diff` 用同一批输入检查两版，`slots` 应在第 2 拍沿后先变，`frame` 到第 4 拍沿后才变。
