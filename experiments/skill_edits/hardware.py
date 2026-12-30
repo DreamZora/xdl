@@ -12,15 +12,13 @@ from experiments.stage92.mask.replay import FORMATS, gate_cost, run, simulate
 from experiments.stage165 import judge
 from experiments.stage165.packets import DOMAINS
 from experiments.stage165.trial import design
-from .study import project, score
-
-ANSWERS = Path(__file__).resolve().parent / "answers"
+from .study import HERE, project, score
 
 
-def passing_designs():
+def passing_designs(answers):
     """Share offline work only for identical source bytes on the same task."""
     groups = {}
-    for line in (ANSWERS / "attempts.jsonl").read_text().splitlines():
+    for line in (answers / "attempts.jsonl").read_text().splitlines():
         row = json.loads(line)
         domain, task = row["domain"], row["task"]
         for event in row["events"]:
@@ -28,7 +26,7 @@ def passing_designs():
                 continue
             path = Path(row["id"]) / str(event["number"])
             spec = json.loads((project(domain) / task / "case.json").read_text())
-            files = tuple((p.name, p.read_bytes()) for p in sorted((ANSWERS / path).glob("*.xdl")))
+            files = tuple((p.name, p.read_bytes()) for p in sorted((answers / path).glob("*.xdl")))
             require([name for name, _ in files] == sorted(spec["edit"]), path)
             groups.setdefault((domain, task, files), []).append(str(path))
     return groups
@@ -78,9 +76,9 @@ def default_hardware(exe, domain, task, source):
         return dict(samples=len(rows), observations=len(expected), costs=costs)
 
 
-def verify(exe, item):
+def verify(exe, answers, item):
     (domain, task, _), ids = item
-    source = ANSWERS / ids[0]
+    source = answers / ids[0]
     # Stage 165 has dedicated testbenches for every configuration, including
     # dual-clock designs. The four additional tasks use a single-clock bench.
     original = domain in DOMAINS
@@ -96,13 +94,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
-    groups = passing_designs()
+    answers = HERE / ("followup" if args.followup else "answers")
+    groups = passing_designs(answers)
     require(groups, "no independently accepted submissions")
     # Some project testbenches already run the four formats concurrently.
     with ThreadPoolExecutor(4) as workers:
-        reports = workers.map(lambda item: verify(exe, item), groups.items())
+        reports = workers.map(lambda item: verify(exe, answers, item), groups.items())
         text = "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in reports)
     args.report.write_text(text)
     print(f"{sum(map(len, groups.values()))} accepted submissions, {len(groups)} distinct designs")

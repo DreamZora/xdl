@@ -1,0 +1,11 @@
+module mix_lane[W: pos = 8, G: pos = 6, F: nat = 4](
+    in x: sint[W], in gain: sint[G],
+    in cross_x: sint[W], in cross_gain: sint[G], out y: sint[W]
+) where W >= 2 where F < G {
+    let total = smul(x, gain) +& smul(cross_x, cross_gain)
+    let scaled = as_uint(sar(total, F))
+    let sign = bit_at(scaled, W + G)
+    let fits = slice(scaled, W + G, W) == repeat(bit_at(scaled, W - 1), G + 1)
+    let limit = cat(sign, repeat(!sign, W - 1))
+    drive y = as_sint(fits ? slice(scaled, W - 1, 0) : limit)
+}
