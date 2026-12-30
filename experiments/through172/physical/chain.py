@@ -4,20 +4,29 @@ import json
 from experiments.stage33b.__main__ import run
 from experiments.stage78lang import require
 from experiments.stage169.frame import oracle
-from experiments.stage169.response import variants
+from experiments.stage169.response import probe, variants
 from .fabric import ROOT, remote
 from .fixture import Design
 
 
-names = [f'{path}_{mode}' for mode in ('hand', 'generated') for path in (*oracle.MODES, 'reply')]
+names = [f'{path}_{mode}' for mode in ('hand', 'generated') for path in (*oracle.MODES, 'reply', 'path')]
 
 
 def build(work, compiler, key):
     path, mode = key.split('_')
-    if path == 'reply':
+    if path in ('reply', 'path'):
         args = variants.prepare(work, compiler, mode)
-        run(work, *args, '--emit', 'sv', '-o', 'dut.sv')
-        return remote()
+        if path == 'reply':
+            run(work, *args, '--emit', 'sv', '-o', 'dut.sv')
+            return remote()
+        # The single-outstanding fabric alone cannot exercise the extra return slot.
+        run(work, compiler, *variants.REPLY, '--emit', 'sv', '-o', 'dut.sv')
+        clocks = ('clk_src', 'clk_dst')
+        inputs = {k: w for k, w in probe.INPUTS.items() if k not in clocks}
+        rows = [(row['inputs'], row.get('expect'), None) for block in (0, 20)
+                for row in probe.vectors(block, True)]
+        return Design('reply_path', clocks, inputs, probe.OUTPUTS, rows, reset='rst_src',
+                      synchronizers=2)
 
     d = ROOT/'experiments/stage169/frame'
     project = 'baseline.toml' if mode == 'hand' else 'xdl.toml'
