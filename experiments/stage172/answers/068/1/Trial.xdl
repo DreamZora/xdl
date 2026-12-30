@@ -1,0 +1,28 @@
+module Trial[W: pos = 8, MONITOR: bool = true](
+    in clk: clock, in rst: bit, in clear: bit,
+    in valid: bit, in ready: bit, in bad: bit, in data: uint[W],
+    out frame: uint[W + 1], out taken: bit, out pulse: bit, out alarm: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN status
+        reg seen: bit = 0
+        let fire = valid & ready
+        if MONITOR {
+            reg recorded: bit = 0
+            reg saved: uint[W] = 0
+            let hit = fire & bad
+            let capture = hit & (clear | ~recorded)
+            next recorded = hit | (recorded & ~clear)
+            next saved = mux(capture, data, mux(clear, 0, saved))
+            drive alarm = cat(recorded, saved)
+        } else {
+            let hit: bit = 0
+            drive alarm = 0
+        }
+        next seen = fire
+        drive taken = seen
+        drive pulse = hit
+        // END status
+        drive frame = cat(valid, data)
+    }
+}

@@ -1,0 +1,4603 @@
+{
+  "budget_ns": 900000000000,
+  "by_language": {
+    "xdl": {
+      "sessions": 27,
+      "attempts": 33,
+      "corrections": 6,
+      "first_compile": 24,
+      "first_public": 24,
+      "first_verified": 24,
+      "public": 25,
+      "completed": 25,
+      "false_accept": 0,
+      "scope_errors": 0,
+      "compiled_wrong": 0,
+      "public_fail_hidden_pass": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "all_median": {
+        "initial_bytes": 2869,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1076,
+        "repeated_bytes": 0,
+        "visible_bytes": 2946,
+        "tool_bytes": 1332,
+        "hidden_tool_bytes": 3480
+      },
+      "completed_median": {
+        "first_saved_ns": 3641826583,
+        "saved_ns": 3641826583,
+        "public_ns": 3747473074,
+        "queue_ns": 46968,
+        "oracle_ns": 293361682,
+        "elapsed_ns": 4041488584,
+        "tool_ns": 100593284,
+        "hidden_tool_ns": 291151003,
+        "sites": 1,
+        "hunks": 2,
+        "initial_bytes": 2869,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1076,
+        "repeated_bytes": 0,
+        "visible_bytes": 2946,
+        "tool_bytes": 1386,
+        "hidden_tool_bytes": 3551
+      }
+    },
+    "chisel": {
+      "sessions": 27,
+      "attempts": 27,
+      "corrections": 0,
+      "first_compile": 27,
+      "first_public": 27,
+      "first_verified": 27,
+      "public": 27,
+      "completed": 27,
+      "false_accept": 0,
+      "scope_errors": 0,
+      "compiled_wrong": 0,
+      "public_fail_hidden_pass": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "all_median": {
+        "initial_bytes": 3002,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1151,
+        "repeated_bytes": 0,
+        "visible_bytes": 3071,
+        "tool_bytes": 82,
+        "hidden_tool_bytes": 174
+      },
+      "completed_median": {
+        "first_saved_ns": 3703434323,
+        "saved_ns": 3703434323,
+        "public_ns": 5887606061,
+        "queue_ns": 35968,
+        "oracle_ns": 2543156440,
+        "elapsed_ns": 8588240146,
+        "tool_ns": 2273390525,
+        "hidden_tool_ns": 2539970640,
+        "sites": 1,
+        "hunks": 2,
+        "initial_bytes": 3002,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1151,
+        "repeated_bytes": 0,
+        "visible_bytes": 3071,
+        "tool_bytes": 82,
+        "hidden_tool_bytes": 174
+      }
+    },
+    "spinal": {
+      "sessions": 27,
+      "attempts": 27,
+      "corrections": 0,
+      "first_compile": 27,
+      "first_public": 27,
+      "first_verified": 27,
+      "public": 27,
+      "completed": 27,
+      "false_accept": 0,
+      "scope_errors": 0,
+      "compiled_wrong": 0,
+      "public_fail_hidden_pass": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "all_median": {
+        "initial_bytes": 2787,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 871,
+        "repeated_bytes": 0,
+        "visible_bytes": 2855,
+        "tool_bytes": 397,
+        "hidden_tool_bytes": 804
+      },
+      "completed_median": {
+        "first_saved_ns": 3871774934,
+        "saved_ns": 3871774934,
+        "public_ns": 6059646670,
+        "queue_ns": 32301,
+        "oracle_ns": 2362761775,
+        "elapsed_ns": 8609672531,
+        "tool_ns": 2122921359,
+        "hidden_tool_ns": 2359970336,
+        "sites": 1,
+        "hunks": 2,
+        "initial_bytes": 2787,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 871,
+        "repeated_bytes": 0,
+        "visible_bytes": 2855,
+        "tool_bytes": 397,
+        "hidden_tool_bytes": 804
+      }
+    },
+    "veryl": {
+      "sessions": 27,
+      "attempts": 27,
+      "corrections": 0,
+      "first_compile": 27,
+      "first_public": 27,
+      "first_verified": 27,
+      "public": 27,
+      "completed": 27,
+      "false_accept": 0,
+      "scope_errors": 0,
+      "compiled_wrong": 0,
+      "public_fail_hidden_pass": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "all_median": {
+        "initial_bytes": 2994,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1191,
+        "repeated_bytes": 0,
+        "visible_bytes": 3063,
+        "tool_bytes": 179,
+        "hidden_tool_bytes": 368
+      },
+      "completed_median": {
+        "first_saved_ns": 3858712808,
+        "saved_ns": 3858712808,
+        "public_ns": 3957965273,
+        "queue_ns": 37310,
+        "oracle_ns": 325450917,
+        "elapsed_ns": 4275503201,
+        "tool_ns": 110191094,
+        "hidden_tool_ns": 319581374,
+        "sites": 1,
+        "hunks": 3,
+        "initial_bytes": 2994,
+        "more": 0,
+        "extra_bytes": 0,
+        "source_bytes": 1191,
+        "repeated_bytes": 0,
+        "visible_bytes": 3063,
+        "tool_bytes": 179,
+        "hidden_tool_bytes": 368
+      }
+    }
+  },
+  "pairs": {
+    "xdl/chisel": {
+      "n": 25,
+      "first_saved_ns": {
+        "xdl": 3641826583,
+        "chisel": 3614061168,
+        "right_minus_left": 50398172,
+        "left_lower": 13,
+        "right_lower": 12
+      },
+      "saved_ns": {
+        "xdl": 3641826583,
+        "chisel": 3614061168,
+        "right_minus_left": 50398172,
+        "left_lower": 13,
+        "right_lower": 12
+      },
+      "elapsed_ns": {
+        "xdl": 4041488584,
+        "chisel": 8581318208,
+        "right_minus_left": 4350026713,
+        "left_lower": 24,
+        "right_lower": 1
+      },
+      "tool_ns": {
+        "xdl": 100593284,
+        "chisel": 2273390525,
+        "right_minus_left": 2178369766,
+        "left_lower": 25,
+        "right_lower": 0
+      },
+      "visible_bytes": {
+        "xdl": 2946,
+        "chisel": 3071,
+        "right_minus_left": 125,
+        "left_lower": 24,
+        "right_lower": 1
+      },
+      "sites": {
+        "xdl": 1,
+        "chisel": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    },
+    "xdl/spinal": {
+      "n": 25,
+      "first_saved_ns": {
+        "xdl": 3641826583,
+        "spinal": 3871774934,
+        "right_minus_left": 57282960,
+        "left_lower": 14,
+        "right_lower": 11
+      },
+      "saved_ns": {
+        "xdl": 3641826583,
+        "spinal": 3871774934,
+        "right_minus_left": 57282960,
+        "left_lower": 14,
+        "right_lower": 11
+      },
+      "elapsed_ns": {
+        "xdl": 4041488584,
+        "spinal": 8589772183,
+        "right_minus_left": 4356644569,
+        "left_lower": 24,
+        "right_lower": 1
+      },
+      "tool_ns": {
+        "xdl": 100593284,
+        "spinal": 2101253162,
+        "right_minus_left": 2015012870,
+        "left_lower": 25,
+        "right_lower": 0
+      },
+      "visible_bytes": {
+        "xdl": 2946,
+        "spinal": 2855,
+        "right_minus_left": -48,
+        "left_lower": 9,
+        "right_lower": 16
+      },
+      "sites": {
+        "xdl": 1,
+        "spinal": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    },
+    "xdl/veryl": {
+      "n": 25,
+      "first_saved_ns": {
+        "xdl": 3641826583,
+        "veryl": 3841475191,
+        "right_minus_left": -14365124,
+        "left_lower": 12,
+        "right_lower": 13
+      },
+      "saved_ns": {
+        "xdl": 3641826583,
+        "veryl": 3841475191,
+        "right_minus_left": -14365124,
+        "left_lower": 12,
+        "right_lower": 13
+      },
+      "elapsed_ns": {
+        "xdl": 4041488584,
+        "veryl": 4236486435,
+        "right_minus_left": 7552711,
+        "left_lower": 13,
+        "right_lower": 12
+      },
+      "tool_ns": {
+        "xdl": 100593284,
+        "veryl": 110191094,
+        "right_minus_left": 8981173,
+        "left_lower": 16,
+        "right_lower": 9
+      },
+      "visible_bytes": {
+        "xdl": 2946,
+        "veryl": 3063,
+        "right_minus_left": 259,
+        "left_lower": 24,
+        "right_lower": 1
+      },
+      "sites": {
+        "xdl": 1,
+        "veryl": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    },
+    "chisel/spinal": {
+      "n": 27,
+      "first_saved_ns": {
+        "chisel": 3703434323,
+        "spinal": 3871774934,
+        "right_minus_left": 186264196,
+        "left_lower": 16,
+        "right_lower": 11
+      },
+      "saved_ns": {
+        "chisel": 3703434323,
+        "spinal": 3871774934,
+        "right_minus_left": 186264196,
+        "left_lower": 16,
+        "right_lower": 11
+      },
+      "elapsed_ns": {
+        "chisel": 8588240146,
+        "spinal": 8609672531,
+        "right_minus_left": -114997679,
+        "left_lower": 13,
+        "right_lower": 14
+      },
+      "tool_ns": {
+        "chisel": 2273390525,
+        "spinal": 2122921359,
+        "right_minus_left": -79504344,
+        "left_lower": 11,
+        "right_lower": 16
+      },
+      "visible_bytes": {
+        "chisel": 3071,
+        "spinal": 2855,
+        "right_minus_left": -83,
+        "left_lower": 0,
+        "right_lower": 27
+      },
+      "sites": {
+        "chisel": 1,
+        "spinal": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    },
+    "chisel/veryl": {
+      "n": 27,
+      "first_saved_ns": {
+        "chisel": 3703434323,
+        "veryl": 3858712808,
+        "right_minus_left": 80273598,
+        "left_lower": 14,
+        "right_lower": 13
+      },
+      "saved_ns": {
+        "chisel": 3703434323,
+        "veryl": 3858712808,
+        "right_minus_left": 80273598,
+        "left_lower": 14,
+        "right_lower": 13
+      },
+      "elapsed_ns": {
+        "chisel": 8588240146,
+        "veryl": 4275503201,
+        "right_minus_left": -4256266140,
+        "left_lower": 0,
+        "right_lower": 27
+      },
+      "tool_ns": {
+        "chisel": 2273390525,
+        "veryl": 110191094,
+        "right_minus_left": -2174390084,
+        "left_lower": 0,
+        "right_lower": 27
+      },
+      "visible_bytes": {
+        "chisel": 3071,
+        "veryl": 3063,
+        "right_minus_left": 64,
+        "left_lower": 21,
+        "right_lower": 6
+      },
+      "sites": {
+        "chisel": 1,
+        "veryl": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    },
+    "spinal/veryl": {
+      "n": 27,
+      "first_saved_ns": {
+        "spinal": 3871774934,
+        "veryl": 3858712808,
+        "right_minus_left": -170889999,
+        "left_lower": 11,
+        "right_lower": 16
+      },
+      "saved_ns": {
+        "spinal": 3871774934,
+        "veryl": 3858712808,
+        "right_minus_left": -170889999,
+        "left_lower": 11,
+        "right_lower": 16
+      },
+      "elapsed_ns": {
+        "spinal": 8609672531,
+        "veryl": 4275503201,
+        "right_minus_left": -4130327727,
+        "left_lower": 1,
+        "right_lower": 26
+      },
+      "tool_ns": {
+        "spinal": 2122921359,
+        "veryl": 110191094,
+        "right_minus_left": -2014993643,
+        "left_lower": 0,
+        "right_lower": 27
+      },
+      "visible_bytes": {
+        "spinal": 2855,
+        "veryl": 3063,
+        "right_minus_left": 173,
+        "left_lower": 27,
+        "right_lower": 0
+      },
+      "sites": {
+        "spinal": 1,
+        "veryl": 1,
+        "right_minus_left": 0,
+        "left_lower": 0,
+        "right_lower": 0
+      }
+    }
+  },
+  "by_task": {
+    "fabric/add": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2877,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1076,
+            "repeated_bytes": 0,
+            "visible_bytes": 2946,
+            "tool_bytes": 1389,
+            "hidden_tool_bytes": 4149
+          },
+          "completed_median": {
+            "first_saved_ns": 4654809741,
+            "saved_ns": 4654809741,
+            "public_ns": 4783587376,
+            "queue_ns": 49693,
+            "oracle_ns": 384945579,
+            "elapsed_ns": 5255416445,
+            "tool_ns": 105580119,
+            "hidden_tool_ns": 379576888,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 2877,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1076,
+            "repeated_bytes": 0,
+            "visible_bytes": 2946,
+            "tool_bytes": 1389,
+            "hidden_tool_bytes": 4149
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3002,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1198,
+            "repeated_bytes": 0,
+            "visible_bytes": 3071,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 246
+          },
+          "completed_median": {
+            "first_saved_ns": 3752661286,
+            "saved_ns": 3752661286,
+            "public_ns": 5961648560,
+            "queue_ns": 44323,
+            "oracle_ns": 2520877908,
+            "elapsed_ns": 8732487367,
+            "tool_ns": 2207604086,
+            "hidden_tool_ns": 2515999280,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 3002,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1198,
+            "repeated_bytes": 0,
+            "visible_bytes": 3071,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 246
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2835,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1028,
+            "repeated_bytes": 0,
+            "visible_bytes": 2904,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 1191
+          },
+          "completed_median": {
+            "first_saved_ns": 3871774934,
+            "saved_ns": 3871774934,
+            "public_ns": 5969582859,
+            "queue_ns": 31910,
+            "oracle_ns": 2578873185,
+            "elapsed_ns": 8749646307,
+            "tool_ns": 2235312004,
+            "hidden_tool_ns": 2571196132,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 2835,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1028,
+            "repeated_bytes": 0,
+            "visible_bytes": 2904,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 1191
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2994,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1191,
+            "repeated_bytes": 0,
+            "visible_bytes": 3063,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 537
+          },
+          "completed_median": {
+            "first_saved_ns": 6202983372,
+            "saved_ns": 6202983372,
+            "public_ns": 6308689976,
+            "queue_ns": 32421,
+            "oracle_ns": 417267008,
+            "elapsed_ns": 6709510643,
+            "tool_ns": 112990581,
+            "hidden_tool_ns": 410974324,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 2994,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1191,
+            "repeated_bytes": 0,
+            "visible_bytes": 3063,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 537
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 4654809741,
+            "chisel": 3752661286,
+            "right_minus_left": -344916417,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 4654809741,
+            "chisel": 3752661286,
+            "right_minus_left": -344916417,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 5255416445,
+            "chisel": 8732487367,
+            "right_minus_left": 4157440104,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 105580119,
+            "chisel": 2207604086,
+            "right_minus_left": 2112272024,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2946,
+            "chisel": 3071,
+            "right_minus_left": 125,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "chisel": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 4654809741,
+            "spinal": 3871774934,
+            "right_minus_left": -979206095,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "xdl": 4654809741,
+            "spinal": 3871774934,
+            "right_minus_left": -979206095,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "xdl": 5255416445,
+            "spinal": 8749646307,
+            "right_minus_left": 3494229862,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 105580119,
+            "spinal": 2235312004,
+            "right_minus_left": 2108148510,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2946,
+            "spinal": 2904,
+            "right_minus_left": -42,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "xdl": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 4654809741,
+            "veryl": 6202983372,
+            "right_minus_left": 725891409,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 4654809741,
+            "veryl": 6202983372,
+            "right_minus_left": 725891409,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 5255416445,
+            "veryl": 6709510643,
+            "right_minus_left": 780159227,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 105580119,
+            "veryl": 112990581,
+            "right_minus_left": 17658519,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "xdl": 2946,
+            "veryl": 3063,
+            "right_minus_left": 117,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3752661286,
+            "spinal": 3871774934,
+            "right_minus_left": -31658193,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "chisel": 3752661286,
+            "spinal": 3871774934,
+            "right_minus_left": -31658193,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "chisel": 8732487367,
+            "spinal": 8749646307,
+            "right_minus_left": 122818255,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "chisel": 2207604086,
+            "spinal": 2235312004,
+            "right_minus_left": 195539513,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "chisel": 3071,
+            "spinal": 2904,
+            "right_minus_left": -167,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3752661286,
+            "veryl": 6202983372,
+            "right_minus_left": 1070807826,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 3752661286,
+            "veryl": 6202983372,
+            "right_minus_left": 1070807826,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 8732487367,
+            "veryl": 6709510643,
+            "right_minus_left": -3377280877,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2207604086,
+            "veryl": 112990581,
+            "right_minus_left": -2094613505,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 3071,
+            "veryl": 3063,
+            "right_minus_left": -8,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 3871774934,
+            "veryl": 6202983372,
+            "right_minus_left": 2229038674,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "spinal": 3871774934,
+            "veryl": 6202983372,
+            "right_minus_left": 2229038674,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "spinal": 8749646307,
+            "veryl": 6709510643,
+            "right_minus_left": -1763395652,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2235312004,
+            "veryl": 112990581,
+            "right_minus_left": -2080632725,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 2904,
+            "veryl": 3063,
+            "right_minus_left": 159,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "fabric/fix": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2869,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 959,
+            "repeated_bytes": 0,
+            "visible_bytes": 2937,
+            "tool_bytes": 1250,
+            "hidden_tool_bytes": 3722
+          },
+          "completed_median": {
+            "first_saved_ns": 2612325448,
+            "saved_ns": 2612325448,
+            "public_ns": 2713823190,
+            "queue_ns": 49172,
+            "oracle_ns": 331216672,
+            "elapsed_ns": 3043972959,
+            "tool_ns": 100593284,
+            "hidden_tool_ns": 328535066,
+            "sites": 2,
+            "hunks": 3,
+            "initial_bytes": 2869,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 959,
+            "repeated_bytes": 0,
+            "visible_bytes": 2937,
+            "tool_bytes": 1250,
+            "hidden_tool_bytes": 3722
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3064,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1151,
+            "repeated_bytes": 0,
+            "visible_bytes": 3132,
+            "tool_bytes": 86,
+            "hidden_tool_bytes": 256
+          },
+          "completed_median": {
+            "first_saved_ns": 2618837395,
+            "saved_ns": 2618837395,
+            "public_ns": 4932053920,
+            "queue_ns": 40356,
+            "oracle_ns": 2640347956,
+            "elapsed_ns": 7572530237,
+            "tool_ns": 2325308911,
+            "hidden_tool_ns": 2637076093,
+            "sites": 2,
+            "hunks": 3,
+            "initial_bytes": 3064,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1151,
+            "repeated_bytes": 0,
+            "visible_bytes": 3132,
+            "tool_bytes": 86,
+            "hidden_tool_bytes": 256
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2787,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 871,
+            "repeated_bytes": 0,
+            "visible_bytes": 2855,
+            "tool_bytes": 401,
+            "hidden_tool_bytes": 1201
+          },
+          "completed_median": {
+            "first_saved_ns": 3098042675,
+            "saved_ns": 3098042675,
+            "public_ns": 4956471839,
+            "queue_ns": 32581,
+            "oracle_ns": 2443998963,
+            "elapsed_ns": 7400617528,
+            "tool_ns": 1928015886,
+            "hidden_tool_ns": 2441115622,
+            "sites": 2,
+            "hunks": 3,
+            "initial_bytes": 2787,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 871,
+            "repeated_bytes": 0,
+            "visible_bytes": 2855,
+            "tool_bytes": 401,
+            "hidden_tool_bytes": 1201
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3128,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1216,
+            "repeated_bytes": 0,
+            "visible_bytes": 3196,
+            "tool_bytes": 183,
+            "hidden_tool_bytes": 547
+          },
+          "completed_median": {
+            "first_saved_ns": 2525851197,
+            "saved_ns": 2525851197,
+            "public_ns": 2641096251,
+            "queue_ns": 57739,
+            "oracle_ns": 409602917,
+            "elapsed_ns": 3037227934,
+            "tool_ns": 113866527,
+            "hidden_tool_ns": 405660334,
+            "sites": 2,
+            "hunks": 3,
+            "initial_bytes": 3128,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1216,
+            "repeated_bytes": 0,
+            "visible_bytes": 3196,
+            "tool_bytes": 183,
+            "hidden_tool_bytes": 547
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 2612325448,
+            "chisel": 2618837395,
+            "right_minus_left": 87047558,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 2612325448,
+            "chisel": 2618837395,
+            "right_minus_left": 87047558,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 3043972959,
+            "chisel": 7572530237,
+            "right_minus_left": 4350026713,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 100593284,
+            "chisel": 2325308911,
+            "right_minus_left": 2214179112,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2937,
+            "chisel": 3132,
+            "right_minus_left": 195,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "chisel": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 2612325448,
+            "spinal": 3098042675,
+            "right_minus_left": 485717227,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 2612325448,
+            "spinal": 3098042675,
+            "right_minus_left": 485717227,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 3043972959,
+            "spinal": 7400617528,
+            "right_minus_left": 4356644569,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 100593284,
+            "spinal": 1928015886,
+            "right_minus_left": 1809634080,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2937,
+            "spinal": 2855,
+            "right_minus_left": -82,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "xdl": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 2612325448,
+            "veryl": 2525851197,
+            "right_minus_left": 26757733,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 2612325448,
+            "veryl": 2525851197,
+            "right_minus_left": 26757733,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 3043972959,
+            "veryl": 3037227934,
+            "right_minus_left": 25417416,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 100593284,
+            "veryl": 113866527,
+            "right_minus_left": 15475426,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "xdl": 2937,
+            "veryl": 3196,
+            "right_minus_left": 259,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 2618837395,
+            "spinal": 3098042675,
+            "right_minus_left": 241691722,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 2618837395,
+            "spinal": 3098042675,
+            "right_minus_left": 241691722,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 7572530237,
+            "spinal": 7400617528,
+            "right_minus_left": -347728085,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2325308911,
+            "spinal": 1928015886,
+            "right_minus_left": -397293025,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "visible_bytes": {
+            "chisel": 3132,
+            "spinal": 2855,
+            "right_minus_left": -277,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 2618837395,
+            "veryl": 2525851197,
+            "right_minus_left": -60289825,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "chisel": 2618837395,
+            "veryl": 2525851197,
+            "right_minus_left": -60289825,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "chisel": 7572530237,
+            "veryl": 3037227934,
+            "right_minus_left": -4658991604,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2325308911,
+            "veryl": 113866527,
+            "right_minus_left": -2211442384,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 3132,
+            "veryl": 3196,
+            "right_minus_left": 64,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 3098042675,
+            "veryl": 2525851197,
+            "right_minus_left": -298864596,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "spinal": 3098042675,
+            "veryl": 2525851197,
+            "right_minus_left": -298864596,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "spinal": 7400617528,
+            "veryl": 3037227934,
+            "right_minus_left": -4311263519,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 1928015886,
+            "veryl": 113866527,
+            "right_minus_left": -1814149359,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 2855,
+            "veryl": 3196,
+            "right_minus_left": 341,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "fabric/refactor": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3349,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1463,
+            "repeated_bytes": 0,
+            "visible_bytes": 3418,
+            "tool_bytes": 1779,
+            "hidden_tool_bytes": 3551
+          },
+          "completed_median": {
+            "first_saved_ns": 5332727771,
+            "saved_ns": 5332727771,
+            "public_ns": 5428647879,
+            "queue_ns": 31429,
+            "oracle_ns": 282901221,
+            "elapsed_ns": 5700098830,
+            "tool_ns": 97181795,
+            "hidden_tool_ns": 280569765,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 3349,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1463,
+            "repeated_bytes": 0,
+            "visible_bytes": 3418,
+            "tool_bytes": 1779,
+            "hidden_tool_bytes": 3551
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3444,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1555,
+            "repeated_bytes": 0,
+            "visible_bytes": 3513,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 174
+          },
+          "completed_median": {
+            "first_saved_ns": 3159005424,
+            "saved_ns": 3159005424,
+            "public_ns": 5433583428,
+            "queue_ns": 34755,
+            "oracle_ns": 2447583534,
+            "elapsed_ns": 7881298879,
+            "tool_ns": 2354169562,
+            "hidden_tool_ns": 2444974695,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 3444,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1555,
+            "repeated_bytes": 0,
+            "visible_bytes": 3513,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 174
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3279,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1390,
+            "repeated_bytes": 0,
+            "visible_bytes": 3348,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 804
+          },
+          "completed_median": {
+            "first_saved_ns": 4012365190,
+            "saved_ns": 4012365190,
+            "public_ns": 6059646670,
+            "queue_ns": 33753,
+            "oracle_ns": 2346257746,
+            "elapsed_ns": 8907786555,
+            "tool_ns": 2046645188,
+            "hidden_tool_ns": 2344003282,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 3279,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1390,
+            "repeated_bytes": 0,
+            "visible_bytes": 3348,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 804
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3711,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1823,
+            "repeated_bytes": 0,
+            "visible_bytes": 3780,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 368
+          },
+          "completed_median": {
+            "first_saved_ns": 3841475191,
+            "saved_ns": 3841475191,
+            "public_ns": 3957965273,
+            "queue_ns": 32391,
+            "oracle_ns": 303592362,
+            "elapsed_ns": 4275503201,
+            "tool_ns": 101930043,
+            "hidden_tool_ns": 300558314,
+            "sites": 2,
+            "hunks": 5,
+            "initial_bytes": 3711,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1823,
+            "repeated_bytes": 0,
+            "visible_bytes": 3780,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 368
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 5332727771,
+            "chisel": 3159005424,
+            "right_minus_left": -2173722347,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "xdl": 5332727771,
+            "chisel": 3159005424,
+            "right_minus_left": -2173722347,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "xdl": 5700098830,
+            "chisel": 7881298879,
+            "right_minus_left": 2181200049,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 97181795,
+            "chisel": 2354169562,
+            "right_minus_left": 2256987767,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3418,
+            "chisel": 3513,
+            "right_minus_left": 95,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "chisel": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 5332727771,
+            "spinal": 4012365190,
+            "right_minus_left": -2408982182,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 5332727771,
+            "spinal": 4012365190,
+            "right_minus_left": -2408982182,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 5700098830,
+            "spinal": 8907786555,
+            "right_minus_left": 1668824507,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 97181795,
+            "spinal": 2046645188,
+            "right_minus_left": 1948767533,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3418,
+            "spinal": 3348,
+            "right_minus_left": -70,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "xdl": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 5332727771,
+            "veryl": 3841475191,
+            "right_minus_left": -1245824803,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "xdl": 5332727771,
+            "veryl": 3841475191,
+            "right_minus_left": -1245824803,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "xdl": 5700098830,
+            "veryl": 4275503201,
+            "right_minus_left": -1238031250,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "xdl": 97181795,
+            "veryl": 101930043,
+            "right_minus_left": 3979682,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "xdl": 3418,
+            "veryl": 3780,
+            "right_minus_left": 362,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3159005424,
+            "spinal": 4012365190,
+            "right_minus_left": 1074487405,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 3159005424,
+            "spinal": 4012365190,
+            "right_minus_left": 1074487405,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 7881298879,
+            "spinal": 8907786555,
+            "right_minus_left": 1208315933,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "chisel": 2354169562,
+            "spinal": 2046645188,
+            "right_minus_left": -308220234,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 3513,
+            "spinal": 3348,
+            "right_minus_left": -165,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3159005424,
+            "veryl": 3841475191,
+            "right_minus_left": 903597406,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 3159005424,
+            "veryl": 3841475191,
+            "right_minus_left": 903597406,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 7881298879,
+            "veryl": 4275503201,
+            "right_minus_left": -3423967421,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2354169562,
+            "veryl": 101930043,
+            "right_minus_left": -2238927271,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 3513,
+            "veryl": 3780,
+            "right_minus_left": 267,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 4012365190,
+            "veryl": 3841475191,
+            "right_minus_left": -170889999,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "spinal": 4012365190,
+            "veryl": 3841475191,
+            "right_minus_left": -170889999,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "spinal": 8907786555,
+            "veryl": 4275503201,
+            "right_minus_left": -4632283354,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2046645188,
+            "veryl": 101930043,
+            "right_minus_left": -1944715145,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 3348,
+            "veryl": 3780,
+            "right_minus_left": 432,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "rtl/add": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 9,
+          "corrections": 6,
+          "first_compile": 0,
+          "first_public": 0,
+          "first_verified": 0,
+          "public": 1,
+          "completed": 1,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2530,
+            "more": 1,
+            "extra_bytes": 1243,
+            "source_bytes": 1458,
+            "repeated_bytes": 360,
+            "visible_bytes": 4190,
+            "tool_bytes": 328,
+            "hidden_tool_bytes": 329
+          },
+          "completed_median": {
+            "first_saved_ns": 13242075497,
+            "saved_ns": 36116834051,
+            "public_ns": 36222407285,
+            "queue_ns": 34164,
+            "oracle_ns": 369660538,
+            "elapsed_ns": 36592268089,
+            "tool_ns": 122205055,
+            "hidden_tool_ns": 382718274,
+            "sites": 1,
+            "hunks": 5,
+            "initial_bytes": 2530,
+            "more": 2,
+            "extra_bytes": 2436,
+            "source_bytes": 1458,
+            "repeated_bytes": 729,
+            "visible_bytes": 5283,
+            "tool_bytes": 1549,
+            "hidden_tool_bytes": 4292
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2670,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 866,
+            "repeated_bytes": 0,
+            "visible_bytes": 2739,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 260
+          },
+          "completed_median": {
+            "first_saved_ns": 3961818529,
+            "saved_ns": 3961818529,
+            "public_ns": 6101934995,
+            "queue_ns": 47239,
+            "oracle_ns": 2693561654,
+            "elapsed_ns": 8588240146,
+            "tool_ns": 2310941132,
+            "hidden_tool_ns": 2690659629,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2670,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 866,
+            "repeated_bytes": 0,
+            "visible_bytes": 2739,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 260
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2530,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 723,
+            "repeated_bytes": 0,
+            "visible_bytes": 2599,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 1205
+          },
+          "completed_median": {
+            "first_saved_ns": 3661884646,
+            "saved_ns": 3661884646,
+            "public_ns": 6075378169,
+            "queue_ns": 30888,
+            "oracle_ns": 2563600468,
+            "elapsed_ns": 8733161503,
+            "tool_ns": 2412281758,
+            "hidden_tool_ns": 2560404889,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2530,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 723,
+            "repeated_bytes": 0,
+            "visible_bytes": 2599,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 1205
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2632,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 829,
+            "repeated_bytes": 0,
+            "visible_bytes": 2701,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 799
+          },
+          "completed_median": {
+            "first_saved_ns": 6330626517,
+            "saved_ns": 6330626517,
+            "public_ns": 6434752403,
+            "queue_ns": 37020,
+            "oracle_ns": 396753711,
+            "elapsed_ns": 6825423883,
+            "tool_ns": 103109176,
+            "hidden_tool_ns": 392667496,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2632,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 829,
+            "repeated_bytes": 0,
+            "visible_bytes": 2701,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 799
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 1,
+          "first_saved_ns": {
+            "xdl": 13242075497,
+            "chisel": 3575344961,
+            "right_minus_left": -9666730536,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 36116834051,
+            "chisel": 3575344961,
+            "right_minus_left": -32541489090,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 36592268089,
+            "chisel": 8581318208,
+            "right_minus_left": -28010949881,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 122205055,
+            "chisel": 2310941132,
+            "right_minus_left": 2188736077,
+            "left_lower": 1,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 5283,
+            "chisel": 2739,
+            "right_minus_left": -2544,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "sites": {
+            "xdl": 1,
+            "chisel": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 1,
+          "first_saved_ns": {
+            "xdl": 13242075497,
+            "spinal": 3335376605,
+            "right_minus_left": -9906698892,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 36116834051,
+            "spinal": 3335376605,
+            "right_minus_left": -32781457446,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 36592268089,
+            "spinal": 7793609756,
+            "right_minus_left": -28798658333,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 122205055,
+            "spinal": 1930398723,
+            "right_minus_left": 1808193668,
+            "left_lower": 1,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 5283,
+            "spinal": 2599,
+            "right_minus_left": -2684,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "sites": {
+            "xdl": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 1,
+          "first_saved_ns": {
+            "xdl": 13242075497,
+            "veryl": 5079391494,
+            "right_minus_left": -8162684003,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 36116834051,
+            "veryl": 5079391494,
+            "right_minus_left": -31037442557,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 36592268089,
+            "veryl": 5594681419,
+            "right_minus_left": -30997586670,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 122205055,
+            "veryl": 102341196,
+            "right_minus_left": -19863859,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "xdl": 5283,
+            "veryl": 2701,
+            "right_minus_left": -2582,
+            "left_lower": 0,
+            "right_lower": 1
+          },
+          "sites": {
+            "xdl": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3961818529,
+            "spinal": 3661884646,
+            "right_minus_left": -239968356,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "chisel": 3961818529,
+            "spinal": 3661884646,
+            "right_minus_left": -239968356,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "chisel": 8588240146,
+            "spinal": 8733161503,
+            "right_minus_left": -787708452,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2310941132,
+            "spinal": 2412281758,
+            "right_minus_left": -22867457,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "visible_bytes": {
+            "chisel": 2739,
+            "spinal": 2599,
+            "right_minus_left": -140,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3961818529,
+            "veryl": 6330626517,
+            "right_minus_left": 2368807988,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "chisel": 3961818529,
+            "veryl": 6330626517,
+            "right_minus_left": 2368807988,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "chisel": 8588240146,
+            "veryl": 6825423883,
+            "right_minus_left": -1805643078,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2310941132,
+            "veryl": 103109176,
+            "right_minus_left": -2208599936,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 2739,
+            "veryl": 2701,
+            "right_minus_left": -38,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 3661884646,
+            "veryl": 6330626517,
+            "right_minus_left": 1744014889,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "spinal": 3661884646,
+            "veryl": 6330626517,
+            "right_minus_left": 1744014889,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "spinal": 8733161503,
+            "veryl": 6825423883,
+            "right_minus_left": -2198928337,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "spinal": 2412281758,
+            "veryl": 103109176,
+            "right_minus_left": -2301975277,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 2599,
+            "veryl": 2701,
+            "right_minus_left": 102,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "rtl/fix": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 1970,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 558,
+            "repeated_bytes": 0,
+            "visible_bytes": 2037,
+            "tool_bytes": 555,
+            "hidden_tool_bytes": 1660
+          },
+          "completed_median": {
+            "first_saved_ns": 3353246729,
+            "saved_ns": 3353246729,
+            "public_ns": 3435364781,
+            "queue_ns": 46968,
+            "oracle_ns": 286134853,
+            "elapsed_ns": 3688362142,
+            "tool_ns": 86240292,
+            "hidden_tool_ns": 284418036,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 1970,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 558,
+            "repeated_bytes": 0,
+            "visible_bytes": 2037,
+            "tool_bytes": 555,
+            "hidden_tool_bytes": 1660
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 1985,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 570,
+            "repeated_bytes": 0,
+            "visible_bytes": 2052,
+            "tool_bytes": 80,
+            "hidden_tool_bytes": 254
+          },
+          "completed_median": {
+            "first_saved_ns": 3109179016,
+            "saved_ns": 3109179016,
+            "public_ns": 5254123507,
+            "queue_ns": 34194,
+            "oracle_ns": 2582180416,
+            "elapsed_ns": 7759566945,
+            "tool_ns": 2067141630,
+            "hidden_tool_ns": 2580127581,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 1985,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 570,
+            "repeated_bytes": 0,
+            "visible_bytes": 2052,
+            "tool_bytes": 80,
+            "hidden_tool_bytes": 254
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 1922,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 504,
+            "repeated_bytes": 0,
+            "visible_bytes": 1989,
+            "tool_bytes": 395,
+            "hidden_tool_bytes": 1199
+          },
+          "completed_median": {
+            "first_saved_ns": 3237518067,
+            "saved_ns": 3237518067,
+            "public_ns": 5361464300,
+            "queue_ns": 29986,
+            "oracle_ns": 2028442888,
+            "elapsed_ns": 7353940664,
+            "tool_ns": 2122921359,
+            "hidden_tool_ns": 2027137513,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 1922,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 504,
+            "repeated_bytes": 0,
+            "visible_bytes": 1989,
+            "tool_bytes": 395,
+            "hidden_tool_bytes": 1199
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2008,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 594,
+            "repeated_bytes": 0,
+            "visible_bytes": 2075,
+            "tool_bytes": 861,
+            "hidden_tool_bytes": 2597
+          },
+          "completed_median": {
+            "first_saved_ns": 3189452614,
+            "saved_ns": 3189452614,
+            "public_ns": 3293840583,
+            "queue_ns": 34144,
+            "oracle_ns": 274017621,
+            "elapsed_ns": 3592676113,
+            "tool_ns": 96792256,
+            "hidden_tool_ns": 272134694,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2008,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 594,
+            "repeated_bytes": 0,
+            "visible_bytes": 2075,
+            "tool_bytes": 861,
+            "hidden_tool_bytes": 2597
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3353246729,
+            "chisel": 3109179016,
+            "right_minus_left": -94638722,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "xdl": 3353246729,
+            "chisel": 3109179016,
+            "right_minus_left": -94638722,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "xdl": 3688362142,
+            "chisel": 7759566945,
+            "right_minus_left": 3990488660,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 86240292,
+            "chisel": 2067141630,
+            "right_minus_left": 1980079947,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2037,
+            "chisel": 2052,
+            "right_minus_left": 15,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "chisel": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3353246729,
+            "spinal": 3237518067,
+            "right_minus_left": -115728662,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 3353246729,
+            "spinal": 3237518067,
+            "right_minus_left": -115728662,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 3688362142,
+            "spinal": 7353940664,
+            "right_minus_left": 3665578522,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 86240292,
+            "spinal": 2122921359,
+            "right_minus_left": 2041463957,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2037,
+            "spinal": 1989,
+            "right_minus_left": -48,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "xdl": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3353246729,
+            "veryl": 3189452614,
+            "right_minus_left": -14365124,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 3353246729,
+            "veryl": 3189452614,
+            "right_minus_left": -14365124,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 3688362142,
+            "veryl": 3592676113,
+            "right_minus_left": 7552711,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 86240292,
+            "veryl": 96792256,
+            "right_minus_left": 10551964,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2037,
+            "veryl": 2075,
+            "right_minus_left": 38,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3109179016,
+            "spinal": 3237518067,
+            "right_minus_left": 186264196,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 3109179016,
+            "spinal": 3237518067,
+            "right_minus_left": 186264196,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 7759566945,
+            "spinal": 7353940664,
+            "right_minus_left": -324910138,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2067141630,
+            "spinal": 2122921359,
+            "right_minus_left": 72586852,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "chisel": 2052,
+            "spinal": 1989,
+            "right_minus_left": -63,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3109179016,
+            "veryl": 3189452614,
+            "right_minus_left": 80273598,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 3109179016,
+            "veryl": 3189452614,
+            "right_minus_left": 80273598,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 7759566945,
+            "veryl": 3592676113,
+            "right_minus_left": -4166890832,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2067141630,
+            "veryl": 96792256,
+            "right_minus_left": -1963706691,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 2052,
+            "veryl": 2075,
+            "right_minus_left": 23,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 3237518067,
+            "veryl": 3189452614,
+            "right_minus_left": -105990598,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "spinal": 3237518067,
+            "veryl": 3189452614,
+            "right_minus_left": -105990598,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "spinal": 7353940664,
+            "veryl": 3592676113,
+            "right_minus_left": -4034941631,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2122921359,
+            "veryl": 96792256,
+            "right_minus_left": -2036264673,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 1989,
+            "veryl": 2075,
+            "right_minus_left": 86,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "rtl/refactor": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2145,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 639,
+            "repeated_bytes": 0,
+            "visible_bytes": 2214,
+            "tool_bytes": 744,
+            "hidden_tool_bytes": 1495
+          },
+          "completed_median": {
+            "first_saved_ns": 3402410338,
+            "saved_ns": 3402410338,
+            "public_ns": 3508062435,
+            "queue_ns": 32711,
+            "oracle_ns": 302115881,
+            "elapsed_ns": 3810293272,
+            "tool_ns": 104477764,
+            "hidden_tool_ns": 297374791,
+            "sites": 1,
+            "hunks": 4,
+            "initial_bytes": 2145,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 639,
+            "repeated_bytes": 0,
+            "visible_bytes": 2214,
+            "tool_bytes": 744,
+            "hidden_tool_bytes": 1495
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2146,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 637,
+            "repeated_bytes": 0,
+            "visible_bytes": 2215,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 164
+          },
+          "completed_median": {
+            "first_saved_ns": 4825878305,
+            "saved_ns": 4825878305,
+            "public_ns": 6995191744,
+            "queue_ns": 30978,
+            "oracle_ns": 2270190828,
+            "elapsed_ns": 9600440354,
+            "tool_ns": 2060350411,
+            "hidden_tool_ns": 2265474374,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2146,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 637,
+            "repeated_bytes": 0,
+            "visible_bytes": 2215,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 164
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2094,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 585,
+            "repeated_bytes": 0,
+            "visible_bytes": 2163,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 794
+          },
+          "completed_median": {
+            "first_saved_ns": 6751482183,
+            "saved_ns": 6751482183,
+            "public_ns": 8827713633,
+            "queue_ns": 31078,
+            "oracle_ns": 2279192538,
+            "elapsed_ns": 11107032688,
+            "tool_ns": 2074891905,
+            "hidden_tool_ns": 2273872589,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 2094,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 585,
+            "repeated_bytes": 0,
+            "visible_bytes": 2163,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 794
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2184,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 676,
+            "repeated_bytes": 0,
+            "visible_bytes": 2253,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 358
+          },
+          "completed_median": {
+            "first_saved_ns": 3266323945,
+            "saved_ns": 3266323945,
+            "public_ns": 3374164907,
+            "queue_ns": 29906,
+            "oracle_ns": 325450917,
+            "elapsed_ns": 3699749274,
+            "tool_ns": 106567341,
+            "hidden_tool_ns": 319581374,
+            "sites": 1,
+            "hunks": 4,
+            "initial_bytes": 2184,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 676,
+            "repeated_bytes": 0,
+            "visible_bytes": 2253,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 358
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3402410338,
+            "chisel": 4825878305,
+            "right_minus_left": 1446313772,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 3402410338,
+            "chisel": 4825878305,
+            "right_minus_left": 1446313772,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 3810293272,
+            "chisel": 9600440354,
+            "right_minus_left": 5856041174,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 104477764,
+            "chisel": 2060350411,
+            "right_minus_left": 1951671826,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2214,
+            "chisel": 2215,
+            "right_minus_left": 1,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "chisel": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3402410338,
+            "spinal": 6751482183,
+            "right_minus_left": 3137662478,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "xdl": 3402410338,
+            "spinal": 6751482183,
+            "right_minus_left": 3137662478,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "xdl": 3810293272,
+            "spinal": 11107032688,
+            "right_minus_left": 7069483501,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 104477764,
+            "spinal": 2074891905,
+            "right_minus_left": 1966213320,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2214,
+            "spinal": 2163,
+            "right_minus_left": -51,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "xdl": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3402410338,
+            "veryl": 3266323945,
+            "right_minus_left": -347495760,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 3402410338,
+            "veryl": 3266323945,
+            "right_minus_left": -347495760,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 3810293272,
+            "veryl": 3699749274,
+            "right_minus_left": -319051205,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "xdl": 104477764,
+            "veryl": 106567341,
+            "right_minus_left": -2111244,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "visible_bytes": {
+            "xdl": 2214,
+            "veryl": 2253,
+            "right_minus_left": 39,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4825878305,
+            "spinal": 6751482183,
+            "right_minus_left": 1635840541,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "chisel": 4825878305,
+            "spinal": 6751482183,
+            "right_minus_left": 1635840541,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "chisel": 9600440354,
+            "spinal": 11107032688,
+            "right_minus_left": 1493939798,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "chisel": 2060350411,
+            "spinal": 2074891905,
+            "right_minus_left": 14541494,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "chisel": 2215,
+            "spinal": 2163,
+            "right_minus_left": -52,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4825878305,
+            "veryl": 3266323945,
+            "right_minus_left": -1864540013,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "chisel": 4825878305,
+            "veryl": 3266323945,
+            "right_minus_left": -1864540013,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "chisel": 9600440354,
+            "veryl": 3699749274,
+            "right_minus_left": -6175092379,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2060350411,
+            "veryl": 106567341,
+            "right_minus_left": -1953783070,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 2215,
+            "veryl": 2253,
+            "right_minus_left": 38,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 6751482183,
+            "veryl": 3266323945,
+            "right_minus_left": -3485158238,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "spinal": 6751482183,
+            "veryl": 3266323945,
+            "right_minus_left": -3485158238,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "spinal": 11107032688,
+            "veryl": 3699749274,
+            "right_minus_left": -7407283414,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2074891905,
+            "veryl": 106567341,
+            "right_minus_left": -1968324564,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 2163,
+            "veryl": 2253,
+            "right_minus_left": 90,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "stream/add": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2336,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 679,
+            "repeated_bytes": 0,
+            "visible_bytes": 2405,
+            "tool_bytes": 1332,
+            "hidden_tool_bytes": 2651
+          },
+          "completed_median": {
+            "first_saved_ns": 3891536119,
+            "saved_ns": 3891536119,
+            "public_ns": 3983105468,
+            "queue_ns": 63890,
+            "oracle_ns": 223518359,
+            "elapsed_ns": 4200767891,
+            "tool_ns": 94189269,
+            "hidden_tool_ns": 221082374,
+            "sites": 1,
+            "hunks": 2,
+            "initial_bytes": 2336,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 679,
+            "repeated_bytes": 0,
+            "visible_bytes": 2405,
+            "tool_bytes": 1332,
+            "hidden_tool_bytes": 2651
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2563,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 903,
+            "repeated_bytes": 0,
+            "visible_bytes": 2632,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 168
+          },
+          "completed_median": {
+            "first_saved_ns": 4415065256,
+            "saved_ns": 4415065256,
+            "public_ns": 6387347664,
+            "queue_ns": 46868,
+            "oracle_ns": 2879451919,
+            "elapsed_ns": 9224020184,
+            "tool_ns": 2599183221,
+            "hidden_tool_ns": 2876756046,
+            "sites": 1,
+            "hunks": 2,
+            "initial_bytes": 2563,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 903,
+            "repeated_bytes": 0,
+            "visible_bytes": 2632,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 168
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2490,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 827,
+            "repeated_bytes": 0,
+            "visible_bytes": 2559,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 798
+          },
+          "completed_median": {
+            "first_saved_ns": 4530609301,
+            "saved_ns": 4530609301,
+            "public_ns": 6927609841,
+            "queue_ns": 41257,
+            "oracle_ns": 2215292363,
+            "elapsed_ns": 9094755093,
+            "tool_ns": 2371885216,
+            "hidden_tool_ns": 2212886515,
+            "sites": 1,
+            "hunks": 2,
+            "initial_bytes": 2490,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 827,
+            "repeated_bytes": 0,
+            "visible_bytes": 2559,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 798
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 2663,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1004,
+            "repeated_bytes": 0,
+            "visible_bytes": 2732,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 362
+          },
+          "completed_median": {
+            "first_saved_ns": 4173968040,
+            "saved_ns": 4173968040,
+            "public_ns": 4317369333,
+            "queue_ns": 46457,
+            "oracle_ns": 260234580,
+            "elapsed_ns": 4651557444,
+            "tool_ns": 114707595,
+            "hidden_tool_ns": 257388574,
+            "sites": 1,
+            "hunks": 4,
+            "initial_bytes": 2663,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1004,
+            "repeated_bytes": 0,
+            "visible_bytes": 2732,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 362
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3891536119,
+            "chisel": 4415065256,
+            "right_minus_left": 523529137,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 3891536119,
+            "chisel": 4415065256,
+            "right_minus_left": 523529137,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 4200767891,
+            "chisel": 9224020184,
+            "right_minus_left": 4554535662,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 94189269,
+            "chisel": 2599183221,
+            "right_minus_left": 2494622038,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2405,
+            "chisel": 2632,
+            "right_minus_left": 227,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "chisel": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3891536119,
+            "spinal": 4530609301,
+            "right_minus_left": 905223386,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 3891536119,
+            "spinal": 4530609301,
+            "right_minus_left": 905223386,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 4200767891,
+            "spinal": 9094755093,
+            "right_minus_left": 4741021152,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 94189269,
+            "spinal": 2371885216,
+            "right_minus_left": 2277695947,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2405,
+            "spinal": 2559,
+            "right_minus_left": 154,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3891536119,
+            "veryl": 4173968040,
+            "right_minus_left": 514934989,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 3891536119,
+            "veryl": 4173968040,
+            "right_minus_left": 514934989,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 4200767891,
+            "veryl": 4651557444,
+            "right_minus_left": 557549064,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "tool_ns": {
+            "xdl": 94189269,
+            "veryl": 114707595,
+            "right_minus_left": 24155355,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 2405,
+            "veryl": 2732,
+            "right_minus_left": 327,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4415065256,
+            "spinal": 4530609301,
+            "right_minus_left": 381694249,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 4415065256,
+            "spinal": 4530609301,
+            "right_minus_left": 381694249,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 9224020184,
+            "spinal": 9094755093,
+            "right_minus_left": -129265091,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2599183221,
+            "spinal": 2371885216,
+            "right_minus_left": 128447043,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "chisel": 2632,
+            "spinal": 2559,
+            "right_minus_left": -73,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4415065256,
+            "veryl": 4173968040,
+            "right_minus_left": 470533717,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 4415065256,
+            "veryl": 4173968040,
+            "right_minus_left": 470533717,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 9224020184,
+            "veryl": 4651557444,
+            "right_minus_left": -4572462740,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2599183221,
+            "veryl": 114707595,
+            "right_minus_left": -2488992127,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 2632,
+            "veryl": 2732,
+            "right_minus_left": 100,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 4530609301,
+            "veryl": 4173968040,
+            "right_minus_left": -332037222,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "spinal": 4530609301,
+            "veryl": 4173968040,
+            "right_minus_left": -332037222,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "spinal": 9094755093,
+            "veryl": 4651557444,
+            "right_minus_left": -4443197649,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2371885216,
+            "veryl": 114707595,
+            "right_minus_left": -2229942962,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 2559,
+            "veryl": 2732,
+            "right_minus_left": 173,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "stream/fix": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3064,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1143,
+            "repeated_bytes": 0,
+            "visible_bytes": 3132,
+            "tool_bytes": 1747,
+            "hidden_tool_bytes": 3480
+          },
+          "completed_median": {
+            "first_saved_ns": 3205630852,
+            "saved_ns": 3205630852,
+            "public_ns": 3294317809,
+            "queue_ns": 55233,
+            "oracle_ns": 221460504,
+            "elapsed_ns": 3492621091,
+            "tool_ns": 107457011,
+            "hidden_tool_ns": 219194980,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 3064,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1143,
+            "repeated_bytes": 0,
+            "visible_bytes": 3132,
+            "tool_bytes": 1747,
+            "hidden_tool_bytes": 3480
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3307,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1383,
+            "repeated_bytes": 0,
+            "visible_bytes": 3375,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 164
+          },
+          "completed_median": {
+            "first_saved_ns": 3403985841,
+            "saved_ns": 3403985841,
+            "public_ns": 5808512168,
+            "queue_ns": 35968,
+            "oracle_ns": 2478172550,
+            "elapsed_ns": 7926124237,
+            "tool_ns": 2112138282,
+            "hidden_tool_ns": 2475830375,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 3307,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1383,
+            "repeated_bytes": 0,
+            "visible_bytes": 3375,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 164
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3228,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1301,
+            "repeated_bytes": 0,
+            "visible_bytes": 3296,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 794
+          },
+          "completed_median": {
+            "first_saved_ns": 3209947207,
+            "saved_ns": 3209947207,
+            "public_ns": 5400178272,
+            "queue_ns": 47158,
+            "oracle_ns": 2430133358,
+            "elapsed_ns": 8007147383,
+            "tool_ns": 2227038951,
+            "hidden_tool_ns": 2427780861,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 3228,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1301,
+            "repeated_bytes": 0,
+            "visible_bytes": 3296,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 794
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3461,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1538,
+            "repeated_bytes": 0,
+            "visible_bytes": 3529,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 358
+          },
+          "completed_median": {
+            "first_saved_ns": 2864395488,
+            "saved_ns": 2864395488,
+            "public_ns": 2970581522,
+            "queue_ns": 47068,
+            "oracle_ns": 271798614,
+            "elapsed_ns": 3225862972,
+            "tool_ns": 125152358,
+            "hidden_tool_ns": 268895794,
+            "sites": 1,
+            "hunks": 1,
+            "initial_bytes": 3461,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 1538,
+            "repeated_bytes": 0,
+            "visible_bytes": 3529,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 358
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3205630852,
+            "chisel": 3403985841,
+            "right_minus_left": 349940080,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "xdl": 3205630852,
+            "chisel": 3403985841,
+            "right_minus_left": 349940080,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "xdl": 3492621091,
+            "chisel": 7926124237,
+            "right_minus_left": 4595366806,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 107457011,
+            "chisel": 2112138282,
+            "right_minus_left": 1970542868,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3132,
+            "chisel": 3375,
+            "right_minus_left": 243,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "chisel": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3205630852,
+            "spinal": 3209947207,
+            "right_minus_left": 4316355,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "xdl": 3205630852,
+            "spinal": 3209947207,
+            "right_minus_left": 4316355,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "xdl": 3492621091,
+            "spinal": 8007147383,
+            "right_minus_left": 4334077977,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 107457011,
+            "spinal": 2227038951,
+            "right_minus_left": 2085443537,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3132,
+            "spinal": 3296,
+            "right_minus_left": 164,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3205630852,
+            "veryl": 2864395488,
+            "right_minus_left": -341235364,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "xdl": 3205630852,
+            "veryl": 2864395488,
+            "right_minus_left": -341235364,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "xdl": 3492621091,
+            "veryl": 3225862972,
+            "right_minus_left": -298311647,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "xdl": 107457011,
+            "veryl": 125152358,
+            "right_minus_left": 17135166,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "visible_bytes": {
+            "xdl": 3132,
+            "veryl": 3529,
+            "right_minus_left": 397,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3403985841,
+            "spinal": 3209947207,
+            "right_minus_left": -184105953,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "saved_ns": {
+            "chisel": 3403985841,
+            "spinal": 3209947207,
+            "right_minus_left": -184105953,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "elapsed_ns": {
+            "chisel": 7926124237,
+            "spinal": 8007147383,
+            "right_minus_left": -320880333,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2112138282,
+            "spinal": 2227038951,
+            "right_minus_left": -79504344,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "visible_bytes": {
+            "chisel": 3375,
+            "spinal": 3296,
+            "right_minus_left": -79,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 1,
+            "spinal": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 3403985841,
+            "veryl": 2864395488,
+            "right_minus_left": -523209746,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "chisel": 3403985841,
+            "veryl": 2864395488,
+            "right_minus_left": -523209746,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "chisel": 7926124237,
+            "veryl": 3225862972,
+            "right_minus_left": -4731814793,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2112138282,
+            "veryl": 125152358,
+            "right_minus_left": -1972871021,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 3375,
+            "veryl": 3529,
+            "right_minus_left": 154,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 3209947207,
+            "veryl": 2864395488,
+            "right_minus_left": -345551719,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "saved_ns": {
+            "spinal": 3209947207,
+            "veryl": 2864395488,
+            "right_minus_left": -345551719,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "elapsed_ns": {
+            "spinal": 8007147383,
+            "veryl": 3225862972,
+            "right_minus_left": -4738458779,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2227038951,
+            "veryl": 125152358,
+            "right_minus_left": -2087771690,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 3296,
+            "veryl": 3529,
+            "right_minus_left": 233,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 1,
+            "veryl": 1,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    },
+    "stream/refactor": {
+      "by_language": {
+        "xdl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 3881,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2249,
+            "repeated_bytes": 0,
+            "visible_bytes": 3950,
+            "tool_bytes": 2889,
+            "hidden_tool_bytes": 5767
+          },
+          "completed_median": {
+            "first_saved_ns": 3753710036,
+            "saved_ns": 3753710036,
+            "public_ns": 3849022473,
+            "queue_ns": 34335,
+            "oracle_ns": 293902157,
+            "elapsed_ns": 4130220726,
+            "tool_ns": 104451537,
+            "hidden_tool_ns": 291151003,
+            "sites": 2,
+            "hunks": 2,
+            "initial_bytes": 3881,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2249,
+            "repeated_bytes": 0,
+            "visible_bytes": 3950,
+            "tool_bytes": 2889,
+            "hidden_tool_bytes": 5767
+          }
+        },
+        "chisel": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 4194,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2559,
+            "repeated_bytes": 0,
+            "visible_bytes": 4263,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 174
+          },
+          "completed_median": {
+            "first_saved_ns": 4190639934,
+            "saved_ns": 4190639934,
+            "public_ns": 6836343216,
+            "queue_ns": 36398,
+            "oracle_ns": 2693705996,
+            "elapsed_ns": 9530187251,
+            "tool_ns": 2644178470,
+            "hidden_tool_ns": 2690246120,
+            "sites": 2,
+            "hunks": 6,
+            "initial_bytes": 4194,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2559,
+            "repeated_bytes": 0,
+            "visible_bytes": 4263,
+            "tool_bytes": 82,
+            "hidden_tool_bytes": 174
+          }
+        },
+        "spinal": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 4111,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2476,
+            "repeated_bytes": 0,
+            "visible_bytes": 4180,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 804
+          },
+          "completed_median": {
+            "first_saved_ns": 4232561330,
+            "saved_ns": 4232561330,
+            "public_ns": 6615975754,
+            "queue_ns": 32210,
+            "oracle_ns": 2315955167,
+            "elapsed_ns": 9732721908,
+            "tool_ns": 2064230256,
+            "hidden_tool_ns": 2312133929,
+            "sites": 2,
+            "hunks": 6,
+            "initial_bytes": 4111,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 2476,
+            "repeated_bytes": 0,
+            "visible_bytes": 4180,
+            "tool_bytes": 397,
+            "hidden_tool_bytes": 804
+          }
+        },
+        "veryl": {
+          "sessions": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "scope_errors": 0,
+          "compiled_wrong": 0,
+          "public_fail_hidden_pass": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "all_median": {
+            "initial_bytes": 4704,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 3070,
+            "repeated_bytes": 0,
+            "visible_bytes": 4773,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 368
+          },
+          "completed_median": {
+            "first_saved_ns": 5227032198,
+            "saved_ns": 5227032198,
+            "public_ns": 5330715884,
+            "queue_ns": 81803,
+            "oracle_ns": 347161883,
+            "elapsed_ns": 5678040863,
+            "tool_ns": 103045456,
+            "hidden_tool_ns": 342838223,
+            "sites": 2,
+            "hunks": 7,
+            "initial_bytes": 4704,
+            "more": 0,
+            "extra_bytes": 0,
+            "source_bytes": 3070,
+            "repeated_bytes": 0,
+            "visible_bytes": 4773,
+            "tool_bytes": 179,
+            "hidden_tool_bytes": 368
+          }
+        }
+      },
+      "pairs": {
+        "xdl/chisel": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3753710036,
+            "chisel": 4190639934,
+            "right_minus_left": 436929898,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "xdl": 3753710036,
+            "chisel": 4190639934,
+            "right_minus_left": 436929898,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "xdl": 4130220726,
+            "chisel": 9530187251,
+            "right_minus_left": 5399966525,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 104451537,
+            "chisel": 2644178470,
+            "right_minus_left": 2550114187,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3950,
+            "chisel": 4263,
+            "right_minus_left": 313,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "chisel": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3753710036,
+            "spinal": 4232561330,
+            "right_minus_left": 590734747,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "xdl": 3753710036,
+            "spinal": 4232561330,
+            "right_minus_left": 590734747,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "xdl": 4130220726,
+            "spinal": 9732721908,
+            "right_minus_left": 5186714554,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 104451537,
+            "spinal": 2064230256,
+            "right_minus_left": 1970165973,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "visible_bytes": {
+            "xdl": 3950,
+            "spinal": 4180,
+            "right_minus_left": 230,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "xdl/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "xdl": 3753710036,
+            "veryl": 5227032198,
+            "right_minus_left": 1585205615,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "saved_ns": {
+            "xdl": 3753710036,
+            "veryl": 5227032198,
+            "right_minus_left": 1585205615,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "elapsed_ns": {
+            "xdl": 4130220726,
+            "veryl": 5678040863,
+            "right_minus_left": 1636552279,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "tool_ns": {
+            "xdl": 104451537,
+            "veryl": 103045456,
+            "right_minus_left": -2330113,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "visible_bytes": {
+            "xdl": 3950,
+            "veryl": 4773,
+            "right_minus_left": 823,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "xdl": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/spinal": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4190639934,
+            "spinal": 4232561330,
+            "right_minus_left": 186611649,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 4190639934,
+            "spinal": 4232561330,
+            "right_minus_left": 186611649,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 9530187251,
+            "spinal": 9732721908,
+            "right_minus_left": -114997679,
+            "left_lower": 1,
+            "right_lower": 2
+          },
+          "tool_ns": {
+            "chisel": 2644178470,
+            "spinal": 2064230256,
+            "right_minus_left": -277427512,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 4263,
+            "spinal": 4180,
+            "right_minus_left": -83,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "sites": {
+            "chisel": 2,
+            "spinal": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "chisel/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "chisel": 4190639934,
+            "veryl": 5227032198,
+            "right_minus_left": 1181082517,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "chisel": 4190639934,
+            "veryl": 5227032198,
+            "right_minus_left": 1181082517,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "chisel": 9530187251,
+            "veryl": 5678040863,
+            "right_minus_left": -3026728999,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "chisel": 2644178470,
+            "veryl": 103045456,
+            "right_minus_left": -2541133014,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "chisel": 4263,
+            "veryl": 4773,
+            "right_minus_left": 510,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "chisel": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        },
+        "spinal/veryl": {
+          "n": 3,
+          "first_saved_ns": {
+            "spinal": 4232561330,
+            "veryl": 5227032198,
+            "right_minus_left": 667728337,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "saved_ns": {
+            "spinal": 4232561330,
+            "veryl": 5227032198,
+            "right_minus_left": 667728337,
+            "left_lower": 2,
+            "right_lower": 1
+          },
+          "elapsed_ns": {
+            "spinal": 9732721908,
+            "veryl": 5678040863,
+            "right_minus_left": -4130327727,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "tool_ns": {
+            "spinal": 2064230256,
+            "veryl": 103045456,
+            "right_minus_left": -1961184800,
+            "left_lower": 0,
+            "right_lower": 3
+          },
+          "visible_bytes": {
+            "spinal": 4180,
+            "veryl": 4773,
+            "right_minus_left": 593,
+            "left_lower": 3,
+            "right_lower": 0
+          },
+          "sites": {
+            "spinal": 2,
+            "veryl": 2,
+            "right_minus_left": 0,
+            "left_lower": 0,
+            "right_lower": 0
+          }
+        }
+      }
+    }
+  }
+}

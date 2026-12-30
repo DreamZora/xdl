@@ -1,0 +1,88 @@
+module Trial #(
+    param W: u32 = $prop::W,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    s_valid: input logic,
+    s_ready: output logic,
+    s_dst: input logic,
+    s_last: input logic,
+    s_data: input logic<W>,
+    a_valid: output logic,
+    a_ready: input logic,
+    a_last: output logic,
+    a_data: output logic<W>,
+    b_valid: output logic,
+    b_ready: input logic,
+    b_last: output logic,
+    b_data: output logic<W>,
+) {
+    var head_valid: logic;
+    var tail_valid: logic;
+    var head_dst: logic;
+    var tail_dst: logic;
+    var head_last: logic;
+    var tail_last: logic;
+    // BEGIN storage
+    var head_data: logic<W>;
+    var tail_data: logic<W>;
+    // END storage
+
+    let show_a: logic = head_valid && !head_dst;
+    let show_b: logic = head_valid && head_dst;
+    let pop: logic = (show_a && a_ready) || (show_b && b_ready);
+    let push: logic = s_valid && !tail_valid;
+    let advance: logic = pop && tail_valid;
+    let to_head: logic = push && (!head_valid || pop);
+    let to_tail: logic = push && head_valid && !pop;
+
+    always_ff {
+        if_reset {
+            head_valid = 0;
+            tail_valid = 0;
+            head_dst = 0;
+            tail_dst = 0;
+            head_last = 0;
+            tail_last = 0;
+        } else {
+            head_valid = (head_valid && !pop) || advance || to_head;
+            tail_valid = (tail_valid && !pop) || to_tail;
+            if advance {
+                head_dst = tail_dst;
+                head_last = tail_last;
+            } else if to_head {
+                head_dst = s_dst;
+                head_last = s_last;
+            }
+            if to_tail {
+                tail_dst = s_dst;
+                tail_last = s_last;
+            }
+        }
+    }
+
+    assign s_ready = !tail_valid;
+    assign a_valid = show_a;
+    assign b_valid = show_b;
+    assign a_last = show_a && head_last;
+    assign b_last = show_b && head_last;
+    // BEGIN payload
+    always_ff {
+        if_reset {
+            head_data = '0;
+            tail_data = '0;
+        } else {
+            if advance {
+                head_data = tail_data;
+            } else if to_head {
+                head_data = s_data;
+            }
+            if to_tail {
+                tail_data = s_data;
+            }
+        }
+    }
+    assign a_data = if show_a ? head_data : '0;
+    assign b_data = if show_b ? head_data : '0;
+    // END payload
+}

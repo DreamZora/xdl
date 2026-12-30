@@ -1,0 +1,18 @@
+module Trial[W: pos = 8, DOWN: bool = false](
+    in clk: clock, in rst: bit, in capture: bit,
+    in start_tick: uint[W], in end_tick: uint[W],
+    out stamp: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN timer
+        reg result: uint[W + 1] = 0
+        if DOWN {
+            let elapsed = cat(start_tick < end_tick, start_tick -% end_tick)
+        } else {
+            let elapsed = cat(end_tick < start_tick, end_tick -% start_tick)
+        }
+        next result = capture ? elapsed : result
+        drive stamp = result
+        // END timer
+    }
+}

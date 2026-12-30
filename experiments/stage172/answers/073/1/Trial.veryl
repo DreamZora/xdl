@@ -1,0 +1,38 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param MONITOR: bbool = $prop::MONITOR,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    clear: input logic,
+    valid: input logic,
+    ready: input logic,
+    bad: input logic,
+    data: input logic<W>,
+    frame: output logic<W + 1>,
+    taken: output logic,
+    pulse: output logic,
+    alarm: output logic<W + 1>,
+) {
+    // BEGIN status
+    let fire: logic = valid && ready;
+    let hit: logic = if MONITOR ? fire && bad : 1'b0;
+    var saved: logic<W + 1>;
+    always_ff {
+        if_reset {
+            taken = 0;
+            saved = '0;
+        } else {
+            taken = fire;
+            if hit && (clear || !saved[W]) {
+                saved = {1'b1, data};
+            } else if clear {
+                saved = '0;
+            }
+        }
+    }
+    assign pulse = hit;
+    assign alarm = if MONITOR ? saved : '0;
+    // END status
+    assign frame = {valid, data};
+}
