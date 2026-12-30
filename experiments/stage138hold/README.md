@@ -8,7 +8,7 @@ d=experiments/stage138hold
 out=$(mktemp -d)
 "$x" memory generate "$d/palette.toml" --out "$out/parallel"
 "$x" memory generate "$d/palette.toml" --out "$out/parallel" --check
-"$x" memory "$out/parallel/palette.xdl"
+"$x" memory "$out/parallel/palette.xdl" --check "$out/parallel/palette.json"
 "$x" "$out/parallel/palette.xdl" --events "$d/palette.jsonl"
 ```
 

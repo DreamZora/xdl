@@ -4,22 +4,22 @@
       "collision": 14,
       "costs": {
         "gates": {
-          "combinational": 641,
+          "combinational": 629,
           "depth": 18,
           "flops": 184
         },
         "rtlil": {
-          "combinational": 589,
+          "combinational": 577,
           "depth": 17,
           "flops": 184
         },
         "sv": {
-          "combinational": 589,
+          "combinational": 577,
           "depth": 17,
           "flops": 184
         },
         "v": {
-          "combinational": 589,
+          "combinational": 577,
           "depth": 17,
           "flops": 184
         }
@@ -74,10 +74,10 @@
         "reads": 1267,
         "writes": {
           "ram40_8_11": 1032,
-          "ram40_8_9": 1032
+          "ram40_8_13": 1032
         }
       },
-      "clock_MHz": 220.799,
+      "clock_MHz": 197.981,
       "counts": {
         "accepted_0": 516,
         "accepted_1": 516,
@@ -96,27 +96,27 @@
         "unknown": 0
       },
       "critical_ns": {
-        "input": 7.238,
-        "internal": 4.529,
-        "output": 8.348
+        "input": 8.889,
+        "internal": 5.051,
+        "output": 8.404
       },
       "mapped": {
-        "SB_DFF": 26,
+        "SB_DFF": 24,
         "SB_DFFE": 38,
-        "SB_DFFESR": 1,
+        "SB_DFFESR": 3,
         "SB_DFFSR": 2,
-        "SB_LUT4": 111,
+        "SB_LUT4": 119,
         "SB_RAM40_4K": 2
       },
       "routed": {
-        "ICESTORM_LC": 148,
+        "ICESTORM_LC": 158,
         "ICESTORM_RAM": 2,
         "SB_GB": 3,
         "SB_IO": 95
       },
       "sites": {
-        "bank_0_0": "X8/Y11/ram",
-        "bank_0_1": "X8/Y9/ram"
+        "bank_0_0": "X8/Y13/ram",
+        "bank_0_1": "X8/Y11/ram"
       }
     },
     "small": {
@@ -191,22 +191,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 345,
+          "combinational": 337,
           "depth": 18,
           "flops": 117
         },
         "rtlil": {
-          "combinational": 288,
+          "combinational": 280,
           "depth": 18,
           "flops": 117
         },
         "sv": {
-          "combinational": 288,
+          "combinational": 280,
           "depth": 18,
           "flops": 117
         },
         "v": {
-          "combinational": 288,
+          "combinational": 280,
           "depth": 18,
           "flops": 117
         }
@@ -226,13 +226,13 @@
         "partial": 1032,
         "reads": 2534,
         "writes": {
-          "ram40_8_1": 516,
-          "ram40_8_3": 516,
-          "ram40_8_5": 516,
-          "ram40_8_7": 516
+          "ram40_25_1": 516,
+          "ram40_25_3": 516,
+          "ram40_25_5": 516,
+          "ram40_25_7": 516
         }
       },
-      "clock_MHz": 105.274,
+      "clock_MHz": 114.194,
       "counts": {
         "accepted_0": 516,
         "accepted_1": 516,
@@ -251,28 +251,29 @@
         "unknown": 0
       },
       "critical_ns": {
-        "input": 14.025,
-        "internal": 9.499,
-        "output": 8.453
+        "input": 13.274,
+        "internal": 8.757,
+        "output": 9.188
       },
       "mapped": {
-        "SB_DFF": 562,
+        "SB_DFF": 560,
         "SB_DFFE": 78,
+        "SB_DFFESR": 2,
         "SB_DFFSR": 4,
-        "SB_LUT4": 2407,
+        "SB_LUT4": 2419,
         "SB_RAM40_4K": 4
       },
       "routed": {
-        "ICESTORM_LC": 2527,
+        "ICESTORM_LC": 2541,
         "ICESTORM_RAM": 4,
         "SB_GB": 3,
         "SB_IO": 95
       },
       "sites": {
-        "bank_0_0": "X8/Y7/ram",
-        "bank_0_1": "X8/Y1/ram",
-        "bank_1_0": "X8/Y5/ram",
-        "bank_1_1": "X8/Y3/ram"
+        "bank_0_0": "X25/Y7/ram",
+        "bank_0_1": "X25/Y3/ram",
+        "bank_1_0": "X25/Y5/ram",
+        "bank_1_1": "X25/Y1/ram"
       }
     },
     "small": {
@@ -347,22 +348,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 660,
+          "combinational": 652,
           "depth": 17,
           "flops": 242
         },
         "rtlil": {
-          "combinational": 554,
+          "combinational": 546,
           "depth": 16,
           "flops": 242
         },
         "sv": {
-          "combinational": 554,
+          "combinational": 546,
           "depth": 16,
           "flops": 242
         },
         "v": {
-          "combinational": 554,
+          "combinational": 546,
           "depth": 16,
           "flops": 242
         }
