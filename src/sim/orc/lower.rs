@@ -7,7 +7,9 @@ use crate::{
 };
 use std::fmt::{self, Write};
 
+mod bank;
 mod unknown;
+pub(super) use bank::Layout;
 
 #[derive(Clone, Default)]
 struct Value {
@@ -60,12 +62,6 @@ impl Builder {
         let ptr = self.emit(format_args!("getelementptr i128, ptr {base}, i64 {offset}"));
         let raw = self.cast(v, 128);
         writeln!(self.ir, "  store {raw}, ptr {ptr}, align 8").unwrap();
-    }
-
-    fn settle(&mut self, code: &[Instruction], slots: &mut [Value]) {
-        for (i, &op) in code.iter().enumerate() {
-            slots[i] = self.eval(op, slots);
-        }
     }
 
     fn eval(&mut self, op: Instruction, slots: &[Value]) -> Value {
@@ -127,7 +123,8 @@ impl Builder {
     }
 }
 
-pub(super) fn lower(sim: &Interpreter<'_>) -> String {
+pub(super) fn lower(sim: &Interpreter<'_>) -> (String, Layout) {
+    let mut layout = Layout::new(sim);
     let c = &sim.circuit;
     let p = &c.program;
     let mut slots = vec![Value::default(); p.slots];
@@ -146,25 +143,45 @@ pub(super) fn lower(sim: &Interpreter<'_>) -> String {
         "define void @xdl_replay(ptr noalias readonly %inputs, ptr noalias %outputs, \
          ptr noalias %state, i64 %count, i64 %initialized) {\nentry:\n",
     );
+    // Keep registers in SSA for the original fast path. A fallible kernel
+    // also saves them after each commit, so a failed batch can resume at
+    // exactly the same edge as the interpreter.
+    let mut x = if c.track_bits {
+        slots
+            .iter()
+            .map(|v| Value {
+                width: v.width,
+                name: "0".into(),
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
     for (i, &(slot, initial, _)) in sim.registers.iter().enumerate() {
         slots[slot] = b.load("%state", i, slots[initial].width);
+        if c.track_bits {
+            x[slot] = b.load("%state", layout.words + i, slots[initial].width);
+        }
     }
     b.ir.push_str(
         "  %empty = icmp eq i64 %count, 0
   br i1 %empty, label %done, label %loop
 loop:
-  %row = phi i64 [ 0, %entry ], [ %inc, %after ]
+  %row = phi i64 [ 0, %entry ], [ %inc, %advance ]
 ",
     );
     for (i, &(slot, _, _)) in sim.registers.iter().enumerate() {
-        let v = &mut slots[slot];
-        writeln!(
-            b.ir,
-            "  %reg{i} = phi i{} [ {}, %entry ], [ %next{i}, %after ]",
-            v.width, v.name
-        )
-        .unwrap();
-        v.name = format!("%reg{i}");
+        for (tag, plane) in [("", &mut slots), ("x", &mut x)] {
+            if let Some(v) = plane.get_mut(slot) {
+                writeln!(
+                    b.ir,
+                    "  %{tag}reg{i} = phi i{} [ {}, %entry ], [ %{tag}next{i}, %advance ]",
+                    v.width, v.name
+                )
+                .unwrap();
+                v.name = format!("%{tag}reg{i}");
+            }
+        }
     }
 
     let n = c.outputs.len();
@@ -178,13 +195,16 @@ loop:
     }
     for (i, &(signal, slot)) in c.inputs.iter().enumerate() {
         slots[slot] = b.load("%inputs.row", i, signal.ty.width());
+        if c.track_bits {
+            x[slot].width = signal.ty.width();
+        }
     }
 
     let domain = c.design.domains.values().next();
     if domain.is_some() {
         // Even a repeated reset samples the old bank. Only the first reset
         // of a fresh simulation has no before phase.
-        b.settle(&p.code, &mut slots);
+        layout.settle(&mut b, c, &mut slots, &mut x);
         b.ir.push_str(
             "  %seen = or i64 %row, %initialized
   %before.valid = icmp ne i64 %seen, 0
@@ -192,9 +212,7 @@ loop:
 before:
 ",
         );
-        for (i, &(_, slot)) in c.outputs.iter().enumerate() {
-            b.store("%outputs.row", i, &slots[slot]);
-        }
+        layout.observe(&mut b, c, &slots, &x, 0);
     }
     b.ir.push_str("  br label %after\nafter:\n");
     if let Some(domain) = domain {
@@ -204,39 +222,48 @@ before:
             .iter()
             .find(|(s, _)| &s.name == pin)
             .expect("reset input");
-        // Resolve every update against the same SSA snapshot, including
-        // direct register-to-register moves, before rebinding any slot.
-        for (i, &(_, initial, next)) in sim.registers.iter().enumerate() {
-            let (yes, no) = if domain.active_high {
-                (initial, next)
-            } else {
-                (next, initial)
-            };
-            writeln!(
-                b.ir,
-                "  %next{i} = select {}, {}, {}",
-                slots[reset], slots[yes], slots[no]
-            )
-            .unwrap();
-        }
-        for (i, &(slot, _, _)) in sim.registers.iter().enumerate() {
-            slots[slot].name = format!("%next{i}");
+        let capture = if domain.active_high {
+            b.value(1, format_args!("xor {}, true", slots[reset]))
+        } else {
+            slots[reset].clone()
+        };
+        layout.validate(&mut b, c, &slots, &x, &capture);
+        layout.commit(&mut b, c, &slots, &x, &capture);
+        // Every next-state root is a checked snapshot of the old bank.
+        for (i, &(slot, initial, next)) in sim.registers.iter().enumerate() {
+            for (tag, plane, base) in [("", &mut slots, 0), ("x", &mut x, layout.words)] {
+                if plane.is_empty() {
+                    continue;
+                }
+                writeln!(
+                    b.ir,
+                    "  %{tag}next{i} = select {capture}, {}, {}",
+                    plane[next], plane[initial]
+                )
+                .unwrap();
+                plane[slot].name = format!("%{tag}next{i}");
+                if layout.fallible() {
+                    b.store("%state", base + i, &plane[slot]);
+                }
+            }
         }
     }
-    b.settle(&p.code, &mut slots);
-    for (i, &(_, slot)) in c.outputs.iter().enumerate() {
-        b.store("%outputs.row", n + i, &slots[slot]);
-    }
+    layout.settle(&mut b, c, &mut slots, &mut x);
+    layout.observe(&mut b, c, &slots, &x, n);
     b.ir.push_str(
-        "  %inc = add i64 %row, 1
+        "  br label %advance
+advance:
+  %inc = add i64 %row, 1
   %more = icmp ult i64 %inc, %count
   br i1 %more, label %loop, label %save
 save:
 ",
     );
-    for (i, &(slot, _, _)) in sim.registers.iter().enumerate() {
-        b.store("%state", i, &slots[slot]);
+    if !layout.fallible() {
+        for (i, &(slot, _, _)) in sim.registers.iter().enumerate() {
+            b.store("%state", i, &slots[slot]);
+        }
     }
     b.ir.push_str("  br label %done\ndone:\n  ret void\n}\n");
-    b.ir
+    (b.ir, layout)
 }

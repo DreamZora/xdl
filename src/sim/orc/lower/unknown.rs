@@ -3,7 +3,7 @@
 use super::{Builder, Instruction, Value};
 
 impl Builder {
-    fn bit_op(&mut self, op: &str, a: &Value, b: &Value) -> Value {
+    pub(super) fn bit_op(&mut self, op: &str, a: &Value, b: &Value) -> Value {
         self.value(a.width, format_args!("{op} {a}, {}", b.name))
     }
 
