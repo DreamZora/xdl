@@ -7,10 +7,10 @@ from tempfile import TemporaryDirectory
 from experiments.iteration.standalone import isolated_run
 from experiments.stage78lang import require
 from experiments.stage92.delay import Case
-from experiments.stage132.score.hardware import hardware
 from experiments.stage141hold.__main__ import compare, encode, trace
 from experiments.stage141ram.__main__ import direct
 
+from .hardware import hardware
 from .oracle import PATCH_INPUTS, PATCH_OUTPUTS, SNAP_INPUTS, initial, patch, snapshot
 
 HERE = Path(__file__).resolve().parent
@@ -136,7 +136,7 @@ def check(exe, case, static, engines, replay):
                 compare(list(map(json.loads, actual.splitlines())), trace(frames, 'sim', engine))
             result[engine] = session(root, run, engine, case, frames, images)
         if replay:
-            result['cost'] = hardware(root, [exe, *cmd], case, None, {})
+            result['cost'] = hardware(root, [exe, *cmd], case)
         return result
 
 

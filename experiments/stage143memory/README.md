@@ -29,3 +29,5 @@ python3 -m experiments.stage143memory "$jit" --static-orc
 ```
 
 `--static-orc` 将两种引擎的仿真限制在只挂载程序和输入的隔离目录内；硬件回放由宿主执行。动态 ORC 版去掉该选项。若只复验受影响的仿真路径，追加 `--simulation-only`；重放旧版硬件基线和解释器时用 `--interpreter-only`。这两种都是部分检查。
+
+四种输出并行核对。512 位逐位写掩码使 Yosys 在合并端口前产生大量临时写口，综合预算每次 300 秒，vvp 每次 180 秒。超时按工具未完成处理。
