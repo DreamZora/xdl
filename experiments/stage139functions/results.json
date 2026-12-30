@@ -1,0 +1,660 @@
+{
+  "journal_1": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "rtlil": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "sv": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "v": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 259,
+      "steps": 130,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 25,
+        "token": "key_q"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "rtlil": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "sv": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        },
+        "v": {
+          "combinational": 18,
+          "depth": 9,
+          "flops": 7
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 259,
+      "steps": 130,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 24,
+        "token": "key_q"
+      }
+    }
+  },
+  "journal_3": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 1027,
+      "steps": 514,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 25,
+        "token": "key_q"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "rtlil": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "sv": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        },
+        "v": {
+          "combinational": 22,
+          "depth": 9,
+          "flops": 9
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 1027,
+      "steps": 514,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 24,
+        "token": "key_q"
+      }
+    }
+  },
+  "journal_65": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "rtlil": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "sv": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "v": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 771,
+      "steps": 386,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 25,
+        "token": "key_q"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "rtlil": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "sv": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        },
+        "v": {
+          "combinational": 146,
+          "depth": 14,
+          "flops": 71
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 1,
+        "index": 4,
+        "inputs": {
+          "flush": 0,
+          "message": 1,
+          "offer": 1,
+          "origin": 0,
+          "rst": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "recorded"
+      },
+      "observations": 771,
+      "steps": 386,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 24,
+        "token": "key_q"
+      }
+    }
+  },
+  "motion_1": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 165,
+      "steps": 83,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 27,
+        "token": "target"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 4
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 165,
+      "steps": 83,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 20,
+        "token": "target"
+      }
+    }
+  },
+  "motion_3": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 645,
+      "steps": 323,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 27,
+        "token": "target"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 6
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 645,
+      "steps": 323,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 20,
+        "token": "target"
+      }
+    }
+  },
+  "motion_5": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 2565,
+      "steps": 1283,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 27,
+        "token": "target"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 8
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 2565,
+      "steps": 1283,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 20,
+        "token": "target"
+      }
+    }
+  },
+  "motion_65": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 485,
+      "steps": 243,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 27,
+        "token": "target"
+      }
+    },
+    "generic": {
+      "costs": {
+        "gates": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "rtlil": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "sv": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        },
+        "v": {
+          "combinational": 1,
+          "depth": 1,
+          "flops": 68
+        }
+      },
+      "logic_error": {
+        "actual": 0,
+        "expected": 7,
+        "index": 2,
+        "inputs": {
+          "load": 1,
+          "rate": 0,
+          "request": 7,
+          "rst": 0,
+          "stop": 0
+        },
+        "kind": "sample",
+        "phase": "after",
+        "signal": "position"
+      },
+      "observations": 485,
+      "steps": 243,
+      "type_error": {
+        "code": "E_TYPE",
+        "line": 20,
+        "token": "target"
+      }
+    }
+  }
+}
