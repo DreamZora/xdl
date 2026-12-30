@@ -56,7 +56,7 @@ def ports(edited):
                 dict(ready=1, valid=1, value=6, origin=3, fault=1, tail=1))
     return (dict(home=1, remote=1, rst_n=1, offer=1, code=4, rack=4, audit=1,
                  rush=1, take=1, pause=1),
-            dict(ready=1, issued=1, valid=1, result=4, source_id=4, audited=1, urgent=1))
+            dict(ready=1, issued=1, stamp=1, valid=1, result=4, source_id=4, audited=1, urgent=1))
 
 
 def vectors(depth, edited=False):
@@ -89,6 +89,7 @@ def vectors(depth, edited=False):
                           **dict(zip(list(outputs)[-4:], data)))
             if not edited:
                 result["issued"] = int(request.visible() and reply.ready() and not pause)
+                result["stamp"] = request.rows[0][2] if request.visible() else 0
             return result
 
         pre = sample()

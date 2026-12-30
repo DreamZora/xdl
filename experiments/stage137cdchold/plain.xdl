@@ -3,7 +3,7 @@ module lookup[D: pos = 2](
     in offer: bit @near, in code: uint[4] @near, in rack: uint[4] @near,
     in audit: bit @near, in rush: bit @near, in take: bit @near,
     in pause: bit @far,
-    out ready: bit @near, out issued: bit @far,
+    out ready: bit @near, out issued: bit @far, out stamp: bit @far,
     out valid: bit @near, out result: uint[4] @near, out source_id: uint[4] @near,
     out audited: bit @near, out urgent: bit @near
 ) {
@@ -33,5 +33,6 @@ module lookup[D: pos = 2](
         accept query(advance)
         send reply(query.valid & !pause, pack(receipt))
         drive issued = query.valid & advance
+        drive stamp = receipt.audit
     }
 }
