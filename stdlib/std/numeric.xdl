@@ -3,4 +3,6 @@ library numeric {
     export narrow from "narrow.xdl"
     export round_even from "round_even.xdl"
     export magnitude from "magnitude.xdl"
+    export sum_tree from "sum_tree.xdl"
+    export sat_add from "sat_add.xdl"
 }

@@ -17,6 +17,26 @@ target/release/xdl examples/std/dispatch.xdl --library-root stdlib --sim example
 
 [九拍预期](dispatch.jsonl)中，第 2、3 拍分别接收 13、5。第 7 拍只有执行端接收 13，审计端停顿。第 8 拍审计端补收 13 后，两个接收端都能看见 5，第 9 拍同时取走。查看[各级状态与代价](../../docs/stage-126.md#选择缓冲还是流水)时，注意 `used` 只计 FIFO 里的命令。
 
+## 累计用量并区分刚好用完与超额
+
+[额度计数器](quota.xdl)只计入 `grants` 选中的请求。三路 4 位无符号请求可同时获准。`sum_tree` 计算本拍合计，`sat_add` 把它加到当前 6 位计数。同步复位或 `clear` 优先，清空计数和超额标志，但不改变当拍的组合合计。
+
+```sh
+target/release/xdl examples/std/quota.xdl --library-root stdlib --sim examples/std/quota.jsonl
+```
+
+[八拍输入](quota.jsonl)中，第 3 拍 45 加 18 刚好达到 63，`exceeded=0`。第 4 拍再加 1，计数保持 63，`exceeded=1`，直到第 6 拍清除。
+
+## 在两个时钟之间按组传递记录
+
+[双钟通路](transport.xdl)用 `gather` 每两条记录组成一个数组，用 `crossing` 把整组送进异步 FIFO，再用 `scatter` 逐条交付。两端时钟都要显式驱动。按各自上升沿**之前**的 `valid & ready` 计算交付。
+
+```sh
+target/release/xdl examples/std/transport.xdl --library-root stdlib --events examples/std/transport.jsonl
+```
+
+[58 个事件](transport.jsonl)中，源端先送入 19、14、24、3。19 的高位 `ok` 为 1，低四位 `delta` 为 3。目的端停钟又恢复，第 23 个事件后看到 19，直到第 27 个事件才取走；此时沿后已经能看到 14。第 35 个事件接收了 10，随后复位取消这半组。重启后只交付新组的 18 和 28。
+
 ## 一个位置，两路独立读取
 
 [位置读出器](position_log.xdl)把 8 位格雷码解为位置，加上 7 位有符号偏移后按 256 回绕。用 `+& 0` 将偏移符号扩展到 8 位，`as_uint` 保留位型。广播槽向两端各交付一次：低路直接读位置，高路读修正后的格雷码。两路同一时钟，不能靠格雷码转换跨域。

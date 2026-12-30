@@ -55,7 +55,7 @@ def playback(top, rows, artifacts, *, designs=DESIGNS):
     return dict(ports=outputs, observations_per_path=len(wanted), raw=sorted(artifacts), synthesized=sorted(artifacts))
 
 
-def standard(root, run, top, *, designs=DESIGNS):
+def standard(root, run, top, *, designs=DESIGNS, mode="sim"):
     stem, count, imports, paths, inputs, outputs = designs[top]
     src = f"examples/std/{top}.xdl"
     sim = f"examples/std/{stem}.jsonl"
@@ -70,13 +70,21 @@ def standard(root, run, top, *, designs=DESIGNS):
     pins = json.loads(run(*args, "--emit", "signature"))
     for direction, layout in (("inputs", inputs), ("outputs", outputs)):
         require({k: r["width"] for k, r in pins[direction].items()} == layout, (top, direction))
-    trace = run(*args, "--sim", sim)
-    checked(trace, count)
+    trace = run(*args, "--" + mode, sim)
     observations = list(map(json.loads, trace.splitlines()))
     rows = list(map(json.loads, (root / sim).read_bytes().splitlines()))
+    require(len(rows) == count, (top, len(rows)))
+    if mode == "events":
+        require(len(observations) == count + 1 and observations[-1] == dict(
+            engine="interpreter", status="ok", checked=count, events=count), (top, "incomplete events"))
+    else:
+        checked(trace, count)
     for i, row in enumerate(rows):
-        require(observations[i] == dict(sample=i+1, before=row.get("before"), after=row["expect"]), (top, i))
-    request = dict(version=1, top=src, library_roots=["stdlib"], sim=sim, stream_trace=True, emit=["netmap"])
+        expected = (dict(event=i+1, after=row["expect"]) if mode == "events"
+                    else dict(sample=i+1, before=row.get("before"), after=row["expect"]))
+        require(observations[i] == expected, (top, i+1, observations[i], expected))
+    request = dict(version=1, top=src, library_roots=["stdlib"], stream_trace=True, emit=["netmap"])
+    request[mode] = sim
     replies = list(map(json.loads, run("--session-v1", data=(json.dumps(request)+"\n").encode()*2).splitlines()))
     require([r["plan_reused"] for r in replies] == [False, True]
             and all(r["ok"] and r["trace"] == observations for r in replies), "reused plan")
@@ -84,6 +92,11 @@ def standard(root, run, top, *, designs=DESIGNS):
     require(all(r["artifacts"] == {"netmap": netmap} for r in replies), "V1 and CLI netmaps differ")
     require(netmap["sources"] == hashes and set(netmap["paths"]) == {top, *(top+"."+k for k in paths)}
             and all(("$$"+v+"$") in netmap["paths"][top+"."+k] for k, v in paths.items()), "netmap origins")
+    for path, name in paths.items():
+        if "." not in path:
+            definition = netmap["definitions"][netmap["paths"][top + "." + path]]
+            require(definition["module"] in {f"std${key}$${name}" for key in imports},
+                    (top, path, definition["module"]))
     artifacts = {fmt: run(*args, "--emit", fmt) for fmt in FORMATS}
     for fmt, data in artifacts.items():
         require(digest(data) == netmap["outputs"][fmt]["sha256"], (top, fmt))

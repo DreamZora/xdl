@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"clear":0,"grants":7,"requests":4095},"expect":{"offered":45,"used":0,"exceeded":0}}
+{"inputs":{"rst":0,"clear":0,"grants":7,"requests":4095},"before":{"offered":45,"used":0,"exceeded":0},"expect":{"offered":45,"used":45,"exceeded":0}}
+{"inputs":{"rst":0,"clear":0,"grants":7,"requests":63},"before":{"offered":18,"used":45,"exceeded":0},"expect":{"offered":18,"used":63,"exceeded":0}}
+{"inputs":{"rst":0,"clear":0,"grants":1,"requests":1},"before":{"offered":1,"used":63,"exceeded":0},"expect":{"offered":1,"used":63,"exceeded":1}}
+{"inputs":{"rst":0,"clear":0,"grants":0,"requests":4095},"before":{"offered":0,"used":63,"exceeded":1},"expect":{"offered":0,"used":63,"exceeded":1}}
+{"inputs":{"rst":0,"clear":1,"grants":7,"requests":4095},"before":{"offered":45,"used":63,"exceeded":1},"expect":{"offered":45,"used":0,"exceeded":0}}
+{"inputs":{"rst":0,"clear":0,"grants":5,"requests":1080},"before":{"offered":12,"used":0,"exceeded":0},"expect":{"offered":12,"used":12,"exceeded":0}}
+{"inputs":{"rst":1,"clear":0,"grants":1,"requests":4095},"before":{"offered":15,"used":12,"exceeded":0},"expect":{"offered":15,"used":0,"exceeded":0}}
