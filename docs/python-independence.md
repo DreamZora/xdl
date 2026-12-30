@@ -14,6 +14,8 @@ x=target/release/xdl
 
 ## 当前开发版新增操作
 
+[用两版解包程序联验](../experiments/through172/README.md#用解包程序复验-166171)：`expand --config` 从同一张表生成硬件与 C 头，`wiring emit … chain` 生成显式连接，`export` 交付固定 RTL 或参数化 SV。下游可只用自己的仿真器和综合器。示例在宿主做独立对照，运行这些命令不需要脚本。
+
 [两套解包程序](../experiments/through165/README.md#用两套解包程序复验)都能从 [`explain`](stage-157.md) 取出可运行示例，用 [`editor edit`](stage-162.md) 预览跨文件修改，再用[常驻审阅](stage-159.md)或 [`assist --review --compact`](stage-160.md) 查首差。要核对实际更新，用[带轨迹的 `trace`](stage-161.md)；检查测试质量用 [`mutants`](stage-163.md)，把漏检记录交给[按意图选择测试](stage-164.md)。只有显式指定 `--yosys` 的求解步骤需要另备 Yosys。
 
 [解包联验](stage-156.md)覆盖 [`bench`](stage-146.md)、[`memory select`](stage-149.md)、[`wiring plan` 与 `emit`](stage-150.md)、[`verify --calendar`](stage-152.md)、[`project --matrix`](stage-153.md)、[`compat`](stage-155.md) 和 [`assist --review`](stage-156-assist.md)。均由同一程序直接运行。显式选择外部宏或[目标任务](stage-154.md)前须审阅输入和工具路径。
@@ -26,7 +28,7 @@ x=target/release/xdl
 
 第 136 阶段开发版 `d2fe2bf1` 在 Linux x86-64 用[实际解包程序](stage-136.md)验证。以 `cf147b92` 的 [26 个旧命令](../xdl_tools/__main__.py)为起点，每个命令对应的用户操作都有原生入口。旧前缀 `python3 -m xdl_tools` 换成 `xdl`，不再传 `--compiler`。下表按实际任务列出变化，最后一列对应[分组复测](../experiments/through136/README.md#用解包的同一个程序复测)。旧工具和历史归档仍按各自版本复现，不把旧脚本当作新程序的运行依赖。
 
-[核心 CLI](../src/main.rs)直接接受源码、参数、库根、扩展目录、镜像与时序约束。`--sim`、`--events`、`--session-v1`、故障重放、四种输出和映射核验不要求外部工具。[静态 ORC](stage-7d3.md#静态单文件构建)加速适用的二态隐式沿仿真；含 RAM 或多时钟事件的工程使用解释器。`--engine orc` 超出支持范围会明确报错。
+[核心 CLI](../src/main.rs)直接接受源码、参数、库根、扩展目录、镜像与时序约束。`--sim`、`--events`、`--session-v1`、故障重放、四种输出和映射核验不要求外部工具。[静态 ORC](stage-7d3.md#静态单文件构建)编译适用的仿真计划；[RAM 和显式事件](stage-141-hold.md)也可显式选择 ORC。`--engine orc` 超出支持范围会明确报错。
 
 ## 逐个入口如何替代
 
