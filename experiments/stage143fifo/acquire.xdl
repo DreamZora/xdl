@@ -1,0 +1,33 @@
+import std.stream
+
+// Transfer each frame atomically. Sample 0 is at the low end of the data bus.
+module acquire[N: pos = 8, W: pos = 56, D: pos = 4](
+    in clk_src: clock, in clk_dst: clock, in rst: reset,
+    sink src: Link @capture, source dst: Link @display,
+    out channel_id: uint[4] @display, out ticket: uint[4] @display,
+    out delta: sint[W] @display, out negative: bit @display
+) {
+    struct Sample { sensor: uint[4], offset: sint[W], tag: uint[4] }
+    array Frame[N]: Sample
+    interface Link { out data: Frame, out valid: bit, in ready: bit }
+
+    domain capture = rising(clk_src) reset async_sync high(rst)
+    domain display = rising(clk_dst) reset async_sync high(rst)
+
+    sync capture {
+        inst path = stream.crossing[T = Frame, D = D](
+            clk_src = clk_src, clk_dst = clk_dst, rst = rst)
+        connect src -> path.src
+    }
+
+    sync display {
+        connect path.dst -> dst
+        let frame = path.dst.data
+        let first = frame[0]
+        let last = frame[N - 1]
+        drive channel_id = last.sensor
+        drive ticket = last.tag
+        drive delta = first.offset
+        drive negative = first.offset < 0
+    }
+}
