@@ -1,6 +1,16 @@
 # XDL 本机开发验收包
 
-从解包目录逐步试用。以下调用只使用包内的 XDL 程序、标准库、源码和向量：
+初次写电路时，运行 `./xdl explain` 选择一个可运行的例子。下面从程序取出一个选位器，直接选择输入的第 2 位（从 0 起）。输入 4 时输出为 1，最后一行应为 `checked: 1`。
+
+```sh
+w=$(mktemp -d)
+./xdl explain parameters > "$w/pick.xdl"
+echo '{"inputs":{"d":4},"expect":{"q":1}}' | ./xdl "$w/pick.xdl" -P HIGH=false -P INDEX=2 --sim -
+```
+
+## 从包内标准库运行工程
+
+从解包目录执行：
 
 ```sh
 ./xdl catalog check --std --library-root stdlib
