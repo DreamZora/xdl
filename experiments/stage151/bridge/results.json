@@ -30,6 +30,10 @@
         15
       ],
       "faults": {
+        "unstable_data": {
+          "row": 5,
+          "rule": "command"
+        },
         "next_address": "sample 7 phase=before signal=paddr expected=0 actual=12",
         "aliased_high": "sample 61 phase=after signal=paddr expected=2147483648 actual=0",
         "widen_write": "sample 19 phase=after signal=pstrb expected=1 actual=15",
@@ -38,6 +42,10 @@
           "row": 7,
           "rule": "follow_setup"
         },
+        "twice_written": [
+          4078,
+          1
+        ],
         "skip_tail": "sample 38 phase=after signal=hready expected=0 actual=1",
         "skip_tail_monitor": {
           "row": 39,
@@ -74,6 +82,10 @@
         15
       ],
       "faults": {
+        "unstable_data": {
+          "row": 5,
+          "rule": "command"
+        },
         "next_address": "sample 7 phase=before signal=paddr expected=0 actual=12",
         "aliased_high": "sample 61 phase=after signal=paddr expected=2147483648 actual=0",
         "widen_write": "sample 19 phase=after signal=pstrb expected=1 actual=15",
@@ -82,6 +94,10 @@
           "row": 7,
           "rule": "follow_setup"
         },
+        "twice_written": [
+          4078,
+          1
+        ],
         "skip_tail": "sample 38 phase=after signal=hready expected=0 actual=1",
         "skip_tail_monitor": {
           "row": 39,

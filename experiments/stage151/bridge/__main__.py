@@ -100,6 +100,19 @@ def mutations(work, box, engine, rows, expected):
     source = work/'lib/io/bridge.xdl'
     original = source.read_text()
     results = {}
+    cmd = [*box, *ARGS, '--engine', engine]
+    pins = work/'pins.jsonl'
+    stimulus = pins.read_text()
+    records = stimulus.splitlines()
+    stalled = json.loads(records[4])
+    stalled['inputs']['hwdata'] ^= 1
+    records[4] = json.dumps(stalled)
+    pins.write_text('\n'.join(records) + '\n')
+    illegal = json.loads(invoke([*cmd, '--verify', '--sim', 'pins.jsonl'], 1).stdout)
+    require(illegal['first']['row'] == 5 and illegal['first']['name'] == 'command', illegal['first'])
+    results['unstable_data'] = dict(row=5, rule='command')
+    pins.write_text(stimulus)
+    require(observe(box, engine, rows, 0) == expected, 'restored data')
     for name, old, new, first in [
         ('next_address', 'selected ? address', 'selected ? haddr', (7, 'before', 'paddr', 0, 12)),
         ('aliased_high', '4294967292', '65532', (61, 'after', 'paddr', 0x80000000, 0)),
@@ -114,7 +127,6 @@ def mutations(work, box, engine, rows, expected):
         if name == 'repeat_write':
             changed = changed.replace('ready ? Phase.idle', 'success & writing ? Phase.access : ready ? Phase.idle')
         source.write_text(changed)
-        cmd = [*box, *ARGS, '--engine', engine]
         failure = invoke([*cmd, '--sim', 'vectors.jsonl'], 1, 'E_MISMATCH')
         diff = re.search(r'sample (\d+) phase=\w+ signal=\w+ expected=\d+ actual=\d+', failure.stderr)
         witness = 'sample {} phase={} signal={} expected={} actual={}'.format(*first)
@@ -128,6 +140,12 @@ def mutations(work, box, engine, rows, expected):
             require(monitor['status'] == 'failed' and fault['row'] == first[0] + 1 and
                     fault['instance'] == 'window.check' and fault['name'] == rule, fault)
             results[name + '_monitor'] = dict(row=fault['row'], rule=rule)
+        if name == 'repeat_write':
+            # Continue without a pin oracle to expose the second real write.
+            steps = list(map(json.loads, invoke([*cmd, '--sim', 'pins.jsonl']).stdout.splitlines()))
+            gains = [step['after']['q_gain'] for step in steps[5:7]]
+            require(gains == [0xfee, 1], gains)
+            results['twice_written'] = gains
         source.write_text(original)
         require(observe(box, engine, rows, 0) == expected, name)
     return results
