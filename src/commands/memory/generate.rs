@@ -14,28 +14,28 @@ readers, writers (2), policy (parallel or arbitrate). Widths must nest exactly.
 Port zero occupies the low bits. Writes commit only when granted; reads sample
 the previous value on rising clk. Synchronous high rst keeps memory contents.";
 
-#[derive(Deserialize, Serialize, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
-enum Policy {
+pub(super) enum Policy {
     Parallel,
     Arbitrate,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Plan {
-    module: String,
-    depth: usize,
-    read_width: usize,
-    write_width: usize,
-    mask_grain: usize,
-    readers: usize,
-    writers: usize,
-    policy: Policy,
+pub(super) struct Plan {
+    pub(super) module: String,
+    pub(super) depth: usize,
+    pub(super) read_width: usize,
+    pub(super) write_width: usize,
+    pub(super) mask_grain: usize,
+    pub(super) readers: usize,
+    pub(super) writers: usize,
+    pub(super) policy: Policy,
 }
 
 impl Plan {
-    fn width(&self) -> usize {
+    pub(super) fn width(&self) -> usize {
         self.read_width.max(self.write_width)
     }
 
@@ -49,55 +49,64 @@ impl Plan {
 
     fn parse(text: &str) -> Result<Self, String> {
         let plan: Self = toml::from_str(text).map_err(|e| e.to_string())?;
-        if !xdl::syntax::module_name(&format!("module {}", plan.module))
-            .is_ok_and(|name| name.text == plan.module)
+        plan.validate()?;
+        Ok(plan)
+    }
+
+    pub(super) fn validate(&self) -> Result<(), String> {
+        if !xdl::syntax::module_name(&format!("module {}", self.module))
+            .is_ok_and(|name| name.text == self.module)
         {
-            return Err(format!("invalid module name: {:?}", plan.module));
+            return Err(format!("invalid module name: {:?}", self.module));
         }
-        if plan.writers != 2 {
+        if self.writers != 2 {
             return Err(format!(
                 "two-writer policy requires writers = 2, got {}",
-                plan.writers
+                self.writers
             ));
         }
         for (key, n) in [
-            ("depth", plan.depth),
-            ("readers", plan.readers),
-            ("read_width", plan.read_width),
-            ("write_width", plan.write_width),
-            ("mask_grain", plan.mask_grain),
+            ("depth", self.depth),
+            ("readers", self.readers),
+            ("read_width", self.read_width),
+            ("write_width", self.write_width),
+            ("mask_grain", self.mask_grain),
         ] {
             if n == 0 {
                 return Err(format!("{key} must be positive"));
             }
         }
-        let (w, narrow) = (plan.width(), plan.read_width.min(plan.write_width));
-        if !w.is_multiple_of(narrow) || !narrow.is_multiple_of(plan.mask_grain) {
+        let (w, narrow) = (self.width(), self.read_width.min(self.write_width));
+        if !w.is_multiple_of(narrow) || !narrow.is_multiple_of(self.mask_grain) {
             return Err(format!(
                 "widths must be nested multiples of mask_grain: widths {w}/{narrow}, grain {}",
-                plan.mask_grain
+                self.mask_grain
             ));
         }
         // Bound the actual input and output buses before expanding the banks.
         // A wide reader need not fit twice on a narrower pair of write ports.
-        if plan.depth.checked_mul(w).is_none()
-            || plan
+        if self.depth.checked_mul(w).is_none()
+            || self
                 .read_width
-                .checked_mul(plan.readers)
+                .checked_mul(self.readers)
                 .is_none_or(|n| n > 1 << 20)
-            || plan.write_width > 1 << 19
-            || plan.readers > 65536
-            || (plan.copies() == 2 && plan.depth > 65536)
+            || self.write_width > 1 << 19
+            || self.readers > 65536
+            || (self.copies() == 2 && self.depth > 65536)
         {
             return Err(
                 "E_LIMIT: memory size, aggregate width or static expansion exceeds XDL budget"
                     .into(),
             );
         }
-        Ok(plan)
+        Ok(())
     }
 
-    fn contract(&self) -> Value {
+    pub(super) fn source(&self) -> String {
+        design::render(self)
+    }
+
+    pub(super) fn contract(&self) -> Value {
         let mut banks = Vec::new();
         let width = self.width();
         // Reset gates requests in the wrapper, not the RAMs themselves.
@@ -117,7 +126,7 @@ impl Plan {
     }
 
     fn generate(&self, out: &Path, check: bool) -> Result<Value, String> {
-        let source = design::render(self);
+        let source = self.source();
         if source.len() > 4 << 20 {
             return Err("E_LIMIT: generated XDL exceeds 4 MiB".into());
         }
