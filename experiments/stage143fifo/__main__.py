@@ -7,8 +7,8 @@ from tempfile import TemporaryDirectory
 
 from experiments.rtl_map.audit import require
 from experiments.stage96.runner import EMIT, session
-from experiments.stage140stream.__main__ import hardware
 from experiments.stage141events.__main__ import encode, invoke, sandbox
+from .hardware import hardware
 from .oracle import calendar
 
 HERE = Path(__file__).resolve().parent
@@ -80,7 +80,7 @@ def simulate(work, compiler, engine, params, design, events, fault):
     return swap
 
 
-def run(work, compiler, jit, n, w, depth):
+def run(work, compiler, jit, n, w, depth, *, simulation_only=False, baseline=None):
     design, events, totals = calendar(n, w, depth)
     params = dict(N=n, W=w, D=depth)
     data = encode(dict(inputs=i, expect=o) for i, o in events)
@@ -93,15 +93,24 @@ def run(work, compiler, jit, n, w, depth):
     if jit:
         simulate(work, jit, "orc", params, design, events, fault)
     req = dict(version=1, top="acquire.xdl", params=params, library_roots=["lib"], emit=EMIT)
-    art = session(work, compiler, [req])[0]["artifacts"]
-    layout(art["ir"], n, w, depth)
-    costs = hardware(work, design, events, art)
+    requests = [req]
     if w == 56:
-        req["overlays"] = {str(work / "acquire.xdl"): swap}
-        bad = session(work, compiler, [req])[0]["artifacts"]
-        hardware(work, design, events[:fault[0]], bad, fault)
-    return dict(width=design.outputs["dst_data"], depth=depth, events=len(events), totals=totals,
-                engines=["interpreter", "orc"] if jit else ["interpreter"], first=fault, hardware=costs)
+        requests.append(dict(req, overlays={str(work / "acquire.xdl"): swap}))
+    replies = session(work, compiler, requests)
+    layout(replies[0]["artifacts"]["ir"], n, w, depth)
+    report = dict(width=design.outputs["dst_data"], depth=depth, events=len(events), totals=totals,
+                  engines=["interpreter", "orc"] if jit else ["interpreter"], first=fault)
+    if baseline:
+        prior = session(work, baseline, requests)
+        for old, new in zip(prior, replies, strict=True):
+            for fmt in ("ir", "sv", "v", "rtlil", "gates"):
+                require(old["artifacts"][fmt] == new["artifacts"][fmt], (params, fmt, "baseline changed"))
+        report["baseline_matched"] = True
+    if not simulation_only:
+        report["hardware"] = hardware(design, events, replies[0]["artifacts"])
+        if w == 56:
+            hardware(design, events[:fault[0]], replies[1]["artifacts"], fault)
+    return report
 
 
 if __name__ == "__main__":
@@ -109,6 +118,8 @@ if __name__ == "__main__":
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--jit", type=Path)
     parser.add_argument("--library-root", type=Path, default=Path("stdlib"))
+    parser.add_argument("--simulation-only", action="store_true", help="skip external synthesis and VVP")
+    parser.add_argument("--baseline", type=Path, help="compare IR and four hardware artifacts to an older compiler")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -116,5 +127,6 @@ if __name__ == "__main__":
         for name in ("acquire.xdl", "short.jsonl"):
             copyfile(HERE / name, work / name)
         for cfg in [(8, 24, 4), (8, 56, 4), (9, 49, 2)]:
-            print(json.dumps(run(work, args.compiler.resolve(), args.jit and args.jit.resolve(), *cfg)),
-                  flush=True)
+            report = run(work, args.compiler.resolve(), args.jit and args.jit.resolve(), *cfg,
+                         simulation_only=args.simulation_only, baseline=args.baseline and args.baseline.resolve())
+            print(json.dumps(report), flush=True)
