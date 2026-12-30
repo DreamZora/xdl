@@ -1,4 +1,72 @@
 {
+  "badge": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        }
+      },
+      "faults": {},
+      "nodes": 34,
+      "observations": 2049,
+      "steps": 1025
+    },
+    "starting_mismatch": {
+      "actual": 0,
+      "code": "E_MISMATCH",
+      "column": 27,
+      "expected": 1,
+      "index": 9,
+      "line": 9,
+      "phase": "after",
+      "signal": "active"
+    },
+    "whole": {
+      "costs": {
+        "gates": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "rtlil": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "sv": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        },
+        "v": {
+          "combinational": 3,
+          "depth": 2,
+          "flops": 5
+        }
+      },
+      "faults": {},
+      "nodes": 22,
+      "observations": 2049,
+      "steps": 1025
+    }
+  },
   "cues": {
     "explicit": {
       "costs": {
@@ -24,6 +92,7 @@
         }
       },
       "faults": {},
+      "nodes": 45,
       "observations": 2049,
       "steps": 1025
     },
@@ -61,6 +130,7 @@
         }
       },
       "faults": {},
+      "nodes": 37,
       "observations": 2049,
       "steps": 1025
     }
@@ -90,6 +160,7 @@
         }
       },
       "faults": {},
+      "nodes": 67,
       "observations": 1281,
       "steps": 641
     },
@@ -168,6 +239,7 @@
           "line": 10
         }
       },
+      "nodes": 55,
       "observations": 1281,
       "steps": 641
     }

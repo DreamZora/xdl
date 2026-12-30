@@ -10,10 +10,17 @@ from experiments.stage78lang.replay import require
 from experiments.stage96.runner import EMIT, equal
 from experiments.stage107.__main__ import expected, hardware, write_rows
 
-from .oracle import FAULTS, routes, cues
+from .oracle import FAULTS, badges, cues, routes
 
 HERE = Path(__file__).resolve().parent
+LAYOUT = {
+    "routes": ("incoming", "Route", "saved", "Pair"),
+    "cues": ("cue", "Cue", "saved", "Bank"),
+    "badge": ("incoming", "Badge", "slot", "Badge"),
+}
 PINS = {
+    "badge": (dict(clk=1, rst=1, cancel=1, lock=1, claim=1, word_in=5),
+              dict(active=1, tier=2, late=1, raw=5)),
     "routes": (dict(clk=1, rst=1, pause=1, clear=1, drop=1, load=1, idx=1, raw=6),
                dict(a=2, b=2, a_neg=1, b_neg=1, a_seen=1, b_seen=1, words=12)),
     "cues": (dict(clk=1, rst=1, erase=1, freeze=1, left=1, right=1, word_in=7),
@@ -39,7 +46,7 @@ def session(run, ops, status=0):
     return replies
 
 
-def replay(exe, case, rows, faults=None):
+def replay(exe, case, rows, *, faults=None, mismatch=None):
     with TemporaryDirectory() as directory:
         work = Path(directory)
         src = case.read_text()
@@ -48,10 +55,10 @@ def replay(exe, case, rows, faults=None):
         write_rows(work, rows, "inputs.jsonl")
         req = dict(version=1, top=tmp.name, libs=[], emit=EMIT, sim="inputs.jsonl")
         run = isolated_run(work, exe)
-        if case.parent.name == "edit":
+        if mismatch is not None:
             first = diagnostic(session(run, [req], status=1)[0])
             equal((first["index"], first["signal"], first["expected"], first["actual"]),
-                  (4, "enabled", 0, 1), "starting design")
+                  mismatch, "starting design")
             return first
         cold, hot = session(run, [req, req])
         require(not hot["rebuilt"] and hot["plan_reused"], "unchanged design was not reused")
@@ -60,6 +67,13 @@ def replay(exe, case, rows, faults=None):
             require(reply["ok"], reply.get("diagnostic"))
             require(reply["trace"] == trace, "wrong native trace")
             require(reply["artifacts"] == cold["artifacts"], "stale artifacts")
+        ir = cold["artifacts"]["ir"]
+        signals = ir["signals"]
+        decoded, item, register, state = LAYOUT[case.stem]
+        equal(signals[decoded]["layout"]["name"], item, decoded)
+        equal(signals[register]["layout"]["name"], state, register)
+        equal(signals[register]["reset_value"], 0, register)
+        equal([k for k, v in signals.items() if v["role"] == "register"], [register], case)
         errors = {}
         for key, (before, after, code) in (faults or {}).items():
             bad = dict(req, overlays={"/project/" + case.name: edit(src, before, after)})
@@ -80,36 +94,41 @@ def replay(exe, case, rows, faults=None):
                 equal(diag["phase"], "after", key)
             errors[key] = diag
         report, _ = hardware(work, exe, case.stem, req, *PINS[case.stem], rows)
-        report["faults"] = errors
+        report.update(faults=errors, nodes=len(ir["nodes"]))
         return report
 
 
 def compare(exe):
     route_rows = list(routes())
-    cue_rows = list(cues())
     smoke = list(map(json.loads, (HERE / "routes.jsonl").read_text().splitlines()))
     equal(smoke, route_rows[:9], "manual replay")
     faults = dict(FAULTS, order=("Route { seen:bit, gate:uint[2]",
                                 "Route { gate:uint[2], seen:bit", "E_MISMATCH"))
     pair = {
         "plain": replay(exe, HERE / "plain/routes.xdl", route_rows),
-        "whole": replay(exe, HERE / "whole/routes.xdl", route_rows, faults),
+        "whole": replay(exe, HERE / "whole/routes.xdl", route_rows, faults=faults),
     }
-    edits = {"starting_mismatch": replay(exe, HERE / "edit/cues.xdl", cue_rows)}
-    start = (HERE / "edit/cues.xdl").read_text()
+    return dict(routes=pair,
+                cues=paired(exe, HERE / "edit/cues.xdl", list(cues()), (4, "enabled", 0, 1)),
+                badge=paired(exe, HERE / "badge/badge.xdl", list(badges()), (9, "active", 1, 0)))
+
+
+def paired(exe, source, rows, mismatch):
+    edits = {"starting_mismatch": replay(exe, source, rows, mismatch=mismatch)}
+    start = source.read_text()
+    _, item, _, state = LAYOUT[source.stem]
     for name in ("explicit", "whole"):
-        path = HERE / "answers" / name / "cues.xdl"
+        path = HERE / "answers" / name / source.name
         text = path.read_text()
-        equal(text.split("sync rising(clk) reset high(rst) {")[0],
-              start.split("sync rising(clk) reset high(rst) {")[0], "changed ports")
-        equal(text[text.index("drive enabled"):], start[start.index("drive enabled"):], name)
-        require(text.count("reg ") == 1 and "saved:Bank" in text.replace(" ", ""), name)
+        equal(text.split("reg ")[0], start.split("reg ")[0], "changed interface")
+        equal(text[text.index("drive "):], start[start.index("drive "):], "changed output")
         if name == "whole":
-            require("unpack(Cue,word_in)" in text.replace(" ", "") and "Bank.zero" in text, name)
+            require(f"unpack({item},word_in)" in text.replace(" ", ""), name)
+            equal(text.count(f"{state}.zero"), 2, "initial and runtime zero")
         else:
             require("unpack(" not in text and ".zero" not in text, name)
-        edits[name] = replay(exe, path, cue_rows)
-    return dict(routes=pair, cues=edits)
+        edits[name] = replay(exe, path, rows)
+    return edits
 
 
 if __name__ == "__main__":
