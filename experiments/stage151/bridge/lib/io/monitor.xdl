@@ -1,0 +1,28 @@
+// Checking only: no state, no APB request or response path.
+module monitor(
+    in clk: clock, in rst: bit,
+    in hready: bit, in hresp: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    in pready: bit, in pslverr: bit
+) {
+    sync rising(clk) reset high(rst) {
+        let pending = psel & (!penable | !pready)
+        let first_error = hresp & !hready
+        let last_error = hresp & hready
+        let target_error = psel & penable & pready & pslverr
+    }
+    verify rising(clk) before reset high(rst) {
+        assert selected: psel when penable
+        assert follow_setup: penable == past(pending, 1)
+        assert command: stable(paddr) & stable(pwrite) & stable(pwdata) &
+                        stable(pstrb) & stable(pprot) when penable
+        assert hold_response: !hready & !hresp when pending
+        assert read_strobes: pstrb == 0 when psel & !pwrite
+        assert fault: first_error when target_error
+        assert error_tail: last_error == past(first_error, 1)
+        cover waiting: penable & !pready
+        cover denied: first_error & !psel
+        cover propagated: target_error
+    }
+}

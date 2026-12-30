@@ -8,3 +8,20 @@
 - 使用 `xdl regmap` 从[原面板表](../../stage123/panel.toml)产生真实目标和软件访问接口，再接入[APB 面板](../../stage123/bus/apb_panel.xdl)。移动增益偏移后，旧地址必须报错，新地址可读写，桥源码不动。寄存器地址重叠必须在生成之前拒绝。
 - 独立主机先按事务计划安排并发地址、等待与取消；按字节核对旧值、同拍硬件置位、写一清零和读清。比较两个原生引擎、双 RTL 与两级 RTLIL 综合前后的沿前和沿后引脚。另用协议监测器检查准备、等待、错误两拍和重放。
 - 反例覆盖复用下一地址、别名映射、错误写掩码、等待期间重复访问和错误缩短。注错后记录首个失配，引擎必须保留正确前缀；撤回后复核相同轨迹。缺库拒绝及修复另验。
+
+## 原生入口
+
+在仓库根指定一个程序和三个库根；`panel.xdl`、`panel.h`、`panel.rs` 使用同一份地址表。短例的第 6 拍写入 0xfee，第 11 拍读取；第 17 拍读清 0x44，同沿硬件置位使寄存器保留 0x80。
+
+```sh
+x=target/release/xdl
+d=experiments/stage151/bridge
+b=experiments/stage123
+w=$(mktemp -d)
+"$x" regmap "$b/panel.toml" --out "$w/regs"
+set -- "$d/window.xdl" --lib "$w/regs/panel.xdl" --lib "$b/bus/apb_panel.xdl" \
+    --library-root "$d/lib" --library-root "$b/bus/lib" \
+    --library-root experiments/stage97/protocols/apb/lib
+"$x" "$@" --sim "$d/short.jsonl"
+"$x" "$@" --emit sv
+```

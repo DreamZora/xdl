@@ -1,0 +1,57 @@
+// 32-bit little-endian SINGLE, full-word reads; one outstanding transfer.
+// An accepted write's HWDATA arrives in the following data phase, not
+// alongside HADDR. The initiator holds it until HREADY returns high.
+module bridge(
+    in clk: clock, in rst: bit,
+    in htrans: uint[2], in hsize: uint[3], in haddr: uint[32],
+    in hwrite: bit, in hwdata: uint[32], in hprot: uint[4],
+    in hburst: uint[3], in hmastlock: bit,
+    out hready: bit, out hresp: bit, out hrdata: uint[32],
+    out psel: bit, out penable: bit, out pwrite: bit, out paddr: uint[32],
+    out pwdata: uint[32], out pstrb: uint[4], out pprot: uint[3],
+    in pready: bit, in pslverr: bit, in prdata: uint[32]
+) {
+    enum Phase { idle, setup, access, deny, finish_error }
+    sync rising(clk) reset high(rst) {
+        reg phase: Phase = Phase.idle
+        reg address: uint[32] = 0
+        reg writing: bit = 0
+        reg strobes: uint[4] = 0
+
+        let access_phase = phase == Phase.access
+        let selected = (phase == Phase.setup) | access_phase
+        let complete = access_phase & pready
+        let first_error = (phase == Phase.deny) | (complete & pslverr)
+        let last_error = phase == Phase.finish_error
+        let success = complete & !pslverr
+        let ready = (phase == Phase.idle) | success | last_error
+        let take = ready & bit_at(htrans, 1)
+
+        let lane = slice(haddr, 1, 0)
+        let half = hsize == 1
+        let word = hsize == 2
+        let aligned = (hsize == 0) | (half & !bit_at(haddr, 0)) | (word & (lane == 0))
+        let legal = (htrans == 2) & !hmastlock & (hburst == 0) & (hprot == 3) &
+                    aligned & (word | hwrite)
+        let one: uint[4] = 1
+        let byte_mask: uint[4] = shl(one, lane)
+        let half_mask: uint[4] = bit_at(haddr, 1) ? 12 : 3
+
+        next phase = take ? (legal ? Phase.setup : Phase.deny) :
+                     ready ? Phase.idle : first_error ? Phase.finish_error : Phase.access
+        next address = take ? (haddr & 4294967292) : address
+        next writing = take ? hwrite : writing
+        next strobes = take ? (word ? 15 : half ? half_mask : byte_mask) : strobes
+
+        drive hready = ready
+        drive hresp = first_error | last_error
+        drive hrdata = success & !writing ? prdata : 0
+        drive psel = selected
+        drive penable = access_phase
+        drive pwrite = selected & writing
+        drive paddr = selected ? address : 0
+        drive pwdata = selected & writing ? hwdata : 0
+        drive pstrb = selected & writing ? strobes : 0
+        drive pprot = selected ? 1 : 0
+    }
+}
