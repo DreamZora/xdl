@@ -13,7 +13,7 @@
         "bank_0_1": 1154
       }
     },
-    "clock_MHz": 189.825,
+    "clock_MHz": 211.149,
     "counts": {
       "batches": 1156,
       "bytes": 1540,
@@ -31,27 +31,27 @@
       "writes_1": 577
     },
     "critical_ns": {
-      "input": 9.609,
-      "internal": 5.268,
-      "output": 8.267
+      "input": 7.832,
+      "internal": 4.736,
+      "output": 8.133
     },
     "mapped": {
-      "SB_DFF": 26,
+      "SB_DFF": 24,
       "SB_DFFE": 38,
-      "SB_DFFESR": 1,
+      "SB_DFFESR": 3,
       "SB_DFFSR": 2,
       "SB_LUT4": 109,
       "SB_RAM40_4K": 2
     },
     "routed": {
-      "ICESTORM_LC": 146,
+      "ICESTORM_LC": 148,
       "ICESTORM_RAM": 2,
       "SB_GB": 3,
       "SB_IO": 95
     },
     "sites": {
-      "bank_0_0": "X8/Y11/ram",
-      "bank_0_1": "X8/Y9/ram"
+      "bank_0_0": "X8/Y13/ram",
+      "bank_0_1": "X8/Y11/ram"
     }
   },
   "parallel": {
@@ -72,7 +72,7 @@
         "bank_1_1": 577
       }
     },
-    "clock_MHz": 112.752,
+    "clock_MHz": 109.553,
     "counts": {
       "batches": 1156,
       "bytes": 1540,
@@ -90,15 +90,16 @@
       "writes_1": 577
     },
     "critical_ns": {
-      "input": 15.427,
-      "internal": 8.869,
-      "output": 9.503
+      "input": 14.309,
+      "internal": 9.128,
+      "output": 9.51
     },
     "mapped": {
-      "SB_DFF": 562,
+      "SB_DFF": 560,
       "SB_DFFE": 78,
+      "SB_DFFESR": 2,
       "SB_DFFSR": 4,
-      "SB_LUT4": 2415,
+      "SB_LUT4": 2413,
       "SB_RAM40_4K": 4
     },
     "routed": {
@@ -108,10 +109,10 @@
       "SB_IO": 95
     },
     "sites": {
-      "bank_0_0": "X8/Y9/ram",
-      "bank_0_1": "X8/Y7/ram",
-      "bank_1_0": "X8/Y3/ram",
-      "bank_1_1": "X8/Y1/ram"
+      "bank_0_0": "X25/Y9/ram",
+      "bank_0_1": "X25/Y7/ram",
+      "bank_1_0": "X25/Y5/ram",
+      "bank_1_1": "X25/Y3/ram"
     }
   }
 }

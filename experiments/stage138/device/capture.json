@@ -6,7 +6,7 @@
   "events":22,
   "warmup":1,
   "clocks":{"clk":"rising"},
-  "cells":{"SB_DFF":562,"SB_DFFE":78,"SB_DFFSR":4,"SB_LUT4":2415,"SB_RAM40_4K":4},
+  "cells":{"SB_DFF":560,"SB_DFFE":78,"SB_DFFESR":2,"SB_DFFSR":4,"SB_LUT4":2413,"SB_RAM40_4K":4},
   "links":[
     ["clk","bank_0_0.0.0.RCLK"], ["clk","bank_0_0.0.0.WCLK"],
     ["clk","bank_0_1.0.0.RCLK"], ["clk","bank_0_1.0.0.WCLK"],
