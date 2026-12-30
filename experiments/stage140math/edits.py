@@ -43,36 +43,44 @@ def checked(proc, phase, packet, trace, top, source, changed, start):
     return perf_counter_ns() - start
 
 
-def measure(work, exe, top):
+def measure(work, exe, top, direct):
     if top == "quota":
         paths, rows, assignment = ("manual", "manual", "partial", ""), quota(3, 4)[2], "used = count"
     else:
         paths = ("sensors/plain", "sensors/plain", "sensors/tree", "sensors")
         rows, assignment = sensor(4)[2], "reading = held"
+    arms = ("files", "repeat_files", "library") if direct else ARMS
+    if direct:
+        paths = [paths[-1]]*len(arms)
     pin = assignment.split()[0]
-    files, sources = {}, {}
-    for label, folder in zip(ARMS, paths, strict=True):
+    files, sources, packets = {}, {}, {}
+    for label, folder in zip(arms, paths, strict=True):
         path = work / label / (top+".xdl")
         path.parent.mkdir()
         sources[label] = (HERE / folder / path.name).read_text()
+        req = dict(version=1, top=top+".xdl", emit=[], sim="sim.jsonl")
+        if label.endswith("files"):
+            req["libs"] = [str(HERE/"lib"/"trial"/(k+".xdl")) for k in ("sum_tree", "sat_add")]
+            sources[label] = sources[label].replace("import trial.numeric", "").replace("numeric.", "")
+        else:
+            req["library_roots"] = [str(HERE/"lib")]
+        packets[label] = (json.dumps(req) + "\n").encode()
         path.write_text(sources[label])
         write_rows(path.parent, rows[:96], "sim.jsonl")
         files[label] = path
     trace = expected(rows[:96])
-    req = dict(version=1, top=top+".xdl", library_roots=[str(HERE/"lib")], emit=[], sim="sim.jsonl")
-    packet = (json.dumps(req) + "\n").encode()
-    samples = {label: {phase: [] for phase in PHASES} for label in ARMS}
+    samples = {label: {phase: [] for phase in PHASES} for label in arms}
     result = dict(affinity=sorted(os.sched_getaffinity(0)), samples_ns=samples,
                   peak_kib={}, load_1m=[os.getloadavg()[0]])
     with ExitStack() as stack:
         warm = {k: stack.enter_context(session(p.parent, exe, faults=True)) for k, p in files.items()}
-        for k in ARMS:
-            checked(warm[k], "fresh", packet, trace, top, sources[k], None, perf_counter_ns())
+        for k in arms:
+            checked(warm[k], "fresh", packets[k], trace, top, sources[k], None, perf_counter_ns())
         for i in range(101):
             for j, phase in enumerate(PHASES):
-                offset = (i+j) % len(ARMS)
-                for label in ARMS[offset:] + ARMS[:offset]:
-                    f, src = files[label], sources[label]
+                offset = (i+j) % len(arms)
+                for label in arms[offset:] + arms[:offset]:
+                    f, src, packet = files[label], sources[label], packets[label]
                     if phase in ("fresh", "first"):
                         start = perf_counter_ns()
                         with session(f.parent, exe, faults=False) as proc:
@@ -111,10 +119,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--direct", action="store_true", help="hold module hierarchy fixed")
     args = parser.parse_args()
     results = {}
     for top in ("quota", "calibrate"):
         with TemporaryDirectory() as tmp:
-            results[top] = measure(Path(tmp), args.compiler.resolve(strict=True), top)
+            results[top] = measure(Path(tmp), args.compiler.resolve(strict=True), top, args.direct)
     args.out.write_text(json.dumps(results, separators=(",", ":"))+"\n")
     summary(results)

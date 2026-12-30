@@ -92,6 +92,9 @@ def faults(work, exe, src, request, good, config):
         else:
             pos = diag["primary"]
             require(pos["file"] == request["top"] and pos["column"] < pos["end_column"], diag)
+            if code == "E_IMPORT":
+                require(pos == dict(file=request["top"], line=1, column=8,
+                                    end_column=len(src.splitlines()[0])+1), diag)
             if code == "E_TYPE":
                 require(diag["instance"].startswith("calibrate.") and diag["secondary"], diag)
             errors[kind] = dict(code=code, at=pos)
