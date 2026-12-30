@@ -284,3 +284,127 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
     work.write("code.hex", "01\n02\n04\n");
     assert_eq!(cli(2, &args)["diagnostic"]["code"], "E_LOCK");
 }
+
+#[test]
+fn review_follows_both_callers_and_checks_budget_even_when_outputs_match() {
+    let temp = Work::new("review-pair");
+    let project = "experiments/stage124/ports/xdl.toml";
+    let root = "experiments/stage156";
+    let plan = format!("{root}/review.json");
+    let args = ["assist", project, "--review", &plan, "--path", "left"];
+    let base = cli(0, &args);
+    let context = &base["review"]["context"];
+    assert_eq!(context["signals"]["readout.a.sample"]["width"], 7);
+    assert!(context["signals"].get("readout.busy").is_none());
+    let lines = context["lines"].as_array().unwrap();
+    assert!(lines
+        .iter()
+        .any(|l| l["text"].as_str().unwrap().contains("next sample = din")));
+    assert!(lines.iter().any(|l| l["text"]
+        .as_str()
+        .unwrap()
+        .contains("inst a = sample_stage")));
+    let report = temp.write("base.json", &base.to_string());
+    let leaf = "experiments/stage124/ports/sample_stage.xdl";
+    let add = format!("{leaf}={root}/add.xdl");
+    let duplicate = format!("{leaf}={root}/duplicate.xdl");
+    let check = |status: i32, extra: &[&str]| {
+        cli(
+            status,
+            &[args.as_slice(), &["--baseline", &report], extra].concat(),
+        )["review"]
+            .clone()
+    };
+    let local = check(0, &["--replace", &add, "--limit", "1"]);
+    assert_eq!(local["context"]["truncated"], true);
+    assert_eq!(local["impacted_outputs"], json!(["left", "right"]));
+    assert_eq!(local["selection"]["selected"], json!(["adjustments"]));
+    assert_eq!(local["selection"]["deferred"], json!(["activity"]));
+    assert_eq!(local["diff"]["new"]["metrics"]["register_bits"], 14);
+    assert_eq!(local["wiring"]["checked"], 2);
+
+    let top = "experiments/stage124/ports/readout.xdl";
+    let original = fs::read_to_string(top).unwrap();
+    let swapped = temp.write(
+        "wrong.xdl",
+        &original.replace("din = first", "din = second"),
+    );
+    let both = check(
+        1,
+        &[
+            "--replace",
+            &add,
+            "--replace",
+            &format!("{top}={swapped}"),
+            "--full",
+        ],
+    );
+    assert_eq!(both["overlays"].as_object().unwrap().len(), 2);
+    assert_eq!(both["wiring"]["diagnostic"]["code"], "E_WIRING");
+    assert_eq!(
+        both["tests"]["adjustments"]["diagnostic"]["event"]["index"],
+        2
+    );
+    assert_eq!(both["tests"]["activity"]["status"], "passed");
+    assert_eq!(both["draft"], "discarded");
+
+    let expensive = check(1, &["--replace", &duplicate, "--full"]);
+    assert_eq!(
+        expensive["budget"]["violations"],
+        json!([{"metric":"register_bits","max":14,"actual":28}])
+    );
+    for t in ["activity", "adjustments"] {
+        assert_eq!(expensive["tests"][t]["status"], "passed");
+    }
+    let full = check(0, &["--replace", &add, "--full"]);
+    assert_eq!(full["selection"]["deferred"], json!([]));
+    assert_eq!(full["tests"]["adjustments"], local["tests"]["adjustments"]);
+    assert_eq!(full["tests"]["activity"]["checked"], 2);
+    assert_eq!(fs::read_to_string(top).unwrap(), original);
+}
+
+#[test]
+fn review_pins_all_cases_and_distinguishes_a_local_pass_from_a_full_pass() {
+    let t = Work::new("review-stale");
+    let source="module top(in a:bit, in b:bit, out left:bit, out right:bit){drive left = b drive right = b}";
+    let top = t.write("top.xdl", source);
+    let fixed = t.write("draft.xdl", &source.replace("left = b", "left = a"));
+    let patch = format!("{top}={fixed}");
+    let vector = r#"{"inputs":{"a":0,"b":1},"expect":{"left":0,"right":1}}"#;
+    t.write("first.jsonl", vector);
+    t.write(
+        "deferred.jsonl",
+        &vector.replace("\"right\":1", "\"right\":0"),
+    );
+    let plan = t.write(
+        "plan.json",
+        r#"{"tests":[
+        {"name":"first","outputs":["left"],"events":"first.jsonl"},
+        {"name":"second","outputs":["right"],"sim":"deferred.jsonl"}]}"#,
+    );
+    let args = ["assist", &top, "--review", &plan];
+    let snapshot = t.write("base.json", &cli(0, &args).to_string());
+    let review = [
+        args.as_slice(),
+        &["--baseline", &snapshot, "--replace", &patch],
+    ]
+    .concat();
+    let local = cli(0, &review);
+    assert_eq!(local["review"]["selection"]["scope"], "focused");
+    assert_eq!(local["review"]["tests"]["first"]["checked"], 1);
+    let full = cli(1, &[review.as_slice(), &["--full"]].concat());
+    assert_eq!(
+        full["review"]["tests"]["second"]["diagnostic"]["event"]["signal"],
+        "right"
+    );
+    t.write("deferred.jsonl", vector);
+    assert_eq!(cli(2, &review)["diagnostic"]["code"], "E_STALE");
+    t.write("base.json", &cli(0, &args).to_string());
+    t.write("top.xdl", &format!("{source}\n"));
+    assert_eq!(cli(2, &review)["diagnostic"]["code"], "E_STALE");
+    t.write("top.xdl", source);
+    assert_eq!(
+        cli(0, &[review.as_slice(), &["--full"]].concat())["review"]["status"],
+        "checked"
+    );
+}
