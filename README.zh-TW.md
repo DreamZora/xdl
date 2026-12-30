@@ -276,8 +276,9 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **檢查介面與函式庫**：看[具名取樣資料](examples/sampling/typed/README.md)如何在編譯時找出行列誤接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核對公開簽章。
 - **傳送一組記錄**：用[分組收發與跨時脈佇列](examples/std/transport.xdl)傳送記錄；[雙時脈記錄器](docs/stage-137-recorder.md)展示欄位換序如何讓手寫的位元切片讀錯。
 - **建立專案**：用 [`xdl project`](docs/stage-131-project.md) 建置與測試。用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 指定[原語套件](docs/stage-133-packages.md)，不會自動從原始碼所在的目錄載入。
-- **整合編輯器或 AI**：用 [`xdl editor lsp`](docs/stage-136-editor.md) 比對尚未儲存的硬體修改，用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果與模擬計畫。
-- **檢查修改草稿**：用 [`xdl assist --review`](docs/stage-156.md) 查看共用模組影響哪些輸出，檢查等寬訊號改接和新增的暫存器。
+- **查詢目前版本的寫法**：執行 [`xdl explain sync`](docs/stage-157.md) 取得含預期結果的完整電路。參數可用 [`nat` 表示展開零次、`bool` 表示開關](docs/stage-158-params.md)。
+- **整合編輯器或 AI**：用 [`xdl editor edit` 或 LSP](docs/stage-162.md) 預覽跨檔案修改，透過 [`--session-v1`](docs/stage-159.md) 連續檢查草稿。
+- **排查錯誤**：用 [`assist --review --compact`](docs/stage-160.md) 查第一處差異，透過 [`trace`](docs/stage-161.md) 追查實際寫入，用 [`mutants`](docs/stage-163.md) 檢查現有測試會漏掉哪些錯誤。
 - **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [合併版冷啟動與暖機後的耗時](docs/stage-156.md#合并后实际等待) · [三類系統驗證](docs/stage-112-systems.md)。
 
 ## 版本與使用範圍

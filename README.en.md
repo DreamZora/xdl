@@ -276,8 +276,9 @@ The [dual-clock recorder](experiments/stage136/README.md) grows an 8-bit word in
 - **Check interfaces and libraries:** See how [typed frames](examples/sampling/typed/README.md) catch transposed dimensions at compile time. Run [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) to check public signatures directly.
 - **Move records between clocks:** [Group, cross and unpack samples](examples/std/transport.xdl), or see how [reordering two flags](docs/stage-137-recorder.md) broke hand-written bit slices in the recorder.
 - **Build a project:** Run tests with [`xdl project`](docs/stage-131-project.md). Pass [source libraries](docs/logical-libraries.md) with `--library-root` and [primitive packages](docs/stage-133-packages.md) with `--extension`. XDL does not search beside source files automatically.
-- **Connect an editor or AI agent:** Inspect unsaved hardware changes with [`xdl editor lsp`](docs/stage-136-editor.md) or reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作).
-- **Review a draft:** Use [`xdl assist --review`](docs/stage-156.md) to find outputs affected by a shared module, inspect rewired inputs and check the register budget.
+- **Check syntax for your build:** Run [`xdl explain sync`](docs/stage-157.md) for a complete circuit with expected outputs. Use [`nat` for counts that can be zero and `bool` for switches](docs/stage-158-params.md).
+- **Connect an editor or AI agent:** Preview multi-file edits with [`xdl editor edit` or LSP](docs/stage-162.md). Use [`--session-v1`](docs/stage-159.md) to review successive drafts in one process.
+- **Debug a failure:** Find the first mismatch with [`assist --review --compact`](docs/stage-160.md), follow actual writes with [`trace`](docs/stage-161.md), and use [`mutants`](docs/stage-163.md) to find faults your tests miss.
 - **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [Cold and warm replay times](docs/stage-156.md#合并后实际等待) · [System tests](docs/stage-112-systems.md).
 
 ## Versions and access
