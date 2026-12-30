@@ -249,7 +249,13 @@ impl Builder {
             }
             ExprKind::Not(arg) => {
                 let a = self.expr(arg, Some(Type::Bit))?;
-                let id = self.fit(a, Type::Bit, at)?;
+                let word = matches!(a, Value::Hardware(_));
+                let id = self.fit(a, Type::Bit, at).map_err(|mut e| {
+                    if word {
+                        e.message.push_str(syntax::inversion_hint());
+                    }
+                    e
+                })?;
                 self.node(at, Type::Bit, Op::Not(id))
             }
             ExprKind::Mux(c, a, b) => {

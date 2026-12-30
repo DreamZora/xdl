@@ -14,7 +14,7 @@ struct Example {
 const TOPICS: &[Example] = &[
     Example {
         name: "syntax",
-        searches: &["arithmetic"],
+        searches: &["arithmetic", "+&"],
         source: include_str!("add.xdl"),
         samples: r#"{"inputs":{"a":15,"b":1},"expect":{"sum":16}}"#,
     },
@@ -51,7 +51,7 @@ const TOPICS: &[Example] = &[
     #[cfg(all(feature = "static-generate", feature = "named-data"))]
     Example {
         name: "unpack",
-        searches: &["pack"],
+        searches: &["pack", "struct"],
         source: include_str!("layout.xdl"),
         samples: r#"{"inputs":{"raw":13},"expect":{"first_field":3,"first_item":1,"from_record":13,"from_array":13}}"#,
     },
@@ -67,6 +67,14 @@ const TOPICS: &[Example] = &[
         source: include_str!("fields.xdl"),
         samples: r#"{"inputs":{"word":40},"expect":{"valid":1,"part":5}}
 {"inputs":{"word":48},"expect":{"valid":0,"part":6}}"#,
+    },
+    #[cfg(feature = "word-ops")]
+    Example {
+        name: "sar",
+        searches: &["invert", "repeat"],
+        source: include_str!("shift_word.xdl"),
+        samples: r#"{"inputs":{"d":13,"flip":1},"expect":{"half":14,"bits_out":2}}
+{"inputs":{"d":6,"flip":0},"expect":{"half":3,"bits_out":6}}"#,
     },
     Example {
         name: "ram",
