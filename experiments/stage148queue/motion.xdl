@@ -1,0 +1,23 @@
+import trial.queue
+
+// Integrate the signed displacement only on a delivery, wrapping modulo 2^W.
+module motion[W: pos = 8, D: pos = 3, MODE: pos = 3, EMPTY: pos = 1, FULL: pos = 1](
+    in clk: clock, in rst: bit, sink src: Sample, source dst: Sample,
+    out used: uint[$uint_bits(D)], out position: sint[W]
+) {
+    interface Sample { out data: sint[W], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg total: sint[W] = 0
+        inst gate = queue.cut[T = sint[W], MODE = MODE](clk = clk, rst = rst)
+        inst line = queue.ram_fifo[T = sint[W], D = D, EMPTY = EMPTY, FULL = FULL](
+            clk = clk, rst = rst, dst.ready = dst.ready)
+        connect src -> gate.src
+        connect gate.dst -> line.src
+        let step_now = line.dst.valid & dst.ready
+        next total = step_now ? total +% line.dst.data : total
+        drive dst.data = line.dst.data
+        drive dst.valid = line.dst.valid
+        drive used = line.used
+        drive position = total
+    }
+}

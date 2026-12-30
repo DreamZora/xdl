@@ -1,0 +1,29 @@
+import trial.queue
+
+// A tagged operation sets or clears selected outputs. Stalls do not re-execute it.
+module relay[D: pos = 3, MODE: pos = 3, EMPTY: pos = 1, FULL: pos = 1](
+    in clk: clock, in rst: bit, sink src: Command, source dst: Command,
+    out used: uint[$uint_bits(D)], out lines: uint[4], out receipt: uint[3]
+) {
+    struct Order { tag: uint[3], enable: bit, mask: uint[4] }
+    interface Command { out data: Order, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg pins: uint[4] = 0
+        reg ticket: uint[3] = 0
+        inst gate = queue.cut[T = Order, MODE = MODE](clk = clk, rst = rst)
+        inst line = queue.ram_fifo[T = Order, D = D, EMPTY = EMPTY, FULL = FULL](
+            clk = clk, rst = rst, dst.ready = dst.ready)
+        connect src -> gate.src
+        connect gate.dst -> line.src
+        let execute = line.dst.valid & dst.ready
+        let op = line.dst.data
+        let update = op.enable ? (pins | op.mask) : (pins & (op.mask ^ 15))
+        next pins = execute ? update : pins
+        next ticket = execute ? op.tag : ticket
+        drive dst.data = op
+        drive dst.valid = line.dst.valid
+        drive used = line.used
+        drive lines = pins
+        drive receipt = ticket
+    }
+}
