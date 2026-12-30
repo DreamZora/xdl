@@ -1,0 +1,53 @@
+module calibrate[N: pos = 3, W: pos = 5, G: pos = 3,
+                 const P = W + G, const S = P + $uint_bits(2 * N - 1) - 1](
+    in raw: uint[N * W], in gain: uint[N * G], in active: uint[N],
+    out flow: uint[N * P], out drop: uint[N * P],
+    out total: uint[S], out pressure: sint[S],
+    out flow_low: uint[W], out drop_low: uint[W]
+) {
+    array Samples[N]: uint[W]
+    array Gains[N]: uint[G]
+    array Flow[N]: uint[P]
+    array Drop[N]: sint[P]
+    fn flow_product(x: uint[W], k: uint[G]) -> uint[P] {
+        return umul(x, k)
+    }
+    fn drop_product(x: sint[W], k: sint[G]) -> sint[P] {
+        return smul(x, k)
+    }
+    fn flow_acc(x: uint[S], y: uint[S]) -> uint[S] {
+        return x +% y
+    }
+    fn drop_acc(x: sint[S], y: sint[S]) -> sint[S] {
+        return x +% y
+    }
+    let readings = Samples(raw)
+    let factors = Gains(gain)
+    let all_u[0] = Flow.zero
+    let all_s[0] = Drop.zero
+    let sum_u[0]: uint[S] = 0
+    let sum_s[0]: sint[S] = 0
+    for i in N {
+        let u[i] = flow_product(readings[i], factors[i])
+        let s[i] = drop_product(as_sint(readings[i]), as_sint(factors[i]))
+        let all_u[i + 1] = array_set(all_u[i], i, u[i])
+        let all_s[i + 1] = array_set(all_s[i], i, s[i])
+        if N == 1 {
+            let wu[i] = u[i]
+            let ws[i] = s[i]
+        } else {
+            let pad[i]: uint[S - P] = 0
+            let wu[i] = cat(pad[i], u[i])
+            let ws[i] = as_sint(cat(repeat(bit_at(s[i], P - 1), S - P), s[i]))
+        }
+        let take[i] = bit_at(active, i)
+        let sum_u[i + 1] = flow_acc(sum_u[i], take[i] ? wu[i] : 0)
+        let sum_s[i + 1] = drop_acc(sum_s[i], take[i] ? ws[i] : 0)
+    }
+    drive flow = pack(all_u[N])
+    drive drop = pack(all_s[N])
+    drive total = sum_u[N]
+    drive pressure = sum_s[N]
+    drive flow_low = slice(sum_u[N], W - 1, 0)
+    drive drop_low = slice(sum_s[N], W - 1, 0)
+}

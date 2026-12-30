@@ -1,0 +1,4 @@
+{"after":{"pair_s":0,"pair_u":0,"total_s":0,"total_u":0},"before":null,"sample":1}
+{"after":{"pair_s":0,"pair_u":16,"total_s":0,"total_u":16},"before":null,"sample":2}
+{"after":{"pair_s":7,"pair_u":7,"total_s":7,"total_u":7},"before":null,"sample":3}
+{"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
