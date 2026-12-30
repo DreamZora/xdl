@@ -14,7 +14,7 @@ x=target/release/xdl
 
 ## 当前开发版新增操作
 
-[用两版解包程序联验](../experiments/through172/README.md#用解包程序复验-166171)：`expand --config` 从同一张表生成硬件与 C 头，`wiring emit … chain` 生成显式连接，`export` 交付固定 RTL 或参数化 SV。下游可只用自己的仿真器和综合器。示例在宿主做独立对照，运行这些命令不需要脚本。
+[用两版解包程序联验](../experiments/through172/README.md#用解包程序复验-166172)：`expand --config` 从同一张表生成硬件与 C 头，`wiring emit … chain` 生成显式连接，`export` 交付固定 RTL 或参数化 SV。下游可只用自己的仿真器和综合器。示例在宿主做独立对照，运行这些命令不需要脚本。
 
 [两套解包程序](../experiments/through165/README.md#用两套解包程序复验)都能从 [`explain`](stage-157.md) 取出可运行示例，用 [`editor edit`](stage-162.md) 预览跨文件修改，再用[常驻审阅](stage-159.md)或 [`assist --review --compact`](stage-160.md) 查首差。要核对实际更新，用[带轨迹的 `trace`](stage-161.md)；检查测试质量用 [`mutants`](stage-163.md)，把漏检记录交给[按意图选择测试](stage-164.md)。只有显式指定 `--yosys` 的求解步骤需要另备 Yosys。
 
