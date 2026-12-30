@@ -14,6 +14,8 @@ x=target/release/xdl
 
 ## 怎样查当前状态
 
+[第 143 阶段](stage-143.md#用解包程序复验)增加 129 位、512 位命令派发的隔离运行和高位故障恢复。使用原有 `--sim`、`--events` 入口，带 LLVM 的版本可加 `--engine orc`。
+
 [第 142 阶段](stage-142.md)用默认和静态 ORC 两套解包程序复核标准库、原生存储生成、显式多钟回放和跨文件编辑。见[分组复测](../experiments/through142/README.md#用解包程序分组复测)。
 
 第 136 阶段开发版 `d2fe2bf1` 在 Linux x86-64 用[实际解包程序](stage-136.md)验证。以 `cf147b92` 的 [26 个旧命令](../xdl_tools/__main__.py)为起点，每个命令对应的用户操作都有原生入口。旧前缀 `python3 -m xdl_tools` 换成 `xdl`，不再传 `--compiler`。下表按实际任务列出变化，最后一列对应[分组复测](../experiments/through136/README.md#用解包的同一个程序复测)。旧工具和历史归档仍按各自版本复现，不把旧脚本当作新程序的运行依赖。

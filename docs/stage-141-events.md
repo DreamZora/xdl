@@ -7,7 +7,7 @@ x=target/release/xdl
 "$x" examples/clocks/level.xdl --events examples/clocks/level.jsonl --engine orc
 ```
 
-带 LLVM 21 的构建返回 59 个事件，末行 `engine="orc"`、`checked=59`。默认引擎仍为解释器。未编入 ORC，或任一信号、中间值、存储字超过 128 位，显式请求返回 `E_TARGET`，不换用其他引擎。存储预算与事件解释器相同。参见[带已知位、验证和热请求的复测](../experiments/stage141events/README.md)。
+带 LLVM 21 的构建返回 59 个事件，末行 `engine="orc"`、`checked=59`。默认引擎仍为解释器。未编入 ORC 的程序显式请求时返回 `E_TARGET`，不换用其他引擎。这里记录的 128 位执行边界已由[第 143 阶段](stage-143.md)解除。存储预算与事件解释器相同。参见[带已知位、验证和热请求的复测](../experiments/stage141events/README.md)。
 
 ## 哪一部分由 LLVM 执行
 

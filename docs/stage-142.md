@@ -37,7 +37,7 @@
 | 138 | [原生生成器](stage-138.md)保留轮转和并行策略。[调色表](stage-138-hold.md)并行少等 194 拍，多用 2 块 RAM 和 2,383 个 LC。[外部双写宏](stage-138-macro.md)在首次复位前输出零而非未知，只采用首次复位后的对照，不自动替换 |
 | 139 | [泛型组合函数](stage-139-functions.md)和[集合变换](stage-139-collections.md)分别通过[读数选择](stage-139-fn-hold.md)、[非均匀线束](stage-139-lists-hold.md)。短而固定的线序仍建议直接列值 |
 | 140 | [流组件](stage-140-stream.md) `gather`、`scatter`、`crossing` 和[数值组件](stage-140-math.md) `sum_tree`、`sat_add` 经[日志](stage-140-stream-hold.md)和[计量](stage-140-math-hold.md)验证后进入标准库。多时钟 `connect` 按[实际端点域](stage-140-connect.md)检查 |
-| 141 | 显式 ORC 支持[存储](stage-141-ram.md)和[多时钟事件](stage-141-events.md)，[独立回放](stage-141-hold.md)核对未知位、重试和首错。单值超 128 位明确拒绝。动态版 4,096 行乘加热请求两窗分别缩短 0.607、0.569 ms，存储热请求仍比解释器多等 0.38～1.60 ms，默认继续解释执行 |
+| 141 | 显式 ORC 支持[存储](stage-141-ram.md)和[多时钟事件](stage-141-events.md)，[独立回放](stage-141-hold.md)核对未知位、重试和首错。当时单值超 128 位明确拒绝；[第 143 阶段](stage-143.md)已支持多字执行。动态版 4,096 行乘加热请求两窗分别缩短 0.607、0.569 ms，存储热请求仍比解释器多等 0.38～1.60 ms，默认继续解释执行 |
 | 142 | `a350bd22` 交付测量工程、逐拍预期与修改回放。工程使用显式库根，单独复测时传入上述两个文件 |
 
 ## 两套程序的复测结果

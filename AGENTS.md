@@ -41,7 +41,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 - **外部依赖显式传入。** 只有随工具链交付的标准库可以约定默认来源。其他源码库和扩展包必须指定路径，包括工程内自定义包与传递依赖。构建工具或包管理器负责发现、获取与选版。Rust 驱动可直接读取显式指定的扩展包，沿清单声明的路径解析并验锁。`xdl` 编译与解释共用已指定的文件和逻辑绑定。禁止隐式搜索目录、读取全局包缓存或在核心执行包脚本。见[依赖边界](docs/architecture.md#外部依赖与构建工具)。
 - **脱离 Scala。** XDL 自己定义语法、类型、参数展开和时序语义。构建与使用核心工具链不依赖 Scala、sbt 或 Scala 编译器插件。Chisel、SpinalHDL 可作研究和外部对照。
 - **语义先于优化。** 任何提速都要说明输入、检查强度和可观察行为是否相同。分别衡量编译耗时、仿真速度和生成电路的面积与时序。
-- **性能比较同时报告冷、热路径。** 参照[四语言对照](docs/hdl-review.md)，分开报告新进程全量构建、常驻进程首次请求和预热后的修改，写清复用了哪些产物、从哪里计时、验到哪一步。重复启动 CLI 单列，缺少常驻数据时标为未测。
+- **性能比较同时报告冷、热路径。** 参照[四语言对照](docs/hdl-review.md)，分开报告新进程全量构建、常驻进程首次请求和预热后的修改，写清复用了哪些产物、从哪里计时、验到哪一步。重复启动 CLI 单列，缺少常驻数据时标为未测。用同版副本估计冷启动波动时，各组使用独立可执行文件并轮换次序，避免[文件复用偏差](docs/stage-143-perf.md)。
 - **遵循[正式架构](docs/architecture.md)。** Rust 与独立硬件 IR，保留直接 RTL、网表输出和解释、ORC 两条仿真路径。CIRCT 可选。器件时序与原语通过扩展接入。原型和后端默认值不决定语言语义。
 
 ## 性能设计原则
@@ -56,7 +56,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-开发版已推进至[第 142 阶段](docs/stage-142.md)。查[阶段交付与边界](docs/roadmap.md#第-132-阶段补验及第-137-至-142-阶段)和[无 Python 操作清单](docs/python-independence.md)。跨阶段改动按影响选择[两套解包程序联验](experiments/through142/README.md#用解包程序分组复测)、[旧操作复测](experiments/through136/README.md#用解包的同一个程序复测)、[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
+开发版已推进至[第 143 阶段](docs/stage-143.md)。查[阶段交付与边界](docs/roadmap.md#第-143-阶段统一宽值执行)和[无 Python 操作清单](docs/python-independence.md)。跨阶段改动按影响选择[两套解包程序联验](experiments/through142/README.md#用解包程序分组复测)、[旧操作复测](experiments/through136/README.md#用解包的同一个程序复测)、[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 
 - **类型与布局。** 用 [`sint[W]`](docs/stage-104.md) 表示补码；`uint` 的 `smul` 仍返回 `uint`。复用载荷用[多个显式类型形参](docs/stage-131-types.md)，形参有类别约束也不能拆开调用方的字段。[数组](docs/stage-130.md)保留形状与元素，拓扑配置用[编译期记录表](docs/stage-131-lists.md)。[泛型组合函数](docs/stage-139-functions.md)用显式类型实参，[静态集合变换](docs/stage-139-collections.md)不生成硬件。运行 `cargo test --locked --test generic_functions --test whole_values --test const_collections --test signed_words --test word_payloads --test array_updates --test const_tables`，核对同宽异型、撤销与四种输出。
 - **接口与存储。** 用 [`std.stream`](docs/stage-126.md) 保留握手载荷。`connect` 按[端点实际时钟域](docs/stage-140-connect.md)检查方向和类型，另用 [`xdl wiring check`](docs/stage-126-wiring.md) 检查同型来源。更改[存储端口](docs/stage-132.md)运行 `cargo test --locked --test memory_generate --test memory_contract --test channel_payloads --test storage_ports --test storage_front --test interface_payloads --test interface_connect`。用 [`xdl memory generate`](docs/stage-138.md) 生成混宽表，用 `xdl memory` 查端口，`xdl replay writes` 查实际落地。独立时钟的碰撞窗口不能从同一事件的检查推断。
@@ -90,7 +90,7 @@ Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](
 
 Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。按表生成普通 XDL 时用[模板与拓扑](docs/stage-131-generation.md)或[记录与枚举工具](docs/stage-130-records.md)。变更时按实际层次保留原始输入、来源和端点。
 
-Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 支持[隐式沿存储](docs/stage-141-ram.md)和[显式多钟事件](docs/stage-141-events.md)。改动时运行 `cargo test --locked --features llvm-orc --test orc_events --test orc_memory --test sim_expansion`。默认与 ORC 构建若并行运行集成测试，必须分开 `--target-dir`，否则子进程可能启动另一版本的 `xdl`。Rust 支持[RAM、ROM、独立读写时钟与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
+Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 支持[隐式沿存储](docs/stage-141-ram.md)和[显式多钟事件](docs/stage-141-events.md)。改动时运行 `cargo test --locked --features llvm-orc --test orc_events --test orc_memory --test orc_wide --test orc_width_source --test sim_expansion`。更改端口打包、求值或调度时按[宽算术、存储与异步 FIFO](docs/stage-143.md#用解包程序复验)分别检查高位、未知位、进位和失败恢复。读取 `OrcTrace` 用 `copy_outputs`，不能把打包片数当作端口数。默认与 ORC 构建若并行运行集成测试，必须分开 `--target-dir`，否则子进程可能启动另一版本的 `xdl`。Rust 支持[RAM、ROM、独立读写时钟与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
