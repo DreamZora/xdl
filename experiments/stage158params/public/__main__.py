@@ -16,7 +16,11 @@ from .oracle import cases
 HERE = Path(__file__).resolve().parent
 
 
-def parameters(top, n, flag):
+def parameters(top, n, flag, typed):
+    if typed:
+        if top == 'pacer':
+            return dict(GAP=n, ACTIVE_LOW=flag)
+        return dict(EXTRA=n, NEGATIVE=flag)
     if top == 'pacer':
         return dict(INTERVAL=n + 1, LEVEL=1 + flag)
     return dict(TAPS=n + 1, FILM=1 + flag)
@@ -67,11 +71,46 @@ def hardware(work, exe, req, inputs, outputs, rows, artifacts):
     return costs
 
 
-def replay(exe, case, jit, synth):
+def switch(exe, top, engine):
+    """Rebind the count and polarity under a single source identity."""
+    name = top + '.xdl'
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / name).write_text((HERE / 'typed' / name).read_text())
+        cmd = [*sandbox(exe, work), '--session-v1']
+        requests, expected = [], []
+        for dut, count, flag, _, _, rows in cases():
+            if dut != top:
+                continue
+            stim = f'{len(requests)}.jsonl'
+            (work / stim).write_text(encode(rows))
+            requests.append(dict(version=1, top=name, params=parameters(top, count, flag, True),
+                                 sim=stim, engine=engine, emit=EMIT))
+            expected.append(trace(rows, 'sim', engine))
+        first = requests[0]
+        bad_flag = dict(first, params={k: int(v) for k, v in first['params'].items()})
+        bad_count = dict(first, params={k: bool(v) for k, v in first['params'].items()})
+        replies = run(work, cmd, encode(requests + [bad_flag, bad_count, first]), 1)
+        for bad in replies[-3:-1]:
+            require(not bad['ok'] and bad['diagnostic']['code'] == 'E_PARAM', bad)
+        for request, want, reply in zip(requests + [first], expected + expected[:1],
+                                        replies[:-3] + replies[-1:], strict=True):
+            cold, = run(work, cmd, encode([request]))
+            require(reply['ok'], reply.get('diagnostic'))
+            compare(reply['trace'], want)
+            require(reply['artifacts'] == cold['artifacts'], (top, request['params']))
+            for fmt in ('ir', 'signature'):
+                values = reply['artifacts'][fmt]['parameters']
+                # Python compares False == 0 and True == 1; check JSON types too.
+                require(json.dumps(values, sort_keys=True) == json.dumps(request['params'], sort_keys=True),
+                        (fmt, values, request['params']))
+
+
+def replay(exe, case, jit, synth, typed):
     top, count, flag, inputs, outputs, rows = case
     name = top + '.xdl'
-    source = (HERE / 'encoded' / name).read_text()
-    params = parameters(top, count, flag)
+    source = (HERE / ('typed' if typed else 'encoded') / name).read_text()
+    params = parameters(top, count, flag, typed)
     req = dict(version=1, top=name, params=params, sim='samples.jsonl', emit=EMIT,
                no_source_comments=True)
     with TemporaryDirectory() as tmp:
@@ -100,7 +139,18 @@ if __name__ == '__main__':
     parser.add_argument('compiler', type=Path)
     parser.add_argument('--jit', action='store_true')
     parser.add_argument('--simulation-only', action='store_true')
+    parser.add_argument('--typed', action='store_true', help='also compare direct natural and boolean parameters')
     args = parser.parse_args()
+    exe = args.compiler.resolve(strict=True)
+    if args.typed:
+        for module in ('pacer', 'box_sum'):
+            switch(exe, module, 'interpreter')
+            if args.jit:
+                switch(exe, module, 'orc')
     for case in cases():
-        item = replay(args.compiler.resolve(strict=True), case, args.jit, not args.simulation_only)
+        item = replay(exe, case, args.jit, not args.simulation_only, False)
+        if args.typed:
+            direct = replay(exe, case, args.jit, not args.simulation_only, True)
+            require(item | {'params': direct['params']} == direct, (item, direct))
+            item['typed'] = direct['params']
         print(json.dumps(item, sort_keys=True), flush=True)

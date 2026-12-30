@@ -29,3 +29,21 @@ cmp experiments/stage158params/public/baseline.jsonl target/base158.jsonl
 ```
 
 [基线结果](baseline.jsonl)：12 档，每档 129 拍，从复位开始，共 257 个沿前及沿后观察。按[独立预期](oracle.py)逐项比较解释器、ORC 的冷构建、热重放、同宽故障首差与撤回。双 RTL 单独解析，字级与门级 RTLIL 分别读回；四种输出各在综合前后独立核对，共 96 条硬件回放。成本按 Yosys 通用单比特网表 `synth -flatten -noabc` 统计，深度是组合单元级数，不表示器件频率。零间隔的计数位被消去；仅取首个像素时常零的高两位同样不占触发器。
+
+## 直接配置计数和开关
+
+[限速器](typed/pacer.xdl)以 `GAP: nat = 0` 表示默认无间隔，`ACTIVE_LOW: bool = false` 表示默认高有效。[滤波器](typed/box_sum.xdl)以 `EXTRA: nat = 0` 表示只取首项，`NEGATIVE: bool = false` 表示默认原图。调用方不用为计数加一，模块内不用还原计数、约束开关的数字范围或记住哪个数字代表打开。灰度邻域受输入行宽限制，`where EXTRA <= 3` 仍保留。
+
+```sh
+d=experiments/stage158params/public
+x=target/release/xdl
+"$x" "$d/typed/pacer.xdl" -P GAP=3 -P ACTIVE_LOW=true --emit sv
+"$x" "$d/typed/box_sum.xdl" -P EXTRA=0 -P NEGATIVE=true --sim - <<'JSON'
+{"inputs":{"rst":1,"sample":1,"pixels":0},"expect":{"intensity":0}}
+{"inputs":{"rst":0,"sample":1,"pixels":2168391425},"expect":{"intensity":254}}
+JSON
+```
+
+第二条命令只取最低字节 1，沿后应得 254。`-P ACTIVE_LOW=1` 或 `-P GAP=false` 应报 `E_PARAM`；`-P EXTRA=4` 应报 `E_CONSTRAINT`。
+
+复测两种写法用 `python3 -m experiments.stage158params.public "$jit" --typed --jit`，其中 `jit` 为候选 ORC 程序。脚本在同一进程交替切换六个配置，故意混用两种参数类型并恢复首个合法配置，逐项对比冷进程产物、轨迹、IR 与签名中的参数值和 JSON 类型。只验解释器可省略 `--jit`。加 `--simulation-only` 跳过外部综合和硬件回放。
