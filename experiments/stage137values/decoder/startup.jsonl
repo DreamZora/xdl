@@ -1,0 +1,6 @@
+{"inputs":{"clk":0,"rst":0,"take":1,"header_only":1,"raw":105}}
+{"inputs":{"clk":1,"rst":0,"take":1,"header_only":1,"raw":105}}
+{"inputs":{"clk":0,"rst":0,"take":1,"header_only":0,"raw":213}}
+{"inputs":{"clk":1,"rst":0,"take":1,"header_only":0,"raw":213}}
+{"inputs":{"clk":0,"rst":1,"take":1,"header_only":0,"raw":255}}
+{"inputs":{"clk":1,"rst":1,"take":1,"header_only":0,"raw":255}}
