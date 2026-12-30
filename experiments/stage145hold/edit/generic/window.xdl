@@ -1,0 +1,55 @@
+module window[N: pos = 3, W: pos = 4,
+              const P = W + 1, const S = W + $uint_bits(2 * N - 1)](
+    in left: uint[N * W], in right: uint[N * W],
+    in repair: uint[N * W], in bad: uint[N],
+    out pair_u: uint[N * P], out pair_s: uint[N * P],
+    out total_u: uint[S], out total_s: sint[S]
+) {
+    struct Pair { first: uint[W], second: uint[W] }
+    array Samples[N]: uint[W]
+    array Pairs[N]: Pair
+    array Unsigned[N]: uint[P]
+    array Signed[N]: sint[P]
+    array UWide[N]: uint[S]
+    array SWide[N]: sint[S]
+    fn add[T: type(int)](x: T, y: T) -> auto {
+        return x +& y
+    }
+    fn add_u(d: Pair) -> uint[P] {
+        return add(d.first, d.second)
+    }
+    fn add_s(d: Pair) -> sint[P] {
+        return add(as_sint(d.first), as_sint(d.second))
+    }
+    fn combine[T: type(int)](x: T, y: T) -> T {
+        return x +% y
+    }
+    let a = Samples(left)
+    let b = Samples(right)
+    let fixed = Samples(repair)
+    let lanes[0] = Pairs.zero
+    for i in N {
+        let d[i] = Pair(first = a[i], second = b[i])
+        let lanes[i + 1] = array_set(lanes[i], i, d[i])
+    }
+    let u = array_map(Unsigned, lanes[N], add_u)
+    let s = array_map(Signed, lanes[N], add_s)
+    let sum_u[0] = UWide.zero
+    let sum_s[0] = SWide.zero
+    for i in N {
+        if N == 1 {
+            let wu[i] = u[i]
+            let ws[i] = s[i]
+        } else {
+            let pad[i]: uint[S - P] = 0
+            let wu[i] = cat(pad[i], u[i])
+            let ws[i] = as_sint(cat(repeat(bit_at(s[i], P - 1), S - P), s[i]))
+        }
+        let sum_u[i + 1] = array_set(sum_u[i], i, wu[i])
+        let sum_s[i + 1] = array_set(sum_s[i], i, ws[i])
+    }
+    drive pair_u = pack(u)
+    drive pair_s = pack(s)
+    drive total_u = array_reduce(sum_u[N], combine)
+    drive total_s = array_reduce(sum_s[N], combine)
+}

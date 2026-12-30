@@ -1,0 +1,60 @@
+module calibrate[N: pos = 3, W: pos = 5, G: pos = 3,
+                 const P = W + G, const S = P + $uint_bits(2 * N - 1) - 1](
+    in raw: uint[N * W], in gain: uint[N * G], in active: uint[N],
+    out flow: uint[N * P], out drop: uint[N * P],
+    out total: uint[S], out pressure: sint[S],
+    out flow_low: uint[W], out drop_low: uint[W]
+) {
+    struct Lane { reading: uint[W], factor: uint[G] }
+    array Samples[N]: uint[W]
+    array Gains[N]: uint[G]
+    array Lanes[N]: Lane
+    array Flow[N]: uint[P]
+    array Drop[N]: sint[P]
+    array Volume[N]: uint[S]
+    array Pressure[N]: sint[S]
+    fn product[A: type(int), B: type(int)](x: A, k: B) -> auto {
+        return mul(x, k)
+    }
+    fn flow_product(d: Lane) -> uint[P] {
+        return product(d.reading, d.factor)
+    }
+    fn drop_product(d: Lane) -> sint[P] {
+        return product(as_sint(d.reading), as_sint(d.factor))
+    }
+    fn add[T: type(int)](x: T, y: T) -> T {
+        return x +% y
+    }
+    let readings = Samples(raw)
+    let factors = Gains(gain)
+    let pairs[0] = Lanes.zero
+    for i in N {
+        let d[i] = Lane(reading = readings[i], factor = factors[i])
+        let pairs[i + 1] = array_set(pairs[i], i, d[i])
+    }
+    let clear = array_map(Flow, pairs[N], flow_product)
+    let signed_drop = array_map(Drop, pairs[N], drop_product)
+    let sum_u[0] = Volume.zero
+    let sum_s[0] = Pressure.zero
+    for i in N {
+        if N == 1 {
+            let wu[i] = clear[i]
+            let ws[i] = signed_drop[i]
+        } else {
+            let pad[i]: uint[S - P] = 0
+            let wu[i] = cat(pad[i], clear[i])
+            let ws[i] = as_sint(cat(repeat(bit_at(signed_drop[i], P - 1), S - P), signed_drop[i]))
+        }
+        let take[i] = bit_at(active, i)
+        let sum_u[i + 1] = array_set(sum_u[i], i, take[i] ? wu[i] : 0)
+        let sum_s[i + 1] = array_set(sum_s[i], i, take[i] ? ws[i] : 0)
+    }
+    let volume = array_reduce(sum_u[N], add)
+    let force_delta = array_reduce(sum_s[N], add)
+    drive flow = pack(clear)
+    drive drop = pack(signed_drop)
+    drive total = volume
+    drive pressure = force_delta
+    drive flow_low = slice(volume, W - 1, 0)
+    drive drop_low = slice(force_delta, W - 1, 0)
+}
