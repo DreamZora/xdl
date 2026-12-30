@@ -156,7 +156,8 @@ pub(super) fn serve(workspace: Workspace) -> Result<ExitCode, String> {
                 | "textDocument/prepareRename"
                 | "textDocument/rename"
                 | "xdl/hardwareBaseline"
-                | "xdl/hardwareDiff" => server.request(method, params),
+                | "xdl/hardwareDiff"
+                | "xdl/hardwareEdit" => server.request(method, params),
                 _ => Err(Error {
                     code: -32601,
                     message: "Method not found".into(),

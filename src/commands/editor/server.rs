@@ -1,5 +1,5 @@
 use super::{
-    format,
+    edit, format,
     nav::{self, Index},
     offset,
     protocol::Error,
@@ -46,6 +46,7 @@ pub(super) struct Server {
     pin: Option<Pin>,
     prepared: Option<Prepared>,
     versioned: bool,
+    can_rename: bool,
     transactional: bool,
     serial: u64,
 }
@@ -60,6 +61,7 @@ impl Server {
             pin: None,
             prepared: None,
             versioned: false,
+            can_rename: false,
             transactional: false,
             serial: 0,
         }
@@ -67,13 +69,14 @@ impl Server {
 
     pub fn initialize(&mut self, caps: &Value) -> Value {
         let edit = &caps["workspace"]["workspaceEdit"];
-        self.versioned = edit["documentChanges"] == true
-            && caps["textDocument"]["rename"]["prepareSupport"] == true;
+        self.versioned = edit["documentChanges"] == true;
+        self.can_rename =
+            self.versioned && caps["textDocument"]["rename"]["prepareSupport"] == true;
         self.transactional = matches!(
             edit["failureHandling"].as_str(),
             Some("transactional" | "textOnlyTransactional")
         );
-        let rename = if self.versioned {
+        let rename = if self.can_rename {
             json!({"prepareProvider":true})
         } else {
             json!(false)
@@ -83,7 +86,7 @@ impl Server {
             "documentFormattingProvider":true,"documentRangeFormattingProvider":true,
             "documentSymbolProvider":true,"definitionProvider":true,"referencesProvider":true,
             "renameProvider":rename,
-            "experimental":{"xdlHardwareDiff":{"pin":"xdl/hardwareBaseline","compare":"xdl/hardwareDiff"}}
+            "experimental":{"xdlHardwareDiff":{"pin":"xdl/hardwareBaseline","compare":"xdl/hardwareDiff","edit":"xdl/hardwareEdit"}}
         }})
     }
 
@@ -261,6 +264,7 @@ impl Server {
         match method {
             "xdl/hardwareBaseline" => self.baseline(&path),
             "xdl/hardwareDiff" => self.compare(&path, &params["baseline"]),
+            "xdl/hardwareEdit" => self.edit(&path, params),
             "textDocument/prepareRename" | "textDocument/rename"
                 if image || !path.ends_with(".xdl") =>
             {
@@ -352,13 +356,73 @@ impl Server {
         Ok(response)
     }
 
-    fn compare(&self, path: &str, token: &Value) -> Reply {
+    fn pin(&self, path: &str, token: &Value) -> Result<&Pin, Error> {
         let pin = self
             .pin
             .as_ref()
             .filter(|p| token == &p.token && p.group.members.contains(path))
             .ok_or_else(|| Error::stale("missing or stale hardware baseline"))?;
         guard(&pin.disk)?;
+        Ok(pin)
+    }
+
+    fn edit(&self, path: &str, params: &Value) -> Reply {
+        let pin = self.pin(path, &params["baseline"])?;
+        if !self.versioned {
+            return Err("hardware edits require workspaceEdit.documentChanges".into());
+        }
+        if pin.versions != self.versions(&pin.group) {
+            return Err(Error::stale("workspace changed; pin a new baseline"));
+        }
+        let mut plan = params["plan"].clone();
+        if plan.is_object() && plan.get("baseline").is_none() && plan.get("restore").is_none() {
+            plan["baseline"] = edit::version(&pin.group, &pin.disk).into();
+        }
+        let mut preview = edit::preview(
+            &self.workspace,
+            &self.docs,
+            &pin.group,
+            &pin.build,
+            &pin.disk,
+            plan,
+        )
+        .map_err(|e| {
+            if e.starts_with("E_STALE") {
+                Error::stale(&e)
+            } else {
+                e.into()
+            }
+        })?;
+        if preview.overlays.len() > 1 && !self.transactional {
+            return Err("multiple files require transactional workspace edits".into());
+        }
+        let mut changes = vec![];
+        for (path, body) in preview.overlays {
+            let doc = self
+                .docs
+                .get(&path)
+                .ok_or("open all affected documents before pinning")?;
+            if self
+                .live
+                .iter()
+                .any(|(root, a)| root != &pin.group.root && a.group.members.contains(&path))
+            {
+                return Err("edited source also belongs to another open project".into());
+            }
+            let end = json!({"line":doc.text.matches('\n').count(),
+                "character":doc.text.rsplit('\n').next().unwrap().encode_utf16().count()});
+            changes.push(json!({
+                "textDocument":{"uri":doc.uri,"version":doc.version},
+                "edits":[{"range":{"start":{"line":0,"character":0},"end":end},"newText":body}]
+            }));
+        }
+        guard(&pin.disk)?;
+        preview.report["documentChanges"] = Value::Array(changes);
+        Ok(preview.report)
+    }
+
+    fn compare(&self, path: &str, token: &Value) -> Reply {
+        let pin = self.pin(path, token)?;
         let root = &pin.group.root;
         let state = self
             .live
@@ -434,7 +498,7 @@ impl Server {
 
     fn prepare(&mut self, path: &str, params: &Value) -> Reply {
         self.prepared = None;
-        if !self.versioned {
+        if !self.can_rename {
             return Err("rename requires prepareSupport and workspaceEdit.documentChanges".into());
         }
         if !self.workspace.unchanged() {

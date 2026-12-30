@@ -266,3 +266,71 @@ fn changing_configuration_cannot_redirect_a_second_edit() {
         "redirected",
     );
 }
+
+mod editor_client;
+
+#[test]
+fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
+    let case = Case::new("lsp", TOP, &[("cell.xdl", CELL)]);
+    let mut client = editor_client::Client::start(&["--project", &case.file("xdl.toml")]);
+    let top = format!("file://{}", case.file("top.xdl"));
+    let leaf = format!("file://{}", case.file("cell.xdl"));
+    let buffer = format!("// unsaved\r\n{CELL}");
+    client.open(&top, TOP);
+    client.receive();
+    client.open(&leaf, &buffer);
+    for _ in 0..2 {
+        assert_eq!(client.receive()["params"]["diagnostics"], json!([]));
+    }
+    let doc = |version| json!({"textDocument":{"uri":top,"version":version}});
+    let base = client.request("xdl/hardwareBaseline", doc(1))["result"]["baseline"].clone();
+    let edit = |version, base: &Value, plan: Value| {
+        let mut params = doc(version);
+        params["baseline"] = base.clone();
+        params["plan"] = plan;
+        params
+    };
+    let changes = client.request("xdl/hardwareEdit", edit(1, &base, shared()));
+    assert_eq!(changes["result"]["wiring"]["checked"], 2, "{changes}");
+    let changes = &changes["result"];
+    let docs = changes["documentChanges"].as_array().unwrap();
+    assert_eq!(docs.len(), 2);
+    // An ordinary client should apply both in one transaction. Even while
+    // two change notifications are being sent, no stale pin can be reused.
+    for d in docs {
+        let mut change = d["textDocument"].clone();
+        assert_eq!(change["version"], 1);
+        change["version"] = json!(2);
+        let replacement = &d["edits"][0];
+        client.notify("textDocument/didChange",json!({
+            "textDocument":change, "contentChanges":[{"range":replacement["range"],"text":replacement["newText"]}]
+        }));
+        for _ in 0..2 {
+            assert_eq!(
+                client.receive()["method"],
+                "textDocument/publishDiagnostics"
+            );
+        }
+        // First notification changes only the leaf, not the selected top.
+        let version = if change["uri"] == leaf { 1 } else { 2 };
+        let stale = client.request("xdl/hardwareEdit", edit(version, &base, shared()));
+        assert_eq!(stale["error"]["code"], -32801, "{stale}");
+    }
+    let active = client.request("xdl/hardwareBaseline", doc(2))["result"]["baseline"].clone();
+    let undo = client.request(
+        "xdl/hardwareEdit",
+        edit(2, &active, changes["undo"].clone()),
+    );
+    assert_eq!(undo["result"]["snapshot"], changes["baseline"], "{undo}");
+    for item in undo["result"]["documentChanges"].as_array().unwrap() {
+        assert_eq!(item["textDocument"]["version"], 2);
+        let want = if item["textDocument"]["uri"] == leaf {
+            buffer.as_str()
+        } else {
+            TOP
+        };
+        assert_eq!(item["edits"][0]["newText"], want);
+    }
+    assert_eq!(fs::read_to_string(case.file("cell.xdl")).unwrap(), CELL);
+    client.shutdown();
+}
