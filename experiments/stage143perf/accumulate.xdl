@@ -1,0 +1,10 @@
+module accumulate[W: pos = 64](
+    in clk: clock, in rst: bit, in take: bit,
+    in x: uint[W], in y: uint[W], out sum: uint[2 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg total: uint[2 * W] = 0
+        next total = take ? total +% umul(x, y) : total
+        drive sum = total
+    }
+}
