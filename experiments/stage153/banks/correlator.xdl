@@ -1,0 +1,36 @@
+// S=1 broadcasts. Larger S forwards each sample one tap per cycle inside its group.
+module correlator[N: pos = 2, D: pos = 16, S: pos = 1](
+    in clk: clock, in rst: bit, in take: bit, in load: bit,
+    in lane: uint[$uint_bits(N - 1)], in addr: uint[$uint_bits(D - 1)],
+    in weight: uint[8], in sample: uint[4],
+    out total: uint[12], out valid: bit
+) where S <= N {
+    sync rising(clk) reset high(rst) {
+        for i in N {
+            if i == S * $floor_div(i, S) {
+                let req[i] = take
+                let value[i] = sample
+                let index[i] = addr
+            } else {
+                let req[i] = tap[i-1].forward
+                let value[i] = tap[i-1].sample_out
+                let index[i] = tap[i-1].addr_out
+            }
+            let selected[i] = lane == i
+            inst tap[i] = bank[D = D](
+                clk = clk, rst = rst,
+                addr = index[i], sample = value[i], take = req[i],
+                waddr = addr, weight = weight, update = load & selected[i]
+            )
+            if i == 0 {
+                let answer[i] = selected[i] ? tap[i].total : 0
+                let done[i] = selected[i] & tap[i].valid
+            } else {
+                let answer[i] = selected[i] ? tap[i].total : answer[i-1]
+                let done[i] = (selected[i] & tap[i].valid) | done[i-1]
+            }
+        }
+        drive total = answer[N-1]
+        drive valid = done[N-1]
+    }
+}

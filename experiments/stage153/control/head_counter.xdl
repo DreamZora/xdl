@@ -1,0 +1,6 @@
+module head_counter(in clk: clock, in rst: bit, in take: bit, in step_in: uint[4], out q: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        inst count = bucket(clk = clk, rst = rst, take = take, step_in = step_in)
+        drive q = count.q
+    }
+}

@@ -1,0 +1,25 @@
+module bank[D: pos = 16](
+    in clk: clock, in rst: bit,
+    in addr: uint[$uint_bits(D - 1)], in sample: uint[4], in take: bit,
+    in waddr: uint[$uint_bits(D - 1)], in weight: uint[8], in update: bit,
+    out total: uint[12], out valid: bit,
+    out forward: bit, out addr_out: uint[$uint_bits(D - 1)], out sample_out: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[4] = 0
+        reg slot: uint[$uint_bits(D - 1)] = 0
+        reg active: bit = 0
+        ram coeff: uint[8] depth D
+        port word = read_old(coeff, addr, take)
+        inst compute = mac(clk = clk, rst = rst, en = active, x = saved, y = word)
+        write coeff(waddr, weight, update)
+        next saved = sample
+        next slot = addr
+        next active = take
+        drive forward = active
+        drive addr_out = slot
+        drive sample_out = saved
+        drive total = compute.total
+        drive valid = compute.valid
+    }
+}
