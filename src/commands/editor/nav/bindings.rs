@@ -174,7 +174,7 @@ pub(super) fn collect(
                 excluded.insert(callee);
             }
         }
-        locals(file, src, info, links, excluded, &type_args)?;
+        locals(file, src, info, links, excluded, type_args)?;
         connections(file, files, info, links)?;
     }
     Ok(graphs)
@@ -210,7 +210,7 @@ impl File {
         Ok((alias, target))
     }
 
-    // A bare type argument has two independent identities: its label
+    // A type argument has two independent identities: its label
     // belongs to the child, while its value belongs to the caller.
     fn arguments(&self, callee: usize) -> Vec<(usize, usize)> {
         let mut result = vec![];
@@ -227,9 +227,7 @@ impl File {
                         break;
                     }
                 }
-                "=" if depth == 1 && matches!(self.word(i + 2), "," | "]") => {
-                    result.push((i - 1, i + 1))
-                }
+                "=" if depth == 1 => result.push((i - 1, i + 1)),
                 _ => {}
             }
         }
@@ -344,7 +342,7 @@ fn locals(
     info: &Checked,
     links: &mut Links,
     mut excluded: BTreeSet<usize>,
-    type_args: &BTreeSet<usize>,
+    mut type_args: BTreeSet<usize>,
 ) -> Result<(), String> {
     use Role::*;
     let here = |token| Site { file, token };
@@ -352,6 +350,8 @@ fn locals(
     let mut constants = BTreeMap::new();
     let mut types = BTreeMap::new();
     let mut functions = BTreeMap::new();
+    let mut generics = BTreeMap::new();
+    let mut parameters = BTreeMap::new();
     let mut interfaces = BTreeMap::new();
     let mut shadows = BTreeSet::new();
     let mut arrays = info
@@ -379,6 +379,14 @@ fn locals(
                     excluded.insert(i + 2);
                 } else {
                     excluded.insert(i - 1);
+                }
+            }
+            FunctionParam => {
+                links.declare(here(i), false)?;
+                parameters.insert((decl.block, name), i);
+                excluded.insert(i + 2);
+                if word(i + 3) == "(" {
+                    excluded.insert(i + 4); // category in type(word), not a constant
                 }
             }
             Interface => {
@@ -410,6 +418,11 @@ fn locals(
                     scopes.insert(i, Some(i));
                     scopes.insert(end, None);
                     excluded.extend(i + 1..body);
+                } else if word(i + 1) == "[" {
+                    generics.insert(name, i);
+                    links.declare(here(i), false)?;
+                    scopes.insert(i, Some(i));
+                    scopes.insert(end, None);
                 }
             }
             Argument | Let if function.is_some() => {
@@ -453,7 +466,24 @@ fn locals(
         if prev == ">" && before == "-" && prior != ")" {
             continue;
         }
-        if name == "sint" && next == "[" {
+        // In pick[T=T], the label belongs to pick. The right T may be a
+        // different function's formal, a module parameter or a local type.
+        if next == "[" && word(i + 3) == "=" {
+            if let Some(&callee) = generics.get(name) {
+                links.bind(here(i), here(callee))?;
+                for (label, value) in src.arguments(i) {
+                    if let Some(&target) = parameters.get(&(Some(callee), word(label))) {
+                        links.bind(here(label), here(target))?;
+                        excluded.insert(label);
+                        type_args.insert(value);
+                    }
+                }
+            }
+            continue;
+        }
+        // A record constructor's field label may have the same spelling
+        // as a type parameter. Only the value after '=' is an operand.
+        if matches!(prev, "(" | ",") && next == "=" || name == "sint" && next == "[" {
             continue;
         }
         let owner = if next == "(" && functions.contains_key(name) {
@@ -469,13 +499,15 @@ fn locals(
                 continue;
             }
             functions.get(name)
-        } else if scope.is_some() {
+        } else if scope.is_some_and(|id| src.decls[&id].role == ConstFn) {
             if next == "(" {
                 continue;
             }
             private.get(&(scope, name))
         } else if prev == ":" && matches!(prior, "source" | "sink") {
             interfaces.get(name)
+        } else if let Some(parameter) = parameters.get(&(scope, name)) {
+            Some(parameter)
         } else if types.contains_key(name)
             && (type_args.contains(&i)
                 || matches!(next, "(" | ".")

@@ -297,3 +297,52 @@ fn preview_rejects_capture_and_unchecked_arguments() {
     );
     client.shutdown();
 }
+
+#[cfg(all(feature = "named-data", feature = "pure-functions"))]
+#[test]
+fn generic_calls_keep_labels_and_local_payloads_in_different_scopes() {
+    let source = "module top[W:pos=4](in take:bit,in l:Item,in r:Item,out q:Item){
+struct Item{T:bit}
+fn choose[T:type](s:bit,x:T,y:T)->T{return pick[U=uint[W],T=T](s,x,y)}
+fn pick[T:type,U:type(word)](s:bit,a:T,b:T)->T{let flag:Item=Item(T=s) return flag.T?a:b}
+drive q=choose[T=Item](take,l,r)
+}";
+    let sources = Sources::new("generic-fn", &[]);
+    let mut client = Client::start(&[]);
+    let uri = sources.open(&mut client, "top.xdl", source, 1);
+    let at = |marker, name| site(&uri, source, marker, name);
+    let outline = client.request(
+        "textDocument/documentSymbol",
+        json!({"textDocument":{"uri":uri}}),
+    );
+    let symbols = outline["result"].as_array().unwrap();
+    for name in ["choose", "pick"] {
+        assert!(symbols.iter().any(|s| s["name"] == name && s["kind"] == 12));
+        assert!(symbols.iter().any(|s| s["name"] == "T"
+            && s["kind"] == 26
+            && s["containerName"] == format!("top.{name}")));
+    }
+    expect(
+        &mut client,
+        at("return pick", "pick"),
+        at("fn pick", "pick"),
+        2,
+    );
+    expect(&mut client, at("T=T", "T"), at("pick[T:", "T"), 5);
+    expect(&mut client, at("=T]", "T"), at("choose[T:", "T"), 6);
+    expect(&mut client, at("U=uint", "U"), at("U:type", "U"), 2);
+    expect(&mut client, at("uint[W]", "W"), at("W:pos", "W"), 2);
+    expect(
+        &mut client,
+        at("=Item]", "Item"),
+        at("struct Item", "Item"),
+        7,
+    );
+    let preview = rename(&mut client, at("=Item]", "Item"), "Item", "Entry");
+    let edits = preview["result"]["documentChanges"][0]["edits"]
+        .as_array()
+        .unwrap();
+    assert_eq!(edits.len(), 7);
+    assert_eq!(edits[0]["range"]["start"], at("=Item]", "Item")["position"]);
+    client.shutdown();
+}

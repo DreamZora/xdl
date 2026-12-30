@@ -14,6 +14,7 @@ pub(super) enum Role {
     Instance,
     Type,
     TypeParam,
+    FunctionParam,
     Interface,
     Endpoint,
     Const,
@@ -128,11 +129,13 @@ fn declarations(text: &str, tokens: &[Token<'_>]) -> BTreeMap<usize, Decl> {
     let mut module = None;
     let mut block = None;
     let mut block_type = "";
+    let mut function_parameters = false;
     for (i, token) in tokens.iter().enumerate().skip(first) {
         let prev = word(i - 1);
         let prior = word(i.wrapping_sub(2));
         let next = word(i + 1);
         match token.text {
+            "]" => function_parameters = false,
             "{" => {
                 if depth == 1 && prior == "sync" {
                     block = Some(i - 1);
@@ -171,7 +174,11 @@ fn declarations(text: &str, tokens: &[Token<'_>]) -> BTreeMap<usize, Decl> {
             "source" | "sink" if depth == 0 && next == ":" => (Endpoint, 8),
             "for" if depth >= 1 && next == "in" => (Loop, 14),
             "array" if depth == 1 && next == "[" => (Type, 18),
-            "fn" if depth == 1 && next == "(" => {
+            "[" | "," if function_parameters && next == ":" && word(i + 2) == "type" => {
+                (FunctionParam, 26)
+            }
+            "fn" if depth == 1 && matches!(next, "(" | "[") => {
+                function_parameters = next == "[";
                 enters = true;
                 (if prior == "const" { ConstFn } else { Function }, 12)
             }
