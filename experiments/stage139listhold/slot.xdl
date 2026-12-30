@@ -1,0 +1,8 @@
+module slot[W: pos=1](in clk: clock, in rst: bit, in load: bit,
+                       in sample: uint[W], out q: uint[W]) {
+    sync rising(clk) reset high(rst) {
+        reg value: uint[W] = 0
+        next value = load ? sample : value
+        drive q = value
+    }
+}

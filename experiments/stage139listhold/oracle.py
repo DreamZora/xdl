@@ -33,11 +33,16 @@ def loom(w):
     return inputs, outputs, rows
 
 
-def display():
+def display(mode):
     # Two independent panels use the same raw connector. First expected outputs
     # consume every possible 12-bit input, not a derived XDL layout.
-    low_to_high = (8, 10, 11, 2, 3, 6)
-    return (dict(wire=12), dict(lamps=6),
-            [dict(inputs=dict(wire=x),
+    low_to_high = {
+        "start": (1, 2, 4, 7, 9, 11),
+        "answer": (8, 10, 11, 2, 3, 6),
+        "moved": (7, 9, 10, 1, 2, 5),
+        "mask": (9, 10, 11, 3, 4, 6),
+    }[mode]
+    return (dict(ribbon=12), dict(lamps=6),
+            [dict(inputs=dict(ribbon=x),
                   expect=dict(lamps=sum(((x >> p) & 1) << i for i, p in enumerate(low_to_high))))
              for x in range(4096)])
