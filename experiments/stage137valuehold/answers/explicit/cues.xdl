@@ -1,0 +1,16 @@
+module cues(in clk:clock, in rst:bit, in erase:bit, in freeze:bit,
+            in left:bit, in right:bit, in word_in:uint[7],
+            out enabled:bit, out length:uint[3], out loud:bit, out backup:uint[7]) {
+    struct Cue { on:bit, duration:uint[3], gain:sint[3] }
+    array Bank[2]:Cue
+    sync rising(clk) reset high(rst) {
+        reg saved:Bank=Bank(0)
+        let cue=Cue(on=bit_at(word_in,6),duration=slice(word_in,5,3),gain=as_sint(slice(word_in,2,0)))
+        let updated=array_of(Bank, left ? cue : saved[0], right ? cue : saved[1])
+        next saved=erase ? Bank(0) : (freeze ? saved : updated)
+        drive enabled=saved[0].on
+        drive length=saved[0].duration
+        drive loud=saved[0].gain > 0
+        drive backup=pack(saved[1])
+    }
+}

@@ -1,0 +1,14 @@
+module badge(in clk:clock, in rst:bit, in cancel:bit, in lock:bit,
+             in claim:bit, in word_in:uint[5],
+             out active:bit, out tier:uint[2], out late:bit, out raw:uint[5]) {
+    struct Badge { valid:bit, rank:uint[2], offset:sint[2] }
+    sync rising(clk) reset high(rst) {
+        reg slot:Badge=Badge.zero
+        let incoming=unpack(Badge, word_in)
+        next slot=cancel ? Badge.zero : (lock ? slot : (claim ? incoming : slot))
+        drive active=slot.valid
+        drive tier=slot.rank
+        drive late=slot.offset < 0
+        drive raw=pack(slot)
+    }
+}
