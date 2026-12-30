@@ -23,3 +23,15 @@ work=$(mktemp -d)
 ```
 
 [异步队列](queue/README.md)还比较同值和异值的两次交付。完整隔离复测用 `python3 -m experiments.stage152 "$x"`，静态版加 `--static-orc`。宿主需要 Linux、Python 3.10+、bubblewrap 和 ldd，隔离区只有对应程序、必要运行库和文件输入。即使使用静态 ORC 程序，有限穷举也使用事件解释器。检查器逐项核对输入假设、未定义位、计数、首差和修复，另验同址零掩码、碰撞、超时、未触发、不可达和参数冲突。
+
+## 用测试台反例和生成的存储结构联验
+
+包含第 146、149 和 152 阶段的同一个原生程序可运行：
+
+```sh
+python3 -m experiments.stage152.combined "$x"
+```
+
+[联验](combined.py)把 `bench --shrink` 缩减的四拍先展开为低电平、再上升沿，共八个事件。在 A 的受理沿改变负载和时延，检查回执前先完成的是哪一项。B 的负载固定为 34，反馈票号仍为 34。另按同一份合同生成并行和分银行两种表，用[两个分银行地址](interleave.json)比较授权及最终读取，最后故意令两个低高字节掩码不重叠的请求寻址到同一行，核对授权差别。
+
+不运行宿主脚本时，可直接给两份生成的表使用 `xdl verify parallel/capture.xdl --equiv banked/capture.xdl --calendar experiments/stage152/interleave.json`。两份 `memory generate` 输入均取 `experiments/stage149/device/capture.toml`，把 `depth` 改为 2，分别追加 `policy = "parallel"`、`policy = "banked"`。在全部六个事件中，非复位写入沿是第 4 个事件。只把第 3 个事件的 `wa` 改为 `[2, 0]` 会在写入前出现授权反例。

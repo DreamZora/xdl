@@ -1,0 +1,12 @@
+{
+  "format": "xdl-calendar-v1",
+  "first": 2,
+  "events": [
+    {"inputs":{"rst":1,"re":0,"we":0,"wa":0,"data":0,"mask":0,"ra":0,"clk":0}},
+    {"inputs":{"rst":1,"re":0,"we":0,"wa":0,"data":0,"mask":0,"ra":0,"clk":1},"expect":{"q":0}},
+    {"inputs":{"rst":0,"re":0,"we":3,"wa":2,"data":0,"mask":9,"ra":0,"clk":0},"expect":{"grant":3}},
+    {"inputs":{"rst":0,"re":0,"we":3,"wa":2,"data":[305419896,2882343476],"mask":9,"ra":0,"clk":1}},
+    {"inputs":{"rst":0,"re":3,"we":0,"wa":0,"data":0,"mask":0,"ra":12,"clk":0}},
+    {"inputs":{"rst":0,"re":3,"we":0,"wa":0,"data":0,"mask":0,"ra":12,"clk":1}}
+  ]
+}
