@@ -45,17 +45,17 @@ pub(super) fn diagnostic(e: xdl::Error) -> String {
     )
 }
 
-fn version(group: &Group, tracked: &Disk) -> String {
+pub(super) fn version(group: &Group, tracked: &Disk) -> String {
     // Bind the checkout, the selected logical names, even absent alternative
     // candidates, and the *effective* source texts (including open buffers).
     let hashes: BTreeMap<_, _> = tracked
         .iter()
         .map(|(path, bytes)| {
-            let text = group
-                .sources
-                .get(path)
-                .map(|s| s.as_bytes())
-                .or(bytes.as_deref());
+            let text = if group.members.contains(path) {
+                Some(group.text(path).as_bytes())
+            } else {
+                bytes.as_deref()
+            };
             (path, text.map(digest))
         })
         .collect();
