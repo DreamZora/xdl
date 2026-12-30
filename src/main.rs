@@ -62,6 +62,8 @@ Only version and top are required. Use events instead of sim for explicit clock 
 edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved XDL text and cannot be used with capture.
+Use review={\"plan\":\"review.json\"} for a resident assist snapshot. To preview edits
+send its snapshot token as review.baseline along with absolute-path overlays.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
 --replay-bundle reads a saved bundle object without the project. --verify-files also
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.

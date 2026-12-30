@@ -4,7 +4,7 @@ type Handler = fn(std::iter::Skip<std::env::Args>) -> Result<ExitCode, String>;
 
 pub(crate) use crate::session::v1::digest;
 
-mod assist;
+pub(crate) mod assist;
 mod bench;
 mod bind;
 mod clock_model;
