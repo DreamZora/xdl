@@ -23,6 +23,8 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **按能力核对四轮证据。** 冻结前逐项登记保留题与判据，标明该项必须实际使用的语义、组件及失败条件。验收时对照实际源码和调用，不能用同一阶段另一项能力的通过结果补齐，也不能将冻结后才追加的题倒算为原轮次。漏项要为新候选预登记全新独立题，记录原失败。正式收录必须有可追溯的四轮证据；没有外部条件就注明影响和恢复条件。
 
+**用正确交付衡量 AI 修改效率。** 出题前用指定构建跑通示例和允许修改区内的参考解。按[配对协议](docs/roadmap.md#如何判断-ai-修改更有效)固定公开检查和预算，保存首稿、补读及独立验收结果。把工具等待和首次正确交付分开；失败与超时计入分母。已知错稿按漏掉的具体故障复核，不能只比较检出总数。
+
 **XDL 的全部用户功能都必须支持脱离 Python 独立运行。** 每项功能必须有单个 `xdl` 的原生入口，覆盖编译与仿真、工程与库管理、生成、验证、差异、调试、编辑器服务、IP 接入和器件分析。不得调用 Python、`xdl_tools`、打包的解释器或脚本代理来补足功能。输入和[外部依赖](docs/architecture.md#外部依赖与构建工具)显式传入，不强制特定构建工具或包管理器。确需外部综合、物理实现、求解或混合语言仿真时，由用户显式选择独立工具，原生驱动须能在无 Python 环境完成该路径。
 
 **用实际功能验收独立性。** 新功能交付前、变更运行依赖或发布时，在不含 Python、`xdl_tools` 和仓库的隔离环境中执行实际命令，核对产物、诊断、失败与恢复。不能只检查 `--help` 或动态依赖。未迁移的[旧工具](docs/python-independence.md)按缺口追踪，原生替代通过前保留旧入口；不得将仅有 Python 实现的能力标为已独立。开发机可用 Python 编排试验、生成测试输入或作独立参考，不得要求用户先用它预处理工程或产生必需工件。[静态 ORC](docs/stage-7d3.md#静态单文件构建)另用 `python3 -m experiments.iteration.standalone "$jit" --static-orc` 从宿主机核对隔离程序。
@@ -56,7 +58,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-开发版已完成[第 156 阶段联验](docs/stage-156.md)。查[逐项交付和边界](docs/roadmap.md#第-144-至-156-阶段)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建验收包](experiments/stage136delivery/README.md)，用解包后的 `kit/xdl` 和库根[分组复测](experiments/through156/README.md#用两套解包程序复测)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
+开发版已完成[第 156 阶段联验](docs/stage-156.md)。后续按[第 157～165 阶段计划](docs/roadmap.md#第-157-至-165-阶段)推进。查[逐项交付和边界](docs/roadmap.md#第-144-至-156-阶段)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建验收包](experiments/stage136delivery/README.md)，用解包后的 `kit/xdl` 和库根[分组复测](experiments/through156/README.md#用两套解包程序复测)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 
 - **类型与布局。** [数值泛型函数](docs/stage-145.md)由输入唯一推导类型，歧义按名消解；[模块载荷](docs/stage-131-types.md)仍显式传入。静态坐标用 [`array_collect`](docs/stage-144-public.md)，局部更新用 [`array_set`](docs/stage-130.md)。改[写入合并](docs/stage-144-ir.md)须核对同址优先级、探针、接线和未知位。运行 `cargo test --locked --test generic_functions --test numeric_functions --test array_collect --test array_fusion --test array_updates --test signed_words`。
 - **接口与存储。** [`wiring check`](docs/stage-150.md) 核对同型端点与流合同，`plan` 比较、`emit` 显式生成。`connect` 按[实际端点时钟域](docs/stage-140-connect.md)检查。[存储选择](docs/stage-149.md)须同时检查 [RAM 推断](docs/stage-148-ram-mapping.md)和真实写入。运行 `cargo test --locked --test wiring_cli --test wiring_stream --test memory_generate --test memory_select --test memory_layouts --test memory_contract --test storage_ports`。独立时钟的物理碰撞窗口不能从同刻事件推断。
