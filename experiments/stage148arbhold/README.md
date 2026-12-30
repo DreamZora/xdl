@@ -14,7 +14,7 @@ x=target/release/xdl
 
 ## 三、五路复测
 
-从仓库根执行。宿主需要 Python 3.10+、Icarus Verilog、vvp、Yosys；引擎只读取工程和向量。加 `--jit` 要求传入支持 LLVM ORC 的程序，`--simulation-only` 跳过外部硬件工具。
+从仓库根执行。宿主需要 Python 3.10+、Icarus Verilog、vvp、Yosys；引擎只读取工程和向量。加 `--jit` 要求传入支持 LLVM ORC 的程序，`--simulation-only` 跳过外部硬件工具。静态程序加 `--static-orc` 代替 `--jit`，另需 Linux 与 bubblewrap，检验隔离运行、漏库拒绝及修复复用。
 
 ```sh
 python3 -B -m experiments.stage148arbhold "$x"

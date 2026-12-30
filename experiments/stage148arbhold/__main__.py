@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from experiments.iteration.standalone import isolated_run
 from experiments.stage7a.runner import invoke, success
 from experiments.stage8c import bench, hardware
 from experiments.stage8c.simulation import trace
@@ -58,6 +59,30 @@ def physical(work, cmd, design, events, fault=None):
         hardware.replay(work, design, events, fmt, fault)
         costs[fmt] = logic(json.loads((work / 'mapped.json').read_text())['modules']['packing'])
     return costs
+
+
+def isolated(exe, source, lib, public):
+    # Only source, the chosen library and inputs are mounted in the guest.
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / 'packing.xdl').write_text(source)
+        (work / 'public.jsonl').write_text(lines(public))
+        copytree(lib, work / 'lib')
+        run = isolated_run(work, exe, runtime=())
+        req = dict(version=1, top='packing.xdl', events='public.jsonl',
+                   library_roots=['lib'], engine='orc')
+        sequence = [req, dict(req, library_roots=[]), req]
+        request = ''.join(json.dumps(item) + '\n' for item in sequence).encode()
+        result = run('--session-v1', data=request, status=1)
+        cold, missing, recovered = map(json.loads, result.splitlines())
+        expected = [dict(event=i, after=pins) for i, (_, pins) in enumerate(public, 1)]
+        expected.append(dict(checked=len(public), engine='orc', events=len(public), status='ok'))
+        if (not cold['ok'] or cold['plan_reused'] or cold['trace'] != expected
+                or missing['ok'] or missing['diagnostic']['code'] != 'E_IMPORT'
+                or 'trace' in missing or 'artifacts' in missing
+                or not recovered['ok'] or not recovered['plan_reused']
+                or recovered['trace'] != expected):
+            raise ValueError('cold build, missing library or recovery did not match')
 
 
 def expose_receipt_latency(work, exe, key):
@@ -122,6 +147,9 @@ def check(exe, n, work, args, arm, changed):
             raise ValueError('public trace changed')
         if changed:
             verify(work, cmd, design, public, jit=args.jit)
+            if arm == 'library' and args.static_orc:
+                isolated(exe, source, lib, public)
+                result['isolated'] = 'cold, E_IMPORT, replayed'
         else:
             result['counterexamples'] = {}
             if arm == 'library':
@@ -147,7 +175,9 @@ if __name__ == '__main__':
     roots.add_argument('--trial-root', type=Path, default=HERE.parent / 'stage148arb/lib')
     parser.add_argument('--simulation-only', action='store_true')
     parser.add_argument('--jit', action='store_true')
+    parser.add_argument('--static-orc', action='store_true')
     args = parser.parse_args()
+    args.jit = args.jit or args.static_orc
     for changed in (False, True):
         for n in (3, 5):
             for arm in ('plain', 'library'):
