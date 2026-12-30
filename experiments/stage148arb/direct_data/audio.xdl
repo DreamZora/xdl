@@ -1,0 +1,33 @@
+import trial.arb
+
+// A complete sample frame needs one offset per channel.
+// Alarms may be serviced in any order, but a stalled report cannot be preempted.
+module audio[N: pos = 3, W: pos = 5, const K = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit, in channel_id: uint[K],
+    in valid: bit, in sample: sint[W], in take: bit,
+    in alarms: uint[N], in levels: Lanes, in read_alarm: bit,
+    out ready: bit, out miss: bit, out present: bit, out frame: Lanes,
+    out ack: uint[N], out winner: uint[N], out alarm: bit, out level: sint[W]
+) {
+    array Lanes[N]: sint[W]
+    sync rising(clk) reset high(rst) {
+        inst select = arb.route[T = sint[W], N = N](
+            index = channel_id, src.valid = valid, src.data = sample,
+            dst.ready = assemble.src.ready)
+        // Only selected lanes write. Feed the same sample to every D input,
+        // bypassing the zeroing mux on unused route outputs.
+        inst assemble = arb.join_many[T = sint[W], N = N](
+            clk = clk, rst = rst, dst.ready = take, src.valid = select.dst.valid,
+            src.data = Lanes(repeat(as_uint(sample), N)))
+        inst report = arb.arbitrate[T = sint[W], N = N](
+            clk = clk, rst = rst, src.data = levels, src.valid = alarms, dst.ready = read_alarm)
+        drive ready = select.src.ready
+        drive miss = select.miss
+        drive present = assemble.dst.valid
+        drive frame = assemble.dst.data
+        drive ack = report.src.ready
+        drive winner = report.grant
+        drive alarm = report.dst.valid
+        drive level = report.dst.data
+    }
+}

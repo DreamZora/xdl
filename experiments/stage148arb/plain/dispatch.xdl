@@ -1,0 +1,53 @@
+module dispatch[N: pos = 3, W: pos = 5, const K = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit,
+    in requests: uint[N], in jobs: Lanes, in room: uint[N],
+    in acks: uint[N], in receipts: Lanes, in audit: bit,
+    out accepted: uint[N], out grant: uint[N],
+    out offers: uint[N], out commands: Lanes, out miss: bit,
+    out can_ack: uint[N], out complete: bit, out bundle: Lanes
+) {
+    struct Job { station: uint[K], tag: uint[W] }
+    array Lanes[N]: Job
+    sync rising(clk) reset high(rst) {
+        reg priority_mask: uint[N] = 0
+        reg saved: Lanes = Lanes.zero
+        reg full: uint[N] = 0
+        let zeros: uint[N] = 0
+        let unit: uint[N] = 1
+        let all_lanes: uint[N] = zeros -% 1
+        let preferred = requests & priority_mask
+        let available = (preferred != 0) ? preferred : requests
+        let chosen = available & (zeros -% available)
+        let selected[0] = Job.zero
+        for i in N {
+            let selected[i + 1] = bit_at(chosen, i) ? jobs[i] : selected[i]
+        }
+        let job = selected[N]
+        let targets = (requests != 0) ? shl(unit, job.station) : zeros
+        let issue = (targets & room) != 0
+        let pending = zeros -% chosen
+        let group_valid = full == all_lanes
+        let pop = group_valid & audit
+        let ready = (full ^ all_lanes) | repeat(pop, N)
+        let push = ready & acks
+        let send_data[0] = Lanes.zero
+        let replies[0] = saved
+        for i in N {
+            let delivery[i] = bit_at(targets, i) ? job : Job.zero
+            let send_data[i + 1] = array_set(send_data[i], i, delivery[i])
+            let updated[i] = bit_at(push, i) ? receipts[i] : saved[i]
+            let replies[i + 1] = array_set(replies[i], i, updated[i])
+        }
+        next priority_mask = (requests != 0) ? (issue ? shl(pending, 1) : pending) : priority_mask
+        next full = pop ? push : full | push
+        next saved = replies[N]
+        drive accepted = issue ? chosen : zeros
+        drive grant = chosen
+        drive offers = targets
+        drive commands = send_data[N]
+        drive miss = (requests != 0) & (targets == 0)
+        drive can_ack = ready
+        drive complete = group_valid
+        drive bundle = group_valid ? saved : Lanes.zero
+    }
+}

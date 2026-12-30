@@ -1,0 +1,31 @@
+import trial.arb
+
+// Requests share an issue port. Replies from the stations retire as a group.
+module dispatch[N: pos = 3, W: pos = 5, const K = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit,
+    in requests: uint[N], in jobs: Lanes, in room: uint[N],
+    in acks: uint[N], in receipts: Lanes, in audit: bit,
+    out accepted: uint[N], out grant: uint[N],
+    out offers: uint[N], out commands: Lanes, out miss: bit,
+    out can_ack: uint[N], out complete: bit, out bundle: Lanes
+) {
+    struct Job { station: uint[K], tag: uint[W] }
+    array Lanes[N]: Job
+    sync rising(clk) reset high(rst) {
+        inst issue = arb.arbitrate[T = Job, N = N](
+            clk = clk, rst = rst, src.data = jobs, src.valid = requests)
+        inst send_to = arb.route[T = Job, N = N](
+            index = issue.dst.data.station, dst.ready = room)
+        connect issue.dst -> send_to.src
+        inst collect = arb.join_many[T = Job, N = N](
+            clk = clk, rst = rst, src.data = receipts, src.valid = acks, dst.ready = audit)
+        drive accepted = issue.src.ready
+        drive grant = issue.grant
+        drive offers = send_to.dst.valid
+        drive commands = send_to.dst.data
+        drive miss = send_to.miss
+        drive can_ack = collect.src.ready
+        drive complete = collect.dst.valid
+        drive bundle = collect.dst.data
+    }
+}

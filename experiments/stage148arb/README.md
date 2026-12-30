@@ -8,3 +8,31 @@
 - `route`：按目的索引送至一路，未选数据为零；无效输入不应发往任一端。有效而地址越界须报告 miss 并阻止接受。
 - `join_many`：每路一个独立槽，满组后才可交付，输出按路编号排列。整体交付时可以只替换一部分槽，不得重用旧项。
 - 派工电路仲裁带目标号的请求并分发给相应工位，确认独立成组交付。另一电路按通道分发补码采样并组成一帧，独立告警流共用一个读口。小档用 1、3、5 路，覆盖非整字、持续反压、同时竞争、满槽换入和复位取消；用故意错路、错源和取消失败检查独立预期的检出能力。
+
+## 先看第 3 拍的选择
+
+从仓库根运行，`x` 指向普通版程序。三路派工中，工位暂时都不可用。第 2 拍只有第 2 路申请，第 3 拍三路都到，授权仍为 4；第 4 拍下游就绪，沿前第 2 路成功交付，沿后才轮到第 0 路。
+
+```sh
+x=target/release/xdl
+d=experiments/stage148arb
+"$x" "$d/dispatch.xdl" --library-root "$d/lib" --sim "$d/short.jsonl"
+"$x" "$d/audio.xdl" --library-root "$d/lib" -P N=5 -P W=9 --emit sv
+```
+
+- [派工](dispatch.xdl)的 `Job` 由高位工位号和低位标签组成，工位号越界会阻塞那个已选择的请求。回复与派工独立；本例按各路确认的先后次序配组，不按标签匹配。
+- [采样](audio.xdl)用组合分路连接成组缓存。发送方每帧恰好给每个通道送一项，顺序不限。先后发送两个同通道样本而中途不补齐其余通道，第二项可能永远等不到空间。另有[直送数据](direct_data/audio.xdl)对照，保留路由组件的握手和索引检查，但绕过无效通道的清零逻辑。
+- [逐项派工](plain/dispatch.xdl)与[逐项采样](plain/audio.xdl)不依赖库。三种组件的公开源码见[试用索引](lib/trial/arb.xdl)。将导入替换为 `import std.stream as arb`、库根指向含三项组件的 `stdlib` 即可检查收录版本。
+
+## 独立验收
+
+从仓库根执行。宿主需要 Linux x86-64、Python 3.10+ 标准库和 bubblewrap，硬件复测还需 Yosys、Icarus 和 vvp。`jit` 指向[静态 LLVM ORC 程序](../../docs/stage-7d3.md#静态单文件构建)。
+
+```sh
+python3 -m experiments.stage148arb "$x"
+python3 -m experiments.stage148arb "$jit" --static-orc
+```
+
+默认用试用根。另加 `--library-root stdlib` 时，在临时工作区改成正式导入再做同样核对。普通版加 `--simulation-only` 保留解释、四种产物生成、冷热一致性、隔离执行、首错与恢复，省略外部综合和回放。`--static-orc` 单独验证两种引擎的隔离交付，不替代外部工具检查。
+
+[独立模型](oracle.py)按服务顺序和每路队列给出沿前与沿后预期，复位沿上所有在途项记为取消。每次输出含配置、有效交付次数、取消和在持续请求期间被跳过的最多交付数。组输出的账目为 `accepted_items = N × bundles + cancelled`。默认配置对三件组件分别注错，复用 [四种产物的测试台](../stage140math/__main__.py) 检查综合前后的首个差异。见[结果与成本](../../docs/stage-148-arb.md)。

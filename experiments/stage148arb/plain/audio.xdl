@@ -1,0 +1,44 @@
+module audio[N: pos = 3, W: pos = 5, const K = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit, in channel_id: uint[K],
+    in valid: bit, in sample: sint[W], in take: bit,
+    in alarms: uint[N], in levels: Lanes, in read_alarm: bit,
+    out ready: bit, out miss: bit, out present: bit, out frame: Lanes,
+    out ack: uint[N], out winner: uint[N], out alarm: bit, out level: sint[W]
+) {
+    array Lanes[N]: sint[W]
+    sync rising(clk) reset high(rst) {
+        reg priority_mask: uint[N] = 0
+        reg saved: Lanes = Lanes.zero
+        reg full: uint[N] = 0
+        let zeros: uint[N] = 0
+        let unit: uint[N] = 1
+        let all_lanes: uint[N] = zeros -% 1
+        let preferred = alarms & priority_mask
+        let available = (preferred != 0) ? preferred : alarms
+        let chosen = available & (zeros -% available)
+        let pending = zeros -% chosen
+        let targets = valid ? shl(unit, channel_id) : zeros
+        let group_valid = full == all_lanes
+        let pop = group_valid & take
+        let spaces = (full ^ all_lanes) | repeat(pop, N)
+        let push = spaces & targets
+        let samples[0] = saved
+        let selected[0]: sint[W] = 0
+        for i in N {
+            let updated[i] = bit_at(push, i) ? sample : saved[i]
+            let samples[i + 1] = array_set(samples[i], i, updated[i])
+            let selected[i + 1] = bit_at(chosen, i) ? levels[i] : selected[i]
+        }
+        next priority_mask = (alarms != 0) ? (read_alarm ? shl(pending, 1) : pending) : priority_mask
+        next full = pop ? push : full | push
+        next saved = samples[N]
+        drive ready = push != 0
+        drive miss = valid & (targets == 0)
+        drive present = group_valid
+        drive frame = group_valid ? saved : Lanes.zero
+        drive ack = read_alarm ? chosen : zeros
+        drive winner = chosen
+        drive alarm = alarms != 0
+        drive level = selected[N]
+    }
+}
