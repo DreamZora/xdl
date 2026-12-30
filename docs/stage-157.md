@@ -32,8 +32,11 @@ JSONL
 | `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
 | `xdl explain unpack` | 查 `pack` 也可。用 `unpack(Header, raw)` 解记录，用 `Pair(raw)` 构造数组；`pack(value)` 把两者还原为位串 |
 | `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
-| `xdl explain E_TYPE` | 区分位宽和有符号性 |
+| `xdl explain E_TYPE` | 区分位宽和有符号性。查 `sint` 或 `signed` 也能找到同一份四位补码比较电路 |
+| `xdl explain E_NAME` | `low` 和 `high` 是保留字。例子改用 `lo`、`hi` 互换一个字节的两个半字节。也可以查 `reserved`、`keyword`、`keywords`、`low` 或 `high` |
 | `xdl explain E_DIV` | 编译期整除与向上、向下取整；按字节计数不会产生硬件除法器 |
+
+遇到 `E_NAME` 先看具体诊断。若报 `reserved word`，同时改声明和引用；改端口名时还要改调用方。直接运行 [`xdl explain E_NAME` 的示例](../src/commands/explain/swap_halves.xdl)，输入 171（0xAB）得到 186（0xBA）。若报未知局部值，则先查拼写、作用域和声明位置，不要一律改名。
 
 [记录与数组对照](../src/commands/explain/layout.xdl)把四位的 13（二进制 1101）分成两个两位值。记录首字段在高位，值为 3；数组第 0 项在低位，值为 1。两种值打包后都等于 13。不能用 `unpack` 把数组当成记录。
 
