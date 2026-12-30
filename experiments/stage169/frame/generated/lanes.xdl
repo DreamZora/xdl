@@ -1,0 +1,45 @@
+import std.stream as lib_0
+import trial.packet as lib_1
+
+module frame_path(
+    in clk: clock, in rst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx, out grant: uint[2] @tx,
+    source dst: Link @tx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+    sync tx {
+        // #/chain/steps/0: std.stream.cut
+        inst spill_0 = lib_0.cut[T = uint[9], MODE = 2](
+            clk = clk,
+            rst = rst,
+            src.data = cat(bit_at(last, 0), src.data[0]),
+            src.valid = bit_at(src.valid, 0),
+            dst.ready = bit_at(pick.src.ready, 0)
+        )
+        // #/chain/steps/0: std.stream.cut
+        inst spill_1 = lib_0.cut[T = uint[9], MODE = 2](
+            clk = clk,
+            rst = rst,
+            src.data = cat(bit_at(last, 1), src.data[1]),
+            src.valid = bit_at(src.valid, 1),
+            dst.ready = bit_at(pick.src.ready, 1)
+        )
+        let lane_words = Lanes(cat(slice(spill_1.dst.data, 7, 0), slice(spill_0.dst.data, 7, 0)))
+        // #/chain/steps/1: trial.packet.group_arbiter
+        inst pick = lib_1.group_arbiter[T = uint[8], N = 2](
+            clk = clk,
+            rst = rst,
+            last = cat(bit_at(spill_1.dst.data, 8), bit_at(spill_0.dst.data, 8)),
+            src.data = lane_words,
+            src.valid = cat(spill_1.dst.valid, spill_0.dst.valid),
+            dst.ready = dst.ready
+        )
+        drive src.ready = cat(spill_1.src.ready, spill_0.src.ready)
+        drive grant = pick.grant
+        drive dst.data = cat(pick.final_item, pick.dst.data)
+        drive dst.valid = pick.dst.valid
+    }
+}

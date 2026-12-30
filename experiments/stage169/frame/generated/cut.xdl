@@ -1,0 +1,45 @@
+import trial.packet as lib_0
+import std.stream as lib_1
+
+module frame_path(
+    in clk: clock, in rst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx, out grant: uint[2] @tx,
+    source dst: Link @tx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+    sync tx {
+        // #/chain/steps/0: trial.packet.group_arbiter
+        inst pick = lib_0.group_arbiter[T = uint[8], N = 2](
+            clk = clk,
+            rst = rst,
+            last = last,
+            src.data = src.data,
+            src.valid = src.valid,
+            dst.ready = spill.src.ready
+        )
+        // #/chain/steps/1: std.stream.cut
+        inst spill = lib_1.cut[T = uint[9], MODE = 2](
+            clk = clk,
+            rst = rst,
+            src.data = cat(pick.final_item, pick.dst.data),
+            src.valid = pick.dst.valid,
+            dst.ready = store.src.ready
+        )
+        // #/chain/steps/2: std.stream.pipeline
+        inst store = lib_1.pipeline[T = uint[9], N = 2](
+            clk = clk,
+            rst = rst,
+            stop = 0,
+            src.data = spill.dst.data,
+            src.valid = spill.dst.valid,
+            dst.ready = dst.ready
+        )
+        drive src.ready = pick.src.ready
+        drive grant = pick.grant
+        drive dst.data = store.dst.data
+        drive dst.valid = store.dst.valid
+    }
+}
