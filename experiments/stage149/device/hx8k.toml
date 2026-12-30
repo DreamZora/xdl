@@ -1,0 +1,13 @@
+version = 2
+target = "ice40-hx8k-ct256"
+synth = "synth_ice40"
+options = ["-device", "hx"]
+
+[capabilities.ram]
+options = ["-nocarry"]
+cell = "SB_RAM40_4K"
+output = "RDATA"
+modes = ["read_old"]
+shapes = [[16, 128]]
+bank_suffix = ".0.0"
+parameters = { READ_MODE = 0, WRITE_MODE = 0 }
