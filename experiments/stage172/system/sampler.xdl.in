@@ -1,0 +1,48 @@
+#param OWNER
+#param ADDR
+#require OWNER <= 1
+#require ADDR <= 255
+#require ADDR % 4 == 0
+import io.handoff
+
+module sampler(
+    in clk: clock, in sense_clk: clock, in rst: reset, in sense_rst: reset,
+    in req: bit @host, in who: bit @host, in addr: uint[8] @host, in tag: uint[7] @host,
+    in temp: uint[16] @probe, in volts: uint[16] @probe, in take: bit @host,
+    out ready: bit @host, out denied: bit @host,
+    out capture: bit @probe, out grant: uint[2] @probe, out sent: uint[2] @probe,
+    out active: bit @host, out tail: bit @host, out payload: uint[8] @host
+) {
+    array Lanes[2]: uint[8]
+    domain host = rising(clk) reset sync high(rst)
+    domain probe = rising(sense_clk) reset sync high(sense_rst)
+    sync host {
+        let allowed = (who == ${OWNER}) & (addr == ${ADDR})
+        inst commands = handoff.mailbox[W = 7](
+            clk_src = clk, rst_src = rst, clk_dst = sense_clk, rst_dst = sense_rst,
+            src.valid = req & allowed, src.data = tag, dst.ready = !heat.busy & !power.busy)
+        drive ready = !allowed | commands.src.ready
+        drive denied = req & !allowed
+        drive active = path.dst.valid
+        drive tail = bit_at(path.dst.data, 8)
+        drive payload = slice(path.dst.data, 7, 0)
+    }
+    sync probe {
+        let fire = commands.dst.valid & !heat.busy & !power.busy
+        let channel_a: bit = 0
+        let channel_b: bit = 1
+        inst heat = burst(clk = sense_clk, rst = sense_rst, load = fire,
+            header = cat(channel_a, commands.dst.data), reading = temp,
+            advance = bit_at(path.src.ready, 0))
+        inst power = burst(clk = sense_clk, rst = sense_rst, load = fire,
+            header = cat(channel_b, commands.dst.data), reading = volts,
+            advance = bit_at(path.src.ready, 1))
+        inst path = replies(
+            sense_clk = sense_clk, sense_rst = sense_rst, clk = clk, rst = rst,
+            src.valid = cat(power.busy, heat.busy), src.data = Lanes(cat(power.data, heat.data)),
+            last = cat(power.last, heat.last), dst.ready = take)
+        drive capture = fire
+        drive grant = path.grant
+        drive sent = path.src.ready
+    }
+}

@@ -1,0 +1,36 @@
+import io.handoff
+
+module replies(
+    in sense_clk: clock, in clk: clock, in sense_rst: reset, in rst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx, out grant: uint[2] @tx,
+    source dst: Link @rx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(sense_clk) reset sync high(sense_rst)
+    domain rx = rising(clk) reset sync high(rst)
+    sync tx {
+        reg prefer_b: bit = 0
+        reg locked: bit = 0
+        let a = bit_at(src.valid, 0)
+        let b = bit_at(src.valid, 1)
+        let use_b = locked ? prefer_b : (b & (!a | prefer_b))
+        let chosen = use_b ? b : a
+        let mask = cat(chosen & use_b, chosen & !use_b)
+        let tail = use_b ? bit_at(last, 1) : bit_at(last, 0)
+        let word = use_b ? src.data[1] : src.data[0]
+        inst response = handoff.mailbox[W = 9](
+            clk_src = sense_clk, rst_src = sense_rst, clk_dst = clk, rst_dst = rst,
+            src.data = cat(tail, word), src.valid = chosen, dst.ready = dst.ready)
+        let done = chosen & tail & response.src.ready
+        next prefer_b = chosen ? (use_b ^ done) : prefer_b
+        next locked = chosen ? !done : locked
+        drive grant = mask
+        drive src.ready = response.src.ready ? mask : 0
+    }
+    sync rx {
+        drive dst.data = response.dst.data
+        drive dst.valid = response.dst.valid
+    }
+}

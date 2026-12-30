@@ -1,0 +1,7 @@
+{
+  "top": "sampler",
+  "checks": {
+    "sampler.heat.reading": ["input", 16, ["origin", "temp"]],
+    "sampler.power.reading": ["input", 16, ["origin", "volts"]]
+  }
+}
