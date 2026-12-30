@@ -1,0 +1,5 @@
+{"inputs":{"rst":1,"update":1,"raised":3,"spare":3,"keep":7},"expect":{"flags":0,"monitor":3}}
+{"inputs":{"rst":0,"update":1,"raised":1,"spare":1,"keep":7},"before":{"flags":0,"monitor":1},"expect":{"flags":1,"monitor":1}}
+{"inputs":{"rst":0,"update":1,"raised":2,"spare":2,"keep":7},"before":{"flags":1,"monitor":2},"expect":{"flags":3,"monitor":2}}
+{"inputs":{"rst":0,"update":0,"raised":0,"spare":0,"keep":0},"before":{"flags":3,"monitor":0},"expect":{"flags":3,"monitor":0}}
+{"inputs":{"rst":0,"update":1,"raised":0,"spare":0,"keep":0},"before":{"flags":3,"monitor":0},"expect":{"flags":0,"monitor":0}}

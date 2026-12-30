@@ -1,0 +1,11 @@
+module flag_bank[W: pos = 3](
+    in clk: clock, in rst: bit, in en: bit,
+    in incoming: uint[W], in mask: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        let updated = (saved & mask) | incoming
+        next saved = en ? updated : saved
+        drive q = saved
+    }
+}
