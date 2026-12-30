@@ -1,0 +1,15 @@
+import std.stream
+
+// fifo2 permits simultaneous replacement at full occupancy.
+module Trial[W: pos = 17, D: pos = 3](
+    in clk: clock, in rst: bit, in vi: bit, in di: uint[W], in ro: bit,
+    out ri: bit, out vo: bit, out dout: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst q = stream.fifo[T = uint[W], D = D](
+            clk = clk, rst = rst, src.data = di, src.valid = vi, dst.ready = ro)
+        drive ri = q.src.ready
+        drive vo = q.dst.valid
+        drive dout = q.dst.data
+    }
+}

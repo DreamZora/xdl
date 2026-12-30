@@ -1,0 +1,14 @@
+import std.stream
+
+// The public arbiter contract observes only the selected lane, not its payload.
+module Trial[N: pos = 2](
+    in clk: clock, in rst: bit, in req: uint[N], in ro: bit,
+    out grant: uint[N]
+) {
+    array Lanes[N]: bit
+    sync rising(clk) reset high(rst) {
+        inst choose = stream.arbitrate[T = bit, N = N](
+            clk = clk, rst = rst, src.data = Lanes.zero, src.valid = req, dst.ready = ro)
+        drive grant = choose.grant
+    }
+}
