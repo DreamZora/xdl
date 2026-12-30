@@ -1,0 +1,220 @@
+{
+  "arbitrate": {
+    "clock_MHz": 211.149,
+    "critical_ns": {
+      "input": 7.832,
+      "internal": 4.736,
+      "output": 8.133
+    },
+    "dense": {
+      "accepted": 56,
+      "at_reset": 2,
+      "bits": {
+        "bank_0_0": 640,
+        "bank_0_1": 640
+      },
+      "bytes": 80,
+      "collision": 18,
+      "cycles": 66,
+      "dual": 0,
+      "duplicate_event": 6,
+      "observations": 131,
+      "reads": 40,
+      "retries": 24,
+      "writes": {
+        "bank_0_0": 56,
+        "bank_0_1": 56
+      }
+    },
+    "mapped": {
+      "SB_DFF": 24,
+      "SB_DFFE": 38,
+      "SB_DFFESR": 3,
+      "SB_DFFSR": 2,
+      "SB_LUT4": 109,
+      "SB_RAM40_4K": 2
+    },
+    "routed": {
+      "ICESTORM_LC": 148,
+      "ICESTORM_RAM": 2,
+      "SB_GB": 3,
+      "SB_IO": 95
+    },
+    "sites": {
+      "bank_0_0": "X8/Y13/ram",
+      "bank_0_1": "X8/Y11/ram"
+    },
+    "sparse": {
+      "accepted": 56,
+      "at_reset": 2,
+      "bits": {
+        "bank_0_0": 640,
+        "bank_0_1": 640
+      },
+      "bytes": 80,
+      "collision": 2,
+      "cycles": 66,
+      "dual": 0,
+      "duplicate_event": 6,
+      "observations": 131,
+      "reads": 40,
+      "retries": 24,
+      "writes": {
+        "bank_0_0": 56,
+        "bank_0_1": 56
+      }
+    }
+  },
+  "banked": {
+    "clock_MHz": 170.794,
+    "critical_ns": {
+      "input": 9.658,
+      "internal": 5.855,
+      "output": 9.503
+    },
+    "dense": {
+      "accepted": 56,
+      "at_reset": 4,
+      "bits": {
+        "bank_0_0": 288,
+        "bank_0_1": 288,
+        "bank_1_0": 352,
+        "bank_1_1": 352
+      },
+      "bytes": 80,
+      "collision": 18,
+      "cycles": 64,
+      "dual": 2,
+      "duplicate_event": 6,
+      "observations": 127,
+      "reads": 40,
+      "retries": 22,
+      "writes": {
+        "bank_0_0": 28,
+        "bank_0_1": 28,
+        "bank_1_0": 28,
+        "bank_1_1": 28
+      }
+    },
+    "mapped": {
+      "SB_DFF": 46,
+      "SB_DFFE": 76,
+      "SB_DFFESR": 3,
+      "SB_DFFSR": 4,
+      "SB_LUT4": 238,
+      "SB_RAM40_4K": 4
+    },
+    "routed": {
+      "ICESTORM_LC": 311,
+      "ICESTORM_RAM": 4,
+      "SB_GB": 5,
+      "SB_IO": 95
+    },
+    "sites": {
+      "bank_0_0": "X8/Y9/ram",
+      "bank_0_1": "X8/Y11/ram",
+      "bank_1_0": "X8/Y5/ram",
+      "bank_1_1": "X8/Y7/ram"
+    },
+    "sparse": {
+      "accepted": 56,
+      "at_reset": 4,
+      "bits": {
+        "bank_0_0": 320,
+        "bank_0_1": 320,
+        "bank_1_0": 320,
+        "bank_1_1": 320
+      },
+      "bytes": 80,
+      "collision": 2,
+      "cycles": 48,
+      "dual": 18,
+      "duplicate_event": 6,
+      "observations": 95,
+      "reads": 40,
+      "retries": 6,
+      "writes": {
+        "bank_0_0": 32,
+        "bank_0_1": 32,
+        "bank_1_0": 24,
+        "bank_1_1": 24
+      }
+    }
+  },
+  "parallel": {
+    "clock_MHz": 109.553,
+    "critical_ns": {
+      "input": 14.309,
+      "internal": 9.128,
+      "output": 9.51
+    },
+    "dense": {
+      "accepted": 56,
+      "at_reset": 4,
+      "bits": {
+        "bank_0_0": 320,
+        "bank_0_1": 320,
+        "bank_1_0": 320,
+        "bank_1_1": 320
+      },
+      "bytes": 80,
+      "collision": 18,
+      "cycles": 78,
+      "dual": 6,
+      "duplicate_event": 6,
+      "observations": 155,
+      "reads": 40,
+      "retries": 36,
+      "writes": {
+        "bank_0_0": 28,
+        "bank_0_1": 28,
+        "bank_1_0": 28,
+        "bank_1_1": 28
+      }
+    },
+    "mapped": {
+      "SB_DFF": 560,
+      "SB_DFFE": 78,
+      "SB_DFFESR": 2,
+      "SB_DFFSR": 4,
+      "SB_LUT4": 2413,
+      "SB_RAM40_4K": 4
+    },
+    "routed": {
+      "ICESTORM_LC": 2535,
+      "ICESTORM_RAM": 4,
+      "SB_GB": 3,
+      "SB_IO": 95
+    },
+    "sites": {
+      "bank_0_0": "X25/Y9/ram",
+      "bank_0_1": "X25/Y7/ram",
+      "bank_1_0": "X25/Y5/ram",
+      "bank_1_1": "X25/Y3/ram"
+    },
+    "sparse": {
+      "accepted": 56,
+      "at_reset": 4,
+      "bits": {
+        "bank_0_0": 320,
+        "bank_0_1": 320,
+        "bank_1_0": 320,
+        "bank_1_1": 320
+      },
+      "bytes": 80,
+      "collision": 2,
+      "cycles": 46,
+      "dual": 22,
+      "duplicate_event": 6,
+      "observations": 91,
+      "reads": 40,
+      "retries": 4,
+      "writes": {
+        "bank_0_0": 28,
+        "bank_0_1": 28,
+        "bank_1_0": 28,
+        "bank_1_1": 28
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+module = "banked_3"
+policy = "banked"
+depth = 3
+read_width = 12
+write_width = 4
+mask_grain = 2
+readers = 2
+writers = 2

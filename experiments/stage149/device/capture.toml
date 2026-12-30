@@ -1,0 +1,7 @@
+module = "capture"
+depth = 256
+read_width = 8
+write_width = 16
+mask_grain = 8
+readers = 2
+writers = 2

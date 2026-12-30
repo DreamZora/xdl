@@ -1,0 +1,10 @@
+module = "dual_port"
+depth = 256
+read_width = 16
+write_width = 16
+mask_grain = 8
+readers = 2
+writers = 2
+addresses = "paired"
+initial = "prefill"
+collision = "reject_pair"

@@ -1,0 +1,25 @@
+# Relative paths (including the base of the extension lock) start here.
+extension = "package"
+locked = "model.lock"
+task = "quicklogic.dual_port:replay"
+top = "mapped_pair"
+cell = "TDP36K"
+width = 16
+depth = 256
+mask_grain = 8
+models = ["cells", "brams", "fifo", "sram", "ctl", "simlib"]
+
+[inputs]
+source = "dual_port.xdl"
+rtl = "xc7_pair.v"
+cells = "/usr/share/yosys/quicklogic/qlf_k6n10f/cells_sim.v"
+brams = "/usr/share/yosys/quicklogic/qlf_k6n10f/brams_sim.v"
+fifo = "/usr/share/yosys/quicklogic/qlf_k6n10f/TDP18K_FIFO.v"
+sram = "/usr/share/yosys/quicklogic/qlf_k6n10f/sram1024x18_mem.v"
+ctl = "/usr/share/yosys/quicklogic/qlf_k6n10f/ufifo_ctl.v"
+simlib = "/usr/share/yosys/simlib.v"
+
+[tools]
+yosys = "/usr/bin/yosys"
+iverilog = "/usr/bin/iverilog"
+vvp = "/usr/bin/vvp"
