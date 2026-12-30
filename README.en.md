@@ -274,6 +274,7 @@ The [dual-clock recorder](experiments/stage136/README.md) grows an 8-bit word in
 - **Design a circuit:** [Parameterized adder](examples/adder/next.xdl), [clocks and resets](docs/clocking.md), [memory and clock domain crossings](docs/storage.md).
 - **Size a packed record:** Use [derived constants, `const fn` and `$packed_width`](docs/compile-time.md) to [pad a record to a byte boundary](examples/compile_time/frame.xdl).
 - **Check interfaces and libraries:** See how [typed frames](examples/sampling/typed/README.md) catch transposed dimensions at compile time. Run [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) to check public signatures directly.
+- **Move records between clocks:** [Group, cross and unpack samples](examples/std/transport.xdl), or see how [reordering two flags](docs/stage-137-recorder.md) broke hand-written bit slices in the recorder.
 - **Build a project:** Run tests with [`xdl project`](docs/stage-131-project.md). Pass [source libraries](docs/logical-libraries.md) with `--library-root` and [primitive packages](docs/stage-133-packages.md) with `--extension`. XDL does not search beside source files automatically.
 - **Connect an editor or AI agent:** Inspect unsaved hardware changes with [`xdl editor lsp`](docs/stage-136-editor.md) or reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作).
 - **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [System tests](docs/stage-112-systems.md).

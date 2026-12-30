@@ -72,6 +72,8 @@ module columns[
 
 `$index(列, 值)` 要求恰好一个匹配位置。`ORDER` 为 `[1, 0]`，`$gather` 按该顺序抽取整行，允许删减或重复。`$map` 将本模块的一元整数 `const fn` 应用于每项，得到 `[6, 4]`，两个输出恒为 6 和 10。两种变换都要写在独立的 `const` 初始化式中，不生成硬件查找表。
 
+用[编译期集合变换](stage-139-collections.md)从配置选线：`const P = $range(0, 4)` 给出 0 到 3，`const KEEP = [1, 0, 1, 0]` 后写 `const IDS = $filter(P, KEEP)` 得到 `[0, 2]`。掩码必须是等长的 0/1 整数列，结果不能为空。拼接两段列表或相同字段的记录表用 `$concat(A, B)`。这些运算不生成硬件。
+
 [记录表](stage-131-lists.md)各行字段集相同，值为非负整数，非空且最多 65,536 个单元。`$len(PINS)` 数行，`$at(PINS.width, i)` 从指定列取数。缺字段、查询值重复出现和下标越界分别报 `E_FIELD`、`E_DUP` 和 `E_RANGE`。
 
 ## 开发版的参数约束与提示
@@ -138,6 +140,8 @@ for i in N {
 生成集合的索引和 `bit_at(x, i)` 的下标都必须在展开时确定。对 `uint[W]` 信号 x 按硬件输入 k 动态选位，用 `bit_at(shr(x, k), 0)`。已知的 k 达到或超过 W 时结果为零。要区分越界与选中零位，用[标准库的 select_range](../stdlib/README.md#从一字中读出动态位段)同时取得数据与有效信号。整字选路可用 [coding.mux](../stdlib/README.md#按编号选择一路)。有状态存储见[RAM 和 FIFO](storage.md)。
 
 生成保留源模板行和各维坐标，IR 中的 `lane$gen$2` 对应 `lane[2]`。生成嵌套与索引维度各至多 16，展开预算还检查 65,536 次迭代、65,536 个绑定、表达式节点和文本总量。循环不增加时钟周期，串行依赖可能产生[过长的组合链](stage-52public.md)。
+
+同宽 `uint` 可用 [`unpack(Item, raw)`](stage-137-values.md) 按本模块具体记录布局解包。它保持保留码和未知位，不替你验证协议。对记录或数组用 `Item.zero`、`Grid.zero` 取得全零位型。枚举的 `Mode.zero` 仍只表示名为 `zero` 的成员，其编码由声明顺序决定。
 
 ### 定长硬件数组
 

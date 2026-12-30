@@ -274,6 +274,7 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **改电路**：看[参数化加法器](examples/adder/next.xdl)、[时钟与复位](docs/clocking.md)、[存储与跨时钟传输](docs/storage.md)。
 - **按类型算位宽**：用[签名常量、`const fn` 和 `$packed_width`](docs/compile-time.md)给[记录补齐到整字节](examples/compile_time/frame.xdl)。
 - **检查接口与库**：看[具名采样帧](examples/sampling/typed/README.md)如何在编译时发现行列错接。用 [`xdl catalog check --catalog stdlib/catalog.toml`](docs/native-catalog.md) 直接核对公开签名。
+- **传一组记录**：用[成组收发和跨域队列](examples/std/transport.xdl)跨时钟传递记录；[双钟记录器](docs/stage-137-recorder.md)展示了字段换序如何让手写切片读错。
 - **组工程**：用 [`xdl project`](docs/stage-131-project.md) 构建测试。用 `--library-root` 指定[源码库](docs/logical-libraries.md)，用 `--extension` 指定[原语包](docs/stage-133-packages.md)，不从源码旁自动加载。
 - **接入编辑器或 AI**：用 [`xdl editor lsp`](docs/stage-136-editor.md) 比较未保存的硬件修改，用 [`--session-v1`](docs/development-validation.md#日常操作) 复用编译结果和仿真计划。
 - **查看实测**：[编译与仿真性能](docs/stage-111.md) · [三类整机复测](docs/stage-112-systems.md)。

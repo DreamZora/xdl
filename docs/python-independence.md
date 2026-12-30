@@ -10,7 +10,7 @@ x=target/release/xdl
 "$x" examples/std/dispatch.xdl --library-root stdlib --sim examples/std/dispatch.jsonl
 ```
 
-`project` 按清单检查工程锁并运行测试。`catalog` 核对 7 个库、27 个公开组件和 41 份源码。最后一条通过九拍命令分发，两个接收端分别确认同一项。标准库随包带源码；第三方库、目标包、工程输入和选用的第三方程序仍由调用者提供。
+`project` 按清单检查工程锁并运行测试。`catalog` 核对 7 个库、32 个公开组件和 46 份源码。最后一条通过九拍命令分发，两个接收端分别确认同一项。标准库随包带源码；第三方库、目标包、工程输入和选用的第三方程序仍由调用者提供。
 
 ## 怎样查当前状态
 

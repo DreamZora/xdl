@@ -50,7 +50,7 @@ port value = read_now(table, addr)
 - [镜像](../examples/storage/rom.hex)是 UTF-8 文本，从地址 0 顺序排列，每个非空数据行写一个无符号十六进制字，允许空白和 `//` 注释。不可用 `0x`、下划线、未知数字或稀疏地址。字数必须等于深度，值必须装得进字宽。错误定位到文件行和 `init` 引用。缺少绑定时直接定位到引用。
 - 每个实例从镜像取得自己的初值。无镜像 RAM 上电未知，显式全零镜像上电全已知。复位阻止写入、清同步读结果、保留数组。组合读仍取当前地址。各域可独立选择上升沿或下降沿、同步复位或无复位。无复位使用 `domain d = falling(clk) reset none`、数据口标 `@d`、主体写 `sync d`。
 - [R8](stage-r8.md) 扩展了 Rust 的 `read_now`，允许所在单沿域采用 `async_sync`。有写口时，外部复位断言与本域释放链任一有效都会禁止写入，包括断言与写沿同一事件。外部撤销后的前两个有效沿仍不写，第三沿才能写。组合 ROM 单独使用时不产生释放链，也不要求先断言复位。双沿存储、直接异步复位存储及 `async_sync` 下的注册读均报 `E_RAM`。
-- 观察未知位用 `--events --known-bits`。上例首个 `after` 是 `{"q":{"known":255,"value":10}}`。`known` 的 1 表示已知，未知位置的 `value` 固定填零。`expect` 仍用整口数值或 `null`，后者表示至少一位未知。`--sim` 需要首拍同步复位并拒绝可见未知位。含存储的设计显式选 ORC 会收到 `E_TARGET`。
+- 观察未知位用 `--events --known-bits`。上例首个 `after` 是 `{"q":{"known":255,"value":10}}`。`known` 的 1 表示已知，未知位置的 `value` 固定填零。`expect` 仍用整口数值或 `null`，后者表示至少一位未知。`--sim` 需要首拍同步复位并拒绝可见未知位。带 LLVM 的构建可对有界存储显式加 `--engine orc`，单值至多 128 位。对照[部分写及可见未知位](stage-141-hold.md)。
 
 [8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python。Rust 已支持下文的事件桥、异步 FIFO 和多时钟层次，见 [8c 复测](stage-8c.md#复测结果)。
 
@@ -127,7 +127,9 @@ JSON
 
 ## 两个时钟如何交付
 
-Rust 可直接编译原事件桥和异步 FIFO 示例。用 `--events` 指定所有时钟电平，必要时加 `--known-bits`。同一行内的多个有效沿都读取本次更新前的值。隐式单沿与 ORC 路径报 `E_TARGET`。[Relay](../examples/stage8c/Relay.xdl) 展示如何让生产者、队列与消费者共享顶层各自域的复位释放链。完整命令见[多时钟复测](../experiments/stage8c/README.md)。
+发送整条记录时，写 [`channel link: async_fifo[Item, 4] from src to dst`](stage-137-cdc.md)，源端 `send link(valid, item)`，接收端直接读取 `link.data` 的字段。两端按有效沿前的握手计数，复位取消未交付项。已经使用握手接口的工程可以直接用 [`std.stream.crossing`](stage-140-stream.md)；需要同时改变每拍传输的项数时，参见[成组收发示例](../examples/std/transport.xdl)。
+
+Rust 可直接编译原事件桥和异步 FIFO 示例。用 `--events` 指定所有时钟电平，必要时加 `--known-bits`。同一行内的多个有效沿都读取本次更新前的值。多时钟设计不用隐式单沿；显式事件可选 `--engine orc`。[Relay](../examples/stage8c/Relay.xdl) 展示如何让生产者、队列与消费者共享顶层各自域的复位释放链。完整命令见[多时钟复测](../experiments/stage8c/README.md)。
 
 通道写在具名域声明之后、各 `sync` 块之前。下例摘自[异步 FIFO](../examples/storage/async_fifo.xdl)。两个端点各写一次，`send` 与 `accept` 放在本域局部绑定和存储写端口之后、`next` 和 `drive` 之前。
 

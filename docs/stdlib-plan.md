@@ -6,11 +6,11 @@
 
 ## 当前收录范围
 
-开发版[标准库](../stdlib/README.md)现有 **7 个库键、27 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
+开发版[标准库](../stdlib/README.md)现有 **7 个库键、32 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。第 140 阶段增加[按组收发与跨域](stage-140-stream.md)的 `gather`、`scatter`、`crossing` 和[无符号运算](stage-140-math.md)的 `sum_tree`、`sat_add`。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
 
-用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[八个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 27 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
+用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[十个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 32 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
 
-[归约树](stage-130.md)与[混合位宽和多写口实现](stage-132.md)仍由显式试用根或工程提供。队列用寄存器、环形 RAM 还是副本和仲裁，应依据深度、实际写沿和资源预算选择，不能只按字段类型替换。
+[混合位宽和多写口实现](stage-132.md)保留显式策略，按需生成并由工程持有。队列用寄存器、环形 RAM 还是副本和仲裁，应依据深度、实际写沿和资源预算选择，不能只按字段类型替换。
 
 [原实验根](../experiments/stdlib/README.md)按[第 91 阶段口径](stage-91-library.md)有 45 个不同职责。第 92 阶段后有 39 个实验独有，其中 4 个通过[缓冲验收](stage-93-flow.md)，另 2 个通过[选字与译码验收](stage-97-components.md)。其中当时余下的 33 项包含两个格雷码转换；第 110 阶段改用按位宽展开的实现后，当时还剩 31 项未收录。`broadcast` 来自清单外的多路试验，不从当时的 31 项扣除。按任意位偏移读取的 `select_range` 没有写回口，单独计入，不抵消 `window` 的写回需求。
 
