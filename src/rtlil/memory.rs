@@ -56,7 +56,13 @@ impl Writer<'_> {
         // has a one-bit address and must reject address one.
         let bound =
             (mem.depth < 1usize << ra.width).then(|| Sig::constant(&mem.depth.into(), ra.width));
-        let write = mem.write.as_ref().map(|w| {
+        let registered = cfg!(feature = "experimental-rtlil-forwarding") && !self.gates;
+        let whole_bypass = read.mode == ReadMode::New
+            && !self.gates
+            && !registered
+            && mem.write.as_ref().is_some_and(|w| w.mask.is_none());
+        let forwarded;
+        let write = if let Some(w) = &mem.write {
             let address = &nodes[w.address];
             let mut running = None;
             let local = clk.reset.as_ref().map(|pin| (pin, clk.high));
@@ -90,13 +96,25 @@ impl Writer<'_> {
                 };
                 &full
             };
-            WriteBus {
+            let enables = self.mux(w.at, we, mask, &zero);
+            let data = if whole_bypass {
+                // Feed exactly the same bus to WR_DATA and the bypass. With
+                // we=X the zero arm keeps 0 known but turns 1 into X, as
+                // required by the original bitwise merge.
+                forwarded = self.mux(w.at, we, &nodes[w.data], &zero);
+                &forwarded
+            } else {
+                &nodes[w.data]
+            };
+            Some(WriteBus {
                 at: w.at,
                 address,
-                data: &nodes[w.data],
-                enables: self.mux(w.at, we, mask, &zero),
-            }
-        });
+                data,
+                enables,
+            })
+        } else {
+            None
+        };
         let at = read.at;
         let mut value = if self.gates {
             self.gate_array(mem, ra, write.as_ref(), clk, &zero)
@@ -118,7 +136,7 @@ impl Writer<'_> {
             // The addresses can match while the mask changes just part of
             // the word. Preserve uninitialized bits outside the write lanes.
             let same = self.binary(at, Bin::Eq, ra, bus.address);
-            if cfg!(feature = "experimental-rtlil-forwarding") && !self.gates {
+            if registered {
                 // Give the memory one registered consumer. The original hold
                 // mux must stay OUTSIDE the merge: with X on re, selecting
                 // each operand separately can lose a known result bit.
@@ -139,7 +157,24 @@ impl Writer<'_> {
                 self.connect(q, &result.text);
                 return;
             }
-            value = self.merge_word(at, &same, &value, bus.data, &bus.enables);
+            value = if whole_bypass {
+                // All lanes have the same qualified enable. A single hit mux
+                // lets the mapper absorb the read register into the RAM.
+                let we = Sig {
+                    text: bus.enables.bit(0),
+                    width: 1,
+                };
+                let hit = self.binary(at, Bin::And, &same, &we);
+                // On a matching address the historical AND/OR merge maps
+                // Z to X. On a miss raw Z must survive. OR with zero keeps
+                // that distinction and folds away in two-state synthesis.
+                let old = self.binary(at, Bin::Or, &value, &zero);
+                let old = self.mux(at, &same, &old, &value);
+                let new = self.binary(at, Bin::Or, bus.data, &zero);
+                self.mux(at, &hit, &new, &old)
+            } else {
+                self.merge_word(at, &same, &value, bus.data, &bus.enables)
+            };
         }
         let data = self.mux(at, enable, &value, q);
         self.flop(at, read_clk, q, &data, &BigUint::ZERO);
