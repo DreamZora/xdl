@@ -200,6 +200,21 @@ impl Expansion<'_> {
                     bytes = name.len();
                 }
             }
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            ExprKind::GenericCall(name, types, args) => {
+                bytes = name.len();
+                for (key, ty) in types {
+                    bytes += key.text.len();
+                    match ty {
+                        syntax::Type::Uint(w) | syntax::Type::Sint(w) => self.substitute(w)?,
+                        syntax::Type::Named(t) => bytes += t.text.len(),
+                        _ => (),
+                    }
+                }
+                for arg in args {
+                    self.substitute(arg)?;
+                }
+            }
             ExprKind::Call(name, args) => {
                 bytes = name.len();
                 let start = usize::from(name == INDEXED);

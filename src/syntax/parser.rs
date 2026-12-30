@@ -189,25 +189,8 @@ impl<'a> Parser<'a> {
                     self.need(":")?;
                     #[cfg(feature = "named-data")]
                     if self.eat("type") {
-                        if !self.type_params.insert(token.text) {
-                            return Err(Error::new(
-                                param.at,
-                                "E_DUP",
-                                format!("duplicate type parameter {}", param.text),
-                            ));
-                        }
-                        if self.eat("(") {
-                            if !matches!(
-                                self.here().text,
-                                "word" | "bit" | "uint" | "sint" | "enum" | "struct" | "array"
-                            ) {
-                                return Err(self.expected(
-                                    "E_CONSTRAINT",
-                                    "word, bit, uint, sint, enum, struct or array",
-                                ));
-                            }
-                            type_constraints.insert(param.text.clone(), self.take().name());
-                            self.need(")")?;
+                        if let Some(kind) = self.type_parameter(token, &param)? {
+                            type_constraints.insert(param.text.clone(), kind);
                         }
                         payloads.push(param);
                         if self.eat(",") {
@@ -947,6 +930,10 @@ impl<'a> Parser<'a> {
                 && self.tokens.get(2).is_some_and(|t| t.text == "=")
             {
                 return self.constructor(token, depth);
+            }
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            if self.here().text == "[" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
+                return self.generic_call(token, depth);
             }
             #[cfg(feature = "static-generate")]
             if self.here().text == "[" {

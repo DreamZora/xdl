@@ -93,6 +93,8 @@ fn precedence_and_associativity() {
             ExprKind::Mux(c, t, f) => format!("({} ? {} : {})", repr(c), repr(t), repr(f)),
             #[cfg(feature = "named-data")]
             ExprKind::WordArgument(_) => panic!(),
+            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+            ExprKind::GenericCall(..) => panic!(),
             ExprKind::Call(_, _) | ExprKind::PackedWidth(_) => panic!(),
         }
     }

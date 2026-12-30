@@ -2,6 +2,8 @@
 //! already typed combinational graph to the caller's current clock domain.
 use super::*;
 use crate::ir::{dependency_order, Node};
+#[cfg(feature = "named-data")]
+use crate::ir::{Layout, LayoutBody, SharedLayout};
 use crate::syntax::{ExprKind, Function};
 use std::{mem, sync::Arc};
 
@@ -9,9 +11,17 @@ use std::{mem, sync::Arc};
 pub(super) struct Functions {
     templates: BTreeMap<String, Arc<Template>>,
     used: usize,
+    #[cfg(feature = "named-data")]
+    scope: BTreeMap<String, (usize, Option<Name>)>,
+    #[cfg(feature = "named-data")]
+    slots: BTreeMap<Id, usize>,
 }
 
 struct Template {
+    #[cfg(feature = "named-data")]
+    parameters: BTreeMap<String, (usize, Option<Name>)>,
+    #[cfg(feature = "named-data")]
+    slots: BTreeMap<Id, usize>,
     #[cfg(feature = "named-data")]
     layouts: BTreeMap<String, crate::ir::SharedLayout>,
     #[cfg(feature = "named-data")]
@@ -24,6 +34,28 @@ struct Template {
 }
 
 impl Functions {
+    #[cfg(feature = "named-data")]
+    pub(super) fn require_concrete(&self, name: &str, at: Span) -> Result<()> {
+        if self.scope.contains_key(name) {
+            return Err(Error::new(
+                at,
+                "E_TYPE",
+                format!("{name} is a function parameter; inspect its representation in the caller"),
+            ));
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "named-data")]
+    pub(super) fn record_type(&mut self, id: Id, layout: &Layout) {
+        if !matches!(layout.body, LayoutBody::Parameter(_)) {
+            return;
+        }
+        if let Some((slot, _)) = self.scope.get(&layout.name) {
+            self.slots.insert(id, *slot);
+        }
+    }
+
     pub(super) fn contains(&self, name: &str) -> bool {
         self.templates.contains_key(name)
     }
@@ -47,18 +79,21 @@ impl Functions {
 // The parser bounds each individual expression. The graph of declarations
 // may be much deeper, so use the iterative hardware dependency walker.
 fn calls(e: &Expr, indices: &BTreeMap<&str, usize>, out: &mut Vec<Id>) {
+    let mut call = |name: &str, args: &[Expr]| {
+        if let Some(&id) = indices.get(name) {
+            out.push(id);
+        }
+        for arg in args {
+            calls(arg, indices, out);
+        }
+    };
     match &e.kind {
         #[cfg(feature = "named-data")]
         ExprKind::WordArgument(_) => (),
         ExprKind::Number(_) | ExprKind::Ref(_) | ExprKind::PackedWidth(_) => (),
-        ExprKind::Call(name, args) => {
-            if let Some(&id) = indices.get(name.as_str()) {
-                out.push(id);
-            }
-            for arg in args {
-                calls(arg, indices, out);
-            }
-        }
+        #[cfg(feature = "named-data")]
+        ExprKind::GenericCall(name, _, args) => call(name, args),
+        ExprKind::Call(name, args) => call(name, args),
         ExprKind::Binary(_, l, r) => {
             calls(l, indices, out);
             calls(r, indices, out);
@@ -120,7 +155,45 @@ impl Builder {
         let nodes = mem::take(&mut self.design.nodes);
         for id in order {
             let f = &declarations[id];
+            #[cfg(feature = "named-data")]
+            for (param, kind) in &f.parameters {
+                if self.types.contains_key(&param.text)
+                    || self.constants.contains_key(&param.text)
+                    || self.lists.contains_key(&param.text)
+                    || self.callables.contains(&param.text)
+                {
+                    return Err(Error::new(
+                        param.at,
+                        "E_DUP",
+                        format!("{} shadows a declaration", param.text),
+                    ));
+                }
+                self.declare_type(param)?;
+                self.functions
+                    .scope
+                    .insert(param.text.clone(), (0, kind.clone()));
+                // The physical type is not known here. Type-check once with an opaque
+                // logical identity, recording which nodes need a carrier at each call.
+                self.types.insert(
+                    param.text.clone(),
+                    Arc::new(Layout {
+                        name: param.text.clone(),
+                        width: 1,
+                        depth: 0,
+                        size: 0,
+                        body: LayoutBody::Parameter(Layout::word(Type::Bit, param.at)?),
+                    }),
+                );
+            }
+            #[cfg(feature = "named-data")]
+            for (slot, (index, _)) in self.functions.scope.values_mut().enumerate() {
+                *index = slot;
+            }
             let body = self.function_template(f)?;
+            #[cfg(feature = "named-data")]
+            for (param, _) in &f.parameters {
+                self.types.remove(&param.text);
+            }
             self.functions
                 .templates
                 .insert(f.name.text.clone(), Arc::new(body));
@@ -209,6 +282,10 @@ impl Builder {
         self.functions.charge(cost, f.name.at)?;
         Ok(Template {
             #[cfg(feature = "named-data")]
+            parameters: mem::take(&mut self.functions.scope),
+            #[cfg(feature = "named-data")]
+            slots: mem::take(&mut self.functions.slots),
+            #[cfg(feature = "named-data")]
             layouts: mem::take(&mut self.design.layouts),
             #[cfg(feature = "named-data")]
             output,
@@ -220,8 +297,89 @@ impl Builder {
         })
     }
 
-    pub(super) fn invoke(&mut self, name: &str, args: &[Expr], at: Span) -> Result<expr::Value> {
-        let body = Arc::clone(&self.functions.templates[name]);
+    #[cfg(feature = "named-data")]
+    fn function_types(
+        &self,
+        name: &str,
+        body: &Template,
+        types: &[(Name, syntax::Type)],
+        at: Span,
+    ) -> Result<Vec<SharedLayout>> {
+        let mut supplied = BTreeMap::new();
+        for (key, ty) in types {
+            if !body.parameters.contains_key(&key.text) {
+                return Err(Error::new(
+                    key.at,
+                    "E_PARAM",
+                    format!("{name} has no type parameter {}", key.text),
+                ));
+            }
+            if supplied.insert(key.text.as_str(), (key, ty)).is_some() {
+                return Err(Error::new(
+                    key.at,
+                    "E_DUP",
+                    format!("duplicate type argument {}", key.text),
+                ));
+            }
+        }
+        let mut actuals = vec![];
+        for (param, (_, kind)) in &body.parameters {
+            let Some(&(key, ty)) = supplied.get(param.as_str()) else {
+                return Err(Error::new(
+                    at,
+                    "E_PARAM",
+                    format!("{name} requires {param} = a payload type"),
+                ));
+            };
+            let layout = match ty {
+                syntax::Type::Named(t) => self.layout(t)?,
+                _ => Layout::word(self.ty(ty)?, key.at)?,
+            };
+            if let Some(required) = kind {
+                let actual = match self.functions.scope.get(&layout.name) {
+                    Some((_, constraint)) if matches!(layout.body, LayoutBody::Parameter(_)) => {
+                        constraint.as_ref().map_or("type", |k| &k.text)
+                    }
+                    _ => payload::kind(&layout),
+                };
+                if !payload::accepts(&required.text, actual) {
+                    return Err(Error::new(
+                        key.at,
+                        "E_CONSTRAINT",
+                        format!(
+                            "{name}.{param} requires type({}), got {} ({actual})",
+                            required.text, layout.name
+                        ),
+                    )
+                    .related(&self.design.source, required.at));
+                }
+            }
+            actuals.push(layout);
+        }
+        Ok(actuals)
+    }
+
+    pub(super) fn invoke(
+        &mut self,
+        name: &str,
+        _types: &[(Name, syntax::Type)],
+        args: &[Expr],
+        at: Span,
+    ) -> Result<expr::Value> {
+        let body = self
+            .functions
+            .templates
+            .get(name)
+            .cloned()
+            .ok_or_else(|| Error::new(at, "E_CALL", format!("unknown pure function {name}")))?;
+        #[cfg(feature = "named-data")]
+        let types = self.function_types(name, &body, _types, at)?;
+        #[cfg(feature = "named-data")]
+        let resolve = |layout: &SharedLayout| {
+            body.parameters
+                .get(&layout.name)
+                .map_or_else(|| layout.clone(), |(slot, _)| types[*slot].clone())
+        };
         if body.arity != args.len() {
             return Err(Error::new(
                 at,
@@ -239,7 +397,11 @@ impl Builder {
         for (expr, formal) in args.iter().zip(&body.signals) {
             #[cfg(feature = "named-data")]
             if let Some(layout) = body.layouts.get(&formal.name) {
-                actuals.push(self.packed_operand(expr, layout)?);
+                let actual = resolve(layout);
+                actuals.push(match actual.body {
+                    LayoutBody::Word(ty) => self.operand(expr, ty)?,
+                    _ => self.packed_operand(expr, &actual)?,
+                });
                 continue;
             }
             actuals.push(self.operand(expr, formal.ty)?);
@@ -251,7 +413,7 @@ impl Builder {
             .saturating_add(count.saturating_mul(prefix.len().div_ceil(16)));
         self.functions.charge(cost, at)?;
         let base = self.design.nodes.len();
-        for node in &body.nodes {
+        for (_index, node) in body.nodes.iter().enumerate() {
             let op = match &node.op {
                 Op::Ref(s) => Op::Ref(format!("{prefix}{s}")),
                 Op::Const(n) => Op::Const(n.clone()),
@@ -263,7 +425,16 @@ impl Builder {
                     low: *low,
                 },
             };
-            self.node(node.at, node.ty, op);
+            let ty = node.ty;
+            #[cfg(feature = "named-data")]
+            let ty = if let Some(slot) = body.slots.get(&_index) {
+                let actual = &types[*slot];
+                self.functions.record_type(self.design.nodes.len(), actual);
+                actual.carrier()
+            } else {
+                ty
+            };
+            self.node(node.at, ty, op);
         }
         for (i, signal) in body.signals.iter().enumerate() {
             let bind = match signal.role {
@@ -275,7 +446,7 @@ impl Builder {
                 text: format!("{prefix}{}", signal.name),
                 at: signal.at,
             };
-            self.signal(&wire, signal.ty, Role::Let { bind })?;
+            self.signal(&wire, self.design.nodes[bind].ty, Role::Let { bind })?;
         }
         // Anchor the final wire at the call as well as retaining the body
         // expression's own locations. '$' is unavailable to source locals.
@@ -283,7 +454,7 @@ impl Builder {
             text: format!("{prefix}$result"),
             at,
         };
-        let ty = body.nodes[body.result].ty;
+        let ty = self.design.nodes[base + body.result].ty;
         self.signal(
             &result,
             ty,
@@ -294,7 +465,10 @@ impl Builder {
         let id = self.node(at, ty, Op::Ref(result.text));
         #[cfg(feature = "named-data")]
         if let Some(layout) = &body.output {
-            return Ok(expr::Value::Packed(id, layout.clone()));
+            let actual = resolve(layout);
+            if !matches!(actual.body, LayoutBody::Word(_)) {
+                return Ok(expr::Value::Packed(id, actual));
+            }
         }
         Ok(expr::Value::Hardware(id))
     }

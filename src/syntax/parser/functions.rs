@@ -4,7 +4,80 @@ use super::*;
 use crate::syntax::Function;
 use crate::syntax::{ConstFunction, ConstType};
 
-impl Parser<'_> {
+impl<'a> Parser<'a> {
+    #[cfg(feature = "named-data")]
+    pub(super) fn type_parameter(
+        &mut self,
+        token: Token<'a>,
+        param: &Name,
+    ) -> Result<Option<Name>> {
+        if !self.type_params.insert(token.text) {
+            return Err(Error::new(
+                param.at,
+                "E_DUP",
+                format!("duplicate type parameter {}", param.text),
+            ));
+        }
+        if !self.eat("(") {
+            return Ok(None);
+        }
+        if !matches!(
+            self.here().text,
+            "word" | "bit" | "uint" | "sint" | "enum" | "struct" | "array"
+        ) {
+            return Err(self.expected(
+                "E_CONSTRAINT",
+                "word, bit, uint, sint, enum, struct or array",
+            ));
+        }
+        let kind = self.take().name();
+        self.need(")")?;
+        Ok(Some(kind))
+    }
+
+    #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+    pub(super) fn generic_call(
+        &mut self,
+        function: Token<'a>,
+        depth: usize,
+    ) -> Result<(Expr, usize)> {
+        self.need("[")?;
+        let mut types = vec![];
+        let mut height = 0;
+        loop {
+            let formal = self.name()?;
+            self.need("=")?;
+            let Some((ty, h)) = self.data_type(depth)? else {
+                return Err(self.expected("E_TYPE", "a data type for the function parameter"));
+            };
+            height = height.max(h + 1);
+            types.push((formal, ty));
+            if !self.eat(",") {
+                break;
+            }
+        }
+        self.need("]")?;
+        self.need("(")?;
+        let mut args = vec![];
+        loop {
+            let (arg, h) = self.expression(1, depth)?;
+            height = height.max(h + 1);
+            args.push(arg);
+            if !self.eat(",") {
+                break;
+            }
+        }
+        self.need(")")?;
+        check_depth(function.at, height)?;
+        Ok((
+            Expr {
+                at: function.at,
+                kind: ExprKind::GenericCall(function.text.into(), types, args),
+            },
+            height,
+        ))
+    }
+
     fn function_inputs<T>(
         &mut self,
         ty: impl Fn(&mut Self) -> Result<T>,
@@ -159,6 +232,23 @@ impl Parser<'_> {
     pub(super) fn functions(&mut self) -> Result<()> {
         while self.eat("fn") {
             let name = self.binding_name(false)?;
+            #[cfg(feature = "named-data")]
+            let mut parameters = vec![];
+            #[cfg(feature = "named-data")]
+            if self.eat("[") {
+                loop {
+                    let token = self.here();
+                    let param = self.name()?;
+                    self.need(":")?;
+                    self.need("type")?;
+                    let kind = self.type_parameter(token, &param)?;
+                    parameters.push((param, kind));
+                    if !self.eat(",") {
+                        break;
+                    }
+                }
+                self.need("]")?;
+            }
             let inputs = self.function_inputs(|p| p.ty(false))?;
             let output = self.ty(false)?;
             self.need("{")?;
@@ -176,8 +266,14 @@ impl Parser<'_> {
             self.need("return")?;
             let result = self.expr()?;
             self.need("}")?;
+            #[cfg(feature = "named-data")]
+            for (param, _) in &parameters {
+                self.type_params.remove(param.text.as_str());
+            }
             self.functions.push(Function {
                 name,
+                #[cfg(feature = "named-data")]
+                parameters,
                 inputs,
                 output,
                 locals,
