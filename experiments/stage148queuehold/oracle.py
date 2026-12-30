@@ -105,3 +105,44 @@ def trajectory(depth, *, upgrade=False, public=False):
         assert tally['replacement'] == (tally['pop_full'] if replace else 0)
         assert bool(tally['direct']) == bypass
     return rows, counts
+
+
+def probes(depth, width):
+    """Toggle just offer on empty and just take on full while stopped."""
+    rules = contracts(depth)
+    idle = dict.fromkeys(ports(width)[0], 0)
+    events = [dict(inputs=idle | dict(rst=1))]
+    clear = dict.fromkeys(ports(width)[1], 0)
+    for key in rules:
+        clear[f'room_{key}'] = 1
+    events.append(dict(inputs=idle | dict(clk=1, rst=1), expect=clear))
+    tags = [((i % 8) << 8) + 5 for i in range(depth + 1)]
+    for key, (limit, bypass, replace) in rules.items():
+        pins = idle | {f'label_{key}': tags[0]}
+        events.append(dict(inputs=pins, expect=clear))
+        empty = clear | {f'valid_{key}': int(bypass), f'data_{key}': tags[0] if bypass else 0}
+        offered = pins | {f'offer_{key}': 1}
+        events.append(dict(inputs=offered, expect=empty))
+        for i in range(limit):
+            offered = offered | {f'label_{key}': tags[i]}
+            head = clear | {f'valid_{key}': 1, f'data_{key}': tags[0]}
+            if i:
+                events.append(dict(inputs=offered, expect=head))
+            full = head | {f'room_{key}': int(i + 1 < limit)}
+            events.append(dict(inputs=offered | dict(clk=1), expect=full))
+        held = offered | {f'label_{key}': tags[limit]}
+        events.append(dict(inputs=held, expect=full))
+        events.append(dict(inputs=held | {f'take_{key}': 1},
+                           expect=full | {f'room_{key}': int(replace)}))
+        for i in range(1, limit + 1):
+            take = idle | {f'take_{key}': 1}
+            if i > 1:
+                events.append(dict(inputs=take, expect=seen))
+            else:
+                # No active edge sampled the stalled extra item. The stopped
+                # pin experiment ends before the drain starts.
+                events.append(dict(inputs=take, expect=full | {f'room_{key}': int(replace)}))
+            seen = clear if i == limit else clear | {
+                f'valid_{key}': 1, f'data_{key}': tags[i]}
+            events.append(dict(inputs=take | dict(clk=1), expect=seen))
+    return events

@@ -33,3 +33,5 @@ python3 -B -m experiments.stage148queuehold "$x" --cones
 宿主需要 Python 3.10+、Yosys、Icarus Verilog 和 vvp。脚本对每个深度各运行两版 11 位起点与两份原始 13 位答卷。普通版程序验证解释器，带 LLVM ORC 的程序加 `--orc` 另查 ORC。加 `--simulation-only` 跳过外部硬件检查；`--cones` 则只保留单个通道的输出，其余输出改为常零，比较 D=3 下各通道的通用综合成本。组件进入标准根后用 `--std stdlib` 换为正式导入；另一个试用目录用 `--trial DIR`，两者均不修改磁盘原稿。
 
 [完整结果与限制](../../docs/stage-148-queue-hold.md)。
+
+11 位回放 D=3、5、8；13 位除这些相同压力下的回归，还以 D=7 补充一组未给过作答者的流量。每档另有停钟电平试验，先只翻转空通道的 offer，再只翻转满通道的 take，分别核对数据和反压的组合依赖。完整模式共 14 行 JSON，每种配置和实现一行。额外 `--cones` 模式只比较 D=3 下的 SystemVerilog 通用综合。

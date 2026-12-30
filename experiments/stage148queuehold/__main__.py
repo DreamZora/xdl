@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage7a.runner import invoke, success
 from experiments.stage8c.structure import require
-from .check import HERE, hardware, simulate
+from .check import HERE, hardware, simulate, stopped
 from .cones import cones
 from .oracle import trajectory
 
@@ -89,6 +89,7 @@ def check(work, compiler, lib, namespace, arm, depth, upgrade, synth, engines):
             require(short == rows[:16], 'stale desk trace')
     for engine in engines:
         simulate(work, cmd, rows, engine)
+        result['probes'] = stopped(work, cmd, engine, depth, width)
     if synth:
         result['cost'] = hardware(work, cmd, rows, width, depth)
     return result
@@ -114,7 +115,7 @@ def main():
                 costs = cones(exe, library, bool(args.std), arm, upgrade)
                 print(json.dumps(dict(arm=arm, width=13 if upgrade else 11, lanes=costs)))
             continue
-        for depth in [3, 5, 8]:
+        for depth in ([3, 5, 8, 7] if upgrade else [3, 5, 8]):
             for arm in ['typed', 'plain']:
                 with TemporaryDirectory() as tmp:
                     result = check(Path(tmp), exe, library, 'std$stream' if args.std else 'trial$queue',

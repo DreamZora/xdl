@@ -10,7 +10,7 @@ from experiments.stage78lang.replay import bench
 from experiments.stage91.widths.cost import FORMATS
 from experiments.syntax.verify_rtl import check_language, run
 
-from .oracle import contracts, ports
+from .oracle import contracts, ports, probes
 
 HERE = Path(__file__).resolve().parent
 
@@ -32,6 +32,18 @@ def simulate(work, cmd, rows, engine, fail=None):
     for step, (actual, row) in enumerate(zip(lines, rows, strict=True), 1):
         want = dict(sample=step, before=row.get('before'), after=row['expect'])
         require(actual == want, (step, actual, want))
+
+
+def stopped(work, cmd, engine, depth, width):
+    rows = probes(depth, width)
+    (work / 'probe.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    result = invoke(work, cmd, '--events', 'probe.jsonl', '--engine', engine)
+    lines = list(map(json.loads, success(result).splitlines()))
+    require(lines.pop() == dict(engine=engine, events=len(rows), checked=len(rows)-1,
+                                status='ok'), 'incomplete probe replay')
+    for actual, row in zip(lines[1:], rows[1:], strict=True):
+        require(actual['after'] == row['expect'], (actual, row))
+    return len(rows)
 
 
 def combinational(module, depth):
