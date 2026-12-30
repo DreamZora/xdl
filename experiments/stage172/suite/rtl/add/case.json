@@ -1,0 +1,9 @@
+{
+  "kind": "add",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8, "MONITOR": true}, "state": [10, 10]},
+    {"tb": "hidden_wide.sv", "params": {"W": 67, "MONITOR": true}, "state": [69, 69]},
+    {"tb": "hidden_off.sv", "params": {"W": 12, "MONITOR": false}, "state": [1, 1], "comb_max": 1},
+    {"tb": "hidden_bit.sv", "params": {"W": 1, "MONITOR": true}, "state": [3, 3]}
+  ]
+}
