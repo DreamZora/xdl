@@ -209,61 +209,71 @@ Add `--sim` to [compare behavior on the same inputs](docs/stage-128.md). In the 
 
 <a name="comparison"></a>
 
-## Four HDLs: turnaround time and hardware cost
+## Four HDLs: editing, verification and hardware cost
+
+The [2026-12-30 comparison and raw data](docs/hdl-comparison-2026-12-30.md) cover XDL 1.0.1 (development build `abe0b15f`), Chisel 7.17.0, SpinalHDL 1.15.1 and Veryl 0.23.0. We pinned the timing runs to two physical cores on a shared machine.
 
 ### How long does a parameter change take?
 
-When switching the [fixed-point multiply–accumulate unit](experiments/stage94/README.md) from 5 bits back to **9 bits and two stages**, a resident XDL session produced SystemVerilog (SV) in **0.206 ms** at the median. Including compilation and all 256 testbench steps in Icarus, the median was **8.696 ms** and the 95th percentile was **9.126 ms**.
+Switching the [fixed-point multiply–accumulate unit](experiments/stage94/README.md) from 5 bits back to **9 bits and two stages**, a resident XDL session produced SystemVerilog (SV) in **0.248 ms**. The full check took **8.966 ms** (P95: 10.157 ms). Most of the wait came after SV generation.
 
-The table shows the 9-bit results. Both times are medians. The total includes SV generation and all 256 checks.
+Both times are medians for the 9-bit configuration. The total includes generating SV, compiling it with Icarus and running the same 256-step testbench.
 
 | Workflow | Language | SV ready (ms) | Total (ms) | Peak generation RSS (MiB) |
 | --- | --- | ---: | ---: | ---: |
-| Warm process | XDL | 0.206 | 8.696 | 5.73 |
-| Warm process | Chisel | 11.470 | 20.005 | 168.61 |
-| Warm process | SpinalHDL | 4.537 | 13.461 | 186.93 |
-| Fresh CLI | XDL | 1.505 | 9.843 | 5.79 |
-| Fresh CLI | Veryl | 7.082 | 15.233 | 24.08 |
-| Cold build | XDL | 1.744 | 10.547 | 5.71 |
-| Cold build | Chisel | 2592.908 | 2602.278 | 267.52 |
-| Cold build | SpinalHDL | 2460.082 | 2469.705 | 267.86 |
-| Cold build | Veryl | 7.617 | 16.580 | 24.02 |
+| Warm process | XDL | 0.248 | 8.966 | 8.14 |
+| Warm process | Chisel | 12.395 | 21.410 | 168.23 |
+| Warm process | SpinalHDL | 4.654 | 14.394 | 182.26 |
+| Fresh CLI | XDL | 1.766 | 10.354 | 7.50 |
+| Fresh CLI | Veryl | 7.402 | 15.732 | 24.08 |
+| Cold build | XDL | 1.942 | 10.869 | 7.27 |
+| Cold build | Chisel | 2520.711 | 2529.648 | 270.51 |
+| Cold build | SpinalHDL | 2429.547 | 2439.354 | 264.91 |
+| Cold build | Veryl | 7.750 | 16.052 | 24.20 |
 
-- [Parameter changes](docs/measurements/hdl-review/warm.csv) alternated between 5 and 9 bits, with 101 runs per configuration. Warm runs reused XDL’s `--session-v1` or precompiled Scala classes and a resident JVM. Chisel still invoked firtool each time. Veryl ran only as a fresh CLI, so compare it with XDL in that group.
-- [Cold builds](docs/measurements/hdl-review/edits.csv) started fresh processes for 7 runs, recompiling Scala into an empty class directory each time.
+- [Parameter changes](docs/measurements/hdl-2026-12-30/warm.csv) alternated between 5 and 9 bits, with 101 runs per configuration. Warm runs reused XDL’s `--session-v1` or precompiled Scala classes and a resident JVM. Chisel still invoked firtool each time. Veryl ran only as a fresh CLI, so compare it with XDL in that group.
+- [Cold builds](docs/measurements/hdl-2026-12-30/edits.csv) started fresh processes for seven runs with dependencies already installed. Each Scala build recompiled into an empty class directory.
 - **Memory** is the highest peak RSS of any generation process, excluding the simulator. Resident processes report their high-water mark since launch.
 
 <details>
-<summary>Source edits, error diagnostics and recovery</summary>
+<summary>First requests, source edits, diagnostics and recovery</summary>
 
-Each edit ran 7 times under the same cold-build conditions. The error case stops at the first diagnostic naming the missing variable. The other timings include all 256 testbench steps.
+With the resident processes already running, the first 9-bit request took 8.931 ms for XDL, 476.660 ms for Chisel and 554.512 ms for SpinalHDL, including verification. These single observations are separate from the warm medians.
+
+Each edit ran seven times under cold-build conditions. The error case stops at the first diagnostic naming the missing variable. The other timings include all 256 testbench steps.
 
 | Edit (median ms) | XDL | Chisel | SpinalHDL | Veryl |
 | --- | ---: | ---: | ---: | ---: |
-| Swap the operands | 10.520 | 2657.070 | 2540.503 | 15.675 |
-| Rename a port | 10.521 | 2600.978 | 2518.398 | 15.952 |
-| First undefined-name diagnostic | 3.288 | 1241.710 | 1188.292 | 7.867 |
-| Recheck after the fix | 10.776 | 2583.598 | 2493.971 | 16.842 |
+| Swap the operands | 10.587 | 2535.706 | 2425.987 | 16.298 |
+| Rename a port | 10.807 | 2547.176 | 2554.429 | 16.117 |
+| First undefined-name diagnostic | 3.526 | 1238.122 | 1198.863 | 7.889 |
+| Recheck after the fix | 10.916 | 2552.429 | 2488.262 | 16.519 |
 
 </details>
 
-[Test setup and method](docs/hdl-review.md#复测环境): two fixed physical cores, XDL `02b79c42`, Chisel 7.17.0, SpinalHDL 1.15.1 and Veryl 0.23.0.
+On the [dual-clock recorder](experiments/stage136/README.md), the Veryl CLI was faster than both resident JVMs. Switching back to a 6-bit tag and checking 3,120 steps took [a median of 25.249 ms over 11 runs](docs/measurements/hdl-2026-12-30/recorder.csv) for resident XDL, 26.396 ms for the XDL CLI, 35.927 ms for the Veryl CLI, 44.058 ms for resident SpinalHDL and 51.139 ms for resident Chisel.
 
-### What about the hardware?
+### When does a misplaced flag become visible?
 
-The 9-bit implementations use similar resources on an iCE40 HX8K. A five-way arbiter shows a trade-off between area and timing.
+In a [three-stage sampling circuit](experiments/hdl_history/README.md), 13 bits of data and a one-bit `valid` flag make a 14-bit word in either order. We moved `valid` from the low bit to the high bit. All four designs compiled, but after sampling `valid=1, data=0` they all returned `8192` instead of `1` in cycle 4.
 
-| Hardware metric | XDL | Chisel | SpinalHDL | Veryl |
+Replaying both versions with `xdl diff`, `--sim` and `--state slots` shows that the registers already differ in **cycle 2**. Tracing output bit 13 in cycle 4 with `xdl trace` leads back to `valid` instead of [the original `data` input](experiments/hdl_history/Trial.xdl#L11).
+
+For this circuit, Veryl preserved SV parameters so the recipient could change the width, depth and flag position at instantiation. The XDL, Chisel and SpinalHDL builds produced SV specialized for the requested configuration.
+
+### Is the smallest circuit also the fastest?
+
+The [five-way round-robin arbiter](experiments/hdl_stream/README.md) test on an iCE40 HX8K observes only the grant signal. The XDL standard library implementation used the fewest logic cells (LCs), while the SpinalHDL implementation had the shortest internal path.
+
+| Five-way arbiter | Flip-flop bits | LUT4s | LCs | Worst setup path (ns) |
 | --- | ---: | ---: | ---: | ---: |
-| Multiply–accumulate, LUT4s | 228 | 228 | 228 | 231 |
-| Arbiter, LUT4s | 23 | 30 | 41 | 33 |
-| Arbiter, estimated frequency (MHz) | 84.3–91.2 | 112.9–114.9 | 120.2–128.4 | 85.6–85.7 |
+| XDL [`std.stream.arbitrate`](stdlib/std/stream/arbitrate.xdl) | 5 | 28 | 33 | 10.539 |
+| [XDL handwritten](experiments/stage94/xdl/arb.xdl) | 10 | 23 | 34 | 11.869 |
+| Chisel | 8 | 30 | 38 | 8.859 |
+| SpinalHDL | 7 | 41 | 46 | 8.320 |
+| Veryl | 10 | 33 | 43 | 11.680 |
 
-Of these four arbiter implementations, XDL used the fewest LUT4s and SpinalHDL had the highest estimated clock frequency. The ranges span three place-and-route seeds and reflect only setup timing between registers in the same clock domain. See the [development build review, P95 and raw samples](docs/hdl-review.md) and [all six circuit comparisons](docs/stage-94.md).
-
-### What can go wrong when you add tags to two streams?
-
-The [dual-clock recorder](experiments/stage136/README.md) grows an 8-bit word into a 16-bit record with a tag, an error bit and a last bit. All four designs needed 56 more flip-flop bits. When we deliberately omitted one last bit, XDL and SpinalHDL caught it before RTL generation. The other two implementations showed the error during replay. The XDL design used all eight HX8K global buffers. See the [four designs, injected faults, cold builds and warm parameter changes](docs/stage-136-compare.md).
+The timing column shows the longest register-to-register path in a single clock domain across three place-and-route seeds. In the [dual-clock recorder](docs/measurements/hdl-2026-12-30/dual-clock.json), widening the payload from 8 to 16 bits added 56 flip-flop bits to all four designs. The XDL version used all eight HX8K global buffers.
 
 ## Where to go next
 
