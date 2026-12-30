@@ -3,16 +3,18 @@
 //! Send each checked trace to stdout. Only the timing record goes to stderr.
 #[path = "profile_replay/common.rs"]
 mod common;
+#[path = "profile_replay/convert.rs"]
+mod convert;
 
-use common::{build_case, check, decode, encode, replay, Captures, Case};
-use num_bigint::BigUint;
+use common::{build_case, check, decode, encode, replay, Case};
+use convert::convert;
 use serde_json::{json, Value};
 use std::{
     fs,
     io::{self, Write},
     time::Instant,
 };
-use xdl::{ir::Role, sim::OrcTrace};
+use xdl::ir::Role;
 
 #[derive(serde::Serialize)]
 struct Run {
@@ -25,32 +27,6 @@ struct Run {
     write_ns: u128,
     total_ns: u128,
     encoded_bytes: usize,
-}
-
-// Convert native output to the same captures consumed by the interpreter's
-// checker and encoder. Never infer the presence of before from the reference.
-fn convert(trace: &OrcTrace, width: usize) -> Result<Captures, String> {
-    let mut values = Vec::new();
-    let mut has_before = Vec::with_capacity(trace.len());
-    let phases = if trace.len() > 1 && trace.before(1).is_some() {
-        2 * trace.len() - 1
-    } else {
-        trace.len()
-    };
-    values
-        .try_reserve_exact(phases.checked_mul(width).ok_or("trace too wide")?)
-        .map_err(|e| format!("cannot reserve converted trace: {e}"))?;
-    for i in 0..trace.len() {
-        let before = trace.before(i);
-        has_before.push(before.is_some());
-        for pins in [Some(trace.after(i)), before].into_iter().flatten() {
-            if pins.len() != width {
-                return Err(format!("sample {} wrong ORC output count", i + 1));
-            }
-            values.extend(pins.iter().copied().map(BigUint::from));
-        }
-    }
-    Ok(Captures { values, has_before })
 }
 
 fn measure(
@@ -89,6 +65,7 @@ fn measure(
     let mut packed = None;
     let mut prepare_ns = 0;
     let mut jit = None;
+    let mut object_bytes = 0;
     for i in 0..repeats {
         let reused = if native {
             plan.has_orc()
@@ -104,6 +81,7 @@ fn measure(
             let initialized = Instant::now();
             if !reused {
                 jit = Some(sim.timings());
+                object_bytes = sim.object_bytes();
                 let packing = Instant::now();
                 packed = Some(
                     sim.prepare(rows.iter().map(|row| &row.inputs))
@@ -164,7 +142,7 @@ fn measure(
         "decode_ns": (decoded - ready).as_nanos(), "prepare_ns": prepare_ns,
         "lower_ns": jit.map_or(0, |t| t.lower_ns), "parse_ns": jit.map_or(0, |t| t.parse_ns),
         "optimize_ns": jit.map_or(0, |t| t.optimize_ns), "compile_ns": jit.map_or(0, |t| t.compile_ns),
-        "runs": runs,
+        "object_bytes": object_bytes, "runs": runs,
     }))
 }
 
@@ -242,6 +220,10 @@ mod tests {
                 .sum();
             assert!(jit <= runs[0]["init_ns"].as_u64().unwrap());
             let prepare = report["prepare_ns"].as_u64().unwrap();
+            assert_eq!(
+                report["object_bytes"].as_u64().unwrap() > 0,
+                engine == "orc"
+            );
             if engine == "interpreter" {
                 assert_eq!((jit, prepare), (0, 0));
             }
@@ -263,6 +245,25 @@ mod tests {
                 assert!(parts + pack <= run["total_ns"].as_u64().unwrap());
             }
         }
+    }
+
+    #[test]
+    #[cfg(not(feature = "profile-replay"))]
+    fn multi_limb_result_preserves_the_following_port() {
+        let case = Case {
+            sources: vec![format!(
+                "{}/examples/adder/next.xdl",
+                env!("CARGO_MANIFEST_DIR")
+            )],
+            params: [("W".into(), 129u32.into())].into(),
+            images: Default::default(),
+        };
+        let high = num_bigint::BigUint::from(1u32) << 128usize;
+        let mask = (&high << 1usize) - 1u32;
+        let input = format!(
+            r#"{{"inputs":{{"a":{mask},"b":{high},"cin":1}},"expect":{{"sum_out":{high},"carry":1}}}}"#
+        );
+        measure(case, &input, "orc", 2, &mut Vec::new()).unwrap();
     }
 
     #[test]

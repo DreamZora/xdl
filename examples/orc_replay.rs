@@ -3,12 +3,14 @@
 //! executes the whole stream. No warm-up or file I/O in the measured stages.
 #[path = "profile_replay/common.rs"]
 mod common;
+#[path = "profile_replay/convert.rs"]
+mod convert;
 
-use common::{build_case, check, decode, encode, replay, Captures, Case, Vector};
-use num_bigint::BigUint;
+use common::{build_case, check, decode, encode, replay, Case, Vector};
+use convert::convert;
 use serde_json::{json, Value};
 use std::{fs, time::Instant};
-use xdl::sim::{Interpreter, Orc, OrcInputs, OrcTrace, SimulationPlan};
+use xdl::sim::{Interpreter, Orc, OrcInputs, SimulationPlan};
 
 fn interpreter(
     plan: &SimulationPlan,
@@ -34,32 +36,6 @@ fn interpreter(
     report["interpreter_encode_ns"] = json!((end - checked).as_nanos());
     report["encoded_bytes"] = json!(encoded.len());
     Ok(encoded)
-}
-
-// Restore the interpreter's declaration-order, arbitrary-precision captures
-// before running the common checker. Only the engine decides before presence.
-fn convert(trace: &OrcTrace, width: usize) -> Result<Captures, String> {
-    let mut has_before = Vec::with_capacity(trace.len());
-    let mut values = Vec::new();
-    let slices = if trace.len() > 1 && trace.before(1).is_some() {
-        2 * trace.len() - 1
-    } else {
-        trace.len()
-    };
-    values
-        .try_reserve_exact(slices.checked_mul(width).ok_or("trace too wide")?)
-        .map_err(|e| format!("cannot reserve converted trace: {e}"))?;
-    for i in 0..trace.len() {
-        let before = trace.before(i);
-        has_before.push(before.is_some());
-        for pins in [Some(trace.after(i)), before].into_iter().flatten() {
-            if pins.len() != width {
-                return Err(format!("sample {} wrong ORC output count", i + 1));
-            }
-            values.extend(pins.iter().copied().map(BigUint::from));
-        }
-    }
-    Ok(Captures { values, has_before })
 }
 
 fn native_run(
