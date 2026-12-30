@@ -1,0 +1,249 @@
+{
+  "acquisition": {
+    "1": {
+      "failures": {
+        "bounds": {
+          "at": {
+            "column": 28,
+            "end_column": 29,
+            "file": "loom.xdl",
+            "line": 5
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "mask": {
+          "at": {
+            "column": 31,
+            "end_column": 32,
+            "file": "loom.xdl",
+            "line": 8
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "shape": {
+          "at": {
+            "column": 32,
+            "end_column": 35,
+            "file": "loom.xdl",
+            "line": 7
+          },
+          "code": "E_CONST",
+          "token": "LOW"
+        },
+        "swap": {
+          "actual": 16,
+          "expected": 1,
+          "index": 2,
+          "phase": "after",
+          "signal": "frame"
+        }
+      },
+      "paths": {
+        "loom": "loom",
+        "loom.lane$gen$0": "slot$W$1",
+        "loom.lane$gen$2": "slot$W$3",
+        "loom.lane$gen$4": "slot$W$4",
+        "loom.lane$gen$5": "slot$W$2"
+      },
+      "replay": {
+        "cost_each": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 10
+        },
+        "observations": 613,
+        "steps": 307
+      }
+    },
+    "3": {
+      "failures": {
+        "bounds": {
+          "at": {
+            "column": 28,
+            "end_column": 29,
+            "file": "loom.xdl",
+            "line": 5
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "mask": {
+          "at": {
+            "column": 31,
+            "end_column": 32,
+            "file": "loom.xdl",
+            "line": 8
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "shape": {
+          "at": {
+            "column": 32,
+            "end_column": 35,
+            "file": "loom.xdl",
+            "line": 7
+          },
+          "code": "E_CONST",
+          "token": "LOW"
+        },
+        "swap": {
+          "actual": 64,
+          "expected": 1,
+          "index": 2,
+          "phase": "after",
+          "signal": "frame"
+        }
+      },
+      "paths": {
+        "loom": "loom",
+        "loom.lane$gen$0": "slot$W$3",
+        "loom.lane$gen$2": "slot$W$5",
+        "loom.lane$gen$4": "slot$W$6",
+        "loom.lane$gen$5": "slot$W$4"
+      },
+      "replay": {
+        "cost_each": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 18
+        },
+        "observations": 661,
+        "steps": 331
+      }
+    },
+    "9": {
+      "failures": {
+        "bounds": {
+          "at": {
+            "column": 28,
+            "end_column": 29,
+            "file": "loom.xdl",
+            "line": 5
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "mask": {
+          "at": {
+            "column": 31,
+            "end_column": 32,
+            "file": "loom.xdl",
+            "line": 8
+          },
+          "code": "E_RANGE",
+          "token": "2"
+        },
+        "shape": {
+          "at": {
+            "column": 32,
+            "end_column": 35,
+            "file": "loom.xdl",
+            "line": 7
+          },
+          "code": "E_CONST",
+          "token": "LOW"
+        },
+        "swap": {
+          "actual": 4096,
+          "expected": 1,
+          "index": 2,
+          "phase": "after",
+          "signal": "frame"
+        }
+      },
+      "paths": {
+        "loom": "loom",
+        "loom.lane$gen$0": "slot$W$9",
+        "loom.lane$gen$2": "slot$W$11",
+        "loom.lane$gen$4": "slot$W$12",
+        "loom.lane$gen$5": "slot$W$10"
+      },
+      "replay": {
+        "cost_each": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 42
+        },
+        "observations": 805,
+        "steps": 403
+      }
+    }
+  },
+  "edits": {
+    "new": {
+      "failures": [
+        {
+          "at": {
+            "column": 19,
+            "end_column": 23,
+            "file": "panel.xdl",
+            "line": 5
+          },
+          "code": "E_NAME",
+          "token": "true"
+        },
+        {
+          "at": {
+            "column": 21,
+            "end_column": 23,
+            "file": "panel.xdl",
+            "line": 5
+          },
+          "code": "E_CONST",
+          "token": "=="
+        }
+      ],
+      "seconds": 17.0,
+      "stale_template": {
+        "actual": 1,
+        "expected": 0,
+        "index": 3,
+        "phase": "after",
+        "signal": "lamps"
+      }
+    },
+    "old": {
+      "failures": [],
+      "seconds": 5.0,
+      "stale_template": {
+        "actual": 1,
+        "expected": 0,
+        "index": 3,
+        "phase": "after",
+        "signal": "lamps"
+      }
+    }
+  },
+  "panels": {
+    "answer": {
+      "cost_each": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "observations": 4096,
+      "steps": 4096
+    },
+    "mask": {
+      "cost_each": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "observations": 4096,
+      "steps": 4096
+    },
+    "moved": {
+      "cost_each": {
+        "combinational": 0,
+        "depth": 0,
+        "flops": 0
+      },
+      "observations": 4096,
+      "steps": 4096
+    }
+  }
+}

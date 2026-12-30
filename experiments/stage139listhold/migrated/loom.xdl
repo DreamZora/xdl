@@ -1,0 +1,25 @@
+module loom[W: pos=3](
+    in clk: clock, in rst: bit, in load: uint[6], in raw: uint[6*(W+3)],
+    out frame: uint[4*W+6]
+) {
+    const HIGH = $range(4, 6)
+    const LOW = $range(0, 4)
+    const PINS = $concat(HIGH, LOW)
+    const KEEP = [1, 1, 1, 0, 1, 0]
+    const ACTIVE = $filter(PINS, KEEP)
+    const SIZES = [W+3, W+1, W, W+2]
+    sync rising(clk) reset high(rst) {
+        for i in $len(ACTIVE) {
+            let sample[i] = slice(raw, $at(ACTIVE, i)*(W+3)+$at(SIZES, i)-1,
+                                  $at(ACTIVE, i)*(W+3))
+            inst lane[$at(ACTIVE, i)] = slot[W=$at(SIZES, i)](
+                clk=clk, rst=rst, load=bit_at(load, $at(ACTIVE, i)), sample=sample[i])
+            if i == 0 {
+                let prefix[i] = lane[$at(ACTIVE, i)].q
+            } else {
+                let prefix[i] = cat(lane[$at(ACTIVE, i)].q, prefix[i-1])
+            }
+        }
+        drive frame = prefix[$len(ACTIVE)-1]
+    }
+}

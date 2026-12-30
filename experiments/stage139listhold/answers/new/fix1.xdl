@@ -1,0 +1,16 @@
+module panel(in ribbon: uint[12], out lamps: uint[6]) {
+    const RIGHT = $range(8, 12)
+    const LEFT = $range(2, 7)
+    const WIRES = $concat(RIGHT, LEFT)
+    const KEEP = [1 == 1, 0 == 1, 1 == 1, 1 == 1, 1 == 1, 1 == 1, 0 == 1, 0 == 1, 1 == 1]
+    const PINS = $filter(WIRES, KEEP)
+    for i in $len(PINS) {
+        let pin[i] = bit_at(ribbon, $at(PINS, i))
+        if i == 0 {
+            let acc[i] = cat(pin[i], pin[i])
+        } else {
+            let acc[i] = cat(pin[i], acc[i-1])
+        }
+    }
+    drive lamps = slice(acc[$len(PINS)-1], 6, 1)
+}
