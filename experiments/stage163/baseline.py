@@ -67,10 +67,12 @@ def check(compiler, task, work):
 
         trials = {'public': [], 'directed': []}
         trials.update({f'hidden{w}': ['-P', f'W={w}'] for w in TASKS[task][1]})
+        failures = set()
         for test, params in trials.items():
             sample = int(row[test])
             result = run(*cmd, *params, '--sim', test+'.jsonl', code=int(bool(sample)))
-            if sample:
+            if result.returncode:
+                failures.add(test)
                 equal(f'E_MISMATCH: sample {sample} ' in result.stderr, True, result.stderr)
             else:
                 equal(json.loads(result.stdout.splitlines()[-1])['checked'],
@@ -81,9 +83,18 @@ def check(compiler, task, work):
         diff = run('diff', before[0], cmd[0], '--json', '--old', *before[1:], '--new', *cmd[1:])
         bits = json.loads(diff.stdout)['new']['metrics']['register_bits']
         equal(bits, int(row['bits']), name)
-        if name != 'correct':
-            for mode in counts:
-                counts[mode] += int(row[mode]) != 0
+        excess = bits > int(expected['correct']['bits'])
+        equal(excess, bool(int(row['over'])), name)
+        contract = bool(wiring.returncode) or excess
+        smoke = 'public' in failures
+        directed = contract or 'directed' in failures
+        for mode, detected in dict(public=smoke, standalone=contract or smoke,
+                                   all_original=contract or bool(failures - {'directed'}),
+                                   directed_full=directed,
+                                   multi=directed or 'hidden1' in failures).items():
+            equal(detected, bool(int(row[mode])), (task, name, mode))
+            if name != 'correct':
+                counts[mode] += int(detected)
     return counts
 
 
