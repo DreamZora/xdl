@@ -101,7 +101,10 @@ def shipment(i, o, *, summary=False, public=False, ready=plain_ready):
     offer = None
     for k in range(5000):
         steady = k < 45
-        if not offer and frames and (steady or rng.randrange(9) != 1):
+        # Draw once per cycle even when an offer is still pending. Otherwise
+        # a change in DUT capacity also changes the downstream stall calendar.
+        issue = steady or rng.randrange(9) != 1
+        if not offer and frames and issue:
             offer = frames.popleft()
         take = steady or rng.randrange(5) != 0
         if not steady and 2 <= k % 47 <= 11:
@@ -124,3 +127,12 @@ def shipment(i, o, *, summary=False, public=False, ready=plain_ready):
 def typed_ready(pins, pending, sending):
     # A repack of width I -> O has I + O - 1 cells and reserves I cells.
     return len(pending) - sending < pins['O'] and not any(end for _, end in list(pending)[sending:])
+
+
+def common_calendar(i, o):
+    left, _ = shipment(i, o)
+    right, _ = shipment(i, o, ready=typed_ready)
+    # Last observation only checks drained outputs.
+    for cycle, (a, b) in enumerate(zip(left[:-1], right[:-1]), 1):
+        if a['inputs']['ro'] != b['inputs']['ro']:
+            raise AssertionError(('ready calendar', cycle, i, o))
