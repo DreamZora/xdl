@@ -114,7 +114,11 @@ impl Builder {
         let (stem, field) = base
             .split_once('.')
             .map_or((base, None), |(a, b)| (a, Some(b)));
-        let mut name = format!("{stem}$gen");
+        // One '$' and up to five digits covers the full iteration budget
+        // per axis. Larger calculated coordinates grow normally.
+        let mut name = String::with_capacity(base.len() + 4 + 6 * args.len());
+        name.push_str(stem);
+        name.push_str("$gen");
         for arg in args {
             let value = self.natural(arg)?.to_usize().ok_or_else(|| {
                 Error::new(
@@ -145,11 +149,17 @@ impl Builder {
             if self.design.layouts.get(base).is_some_and(|l| {
                 matches!(l.body, crate::ir::LayoutBody::Array { .. }) || self.payload(l)
             }) {
-                let source = Expr {
-                    at: args[0].at,
-                    kind: ExprKind::Ref(base.into()),
+                let prefix;
+                let source = if base == name {
+                    &args[0]
+                } else {
+                    prefix = Expr {
+                        at: args[0].at,
+                        kind: ExprKind::Ref(base.into()),
+                    };
+                    &prefix
                 };
-                let element = self.array_access(&source, indices, false, at)?;
+                let element = self.array_access(source, indices, false, at)?;
                 return self.fields(element, &name[base.len()..], name, at);
             }
         }
@@ -391,7 +401,10 @@ impl Expansion<'_> {
             ));
         }
         self.visible.insert(name.text.clone());
-        if !indices.is_empty() {
+        if let [index] = indices {
+            let index = self.substituted(index)?;
+            name.text = self.builder.indexed_name(&name.text, &[index])?;
+        } else if !indices.is_empty() {
             let indices = indices
                 .iter()
                 .map(|e| self.substituted(e))
