@@ -1,0 +1,24 @@
+import trial.packet
+import std.stream
+
+module frame_path(
+    in clk: clock, in rst: reset, sink src: Ports @tx, in last: uint[2] @tx,
+    out grant: uint[2] @tx, source dst: Link @tx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+    sync tx {
+        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+            clk = clk, rst = rst, last = last, dst.ready = spill.src.ready)
+        inst spill = stream.cut[T = uint[9], MODE = 2](
+            clk = clk, rst = rst, src.data = cat(pick.final_item, pick.dst.data),
+            src.valid = pick.dst.valid)
+        inst store = stream.pipeline[T = uint[9], N = 2](clk = clk, rst = rst, stop = 0)
+        connect src -> pick.src
+        connect spill.dst -> store.src
+        connect store.dst -> dst
+        drive grant = pick.grant
+    }
+}

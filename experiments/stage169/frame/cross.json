@@ -1,0 +1,26 @@
+{
+  "top": "frame_path",
+  "chain": {
+    "width": 8,
+    "clock": "clk",
+    "reset": "rst",
+    "max_state": 34,
+    "output_clock": "aux",
+    "output_reset": "arst",
+    "steps": [
+      {
+        "name": "pick",
+        "component": "trial.packet.group_arbiter",
+        "lanes": 2,
+        "max_state": 4
+      },
+      {
+        "name": "mail",
+        "component": "io.handoff.mailbox",
+        "width_param": "W",
+        "crossing": true,
+        "max_state": 30
+      }
+    ]
+  }
+}

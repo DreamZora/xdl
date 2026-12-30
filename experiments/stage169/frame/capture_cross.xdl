@@ -1,0 +1,29 @@
+module capture(
+    in clk: clock, in rst: reset, in aux: clock, in arst: reset,
+    in samples: Lanes @tx, in valid: uint[2] @tx, in last: uint[2] @tx,
+    in take: bit @rx, in side: uint[8] @tx,
+    out ready: uint[2] @tx, out grant: uint[2] @tx, out echo: uint[8] @tx,
+    out sample: uint[8] @rx, out active: bit @rx,
+    out final_item: bit @rx, out frame_sum: uint[8] @rx
+) {
+    array Lanes[2]: uint[8]
+    domain tx = rising(clk) reset sync high(rst)
+    domain rx = rising(aux) reset sync high(arst)
+    sync tx {
+        reg held: uint[8] = 0
+        inst path = frame_path(clk = clk, rst = rst, aux = aux, arst = arst,
+            src.data = samples, src.valid = valid, last = last, dst.ready = take)
+        next held = side
+        drive echo = held
+        drive ready = path.src.ready
+        drive grant = path.grant
+    }
+    sync rx {
+        inst result = receiver(clk = aux, rst = arst, word = path.dst.data,
+            valid = path.dst.valid, take = take)
+        drive sample = result.sample
+        drive active = result.active
+        drive final_item = result.final_item
+        drive frame_sum = result.frame_sum
+    }
+}

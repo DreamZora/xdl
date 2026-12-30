@@ -1,0 +1,17 @@
+{
+  "top": "frame_path",
+  "chain": {
+    "width": 8,
+    "clock": "clk",
+    "reset": "rst",
+    "max_state": 4,
+    "steps": [
+      {
+        "name": "pick",
+        "component": "trial.packet.group_arbiter",
+        "lanes": 2,
+        "max_state": 4
+      }
+    ]
+  }
+}

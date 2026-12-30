@@ -1,0 +1,26 @@
+import trial.packet
+import io.handoff
+
+module frame_path(
+    in clk: clock, in rst: reset, in aux: clock, in arst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx,
+    out grant: uint[2] @tx, source dst: Link @rx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+    domain rx = rising(aux) reset sync high(arst)
+    sync tx {
+        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+            clk = clk, rst = rst, last = last, dst.ready = mail.src.ready)
+        inst mail = handoff.mailbox[W = 9](clk_src = clk, clk_dst = aux,
+            rst_src = rst, rst_dst = arst, src.valid = pick.dst.valid,
+            src.data = cat(pick.final_item, pick.dst.data))
+        connect src -> pick.src
+        drive grant = pick.grant
+    }
+    sync rx {
+        connect mail.dst -> dst
+    }
+}

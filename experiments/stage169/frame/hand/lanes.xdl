@@ -1,0 +1,29 @@
+import trial.packet
+import std.stream
+
+module frame_path(
+    in clk: clock, in rst: reset, sink src: Ports @tx, in last: uint[2] @tx,
+    out grant: uint[2] @tx, source dst: Link @tx
+) {
+    array Lanes[2]: uint[8]
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: uint[9], out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+    sync tx {
+        for i in 2 {
+            inst slot[i] = stream.cut[T = uint[9], MODE = 2](
+                clk = clk, rst = rst, src.valid = bit_at(src.valid, i),
+                src.data = cat(bit_at(last, i), src.data[i]), dst.ready = bit_at(pick.src.ready, i))
+            let held[i] = slice(slot[i].dst.data, 7, 0)
+            let tail[i] = bit_at(slot[i].dst.data, 8)
+        }
+        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+            clk = clk, rst = rst, last = cat(tail[1], tail[0]), dst.ready = dst.ready,
+            src.valid = cat(slot[1].dst.valid, slot[0].dst.valid),
+            src.data = array_collect(Lanes, held))
+        drive dst.data = cat(pick.final_item, pick.dst.data)
+        drive dst.valid = pick.dst.valid
+        drive src.ready = cat(slot[1].src.ready, slot[0].src.ready)
+        drive grant = pick.grant
+    }
+}

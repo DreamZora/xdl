@@ -1,0 +1,17 @@
+// Retire a sample on the consumer clock. Tail and data always share one slot.
+module receiver(
+    in clk: clock, in rst: bit, in word: uint[9], in valid: bit, in take: bit,
+    out sample: uint[8], out active: bit, out final_item: bit, out frame_sum: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg partial: uint[8] = 0
+        let tail = bit_at(word, 8)
+        let payload = slice(word, 7, 0)
+        let total = partial +% payload
+        next partial = (valid & take) ? (tail ? 0 : total) : partial
+        drive sample = payload
+        drive frame_sum = tail ? total : 0
+        drive active = valid
+        drive final_item = tail
+    }
+}

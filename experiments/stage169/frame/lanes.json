@@ -1,0 +1,25 @@
+{
+  "top": "frame_path",
+  "chain": {
+    "width": 8,
+    "clock": "clk",
+    "reset": "rst",
+    "max_state": 24,
+    "steps": [
+      {
+        "name": "spill",
+        "component": "std.stream.cut",
+        "params": {
+          "MODE": 2
+        },
+        "max_state": 20
+      },
+      {
+        "name": "pick",
+        "component": "trial.packet.group_arbiter",
+        "lanes": 2,
+        "max_state": 4
+      }
+    ]
+  }
+}
