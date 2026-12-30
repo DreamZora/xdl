@@ -1,0 +1,35 @@
+module burst_peak[W: pos = 12, T: pos = 5](
+    in clk: clock, in rst: bit, in cancel: bit,
+    in valid: bit, in data: uint[W], in tag: uint[T], in last: bit,
+    in take: bit, out ready: bit, out pending: bit,
+    out peak: uint[W], out peak_tag: uint[T]
+) {
+    sync rising(clk) reset high(rst) {
+        reg frame_active: bit = 0
+        reg frame_peak: uint[W] = 0
+        reg frame_tag: uint[T] = 0
+        reg report_full: bit = 0
+        reg report_peak: uint[W] = 0
+        reg report_tag: uint[T] = 0
+
+        let can_receive = !cancel & (!last | !report_full | take)
+        let received = valid & can_receive
+        let finish_frame = received & last
+        let new_best = !frame_active | (data > frame_peak)
+        let best_data = new_best ? data : frame_peak
+        let best_tag = new_best ? tag : frame_tag
+
+        next frame_active = !cancel & !finish_frame & (frame_active | received)
+        next frame_peak = received ? best_data : frame_peak
+        next frame_tag = received ? best_tag : frame_tag
+
+        next report_full = finish_frame | (report_full & !take)
+        next report_peak = finish_frame ? best_data : report_peak
+        next report_tag = finish_frame ? best_tag : report_tag
+
+        drive ready = can_receive
+        drive pending = report_full
+        drive peak = report_full ? report_peak : 0
+        drive peak_tag = report_full ? report_tag : 0
+    }
+}

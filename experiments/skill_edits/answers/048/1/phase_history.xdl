@@ -1,0 +1,24 @@
+module phase_history[W: pos = 8](
+    in clk: clock, in rst: bit, in capture: bit, in flush: bit,
+    in frame: uint[3 * W], out recent: uint[3 * W], out prior: uint[3 * W]
+) {
+    struct Frame { first: uint[W], distance: uint[W], second: uint[W] }
+
+    sync rising(clk) reset high(rst) {
+        reg newest_a: uint[W] = 0
+        reg newest_b: uint[W] = 0
+        reg older_a: uint[W] = 0
+        reg older_b: uint[W] = 0
+
+        let sample = unpack(Frame, frame)
+        next newest_a = flush ? 0 : capture ? sample.first : newest_a
+        next newest_b = flush ? 0 : capture ? sample.second : newest_b
+        next older_a = flush ? 0 : capture ? newest_a : older_a
+        next older_b = flush ? 0 : capture ? newest_b : older_b
+
+        let newest = Frame(first = newest_a, distance = newest_b -% newest_a, second = newest_b)
+        let older = Frame(first = older_a, distance = older_b -% older_a, second = older_b)
+        drive recent = pack(newest)
+        drive prior = pack(older)
+    }
+}

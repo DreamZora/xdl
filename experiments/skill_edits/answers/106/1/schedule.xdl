@@ -1,0 +1,23 @@
+module schedule(
+    in clk: clock, in rst: bit, in enable: bit,
+    in ra: bit, in rb: bit, in rc: bit, in urgent: uint[3],
+    out pick: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        // Cursor denotes the first source to consider after an admission.
+        reg cursor: uint[2] = 0
+        let requests = cat(rc, cat(rb, ra))
+        let priority_mask = requests & urgent
+        let candidates = priority_mask != 0 ? priority_mask : requests
+        let eligible_a = bit_at(candidates, 0)
+        let eligible_b = bit_at(candidates, 1)
+        let eligible_c = bit_at(candidates, 2)
+        let abc: uint[3] = eligible_a ? 1 : eligible_b ? 2 : eligible_c ? 4 : 0
+        let bca: uint[3] = eligible_b ? 2 : eligible_c ? 4 : eligible_a ? 1 : 0
+        let cab: uint[3] = eligible_c ? 4 : eligible_a ? 1 : eligible_b ? 2 : 0
+        let winner = cursor == 0 ? abc : cursor == 1 ? bca : cab
+        let grant = enable ? winner : 0
+        next cursor = grant == 1 ? 1 : grant == 2 ? 2 : grant == 4 ? 0 : cursor
+        drive pick = grant
+    }
+}

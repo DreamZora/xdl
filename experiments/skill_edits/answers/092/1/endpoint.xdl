@@ -1,0 +1,21 @@
+module endpoint[W: pos = 8](
+    in clk: clock, in rst: bit, in pop: bit,
+    in ra: bit, in rb: bit, in rc: bit,
+    in pa: uint[W], in pb: uint[W], in pc: uint[W],
+    out admit: uint[3], out who: uint[3], out word: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = schedule(clk = clk, rst = rst, enable = slot.ready,
+            ra = ra, rb = rb, rc = rc)
+        let pick = arb.pick
+        let payload = bit_at(pick, 0) ? pa : bit_at(pick, 1) ? pb : pc
+        // Keep C and B; a live parcel with neither bit set belongs to A.
+        let offer = cat(slice(pick, 2, 1), payload)
+        inst slot = outbox[W = W](clk = clk, rst = rst, pop = pop,
+            push = pick != 0, offer = offer)
+        let cb = slice(slot.parcel, W + 1, W)
+        drive admit = pick
+        drive who = cat(cb, slot.live & (cb == 0))
+        drive word = slice(slot.parcel, W - 1, 0)
+    }
+}

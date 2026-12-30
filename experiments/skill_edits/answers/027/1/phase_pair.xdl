@@ -1,0 +1,13 @@
+module phase_pair[W: pos = 8](
+    in clk: clock, in rst: bit, in swap: bit,
+    in write_a: bit, in write_b: bit, in a: uint[W], in b: uint[W],
+    out frame: uint[3 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg phase_a: uint[W] = 0
+        reg phase_b: uint[W] = 0
+        next phase_a = write_a ? a : swap ? phase_b : phase_a
+        next phase_b = write_b ? b : swap ? phase_a : phase_b
+        drive frame = cat(phase_a, cat(phase_b -% phase_a, phase_b))
+    }
+}

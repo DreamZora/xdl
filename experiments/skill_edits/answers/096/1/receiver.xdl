@@ -1,0 +1,22 @@
+// One antenna, one coefficient bank. Delay the ADC value and turn bit with the read port.
+module receiver[D: pos = 4](
+    in clk: clock, in rst: bit, in issue: bit,
+    in row: uint[$uint_bits(D - 1)], in x: sint[5], in turn: bit,
+    in update: bit, in slot: uint[$uint_bits(D - 1)],
+    in pair: uint[10], in mask: uint[10],
+    out i_part: sint[10], out q_part: sint[10]
+) {
+    sync rising(clk) reset high(rst) {
+        reg sample: sint[5] = 0
+        reg turn_q: bit = 0
+        inst bank = steering[D = D](clk = clk, rst = rst, re = issue, raddr = row,
+                                    we = update, waddr = slot, wdata = pair, bits = mask)
+        inst mix = mixer(x = sample, coeff = bank.coeff)
+        let zero: sint[10] = 0
+        let neg_q = zero -% mix.q_term
+        next sample = issue ? x : sample
+        next turn_q = issue ? turn : turn_q
+        drive i_part = turn_q ? neg_q : mix.i_term
+        drive q_part = turn_q ? mix.i_term : mix.q_term
+    }
+}

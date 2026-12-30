@@ -1,0 +1,38 @@
+module burst_peak[W: pos = 12, T: pos = 5](
+    in clk: clock, in rst: bit, in cancel: bit,
+    in valid: bit, in data: uint[W], in tag: uint[T], in last: bit,
+    in take: bit, out ready: bit, out pending: bit,
+    out peak: uint[W], out peak_tag: uint[T]
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg best: uint[W] = 0
+        reg best_tag: uint[T] = 0
+        reg full: bit = 0
+        reg report: uint[W] = 0
+        reg report_tag: uint[T] = 0
+
+        let blocked = last & full & !take
+        let can_accept = !cancel & !blocked
+        let accepted = valid & can_accept
+        let finish = accepted & last
+        drive ready = can_accept
+
+        // A tie keeps the first tag, even when the peak is zero.
+        let better = !active | (data > best)
+        let winner = better ? data : best
+        let winner_tag = better ? tag : best_tag
+        let collect = accepted & !last
+        next active = cancel ? 0 : (accepted ? !last : active)
+        next best = collect ? winner : best
+        next best_tag = collect ? winner_tag : best_tag
+
+        // A new report replaces the one taken on the same edge.
+        next full = finish | (full & !take)
+        next report = finish ? winner : (take ? 0 : report)
+        next report_tag = finish ? winner_tag : (take ? 0 : report_tag)
+        drive pending = full
+        drive peak = report
+        drive peak_tag = report_tag
+    }
+}

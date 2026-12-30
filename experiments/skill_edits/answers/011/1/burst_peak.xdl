@@ -1,0 +1,35 @@
+module burst_peak[W: pos = 12, T: pos = 5](
+    in clk: clock, in rst: bit, in cancel: bit,
+    in valid: bit, in data: uint[W], in tag: uint[T], in last: bit,
+    in take: bit, out ready: bit, out pending: bit,
+    out peak: uint[W], out peak_tag: uint[T]
+) {
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg best: uint[W] = 0
+        reg best_tag: uint[T] = 0
+        reg occupied: bit = 0
+        reg result: uint[W] = 0
+        reg result_tag: uint[T] = 0
+
+        let room = !occupied | take
+        let can_accept = !cancel & (!last | room)
+        let accepted = valid & can_accept
+        let finish = accepted & last
+        let wins = !active | (best < data)
+        let update_best = accepted & !last & wins
+
+        next active = !cancel & (accepted ? !last : active)
+        next best = update_best ? data : best
+        next best_tag = update_best ? tag : best_tag
+
+        next occupied = finish | (occupied & !take)
+        next result = finish ? (wins ? data : best) : result
+        next result_tag = finish ? (wins ? tag : best_tag) : result_tag
+
+        drive ready = can_accept
+        drive pending = occupied
+        drive peak = occupied ? result : 0
+        drive peak_tag = occupied ? result_tag : 0
+    }
+}

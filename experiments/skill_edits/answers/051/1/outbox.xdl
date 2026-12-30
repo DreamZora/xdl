@@ -1,0 +1,15 @@
+module outbox[W: pos = 8](
+    in clk: clock, in rst: bit, in pop: bit,
+    in push: bit, in offer: uint[W + 2],
+    out ready: bit, out live: bit, out parcel: uint[W + 2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[W + 2] = 0
+        next full = push | (full & !pop)
+        next held = push ? offer : held
+        drive ready = !full | pop
+        drive live = full
+        drive parcel = full ? held : 0
+    }
+}
