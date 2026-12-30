@@ -1,0 +1,4 @@
+version = 1
+source = "panel.xdl"
+top = "panel"
+libs = ["capture.xdl", "monitor.xdl"]

@@ -1,0 +1,12 @@
+module panel(in clk: clock, in rst: bit, in a: bit, in b: bit,
+             in clear_a: bit, in clear_b: bit, out left: bit, out right: bit, out any: bit) {
+    sync rising(clk) reset high(rst) {
+        // 同宽的清空信号不可交换。
+        inst first = capture(clk = clk, rst = rst, d = a)
+        inst other = capture[MODE = 1](clk = clk, rst = rst, d = b) // right
+        inst watch = monitor(p = first.q, q = other.q)
+        drive left = first.q
+        drive right = other.q
+        drive any = watch.live
+    }
+}
