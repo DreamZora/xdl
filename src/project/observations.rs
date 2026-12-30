@@ -28,7 +28,6 @@ impl Definition {
                 let mut design = self.design.clone();
                 design.nodes.extend_from_slice(&views.nodes);
                 design.signals.extend_from_slice(&views.signals);
-                design.layouts.extend(views.layouts.clone());
                 Arc::new(DefinitionIr { design })
             }
             None => Arc::clone(&self.graph),
