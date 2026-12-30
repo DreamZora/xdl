@@ -1,0 +1,16 @@
+module inventory[D: pos = 5](
+    in clk: clock, in rst: bit, in we: bit, in wa: uint[3],
+    in change: Location, in mask: uint[10], in re: bit, in ra: uint[3],
+    out item: Location, out blocked: bit
+) where D <= 8 {
+    struct Location { busy: bit, aisle: uint[3], offset: sint[6] }
+    sync rising(clk) reset high(rst) {
+        ram bins: uint[10] depth D
+        port packed_word = read_new(bins, ra, re)
+        let latest = Location(busy = bit_at(packed_word, 9), aisle = slice(packed_word, 8, 6),
+                              offset = as_sint(slice(packed_word, 5, 0)))
+        write bins(wa, pack(change), we, mask)
+        drive item = latest
+        drive blocked = latest.busy & (latest.offset < 0)
+    }
+}

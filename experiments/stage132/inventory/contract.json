@@ -1,0 +1,36 @@
+{
+  "format": "xdl-memory-contract-v1",
+  "top": "inventory",
+  "banks": [{
+    "path": "inventory.bins",
+    "depth": 5,
+    "width": 10,
+    "word": {
+      "type": "Location",
+      "layout": {
+        "name": "Location",
+        "width": 10,
+        "fields": [
+          {"name": "busy", "type": "bit", "width": 1, "low": 9},
+          {"name": "aisle", "type": "uint[3]", "width": 3, "low": 6},
+          {"name": "offset", "type": "sint[6]", "width": 6, "low": 0}
+        ]
+      }
+    },
+    "read": {
+      "mode": "read_new",
+      "latency": 1,
+      "control": {
+        "domain": "default", "clock": "clk", "edge": "Rising",
+        "reset": "rst", "reset_mode": "Sync", "active_high": true
+      }
+    },
+    "write": {
+      "mask_bits": 10,
+      "control": {
+        "domain": "default", "clock": "clk", "edge": "Rising",
+        "reset": "rst", "reset_mode": "Sync", "active_high": true
+      }
+    }
+  }]
+}

@@ -41,7 +41,8 @@ def minimal():
 
 
 def replay(work, cmd, job):
-    require(not compare(job.rows, interpreted(work, cmd, job)), job.name)
+    diff = compare(job.rows, interpreted(work, cmd, job))
+    require(not diff, (job.name, diff))
     for fmt, flag in (('sv', '-g2012'), ('v', '-g2005')):
         (work/'source').write_text(call(work, *cmd, '--emit', fmt))
         call(work, 'iverilog', flag, '-s', job.top, '-tnull', 'source')
