@@ -9,3 +9,33 @@
 ```
 
 验收时从同一快照先后提交加一、错误接线、非法语法、复制寄存器、恢复加一、撤回；逐稿看实际硬件、首差、测试选择和复用记录。不得保留上次仿真状态。源、计划、暂缓测试、接线合同、镜像和依赖锁任一发生变化都要拒绝旧快照，包括字节数和修改时间不变的情况。改变程序后旧快照不能使用，原程序和输入恢复后仍能验证原草稿。性能另用[修改效率复查](../../docs/measurements/ai-edits/README.md)的三个工程，按同等强度比较新进程、常驻首次和热修改。
+
+## 复测
+
+从仓库根运行。第一行用 Rust 回归验证同进程复用、改稿和故障恢复。隔离回放在 Linux x86-64 上需要宿主 Python 3.10+ 和 bubblewrap，`prior` 为另一个支持 `assist --review` 的普通程序（本次使用 `4a0af7b5`）。如未提供 `--prior`，输出中的 `stale_program` 为假，表示未测跨程序失效。
+
+```sh
+cargo test --locked --test review_session --test assist_cli --test session_v1 --test session_reuse
+python3 -B -m experiments.stage159 "$x" --prior "$prior"
+python3 -B -m experiments.stage159 "$jit" --static-orc --prior "$prior"
+```
+
+[隔离回放](__main__.py)只挂载待测程序、只读工作副本和普通版所需的系统运行库。程序在没有仓库和 Python 的环境中直接执行 `assist` 和 `--session-v1`。先由 CLI 保存快照，V1 连续处理七条请求，再把 V1 的快照交给新进程复核全部测试。用另一程序的令牌时，先拒绝，换回正确令牌后成功。失败项有意注入，V1 进程最终退出 1。任何偏离独立判据的回复都会使宿主检查失败。
+
+[调用方法及结果](../../docs/stage-159.md) · [计时方法](perf/README.md)
+
+## 从系统调用核对读取次数
+
+Linux 宿主可另用 strace。三次相同查询中，计划的三项测试各自使用 `public.jsonl`。应看到程序自身只被打开 1 次，而 `public.jsonl` 打开 3 次：每次请求都验证当前字节，但每条请求内不重复打开。
+
+```sh
+x="$PWD/target/release/xdl"
+w=$(mktemp -d)
+(
+    cd experiments/stage156hold/hub || exit 1
+    q='{"version":1,"top":"hub.xdl","libs":["frame.xdl","unframe.xdl","bypass.xdl"],"review":{"plan":"review.json"}}'
+    printf '%s\n' "$q" "$q" "$q" | strace -qq -e trace=openat -o "$w/log" "$x" --session-v1 > "$w/replies"
+)
+grep -Fc "$x" "$w/log"
+grep -Fc public.jsonl "$w/log"
+```
