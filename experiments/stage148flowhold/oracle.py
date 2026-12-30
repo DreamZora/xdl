@@ -119,3 +119,8 @@ def shipment(i, o, *, summary=False, public=False, ready=plain_ready):
         if not counts[key]:
             raise AssertionError(key)
     return rows, counts
+
+
+def typed_ready(pins, pending, sending):
+    # A repack of width I -> O has I + O - 1 cells and reserves I cells.
+    return len(pending) - sending < pins['O'] and not any(end for _, end in list(pending)[sending:])
