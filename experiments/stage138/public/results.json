@@ -44,22 +44,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 286,
+          "combinational": 278,
           "depth": 15,
           "flops": 67
         },
         "rtlil": {
-          "combinational": 271,
+          "combinational": 263,
           "depth": 23,
           "flops": 67
         },
         "sv": {
-          "combinational": 271,
+          "combinational": 263,
           "depth": 23,
           "flops": 67
         },
         "v": {
-          "combinational": 271,
+          "combinational": 263,
           "depth": 23,
           "flops": 67
         }
@@ -95,22 +95,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 524,
+          "combinational": 516,
           "depth": 16,
           "flops": 156
         },
         "rtlil": {
-          "combinational": 486,
+          "combinational": 478,
           "depth": 23,
           "flops": 156
         },
         "sv": {
-          "combinational": 486,
+          "combinational": 478,
           "depth": 23,
           "flops": 156
         },
         "v": {
-          "combinational": 486,
+          "combinational": 478,
           "depth": 23,
           "flops": 156
         }
@@ -148,22 +148,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 359,
+          "combinational": 351,
           "depth": 20,
           "flops": 123
         },
         "rtlil": {
-          "combinational": 322,
+          "combinational": 314,
           "depth": 30,
           "flops": 123
         },
         "sv": {
-          "combinational": 322,
+          "combinational": 314,
           "depth": 30,
           "flops": 123
         },
         "v": {
-          "combinational": 322,
+          "combinational": 314,
           "depth": 30,
           "flops": 123
         }
@@ -221,22 +221,22 @@
       },
       "generated": {
         "gates": {
-          "combinational": 625,
+          "combinational": 617,
           "depth": 27,
           "flops": 257
         },
         "rtlil": {
-          "combinational": 551,
+          "combinational": 543,
           "depth": 37,
           "flops": 257
         },
         "sv": {
-          "combinational": 551,
+          "combinational": 543,
           "depth": 37,
           "flops": 257
         },
         "v": {
-          "combinational": 551,
+          "combinational": 543,
           "depth": 37,
           "flops": 257
         }
