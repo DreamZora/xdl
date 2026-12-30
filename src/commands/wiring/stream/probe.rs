@@ -171,8 +171,7 @@ impl Path<'_> {
         let group = s.group();
         let part = s.from.width.div_ceil(s.to.width);
         let goal = if blocked { s.capacity } else { 0 };
-        let sent_goal = goal.max(4).next_multiple_of(group);
-        let delivered_goal = sent_goal / group * part;
+        let (sent_goal, delivered_goal) = s.burst(goal);
         let limit = 16 + 4 * (sent_goal + delivered_goal + s.latency[1]);
         let mut sent = 0;
         let mut delivered = 0;

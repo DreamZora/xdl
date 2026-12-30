@@ -64,8 +64,7 @@ impl Stream {
         }
         // Bound the probe's total scheduled words and packed bit volume,
         // before generating candidates or allocating per-transaction storage.
-        let items = spec.capacity.max(spec.group()).max(4);
-        let transfers = items.saturating_mul(a.width).div_ceil(b.width);
+        let (items, transfers) = spec.burst(spec.capacity);
         let work = items
             .saturating_add(transfers)
             .saturating_add(spec.latency[1]);
@@ -79,6 +78,15 @@ impl Stream {
 
     fn group(&self) -> usize {
         self.to.width.div_ceil(self.from.width)
+    }
+
+    fn burst(&self, minimum: usize) -> (usize, usize) {
+        let groups = minimum.max(4).div_ceil(self.group());
+        // Complete the last partial group even when the blocked capacity
+        // is not a multiple of the ratio. Charge that completion as well.
+        let words = groups.saturating_mul(self.group());
+        let delivered = groups.saturating_mul(self.from.width.div_ceil(self.to.width));
+        (words, delivered)
     }
 
     fn evaluate(&self, snapshot: &Snapshot) -> Result<Value, String> {
