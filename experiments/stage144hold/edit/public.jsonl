@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"freeze":0,"flip":1,"blank":0,"load":31,"raw":985475508},"expect":{"pixels":0}}
+{"inputs":{"rst":0,"freeze":0,"flip":0,"blank":0,"load":31,"raw":321560478},"before":{"pixels":0},"expect":{"pixels":321560478}}
+{"inputs":{"rst":0,"freeze":1,"flip":1,"blank":1,"load":31,"raw":877560260},"before":{"pixels":321560478},"expect":{"pixels":321560448}}
+{"inputs":{"rst":0,"freeze":0,"flip":1,"blank":0,"load":31,"raw":923210222},"before":{"pixels":321560448},"expect":{"pixels":773787767}}
+{"inputs":{"rst":0,"freeze":0,"flip":1,"blank":0,"load":1,"raw":199129304},"before":{"pixels":773787767},"expect":{"pixels":773787723}}
+{"inputs":{"rst":0,"freeze":0,"flip":1,"blank":30,"load":0,"raw":1015411804},"before":{"pixels":773787723},"expect":{"pixels":11}}
+{"inputs":{"rst":0,"freeze":1,"flip":0,"blank":31,"load":31,"raw":672985375},"before":{"pixels":11},"expect":{"pixels":0}}
+{"inputs":{"rst":0,"freeze":0,"flip":0,"blank":0,"load":31,"raw":1028747790},"before":{"pixels":0},"expect":{"pixels":1028747790}}

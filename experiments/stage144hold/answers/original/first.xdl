@@ -1,0 +1,23 @@
+module panel[N: pos = 5](
+    in clk: clock, in rst: bit, in freeze: bit, in flip: bit,
+    in raw: uint[N * 6], in blank: uint[N], in load: uint[N],
+    out pixels: uint[N * 6]
+) {
+    array Strip[N]: uint[6]
+    sync rising(clk) reset high(rst) {
+        reg shown: Strip = Strip.zero
+        let fresh = Strip(raw)
+        let dark = Strip.zero
+        let image[0] = shown
+        for i in N {
+            let incoming[i] = flip ? fresh[N - 1 - i] : fresh[i]
+            let selected[i] = bit_at(load, i) ? incoming[i] : shown[i]
+            let visible[i] = freeze ? shown[i] : selected[i]
+            let pixel[i] = bit_at(blank, i) ? dark[i] : visible[i]
+            let image[i + 1] = array_set(image[i], i, pixel[i])
+        }
+        let planned = image[N]
+        next shown = planned
+        drive pixels = pack(shown)
+    }
+}

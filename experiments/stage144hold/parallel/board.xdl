@@ -1,0 +1,24 @@
+module board[N: pos = 5](
+    in clk: clock, in rst: bit, in pause: bit, in mirror: bit,
+    in load: uint[N], in raw: uint[N * 8], in erase: bit,
+    in slot: uint[$uint_bits(N)],
+    out display: uint[N * 8], out last_late: bit
+) {
+    struct Ticket { valid: bit, gate: uint[4], skew: sint[3] }
+    struct Shadow { valid: bit, gate: uint[4], skew: sint[3] }
+    array Board[N]: Ticket
+    sync rising(clk) reset high(rst) {
+        reg held: Board = Board.zero
+        let incoming = Board(raw)
+        for i in N {
+            let prior[i] = mirror ? held[N - 1 - i] : held[i]
+            let selected[i] = bit_at(load, i) ? incoming[i] : prior[i]
+        }
+        let planned = array_collect(Board, selected)
+        let issued = pause ? held : planned
+        let cleared = array_set(issued, slot, Ticket.zero)
+        next held = erase ? cleared : issued
+        drive display = pack(held)
+        drive last_late = held[N - 1].valid & (held[N - 1].skew < 0)
+    }
+}

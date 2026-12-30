@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"pause":0,"mirror":1,"load":31,"raw":564591512620,"erase":1,"slot":0},"expect":{"display":0,"last_late":0}}
+{"inputs":{"rst":0,"pause":0,"mirror":0,"load":31,"raw":689872211332,"erase":0,"slot":0},"before":{"display":0,"last_late":0},"expect":{"display":689872211332,"last_late":0}}
+{"inputs":{"rst":0,"pause":0,"mirror":1,"load":0,"raw":157138514096,"erase":0,"slot":0},"before":{"display":689872211332,"last_late":0},"expect":{"display":569311141792,"last_late":1}}
+{"inputs":{"rst":0,"pause":1,"mirror":1,"load":31,"raw":239174138576,"erase":1,"slot":0},"before":{"display":569311141792,"last_late":1},"expect":{"display":569311141632,"last_late":1}}
+{"inputs":{"rst":0,"pause":0,"mirror":1,"load":31,"raw":170804667116,"erase":1,"slot":4},"before":{"display":569311141632,"last_late":1},"expect":{"display":3300942572,"last_late":0}}
+{"inputs":{"rst":0,"pause":0,"mirror":1,"load":0,"raw":1016457803056,"erase":1,"slot":5},"before":{"display":3300942572,"last_late":0},"expect":{"display":1015269082112,"last_late":1}}

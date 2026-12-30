@@ -1,0 +1,1 @@
+使用并行 `array_collect` 构造。例：给定 `array Row[N]: uint[4]` 的数组 `prior`，在 `for j in N` 内用 `let cells[j] = prior[N - 1 - j]`，循环后 `let result = array_collect(Row, cells)`。每个展开绑定都要写下标，位置 0 在最低位。不得拆寄存器、手列元素或改接口。
