@@ -1,0 +1,35 @@
+{
+  "format": "xdl-memory-contract-v1",
+  "top": "coefficients",
+  "banks": [{
+    "path": "coefficients.taps",
+    "width": 10,
+    "depth": 3,
+    "word": {
+      "type": "Pair",
+      "layout": {
+        "name": "Pair",
+        "width": 10,
+        "fields": [
+          {"name": "odd", "type": "sint[5]", "width": 5, "low": 5},
+          {"name": "even", "type": "sint[5]", "width": 5, "low": 0}
+        ]
+      }
+    },
+    "read": {
+      "mode": "read_disjoint",
+      "latency": 1,
+      "control": {
+        "domain": "filter", "clock": "clk", "edge": "Falling",
+        "reset": "clear", "reset_mode": "Sync", "active_high": false
+      }
+    },
+    "write": {
+      "mask_bits": 10,
+      "control": {
+        "domain": "cfg", "clock": "cfg_clk", "edge": "Rising",
+        "reset": "cfg_rst", "reset_mode": "Sync", "active_high": true
+      }
+    }
+  }]
+}
