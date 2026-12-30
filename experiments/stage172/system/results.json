@@ -1,0 +1,877 @@
+{
+  "chain": {
+    "checked": 17,
+    "state_bits": {
+      "trial.packet.group_arbiter": 3,
+      "io.handoff.mailbox": 25
+    }
+  },
+  "ledger": {
+    "red": {
+      "original": {
+        "events": 836,
+        "denied": [
+          [
+            2,
+            62
+          ],
+          [
+            62,
+            9
+          ],
+          [
+            64,
+            10
+          ],
+          [
+            68,
+            42
+          ]
+        ],
+        "accepted": [
+          [
+            1,
+            61
+          ],
+          [
+            66,
+            17
+          ],
+          [
+            120,
+            127
+          ],
+          [
+            226,
+            0
+          ],
+          [
+            702,
+            11
+          ],
+          [
+            712,
+            12
+          ],
+          [
+            802,
+            13
+          ]
+        ],
+        "executed": [
+          [
+            5,
+            61,
+            44816,
+            28873
+          ],
+          [
+            115,
+            17,
+            23610,
+            15979
+          ],
+          [
+            220,
+            127,
+            389,
+            6650
+          ],
+          [
+            310,
+            0,
+            36659,
+            8016
+          ],
+          [
+            730,
+            12,
+            9311,
+            36236
+          ],
+          [
+            820,
+            13,
+            45581,
+            37602
+          ]
+        ],
+        "blocked": {
+          "request": 67,
+          "header": 5,
+          "tail": 29
+        },
+        "reset": [
+          {
+            "t": 710,
+            "waiting": [
+              11
+            ],
+            "remaining": 0
+          },
+          {
+            "t": 800,
+            "waiting": [],
+            "remaining": 3
+          }
+        ],
+        "tails": [
+          17,
+          31,
+          158,
+          232,
+          272,
+          312,
+          352,
+          396,
+          852,
+          892
+        ],
+        "bytes": 21
+      },
+      "swapped": {
+        "event": 34,
+        "signal": "payload",
+        "expected": 16,
+        "actual": 201,
+        "endpoint": "sampler.heat.reading"
+      },
+      "repaired": {
+        "events": 980,
+        "denied": [
+          [
+            2,
+            62
+          ],
+          [
+            62,
+            9
+          ],
+          [
+            64,
+            10
+          ],
+          [
+            68,
+            42
+          ]
+        ],
+        "accepted": [
+          [
+            1,
+            61
+          ],
+          [
+            66,
+            17
+          ],
+          [
+            120,
+            127
+          ],
+          [
+            266,
+            0
+          ],
+          [
+            702,
+            11
+          ],
+          [
+            712,
+            12
+          ],
+          [
+            802,
+            13
+          ]
+        ],
+        "executed": [
+          [
+            5,
+            61,
+            44816,
+            28873
+          ],
+          [
+            115,
+            17,
+            23610,
+            15979
+          ],
+          [
+            260,
+            127,
+            16509,
+            43666
+          ],
+          [
+            390,
+            0,
+            3363,
+            16512
+          ],
+          [
+            730,
+            12,
+            9311,
+            36236
+          ],
+          [
+            820,
+            13,
+            45581,
+            37602
+          ]
+        ],
+        "blocked": {
+          "request": 87,
+          "header": 2,
+          "middle": 22,
+          "tail": 10
+        },
+        "reset": [
+          {
+            "t": 710,
+            "waiting": [
+              11
+            ],
+            "remaining": 0
+          },
+          {
+            "t": 800,
+            "waiting": [],
+            "remaining": 5
+          }
+        ],
+        "tails": [
+          24,
+          45,
+          204,
+          272,
+          332,
+          392,
+          452,
+          516,
+          872,
+          932
+        ],
+        "bytes": 31
+      }
+    },
+    "blue": {
+      "original": {
+        "events": 940,
+        "denied": [
+          [
+            2,
+            62
+          ],
+          [
+            65,
+            9
+          ],
+          [
+            70,
+            10
+          ],
+          [
+            80,
+            42
+          ]
+        ],
+        "accepted": [
+          [
+            1,
+            61
+          ],
+          [
+            75,
+            17
+          ],
+          [
+            120,
+            127
+          ],
+          [
+            250,
+            0
+          ],
+          [
+            705,
+            11
+          ],
+          [
+            715,
+            12
+          ],
+          [
+            805,
+            13
+          ]
+        ],
+        "executed": [
+          [
+            5,
+            61,
+            44816,
+            28873
+          ],
+          [
+            106,
+            17,
+            19983,
+            22396
+          ],
+          [
+            238,
+            127,
+            7643,
+            59352
+          ],
+          [
+            362,
+            0,
+            57615,
+            36476
+          ],
+          [
+            722,
+            12,
+            6087,
+            41940
+          ],
+          [
+            812,
+            13,
+            42357,
+            43306
+          ]
+        ],
+        "blocked": {
+          "request": 28,
+          "header": 5,
+          "tail": 17
+        },
+        "reset": [
+          {
+            "t": 710,
+            "waiting": [
+              11
+            ],
+            "remaining": 0
+          },
+          {
+            "t": 800,
+            "waiting": [],
+            "remaining": 3
+          }
+        ],
+        "tails": [
+          17,
+          31,
+          175,
+          280,
+          330,
+          380,
+          430,
+          490,
+          855,
+          905
+        ],
+        "bytes": 21
+      },
+      "swapped": {
+        "event": 34,
+        "signal": "payload",
+        "expected": 16,
+        "actual": 201,
+        "endpoint": "sampler.heat.reading"
+      },
+      "repaired": {
+        "events": 1120,
+        "denied": [
+          [
+            2,
+            62
+          ],
+          [
+            65,
+            9
+          ],
+          [
+            70,
+            10
+          ],
+          [
+            80,
+            42
+          ]
+        ],
+        "accepted": [
+          [
+            1,
+            61
+          ],
+          [
+            75,
+            17
+          ],
+          [
+            120,
+            127
+          ],
+          [
+            300,
+            0
+          ],
+          [
+            705,
+            11
+          ],
+          [
+            715,
+            12
+          ],
+          [
+            805,
+            13
+          ]
+        ],
+        "executed": [
+          [
+            5,
+            61,
+            44816,
+            28873
+          ],
+          [
+            106,
+            17,
+            19983,
+            22396
+          ],
+          [
+            288,
+            127,
+            27793,
+            23702
+          ],
+          [
+            462,
+            0,
+            32379,
+            30712
+          ],
+          [
+            722,
+            12,
+            6087,
+            41940
+          ],
+          [
+            812,
+            13,
+            42357,
+            43306
+          ]
+        ],
+        "blocked": {
+          "request": 38,
+          "header": 2,
+          "middle": 10,
+          "tail": 10
+        },
+        "reset": [
+          {
+            "t": 710,
+            "waiting": [
+              11
+            ],
+            "remaining": 0
+          },
+          {
+            "t": 800,
+            "waiting": [],
+            "remaining": 5
+          }
+        ],
+        "tails": [
+          24,
+          45,
+          230,
+          330,
+          405,
+          480,
+          555,
+          640,
+          880,
+          955
+        ],
+        "bytes": 31
+      }
+    }
+  },
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "hardware": {
+    "red-original": {
+      "state_bits": 84,
+      "v": {
+        "flops": 76,
+        "combinational": 122,
+        "depth": 10
+      },
+      "sv": {
+        "flops": 76,
+        "combinational": 122,
+        "depth": 10
+      },
+      "rtlil": {
+        "flops": 76,
+        "combinational": 122,
+        "depth": 10
+      },
+      "gates": {
+        "flops": 76,
+        "combinational": 122,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 93,
+        "combinational": 164,
+        "depth": 11
+      },
+      "parametric": {
+        "flops": 93,
+        "combinational": 164,
+        "depth": 11
+      }
+    },
+    "red-swapped": {
+      "state_bits": 100,
+      "v": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "sv": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 92,
+        "combinational": 141,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 109,
+        "combinational": 181,
+        "depth": 11
+      },
+      "parametric": {
+        "flops": 109,
+        "combinational": 181,
+        "depth": 11
+      }
+    },
+    "red-repaired": {
+      "state_bits": 100,
+      "v": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "sv": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 92,
+        "combinational": 139,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 92,
+        "combinational": 141,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 109,
+        "combinational": 181,
+        "depth": 11
+      },
+      "parametric": {
+        "flops": 109,
+        "combinational": 181,
+        "depth": 11
+      }
+    },
+    "red-chain": {
+      "state_bits": 101,
+      "v": {
+        "flops": 93,
+        "combinational": 159,
+        "depth": 12
+      },
+      "sv": {
+        "flops": 93,
+        "combinational": 159,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 93,
+        "combinational": 159,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 93,
+        "combinational": 161,
+        "depth": 12
+      },
+      "fixed": {
+        "flops": 110,
+        "combinational": 201,
+        "depth": 12
+      },
+      "parametric": {
+        "flops": 110,
+        "combinational": 201,
+        "depth": 12
+      }
+    },
+    "blue-original": {
+      "state_bits": 84,
+      "v": {
+        "flops": 76,
+        "combinational": 123,
+        "depth": 10
+      },
+      "sv": {
+        "flops": 76,
+        "combinational": 123,
+        "depth": 10
+      },
+      "rtlil": {
+        "flops": 76,
+        "combinational": 123,
+        "depth": 10
+      },
+      "gates": {
+        "flops": 76,
+        "combinational": 123,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 93,
+        "combinational": 133,
+        "depth": 10
+      },
+      "parametric": {
+        "flops": 93,
+        "combinational": 133,
+        "depth": 10
+      }
+    },
+    "blue-swapped": {
+      "state_bits": 100,
+      "v": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "sv": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 92,
+        "combinational": 142,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 109,
+        "combinational": 150,
+        "depth": 9
+      },
+      "parametric": {
+        "flops": 109,
+        "combinational": 150,
+        "depth": 9
+      }
+    },
+    "blue-repaired": {
+      "state_bits": 100,
+      "v": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "sv": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "rtlil": {
+        "flops": 92,
+        "combinational": 140,
+        "depth": 9
+      },
+      "gates": {
+        "flops": 92,
+        "combinational": 142,
+        "depth": 9
+      },
+      "fixed": {
+        "flops": 109,
+        "combinational": 150,
+        "depth": 9
+      },
+      "parametric": {
+        "flops": 109,
+        "combinational": 150,
+        "depth": 9
+      }
+    },
+    "blue-chain": {
+      "state_bits": 101,
+      "v": {
+        "flops": 93,
+        "combinational": 160,
+        "depth": 12
+      },
+      "sv": {
+        "flops": 93,
+        "combinational": 160,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 93,
+        "combinational": 160,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 93,
+        "combinational": 162,
+        "depth": 12
+      },
+      "fixed": {
+        "flops": 110,
+        "combinational": 170,
+        "depth": 12
+      },
+      "parametric": {
+        "flops": 110,
+        "combinational": 170,
+        "depth": 12
+      }
+    }
+  },
+  "receiver": {
+    "rejected": {
+      "PARITY": 2,
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C15",
+      "yosys": "XDL_INVALID_PARAMETER_L1_C15"
+    },
+    "red": {
+      "samples": 401,
+      "observations": 801,
+      "delivered": 67,
+      "take_active_fault": {
+        "edge": 6,
+        "pulse": 1,
+        "code": 128
+      },
+      "hardware": {
+        "v": {
+          "flops": 17,
+          "combinational": 43,
+          "depth": 10
+        },
+        "sv": {
+          "flops": 17,
+          "combinational": 43,
+          "depth": 10
+        },
+        "rtlil": {
+          "flops": 17,
+          "combinational": 43,
+          "depth": 10
+        },
+        "gates": {
+          "flops": 17,
+          "combinational": 25,
+          "depth": 9
+        },
+        "fixed": {
+          "flops": 17,
+          "combinational": 43,
+          "depth": 10
+        },
+        "parametric": {
+          "flops": 17,
+          "combinational": 43,
+          "depth": 10
+        }
+      }
+    },
+    "blue": {
+      "samples": 401,
+      "observations": 801,
+      "delivered": 67,
+      "take_active_fault": {
+        "edge": 6,
+        "pulse": 1,
+        "code": 66
+      },
+      "hardware": {
+        "v": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        },
+        "sv": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        },
+        "rtlil": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        },
+        "gates": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        },
+        "fixed": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        },
+        "parametric": {
+          "flops": 17,
+          "combinational": 11,
+          "depth": 3
+        }
+      }
+    }
+  }
+}
