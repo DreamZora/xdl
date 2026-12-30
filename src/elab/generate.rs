@@ -139,6 +139,26 @@ impl Builder {
         Ok(name)
     }
 
+    fn suggest_bit_select(&self, name: &str, error: &mut Error) {
+        let Some(&index) = self.index.get(name) else {
+            return;
+        };
+        let signal = &self.design.signals[index];
+        if matches!(signal.role, Role::Output { .. })
+            || !matches!(signal.ty, Type::Uint(_) | Type::Sint(_))
+        {
+            return;
+        }
+        #[cfg(feature = "named-data")]
+        if self.design.layouts.contains_key(name) {
+            return;
+        }
+        error.message.push_str(&format!(
+            "; for a bit of this {}-bit word use bit_at({name}, index) with a compile-time index",
+            signal.ty.width()
+        ));
+    }
+
     pub(super) fn indexed_ref(&mut self, at: Span, args: &[Expr]) -> Result<expr::Value> {
         let [Expr {
             kind: ExprKind::Ref(name),
@@ -182,6 +202,11 @@ impl Builder {
                     let coords = coords.replace('$', "][");
                     e.message
                         .push_str(&format!(" (source {base}[{coords}]{field})"));
+                    // Only suggest a bit select for a real word, not a missing
+                    // generated element, packed record or instance output.
+                    if indices.len() == 1 && field.is_empty() && e.code == "E_NAME" {
+                        self.suggest_bit_select(base, &mut e);
+                    }
                 }
                 e
             })

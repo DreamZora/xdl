@@ -181,6 +181,12 @@ impl Builder {
             _ => hint.ok_or_else(|| {
                 let help = if op == "?" {
                     "Use a typed branch or assign the selection to a typed destination"
+                } else if cfg!(feature = "static-generate")
+                    && matches!(op, "==" | "!=" | "<" | "<=" | ">" | ">=")
+                    && matches!((&a, &b), (Value::Natural(..), Value::Natural(..)))
+                {
+                    "For a compile-time comparison use static if in the module with a let in each branch. \
+                     Give one operand a hardware type for a runtime comparison"
                 } else {
                     "Give one operand a hardware type. The result type cannot determine operand widths"
                 };
@@ -492,7 +498,11 @@ impl Builder {
                     return Err(Error::new(
                         at,
                         "E_RANGE",
-                        format!("invalid slice [{hi}:{lo}] of {width} bits"),
+                        if name == "bit_at" {
+                            format!("invalid bit index {hi} for {width} bits; expected 0 <= index < {width}")
+                        } else {
+                            format!("invalid slice [{hi}:{lo}] of {width} bits; use slice(word, high, low) with inclusive indices, 0 <= low <= high < {width}")
+                        },
                     ));
                 }
                 let low = lo.to_usize().unwrap();
@@ -549,6 +559,13 @@ impl Builder {
                     }
                 };
                 self.node(at, out, Op::Slice { value, low: 0 })
+            }
+            ("concat", [_, _]) => {
+                let mut error = invalid_call(at, name, args);
+                error
+                    .message
+                    .push_str("; use cat(high, low) to join two hardware words");
+                return Err(error);
             }
             _ => return Err(invalid_call(at, name, args)),
         };

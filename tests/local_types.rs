@@ -232,3 +232,50 @@ mod annotations {
         }
     }
 }
+
+#[test]
+fn unknown_join_and_reversed_slice_show_the_hardware_operand_order() {
+    let source = "module sample(in x:uint[4],out q:uint[8]){drive q=concat(x,x)}";
+    let error = rejected(source, "E_CALL", "concat");
+    assert!(error.message.contains("cat(high, low)"));
+    xdl::compile(
+        "good.xdl",
+        &source.replace("concat(", "cat("),
+        &Default::default(),
+    )
+    .unwrap();
+    let error = rejected(
+        &source.replace("concat(x,x)", "slice(x,0,3)"),
+        "E_RANGE",
+        "slice",
+    );
+    assert!(error.message.contains("slice(word, high, low)"));
+}
+
+#[test]
+#[cfg(feature = "static-generate")]
+fn explain_constant_conditions_and_disambiguate_words_from_generated_names() {
+    let source = "module foo[N:pos=4](in x:uint[N],out q:bit){drive q=x[0]}";
+    let error = rejected(source, "E_NAME", "x");
+    assert!(error.message.contains("bit_at(x, index)"), "{error:?}");
+    let error = rejected(&source.replace("x[0]", "other[0]"), "E_NAME", "other");
+    assert!(!error.message.contains("bit_at("));
+    let error = rejected(&source.replace("x[0]", "N == 2 ? 1 : 0"), "E_TYPE", "==");
+    assert!(error.message.contains("static if"));
+    xdl::compile(
+        "good.xdl",
+        &source.replace("x[0]", "bit_at(x,0)"),
+        &Default::default(),
+    )
+    .unwrap();
+}
+
+#[test]
+#[cfg(feature = "word-ops")]
+fn shift_diagnostic_distinguishes_fixed_bits_from_word_shifts() {
+    let source = "module foo(in x:uint[4],out q:uint[4]){drive q=x >> 2}";
+    let e = rejected(source, "E_SYNTAX", ">");
+    assert!(e.message.contains("shr(") && e.message.contains("bit_at("));
+    let e = rejected(&source.replace(">>", "<<"), "E_SYNTAX", "<");
+    assert!(e.message.contains("shl("));
+}

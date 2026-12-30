@@ -584,7 +584,11 @@ impl Builder {
             return Err(Error::new(
                 target.at,
                 "E_TYPE",
-                format!("unpack requires a concrete record, got {name}"),
+                if matches!(layout.body, LayoutBody::Array { .. }) && !contains_payload(&layout) {
+                    format!("unpack requires a concrete record, got {name}; use {name}(word) for an array or bit_at(word, index) for one bit")
+                } else {
+                    format!("unpack requires a concrete record, got {name}")
+                },
             ));
         }
         // A representation view cannot supply implicit literal sizing, a

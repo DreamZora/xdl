@@ -929,6 +929,16 @@ impl<'a> Parser<'a> {
                 break;
             }
             let op = self.take();
+            #[cfg(feature = "word-ops")]
+            if matches!(op.text, "<" | ">") && self.here().text == op.text {
+                let mut error = self.expected("E_SYNTAX", "an expression");
+                error.message.push_str(if op.text == ">" {
+                    "; use shr(word, amount) for a logical shift or bit_at(word, index) for one fixed bit"
+                } else {
+                    "; use shl(word, amount) for a left shift"
+                });
+                return Err(error);
+            }
             let (rhs, right_height) = self.expression(precedence + 1, depth + 1)?;
             height = height.max(right_height) + 1;
             check_depth(op.at, height)?;
