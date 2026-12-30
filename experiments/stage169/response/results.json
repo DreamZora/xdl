@@ -1,0 +1,164 @@
+{
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "variants": [
+    "hand",
+    "generated"
+  ],
+  "hardware": {
+    "fabric": {
+      "sv": {
+        "flops": 708,
+        "combinational": 1628,
+        "depth": 18
+      },
+      "v": {
+        "flops": 708,
+        "combinational": 1628,
+        "depth": 18
+      },
+      "rtlil": {
+        "flops": 708,
+        "combinational": 1628,
+        "depth": 18
+      },
+      "gates": {
+        "flops": 708,
+        "combinational": 1626,
+        "depth": 18
+      }
+    },
+    "path": {
+      "sv": {
+        "flops": 107,
+        "combinational": 119,
+        "depth": 5
+      },
+      "v": {
+        "flops": 107,
+        "combinational": 119,
+        "depth": 5
+      },
+      "rtlil": {
+        "flops": 107,
+        "combinational": 119,
+        "depth": 5
+      },
+      "gates": {
+        "flops": 107,
+        "combinational": 119,
+        "depth": 5
+      }
+    }
+  },
+  "behavior": {
+    "path": {
+      "saturated": {
+        "sent": [
+          0,
+          7,
+          14,
+          21,
+          28,
+          35,
+          42,
+          49
+        ],
+        "received": [
+          4,
+          11,
+          18,
+          25,
+          32,
+          39,
+          46,
+          53
+        ],
+        "latency": 4,
+        "interval": 7
+      },
+      "blocked": {
+        "sent": [
+          0,
+          7,
+          24,
+          31,
+          38,
+          45,
+          52,
+          59
+        ],
+        "received": [
+          20,
+          21,
+          28,
+          35,
+          42,
+          49,
+          56,
+          63
+        ],
+        "held": 2
+      },
+      "fault": "E_MISMATCH: event 16 signal=src_ready expected=1 actual=0",
+      "bypass": {
+        "sent": [
+          0,
+          23,
+          30,
+          37,
+          44,
+          51,
+          58,
+          65
+        ],
+        "received": [
+          20,
+          27,
+          34,
+          41,
+          48,
+          55,
+          62,
+          69
+        ],
+        "held": 1
+      }
+    },
+    "state_bits": 107,
+    "clocks": [
+      {
+        "periods": [
+          2,
+          5
+        ],
+        "events": 1632,
+        "counts": {
+          "simultaneous": 122,
+          "stalled": 7,
+          "b_blocked": 23,
+          "r_blocked": 11,
+          "longest_unstalled_ticks": 34
+        },
+        "tickets": 20
+      },
+      {
+        "periods": [
+          5,
+          2
+        ],
+        "events": 1646,
+        "counts": {
+          "simultaneous": 123,
+          "stalled": 23,
+          "b_blocked": 6,
+          "r_blocked": 2,
+          "longest_unstalled_ticks": 40
+        },
+        "tickets": 20
+      }
+    ]
+  }
+}

@@ -40,7 +40,7 @@ verify rising(clk) before reset high(rst) {
 
 ## 接收方实际发现了什么
 
-实现 `3a8bf767`，独立台架 `2eb71d76`。普通开发版在两个隔离目录中分别导出 Verilog 和 SystemVerilog。接收方没有 XDL、Python 或原工程，只使用 Icarus、Yosys 及其运行依赖和完整性校验工具。
+实现 `3a8bf767`，独立台架 `2eb71d76`。合并修订 `4ead3aeb` 的[普通版与静态 ORC 版](../experiments/stage170/results.json)在隔离目录中分别导出 Verilog 和 SystemVerilog。接收方没有 XDL、Python 或原工程，只使用 Icarus、Yosys 及其运行依赖和完整性校验工具。
 
 | 故障 | 测试台沿后首次差异（期望 → 实际） | 检查器沿前首次失败 |
 | --- | --- | --- |

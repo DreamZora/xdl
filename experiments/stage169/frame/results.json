@@ -1,0 +1,660 @@
+{
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "observations": {
+    "paths": {
+      "direct": {
+        "stages": {
+          "pick": 3
+        },
+        "pins": 10,
+        "replay": {
+          "state_bits": 19,
+          "events": 108,
+          "history": {
+            "full": {
+              "admit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "retire": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "held": {
+              "admit": [
+                8,
+                11,
+                12,
+                13,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27,
+                30,
+                31
+              ],
+              "retire": [
+                8,
+                11,
+                12,
+                13,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27,
+                30,
+                31
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            }
+          }
+        }
+      },
+      "cut": {
+        "stages": {
+          "pick": 3,
+          "spill": 10,
+          "store": 20
+        },
+        "pins": 21,
+        "replay": {
+          "state_bits": 49,
+          "events": 108,
+          "history": {
+            "full": {
+              "admit": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "retire": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "held": {
+              "admit": [
+                0,
+                3,
+                4,
+                9,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                22,
+                24,
+                25,
+                26
+              ],
+              "retire": [
+                8,
+                10,
+                11,
+                12,
+                14,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27,
+                30
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            }
+          }
+        }
+      },
+      "lanes": {
+        "stages": {
+          "spill": 20,
+          "pick": 3
+        },
+        "pins": 20,
+        "replay": {
+          "state_bits": 39,
+          "events": 98,
+          "history": {
+            "full": {
+              "admit": [
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                15
+              ],
+              "retire": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "held": {
+              "admit": [
+                0,
+                0,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                22,
+                24,
+                25,
+                27
+              ],
+              "retire": [
+                8,
+                10,
+                11,
+                12,
+                13,
+                14,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            }
+          }
+        }
+      },
+      "cross": {
+        "stages": {
+          "pick": 3,
+          "mail": 25
+        },
+        "pins": 17,
+        "replay": {
+          "state_bits": 44,
+          "events": 1200,
+          "history": {
+            "full": {
+              "admit": [
+                0,
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70,
+                77,
+                84,
+                91,
+                98,
+                105
+              ],
+              "retire": [
+                4,
+                11,
+                18,
+                25,
+                32,
+                39,
+                46,
+                53,
+                60,
+                67,
+                74,
+                81,
+                88,
+                95,
+                102,
+                109
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "held": {
+              "admit": [
+                0,
+                11,
+                20,
+                27,
+                34,
+                41,
+                48,
+                55,
+                62,
+                69,
+                76,
+                85,
+                92,
+                99,
+                106,
+                113
+              ],
+              "retire": [
+                8,
+                17,
+                24,
+                31,
+                38,
+                45,
+                52,
+                59,
+                66,
+                73,
+                82,
+                89,
+                96,
+                103,
+                110,
+                117
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "fast": {
+              "admit": [
+                0,
+                18,
+                36,
+                56,
+                74,
+                96,
+                114,
+                134,
+                152,
+                174,
+                192,
+                212,
+                230,
+                252,
+                270,
+                290
+              ],
+              "retire": [
+                12,
+                30,
+                51,
+                69,
+                90,
+                108,
+                129,
+                147,
+                168,
+                186,
+                207,
+                225,
+                246,
+                264,
+                285,
+                303
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            },
+            "slow": {
+              "admit": [
+                0,
+                15,
+                30,
+                45,
+                60,
+                75,
+                93,
+                108,
+                123,
+                138,
+                153,
+                171,
+                186,
+                201,
+                216,
+                231
+              ],
+              "retire": [
+                8,
+                22,
+                38,
+                52,
+                68,
+                86,
+                100,
+                116,
+                130,
+                146,
+                164,
+                178,
+                194,
+                208,
+                224,
+                242
+              ],
+              "sums": [
+                31,
+                124,
+                1,
+                13,
+                90,
+                98,
+                233,
+                236
+              ]
+            }
+          }
+        }
+      }
+    },
+    "faults": {
+      "tail": {
+        "index": 7,
+        "signal": "final_item",
+        "expected": 1,
+        "actual": 0
+      },
+      "alias": {
+        "index": 4,
+        "signal": "echo",
+        "expected": 197,
+        "actual": 247
+      },
+      "early": {
+        "index": 70,
+        "signal": "frame_sum",
+        "expected": 124,
+        "actual": 41
+      },
+      "contracts": {
+        "swap": "frame_path.spill_0.src.data",
+        "ready": "frame_path.spill_0.dst.ready",
+        "cycle": "E_COMB_LOOP: combinational loop (reads from) -> frame_path.pick.src_ready",
+        "bypass": "E_CDC: pick.dst.valid belongs to tx, accessed from rx",
+        "stage": "frame_path.spill.src -> frame_path.spill.dst: 20 state bits exceed budget 19",
+        "total": "frame_path.src -> frame_path.dst: no matching chain: 23 state bits exceed budget 22"
+      }
+    }
+  },
+  "costs": {
+    "direct": {
+      "sv": {
+        "flops": 19,
+        "combinational": 99,
+        "depth": 19
+      },
+      "v": {
+        "flops": 19,
+        "combinational": 99,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 19,
+        "combinational": 99,
+        "depth": 19
+      },
+      "gates": {
+        "flops": 19,
+        "combinational": 81,
+        "depth": 18
+      }
+    },
+    "cut": {
+      "sv": {
+        "flops": 49,
+        "combinational": 154,
+        "depth": 12
+      },
+      "v": {
+        "flops": 49,
+        "combinational": 154,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 49,
+        "combinational": 154,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 49,
+        "combinational": 136,
+        "depth": 11
+      }
+    },
+    "lanes": {
+      "sv": {
+        "flops": 39,
+        "combinational": 149,
+        "depth": 20
+      },
+      "v": {
+        "flops": 39,
+        "combinational": 149,
+        "depth": 20
+      },
+      "rtlil": {
+        "flops": 39,
+        "combinational": 149,
+        "depth": 20
+      },
+      "gates": {
+        "flops": 39,
+        "combinational": 131,
+        "depth": 19
+      }
+    },
+    "cross": {
+      "sv": {
+        "flops": 44,
+        "combinational": 121,
+        "depth": 12
+      },
+      "v": {
+        "flops": 44,
+        "combinational": 121,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 44,
+        "combinational": 121,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 44,
+        "combinational": 103,
+        "depth": 11
+      }
+    }
+  }
+}

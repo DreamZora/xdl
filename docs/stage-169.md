@@ -51,4 +51,4 @@ set -- --library-root stdlib --library-root experiments/stage168/lib
 
 [隔离反例](../experiments/stage169/rejections.py)分别交换两路数据和两路就绪信号，分别定位 `spill_0.src.data` 和 `spill_0.dst.ready`。去掉尾标在 `pick.last` 被拒绝；不经邮箱向接收端传有效位触发 `E_CDC`，让仲裁器就绪依赖自己触发 `E_COMB_LOOP`。反之，保持连接却在尾项受阻时提前清零，需要行为检查：第 70 个事件帧和应为 124，实际 41。
 
-手写基线与判据：帧流 `70b74550`、响应 `1fcb60b2` 和 `3a3a2a4c`。原生实现 `deb537b8`。两组工程验收见 `e8afbde7`、`b5b134af`、`613126a7` 和 `85701da0`。从仓库根运行 `cargo test --locked --test wiring_chain --test wiring_cli --test wiring_stream`；按[帧流](../experiments/stage169/frame/README.md)和[响应](../experiments/stage169/response/README.md)命令复验独立日历、故障恢复、解释器、静态 ORC、双 RTL 和两级 RTLIL 综合前后结果。
+合并程序 `4ead3aeb` 的普通版与静态 ORC 版分别在隔离环境复核[帧流四档](../experiments/stage169/frame/results.json)和[回执及整机轨迹](../experiments/stage169/response/results.json)。手写基线与判据：帧流 `70b74550`、响应 `1fcb60b2` 和 `3a3a2a4c`。原生实现 `deb537b8`。两组工程验收见 `e8afbde7`、`b5b134af`、`613126a7` 和 `85701da0`。从仓库根运行 `cargo test --locked --test wiring_chain --test wiring_cli --test wiring_stream`；按[帧流](../experiments/stage169/frame/README.md)和[响应](../experiments/stage169/response/README.md)命令复验独立日历、故障恢复、解释器、静态 ORC、双 RTL 和两级 RTLIL 综合前后结果。

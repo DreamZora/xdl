@@ -1,0 +1,196 @@
+{
+  "interpreter": {
+    "capture": {
+      "rows": 257,
+      "samples": 513,
+      "rejected": [
+        "missing_rule",
+        "direct"
+      ],
+      "before_checks": {
+        "low_tag": 1,
+        "cleared": 18,
+        "held": 109
+      },
+      "two_row_prefix": {
+        "low_tag": "untriggered",
+        "cleared": "untriggered",
+        "held": "untriggered"
+      },
+      "faults": {
+        "low_tag": {
+          "after": 4,
+          "expected": 1,
+          "actual": 8192,
+          "assertion_before": 5
+        },
+        "cleared": {
+          "after": 5,
+          "expected": 0,
+          "actual": 1,
+          "assertion_before": 6
+        }
+      },
+      "verification": "partial",
+      "v": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "sv": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "rtlil": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "gates": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      }
+    },
+    "relay": {
+      "rows": 260,
+      "samples": 519,
+      "rejected": [
+        "missing_rule"
+      ],
+      "before_checks": {
+        "round_trip": 254
+      },
+      "two_row_prefix": {
+        "round_trip": "untriggered"
+      },
+      "faults": {
+        "round_trip": {
+          "after": 2,
+          "expected": 0,
+          "actual": 92,
+          "assertion_before": 4
+        }
+      },
+      "verification": "exported",
+      "v": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "sv": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rtlil": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "gates": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      }
+    }
+  },
+  "orc": {
+    "capture": {
+      "rows": 257,
+      "samples": 513,
+      "rejected": [
+        "missing_rule",
+        "direct"
+      ],
+      "before_checks": {
+        "low_tag": 1,
+        "cleared": 18,
+        "held": 109
+      },
+      "two_row_prefix": {
+        "low_tag": "untriggered",
+        "cleared": "untriggered",
+        "held": "untriggered"
+      },
+      "faults": {
+        "low_tag": {
+          "after": 4,
+          "expected": 1,
+          "actual": 8192,
+          "assertion_before": 5
+        },
+        "cleared": {
+          "after": 5,
+          "expected": 0,
+          "actual": 1,
+          "assertion_before": 6
+        }
+      },
+      "verification": "partial",
+      "v": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "sv": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "rtlil": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      },
+      "gates": {
+        "flops": 42,
+        "combinational": 1,
+        "depth": 1
+      }
+    },
+    "relay": {
+      "rows": 260,
+      "samples": 519,
+      "rejected": [
+        "missing_rule"
+      ],
+      "before_checks": {
+        "round_trip": 254
+      },
+      "two_row_prefix": {
+        "round_trip": "untriggered"
+      },
+      "faults": {
+        "round_trip": {
+          "after": 2,
+          "expected": 0,
+          "actual": 92,
+          "assertion_before": 4
+        }
+      },
+      "verification": "exported",
+      "v": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "sv": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rtlil": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "gates": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      }
+    }
+  }
+}
