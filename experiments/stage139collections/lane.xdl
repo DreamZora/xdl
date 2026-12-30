@@ -1,0 +1,4 @@
+// The lower bit is the detector level, the upper bit marks glare.
+module lane(in level: bit, in glare: bit, out pair: uint[2]) {
+    drive pair = cat(glare, level)
+}

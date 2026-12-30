@@ -1,0 +1,232 @@
+{
+  "ring": {
+    "edited": {
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "samples": 4096,
+      "sites": {
+        "tap$gen$0": "lane",
+        "tap$gen$1": "lane",
+        "tap$gen$2": "lane",
+        "tap$gen$3": "lane",
+        "tap$gen$5": "lane"
+      }
+    },
+    "original": {
+      "costs": {
+        "gates": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "rtlil": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 0,
+          "depth": 0,
+          "flops": 0,
+          "muxes": 0
+        }
+      },
+      "samples": 4096,
+      "sites": {
+        "tap$gen$0": "lane",
+        "tap$gen$2": "lane",
+        "tap$gen$3": "lane",
+        "tap$gen$4": "lane",
+        "tap$gen$5": "lane"
+      }
+    },
+    "rebuilt": [
+      "ring"
+    ],
+    "rejected": {
+      "code": "E_RANGE",
+      "instance": "ring",
+      "message": "$gather WINDOW[5] index 12 outside 0..12 for DOUBLE in ring {}",
+      "primary": {
+        "column": 20,
+        "end_column": 26,
+        "file": "ring.xdl",
+        "line": 7
+      }
+    },
+    "rejected_plain": {
+      "code": "E_DUP",
+      "instance": "ring",
+      "message": "duplicate instance tap$gen$4",
+      "primary": {
+        "column": 14,
+        "end_column": 17,
+        "file": "ring.xdl",
+        "line": 18
+      }
+    },
+    "reused": [
+      "lane"
+    ],
+    "swap": {
+      "actual": 4,
+      "expected": 16,
+      "index": 2,
+      "inputs": {
+        "glare": 0,
+        "levels": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "pixels"
+    }
+  },
+  "watchdog": {
+    "edited": {
+      "costs": {
+        "gates": {
+          "combinational": 35,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 2
+        },
+        "rtlil": {
+          "combinational": 35,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 35,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 35,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        }
+      },
+      "samples": 595,
+      "sites": {
+        "watch$gen$1": "timer$K$2",
+        "watch$gen$3": "timer$K$5",
+        "watch$gen$5": "timer$K$3",
+        "watch$gen$6": "timer$K$7"
+      }
+    },
+    "original": {
+      "costs": {
+        "gates": {
+          "combinational": 34,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 2
+        },
+        "rtlil": {
+          "combinational": 34,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        },
+        "sv": {
+          "combinational": 34,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        },
+        "v": {
+          "combinational": 34,
+          "depth": 4,
+          "flops": 10,
+          "muxes": 0
+        }
+      },
+      "samples": 595,
+      "sites": {
+        "watch$gen$1": "timer$K$2",
+        "watch$gen$3": "timer$K$5",
+        "watch$gen$6": "timer$K$3",
+        "watch$gen$8": "timer$K$4"
+      }
+    },
+    "rebuilt": [
+      "timer$K$7",
+      "watchdog"
+    ],
+    "rejected": {
+      "code": "E_RANGE",
+      "instance": "watchdog",
+      "message": "$filter BANKS.on[1] expects 0 or 1, got 2 in watchdog {}",
+      "primary": {
+        "column": 49,
+        "end_column": 50,
+        "file": "watchdog.xdl",
+        "line": 3
+      }
+    },
+    "rejected_plain": {
+      "code": "E_RANGE",
+      "instance": "watchdog",
+      "message": "$gather SELECT[3] index 6 outside 0..6 for BANKS.pin in watchdog {}",
+      "primary": {
+        "column": 27,
+        "end_column": 28,
+        "file": "watchdog.xdl",
+        "line": 7
+      }
+    },
+    "reused": [
+      "timer$K$2",
+      "timer$K$5",
+      "timer$K$3"
+    ],
+    "swap": {
+      "actual": 1,
+      "expected": 0,
+      "index": 3,
+      "inputs": {
+        "beat": 0,
+        "rst": 0,
+        "tick": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "alerts"
+    }
+  }
+}

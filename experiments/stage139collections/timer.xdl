@@ -1,0 +1,12 @@
+// A heartbeat resets the age even while the reference tick is paused.
+module timer[K: pos = 2](
+    in clk: clock, in rst: bit, in tick: bit,
+    in kick: uint[1], out expired: uint[1]
+) {
+    sync rising(clk) reset high(rst) {
+        reg age: uint[$uint_bits(K)] = 0
+        let late = age == K
+        next age = kick == 1 ? 0 : (tick & !late) ? age +% 1 : age
+        drive expired = late ? 1 : 0
+    }
+}
