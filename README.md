@@ -207,6 +207,8 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 [完整报告与原始数据 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · XDL 1.0.1 开发版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
+[Alpha · 四语独立修改](docs/hdl-comparison-alpha-172.md)
+
 ## 继续探索
 
 [同宽错接示例](experiments/hdl_history/README.md)：输出第 4 拍才出错，`xdl diff` 在第 2 拍就能查到状态差异。用 [`xdl trace`](docs/stage-161.md) 追到写入源头。

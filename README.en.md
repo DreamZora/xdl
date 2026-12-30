@@ -207,6 +207,8 @@ The [XDL library](experiments/hdl_stream/README.md) (std) used one fewer logic c
 
 [Full report and raw data · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · XDL 1.0.1 dev (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
+[Alpha · Four-language edit study](docs/hdl-comparison-alpha-172.md)
+
 ## Explore XDL
 
 [Swapped bits](experiments/hdl_history/README.md) corrupt the output in cycle 4. `xdl diff` reveals the state change in cycle 2. [`xdl trace`](docs/stage-161.md) follows it back to the write.

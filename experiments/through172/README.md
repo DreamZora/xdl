@@ -19,7 +19,7 @@
 
 ## 用解包程序复验 166～172
 
-按[本机验收](../stage136delivery/README.md)从同一修订构建两版，或用[发行包](../alpha/README.md)解出的静态普通版替换第一份程序。运行前保留完整 Git 历史和同版标准库。需 Linux x86-64、bubblewrap、GNU coreutils、C11 编译器、Python 3.11+、Icarus 12、vvp 和 Yosys 0.52。每组用全新的工作目录，原生程序不执行测试脚本。
+按[本机验收](../stage136delivery/README.md)从同一修订构建两版，或用[发行包](../alpha/README.md)解出的静态普通版替换第一份程序。运行前保留完整 Git 历史和同版标准库。诊断复查复用[四语检查台](../paired_hdl/README.md)的离线工具目录。需 Linux x86-64、bubblewrap、GNU coreutils、C11 编译器、Python 3.11+、Icarus 12、vvp 和 Yosys 0.52。每组用全新的工作目录，原生程序不执行测试脚本。
 
 ```sh
 x="$out/default/kit/xdl"
@@ -27,4 +27,4 @@ jit="$out/orc/kit/xdl"
 sh experiments/through172/recheck.sh "$x" "$jit" "$out/systems"
 ```
 
-脚本首先核对包内标准根和工程所用的相对根。每组失败即停；成功时结果分别写入 `166.check.json`、`167.check.json`、`168.json`、`168.hold.jsonl`、`169.frame.json`、`169.response.json`、`170.json`、`171.json` 和 `172.system.json`。每份记录来自实际运行，不用历史报告代替。器件实测、独立修改和计时用各自的输入与命令。
+脚本首先核对包内标准根和工程所用的相对根。每组失败即停；成功时结果分别写入 `166.check.json`、`167.check.json`、`168.json`、`168.hold.jsonl`、`169.frame.json`、`169.response.json`、`170.json`、`171.json`、`172.system.json` 和 `172.diagnostics.json`。每份记录来自实际运行，不用历史报告代替。器件实测、独立修改和计时用各自的输入与命令。
