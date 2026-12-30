@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-pub(super) struct Layout {
+pub(in crate::commands) struct Layout {
     logic: String,
     registered: String,
     inputs: Vec<String>,
@@ -77,14 +77,22 @@ impl Index {
                     continue;
                 };
                 let loc = &signal["source"];
-                let span = format!(
-                    "{prefix}:{}.{}-{}.{}",
-                    loc["line"], loc["column"], loc["line"], loc["end_column"]
-                );
-                if !has_span(net, &span)
-                    || signal["lsb"] != 0
-                    || signal["msb"] != bits.len().saturating_sub(1)
-                {
+                // Extension tasks emit the design from a staging directory.
+                // Accept the exact absolute spelling recorded in the map as
+                // well as a path relativized by the ordinary RTLIL emitter.
+                let Some(span) = [prefix, file]
+                    .into_iter()
+                    .map(|path| {
+                        format!(
+                            "{path}:{}.{}-{}.{}",
+                            loc["line"], loc["column"], loc["line"], loc["end_column"]
+                        )
+                    })
+                    .find(|s| has_span(net, s))
+                else {
+                    continue;
+                };
+                if signal["lsb"] != 0 || signal["msb"] != bits.len().saturating_sub(1) {
                     continue;
                 }
                 let full = format!("{path}.{name}");
@@ -113,6 +121,33 @@ impl Index {
                     let route = &routed["netnames"][part];
                     if let Some(w) = wire(&route["bits"]).filter(|_| has_span(route, &span)) {
                         index.anchor(w, &full, i);
+                    }
+                }
+                // A synchronizer's first register has a private net name
+                // but shares the declaration span with its visible stage.
+                if let Some(meta) = signal["synchronizer"]["stages"][0].as_str() {
+                    let key = if stem.is_empty() {
+                        meta.to_owned()
+                    } else {
+                        format!("{stem}.{meta}")
+                    };
+                    let route = &routed["netnames"][&key];
+                    let mapped_meta = &mapped["netnames"][&key];
+                    if has_span(route, &span) && has_span(mapped_meta, &span) {
+                        if let Some(w) = wire(&route["bits"]) {
+                            let path = format!("{path}.{meta}");
+                            let mut first = site.clone();
+                            first["path"] = json!(path);
+                            first["stage"] = json!(1);
+                            index.anchor(w, &path, 0);
+                            index.origins.insert(
+                                path,
+                                Origin {
+                                    span: span.clone(),
+                                    site: first,
+                                },
+                            );
+                        }
                     }
                 }
                 index.origins.insert(full, Origin { span, site });
@@ -284,7 +319,7 @@ fn check_path<'a>(routed: &Value, path: &'a Value) -> Result<(&'a Value, &'a Val
     Ok((start, previous))
 }
 
-pub(super) fn trace(
+pub(in crate::commands) fn trace(
     cfg: &Layout,
     map: &Value,
     mapped: &Value,

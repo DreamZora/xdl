@@ -1,0 +1,104 @@
+format = "xdl-coverage-v2"
+top = "lookup"
+
+[cells]
+SB_CARRY = 6
+SB_DFF = 17
+SB_DFFE = 17
+SB_DFFESR = 9
+SB_DFFSR = 20
+SB_LUT4 = 37
+SB_MAC16 = 1
+SB_RAM40_4K = 1
+
+[model]
+sources = ["cells_sim.v"]
+defines = ["NO_ICE40_DEFAULT_ASSIGNMENTS"]
+[model.files]
+"cells_sim.v" = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+
+[timing]
+settings = { "arch.type" = "up5k", "arch.package" = "sg48" }
+clock = "clk$SB_IO_IN_$glb_clk"
+edge = "posedge"
+frequency_hz = 20000000
+port = "product"
+width = 16
+through = [{ type = "SB_IO", output = "PACKAGE_PIN", input = "D_OUT_0" }]
+
+[timing.capture]
+type = "ICESTORM_LC"
+output = "O"
+clock = "CLK"
+data = ["I0", "I1", "I2", "I3"]
+parameters = { DFF_ENABLE = "1", NEG_CLK = "0" }
+
+[joint]
+task = "ice40.telemetry:route"
+contract = "coverage.toml"
+netlist = "map/mapped.json"
+mapping = "map/report.json"
+source = "source.json"
+routed = "routed.json"
+sdf = "routing.sdf"
+report = "report.json"
+
+[joint.origin]
+logic = "ICESTORM_LC"
+registered = "DFF_ENABLE"
+inputs = ["I0", "I1", "I2", "I3"]
+output = "O"
+io = "SB_IO"
+pad = "PACKAGE_PIN"
+input_data = "D_IN_0"
+output_data = "D_OUT_0"
+
+[joint.secondary]
+clock = "probe$SB_IO_IN_$glb_clk"
+port = "seen"
+width = 1
+
+[[joint.crossings]]
+signal = "ack"
+input = "I0"
+
+[[joint.blocks]]
+operation = "ram"
+type = "ICESTORM_RAM"
+suffix = "_RAM"
+output = "RDATA_"
+width = 16
+first = { RCLK = 0 }
+clocks = ["RCLK", "WCLK"]
+parameters = { NEG_CLK_R = "0", NEG_CLK_W = "0" }
+[[joint.blocks.pins]]
+clock = "RCLK"
+ports = ["RADDR_0", "RADDR_1", "RADDR_2", "RADDR_3", "RADDR_4", "RADDR_5", "RADDR_6", "RADDR_7"]
+[[joint.blocks.pins]]
+clock = "RCLK"
+ports = ["RCLKE"]
+external = true
+[[joint.blocks.pins]]
+clock = "WCLK"
+ports = [
+    "WADDR_0", "WADDR_1", "WADDR_2", "WADDR_3", "WADDR_4", "WADDR_5", "WADDR_6", "WADDR_7",
+    "WCLKE", "MASK_0", "MASK_1", "MASK_2", "MASK_3", "MASK_4", "MASK_5", "MASK_6", "MASK_7",
+    "MASK_8", "MASK_9", "MASK_10", "MASK_11", "MASK_12", "MASK_13", "MASK_14", "MASK_15",
+    "WDATA_0", "WDATA_1", "WDATA_2", "WDATA_3", "WDATA_4", "WDATA_5", "WDATA_6", "WDATA_7",
+    "WDATA_8", "WDATA_9", "WDATA_10", "WDATA_11", "WDATA_12", "WDATA_13", "WDATA_14", "WDATA_15",
+]
+
+[[joint.blocks]]
+operation = "product"
+type = "ICESTORM_DSP"
+suffix = "_DSP"
+output = "O_"
+width = 16
+# Earliest timed result per physical input; B pin arcs are paired in this model.
+first = { A_0=0, A_1=1, A_2=2, A_3=3, A_4=4, A_5=5, A_6=6, A_7=7, B_0=0, B_1=0, B_2=2, B_3=2, B_4=4, B_5=4, B_6=6, B_7=6 }
+clocks = []
+parameters = {}
+inputs = [
+    { bus = "A", prefix = "A_", net = "pair", low = 8, count = 8 },
+    { bus = "B", prefix = "B_", net = "pair", low = 0, count = 8 },
+]

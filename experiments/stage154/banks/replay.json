@@ -1,0 +1,69 @@
+{
+  "format": "xdl-replay-v1",
+  "top": "correlator",
+  "inputs": {
+    "clk": 1,
+    "rst": 1,
+    "take": 1,
+    "load": 1,
+    "lane": 1,
+    "addr": 8,
+    "weight": 8,
+    "sample": 4
+  },
+  "outputs": {
+    "total": 12,
+    "valid": 1
+  },
+  "events": 1228,
+  "warmup": 1,
+  "clocks": {
+    "clk": "rising"
+  },
+  "cells": {
+    "$scopeinfo": 4,
+    "SB_CARRY": 22,
+    "SB_DFF": 18,
+    "SB_DFFE": 10,
+    "SB_DFFESR": 25,
+    "SB_DFFSR": 6,
+    "SB_LUT4": 64,
+    "SB_MAC16": 2,
+    "SB_RAM40_4K": 2
+  },
+  "links": [
+    ["clk", "tap$gen$0.coeff.0.0.RCLK"],
+    ["clk", "tap$gen$0.coeff.0.0.WCLK"],
+    ["take", "tap$gen$0.coeff.0.0.RCLKE"],
+    ["addr[0]", "tap$gen$0.coeff.0.0.RADDR[8]"],
+    ["addr[1]", "tap$gen$0.coeff.0.0.RADDR[0]"],
+    ["addr[2]", "tap$gen$0.coeff.0.0.RADDR[1]"],
+    ["addr[3]", "tap$gen$0.coeff.0.0.RADDR[2]"],
+    ["addr[4]", "tap$gen$0.coeff.0.0.RADDR[3]"],
+    ["addr[5]", "tap$gen$0.coeff.0.0.RADDR[4]"],
+    ["addr[6]", "tap$gen$0.coeff.0.0.RADDR[5]"],
+    ["addr[7]", "tap$gen$0.coeff.0.0.RADDR[6]"],
+    ["clk", "tap$gen$1.coeff.0.0.RCLK"],
+    ["clk", "tap$gen$1.coeff.0.0.WCLK"],
+    ["take", "tap$gen$1.coeff.0.0.RCLKE"],
+    ["addr[0]", "tap$gen$1.coeff.0.0.RADDR[8]"],
+    ["addr[1]", "tap$gen$1.coeff.0.0.RADDR[0]"],
+    ["addr[2]", "tap$gen$1.coeff.0.0.RADDR[1]"],
+    ["addr[3]", "tap$gen$1.coeff.0.0.RADDR[2]"],
+    ["addr[4]", "tap$gen$1.coeff.0.0.RADDR[3]"],
+    ["addr[5]", "tap$gen$1.coeff.0.0.RADDR[4]"],
+    ["addr[6]", "tap$gen$1.coeff.0.0.RADDR[5]"],
+    ["addr[7]", "tap$gen$1.coeff.0.0.RADDR[6]"]
+  ],
+  "model": {
+    "sources": [
+      "cells_sim.v"
+    ],
+    "files": {
+      "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+    },
+    "defines": [
+      "NO_ICE40_DEFAULT_ASSIGNMENTS"
+    ]
+  }
+}

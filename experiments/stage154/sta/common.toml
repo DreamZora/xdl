@@ -1,0 +1,4 @@
+kind = "related"
+source = "emit_clk"
+target = "read_clk"
+reason = "The two ideal primary clocks share a rising edge every 24 ns."

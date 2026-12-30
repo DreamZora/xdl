@@ -1,5 +1,8 @@
 //! The denominator comes from the routed output bits, never from the STA report.
+mod joint;
+mod sdf;
 use super::{contract::Timing, Fields};
+pub(super) use joint::assess;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -264,8 +267,8 @@ impl Route {
 pub(super) fn timing(
     spec: &Timing,
     mapped: &Fields<Port>,
-    routed: Routed,
-    report: Report,
+    routed: &Routed,
+    report: &Report,
 ) -> Result<Value, String> {
     let route = routed
         .modules

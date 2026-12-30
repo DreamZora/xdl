@@ -1,0 +1,29 @@
+// One outstanding notification per lane; count simultaneous deliveries modulo 16.
+module two_lane(
+    in emit_clk: clock, in read_clk: clock, in emit_rst: reset, in read_rst: reset,
+    in offer_a: bit @producer, in offer_b: bit @producer,
+    in take_a: bit @consume, in take_b: bit @consume,
+    out space_a: bit @producer, out space_b: bit @producer,
+    out valid_a: bit @consume, out valid_b: bit @consume,
+    out pairs: uint[4] @consume
+) {
+    domain producer = rising(emit_clk) reset sync high(emit_rst)
+    domain consume = rising(read_clk) reset sync high(read_rst)
+
+    sync producer {
+        inst left = Toggle(tx_clk = emit_clk, rx_clk = read_clk,
+            tx_rst = emit_rst, rx_rst = read_rst, offer = offer_a, take = take_a)
+        inst right = Toggle(tx_clk = emit_clk, rx_clk = read_clk,
+            tx_rst = emit_rst, rx_rst = read_rst, offer = offer_b, take = take_b)
+        drive space_a = left.ready
+        drive space_b = right.ready
+    }
+    sync consume {
+        reg joined: uint[4] = 0
+        let together = (left.pending & take_a) & (right.pending & take_b)
+        next joined = together ? joined +% 1 : joined
+        drive valid_a = left.pending
+        drive valid_b = right.pending
+        drive pairs = joined
+    }
+}

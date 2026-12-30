@@ -5,7 +5,7 @@ mod flow;
 mod readback;
 mod replay;
 mod report;
-mod source;
+pub(super) mod source;
 
 use num_traits::ToPrimitive;
 use serde::Deserialize;
