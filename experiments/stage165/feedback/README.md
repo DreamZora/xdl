@@ -27,3 +27,31 @@ for lane in a b; do printf 'finish\n' > "$w/p/$lane/notify"; done
 wait "$a" && wait "$b"
 python3 -B -m experiments.stage165.feedback collect "$w/p" "$w/answers"
 ```
+
+[定向结果](../../../docs/stage-165-feedback.md)对应 [旧程序](original/attempts.jsonl)、[修订程序](revised/attempts.jsonl)及[逐次记录](samples.csv)。`queries` 包含主动的 `explain --help` 查询；`missed` 为 `explain` 退出码非零的次数。目录下 `版本/题号/稿号/` 只含本题允许改动的文件，其他文件及激励从原工程加载。
+
+[旧版 17 号首稿](original/17/1/zone_row.xdl)归档时只去掉第 15 行逗号后、换行前的一个 ASCII 空格；两版均对归档文本重新验收通过。
+
+从仓库根按另一程序交叉核对所有封存稿，`old`、`new` 仍为两套普通优化版。交叉检查只比较实际编译、公开及独立验收结果，诊断正文允许改变。
+
+```sh
+python3 -B - "$old" "$new" <<'PY'
+import json, sys
+from pathlib import Path
+from experiments.stage165.judge import verify
+from experiments.stage165.replay import public
+
+for name, exe in (("original", sys.argv[2]), ("revised", sys.argv[1])):
+    folder = Path("experiments/stage165/feedback") / name
+    for line in (folder / "attempts.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        for mark in row["events"]:
+            if mark["action"] != "submit":
+                continue
+            archive = folder / row["id"] / str(mark["number"])
+            args = (Path(exe).resolve(), row["domain"], row["task"], archive)
+            public(*args, mark["passed"])
+            actual = verify(*args)
+            assert all(actual[k] == mark["independent"][k] for k in ("compiled", "ok")), archive
+PY
+```

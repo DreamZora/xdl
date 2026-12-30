@@ -1,0 +1,29 @@
+module zone_row[N: pos = 8, W: pos = 5, const A = $uint_bits(N - 1)](
+    in clk: clock, in rst_n: reset,
+    in tick: bit @field, in trip: bit @field, in commit: bit @field,
+    in permit: uint[N] @field,
+    in slot: uint[A] @field, in span: uint[W] @field,
+    out prior: uint[W] @field, out active: uint[N] @field,
+    out warning: uint[N] @field, out done: uint[N] @field
+) {
+    array Flags[N]: bit
+    array Counts[N]: uint[W]
+    domain field = falling(clk) reset async_sync low(rst_n)
+    sync field {
+        for i in N {
+            inst zone[i] = lane[W = W](
+                clk = clk, rst_n = rst_n, tick = tick & permit[i], trip = trip,
+                load = commit & (slot == i), span = span
+            )
+            let stored[i] = zone[i].remaining
+            let on[i] = zone[i].active
+            let soon[i] = zone[i].warning
+            let pulse[i] = zone[i].done
+        }
+        let counts = array_collect(Counts, stored)
+        drive prior = counts[slot]
+        drive active = pack(array_collect(Flags, on))
+        drive warning = pack(array_collect(Flags, soon))
+        drive done = pack(array_collect(Flags, pulse))
+    }
+}
