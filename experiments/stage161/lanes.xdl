@@ -1,0 +1,20 @@
+module lanes(
+    in w: clock, in r: clock, in rst: reset, in clear: reset,
+    in source: uint[3] @writer, in addr: uint[2] @writer,
+    in save: bit @writer, in mask: uint[8] @writer, in data: uint[8] @writer,
+    in index: uint[2] @reader, in fetch: bit @reader,
+    out q: uint[8] @reader, out choose: uint[8] @reader
+) {
+    domain writer = rising(w) reset sync high(rst)
+    domain reader = falling(r) reset sync high(clear)
+    sync writer {
+        ram store: uint[8] depth 3
+        let accept_data = save & (source != 0)
+        write store(addr, data, accept_data, mask)
+    }
+    sync reader {
+        port sampled = read_disjoint(store, index, fetch)
+        drive q = sampled
+        drive choose = bit_at(sampled, 7) ? sampled : 0
+    }
+}
