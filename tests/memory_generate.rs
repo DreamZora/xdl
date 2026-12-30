@@ -115,6 +115,20 @@ fn malformed_intent_cannot_publish_partial_files() {
 }
 
 #[test]
+fn one_wide_reader_does_not_double_the_width_of_the_write_bus() {
+    let work = Project::new();
+    let plan = PLAN
+        .replace("depth = 256", "depth = 1")
+        .replace("read_width = 8", "read_width = 600000")
+        .replace("write_width = 16", "write_width = 300000")
+        .replace("mask_grain = 8", "mask_grain = 300000")
+        .replace("readers = 2", "readers = 1")
+        .replace("parallel", "arbitrate");
+    fs::write(work.0.join("table.toml"), plan).unwrap();
+    assert_eq!(work.check(GENERATE)["ram_bits"], 600000);
+}
+
+#[test]
 fn multiple_physical_banks_require_an_explicit_mapping_rule() {
     let work = Project::new();
     work.check(GENERATE);
