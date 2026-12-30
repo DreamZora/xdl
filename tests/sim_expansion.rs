@@ -85,26 +85,32 @@ fn unknown_write_enable_points_to_the_write_operand_after_repeated_reads() {
     }",
     );
     let plan = b.simulation_plan().unwrap();
-    let mut sim = plan.event_interpreter().unwrap();
-    assert_eq!(sim.event(&pins([("c", 0), ("r", 0)])).unwrap()["y"], None);
-    for _ in 0..2 {
-        let error = sim.event(&pins([("c", 1), ("r", 0)])).unwrap_err();
-        assert_eq!(error.code, "E_UNINITIALIZED");
-        assert_eq!(
-            (error.source.as_deref(), error.at.line, error.at.column),
-            (Some("child"), 7, 28)
-        );
-        assert!(error
-            .message
-            .contains("unknown write enable for memory u.data"));
-    }
+    let check = |mut sim: xdl::sim::EventInterpreter<'_>| {
+        assert_eq!(sim.event(&pins([("c", 0), ("r", 0)])).unwrap()["y"], None);
+        for _ in 0..2 {
+            let error = sim.event(&pins([("c", 1), ("r", 0)])).unwrap_err();
+            assert_eq!(error.code, "E_UNINITIALIZED");
+            assert_eq!(
+                (error.source.as_deref(), error.at.line, error.at.column),
+                (Some("child"), 7, 28)
+            );
+            assert!(error
+                .message
+                .contains("unknown write enable for memory u.data"));
+        }
+    };
+    check(plan.event_interpreter().unwrap());
     #[cfg(feature = "llvm-orc")]
     {
-        let error = plan.orc().unwrap_err();
-        assert_eq!(error.code, "E_TARGET");
-        assert!(error.message.contains("memory data"));
-        assert_eq!(error.context.unwrap().instance.as_deref(), Some("Root.u"));
-        assert!(!plan.has_orc());
+        check(plan.orc_events().unwrap());
+        assert!(plan.has_orc_events());
+        // A reset masks the write but does not initialize the asynchronous read.
+        let mut jit = plan.orc().unwrap();
+        let input = pins([("r", 1)]);
+        let expected = plan.interpreter().unwrap().step(&input).unwrap_err();
+        let error = jit.step(&input).unwrap_err();
+        assert_eq!(error.code, "E_UNINITIALIZED");
+        assert_eq!((error.at, error.message), (expected.at, expected.message));
     }
 }
 
