@@ -155,3 +155,111 @@ stdout="text"
     );
     assert!(!f.0.join("text").exists());
 }
+
+const MIGRATE: &[&str] = &[
+    "compat",
+    "migrate",
+    "v1",
+    "v2",
+    "app/xdl.toml",
+    "--out",
+    "installed",
+];
+const SOURCE: &str = "module sample(in x:uint[8],in en:bit,out y:uint[8]){drive y=en ? x : 0}";
+const VECTOR: &str = r#"{"inputs":{"x":9,"en":1},"expect":{"y":9}}"#;
+
+fn build_pair(name: &str) -> Fixture {
+    let f = Fixture::new(name);
+    for root in ["v1", "v2"] {
+        let file = format!("{root}/app/xdl.toml");
+        f.write(
+            &file,
+            r#"version=1
+top="sample"
+source="top.xdl"
+library_roots=["../deps"]
+[tests]
+suite="pins.jsonl"
+"#,
+        );
+        f.write(&format!("{root}/app/pins.jsonl"), VECTOR);
+        f.write(
+            &format!("{root}/app/top.xdl"),
+            &format!("// {root}\n{SOURCE}"),
+        );
+        f.write(
+            &format!("{root}/deps/private"),
+            "never include unused inputs",
+        );
+        f.invoke(&["project", &file, "--write-lock"], None);
+    }
+    f
+}
+
+#[test]
+fn do_not_publish_a_pin_reorder_or_changed_expectations() {
+    let f = build_pair("interface");
+    f.write(
+        "v2/app/top.xdl",
+        &SOURCE.replace("in x:uint[8],in en:bit", "in en:bit,in x:uint[8]"),
+    );
+    let e = f.invoke(MIGRATE, Some("E_COMPAT"));
+    assert!(e["message"].as_str().unwrap().contains("port_order"), "{e}");
+    assert!(!f.0.join("installed").exists());
+    // Both altered test and design pass on their own, but they no longer
+    // establish the same contract.
+    f.write(
+        "v2/app/top.xdl",
+        &SOURCE.replace("en ? x : 0", "en ? 7 : 0"),
+    );
+    f.write("v2/app/pins.jsonl", &VECTOR.replace("\"y\":9", "\"y\":7"));
+    f.invoke(&["project", "v2/app/xdl.toml", "--locked"], None);
+    f.invoke(MIGRATE, Some("E_COMPAT"));
+    assert!(!f.0.join("installed").exists());
+    f.write("v2/app/pins.jsonl", VECTOR);
+    let e = f.invoke(MIGRATE, Some("E_MISMATCH"));
+    assert_eq!(e["diagnostic"]["event"]["actual"], 7);
+    assert_eq!(e["diagnostic"]["event"]["expected"], 9);
+    assert!(!f.0.join("installed").exists());
+}
+
+#[test]
+fn do_not_copy_outside_an_explicit_root() {
+    let f = build_pair("scope");
+    let mut short = MIGRATE.to_vec();
+    short[2] = "v1/app";
+    short[3] = "v2/app";
+    short[4] = "xdl.toml";
+    f.invoke(&short, Some("E_INPUT"));
+    short[4] = "../v1/app/xdl.toml";
+    f.invoke(&short, Some("E_REQUEST"));
+    assert!(!f.0.join("installed").exists());
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn rollback_checks_standby_even_when_the_new_tree_is_broken() {
+    let f = build_pair("rollback");
+    let m = f.invoke(MIGRATE, None);
+    assert_eq!(m["status"], "migrated");
+    let install = f.0.join("installed");
+    assert!(install.join("active/deps").is_dir());
+    assert!(!install.join("active/deps/private").exists());
+    f.invoke(MIGRATE, Some("E_OUTPUT"));
+    let old = fs::read_to_string(f.0.join("v1/app/top.xdl")).unwrap();
+    let current = "installed/active/app/top.xdl";
+    let previous = "installed/standby/app/top.xdl";
+    f.write(current, "bad edit");
+    f.write(previous, &format!("// same behavior, but edited\n{old}"));
+    let undo = ["compat", "rollback", "installed"];
+    f.invoke(&undo, Some("E_CHANGED"));
+    assert_eq!(fs::read_to_string(f.0.join(current)).unwrap(), "bad edit");
+    f.write(previous, &old);
+    assert_eq!(f.invoke(&undo, None)["status"], "rolled_back");
+    assert_eq!(fs::read_to_string(f.0.join(current)).unwrap(), old);
+    assert_eq!(fs::read_to_string(f.0.join(previous)).unwrap(), "bad edit");
+    f.invoke(
+        &["project", "installed/active/app/xdl.toml", "--locked"],
+        None,
+    );
+}

@@ -1,5 +1,6 @@
 //! Machine-facing compatibility checks. Negotiation does not change the
 //! session, manifest or lock formats, nor authorize an extension task.
+mod migrate;
 use crate::commands::project;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -10,10 +11,14 @@ use std::process::ExitCode;
 const HELP: &str = "Usage: xdl compat describe
        xdl compat check REQUIREMENTS.toml [--project MANIFEST] [--events]
                         [--extension DIR]... [--extension-lock FILE] [--task PACKAGE:TASK]...
+       xdl compat migrate OLD_ROOT NEW_ROOT RELATIVE_MANIFEST --out NEW_DIR [--events]
+       xdl compat rollback INSTALL_DIR
 List accepted format versions or select the highest mutual version per interface.
 Check reads a TOML table of version lists, for example session = [1].
 An explicit project requires its lock and replays its default configuration.
-An extension task is resolved on explicit roots but never executed.";
+An extension task is resolved on explicit roots but never executed.
+Migrate installs matching tested trees in active/ and standby/ under a new directory.
+On Linux, rollback verifies standby and atomically exchanges the directories.";
 
 const FORMAT: &str = "xdl-compat-v1";
 type Result<T> = std::result::Result<T, Value>;
@@ -192,6 +197,17 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> std::result::Result
         }
         Some("describe") if args.next().is_none() => Ok(describe()),
         Some("check") => check(args),
+        Some("migrate") => migrate::migrate(args),
+        #[cfg(target_os = "linux")]
+        Some("rollback") => match (args.next(), args.next()) {
+            (Some(out), None) => migrate::rollback(Path::new(&out)),
+            _ => Err(invalid(HELP)),
+        },
+        #[cfg(not(target_os = "linux"))]
+        Some("rollback") => Err(failure(
+            "E_TARGET",
+            "rollback requires Linux atomic directory exchange",
+        )),
         _ => Err(invalid(HELP)),
     };
     match result {
