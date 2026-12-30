@@ -62,6 +62,14 @@ pub(in crate::elab) fn literal(raw: &str, at: Span) -> Result<BigUint> {
     if digits.is_empty() {
         return Ok(BigUint::ZERO);
     }
+    // Generated coordinates are decimal literals too. Parsing them
+    // through a dynamic radix buffer dominates small unrolled expressions.
+    // Keep the ordinary parser for larger values and its full syntax.
+    if digits.len() <= 19 {
+        if let Ok(value) = digits.parse::<u64>() {
+            return Ok(value.into());
+        }
+    }
     let n: BigUint = digits
         .parse()
         .map_err(|_| Error::new(at, "E_CONST", "invalid number"))?;
