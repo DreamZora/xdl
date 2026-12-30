@@ -1,0 +1,43 @@
+schema = 2
+name = "quicklogic.dual_port"
+version = "1.0.0"
+
+[files]
+mapping = "map.ys"
+bench = "bench.sv"
+
+[tasks.replay]
+transient = ["run.vvp"]
+
+[[tasks.replay.steps]]
+tool = "xdl"
+args = ["${input.source}", "--emit", "v", "-o", "logical.v"]
+outputs = ["logical.v"]
+
+[[tasks.replay.steps]]
+tool = "iverilog"
+args = ["-g2005", "-tnull", "logical.v", "${input.rtl}"]
+
+[[tasks.replay.steps]]
+tool = "yosys"
+args = ["-q", "-f", "verilog", "${input.rtl}", "-s", "${file.mapping}"]
+outputs = ["mapped.json", "mapped.v"]
+
+[[tasks.replay.steps]]
+tool = "iverilog"
+args = ["-g2012", "-s", "bench", "-o", "run.vvp", "${file.bench}",
+        "logical.v", "${input.rtl}", "mapped.v", "${input.cells}", "${input.brams}",
+        "${input.fifo}", "${input.sram}", "${input.ctl}", "${input.simlib}"]
+outputs = ["run.vvp"]
+
+[[tasks.replay.steps]]
+tool = "vvp"
+args = ["-N", "run.vvp"]
+outputs = ["events.jsonl"]
+stdout = "physical.txt"
+contains = { "physical.txt" = ["1012 cycles, 1154 grants, 201 dual edges, 1540 bytes, 882 macro writes"] }
+
+[[tasks.replay.steps]]
+tool = "xdl"
+args = ["${input.source}", "--events", "events.jsonl"]
+stdout = "logical.jsonl"

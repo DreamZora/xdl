@@ -1,0 +1,8 @@
+synth_quicklogic -family qlf_k6n10f -noioff -top xc7_pair
+check -assert
+select -assert-count 1 t:TDP36K
+rename xc7_pair mapped_pair
+write_json mapped.json
+# Preserve $lut cells. Right-shifting INIT by an address containing X
+# can turn a selected known bit into X, even with its input deselected.
+write_verilog -noattr -noexpr mapped.v
