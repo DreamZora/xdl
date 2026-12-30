@@ -1,5 +1,19 @@
 # 图像残差与队列预留的数值泛型对照
 
+## 只用一个 xdl 试三拍
+
+[残差模块](generic/energy.xdl)的默认输入是三项 3 位补码。第 2 拍的 256 表示 `[0,0,−4]`，增益 7 表示 −1；第 3 拍的 292 表示 `[−4,−4,−4]`，增益 4 表示 −4。第二次加权结果是 32；如果先把 −8 截成 3 位，结果会错成 0。
+
+```sh
+d=experiments/stage145/public
+target/release/xdl "$d/generic/energy.xdl" --sim - <<'JSON'
+{"inputs":{"rst":1,"sample":1,"errors":226,"gain":4},"expect":{"peak":0,"balance":0}}
+{"inputs":{"rst":0,"sample":1,"errors":256,"gain":7},"before":{"peak":0,"balance":0},"expect":{"peak":16,"balance":4}}
+{"inputs":{"rst":0,"sample":1,"errors":292,"gain":4},"before":{"peak":16,"balance":4},"expect":{"peak":16,"balance":32}}
+JSON
+target/release/xdl "$d/generic/reserve.xdl" -P W=5 --emit sv
+```
+
 ## 公开判据
 
 旧程序 `3f2e46a8`。[图像行的边缘与峰值](explicit/energy.xdl)和[三路队列预留](explicit/reserve.xdl)都对三项做逐项变换和归约，再用保留进位的加法及不截位的乘法计算结果。两份工程分别验证有符号与无符号运算。共享的是数值规则，不共享模块间声明。三项不为二次幂，归约时必须留下末项。
@@ -11,9 +25,11 @@
 
 ## 复测
 
-从仓库根运行，宿主需 Linux、Python 3.11+、bubblewrap、ldd、readelf、Icarus 和 Yosys。仅传入可信程序。下列 `old` 为 `3f2e46a8` 的静态 ORC 版：
+从仓库根运行，宿主需 Linux、Python 3.11+、bubblewrap、ldd、readelf、Icarus 和 Yosys。仅传入可信程序。`jit` 为启用 LLVM ORC 的候选；`old` 为第 143 阶段 `3f2e46a8` 的静态 ORC 版。要重放[两种写法](results.jsonl)可只执行前两条命令。
 
 ```sh
+python3 -m experiments.stage145.public "$jit" --jit >target/paired145.jsonl
+cmp experiments/stage145/public/results.jsonl target/paired145.jsonl
 python3 -m experiments.stage145.public "$old" --baseline --jit >target/baseline145.jsonl
 cmp experiments/stage145/public/baseline.jsonl target/baseline145.jsonl
 ```
