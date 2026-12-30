@@ -1,0 +1,43 @@
+import trial.arb
+
+module packing[N: pos = 3](
+    in clk: clock, in rst: bit, in online: bit,
+    in offers: uint[N], in cargo: uint[8 * N],
+    in permit: uint[N], in halt: uint[N],
+    in receipts: uint[N], in labels: uint[8 * N], in seal: bit,
+    out offered: uint[N], out parcels: uint[8 * N], out accepted: uint[N],
+    out complete: bit, out manifest: uint[8 * N], out consumed: uint[N]
+) {
+    const fn station(i: nat, count: pos) -> nat {
+        return i + 1 == count ? 0 : i + 1
+    }
+    array Lanes[N]: uint[8]
+    sync rising(clk) reset high(rst) {
+        let zero: uint[N] = 0
+        let all = zero -% 1
+        let allow = permit & (all ^ halt)
+        inst select = arb.arbitrate[T = uint[8], N = N](
+            clk = clk, rst = rst, src.data = Lanes(cargo),
+            src.valid = online ? offers : zero, dst.ready = distribute.src.ready)
+        let index[0]: uint[$uint_bits(N - 1)] = 0
+        for i in N {
+            let index[i + 1] = bit_at(select.grant, i) ? station(i, N) : index[i]
+        }
+        inst distribute = arb.route[T = uint[8], N = N](
+            index = index[N], src.valid = select.dst.valid,
+            src.data = select.dst.data, dst.ready = allow)
+        let codes = Lanes(labels)
+        let returned[0] = Lanes.zero
+        for i in N {
+            let returned[i + 1] = array_set(returned[i], i, codes[station(i, N)])
+        }
+        let joined = (receipts == all) & online
+
+        drive offered = distribute.dst.valid
+        drive parcels = pack(distribute.dst.data)
+        drive accepted = select.src.ready
+        drive complete = joined
+        drive manifest = joined ? pack(returned[N]) : 0
+        drive consumed = joined & seal ? all : zero
+    }
+}

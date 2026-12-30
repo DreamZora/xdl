@@ -1,0 +1,28 @@
+import trial.arb
+
+module spectrum(
+    in clk: clock, in rst: bit, in isolate: bit,
+    in offers: uint[4], in permit: uint[4], in readings: uint[52],
+    in consume: bit,
+    out ready: uint[4], out receipts: uint[4],
+    out visible: bit, out frame: uint[52]
+) {
+    array Lanes[4]: uint[13]
+
+    sync rising(clk) reset high(rst) {
+        let open_lanes = isolate ? 0 : permit
+        inst capture = arb.join_many[T = uint[13], N = 4](
+            clk = clk, rst = rst,
+            src.data = Lanes(readings), src.valid = offers & open_lanes,
+            dst.ready = consume
+        )
+        let enabled = open_lanes & capture.src.ready
+        let accepted = offers & enabled
+        let physical = capture.dst.data
+        let harness = array_of(Lanes, physical[2], physical[0], physical[3], physical[1])
+        drive ready = enabled
+        drive receipts = accepted
+        drive visible = isolate ? 0 : capture.dst.valid
+        drive frame = isolate ? 0 : pack(harness)
+    }
+}

@@ -1,0 +1,15 @@
+import trial.arb
+
+// Independent per-port acceptance cannot replace atomic receipt collection.
+module receipt_probe(
+    in clk: clock, in rst: bit, in receipts: uint[3], in labels: uint[24], in seal: bit,
+    out consumed: uint[3]
+) {
+    array Lanes[3]: uint[8]
+    sync rising(clk) reset high(rst) {
+        inst collect = arb.join_many[T = uint[8], N = 3](
+            clk = clk, rst = rst, src.valid = receipts,
+            src.data = Lanes(labels), dst.ready = seal)
+        drive consumed = collect.src.ready & receipts
+    }
+}
