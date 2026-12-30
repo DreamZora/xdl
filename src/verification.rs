@@ -9,7 +9,7 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub(crate) struct Block {
     pub domain: String,
     pub clock: String,
@@ -25,13 +25,13 @@ pub(crate) struct Block {
     pub rules: Vec<Rule>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub(crate) struct Reset {
     pub signal: String,
     pub active_high: bool,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub(crate) struct Signal {
     pub name: String,
     pub pin: String,
@@ -42,7 +42,7 @@ pub(crate) struct Signal {
     pub history: usize,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub(crate) struct Rule {
     pub kind: PropertyKind,
     pub name: String,
@@ -52,7 +52,7 @@ pub(crate) struct Rule {
     pub within: Option<usize>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(tag = "op", rename_all = "snake_case")]
 pub(crate) enum Node {
     Read {

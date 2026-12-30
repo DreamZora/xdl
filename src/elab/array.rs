@@ -6,6 +6,7 @@ use super::*;
 use crate::ir::{Bin, Layout, LayoutBody, SharedLayout};
 use crate::syntax::ExprKind;
 
+pub(super) mod combine;
 mod transform;
 
 struct Array<'a> {

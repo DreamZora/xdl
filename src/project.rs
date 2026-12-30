@@ -2,6 +2,7 @@
 //! candidate for reuse. A Build can outlive its Project and owns no live state.
 mod connections;
 mod imports;
+mod observations;
 #[cfg(feature = "static-generate")]
 use crate::elab::generate::{Budget, Expanded};
 use crate::elab::{constant, Builder};
@@ -86,6 +87,8 @@ impl std::ops::Deref for Definition {
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    pub(crate) views: Option<Box<crate::elab::Views>>,
     #[cfg(feature = "named-data")]
     pub(crate) type_arguments: Option<Box<crate::elab::Payloads>>,
     #[cfg(feature = "named-data")]
@@ -1080,6 +1083,8 @@ impl Walk<'_> {
         let m = connected.as_deref().unwrap_or(m);
         let unverified = builder.unverified;
         let crate::elab::Checked {
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            views,
             design,
             constants,
             eval_cost,
@@ -1113,6 +1118,8 @@ impl Walk<'_> {
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
+                #[cfg(all(feature = "named-data", feature = "static-generate"))]
+                views: (!views.signals.is_empty()).then(|| Box::new(views)),
                 #[cfg(feature = "named-data")]
                 type_arguments: frame.type_arguments,
                 #[cfg(feature = "named-data")]

@@ -86,6 +86,17 @@ pub struct Memory {
 }
 
 impl Memory {
+    pub(crate) fn remap_ports(&mut self, ids: &[Id]) {
+        self.read.address = ids[self.read.address];
+        self.read.enable = self.read.enable.map(|id| ids[id]);
+        if let Some(write) = &mut self.write {
+            write.address = ids[write.address];
+            write.data = ids[write.data];
+            write.enable = ids[write.enable];
+            write.mask = write.mask.map(|id| ids[id]);
+        }
+    }
+
     /// A combinational ROM has no update edge and needs no reset chain.
     pub(crate) fn clocked(&self) -> bool {
         self.write.is_some() || self.read.mode != ReadMode::Now
@@ -240,7 +251,37 @@ pub enum Bin {
     Cat,
 }
 
+impl Role {
+    pub(crate) fn remap(&mut self, ids: &[Id]) {
+        match self {
+            Role::Let { bind } => *bind = ids[*bind],
+            Role::Output { drive } => *drive = ids[*drive],
+            Role::Reg { reset, next } => {
+                *reset = reset.map(|id| ids[id]);
+                *next = ids[*next];
+            }
+            _ => (),
+        }
+    }
+}
+
 impl Op {
+    pub(crate) fn remap(&mut self, ids: &[Id]) {
+        match self {
+            Op::Not(a) | Op::Slice { value: a, .. } => *a = ids[*a],
+            Op::Binary(_, a, b) => {
+                *a = ids[*a];
+                *b = ids[*b];
+            }
+            Op::Mux(c, a, b) => {
+                *c = ids[*c];
+                *a = ids[*a];
+                *b = ids[*b];
+            }
+            Op::Ref(_) | Op::Const(_) => (),
+        }
+    }
+
     pub(crate) fn operands(&self) -> impl Iterator<Item = Id> {
         let ids = match *self {
             Self::Ref(_) | Self::Const(_) => [None, None, None],

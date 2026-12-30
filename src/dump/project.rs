@@ -2,7 +2,7 @@
 //! source spans even when their execution plans share a child definition.
 use super::{dump, interface, location, signal_type};
 use crate::ir::{Design, Role};
-use crate::project::Build;
+use crate::project::{Build, Definition};
 use serde_json::{json, Map, Value};
 
 pub(super) fn instances(design: &Design) -> Value {
@@ -20,6 +20,50 @@ pub(super) fn instances(design: &Design) -> Value {
         }
     }
     Value::Object(instances)
+}
+
+impl Definition {
+    /// Physical nodes stay compact. Optional array views use the same node
+    /// format and refer to the concatenated hardware and observation indices.
+    pub fn dump(&self) -> Value {
+        let graph = dump(&self.design);
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        if let Some(views) = &self.views {
+            let mut graph = graph;
+            // sync_level may append reset and synchronizer nodes when dumping.
+            let start = graph["nodes"].as_array().unwrap().len();
+            let extra = start - self.design.nodes.len();
+            let ids: Vec<_> = (0..self.design.nodes.len())
+                .chain(start..start + views.nodes.len())
+                .collect();
+            let mut signals = Map::new();
+            for s in &views.signals {
+                let Role::Let { bind } = s.role else {
+                    unreachable!()
+                };
+                let mut entry = signal_type(s);
+                entry["role"] = json!("wire");
+                entry["bind"] = json!(bind + extra);
+                if let Some(layout) = views.layouts.get(&s.name) {
+                    entry["layout"] = super::data_layout(layout);
+                }
+                signals.insert(s.name.clone(), entry);
+            }
+            let nodes: Vec<_> = views
+                .nodes
+                .iter()
+                .enumerate()
+                .map(|(i, n)| {
+                    let mut op = n.op.clone();
+                    op.remap(&ids);
+                    super::node(start + i, n.ty, n.at, &op)
+                })
+                .collect();
+            graph["array_views"] = json!({"signals":signals,"nodes":nodes});
+            return graph;
+        }
+        graph
+    }
 }
 
 impl Build {
@@ -88,7 +132,7 @@ impl Build {
     pub fn dump(&self) -> Value {
         let mut definitions = Map::new();
         for (symbol, compilation) in &self.definitions {
-            let mut graph = dump(&compilation.design);
+            let mut graph = compilation.dump();
             let signature = self.definition_signature(symbol);
             if !self.module(symbol).constraints.is_empty() {
                 graph["constraints"] = signature["constraints"].clone();

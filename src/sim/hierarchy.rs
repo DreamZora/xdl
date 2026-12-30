@@ -2,7 +2,7 @@
 //! Only the execution model expands. The project retains shared definitions.
 
 use super::SimulationPlan;
-use crate::ir::{Design, Id, Instance, Memory, Node, Op, ReadMode, Role, Signal};
+use crate::ir::{Design, Id, Instance, Node, Op, ReadMode, Role, Signal};
 use crate::project::Build;
 use crate::{Error, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -48,6 +48,18 @@ impl Build {
     /// Paths include the top module and name flattened signals, e.g. Top.u.count.
     /// Never changes the shared hardware definitions or the cached normal plan.
     pub fn probed_simulation_plan(&self, paths: &[String]) -> Result<SimulationPlan> {
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        if !paths.is_empty() {
+            let names: BTreeSet<_> = paths.iter().filter_map(|p| p.rsplit('.').next()).collect();
+            if self
+                .definitions
+                .values()
+                .filter_map(|d| d.views.as_ref())
+                .any(|v| v.signals.iter().any(|s| names.contains(s.name.as_str())))
+            {
+                return self.with_array_views().expanded_plan(&self.top, paths);
+            }
+        }
         self.expanded_plan(&self.top, paths)
     }
 
@@ -382,7 +394,7 @@ impl<'a> Frame<'a> {
             }
             memory.domain = self.roots[source.domain.as_str()].into();
             memory.read.domain = self.roots[source.read.domain.as_str()].into();
-            remap_ports(&mut memory, &self.ids);
+            memory.remap_ports(&self.ids);
             model.memories.push(memory);
         }
         for s in &self.design.signals {
@@ -450,19 +462,6 @@ impl<'a> Frame<'a> {
     }
 }
 
-// Renumber every sampled operand both on inlining and after a forward
-// connection changes evaluation order. Only asynchronous reads form a wire.
-fn remap_ports(memory: &mut Memory, ids: &[Id]) {
-    memory.read.address = ids[memory.read.address];
-    memory.read.enable = memory.read.enable.map(|id| ids[id]);
-    if let Some(write) = &mut memory.write {
-        write.address = ids[write.address];
-        write.data = ids[write.data];
-        write.enable = ids[write.enable];
-        write.mask = write.mask.map(|id| ids[id]);
-    }
-}
-
 /// Order the flattened expressions, including aliases for child data ports.
 /// The original design, instance names and per-instance register order are
 /// unchanged. Both clock modes use the resulting dependency-first model.
@@ -497,34 +496,14 @@ fn schedule(model: &mut Design) -> Result<()> {
     for (new, old) in order.into_iter().enumerate() {
         target[old] = new;
     }
-    for s in &mut model.signals {
-        match &mut s.role {
-            Role::Let { bind } => *bind = target[*bind],
-            Role::Output { drive } => *drive = target[*drive],
-            Role::Reg { reset, next } => {
-                *reset = reset.map(|id| target[id]);
-                *next = target[*next];
-            }
-            _ => (),
-        }
+    for signal in &mut model.signals {
+        signal.role.remap(&target);
     }
     for memory in &mut model.memories {
-        remap_ports(memory, &target);
+        memory.remap_ports(&target);
     }
     for node in &mut model.nodes {
-        match &mut node.op {
-            Op::Not(a) | Op::Slice { value: a, .. } => *a = target[*a],
-            Op::Binary(_, a, b) => {
-                *a = target[*a];
-                *b = target[*b];
-            }
-            Op::Mux(c, a, b) => {
-                *c = target[*c];
-                *a = target[*a];
-                *b = target[*b];
-            }
-            Op::Ref(_) | Op::Const(_) => (),
-        }
+        node.op.remap(&target);
     }
     // Apply the permutation in place, without cloning constants or path strings.
     for i in 0..target.len() {

@@ -343,7 +343,7 @@ impl Files {
     ) -> xdl::Result<Value> {
         let root = build.root();
         Ok(match target {
-            "ir" if single_file && build.source_files().nth(1).is_none() => xdl::dump(&root.design),
+            "ir" if single_file && build.source_files().nth(1).is_none() => root.dump(),
             "ir" => build.dump(),
             "signature" => build.signature(),
             "timing" => build.timing_json(),
