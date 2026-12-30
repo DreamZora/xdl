@@ -1,0 +1,5 @@
+module unicast(in valid: bit, in dst: uint[2], out n: bit, out e: bit, out s: bit) {
+    drive n = valid & (dst == 0)
+    drive e = valid & (dst == 1)
+    drive s = valid & (dst == 2)
+}

@@ -1,0 +1,667 @@
+{
+  "feature": {
+    "initial": {
+      "index": 2,
+      "phase": "before",
+      "signal": "accepted",
+      "expected": 2,
+      "actual": 1
+    },
+    "start": {
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 57,
+        "costs": {
+          "v": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 57,
+            "combinational": 300,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 57,
+            "combinational": 309,
+            "depth": 15
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 24,
+        "costs": {
+          "v": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 78,
+        "costs": {
+          "v": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 78,
+            "combinational": 360,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 78,
+            "combinational": 378,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "solution": {
+      "schedule_samples": 256,
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 7,
+        "register_bits": 57,
+        "costs": {
+          "v": {
+            "flops": 57,
+            "combinational": 341,
+            "depth": 22
+          },
+          "sv": {
+            "flops": 57,
+            "combinational": 341,
+            "depth": 22
+          },
+          "rtlil": {
+            "flops": 57,
+            "combinational": 308,
+            "depth": 19
+          },
+          "gates": {
+            "flops": 57,
+            "combinational": 317,
+            "depth": 19
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 7,
+        "register_bits": 24,
+        "costs": {
+          "v": {
+            "flops": 24,
+            "combinational": 233,
+            "depth": 22
+          },
+          "sv": {
+            "flops": 24,
+            "combinational": 233,
+            "depth": 22
+          },
+          "rtlil": {
+            "flops": 24,
+            "combinational": 200,
+            "depth": 19
+          },
+          "gates": {
+            "flops": 24,
+            "combinational": 200,
+            "depth": 19
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 7,
+        "register_bits": 78,
+        "costs": {
+          "v": {
+            "flops": 78,
+            "combinational": 401,
+            "depth": 22
+          },
+          "sv": {
+            "flops": 78,
+            "combinational": 401,
+            "depth": 22
+          },
+          "rtlil": {
+            "flops": 78,
+            "combinational": 368,
+            "depth": 19
+          },
+          "gates": {
+            "flops": 78,
+            "combinational": 386,
+            "depth": 19
+          }
+        }
+      }
+    },
+    "mutation": {
+      "top": "schedule.xdl",
+      "mismatch": "sample 42 phase=before signal=pick expected=1 actual=0"
+    }
+  },
+  "fix": {
+    "initial": {
+      "index": 5,
+      "phase": "after",
+      "signal": "count_a",
+      "expected": 3,
+      "actual": 2
+    },
+    "start": {
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 57,
+        "costs": {
+          "v": {
+            "flops": 57,
+            "combinational": 321,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 57,
+            "combinational": 321,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 57,
+            "combinational": 288,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 57,
+            "combinational": 303,
+            "depth": 15
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 24,
+        "costs": {
+          "v": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 78,
+        "costs": {
+          "v": {
+            "flops": 78,
+            "combinational": 381,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 78,
+            "combinational": 381,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 78,
+            "combinational": 348,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 78,
+            "combinational": 372,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "solution": {
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 57,
+        "costs": {
+          "v": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 57,
+            "combinational": 300,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 57,
+            "combinational": 309,
+            "depth": 15
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 24,
+        "costs": {
+          "v": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 78,
+        "costs": {
+          "v": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 78,
+            "combinational": 360,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 78,
+            "combinational": 378,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "mutation": {
+      "top": "switchboard.xdl",
+      "mismatch": "sample 163 phase=after signal=count_a expected=9 actual=8"
+    }
+  },
+  "refactor": {
+    "initial": {
+      "actual": 57,
+      "max": 54,
+      "metric": "register_bits"
+    },
+    "start": {
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 57,
+        "costs": {
+          "v": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 57,
+            "combinational": 333,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 57,
+            "combinational": 300,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 57,
+            "combinational": 309,
+            "depth": 15
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 24,
+        "costs": {
+          "v": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 24,
+            "combinational": 225,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 24,
+            "combinational": 192,
+            "depth": 15
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 78,
+        "costs": {
+          "v": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 18
+          },
+          "sv": {
+            "flops": 78,
+            "combinational": 393,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 78,
+            "combinational": 360,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 78,
+            "combinational": 378,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "solution": {
+      "8/5": {
+        "samples": 499,
+        "cancel": 7,
+        "triple": 3,
+        "admit": 441,
+        "stall": 462,
+        "deliver": 434,
+        "replace": 336,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 54,
+        "outbox_samples": 20,
+        "costs": {
+          "v": {
+            "flops": 54,
+            "combinational": 366,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 54,
+            "combinational": 366,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 54,
+            "combinational": 333,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 54,
+            "combinational": 342,
+            "depth": 15
+          }
+        }
+      },
+      "1/1": {
+        "samples": 499,
+        "cancel": 6,
+        "triple": 3,
+        "admit": 469,
+        "stall": 411,
+        "deliver": 463,
+        "replace": 339,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 21,
+        "outbox_samples": 20,
+        "costs": {
+          "v": {
+            "flops": 21,
+            "combinational": 258,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 21,
+            "combinational": 258,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 21,
+            "combinational": 225,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 21,
+            "combinational": 225,
+            "depth": 15
+          }
+        }
+      },
+      "13/7": {
+        "samples": 499,
+        "cancel": 5,
+        "triple": 3,
+        "admit": 478,
+        "stall": 427,
+        "deliver": 473,
+        "replace": 369,
+        "children": 15,
+        "definitions": 6,
+        "register_bits": 75,
+        "outbox_samples": 20,
+        "costs": {
+          "v": {
+            "flops": 75,
+            "combinational": 426,
+            "depth": 19
+          },
+          "sv": {
+            "flops": 75,
+            "combinational": 426,
+            "depth": 19
+          },
+          "rtlil": {
+            "flops": 75,
+            "combinational": 393,
+            "depth": 16
+          },
+          "gates": {
+            "flops": 75,
+            "combinational": 411,
+            "depth": 17
+          }
+        }
+      }
+    },
+    "mutation": {
+      "top": "outbox.xdl",
+      "mismatch": "sample 4 phase=after signal=parcel expected=0 actual=15"
+    }
+  }
+}
