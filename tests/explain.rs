@@ -42,6 +42,7 @@ fn index_and_circuits_follow_the_build() {
         ),
         ("E_SYNTAX", true),
         ("E_TYPE", true),
+        ("E_NAME", true),
         ("E_DIV", true),
     ] {
         let listed = index
@@ -88,7 +89,11 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
         ("cat", &["concat"]),
         ("bit_at", &["bit", "bits", "slice"]),
         ("ram", &["memory", "storage", "read_old"]),
-        ("E_TYPE", &["signed"]),
+        ("E_TYPE", &["signed", "sint"]),
+        (
+            "E_NAME",
+            &["reserved", "keyword", "keywords", "low", "high"],
+        ),
     ] {
         let enabled = index
             .lines()
@@ -134,4 +139,27 @@ fn arrays_need_their_own_constructor() {
     let error = xdl::compile("layout.xdl", &text, &Default::default()).unwrap_err();
     assert_eq!(error.code, "E_TYPE");
     assert!(error.message.contains("record"), "{error:?}");
+}
+
+#[test]
+fn reserved_name_diagnostics_point_to_a_working_repair() {
+    let broken = include_str!("../experiments/stage157/missed/reserved.xdl");
+    let mut draft = broken.to_owned();
+    for (reserved, replacement, line) in [("low", "lo", 2), ("high", "hi", 3)] {
+        let e = xdl::compile("bad.xdl", &draft, &Default::default()).unwrap_err();
+        assert_eq!(e.code, "E_NAME");
+        assert_eq!(
+            (e.at.line, e.at.column, e.at.end_column),
+            (line, 9, 9 + reserved.len())
+        );
+        assert!(e.message.contains("xdl explain E_NAME"), "{e:?}");
+        assert!(
+            e.message.contains(&format!("Try '{reserved}_data'")),
+            "{e:?}"
+        );
+        draft = draft.replace(reserved, replacement);
+    }
+    xdl::compile("fixed.xdl", &draft, &Default::default()).unwrap();
+    let example = query(&["E_NAME"], true);
+    assert!(example.contains(&draft));
 }

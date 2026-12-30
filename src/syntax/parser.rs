@@ -165,7 +165,8 @@ impl<'a> Parser<'a> {
     fn name(&mut self) -> Result<Name> {
         if self.here().reserved() {
             let mut e = self.expected("E_NAME", "an identifier");
-            e.message.push_str(" (reserved word)");
+            e.message
+                .push_str(" (reserved word). See 'xdl explain E_NAME'");
             return Err(e);
         }
         if !self.here().identifier() {

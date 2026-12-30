@@ -86,10 +86,16 @@ const TOPICS: &[Example] = &[
     },
     Example {
         name: "E_TYPE",
-        searches: &["signed"],
+        searches: &["signed", "sint"],
         source: include_str!("less.xdl"),
         samples: r#"{"inputs":{"a":0,"b":15},"expect":{"lt":0}}
 {"inputs":{"a":15,"b":0},"expect":{"lt":1}}"#,
+    },
+    Example {
+        name: "E_NAME",
+        searches: &["reserved", "keyword", "keywords", "low", "high"],
+        source: include_str!("swap_halves.xdl"),
+        samples: r#"{"inputs":{"word":171},"expect":{"q":186}}"#,
     },
     Example {
         name: "E_DIV",
