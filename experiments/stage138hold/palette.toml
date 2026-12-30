@@ -1,0 +1,8 @@
+module = "palette"
+depth = 5
+read_width = 8
+write_width = 16
+mask_grain = 8
+readers = 2
+writers = 2
+policy = "parallel"

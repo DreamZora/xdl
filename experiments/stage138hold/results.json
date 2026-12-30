@@ -1,0 +1,372 @@
+{
+  "answers": {
+    "generated": {
+      "collision": 14,
+      "costs": {
+        "gates": {
+          "combinational": 641,
+          "depth": 18,
+          "flops": 184
+        },
+        "rtlil": {
+          "combinational": 589,
+          "depth": 17,
+          "flops": 184
+        },
+        "sv": {
+          "combinational": 589,
+          "depth": 17,
+          "flops": 184
+        },
+        "v": {
+          "combinational": 589,
+          "depth": 17,
+          "flops": 184
+        }
+      },
+      "cycles": 240,
+      "partial": 74,
+      "reads_0": 136,
+      "reads_1": 122,
+      "reads_2": 122,
+      "updates_0": 69,
+      "updates_1": 51
+    },
+    "source": {
+      "collision": 14,
+      "costs": {
+        "gates": {
+          "combinational": 629,
+          "depth": 18,
+          "flops": 184
+        },
+        "rtlil": {
+          "combinational": 577,
+          "depth": 17,
+          "flops": 184
+        },
+        "sv": {
+          "combinational": 577,
+          "depth": 17,
+          "flops": 184
+        },
+        "v": {
+          "combinational": 577,
+          "depth": 17,
+          "flops": 184
+        }
+      },
+      "cycles": 240,
+      "partial": 74,
+      "reads_0": 136,
+      "reads_1": 122,
+      "reads_2": 122,
+      "updates_0": 69,
+      "updates_1": 51
+    }
+  },
+  "arbitrate": {
+    "hx8k": {
+      "chip": {
+        "at_reset": 4,
+        "observations": 2647,
+        "partial": 1032,
+        "reads": 1267,
+        "writes": {
+          "ram40_8_11": 1032,
+          "ram40_8_9": 1032
+        }
+      },
+      "clock_MHz": 220.799,
+      "counts": {
+        "accepted_0": 516,
+        "accepted_1": 516,
+        "bytes": 1548,
+        "collisions": 113,
+        "cycles": 1324,
+        "hold_0": 721,
+        "hold_1": 654,
+        "ignored": 256,
+        "read_old": 401,
+        "read_zero": 0,
+        "reads": 1267,
+        "retries": 420,
+        "shared_row": 0,
+        "two": 0,
+        "unknown": 0
+      },
+      "critical_ns": {
+        "input": 7.238,
+        "internal": 4.529,
+        "output": 8.348
+      },
+      "mapped": {
+        "SB_DFF": 26,
+        "SB_DFFE": 38,
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 2,
+        "SB_LUT4": 111,
+        "SB_RAM40_4K": 2
+      },
+      "routed": {
+        "ICESTORM_LC": 148,
+        "ICESTORM_RAM": 2,
+        "SB_GB": 3,
+        "SB_IO": 95
+      },
+      "sites": {
+        "bank_0_0": "X8/Y11/ram",
+        "bank_0_1": "X8/Y9/ram"
+      }
+    },
+    "small": {
+      "counts": {
+        "accepted_0": 200,
+        "accepted_1": 198,
+        "bytes": 535,
+        "collisions": 57,
+        "cycles": 425,
+        "hold_0": 251,
+        "hold_1": 220,
+        "ignored": 130,
+        "read_old": 189,
+        "read_zero": 2,
+        "reads": 373,
+        "retries": 150,
+        "shared_row": 0,
+        "two": 0,
+        "unknown": 1
+      },
+      "direct": {
+        "gates": {
+          "combinational": 558,
+          "depth": 15,
+          "flops": 97
+        },
+        "rtlil": {
+          "combinational": 556,
+          "depth": 14,
+          "flops": 97
+        },
+        "sv": {
+          "combinational": 556,
+          "depth": 14,
+          "flops": 97
+        },
+        "v": {
+          "combinational": 556,
+          "depth": 14,
+          "flops": 97
+        }
+      },
+      "faults": {
+        "enable": [
+          15,
+          "after",
+          "q",
+          "0001010100001011",
+          "0100100100100111"
+        ],
+        "priority": [
+          5,
+          "before",
+          "grant",
+          "10",
+          "11"
+        ],
+        "read_lane": [
+          3,
+          "after",
+          "q",
+          "xxxxxxxx00011011",
+          "00011011xxxxxxxx"
+        ],
+        "write_lane": [
+          3,
+          "after",
+          "q",
+          "xxxxxxxx00011011",
+          "01000010xxxxxxxx"
+        ]
+      },
+      "generated": {
+        "gates": {
+          "combinational": 345,
+          "depth": 18,
+          "flops": 117
+        },
+        "rtlil": {
+          "combinational": 288,
+          "depth": 18,
+          "flops": 117
+        },
+        "sv": {
+          "combinational": 288,
+          "depth": 18,
+          "flops": 117
+        },
+        "v": {
+          "combinational": 288,
+          "depth": 18,
+          "flops": 117
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "granularity": "E_MEMORY_PLAN",
+    "policy": "E_MEMORY_PLAN",
+    "stale": "E_MEMORY_PLAN"
+  },
+  "parallel": {
+    "hx8k": {
+      "chip": {
+        "at_reset": 8,
+        "observations": 2259,
+        "partial": 1032,
+        "reads": 2534,
+        "writes": {
+          "ram40_8_1": 516,
+          "ram40_8_3": 516,
+          "ram40_8_5": 516,
+          "ram40_8_7": 516
+        }
+      },
+      "clock_MHz": 105.274,
+      "counts": {
+        "accepted_0": 516,
+        "accepted_1": 516,
+        "bytes": 1548,
+        "collisions": 113,
+        "cycles": 1130,
+        "hold_0": 527,
+        "hold_1": 460,
+        "ignored": 256,
+        "read_old": 344,
+        "read_zero": 0,
+        "reads": 1267,
+        "retries": 226,
+        "shared_row": 33,
+        "two": 307,
+        "unknown": 0
+      },
+      "critical_ns": {
+        "input": 14.025,
+        "internal": 9.499,
+        "output": 8.453
+      },
+      "mapped": {
+        "SB_DFF": 562,
+        "SB_DFFE": 78,
+        "SB_DFFSR": 4,
+        "SB_LUT4": 2407,
+        "SB_RAM40_4K": 4
+      },
+      "routed": {
+        "ICESTORM_LC": 2527,
+        "ICESTORM_RAM": 4,
+        "SB_GB": 3,
+        "SB_IO": 95
+      },
+      "sites": {
+        "bank_0_0": "X8/Y7/ram",
+        "bank_0_1": "X8/Y1/ram",
+        "bank_1_0": "X8/Y5/ram",
+        "bank_1_1": "X8/Y3/ram"
+      }
+    },
+    "small": {
+      "counts": {
+        "accepted_0": 200,
+        "accepted_1": 198,
+        "bytes": 535,
+        "collisions": 57,
+        "cycles": 389,
+        "hold_0": 215,
+        "hold_1": 184,
+        "ignored": 130,
+        "read_old": 163,
+        "read_zero": 2,
+        "reads": 373,
+        "retries": 114,
+        "shared_row": 17,
+        "two": 93,
+        "unknown": 1
+      },
+      "direct": {
+        "gates": {
+          "combinational": 554,
+          "depth": 16,
+          "flops": 96
+        },
+        "rtlil": {
+          "combinational": 552,
+          "depth": 15,
+          "flops": 96
+        },
+        "sv": {
+          "combinational": 552,
+          "depth": 15,
+          "flops": 96
+        },
+        "v": {
+          "combinational": 552,
+          "depth": 15,
+          "flops": 96
+        }
+      },
+      "faults": {
+        "enable": [
+          13,
+          "after",
+          "q",
+          "0001010100001011",
+          "0100100100100111"
+        ],
+        "priority": [
+          5,
+          "before",
+          "grant",
+          "11",
+          "10"
+        ],
+        "read_lane": [
+          3,
+          "after",
+          "q",
+          "xxxxxxxx00011011",
+          "00011011xxxxxxxx"
+        ],
+        "write_lane": [
+          3,
+          "after",
+          "q",
+          "xxxxxxxx00011011",
+          "01000010xxxxxxxx"
+        ]
+      },
+      "generated": {
+        "gates": {
+          "combinational": 660,
+          "depth": 17,
+          "flops": 242
+        },
+        "rtlil": {
+          "combinational": 554,
+          "depth": 16,
+          "flops": 242
+        },
+        "sv": {
+          "combinational": 554,
+          "depth": 16,
+          "flops": 242
+        },
+        "v": {
+          "combinational": 554,
+          "depth": 16,
+          "flops": 242
+        }
+      }
+    }
+  }
+}
