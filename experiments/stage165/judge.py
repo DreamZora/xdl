@@ -15,8 +15,9 @@ from .packets import HERE, schedule
 from .trial import design
 
 
-def inputs(domain, task, source, work):
-    folder = HERE / domain
+def inputs(domain, task, source, work, *, folder=None):
+    if folder is None:
+        folder = HERE / domain
     spec = json.loads((folder / task / "case.json").read_text())
     for path in (folder / "project").glob("*.xdl"):
         start = folder / task / "start" / path.name
@@ -29,11 +30,12 @@ def inputs(domain, task, source, work):
     return spec
 
 
-def verify(exe, domain, task, source, *, orc=False, hardware=False):
-    scorer = import_module(f"experiments.stage165.{domain}.oracle")
+def verify(exe, domain, task, source, *, orc=False, hardware=False, folder=None, scorer=None):
+    if scorer is None:
+        scorer = import_module(f"experiments.stage165.{domain}.oracle")
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        spec = inputs(domain, task, source, work)
+        spec = inputs(domain, task, source, work, folder=folder)
         top, *libs = design(spec, work)
         check = subprocess.run([exe, top, *libs, "--emit", "signature"], cwd=work,
                                capture_output=True, text=True, timeout=60)
@@ -46,23 +48,23 @@ def verify(exe, domain, task, source, *, orc=False, hardware=False):
         return dict(compiled=True, ok=True, checks=result)
 
 
-def assess(exe, folder, job, number, start, queued):
+def assess(exe, folder, job, number, start, queued, *, check=verify):
     begin = monotonic_ns()
-    result = verify(exe, job["domain"], job["task"], folder / str(number))
+    result = check(exe, job["domain"], job["task"], folder / str(number))
     result.pop("checks", None)
     return dict(result, id=job["id"], number=number, received_ns=queued - start,
                 begin_ns=begin - start, end_ns=monotonic_ns() - start)
 
 
-def run(exe, root):
-    jobs = {job["id"]: job for job in schedule()}
+def run(exe, root, *, assignments=None, check=verify):
+    jobs = {job["id"]: job for job in (schedule() if assignments is None else assignments)}
     fifo = root / "notify"
     os.mkfifo(fifo, mode=0o600)
     futures = []
     lock = Lock()
 
     def worker(job_id, number, start, queued):
-        result = assess(exe, root / job_id, jobs[job_id], number, start, queued)
+        result = assess(exe, root / job_id, jobs[job_id], number, start, queued, check=check)
         with lock:
             print(json.dumps(result, ensure_ascii=False), file=log, flush=True)
 

@@ -1,0 +1,124 @@
+"""Only the skill varies. Keep the existing ordinary CLI workflow in all three arms."""
+from argparse import ArgumentParser
+from importlib import import_module
+import json
+from pathlib import Path
+from random import Random
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from experiments.stage72 import require
+from experiments.stage165 import judge, packets
+from experiments.stage165.replay import packet
+from experiments.stage165.trial import Trial
+
+HERE = Path(__file__).resolve().parent
+VERSIONS = {"full": "bb8bf842", "lean": "b1a3b75f"}
+EXTRA = {"dsp": "feature", "queue": "fix", "layout": "refactor", "newdesign": "create"}
+
+
+def project(domain):
+    return (packets.HERE if domain in packets.DOMAINS else HERE) / domain
+
+
+def score(exe, domain, task, source, *, orc=False, hardware=False):
+    package = "experiments.stage165" if domain in packets.DOMAINS else __package__
+    return judge.verify(exe, domain, task, source, orc=orc, hardware=hardware,
+                        folder=project(domain), scorer=import_module(f"{package}.{domain}.oracle"))
+
+
+def schedule():
+    rng = Random(20261230)
+    cases = [(domain, task, task) for domain in packets.DOMAINS for task in packets.TASKS]
+    cases.extend((domain, "create" if kind == "create" else "edit", kind)
+                 for domain, kind in EXTRA.items())
+    rotations = {case: rng.sample(["plain", *VERSIONS], 3) for case in cases}
+    n = 0
+    for turn in range(3):
+        rng.shuffle(cases)
+        for case in cases:
+            domain, task, kind = case
+            arms = rotations[case]
+            for arm in arms[turn:] + arms[:turn]:
+                n += 1
+                yield dict(id=f"{n:03}", domain=domain, task=task, kind=kind,
+                           arm=arm, repetition=turn+1)
+
+
+def freeze_skills(work):
+    directory = ".agents/skills/xdl"
+    for arm, revision in VERSIONS.items():
+        tree = f"{revision}:{directory}"
+        paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", tree], text=True)
+        for name in paths.splitlines():
+            path = work / arm / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(subprocess.check_output(["git", "show", f"{tree}/{name}"]))
+
+
+def create(exe, work):
+    work.mkdir(parents=True)
+    freeze_skills(work)
+    for job in schedule():
+        folder = work / job["id"]
+        folder.mkdir()
+        spec = packets.prepare(project(job["domain"]), job["task"], folder)
+        spec.update(arm="plain", compiler=str(exe), collector=str(work / "notify"))
+        if job["arm"] in VERSIONS:
+            spec["skill"] = str(work / job["arm"])
+        (folder / "assignment.json").write_text(json.dumps(spec))
+        shutil.copyfile(packets.HERE / "trial.py", folder / "trial.py")
+
+
+def preflight(exe, work):
+    """Test the exact opening material without opening any live packet."""
+    for job in schedule():
+        if job["repetition"] != 1:
+            continue
+        with TemporaryDirectory() as temp:
+            folder = shutil.copytree(work / job["id"], Path(temp) / "trial")
+            with packet(folder):
+                reply = subprocess.check_output(["python3", "-B", "trial.py", "open"])
+                spec = json.loads(Path("assignment.json").read_text())
+                if job["arm"] in VERSIONS:
+                    path = work / job["arm"] / "SKILL.md"
+                    require(reply.startswith(path.read_bytes()), job)
+                else:
+                    require("skill" not in spec, job)
+                if job["arm"] != "plain":
+                    continue
+                trial = Trial(spec, json.loads(Path("review.json").read_text()))
+                require(not trial.ordinary()[0], job)
+                solution = project(job["domain"]) / job["task"] / "solution"
+                for src in solution.glob("*.xdl"):
+                    require(src.name in spec["edit"], src)
+                    shutil.copyfile(src, Path("draft") / src.name)
+                ok, details = trial.ordinary()
+                require(ok, (job, details))
+                result = score(exe, job["domain"], job["task"], solution)
+                require(result["ok"], (job, result.get("error")))
+                print(job["domain"], job["task"], "checked")
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    for name in ("create", "judge", "collect"):
+        sub = commands.add_parser(name)
+        sub.add_argument("work", type=Path)
+        if name == "collect":
+            sub.add_argument("answers", type=Path)
+        else:
+            sub.add_argument("compiler", type=Path)
+    args = parser.parse_args()
+    root = args.work.resolve()
+    if args.action == "collect":
+        packets.collect(root, args.answers, jobs=schedule(), project=project)
+    else:
+        compiler = args.compiler.resolve(strict=True)
+        if args.action == "create":
+            create(compiler, root)
+            preflight(compiler, root)
+        else:
+            judge.run(compiler, root, assignments=schedule(), check=score)

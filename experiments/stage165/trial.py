@@ -135,6 +135,20 @@ def record():
     event = dict(action=action, at_ns=elapsed, tools=trial.commands)
     if action == "open":
         message = trial.opening()
+        if "skill" in spec:
+            skill = (Path(spec["skill"]) / "SKILL.md").read_text()
+            event["skill_bytes"] = len(skill.encode())
+            message = skill + "\n\n" + message
+    elif action == "read" and "skill" in spec and files:
+        root = Path(spec["skill"]).resolve()
+        materials = []
+        for name in files:
+            item = (root / name).resolve(strict=True)
+            if not any(item.is_relative_to(root / part) for part in ("references", "assets")):
+                raise SystemExit("only references and examples in the assigned skill are available")
+            materials.append(item.read_text())
+        event["files"] = files
+        message = "\n".join(materials)
     elif action == "more":
         event["files"] = files
         if spec["arm"] == "review" and files in (["signals"], ["history"]):

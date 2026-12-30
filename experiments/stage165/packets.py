@@ -52,7 +52,7 @@ def create(compiler, target, *, jobs=None):
         shutil.copyfile(HERE / "trial.py", folder / "trial.py")
 
 
-def collect(source, target, *, jobs=None):
+def collect(source, target, *, jobs=None, project=None):
     target.mkdir(parents=True)
     records = []
     scores = {}
@@ -63,7 +63,8 @@ def collect(source, target, *, jobs=None):
             raise ValueError(f"duplicate score: {key}")
         scores[key] = score
     for job in schedule() if jobs is None else jobs:
-        directory = HERE / job["domain"] / job["task"]
+        base = HERE / job["domain"] if project is None else project(job["domain"])
+        directory = base / job["task"]
         folder = source / job["id"]
         for name in PUBLIC:
             if (directory / name).read_bytes() != (folder / name).read_bytes():
