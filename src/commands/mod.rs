@@ -64,7 +64,7 @@ tools! {
     expand => "Expand a bounded XDL template and check its source map",
     extensions => "Inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target",
-    memory => "Report logical storage, port clocks, masks and shared write buses",
+    memory => "Check logical banks and generate mixed-width two-writer storage",
     physical => "Check physical comparison inputs for xdl diff --target",
     placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",

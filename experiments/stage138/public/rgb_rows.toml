@@ -1,0 +1,8 @@
+module = "rgb_rows"
+depth = 3
+read_width = 24
+write_width = 8
+mask_grain = 8
+readers = 2
+writers = 2
+policy = "parallel"
