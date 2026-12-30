@@ -58,7 +58,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-开发版已完成[第 165 阶段独立修改](docs/stage-165-hold.md)。查[逐项交付和边界](docs/roadmap.md#第-157-至-165-阶段)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建验收包](experiments/stage136delivery/README.md)，用解包后的 `kit/xdl` 和库根[分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
+开发版已完成[第 165 阶段联验](docs/stage-165.md)。查[逐项交付和边界](docs/roadmap.md#第-157-至-165-阶段)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建验收包](experiments/stage136delivery/README.md)，用解包后的 `kit/xdl` 和库根[分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 
 - **写电路。** 先用 [`xdl explain`](docs/stage-157.md) 查本构建可运行的示例。`pos` 要求正值，额外级数可用 [`nat`，开关用 `bool`](docs/stage-158-params.md)。[独立绑定可与方程交错](docs/stage-158-order.md)；局部值先定义再引用。改动后跑 `cargo test --locked --test explain --test statement_order --test value_parameters --test local_types`。
 - **类型与布局。** [数值泛型函数](docs/stage-145.md)由输入唯一推导类型，歧义按名消解；[模块载荷](docs/stage-131-types.md)仍显式传入。静态坐标用 [`array_collect`](docs/stage-144-public.md)，局部更新用 [`array_set`](docs/stage-130.md)。改[写入合并](docs/stage-144-ir.md)须核对同址优先级、探针、接线和未知位。运行 `cargo test --locked --test generic_functions --test numeric_functions --test array_collect --test array_fusion --test array_updates --test signed_words`。
