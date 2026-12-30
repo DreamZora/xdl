@@ -32,6 +32,16 @@ done
 python3 -B -m experiments.stage158order.public "$old" --jit --baseline > target/order-old.jsonl
 cmp experiments/stage158order/public/baseline.jsonl target/order-old.jsonl
 python3 -B -m experiments.stage158order.public "$jit" --jit > target/order-new.jsonl
+cmp experiments/stage158order/public/results.jsonl target/order-new.jsonl
 ```
 
 [复查程序](__main__.py)在临时副本替换每档 W 默认值。隔离会话只读取编译器、所需运行库、源码和输入，不挂载仓库和 Python。先用分组写法，再在相同路径覆盖为交错写法，检查未保存草稿、计划复用、注错、修复、撤回和独立冷请求。旧程序仅对分组写法执行行为和硬件验收，交错写法单独检查上述拒绝。宿主再对照 CLI 导出与隔离会话产物，引脚、组合单元、触发器与路径级数来自每份输出的 `synth -flatten -noabc`，不表示器件时序。
+
+## 两处改动都保留了原来的硬件
+
+[基线](baseline.jsonl)由 `eac68e65` 固定；[候选结果](results.jsonl)使用 `1f646f1b` 的动态 LLVM 21.1.8 调试构建。分组和交错写法各六档、1,863 组输入、2,631 个观察时刻。解释器和 ORC 逐项匹配预期。每份设计的四种输出各在综合前后通过回放，共 96 条轨迹、42,096 个观察时刻。
+
+- 滤波器：`next prior` 和 `drive latest` 可放在一起，后面再例化抽头并更新加权值。W=4 时，错误接入新样本在第 2 拍沿后得到 60，正确结果为 45。修复后两种写法同为 10 位触发器；双 RTL 和字级 RTLIL 为 38 个组合单元、9 级，门级 RTLIL 为 23 个、8 级。
+- 请求调度：可在有效标志输出之后增加优先选择网络，再单独计算阻塞标志。W=5 的 1,024 组输入均通过；误报阻塞的故障在第 34 组被检出。两种写法都没有寄存器；双 RTL 和字级 RTLIL 为 29 个组合单元、12 级，门级 RTLIL 为 27 个、10 级。
+
+分组写法各档的首差与硬件成本保持基线结果，交错写法与对应分组写法一致。两例都不需要把原有输出挪到末尾；滤波器的两个寄存器仍须在声明区定义。
