@@ -1,0 +1,32 @@
+{
+  "format": "xdl-calendar-v1",
+  "first": 2,
+  "events": [
+    {"inputs": {"w": 0, "r": 0, "rst": 1, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}, "expect": {"ready": 1}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 0, "rst": 0, "put": 1, "d": [0, 1, 2, 3], "take": 0}, "expect": {"ready": 1}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 0, "rst": 0, "put": 1, "d": [0, 1, 2, 3], "take": 0}, "expect": {"ready": 0}},
+    {"inputs": {"w": 0, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}, "expect": {"valid": 1, "dout": "inputs.10.d"}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": [1, 0]}, "when": {"take": 0}, "expect": {"valid": 1, "dout": "inputs.10.d"}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 1}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 1}, "expect": {"valid": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 0, "r": 0, "rst": 0, "put": 0, "d": 0, "take": 0}},
+    {"inputs": {"w": 1, "r": 1, "rst": 0, "put": 0, "d": 0, "take": 0}, "expect": {"ready": 1}},
+    {"inputs": {"w": 1, "r": 1, "rst": 1, "put": 0, "d": 0, "take": 0}, "expect": {"ready": 0, "valid": 0, "dout": 0}}
+  ]
+}

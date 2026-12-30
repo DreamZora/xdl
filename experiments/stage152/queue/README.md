@@ -11,3 +11,25 @@
 - 性质在事件 17 的阻塞分支检查有效位和队首，必须触发 16 次，12 次数据不符。它检不出两项同值的丢失；全输出等价另查事件 19 的有效位。故障搜索不能因首条阻塞路径到第 19 个事件才出错，就漏掉其他路径第 17 个事件的更早错误。
 
 只在规定的时钟日历和有限输入域内判定。时钟同步按两个目的域有效沿延迟处理，同时沿都采旧进度；不由数字事件推断跨域物理裕量。
+
+## 复测
+
+从仓库根运行，`x` 指向包含日历检查的 `xdl`。良版用外部 `take` 决定接收，等价改写额外检查队列有效。故障版将两者相或，错误地在接收端阻塞时也取走一项。
+
+```sh
+d=experiments/stage152/queue
+"$x" verify "$d/good.xdl" --equiv "$d/equivalent.xdl" --calendar "$d/plan.json"
+"$x" verify "$d/good.xdl" --calendar "$d/plan.json"
+"$x" verify "$d/good.xdl" --equiv "$d/bad.xdl" --calendar "$d/plan.json"
+"$x" verify "$d/bad.xdl" --calendar "$d/plan.json"
+```
+
+前两条应退出 0，后两条应退出 1，反例的第 17 个事件满足 `take=0`，`dout` 从第一项变成了第二项。用不同的枚举顺序可能产生不同的具体数据值。
+
+独立[账本](oracle.py)根据两次实际取数的时机和两沿延迟推出可见队首、空位和有效位，不复刻 Gray 指针。宿主机用 Python 3.10+ 运行：
+
+```sh
+python3 experiments/stage152/queue/oracle.py "$x"
+```
+
+程序读取[完整日历](plan.json)并展开 32 条路径，交给三个模块逐项执行 `--events`，每份实现各核对 832 个事件。输出的三项计数应为 16、12、4。若用带 LLVM 的程序，可加 `--engine orc` 作同样的独立复核。
