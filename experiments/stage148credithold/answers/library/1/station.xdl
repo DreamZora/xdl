@@ -1,0 +1,25 @@
+import trial.credit
+
+module station[D: pos = 5, W: pos = 5, const B = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit, in lodge: bit, in reply: bit,
+    in ticket: uint[B], in amount: uint[W], in flagged: bit, in pay: bit, in paused: bit,
+    out room: bit, out issued: uint[B], out rejected: bit,
+    out valid: bit, out paid: uint[W], out alert: bit, out in_use: uint[$uint_bits(D)]
+) {
+    struct Fee { flagged: bit, amount: uint[W] }
+
+    sync rising(clk) reset high(rst) {
+        inst book = credit.reorder[T = Fee, D = D](
+            clk = clk, rst = rst, issue_valid = lodge,
+            rsp_valid = reply, rsp_tag = ticket,
+            rsp_data = Fee(flagged = flagged, amount = amount), dst.ready = pay & !paused)
+        let show = book.dst.valid & !paused
+        drive room = book.issue_ready
+        drive issued = (lodge & book.issue_ready) ? book.issue_tag : 0
+        drive rejected = book.reject
+        drive valid = show
+        drive paid = show ? book.dst.data.amount : 0
+        drive alert = show ? book.dst.data.flagged : 0
+        drive in_use = D -% book.credits
+    }
+}
