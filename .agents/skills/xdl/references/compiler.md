@@ -65,7 +65,7 @@ out=$(mktemp -d)
 
 `v` 为 Verilog，`sv` 为 SystemVerilog，`rtlil` 为字级 RTLIL，`gates` 为通用门级 RTLIL；后两者交给 Yosys 时常用 `.il` 后缀。门级直出不代表已做工艺映射。默认 RTL 注释保留来源；用 `--emit ir` 查逻辑，`--emit map` 查双 RTL 对应关系。输出文件与输入分开存放。需要交付 RTL 时，用对应语言模式解析，再用同一组独立预期验行为。
 
-只交付一份有明确配置的 RTL、映射和独立测试台，或让 SV 调用方在受支持的子集内改参，均用 [`xdl export`](export.md)。
+用 [`xdl export`](export.md) 交付固定配置的 RTL、映射和独立测试台。要让下游自行改宽度，见[参数化 SV 和接收端例子](parametric.md)。
 
 ## 反复改参
 

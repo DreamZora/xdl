@@ -73,6 +73,27 @@ for fmt in v sv rtlil gates; do
     test -s "$tmp/blink.$fmt"
 done
 
+# The table and path used by readers are the fixtures for the native tools.
+sed -n '/^#param N$/,/^#end$/p' ../references/compiler.md > "$tmp/windows.in"
+printf 'N=2\nBASE=[32,128]\n' > "$tmp/values.toml"
+set -- expand "$tmp/windows.in" --root "$tmp" --config "$tmp/values.toml" -o "$tmp/windows.h"
+"$x" "$@" > "$tmp/receipt"
+grep -Fxq '#define WINDOW_1 128u' "$tmp/windows.h"
+printf 'N=2\nBASE=[32,129]\n' > "$tmp/values.toml"
+if "$x" "$@" --check > "$tmp/receipt" 2>"$tmp/error"; then exit 1; fi
+grep -Fq 'windows.in:4: E_REQUIRE:' "$tmp/error"
+grep -Fq 'i=1' "$tmp/error"
+sed -n '/^{$/,/^}$/p' ../references/chains.md > "$tmp/path.json"
+"$x" wiring emit "$tmp/path.json" chain --library-root "$std" > "$tmp/relay.xdl"
+"$x" wiring check "$tmp/path.json" "$tmp/relay.xdl" --library-root "$std" > "$tmp/path-check"
+sed -n '/^module framer\[/,/^}/p' ../references/parametric.md > "$tmp/framer.xdl"
+set -- export "$tmp/framer.xdl" --format sv --parametric --out "$tmp/ip"
+"$x" "$@" > "$tmp/export"
+"$x" "$@" --check > "$tmp/recheck"
+cmp "$tmp/export" "$tmp/recheck"
+test -s "$tmp/ip/params.json"
+test -s "$tmp/ip/design.sv"
+
 # The basic check alone misses a dropped clear. Confirm that the stronger
 # vector catches the intended failure before accepting the replacement.
 cd pair
