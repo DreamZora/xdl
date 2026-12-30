@@ -113,9 +113,9 @@ fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<
         std::iter::empty(),
         overlay,
     )?;
-    let build = build.with_array_views();
+    let observable = build.with_array_views();
     let emit = |target| {
-        Files::artifact(files.libs.is_empty(), &build, target, true, false)
+        Files::artifact(files.libs.is_empty(), &observable, target, true, false)
             .map_err(|e| files.diagnostic(e))
     };
     let ir = emit("ir")?;
