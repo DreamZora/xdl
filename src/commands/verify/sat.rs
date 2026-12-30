@@ -14,7 +14,7 @@ const GOALS: [(&str, &str); 3] = [
     ("activation", "xdl_hit"),
 ];
 
-pub(super) enum Reference<'a> {
+pub(in crate::commands) enum Reference<'a> {
     Design(&'a Build),
     Spec(&'a str),
 }
@@ -239,7 +239,7 @@ fn replay(
     )
 }
 
-pub(super) fn check(
+pub(in crate::commands) fn check(
     build: &Build,
     reference: Reference<'_>,
     target: &str,

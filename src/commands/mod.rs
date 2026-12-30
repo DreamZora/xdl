@@ -18,6 +18,7 @@ mod expand;
 mod extensions;
 mod mapping;
 mod memory;
+mod mutants;
 pub(crate) mod physical;
 mod placement;
 mod process;
@@ -69,6 +70,7 @@ tools! {
     extensions => "Inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Inspect banks and generate, compare or lock storage implementations",
+    mutants => "Find which tests, wiring rules and budgets expose or miss a hardware mutation",
     physical => "Check physical comparison inputs for xdl diff --target",
     placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",

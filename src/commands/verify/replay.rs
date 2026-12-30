@@ -42,7 +42,7 @@ struct Sample {
     expected: Fields,
 }
 
-pub(super) fn run(build: &Build, text: &str) -> Result<Value, String> {
+pub(in crate::commands) fn run(build: &Build, text: &str) -> Result<Value, String> {
     let report: Report = serde_json::from_str(text)
         .map_err(|e| format!("E_VERIFY: expected an equivalence counterexample: {e}"))?;
     let top = Interface::new(build)?;
