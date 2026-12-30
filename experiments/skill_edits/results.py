@@ -8,7 +8,7 @@ from statistics import median
 
 from experiments.stage72 import require
 from experiments.stage165.replay import metrics
-from .study import HERE, schedule
+from .study import HERE, assignments
 
 ARMS = ("plain", "full", "lean")
 
@@ -20,7 +20,7 @@ def csv_table(file, rows):
         writer.writerows(rows)
 
 
-def measured(row):
+def measured(row, followup):
     events = row["events"]
     drafts = [event for event in events if event["action"] == "submit"]
     require(len(drafts) <= 3 and not any(e["passed"] for e in drafts[:-1]), row["id"])
@@ -32,7 +32,7 @@ def measured(row):
     if events:
         require(len(opens) == 1 and opens[0] == events[0], row["id"])
     size = sum(e.get("skill_bytes", 0) for e in opens)
-    expected = {"plain": 0, "full": 4624, "lean": 1841}
+    expected = {"plain": 0, "full": 4624, "lean": 1931 if followup else 1841}
     require(not opens or size == expected[row["arm"]], row["id"])
     reads = [e for e in events if e["action"] == "read"]
     require(not reads or size, row["id"])
@@ -48,13 +48,14 @@ def measured(row):
                 false_reject=sum(not d["passed"] and d["independent"]["ok"] for d in drafts))
 
 
-def records():
-    data = (HERE / "answers" / "attempts.jsonl").read_text().splitlines()
+def records(followup=False):
+    folder = "followup" if followup else "answers"
+    data = (HERE / folder / "attempts.jsonl").read_text().splitlines()
     groups = defaultdict(dict)
-    for raw, job in zip(data, schedule(), strict=True):
+    for raw, job in zip(data, assignments(followup), strict=True):
         row = json.loads(raw)
         require(all(row[k] == v for k, v in job.items()), job)
-        groups[row["domain"], row["task"], row["repetition"]][row["arm"]] = measured(row)
+        groups[row["domain"], row["task"], row["repetition"]][row["arm"]] = measured(row, followup)
     for key, group in groups.items():
         require(set(group) == set(ARMS), key)
         common = {r["initial_bytes"] - r["skill_bytes"] - (2 if r["skill_bytes"] else 0)
@@ -86,9 +87,10 @@ def summarize(label, groups):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    groups = records()
+    groups = records(args.followup)
     rows = [r for group in groups.values() for r in group.values()]
     csv_table(args.out / "samples.csv", rows)
     sections = defaultdict(dict)

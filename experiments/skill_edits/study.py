@@ -46,9 +46,17 @@ def schedule():
                            arm=arm, repetition=turn+1)
 
 
-def freeze_skills(work):
+def assignments(followup):
+    # Only these tasks had rejected drafts. Keep the original order and IDs.
+    for job in schedule():
+        if not followup or (job["domain"], job["task"]) in {("fabric", "feature"), ("dsp", "edit")}:
+            yield job
+
+
+def freeze_skills(work, followup):
     directory = ".agents/skills/xdl"
-    for arm, revision in VERSIONS.items():
+    versions = dict(VERSIONS, lean="265ad250") if followup else VERSIONS
+    for arm, revision in versions.items():
         tree = f"{revision}:{directory}"
         paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", tree], text=True)
         for name in paths.splitlines():
@@ -57,10 +65,10 @@ def freeze_skills(work):
             path.write_bytes(subprocess.check_output(["git", "show", f"{tree}/{name}"]))
 
 
-def create(exe, work):
+def create(exe, work, followup):
     work.mkdir(parents=True)
-    freeze_skills(work)
-    for job in schedule():
+    freeze_skills(work, followup)
+    for job in assignments(followup):
         folder = work / job["id"]
         folder.mkdir()
         spec = packets.prepare(project(job["domain"]), job["task"], folder)
@@ -71,9 +79,9 @@ def create(exe, work):
         shutil.copyfile(packets.HERE / "trial.py", folder / "trial.py")
 
 
-def preflight(exe, work):
+def preflight(exe, work, followup):
     """Test the exact opening material without opening any live packet."""
-    for job in schedule():
+    for job in assignments(followup):
         if job["repetition"] != 1:
             continue
         with TemporaryDirectory() as temp:
@@ -107,6 +115,7 @@ if __name__ == "__main__":
     for name in ("create", "judge", "collect"):
         sub = commands.add_parser(name)
         sub.add_argument("work", type=Path)
+        sub.add_argument("--followup", action="store_true", help="two previously failing tasks only")
         if name == "collect":
             sub.add_argument("answers", type=Path)
         else:
@@ -114,11 +123,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     root = args.work.resolve()
     if args.action == "collect":
-        packets.collect(root, args.answers, jobs=schedule(), project=project)
+        packets.collect(root, args.answers, jobs=assignments(args.followup), project=project)
     else:
         compiler = args.compiler.resolve(strict=True)
         if args.action == "create":
-            create(compiler, root)
-            preflight(compiler, root)
+            create(compiler, root, args.followup)
+            preflight(compiler, root, args.followup)
         else:
-            judge.run(compiler, root, assignments=schedule(), check=score)
+            judge.run(compiler, root, assignments=assignments(args.followup), check=score)
