@@ -1,0 +1,26 @@
+module hub[W: pos = 5](
+    in clk: clock, in rst: bit,
+    in take_a: bit, in take_b: bit,
+    in data_a: uint[W], in data_b: uint[W],
+    in mark_a: bit, in mark_b: bit, in tail_a: bit, in tail_b: bit,
+    out wire_a: uint[W + 2], out wire_b: uint[W + 2],
+    out left: uint[W], out right: uint[W],
+    out marks: uint[2], out tails: uint[2], out live: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst tx_a = frame[W = W](clk = clk, rst = rst, take = take_a,
+            data = data_a, mark = mark_a, tail = tail_a)
+        inst tx_b = frame[W = W](clk = clk, rst = rst, take = take_b,
+            data = data_b, mark = mark_b, tail = tail_b)
+        inst rx_a = unframe[W = W](raw = tx_a.payload)
+        inst rx_b = unframe[W = W](raw = tx_b.payload)
+        inst audit = bypass[W = W](a = data_a, b = data_b)
+        drive wire_a = tx_a.payload
+        drive wire_b = tx_b.payload
+        drive left = rx_a.data
+        drive right = rx_b.data
+        drive marks = cat(rx_b.mark, rx_a.mark)
+        drive tails = cat(rx_b.tail, rx_a.tail)
+        drive live = audit.now_data
+    }
+}

@@ -1,0 +1,9 @@
+module sample_delay[W: pos = 4](
+    in clk: clock, in rst: bit, in flush: bit, in en: bit, in d: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        next held = flush ? 0 : (en ? d : held)
+        drive q = held
+    }
+}
