@@ -1,0 +1,12 @@
+// Interpreter stimulus only. Without a rising edge the register stays unknown.
+module cold(in clk: clock, in rst: bit, in bits: uint[6], in holes: uint[6],
+            out total: uint[4], out limited: uint[3], out clipped: bit) {
+    sync rising(clk) reset high(rst) {
+        reg unknown: uint[6] = 0
+        inst dut = pair(bits = bits | (unknown & holes))
+        next unknown = unknown
+        drive total = dut.total
+        drive limited = dut.limited
+        drive clipped = dut.clipped
+    }
+}

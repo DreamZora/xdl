@@ -1,0 +1,12 @@
+import trial.numeric
+
+module pair(in bits: uint[6], out total: uint[4], out limited: uint[3], out clipped: bit) {
+    array Terms[2]: uint[3]
+    let a = slice(bits, 2, 0)
+    let b = slice(bits, 5, 3)
+    inst tree = numeric.sum_tree[N = 2, W = 3](terms = array_of(Terms, a, b))
+    inst sat = numeric.sat_add[W = 3](a = a, b = b)
+    drive total = tree.total
+    drive limited = sat.sum
+    drive clipped = sat.clipped
+}
