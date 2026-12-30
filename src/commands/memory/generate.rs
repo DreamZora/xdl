@@ -157,24 +157,38 @@ impl Plan {
         json!({"format":"xdl-memory-contract-v1","top":self.module,"banks":banks})
     }
 
-    fn generate(&self, out: &Path, check: bool) -> Result<Value, String> {
-        let source = self.source();
+    pub(super) fn build(&self, paired: bool) -> Result<(String, xdl::ir::Design), String> {
+        let source = if paired {
+            self.paired_source()
+        } else {
+            self.source()
+        };
         if source.len() > 4 << 20 {
             return Err("E_LIMIT: generated XDL exceeds 4 MiB".into());
         }
         let top = format!("{}.xdl", self.module);
-        xdl::compile(&top, &source, &Default::default()).map_err(|e| {
+        let design = xdl::compile(&top, &source, &Default::default()).map_err(|e| {
             format!(
                 "{top}:{}:{}: {}: {}",
                 e.at.line, e.at.column, e.code, e.message
             )
         })?;
-        let inventory =
-            serde_json::to_string_pretty(&self.contract()).map_err(|e| e.to_string())?;
-        let files = [
-            (top, source),
-            (format!("{}.json", self.module), inventory + "\n"),
-        ];
+        Ok((source, design))
+    }
+
+    pub(super) fn files(&self, source: String) -> [(String, String); 2] {
+        [
+            (format!("{}.xdl", self.module), source),
+            (
+                format!("{}.json", self.module),
+                format!("{:#}\n", self.contract()),
+            ),
+        ]
+    }
+
+    fn generate(&self, out: &Path, check: bool) -> Result<Value, String> {
+        let (source, _) = self.build(false)?;
+        let files = self.files(source);
         if check {
             for (name, text) in files {
                 let path = out.join(name);
