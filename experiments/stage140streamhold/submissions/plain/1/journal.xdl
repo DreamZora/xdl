@@ -1,0 +1,52 @@
+module journal[N: pos = 3, D: pos = 2](
+    in tx: clock, in rx: clock, in rst: reset,
+    in submit: bit @src, in octet: uint[8] @src, in severity: uint[2] @src, out room: bit @src,
+    out sealed: bit @src, out stored: bit @src, out source_word: uint[N * 10] @src,
+    out posted: bit @dst, out target_word: uint[N * 10] @dst,
+    in take: bit @dst, out valid: bit @dst, out data_out: uint[8] @dst, out level_out: uint[2] @dst
+) {
+    array Group[N]: uint[10]
+    domain src = rising(tx) reset async_sync high(rst)
+    domain dst = rising(rx) reset async_sync high(rst)
+    channel link: async_fifo[N * 10, D] from src to dst
+
+    sync src {
+        reg awake: bit = 0
+        reg full: bit = 0
+        reg fill: uint[$uint_bits(N - 1)] = 0
+        reg block: Group = Group(0)
+        let ready = awake & (!full | link.ready)
+        let push = ready & submit
+        let last = fill == N - 1
+        send link(full, pack(block))
+        next awake = 1
+        next full = (full & !link.ready) | (push & last)
+        next block = push ? array_set(block, fill, cat(severity, octet)) : block
+        next fill = push ? (last ? 0 : fill +% 1) : fill
+        drive room = ready
+        drive sealed = full
+        drive stored = link.ready
+        drive source_word = full ? pack(block) : 0
+    }
+    sync dst {
+        reg awake_rx: bit = 0
+        reg busy: bit = 0
+        reg head: uint[$uint_bits(N - 1)] = 0
+        reg buffer_rx: Group = Group(0)
+        let last_rx = head == N - 1
+        let ready_rx = awake_rx & (!busy | (last_rx & take))
+        let pop = busy & take
+        let replace = ready_rx & link.valid
+        let item = buffer_rx[head]
+        accept link(ready_rx)
+        next awake_rx = 1
+        next busy = replace | (busy & !(last_rx & take))
+        next buffer_rx = replace ? Group(link.data) : buffer_rx
+        next head = pop ? (last_rx ? 0 : head +% 1) : head
+        drive posted = link.valid
+        drive target_word = link.valid ? link.data : 0
+        drive valid = busy
+        drive data_out = busy ? slice(item, 7, 0) : 0
+        drive level_out = busy ? slice(item, 9, 8) : 0
+    }
+}

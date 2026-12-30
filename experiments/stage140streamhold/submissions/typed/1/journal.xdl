@@ -1,0 +1,36 @@
+import trial.stream
+
+module journal[N: pos = 3, D: pos = 2](
+    in tx: clock, in rx: clock, in rst: reset,
+    in submit: bit @src, in octet: uint[8] @src, in severity: uint[2] @src, out room: bit @src,
+    out sealed: bit @src, out stored: bit @src, out source_word: uint[N * 10] @src,
+    out posted: bit @dst, out target_word: uint[N * 10] @dst,
+    in take: bit @dst, out valid: bit @dst, out data_out: uint[8] @dst, out level_out: uint[2] @dst
+) {
+    struct Entry { level: uint[2], data: uint[8] }
+    array Batch[N]: Entry
+    domain src = rising(tx) reset async_sync high(rst)
+    domain dst = rising(rx) reset async_sync high(rst)
+
+    sync src {
+        inst collect = stream.gather[T = Entry, N = N](
+            clk = tx, rst = rst, src.data = Entry(level = severity, data = octet), src.valid = submit)
+        inst path = stream.crossing[T = Batch, D = D](
+            clk_src = tx, clk_dst = rx, rst = rst, dst.ready = spread.src.ready)
+        connect collect.dst -> path.src
+        drive room = collect.src.ready
+        drive sealed = collect.dst.valid
+        drive stored = path.src.ready
+        drive source_word = pack(collect.dst.data)
+    }
+    sync dst {
+        inst spread = stream.scatter[T = Entry, N = N](
+            clk = rx, rst = rst, src.valid = path.dst.valid,
+            src.data = path.dst.data, dst.ready = take)
+        drive posted = path.dst.valid
+        drive target_word = pack(path.dst.data)
+        drive valid = spread.dst.valid
+        drive data_out = spread.dst.data.data
+        drive level_out = spread.dst.data.level
+    }
+}
