@@ -1,6 +1,6 @@
 //! cargo run --locked --release --example profile_replay -- case.json vectors.jsonl
 //! Use --features profile-replay in a separate build for diagnostic breakdowns.
-//! A case has sources (top first) and params. Every input must include a full
+//! A case has sources (top first), params and optional images. Each row needs a full
 //! expect map, plus before for all clocked samples after the first reset.
 #[path = "profile_replay/common.rs"]
 mod common;
