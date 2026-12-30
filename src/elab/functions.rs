@@ -180,6 +180,7 @@ impl Builder {
             for (param, kind) in &f.parameters {
                 if self.types.contains_key(&param.text)
                     || self.constants.contains_key(&param.text)
+                    || self.design.bool_parameters.contains_key(&param.text)
                     || self.lists.contains_key(&param.text)
                     || self.callables.contains(&param.text)
                 {
@@ -242,7 +243,10 @@ impl Builder {
                 "name conflicts with data type",
             ));
         }
-        if self.constants.contains_key(&name.text) || self.lists.contains_key(&name.text) {
+        if self.constants.contains_key(&name.text)
+            || self.design.bool_parameters.contains_key(&name.text)
+            || self.lists.contains_key(&name.text)
+        {
             return Err(Error::new(
                 name.at,
                 "E_DUP",

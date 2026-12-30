@@ -99,11 +99,15 @@ impl Builder {
             let original = std::mem::take(&mut block.bindings);
             generated
                 .bindings(&original, &mut block.bindings, false)
-                .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+                .map_err(|e| {
+                    self.context(e)
+                        .in_instance(path, &self.design.parameter_values())
+                })?;
         }
-        budget
-            .charge(generated.used, module.name.at)
-            .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+        budget.charge(generated.used, module.name.at).map_err(|e| {
+            self.context(e)
+                .in_instance(path, &self.design.parameter_values())
+        })?;
         Ok(Some(Expanded {
             module: expanded,
             used: generated.used,
@@ -322,6 +326,10 @@ impl Expansion<'_> {
                     Binding::Let(name, _) | Binding::TypedLet(name, ..) => name,
                     Binding::Instance(call) => &call.name,
                     Binding::Read(read) => &read.name,
+                    Binding::Equations { .. } => {
+                        result.push(item.clone());
+                        continue;
+                    }
                     #[cfg(feature = "interfaces")]
                     Binding::Connect(_) => {
                         result.push(item.clone());

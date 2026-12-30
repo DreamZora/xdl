@@ -1,0 +1,2 @@
+{"inputs":{"rst":1,"flush":0,"take":0,"data":0},"expect":{"value":0,"ready":1}}
+{"inputs":{"rst":0,"flush":0,"take":1,"data":9},"expect":{"value":9,"ready":1}}

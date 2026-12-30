@@ -1,0 +1,8 @@
+// E_DIV: constant division by / must be exact and the divisor nonzero.
+// For 13 bits, BITS / 8 fails. Count partial bytes with $ceil_div,
+// or count complete bytes with $floor_div. Neither builds a divider.
+module byte_count[BITS: pos = 13, const N = $ceil_div(BITS, 8)](
+    out bytes: uint[$uint_bits(N)]
+) {
+    drive bytes = N
+}

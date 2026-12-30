@@ -21,7 +21,7 @@ the design. A phase may read prev.PIN; score and cross use in.PIN, before.PIN
 and after.PIN. --shrink re-runs the closed loop to reduce a failing prefix.
 Replay checks both the original failure and any reduction from local inputs.";
 
-struct Bench<'a> {
+pub(super) struct Bench<'a> {
     files: &'a Files,
     sim: &'a SimulationPlan,
     plan: Plan,
@@ -63,7 +63,24 @@ impl Outcome {
     }
 }
 
-impl Bench<'_> {
+impl<'a> Bench<'a> {
+    pub(super) fn bind(
+        files: &'a Files,
+        build: &'a xdl::project::Build,
+        text: &str,
+        path: &str,
+        orc: bool,
+    ) -> Result<Self, String> {
+        let sim = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
+        let plan = Plan::bind(text, sim.design()).map_err(|e| format!("{path}: E_BENCH: {e}"))?;
+        Ok(Self {
+            files,
+            sim,
+            plan,
+            orc,
+        })
+    }
+
     fn run(&self, selected: &[usize], record: bool) -> Result<Outcome, String> {
         let diagnostic = |e| self.files.diagnostic(e);
         if self.orc {
@@ -188,7 +205,7 @@ impl Bench<'_> {
         Ok(report)
     }
 
-    fn execute(&self, shrink: bool) -> Result<Value, String> {
+    pub(super) fn execute(&self, shrink: bool) -> Result<Value, String> {
         let mut rows = (1..=self.plan.rows.len()).collect::<Vec<_>>();
         let original = self.run(&rows, true)?;
         let reduced = if shrink && original.status == "failed" {
@@ -236,15 +253,7 @@ fn execute(top: String, mut args: impl Iterator<Item = String>) -> Result<Value,
     for notice in build.notices() {
         eprintln!("{notice}");
     }
-    let sim = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
-    let plan = Plan::bind(&read_source(&path)?, sim.design())
-        .map_err(|e| format!("{path}: E_BENCH: {e}"))?;
-    let bench = Bench {
-        files: &files,
-        sim,
-        plan,
-        orc,
-    };
+    let bench = Bench::bind(&files, &build, &read_source(&path)?, &path, orc)?;
     if let Some(saved) = replay {
         let expected = super::contracts::decode_report(&read_source(&saved)?)
             .map_err(|e| format!("{saved}: E_BENCH: {e}"))?;

@@ -1,0 +1,10 @@
+{"inputs":{"w":0,"r":1,"rst":1,"clear":1,"source":3,"addr":1,"save":1,"mask":255,"data":0,"index":1,"fetch":1},"expect":{"q":null,"choose":null}}
+{"inputs":{"w":1,"r":0,"rst":1,"clear":1,"source":3,"addr":1,"save":1,"mask":255,"data":0,"index":1,"fetch":1},"expect":{"q":0,"choose":0}}
+{"inputs":{"w":0,"r":1,"rst":0,"clear":0,"source":0,"addr":0,"save":0,"mask":0,"data":0,"index":0,"fetch":0},"expect":{"q":0,"choose":0}}
+{"inputs":{"w":1,"r":1,"rst":0,"clear":0,"source":1,"addr":1,"save":1,"mask":240,"data":171,"index":0,"fetch":0},"expect":{"q":0,"choose":0}}
+{"inputs":{"w":0,"r":0,"rst":0,"clear":0,"source":0,"addr":0,"save":0,"mask":0,"data":0,"index":1,"fetch":1},"expect":{"q":null,"choose":null}}
+{"inputs":{"w":1,"r":1,"rst":0,"clear":0,"source":2,"addr":1,"save":1,"mask":15,"data":53,"index":1,"fetch":0},"expect":{"q":null,"choose":null}}
+{"inputs":{"w":0,"r":1,"rst":0,"clear":0,"source":0,"addr":0,"save":0,"mask":0,"data":0,"index":0,"fetch":0},"expect":{"q":null,"choose":null}}
+{"inputs":{"w":1,"r":0,"rst":0,"clear":0,"source":3,"addr":2,"save":1,"mask":255,"data":66,"index":1,"fetch":1},"expect":{"q":165,"choose":165}}
+{"inputs":{"w":0,"r":0,"rst":0,"clear":0,"source":0,"addr":1,"save":0,"mask":0,"data":0,"index":2,"fetch":1},"expect":{"q":165,"choose":165}}
+{"inputs":{"w":1,"r":1,"rst":1,"clear":0,"source":7,"addr":1,"save":1,"mask":255,"data":71,"index":1,"fetch":1},"expect":{"q":165,"choose":165}}

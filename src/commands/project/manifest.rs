@@ -26,7 +26,7 @@ struct Config {
     source: Option<String>,
     libs: Option<Vec<String>>,
     tests: Option<BTreeMap<String, String>>,
-    params: BTreeMap<String, u64>,
+    params: xdl::Parameters,
 }
 
 #[derive(Clone, Deserialize, Default)]
@@ -42,7 +42,7 @@ struct Manifest {
     timing: Vec<String>,
     tests: BTreeMap<String, String>,
     images: BTreeMap<String, String>,
-    params: BTreeMap<String, u64>,
+    params: xdl::Parameters,
     libraries: BTreeMap<String, String>,
     library_roots: Vec<String>,
     extensions: Option<toml::Value>,
@@ -115,7 +115,7 @@ pub(super) struct Unit {
     pub libs: Vec<PathBuf>,
     pub timing: Vec<PathBuf>,
     pub tests: Paths,
-    pub params: BTreeMap<String, u64>,
+    pub params: xdl::Parameters,
     pub dependencies: BTreeSet<String>,
     pub images: Paths,
     pub libraries: Paths,
@@ -304,7 +304,7 @@ impl Loader {
             return Err(Error::at(
                 "E_MANIFEST",
                 &path,
-                "expected version = 1, a top module, natural parameters and named tests",
+                "expected version = 1, a top module, natural or boolean parameters and named tests",
             ));
         }
         let (name, version) = match doc.package {

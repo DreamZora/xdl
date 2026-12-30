@@ -3,10 +3,10 @@ mod bundle;
 mod history;
 mod stream;
 use super::{images, libraries, parameters};
+use crate::commands::assist::session::{Review, Session};
 use crate::{extensions, source_key, vectors, Files};
 pub use bundle::replay;
 pub(crate) use bundle::{digest, reproduce};
-use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -23,6 +23,8 @@ type Texts = BTreeMap<String, String>;
 #[serde(deny_unknown_fields)]
 struct Request {
     version: u32,
+    #[serde(default, deserialize_with = "review")]
+    review: Option<Box<Review>>,
     #[serde(default)]
     capture: bool,
     #[serde(default)]
@@ -50,7 +52,7 @@ struct Request {
     #[serde(default, deserialize_with = "images::deserialize")]
     images: images::Paths,
     #[serde(default, deserialize_with = "parameters")]
-    params: BTreeMap<String, BigUint>,
+    params: xdl::Parameters,
     #[serde(default)]
     emit: Vec<String>,
     #[serde(default)]
@@ -61,6 +63,18 @@ struct Request {
     events: Option<String>,
     #[serde(default, deserialize_with = "path")]
     engine: Option<String>,
+}
+
+// Derived struct decoders also accept positional arrays; require an
+// object and preserve duplicate-field diagnostics from the typed decoder.
+fn review<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Box<Review>>, D::Error> {
+    let raw = <&serde_json::value::RawValue>::deserialize(d)?;
+    if !raw.get().starts_with('{') {
+        return Err(serde::de::Error::custom("expected a review object"));
+    }
+    serde_json::from_str(raw.get())
+        .map(Some)
+        .map_err(serde::de::Error::custom)
 }
 
 // Unlike Option's default decoder, accept omission but not explicit null.
@@ -108,6 +122,15 @@ impl Request {
         let req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
         if req.version != VERSION {
             return Err(format!("unsupported session version {}", req.version));
+        }
+        if req.review.is_some()
+            && (req.stimulus().is_some()
+                || req.capture
+                || !req.emit.is_empty()
+                || !req.extensions.is_empty()
+                || req.engine.is_some())
+        {
+            return Err("review accepts design inputs and overlays; put tests in its plan".into());
         }
         if req.capture && req.overlays.is_some() {
             return Err("overlays and capture are mutually exclusive".into());
@@ -363,7 +386,7 @@ impl<'a> Snapshot<'a> {
             .iter()
             .map(|(p, t)| (p.as_str(), t.as_str()))
             .collect();
-        project.build_with_libraries_ref(
+        project.build_configured_ref(
             &self.sources,
             &req.top,
             &req.params,
@@ -447,7 +470,7 @@ impl<'a> Snapshot<'a> {
             context.instance.get_or_insert_with(|| build.top.clone());
             context
                 .parameters
-                .get_or_insert_with(|| build.root().design.parameters.clone());
+                .get_or_insert_with(|| build.root().design.parameter_values());
             if let (Some(path), Some(text), Some(index)) = (
                 req.stimulus(),
                 &self.stimulus,
@@ -577,25 +600,69 @@ fn diagnostic(req: &Request, error: Error) -> Value {
     }
     d["instance"] = context.instance.map_or(Value::Null, Value::String);
     d["event"] = context.event.unwrap_or(Value::Null);
-    for (name, value) in context.parameters.as_ref().unwrap_or(&req.params) {
-        d["params"][name] = serde_json::from_str(&value.to_string()).expect("decimal parameter");
-    }
+    d["params"] = json!(context.parameters.as_ref().unwrap_or(&req.params));
     reply
 }
 
 fn request(
     project: &mut Project,
     cache: &mut history::Cache,
+    reviews: &mut Option<Box<Session>>,
     line: &[u8],
     out: &mut impl Write,
 ) -> io::Result<bool> {
+    let mut req = match Request::parse(line) {
+        Ok(req) => req,
+        Err(message) => {
+            stream::buffered(out, &failure("E_REQUEST", &message), None)?;
+            return Ok(false);
+        }
+    };
+    if let Some(review) = req.review.take() {
+        let design = crate::DesignArgs {
+            libs: req.libs,
+            params: req.params,
+            libraries: req.libraries,
+            timing: req.timing.into_iter().collect(),
+            images: req.images,
+            library_roots: req.library_roots,
+            ..Default::default()
+        };
+        let response = reviews.get_or_insert_with(Box::default).request(
+            *review,
+            req.top,
+            design,
+            req.overlays.unwrap_or_default(),
+        );
+        let mut report = match response {
+            Ok(mut result) => {
+                let rejected = result["review"]["status"] == "rejected";
+                result["ok"] = json!(!rejected);
+                if rejected {
+                    result["diagnostic"] =
+                        failure("E_REVIEW", "draft failed review")["diagnostic"].take();
+                }
+                result
+            }
+            Err(mut diagnostic) => {
+                let mut result = failure("E_REVIEW", "invalid review");
+                result["diagnostic"]
+                    .as_object_mut()
+                    .unwrap()
+                    .append(diagnostic.as_object_mut().expect("review diagnostic"));
+                result
+            }
+        };
+        report["version"] = json!(VERSION);
+        stream::buffered(out, &report, None)?;
+        return Ok(report["ok"] == true);
+    }
     cache.ordinary.begin_request();
     let mut writer = Some(out);
     let mut live = None;
     let mut trace = None;
     let fields = (|| {
         let project = project; // Move the exclusive borrow into this one-shot request.
-        let mut req = Request::parse(line).map_err(|e| failure("E_REQUEST", &e))?;
         req.check_image_paths()
             .map_err(|e| failure("E_REQUEST", &e))?;
         let registry = extensions::load(&req.extensions, &mut req.libraries)
@@ -703,13 +770,14 @@ fn request(
 pub fn run() -> io::Result<ExitCode> {
     let mut project = Project::default();
     let mut cache = history::Cache::default();
+    let mut reviews = None;
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
     let mut input = io::stdin().lock();
     let mut line = Vec::new();
     while input.read_until(b'\n', &mut line)? != 0 {
         let bytes = line.strip_suffix(b"\n").unwrap_or(&line);
-        if !request(&mut project, &mut cache, bytes, &mut out)? {
+        if !request(&mut project, &mut cache, &mut reviews, bytes, &mut out)? {
             status = ExitCode::FAILURE;
         }
         writeln!(out)?;

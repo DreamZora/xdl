@@ -1,0 +1,104 @@
+{
+  "tests": [
+    {
+      "name": "short",
+      "sim": "short.jsonl"
+    }
+  ],
+  "probes": [
+    {
+      "name": "separate",
+      "sim": "separate.jsonl"
+    }
+  ],
+  "wiring": "wiring.json",
+  "limits": {
+    "register_bits": 3
+  },
+  "mutants": [
+    {
+      "name": "commute",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "(saved & mask) | incoming",
+          "incoming | (mask & saved)"
+        ]
+      ]
+    },
+    {
+      "name": "priority",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "(saved & mask) | incoming",
+          "(saved | incoming) & mask"
+        ]
+      ]
+    },
+    {
+      "name": "whole_word",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "(saved & mask)",
+          "((mask != 0) ? saved : 0)"
+        ]
+      ]
+    },
+    {
+      "name": "hold",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "en ? updated : saved",
+          "updated"
+        ]
+      ]
+    },
+    {
+      "name": "reset",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "reg saved: uint[W] = 0",
+          "reg saved: uint[W] = 1"
+        ]
+      ]
+    },
+    {
+      "name": "reroute",
+      "file": "pending.xdl",
+      "changes": [
+        [
+          "incoming = raised",
+          "incoming = spare"
+        ]
+      ]
+    },
+    {
+      "name": "bit_four",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "let updated = (saved & mask) | incoming",
+          "if W == 5 { let bits = incoming & 15 } else { let bits = incoming }\n        let updated = (saved & mask) | bits"
+        ]
+      ]
+    },
+    {
+      "name": "duplicate",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "let updated",
+          "reg copy: uint[W] = 0\n        let updated"
+        ],
+        [
+          "drive q = saved",
+          "next copy = en ? updated : copy\n        drive q = saved | copy"
+        ]
+      ]
+    }
+  ]
+}

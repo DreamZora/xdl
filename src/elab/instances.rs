@@ -128,6 +128,38 @@ impl Builder {
                         "expected a declared module parameter",
                     ));
                 };
+                if let Some(&value) = self.design.bool_parameters.get(name) {
+                    let expected = match &rhs.kind {
+                        ExprKind::Ref(s) if s == "true" => true,
+                        ExprKind::Ref(s) if s == "false" => false,
+                        _ => {
+                            return Err(Error::new(
+                                rhs.at,
+                                "E_VERIFIED",
+                                "expected true or false for bool parameter",
+                            ))
+                        }
+                    };
+                    matches &= match op.as_str() {
+                        "==" => value == expected,
+                        "!=" => value != expected,
+                        _ => {
+                            return Err(Error::new(
+                                expr.at,
+                                "E_VERIFIED",
+                                "bool only supports == and !=",
+                            ))
+                        }
+                    };
+                    continue;
+                }
+                if !matches!(rhs.kind, ExprKind::Number(_)) {
+                    return Err(Error::new(
+                        rhs.at,
+                        "E_VERIFIED",
+                        "expected a natural number for numeric parameter",
+                    ));
+                }
                 let left = self.design.parameters.get(name).ok_or_else(|| {
                     Error::new(
                         lhs.at,
@@ -161,6 +193,13 @@ impl Builder {
             }
             diagnostic
         };
+        if self.is_condition(a) || self.is_condition(b) {
+            return if self.static_condition(e).map_err(context)? {
+                Ok(())
+            } else {
+                Err(fail("false".into()))
+            };
+        }
         let left = self.natural(a).map_err(context)?;
         let right = self.natural(b).map_err(context)?;
         let ok = compare(op, &left, &right);
@@ -204,7 +243,12 @@ impl Builder {
                     .insert(param.text.clone(), layout);
                 continue;
             }
-            let value = self.natural(expr).map_err(|e| {
+            let value = if self.is_condition(expr) {
+                self.static_condition(expr).map(Parameter::Bool)
+            } else {
+                self.natural(expr).map(Parameter::Natural)
+            }
+            .map_err(|e| {
                 let mut error = Error::new(
                     e.at,
                     if e.code == "E_LIMIT" {
@@ -380,9 +424,9 @@ impl Builder {
                 let child = children[name].1;
                 if child.domains.len() > 1 {
                     let owner = block.domain.as_ref().map(|d| d.text.as_str());
-                    let bindings = self
-                        .controls(child, call, owner)
-                        .map_err(|e| e.in_instance(&format!("{path}.{name}"), &child.parameters))?;
+                    let bindings = self.controls(child, call, owner).map_err(|e| {
+                        e.in_instance(&format!("{path}.{name}"), &child.parameter_values())
+                    })?;
                     self.multi.insert(name.clone(), bindings);
                 }
             }

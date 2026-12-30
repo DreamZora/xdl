@@ -155,10 +155,9 @@ fn check(args: Args) -> Result<Value, String> {
         .as_deref()
         .map(|top| Model::load(&args, top))
         .transpose()?;
-    let params = model::parameters(&args.design.params)?;
     let requested = match &model {
-        Some(m) => contract.resolve(&model::parameters(&m.leaf().parameters)?)?,
-        None => contract.resolve(&params)?,
+        Some(m) => contract.resolve(&model::parameters(&m.leaf().parameter_values())?)?,
+        None => contract.resolve(&model::parameters(&args.design.params)?)?,
     };
     let sources = contract
         .rtl
@@ -168,7 +167,7 @@ fn check(args: Args) -> Result<Value, String> {
     let rtl=contract.rtl.iter().zip(&sources).enumerate().map(|(i,(file,data))|
         json!({"file":file,"local":format!("ip{i}.sv"),"sha256":digest(data)})).collect::<Vec<_>>();
     let lock = json!({"format":"xdl-rtl-ip-lock-v1","manifest":manifest.as_ref().map(digest),
-        "rtl":rtl,"module":contract.module,"parameters":requested,"top_parameters":params,
+        "rtl":rtl,"module":contract.module,"parameters":requested,"top_parameters":args.design.params,
         "instance":model.as_ref().map(|m|&m.instance),"sources":model.as_ref().map(|m|&m.mapping["sources"])});
     let lock_text = serde_json::to_string_pretty(&lock).unwrap() + "\n";
     if let Some(path) = &args.lock {

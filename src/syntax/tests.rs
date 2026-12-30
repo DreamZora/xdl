@@ -341,7 +341,7 @@ fn interleaved_bindings_and_multiline_output_references() {
         "let z=a.b.c.d",
         #[cfg(not(any(feature = "interfaces", feature = "named-data")))]
         "let z=a.b.c",
-        "drive q=0 inst a=M()",
+        "drive q=0 inst a=M(",
     ] {
         assert!(
             parse(&format!("module T(out q:bit){{ {bad} }}")).is_err(),

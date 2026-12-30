@@ -89,20 +89,27 @@ pub(super) fn signal(
 
 /// The complete expression can span several lines, only some of which
 /// contribute to a selected output bit.
-pub(super) fn expression_lines(ir: &Value, row: &Value) -> Value {
+pub(super) fn driver_lines(ir: &Value, path: &str, row: &Value) -> Value {
     let driver = &row["driver"];
     let kind = driver["kind"].as_str().unwrap();
     if !matches!(kind, "drive" | "bind" | "next") {
         return json!([driver["line"]]);
     }
     let module = unit(ir, row["definition"].as_str().unwrap());
-    let pin = row["path"].as_str().unwrap().rsplit('.').next().unwrap();
-    let mut pending = vec![module["signals"][pin][kind].as_u64().unwrap()];
+    let pin = path.rsplit('.').next().unwrap();
+    // The dumper appends observation-only array expressions after the
+    // physical nodes; their inputs can refer to either part of that space.
+    let view = &module["array_views"];
+    let signal = module["signals"].get(pin).unwrap_or(&view["signals"][pin]);
+    let nodes = module["nodes"].as_array().unwrap();
+    let mut pending = vec![signal[kind].as_u64().unwrap()];
     let mut seen = BTreeSet::new();
     let mut lines = BTreeSet::new();
     while let Some(index) = pending.pop() {
         if seen.insert(index) {
-            let node = &module["nodes"][index as usize];
+            let node = nodes
+                .get(index as usize)
+                .unwrap_or_else(|| &view["nodes"][index as usize - nodes.len()]);
             lines.insert(node["at"]["line"].as_u64().unwrap());
             pending.extend(
                 node["args"]

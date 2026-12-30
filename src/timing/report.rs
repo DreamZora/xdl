@@ -3,10 +3,10 @@
 use super::bind::ns;
 use super::TimingIr;
 use super::{ClockInput, Origin};
-use crate::dump::{integer, location};
+use crate::dump::location;
 use crate::ir::{Role, Type};
 use crate::{ir::Design, project::Build, Compilation};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 
 pub(super) fn source(origin: &Origin) -> Value {
     let mut value = location(origin.at);
@@ -28,11 +28,7 @@ impl Build {
 }
 
 fn report(d: &Design, timing: &TimingIr) -> Value {
-    let parameters: Map<_, _> = d
-        .parameters
-        .iter()
-        .map(|(k, v)| (k.clone(), integer(v)))
-        .collect();
+    let parameters = d.parameter_values();
     let clocks: Vec<_> = timing
         .clocks
         .iter()

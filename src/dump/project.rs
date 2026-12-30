@@ -95,6 +95,16 @@ impl Build {
             .map(|expr| json!({"text": expr.to_string(), "at": location(expr.at)}))
             .collect();
         let mut result = interface(design);
+        let module = self.module(symbol);
+        if module
+            .param_kinds
+            .iter()
+            .any(|kind| *kind != crate::syntax::ConstType::Pos)
+        {
+            for ((name, _), kind) in module.params.iter().zip(&module.param_kinds) {
+                result["parameter_types"][&name.text] = json!(kind);
+            }
+        }
         result["format"] = json!(if super::signed_words(design) {
             "xdl-signature-v2"
         } else {

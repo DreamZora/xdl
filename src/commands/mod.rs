@@ -4,7 +4,7 @@ type Handler = fn(std::iter::Skip<std::env::Args>) -> Result<ExitCode, String>;
 
 pub(crate) use crate::session::v1::digest;
 
-mod assist;
+pub(crate) mod assist;
 mod bench;
 mod bind;
 mod clock_model;
@@ -15,9 +15,11 @@ mod coverage;
 mod editor;
 mod enums;
 mod expand;
+mod explain;
 mod extensions;
 mod mapping;
 mod memory;
+mod mutants;
 pub(crate) mod physical;
 mod placement;
 mod process;
@@ -66,9 +68,11 @@ tools! {
     editor => "Format files or serve LSP with xdl editor fmt|lsp",
     enums => "Generate or verify a decoder and its line map from an encoding table",
     expand => "Expand a bounded XDL template and check its source map",
+    explain => "Show a checked, runnable circuit for a syntax topic or diagnostic code",
     extensions => "Inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Inspect banks and generate, compare or lock storage implementations",
+    mutants => "Find which tests, wiring rules and budgets expose or miss a hardware mutation",
     physical => "Check physical comparison inputs for xdl diff --target",
     placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",

@@ -261,12 +261,7 @@ impl<'a> Input<'a> {
             "images": build.images().iter().map(|(k,v)|(k,digest(v))).collect::<std::collections::BTreeMap<_,_>>(),
         });
         let args = self.options;
-        inputs["params"] = Value::Object(
-            args.params
-                .iter()
-                .map(|(n, v)| (n.clone(), serde_json::from_str(&v.to_string()).unwrap()))
-                .collect(),
-        );
+        inputs["params"] = json!(args.params);
         inputs["image_files"] = json!(args.images);
         inputs["libraries"] = json!(args.libraries);
         inputs["library_roots"] = json!(args.library_roots);

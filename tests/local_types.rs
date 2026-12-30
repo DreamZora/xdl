@@ -1,4 +1,4 @@
-//! F15 and F17. All builds keep the same untyped expressions and declaration order.
+//! F15 and F17. Untyped expressions obey the same visibility rules in all builds.
 use xdl::{compile, Error};
 
 fn rejected(text: &str, code: &str, token: &str) -> Error {
@@ -77,16 +77,19 @@ fn reserved_words_keep_their_span_and_get_an_unused_name() {
 #[test]
 fn late_declaration_points_back_to_the_first_statement() {
     for (before, after, keyword, boundary) in [
-        ("next x = x", "let late = x", "let", "next"),
         (
-            "next x = x\n    drive q = x",
-            "inst u = Child()",
-            "inst",
+            "next x = x",
+            "port late = read_now(bank, 0)",
+            "port",
             "next",
         ),
-        ("drive q = x", "let late = x", "let", "drive"),
-        ("drive q = x", "inst u = Child()", "inst", "drive"),
-        ("drive q = x", "next x = x", "next", "drive"),
+        (
+            "next x = x\n    drive q = x",
+            "reg late:bit=0",
+            "reg",
+            "next",
+        ),
+        ("drive q = x", "ram m:bit depth 1", "ram", "drive"),
     ] {
         let text = format!(
             "module Q(in clk:clock, in rst:bit, out q:bit) {{

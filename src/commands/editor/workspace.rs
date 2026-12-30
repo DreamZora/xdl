@@ -4,7 +4,6 @@ use crate::session::{
     images,
     libraries::{self, Paths, Selection},
 };
-use num_bigint::BigUint;
 use serde::Deserialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -38,7 +37,7 @@ struct Design {
     module: String,
     scopes: Vec<Scope>,
     libraries: Paths,
-    params: BTreeMap<String, u64>,
+    params: xdl::Parameters,
     timing: Vec<String>,
     images: Paths,
     manifests: Vec<String>,
@@ -95,7 +94,7 @@ pub(super) struct Group {
     pub members: Files,
     pub sources: Paths,
     pub bindings: Paths,
-    pub params: BTreeMap<String, BigUint>,
+    pub params: xdl::Parameters,
     candidates: Files,
     timing: Paths,
     images: Paths,
@@ -181,11 +180,7 @@ impl Group {
         self.expected = Some(design.module.clone());
         self.members
             .extend(design.timing.iter().chain(design.images.values()).cloned());
-        self.params = design
-            .params
-            .iter()
-            .map(|(name, n)| (name.clone(), (*n).into()))
-            .collect();
+        self.params = design.params.clone();
         self.image_names = design.images.clone();
         let empty = Paths::new();
         let mut first = None;
@@ -245,7 +240,7 @@ impl Group {
             .map(|(name, path)| (name.clone(), self.images[path].clone()))
             .collect();
         let build = project
-            .build_with_libraries(
+            .build_configured(
                 &self.sources,
                 &self.root,
                 &self.params,

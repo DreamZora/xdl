@@ -1,0 +1,11 @@
+module hold[W: pos = 4](
+    in clk: clock, in rst: bit, in flush: bit, in take: bit, in data: uint[W],
+    out value: uint[W], out ready: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[W] = 0
+        next saved = take ? data : saved
+        drive value = saved
+        drive ready = !flush
+    }
+}

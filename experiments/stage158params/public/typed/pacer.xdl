@@ -1,0 +1,23 @@
+module pacer[GAP: nat = 0, ACTIVE_LOW: bool = false](
+    in clk: clock, in rst: bit, in request: bit,
+    out accepted: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg left: uint[$uint_bits(GAP)] = 0
+        reg pulse: bit = 0
+        if ACTIVE_LOW {
+            let active = !request
+        } else {
+            let active = request
+        }
+        let fire = active & (left == 0)
+        if GAP == 0 {
+            let remaining: uint[1] = 0
+        } else {
+            let remaining = (left == 0) ? left : (left -% 1)
+        }
+        next left = fire ? GAP : remaining
+        next pulse = fire
+        drive accepted = pulse
+    }
+}

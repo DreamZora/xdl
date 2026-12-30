@@ -1,9 +1,8 @@
 //! Optional verification metadata is diagnostic only. Keep it outside IR and
 //! derive instance paths from the current build, never a cached specialization.
 use crate::{ir::Design, project::Build, syntax::Module, Span};
-use num_bigint::BigUint;
-use serde::{ser::SerializeMap, Serialize, Serializer};
-use std::collections::{BTreeMap, BTreeSet};
+use serde::Serialize;
+use std::collections::BTreeSet;
 use std::fmt;
 
 /// One successful specialization outside a module's declared verification set.
@@ -14,20 +13,8 @@ pub struct ParameterNotice {
     pub at: Span,
     pub module: String,
     pub instance: String,
-    #[serde(serialize_with = "serialize_params")]
-    pub parameters: BTreeMap<String, BigUint>,
+    pub parameters: crate::Parameters,
     pub message: String,
-}
-
-fn serialize_params<S: Serializer>(
-    params: &BTreeMap<String, BigUint>,
-    serializer: S,
-) -> Result<S::Ok, S::Error> {
-    let mut map = serializer.serialize_map(Some(params.len()))?;
-    for (name, value) in params {
-        map.serialize_entry(name, &crate::dump::integer(value))?;
-    }
-    map.end()
 }
 
 impl fmt::Display for ParameterNotice {
@@ -64,15 +51,15 @@ impl ParameterNotice {
             })
             .collect::<Vec<_>>()
             .join(".");
-        let parameters = &design.parameters;
+        let parameters = design.parameter_values();
         Self {
             code: "N_UNVERIFIED_PARAMS",
             source: design.source.clone(),
             at: module.verified[0][0].at,
             module: name.clone(),
             instance: path.to_owned(),
-            parameters: parameters.clone(),
             message: format!("{name} {parameters:?} at {path} is outside declared verification coverage ({covered})"),
+            parameters,
         }
     }
 }

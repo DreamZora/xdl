@@ -100,7 +100,7 @@ impl Snapshot {
             .map(|(p, s)| (p.as_str(), s.as_str()))
             .collect::<Vec<_>>();
         Project::default()
-            .build_with_libraries(
+            .build_configured(
                 &self.sources,
                 &self.top,
                 &params,

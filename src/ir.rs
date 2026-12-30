@@ -43,6 +43,7 @@ pub struct Design {
     pub module: String,
     pub at: Span,
     pub parameters: BTreeMap<String, BigUint>,
+    pub bool_parameters: BTreeMap<String, bool>,
     pub latch: Option<Latch>,
     pub domains: BTreeMap<String, Domain>,
     pub signals: Vec<Signal>,

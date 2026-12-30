@@ -1,0 +1,20 @@
+{
+  "tests": [
+    {
+      "name": "wide",
+      "sim": "wide.jsonl"
+    }
+  ],
+  "mutants": [
+    {
+      "name": "bit_four",
+      "file": "flag_bank.xdl",
+      "changes": [
+        [
+          "let updated = (saved & mask) | incoming",
+          "if W == 5 { let bits = incoming & 15 } else { let bits = incoming }\n        let updated = (saved & mask) | bits"
+        ]
+      ]
+    }
+  ]
+}

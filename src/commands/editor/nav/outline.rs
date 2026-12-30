@@ -160,7 +160,11 @@ fn declarations(text: &str, tokens: &[Token<'_>]) -> BTreeMap<usize, Decl> {
             "module" if depth == 0 => (Module, 2),
             "export" | "private" if depth == 1 && word(0) == "library" => (Other, 2),
             "[" | "," if depth == 0 && next == ":" && word(i + 2) == "type" => (TypeParam, 26),
-            "[" | "," if depth == 0 && next == ":" && word(i + 2) == "pos" => (Param, 14),
+            "[" | ","
+                if depth == 0 && next == ":" && matches!(word(i + 2), "pos" | "nat" | "bool") =>
+            {
+                (Param, 14)
+            }
             "const" if token.text == "fn" && word(i + 2) == "(" => continue,
             "const" => (Const, 14),
             "domain" => (Other, 3),

@@ -1,0 +1,15 @@
+module smooth[W: pos = 4](
+    in clk: clock, in rst: bit, in sample: bit, in clear: bit, in d: uint[W],
+    out latest: uint[W], out weighted: uint[W + 2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg prior: uint[W] = 0
+        reg acc: uint[W + 2] = 0
+        inst taps = weight[W = W](d = d, prior = prior)
+        let update = sample ? taps.result : acc
+        next prior = clear ? 0 : (sample ? d : prior)
+        next acc = clear ? 0 : update
+        drive latest = prior
+        drive weighted = acc
+    }
+}

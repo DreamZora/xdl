@@ -33,7 +33,7 @@ fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xdl::Error) -> Err
     let mut params = json!(unit.params);
     if let Some(bindings) = context.parameters {
         for (name, n) in bindings {
-            params[name] = serde_json::from_str(&n.to_string()).expect("decimal number");
+            params[name] = json!(n);
         }
     }
     let data = json!({"code":error.code,"message":error.message,"primary":location,
@@ -88,11 +88,6 @@ fn elaborate<'a>(inputs: &Closure<'_>, project: &'a mut Project) -> Result<(&'a 
                 .or_insert_with(|| texts[p].clone());
         }
     }
-    let params = unit
-        .params
-        .iter()
-        .map(|(name, n)| (name.clone(), (*n).into()))
-        .collect();
     let images = inputs
         .images()
         .into_iter()
@@ -106,10 +101,10 @@ fn elaborate<'a>(inputs: &Closure<'_>, project: &'a mut Project) -> Result<(&'a 
     let timing: Vec<_> = timing.iter().map(|(p, s)| (p.as_str(), *s)).collect();
     let fail = |e| diagnostic(unit, None, e);
     let build = project
-        .build_with_libraries_ref(
+        .build_configured_ref(
             &sources,
             &relative(base, &unit.source),
-            &params,
+            &unit.params,
             &timing,
             &images,
             &rebase(base, &inputs.libraries()),

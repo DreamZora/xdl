@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {"name":"stall","sim":"drop.jsonl","outputs":["value"]},
+    {"name":"short","sim":"idle.jsonl","outputs":["ready"]},
+    {"name":"priority","sim":"conflict.jsonl","outputs":["ready"]}
+  ],
+  "limits":{"register_bits":4}
+}

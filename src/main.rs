@@ -4,7 +4,6 @@ mod diff;
 mod extensions;
 mod session;
 mod vectors;
-use num_bigint::BigUint;
 use serde_json::{json, Value};
 use session::{images, libraries};
 use std::collections::{BTreeMap, BTreeSet};
@@ -47,6 +46,8 @@ roots. Ambiguous keys fail. An explicit --library for the key overrides roots.
 --emit sources lists module and library headers and hashes without elaborating a design.
 --emit source-graph also lists relative import edges and each member's owning index.
 --image binds init NAME to one hex word per line, in address order.
+Module values accept -P N=0 (nat), -P W=1 (pos) and -P ENABLE=true (bool).
+Use JSON booleans for bool overrides.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
 --emit verification prints the checked verification IR separately from the hardware.
@@ -62,6 +63,8 @@ Only version and top are required. Use events instead of sim for explicit clock 
 edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved XDL text and cannot be used with capture.
+Use review={\"plan\":\"review.json\"} for a resident assist snapshot. To preview edits
+send its snapshot token as review.baseline along with absolute-path overlays.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
 --replay-bundle reads a saved bundle object without the project. --verify-files also
 checks the current inputs against the snapshot. Exit 0 means the failure reproduced.
@@ -280,7 +283,7 @@ impl Files {
     fn build<'a>(
         &'a self,
         project: &mut Project,
-        params: &BTreeMap<String, BigUint>,
+        params: &xdl::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
     ) -> Result<(Build, Members), String> {
         self.build_with_overlay(project, params, other_inputs, None)
@@ -291,7 +294,7 @@ impl Files {
     fn build_with_overlay<'a>(
         &'a self,
         project: &mut Project,
-        params: &BTreeMap<String, BigUint>,
+        params: &xdl::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
         top_text: Option<&str>,
     ) -> Result<(Build, Members), String> {
@@ -323,7 +326,7 @@ impl Files {
             .map(|(name, file)| read_source(file).map(|text| (name.clone(), text)))
             .collect::<Result<_, _>>()?;
         project
-            .build_with_libraries(
+            .build_configured(
                 &sources,
                 &self.top,
                 params,
@@ -500,7 +503,7 @@ fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
 /// side of a diff. Operation-specific output and simulation flags stay separate.
 #[derive(Default, Clone)]
 struct DesignArgs {
-    params: BTreeMap<String, BigUint>,
+    params: xdl::Parameters,
     timing: BTreeSet<String>,
     libs: Vec<String>,
     libraries: libraries::Paths,
@@ -593,17 +596,18 @@ impl DesignArgs {
                 if name.is_empty() || params.contains_key(name) {
                     return Err(format!("E_PARAM: invalid or duplicate parameter {name}"));
                 }
-                if raw
-                    .split('_')
-                    .any(|piece| piece.is_empty() || !piece.bytes().all(|b| b.is_ascii_digit()))
+                if !matches!(raw, "true" | "false")
+                    && raw
+                        .split('_')
+                        .any(|piece| piece.is_empty() || !piece.bytes().all(|b| b.is_ascii_digit()))
                 {
                     return Err(format!(
-                        "E_PARAM: expected natural number for {name}, got {raw}"
+                        "E_PARAM: expected natural number or bool for {name}, got {raw}"
                     ));
                 }
                 let value = raw
                     .replace('_', "")
-                    .parse::<BigUint>()
+                    .parse::<xdl::Parameter>()
                     .map_err(|e| e.to_string())?;
                 params.insert(name.to_owned(), value);
             }

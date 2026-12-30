@@ -151,7 +151,7 @@ fn model(plan: &SimulationPlan) -> Value {
             })
         })
         .collect();
-    json!({"module":d.module,"parameters":values(&d.parameters),"domains":domains,
+    json!({"module":d.module,"parameters":d.parameter_values(),"domains":domains,
         "memories":memories,"registers":"unknown until initialized by events"})
 }
 
@@ -359,6 +359,15 @@ pub(super) fn check(
 ) -> Result<Value, String> {
     let raw = xdl::strict_json(&crate::read_source(path)?)
         .map_err(|e| format!("E_VERIFY: {path}: {e}"))?;
+    check_input(left, right, raw, timeout)
+}
+
+pub(in crate::commands) fn check_input(
+    left: &Build,
+    right: Option<&Build>,
+    raw: Value,
+    timeout: Duration,
+) -> Result<Value, String> {
     let problem = Problem::bind(left, right, raw.clone())?;
     let last = problem.plan.events.len();
     let mut report = problem.solve(None, last, timeout)?;

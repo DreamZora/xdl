@@ -152,12 +152,15 @@ impl<'a> Body<'a> {
         let (op, ty) = match &e.kind {
             ExprKind::Number(raw) => (Literal(limits::literal(raw, at)?), Nat),
             ExprKind::Ref(name) => {
-                let Some(&(i, ty)) = self.locals.get(name.as_str()) else {
+                if let Some(&(i, ty)) = self.locals.get(name.as_str()) {
+                    (Load(i), ty)
+                } else if let Ok(v) = name.parse::<bool>() {
+                    (Literal(v.into()), Bool)
+                } else {
                     let message =
                         format!("unknown const fn local {name}; pass it as an explicit parameter");
                     return Err(Error::new(at, "E_CONST", message));
-                };
-                (Load(i), ty)
+                }
             }
             #[cfg(feature = "named-data")]
             ExprKind::WordArgument(_) => return Err(invalid()),
@@ -177,8 +180,13 @@ impl<'a> Body<'a> {
                 _ => return Err(invalid()),
             },
             ExprKind::Binary(op, a, b) => {
-                self.number(a)?;
-                self.number(b)?;
+                let left = self.expr(a)?;
+                if left == Bool && matches!(op.as_str(), "==" | "!=") {
+                    kind(self.expr(b)?, true, b.at)?;
+                } else {
+                    kind(left, false, a.at)?;
+                    self.number(b)?;
+                }
                 if comparison(op) {
                     (Compare(op.clone()), Bool)
                 } else if expr::natural_operator(op) {

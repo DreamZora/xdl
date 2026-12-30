@@ -4,7 +4,6 @@ pub(crate) mod images;
 pub(crate) mod libraries;
 pub(crate) mod v1;
 use crate::Files;
-use num_bigint::BigUint;
 use serde::de::{self, Deserializer, MapAccess, Visitor};
 use serde_json::{json, value::RawValue, Value};
 use std::collections::BTreeMap;
@@ -17,7 +16,7 @@ use xdl::project::Project;
 #[serde(deny_unknown_fields)]
 struct Request {
     #[serde(default, deserialize_with = "parameters")]
-    params: BTreeMap<String, BigUint>,
+    params: xdl::Parameters,
     #[serde(default = "check")]
     emit: String,
     #[serde(default)]
@@ -37,25 +36,22 @@ fn check() -> String {
 }
 
 // Do not use a JSON map here. It silently overwrites duplicate parameters.
-fn parameters<'de, D: Deserializer<'de>>(d: D) -> Result<BTreeMap<String, BigUint>, D::Error> {
+fn parameters<'de, D: Deserializer<'de>>(d: D) -> Result<xdl::Parameters, D::Error> {
     struct Params;
     impl<'de> Visitor<'de> for Params {
-        type Value = BTreeMap<String, BigUint>;
+        type Value = xdl::Parameters;
 
         fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            f.write_str("an object of unsigned integer parameters")
+            f.write_str("an object of unsigned integer or boolean parameters")
         }
 
         fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
             let mut params = BTreeMap::new();
             while let Some(key) = map.next_key::<String>()? {
                 let raw = map.next_value::<&RawValue>()?.get();
-                if !raw.bytes().all(|c| c.is_ascii_digit()) {
-                    return Err(de::Error::custom(format!(
-                        "expected unsigned integer for {key}"
-                    )));
-                }
-                let value = raw.parse().map_err(de::Error::custom)?;
+                let value = raw
+                    .parse()
+                    .map_err(|reason| de::Error::custom(format!("{reason} for {key}")))?;
                 if params.insert(key.clone(), value).is_some() {
                     return Err(de::Error::custom(format!("duplicate parameter {key}")));
                 }

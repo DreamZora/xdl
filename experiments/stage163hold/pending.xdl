@@ -1,0 +1,11 @@
+module pending[W: pos = 3](
+    in clk: clock, in rst: bit, in update: bit,
+    in raised: uint[W], in spare: uint[W], in keep: uint[W],
+    out flags: uint[W], out monitor: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst bank = flag_bank[W = W](clk = clk, rst = rst, en = update, incoming = raised, mask = keep)
+        drive flags = bank.q
+        drive monitor = spare
+    }
+}

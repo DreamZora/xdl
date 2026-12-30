@@ -168,7 +168,7 @@ impl<'a> Outputs<'a> {
                 let (expected, actual, inputs) = (want.json(), got.json(), numbers(inputs));
                 let message = format!(
                     "{position} signal={} expected={expected} actual={actual} inputs={inputs} in {} {:?}",
-                    s.name, design.module, design.parameters
+                    s.name, design.module, design.parameter_values()
                 );
                 let mut error = Error::new(design.nodes[drive].at, "E_MISMATCH", message);
                 if STRUCTURED {
@@ -370,7 +370,7 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
                 .get_or_insert_with(|| self.design.module.clone());
             context
                 .parameters
-                .get_or_insert_with(|| self.design.parameters.clone());
+                .get_or_insert_with(|| self.design.parameter_values());
             context
                 .event
                 .get_or_insert_with(|| json!({"kind":self.kind,"index":index}));
@@ -515,7 +515,7 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
 }
 
 impl Row {
-    fn validate(
+    pub(crate) fn validate(
         &self,
         design: &Design,
         index: usize,

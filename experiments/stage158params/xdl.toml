@@ -1,0 +1,16 @@
+version = 1
+top = "count"
+source = "count.xdl"
+params = { N = 0, INVERT = false }
+tests = { bytes = "identity.jsonl" }
+
+[[config]]
+name = "identity"
+
+[[config]]
+name = "inverted"
+params = { N = 3, INVERT = true }
+tests = { bytes = "input.jsonl" }
+
+[[config]]
+name = "restored"

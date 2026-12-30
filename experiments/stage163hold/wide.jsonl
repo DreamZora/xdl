@@ -1,0 +1,3 @@
+{"inputs":{"rst":1,"update":1,"raised":7,"spare":7,"keep":31},"expect":{"flags":0,"monitor":7}}
+{"inputs":{"rst":0,"update":1,"raised":1,"spare":1,"keep":31},"before":{"flags":0,"monitor":1},"expect":{"flags":1,"monitor":1}}
+{"inputs":{"rst":0,"update":1,"raised":16,"spare":16,"keep":31},"before":{"flags":1,"monitor":16},"expect":{"flags":17,"monitor":16}}
