@@ -1,0 +1,28 @@
+// Explicit baseline: return all 33 bits, including the status bit, together.
+import io.handoff
+import std.stream
+
+module reply_path(
+    in clk_src: clock, in clk_dst: clock, in rst_src: reset, in rst_dst: reset,
+    sink src: Link @tx, source dst: Link @rx
+) {
+    interface Link { out data: uint[33], out valid: bit, in ready: bit }
+    domain tx = rising(clk_src) reset sync high(rst_src)
+    domain rx = rising(clk_dst) reset sync high(rst_dst)
+
+    sync tx {
+        inst mail = handoff.mailbox[W = 33](
+            clk_src = clk_src, clk_dst = clk_dst, rst_src = rst_src, rst_dst = rst_dst,
+            src.valid = src.valid, src.data = src.data, dst.ready = spill.src.ready
+        )
+        drive src.ready = mail.src.ready
+    }
+    sync rx {
+        inst spill = stream.cut[T = uint[33], MODE = 2](
+            clk = clk_dst, rst = rst_dst,
+            src.valid = mail.dst.valid, src.data = mail.dst.data, dst.ready = dst.ready
+        )
+        drive dst.valid = spill.dst.valid
+        drive dst.data = spill.dst.data
+    }
+}
