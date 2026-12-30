@@ -1,0 +1,38 @@
+module sensor[W: pos = 6, MODE: pos = 1](
+    in clk: clock, in rst: bit, in clear: bit, in take: bit,
+    in sample: uint[W], in bound: uint[W],
+    out reading: uint[W], out peak: uint[W], out alarm: bit,
+    out odd: bit, out gauge: uint[W]
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg last: uint[W] = 0
+        reg best: uint[W] = 0
+        inst measure = separation[W = W](observation = sample, reference = last)
+        if MODE == 1 {
+            let change = measure.distance
+        } else {
+            let change = measure.rise
+        }
+        let record = take & (change > best)
+        for i in W {
+            if i == 0 {
+                let parity[i] = bit_at(best, i)
+            } else {
+                let parity[i] = parity[i - 1] ^ bit_at(best, i)
+            }
+        }
+        inst panel = separation[W = W](observation = best, reference = bound)
+        if MODE == 1 {
+            let display_value = panel.distance
+        } else {
+            let display_value = panel.rise
+        }
+        next last = clear ? 0 : take ? sample : last
+        next best = clear ? 0 : record ? change : best
+        drive reading = last
+        drive peak = best
+        drive alarm = best > bound
+        drive odd = parity[W - 1]
+        drive gauge = display_value
+    }
+}

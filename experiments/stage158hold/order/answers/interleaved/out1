@@ -1,0 +1,8 @@
+{"after":{"alarm":0,"gauge":63,"odd":0,"peak":0,"reading":0},"before":null,"sample":1}
+{"after":{"alarm":1,"gauge":30,"odd":1,"peak":31,"reading":31},"before":{"alarm":0,"gauge":1,"odd":0,"peak":0,"reading":0},"sample":2}
+{"after":{"alarm":0,"gauge":31,"odd":1,"peak":32,"reading":63},"before":{"alarm":0,"gauge":32,"odd":1,"peak":31,"reading":31},"sample":3}
+{"after":{"alarm":1,"gauge":32,"odd":0,"peak":63,"reading":0},"before":{"alarm":1,"gauge":1,"odd":1,"peak":32,"reading":63},"sample":4}
+{"after":{"alarm":1,"gauge":62,"odd":0,"peak":63,"reading":0},"before":{"alarm":1,"gauge":62,"odd":0,"peak":63,"reading":0},"sample":5}
+{"after":{"alarm":0,"gauge":63,"odd":0,"peak":0,"reading":0},"before":{"alarm":0,"gauge":0,"odd":0,"peak":63,"reading":0},"sample":6}
+{"after":{"alarm":0,"gauge":1,"odd":0,"peak":0,"reading":0},"before":{"alarm":0,"gauge":1,"odd":0,"peak":0,"reading":0},"sample":7}
+{"checked":7,"engine":"interpreter","samples":7,"status":"ok"}

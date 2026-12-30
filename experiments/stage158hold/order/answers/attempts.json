@@ -1,0 +1,32 @@
+{
+  "interleaved": {
+    "start": 1798619791384229585,
+    "saved1": 1798619797409966240,
+    "end1": 1798619797427707507,
+    "exit1": 0,
+    "read": {
+      "task.md": 1141,
+      "public.jsonl": 1450,
+      "separation.xdl": 303,
+      "sensor.xdl": 1087
+    },
+    "reread": [],
+    "stdout": 961,
+    "stderr": 0
+  },
+  "explicit": {
+    "start": 1798619799474919950,
+    "saved1": 1798619805460156103,
+    "end1": 1798619805481453625,
+    "exit1": 0,
+    "read": {
+      "task.md": 1141,
+      "public.jsonl": 1450,
+      "separation.xdl": 303,
+      "sensor.xdl": 1087
+    },
+    "reread": [],
+    "stdout": 961,
+    "stderr": 0
+  }
+}
