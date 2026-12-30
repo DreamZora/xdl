@@ -1,0 +1,192 @@
+[
+  {
+    "bits": 64,
+    "arm": "old",
+    "nodes": 119,
+    "wire_bits": 769,
+    "state_bits": 65,
+    "row_buses": 9,
+    "mapped_lanes": 8,
+    "probes": [
+      "Trial.lane$gen$7",
+      "Trial.row$gen$5"
+    ],
+    "sv_lines": 43,
+    "sv_bytes": 2462
+  },
+  {
+    "bits": 64,
+    "arm": "chain",
+    "nodes": 91,
+    "wire_bits": 321,
+    "state_bits": 65,
+    "row_buses": 2,
+    "mapped_lanes": 8,
+    "probes": [
+      "Trial.lane$gen$7",
+      "Trial.row$gen$5"
+    ],
+    "sv_lines": 36,
+    "sv_bytes": 1856
+  },
+  {
+    "bits": 64,
+    "arm": "collect",
+    "nodes": 89,
+    "wire_bits": 257,
+    "state_bits": 65,
+    "row_buses": 0,
+    "mapped_lanes": 8,
+    "probes": [
+      "Trial.lane$gen$7"
+    ],
+    "sv_lines": 35,
+    "sv_bytes": 1804
+  },
+  {
+    "bits": 128,
+    "arm": "old",
+    "nodes": 223,
+    "wire_bits": 2561,
+    "state_bits": 129,
+    "row_buses": 17,
+    "mapped_lanes": 16,
+    "probes": [
+      "Trial.lane$gen$15",
+      "Trial.row$gen$9"
+    ],
+    "sv_lines": 59,
+    "sv_bytes": 4102
+  },
+  {
+    "bits": 128,
+    "arm": "chain",
+    "nodes": 163,
+    "wire_bits": 641,
+    "state_bits": 129,
+    "row_buses": 2,
+    "mapped_lanes": 16,
+    "probes": [
+      "Trial.lane$gen$15",
+      "Trial.row$gen$9"
+    ],
+    "sv_lines": 44,
+    "sv_bytes": 2759
+  },
+  {
+    "bits": 128,
+    "arm": "collect",
+    "nodes": 161,
+    "wire_bits": 513,
+    "state_bits": 129,
+    "row_buses": 0,
+    "mapped_lanes": 16,
+    "probes": [
+      "Trial.lane$gen$15"
+    ],
+    "sv_lines": 43,
+    "sv_bytes": 2704
+  },
+  {
+    "bits": 512,
+    "arm": "old",
+    "nodes": 847,
+    "wire_bits": 34817,
+    "state_bits": 513,
+    "row_buses": 65,
+    "mapped_lanes": 64,
+    "probes": [
+      "Trial.lane$gen$63",
+      "Trial.row$gen$33"
+    ],
+    "sv_lines": 155,
+    "sv_bytes": 14038
+  },
+  {
+    "bits": 512,
+    "arm": "chain",
+    "nodes": 595,
+    "wire_bits": 2561,
+    "state_bits": 513,
+    "row_buses": 2,
+    "mapped_lanes": 64,
+    "probes": [
+      "Trial.lane$gen$63",
+      "Trial.row$gen$33"
+    ],
+    "sv_lines": 92,
+    "sv_bytes": 8183
+  },
+  {
+    "bits": 512,
+    "arm": "collect",
+    "nodes": 593,
+    "wire_bits": 2049,
+    "state_bits": 513,
+    "row_buses": 0,
+    "mapped_lanes": 64,
+    "probes": [
+      "Trial.lane$gen$63"
+    ],
+    "sv_lines": 91,
+    "sv_bytes": 8128
+  },
+  {
+    "bits": 512,
+    "arm": "listed",
+    "nodes": 593,
+    "wire_bits": 2049,
+    "state_bits": 513,
+    "row_buses": 0,
+    "mapped_lanes": 64,
+    "probes": [
+      "Trial.lane$gen$63"
+    ],
+    "sv_lines": 91,
+    "sv_bytes": 8128
+  },
+  {
+    "bits": 520,
+    "arm": "old",
+    "nodes": 860,
+    "wire_bits": 35881,
+    "state_bits": 521,
+    "row_buses": 66,
+    "mapped_lanes": 65,
+    "probes": [
+      "Trial.lane$gen$64",
+      "Trial.row$gen$33"
+    ],
+    "sv_lines": 157,
+    "sv_bytes": 14245
+  },
+  {
+    "bits": 520,
+    "arm": "chain",
+    "nodes": 604,
+    "wire_bits": 2601,
+    "state_bits": 521,
+    "row_buses": 2,
+    "mapped_lanes": 65,
+    "probes": [
+      "Trial.lane$gen$64",
+      "Trial.row$gen$33"
+    ],
+    "sv_lines": 93,
+    "sv_bytes": 8296
+  },
+  {
+    "bits": 520,
+    "arm": "collect",
+    "nodes": 602,
+    "wire_bits": 2081,
+    "state_bits": 521,
+    "row_buses": 0,
+    "mapped_lanes": 65,
+    "probes": [
+      "Trial.lane$gen$64"
+    ],
+    "sv_lines": 92,
+    "sv_bytes": 8241
+  }
+]
