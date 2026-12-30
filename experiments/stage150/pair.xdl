@@ -1,0 +1,15 @@
+import std.stream
+
+module pair[N: pos = 3](
+    in clk: clock, in rst: bit, sink a: Link, sink b: Link, source x: Link, source y: Link
+) {
+    interface Link { out data: uint[8], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst path = stream.pipeline[T = uint[8], N = N](clk = clk, rst = rst, stop = 0,
+            src.data = a.data, src.valid = a.valid, dst.ready = x.ready)
+        connect b -> y
+        drive a.ready = path.src.ready
+        drive x.data = path.dst.data
+        drive x.valid = path.dst.valid
+    }
+}
