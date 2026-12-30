@@ -1,0 +1,656 @@
+{
+  "timing": {
+    "sync_bits": 8,
+    "storage_bits": 106,
+    "bus_fast": {
+      "ports": 96,
+      "bits": 818,
+      "clocks": 14,
+      "omitted": [
+        "s2_ack"
+      ]
+    },
+    "device_fast": {
+      "ports": 96,
+      "bits": 818,
+      "clocks": 14,
+      "omitted": [
+        "s2_ack"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "periods": [
+        2,
+        5
+      ],
+      "events": 1632,
+      "counts": {
+        "simultaneous": 122,
+        "stalled": 7,
+        "b_blocked": 23,
+        "r_blocked": 11,
+        "longest_unstalled_ticks": 34
+      },
+      "tickets": [
+        {
+          "master": 0,
+          "ar": 2,
+          "address": "0x1004",
+          "accepted": 2,
+          "executed": 6,
+          "target": 0,
+          "delivered": 8,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 49
+        },
+        {
+          "master": 1,
+          "ar": 2,
+          "address": "0x4004",
+          "accepted": 2,
+          "executed": 6,
+          "target": 1,
+          "delivered": 8,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 50
+        },
+        {
+          "master": 1,
+          "aw": 30,
+          "address": "0x8000",
+          "w": 32,
+          "accepted": 32,
+          "dispatched": 36,
+          "executed": 100,
+          "target": 2,
+          "write": 4275878494,
+          "returned": 108,
+          "delivered": 156,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 0,
+          "ar": 50,
+          "address": "0x4004",
+          "accepted": 50,
+          "executed": 54,
+          "target": 1,
+          "delivered": 56,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 50
+        },
+        {
+          "master": 0,
+          "ar": 70,
+          "address": "0x800c",
+          "accepted": 70,
+          "delivered": 74,
+          "outcome": "delivered",
+          "code": 3,
+          "value": 0
+        },
+        {
+          "master": 1,
+          "ar": 170,
+          "address": "0x800c",
+          "accepted": 170,
+          "dispatched": 174,
+          "executed": 190,
+          "target": 2,
+          "returned": 232,
+          "delivered": 256,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 165
+        },
+        {
+          "master": 1,
+          "ar": 260,
+          "address": "0x8000",
+          "accepted": 260,
+          "dispatched": 264,
+          "executed": 280,
+          "target": 2,
+          "returned": 288,
+          "delivered": 290,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 350
+        },
+        {
+          "master": 1,
+          "ar": 340,
+          "address": "0x801c",
+          "accepted": 340,
+          "dispatched": 344,
+          "executed": 360,
+          "target": 2,
+          "returned": 368,
+          "delivered": 370,
+          "outcome": "delivered",
+          "code": 2,
+          "value": 0
+        },
+        {
+          "master": 1,
+          "aw": 438,
+          "address": "0x8000",
+          "w": 438,
+          "accepted": 438,
+          "reset": 440,
+          "outcome": "cancelled"
+        },
+        {
+          "master": 1,
+          "aw": 490,
+          "address": "0x8000",
+          "w": 490,
+          "accepted": 490,
+          "dispatched": 494,
+          "reset": 550,
+          "outcome": "unresolved"
+        },
+        {
+          "master": 1,
+          "aw": 600,
+          "address": "0x8000",
+          "w": 600,
+          "accepted": 600,
+          "dispatched": 604,
+          "executed": 620,
+          "target": 2,
+          "write": 2899,
+          "reset": 660,
+          "outcome": "unresolved"
+        },
+        {
+          "master": 1,
+          "ar": 700,
+          "address": "0x8004",
+          "accepted": 700,
+          "dispatched": 704,
+          "executed": 720,
+          "target": 2,
+          "returned": 728,
+          "delivered": 730,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 51
+        },
+        {
+          "master": 1,
+          "w": 780,
+          "aw": 782,
+          "address": "0x8000",
+          "accepted": 782,
+          "dispatched": 786,
+          "executed": 805,
+          "target": 2,
+          "write": 2817524485,
+          "returned": 812,
+          "delivered": 814,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 862,
+          "address": "0x8000",
+          "accepted": 862,
+          "dispatched": 866,
+          "executed": 885,
+          "target": 2,
+          "returned": 892,
+          "delivered": 894,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 261
+        },
+        {
+          "master": 1,
+          "w": 944,
+          "aw": 946,
+          "address": "0x8000",
+          "accepted": 946,
+          "dispatched": 950,
+          "executed": 970,
+          "target": 2,
+          "write": 2817524679,
+          "returned": 978,
+          "delivered": 980,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1020,
+          "address": "0x8000",
+          "accepted": 1020,
+          "dispatched": 1024,
+          "executed": 1040,
+          "target": 2,
+          "returned": 1048,
+          "delivered": 1050,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 967
+        },
+        {
+          "master": 1,
+          "w": 1102,
+          "aw": 1104,
+          "address": "0x8000",
+          "accepted": 1104,
+          "dispatched": 1108,
+          "executed": 1125,
+          "target": 2,
+          "write": 2817524873,
+          "returned": 1132,
+          "delivered": 1134,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1184,
+          "address": "0x8000",
+          "accepted": 1184,
+          "dispatched": 1188,
+          "executed": 1205,
+          "target": 2,
+          "returned": 1212,
+          "delivered": 1214,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 905
+        },
+        {
+          "master": 1,
+          "w": 1260,
+          "aw": 1262,
+          "address": "0x8000",
+          "accepted": 1262,
+          "dispatched": 1266,
+          "executed": 1285,
+          "target": 2,
+          "write": 2817525067,
+          "returned": 1292,
+          "delivered": 1294,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1342,
+          "address": "0x8000",
+          "accepted": 1342,
+          "dispatched": 1346,
+          "executed": 1365,
+          "target": 2,
+          "returned": 1372,
+          "delivered": 1374,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 1355
+        }
+      ],
+      "faults": {
+        "bypass": "E_CDC target.wr",
+        "repeat": {
+          "event": 118,
+          "signal": "s2_dispatched",
+          "extra_write": 125,
+          "data": 4275878494
+        },
+        "stale": {
+          "event": 202,
+          "signal": "s2_returning",
+          "delivered": 256,
+          "expected": 165,
+          "actual": 0
+        },
+        "short_reset": {
+          "event": 632,
+          "signal": "s2_req",
+          "extra_write": 565,
+          "data": 1810
+        }
+      }
+    },
+    {
+      "periods": [
+        5,
+        2
+      ],
+      "events": 1646,
+      "counts": {
+        "simultaneous": 123,
+        "stalled": 23,
+        "b_blocked": 6,
+        "r_blocked": 2,
+        "longest_unstalled_ticks": 40
+      },
+      "tickets": [
+        {
+          "master": 0,
+          "ar": 5,
+          "address": "0x1004",
+          "accepted": 5,
+          "executed": 15,
+          "target": 0,
+          "delivered": 20,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 49
+        },
+        {
+          "master": 1,
+          "ar": 5,
+          "address": "0x4004",
+          "accepted": 5,
+          "executed": 15,
+          "target": 1,
+          "delivered": 20,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 50
+        },
+        {
+          "master": 1,
+          "aw": 30,
+          "address": "0x8000",
+          "w": 35,
+          "accepted": 35,
+          "dispatched": 45,
+          "executed": 100,
+          "target": 2,
+          "write": 4275878494,
+          "returned": 120,
+          "delivered": 155,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 0,
+          "ar": 50,
+          "address": "0x4004",
+          "accepted": 50,
+          "executed": 60,
+          "target": 1,
+          "delivered": 65,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 50
+        },
+        {
+          "master": 0,
+          "ar": 70,
+          "address": "0x800c",
+          "accepted": 70,
+          "delivered": 80,
+          "outcome": "delivered",
+          "code": 3,
+          "value": 0
+        },
+        {
+          "master": 1,
+          "ar": 170,
+          "address": "0x800c",
+          "accepted": 170,
+          "dispatched": 180,
+          "executed": 188,
+          "target": 2,
+          "returned": 240,
+          "delivered": 255,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 165
+        },
+        {
+          "master": 1,
+          "ar": 260,
+          "address": "0x8000",
+          "accepted": 260,
+          "dispatched": 270,
+          "executed": 278,
+          "target": 2,
+          "returned": 295,
+          "delivered": 300,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 350
+        },
+        {
+          "master": 1,
+          "ar": 340,
+          "address": "0x801c",
+          "accepted": 340,
+          "dispatched": 350,
+          "executed": 358,
+          "target": 2,
+          "returned": 375,
+          "delivered": 380,
+          "outcome": "delivered",
+          "code": 2,
+          "value": 0
+        },
+        {
+          "master": 1,
+          "aw": 435,
+          "address": "0x8000",
+          "w": 435,
+          "accepted": 435,
+          "reset": 440,
+          "outcome": "cancelled"
+        },
+        {
+          "master": 1,
+          "aw": 490,
+          "address": "0x8000",
+          "w": 490,
+          "accepted": 490,
+          "dispatched": 500,
+          "reset": 550,
+          "outcome": "unresolved"
+        },
+        {
+          "master": 1,
+          "aw": 600,
+          "address": "0x8000",
+          "w": 600,
+          "accepted": 600,
+          "dispatched": 610,
+          "executed": 618,
+          "target": 2,
+          "write": 2899,
+          "reset": 660,
+          "outcome": "unresolved"
+        },
+        {
+          "master": 1,
+          "ar": 700,
+          "address": "0x8004",
+          "accepted": 700,
+          "dispatched": 710,
+          "executed": 718,
+          "target": 2,
+          "returned": 735,
+          "delivered": 740,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 51
+        },
+        {
+          "master": 1,
+          "w": 780,
+          "aw": 785,
+          "address": "0x8000",
+          "accepted": 785,
+          "dispatched": 795,
+          "executed": 802,
+          "target": 2,
+          "write": 2817524485,
+          "returned": 820,
+          "delivered": 825,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 865,
+          "address": "0x8000",
+          "accepted": 865,
+          "dispatched": 875,
+          "executed": 882,
+          "target": 2,
+          "returned": 900,
+          "delivered": 905,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 261
+        },
+        {
+          "master": 1,
+          "w": 950,
+          "aw": 955,
+          "address": "0x8000",
+          "accepted": 955,
+          "dispatched": 965,
+          "executed": 972,
+          "target": 2,
+          "write": 2817524679,
+          "returned": 990,
+          "delivered": 995,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1020,
+          "address": "0x8000",
+          "accepted": 1020,
+          "dispatched": 1030,
+          "executed": 1038,
+          "target": 2,
+          "returned": 1055,
+          "delivered": 1060,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 967
+        },
+        {
+          "master": 1,
+          "w": 1105,
+          "aw": 1110,
+          "address": "0x8000",
+          "accepted": 1110,
+          "dispatched": 1120,
+          "executed": 1128,
+          "target": 2,
+          "write": 2817524873,
+          "returned": 1145,
+          "delivered": 1150,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1190,
+          "address": "0x8000",
+          "accepted": 1190,
+          "dispatched": 1200,
+          "executed": 1208,
+          "target": 2,
+          "returned": 1225,
+          "delivered": 1230,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 905
+        },
+        {
+          "master": 1,
+          "w": 1260,
+          "aw": 1265,
+          "address": "0x8000",
+          "accepted": 1265,
+          "dispatched": 1275,
+          "executed": 1282,
+          "target": 2,
+          "write": 2817525067,
+          "returned": 1300,
+          "delivered": 1305,
+          "outcome": "delivered",
+          "code": 0
+        },
+        {
+          "master": 1,
+          "ar": 1345,
+          "address": "0x8000",
+          "accepted": 1345,
+          "dispatched": 1355,
+          "executed": 1362,
+          "target": 2,
+          "returned": 1380,
+          "delivered": 1385,
+          "outcome": "delivered",
+          "code": 0,
+          "value": 1355
+        }
+      ],
+      "faults": {
+        "bypass": "E_CDC target.wr",
+        "repeat": {
+          "event": 102,
+          "signal": "s2_dispatched",
+          "extra_write": 126,
+          "data": 4275878494
+        },
+        "stale": {
+          "event": 186,
+          "signal": "s2_returning",
+          "delivered": 255,
+          "expected": 165,
+          "actual": 0
+        },
+        "short_reset": {
+          "event": 612,
+          "signal": "s2_req",
+          "extra_write": 562,
+          "data": 1810
+        }
+      }
+    }
+  ],
+  "hardware": {
+    "sv": {
+      "flops": 694,
+      "combinational": 1595,
+      "depth": 18
+    },
+    "v": {
+      "flops": 694,
+      "combinational": 1595,
+      "depth": 18
+    },
+    "rtlil": {
+      "flops": 694,
+      "combinational": 1595,
+      "depth": 18
+    },
+    "gates": {
+      "flops": 694,
+      "combinational": 1593,
+      "depth": 18
+    }
+  },
+  "engines": [
+    "interpreter",
+    "orc"
+  ]
+}
