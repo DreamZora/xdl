@@ -8,7 +8,11 @@
 #require BASE[i] % 32 == 0
 #require ACCESS[i] <= 3
 #require ACCESS[i] != 0
+#if i + 1 < N
 #require DOMAIN[i] == 0
+#else
+#require DOMAIN[i] <= 1
+#end
 #for j in N
 #if i < j
 #require BASE[i] != BASE[j]
@@ -19,35 +23,43 @@ import io.axi_lite
 import io.windows
 
 module fabric(
-    in clk: clock, in rst: bit,
+    in clk: clock, in rst: reset,
+#if DOMAIN[N-1] == 1
+    in s${N-1}_clk: clock, in s${N-1}_rst: reset,
+    out s${N-1}_dispatched: bit @d0, out s${N-1}_waiting: bit @d0, out s${N-1}_returning: bit @d0,
+#end
 #for m in 2
-    in m${m}_awvalid: bit, out m${m}_awready: bit, in m${m}_awaddr: uint[32], in m${m}_awprot: uint[3],
-    in m${m}_wvalid: bit, out m${m}_wready: bit, in m${m}_wdata: uint[32], in m${m}_wstrb: uint[4],
-    out m${m}_bvalid: bit, in m${m}_bready: bit, out m${m}_bresp: uint[2],
-    in m${m}_arvalid: bit, out m${m}_arready: bit, in m${m}_araddr: uint[32], in m${m}_arprot: uint[3],
-    out m${m}_rvalid: bit, in m${m}_rready: bit, out m${m}_rdata: uint[32], out m${m}_rresp: uint[2],
+    in m${m}_awvalid: bit @d0, out m${m}_awready: bit @d0, in m${m}_awaddr: uint[32] @d0, in m${m}_awprot: uint[3] @d0,
+    in m${m}_wvalid: bit @d0, out m${m}_wready: bit @d0, in m${m}_wdata: uint[32] @d0, in m${m}_wstrb: uint[4] @d0,
+    out m${m}_bvalid: bit @d0, in m${m}_bready: bit @d0, out m${m}_bresp: uint[2] @d0,
+    in m${m}_arvalid: bit @d0, out m${m}_arready: bit @d0, in m${m}_araddr: uint[32] @d0, in m${m}_arprot: uint[3] @d0,
+    out m${m}_rvalid: bit @d0, in m${m}_rready: bit @d0, out m${m}_rdata: uint[32] @d0, out m${m}_rresp: uint[2] @d0,
 #if MONITOR == 1
-    out m${m}_violation: bit,
+    out m${m}_violation: bit @d0,
 #end
 #end
 #for i in N
-    in s${i}_ready: bit, in s${i}_version: uint[8],
-    in s${i}_pending: uint[12], in s${i}_errors: uint[8],
-    out s${i}_req: bit, out s${i}_wr: bit, out s${i}_addr: uint[32], out s${i}_prot: uint[3],
-    out s${i}_wdata: uint[32], out s${i}_wstrb: uint[4], out s${i}_owner: bit,
-    out s${i}_ack: bit, out s${i}_err: bit, out s${i}_rdata: uint[32],
-    out s${i}_q_gain: uint[12], out s${i}_q_pending: uint[12],
+    in s${i}_ready: bit @d${DOMAIN[i]}, in s${i}_version: uint[8] @d${DOMAIN[i]},
+    in s${i}_pending: uint[12] @d${DOMAIN[i]}, in s${i}_errors: uint[8] @d${DOMAIN[i]},
+    out s${i}_req: bit @d${DOMAIN[i]}, out s${i}_wr: bit @d${DOMAIN[i]}, out s${i}_addr: uint[32] @d${DOMAIN[i]}, out s${i}_prot: uint[3] @d${DOMAIN[i]},
+    out s${i}_wdata: uint[32] @d${DOMAIN[i]}, out s${i}_wstrb: uint[4] @d${DOMAIN[i]}, out s${i}_owner: bit @d${DOMAIN[i]},
+    out s${i}_ack: bit @d${DOMAIN[i]}, out s${i}_err: bit @d${DOMAIN[i]}, out s${i}_rdata: uint[32] @d${DOMAIN[i]},
+    out s${i}_q_gain: uint[12] @d${DOMAIN[i]}, out s${i}_q_pending: uint[12] @d${DOMAIN[i]},
 #if i + 1 < N
-    out s${i}_q_errors: uint[8],
+    out s${i}_q_errors: uint[8] @d${DOMAIN[i]},
 #else
-    out s${i}_q_errors: uint[8]
+    out s${i}_q_errors: uint[8] @d${DOMAIN[i]}
 #end
 #end
 ) {
 #for i in N
     const PAGE${i} = ${BASE[i]} / 32
 #end
-    sync rising(clk) reset high(rst) {
+    domain d0 = rising(clk) reset sync high(rst)
+#if DOMAIN[N-1] == 1
+    domain d1 = rising(s${N-1}_clk) reset sync high(s${N-1}_rst)
+#end
+    sync d0 {
 #for m in 2
         // Keep the selected operation stable while the other direction fills.
         reg writing${m}: bit = 0
@@ -140,6 +152,7 @@ module fabric(
 #end
             ack = bank${i}.ack
         )
+#if DOMAIN[i] == 0
         inst bank${i} = panel(
             clk = clk, rst = rst, ready = s${i}_ready, req = mux${i}.req, wr = mux${i}.wr,
             addr = mux${i}.addr & 31, wdata = mux${i}.data, wstrb = mux${i}.mask,
@@ -158,6 +171,18 @@ module fabric(
         drive s${i}_q_gain = bank${i}.q_gain
         drive s${i}_q_pending = bank${i}.q_pending
         drive s${i}_q_errors = bank${i}.q_errors
+#else
+        inst bank${i} = remote(
+            clk = clk, rst = rst, remote_clk = s${i}_clk, remote_rst = s${i}_rst,
+            req = mux${i}.req, wr = mux${i}.wr, addr = mux${i}.addr,
+            wdata = mux${i}.data, wstrb = mux${i}.mask, owner = mux${i}.owner, prot = mux${i}.prot,
+            ready = s${i}_ready, hw_version = s${i}_version,
+            set_pending = s${i}_pending, set_errors = s${i}_errors
+        )
+        drive s${i}_dispatched = bank${i}.dispatched
+        drive s${i}_waiting = bank${i}.waiting
+        drive s${i}_returning = bank${i}.ack
+#end
 
 #end
 #if MONITOR == 1
@@ -189,4 +214,23 @@ module fabric(
 #end
 #end
     }
+#for i in N
+#if DOMAIN[i] == 1
+    sync d1 {
+        drive s${i}_req = bank${i}.local_req
+        drive s${i}_wr = bank${i}.local_wr
+        drive s${i}_addr = bank${i}.local_addr
+        drive s${i}_prot = bank${i}.local_prot
+        drive s${i}_wdata = bank${i}.local_wdata
+        drive s${i}_wstrb = bank${i}.local_wstrb
+        drive s${i}_owner = bank${i}.local_owner
+        drive s${i}_ack = bank${i}.local_ack
+        drive s${i}_err = bank${i}.local_err
+        drive s${i}_rdata = bank${i}.local_rdata
+        drive s${i}_q_gain = bank${i}.q_gain
+        drive s${i}_q_pending = bank${i}.q_pending
+        drive s${i}_q_errors = bank${i}.q_errors
+    }
+#end
+#end
 }

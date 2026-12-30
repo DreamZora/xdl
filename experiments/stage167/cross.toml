@@ -1,0 +1,5 @@
+N = 3
+BASE = [0x1000, 0x4000, 0x8000]
+ACCESS = [3, 3, 2]
+DOMAIN = [0, 0, 1]
+MONITOR = 1

@@ -33,3 +33,5 @@ done
 ```sh
 python3 -B -m experiments.stage166.check "$x" --jit "$jit"
 ```
+
+末项 `DOMAIN=1` 可接入[独立时钟目标](../stage167/README.md)，需额外指定远端模块和邮箱库根。其他窗口保留总线时钟。

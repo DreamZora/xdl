@@ -1,0 +1,69 @@
+import io.handoff
+
+module remote(
+    in clk: clock, in remote_clk: clock, in rst: reset, in remote_rst: reset,
+    in req: bit @host, in wr: bit @host, in addr: uint[32] @host,
+    in prot: uint[3] @host, in owner: bit @host,
+    in wdata: uint[32] @host, in wstrb: uint[4] @host,
+    out ack: bit @host, out err: bit @host, out rdata: uint[32] @host,
+    out dispatched: bit @host, out waiting: bit @host,
+    in ready: bit @device, in hw_version: uint[8] @device,
+    in set_pending: uint[12] @device, in set_errors: uint[8] @device,
+    out local_req: bit @device, out local_wr: bit @device, out local_addr: uint[32] @device,
+    out local_prot: uint[3] @device, out local_owner: bit @device,
+    out local_wdata: uint[32] @device, out local_wstrb: uint[4] @device,
+    out local_ack: bit @device, out local_err: bit @device, out local_rdata: uint[32] @device,
+    out q_gain: uint[12] @device, out q_pending: uint[12] @device, out q_errors: uint[8] @device
+) {
+    struct Command {
+        owner: bit, wr: bit, addr: uint[32], prot: uint[3], data: uint[32], mask: uint[4]
+    }
+    domain host = rising(clk) reset sync high(rst)
+    domain device = rising(remote_clk) reset sync high(remote_rst)
+
+    sync host {
+        // The requester holds req until ack. A posted request must never be sent twice.
+        reg posted: bit = 0
+        let submit = req & !posted
+        let word = Command(owner = owner, wr = wr, addr = addr, prot = prot, data = wdata, mask = wstrb)
+        inst request = handoff.mailbox[W = 73](
+            clk_src = clk, clk_dst = remote_clk, rst_src = rst, rst_dst = remote_rst,
+            src.valid = submit, src.data = pack(word), dst.ready = target.ack
+        )
+        let dispatch = submit & request.src.ready
+        let arrived = posted & response.dst.valid
+        next posted = dispatch | (posted & !arrived)
+        drive dispatched = dispatch
+        drive waiting = posted
+        drive ack = arrived
+        drive err = bit_at(response.dst.data, 32)
+        drive rdata = slice(response.dst.data, 31, 0)
+    }
+    sync device {
+        // A single edge consumes the request, performs the effect and saves the old read value.
+        let packet = unpack(Command, request.dst.data)
+        let execute = request.dst.valid & response.src.ready
+        inst target = panel(
+            clk = remote_clk, rst = remote_rst, ready = ready, req = execute, wr = packet.wr,
+            addr = packet.addr & 31, wdata = packet.data, wstrb = packet.mask,
+            hw_version = hw_version, set_pending = set_pending, set_errors = set_errors
+        )
+        inst response = handoff.mailbox[W = 33](
+            clk_src = remote_clk, clk_dst = clk, rst_src = remote_rst, rst_dst = rst,
+            src.valid = target.ack, src.data = cat(target.err, target.rdata), dst.ready = posted
+        )
+        drive local_req = execute
+        drive local_wr = packet.wr
+        drive local_addr = packet.addr
+        drive local_prot = packet.prot
+        drive local_owner = packet.owner
+        drive local_wdata = packet.data
+        drive local_wstrb = packet.mask
+        drive local_ack = target.ack
+        drive local_err = target.err
+        drive local_rdata = target.rdata
+        drive q_gain = target.q_gain
+        drive q_pending = target.q_pending
+        drive q_errors = target.q_errors
+    }
+}
