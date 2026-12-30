@@ -71,3 +71,23 @@ FAULTS = {
     "pause": ("load & !pause", "load", "E_MISMATCH"),
     "drop": ("drop ? Route.zero", "drop ? incoming", "E_MISMATCH"),
 }
+
+
+def badges():
+    slot = 0
+
+    def read():
+        return dict(active=slot // 16, tier=slot // 4 % 4,
+                    late=int(slot % 4 >= 2), raw=slot)
+
+    yield dict(inputs=dict(rst=1, cancel=0, lock=0, claim=1, word_in=31),
+               expect=read())
+    for value, bits in product(range(32), product(range(2), repeat=4)):
+        for rst, cancel, lock, claim, word in ((0, 0, 0, 1, 31-value), (*bits, value)):
+            before = read()
+            if rst or cancel:
+                slot = 0
+            elif claim and not lock:
+                slot = word
+            yield dict(inputs=dict(rst=rst, cancel=cancel, lock=lock, claim=claim, word_in=word),
+                       before=before, expect=read())
