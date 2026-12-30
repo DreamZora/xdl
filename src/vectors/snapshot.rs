@@ -5,7 +5,9 @@ use super::*;
 
 #[derive(Default)]
 pub(crate) struct ReplayCache {
-    reused: bool,
+    pub(super) reused: bool,
+    #[cfg(feature = "llvm-orc")]
+    pub(super) samples: Option<(Box<str>, Vec<jit::Chunk>)>,
     events: Option<(Box<str>, Vec<Event>)>,
 }
 
@@ -19,13 +21,9 @@ impl ReplayCache {
     }
 }
 
-// This is a retention policy, not a limit on accepted files. Large streams
-// still use bounded read-ahead. Charge expected ports as well as inputs.
-fn fits(design: &Design, text: &str) -> bool {
-    if text.len() > 4 << 20 {
-        return false;
-    }
-    let cells = design
+// Input and both observation phases, in 128-bit chunks.
+pub(super) fn cells(design: &Design) -> usize {
+    design
         .signals
         .iter()
         .map(|s| {
@@ -36,7 +34,16 @@ fn fits(design: &Design, text: &str) -> bool {
             };
             repeats * s.ty.width().div_ceil(128)
         })
-        .sum::<usize>();
+        .sum()
+}
+
+// This is a retention policy, not a limit on accepted files. Large streams
+// still use bounded read-ahead. Charge expected ports as well as inputs.
+fn fits(design: &Design, text: &str) -> bool {
+    if text.len() > 4 << 20 {
+        return false;
+    }
+    let cells = cells(design);
     let rows = text.lines().count();
     rows <= 8192 && rows.saturating_mul(cells) <= 256 * 1024
 }
@@ -49,12 +56,16 @@ pub(crate) fn orc_snapshot(
     expectations: Expectations,
     cache: Option<&mut ReplayCache>,
 ) -> Result<()> {
+    let design = plan.design();
+    let cache = cache.filter(|_| fits(design, text));
     if !events {
+        #[cfg(feature = "llvm-orc")]
+        return jit::run::<true>(plan, text.as_bytes(), out, false, cache.map(|c| (c, text)));
+        #[cfg(not(feature = "llvm-orc"))]
         return orc::<true>(plan, text.as_bytes(), out, false);
     }
     let mut sim = orc_events(plan)?;
-    let design = plan.design();
-    let Some(cache) = cache.filter(|_| fits(design, text)) else {
+    let Some(cache) = cache else {
         return replay_events::<true>(design, sim, text.as_bytes(), out, expectations);
     };
     let outputs = Outputs::new(sim.outputs());
@@ -96,5 +107,98 @@ pub(crate) fn orc_snapshot(
         stream.finish(count, checked, "orc", out)?;
         cache.events = Some((text.into(), rows));
         Ok(())
+    }
+}
+
+#[cfg(all(test, feature = "llvm-orc"))]
+mod tests {
+    use super::*;
+    use xdl::project::{Build, Project};
+
+    fn build(width: usize, op: &str) -> Build {
+        let file =
+            format!("module sum(in a:uint[{width}], out y:uint[{width}]){{ drive y=a {op} 1 }}");
+        Project::default()
+            .build(&[("top".into(), file)].into(), "top", &Values::new())
+            .unwrap()
+    }
+
+    fn run(
+        cache: &mut ReplayCache,
+        design: &Build,
+        text: &str,
+        events: bool,
+    ) -> (Vec<u8>, Option<Error>) {
+        cache.begin_request();
+        let mut rows = Vec::new();
+        let result = orc_snapshot(
+            design.simulation_plan().unwrap(),
+            events,
+            text,
+            &mut Trace::new(&mut rows, NonZeroUsize::MIN),
+            Expectations::Check,
+            Some(cache),
+        );
+        (rows, result.err())
+    }
+
+    #[test]
+    fn exact_snapshots_replay_after_failure_but_packed_inputs_cannot_cross_plans() {
+        let mut cache = ReplayCache::default();
+        let original = build(257, "+%");
+        let good = "{\"inputs\":{\"a\":1},\"expect\":{\"y\":2}}\n".repeat(65);
+        let (first, error) = run(&mut cache, &original, &good, false);
+        assert!(error.is_none() && !cache.reused());
+        let (repeat, error) = run(&mut cache, &original, &good, false);
+        assert!(error.is_none() && cache.reused());
+        assert_eq!(first, repeat);
+        // The same byte length and the same file name are not a match.
+        let changed = good.replacen("\"y\":2", "\"y\":3", 1);
+        for text in [&changed, &good] {
+            let other = build(257, "-%");
+            let (prefix, error) = run(
+                &mut cache,
+                if text == &good { &other } else { &original },
+                text,
+                false,
+            );
+            assert_eq!(error.unwrap().code, "E_MISMATCH");
+            assert!(prefix.is_empty() && !cache.reused());
+        }
+        let (restored, error) = run(&mut cache, &original, &good, false);
+        assert!(error.is_none() && cache.reused());
+        assert_eq!(restored, first);
+        drop(original);
+        let rebuilt = build(257, "+%");
+        let (restored, error) = run(&mut cache, &rebuilt, &good, false);
+        assert!(error.is_none() && !cache.reused());
+        assert_eq!(restored, first);
+    }
+
+    #[test]
+    fn event_cache_revalidates_and_reevaluates_every_row() {
+        let mut cache = ReplayCache::default();
+        let text = "{\"inputs\":{\"a\":7}}\n";
+        let (a, e) = run(&mut cache, &build(8, "+%"), text, true);
+        assert!(e.is_none() && !cache.reused());
+        let (b, e) = run(&mut cache, &build(8, "-%"), text, true);
+        assert!(e.is_none() && cache.reused());
+        assert_ne!(a, b);
+        let (prefix, e) = run(&mut cache, &build(2, "-%"), text, true);
+        assert!(prefix.is_empty());
+        assert_eq!(e.unwrap().code, "E_VECTOR");
+    }
+
+    #[test]
+    fn retention_limits_do_not_limit_valid_traces() {
+        let original = build(8, "+%");
+        let mut cache = ReplayCache::default();
+        let text = "{\"inputs\":{\"a\":0}}\n".repeat(8193);
+        for events in [false, true] {
+            let (rows, error) = run(&mut cache, &original, &text, events);
+            assert!(error.is_none());
+            assert_eq!(rows.as_slice().lines().count(), 8194);
+        }
+        assert!(cache.samples.is_none() && cache.events.is_none());
     }
 }

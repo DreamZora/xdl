@@ -316,7 +316,7 @@ pub fn orc<const STRUCTURED: bool>(
 ) -> Result<()> {
     #[cfg(feature = "llvm-orc")]
     {
-        jit::run::<STRUCTURED>(plan, reader, out, interactive)
+        jit::run::<STRUCTURED>(plan, reader, out, interactive, None)
     }
     #[cfg(not(feature = "llvm-orc"))]
     {
