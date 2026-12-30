@@ -1,0 +1,50 @@
+// Every palette entry is a byte, adjacent pairs form one writable row.
+module palette_grid[D: pos = 5, POLICY: pos = 1,
+    const A = $uint_bits(D - 1), const R = $uint_bits(2*D - 1)](
+    in clk: clock, in rst: bit @local, in re: uint[2] @local, in we: uint[2] @local,
+    in ra: uint[2*R] @local, in wa: uint[2*A] @local,
+    in data: uint[32] @local, in mask: uint[4] @local,
+    out grant: uint[2] @local, out collision: bit @local, out q: uint[16] @local
+) where POLICY <= 2 {
+    array Table[2*D]: uint[8]
+    domain local = rising(clk) reset none
+    sync local {
+        reg colors: Table
+        reg prefer_b: bit
+        reg pixels: uint[16]
+        for i in 2 {
+            let row[i] = slice(wa, (i+1)*A-1, i*A)
+            let lanes[i] = slice(mask, (i+1)*2-1, i*2)
+            let active[i] = !rst & bit_at(we,i) & (row[i] <= D-1) & !(lanes[i] == 0)
+            let p[i] = slice(ra, (i+1)*R-1, i*R)
+            let sample[i] = bit_at(re,i) ? colors[p[i]] : slice(pixels, (i+1)*8-1, i*8)
+        }
+        let paired = active[0] & active[1]
+        let conflict = paired & (row[0] == row[1]) & !((lanes[0] & lanes[1]) == 0)
+        if POLICY == 1 {
+            let update[0] = active[0] & !conflict
+            let update[1] = active[1] & !conflict
+        } else {
+            let update[0] = active[0] & !(paired & prefer_b)
+            let update[1] = active[1] & (!paired | prefer_b)
+        }
+        for j in 4 {
+            let lane[j]: uint[1] = j - 2*$floor_div(j,2)
+            let addr[j] = cat(row[$floor_div(j,2)],lane[j])
+            let en[j] = update[$floor_div(j,2)] & bit_at(mask,j)
+            let byte[j] = slice(data,(j+1)*8-1,j*8)
+            if j == 0 {
+                let next_table[j] = en[j] ? array_set(colors,addr[j],byte[j]) : colors
+            } else {
+                let prior[j] = next_table[j-1]
+                let next_table[j] = en[j] ? array_set(prior[j],addr[j],byte[j]) : prior[j]
+            }
+        }
+        next colors = next_table[3]
+        next pixels = rst ? 0 : cat(sample[1],sample[0])
+        next prefer_b = rst ? 0 : (update[0] ? 1 : (update[1] ? 0 : prefer_b))
+        drive grant = cat(update[1], update[0])
+        drive collision = conflict
+        drive q = pixels
+    }
+}
