@@ -20,12 +20,13 @@ out=$(mktemp -d)
 ```sh
 set -eu
 sha256sum -c SHA256SUMS
+sim=$(mktemp -d)
 set -- -g2012 design.sv  # relay 改成 set -- -g2005 design.v
 iverilog "$@" -tnull
-iverilog "$@" -s tb -o sim example.v
-vvp sim
-iverilog "$@" -DXDL_CHECK -s tb -o observed checks.v example.v
-vvp observed
+iverilog "$@" -s tb -o "$sim/plain" example.v
+vvp "$sim/plain"
+iverilog "$@" -DXDL_CHECK -s tb -o "$sim/observed" checks.v example.v
+vvp "$sim/observed"
 ```
 
 历史短例应出现 `PASS 12`，中继应出现 `PASS 260`。不要只看退出码。打开旁路监测后，每行 `CHECK` 给出从 1 开始的沿号和按接线顺序排列的三位值（触发、实际判定、失败）。采样点在上升沿前。定义 `SHORT` 只跑两拍，输出正确但没有断言判定机会，不能计为断言通过。完整判据见[预登记](plan.md)。
