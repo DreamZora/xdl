@@ -203,6 +203,13 @@ unsafe fn verify_entry(ctx: Handle, module: Handle) -> Result<(), String> {
     }
 }
 
+// The entire module is one specialized replay function. An interprocedural
+// optimization pipeline spends time on inlining and global analyses with
+// no internal callees. Keep scalar folding, loop-invariant motion and
+// common-load elimination, including for the paired value and X planes.
+const REPLAY_PASSES: &CStr = c"function-attrs,function(early-cse,instcombine,simplifycfg,\
+    loop-rotate,loop-mssa(licm),gvn,instcombine,simplifycfg)";
+
 pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
     static INIT: Once = Once::new();
     let start = Instant::now();
@@ -253,7 +260,7 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         );
         status(LLVMRunPasses(
             raw,
-            c"default<O2>".as_ptr(),
+            REPLAY_PASSES.as_ptr(),
             null_mut(),
             options.0,
         ))?;
