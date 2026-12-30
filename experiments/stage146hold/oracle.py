@@ -17,7 +17,7 @@ class Job:
 
 
 class Desk:
-    def __init__(self, corrupt=False):
+    def __init__(self, corrupt=None):
         self.jobs = []
         self.completed = False
         self.corrupt = corrupt
@@ -30,7 +30,9 @@ class Desk:
                 not any(job.immediate == p['urgent'] for job in self.jobs))
         tag = first.code if first else 0
         done = not p['clear'] and first and p['grant'] and p['receipt'] == tag
-        flip = self.corrupt and self.completed and first and not first.immediate
+        flip = self.completed and first and (
+            (self.corrupt == 'late' and not first.immediate) or
+            (self.corrupt == 'rare' and tag == 29))
         pins = dict(available=int(free), shown=int(bool(first)), ticket=tag,
                     retired=int(bool(done)), result=tag ^ int(bool(flip)), served=int(self.completed))
         return first, pins
