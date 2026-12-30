@@ -97,12 +97,19 @@ pub(super) fn expression_lines(ir: &Value, row: &Value) -> Value {
     }
     let module = unit(ir, row["definition"].as_str().unwrap());
     let pin = row["path"].as_str().unwrap().rsplit('.').next().unwrap();
-    let mut pending = vec![module["signals"][pin][kind].as_u64().unwrap()];
+    // The dumper appends observation-only array expressions after the
+    // physical nodes; their inputs can refer to either part of that space.
+    let view = &module["array_views"];
+    let signal = module["signals"].get(pin).unwrap_or(&view["signals"][pin]);
+    let nodes = module["nodes"].as_array().unwrap();
+    let mut pending = vec![signal[kind].as_u64().unwrap()];
     let mut seen = BTreeSet::new();
     let mut lines = BTreeSet::new();
     while let Some(index) = pending.pop() {
         if seen.insert(index) {
-            let node = &module["nodes"][index as usize];
+            let node = nodes
+                .get(index as usize)
+                .unwrap_or_else(|| &view["nodes"][index as usize - nodes.len()]);
             lines.insert(node["at"]["line"].as_u64().unwrap());
             pending.extend(
                 node["args"]
