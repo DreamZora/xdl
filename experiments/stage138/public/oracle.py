@@ -60,7 +60,8 @@ def vectors(rgb, parallel):
         grants = winners()
         counts["collision"] += collision
         counts["both"] += len(grants) == 2
-        counts["same_row"] += int(len(grants) == 2 and wa[0] // (3 if rgb else 1) == wa[1] // (3 if rgb else 1))
+        ratio = 3 if rgb else 1
+        counts["same_row"] += int(len(grants) == 2 and wa[0] // ratio == wa[1] // ratio)
         if rst:
             active[:] = [0] * len(active)
             last = 1
@@ -90,7 +91,8 @@ def vectors(rgb, parallel):
         # Only blocked requests retry. A conflicting pair in parallel mode must be split.
         for i in cycle(ra, wa, data, masks, re, we):
             counts["retry"] += 1
-            cycle(ra, wa, data, masks, 0, 1 << i)
+            if cycle(ra, wa, data, masks, 0, 1 << i):
+                raise ValueError(f"unaccepted retry on writer {i}")
 
     full = (mask_bits, mask_bits)
     cycle(rst=1, masks=full)

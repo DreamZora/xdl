@@ -1,0 +1,254 @@
+{
+  "coefficients": {
+    "arbitrate": {
+      "banks": 2,
+      "counts": {
+        "both": 0,
+        "collision": 3377,
+        "cycles": 8402,
+        "empty_mask": 157,
+        "grant_0": 4140,
+        "grant_1": 4138,
+        "hold_0": 6189,
+        "hold_1": 6139,
+        "partial_unknown": 4,
+        "read_before_write": 603,
+        "read_oob": 1956,
+        "reset": 21,
+        "retry": 4011,
+        "same_row": 0,
+        "updated_grains": 25245,
+        "write_oob": 62
+      },
+      "explicit": {
+        "gates": {
+          "combinational": 214,
+          "depth": 12,
+          "flops": 45
+        },
+        "rtlil": {
+          "combinational": 212,
+          "depth": 12,
+          "flops": 45
+        },
+        "sv": {
+          "combinational": 212,
+          "depth": 12,
+          "flops": 45
+        },
+        "v": {
+          "combinational": 212,
+          "depth": 12,
+          "flops": 45
+        }
+      },
+      "generated": {
+        "gates": {
+          "combinational": 278,
+          "depth": 15,
+          "flops": 67
+        },
+        "rtlil": {
+          "combinational": 263,
+          "depth": 23,
+          "flops": 67
+        },
+        "sv": {
+          "combinational": 263,
+          "depth": 23,
+          "flops": 67
+        },
+        "v": {
+          "combinational": 263,
+          "depth": 23,
+          "flops": 67
+        }
+      },
+      "ram_bits": 72,
+      "wrong_policy": [
+        2,
+        "before",
+        "grant",
+        "11",
+        "01"
+      ]
+    },
+    "parallel": {
+      "banks": 4,
+      "counts": {
+        "both": 634,
+        "collision": 3377,
+        "cycles": 11145,
+        "empty_mask": 157,
+        "grant_0": 4140,
+        "grant_1": 4138,
+        "hold_0": 8932,
+        "hold_1": 8882,
+        "partial_unknown": 4,
+        "read_before_write": 201,
+        "read_oob": 1956,
+        "reset": 21,
+        "retry": 6754,
+        "same_row": 603,
+        "updated_grains": 25245,
+        "write_oob": 62
+      },
+      "generated": {
+        "gates": {
+          "combinational": 516,
+          "depth": 16,
+          "flops": 156
+        },
+        "rtlil": {
+          "combinational": 478,
+          "depth": 23,
+          "flops": 156
+        },
+        "sv": {
+          "combinational": 478,
+          "depth": 23,
+          "flops": 156
+        },
+        "v": {
+          "combinational": 478,
+          "depth": 23,
+          "flops": 156
+        }
+      },
+      "ram_bits": 144,
+      "wrong_policy": [
+        2,
+        "before",
+        "grant",
+        "01",
+        "11"
+      ]
+    }
+  },
+  "rgb_rows": {
+    "arbitrate": {
+      "banks": 2,
+      "counts": {
+        "both": 0,
+        "collision": 10,
+        "cycles": 1391,
+        "empty_mask": 1172,
+        "grant_0": 328,
+        "grant_1": 329,
+        "hold_0": 764,
+        "hold_1": 713,
+        "partial_unknown": 10,
+        "read_before_write": 210,
+        "read_oob": 328,
+        "reset": 7,
+        "retry": 86,
+        "same_row": 0,
+        "updated_grains": 657,
+        "write_oob": 1003
+      },
+      "generated": {
+        "gates": {
+          "combinational": 351,
+          "depth": 20,
+          "flops": 123
+        },
+        "rtlil": {
+          "combinational": 314,
+          "depth": 30,
+          "flops": 123
+        },
+        "sv": {
+          "combinational": 314,
+          "depth": 30,
+          "flops": 123
+        },
+        "v": {
+          "combinational": 314,
+          "depth": 30,
+          "flops": 123
+        }
+      },
+      "ram_bits": 144,
+      "wrong_policy": [
+        2,
+        "before",
+        "grant",
+        "11",
+        "01"
+      ]
+    },
+    "parallel": {
+      "banks": 4,
+      "counts": {
+        "both": 76,
+        "collision": 10,
+        "cycles": 1325,
+        "empty_mask": 1172,
+        "grant_0": 328,
+        "grant_1": 329,
+        "hold_0": 698,
+        "hold_1": 647,
+        "partial_unknown": 10,
+        "read_before_write": 215,
+        "read_oob": 328,
+        "reset": 7,
+        "retry": 20,
+        "same_row": 20,
+        "updated_grains": 657,
+        "write_oob": 1003
+      },
+      "explicit": {
+        "gates": {
+          "combinational": 498,
+          "depth": 12,
+          "flops": 120
+        },
+        "rtlil": {
+          "combinational": 506,
+          "depth": 14,
+          "flops": 120
+        },
+        "sv": {
+          "combinational": 506,
+          "depth": 14,
+          "flops": 120
+        },
+        "v": {
+          "combinational": 506,
+          "depth": 14,
+          "flops": 120
+        }
+      },
+      "generated": {
+        "gates": {
+          "combinational": 617,
+          "depth": 27,
+          "flops": 257
+        },
+        "rtlil": {
+          "combinational": 543,
+          "depth": 37,
+          "flops": 257
+        },
+        "sv": {
+          "combinational": 543,
+          "depth": 37,
+          "flops": 257
+        },
+        "v": {
+          "combinational": 543,
+          "depth": 37,
+          "flops": 257
+        }
+      },
+      "ram_bits": 288,
+      "wrong_policy": [
+        2,
+        "before",
+        "grant",
+        "01",
+        "11"
+      ]
+    }
+  }
+}

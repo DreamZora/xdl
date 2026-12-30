@@ -191,8 +191,8 @@ module {}(
         "
         for i in R {
             let fetch[i] = !rst & bit_at(re, i) & rok[i]
-            let keep[i] = !rst & !bit_at(re, i) & bit_at(valid, i)
-            let enable[i] = repeat(fetch[i] | keep[i], 1)
+            let active_read[i] = bit_at(re, i) ? fetch[i] : bit_at(valid, i)
+            let enable[i] = repeat(active_read[i], 1)
         }
 ",
     );
@@ -283,10 +283,10 @@ module {}(
         "        next prefer_b = rst ? 0 : (take[0] ? 1 : (take[1] ? 0 : prefer_b))\n"
     });
     for (base, output) in [
-        ("enable", "next valid"),
-        ("tag", "next tags"),
-        ("pick", "next select_lane"),
-        ("result", "drive q"),
+        ("enable", "next valid = rst ? 0 : enable_bus[R-1]"),
+        ("tag", "next tags = tag_bus[R-1]"),
+        ("pick", "next select_lane = pick_bus[R-1]"),
+        ("result", "drive q = result_bus[R-1]"),
     ] {
         if base == "tag" && !parallel || base == "pick" && nr == 1 {
             continue;
@@ -302,7 +302,7 @@ module {}(
         }}"
         )
         .unwrap();
-        writeln!(updates, "        {output} = {base}_bus[R-1]").unwrap();
+        writeln!(updates, "        {output}").unwrap();
     }
     s.push_str(&updates);
     s.push_str("        drive grant = cat(take[1], take[0])\n        drive collision = overlap\n    }\n}\n");

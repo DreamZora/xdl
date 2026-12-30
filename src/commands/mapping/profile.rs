@@ -18,6 +18,7 @@ pub(super) struct Profile {
 pub(super) struct Capability {
     pub cell: String,
     pub output: String,
+    pub bank_suffix: Option<String>,
     pub modes: Vec<String>,
     pub shapes: Vec<[usize; 2]>,
     pub sign_parameters: Option<[String; 2]>,
@@ -68,6 +69,16 @@ impl Capability {
             ("ram", None) => &["read_old", "read_new", "read_disjoint"],
             _ => return Err(format!("invalid capability or sign parameters: {key}")),
         };
+        if let Some(suffix) = &self.bank_suffix {
+            if version < 2
+                || key != "ram"
+                || !suffix
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._".contains(&b))
+            {
+                return Err(format!("invalid {key} bank_suffix"));
+            }
+        }
         if !identifier(&self.cell)
             || !identifier(&self.output)
             || self.modes.is_empty()
