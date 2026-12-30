@@ -1,4 +1,4 @@
-"""Check both schedules on a single physical image per policy."""
+"""Check two address distributions on the same HX8K bitstream per policy."""
 import argparse
 from collections import Counter
 import json
@@ -13,6 +13,7 @@ from experiments.stage119.device.pins import unpack
 from experiments.stage132.physical.__main__ import route
 from experiments.stage138.device.__main__ import HERE as DEVICE, prepare, replay_writes, simulate
 from experiments.verified_system.check import cells
+from . import pins
 
 HERE = Path(__file__).resolve().parent
 
@@ -41,7 +42,8 @@ def samples(requests, policy):
             if pins['rst']:
                 grant = 0
             elif pending == 3:
-                if policy == 'arbitrate':
+                same_bank = (pins['wa'] & 1) == (pins['wa'] >> 8 & 1)
+                if policy == 'arbitrate' or (policy == 'banked' and same_bank):
                     grant = 1 << priority
                 elif overlap:
                     grant = 0
@@ -60,7 +62,8 @@ def samples(requests, policy):
             for i in range(2):
                 if grant >> i & 1:
                     table.update(patches[i])
-                    priority = 1 - i
+                    if grant != 3:
+                        priority = 1 - i
                     counts['bytes'] += len(patches[i])
                     counts['accepted'] += 1
             counts['collision'] += overlap
@@ -79,12 +82,13 @@ def samples(requests, policy):
 
 def build(work, compiler, policy):
     """Generate a reference design, then map, route and read back once."""
-    blocks = {f"bank_{w}_{r}": (w if policy == 'parallel' else None, r)
-              for w in range(2 if policy == 'parallel' else 1) for r in range(2)}
+    blocks = {f"bank_{w}_{r}": (w, r)
+              for w in range(1 if policy == 'arbitrate' else 2) for r in range(2)}
+    profile = HERE if policy == 'banked' else DEVICE
     io = prepare(work, [])
-    run(work, compiler, "memory", "generate", DEVICE / (policy + ".toml"), "--out", "generated")
+    run(work, compiler, "memory", "generate", profile / (policy + ".toml"), "--out", "generated")
     mapped = json.loads(run(work, compiler, "mapping", "generated/capture.xdl",
-                             "--target", DEVICE / "hx8k.toml", "--require", "ram",
+                             "--target", profile / "hx8k.toml", "--require", "ram",
                              "--yosys", which("yosys"), "--abc", which("yosys-abc"),
                              "--out", "delivery"))
     require(set(mapped["matches"]["ram"]) == {k + ".0.0" for k in blocks}, mapped["matches"])
@@ -100,7 +104,7 @@ def build(work, compiler, policy):
     return probes, dict(mapped=mapped, routed=routed, sites=sites, **timing(work))
 
 
-def replay(work, compiler, rows, costs, probes, stats):
+def replay(work, compiler, rows, costs, probes, stats, policy):
     prepare(work, rows)
     for name in ('mapped.v', 'routed.v', 'chip.v'):
         (work / name).symlink_to('../' + name)
@@ -110,7 +114,7 @@ def replay(work, compiler, rows, costs, probes, stats):
     require(len(trace) == 2 * len(rows) + 1 and json.loads(trace[-1]) == complete, "XDL events")
     simulate(work, "mapped", "capture", dict(costs['mapped'], capture=1), rows)
     simulate(work, "routed", "top", dict(costs['routed'], top=1, SB_RAM40_4K=len(probes)), rows)
-    traces, at_reset = simulate(work, "chip", "Chip", {"SB_RAM40_4K": len(probes)}, rows, probes)
+    traces, at_reset = pins.check(work, rows, probes, policy)
     report = replay_writes(work, compiler, traces)
     require(sum(report['writes'].values()) == 112 and sum(report['bits'].values()) == 1280
             and at_reset == len(probes), report)
@@ -127,20 +131,21 @@ def exercise(root, compiler):
             'only write addresses may change')
     reports = {}
     readback = {}
-    for policy in ('arbitrate', 'parallel'):
+    costs_by_profile = dict(banked=dict(sparse=48, dense=64), arbitrate=dict(sparse=66, dense=66),
+                            parallel=dict(sparse=46, dense=78))
+    for policy, cycles in costs_by_profile.items():
         work = root / policy
         work.mkdir()
         probes, costs = build(work, compiler, policy)
         reports[policy] = costs.copy()
         for name, requests in profiles.items():
             rows, stats = samples(requests, policy)
-            expected = 66 if policy == 'arbitrate' else dict(sparse=46, dense=78)[name]
             require(stats['accepted'] == 56 and stats['bytes'] == 80
-                    and stats['cycles'] == expected and stats['collision'] == dict(sparse=2, dense=18)[name],
+                    and stats['cycles'] == cycles[name] and stats['collision'] == dict(sparse=2, dense=18)[name],
                     stats)
             here = work / name
             here.mkdir()
-            reports[policy][name] = replay(here, compiler, rows, costs, probes, stats)
+            reports[policy][name] = replay(here, compiler, rows, costs, probes, stats, policy)
             final = [r['after']['q'] for r in rows[-8:]]
             require(final == readback.setdefault(name, final), 'different final bytes')
             print(policy, name, stats, flush=True)
