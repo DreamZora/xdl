@@ -14,4 +14,15 @@
 
 `quota` 先合计获准的请求，再累加到饱和计数器。第 3、4 拍的计数都是 63，只有第 4 拍超限。`transport` 把成对的记录送入异步 FIFO，从另一时钟域逐条取回。事件 36 复位取消半组，重启后交付 18、28。使用静态 ORC 包时，可在仿真命令后加 `--engine orc`，检查末行 `engine`。
 
+## 用 512 位命令定位一次高位错误
+
+把 `delta` 加宽到 507 位，加上 2 位操作码和 3 位标签，每条命令就是 512 位。以下两次重放的输入完全相同：
+
+```sh
+./xdl examples/std/dispatch.xdl --library-root stdlib -P W=507 --sim examples/std/dispatch512.jsonl
+./xdl examples/std/dispatch.xdl --library-root stdlib -P W=507 --sim examples/std/dispatch512_fault.jsonl
+```
+
+第一条应通过 9 拍。第二条故意改错第 7 拍沿后 `audit_data` 的最高位：实际为 1，预期为 0。程序输出前 6 拍后报 `E_MISMATCH` 并返回非零状态。换回第一份向量即可恢复。
+
 这是内部本机验证材料，分发范围见包内 `RIGHTS.md`，不能作为正式发行包分发。`dependencies.json` 列出对应工作区的 Rust 目标依赖，不包含 LLVM 或外部 EDA。解包目录外的 `report.json` 标明实际执行程序的摘要与验收结果。

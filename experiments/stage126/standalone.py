@@ -36,12 +36,10 @@ def verify(work, compiler, root, static_orc):
             print(top, summary)
 
     if static_orc:
-        base = ("dispatch.xdl", "--library-root", ".")
-        run(*base, "-P", "W=124", "--sim", "-", "--engine", "orc",
-            data=(HERE / "dispatch/short.jsonl").read_bytes(), error="E_TARGET")
         for top, params, rows in (
             ("dispatch", [], dispatch(10, 3, 2)[2]),
             ("dispatch", ["-P", "W=65", "-P", "D=5", "-P", "N=3"], dispatch(70, 5, 3)[2]),
+            ("dispatch", ["-P", "W=124"], dispatch(129, 3, 2)[2]),
             ("monitor", [], monitor(8, 3, 2)[2]),
         ):
             data = "".join(json.dumps(row) + "\n" for row in rows).encode()

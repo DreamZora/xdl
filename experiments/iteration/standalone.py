@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from ..stage7d.engine_errors import complete, observations
+from ..stage7d.engine_errors import complete, lines, observations
 from ..stage72 import require
 from ..stage103.delivery import PUBLIC as LEGACY, SHIPPED
 from ..stage103.delivery.isolate import DESIGNS, playback, standard
@@ -93,12 +93,54 @@ def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
 def check_orc(run, top, stem, rows, mode):
     cmd = (f"examples/std/{top}.xdl", "--library-root", "stdlib", "--engine", "orc",
            "--" + mode, f"examples/std/{stem}.jsonl")
-    if top == "dispatch":
-        # Its job has five control bits in addition to the parameterized delta.
-        run(*cmd, "-P", "W=124", error="E_TARGET: LLVM ORC supports values up to 128 bits, got 129 bits")
     require(run(*cmd) == complete(observations(rows, mode), "orc", mode),
             f"{top}: ORC output differs from the expected trace")
     return len(rows)
+
+
+def wide_jobs(short, bits):
+    # Payloads are opaque to the arbitration, queue and broadcast. Keep the
+    # original handshakes but mark both jobs above bit 63 and set distinct opcodes.
+    jobs = {0: 0, 13: (1 << (bits - 1)) | (1 << 65) | 13, 5: (1 << (bits - 2)) | (1 << 64) | 5}
+    rows = list(map(json.loads, short.splitlines()))
+    for row in rows:
+        for pins in row.values():
+            for pin in pins:
+                if pin.endswith("_data"):
+                    pins[pin] = jobs[pins[pin]]
+    return rows
+
+
+def check_wide(root, run, engine):
+    source = "examples/std/dispatch.xdl"
+    good = "examples/std/dispatch512.jsonl"
+    bad = "examples/std/dispatch512_fault.jsonl"
+    short = (root / "examples/std/dispatch.jsonl").read_bytes()
+    cmd = (source, "--library-root", "stdlib", "--engine", engine)
+    # Two opcode bits and three tag bits accompany the W-bit signed delta.
+    boundary = wide_jobs(short, 129)
+    require(run(*cmd, "-P", "W=124", "--sim", "-", data=lines(boundary))
+            == complete(observations(boundary), engine, "sim"), "129-bit dispatch")
+    rows = wide_jobs(short, 512)
+    expected = complete(observations(rows), engine, "sim")
+    require(run(*cmd, "-P", "W=507", "--sim", good) == expected, "512-bit dispatch")
+
+    call = dict(version=1, top=source, library_roots=["stdlib"], engine=engine,
+                params={"W": 507}, sim=good)
+    data = lines([call, dict(call, sim=bad), call])
+    cold, failed, repaired = map(json.loads, run("--session-v1", data=data, status=1).splitlines())
+    trace = list(map(json.loads, expected.splitlines()))
+    for reply, hit in ((cold, False), (repaired, True)):
+        require(reply["ok"] and reply["plan_reused"] is hit and reply["trace"] == trace,
+                "512-bit plan or replay mismatch")
+    actual = rows[6]["expect"]["audit_data"]
+    diag = failed["diagnostic"]
+    require(not failed["ok"] and failed["trace"] == trace[:6] and diag["code"] == "E_MISMATCH"
+            and diag["event"] == dict(kind="sample", index=7, phase="after", signal="audit_data",
+                                      inputs=rows[6]["inputs"], actual=actual, expected=actual ^ (1 << 511))
+            and diag["secondary"]["file"] == bad and diag["secondary"]["line"] == 7, diag)
+    return dict(engine=engine, widths=[129, 512], samples_per_width=len(rows),
+                fault_bit=511, first_error=7, recovered=repaired["plan_reused"])
 
 
 def check_history(root, compiler, *, trace=None):
@@ -124,6 +166,10 @@ def examples():
         for name in (f"{top}.xdl", f"{stem}.jsonl"):
             path = f"examples/std/{name}"
             files[path] = Path(SHIPPED.get(path, path)).read_bytes()
+    rows = wide_jobs(files["examples/std/dispatch.jsonl"], 512)
+    files["examples/std/dispatch512.jsonl"] = lines(rows)
+    rows[6]["expect"]["audit_data"] ^= 1 << 511
+    files["examples/std/dispatch512_fault.jsonl"] = lines(rows)
     return files
 
 
@@ -154,7 +200,8 @@ def exercise(root, compiler, *, static_orc=False, trace=None):
         with TemporaryDirectory() as tmp:
             orc["history"] = check_history(Path(tmp), compiler, trace=trace)
     require(used == MEMBERS, f"unexpected or missing public modules: {used ^ MEMBERS}")
-    result = dict(modules=sorted(used), designs=report)
+    result = dict(modules=sorted(used), designs=report,
+                  wide_dispatch=check_wide(root, run, "orc" if static_orc else "interpreter"))
     if static_orc:
         result["static_orc"] = orc
     return result

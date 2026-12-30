@@ -252,5 +252,16 @@
         "v"
       ]
     }
+  },
+  "wide_dispatch": {
+    "engine": "interpreter",
+    "widths": [
+      129,
+      512
+    ],
+    "samples_per_width": 9,
+    "fault_bit": 511,
+    "first_error": 7,
+    "recovered": true
   }
 }

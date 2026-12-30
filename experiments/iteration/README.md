@@ -30,6 +30,8 @@ cmp experiments/iteration/standalone.json target/iteration/standalone.json
 
 [隔离测试](standalone.py)在 Linux x86-64 使用 bubblewrap。只挂载实际可执行文件、动态加载器和三份系统库、明确传入的标准库及十个调用工程和向量。命名空间没有 Python、源码仓库、网络或外部 EDA。每个工程均先验证缺根拒绝，再核对导入、实例、引脚、源码映射、CLI 和连续两次会话回放。主机侧用 Yosys、Icarus 和 vvp 对隔离环境实际生成的四份文件分别做综合前后回放。[逐项记录](standalone.json)中按完整库键和模块名核对 32 项公开调用，区分 `std.queues.fifo` 和 `std.stream.fifo` 等同名组件。私有叶只核对实例，不计入公开组件。验收[本机开发包](../stage136delivery/README.md)时，同一入口使用解包后的程序、示例和标准库。
 
+补测同一 `dispatch` 工程的两种宽载荷，结果单列在 `wide_dispatch`。保持原九拍握手和停顿时序不变，分别为两个命令设置不同的高位操作码。129 位从标准输入逐拍送入，512 位从包内向量读取。512 位的 V1 会话先重放成功，再把第 7 拍沿后 `audit_data` 预期的第 511 位翻转；必须只交付前 6 拍、准确报告预期和实际值，修正后复用计划从初态完整重放。这两档比较仿真，四种输出的 214 个观察时刻仍按原配置统计。
+
 ### 静态 ORC 单文件验收
 
 在上述主机依赖之外需要 `readelf`。将 `jit` 指向[静态构建](../../docs/stage-7d3.md#静态单文件构建)的实际可执行文件：
@@ -39,7 +41,7 @@ jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
 python3 -m experiments.iteration.standalone "$jit" --static-orc
 ```
 
-此入口先拒绝带有 ELF 解释器或 `NEEDED` 项的文件，再用只读挂载的程序和工程输入执行同一套检查。隔离环境不挂载任何系统库。结果增加 `static_orc`，逐项检查显式 ORC 的引擎和轨迹：九个工程共 87 拍，含 RAM 的 `conveyor` 和 `alert_log` 也须给出正确输出；`transport` 另查 58 个双钟事件。`dispatch` 扩至 129 位须报 `E_TARGET`，恢复默认位宽后完成 9 拍。
+此入口先拒绝带有 ELF 解释器或 `NEEDED` 项的文件，再用只读挂载的程序和工程输入执行同一套检查。隔离环境不挂载任何系统库。结果增加 `static_orc`，逐项检查显式 ORC 的引擎和轨迹：九个工程共 87 拍，含 RAM 的 `conveyor` 和 `alert_log` 也须给出正确输出；`transport` 另查 58 个双钟事件。另用同一静态程序显式选择 ORC 完成上述 129 位和 512 位的派发及故障恢复；要重放 129 位报 `E_TARGET` 的旧结果，使用 `75f7ce8e` 的程序和检查器。
 
 [千实例历史窗](../stage111/cases.py)另在一个隔离的 V1 进程中执行。首次两拍编译，随后 16,384 拍复用计划，与独立队列模型逐拍比对。故意改错第 1,025 拍沿前的预期值，并追加坏行；必须保留 1,024 拍正确前缀，定位第一个错误及源码位置。最后再次执行两拍，核对从初态重放、计划仍然命中。
 

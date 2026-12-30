@@ -9,7 +9,7 @@ from experiments.iteration.standalone import MEMBERS, PUBLIC, RUNTIME, examples,
 from experiments.stage72 import archive, dependencies, digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree
 
-KIT = "xdl-stage142-local-linux-x86_64.tar.gz"
+KIT = "xdl-stage143-local-linux-x86_64.tar.gz"
 
 
 def sources():
