@@ -16,7 +16,7 @@ def check(exe, static, minimal):
         run = isolated_run(work, exe, runtime=() if static else RUNTIME)
         topics = {"syntax", "parameters", "sync", "cat", "bit_at", "ram",
                   "E_SYNTAX", "E_TYPE", "E_NAME", "E_DIV"}
-        optional = {"array_collect", "if", "unpack"}
+        optional = {"array_collect", "if", "unpack", "sar"}
         if minimal:
             for name in optional:
                 run("explain", name, error="E_REQUEST")
@@ -53,10 +53,10 @@ def check(exe, static, minimal):
             run("bad.xdl", error=code)
         searches = {
             "cat": ["concat"], "bit_at": ["bit", "bits", "slice"],
-            "parameters": ["where"], "syntax": ["arithmetic"], "E_TYPE": ["signed", "sint"],
+            "parameters": ["where"], "syntax": ["arithmetic", "+&"], "E_TYPE": ["signed", "sint"],
             "E_NAME": ["reserved", "keyword", "keywords", "low", "high"],
             "ram": ["storage", "read_old", "memory"], "array_collect": ["array", "arrays"],
-            "if": ["generate"], "unpack": ["pack"],
+            "if": ["generate"], "unpack": ["pack", "struct"], "sar": ["invert", "repeat"],
         }
         for name, terms in searches.items():
             for term in terms:
@@ -82,7 +82,30 @@ def check(exe, static, minimal):
         independent += cases("parameters", [({"d": 1}, {"q": 1})], "-P", "W=1")
         independent += cases("syntax", [({"a": 31, "b": 31}, {"sum": 62})], "-P", "W=5")
         independent += cases("E_DIV", [({}, {"bytes": 1})], "-P", "BITS=8")
+        flip = "module flip(in d:uint[4], out q:uint[4]) { drive q = d ^ 15 }"
+        for op in ("~d", "!d"):
+            (work/"flip.xdl").write_text(flip.replace("d ^ 15", op))
+            run("flip.xdl", error="word ^ mask")
+        (work/"flip.xdl").write_text(flip)
+        independent += cases("flip", [({"d": n}, {"q": 15 - n}) for n in range(16)])
         if not minimal:
+            independent += cases("sar", [
+                ({"d": n % 16, "flip": f},
+                 {"half": (n // 2) % 16, "bits_out": (n % 16) ^ (15 * f)})
+                for n in range(-8, 8) for f in (0, 1)
+            ])
+            # Same combinational binding, first beside the process, then inside it.
+            head = "module mixed[ON:bool=true](in c:clock,in r:bit,in d:bit,out q:bit) { "
+            branch = "if ON { let v = d } else { let v = !d } "
+            clock = "sync rising(c) reset high(r) { "
+            end = "drive q = v } }"
+            (work/"mixed.xdl").write_text(head + branch + clock + end)
+            run("mixed.xdl", error="inside sync")
+            (work/"mixed.xdl").write_text(head + clock + branch + end)
+            for mode in (0, 1):
+                independent += cases("mixed", [
+                    ({"r": 1 - d, "d": d}, {"q": d if mode else 1 - d}) for d in (0, 1)
+                ], "-P", "ON=true" if mode else "ON=false")
             layout = (work/"unpack.xdl").read_text()
             (work/"wrong.xdl").write_text(layout.replace("let items = Pair(raw)",
                                                          "let items = unpack(Pair, raw)"))
@@ -147,7 +170,7 @@ def check(exe, static, minimal):
         (work/"sign.xdl").write_text(sign.replace("a < b", "a < as_sint(b)"))
         independent += replay("sign.xdl", (HERE/"sign.jsonl").read_bytes())
         print(json.dumps(dict(topics=len(topics), published=published, independent=independent,
-                              corrections=4, rejected_sources=4 if minimal else 5)))
+                              corrections=5 if minimal else 6, rejected_sources=6 if minimal else 8)))
 
 
 if __name__ == "__main__":

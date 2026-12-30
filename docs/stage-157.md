@@ -22,15 +22,16 @@ JSONL
 
 | 命令 | 要点 |
 | --- | --- |
-| `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位 |
+| `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位。在 shell 中查运算符时要加引号：`xdl explain '+&'` |
 | `xdl explain parameters` | 用 `pos` 指定位宽、`nat` 指定下标、`bool` 选择模式。`-P HIGH=false -P INDEX=2` 读第 2 位，`HIGH=0` 不是布尔值 |
 | `xdl explain sync` | 寄存器先声明，随后可以交错写 `drive`、`let` 和 `next`；[局部值先定义后使用](stage-158-order.md)，同一沿仍同时更新 |
-| `xdl explain if` | 参数条件写 `if MODE == 2`，不用 `generate` 前缀。运行时条件用 `?:`；两个无硬件类型的常量不能直接作硬件比较 |
+| `xdl explain if` | 参数条件写 `if MODE == 2`，不用 `generate` 前缀；带时钟的模块把静态绑定写进 `sync`，不能另起并列的组合主体。运行时条件用 `?:`；两个无硬件类型的常量不能直接作硬件比较 |
 | `xdl explain cat` | 拼接。高三位为 5、低两位为 2，输出为 22 |
 | `xdl explain bit_at` | 整数的第 i 位写 `bit_at(word, i)`，不是 `word[i]`。查 `bit`、`bits`、`slice` 也能看到静态切片 |
+| `xdl explain sar` | 补码算术右移与按位取反，也可查 `invert` 或 `repeat`。四位的 −3 右移一位得到 −2。取反用与字同型的全一掩码异或；`!` 只反转一位硬件信号，不用 `~` |
 | `xdl explain ram` | 查 `storage`、`memory`、`read_old` 可看到同址读写的结果。同步复位清读口并阻止写入，[保留存储内容](storage.md#rust-存储与镜像) |
 | `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
-| `xdl explain unpack` | 查 `pack` 也可。用 `unpack(Header, raw)` 解记录，用 `Pair(raw)` 构造数组；`pack(value)` 把两者还原为位串 |
+| `xdl explain unpack` | 查 `pack` 或 `struct` 也可。用 `unpack(Header, raw)` 解记录，用 `Pair(raw)` 构造数组；`pack(value)` 把两者还原为位串 |
 | `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
 | `xdl explain E_TYPE` | 区分位宽和有符号性。查 `sint` 或 `signed` 也能找到同一份四位补码比较电路 |
 | `xdl explain E_NAME` | `low` 和 `high` 是保留字。例子改用 `lo`、`hi` 互换一个字节的两个半字节。也可以查 `reserved`、`keyword`、`keywords`、`low` 或 `high` |
@@ -40,6 +41,6 @@ JSONL
 
 [记录与数组对照](../src/commands/explain/layout.xdl)把四位的 13（二进制 1101）分成两个两位值。记录首字段在高位，值为 3；数组第 0 项在低位，值为 1。两种值打包后都等于 13。不能用 `unpack` 把数组当成记录。
 
-[主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。静态分支需要 `static-generate`，按坐标收集及记录与数组对照另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
+[主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。[移位与掩码](../src/commands/explain/shift_word.xdl)需要 `word-ops`。静态分支需要 `static-generate`，按坐标收集及记录与数组对照另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
 
 [复测方法、历史诊断和漏查词](../experiments/stage157/README.md) · [完整语法](syntax.md) · [为什么要验证示例](ai-edit-efficiency.md#首稿为什么失败)
