@@ -479,14 +479,14 @@ impl Builder {
             Ok(layout)
         })?;
         let mut actuals = Vec::with_capacity(args.len());
-        for (_i, (expr, formal)) in args.iter().zip(&body.signals).enumerate() {
+        for (expr, formal) in args.iter().zip(&body.signals) {
             #[cfg(feature = "named-data")]
             if let Some(layout) = body.layouts.get(&formal.name) {
                 let actual = body
                     .parameters
                     .get(&layout.name)
                     .map_or(layout, |(slot, _)| &types[*slot]);
-                let id = match (checked.remove(&_i), &actual.body) {
+                let id = match (checked.remove(&actuals.len()), &actual.body) {
                     (Some(value), LayoutBody::Word(ty)) => self.fit(value, *ty, expr.at)?,
                     (Some(expr::Value::Packed(id, l)), _) if l == *actual => id,
                     (Some(_), _) => {
@@ -538,7 +538,7 @@ impl Builder {
         // A signed widening sum or comparison may expand into several
         // nodes. Remap IDs rather than assuming a constant index offset.
         let mut nodes = Vec::with_capacity(body.nodes.len());
-        for (_index, node) in body.nodes.iter().enumerate() {
+        for node in &body.nodes {
             let op = match &node.op {
                 Op::Ref(s) => Op::Ref(format!("{prefix}{s}")),
                 Op::Const(n) => Op::Const(n.clone()),
@@ -567,7 +567,7 @@ impl Builder {
             };
             let ty = node.ty;
             #[cfg(feature = "named-data")]
-            let ty = if let Some(slot) = body.slots.get(&_index) {
+            let ty = if let Some(slot) = body.slots.get(&nodes.len()) {
                 let actual = &types[*slot];
                 self.functions.record_type(self.design.nodes.len(), actual);
                 actual.carrier()

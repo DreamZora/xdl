@@ -350,7 +350,7 @@ fn locals(
     let mut constants = BTreeMap::new();
     let mut types = BTreeMap::new();
     let mut functions = BTreeMap::new();
-    let mut generics = BTreeMap::new();
+    let mut hardware_functions = BTreeMap::new();
     let mut parameters = BTreeMap::new();
     let mut interfaces = BTreeMap::new();
     let mut shadows = BTreeSet::new();
@@ -418,11 +418,13 @@ fn locals(
                     scopes.insert(i, Some(i));
                     scopes.insert(end, None);
                     excluded.extend(i + 1..body);
-                } else if word(i + 1) == "[" {
-                    generics.insert(name, i);
+                } else {
+                    hardware_functions.insert(name, i);
                     links.declare(here(i), false)?;
-                    scopes.insert(i, Some(i));
-                    scopes.insert(end, None);
+                    if word(i + 1) == "[" {
+                        scopes.insert(i, Some(i));
+                        scopes.insert(end, None);
+                    }
                 }
             }
             Argument | Let if function.is_some() => {
@@ -450,7 +452,15 @@ fn locals(
         links.declare(here(i), false)?;
     }
     let mut scope = None;
+    let mut arguments = Vec::new();
     for i in info.module + 1..src.words.len() {
+        match word(i) {
+            "(" => arguments.push(word(i - 1)),
+            ")" => {
+                arguments.pop();
+            }
+            _ => (),
+        }
         if let Some(&change) = scopes.get(&i) {
             scope = change;
         }
@@ -469,7 +479,7 @@ fn locals(
         // In pick[T=T], the label belongs to pick. The right T may be a
         // different function's formal, a module parameter or a local type.
         if next == "[" && word(i + 3) == "=" {
-            if let Some(&callee) = generics.get(name) {
+            if let Some(&callee) = hardware_functions.get(name) {
                 links.bind(here(i), here(callee))?;
                 for (label, value) in src.arguments(i) {
                     if let Some(&target) = parameters.get(&(Some(callee), word(label))) {
@@ -486,7 +496,17 @@ fn locals(
         if matches!(prev, "(" | ",") && next == "=" || name == "sint" && next == "[" {
             continue;
         }
-        let owner = if next == "(" && functions.contains_key(name) {
+        // A map/reduce callback is a function reference even for a
+        // singleton array, for which no calls survive in the hardware.
+        let callback = prev == ","
+            && next == ")"
+            && arguments.last().is_some_and(|&callee| {
+                matches!(callee, "array_map" | "array_reduce")
+                    && !hardware_functions.contains_key(callee)
+            });
+        let owner = if (next == "(" || callback) && hardware_functions.contains_key(name) {
+            hardware_functions.get(name)
+        } else if next == "(" && functions.contains_key(name) {
             if matches!(name, "period" | "hz") && prev == "=" && prior == "clock" {
                 continue;
             }
@@ -513,7 +533,7 @@ fn locals(
                 || matches!(next, "(" | ".")
                 || prev == ":"
                 || prev == ">" && before == "-"
-                || matches!(before, "$packed_width" | "unpack") && prev == "(")
+                || matches!(before, "$packed_width" | "unpack" | "array_map") && prev == "(")
         {
             types.get(name)
         } else if arrays.contains_key(name)
