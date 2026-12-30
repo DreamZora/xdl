@@ -14,9 +14,23 @@
 - 硬件减法 `-%` 回绕；`umul` 或 `smul` 作全积，两输入宽度之和是结果宽度。带符号计算见[补码乘法](../assets/signed/lib/local/product.xdl)。硬件字相乘不能直接写常量运算符 `*`。
 - 两个常量没有能推断的硬件宽度。按目标标明 `let delta: uint[W] = en ? 1 : 0`，再用 `count +% delta`。裸常量算术在展开时求值。`$uint_bits(N - 1)` 是表示 0…N−1 所需的宽度，要求 N 为正。
 
+`!` 只接受 `bit`；多位字不用 `~`。给 `uint[W]` 的每一位取反可用同宽异或。算术右移保留原来的符号位。例如 8 位补码 −6（250）右移一位得到 −3（253），把同一输入逐位取反得到 5：
+
+```xdl
+module word_ops[W: pos = 8](in d: uint[W], out inverted: uint[W], out half: sint[W]) {
+    let one: bit = 1
+    drive inverted = d ^ repeat(one, W)
+    drive half = sar(as_sint(d), 1)
+}
+```
+
+补码缩位时，可以先检查被丢弃的高位是否都是保留符号位的扩展。对照全宽上下界比较，按实际输出比较组合单元和路径；两者代价未必相同。
+
 ## 参数、命名与数组
 
 `low` 和 `high` 是复位极性关键字。上下界可取 `lower_limit`、`upper_limit`；`step`、`state`、`send`、`accept` 等改用描述实际动作的名字。报 `E_NAME` 时先区分保留字和未声明的引用。采用建议的新名字时同步改引用；改公开引脚要核对所有调用者。
+
+组合模块可以直接在模块体里写静态 `if`。如果当前模块使用 `sync`，就把这组局部绑定放到所属同步块里；不要在模块级写完组合主体后再另起同步块。
 
 技能首页的 `tag_word` 给 4 位输入 9 加最高位标志，结果为 25；传 `-P MARK=false` 时仍输出 5 位，值为 9。下面的 `pick` 展示怎样约束下标：
 
