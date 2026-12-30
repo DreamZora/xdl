@@ -1,0 +1,175 @@
+{
+  "cues": {
+    "explicit": {
+      "costs": {
+        "gates": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "rtlil": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "sv": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "v": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        }
+      },
+      "faults": {},
+      "observations": 2049,
+      "steps": 1025
+    },
+    "starting_mismatch": {
+      "actual": 1,
+      "code": "E_MISMATCH",
+      "column": 32,
+      "expected": 0,
+      "index": 4,
+      "line": 10,
+      "phase": "after",
+      "signal": "enabled"
+    },
+    "whole": {
+      "costs": {
+        "gates": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "rtlil": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "sv": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        },
+        "v": {
+          "combinational": 8,
+          "depth": 3,
+          "flops": 14
+        }
+      },
+      "faults": {},
+      "observations": 2049,
+      "steps": 1025
+    }
+  },
+  "routes": {
+    "plain": {
+      "costs": {
+        "gates": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        }
+      },
+      "faults": {},
+      "observations": 1281,
+      "steps": 641
+    },
+    "whole": {
+      "costs": {
+        "gates": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "rtlil": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "sv": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        },
+        "v": {
+          "combinational": 13,
+          "depth": 4,
+          "flops": 12
+        }
+      },
+      "faults": {
+        "drop": {
+          "actual": 3,
+          "code": "E_MISMATCH",
+          "column": 26,
+          "expected": 0,
+          "index": 5,
+          "line": 14,
+          "phase": "after",
+          "signal": "a"
+        },
+        "lane": {
+          "actual": 1,
+          "code": "E_MISMATCH",
+          "column": 35,
+          "expected": 0,
+          "index": 2,
+          "line": 16,
+          "phase": "after",
+          "signal": "a_neg"
+        },
+        "nominal": {
+          "code": "E_TYPE",
+          "column": 24,
+          "line": 11
+        },
+        "order": {
+          "actual": 0,
+          "code": "E_MISMATCH",
+          "column": 26,
+          "expected": 1,
+          "index": 82,
+          "line": 15,
+          "phase": "after",
+          "signal": "b"
+        },
+        "pause": {
+          "actual": 3,
+          "code": "E_MISMATCH",
+          "column": 26,
+          "expected": 0,
+          "index": 4,
+          "line": 15,
+          "phase": "after",
+          "signal": "b"
+        },
+        "width": {
+          "code": "E_TYPE",
+          "column": 35,
+          "line": 10
+        }
+      },
+      "observations": 1281,
+      "steps": 641
+    }
+  }
+}
