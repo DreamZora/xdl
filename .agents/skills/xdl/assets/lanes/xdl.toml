@@ -1,0 +1,12 @@
+version = 1
+top = "lanes"
+source = "lanes.xdl"
+tests = { direct = "test.jsonl" }
+
+[[config]]
+name = "direct"
+
+[[config]]
+name = "reversed"
+params = { REVERSE = true }
+tests = { reverse = "reverse.jsonl" }

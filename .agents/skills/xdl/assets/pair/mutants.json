@@ -1,0 +1,8 @@
+{
+  "tests": [{"name": "basic", "sim": "smoke.jsonl"}],
+  "probes": [{"name": "paused", "sim": "test.jsonl"}],
+  "mutants": [
+    {"name": "clear_blocked", "file": "counter.xdl",
+     "changes": [["clear ? START : (take ? count +% 1 : count)", "take ? (clear ? START : count +% 1) : count"]]}
+  ]
+}

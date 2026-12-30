@@ -1,0 +1,3 @@
+{"inputs":{"sample":13,"gain":2},"expect":{"scaled":122}}
+{"inputs":{"sample":8,"gain":4},"expect":{"scaled":32}}
+{"inputs":{"sample":7,"gain":3},"expect":{"scaled":21}}

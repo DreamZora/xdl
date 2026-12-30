@@ -1,0 +1,11 @@
+module counter_pair[W: pos = 4](
+    in clk: clock, in rst: bit, in clear: bit, in take_a: bit, in take_b: bit,
+    out a: uint[W], out b: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = counter[W = W](clk = clk, rst = rst, clear = clear, take = take_a)
+        inst right = counter[W = W, START = 1](clk = clk, rst = rst, clear = clear, take = take_b)
+        drive a = left.q
+        drive b = right.q
+    }
+}

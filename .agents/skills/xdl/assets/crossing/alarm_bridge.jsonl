@@ -1,0 +1,13 @@
+{"inputs":{"sense_clk":0,"panel_clk":1,"rst_n":0,"trip":0},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":0,"panel_clk":1,"rst_n":1,"trip":1},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":1,"trip":1},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":0,"panel_clk":1,"rst_n":1,"trip":1},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":1,"trip":1},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":0,"panel_clk":1,"rst_n":1,"trip":1},"expect":{"alarm":0,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":1,"trip":1},"expect":{"alarm":1,"lamp":0}}
+{"inputs":{"sense_clk":0,"panel_clk":1,"rst_n":1,"trip":0},"expect":{"alarm":1,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":1,"trip":0},"expect":{"alarm":1,"lamp":0}}
+{"inputs":{"sense_clk":0,"panel_clk":0,"rst_n":1,"trip":0},"expect":{"alarm":1,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":1,"rst_n":1,"trip":0},"expect":{"alarm":1,"lamp":0}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":1,"trip":0},"expect":{"alarm":1,"lamp":1}}
+{"inputs":{"sense_clk":1,"panel_clk":0,"rst_n":0,"trip":0},"expect":{"alarm":0,"lamp":0}}

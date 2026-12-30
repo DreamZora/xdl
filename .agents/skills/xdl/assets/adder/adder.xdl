@@ -1,0 +1,9 @@
+module adder[W: pos = 4](in a: uint[W], in b: uint[W],
+                         out sum: uint[W], out carry: bit, out full: uint[W + 1]) {
+    let wide = a +& b
+    let lo = slice(wide, W - 1, 0)
+    let hi = bit_at(wide, W)
+    drive sum = lo
+    drive carry = hi
+    drive full = cat(hi, lo)
+}

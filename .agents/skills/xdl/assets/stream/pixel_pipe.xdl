@@ -1,0 +1,19 @@
+import std.stream
+
+module pixel_pipe[W: pos = 7, N: pos = 2](
+    in clk: clock, in rst: bit,
+    sink src: Flow, source dst: Flow, out line_done: bit
+) {
+    // Bit W marks the final pixel; the low W bits carry its brightness.
+    struct Pixel { last: bit, level: uint[W] }
+    interface Flow { out data: Pixel, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst pipe = stream.pipeline[T = Pixel, N = N](clk = clk, rst = rst, stop = 0)
+        connect src -> pipe.src
+        connect pipe.dst -> dst
+
+        // Sample before each non-reset edge: a stalled last pixel does not count.
+        drive line_done = pipe.dst.valid & dst.ready & pipe.dst.data.last
+    }
+}

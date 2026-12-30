@@ -1,0 +1,5 @@
+{"inputs":{"rst":1,"clear":0,"take_a":1,"take_b":0},"expect":{"a":0,"b":1}}
+{"inputs":{"rst":0,"clear":0,"take_a":1,"take_b":0},"before":{"a":0,"b":1},"expect":{"a":1,"b":1}}
+{"inputs":{"rst":0,"clear":0,"take_a":0,"take_b":1},"expect":{"a":1,"b":2}}
+{"inputs":{"rst":0,"clear":1,"take_a":0,"take_b":1},"before":{"a":1,"b":2},"expect":{"a":0,"b":1}}
+{"inputs":{"rst":0,"clear":0,"take_a":1,"take_b":1},"expect":{"a":1,"b":2}}

@@ -1,0 +1,14 @@
+module blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2,
+             const HALF = CLK_HZ / (2 * BLINK_HZ)](
+    in clk: clock, in rst: bit, out led: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[$uint_bits(HALF - 1)] = 0
+        reg lit: bit = 0
+        // Toggle using an enable on clk; do not create a second clock.
+        let toggle = count == HALF - 1
+        next count = toggle ? 0 : count +% 1
+        next lit = toggle ? !lit : lit
+        drive led = lit
+    }
+}

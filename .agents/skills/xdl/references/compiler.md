@@ -1,0 +1,60 @@
+# 编译、导入和输出
+
+下列示例从技能根目录执行。`x` 是实际使用的 `xdl` 绝对路径，`std` 是配套标准库根目录的绝对路径（含 `catalog.toml` 和 `std/`）。示例工程不依赖本仓库的其他源码。
+
+## 单文件和多文件
+
+```sh
+"$x" assets/adder/adder.xdl -P W=65 --emit signature
+"$x" assets/pair/counter_pair.xdl --lib assets/pair/counter.xdl --sim assets/pair/test.jsonl
+```
+
+从顶层开始，每个普通子模块文件单独传一次 `--lib`。不要把候选和原版同时作为库文件传入。[计数器顶层](../assets/pair/counter_pair.xdl)中 `left` 和 `right` 共用 [counter](../assets/pair/counter.xdl) 的定义，寄存器相互独立。右侧只改 `START`；`counter[W = W, START = 1]` 中左侧是子模块形参，右侧在父模块求值。用 `实例名.输出名` 读取结果。
+
+已有清单时优先沿用清单。下面的 [xdl.toml](../assets/lanes/xdl.toml) 为反序配置替换了测试向量：
+
+```sh
+"$x" project assets/lanes/xdl.toml --inputs
+"$x" project assets/lanes/xdl.toml --matrix
+"$x" project assets/lanes/xdl.toml --config reversed --emit sv
+```
+
+`--matrix` 跑声明的各项配置，根配置不会自动加入。多时钟测试加 `--events`。有锁时用 `--locked` 验锁；锁不匹配先查依赖变更，不要为消除报错直接 `--write-lock`。
+
+## 普通库和标准库
+
+```sh
+"$x" assets/signed/scale.xdl --library-root assets/signed/lib --sim assets/signed/test.jsonl
+"$x" catalog show std.stream.pipeline --type 'T=uint[8]' -P N=2 --std --library-root "$std"
+"$x" assets/stream/pixel_pipe.xdl --library-root "$std" --sim assets/stream/pixel_pipe.jsonl
+```
+
+- [用户库](../assets/signed/lib/local/math.xdl)：`import local.math` 在显式根下对应 `local/math.xdl`，`export product from "product.xdl"` 的路径相对索引。[调用方](../assets/signed/scale.xdl)写 `math.product`。也可直接指定 `--library local.math=assets/signed/lib/local/math.xdl`。缺根报 `E_IMPORT`，不要猜测系统缓存。第一组向量表示四位的 −3 乘三位的 2，七位结果 −6 的无符号位型为 122。
+- [标准库流水](../assets/stream/pixel_pipe.xdl)：先查真实模块签名，再传载荷类型 `T = Pixel`。库只导出模块，不导出共享声明。接口按 `source` 声明，`sink` 反转方向。用 `connect` 连正向数据和反向就绪，放在写口、更新与输出之前。模拟器用扁平引脚名，例如 `src_valid`，按实际签名核对引脚。
+- `--library-root` 是源码库根，`--extension DIR` 是显式器件或原语包，不能互代。普通仿真不需要厂商工具。不要把 XDL 行为模型通过当作器件验证。
+
+## 导出硬件
+
+```sh
+out=$(mktemp -d)
+"$x" assets/blink/blink.xdl --emit v -o "$out/blink.v"
+"$x" assets/blink/blink.xdl --emit sv -o "$out/blink.sv"
+"$x" assets/blink/blink.xdl --emit rtlil -o "$out/blink.il"
+"$x" assets/blink/blink.xdl --emit gates -o "$out/blink.gates.il"
+"$x" assets/blink/blink.xdl --emit netmap
+```
+
+`v` 为 Verilog，`sv` 为 SystemVerilog，`rtlil` 为字级 RTLIL，`gates` 为通用门级 RTLIL；后两者交给 Yosys 时常用 `.il` 后缀。门级直出不代表已做工艺映射。默认 RTL 注释保留来源；用 `--emit ir` 查逻辑，`--emit map` 查双 RTL 对应关系。输出文件与输入分开存放。需要交付 RTL 时，用对应语言模式解析，再用同一组独立预期验行为。
+
+## 反复改参
+
+用同一个进程，一行一份完整的 JSON 请求。切换参数时换用对应的独立预期；单次命令更短时不必开会话。
+
+```sh
+"$x" --session-v1 <<'JSONL'
+{"version":1,"top":"assets/lanes/lanes.xdl","params":{"REVERSE":false},"sim":"assets/lanes/test.jsonl"}
+{"version":1,"top":"assets/lanes/lanes.xdl","params":{"REVERSE":true},"sim":"assets/lanes/reverse.jsonl"}
+JSONL
+```
+
+逐行查 `ok`、`diagnostic`、`rebuilt`、`reused` 和 `trace` 末行。复用编译结果不等于沿用上次仿真状态。用 `"$x" compat describe` 查引擎；只有启用 LLVM ORC 的构建才能显式使用 `--engine orc` 或 JSON 的 `"engine":"orc"`，核对实际返回的引擎。

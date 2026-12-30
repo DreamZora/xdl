@@ -1,0 +1,5 @@
+module product[A: pos = 4, B: pos = 3](
+    in x: sint[A], in y: sint[B], out result: sint[A + B]
+) {
+    drive result = smul(x, y)
+}

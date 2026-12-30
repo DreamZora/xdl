@@ -1,0 +1,6 @@
+import local.math
+
+module scale(in sample: sint[4], in gain: sint[3], out scaled: sint[7]) {
+    inst mul_unit = math.product[A = 4, B = 3](x = sample, y = gain)
+    drive scaled = mul_unit.result
+}

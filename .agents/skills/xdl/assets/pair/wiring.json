@@ -1,0 +1,9 @@
+{
+  "top": "counter_pair",
+  "checks": {
+    "counter_pair.left.take": ["input", 1, "take_a"],
+    "counter_pair.right.take": ["input", 1, "take_b"],
+    "counter_pair.left.clear": ["input", 1, "clear"],
+    "counter_pair.right.clear": ["input", 1, "clear"]
+  }
+}

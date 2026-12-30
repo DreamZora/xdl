@@ -1,0 +1,8 @@
+{"inputs":{"rst":1,"addr":1,"re":0,"we":0,"data":0,"mask":0},"expect":{"q":0}}
+{"inputs":{"rst":0,"addr":1,"re":0,"we":1,"data":171,"mask":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"addr":1,"re":1,"we":1,"data":86,"mask":15},"before":{"q":0},"expect":{"q":171}}
+{"inputs":{"rst":0,"addr":1,"re":1,"we":0,"data":0,"mask":0},"expect":{"q":166}}
+{"inputs":{"rst":0,"addr":1,"re":0,"we":1,"data":49,"mask":240},"expect":{"q":166}}
+{"inputs":{"rst":0,"addr":1,"re":1,"we":0,"data":0,"mask":0},"expect":{"q":54}}
+{"inputs":{"rst":1,"addr":1,"re":1,"we":1,"data":0,"mask":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"addr":1,"re":1,"we":0,"data":0,"mask":0},"expect":{"q":54}}

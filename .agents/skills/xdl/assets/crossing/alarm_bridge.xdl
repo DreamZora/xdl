@@ -1,0 +1,18 @@
+module alarm_bridge(
+    in sense_clk: clock, in panel_clk: clock, in rst_n: reset,
+    in trip: bit @sense, out alarm: bit @sense, out lamp: bit @panel
+) {
+    domain sense = rising(sense_clk) reset async_sync low(rst_n)
+    domain panel = falling(panel_clk) reset async_sync low(rst_n)
+
+    sync sense {
+        // Hold the alarm until reset; the panel may stop clocking.
+        reg latched: bit = 0
+        next latched = latched | trip
+        drive alarm = latched
+    }
+    sync panel {
+        sync_level seen = latched
+        drive lamp = seen
+    }
+}

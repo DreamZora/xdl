@@ -1,0 +1,12 @@
+{
+  "intent": {
+    "kind": "fix", "witness": "paused",
+    "triggers": {"paused": {"inputs": {"clear": 1, "take_a": 0}}}
+  },
+  "tests": [
+    {"name": "basic", "sim": "smoke.jsonl"},
+    {"name": "paused", "sim": "test.jsonl"}
+  ],
+  "wiring": "wiring.json",
+  "limits": {"register_bits": 8}
+}

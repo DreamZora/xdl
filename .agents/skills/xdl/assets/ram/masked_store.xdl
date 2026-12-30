@@ -1,0 +1,13 @@
+module masked_store(
+    in clk: clock, in rst: bit, in addr: uint[2],
+    in re: bit, in we: bit, in data: uint[8], in mask: uint[8],
+    out q: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        ram slots: uint[8] depth 4
+        // Read before merging selected bits; re=0 holds the read register.
+        port prior = read_old(slots, addr, re)
+        write slots(addr, data, we, mask)
+        drive q = prior
+    }
+}

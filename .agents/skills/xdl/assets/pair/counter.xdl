@@ -1,0 +1,10 @@
+module counter[W: pos = 4, START: nat = 0](
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[W] = START
+        // A clear is effective even when counting is paused.
+        next count = clear ? START : (take ? count +% 1 : count)
+        drive q = count
+    }
+}
