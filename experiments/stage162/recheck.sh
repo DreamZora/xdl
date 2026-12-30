@@ -73,6 +73,19 @@ for mode in local shared; do
         .diff.new.outputs.left.latency==1 and .diff.new.outputs.right.latency==1 and
         (.overlays|length)==$count' "$tmp/edit" >/dev/null
 
+    # Review and edit snapshots serve different purposes. Only the complete
+    # draft crosses into the review request; its plan has its own baseline.
+    if [[ $mode == shared ]]; then
+        jq .wiring "$src/shared.json" >"$work/wiring.json"
+        printf '%s\n' '{"tests":[{"name":"lanes","sim":"shared.jsonl"}],"limits":{"register_bits":2},"wiring":"wiring.json"}' >"$work/review.json"
+        req='{"version":1,"top":"/work/xdl.toml","review":{"plan":"review.json","path":"left"}}'
+        pin=$(run --session-v1 <<<"$req" | jq -er '.snapshot')
+        jq -c --arg pin "$pin" --slurpfile draft "$tmp/edit" \
+            '.review.baseline=$pin | .review.full=true | .overlays=$draft[0].overlays' <<<"$req" |
+            run --session-v1 | jq -e '.ok and .review.wiring.checked==2 and
+                .review.selection.scope=="full" and .review.tests.lanes.checked==4' >/dev/null
+    fi
+
     # In one process compare base -> unsaved edit -> discarded edit.
     request "$mode" >"$tmp/candidate"
     {
@@ -125,3 +138,54 @@ jq -cn --arg engine "$engine" --slurpfile draft "$tmp/edit" '
     | ., (. + {sim:"typed/updated.jsonl",overlays:$draft[0].overlays}), .
 ' | observe | jq -es 'length==3 and .[0]==.[2] and .[0]!=.[1]' >/dev/null
 echo "typed: true/3 after false/0, 2 rejected type swaps, four input combinations; $engine"
+
+# A UTF-16 editor opens the same project using only the native LSP.
+export LC_ALL=C
+coproc SERVER { run editor lsp --project xdl.toml; }
+pid=$SERVER_PID
+exec {reader}<&"${SERVER[0]}" {writer}>&"${SERVER[1]}"
+send() {
+    local body=$1
+    printf 'Content-Length: %s\r\n\r\n%s' "${#body}" "$body" >&"$writer"
+}
+receive() {
+    local header line size
+    IFS= read -r -t 15 -u "$reader" header
+    [[ $header == 'Content-Length: '*$'\r' ]]
+    size=${header#*: }
+    IFS= read -r -t 15 -u "$reader" line
+    [[ $line == $'\r' ]]
+    IFS= read -r -t 15 -u "$reader" -N "${size%$'\r'}" packet
+    jq -e "$1" >/dev/null <<<"$packet" || { echo "unexpected reply: $packet" >&2; exit 1; }
+}
+send '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{"workspace":{"workspaceEdit":{"documentChanges":true,"failureHandling":"textOnlyTransactional"}}}}}'
+receive '.result.capabilities.experimental.xdlHardwareDiff.edit=="xdl/hardwareEdit"'
+send '{"jsonrpc":"2.0","method":"initialized","params":{}}'
+for name in panel capture; do
+    send "$(jq -cn --arg uri "file:///work/$name.xdl" --rawfile text "$work/$name.xdl" \
+        '{jsonrpc:"2.0",method:"textDocument/didOpen",params:{textDocument:{$uri,$text,version:1}}}')"
+    receive '.params.diagnostics==[]'
+    if [[ $name == capture ]]; then receive '.params.diagnostics==[]'; fi
+done
+send '{"jsonrpc":"2.0","id":2,"method":"xdl/hardwareBaseline","params":{"textDocument":{"uri":"file:///work/panel.xdl","version":1}}}'
+receive '.id==2 and (.result.versions|length)==2'
+pin=$(jq -er '.result.baseline' <<<"$packet")
+msg=$(jq -cn --arg baseline "$pin" --slurpfile plan "$src/shared.json" \
+    '{jsonrpc:"2.0",id:3,method:"xdl/hardwareEdit",params:{
+        textDocument:{uri:"file:///work/panel.xdl",version:1},$baseline,plan:$plan[0]}}')
+send "$msg"
+receive '.result.wiring.checked==2 and (.result.documentChanges|length)==2 and
+         all(.result.documentChanges[];.textDocument.version==1)'
+send "$(jq -cn --rawfile body "$work/capture.xdl" \
+    '{jsonrpc:"2.0",method:"textDocument/didChange",params:{
+        textDocument:{uri:"file:///work/capture.xdl",version:2},contentChanges:[{text:($body+"// draft\n")}]}}')"
+receive '.params.diagnostics==[]'
+receive '.params.diagnostics==[]'
+send "$msg"
+receive '.error.code==-32801 and (.result==null)'
+send '{"jsonrpc":"2.0","id":4,"method":"shutdown"}'
+receive '.id==4 and .result==null'
+send '{"jsonrpc":"2.0","method":"exit"}'
+wait "$pid"
+original
+echo 'LSP: two versioned documents; changing only the unselected buffer invalidates the whole preview'

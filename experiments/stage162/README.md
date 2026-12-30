@@ -26,3 +26,5 @@ bash experiments/stage162/recheck.sh "$jit" orc
 [脚本](recheck.sh)将返回的 `overlays` 直接用于 V1；宿主再将草稿复制进私有工作区做干净重建，比较两种 RTL、两级 RTLIL 和逐拍轨迹。已采用的草稿使旧请求过期；反向请求应恢复原始版本和全部文件。交换清空线时必须没有部分输出。
 
 [联合配置题](typed/update.json)在输出后例化，先驱动 `span` 再静态选择输入极性。将计数从 0 改为 3、反相从 false 改为 true，并在静态绑定与第二个输出之间引入 `let qualified = sensed & take`。独立穷举两位输入：`direct = sample` 不变，`span = 3`，仅当 `sample=0, en=1` 时 `flagged` 为 1。额外检查 `N_UNVERIFIED_PARAMS`、布尔错传 0 和自然数错传 false，以及撤回后的四种输出。
+
+同一脚本还将共享草稿交给[审阅会话](../../docs/stage-159.md)，使用自己的计划和快照核对两条清空来源、两位状态上限和整条轨迹。随后在隔离环境让 LSP 客户端打开两份源文件；只改叶模块的未保存注释，原来的跨文件编辑请求就应返回 `-32801`，没有 `documentChanges`。
