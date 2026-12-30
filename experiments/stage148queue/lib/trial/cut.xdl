@@ -1,0 +1,31 @@
+// MODE: 1 register valid/data, 2 cut ready, 3 cut both, 4 pure bypass.
+// Cutting ready means a pop from full makes room only on the following edge.
+module cut[T: type, MODE: pos = 3](
+    in clk: clock, in rst: bit, sink src: Link, source dst: Link
+) where MODE <= 4 {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        if MODE == 4 {
+            let ready = dst.ready
+            let valid = src.valid
+            let data = src.valid ? src.data : T.zero
+        } else {
+            if MODE == 3 {
+                inst spill = cut_stage[T = T, MODE = 2](clk = clk, rst = rst,
+                    vi = src.valid, di = src.data, ro = front.ri)
+                inst front = cut_stage[T = T, MODE = 1](clk = clk, rst = rst,
+                    vi = spill.vo, di = spill.dout, ro = dst.ready)
+                let ready = spill.ri
+            } else {
+                inst front = cut_stage[T = T, MODE = MODE](clk = clk, rst = rst,
+                    vi = src.valid, di = src.data, ro = dst.ready)
+                let ready = front.ri
+            }
+            let valid = front.vo
+            let data = front.dout
+        }
+        drive src.ready = ready
+        drive dst.valid = valid
+        drive dst.data = data
+    }
+}

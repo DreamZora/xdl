@@ -1,0 +1,26 @@
+// One slot. Reverse cut captures the bypassed offer only when stalled.
+module cut_stage[T: type, MODE: pos = 1](
+    in clk: clock, in rst: bit, in vi: bit, in di: T, in ro: bit,
+    out ri: bit, out vo: bit, out dout: T
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: T = T.zero
+        if MODE == 2 {
+            let room = !full
+            let load = room & vi & !ro
+            let valid = full | vi
+            let value = full ? held : di
+        } else {
+            let room = !full | ro
+            let load = room & vi
+            let valid = full
+            let value = held
+        }
+        next full = load | (full & !ro)
+        next held = load ? di : held
+        drive ri = room
+        drive vo = valid
+        drive dout = valid ? value : T.zero
+    }
+}
