@@ -1,0 +1,22 @@
+{
+  "v": {
+    "flops": 0,
+    "combinational": 1884,
+    "depth": 34
+  },
+  "sv": {
+    "flops": 0,
+    "combinational": 1884,
+    "depth": 34
+  },
+  "rtlil": {
+    "flops": 0,
+    "combinational": 1806,
+    "depth": 34
+  },
+  "gates": {
+    "flops": 0,
+    "combinational": 1144,
+    "depth": 26
+  }
+}
