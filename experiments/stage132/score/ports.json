@@ -1,0 +1,25 @@
+{
+  "format": "xdl-memory-contract-v1",
+  "top": "score",
+  "banks": [{
+    "path": "score.entries",
+    "depth": 8,
+    "width": 9,
+    "word": {"type": "uint[9]"},
+    "read": {
+      "latency": 1,
+      "mode": "read_disjoint",
+      "control": {
+        "domain": "play", "clock": "play_clk", "edge": "Falling",
+        "reset": "play_n", "active_high": false, "reset_mode": "Sync"
+      }
+    },
+    "write": {
+      "mask_bits": 9,
+      "control": {
+        "domain": "edit", "clock": "edit_clk", "edge": "Rising",
+        "reset": "edit_reset", "active_high": true, "reset_mode": "Sync"
+      }
+    }
+  }]
+}
