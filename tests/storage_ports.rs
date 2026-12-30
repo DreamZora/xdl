@@ -47,11 +47,13 @@ fn rejected_coincident_edges_retry_atomically_with_a_zero_mask() {
     let ram = d.memories.iter().find(|m| m.name == "child.pairs").unwrap();
     assert_eq!(ram.domain, "push");
     assert_eq!(ram.read.domain, "pop");
-    let mut sim = build
-        .simulation_plan()
-        .unwrap()
-        .event_interpreter()
-        .unwrap();
+    let plan = build.simulation_plan().unwrap();
+    retry(plan.event_interpreter().unwrap());
+    #[cfg(feature = "llvm-orc")]
+    retry(plan.orc_events().unwrap());
+}
+
+fn retry(mut sim: xdl::sim::EventInterpreter<'_>) {
     let mut edge = |a: u32, b: u32, x: u32, y: u32, mask: u32| {
         sim.event_bits(&Values::from([
             ("a".into(), a.into()),

@@ -1,5 +1,5 @@
-//! Lower one checked, implicit-edge Program to a batch loop. Only the ABI
-//! buffers use i128. Inside the loop iN arithmetic wraps at the XDL width.
+//! Shared expression lowering and the implicit-edge batch loop.
+//! Arithmetic wraps at the XDL width, independent of the ABI buffers.
 //! All identifiers are local counters; no source names enter the IR.
 use crate::{
     ir::Op,
@@ -7,6 +7,7 @@ use crate::{
 };
 use std::fmt::{self, Write};
 
+pub(super) mod event;
 mod unknown;
 
 #[derive(Clone, Default)]

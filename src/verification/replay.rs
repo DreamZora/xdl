@@ -12,6 +12,7 @@ pub enum Sampling {
     Sim,
     Events,
     Orc,
+    OrcEvents,
 }
 
 struct Instance<'a> {
@@ -149,8 +150,13 @@ impl Build {
                 let mut sim = plan.orc()?;
                 self.run_monitors(mode, rows, monitors, |inputs| sim.step(inputs).map(known))
             }
+            #[cfg(feature = "llvm-orc")]
+            Sampling::OrcEvents => {
+                let mut sim = plan.orc_events()?;
+                self.run_monitors(mode, rows, monitors, |inputs| sim.event_phases(inputs))
+            }
             #[cfg(not(feature = "llvm-orc"))]
-            Sampling::Orc => Err(Error::new(
+            Sampling::Orc | Sampling::OrcEvents => Err(Error::new(
                 plan.design().at,
                 "E_TARGET",
                 "ORC requires a build with --features llvm-orc",
@@ -165,7 +171,7 @@ impl Build {
         mut monitors: Vec<Monitor<'_>>,
         mut step: impl FnMut(&Values) -> Result<(Observed, Observed)>,
     ) -> Result<Value> {
-        let events = mode == Sampling::Events;
+        let events = matches!(mode, Sampling::Events | Sampling::OrcEvents);
         let mut trace = Vec::new();
         for row in rows {
             let inputs = row?;
@@ -228,7 +234,7 @@ impl Build {
             .collect();
         Ok(json!({
             "format":"xdl-verification-result-v1", "top": self.top, "rows": rows, "rules":rules,
-            "engine": if mode == Sampling::Orc { "orc" } else { "interpreter" },
+            "engine": if matches!(mode, Sampling::Orc | Sampling::OrcEvents) { "orc" } else { "interpreter" },
             "mode": if events { "events" } else { "sim" },
             "status":status,"first": first, "replay": replay
         }))

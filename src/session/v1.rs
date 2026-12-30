@@ -384,9 +384,19 @@ impl<'a> Snapshot<'a> {
                 let events = req.events.is_some();
                 let bytes = begin();
                 if req.engine.as_deref() == Some("orc") {
-                    plan_reused = vectors::has_orc(plan);
+                    plan_reused = vectors::has_orc(plan, events);
                     let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
-                    vectors::orc::<true>(plan, events, text.as_bytes(), &mut out, false)?;
+                    if events {
+                        vectors::replay_events::<true>(
+                            plan.design(),
+                            vectors::orc_events(plan)?,
+                            text.as_bytes(),
+                            &mut out,
+                            expectations,
+                        )?;
+                    } else {
+                        vectors::orc::<true>(plan, text.as_bytes(), &mut out, false)?;
+                    }
                 } else {
                     plan_reused = plan.has_program(events);
                     vectors::planned_with_expectations(plan, events, text, bytes, expectations)?;

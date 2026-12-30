@@ -92,7 +92,7 @@ struct Register {
 }
 
 pub struct EventInterpreter<'a> {
-    circuit: Circuit<'a>,
+    pub(super) circuit: Circuit<'a>,
     domains: Vec<&'a Domain>,
     clocks: Vec<Clock>,
     pending: Vec<Clock>,
@@ -195,6 +195,15 @@ impl<'a> EventInterpreter<'a> {
             settled: false,
             domains,
         })
+    }
+
+    /// The engine bound to this run, independent of other modes on the plan.
+    pub fn engine(&self) -> &'static str {
+        #[cfg(feature = "llvm-orc")]
+        if self.circuit.native_events.is_some() {
+            return "orc";
+        }
+        "interpreter"
     }
 
     /// Numeric values and their unknown-bit masks use the same word size.

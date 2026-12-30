@@ -62,6 +62,8 @@ pub struct SimulationPlan {
     events: ProgramCache,
     #[cfg(feature = "llvm-orc")]
     native: OnceLock<Result<orc::Compiled>>,
+    #[cfg(feature = "llvm-orc")]
+    native_events: OnceLock<Result<orc::EventKernel>>,
 }
 
 impl SimulationPlan {
@@ -76,6 +78,8 @@ impl SimulationPlan {
             events: OnceLock::new(),
             #[cfg(feature = "llvm-orc")]
             native: OnceLock::new(),
+            #[cfg(feature = "llvm-orc")]
+            native_events: OnceLock::new(),
         }
     }
 
@@ -120,6 +124,8 @@ struct Circuit<'a> {
     program: Cow<'a, Program>,
     bank: Bank,
     track_bits: bool,
+    #[cfg(feature = "llvm-orc")]
+    native_events: Option<&'a orc::EventKernel>,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
 }
@@ -419,6 +425,8 @@ impl<'a> Circuit<'a> {
             program,
             bank,
             track_bits,
+            #[cfg(feature = "llvm-orc")]
+            native_events: None,
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
         })

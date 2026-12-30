@@ -1,5 +1,7 @@
-//! Optional batched, two-state simulation. A plan owns the executable code,
+//! Native implicit-edge batches and explicit event graphs. A plan owns the code,
 //! each runner owns its register bank, and prepared data borrows the plan.
+mod event;
+pub(super) use event::EventKernel;
 mod lower;
 mod native;
 

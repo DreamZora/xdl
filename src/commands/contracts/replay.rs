@@ -192,10 +192,17 @@ fn events(
     rows: &[Value],
     outputs: &Value,
     both: bool,
+    engine: &str,
 ) -> Result<Vec<Value>, String> {
     let mut sim = build
         .simulation_plan()
-        .and_then(|plan| plan.event_interpreter())
+        .and_then(|plan| {
+            if engine == "orc" {
+                vectors::orc_events(plan)
+            } else {
+                plan.event_interpreter()
+            }
+        })
         .map_err(|e| files.diagnostic(e))?;
     let mut trace = Vec::with_capacity(rows.len());
     for (i, request) in rows.iter().enumerate() {
@@ -240,7 +247,7 @@ fn samples(
     let mut bytes = vec![];
     if engine == "orc" {
         let mut out = vectors::Trace::new(&mut bytes, NonZeroUsize::MIN);
-        vectors::orc::<false>(plan, false, text.as_bytes(), &mut out, false)
+        vectors::orc::<false>(plan, text.as_bytes(), &mut out, false)
     } else {
         vectors::planned_to(plan, false, &text, &mut bytes)
     }
@@ -351,9 +358,6 @@ pub(super) fn execute(opts: Options) -> Result<Value, String> {
     };
     let explicit = mode == "events";
     let engine = opts.engine.as_deref().unwrap_or("interpreter");
-    if explicit && engine == "orc" {
-        return Err("E_TARGET: ORC does not support explicit clock events".into());
-    }
     let binding = monitor::bind(&signature, &spec, explicit)?;
     validate(&rows, &spec, &signature["outputs"], explicit)?;
     let trace = if explicit {
@@ -363,6 +367,7 @@ pub(super) fn execute(opts: Options) -> Result<Value, String> {
             &rows,
             &signature["outputs"],
             spec.observe.is_some(),
+            engine,
         )?
     } else {
         samples(&files, &build, &rows, engine)?

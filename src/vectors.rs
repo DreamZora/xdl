@@ -274,14 +274,18 @@ pub fn select_engine(name: Option<&str>, vectors: bool) -> std::result::Result<b
     }
 }
 
-pub fn has_orc(plan: &SimulationPlan) -> bool {
+pub fn has_orc(plan: &SimulationPlan, events: bool) -> bool {
     #[cfg(feature = "llvm-orc")]
     {
-        plan.has_orc()
+        if events {
+            plan.has_orc_events()
+        } else {
+            plan.has_orc()
+        }
     }
     #[cfg(not(feature = "llvm-orc"))]
     {
-        let _ = plan;
+        let _ = (plan, events);
         false
     }
 }
@@ -289,20 +293,27 @@ pub fn has_orc(plan: &SimulationPlan) -> bool {
 #[cfg(feature = "llvm-orc")]
 mod jit;
 
+pub fn orc_events(plan: &SimulationPlan) -> Result<EventInterpreter<'_>> {
+    #[cfg(feature = "llvm-orc")]
+    {
+        plan.orc_events()
+    }
+    #[cfg(not(feature = "llvm-orc"))]
+    {
+        Err(Error::new(
+            plan.design().at,
+            "E_TARGET",
+            "ORC requires a build with --features llvm-orc",
+        ))
+    }
+}
+
 pub fn orc<const STRUCTURED: bool>(
     plan: &SimulationPlan,
-    events: bool,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
     interactive: bool,
 ) -> Result<()> {
-    if events {
-        return Err(Error::new(
-            plan.design().at,
-            "E_TARGET",
-            "ORC does not support explicit clock events",
-        ));
-    }
     #[cfg(feature = "llvm-orc")]
     {
         jit::run::<STRUCTURED>(plan, reader, out, interactive)
@@ -419,6 +430,7 @@ fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
     kind: &'static str,
+    engine: &'static str,
     mut step: impl FnMut(usize, R, &mut Vec<u8>) -> Result<bool>,
 ) -> Result<()> {
     let stream = Stream::<STRUCTURED> { design, kind };
@@ -434,7 +446,7 @@ fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
         checked += usize::from(compared);
         stream.record(count, &encoded, out)?;
     }
-    stream.finish(count, checked, "interpreter", out)
+    stream.finish(count, checked, engine, out)
 }
 
 /// Start a new replay, sharing only the immutable model. On failure the
@@ -575,6 +587,7 @@ fn replay_samples<const STRUCTURED: bool>(
         reader,
         out,
         "sample",
+        "interpreter",
         |index, mut row: Row, line| {
             row.validate(design, index, |v| sim.validate(v, true))?;
             if matches!(expectations, Expectations::Observe) {
@@ -594,52 +607,49 @@ fn replay_samples<const STRUCTURED: bool>(
     )
 }
 
-pub fn events(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -> Result<()> {
-    replay_events::<false>(
-        design,
-        EventInterpreter::new(design)?,
-        reader,
-        out,
-        Expectations::Check,
-    )
-}
-
 /// Opt-in event observations expose each output's known mask without
 /// changing the existing null-or-integer expectation contract.
 pub fn events_known(
     design: &Design,
+    mut sim: EventInterpreter<'_>,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
 ) -> Result<()> {
-    let mut sim = EventInterpreter::new(design)?;
     let outputs = Outputs::new(sim.outputs());
-    replay::<false, _>(design, reader, out, "event", |index, row: Event, line| {
-        if let Some(Pins(expected)) = &row.expect {
-            sim.validate_expected(expected)?;
-        }
-        let inputs = &row.inputs.0;
-        let bits = sim.event_bits(inputs)?;
-        if let Some(Pins(expected)) = &row.expect {
-            let actual: Vec<_> = outputs
-                .ports
-                .iter()
-                .map(|s| {
-                    let b = &bits[&s.name];
-                    (b.known.count_ones() == s.ty.width() as u64).then(|| b.value.clone())
-                })
+    replay::<false, _>(
+        design,
+        reader,
+        out,
+        "event",
+        sim.engine(),
+        |index, row: Event, line| {
+            if let Some(Pins(expected)) = &row.expect {
+                sim.validate_expected(expected)?;
+            }
+            let inputs = &row.inputs.0;
+            let bits = sim.event_bits(inputs)?;
+            if let Some(Pins(expected)) = &row.expect {
+                let actual: Vec<_> = outputs
+                    .ports
+                    .iter()
+                    .map(|s| {
+                        let b = &bits[&s.name];
+                        (b.known.count_ones() == s.ty.width() as u64).then(|| b.value.clone())
+                    })
+                    .collect();
+                outputs.compare::<false, _>(design, index, None, inputs, &actual, expected)?;
+            }
+            let after: BTreeMap<_, _> = bits
+                .into_iter()
+                .map(|(name, b)| (name, json!({"value":b.value.json(),"known":b.known.json()})))
                 .collect();
-            outputs.compare::<false, _>(design, index, None, inputs, &actual, expected)?;
-        }
-        let after: BTreeMap<_, _> = bits
-            .into_iter()
-            .map(|(name, b)| (name, json!({"value":b.value.json(),"known":b.known.json()})))
-            .collect();
-        encode(line, &json!({"event":index, "after":after}));
-        Ok(row.expect.is_some())
-    })
+            encode(line, &json!({"event":index, "after":after}));
+            Ok(row.expect.is_some())
+        },
+    )
 }
 
-fn replay_events<const STRUCTURED: bool>(
+pub fn replay_events<const STRUCTURED: bool>(
     design: &Design,
     mut sim: EventInterpreter<'_>,
     reader: impl BufRead,
@@ -652,6 +662,7 @@ fn replay_events<const STRUCTURED: bool>(
         reader,
         out,
         "event",
+        sim.engine(),
         |index, mut row: Event, line| {
             if let Some(Pins(expected)) = &row.expect {
                 sim.validate_expected(expected)?;
@@ -693,13 +704,7 @@ pub fn verify(
         kind: if events { "event" } else { "sample" },
     };
     let mode = match (events, orc) {
-        (true, true) => {
-            return Err(Error::new(
-                stream.design.at,
-                "E_TARGET",
-                "ORC does not support explicit clock events",
-            ))
-        }
+        (true, true) => Sampling::OrcEvents,
         (true, false) => Sampling::Events,
         (false, false) => Sampling::Sim,
         (false, true) => Sampling::Orc,
@@ -769,7 +774,14 @@ mod tests {
         let rise = r#"{"inputs":{"clk":1,"a":1,"b":0},"expect":{"a_q":1,"b_q":null}}"#;
         let text = format!("{start}\n{rise}");
         let mut cli = Trace::new(Vec::new(), NonZeroUsize::MAX);
-        events(plan.design(), text.as_bytes(), &mut cli).unwrap();
+        replay_events::<false>(
+            plan.design(),
+            EventInterpreter::new(plan.design()).unwrap(),
+            text.as_bytes(),
+            &mut cli,
+            Expectations::Check,
+        )
+        .unwrap();
         let mut trace = vec![];
         planned(plan, true, &text, &mut trace).unwrap();
         assert_eq!(trace, cli.dest);

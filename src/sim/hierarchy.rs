@@ -78,6 +78,9 @@ impl Build {
         let plan = SimulationPlan::new(design);
         #[cfg(feature = "llvm-orc")]
         if let Some(error) = unsupported {
+            plan.native_events
+                .set(Err(error.clone()))
+                .expect("new simulation plan");
             plan.native.set(Err(error)).expect("new simulation plan");
         }
         Ok(plan)

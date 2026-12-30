@@ -62,11 +62,11 @@ def verify(work, compiler, root, static_orc):
     pick.write_text(good.replace("Grid[ROWS, COLS]", "Grid[COLS, ROWS]"))
     run(*scan, "--emit", "gates", error="E_TYPE")
     pick.write_text(good)
-    if static_orc:
-        run(*scan, "--events", "pixel.jsonl", "--engine", "orc", error="E_TARGET")
-    summary = json.loads(run(*scan, "--events", "pixel.jsonl").splitlines()[-1])
-    require(summary == dict(engine="interpreter", status="ok", checked=19, events=19), summary)
-    print("scan", summary)
+    for engine in (("interpreter", "orc") if static_orc else ("interpreter",)):
+        result = run(*scan, "--events", "pixel.jsonl", "--engine", engine)
+        summary = json.loads(result.splitlines()[-1])
+        require(summary == dict(engine=engine, status="ok", checked=19, events=19), summary)
+        print("scan", summary)
 
 
 if __name__ == "__main__":

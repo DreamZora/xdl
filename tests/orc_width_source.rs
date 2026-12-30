@@ -17,6 +17,15 @@ fn wide_child_keeps_source_and_instance_when_the_plan_is_shared() {
             .unwrap();
         let plan = build.simulation_plan().unwrap();
         let e = plan.orc().unwrap_err();
+        let event_error = plan.orc_events().err().unwrap();
+        assert_eq!(event_error.code, e.code);
+        assert_eq!(event_error.source, e.source);
+        assert_eq!(event_error.at, e.at);
+        assert_eq!(
+            event_error.context.unwrap().instance.as_deref(),
+            Some("Top.c.d")
+        );
+        assert!(!plan.has_orc_events());
         assert_eq!(e.code, "E_TARGET");
         assert_eq!(e.source.as_deref(), Some("leaf.xdl"));
         assert_eq!((e.at.line, e.at.column), (5, 6));
