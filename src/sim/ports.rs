@@ -20,6 +20,39 @@ fn port_error(
     error
 }
 
+pub(super) fn unknown_output(signal: &super::Signal) -> Error {
+    Error::new(
+        signal.at,
+        "E_UNINITIALIZED",
+        format!(
+            "unknown bits on output {}, use --events to observe uninitialized data",
+            signal.name
+        ),
+    )
+}
+
+pub(super) fn unknown_control(m: &crate::ir::Memory, at: crate::Span, role: &str) -> Error {
+    port_error(
+        m,
+        at,
+        "E_UNINITIALIZED",
+        format!("unknown {role} for memory {}", m.name),
+    )
+}
+
+pub(super) fn collision(m: &crate::ir::Memory, address: impl std::fmt::Display) -> Error {
+    port_error(
+        m,
+        m.read.at,
+        "E_RAM_COLLISION",
+        format!(
+            "simultaneous read and write to {} at address {address}",
+            m.name
+        ),
+    )
+    .related(&m.source, m.write.as_ref().expect("write port").at)
+}
+
 impl Circuit<'_> {
     pub(super) fn settle_implicit(&mut self) -> Result<()> {
         if !self.track_bits {
@@ -30,8 +63,7 @@ impl Circuit<'_> {
         with_bank!(&self.bank, state => {
             for &(signal, slot) in &self.outputs {
                 if !state.unknown[slot].is_zero() {
-                    return Err(Error::new(signal.at, "E_UNINITIALIZED",
-                        format!("unknown bits on output {}, use --events to observe uninitialized data", signal.name)));
+                    return Err(unknown_output(signal));
                 }
             }
         });
@@ -129,12 +161,7 @@ impl<T: Word> State<T> {
             let (read, write) = action(i);
             let check = |node: Id, role: &str| {
                 if x(node).is_some_and(|bits| !bits.is_zero()) {
-                    return Err(port_error(
-                        m,
-                        design.nodes[node].at,
-                        "E_UNINITIALIZED",
-                        format!("unknown {role} for memory {}", m.name),
-                    ));
+                    return Err(unknown_control(m, design.nodes[node].at, role));
                 }
                 Ok(())
             };
@@ -158,17 +185,7 @@ impl<T: Word> State<T> {
                     {
                         check(m.read.address, "disjoint read address")?;
                         if v(w.address) == v(m.read.address) {
-                            return Err(port_error(
-                                m,
-                                m.read.at,
-                                "E_RAM_COLLISION",
-                                format!(
-                                    "simultaneous read and write to {} at address {}",
-                                    m.name,
-                                    v(w.address).snapshot()
-                                ),
-                            )
-                            .related(&m.source, w.at));
+                            return Err(collision(m, v(w.address).snapshot()));
                         }
                     }
                 }

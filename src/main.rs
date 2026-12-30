@@ -25,7 +25,7 @@ const USAGE: &str =
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
        xdl FILE [OPTIONS] --sim VECTORS.jsonl [--verify | --probe TOP.PATH] [--engine interpreter|orc] [--batch-size N]
-       xdl FILE [OPTIONS] --events EVENTS.jsonl [--verify | --probe TOP.PATH] [--known-bits] [--batch-size N]
+       xdl FILE [OPTIONS] --events EVENTS.jsonl [--verify | --probe TOP.PATH] [--known-bits] [--engine interpreter|orc] [--batch-size N]
        xdl FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
        xdl --session-v1
        xdl --replay-bundle FILE [--verify-files]
@@ -70,8 +70,8 @@ Legal parameters outside @verified coverage produce N_UNVERIFIED_PARAMS on succe
 Notices go to stderr, or to a nonempty notices array in either session protocol.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
-The default engine is interpreter. orc requires an llvm-orc build and implicit
-two-state samples (up to 128 bits, combinational or one synchronous reset domain).
+The default engine is interpreter. orc requires an llvm-orc build and values up to
+128 bits. Use --events for multiple clocks, asynchronous resets and partial unknowns.
 --batch-size N groups up to N results per write (default 1). A full buffer,
 EOF or a failing input flushes earlier results. Use 1 for request/reply.
 --sim assumes one active edge and allows before. --events requires all clock levels
@@ -425,12 +425,32 @@ impl Files {
             )
         };
         let mut stdout = vectors::Trace::new(io::stdout().lock(), batch);
-        if orc {
+        if orc || events {
             let plan = match &probed {
                 Some(plan) => plan,
                 None => build.simulation_plan().map_err(|e| self.diagnostic(e))?,
             };
-            vectors::orc::<false>(plan, events, reader, &mut stdout, interactive)
+            if events {
+                let sim = if orc {
+                    vectors::orc_events(plan)
+                } else {
+                    plan.event_interpreter()
+                }
+                .map_err(|e| self.diagnostic(e))?;
+                if known_bits {
+                    vectors::events_known(plan.design(), sim, reader, &mut stdout)
+                } else {
+                    vectors::replay_events::<false>(
+                        plan.design(),
+                        sim,
+                        reader,
+                        &mut stdout,
+                        vectors::Expectations::Check,
+                    )
+                }
+            } else {
+                vectors::orc::<false>(plan, reader, &mut stdout, interactive)
+            }
         } else {
             let root = &build.root().design;
             let expanded;
@@ -442,13 +462,7 @@ impl Files {
                 expanded = build.simulation_design().map_err(|e| self.diagnostic(e))?;
                 &expanded
             };
-            if known_bits {
-                vectors::events_known(graph, reader, &mut stdout)
-            } else if events {
-                vectors::events(graph, reader, &mut stdout)
-            } else {
-                vectors::run(graph, reader, &mut stdout)
-            }
+            vectors::run(graph, reader, &mut stdout)
         }
         .map_err(|e| self.diagnostic(e))?;
         Ok(ExitCode::SUCCESS)
@@ -735,8 +749,8 @@ fn run() -> Result<ExitCode, String> {
             "--verify cannot be combined with --probe, --known-bits or --batch-size".into(),
         );
     }
-    if known_bits && (!matches!(&vectors, Some((true, _))) || orc) {
-        return Err("--known-bits requires --events with the interpreter".into());
+    if known_bits && !matches!(&vectors, Some((true, _))) {
+        return Err("--known-bits requires --events".into());
     }
     if batch.is_some() && vectors.is_none() {
         return Err("--batch-size requires --sim or --events".into());

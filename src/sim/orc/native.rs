@@ -108,6 +108,9 @@ impl Kernel {
     /// Provide disjoint, aligned input, output and state buffers laid out for
     /// this exact specialization, sized for count rows and its register bank.
     /// All inputs must be initialized and state must be valid for initialized.
+    /// Event kernels instead bind the three opaque pointers to a read-only
+    /// array of port addresses and disjoint mutable value and unknown planes.
+    /// Both layouts are checked at their respective call sites.
     pub(super) unsafe fn run(
         &self,
         inputs: *const u128,

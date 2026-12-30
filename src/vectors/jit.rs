@@ -55,10 +55,10 @@ pub(super) fn run<const STRUCTURED: bool>(
         }
         // A mismatch in the accepted prefix precedes any later parse error.
         if !batch.is_empty() {
-            let trace = sim
-                .replay(&batch)
+            let (trace, failure) = sim
+                .replay_prefix(&batch)
                 .map_err(|e| stream.fail(count + 1, e, out))?;
-            for (i, row) in rows.drain(..).enumerate() {
+            for (i, row) in rows.drain(..trace.len()).enumerate() {
                 count += 1;
                 let old = trace.before(i).map(|v| {
                     convert(v, &mut before);
@@ -70,6 +70,9 @@ pub(super) fn run<const STRUCTURED: bool>(
                     .map_err(|e| stream.fail(count, e, out))?;
                 checked += usize::from(compared);
                 stream.record(count, &encoded, out)?;
+            }
+            if let Some(e) = failure {
+                return Err(stream.fail(count + 1, stream.at(count + 1, e), out));
             }
         }
         if let Some(e) = pending {

@@ -318,7 +318,7 @@ fn verification_detects_new_hard_links_even_if_file_bytes_are_identical() {
 }
 
 #[test]
-fn two_bindings_and_known_bits_are_opt_in_on_the_event_interpreter() {
+fn two_bindings_and_known_bits_are_opt_in_on_event_engines() {
     let p = Project::new("events");
     let extra = "rom extra: uint[8] depth 2 init DATA
         port data = read_now(words, addr)
@@ -354,11 +354,31 @@ fn two_bindings_and_known_bits_are_opt_in_on_the_event_interpreter() {
         json!({"known":255,"value":0x34 ^ 0xcd})
     );
     assert_eq!(rows[1]["events"], 1);
-    for args in [
-        &[][..],
-        &["--sim", "events"],
-        &["--events", "events", "--engine", "orc"],
-    ] {
+    #[cfg(feature = "llvm-orc")]
+    {
+        let result = p
+            .xdl()
+            .args(LOAD)
+            .args([
+                "--image",
+                "DATA=data.hex",
+                "--events",
+                "events",
+                "--known-bits",
+                "--engine",
+                "orc",
+            ])
+            .output()
+            .unwrap();
+        assert!(result.status.success(), "{result:?}");
+        let orc: Vec<Value> = serde_json::Deserializer::from_slice(&result.stdout)
+            .into_iter::<Value>()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(orc[0], rows[0]);
+        assert_eq!(orc[1]["engine"], "orc");
+    }
+    for args in [&[][..], &["--sim", "events"]] {
         p.rejects(
             &[LOAD, &["--known-bits"], args].concat(),
             "--known-bits requires --events",

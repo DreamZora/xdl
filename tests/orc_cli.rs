@@ -89,9 +89,32 @@ fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
         assert_eq!(reply["diagnostic"]["code"], "E_TARGET", "{reply}");
     };
     reject(
-        &[top, "--events", events],
-        json!({"version":1,"top":top,"events":events,"engine":"orc"}),
+        &["examples/adder/next.xdl", "-P", "W=128", "--events", events],
+        json!({"version":1,"top":"examples/adder/next.xdl","params":{"W":128},"events":events,"engine":"orc"}),
     );
+    let request = json!({"version":1,"top":top,"events":events,"engine":"orc"});
+    #[cfg(not(feature = "llvm-orc"))]
+    reject(&[top, "--events", events], request);
+    #[cfg(feature = "llvm-orc")]
+    {
+        let cli = xdl(&[top, "--events", events, "--engine", "orc"])
+            .output()
+            .unwrap();
+        assert!(cli.status.success(), "{cli:?}");
+        let trace = cli
+            .stdout
+            .lines()
+            .map(|s| serde_json::from_str::<Value>(&s.unwrap()).unwrap())
+            .collect::<Vec<_>>();
+        assert_eq!(
+            trace.last().unwrap(),
+            &json!({"engine":"orc","events":59,"checked":59,"status":"ok"})
+        );
+        for (i, reply) in session(&[&request, &request]).iter().enumerate() {
+            assert_eq!(reply["plan_reused"], i == 1);
+            assert_eq!(reply["trace"], json!(trace));
+        }
+    }
     #[cfg(not(feature = "llvm-orc"))]
     reject(
         DEMO,

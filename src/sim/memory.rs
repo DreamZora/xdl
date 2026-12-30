@@ -16,6 +16,7 @@ pub enum Read {
 
 /// Unknown positions have a canonical zero in `value`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(C)]
 pub struct Bits<T> {
     pub value: T,
     pub known: T,
@@ -153,6 +154,17 @@ impl<T: Word> Memory<T> {
             self.words.get(address)
         } else {
             Some(&self.q)
+        }
+    }
+
+    /// Native settling borrows either the addressed bank or the single
+    /// registered output. Neither may be updated during this observation.
+    #[cfg(feature = "llvm-orc")]
+    pub(super) fn read_slice(&self) -> &[Bits<T>] {
+        if self.mode == Read::Now {
+            &self.words
+        } else {
+            std::slice::from_ref(&self.q)
         }
     }
 

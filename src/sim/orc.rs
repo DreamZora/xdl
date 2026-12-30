@@ -1,5 +1,7 @@
-//! Optional batched, two-state simulation. A plan owns the executable code,
-//! each runner owns its register bank, and prepared data borrows the plan.
+//! Native implicit-edge batches and explicit event graphs. A plan owns the code,
+//! each runner owns its registers and memories, and prepared data borrows the plan.
+mod event;
+pub(super) use event::EventKernel;
 mod lower;
 mod native;
 
@@ -12,7 +14,7 @@ use std::time::Instant;
 pub(super) struct Compiled {
     kernel: native::Kernel,
     lower_ns: u64,
-    registers: usize,
+    layout: lower::Layout,
 }
 
 /// Timings of the original compilation, unchanged on a plan hit.
@@ -25,32 +27,18 @@ pub struct OrcTimings {
 }
 
 pub(super) fn check_width(design: &crate::ir::Design) -> Result<()> {
-    if let Some(memory) = design.memories.first() {
-        let mut error = Error::new(
-            memory.at,
-            "E_TARGET",
-            format!(
-                "LLVM ORC does not support memory {}. Use the interpreter",
-                memory.name
-            ),
-        );
-        error.source = Some(design.source.clone());
-        return Err(error);
-    }
     let types = design
         .signals
         .iter()
-        .map(|s| (s.at, s.ty))
-        .chain(design.nodes.iter().map(|n| (n.at, n.ty)));
-    for (at, ty) in types {
-        if ty.width() > 128 {
+        .map(|s| (s.at, s.ty.width()))
+        .chain(design.nodes.iter().map(|n| (n.at, n.ty.width())))
+        .chain(design.memories.iter().map(|m| (m.width_at, m.width)));
+    for (at, width) in types {
+        if width > 128 {
             let mut error = Error::new(
                 at,
                 "E_TARGET",
-                format!(
-                    "LLVM ORC supports values up to 128 bits, got {} bits",
-                    ty.width()
-                ),
+                format!("LLVM ORC supports values up to 128 bits, got {width} bits"),
             );
             error.source = Some(design.source.clone());
             return Err(error);
@@ -69,14 +57,14 @@ impl SimulationPlan {
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
         let sim = super::Interpreter::create(self.design(), Some(&self.steps), "ORC")?;
         let start = Instant::now();
-        let ir = lower::lower(&sim);
+        let (ir, layout) = lower::lower(&sim);
         let lower_ns = start.elapsed().as_nanos() as u64;
         let kernel = native::compile(&ir)
             .map_err(|message| Error::new(self.design().at, "E_ORC", message))?;
         Ok(Compiled {
             kernel,
             lower_ns,
-            registers: sim.registers.len(),
+            layout,
         })
     }
 
@@ -101,7 +89,7 @@ impl SimulationPlan {
             compiled,
             inputs,
             outputs,
-            state: vec![0; compiled.registers],
+            state: compiled.layout.initial(self.design()),
             initialized: false,
         })
     }
@@ -262,6 +250,15 @@ impl<'a> Orc<'a> {
 
     /// Execute one whole batch. Successful calls continue from the last edge.
     pub fn replay(&mut self, batch: &OrcInputs<'_>) -> Result<OrcTrace> {
+        let (trace, error) = self.replay_prefix(batch)?;
+        error.map_or(Ok(trace), Err)
+    }
+
+    /// Return the successful prefix and first hardware failure, if any.
+    /// The failed sample commits only when the fault is in post-edge
+    /// observation; no later sample executes. This lets streaming callers
+    /// report any earlier expectation mismatch before the hardware failure.
+    pub fn replay_prefix(&mut self, batch: &OrcInputs<'_>) -> Result<(OrcTrace, Option<Error>)> {
         self.check_plan(batch)?;
         self.check_nonempty(batch)?;
         let domain = self.plan.design().domains.values().next();
@@ -284,7 +281,7 @@ impl<'a> Orc<'a> {
         let initial = self.initialized;
         // SAFETY: the borrowed plan owns this kernel and fixes all three strides.
         // Only push constructs input rows, including for zero input ports. The
-        // two output rows per sample and dense register bank are disjoint owned
+        // two output rows per sample and layout-sized state are disjoint owned
         // slices. Zero-width buffers are never accessed by the generated IR.
         unsafe {
             self.compiled.kernel.run(
@@ -296,13 +293,21 @@ impl<'a> Orc<'a> {
             );
         }
         self.initialized = domain.is_some();
-        Ok(OrcTrace {
-            data,
-            width,
-            rows: batch.rows,
-            clocked: self.initialized,
-            initial,
-        })
+        let failure =
+            self.compiled
+                .layout
+                .error(&mut self.state, self.plan.design(), &self.outputs);
+        let rows = failure.as_ref().map_or(batch.rows, |(row, _)| *row);
+        Ok((
+            OrcTrace {
+                data,
+                width,
+                rows,
+                clocked: self.initialized,
+                initial,
+            },
+            failure.map(|(_, e)| e),
+        ))
     }
 
     pub fn step(&mut self, inputs: &Values) -> Result<Sample> {
