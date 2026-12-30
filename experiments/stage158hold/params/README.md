@@ -24,3 +24,20 @@ python3 -B -m experiments.stage158hold.params "$jit" --baseline --engine orc --s
 ```
 
 [旧程序记录](baseline.json)包含七档原工程和八档参考解。每档 193 拍，385 个观察时刻。两种引擎各核对 2,895 拍，均按独立预期逐个输出比较。四种硬件输出在综合前后共 120 次完整回放；默认参考解确实消去所有寄存器。错把参考轨设为差分模式，第 3 拍沿后应为 6、实际 2；把参考轨清空接零，第 11 拍停采时应为 0、实际 19。旧程序拒绝候选首行的 `N: nat`。
+
+## 冻结程序与独立作答
+
+用 `f3853e8d` 的普通和动态 ORC 调试程序核对。两份参考解通过所有独立预期及两份公开激励，未改工程的参考轨在首拍沿后期望 13、实际 0。先派显式组，再派参数组。每份独立作答只读题面、三个 XDL 和两个公开输入，从首次读取前计时；保存后执行默认配置和偏移校准两条命令，公开通过即收卷。[作答记录](answers/attempts.json)的时间单位为纳秒。两组未报告补读，均提交一份首稿；工具输出各为 2,106 B。
+
+从仓库根验证[参数组首稿](answers/typed/draft1.xdl)，两档均应通过 10 拍。命名配置 `bypass`、`corrected` 对应同一组输入，逻辑状态分别为 0、57 位。接入当前开发版时 `x` 为普通程序，`jit` 为启用 ORC 的程序。
+
+```sh
+d=experiments/stage158hold/params
+"$x" "$d/answers/typed/draft1.xdl" --lib "$d/typed/trail.xdl" --lib "$d/tap.xdl" --sim "$d/public0.jsonl"
+"$x" "$d/answers/typed/draft1.xdl" --lib "$d/typed/trail.xdl" --lib "$d/tap.xdl" -P N=3 -P REF_W=7 -P OFFSET=2 -P REF_DELTA=true --sim "$d/public1.jsonl"
+"$x" project "$d/xdl.toml" --matrix
+python3 -B -m experiments.stage158hold.params "$x"
+python3 -B -m experiments.stage158hold.params "$jit" --engine orc --simulation-only
+```
+
+后两条复验七档原工程和八档首稿（含两个公开前缀），另测改 W 时 REF_W 的默认值、非法开关、暂存修改和撤回。按 JSON 实际类型区分 `false` 与 0；在声明了 `nat` 和 `bool` 的版本核对 `parameter_types`。[两份首稿与原工程的结果](candidate.json)按同一配置合列硬件成本；各项与[显式基线](baseline.json)相等。外部硬件回放核对引脚和值，不用综合估算代替实际时序。

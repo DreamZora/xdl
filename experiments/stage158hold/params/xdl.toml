@@ -1,0 +1,14 @@
+version = 1
+top = "scope"
+source = "answers/typed/draft1.xdl"
+libs = ["typed/trail.xdl", "tap.xdl"]
+params = { W = 5, N = 0, DELTA = false, OFFSET = 0, REF_DELTA = false }
+tests = { calibration = "public0.jsonl" }
+
+[[config]]
+name = "bypass"
+
+[[config]]
+name = "corrected"
+params = { N = 3, REF_W = 7, OFFSET = 2, REF_DELTA = true }
+tests = { calibration = "public1.jsonl" }

@@ -53,7 +53,8 @@ def check_errors(run, arm, req, good, source):
         if key == "wrong_mode":
             equal(diag["code"], "E_MISMATCH", key)
             event = diag["event"]
-            equal((event["index"], event["phase"], event["signal"]), (3, "after", "reference"), key)
+            equal((event["index"], event["phase"], event["signal"], event["expected"], event["actual"]),
+                  (3, "after", "reference", 6, 2), key)
         elif key == "missed_clear":
             equal(diag["code"], "E_MISMATCH", key)
             event = diag["event"]
@@ -61,7 +62,10 @@ def check_errors(run, arm, req, good, source):
                   (11, "after", "reference", 0), key)
             equal(event["actual"], 19, key)
         else:
-            require(diag["code"] != "E_MISMATCH" and not wrong.get("trace"), diag)
+            codes = {"switch": "E_CONSTRAINT", "bool_pin": "E_TYPE", "zero_width": "E_RANGE"}
+            equal(diag["code"], codes.get(key, "E_PARAM"), key)
+            equal(diag["primary"]["file"], "trail.xdl" if key.startswith("child_") else "scope.xdl", key)
+            require(not wrong.get("trace"), diag)
             require(not wrong.get("artifacts"), diag)
         report[key] = diag
     return report
@@ -84,6 +88,14 @@ def check_config(run, work, exe, req, result, config, engine, mapped):
         equal({name: p["width"] for name, p in signature[group].items()}, pins, config)
     actual = signature["parameters"]
     equal(actual, req["params"], config)
+    # Python 1 == True, so parameter kinds and JSON value types both matter.
+    for key, value in req["params"].items():
+        equal(type(actual[key]), type(value), key)
+    if "DELTA" in actual:
+        domains = {"W": "pos", "N": "nat", "DELTA": "bool"}
+        if "REF_W" in actual:
+            domains.update(REF_W="pos", OFFSET="nat", REF_DELTA="bool")
+        equal(signature["parameter_types"], domains, config)
     bits = sum(state(*config).values())
     report = dict(config=config, parameters=actual, state_bits=bits,
                   rebuilt=result["rebuilt"], reused=result["reused"])
@@ -127,6 +139,18 @@ def trial(exe, arm, top_file, engine, mapped):
         if configs == BASE:
             report["faults"] = check_errors(run, arm, first, replies[0], source)
         else:
+            # Leaving REF_W out must track the new W, not the original default.
+            default = dict(first, params={"W": 3}, sim="narrow.jsonl")
+            narrow = list(samples(3, 0, False, 3, 0, False))
+            write_rows(work, narrow, default["sim"])
+            bad = {"REF_DELTA": 1} if arm == "typed" else {"REF_TYPE": 3}
+            left, wrong, right = session(run, [default, dict(default, params=bad), default], 1)
+            check_equal(left, right)
+            equal(wrong["diagnostic"]["code"], "E_PARAM" if arm == "typed" else "E_CONSTRAINT", arm)
+            equal(left["artifacts"]["signature"]["parameters"]["REF_W"], 3, arm)
+            ideal = expected(narrow)
+            ideal[-1]["engine"] = engine
+            require(left["trace"] == ideal, arm)
             # Compare the answer as an unsaved draft, then withdraw it and
             # require the exact original observations, paths and outputs.
             (work / "scope.xdl").write_text(reference.read_text())
@@ -156,7 +180,24 @@ if __name__ == "__main__":
         equal(list(map(json.loads, public)), list(samples(*config, public=True)), n)
     data = {}
     for arm in (["explicit"] if args.baseline else ["explicit", "typed"]):
-        cases = {"base": HERE / arm / "scope.xdl", "reference": HERE / "solution" / arm / "scope.xdl"}
+        cases = {"base": HERE / arm / "scope.xdl"}
+        if args.baseline:
+            cases["reference"] = HERE / "solution" / arm / "scope.xdl"
+        else:
+            folder = HERE / "answers" / arm
+            record = json.loads((folder.parent / "attempts.json").read_text())[arm]
+            require(record["start"] < record["saved1"] < record["end1"] < record["start"] + 900_000_000_000,
+                    record)
+            equal(record["exit1"], 0, arm)
+            outputs = [json.loads(line) for line in (folder / "out1").read_text().splitlines()]
+            equal(outputs, [item for cfg in PUBLIC for item in expected(list(samples(*cfg, public=True)))], arm)
+            cases["answer"] = folder / "draft1.xdl"
         data[arm] = {name: trial(args.compiler.resolve(strict=True), arm, path, args.engine,
                                  not args.simulation_only) for name, path in cases.items()}
+    if not args.baseline:
+        for name in ("base", "answer"):
+            pairs = zip(*(data[arm][name]["results"] for arm in ("explicit", "typed")), strict=True)
+            for original, candidate in pairs:
+                for key in ("config", "state_bits", "hardware"):
+                    equal(original.get(key), candidate.get(key), key)
     print(json.dumps(data, indent=2))
