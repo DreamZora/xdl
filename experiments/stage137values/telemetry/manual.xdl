@@ -1,0 +1,25 @@
+module telemetry[W: pos = 5](
+    in clk: clock, in rst: bit, in clear: bit, in capture: bit,
+    in raw: uint[W + 3], in minimum: sint[W],
+    out source_id: uint[2], out reading: sint[W], out alarm: bit,
+    out last_good: sint[W], out previous: sint[W]
+) {
+    struct Sample { sensor: uint[2], value: sint[W], fault: bit }
+    array Pair[2]: sint[W]
+
+    sync rising(clk) reset high(rst) {
+        reg latest: Sample = Sample(sensor = 0, value = 0, fault = 0)
+        reg history: Pair = Pair(0)
+        let item = Sample(sensor = slice(raw, W + 2, W + 1),
+                          value = as_sint(slice(raw, W, 1)), fault = bit_at(raw, 0))
+        let keep = capture & !item.fault
+        let shifted = Pair(cat(history[0], item.value))
+        next latest = clear ? Sample(sensor = 0, value = 0, fault = 0) : (capture ? item : latest)
+        next history = clear ? Pair(0) : (keep ? shifted : history)
+        drive source_id = latest.sensor
+        drive reading = latest.value
+        drive alarm = latest.fault | (latest.value < minimum)
+        drive last_good = history[0]
+        drive previous = history[1]
+    }
+}

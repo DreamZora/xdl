@@ -1,0 +1,31 @@
+module decoder(
+    in clk: clock, in rst: bit, in take: bit, in header_only: bit, in raw: uint[8],
+    out echo: uint[8], out target: uint[2], out operand: uint[4],
+    out legal: bit, out clear_req: bit, out store_req: bit, out trace: uint[4]
+) {
+    enum Operation { idle, zero, store }
+    struct Header { op: Operation, index: uint[2] }
+    struct Item { head: Header, value: uint[4] }
+    array History[2]: uint[2]
+
+    array Slots[1]: Item
+
+    sync rising(clk) reset high(rst) {
+        reg history: History = History(0)
+        reg current: Item = Item(head = Header(op = Operation.idle, index = 0), value = 0)
+        let input_slot = Slots(raw)
+        let cmd = input_slot[0]
+        let patch_slot = Slots(cat(slice(raw, 7, 4), current.value))
+        let patch = patch_slot[0]
+        next history = take ? History(cat(history[0], slice(raw, 7, 6))) : history
+        next current = take ? (header_only ? patch : cmd) : current
+
+        drive trace = pack(history)
+        drive echo = pack(current)
+        drive target = current.head.index
+        drive operand = current.value
+        drive legal = enum_valid(current.head.op)
+        drive clear_req = current.head.op == Operation.zero
+        drive store_req = current.head.op == Operation.store
+    }
+}
