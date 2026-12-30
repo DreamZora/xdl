@@ -1,0 +1,35 @@
+module dispatcher(
+    in clk: clock, in rst: bit, in flush: bit,
+    in issue: bit, in lane: bit, in value: uint[8], in delay: uint[2],
+    in ack: bit, in ticket: uint[8],
+    out ready: bit, out done: bit, out reply: uint[8], out retired: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg used_a: bit = 0
+        reg used_b: bit = 0
+        reg a: uint[8] = 0
+        reg b: uint[8] = 0
+        reg left_a: uint[2] = 0
+        reg left_b: uint[2] = 0
+
+        let take_a = issue & !lane & !used_a
+        let take_b = issue & lane & !used_b
+        let done_a = used_a & (left_a == 0)
+        let done_b = used_b & (left_b == 0)
+        let complete = done_a | done_b
+        let result: uint[8] = done_a ? a : (done_b ? b : 0)
+        let drop = complete & ack & (ticket == result)
+
+        next used_a = !flush & (take_a | (used_a & !(drop & done_a)))
+        next used_b = !flush & (take_b | (used_b & !(drop & !done_a)))
+        next a = take_a ? value : a
+        next b = take_b ? value : b
+        next left_a = take_a ? delay : (left_a == 0 ? 0 : left_a -% 1)
+        next left_b = take_b ? delay : (left_b == 0 ? 0 : left_b -% 1)
+
+        drive ready = lane ? !used_b : !used_a
+        drive done = complete
+        drive reply = result
+        drive retired = drop & !flush
+    }
+}
