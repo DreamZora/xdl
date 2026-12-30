@@ -21,7 +21,8 @@ pub(super) fn run<const STRUCTURED: bool>(
     let mut count = 0;
     let mut checked = 0;
     let mut lines = reader.lines();
-    // At most 1024 rows, with a lower limit for very broad interfaces.
+    // Do not let the decoded input and expectation maps evict each other
+    // before comparison. Limit the packed cells as well as the row count.
     let cells = design
         .signals
         .iter()
@@ -31,9 +32,9 @@ pub(super) fn run<const STRUCTURED: bool>(
     let limit = if interactive {
         1
     } else {
-        (65536 / cells.max(1)).clamp(1, 1024)
+        (1024 / cells.max(1)).clamp(1, 32)
     };
-    let mut rows = Vec::new();
+    let mut rows = Vec::with_capacity(limit);
     loop {
         let mut batch = sim.batch();
         let mut pending = None;
@@ -87,6 +88,12 @@ pub(super) fn run<const STRUCTURED: bool>(
 
 fn convert(input: &[u128], output: &mut [BigUint]) {
     for (dst, &v) in output.iter_mut().zip(input) {
-        *dst = v.into();
+        // Reuse the destination digits across observations.
+        dst.assign_from_slice(&[
+            v as u32,
+            (v >> 32) as u32,
+            (v >> 64) as u32,
+            (v >> 96) as u32,
+        ]);
     }
 }
