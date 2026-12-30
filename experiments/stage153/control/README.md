@@ -11,3 +11,41 @@
 - 正常、非规则和压力配置分别选 3、5、98 个目标。默认结构有 N + 2 个展开子实例（仲裁、首目标包装和 N 个独立计数器）。
 - 改变全部普通计数器的累加方向和仅改变地址 0 的增量来源，均须拒绝原轨迹。错误恢复后所有原观察点必须通过。
 - 只替换首目标，使用不含下级实例的模型，把此处再接到独立 Verilog 实现；其余地址仍用原来的共享定义。令外部实现漏计最高位，独立轨迹必须出现行为反例。
+
+## 复测
+
+从仓库根执行，首条只需开发版程序。矩阵中 `external` 替换的是地址 0 的 **XDL 模型**，其余地址仍调用原来的 `bucket`。独立 Verilog 实现由第二个命令显式选择，不能仅凭矩阵通过认定 IP 行为正确。
+
+```sh
+x=target/release/xdl
+d=experiments/stage153/control
+"$x" project "$d/xdl.toml" --matrix
+"$x" rtl_ip "$d/control.xdl" --lib "$d/grant.xdl" --lib "$d/bucket.xdl" \
+    --lib "$d/ip/head_counter.xdl" -P N=3 --instance control.first \
+    --manifest "$d/ip/ip.toml" --sim "$d/default.jsonl" \
+    --yosys "$(command -v yosys)" --iverilog "$(command -v iverilog)" --vvp "$(command -v vvp)"
+```
+
+[检查器](__main__.py)用 Python 3.10+ 标准库重算全部预期，检查 IR 的每个实例、两处 XDL 注错和撤回。加 `--hardware` 需要 Yosys（含 ABC）、Icarus 和 vvp，另查四种输出、实际 IP、旧锁和恢复。`--scale` 单独复查展开限额；选择含 LLVM 的程序并加 `--jit` 复查 ORC。
+
+```sh
+python3 -m experiments.stage153.control "$x" --hardware --scale
+python3 -m experiments.stage153.control target/static-orc/x86_64-unknown-linux-gnu/release/xdl --jit
+```
+
+## 哪一处修改影响交付
+
+`7580282d` 登记待测事务；`af5622c8` 明确复位时的原始电平与交付条件，固定四组电路。用第 143 阶段的 `3f2e46a8` 直接编译，以解释器及静态 ORC 分别逐拍检查。两个 RTL 先按各自语言独立解析，再与两级 RTLIL 各自执行综合前后回放，共 32 次。下表的逻辑栏为 Yosys 0.52 `synth -flatten -noabc` 的组合单元 / 级数；每档分开计算，不能把共享定义数当实例数。
+
+| 配置 | N | 展开子实例 | 检查拍数 | 应答 / 其中错误 | 触发器位 | 双 RTL 和字级 RTLIL | 门级 RTLIL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| default | 3 | 5 | 94 | 61 / 12 | 13 | 87 / 11 | 75 / 11 |
+| irregular | 5 | 7 | 99 | 65 / 10 | 21 | 137 / 14 | 116 / 13 |
+| stress | 98 | 100 | 285 | 251 / 1 | 393 | 2222 / 108 | 1828 / 107 |
+| external | 3 | 4 | 94 | 61 / 12 | 13 | 91 / 14 | 79 / 13 |
+
+四种配置各有 4 个定义。原首目标是薄包装，再例化共享的 `bucket`；外部模型 [ip/head_counter.xdl](ip/head_counter.xdl) 独立累加，因而层次少一个实例，但组合深度反而增加。压力配置逐个地址串接选择器，逻辑级数随目标数增加；100 个展开实例用于功能与规模复测，不用于承诺器件频率。
+
+- 将所有 [bucket](bucket.xdl) 更新改成减法，第 5 拍沿后 `value` 应为 9，实际为 7；只把首目标的输入改接 `inc_a`，同拍实际为 3。两者均保留 4 拍正确前缀，恢复后各通过 94 拍。
+- [外部计数器](ip/external.v)漏接步长最高位时，原锁拒绝修改。单独测试修改版在第 5 拍沿后读到 1 而非 9，未交付绑定文件。还原后以原锁重放 94 拍，RTL 和综合后均通过。
+- 独立容量探测：N=16,384 时解释器通过 5 拍，覆写和读回最后两个地址，展开 16,386 个子实例。N=16,385 时 `j=16383` 超过 65,536 个静态绑定，报 `E_LIMIT`。此大档没有运行综合或 ORC，不能替代上表四档的完整检查。
