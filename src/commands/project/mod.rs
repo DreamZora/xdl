@@ -3,6 +3,7 @@ mod boundaries;
 mod build;
 mod imports;
 mod manifest;
+mod matrix;
 mod targets;
 
 use manifest::{Closure, Unit, Workspace};
@@ -116,6 +117,8 @@ struct Options {
     locked: bool,
     write_lock: bool,
     cache: Option<PathBuf>,
+    config: Option<String>,
+    matrix: bool,
     events: bool,
     print_notices: bool,
     unit: Option<String>,
@@ -123,9 +126,13 @@ struct Options {
 }
 
 const HELP: &str = "Usage: xdl project MANIFEST [--extension DIR]... [--locked | --write-lock]
-                     [--unit NAME] [--cache DIR] [--events] [--emit ir|signature|sv|v|timing]
+                     [--unit NAME | --config NAME] [--cache DIR] [--events]
+                     [--emit ir|signature|sv|v|timing|rtlil|gates]
+       xdl project MANIFEST --matrix [--cache DIR] [--events] [--locked] [--extension DIR]...
        xdl project MANIFEST --inputs [--locked] [--extension DIR]...
 Inspect local inputs or build packages and replay all declared tests.
+--matrix compares each [[config]] to the first after checking the selected tests.
+--config selects one named configuration (also available with --inputs).
 A dependency or existing lock requires a matching lock. --write-lock replaces
 it only after a full successful build. --cache selects a trusted local directory.
 --events supplies explicit clock levels for every test in this build.";
@@ -143,6 +150,8 @@ impl Options {
             };
             match arg.as_str() {
                 "--inputs" => opts.inputs = true,
+                "--matrix" if !opts.matrix => opts.matrix = true,
+                "--config" if opts.config.is_none() => opts.config = Some(take()?),
                 "--extension" => opts.extensions.push(take()?.into()),
                 "--cache" if opts.cache.is_none() => opts.cache = Some(take()?.into()),
                 "--unit" if opts.unit.is_none() => opts.unit = Some(take()?),
@@ -151,7 +160,9 @@ impl Options {
                 "--write-lock" => opts.write_lock = true,
                 "--emit" if opts.emit.is_none() => {
                     let emit = take()?;
-                    if !EMITS.contains(&emit.as_str()) {
+                    if !EMITS.contains(&emit.as_str())
+                        && !matches!(emit.as_str(), "rtlil" | "gates")
+                    {
                         return Err(Error::new("E_REQUEST", format!("unknown --emit {emit}")));
                     }
                     opts.emit = Some(emit);
@@ -170,7 +181,14 @@ impl Options {
         if opts.manifest.as_os_str().is_empty() {
             return Err(Error::new("E_REQUEST", "expected project manifest"));
         }
-        if opts.write_lock && (opts.locked || opts.unit.is_some()) {
+        if opts.matrix && (opts.config.is_some() || opts.emit.is_some() || opts.inputs)
+            || (opts.config.is_some() || opts.matrix) && opts.unit.is_some()
+        {
+            return Err(Error::new("E_REQUEST","select --matrix, --config NAME or --unit NAME; --emit and --inputs require one selection"));
+        }
+        if opts.write_lock
+            && (opts.locked || opts.unit.is_some() || opts.matrix || opts.config.is_some())
+        {
             return Err(Error::new(
                 "E_LOCK",
                 "--write-lock needs a complete unlocked build",
@@ -185,15 +203,14 @@ impl Options {
         {
             return Err(Error::new(
                 "E_REQUEST",
-                "--inputs only accepts --locked and --extension",
+                "--inputs only accepts --config, --locked and --extension",
             ));
         }
         Ok(opts)
     }
 }
 
-fn execute(opts: Options) -> Result<Value> {
-    let ws = Workspace::resolve(&opts.manifest, &opts.extensions)?;
+fn check_lock(ws: &Workspace, opts: &Options) -> Result<(Value, Value)> {
     let root = ws.root();
     let lockfile = root.manifest.with_extension("lock");
     let check = opts.locked
@@ -209,6 +226,19 @@ fn execute(opts: Options) -> Result<Value> {
     if check {
         manifest::verify(&lockfile, &lock)?;
     }
+    Ok((inputs, lock))
+}
+
+fn execute(opts: Options) -> Result<Value> {
+    let manifest = manifest::Root::read(&opts.manifest)?;
+    if opts.matrix {
+        return matrix::run(&manifest, &opts);
+    }
+    let ws = Workspace::configured(&manifest, &opts.extensions, opts.config.as_deref())?;
+    let (inputs, lock) = check_lock(&ws, &opts)?;
+    let root = ws.root();
+    let lockfile = root.manifest.with_extension("lock");
+    let all = ws.closure(root);
     if opts.inputs {
         return Ok(json!({"status":"not_run","inputs":inputs,"lock":lock,"design":all.design()}));
     }
@@ -222,7 +252,13 @@ fn execute(opts: Options) -> Result<Value> {
             .ok_or_else(|| Error::new("E_PACKAGE", format!("unknown unit {name}")))?,
         None => root,
     };
-    let mut report = build::build(&ws.closure(selected), &opts, &lock)?;
+    let mut batch = build::Session::new()?;
+    let mut report = batch.build(&ws.closure(selected), &opts)?;
+    batch.finish(
+        &opts,
+        opts.write_lock
+            .then_some((lockfile.as_path(), &lock, "E_LOCK")),
+    )?;
     if opts.emit.is_none() {
         report["design"] = ws.closure(selected).design();
         report["inputs"] = inputs;
@@ -248,14 +284,8 @@ pub(crate) fn run(args: impl Iterator<Item = String>) -> std::result::Result<Exi
         return Ok(ExitCode::SUCCESS);
     }
     let reply = Options::parse(args.into_iter())
-        .map_err(|e| e.0.to_string())
-        .and_then(|opts| {
-            if opts.inputs && opts.extensions.is_empty() {
-                inputs(&opts.manifest, opts.locked)
-            } else {
-                execute(opts).map_err(|e| e.0.to_string())
-            }
-        });
+        .and_then(execute)
+        .map_err(|e| e.0.to_string());
     match reply {
         Ok(Value::String(text)) => print!("{text}"),
         Ok(value) => println!("{value:#}"),
