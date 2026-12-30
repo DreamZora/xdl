@@ -1,0 +1,36 @@
+{
+  "explicit": {
+    "start": 1798620172182808822,
+    "saved1": 1798620183885275483,
+    "end1": 1798620183894113530,
+    "exit1": 0,
+    "read": {
+      "TASK.md": 1114,
+      "scope.xdl": 702,
+      "trail.xdl": 755,
+      "tap.xdl": 273,
+      "public0.jsonl": 1687,
+      "public1.jsonl": 1677
+    },
+    "reread": [],
+    "stdout": 2106,
+    "stderr": 0
+  },
+  "typed": {
+    "start": 1798620183551032061,
+    "saved1": 1798620193912701988,
+    "end1": 1798620193921829899,
+    "exit1": 0,
+    "read": {
+      "TASK.md": 1114,
+      "scope.xdl": 646,
+      "trail.xdl": 695,
+      "tap.xdl": 273,
+      "public0.jsonl": 1687,
+      "public1.jsonl": 1677
+    },
+    "reread": [],
+    "stdout": 2106,
+    "stderr": 0
+  }
+}
