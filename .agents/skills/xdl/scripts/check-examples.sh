@@ -1,5 +1,5 @@
 #!/bin/sh
-# Host-side regression for the bundled circuits. No generated inputs or Python.
+# Host-side checks for the bundled circuits and inline examples.
 set -eu
 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
     echo "usage: sh check-examples.sh PATH_TO_XDL STDLIB_ROOT [interpreter|orc]" >&2
@@ -29,6 +29,33 @@ check() {
     fi
     printf '%s: %s\n' "$rows" "$summary"
 }
+
+# Compile what readers see, not a separate copy of each example.
+if [ "$(wc -c < ../SKILL.md)" -gt 2000 ]; then
+    echo "Move detailed XDL guidance to a focused reference (SKILL.md exceeds 2000 bytes)." >&2
+    exit 1
+fi
+inline() {
+    source=$1; name=$2; shift 2
+    sed -n "/^module $name\[/,/^}/p" "$source" > "$tmp/$name.xdl"
+    cat > "$tmp/$name.jsonl"
+    check "$tmp/$name.xdl" --sim "$tmp/$name.jsonl" "$@"
+}
+
+inline ../SKILL.md tag_word <<'JSONL'
+{"inputs":{"d":9},"expect":{"q":25}}
+JSONL
+inline ../SKILL.md tag_word -P MARK=false <<'JSONL'
+{"inputs":{"d":9},"expect":{"q":9}}
+JSONL
+inline ../references/language.md pick -P INDEX=3 <<'JSONL'
+{"inputs":{"data":8},"expect":{"q":1}}
+{"inputs":{"data":128},"expect":{"q":0}}
+JSONL
+inline ../references/language.md word_ops <<'JSONL'
+{"inputs":{"d":250},"expect":{"inverted":5,"half":253}}
+{"inputs":{"d":3},"expect":{"inverted":252,"half":1}}
+JSONL
 
 check adder/adder.xdl --sim adder/test.jsonl
 check blink/blink.xdl --sim blink/eight_hz.jsonl -P CLK_HZ=8
