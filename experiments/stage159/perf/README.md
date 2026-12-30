@@ -20,3 +20,16 @@ python3 -B -m experiments.stage159.perf.cases "$BASE"
 - 建立基线、连续改稿、报错、全量恢复、撤回各 12 轮会话；持续热编辑另测 101 轮，逐轮交替两份表达式不同但行为一致的正确稿。每份报告与同一工作副本的单次命令核对测试、首差、接线、状态、硬件差异及上下文，失败不得省略。
 - 单次 CLI 计启动到收齐输出并退出；V1 单列进程启动、发首条请求至收齐、后续热请求。预备文件与请求编码、宿主判读不计时。峰值另列，避免把 Python 启动器内存算进 CLI。
 - 报告 P50、P95（升序第 ⌈0.95n⌉ 项）。逐轮用 B / √(A×R) 取中位比，另取同版两份 CLI 的 max(A/R, R/A) 中位数为波动倍数。101 轮热编辑必须在两窗都快于两个单次基线，且中位比低于波动倍数的倒数。
+
+## 从仓库根采样
+
+Linux x86-64，Python 3.10+，`/proc`、GNU time、taskset。选两个不同物理核上的逻辑核，避免并发计时；把 `x` 指向支持常驻审阅的优化构建。第一行采样并计算，第二行只复核归档数据。
+
+```sh
+taskset -c 10,12 python3 -B -m experiments.stage159.perf series.csv --run "$x"
+python3 -B -m experiments.stage159.perf experiments/stage159/perf/samples.csv
+```
+
+- `step=base/edit/alternate/fault/repair/undo` 每窗每题 12 轮，每轮一个进程，依次建立原设计上下文、发送两种正确编辑、注错、全量恢复、撤销全部草稿。撤销只查询原上下文，不是再次验证原始行为。
+- `step=hot` 在同一进程中先建立上下文并发送第二种正确编辑，再交替切换两份正确草稿，`phase` 标明具体是哪一份。命令行与 V1 均带基线，原始工程和参考结果各自重新核对。
+- `a/b/r/launch` 单位 ns，`launch` 仅在建基线时记录启动 V1 至返回进程句柄的用时。`peak_*` 单位 KiB，B 为请求结束时读取的累计 VmHWM；A、R 在前三轮针对相同输入另用 GNU time 各测一遍。首笔 V1 请求可能仍包含部分启动开销。
