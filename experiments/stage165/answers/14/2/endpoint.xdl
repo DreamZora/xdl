@@ -1,0 +1,22 @@
+module endpoint[W: pos = 8](
+    in clk: clock, in rst: bit, in pop: bit,
+    in ra: bit, in rb: bit, in rc: bit,
+    in pa: uint[W], in pb: uint[W], in pc: uint[W],
+    out admit: uint[3], out who: uint[3], out word: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = schedule(clk = clk, rst = rst, enable = slot.ready,
+            ra = ra, rb = rb, rc = rc)
+        let pick = arb.pick
+        let payload = bit_at(pick, 0) ? pa : bit_at(pick, 1) ? pb : pc
+        // With live set, the upper two grant bits encode A=0, B=1, C=2.
+        let tag = slice(pick, 2, 1)
+        inst slot = outbox[W = W](clk = clk, rst = rst, pop = pop,
+            push = pick != 0, offer = cat(tag, payload))
+        let saved_tag = slice(slot.parcel, W + 1, W)
+        let origin: uint[3] = saved_tag == 0 ? 1 : saved_tag == 1 ? 2 : 4
+        drive admit = pick
+        drive who = slot.live ? origin : 0
+        drive word = slice(slot.parcel, W - 1, 0)
+    }
+}

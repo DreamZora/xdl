@@ -1,0 +1,12 @@
+module tally[CW: pos = 5](
+    in clk: clock, in rst: bit, in n: bit, in e: bit, in s: bit,
+    out q: uint[CW]
+) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[CW] = 0
+        let one: uint[CW] = 1
+        let pair = (n ? one : 0) +% (e ? one : 0)
+        next count = count +% pair +% (s ? one : 0)
+        drive q = count
+    }
+}

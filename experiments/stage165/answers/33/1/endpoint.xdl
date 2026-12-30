@@ -1,0 +1,20 @@
+module endpoint[W: pos = 8](
+    in clk: clock, in rst: bit, in pop: bit,
+    in ra: bit, in rb: bit, in rc: bit,
+    in pa: uint[W], in pb: uint[W], in pc: uint[W],
+    out admit: uint[3], out who: uint[3], out word: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = schedule(clk = clk, rst = rst, enable = slot.ready,
+            ra = ra, rb = rb, rc = rc)
+        let pick = arb.pick
+        let payload = bit_at(pick, 0) ? pa : bit_at(pick, 1) ? pb : pc
+        let tag: uint[2] = pick == 2 ? 1 : pick == 4 ? 2 : 0
+        inst slot = outbox[W = W](clk = clk, rst = rst, pop = pop,
+            push = pick != 0, offer = concat(tag, payload))
+        drive admit = pick
+        let source: uint[3] = bit_at(slot.parcel, W + 1) ? 4 : bit_at(slot.parcel, W) ? 2 : 1
+        drive who = slot.live ? source : 0
+        drive word = slice(slot.parcel, W - 1, 0)
+    }
+}

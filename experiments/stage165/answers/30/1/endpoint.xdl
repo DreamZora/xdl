@@ -1,0 +1,26 @@
+module endpoint[W: pos = 8, MODE: pos = 1](
+    in clk: clock, in rst: bit, in pop: bit,
+    in ra: bit, in rb: bit, in rc: bit,
+    in pa: uint[W], in pb: uint[W], in pc: uint[W],
+    out admit: uint[3], out who: uint[3], out word: uint[W]
+) where MODE <= 2 {
+    sync rising(clk) reset high(rst) {
+        if MODE == 2 {
+            let flag_a: uint[3] = bit_at(pa, W - 1) ? 1 : 0
+            let flag_b: uint[3] = bit_at(pb, W - 1) ? 2 : 0
+            let flag_c: uint[3] = bit_at(pc, W - 1) ? 4 : 0
+            let flags = flag_a | flag_b | flag_c
+        } else {
+            let flags: uint[3] = 0
+        }
+        inst arb = schedule(clk = clk, rst = rst, enable = slot.ready,
+            ra = ra, rb = rb, rc = rc, urgent = flags)
+        let pick = arb.pick
+        let payload = bit_at(pick, 0) ? pa : bit_at(pick, 1) ? pb : pc
+        inst slot = outbox[W = W](clk = clk, rst = rst, pop = pop,
+            push = pick != 0, sender = pick, data = payload)
+        drive admit = pick
+        drive who = slot.who
+        drive word = slot.word
+    }
+}
