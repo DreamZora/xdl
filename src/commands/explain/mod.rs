@@ -48,6 +48,13 @@ const TOPICS: &[Example] = &[
         source: include_str!("swap.xdl"),
         samples: r#"{"inputs":{"d":6},"expect":{"q":9}}"#,
     },
+    #[cfg(all(feature = "static-generate", feature = "named-data"))]
+    Example {
+        name: "unpack",
+        searches: &["pack"],
+        source: include_str!("layout.xdl"),
+        samples: r#"{"inputs":{"raw":13},"expect":{"first_field":3,"first_item":1,"from_record":13,"from_array":13}}"#,
+    },
     Example {
         name: "cat",
         searches: &["concat"],
