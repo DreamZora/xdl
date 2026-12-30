@@ -29,13 +29,15 @@ python3 -m experiments.stage141ram "$jit" --static-orc
 选一颗空闲逻辑核。Linux 需要能读取子进程的 `/proc` 统计。结果路径须尚不存在。
 
 ```sh
-taskset -c 10 python3 -m experiments.stage141ram.measure "$x" target/ram-windows.json
+taskset -c 10 python3 -m experiments.stage141ram.measure "$x" target/ram-windows.json --baseline "$old"
 ```
 
-同一 release 程序、每轮相同的 4,096 拍、逐字节核对完整响应。两窗各 12 轮，轮换引擎先后，第二窗反转题目顺序。每轮先新启 CLI，再新开 V1 会话，连续发两次相同请求；第二次必须复用计划，状态仍从头开始。各项时间单位纳秒：
+`$old` 与 `$x` 都用动态 ORC release 构建；只测一份时去掉 `--baseline "$old"`。每轮相同的 4,096 拍，逐字节核对完整响应。两窗各 12 轮，轮换引擎与程序先后，第二窗反转题目顺序。每轮先新启 CLI，再新开 V1 会话，连续发两次相同请求；第二次必须复用计划，状态仍从头开始。各项时间单位纳秒：
 
 - `cli.wall` 含启动、仿真、收包和退出；`cli.cpu` 是子进程的用户态和内核态 CPU 时间之和。
 - `launch` 到建立 V1 管道为止。`first.wall` 与 `hot.wall` 从发送请求计到收齐回复，首次含剩余启动和计划构建。两个请求另列首字节、余下回包、子进程 CPU 和调度等待；`peak_kib` 是常驻进程累计峰值。
 - 读文件、解码、执行、检查、编码和传输都在等待时间内；生成测试输入及宿主机对照不计入。不能据此推断纯执行速度或通用的引擎切换阈值。
 
-[原始样本](timings.json)使用 `b9d77807` 的动态 ORC release（Rust 1.99.0、LLVM 21.1.8、CPU 10）。两窗中调色表和采样的 ORC 热请求中位数都高于同程序的解释器，进程 CPU 时间也更长。短小存储电路优先用解释器；是否值得改用 ORC，应连同真实输入、比较和输出一起测。
+[两窗原始样本](timings.json.gz)交错执行 `b9d77807`（`baseline`）和 `62e4a279`（`candidate`）。用 Rust 1.99.0、LLVM 21.1.8、CPU 10。首轮只测旧程序的样本仍可用 `git show fe9602e7:experiments/stage141ram/timings.json` 查阅；跨版本比较只用同窗数据。
+
+候选缩短了两例的 ORC 常驻首次请求等待，降低了常驻峰值。调色表的 ORC 热等待中位数只减少了 0.037 和 0.127 ms；采样的单次 ORC CLI 等待反而增加了 0.115 和 0.270 ms。两窗内，候选两个例子的 ORC 热请求耗时和进程 CPU 时间仍高于同程序的解释器。短小存储电路优先用解释器；是否值得改用 ORC，应连同真实输入、比较和输出一起测。

@@ -1,6 +1,7 @@
 """Interleave checked cold CLI runs with cold and warm V1 requests on one CPU."""
 import argparse
 import json
+from itertools import product
 import os
 from pathlib import Path
 import platform
@@ -66,37 +67,49 @@ def sample(root, exe, engine, jobs):
     return stats
 
 
+def schedule(programs, window):
+    # Rotate independently so each build/engine gets an equal number of first runs.
+    for i in range(ROUNDS):
+        for case in CASES if not window else reversed(CASES):
+            engines = ENGINES if (window + i) % 2 == 0 else reversed(ENGINES)
+            for j, engine in enumerate(engines):
+                builds = programs if (i // 2 + j + window) % 2 == 0 else reversed(programs)
+                for build in builds:
+                    yield i + 1, case, engine, build
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--baseline", type=Path, help="interleave a second ORC build")
     args = parser.parse_args()
-    exe = args.compiler.resolve(strict=True)
+    programs = {"candidate": args.compiler.resolve(strict=True)}
+    if args.baseline:
+        programs["baseline"] = args.baseline.resolve(strict=True)
     cpus = os.sched_getaffinity(0)
     require(len(cpus) == 1, "select one free logical core using taskset -c")
     cpu = next(iter(cpus))
     processor = next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                      if s.startswith("model name"))
     data = dict(cpu=cpu, processor=processor, kernel=platform.release(), python=platform.python_version(),
-                compiler_bytes=exe.stat().st_size, samples=COUNT, rounds=ROUNDS, windows=[])
+                samples=COUNT, rounds=ROUNDS, windows=[],
+                sizes={k: p.stat().st_size for k, p in programs.items()})
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         prepare(root)
         cases = {case: fixtures(root, case) for case in CASES}
         for window in range(2):
             results = []
-            for i in range(ROUNDS):
-                for case in CASES if not window else reversed(CASES):
-                    for engine in ENGINES if (window + i) % 2 == 0 else reversed(ENGINES):
-                        times = sample(root, exe, engine, cases[case])
-                        results.append(dict(case=case, engine=engine, round=i + 1, **times))
+            for i, case, engine, build in schedule(programs, window):
+                times = sample(root, programs[build], engine, cases[case])
+                results.append(dict(case=case, engine=engine, build=build, round=i, **times))
             data["windows"].append(results)
-            for case in CASES:
-                for engine in ENGINES:
-                    series = [r for r in results if r["engine"] == engine and r["case"] == case]
-                    ms = {p: round(median(r[p]["wall"] for r in series) / 1e6, 3)
-                          for p in ("cli", "first", "hot")}
-                    print(window + 1, case, engine, "median ms", ms)
+            for case, engine, build in product(CASES, ENGINES, programs):
+                series = [r for r in results if (r["case"], r["engine"], r["build"]) == (case, engine, build)]
+                ms = {p: round(median(r[p]["wall"] for r in series) / 1e6, 3)
+                      for p in ("cli", "first", "hot")}
+                print(window + 1, case, engine, build, "median ms", ms)
     with args.out.open("x") as stream:
         json.dump(data, stream, indent=2)
         stream.write("\n")
