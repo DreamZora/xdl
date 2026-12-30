@@ -18,7 +18,7 @@ set -- --library-root stdlib --library-root "$old/lib"
 "$x" wiring emit "$d/reply.json" chain "$@" > "$out/reply_path.xdl"
 "$x" wiring check "$d/reply.json" "$out/reply_path.xdl" "$@"
 
-sed 's/inst response = handoff\.mailbox\[W = 33\](/inst response = reply_path(/' \
+sed 's/inst response = handoff\.mailbox\[W = 33\]/inst response = reply_path/' \
     "$old/remote.xdl" > "$out/remote.xdl"
 "$x" regmap experiments/stage123/panel.toml --out "$out/banks"
 set -- "$@" --lib "$out/reply_path.xdl" --lib "$out/remote.xdl" --lib "$out/banks/panel.xdl" \
@@ -27,13 +27,13 @@ set -- "$@" --lib "$out/reply_path.xdl" --lib "$out/remote.xdl" --lib "$out/bank
 "$x" "$out/fabric.xdl" "$@" --events "$old/short.jsonl"
 ```
 
-预期两次检查均为 73 + 34 = 107 位状态。短测共 62 个事件，从首次复位沿开始核对其中 61 个。两侧仍需[协调复位](../../stage167/README.md#逐笔核对)。
+手写和生成版的返回路径均为 73 + 34 = 107 位状态。短测共 62 个事件，从首次复位沿开始核对其中 61 个。两侧仍需[协调复位](../../stage167/README.md#逐笔核对)。
 
 ## 验证长阻塞和组合路径
 
-[独立端口日历](probe.py)先连续送 8 笔，再挡住出口 20 拍。按[预登记合同](plan.md)应在沿 0、7 接受前两笔，沿 20、21 连续交付。把 `MODE` 改为 4 后，互连仍可正确完成原来的读写，但独立探测会在第 16 个事件发现 `src_ready` 没有恢复，第二笔要等到沿 23。接线检查也能将错误定位到 `reply_path.spill.MODE`。
+[独立端口日历](probe.py)固定发送 8 笔，分两次测试：下游始终就绪，或先挡住出口 20 拍。按[预登记合同](plan.md)应在沿 0、7 接受前两笔，沿 20、21 连续交付。把 `MODE` 改为 4 后，互连仍可正确完成原来的读写，但独立探测会在第 16 个事件发现 `src_ready` 没有恢复，第二笔要等到沿 23。接线检查也能将错误定位到 `reply_path.spill.MODE`。
 
-正式工具只需上面一个程序。复验脚本由宿主 Python 3.10+ 编排，使用 Linux bubblewrap、Icarus 12、Yosys 0.52。独立目录只提供单个编译器、显式输入和库。指定 `--jit` 另验静态 ORC，`--simulation-only` 则省略双 RTL、字级及门级 RTLIL 综合前后检查。
+手写和生成版均对照原邮箱的 10 个 RTL 引脚检查顺序、方向与位宽，分别核对[原测试记录](../../stage167/results.json)的全部交易时刻。复验脚本由宿主 Python 3.10+ 编排，使用 Linux bubblewrap、Icarus 12、Yosys 0.52。独立目录只提供单个编译器、显式输入和库。指定 `--jit` 另验静态 ORC，`--simulation-only` 则省略双 RTL、字级及门级 RTLIL 综合前后检查。
 
 ```sh
 python3 -B -m experiments.stage169.response "$x" --jit "$jit"

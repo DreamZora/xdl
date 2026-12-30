@@ -11,10 +11,22 @@ from experiments.stage167 import check, oracle
 from . import probe, variants
 
 
+def check_pin_order(work, box):
+    # Named XDL bindings would miss an accidental change for positional RTL users.
+    for fmt in ("v", "sv"):
+        def pins(module, *args):
+            rtl = call(work, *box, *args, "--emit", fmt, "--no-source-comments")
+            return rtl.split("module " + module + "(", 1)[1].split(");", 1)[0].split()
+
+        old = pins("mailbox", "lib/io/mailbox.xdl", "-P", "W=33")
+        require(old == pins("reply_path", *variants.REPLY), (fmt, "changed reply interface"))
+
+
 def exercise(work, compiler, engine, variant, synth):
     _, *args = variants.prepare(work, compiler, variant)
     box = sandbox(compiler, work)
     cmd = [*box, *args]
+    check_pin_order(work, box)
     resource = json.loads(call(work, *box, "resources", *variants.REPLY))
     bits = resource["estimate"]["state_bits"]
     require(bits == 107, resource["estimate"])
