@@ -1,0 +1,9 @@
+module flag[FLAG: nat = 0](in d: bit, out q: bit) {
+    const fn changed(n: nat) -> bool { return n > 0 }
+    if changed(FLAG) {
+        let picked = !d
+    } else {
+        let picked = d
+    }
+    drive q = picked
+}

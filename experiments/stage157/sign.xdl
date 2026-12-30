@@ -1,0 +1,3 @@
+module sign(in a: sint[4], in b: uint[4], out lt: bit) {
+    drive lt = a < b
+}
