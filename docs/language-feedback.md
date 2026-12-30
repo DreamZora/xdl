@@ -2,6 +2,50 @@
 
 当前进展见[第 143 阶段联验](stage-143.md)和[处理结果](feedback-results.md#第-143-阶段)。保留各项原始反例；现行写法以[语法](syntax.md)和[标准库](../stdlib/README.md)为准。
 
+## F74 独立的数组更新产生整宽中间值
+
+**待第 144 阶段解决。** 每拍对两个宽字做一次保留进位的加法。取数时只覆盖掩码选中的字节，进位独立更新。下例用 `array_set` 逐项传递旧数组；一次用 `array_of` 构造相同结果则要列举每个元素。两种写法在以下电路上都能算对，修改通道数和仿真的成本却不同。
+
+```xdl
+module Trial[N: pos = 64, const W = 8 * N](
+    in clk: clock, in rst: bit, in take: bit,
+    in a: uint[W], in b: uint[W], in mask: uint[N],
+    out q: uint[W], out carry: bit
+) {
+    array Bytes[N]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg held: Bytes = Bytes.zero
+        reg overflow: bit = 0
+        let sum: uint[W + 1] = a +& b
+        let bytes = Bytes(slice(sum, W - 1, 0))
+        let row[0] = held
+        for i in N {
+            let lane[i] = bit_at(mask, i) ? bytes[i] : held[i]
+            let row[i + 1] = array_set(row[i], i, lane[i])
+        }
+        next held = take ? row[N] : held
+        next overflow = take ? bit_at(sum, W) : overflow
+        drive q = pack(held)
+        drive carry = overflow
+    }
+}
+```
+
+**最小反例。** 首拍复位；第 2 拍取数，全部字节使能，输入为零和全一；第 3 拍继续取数，掩码全零，输入为全一和 1。此时 `q` 仍为全一，`carry` 必须从 0 变为 1。若只检查数据或把进位也用字节掩码门控，就会漏掉错误。将 `+&` 换成 `+%` 必须继续在赋值处拒绝少一位的结果。
+
+**第 143 阶段后的公开对照**（仓库 `0c263ad1`，程序 `3f2e46a8`）。[四语言硬件计数](measurements/hdl-review/wide-hardware.csv)覆盖 128、512、520 位，每档 400 拍。512 位时四份实现经 Yosys 0.52 `synth -flatten -noabc` 均为 513 位触发器、4,127 个组合单元。XDL 逐项写法生成 65 条整宽 `row` 线。固定 N=64、改用一次列举 64 项的 `array_of` 后硬件计数不变，SV 从 155 行降到 91 行。
+
+| 400 拍完整等待，毫秒 | 逐项更新 | 一次构造 |
+| --- | ---: | ---: |
+| 解释器，新进程 / 常驻首次 / 热请求 | 14.551 / 13.430 / 11.204 | 9.759 / 8.708 / 6.609 |
+| ORC，新进程 / 常驻首次 / 热请求 | 84.185 / 82.677 / 3.331 | 51.663 / 49.570 / 2.512 |
+
+[两窗逐轮数据](measurements/hdl-review/wide-array.csv)中 `xdl` 为逐项，`parallel` 为列举，时间列为 ns。静态 ORC 程序分别选择两引擎，逻辑核 10、12 各交错 12 轮，每轮新启 CLI 和 V1，核对完整输出与计划复用。表取第一窗中位数，热请求取首次复用的 `hot`。第二窗热请求分别为 11.135→6.558 和 3.311→2.498 ms。这里只比较两种现有写法，不能据此认定编译器优化收益。该题是公开回归，不充当独立保留题。
+
+复建 400 拍输入时，N 取 16、64、65，每档重置 Python `Random(143)`。从 i=0 起，每拍先按 W、W、N 位依次调用 `getrandbits` 取 a、b、mask；i 为 83 的倍数时复位，i 除以 7 余 4 时停采。前四拍覆盖为（全一、1、全选）、（0、全一、全选）、（全一、1、全不选）、（全一、1、仅首尾）。第 5 至 N+4 号样本只选第 i−5 个字节。独立预期先用整数加法求商和余数，再按掩码替换小端字节，检查复位后的沿前、沿后值。此生成方法仅供开发复测。
+
+**决定路径。** 先在硬件 IR 合并可证明独立的更新，原源码应直接受益。再对比普通 XDL、现有生成器和参数化并行构造。若仍需手列元素或人为串起中间数组，才考虑扩展核心。保留单一 `next`；重叠写、依赖上一步结果或对外可观察的中间值不能按独立写消除。
+
 ## F73 不能因为仿真后端而拆分硬件总线
 
 `75f7ce8e` 中，256/512 位端口和 128 位[加法器](../examples/adder/next.xdl)的第 129 位进位都会触发 ORC 的 `E_TARGET`。改为四个独立端口只绕开接口，内部的拼接、全积或存储字仍会超宽。应由后端按展开后的真实位数选择布局，保留相同的信号、逐位未知状态和首错位置。见[处理结果](feedback-results.md#第-143-阶段)。
