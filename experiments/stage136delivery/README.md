@@ -22,7 +22,9 @@ python3 -m experiments.stage136delivery --static-orc \
 
 ## 包内能直接做什么
 
-`kit/` 解自同目录的 `xdl-stage165-local-linux-x86_64.tar.gz`。程序由调用方提供；[试用步骤](START.md)只用包内程序和输入。源码、目录和示例取自本次工作区，不能用程序的版本号推断材料修订。此包只用于本机验收，遵循[私有分发范围](../../RIGHTS.md)。
+`kit/` 解自同目录的 `xdl-stage165-local-linux-x86_64.tar.gz`。程序由调用方提供；[试用步骤](START.md)只用包内程序和输入。请传入同一源码修订构建的程序，不能用版本号推断材料修订。重放许可切换前的包时使用原修订的打包器、程序和输入。
+
+本机验收包随附 [NCRL 1.0 Draft 12](../../LICENSE)、[中文译本](../../LICENSE.zh-CN.md)和[适用范围](../../RIGHTS.md)。打包前检查三份文件的版本标识，解包后核对全文。此包不是完整的发行材料；分发二进制前须另按[许可核对步骤](../../docs/release-checklist.md#当前许可核对)提供对应源码及第三方材料。
 
 - 归档前后核对全部字节和文件名，再核对解包内容及权限。标准库递归收录 54 份 XDL 和 `stdlib/catalog.toml`。包括同名的 `std.queues.fifo` 与 `std.stream.fifo`，不打包试用库或旧工具。
 - 清空环境、断网，不挂载 Python、隐式缓存或源码仓库。默认程序只加系统基础运行库，静态 ORC 不挂系统库。宿主用 `strace` 记录每条隔离命令的启动链，检查只执行 bubblewrap 和解包程序。

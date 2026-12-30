@@ -47,4 +47,6 @@ echo '{"inputs":{"d":4},"expect":{"q":1}}' | ./xdl "$w/pick.xdl" -P HIGH=false -
 
 第一条应通过 9 拍。第二条故意改错第 7 拍沿后 `audit_data` 的最高位：实际为 1，预期为 0。程序输出前 6 拍后报 `E_MISMATCH` 并返回非零状态。换回第一份向量即可恢复。
 
-这是内部本机验证材料，分发范围见包内 `RIGHTS.md`，不能作为正式发行包分发。`dependencies.json` 列出对应工作区的 Rust 目标依赖，不包含 LLVM 或外部 EDA。解包目录外的 `report.json` 标明实际执行程序的摘要与验收结果。
+这是本机验收包。XDL 自有部分采用 NCRL 1.0 Draft 12，正文见包内 `LICENSE`，中文参考译本见 `LICENSE.zh-CN.md`，适用范围见 `RIGHTS.md`。再分发须遵守第 4～6 条；修改版投入生产性使用前须核对第 22 条。无担保与责任条款见第 15～17 条。
+
+`dependencies.json` 列出对应工作区的 Rust 目标依赖，不包含 LLVM 或外部 EDA，不能代替对应源码和第三方声明。解包目录外的 `report.json` 标明实际执行程序的摘要与验收结果。

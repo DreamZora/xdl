@@ -10,6 +10,7 @@ from experiments.stage72 import archive, dependencies, digest, encode, install, 
 from experiments.stage84bom import check_tree
 
 KIT = "xdl-stage165-local-linux-x86_64.tar.gz"
+NOTICES = ("LICENSE", "LICENSE.zh-CN.md", "RIGHTS.md")
 
 
 def sources():
@@ -63,7 +64,10 @@ def launches(path):
 def build(compiler, out, static_orc):
     require(not out.is_relative_to(Path.cwd()), "choose a new output directory outside the repository")
     out.mkdir(parents=True)
-    files = {"xdl": compiler.read_bytes(), "RIGHTS.md": Path("RIGHTS.md").read_bytes(),
+    notices = {name: Path(name).read_bytes() for name in NOTICES}
+    for name, data in notices.items():
+        require(b"LicenseRef-NCRL-1.0-draft.12" in data, f"missing Draft 12 notice: {name}")
+    files = {"xdl": compiler.read_bytes(), **notices,
              "START.md": Path(__file__).with_name("START.md").read_bytes(),
              "dependencies.json": encode(dependencies()), **sources(), **examples()}
     package = out / KIT

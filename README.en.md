@@ -218,4 +218,4 @@ The [XDL library](experiments/hdl_stream/README.md) (std) used one fewer logic c
 
 The example uses the current source tree. [Private release 1.0.1](docs/1.0.1.md) uses the [older syntax](examples/blink/next.xdl) · [Migration guide](docs/stage-103-delivery-upgrade.md)
 
-All rights reserved. Internal use by existing private repository members only. [Terms and third-party notices](RIGHTS.md)
+Development builds: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)

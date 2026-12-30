@@ -218,4 +218,4 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 上例使用目前的原始碼。[私有版 1.0.1](docs/1.0.1.md) 使用[舊語法](examples/blink/next.xdl) · [移轉指南](docs/stage-103-delivery-upgrade.md)
 
-僅限私有儲存庫現有成員內部使用，保留所有權利。[使用範圍與第三方聲明](RIGHTS.md)
+開發版採用 [NCRL 1.0 Draft 12](LICENSE)（原始碼可用） · [中文譯本](LICENSE.zh-CN.md) · [授權範圍](RIGHTS.md) · [修改版與編譯產物](docs/licensing/README.md)
