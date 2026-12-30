@@ -26,7 +26,15 @@ impl Parser<'_> {
             Generate::For(index, count, body(self)?)
         } else {
             let guard = self.expr()?;
-            let boolean = match &guard.kind {
+            let mut condition = &guard;
+            while let ExprKind::Not(inner) = &condition.kind {
+                condition = inner;
+            }
+            let boolean = match &condition.kind {
+                ExprKind::Ref(name) => {
+                    self.bool_params.contains(name.as_str())
+                        || matches!(name.as_str(), "true" | "false")
+                }
                 ExprKind::Binary(op, _, _) => {
                     matches!(op.as_str(), "==" | "!=" | "<" | "<=" | ">" | ">=")
                 }
@@ -40,7 +48,7 @@ impl Parser<'_> {
                 return Err(Error::new(
                     guard.at,
                     "E_CONST",
-                    "static if needs a comparison of natural numbers or a bool const fn call",
+                    "static if needs a comparison, bool parameter or bool const fn call",
                 ));
             }
             let yes = body(self)?;

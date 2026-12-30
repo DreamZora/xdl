@@ -190,18 +190,8 @@ impl Config {
                     .into(),
             );
         }
-        let params: BTreeMap<_, Value> = design
-            .params
-            .into_iter()
-            .map(|(k, v)| {
-                (
-                    k,
-                    Value::Number(v.to_string().parse().expect("unsigned decimal")),
-                )
-            })
-            .collect();
         cfg.request = json!({"version":1,"top":top, "libs":design.libs, "libraries":design.libraries,
-            "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":params,"emit":["ir"]});
+            "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":design.params,"emit":["ir"]});
         if let Some(file) = stimulus {
             cfg.request[if cfg.events { "events" } else { "sim" }] = Value::String(file);
         }

@@ -83,6 +83,12 @@ fn parameters(design: &crate::ir::Design) -> BTreeMap<&str, String> {
         .parameters
         .iter()
         .map(|(k, v)| (k.as_str(), v.to_string()))
+        .chain(
+            design
+                .bool_parameters
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.to_string())),
+        )
         .collect()
 }
 

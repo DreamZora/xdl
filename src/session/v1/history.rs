@@ -59,7 +59,11 @@ impl Revision {
         // Bound manifests and whole texts must agree, not just filenames or
         // specialization tags. Board constraints do not change simulation.
         self.build.top == build.top
-            && self.build.root().design.parameters == build.root().design.parameters
+            && self
+                .build
+                .root()
+                .design
+                .same_parameters(&build.root().design)
             && self.bindings == *bindings
             && self.build.images() == build.images()
             && self.build.source_files().eq(build.source_files())
@@ -92,6 +96,10 @@ impl Revision {
             &old.root().design.parameters,
             &build.root().design.parameters,
         );
+        delta.params.extend(changed(
+            &old.root().design.bool_parameters,
+            &build.root().design.bool_parameters,
+        ));
         delta.bindings = changed(&self.bindings, bindings);
         delta.images = changed(old.images(), build.images());
         delta.top = build.top != old.top;

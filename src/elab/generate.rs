@@ -99,11 +99,15 @@ impl Builder {
             let original = std::mem::take(&mut block.bindings);
             generated
                 .bindings(&original, &mut block.bindings, false)
-                .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+                .map_err(|e| {
+                    self.context(e)
+                        .in_instance(path, &self.design.parameter_values())
+                })?;
         }
-        budget
-            .charge(generated.used, module.name.at)
-            .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+        budget.charge(generated.used, module.name.at).map_err(|e| {
+            self.context(e)
+                .in_instance(path, &self.design.parameter_values())
+        })?;
         Ok(Some(Expanded {
             module: expanded,
             used: generated.used,

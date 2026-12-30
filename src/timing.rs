@@ -107,6 +107,7 @@ impl Frequency {
 pub struct ClockInput<'a> {
     pub module: &'a str,
     pub parameters: &'a BTreeMap<String, BigUint>,
+    pub bool_parameters: &'a BTreeMap<String, bool>,
     pub port: &'a str,
 }
 
@@ -161,6 +162,7 @@ impl<'a> PrimaryClock<'a> {
             target: ClockInput {
                 module: &design.module,
                 parameters: &design.parameters,
+                bool_parameters: &design.bool_parameters,
                 port: &signal.name,
             },
             period,
@@ -227,6 +229,7 @@ mod tests {
             module: "Top".into(),
             at: AT,
             parameters: BTreeMap::from([("W".into(), 8u32.into())]),
+            bool_parameters: BTreeMap::new(),
             latch: None,
             domains: BTreeMap::new(),
             signals: vec![Signal {

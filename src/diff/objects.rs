@@ -223,7 +223,7 @@ fn inspect<'a>(d: &'a Design, exprs: &mut Expressions) -> Objects<'a> {
             Object::new(d, gate.at, json!({"high":gate.high})),
         );
     }
-    for (name, val) in &d.parameters {
+    for (name, val) in &d.parameter_values() {
         result.insert(
             ("parameter", name.clone()),
             Object::new(d, d.at, json!({"value":val.to_string()})),

@@ -125,7 +125,7 @@ fn rejects_invalid_json_and_duplicate_fields_then_accepts_exact_wide_integers() 
         r#"{"version":1,"top":"missing","params":{"W":1,"W":2}}"#,
         r#"{"version":1,"top":"missing","params":{"W":-1}}"#,
         r#"{"version":1,"top":"missing","params":{"W":1.5}}"#,
-        r#"{"version":1,"top":"missing","params":{"W":true}}"#,
+        r#"{"version":1,"top":"missing","params":{"W":[true]}}"#,
         r#"{"version":1,"top":"missing","params":{"W":"8"}}"#,
         r#"{"version":1,"top":"missing","params":{"W":null}}"#,
         r#"{"version":1,"top":"missing","params":null}"#,
@@ -370,4 +370,32 @@ fn history_only_accepts_simulations_and_keeps_clocking_modes_separate() {
     assert_eq!(result[2]["edit"]["mode"], "events");
     assert_eq!(result[3]["edit"]["plan"], "undo");
     assert_eq!(result[1]["trace"], result[3]["trace"]);
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn bool_parameters_participate_in_validation_and_undo() {
+    let request = |flag: Value| {
+        json!({"version":1,"top":"experiments/stage158params/count.xdl",
+            "params":{"INVERT":flag,"N":0},"sim":"experiments/stage158params/d.jsonl",
+            "emit":["signature","netmap"],"edit_history":true})
+        .to_string()
+    };
+    let mut lines = vec![
+        r#"{"version":1,"top":"missing","params":{"W":true}}"#.to_owned(),
+        r#"{"version":1,"top":"examples/adder/next.xdl","params":{"W":true}}"#.to_owned(),
+    ];
+    lines.extend([json!(false), json!(true), json!(1), json!(false)].map(request));
+    let replies = exchange(&lines.iter().map(String::as_str).collect::<Vec<_>>(), 1);
+    assert_eq!(replies[0]["diagnostic"]["code"], "E_IO");
+    assert_eq!(replies[1]["diagnostic"]["code"], "E_PARAM");
+    assert_eq!(replies[1]["diagnostic"]["params"]["W"], true);
+    assert_eq!(replies[2]["trace"][0]["after"]["q"], 17);
+    assert_eq!(replies[3]["trace"][0]["after"]["q"], 238);
+    assert_eq!(replies[3]["edit"]["changes"]["params"], json!(["INVERT"]));
+    assert_eq!(replies[4]["diagnostic"]["code"], "E_PARAM");
+    assert_eq!(replies[4]["diagnostic"]["params"]["INVERT"], 1);
+    assert_eq!(replies[5]["edit"]["plan"], "undo");
+    assert_eq!(replies[5]["artifacts"], replies[2]["artifacts"]);
+    assert_eq!(replies[5]["trace"], replies[2]["trace"]);
 }

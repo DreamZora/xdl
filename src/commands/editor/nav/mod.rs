@@ -4,7 +4,6 @@ mod bindings;
 mod outline;
 
 use super::{offset, range, LIMIT};
-use num_bigint::BigUint;
 pub(super) use outline::symbols;
 use outline::{File, Role};
 use serde_json::{json, Value};
@@ -22,7 +21,7 @@ struct Site {
 #[derive(PartialEq)]
 struct Definition {
     file: usize,
-    params: BTreeMap<String, BigUint>,
+    params: xdl::Parameters,
     instances: Vec<Call>,
 }
 

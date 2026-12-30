@@ -103,10 +103,13 @@ impl Server {
         let build = match self.workspace.check(&group, project) {
             Ok(Some(build)) => {
                 for n in build.notices() {
-                    issues.push((n.source.clone(),json!({"source":"xdl","code":n.code,"severity":3,"message":n.message,
-                        "range":range(group.text(&n.source),n.at),
-                        "data":{"instance":n.instance,"params":crate::vectors::numbers(&n.parameters)}
-                    })));
+                    issues.push((
+                        n.source.clone(),
+                        json!({"source":"xdl","code":n.code,"severity":3,"message":n.message,
+                            "range":range(group.text(&n.source),n.at),
+                            "data":{"instance":n.instance,"params":n.parameters}
+                        }),
+                    ));
                 }
                 Some(build)
             }
@@ -123,7 +126,7 @@ impl Server {
                 let mut diag = json!({"source":"xdl","code":e.code,"severity":1,"message":message,
                     "range":range(group.text(&path),e.at),
                     "data":{"instance":context.instance,
-                            "params":crate::vectors::numbers(context.parameters.as_ref().unwrap_or(&group.params))}
+                            "params":context.parameters.as_ref().unwrap_or(&group.params)}
                 });
                 if let Some((source, at)) = context.secondary {
                     diag["relatedInformation"] = json!([{"location":self.location(&group,&source,at),"message":"Related source"}]);

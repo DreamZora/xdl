@@ -6,7 +6,6 @@ use super::{images, libraries, parameters};
 use crate::{extensions, source_key, vectors, Files};
 pub use bundle::replay;
 pub(crate) use bundle::{digest, reproduce};
-use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -50,7 +49,7 @@ struct Request {
     #[serde(default, deserialize_with = "images::deserialize")]
     images: images::Paths,
     #[serde(default, deserialize_with = "parameters")]
-    params: BTreeMap<String, BigUint>,
+    params: xdl::Parameters,
     #[serde(default)]
     emit: Vec<String>,
     #[serde(default)]
@@ -363,7 +362,7 @@ impl<'a> Snapshot<'a> {
             .iter()
             .map(|(p, t)| (p.as_str(), t.as_str()))
             .collect();
-        project.build_with_libraries_ref(
+        project.build_configured_ref(
             &self.sources,
             &req.top,
             &req.params,
@@ -447,7 +446,7 @@ impl<'a> Snapshot<'a> {
             context.instance.get_or_insert_with(|| build.top.clone());
             context
                 .parameters
-                .get_or_insert_with(|| build.root().design.parameters.clone());
+                .get_or_insert_with(|| build.root().design.parameter_values());
             if let (Some(path), Some(text), Some(index)) = (
                 req.stimulus(),
                 &self.stimulus,
@@ -577,9 +576,7 @@ fn diagnostic(req: &Request, error: Error) -> Value {
     }
     d["instance"] = context.instance.map_or(Value::Null, Value::String);
     d["event"] = context.event.unwrap_or(Value::Null);
-    for (name, value) in context.parameters.as_ref().unwrap_or(&req.params) {
-        d["params"][name] = serde_json::from_str(&value.to_string()).expect("decimal parameter");
-    }
+    d["params"] = json!(context.parameters.as_ref().unwrap_or(&req.params));
     reply
 }
 

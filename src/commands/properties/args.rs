@@ -156,7 +156,9 @@ impl Options {
     }
 }
 
-pub(super) fn parse(mut args: impl Iterator<Item = String>) -> Result<(Files, Values, Check)> {
+pub(super) fn parse(
+    mut args: impl Iterator<Item = String>,
+) -> Result<(Files, xdl::Parameters, Check)> {
     let top = args
         .next()
         .filter(|arg| !arg.starts_with('-'))

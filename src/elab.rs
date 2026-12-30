@@ -29,7 +29,7 @@ mod word_ops;
 
 use crate::ir::{Design, Id, Op, Role, Signal, Type};
 use crate::syntax::{self, Binding, Expr, Module, Name};
-use crate::{Error, Result, Span};
+use crate::{Error, Parameter, Parameters, Result, Span};
 use num_bigint::BigUint;
 use num_traits::{ToPrimitive, Zero};
 use std::collections::{BTreeMap, BTreeSet};
@@ -37,7 +37,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub fn build(
     source: &str,
     module: &Module,
-    overrides: &BTreeMap<String, BigUint>,
+    overrides: &Parameters,
 ) -> Result<(Design, BTreeMap<String, BigUint>, bool)> {
     let mut b = Builder::start(source, module, overrides)?;
     b.prepare(module)?;
@@ -48,7 +48,7 @@ pub fn build(
     #[cfg(feature = "interfaces")]
     let linked = b.connect(module, &BTreeMap::new()).map_err(|e| {
         b.context(e)
-            .in_instance(&module.name.text, &b.design.parameters)
+            .in_instance(&module.name.text, &b.design.parameter_values())
     })?;
     #[cfg(feature = "interfaces")]
     let module = linked.as_deref().unwrap_or(module);
@@ -61,7 +61,7 @@ pub fn build(
 
 #[derive(Default)]
 pub(crate) struct Arguments {
-    pub values: BTreeMap<String, BigUint>,
+    pub values: Parameters,
     #[cfg(feature = "named-data")]
     // Keep numeric-only calls small: projects can have 65,536 of them.
     pub payloads: Option<Box<Payloads>>,
@@ -169,11 +169,7 @@ impl Builder {
         })
     }
 
-    pub(crate) fn start(
-        source: &str,
-        module: &Module,
-        overrides: &BTreeMap<String, BigUint>,
-    ) -> Result<Self> {
+    pub(crate) fn start(source: &str, module: &Module, overrides: &Parameters) -> Result<Self> {
         Self::start_in(
             source,
             module,
@@ -188,7 +184,7 @@ impl Builder {
     pub(crate) fn start_in(
         source: &str,
         module: &Module,
-        overrides: &BTreeMap<String, BigUint>,
+        overrides: &Parameters,
         #[cfg(feature = "named-data")] payloads: Option<&Payloads>,
         programs: &mut constant::Programs,
         checked: &constant::Checked,
@@ -212,6 +208,7 @@ impl Builder {
                 module: module.name.text.clone(),
                 at: module.name.at,
                 parameters: BTreeMap::new(),
+                bool_parameters: BTreeMap::new(),
                 latch: None,
                 domains: BTreeMap::new(),
                 signals: vec![],
@@ -250,7 +247,7 @@ impl Builder {
         b.parameters(module, overrides).map_err(|e| {
             let mut e = b.context(e);
             // Retain invalid overrides as well as already evaluated defaults.
-            let mut attempted = b.design.parameters.clone();
+            let mut attempted = b.design.parameter_values();
             attempted.extend(overrides.clone());
             e.context_mut().parameters = Some(attempted);
             e
@@ -261,33 +258,68 @@ impl Builder {
     fn context(&self, mut err: Error) -> Error {
         err.message.push_str(&format!(
             " in {} {:?}",
-            self.design.module, self.design.parameters
+            self.design.module,
+            self.design.parameter_values()
         ));
         err
     }
 
-    fn parameters(&mut self, m: &Module, overrides: &BTreeMap<String, BigUint>) -> Result<()> {
-        for (name, expr) in &m.params {
+    fn parameters(&mut self, m: &Module, overrides: &Parameters) -> Result<()> {
+        use syntax::ConstType;
+        for ((name, expr), kind) in m.params.iter().zip(&m.param_kinds) {
             self.declare(name)?;
-            let default = self.natural(expr)?;
-            let value = overrides.get(&name.text).unwrap_or(&default);
-            self.meter.value(value, name.at)?;
-            if default.is_zero() || value.is_zero() {
-                return Err(Error::new(
+            let supplied = overrides.get(&name.text);
+            let wrong = |expected: &str, got: &Parameter| {
+                Error::new(
                     name.at,
                     "E_PARAM",
-                    format!(
-                        "expected positive {}, got {value} (default {default})",
-                        name.text
-                    ),
-                ));
+                    format!("expected {expected} for {}, got {got}", name.text),
+                )
+            };
+            if *kind == ConstType::Bool {
+                let default = self.static_condition(expr)?;
+                let value = match supplied {
+                    Some(Parameter::Bool(b)) => *b,
+                    Some(n) => return Err(wrong("bool", n)),
+                    None => default,
+                };
+                self.design.bool_parameters.insert(name.text.clone(), value);
+            } else {
+                let default = self.natural(expr)?;
+                let value = match supplied {
+                    Some(Parameter::Natural(n)) => n,
+                    Some(b) => {
+                        return Err(wrong(
+                            if *kind == ConstType::Pos {
+                                "pos"
+                            } else {
+                                "nat"
+                            },
+                            b,
+                        ))
+                    }
+                    None => &default,
+                };
+                self.meter.value(value, name.at)?;
+                if *kind == ConstType::Pos && (default.is_zero() || value.is_zero()) {
+                    return Err(Error::new(
+                        name.at,
+                        "E_PARAM",
+                        format!(
+                            "expected positive {}, got {value} (default {default})",
+                            name.text
+                        ),
+                    ));
+                }
+                self.constants.insert(name.text.clone(), value.clone());
+                self.design
+                    .parameters
+                    .insert(name.text.clone(), value.clone());
             }
-            self.constants.insert(name.text.clone(), value.clone());
-            self.design
-                .parameters
-                .insert(name.text.clone(), value.clone());
         }
-        if let Some(extra) = overrides.keys().find(|k| !self.constants.contains_key(*k)) {
+        if let Some(extra) = overrides.keys().find(|k| {
+            !self.constants.contains_key(*k) && !self.design.bool_parameters.contains_key(*k)
+        }) {
             if let Some((name, _)) = m.derived.iter().find(|(n, _)| n.text == *extra) {
                 return Err(Error::new(
                     name.at,
@@ -307,7 +339,7 @@ impl Builder {
     pub(crate) fn prepare(&mut self, m: &Module) -> Result<()> {
         self.interface(m).map_err(|e| {
             let mut e = self.context(e);
-            e.context_mut().parameters = Some(self.design.parameters.clone());
+            e.context_mut().parameters = Some(self.design.parameter_values());
             e
         })
     }
@@ -467,7 +499,10 @@ impl Builder {
         let verification = self
             .body(m, path, children)
             .and_then(|()| self.verification(&m.verification))
-            .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
+            .map_err(|e| {
+                self.context(e)
+                    .in_instance(path, &self.design.parameter_values())
+            })?;
         Ok(Checked {
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             views: if _source_bindings {
@@ -640,7 +675,7 @@ impl Builder {
                             ));
                             e.related(&child.source, child.at).in_instance(
                                 &format!("{path}.{}", call.name.text),
-                                &child.parameters,
+                                &child.parameter_values(),
                             )
                         })?;
                     }

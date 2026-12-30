@@ -57,6 +57,8 @@ struct Parser<'a> {
     #[cfg(feature = "named-data")]
     data: Vec<super::DataDecl>,
     const_functions: Vec<super::ConstFunction>,
+    #[cfg(feature = "static-generate")]
+    bool_params: std::collections::BTreeSet<&'a str>,
     #[cfg(feature = "pure-functions")]
     functions: Vec<super::Function>,
     #[cfg(all(feature = "named-data", feature = "pure-functions"))]
@@ -76,6 +78,8 @@ impl<'a> Parser<'a> {
             #[cfg(feature = "named-data")]
             data: Vec::new(),
             const_functions: Vec::new(),
+            #[cfg(feature = "static-generate")]
+            bool_params: Default::default(),
             #[cfg(feature = "pure-functions")]
             functions: Vec::new(),
             #[cfg(all(feature = "named-data", feature = "pure-functions"))]
@@ -168,6 +172,7 @@ impl<'a> Parser<'a> {
     fn module(mut self) -> Result<Module> {
         let (name, _) = self.module_header()?;
         let mut params = vec![];
+        let mut param_kinds = vec![];
         let mut derived = vec![];
         #[cfg(feature = "named-data")]
         let mut payloads = vec![];
@@ -179,7 +184,7 @@ impl<'a> Parser<'a> {
                 if !is_const && !derived.is_empty() {
                     return Err(self.expected("E_SYNTAX", "const after a derived constant"));
                 }
-                #[cfg(feature = "named-data")]
+                #[cfg(any(feature = "named-data", feature = "static-generate"))]
                 let token = self.here();
                 let param = self.name()?;
                 if is_const {
@@ -198,7 +203,12 @@ impl<'a> Parser<'a> {
                         }
                         break;
                     }
-                    self.need("pos")?;
+                    let kind = self.const_type()?;
+                    #[cfg(feature = "static-generate")]
+                    if kind == super::ConstType::Bool {
+                        self.bool_params.insert(token.text);
+                    }
+                    param_kinds.push(kind);
                     self.need("=")?;
                     params.push((param, self.expr()?));
                 }
@@ -347,6 +357,7 @@ impl<'a> Parser<'a> {
             data: self.data,
             name,
             params,
+            param_kinds,
             derived,
             ports,
             #[cfg(feature = "interfaces")]
@@ -373,7 +384,7 @@ impl<'a> Parser<'a> {
     fn constraint(&mut self) -> Result<Expr> {
         let at = self.take().at;
         // Parse each side above comparison precedence. The elaborator
-        // checks that both operands evaluate to natural numbers.
+        // checks the operand kinds, including bool equality.
         let invalid = || {
             Error::new(
                 at,
@@ -425,8 +436,8 @@ impl<'a> Parser<'a> {
             }
             let op = self.take();
             let value = self.here();
-            if !decimal(value.text) {
-                return Err(self.expected("E_VERIFIED", "a natural number in @verified"));
+            if !decimal(value.text) && !matches!(value.text, "true" | "false") {
+                return Err(self.expected("E_VERIFIED", "a natural number or bool in @verified"));
             }
             self.take();
             let left = Expr {
@@ -435,7 +446,11 @@ impl<'a> Parser<'a> {
             };
             let right = Expr {
                 at: value.at,
-                kind: ExprKind::Number(value.text.replace('_', "")),
+                kind: if decimal(value.text) {
+                    ExprKind::Number(value.text.replace('_', ""))
+                } else {
+                    ExprKind::Ref(value.text.into())
+                },
             };
             group.push(Expr {
                 at: op.at,

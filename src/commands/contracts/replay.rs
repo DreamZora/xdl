@@ -311,7 +311,7 @@ pub(super) fn execute(opts: Options) -> Result<Value, String> {
         .inventory(&sources, "sources")
         .map_err(|e| files.diagnostic(e))?;
     let build = Project::default()
-        .build_with_libraries(
+        .build_configured(
             &sources,
             &files.top,
             &opts.design.params,
