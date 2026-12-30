@@ -69,6 +69,11 @@ impl Program {
                 _ => (),
             }
         }
+        // A generated collection may fan the same selection out to many
+        // lanes. Only identical direct operands qualify, never just equal
+        // values. Keep the hardware nodes and their probe spans intact.
+        let mut selections = HashMap::new();
+        let mut nodes = vec![0; n];
         let mut constants = Vec::new();
         let mut ops = design.memories.len();
         for (id, node) in design.nodes.iter().enumerate() {
@@ -76,6 +81,20 @@ impl Program {
             match node.op {
                 Op::Const(_) => constants.push(id),
                 Op::Ref(_) if !snapshot[id] => (),
+                Op::Mux(c, a, b) => {
+                    // Until the second pass, a mux maps to its first occurrence.
+                    nodes[id] = match (
+                        &design.nodes[c].op,
+                        &design.nodes[a].op,
+                        &design.nodes[b].op,
+                    ) {
+                        (Op::Ref(sel), Op::Ref(yes), Op::Ref(no)) => {
+                            *selections.entry((node.ty, sel, yes, no)).or_insert(id)
+                        }
+                        _ => id,
+                    };
+                    ops += usize::from(nodes[id] == id);
+                }
                 _ => ops += 1,
             }
         }
@@ -87,7 +106,6 @@ impl Program {
             slots += 1;
         }
 
-        let mut nodes = vec![0; n];
         for (i, &id) in constants.iter().enumerate() {
             nodes[id] = ops + i;
         }
@@ -150,6 +168,10 @@ impl Program {
                     Instruction::Copy(slot)
                 }
                 Op::Not(a) => Instruction::Not(nodes[*a]),
+                Op::Mux(..) if nodes[id] != id => {
+                    nodes[id] = nodes[nodes[id]];
+                    continue;
+                }
                 Op::Mux(c, a, b) => Instruction::Mux(nodes[*c], nodes[*a], nodes[*b]),
                 Op::Slice { value, low } => Instruction::Slice(nodes[*value], *low, width),
                 Op::Binary(kind, a, b) => {

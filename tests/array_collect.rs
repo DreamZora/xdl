@@ -87,3 +87,34 @@ fn local_callable_keeps_precedence() {
     )
     .unwrap();
 }
+
+#[test]
+fn repeated_selects_share_evaluation_not_source_coordinates() {
+    let src = "module picks(in pick:bit,in a:uint[65],in b:uint[65],out result:Pair){
+        array Pair[2]:uint[65]
+        for i in 2 {let item[i]=pick ? a : b}
+        drive result=array_collect(Pair,item)
+    }";
+    let files = [("p".into(), src.to_string())].into();
+    let mut project = Project::default();
+    let build = project.build(&files, "p", &Values::new()).unwrap();
+    let plan = build
+        .probed_simulation_plan(&["picks.item$gen$0".into(), "picks.item$gen$1".into()])
+        .unwrap();
+    let mut sim = plan.interpreter().unwrap();
+    assert_eq!(sim.instruction_count(), 2); // one select and one concatenation
+    for pick in 0..=1u32 {
+        let pins = Values::from([
+            ("pick".into(), pick.into()),
+            ("a".into(), 7u32.into()),
+            ("b".into(), 3u32.into()),
+        ]);
+        let value = if pick == 1 { 7u32 } else { 3 };
+        let observed = sim.step(&pins).unwrap();
+        for pin in ["picks.item$gen$0", "picks.item$gen$1"] {
+            assert_eq!(observed.after[pin], value.into());
+        }
+        #[cfg(feature = "llvm-orc")]
+        assert_eq!(plan.orc().unwrap().step(&pins).unwrap(), observed);
+    }
+}
