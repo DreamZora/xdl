@@ -2,6 +2,7 @@
 import argparse
 import csv
 from itertools import permutations
+from math import ceil
 import os
 from pathlib import Path
 from shutil import copy, copyfile
@@ -66,16 +67,16 @@ def probe(root, exe, name, expected):
                 kernel=hot['kernel_ns'], convert=hot['convert_ns'], object_bytes=d['object_bytes'])
 
 
-def collect(root, old, new, cpus):
+def collect(root, old, new, cpus, dual_tail=False):
     workloads = {name: fixtures(root, name, src, params, mode, rows)
-                 for name, src, params, mode, rows in cases()}
+                 for name, src, params, mode, rows in cases() if not dual_tail or name == "dual"}
     for label, build in [('a', old), ('b', new), ('r', old)]:
         copy(build / 'xdl', root / label)
         copy(build / 'examples/engine_reuse', root / (label + '-probe'))
     schedules = list(permutations('abr'))
     for window, cpu in enumerate(cpus):
         os.sched_setaffinity(0, {cpu})
-        for i in range(ROUNDS):
+        for i in range(102 if dual_tail else ROUNDS):
             order = tuple(workloads)
             if (window + i) % 2:
                 order = order[::-1]
@@ -91,11 +92,13 @@ def collect(root, old, new, cpus):
 
 
 def report(records):
+    dual_tail = {r["name"] for r in records} == {"dual"}
+    n = 102 if dual_tail else ROUNDS
     for cpu in sorted({r['cpu'] for r in records}):
-        for name in ('mac64', 'mac512', 'mask', 'dual'):
+        for name in (('dual',) if dual_tail else ('mac64', 'mac512', 'mask', 'dual')):
             groups = [[r for r in records if (r['cpu'], r['name'], r['build']) == (cpu, name, arm)]
                       for arm in 'abr']
-            require(all(len(g) == ROUNDS for g in groups), name)
+            require(all(len(g) == n for g in groups), name)
             print(cpu, name, 'old / new / repeat, paired change vs repeat, %')
             for key in ('cli', 'first', 'hot', 'hot_cpu', 'peak_kib', 'init', 'optimize', 'compile',
                         'kernel', 'object_bytes'):
@@ -107,18 +110,21 @@ def report(records):
                 unit = 1 if key in ('peak_kib', 'object_bytes') else 1e6
                 print(key, *(f'{median(v)/unit:.5f}' for v in (a, b, r)),
                       f'{100 * (ratio - 1):+.2f} {100 * (noise - 1):+.2f}')
+                if key in ('cli', 'first', 'hot', 'hot_cpu'):
+                    print(key, 'P95', *(f'{sorted(v)[ceil(0.95*n)-1]/unit:.5f}' for v in (a, b, r)))
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out', type=Path)
     p.add_argument('--builds', type=Path, nargs=2, metavar=('OLD', 'NEW'))
+    p.add_argument('--dual-tail', action='store_true', help='measure 102 pairs of dual-clock runs')
     args = p.parse_args()
     if args.builds:
         cpus = sorted(os.sched_getaffinity(0))
         require(len(cpus) == 2, 'select two separate physical cores with taskset')
         with TemporaryDirectory() as tmp:
-            records = list(collect(Path(tmp), *args.builds, cpus))
+            records = list(collect(Path(tmp), *args.builds, cpus, args.dual_tail))
         with args.out.open('x') as fp:
             writer = csv.DictWriter(fp, list(records[0]), lineterminator='\n')
             writer.writeheader()
