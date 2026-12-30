@@ -47,7 +47,7 @@ enum Index {
 impl Builder {
     // A single operation may fan out to many coordinates. Bound expansion
     // across a whole specialization, including unrolled calls and functions.
-    fn charge_array(&mut self, count: usize, at: Span) -> Result<()> {
+    pub(super) fn charge_array(&mut self, count: usize, at: Span) -> Result<()> {
         self.array_pieces += count;
         if self.array_pieces > 65_536 {
             return Err(Error::new(
@@ -59,14 +59,14 @@ impl Builder {
         Ok(())
     }
 
-    fn array_source(&mut self, source: &Expr) -> Result<(Id, SharedLayout)> {
+    pub(super) fn array_source(&mut self, source: &Expr) -> Result<(Id, SharedLayout)> {
         match self.expr(source, None)? {
             Value::Packed(value, layout) => Ok((value, layout)),
             _ => Err(Error::new(source.at, "E_TYPE", "expected an array")),
         }
     }
 
-    fn array_target(&self, target: &Expr) -> Result<SharedLayout> {
+    pub(super) fn array_target(&self, target: &Expr) -> Result<SharedLayout> {
         let ExprKind::Ref(name) = &target.kind else {
             return Err(Error::new(
                 target.at,

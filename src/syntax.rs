@@ -8,6 +8,8 @@ pub use lexer::{lex, Token};
 pub(crate) use parser::parse_standalone;
 pub use parser::{header, module_name, parse, parse_timing};
 
+#[cfg(all(feature = "pure-functions", feature = "named-data"))]
+pub(crate) const INFERRED_RESULT: &str = "$auto";
 // Only a const initializer can create these internal tags, never a source call.
 pub(crate) const LIST_LITERAL: &str = "$list";
 pub(crate) const TABLE_LITERAL: &str = "$table";
