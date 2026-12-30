@@ -1,0 +1,21 @@
+// Quote the maximum symbol and all frame endings. The pending token
+// always carries the original symbol and the true frame ending bit.
+module byte_stuff[W: pos = 4](
+    in clk: clock, in rst: bit, in offered: bit, in data: uint[W], in tail: bit,
+    out ready: bit, source dst: Token
+) {
+    interface Token { out payload: uint[W + 1], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg saved: uint[W + 1] = 0
+        let zero: bit = 0
+        let escape: uint[W] = repeat(!zero, W)
+        let quote = (data == escape) | tail
+        let send_now = !pending & offered & dst.ready
+        next pending = pending ? !dst.ready : send_now & quote
+        next saved = (send_now & quote) ? cat(tail, data) : saved
+        drive ready = !pending & dst.ready
+        drive dst.valid = offered | pending
+        drive dst.payload = pending ? saved : cat(zero, quote ? escape : data)
+    }
+}
