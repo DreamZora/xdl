@@ -56,6 +56,40 @@ def compare(actual, expected):
         require(got == want, (i, got, want))
 
 
+def partial_writes(work, exe, body, engine):
+    """Exercise uninitialized bits independently of the registered image case."""
+    (work / "cold.xdl").write_text(body.replace(" init IMAGE", ""))
+    # Words use (value, known); zeroing a bit also makes it known.
+    unknown, reset = (0, 0), (0, 8191)
+    a, b, full = (0x1000, 0x1001), (0x1010, 0x1011), (0x1010, 0x1fff)
+    first, second = (a, b) if "read_new" in body else (unknown, a)
+    history = [
+        # rst, fetch, value, marks, item after rising edge, write count
+        (1, 0, 0, 0, reset, 0),
+        (0, 1, 0x1234, 0x1001, first, 1),
+        (0, 1, 0x0678, 0x0010, second, 2),
+        (0, 0, 0, 0x0fee, second, 3),
+        (0, 1, 0, 0, full, 3),
+        (1, 1, 0x1fff, 0x1fff, reset, 0),
+        (0, 1, 0, 0, full, 0),
+    ]
+    rows, want = [], []
+    ports = dict.fromkeys(WIDTHS["pages"], unknown)
+    for rst, fetch, value, mask, item, count in history:
+        for clk in (0, 1):
+            if clk:
+                ports = dict(item=item, previous=reset if rst else ports["item"], writes=(count, 127))
+            inputs = dict(clk=clk, rst=rst, fetch=fetch, value=value, marks=mask,
+                          replace=int(mask > 0), src=2, dst=2)
+            expect = {k: v if m == (1 << WIDTHS["pages"][k])-1 else None for k, (v, m) in ports.items()}
+            rows.append(dict(inputs=inputs, expect=expect))
+            after = {k: dict(value=v, known=m) for k, (v, m) in ports.items()}
+            want.append(dict(event=len(rows), after=after))
+    want.append(dict(status="ok", engine=engine, checked=len(rows), events=len(rows)))
+    cmd = [exe, "cold.xdl", "--engine", engine, "--events", "-", "--known-bits"]
+    compare(run(work, cmd, encode(rows)), want)
+
+
 def late_error(work, exe, request, mode, rows, expected):
     # Corrupt one bit of a *before* reading in implicit mode. For events flip
     # one output with the clock held low or high, well beyond the first batch.
@@ -111,7 +145,7 @@ def engine_checks(work, exe, top, data, body, rows, mode, engine):
     print(engine, label, message, "late=1207", "restored", len(rows))
 
 
-def verify(work, exe, top, variant, engines=("interpreter", "orc")):
+def verify(work, exe, top, variant):
     body = (HERE / (top + ".xdl")).read_text()
     image = HERE / "boot.hex"
     if top == "meters":
@@ -126,9 +160,11 @@ def verify(work, exe, top, variant, engines=("interpreter", "orc")):
             body = body.replace("read_new", "read_old")
         checks = {"sim": rows, "events": list(events(rows))}
     print(top, variant, dict(counts))
-    for engine in engines:
+    for engine in ("interpreter", "orc"):
         for mode, sequence in checks.items():
             engine_checks(work, exe, top, image, body, sequence, mode, engine)
+        if top == "pages":
+            partial_writes(work, exe, body, engine)
     cmd = [exe, top + ".xdl"]
     if top == "pages":
         cmd += ["--image", f"IMAGE={image}"]
