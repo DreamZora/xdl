@@ -1,0 +1,26 @@
+module lookup(
+    in clk: clock, in probe: clock, in rst: reset, in clear: reset,
+    in step_in: bit @calc, in we: bit @calc, in data: uint[8] @calc,
+    out product: uint[16] @calc, out seen: bit @watch
+) {
+    domain calc = rising(clk) reset sync high(rst)
+    domain watch = rising(probe) reset sync high(clear)
+    sync calc {
+        reg index: uint[8] = 0
+        reg value: uint[16] = 0
+        reg active: bit = 0
+        ram table: uint[16] depth 256 init DATA
+        port pair = read_old(table, index, step_in)
+        write table(index, cat(index, data), we)
+        next index = step_in ? index +% 1 : index
+        next value = umul(slice(pair, 15, 8), slice(pair, 7, 0))
+        next active = we
+        drive product = value
+    }
+    sync watch {
+        reg observed: bit = 0
+        sync_level ack = active
+        next observed = ack
+        drive seen = observed
+    }
+}
