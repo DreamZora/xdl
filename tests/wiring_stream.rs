@@ -186,6 +186,13 @@ fn grouped_and_dual_clock_paths_observe_payload_order_and_effective_domains() {
 #[test]
 fn bad_specs_do_not_become_xdl_or_silently_rewire() {
     let data = Case::new("schema");
+    // The last partial word must be counted too: 4+2+1 target
+    // units appear to fit, but two complete groups cost 6+2+1.
+    let mut groups = spec(CROSS);
+    groups["stream"]["from"]["width"] = json!(2_500_000);
+    groups["stream"]["to"]["width"] = json!(7_500_000);
+    groups["stream"]["latency"] = json!([1, 1]);
+    run(&["plan", &data.spec(&groups)], "workload");
     let positional = json!([
         "adapter",
         [["a", 8, "clk"], ["b", 8, "clk"], "rst", "sync", 2, [1, 2]]
