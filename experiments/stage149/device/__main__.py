@@ -108,7 +108,7 @@ def replay(work, compiler, rows, costs, probes, stats, policy):
     prepare(work, rows)
     for name in ('mapped.v', 'routed.v', 'chip.v'):
         (work / name).symlink_to('../' + name)
-    trace = run(work, compiler, "../generated/capture.xdl", "--events", "events.jsonl").splitlines()
+    trace = run(work, compiler, "selected/capture.xdl", "--events", "events.jsonl").splitlines()
     complete = dict(status="ok", events=2 * len(rows), checked=2 * len(rows) - 1,
                     engine="interpreter")
     require(len(trace) == 2 * len(rows) + 1 and json.loads(trace[-1]) == complete, "XDL events")
@@ -122,6 +122,34 @@ def replay(work, compiler, rows, costs, probes, stats, policy):
     original = json.loads(run(work, compiler, 'replay', 'writes', 'bank_0_0.json'))
     require(original['status'] == 'matched', original)
     return dict(**stats, **report, at_reset=at_reset, observations=complete['checked'])
+
+
+def selection(work, compiler, policy, profile, stats, fastest):
+    def command(name):
+        return [compiler, 'memory', 'select', HERE / 'capture.toml', '--requests',
+                HERE / (name + '.jsonl'), '--select', policy, '--out', 'selected']
+
+    report = json.loads(run(work, *command(profile)))
+    require(report['status'] == 'selected' and report['selected'] == policy
+            and report['fastest_on_trace'] == [fastest], report)
+    chosen, = [r for r in report['candidates'] if r['strategy'] == policy]
+    expected = dict(compatible=True, batches=42, read_mode='read_old', latency=1,
+                    cycles=stats['cycles'], retries=stats['retries'], accepted=stats['accepted'],
+                    reads=stats['reads'], collisions=stats['collision'], dual_grants=stats['dual'],
+                    first_unknown=None, banks=2 if policy == 'arbitrate' else 4,
+                    ram_bits=16384 if policy == 'parallel' else 8192)
+    require(chosen.items() >= expected.items(), (chosen, expected))
+    for item in ('capture.xdl', 'capture.json'):
+        require((work / 'selected' / item).read_bytes() ==
+                (work.parent / 'generated' / item).read_bytes(), ('model differs', policy, item))
+    # Different access pattern, same netlist. Only the lock should change.
+    other = 'dense' if profile == 'sparse' else 'sparse'
+    bad = run(work, *command(other), '--check', status=1, log='stale.log')
+    require(not bad and 'stale selected/selection.lock' in (work / 'stale.log').read_text(),
+            'a changed workload must invalidate the lock')
+    checked = json.loads(run(work, *command(profile), '--check'))
+    require(checked == dict(report, status='checked'), 'restore selected policy')
+    (work / 'selection.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
 
 
 def exercise(root, compiler):
@@ -145,6 +173,8 @@ def exercise(root, compiler):
                     stats)
             here = work / name
             here.mkdir()
+            fastest = min(costs_by_profile, key=lambda p: costs_by_profile[p][name])
+            selection(here, compiler, policy, name, stats, fastest)
             reports[policy][name] = replay(here, compiler, rows, costs, probes, stats, policy)
             final = [r['after']['q'] for r in rows[-8:]]
             require(final == readback.setdefault(name, final), 'different final bytes')
