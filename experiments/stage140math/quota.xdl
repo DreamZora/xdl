@@ -1,0 +1,25 @@
+import trial.numeric
+
+// Account only granted words. clear retires the old window without charging this edge.
+module quota[N: pos = 3, W: pos = 4, const B = W + $uint_bits(2 * N - 1) - 1](
+    in clk: clock, in rst: bit, in clear: bit, in grants: uint[N], in requests: Terms,
+    out offered: uint[B], out used: uint[B], out exceeded: bit
+) {
+    array Terms[N]: uint[W]
+    sync rising(clk) reset high(rst) {
+        reg count: uint[B] = 0
+        reg full: bit = 0
+        let paid[0] = Terms(0)
+        for i in N {
+            let fee[i] = bit_at(grants, i) ? requests[i] : 0
+            let paid[i + 1] = array_set(paid[i], i, fee[i])
+        }
+        inst batch = numeric.sum_tree[N = N, W = W](terms = paid[N])
+        inst add = numeric.sat_add[W = B](a = count, b = batch.total)
+        next count = clear ? 0 : add.sum
+        next full = !clear & (full | add.clipped)
+        drive offered = batch.total
+        drive used = count
+        drive exceeded = full
+    }
+}

@@ -1,0 +1,30 @@
+// A stalled reading keeps its own saturation flag, not the next sample's flag.
+module calibrate[W: pos = 4, const T = W + 2](
+    in clk: clock, in rst: bit, in valid_in: bit, in samples: Terms,
+    in bias: uint[T], in ready_out: bit, out ready_in: bit, out valid_out: bit,
+    out reading: uint[T], out clipped: bit
+) {
+    array Terms[3]: uint[W]
+
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg held: uint[T] = 0
+        reg alarm: bit = 0
+        let ready = !full | ready_out
+        let capture = ready & valid_in
+        let high_pair = samples[1] +& samples[2]
+        let pad: bit = 0
+        let total = high_pair +& cat(pad, samples[0])
+        let wide = total +& bias
+        let overflow = bit_at(wide, T)
+        let zero: uint[T] = 0
+        let limited = overflow ? zero -% 1 : slice(wide, T - 1, 0)
+        next full = ready ? valid_in : full
+        next held = capture ? limited : held
+        next alarm = capture ? overflow : alarm
+        drive ready_in = ready
+        drive valid_out = full
+        drive reading = held
+        drive clipped = alarm
+    }
+}

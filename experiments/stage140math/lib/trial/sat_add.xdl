@@ -1,0 +1,14 @@
+// Full unsigned addition. The carry sets every result bit on overflow.
+module sat_add[W: pos = 8](
+    in a: uint[W], in b: uint[W], out sum: uint[W], out clipped: bit
+)
+  @verified(W <= 8)
+  @verified(W == 17)
+  @verified(W == 64)
+  @verified(W == 65)
+  @verified(W == 129) {
+    let full = a +& b
+    let carry = bit_at(full, W)
+    drive sum = slice(full, W - 1, 0) | repeat(carry, W)
+    drive clipped = carry
+}
