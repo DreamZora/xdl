@@ -96,6 +96,7 @@ pub(crate) fn exports(
         std::iter::empty(),
         overlay,
     )?;
+    let build = build.with_array_views();
     let emit = |target| {
         Files::artifact(files.libs.is_empty(), &build, target, true, false)
             .map_err(|e| files.diagnostic(e))

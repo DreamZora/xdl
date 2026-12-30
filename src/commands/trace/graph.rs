@@ -100,8 +100,16 @@ struct Instance {
     inputs: BTreeMap<String, usize>,
 }
 
+#[derive(Default, Deserialize)]
+struct ArrayViews {
+    signals: BTreeMap<String, Signal>,
+    nodes: Vec<Node>,
+}
+
 #[derive(Deserialize)]
 struct Unit {
+    #[serde(default)]
+    array_views: ArrayViews,
     format: String,
     module: String,
     source: String,
@@ -180,7 +188,11 @@ impl Unit {
                 && node
                     .signal
                     .as_ref()
-                    .and_then(|n| self.signals.get(n))
+                    .and_then(|n| {
+                        self.signals
+                            .get(n)
+                            .or_else(|| self.array_views.signals.get(n))
+                    })
                     .is_none_or(|s| s.width != node.width)
             {
                 return Err(format!(
@@ -304,7 +316,7 @@ impl Graph {
         events: Option<&[Value]>,
     ) -> Result<Self, String> {
         let invalid = |e| format!("E_IR: {e}");
-        let (top, defs): (String, BTreeMap<String, Unit>) = match ir["format"].as_str() {
+        let (top, mut defs): (String, BTreeMap<String, Unit>) = match ir["format"].as_str() {
             Some("xdl-ir-v1" | "xdl-ir-v2") => {
                 let unit = Unit::deserialize(ir).map_err(invalid)?;
                 (
@@ -318,8 +330,28 @@ impl Graph {
             ),
             _ => return Err("E_IR: unsupported IR format".into()),
         };
-        for unit in defs.values() {
+        for unit in defs.values_mut() {
             unit.validate(events.is_some())?;
+            if !unit.array_views.signals.is_empty() {
+                for (pin, s) in &unit.array_views.signals {
+                    if unit.signals.contains_key(pin)
+                        || s.role != "wire"
+                        || !(1..=1_048_576).contains(&s.width)
+                        || !s.bind.is_some_and(|id| {
+                            id >= unit.nodes.len()
+                                && unit
+                                    .array_views
+                                    .nodes
+                                    .get(id - unit.nodes.len())
+                                    .is_some_and(|n| n.width == s.width)
+                        })
+                    {
+                        return Err(format!("E_IR: invalid array view {pin}"));
+                    }
+                }
+                unit.nodes.append(&mut unit.array_views.nodes);
+                unit.validate(events.is_some())?;
+            }
         }
         if let Some(map) = netmap {
             if map["format"] != "xdl-netmap-v1"
@@ -388,13 +420,18 @@ impl Graph {
                     graph.edge = Some(domain.edge.clone());
                 }
             }
-            for (pin, s) in &unit.signals {
+            for (pin, s) in unit.signals.iter().chain(&unit.array_views.signals) {
                 if s.role == "instance_output" {
                     continue;
                 }
                 let key = format!("{path}.{pin}");
                 let mut info = json!({"definition":name,"role":s.role,"width":s.width,"declaration":unit.at(&s.at)?});
-                let meta = scope.map.map(|m| &m["signals"][pin]);
+                let meta = if unit.array_views.signals.contains_key(pin) {
+                    info["array_view"] = json!(true);
+                    None
+                } else {
+                    scope.map.map(|m| &m["signals"][pin])
+                };
                 if let Some(m) = meta {
                     let role = match s.role.as_str() {
                         "register" => "reg",

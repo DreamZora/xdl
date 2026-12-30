@@ -197,6 +197,8 @@ impl Builder {
             data = self.word_wire("replacement", data, item.at)?;
         }
         let value = self.word_wire("array", value, source.at)?;
+        let fixed = dynamic.is_empty() && array.element.width() < layout.width;
+        let first = self.design.nodes.len();
         let mut targets = vec![(start, None)];
         for (id, bits, count, step, pos) in dynamic {
             let decode = self.decode_axis(id, bits, count, pos)?;
@@ -237,6 +239,16 @@ impl Builder {
             ));
         }
         pieces.reverse();
-        Ok(Value::Packed(self.concatenate(pieces, at), layout))
+        let result = self.concatenate(pieces, at);
+        if fixed {
+            self.updates.push(combine::Update {
+                input: value,
+                item: data,
+                low: start,
+                first,
+                result,
+            });
+        }
+        Ok(Value::Packed(result, layout))
     }
 }

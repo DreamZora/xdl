@@ -55,6 +55,13 @@ pub(super) fn check(
     receipt: &Domain,
     rows: &[Values],
 ) -> Result<Value> {
+    let observed;
+    let build = if check.probes.is_empty() {
+        build
+    } else {
+        observed = build.with_array_views();
+        &observed
+    };
     let mut capture = probe::Capture::new(files, build, check)?;
     let diagnostic = |e| files.diagnostic(e);
     let observed;

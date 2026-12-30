@@ -1,6 +1,8 @@
 //! Resolve constants and checked hardware expressions before exporting any RTL.
 #[cfg(all(feature = "named-data", feature = "static-generate"))]
 mod array;
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+pub(crate) use array::combine::Views;
 mod channels;
 mod clocks;
 #[cfg(feature = "interfaces")]
@@ -68,6 +70,8 @@ pub(crate) struct Arguments {
 #[cfg(feature = "named-data")]
 pub(crate) type Payloads = BTreeMap<String, crate::ir::SharedLayout>;
 pub(crate) struct Checked {
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    pub views: Views,
     pub design: Design,
     pub constants: BTreeMap<String, BigUint>,
     pub eval_cost: constant::Cost,
@@ -81,6 +85,8 @@ pub(crate) struct Builder {
     types: BTreeMap<String, crate::ir::SharedLayout>,
     #[cfg(all(feature = "named-data", feature = "static-generate"))]
     array_pieces: usize,
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    updates: Vec<array::combine::Update>,
     pub(crate) design: Design,
     pub(crate) unverified: bool,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
@@ -192,6 +198,8 @@ impl Builder {
             types: Default::default(),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             array_pieces: 0,
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            updates: Vec::new(),
             unverified: false,
             design: Design {
                 #[cfg(feature = "interfaces")]
@@ -445,11 +453,16 @@ impl Builder {
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
     ) -> Result<Checked> {
+        // Pure function templates have their own local node indices.
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        self.updates.clear();
         let verification = self
             .body(m, path, children)
             .and_then(|()| self.verification(&m.verification))
             .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
         Ok(Checked {
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            views: self.combine_updates(),
             design: self.design,
             constants: self.constants,
             eval_cost: self.meter.cost(),
