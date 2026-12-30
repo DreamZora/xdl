@@ -201,9 +201,9 @@ impl Expansion<'_> {
                 }
             }
             #[cfg(all(feature = "pure-functions", feature = "named-data"))]
-            ExprKind::GenericCall(name, types, args) => {
-                bytes = name.len();
-                for (key, ty) in types {
+            ExprKind::GenericCall(call) => {
+                bytes = call.name.len();
+                for (key, ty) in &mut call.types {
                     bytes += key.text.len();
                     match ty {
                         syntax::Type::Uint(w) | syntax::Type::Sint(w) => self.substitute(w)?,
@@ -211,7 +211,7 @@ impl Expansion<'_> {
                         _ => (),
                     }
                 }
-                for arg in args {
+                for arg in &mut call.args {
                     self.substitute(arg)?;
                 }
             }

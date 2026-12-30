@@ -72,7 +72,11 @@ impl<'a> Parser<'a> {
         Ok((
             Expr {
                 at: function.at,
-                kind: ExprKind::GenericCall(function.text.into(), types, args),
+                kind: ExprKind::GenericCall(Box::new(crate::syntax::FunctionCall {
+                    name: function.text.into(),
+                    types,
+                    args,
+                })),
             },
             height,
         ))
