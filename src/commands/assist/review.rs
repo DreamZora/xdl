@@ -224,10 +224,15 @@ impl Plan {
             connections["unchecked_changes"] = json!(unchecked);
         }
 
-        let mut audit = self
-            .intent
-            .as_ref()
-            .map(|policy| policy.schedule(&self.tests, focus.as_ref(), &connections, cfg.full));
+        let mut audit = self.intent.as_ref().map(|policy| {
+            policy.schedule(
+                &self.tests,
+                &next.build,
+                focus.as_ref(),
+                &connections,
+                cfg.full,
+            )
+        });
         let mut results = BTreeMap::new();
         let mut deferred = Vec::new();
         let mut selected = Vec::new();

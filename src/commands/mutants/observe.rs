@@ -90,8 +90,7 @@ impl Test {
                 calendar::check_input(left, right, raw.clone(), timeout)?
             }
         };
-        report["params"] =
-            crate::commands::verify::formal::values(&design.root().design.parameters);
+        report["params"] = json!(design.root().design.parameter_values());
         Ok(report)
     }
 }

@@ -34,7 +34,7 @@ pub(super) fn parse<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Spec>, D::
 
 pub(super) struct Policy {
     spec: Spec,
-    detectors: BTreeSet<String>,
+    detectors: BTreeMap<String, Detector>,
     gaps: Vec<Value>,
 }
 
@@ -60,7 +60,7 @@ impl Spec {
         }
         let mut policy = Policy {
             spec: self,
-            detectors: BTreeSet::new(),
+            detectors: BTreeMap::new(),
             gaps: Vec::new(),
         };
         if let Some(file) = &policy.spec.mutations {
@@ -82,8 +82,14 @@ struct Mutation {
     budget: Option<Value>,
 }
 
+struct Detector {
+    mode: String,
+    params: Value,
+}
+
 #[derive(Deserialize)]
 struct Campaign {
+    reference: Value,
     format: String,
     inputs: Value,
     mutants: BTreeMap<String, Mutation>,
@@ -124,7 +130,15 @@ impl Policy {
                         !identity["wiring"].is_null() && identity["wiring"] == data.inputs["wiring"]
                     }
                     test => {
-                        self.detectors.insert(detector.clone());
+                        let check = &data.reference["tests"][test];
+                        let mode = check["mode"].as_str().unwrap_or_default();
+                        self.detectors.insert(
+                            detector.clone(),
+                            Detector {
+                                mode: mode.to_owned(),
+                                params: check["params"].clone(),
+                            },
+                        );
                         !identity["tests"][test].is_null()
                             && identity["tests"][test] == data.inputs["inputs"][test]
                     }
@@ -141,11 +155,25 @@ impl Policy {
     pub(super) fn schedule(
         &self,
         tests: &[Test],
+        build: &Build,
         focus: Option<&BTreeSet<String>>,
         wiring: &Value,
         full: bool,
     ) -> Audit<'_> {
         let mut gaps = self.gaps.clone();
+        if !self.detectors.is_empty() {
+            let params = json!(build.root().design.parameter_values());
+            for test in tests {
+                if let Some(old) = self.detectors.get(&test.name) {
+                    let mode = if test.events { "events" } else { "sim" };
+                    if old.params != params || old.mode != mode {
+                        gaps.push(json!({"reason":"detector_configuration","test":test.name,
+                            "required":{"mode":old.mode,"params":old.params},
+                            "actual":{"mode":mode,"params":params}}));
+                    }
+                }
+            }
+        }
         for pin in wiring["unchecked_changes"].as_array().into_iter().flatten() {
             gaps.push(json!({"reason":"unchecked_connection","path":pin}));
         }
@@ -158,7 +186,7 @@ impl Policy {
                 Some("unknown_impact")
             } else if self.spec.witness.as_ref() == Some(&test.name) {
                 Some("witness")
-            } else if self.detectors.contains(&test.name) {
+            } else if self.detectors.contains_key(&test.name) {
                 Some("mutation_detector")
             } else if self.spec.triggers.contains_key(&test.name) {
                 Some("trigger")

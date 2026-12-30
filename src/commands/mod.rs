@@ -65,7 +65,7 @@ tools! {
     compat => "Negotiate interface versions, inspect tasks or migrate a locked project",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation",
     coverage => "Audit mapped models, routed connectivity and timing coverage",
-    editor => "Format files or serve LSP with xdl editor fmt|lsp",
+    editor => "Format files, preview checked edits or serve LSP with xdl editor fmt|edit|lsp",
     enums => "Generate or verify a decoder and its line map from an encoding table",
     expand => "Expand a bounded XDL template and check its source map",
     explain => "Show a checked, runnable circuit for a syntax topic or diagnostic code",

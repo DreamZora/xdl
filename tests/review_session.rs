@@ -363,3 +363,61 @@ fn independent_expectations_do_not_replace_a_fix_witness_or_refactor_comparison(
         }
     });
 }
+
+#[test]
+#[cfg(feature = "static-generate")]
+fn mutation_detectors_require_the_same_configuration_and_mode() {
+    let root = Work::copy(
+        "campaign",
+        "experiments/stage158params",
+        &["count.xdl", "input.jsonl"],
+    );
+    let plan = json!({"tests":[{"name":"invert","sim":"input.jsonl"}],
+        "mutants":[{"name":"drop", "file":"count.xdl", "changes":[[" ^ 255"," ^ 0"]]}]});
+    fs::write(root.0.join("campaign.json"), plan.to_string()).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .current_dir(&root.0)
+        .args([
+            "mutants",
+            "count.xdl",
+            "-P",
+            "INVERT=true",
+            "-P",
+            "N=3",
+            "--plan",
+            "campaign.json",
+        ])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{out:?}");
+    let campaign: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        campaign["reference"]["tests"]["invert"]["params"],
+        json!({"N":3,"INVERT":true})
+    );
+    fs::write(root.0.join("history.json"), out.stdout).unwrap();
+    let source = root.0.join("count.xdl");
+    session(&root.0, |run| {
+        for (mode, n) in [("sim", 3), ("events", 3), ("sim", 259)] {
+            let policy = json!({"intent":{"kind":"refactor","mutations":"history.json"},
+                "tests":[{"name":"invert", (mode):"input.jsonl"}]});
+            fs::write(root.0.join("plan.json"), policy.to_string()).unwrap();
+            let mut q = json!({"version":1,"top":"count.xdl","params":{"INVERT":true,"N":n},
+                "review":{"plan":"plan.json"}});
+            q["review"]["baseline"] = run(&q)["snapshot"].take();
+            q["overlays"] = json!({source.to_str().unwrap():fs::read_to_string(&source).unwrap()});
+            let response = run(&q);
+            let report = &response["review"];
+            assert_eq!(report["tests"]["invert"]["status"], "passed", "{response}");
+            if mode == "sim" && n == 3 {
+                assert_eq!(response["ok"], true, "{response}");
+            } else {
+                assert_eq!(response["ok"], false, "{response}");
+                assert_eq!(
+                    report["intent"]["uncovered"][0]["reason"],
+                    "detector_configuration"
+                );
+            }
+        }
+    });
+}

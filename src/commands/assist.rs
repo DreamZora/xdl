@@ -34,6 +34,8 @@ Query the original until its first failure or show selected draft failures. Rais
 or --history with the same --baseline to expand; omit --compact for full JSON.
 Save the context report as BASE.json before previewing replacements.
 Plans specify tests [{name, sim|events, outputs?}], optional wiring and logical limits.
+An optional intent checks fix or feature witnesses, or compares a refactor to its base.
+It can require sampled triggers and retain detectors from an xdl mutants report.
 --full checks all tests. No draft is installed, even when all checks pass.
 Workspace design options come from the manifest. Dependencies require a matching lock.
 Supply a signal path or a checked JSONL stimulus. Reports are JSON; paths and captures
