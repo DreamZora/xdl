@@ -1,0 +1,177 @@
+//! One immutable elaboration provides the RTL, the interface and the line map.
+//! Consumers never need to load the source tree or run the XDL compiler.
+mod checks;
+
+use super::digest;
+use crate::extensions::output::{output_error, Staging};
+use crate::DesignArgs;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+const HELP: &str = "Usage: xdl export TOP.xdl --out DIR --format v|sv [OPTIONS]
+  --example TB.v|TB.sv     include a self-contained consumer testbench, without running it
+  --require NAME           require an exportable top-level verify assertion (repeatable)
+  --check                  compare the whole directory with a fresh export; never write
+  -P NAME=VALUE  --lib FILE  --library KEY=FILE  --library-root DIR  --image KEY=FILE
+Creates a new directory with independent RTL, map, manifest and integrity list.
+Eligible before-edge port assertions live in checks.v, not in the design.";
+
+type Products = BTreeMap<String, Vec<u8>>;
+
+#[derive(Default)]
+struct Options {
+    design: DesignArgs,
+    required: BTreeSet<String>,
+    example: Option<String>,
+    check: bool,
+}
+
+fn pretty(value: &Value) -> Vec<u8> {
+    let mut bytes = serde_json::to_vec_pretty(value).expect("JSON value");
+    bytes.push(b'\n');
+    bytes
+}
+
+fn package(top: String, language: &str, options: Options) -> Result<(Products, Value), String> {
+    let (sources, build) = options.design.snapshot(top)?;
+    for notice in build.notices() {
+        eprintln!("{notice}");
+    }
+    let (verification, observers) = checks::render(&build, &options.required)?;
+    let rtl = build
+        .rtl(language, true, false)
+        .map_err(|e| sources.diagnostic(e))?;
+    let map = build
+        .rtl_map(true, false)
+        .map_err(|e| sources.diagnostic(e))?;
+    let design = format!("design.{language}");
+    let mut files = Products::new();
+    files.insert(design.clone(), rtl.into_bytes());
+    files.insert("map.json".into(), pretty(&map));
+    if !observers.is_empty() {
+        files.insert("checks.v".into(), observers.into_bytes());
+    }
+    let example = if let Some(path) = options.example {
+        let suffix = match Path::new(&path).extension().and_then(|ext| ext.to_str()) {
+            Some(ext @ ("v" | "sv")) => ext,
+            _ => return Err(format!("{path}: E_EXPORT: expected a .v or .sv testbench")),
+        };
+        let source = crate::read_source(&path)?;
+        if source.trim().is_empty() {
+            return Err(format!("{path}: E_EXPORT: empty example"));
+        }
+        let name = format!("example.{suffix}");
+        files.insert(name.clone(), source.into_bytes());
+        Some(name)
+    } else {
+        None
+    };
+    let manifest = json!({
+        "format":"xdl-rtl-export-v1", "compiler":env!("CARGO_PKG_VERSION"),
+        "top":build.top, "language":language, "mode":"fixed",
+        "compile_order":[design], "definitions":build.order,
+        "signature":build.signature(), "signature_scope":"fixed",
+        "map":"map.json", "parameters_file":null,
+        "verification":verification, "example":example
+    });
+    files.insert("manifest.json".into(), pretty(&manifest));
+    // A consumer without XDL must be able to reject mixed or damaged files,
+    // including a line map copied from an earlier revision of the same design.
+    let sums: String = files
+        .iter()
+        .map(|(name, data)| format!("{}  {name}\n", digest(data)))
+        .collect();
+    files.insert("SHA256SUMS".into(), sums.into_bytes());
+    Ok((files, manifest))
+}
+
+fn compare(out: &Path, files: &Products) -> Result<(), String> {
+    let stale = |path: &Path| format!("{}: E_STALE: does not match this export", path.display());
+    if !out.symlink_metadata().is_ok_and(|m| m.is_dir()) {
+        return Err(stale(out));
+    }
+    for (name, expected) in files {
+        let path = out.join(name);
+        if !path
+            .symlink_metadata()
+            .is_ok_and(|m| m.is_file() && m.len() == expected.len() as u64)
+            || !fs::read(&path).is_ok_and(|actual| actual == *expected)
+        {
+            return Err(stale(&path));
+        }
+    }
+    for entry in fs::read_dir(out).map_err(output_error)? {
+        let entry = entry.map_err(output_error)?;
+        if !entry
+            .file_name()
+            .to_str()
+            .is_some_and(|name| files.contains_key(name))
+        {
+            return Err(stale(&entry.path()));
+        }
+    }
+    Ok(())
+}
+
+pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
+    let mut top = None;
+    let mut out = None;
+    let mut language = None;
+    let mut options = Options::default();
+    while let Some(arg) = args.next() {
+        let mut take = || {
+            args.next()
+                .ok_or_else(|| format!("E_EXPORT: missing value for {arg}"))
+        };
+        match arg.as_str() {
+            "-h" | "--help" => {
+                println!("{HELP}");
+                return Ok(ExitCode::SUCCESS);
+            }
+            "--out" if out.is_none() => out = Some(take()?),
+            "--format" if language.is_none() => language = Some(take()?),
+            "--example" if options.example.is_none() => options.example = Some(take()?),
+            "--require" => {
+                let name = take()?;
+                if name.is_empty() || !options.required.insert(name.clone()) {
+                    return Err(format!(
+                        "E_EXPORT_RULE: expected a unique assertion name, got {name:?}"
+                    ));
+                }
+            }
+            "--check" if !options.check => options.check = true,
+            "-P" | "--lib" | "--library" | "--library-root" | "--image" => {
+                options.design.option(&arg, take)?;
+            }
+            _ if !arg.starts_with('-') && top.is_none() => top = Some(arg),
+            _ => return Err(format!("E_EXPORT: unexpected {arg}\n{HELP}")),
+        }
+    }
+    let (Some(top), Some(out), Some(language @ ("sv" | "v"))) = (top, out, language.as_deref())
+    else {
+        return Err(format!(
+            "E_EXPORT: expected TOP.xdl, --out DIR and --format v|sv\n{HELP}"
+        ));
+    };
+    let dir: PathBuf = Path::new(&out).components().collect();
+    if dir.file_name().is_none() {
+        return Err(format!(
+            "E_OUTPUT: expected a named export directory, got {out:?}"
+        ));
+    }
+    let check = options.check;
+    let (files, manifest) = package(top, language, options)?;
+    if check {
+        compare(&dir, &files)?;
+    } else {
+        let stage = Staging::new(&dir)?;
+        for (name, bytes) in &files {
+            fs::write(stage.products.join(name), bytes).map_err(output_error)?;
+        }
+        stage.publish()?;
+    }
+    crate::deliver(manifest, None, std::iter::empty())
+}

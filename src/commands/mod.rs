@@ -16,6 +16,7 @@ mod editor;
 mod enums;
 mod expand;
 mod explain;
+mod export;
 mod extensions;
 mod mapping;
 mod memory;
@@ -69,6 +70,7 @@ tools! {
     enums => "Generate or verify a decoder and its line map from an encoding table",
     expand => "Expand a bounded XDL template and check its source map",
     explain => "Show a checked, runnable circuit for a syntax topic or diagnostic code",
+    export => "Package portable Verilog or SystemVerilog, source maps and passive assertions",
     extensions => "Inspect or lock package roots and run a trusted declarative task",
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Inspect banks and generate, compare or lock storage implementations",
