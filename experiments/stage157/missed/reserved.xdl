@@ -1,0 +1,5 @@
+module swap_halves(in word: uint[8], out q: uint[8]) {
+    let low = slice(word, 3, 0)
+    let high = slice(word, 7, 4)
+    drive q = cat(low, high)
+}
