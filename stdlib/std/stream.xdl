@@ -4,6 +4,9 @@ library stream {
     export pipeline from "stream/pipeline.xdl"
     export merge from "stream/merge.xdl"
     export broadcast from "stream/broadcast.xdl"
+    export gather from "stream/gather.xdl"
+    export scatter from "stream/scatter.xdl"
+    export crossing from "stream/crossing.xdl"
     private stage from "stream/stage.xdl"
     private fifo_cell from "stream/fifo_cell.xdl"
 }

@@ -1,6 +1,6 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 27 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 32 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
@@ -23,7 +23,7 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 }
 ```
 
-`T` 必须显式给出，可传本地具名类型或 `bit`、`uint[W]`、`sint[W]`。以下 B 是一项的位数。按非复位上升沿前的 `valid & ready` 计交付，受阻时源保持载荷和有效。同步高复位沿取消未交付项；无效输出数据为零。全部组件组合反传就绪；增加流水级不会切断这条路径。
+`T` 必须显式给出，可传本地具名类型或 `bit`、`uint[W]`、`sint[W]`。以下 B 是一项的位数。按非复位上升沿前的 `valid & ready` 计交付，受阻时源保持载荷和有效。下表的五个组件用同步高复位沿取消未交付项，无效输出数据为零，组合反传就绪；增加流水级不会切断这条路径。
 
 | 组件 | 交付与停顿 | 声明的状态位 |
 | --- | --- | ---: |
@@ -34,6 +34,20 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | [stream.broadcast](std/stream/broadcast.xdl) | 无直通，a、b 分别确认，最后一份交付时可同沿换入 | B+2 |
 
 `stream.fifo` 用寄存器而非 RAM。深队列可考虑下方的 [`queues.fifo` 和 `queues.sync_fifo`](#选择流控组件)，只在存储边界打包。保留原来的位串接口时注意 `flow.stored` 空槽保留旧数据，`flow.broadcast` 则可配置接收端数量。见[迁移、逐拍验证与成本](../docs/stage-126.md)及[独立修改结果](../docs/stage-126-hold.md)。
+
+### 按组传输与换钟
+
+[双钟示例](../examples/std/transport.xdl)每次把两条记录作为一组送入异步队列，另一端按原顺序拆开。组类型须声明为 `array Batch[N]: T`；只改数组名为 `Group`，即使形状不变，连接也报 `E_TYPE`。第 0 项最早到达，占最低 B 位。N 默认 2，任意正数都可以。不满一组不会自动交付或补零。
+
+三项均为上升沿、共同高电平异步断言、按本域时钟同步释放（`reset async_sync high(rst)`）。复位立即取消在途项，包括半组。每域的前两沿用于释放，收集和拆分器在第三沿后开放接收。无效数据为零。
+
+| 组件 | 交易与停顿 | 声明的状态位，不含共享复位链 |
+| --- | --- | --- |
+| [stream.gather](std/stream/gather.xdl) | 接满 N 项后输出整组。交付整组的同沿可接受下一组首项，满时组合反传就绪 | N×B + `$uint_bits(N)` + 1 |
+| [stream.scatter](std/stream/scatter.xdl) | 收到整组后逐项交付，停顿保持当前项。最后一项交付的同沿可接下一组，组合反传就绪 | N×B + `$uint_bits(N - 1)` + 2 |
+| [stream.crossing](std/stream/crossing.xdl) | 在两个不同的时钟间传递 T。深度 D 默认 4，必须是至少 2 的二次幂。两端还须同步看到对端启动；腾出的空间和写入的数据要等指针同步后才可见 | D×B 位存储、8×`$uint_bits(D)` 位指针及同步级、4 位启动同步级 |
+
+`crossing` 的 B 按实际传入的 T 计算，传整组时是整组的位数。它使用[异步 FIFO](../docs/storage.md#两个时钟如何交付)，不跨域组合反传就绪。仿真用 `--events` 同时给出两个时钟电平。器件实现还要检查同步链及布线偏斜。
 
 ## 按位宽选择组件
 
@@ -49,6 +63,8 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | [std.memory.multi_read](std/multi_read.xdl) | R、W、D 均为正整数，POLICY=1 或 2 | R=2，W=8，D=4，POLICY=1 | [八组配置](std/multi_read.xdl#L10-L17)涵盖 1～3 个读口，含两档 256×16 |
 | [std.coding.pop_count](std/pop_count.xdl)、[priority_encoder](std/priority_encoder.xdl)、[std.numeric.magnitude](std/magnitude.xdl) | W 为正整数 | W=8 | W=1…8、17、64、65、129 |
 | [std.queues.fifo](std/fifo.xdl)、[sync_fifo](std/sync_fifo.xdl) | W、D 均为正整数 | W=8，D=3 | W=1 或 8，D=1…3；W=17，D=3 |
+| [std.numeric.sum_tree](std/sum_tree.xdl) | N、W 均为正整数 | N=3，W=4 | (N,W) 为 (1,1)、(2,3)、(3,4)、(4,1)、(5,7)、(9,8)、(3,65) |
+| [std.numeric.sat_add](std/sat_add.xdl) | W 为正整数 | W=8 | W=1…8、17、64、65、129 |
 | [std.numeric.extend](std/extend.xdl) | W 和 E 均为正整数，E 可以大于 W | W=8，E=3 | (W,E) 为 (8,3)、(16,3) |
 | [std.numeric.narrow](std/narrow.xdl) | 1 ≤ N ≤ W | W=9，N=8 | (W,N) 为 (9,8)、(13,8) |
 | [std.numeric.round_even](std/round_even.xdl) | 1 ≤ F < W | W=10，F=3 | (W,F) 为 (10,3)、(34,8) |
@@ -60,6 +76,7 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | [std.queues.delay](std/delay.xdl) | W、N 为正整数 | W=8，N=2 | (W,N) 为 (8,2) |
 
 - `stored` 是上升沿单槽寄存器，W+1 位状态，同步高复位优先。无直通，最早下一沿交付，满槽可同拍替换。ready 组合反传，空槽保留末次载荷，使用时检查 valid。
+- [额度例](../examples/std/quota.xdl)先用 `numeric.sum_tree` 归约 `array Terms[N]: uint[W]`，再用 `numeric.sat_add` 限幅。两者都是纯组合电路，无状态。`total` 宽 W + ⌈log₂N⌉ 位，N−1 个加法节点、最多 ⌈log₂N⌉ 层，N=1 直通。`sat_add` 将两个 W 位无符号数全宽相加，严格超过 2^W−1 时才置 `clipped` 并把 `sum` 置为 W 位全一；保留溢出记录要由调用方另加寄存器。
 - `extend` 同时给出补零和符号扩展，两个输出都是 W+E 位。纯组合接线，无复位或状态。
 - `narrow` 同时提供低位、补码饱和结果和截限标志。N=W 时直通，标志为 0。N=1 时补码范围为 −1 和 0。普通窄化使用组合比较与选择，无状态。不能先截掉高位再判断是否越界。
 - [round_even](../docs/stage-92-round.md) 把输入当成 W 位补码，除以 2 的 F 次方后取最近整数，恰好一半时取偶数。rounded 多留一位进位，宽 W−F+1。inexact 表示被舍位不全为零。纯组合加法和选择。需要饱和时按完整输出宽度另接 `narrow`。部分未知位可能使结果更保守。

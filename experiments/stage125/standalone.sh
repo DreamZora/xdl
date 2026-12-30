@@ -46,8 +46,8 @@ grep -Fq 'src_data: sint[17]' "$work/typed"
 grep -Fq 'dst_data: sint[17]' "$work/typed"
 grep -Fq 'used: uint[3]' "$work/typed"
 run catalog check --std --library-root . >"$work/check"
-grep -Fx 'Checked 27 public signatures in 7 libraries (41 files)' "$work/check"
-for name in slot fifo pipeline merge broadcast; do
+grep -Fx 'Checked 32 public signatures in 7 libraries (46 files)' "$work/check"
+for name in slot fifo pipeline merge broadcast gather scatter crossing; do
     grep -Fx "  std.stream.$name  sample T=uint[8]" "$work/check"
 done
 run catalog show demo.samples.readout --library demo.samples=samples.xdl >"$work/member"

@@ -1,0 +1,24 @@
+// Group N consecutive items. Index 0 is the oldest and least significant.
+module gather[T: type, N: pos = 2](
+    in clk: clock, in rst: reset, sink src: Item @local, source dst: Group @local
+) {
+    array Batch[N]: T
+    interface Item { out data: T, out valid: bit, in ready: bit }
+    interface Group { out data: Batch, out valid: bit, in ready: bit }
+    domain local = rising(clk) reset async_sync high(rst)
+    sync local {
+        reg awake: bit = 0
+        reg used: uint[$uint_bits(N)] = 0
+        reg held: Batch = Batch(0)
+        let full = used == N
+        let ready = awake & (!full | dst.ready)
+        let push = src.valid & ready
+        let index = (full & dst.ready) ? 0 : used
+        next awake = 1
+        next held = push ? array_set(held, index, src.data) : held
+        next used = push ? index +% 1 : index
+        drive src.ready = ready
+        drive dst.valid = full
+        drive dst.data = full ? held : Batch(0)
+    }
+}

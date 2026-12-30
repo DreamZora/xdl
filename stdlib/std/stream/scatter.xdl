@@ -1,0 +1,27 @@
+// Deliver the oldest item first. The last item can retire on the next batch's acceptance edge.
+module scatter[T: type, N: pos = 2](
+    in clk: clock, in rst: reset, sink src: Group @local, source dst: Item @local
+) {
+    array Batch[N]: T
+    interface Group { out data: Batch, out valid: bit, in ready: bit }
+    interface Item { out data: T, out valid: bit, in ready: bit }
+    domain local = rising(clk) reset async_sync high(rst)
+    sync local {
+        reg awake: bit = 0
+        reg active: bit = 0
+        reg index: uint[$uint_bits(N - 1)] = 0
+        reg held: Batch = Batch(0)
+        let pop = active & dst.ready
+        let last = index == N - 1
+        let done = pop & last
+        let ready = awake & (!active | done)
+        let push = src.valid & ready
+        next awake = 1
+        next held = push ? src.data : held
+        next active = push | (active & !done)
+        next index = done ? 0 : (pop ? index +% 1 : index)
+        drive src.ready = ready
+        drive dst.valid = active
+        drive dst.data = active ? held[index] : T.zero
+    }
+}

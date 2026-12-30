@@ -299,12 +299,21 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
     let cwd = Path::new(".");
     let checked = query(cwd, &["check", "--catalog", "stdlib/catalog.toml"]);
     assert_eq!(checked["status"], "ok");
-    assert_eq!(checked["checked"].as_object().unwrap().len(), 27);
-    assert_eq!(checked["sources"], 41);
+    assert_eq!(checked["checked"].as_object().unwrap().len(), 32);
+    assert_eq!(checked["sources"], 46);
     assert_eq!(checked["keys"].as_array().unwrap().len(), 7);
     let samples = checked["samples"].as_object().unwrap();
-    assert_eq!(samples.len(), 5);
-    for op in ["slot", "fifo", "pipeline", "merge", "broadcast"] {
+    assert_eq!(samples.len(), 8);
+    for op in [
+        "slot",
+        "fifo",
+        "pipeline",
+        "merge",
+        "broadcast",
+        "gather",
+        "scatter",
+        "crossing",
+    ] {
         assert_eq!(samples[&format!("std.stream.{op}")], json!({"T":"uint[8]"}));
     }
     let out = run(
