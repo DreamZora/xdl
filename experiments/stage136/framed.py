@@ -21,6 +21,7 @@ def reorder(work, version, steps):
     proc = subprocess.run([compiler, "reordered.xdl", "--events", "events.jsonl"],
                           cwd=work, capture_output=True, text=True, timeout=90)
     run(work, compiler, "reordered.xdl", "--emit", "sv", "-o", "reordered.sv")
+    run(work, "iverilog", "-g2012", "-s", "Trial", "-tnull", "reordered.sv")
     if version == "after":
         failure = "E_MISMATCH: event 40 signal=error expected=0 actual=1"
         if proc.returncode != 1 or failure not in proc.stderr:

@@ -1,0 +1,30 @@
+{
+  "format": "xdl-memory-contract-v1",
+  "top": "Trial",
+  "banks": [{
+    "path": "Trial.link$slots",
+    "depth": 2,
+    "width": 16,
+    "word": {
+      "type": "Item",
+      "layout": {
+        "name": "Item",
+        "width": 16,
+        "fields": [
+          {"name": "data", "type": "uint[8]", "width": 8, "low": 8},
+          {"name": "tag", "type": "uint[6]", "width": 6, "low": 2},
+          {"name": "error", "type": "bit", "width": 1, "low": 1},
+          {"name": "last", "type": "bit", "width": 1, "low": 0}
+        ]
+      }
+    },
+    "read": {"mode": "read_now", "latency": 0, "control": null},
+    "write": {
+      "mask_bits": 0,
+      "control": {
+        "domain": "src", "clock": "clk_src", "edge": "Rising",
+        "reset": "rst_n", "reset_mode": "AsyncSync", "active_high": false
+      }
+    }
+  }]
+}
