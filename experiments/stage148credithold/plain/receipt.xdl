@@ -1,0 +1,45 @@
+// Independent cabinet implementation. Each staked slot survives until payment.
+module receipt[D: pos = 3, W: pos = 5, const B = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit, in lodge: bit, in reply: bit,
+    in ticket: uint[B], in amount: uint[W], in flagged: bit, in pay: bit,
+    out room: bit, out issued: uint[B], out rejected: bit,
+    out valid: bit, out paid: uint[W], out alert: bit, out in_use: uint[$uint_bits(D)]
+) {
+    struct Fee { flagged: bit, amount: uint[W] }
+    array Fees[D]: Fee
+    array Flags[D]: bit
+    sync rising(clk) reset high(rst) {
+        reg taken: Flags = Flags.zero
+        reg done: Flags = Flags.zero
+        reg fees: Fees = Fees.zero
+        reg depth_used: uint[$uint_bits(D)] = 0
+        reg tail: uint[B] = 0
+        reg head: uint[B] = 0
+
+        let good = taken[ticket] & !done[ticket]
+        let put = reply & good
+        let show = done[head]
+        let pop = pay & show
+        let allow = (depth_used != D) | pop
+        let push = lodge & allow
+        let release_slots = pop ? array_set(taken, head, 0) : taken
+        let clear_flags = pop ? array_set(done, head, 0) : done
+        let fee = Fee(flagged = flagged, amount = amount)
+        let first = fees[head]
+
+        next taken = push ? array_set(release_slots, tail, 1) : release_slots
+        next done = put ? array_set(clear_flags, ticket, 1) : clear_flags
+        next fees = put ? array_set(fees, ticket, fee) : fees
+        next head = pop ? (head == D - 1 ? 0 : head +% 1) : head
+        next tail = push ? (tail == D - 1 ? 0 : tail +% 1) : tail
+        next depth_used = push ? (pop ? depth_used : depth_used +% 1)
+                               : (pop ? depth_used -% 1 : depth_used)
+        drive room = allow
+        drive issued = push ? tail : 0
+        drive rejected = reply & !good
+        drive valid = show
+        drive paid = show ? first.amount : 0
+        drive alert = show ? first.flagged : 0
+        drive in_use = depth_used
+    }
+}
