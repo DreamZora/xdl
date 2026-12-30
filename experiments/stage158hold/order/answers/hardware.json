@@ -1,0 +1,190 @@
+{
+  "delta": {
+    "explicit": {
+      "regions": 2,
+      "added": 7,
+      "removed": 1
+    },
+    "interleaved": {
+      "regions": 1,
+      "added": 7,
+      "removed": 1
+    }
+  },
+  "both": [
+    {
+      "params": {
+        "W": 6,
+        "MODE": 1
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 12,
+          "combinational": 213,
+          "depth": 24
+        },
+        "sv": {
+          "flops": 12,
+          "combinational": 213,
+          "depth": 24
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 213,
+          "depth": 24
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 162,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "params": {
+        "W": 6,
+        "MODE": 2
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 12,
+          "combinational": 149,
+          "depth": 24
+        },
+        "sv": {
+          "flops": 12,
+          "combinational": 149,
+          "depth": 24
+        },
+        "rtlil": {
+          "flops": 12,
+          "combinational": 149,
+          "depth": 24
+        },
+        "gates": {
+          "flops": 12,
+          "combinational": 116,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "params": {
+        "W": 1,
+        "MODE": 1
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 2,
+          "combinational": 31,
+          "depth": 12
+        },
+        "sv": {
+          "flops": 2,
+          "combinational": 31,
+          "depth": 12
+        },
+        "rtlil": {
+          "flops": 2,
+          "combinational": 31,
+          "depth": 12
+        },
+        "gates": {
+          "flops": 2,
+          "combinational": 22,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "params": {
+        "W": 3,
+        "MODE": 2
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 6,
+          "combinational": 72,
+          "depth": 20
+        },
+        "sv": {
+          "flops": 6,
+          "combinational": 72,
+          "depth": 20
+        },
+        "rtlil": {
+          "flops": 6,
+          "combinational": 72,
+          "depth": 20
+        },
+        "gates": {
+          "flops": 6,
+          "combinational": 56,
+          "depth": 11
+        }
+      }
+    },
+    {
+      "params": {
+        "W": 9,
+        "MODE": 1
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 18,
+          "combinational": 341,
+          "depth": 28
+        },
+        "sv": {
+          "flops": 18,
+          "combinational": 341,
+          "depth": 28
+        },
+        "rtlil": {
+          "flops": 18,
+          "combinational": 341,
+          "depth": 28
+        },
+        "gates": {
+          "flops": 18,
+          "combinational": 246,
+          "depth": 19
+        }
+      }
+    },
+    {
+      "params": {
+        "W": 17,
+        "MODE": 2
+      },
+      "samples": 137,
+      "cost": {
+        "v": {
+          "flops": 34,
+          "combinational": 438,
+          "depth": 32
+        },
+        "sv": {
+          "flops": 34,
+          "combinational": 438,
+          "depth": 32
+        },
+        "rtlil": {
+          "flops": 34,
+          "combinational": 438,
+          "depth": 32
+        },
+        "gates": {
+          "flops": 34,
+          "combinational": 336,
+          "depth": 28
+        }
+      }
+    }
+  ]
+}

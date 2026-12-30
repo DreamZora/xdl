@@ -1,0 +1,16 @@
+module scope[W: pos = 5, LAG_CODE: pos = 1, TYPE_CODE: pos = 1,
+             REF_W: pos = W, OFFSET_CODE: pos = 1, REF_TYPE: pos = 1](
+    in clk: clock, in rst: bit, in clear: bit, in take: bit,
+    in probe: uint[W], in cal: uint[REF_W],
+    out raw: uint[W], out coded: uint[W], out reference: uint[REF_W]
+) where TYPE_CODE <= 2 where REF_TYPE <= 2 {
+    sync rising(clk) reset high(rst) {
+        inst primary = trail[W = W, LAG_CODE = LAG_CODE, TYPE_CODE = TYPE_CODE](
+            clk = clk, rst = rst, clear = clear, take = take, x = probe)
+        inst monitor = trail[W = REF_W, LAG_CODE = LAG_CODE + OFFSET_CODE - 1, TYPE_CODE = REF_TYPE](
+            clk = clk, rst = rst, clear = clear, take = take, x = cal)
+        drive raw = primary.raw
+        drive coded = primary.coded
+        drive reference = monitor.coded
+    }
+}

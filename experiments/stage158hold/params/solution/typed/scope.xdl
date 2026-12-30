@@ -1,0 +1,16 @@
+module scope[W: pos = 5, N: nat = 0, DELTA: bool = false,
+             REF_W: pos = W, OFFSET: nat = 0, REF_DELTA: bool = false](
+    in clk: clock, in rst: bit, in clear: bit, in take: bit,
+    in probe: uint[W], in cal: uint[REF_W],
+    out raw: uint[W], out coded: uint[W], out reference: uint[REF_W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst primary = trail[W = W, N = N, DELTA = DELTA](
+            clk = clk, rst = rst, clear = clear, take = take, x = probe)
+        inst monitor = trail[W = REF_W, N = N + OFFSET, DELTA = REF_DELTA](
+            clk = clk, rst = rst, clear = clear, take = take, x = cal)
+        drive raw = primary.raw
+        drive coded = primary.coded
+        drive reference = monitor.coded
+    }
+}

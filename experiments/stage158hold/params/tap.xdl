@@ -1,0 +1,10 @@
+module tap[W: pos = 5](
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in x: uint[W],
+    out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        next held = clear ? 0 : (take ? x : held)
+        drive q = held
+    }
+}
