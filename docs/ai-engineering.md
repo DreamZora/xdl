@@ -25,7 +25,23 @@ OpenAI 的[另一项内部产品实验](https://openai.com/index/harness-enginee
 | 测试与自动检查 | 可复现的反例、正确输出、禁止出现的回归 | 发现重复错误时优先增加能失败的检查 |
 | 未来的子目录指引 | 只在该目录有意义的命令、依赖和容易误用的操作 | 局部工作流确实分化后再添加 |
 
-[Codex 加载说明](https://developers.openai.com/codex/guides/agents-md/)描述了从仓库根到工作目录的查找顺序。按 [Claude Code 文档](https://code.claude.com/docs/en/memory#agents-md)，支持直接读取 AGENTS.md 的版本还要考虑上层 CLAUDE.md 的优先级。Bun 通过[符号链接](https://github.com/oven-sh/bun/blob/bun-v1.5.0/AGENTS.md)维护一份正文。XDL 目前只维护 AGENTS.md。以后需要兼容其他加载方式时，先检查实际加载的文件，再考虑薄入口或链接，避免两份规则漂移。
+[Codex 加载说明](https://developers.openai.com/codex/guides/agents-md/)描述了从仓库根到工作目录的查找顺序。按 [Claude Code 文档](https://code.claude.com/docs/en/memory#agents-md)，支持直接读取 AGENTS.md 的版本还要考虑上层 CLAUDE.md 的优先级。Bun 通过[符号链接](https://github.com/oven-sh/bun/blob/bun-v1.5.0/AGENTS.md)维护一份正文。XDL 的仓库协作规则只维护在根 AGENTS.md。以后需要兼容其他加载方式时，先检查实际加载的文件，再考虑薄入口或链接，避免两份规则漂移。
+
+## 写电路时用哪份资料
+
+[`$xdl`](../.agents/skills/xdl/SKILL.md) 面向使用编译器的电路作者。入口保留一份完整电路，以及[独立修改中反复误用的三类写法](stage-165-hold.md#14-份首稿失败集中在三种写法)。按任务选读语法、工程或调试参考。不要把整个编译器开发手册或全部示例发给每个任务。
+
+在仓库里可直接指定 `$xdl`。跨工程使用时，可把整个 [xdl 技能目录](../.agents/skills/xdl/)链接到本机 Codex 的技能目录；链接指向同一份维护中的内容。以下命令从受信任的 XDL 仓库根执行，目标名已有文件或链接时先检查现有来源，不要覆盖。
+
+```sh
+skills="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skills"
+if [ ! -e "$skills/xdl" ] && [ ! -L "$skills/xdl" ]; then
+    ln -s "$PWD/.agents/skills/xdl" "$skills/xdl"
+fi
+```
+
+技能不内嵌编译器。目标程序不在 PATH 时，在请求里指明其路径；使用标准库时给出配套的库根。可先从[双实例计数器](../.agents/skills/xdl/references/debug.md)练习：短测试通过，更强的输入在第 4 拍发现停采清空失效，修复后两个实例均应通过完整检查。
 
 ## 用一次修改检验流程
 
