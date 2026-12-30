@@ -39,19 +39,12 @@ def check(work, exe):
                 pin.write_text(good)
 
             for engine in ("orc", "interpreter"):
-                denied = name == "observatory" and arm == "bits" and engine == "orc"
                 data = json.dumps(request | dict(engine=engine)).encode() + b"\n"
-                reply = json.loads(run("--session-v1", data=data, status=int(denied)))
-                if denied:
-                    error = reply["diagnostic"]
-                    require(error["code"] == "E_TARGET" and error["instance"] == "observatory.line.storage",
-                            error)
-                    print(name, arm, engine, error["code"])
-                else:
-                    expected = trace(case)
-                    expected[-1]["engine"] = engine
-                    require(reply["trace"] == expected, (name, arm, engine))
-                    print(name, arm, engine, len(case.rows))
+                reply = json.loads(run("--session-v1", data=data))
+                expected = trace(case)
+                expected[-1]["engine"] = engine
+                require(reply["trace"] == expected, (name, arm, engine))
+                print(name, arm, engine, len(case.rows))
 
 
 if __name__ == "__main__":

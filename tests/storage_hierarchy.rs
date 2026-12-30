@@ -48,6 +48,8 @@ fn build(p: &mut Project, image: &str) -> Build {
 fn check(b: &Build, first: u32) {
     let plan = b.simulation_plan().unwrap();
     let mut sim = plan.interpreter().unwrap();
+    #[cfg(feature = "llvm-orc")]
+    let mut jit = plan.orc().unwrap();
     let mut events = plan.event_interpreter().unwrap();
     // ROM produces 0a, a5, ff and 00. Its low two bits address the RAMs.
     for (i, (r, addr, we, pre, post, right)) in [
@@ -67,6 +69,8 @@ fn check(b: &Build, first: u32) {
             ("we".into(), we.into()),
         ]);
         let step = sim.step(&row).unwrap();
+        #[cfg(feature = "llvm-orc")]
+        assert_eq!(jit.step(&row).unwrap(), step);
         assert_eq!(step.before.is_some(), i > 0);
         for (clock, a) in [(0u32, pre), (1, post)] {
             row.insert("clk".into(), clock.into());
