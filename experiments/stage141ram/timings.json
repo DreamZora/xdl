@@ -1,0 +1,2415 @@
+{
+  "cpu": 10,
+  "processor": "AMD Ryzen 9 7945HX with Radeon Graphics",
+  "kernel": "7.0.0-48-generic",
+  "python": "3.14.4",
+  "compiler_bytes": 13963168,
+  "samples": 4096,
+  "rounds": 12,
+  "windows": [
+    [
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 1,
+        "cli": {
+          "wall": 20967060,
+          "cpu": 19043000
+        },
+        "launch": 299593,
+        "first": {
+          "wall": 16555841,
+          "first": 15916691,
+          "tail": 639150,
+          "cpu": 15989515,
+          "wait": 165909
+        },
+        "hot": {
+          "wall": 7563345,
+          "first": 7216133,
+          "tail": 347212,
+          "cpu": 7276446,
+          "wait": 203411
+        },
+        "peak_kib": 59956
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 1,
+        "cli": {
+          "wall": 34017663,
+          "cpu": 32453000
+        },
+        "launch": 324870,
+        "first": {
+          "wall": 31271128,
+          "first": 30664940,
+          "tail": 606188,
+          "cpu": 30743441,
+          "wait": 164518
+        },
+        "hot": {
+          "wall": 9259698,
+          "first": 8748899,
+          "tail": 510799,
+          "cpu": 8995577,
+          "wait": 194116
+        },
+        "peak_kib": 78004
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 1,
+        "cli": {
+          "wall": 15828616,
+          "cpu": 14466000
+        },
+        "launch": 358724,
+        "first": {
+          "wall": 12241464,
+          "first": 12010841,
+          "tail": 230623,
+          "cpu": 12057500,
+          "wait": 234169
+        },
+        "hot": {
+          "wall": 4380131,
+          "first": 4189413,
+          "tail": 190718,
+          "cpu": 4198824,
+          "wait": 150173
+        },
+        "peak_kib": 59076
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 1,
+        "cli": {
+          "wall": 27799322,
+          "cpu": 26383000
+        },
+        "launch": 408386,
+        "first": {
+          "wall": 24299524,
+          "first": 24128854,
+          "tail": 170670,
+          "cpu": 24126571,
+          "wait": 145484
+        },
+        "hot": {
+          "wall": 5098689,
+          "first": 4824675,
+          "tail": 274014,
+          "cpu": 4959150,
+          "wait": 105859
+        },
+        "peak_kib": 76460
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 2,
+        "cli": {
+          "wall": 32554697,
+          "cpu": 31013000
+        },
+        "launch": 415440,
+        "first": {
+          "wall": 29954196,
+          "first": 29455050,
+          "tail": 499146,
+          "cpu": 29527470,
+          "wait": 271460
+        },
+        "hot": {
+          "wall": 8783804,
+          "first": 8282393,
+          "tail": 501411,
+          "cpu": 8528112,
+          "wait": 178454
+        },
+        "peak_kib": 78012
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 2,
+        "cli": {
+          "wall": 18719271,
+          "cpu": 17202000
+        },
+        "launch": 393378,
+        "first": {
+          "wall": 15408037,
+          "first": 14835563,
+          "tail": 572474,
+          "cpu": 14922453,
+          "wait": 246532
+        },
+        "hot": {
+          "wall": 7176198,
+          "first": 6852401,
+          "tail": 323797,
+          "cpu": 6913825,
+          "wait": 188462
+        },
+        "peak_kib": 59860
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 2,
+        "cli": {
+          "wall": 28155480,
+          "cpu": 26742000
+        },
+        "launch": 275487,
+        "first": {
+          "wall": 23680292,
+          "first": 23478413,
+          "tail": 201879,
+          "cpu": 23512251,
+          "wait": 159589
+        },
+        "hot": {
+          "wall": 4995675,
+          "first": 4746007,
+          "tail": 249668,
+          "cpu": 4879791,
+          "wait": 87494
+        },
+        "peak_kib": 76156
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 2,
+        "cli": {
+          "wall": 15259589,
+          "cpu": 13906000
+        },
+        "launch": 320842,
+        "first": {
+          "wall": 11399074,
+          "first": 11189831,
+          "tail": 209243,
+          "cpu": 11232774,
+          "wait": 204986
+        },
+        "hot": {
+          "wall": 4205693,
+          "first": 4078425,
+          "tail": 127268,
+          "cpu": 4085161,
+          "wait": 118461
+        },
+        "peak_kib": 58884
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 3,
+        "cli": {
+          "wall": 16539590,
+          "cpu": 15105000
+        },
+        "launch": 314831,
+        "first": {
+          "wall": 14337619,
+          "first": 13859070,
+          "tail": 478549,
+          "cpu": 13947624,
+          "wait": 212580
+        },
+        "hot": {
+          "wall": 7026968,
+          "first": 6728278,
+          "tail": 298690,
+          "cpu": 6788931,
+          "wait": 176141
+        },
+        "peak_kib": 59800
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 3,
+        "cli": {
+          "wall": 31330258,
+          "cpu": 29798000
+        },
+        "launch": 420379,
+        "first": {
+          "wall": 29228825,
+          "first": 28661490,
+          "tail": 567335,
+          "cpu": 28736507,
+          "wait": 245232
+        },
+        "hot": {
+          "wall": 8737628,
+          "first": 8263849,
+          "tail": 473779,
+          "cpu": 8495190,
+          "wait": 180087
+        },
+        "peak_kib": 77752
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 3,
+        "cli": {
+          "wall": 15292220,
+          "cpu": 13962000
+        },
+        "launch": 300013,
+        "first": {
+          "wall": 10958666,
+          "first": 10747330,
+          "tail": 211336,
+          "cpu": 10791747,
+          "wait": 202370
+        },
+        "hot": {
+          "wall": 4282147,
+          "first": 4097290,
+          "tail": 184857,
+          "cpu": 4105379,
+          "wait": 132998
+        },
+        "peak_kib": 59144
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 3,
+        "cli": {
+          "wall": 24986884,
+          "cpu": 23635000
+        },
+        "launch": 322836,
+        "first": {
+          "wall": 22659196,
+          "first": 22450654,
+          "tail": 208542,
+          "cpu": 22489380,
+          "wait": 216317
+        },
+        "hot": {
+          "wall": 5026834,
+          "first": 4767998,
+          "tail": 258836,
+          "cpu": 4898936,
+          "wait": 99395
+        },
+        "peak_kib": 76408
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 4,
+        "cli": {
+          "wall": 29621111,
+          "cpu": 28135000
+        },
+        "launch": 358082,
+        "first": {
+          "wall": 27578407,
+          "first": 27088768,
+          "tail": 489639,
+          "cpu": 27176510,
+          "wait": 220784
+        },
+        "hot": {
+          "wall": 8887891,
+          "first": 8363396,
+          "tail": 524495,
+          "cpu": 8608562,
+          "wait": 204494
+        },
+        "peak_kib": 78044
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 4,
+        "cli": {
+          "wall": 18667143,
+          "cpu": 17199000
+        },
+        "launch": 360176,
+        "first": {
+          "wall": 15406865,
+          "first": 14834290,
+          "tail": 572575,
+          "cpu": 14932360,
+          "wait": 221896
+        },
+        "hot": {
+          "wall": 7160748,
+          "first": 6854063,
+          "tail": 306685,
+          "cpu": 6914958,
+          "wait": 176632
+        },
+        "peak_kib": 59696
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 4,
+        "cli": {
+          "wall": 26875017,
+          "cpu": 25507000
+        },
+        "launch": 328927,
+        "first": {
+          "wall": 23660204,
+          "first": 23449920,
+          "tail": 210284,
+          "cpu": 23492072,
+          "wait": 219570
+        },
+        "hot": {
+          "wall": 5093860,
+          "first": 4829614,
+          "tail": 264246,
+          "cpu": 4965353,
+          "wait": 93874
+        },
+        "peak_kib": 76480
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 4,
+        "cli": {
+          "wall": 15801876,
+          "cpu": 14443000
+        },
+        "launch": 337564,
+        "first": {
+          "wall": 11949256,
+          "first": 11739061,
+          "tail": 210195,
+          "cpu": 11783845,
+          "wait": 204625
+        },
+        "hot": {
+          "wall": 4206134,
+          "first": 4088243,
+          "tail": 117891,
+          "cpu": 4084950,
+          "wait": 106771
+        },
+        "peak_kib": 59088
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 5,
+        "cli": {
+          "wall": 16818474,
+          "cpu": 15401000
+        },
+        "launch": 321473,
+        "first": {
+          "wall": 14468103,
+          "first": 13980668,
+          "tail": 487435,
+          "cpu": 14073019,
+          "wait": 141189
+        },
+        "hot": {
+          "wall": 7135873,
+          "first": 6823076,
+          "tail": 312797,
+          "cpu": 6892264,
+          "wait": 172644
+        },
+        "peak_kib": 59984
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 5,
+        "cli": {
+          "wall": 30345991,
+          "cpu": 28858000
+        },
+        "launch": 414428,
+        "first": {
+          "wall": 29338450,
+          "first": 28746129,
+          "tail": 592321,
+          "cpu": 28840772,
+          "wait": 257454
+        },
+        "hot": {
+          "wall": 8954596,
+          "first": 8450740,
+          "tail": 503856,
+          "cpu": 8688753,
+          "wait": 187993
+        },
+        "peak_kib": 78068
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 5,
+        "cli": {
+          "wall": 37339386,
+          "cpu": 16076000
+        },
+        "launch": 361008,
+        "first": {
+          "wall": 13836167,
+          "first": 13621664,
+          "tail": 214503,
+          "cpu": 13671136,
+          "wait": 229952
+        },
+        "hot": {
+          "wall": 4398635,
+          "first": 4195093,
+          "tail": 203542,
+          "cpu": 4200396,
+          "wait": 158056
+        },
+        "peak_kib": 58864
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 5,
+        "cli": {
+          "wall": 27362994,
+          "cpu": 26003000
+        },
+        "launch": 357901,
+        "first": {
+          "wall": 23064356,
+          "first": 22840806,
+          "tail": 223550,
+          "cpu": 22882360,
+          "wait": 223319
+        },
+        "hot": {
+          "wall": 5032585,
+          "first": 4767647,
+          "tail": 264938,
+          "cpu": 4889358,
+          "wait": 186168
+        },
+        "peak_kib": 76208
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 6,
+        "cli": {
+          "wall": 32114211,
+          "cpu": 30579000
+        },
+        "launch": 370185,
+        "first": {
+          "wall": 30532561,
+          "first": 30016072,
+          "tail": 516489,
+          "cpu": 30102538,
+          "wait": 211196
+        },
+        "hot": {
+          "wall": 9030007,
+          "first": 8467612,
+          "tail": 562395,
+          "cpu": 8740170,
+          "wait": 204754
+        },
+        "peak_kib": 77708
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 6,
+        "cli": {
+          "wall": 20597386,
+          "cpu": 19054000
+        },
+        "launch": 445076,
+        "first": {
+          "wall": 16894486,
+          "first": 16322603,
+          "tail": 571883,
+          "cpu": 16401295,
+          "wait": 266781
+        },
+        "hot": {
+          "wall": 7053378,
+          "first": 6752263,
+          "tail": 301115,
+          "cpu": 6810750,
+          "wait": 175440
+        },
+        "peak_kib": 59624
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 6,
+        "cli": {
+          "wall": 29179833,
+          "cpu": 27733000
+        },
+        "launch": 397907,
+        "first": {
+          "wall": 25173284,
+          "first": 24945196,
+          "tail": 228088,
+          "cpu": 24979553,
+          "wait": 261039
+        },
+        "hot": {
+          "wall": 5264821,
+          "first": 4920475,
+          "tail": 344346,
+          "cpu": 5044811,
+          "wait": 253364
+        },
+        "peak_kib": 76296
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 6,
+        "cli": {
+          "wall": 16313696,
+          "cpu": 14929000
+        },
+        "launch": 378140,
+        "first": {
+          "wall": 13346308,
+          "first": 13124952,
+          "tail": 221356,
+          "cpu": 13158626,
+          "wait": 147537
+        },
+        "hot": {
+          "wall": 4401671,
+          "first": 4249295,
+          "tail": 152376,
+          "cpu": 4276761,
+          "wait": 92622
+        },
+        "peak_kib": 58852
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 7,
+        "cli": {
+          "wall": 18726094,
+          "cpu": 17246000
+        },
+        "launch": 383880,
+        "first": {
+          "wall": 15848463,
+          "first": 15358233,
+          "tail": 490230,
+          "cpu": 15436117,
+          "wait": 235370
+        },
+        "hot": {
+          "wall": 7159396,
+          "first": 6844245,
+          "tail": 315151,
+          "cpu": 6904477,
+          "wait": 185034
+        },
+        "peak_kib": 59788
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 7,
+        "cli": {
+          "wall": 31804018,
+          "cpu": 30269000
+        },
+        "launch": 419748,
+        "first": {
+          "wall": 28877816,
+          "first": 28306845,
+          "tail": 570971,
+          "cpu": 28377494,
+          "wait": 159599
+        },
+        "hot": {
+          "wall": 8765210,
+          "first": 8304425,
+          "tail": 460785,
+          "cpu": 8535775,
+          "wait": 164199
+        },
+        "peak_kib": 77996
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 7,
+        "cli": {
+          "wall": 15602732,
+          "cpu": 14233000
+        },
+        "launch": 350357,
+        "first": {
+          "wall": 12063039,
+          "first": 11846643,
+          "tail": 216396,
+          "cpu": 11887632,
+          "wait": 223137
+        },
+        "hot": {
+          "wall": 4252060,
+          "first": 4067103,
+          "tail": 184957,
+          "cpu": 4073488,
+          "wait": 150933
+        },
+        "peak_kib": 59052
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 7,
+        "cli": {
+          "wall": 27896474,
+          "cpu": 26475000
+        },
+        "launch": 400372,
+        "first": {
+          "wall": 25140382,
+          "first": 24910210,
+          "tail": 230172,
+          "cpu": 24948603,
+          "wait": 260218
+        },
+        "hot": {
+          "wall": 5109820,
+          "first": 4844723,
+          "tail": 265097,
+          "cpu": 4980369,
+          "wait": 99705
+        },
+        "peak_kib": 76516
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 8,
+        "cli": {
+          "wall": 31168425,
+          "cpu": 29658000
+        },
+        "launch": 387187,
+        "first": {
+          "wall": 29224497,
+          "first": 28708478,
+          "tail": 516019,
+          "cpu": 28802760,
+          "wait": 244497
+        },
+        "hot": {
+          "wall": 9053300,
+          "first": 8539236,
+          "tail": 514064,
+          "cpu": 8786657,
+          "wait": 190387
+        },
+        "peak_kib": 78028
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 8,
+        "cli": {
+          "wall": 18201389,
+          "cpu": 16744000
+        },
+        "launch": 268474,
+        "first": {
+          "wall": 15081774,
+          "first": 14526863,
+          "tail": 554911,
+          "cpu": 14610277,
+          "wait": 185638
+        },
+        "hot": {
+          "wall": 7177931,
+          "first": 6885041,
+          "tail": 292890,
+          "cpu": 6947568,
+          "wait": 167243
+        },
+        "peak_kib": 59928
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 8,
+        "cli": {
+          "wall": 28326942,
+          "cpu": 26895000
+        },
+        "launch": 398648,
+        "first": {
+          "wall": 24884271,
+          "first": 24662766,
+          "tail": 221505,
+          "cpu": 24699667,
+          "wait": 254446
+        },
+        "hot": {
+          "wall": 5148242,
+          "first": 4812913,
+          "tail": 335329,
+          "cpu": 4929001,
+          "wait": 205134
+        },
+        "peak_kib": 76424
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 8,
+        "cli": {
+          "wall": 16021598,
+          "cpu": 14642000
+        },
+        "launch": 364203,
+        "first": {
+          "wall": 12482065,
+          "first": 12264798,
+          "tail": 217267,
+          "cpu": 12308390,
+          "wait": 229091
+        },
+        "hot": {
+          "wall": 4226913,
+          "first": 4067333,
+          "tail": 159580,
+          "cpu": 4095609,
+          "wait": 103043
+        },
+        "peak_kib": 59036
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 9,
+        "cli": {
+          "wall": 18907765,
+          "cpu": 17444000
+        },
+        "launch": 364824,
+        "first": {
+          "wall": 15671502,
+          "first": 15162627,
+          "tail": 508875,
+          "cpu": 15252452,
+          "wait": 218431
+        },
+        "hot": {
+          "wall": 7167221,
+          "first": 6843634,
+          "tail": 323587,
+          "cpu": 6904055,
+          "wait": 187993
+        },
+        "peak_kib": 59872
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 9,
+        "cli": {
+          "wall": 32401759,
+          "cpu": 30861000
+        },
+        "launch": 334508,
+        "first": {
+          "wall": 30104328,
+          "first": 29513659,
+          "tail": 590669,
+          "cpu": 29589986,
+          "wait": 204335
+        },
+        "hot": {
+          "wall": 9002977,
+          "first": 8487659,
+          "tail": 515318,
+          "cpu": 8729859,
+          "wait": 193214
+        },
+        "peak_kib": 78068
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 9,
+        "cli": {
+          "wall": 17049728,
+          "cpu": 15639000
+        },
+        "launch": 297578,
+        "first": {
+          "wall": 13545602,
+          "first": 13323215,
+          "tail": 222387,
+          "cpu": 13354772,
+          "wait": 151706
+        },
+        "hot": {
+          "wall": 4275444,
+          "first": 4130752,
+          "tail": 144692,
+          "cpu": 4155572,
+          "wait": 89398
+        },
+        "peak_kib": 58872
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 9,
+        "cli": {
+          "wall": 29054438,
+          "cpu": 27624000
+        },
+        "launch": 346460,
+        "first": {
+          "wall": 25073116,
+          "first": 24863503,
+          "tail": 209613,
+          "cpu": 24901205,
+          "wait": 213812
+        },
+        "hot": {
+          "wall": 5169983,
+          "first": 4887633,
+          "tail": 282350,
+          "cpu": 5027538,
+          "wait": 108784
+        },
+        "peak_kib": 76228
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 10,
+        "cli": {
+          "wall": 30049796,
+          "cpu": 28558000
+        },
+        "launch": 366749,
+        "first": {
+          "wall": 27428436,
+          "first": 26926283,
+          "tail": 502153,
+          "cpu": 27014707,
+          "wait": 226023
+        },
+        "hot": {
+          "wall": 8831995,
+          "first": 8325124,
+          "tail": 506871,
+          "cpu": 8570983,
+          "wait": 186519
+        },
+        "peak_kib": 77988
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 10,
+        "cli": {
+          "wall": 18276921,
+          "cpu": 16836000
+        },
+        "launch": 262823,
+        "first": {
+          "wall": 15548471,
+          "first": 14950228,
+          "tail": 598243,
+          "cpu": 15039562,
+          "wait": 159339
+        },
+        "hot": {
+          "wall": 7168413,
+          "first": 6846048,
+          "tail": 322365,
+          "cpu": 6911659,
+          "wait": 185898
+        },
+        "peak_kib": 60056
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 10,
+        "cli": {
+          "wall": 29834702,
+          "cpu": 28397000
+        },
+        "launch": 419377,
+        "first": {
+          "wall": 25454291,
+          "first": 25226283,
+          "tail": 228008,
+          "cpu": 25266749,
+          "wait": 251391
+        },
+        "hot": {
+          "wall": 5213895,
+          "first": 4890088,
+          "tail": 323807,
+          "cpu": 4997671,
+          "wait": 214322
+        },
+        "peak_kib": 76204
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 10,
+        "cli": {
+          "wall": 15698742,
+          "cpu": 14355000
+        },
+        "launch": 337904,
+        "first": {
+          "wall": 11855550,
+          "first": 11650705,
+          "tail": 204845,
+          "cpu": 11695130,
+          "wait": 206989
+        },
+        "hot": {
+          "wall": 4226382,
+          "first": 4097550,
+          "tail": 128832,
+          "cpu": 4103534,
+          "wait": 133931
+        },
+        "peak_kib": 59080
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 11,
+        "cli": {
+          "wall": 17559785,
+          "cpu": 16130000
+        },
+        "launch": 343354,
+        "first": {
+          "wall": 14702473,
+          "first": 14228333,
+          "tail": 474140,
+          "cpu": 14307790,
+          "wait": 223239
+        },
+        "hot": {
+          "wall": 7057485,
+          "first": 6751280,
+          "tail": 306205,
+          "cpu": 6812043,
+          "wait": 180686
+        },
+        "peak_kib": 59812
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 11,
+        "cli": {
+          "wall": 30505410,
+          "cpu": 29004000
+        },
+        "launch": 399700,
+        "first": {
+          "wall": 29050510,
+          "first": 28477064,
+          "tail": 573446,
+          "cpu": 28552852,
+          "wait": 261609
+        },
+        "hot": {
+          "wall": 8828890,
+          "first": 8345372,
+          "tail": 483518,
+          "cpu": 8575259,
+          "wait": 183855
+        },
+        "peak_kib": 78056
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 11,
+        "cli": {
+          "wall": 15448933,
+          "cpu": 14092000
+        },
+        "launch": 369623,
+        "first": {
+          "wall": 11864627,
+          "first": 11642150,
+          "tail": 222477,
+          "cpu": 11677799,
+          "wait": 257382
+        },
+        "hot": {
+          "wall": 4305741,
+          "first": 4165307,
+          "tail": 140434,
+          "cpu": 4190178,
+          "wait": 87062
+        },
+        "peak_kib": 59076
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 11,
+        "cli": {
+          "wall": 27796967,
+          "cpu": 26400000
+        },
+        "launch": 294673,
+        "first": {
+          "wall": 24845509,
+          "first": 24620457,
+          "tail": 225052,
+          "cpu": 24653670,
+          "wait": 179066
+        },
+        "hot": {
+          "wall": 5089471,
+          "first": 4808163,
+          "tail": 281308,
+          "cpu": 4964639,
+          "wait": 90681
+        },
+        "peak_kib": 76484
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 12,
+        "cli": {
+          "wall": 32628515,
+          "cpu": 31087000
+        },
+        "launch": 418996,
+        "first": {
+          "wall": 29221641,
+          "first": 28738484,
+          "tail": 483157,
+          "cpu": 28814922,
+          "wait": 263506
+        },
+        "hot": {
+          "wall": 8857814,
+          "first": 8367584,
+          "tail": 490230,
+          "cpu": 8598923,
+          "wait": 193473
+        },
+        "peak_kib": 77972
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 12,
+        "cli": {
+          "wall": 18042781,
+          "cpu": 16590000
+        },
+        "launch": 355438,
+        "first": {
+          "wall": 15210336,
+          "first": 14635638,
+          "tail": 574698,
+          "cpu": 14719875,
+          "wait": 229549
+        },
+        "hot": {
+          "wall": 7115214,
+          "first": 6790484,
+          "tail": 324730,
+          "cpu": 6850036,
+          "wait": 196406
+        },
+        "peak_kib": 60064
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 12,
+        "cli": {
+          "wall": 29434230,
+          "cpu": 28010000
+        },
+        "launch": 424357,
+        "first": {
+          "wall": 25115295,
+          "first": 24887828,
+          "tail": 227467,
+          "cpu": 24923405,
+          "wait": 260319
+        },
+        "hot": {
+          "wall": 5186814,
+          "first": 4850994,
+          "tail": 335820,
+          "cpu": 4971862,
+          "wait": 227086
+        },
+        "peak_kib": 76452
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 12,
+        "cli": {
+          "wall": 16023813,
+          "cpu": 14657000
+        },
+        "launch": 368782,
+        "first": {
+          "wall": 12423496,
+          "first": 12200828,
+          "tail": 222668,
+          "cpu": 12248578,
+          "wait": 223058
+        },
+        "hot": {
+          "wall": 4305020,
+          "first": 4197749,
+          "tail": 107271,
+          "cpu": 4194997,
+          "wait": 138780
+        },
+        "peak_kib": 59080
+      }
+    ],
+    [
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 1,
+        "cli": {
+          "wall": 28446166,
+          "cpu": 27037000
+        },
+        "launch": 407244,
+        "first": {
+          "wall": 24880154,
+          "first": 24649120,
+          "tail": 231034,
+          "cpu": 24685620,
+          "wait": 257243
+        },
+        "hot": {
+          "wall": 5038486,
+          "first": 4879387,
+          "tail": 159099,
+          "cpu": 4899967,
+          "wait": 199394
+        },
+        "peak_kib": 76556
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 1,
+        "cli": {
+          "wall": 16320439,
+          "cpu": 14933000
+        },
+        "launch": 393779,
+        "first": {
+          "wall": 13067664,
+          "first": 12846669,
+          "tail": 220995,
+          "cpu": 12889098,
+          "wait": 241924
+        },
+        "hot": {
+          "wall": 4290793,
+          "first": 4175606,
+          "tail": 115187,
+          "cpu": 4183003,
+          "wait": 145764
+        },
+        "peak_kib": 58688
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 1,
+        "cli": {
+          "wall": 31491211,
+          "cpu": 29965000
+        },
+        "launch": 419848,
+        "first": {
+          "wall": 29755644,
+          "first": 29249714,
+          "tail": 505930,
+          "cpu": 29336342,
+          "wait": 262181
+        },
+        "hot": {
+          "wall": 8923898,
+          "first": 8453054,
+          "tail": 470844,
+          "cpu": 8686168,
+          "wait": 170108
+        },
+        "peak_kib": 78044
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 1,
+        "cli": {
+          "wall": 18602933,
+          "cpu": 17145000
+        },
+        "launch": 372088,
+        "first": {
+          "wall": 15159931,
+          "first": 14584862,
+          "tail": 575069,
+          "cpu": 14670359,
+          "wait": 239359
+        },
+        "hot": {
+          "wall": 7103812,
+          "first": 6806925,
+          "tail": 296887,
+          "cpu": 6868587,
+          "wait": 167707
+        },
+        "peak_kib": 59988
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 2,
+        "cli": {
+          "wall": 15517763,
+          "cpu": 14135000
+        },
+        "launch": 355838,
+        "first": {
+          "wall": 12280548,
+          "first": 12074671,
+          "tail": 205877,
+          "cpu": 12119966,
+          "wait": 213742
+        },
+        "hot": {
+          "wall": 4296934,
+          "first": 4097810,
+          "tail": 199124,
+          "cpu": 4096442,
+          "wait": 147625
+        },
+        "peak_kib": 59184
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 2,
+        "cli": {
+          "wall": 28183272,
+          "cpu": 26766000
+        },
+        "launch": 326362,
+        "first": {
+          "wall": 24095891,
+          "first": 23868104,
+          "tail": 227787,
+          "cpu": 23901601,
+          "wait": 187692
+        },
+        "hot": {
+          "wall": 4528068,
+          "first": 4361766,
+          "tail": 166302,
+          "cpu": 4384492,
+          "wait": 114524
+        },
+        "peak_kib": 76772
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 2,
+        "cli": {
+          "wall": 18037842,
+          "cpu": 16592000
+        },
+        "launch": 340499,
+        "first": {
+          "wall": 14513228,
+          "first": 14051391,
+          "tail": 461837,
+          "cpu": 14133984,
+          "wait": 222928
+        },
+        "hot": {
+          "wall": 7059559,
+          "first": 6759426,
+          "tail": 300133,
+          "cpu": 6818485,
+          "wait": 176792
+        },
+        "peak_kib": 59988
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 2,
+        "cli": {
+          "wall": 29569995,
+          "cpu": 28085000
+        },
+        "launch": 383079,
+        "first": {
+          "wall": 28424165,
+          "first": 27863964,
+          "tail": 560201,
+          "cpu": 27945143,
+          "wait": 244278
+        },
+        "hot": {
+          "wall": 8874786,
+          "first": 8407418,
+          "tail": 467368,
+          "cpu": 8644369,
+          "wait": 166552
+        },
+        "peak_kib": 78056
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 3,
+        "cli": {
+          "wall": 28147385,
+          "cpu": 26718000
+        },
+        "launch": 382738,
+        "first": {
+          "wall": 24300356,
+          "first": 24069983,
+          "tail": 230373,
+          "cpu": 24108107,
+          "wait": 256481
+        },
+        "hot": {
+          "wall": 4470720,
+          "first": 4327912,
+          "tail": 142808,
+          "cpu": 4347093,
+          "wait": 92972
+        },
+        "peak_kib": 76528
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 3,
+        "cli": {
+          "wall": 16199171,
+          "cpu": 14822000
+        },
+        "launch": 380174,
+        "first": {
+          "wall": 12879120,
+          "first": 12652275,
+          "tail": 226845,
+          "cpu": 12694394,
+          "wait": 244590
+        },
+        "hot": {
+          "wall": 4300591,
+          "first": 4170897,
+          "tail": 129694,
+          "cpu": 4176211,
+          "wait": 160461
+        },
+        "peak_kib": 59080
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 3,
+        "cli": {
+          "wall": 32331969,
+          "cpu": 30782000
+        },
+        "launch": 431660,
+        "first": {
+          "wall": 30172987,
+          "first": 29658832,
+          "tail": 514155,
+          "cpu": 29738355,
+          "wait": 197771
+        },
+        "hot": {
+          "wall": 9325551,
+          "first": 8751384,
+          "tail": 574167,
+          "cpu": 9024621,
+          "wait": 217450
+        },
+        "peak_kib": 78016
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 3,
+        "cli": {
+          "wall": 20203116,
+          "cpu": 18624000
+        },
+        "launch": 308749,
+        "first": {
+          "wall": 17066890,
+          "first": 16447217,
+          "tail": 619673,
+          "cpu": 16530858,
+          "wait": 162304
+        },
+        "hot": {
+          "wall": 7557974,
+          "first": 7207697,
+          "tail": 350277,
+          "cpu": 7265047,
+          "wait": 210141
+        },
+        "peak_kib": 59920
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 4,
+        "cli": {
+          "wall": 17291702,
+          "cpu": 15875000
+        },
+        "launch": 333475,
+        "first": {
+          "wall": 14139817,
+          "first": 13904265,
+          "tail": 235552,
+          "cpu": 13942745,
+          "wait": 204242
+        },
+        "hot": {
+          "wall": 5121201,
+          "first": 4942576,
+          "tail": 178625,
+          "cpu": 4968498,
+          "wait": 113903
+        },
+        "peak_kib": 58852
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 4,
+        "cli": {
+          "wall": 30435470,
+          "cpu": 28980000
+        },
+        "launch": 405591,
+        "first": {
+          "wall": 25729607,
+          "first": 25513512,
+          "tail": 216095,
+          "cpu": 25550352,
+          "wait": 247264
+        },
+        "hot": {
+          "wall": 5166716,
+          "first": 4905175,
+          "tail": 261541,
+          "cpu": 5022858,
+          "wait": 231805
+        },
+        "peak_kib": 76424
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 4,
+        "cli": {
+          "wall": 18982856,
+          "cpu": 17501000
+        },
+        "launch": 391795,
+        "first": {
+          "wall": 16004006,
+          "first": 15499859,
+          "tail": 504147,
+          "cpu": 15581026,
+          "wait": 233070
+        },
+        "hot": {
+          "wall": 7188881,
+          "first": 6863391,
+          "tail": 325490,
+          "cpu": 6928002,
+          "wait": 193211
+        },
+        "peak_kib": 59880
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 4,
+        "cli": {
+          "wall": 31959750,
+          "cpu": 30407000
+        },
+        "launch": 424477,
+        "first": {
+          "wall": 29205121,
+          "first": 28629500,
+          "tail": 575621,
+          "cpu": 28707982,
+          "wait": 251274
+        },
+        "hot": {
+          "wall": 8908399,
+          "first": 8327068,
+          "tail": 581331,
+          "cpu": 8590188,
+          "wait": 231836
+        },
+        "peak_kib": 77752
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 5,
+        "cli": {
+          "wall": 28860444,
+          "cpu": 27417000
+        },
+        "launch": 410931,
+        "first": {
+          "wall": 24332075,
+          "first": 24107734,
+          "tail": 224341,
+          "cpu": 24145838,
+          "wait": 253707
+        },
+        "hot": {
+          "wall": 5070426,
+          "first": 4739235,
+          "tail": 331191,
+          "cpu": 4850376,
+          "wait": 228328
+        },
+        "peak_kib": 76512
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 5,
+        "cli": {
+          "wall": 15553400,
+          "cpu": 14195000
+        },
+        "launch": 345999,
+        "first": {
+          "wall": 11899092,
+          "first": 11678968,
+          "tail": 220124,
+          "cpu": 11726698,
+          "wait": 218290
+        },
+        "hot": {
+          "wall": 4238675,
+          "first": 4116656,
+          "tail": 122019,
+          "cpu": 4125134,
+          "wait": 123131
+        },
+        "peak_kib": 59280
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 5,
+        "cli": {
+          "wall": 28544631,
+          "cpu": 27097000
+        },
+        "launch": 338846,
+        "first": {
+          "wall": 26983962,
+          "first": 26506265,
+          "tail": 477697,
+          "cpu": 26581468,
+          "wait": 217689
+        },
+        "hot": {
+          "wall": 8835953,
+          "first": 8366442,
+          "tail": 469511,
+          "cpu": 8597505,
+          "wait": 176378
+        },
+        "peak_kib": 78060
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 5,
+        "cli": {
+          "wall": 16961272,
+          "cpu": 15559000
+        },
+        "launch": 291547,
+        "first": {
+          "wall": 13975859,
+          "first": 13425756,
+          "tail": 550103,
+          "cpu": 13514231,
+          "wait": 181430
+        },
+        "hot": {
+          "wall": 7069307,
+          "first": 6773482,
+          "tail": 295825,
+          "cpu": 6832502,
+          "wait": 176197
+        },
+        "peak_kib": 59888
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 6,
+        "cli": {
+          "wall": 13253523,
+          "cpu": 11963000
+        },
+        "launch": 247705,
+        "first": {
+          "wall": 10522768,
+          "first": 10331739,
+          "tail": 191029,
+          "cpu": 10376909,
+          "wait": 157756
+        },
+        "hot": {
+          "wall": 4220280,
+          "first": 4084005,
+          "tail": 136275,
+          "cpu": 4111449,
+          "wait": 83226
+        },
+        "peak_kib": 59184
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 6,
+        "cli": {
+          "wall": 25112360,
+          "cpu": 23760000
+        },
+        "launch": 327514,
+        "first": {
+          "wall": 22554088,
+          "first": 22347781,
+          "tail": 206307,
+          "cpu": 22386831,
+          "wait": 217357
+        },
+        "hot": {
+          "wall": 4921527,
+          "first": 4756697,
+          "tail": 164830,
+          "cpu": 4781649,
+          "wait": 112539
+        },
+        "peak_kib": 76652
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 6,
+        "cli": {
+          "wall": 17103699,
+          "cpu": 15694000
+        },
+        "launch": 290615,
+        "first": {
+          "wall": 13863308,
+          "first": 13401562,
+          "tail": 461746,
+          "cpu": 13489073,
+          "wait": 182003
+        },
+        "hot": {
+          "wall": 7004656,
+          "first": 6716315,
+          "tail": 288341,
+          "cpu": 6776217,
+          "wait": 165790
+        },
+        "peak_kib": 60020
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 6,
+        "cli": {
+          "wall": 31824627,
+          "cpu": 30309000
+        },
+        "launch": 382097,
+        "first": {
+          "wall": 29694599,
+          "first": 29110473,
+          "tail": 584126,
+          "cpu": 29194034,
+          "wait": 224320
+        },
+        "hot": {
+          "wall": 9027151,
+          "first": 8522384,
+          "tail": 504767,
+          "cpu": 8755963,
+          "wait": 204051
+        },
+        "peak_kib": 77988
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 7,
+        "cli": {
+          "wall": 30148190,
+          "cpu": 28704000
+        },
+        "launch": 305143,
+        "first": {
+          "wall": 26107477,
+          "first": 25876503,
+          "tail": 230974,
+          "cpu": 25901642,
+          "wait": 197549
+        },
+        "hot": {
+          "wall": 5344730,
+          "first": 5075044,
+          "tail": 269686,
+          "cpu": 5217001,
+          "wait": 95050
+        },
+        "peak_kib": 76372
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 7,
+        "cli": {
+          "wall": 16875611,
+          "cpu": 15446000
+        },
+        "launch": 284194,
+        "first": {
+          "wall": 13137336,
+          "first": 12910931,
+          "tail": 226405,
+          "cpu": 12953120,
+          "wait": 173336
+        },
+        "hot": {
+          "wall": 4386272,
+          "first": 4243103,
+          "tail": 143169,
+          "cpu": 4270269,
+          "wait": 87623
+        },
+        "peak_kib": 59068
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 7,
+        "cli": {
+          "wall": 34212237,
+          "cpu": 32685000
+        },
+        "launch": 392847,
+        "first": {
+          "wall": 31972003,
+          "first": 31429996,
+          "tail": 542007,
+          "cpu": 31510930,
+          "wait": 271087
+        },
+        "hot": {
+          "wall": 10158604,
+          "first": 9594336,
+          "tail": 564268,
+          "cpu": 9864837,
+          "wait": 210937
+        },
+        "peak_kib": 77956
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 7,
+        "cli": {
+          "wall": 19818935,
+          "cpu": 18306000
+        },
+        "launch": 414518,
+        "first": {
+          "wall": 17010765,
+          "first": 16411410,
+          "tail": 599355,
+          "cpu": 16499842,
+          "wait": 192511
+        },
+        "hot": {
+          "wall": 7453849,
+          "first": 7127977,
+          "tail": 325872,
+          "cpu": 7192849,
+          "wait": 192191
+        },
+        "peak_kib": 59868
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 8,
+        "cli": {
+          "wall": 16131826,
+          "cpu": 14761000
+        },
+        "launch": 354936,
+        "first": {
+          "wall": 12557567,
+          "first": 12325481,
+          "tail": 232086,
+          "cpu": 12366470,
+          "wait": 243656
+        },
+        "hot": {
+          "wall": 4719628,
+          "first": 4523570,
+          "tail": 196058,
+          "cpu": 4551686,
+          "wait": 136095
+        },
+        "peak_kib": 59056
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 8,
+        "cli": {
+          "wall": 27964623,
+          "cpu": 26544000
+        },
+        "launch": 397126,
+        "first": {
+          "wall": 25175188,
+          "first": 24981734,
+          "tail": 193454,
+          "cpu": 25012524,
+          "wait": 149369
+        },
+        "hot": {
+          "wall": 5196032,
+          "first": 4917359,
+          "tail": 278673,
+          "cpu": 5054489,
+          "wait": 109305
+        },
+        "peak_kib": 76404
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 8,
+        "cli": {
+          "wall": 21385515,
+          "cpu": 19833000
+        },
+        "launch": 350378,
+        "first": {
+          "wall": 17817449,
+          "first": 17269480,
+          "tail": 547969,
+          "cpu": 17352481,
+          "wait": 208070
+        },
+        "hot": {
+          "wall": 7740958,
+          "first": 7411369,
+          "tail": 329589,
+          "cpu": 7480108,
+          "wait": 190134
+        },
+        "peak_kib": 60080
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 8,
+        "cli": {
+          "wall": 34126928,
+          "cpu": 32568000
+        },
+        "launch": 324940,
+        "first": {
+          "wall": 32143314,
+          "first": 31532147,
+          "tail": 611167,
+          "cpu": 31611889,
+          "wait": 196870
+        },
+        "hot": {
+          "wall": 9446719,
+          "first": 8945137,
+          "tail": 501582,
+          "cpu": 9186235,
+          "wait": 191018
+        },
+        "peak_kib": 77988
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 9,
+        "cli": {
+          "wall": 29851303,
+          "cpu": 28407000
+        },
+        "launch": 402486,
+        "first": {
+          "wall": 24521921,
+          "first": 24317587,
+          "tail": 204334,
+          "cpu": 24354952,
+          "wait": 239238
+        },
+        "hot": {
+          "wall": 5072620,
+          "first": 4778869,
+          "tail": 293751,
+          "cpu": 4895460,
+          "wait": 179926
+        },
+        "peak_kib": 76436
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 9,
+        "cli": {
+          "wall": 14718362,
+          "cpu": 13387000
+        },
+        "launch": 295224,
+        "first": {
+          "wall": 11004523,
+          "first": 10812603,
+          "tail": 191920,
+          "cpu": 10858521,
+          "wait": 183134
+        },
+        "hot": {
+          "wall": 4117298,
+          "first": 4019344,
+          "tail": 97954,
+          "cpu": 4020250,
+          "wait": 101258
+        },
+        "peak_kib": 58848
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 9,
+        "cli": {
+          "wall": 27908036,
+          "cpu": 26465000
+        },
+        "launch": 304441,
+        "first": {
+          "wall": 27284266,
+          "first": 26801019,
+          "tail": 483247,
+          "cpu": 26891528,
+          "wait": 196326
+        },
+        "hot": {
+          "wall": 8813521,
+          "first": 8307992,
+          "tail": 505529,
+          "cpu": 8558148,
+          "wait": 185037
+        },
+        "peak_kib": 77948
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 9,
+        "cli": {
+          "wall": 18750069,
+          "cpu": 17283000
+        },
+        "launch": 399900,
+        "first": {
+          "wall": 17087188,
+          "first": 16460522,
+          "tail": 626666,
+          "cpu": 16558662,
+          "wait": 249467
+        },
+        "hot": {
+          "wall": 7276386,
+          "first": 6939544,
+          "tail": 336842,
+          "cpu": 7001378,
+          "wait": 195599
+        },
+        "peak_kib": 59940
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 10,
+        "cli": {
+          "wall": 17671494,
+          "cpu": 16243000
+        },
+        "launch": 397185,
+        "first": {
+          "wall": 12732336,
+          "first": 12515238,
+          "tail": 217098,
+          "cpu": 12559913,
+          "wait": 238557
+        },
+        "hot": {
+          "wall": 4251570,
+          "first": 4051985,
+          "tail": 199585,
+          "cpu": 4055505,
+          "wait": 158036
+        },
+        "peak_kib": 59008
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 10,
+        "cli": {
+          "wall": 28942638,
+          "cpu": 27512000
+        },
+        "launch": 406603,
+        "first": {
+          "wall": 24794132,
+          "first": 24574710,
+          "tail": 219422,
+          "cpu": 24611201,
+          "wait": 265387
+        },
+        "hot": {
+          "wall": 4869629,
+          "first": 4644005,
+          "tail": 225624,
+          "cpu": 4757693,
+          "wait": 217517
+        },
+        "peak_kib": 76236
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 10,
+        "cli": {
+          "wall": 18105800,
+          "cpu": 16624000
+        },
+        "launch": 372710,
+        "first": {
+          "wall": 14766242,
+          "first": 14296551,
+          "tail": 469691,
+          "cpu": 14375839,
+          "wait": 229160
+        },
+        "hot": {
+          "wall": 6706938,
+          "first": 6413938,
+          "tail": 293000,
+          "cpu": 6471412,
+          "wait": 170050
+        },
+        "peak_kib": 59924
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 10,
+        "cli": {
+          "wall": 29894103,
+          "cpu": 28387000
+        },
+        "launch": 409810,
+        "first": {
+          "wall": 28316002,
+          "first": 27759207,
+          "tail": 556795,
+          "cpu": 27832382,
+          "wait": 218328
+        },
+        "hot": {
+          "wall": 8453315,
+          "first": 7972542,
+          "tail": 480773,
+          "cpu": 8200007,
+          "wait": 186249
+        },
+        "peak_kib": 77736
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 11,
+        "cli": {
+          "wall": 27409871,
+          "cpu": 25986000
+        },
+        "launch": 395532,
+        "first": {
+          "wall": 23455380,
+          "first": 23244604,
+          "tail": 210776,
+          "cpu": 23278652,
+          "wait": 238347
+        },
+        "hot": {
+          "wall": 4923831,
+          "first": 4609030,
+          "tail": 314801,
+          "cpu": 4717847,
+          "wait": 220703
+        },
+        "peak_kib": 76520
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 11,
+        "cli": {
+          "wall": 15277171,
+          "cpu": 13902000
+        },
+        "launch": 355858,
+        "first": {
+          "wall": 11647229,
+          "first": 11435231,
+          "tail": 211998,
+          "cpu": 11475128,
+          "wait": 222738
+        },
+        "hot": {
+          "wall": 3990058,
+          "first": 3891553,
+          "tail": 98505,
+          "cpu": 3890043,
+          "wait": 121309
+        },
+        "peak_kib": 58744
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 11,
+        "cli": {
+          "wall": 30249361,
+          "cpu": 28736000
+        },
+        "launch": 400632,
+        "first": {
+          "wall": 27880213,
+          "first": 27409690,
+          "tail": 470523,
+          "cpu": 27485422,
+          "wait": 252342
+        },
+        "hot": {
+          "wall": 8417187,
+          "first": 7966812,
+          "tail": 450375,
+          "cpu": 8184229,
+          "wait": 171338
+        },
+        "peak_kib": 77768
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 11,
+        "cli": {
+          "wall": 17636639,
+          "cpu": 16191000
+        },
+        "launch": 354906,
+        "first": {
+          "wall": 14396058,
+          "first": 13865753,
+          "tail": 530305,
+          "cpu": 13946821,
+          "wait": 216979
+        },
+        "hot": {
+          "wall": 6740801,
+          "first": 6458211,
+          "tail": 282590,
+          "cpu": 6514547,
+          "wait": 163694
+        },
+        "peak_kib": 59908
+      },
+      {
+        "case": "capture",
+        "engine": "interpreter",
+        "round": 12,
+        "cli": {
+          "wall": 14294748,
+          "cpu": 12965000
+        },
+        "launch": 323076,
+        "first": {
+          "wall": 11082489,
+          "first": 10887914,
+          "tail": 194575,
+          "cpu": 10930176,
+          "wait": 198322
+        },
+        "hot": {
+          "wall": 4053056,
+          "first": 3874421,
+          "tail": 178635,
+          "cpu": 3872311,
+          "wait": 139020
+        },
+        "peak_kib": 59116
+      },
+      {
+        "case": "capture",
+        "engine": "orc",
+        "round": 12,
+        "cli": {
+          "wall": 37802566,
+          "cpu": 25377000
+        },
+        "launch": 411002,
+        "first": {
+          "wall": 23707813,
+          "first": 23501987,
+          "tail": 205826,
+          "cpu": 23536397,
+          "wait": 238646
+        },
+        "hot": {
+          "wall": 4824704,
+          "first": 4589894,
+          "tail": 234810,
+          "cpu": 4692741,
+          "wait": 205024
+        },
+        "peak_kib": 76532
+      },
+      {
+        "case": "palette",
+        "engine": "interpreter",
+        "round": 12,
+        "cli": {
+          "wall": 18082195,
+          "cpu": 16623000
+        },
+        "launch": 389040,
+        "first": {
+          "wall": 14842436,
+          "first": 14377613,
+          "tail": 464823,
+          "cpu": 14460716,
+          "wait": 231054
+        },
+        "hot": {
+          "wall": 6740681,
+          "first": 6450586,
+          "tail": 290095,
+          "cpu": 6498795,
+          "wait": 179828
+        },
+        "peak_kib": 59944
+      },
+      {
+        "case": "palette",
+        "engine": "orc",
+        "round": 12,
+        "cli": {
+          "wall": 29946902,
+          "cpu": 28437000
+        },
+        "launch": 389461,
+        "first": {
+          "wall": 27974461,
+          "first": 27441991,
+          "tail": 532470,
+          "cpu": 27511621,
+          "wait": 252703
+        },
+        "hot": {
+          "wall": 8439008,
+          "first": 7982721,
+          "tail": 456287,
+          "cpu": 8203392,
+          "wait": 173386
+        },
+        "peak_kib": 77784
+      }
+    ]
+  ]
+}

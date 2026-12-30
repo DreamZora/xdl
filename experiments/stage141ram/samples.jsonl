@@ -1,0 +1,5 @@
+{"inputs":{"clear_n":0,"sample":0,"lanes":3,"address":1,"cursor":7,"wide":1},"expect":{"reading":0}}
+{"inputs":{"clear_n":1,"sample":35,"lanes":1,"address":1,"cursor":7,"wide":1},"before":{"reading":0},"expect":{"reading":0}}
+{"inputs":{"clear_n":1,"sample":128,"lanes":2,"address":1,"cursor":1,"wide":0},"before":{"reading":35},"expect":{"reading":35}}
+{"inputs":{"clear_n":1,"sample":21,"lanes":1,"address":1,"cursor":1,"wide":1},"before":{"reading":163},"expect":{"reading":149}}
+{"inputs":{"clear_n":0,"sample":0,"lanes":3,"address":1,"cursor":1,"wide":1},"before":{"reading":149},"expect":{"reading":149}}

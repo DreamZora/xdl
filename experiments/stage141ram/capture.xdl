@@ -1,0 +1,13 @@
+// Two strobes independently update the fine and coarse sample components.
+module capture(
+    in clk: clock, in clear_n: bit, in sample: uint[12], in lanes: uint[2],
+    in address: uint[3], in cursor: uint[3], in wide: bit, out reading: uint[12]
+) {
+    sync falling(clk) reset low(clear_n) {
+        ram history: uint[12] depth 7
+        port head = read_now(history, cursor)
+        let select = cat(repeat(bit_at(lanes, 1), 6), repeat(bit_at(lanes, 0), 6))
+        write history(address, sample, lanes != 0, select)
+        drive reading = wide ? head : (head & 63)
+    }
+}

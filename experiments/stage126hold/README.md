@@ -40,4 +40,4 @@ jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
 python3 -B -m experiments.stage126hold.standalone "$jit"
 ```
 
-隔离环境只挂入程序、显式源码依赖和测试输入。原位串授时版使用 RAM，本次静态程序的 ORC 在 `observatory.line.storage` 报 `E_TARGET`，改用解释器可通过。其余五项两种引擎均通过。[验收报告](../../docs/stage-126-hold.md)列出首差、修改与硬件取舍。
+隔离环境只挂入程序、显式源码依赖和测试输入。[第 141 阶段](../../docs/stage-141-ram.md)起六项都要求双引擎逐拍通过，包括原位串授时版的 `observatory.line.storage`。第 126 阶段旧修订的 ORC 在此处报 `E_TARGET`。[验收报告](../../docs/stage-126-hold.md)列出首差、修改与硬件取舍。

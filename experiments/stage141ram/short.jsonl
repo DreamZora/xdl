@@ -1,0 +1,2 @@
+{"inputs":{"rst":1,"show":1,"pixel":0,"paint":1,"slot":0,"shade":2,"mask":15},"expect":{"prior":0,"preview":0,"intensity":5,"delayed":0}}
+{"inputs":{"rst":0,"show":1,"pixel":0,"paint":1,"slot":0,"shade":2,"mask":3},"before":{"prior":0,"preview":0,"intensity":5,"delayed":0},"expect":{"prior":1,"preview":2,"intensity":9,"delayed":5}}
