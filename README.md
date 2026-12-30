@@ -77,6 +77,22 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 
 `tick` 是翻转条件，整个电路只有 `clk` 一个时钟。两个 `next` 都读取上升沿前的值，在同一个沿更新寄存器。`drive` 把 `lit` 的当前值接到引脚，不再多等一拍。
 
+<a name="run-blink"></a>
+
+**运行 Blink**（在仓库根目录，需 Rust 和 Cargo）：
+
+```sh
+cargo build --release --locked --bin xdl
+f=examples/blink/compare/Blink.xdl
+target/release/xdl "$f" --emit sv    -o target/Blink.sv
+target/release/xdl "$f" --emit v     -o target/Blink.v
+target/release/xdl "$f" --emit rtlil -o target/Blink.il
+target/release/xdl "$f" --emit gates -o target/Blink.gates.il
+target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+```
+
+最后一行用 12 Hz 时钟[仿真 7 拍](examples/blink/cycle.jsonl)：第 4 拍亮，第 7 拍灭。
+
 <h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
 
 ```systemverilog
@@ -156,56 +172,16 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 }
 ```
 
-<a name="run-blink"></a>
-
-## 生成 RTL 与网表
-
-在仓库根目录用 Rust 和 Cargo 构建。编译、仿真、[工程管理和编辑器服务](docs/python-independence.md)都由同一个 `xdl` 提供，无需 Scala 或 Python。只有选择综合、形式求解或物理实现等外部流程时，才需提供对应的工具。
-
-以下命令使用当前源码构建的开发版。示例默认就是 50 MHz 输入、2 Hz 输出。
-
-```sh
-cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/compare/Blink.xdl --emit sv
-```
-
-生成的 SystemVerilog 用 `count == 24'd12499999` 判断何时翻转 LED。翻转逻辑旁的 `// xdl:12:25` 指向[原文件第 12 行](examples/blink/compare/Blink.xdl#L12)第 25 列。
-
-```systemverilog
-lit <= (tick ? (!lit) : lit);  // xdl:12:25
-```
-
-换用 `--emit v` 输出 Verilog-2001，`--emit rtlil` 输出字级 RTLIL，`--emit gates` 输出通用门级 RTLIL。需要推断块 RAM 时，选 RTL 或字级 RTLIL，门级输出会把存储器[展开成触发器和逻辑门](docs/stage-101-devices.md)。
-
-Linux x86-64 上如需 JIT 加速，可[把 LLVM ORC 静态链接进 `xdl`](docs/stage-7d3.md#静态单文件构建)。运行时加 `--engine orc`，目标机器无需安装 LLVM。开发版的[512 位跨时钟 FIFO](experiments/stage143fifo/README.md)直接传递整帧，解释器和 ORC 都不要求拆分总线。
-
-### 不用板卡，跑完一次亮灭
-
-```sh
-target/release/xdl examples/blink/compare/Blink.xdl \
-  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
-```
-
-快速仿真只把输入时钟参数缩到 12 Hz，闪烁频率仍是 2 Hz。现在每 3 拍翻转一次。[七拍测试](examples/blink/cycle.jsonl)的第 1 拍同步复位，第 4 拍亮，第 7 拍灭。最后一行应显示 `"checked":7` 和 `"status":"ok"`。
-
-把短测里的 `12` 换成 `13` 试试。半周期需要 3.25 拍，编译器会在[第 4 行的除号](examples/blink/compare/Blink.xdl#L4)报 `E_DIV`，避免悄悄改变闪烁频率。
-
 <a name="hardware-diff"></a>
 
 ### 闪烁频率减半，硬件会变大吗？
-
-保持 50 MHz 输入，把闪烁频率从 2 Hz 改成 1 Hz。用同一个文件比较两组参数：
 
 ```sh
 f=examples/blink/compare/Blink.xdl
 target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
-报告显示 `register_bits: 25 -> 26 (+1)`。半周期从 12,500,000 拍变为 25,000,000 拍，`count` 从 24 位增到 25 位，`lit` 仍是 1 位。这是逻辑寄存器位数，实际器件占用要看综合与布局。
-
-用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比较两个工程，加 `--json` 供脚本读取。[多文件采样例](examples/sampling/README.md)把数组、载荷泛型、编译期列表和 `connect` 放在一起：只改一个叶模块，寄存器从 28 位减至 6 位，综合后的最长组合路径多一级。
-
-加 `--sim` 可以[比较同一组激励](docs/stage-128.md)。在写端口示例中，改错一处同宽接线，第 2 拍内部状态就变了，第 6 拍才真正写错，最后一次读回却相同。再加 [综合预算、等价或布线检查](docs/stage-136.md#同一次改动的五类证据)，就能分别查看功能和硬件代价。
+从 2 Hz 改为 1 Hz，[`xdl diff`](docs/stage-113.md) 显示 `register_bits: 25 -> 26 (+1)`：计数器多用 1 位，LED 状态仍占 1 位。
 
 <a name="comparison"></a>
 
@@ -290,6 +266,7 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **查当前版本的写法**：运行 [`xdl explain sync`](docs/stage-157.md) 取得带预期的完整电路。配置可用 [`nat` 表示零次展开、`bool` 表示开关](docs/stage-158-params.md)。
 - **接入编辑器或 AI**：用 [`xdl editor edit` 或 LSP](docs/stage-162.md) 预览跨文件修改，调用 [`--session-v1`](docs/stage-159.md) 连续审阅草稿。
 - **排查错误**：用 [`assist --review --compact`](docs/stage-160.md) 查首差，沿 [`trace`](docs/stage-161.md) 找到实际写入，用 [`mutants`](docs/stage-163.md) 检查哪些错误能逃过现有测试。
+- **仿真**：[静态链接 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [512 位跨时钟 FIFO](experiments/stage143fifo/README.md) · [无需 Python 的工具链](docs/python-independence.md)。
 - **查看实测**：[编译与仿真性能](docs/stage-111.md) · [合并版冷热等待](docs/stage-156.md#合并后实际等待) · [三类整机复测](docs/stage-112-systems.md)。
 
 ## 版本与使用范围

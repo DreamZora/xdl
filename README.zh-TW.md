@@ -77,6 +77,22 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 
 `tick` 是切換條件，整個電路只有 `clk` 一個時脈。兩個 `next` 都讀取正緣前的值，在同一個正緣更新暫存器。`drive` 把 `lit` 的目前值直接接到輸出腳位，不必再等一個時脈週期。
 
+<a name="run-blink"></a>
+
+**執行 Blink**（在儲存庫根目錄，需 Rust 和 Cargo）：
+
+```sh
+cargo build --release --locked --bin xdl
+f=examples/blink/compare/Blink.xdl
+target/release/xdl "$f" --emit sv    -o target/Blink.sv
+target/release/xdl "$f" --emit v     -o target/Blink.v
+target/release/xdl "$f" --emit rtlil -o target/Blink.il
+target/release/xdl "$f" --emit gates -o target/Blink.gates.il
+target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+```
+
+最後一行用 12 Hz 時脈[模擬 7 拍](examples/blink/cycle.jsonl)：第 4 拍亮起，第 7 拍熄滅。
+
 <h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
 
 ```systemverilog
@@ -156,56 +172,16 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 }
 ```
 
-<a name="run-blink"></a>
-
-## 產生 RTL 與網表
-
-在儲存庫根目錄用 Rust 和 Cargo 建置。編譯、模擬、[專案管理和編輯器服務](docs/python-independence.md)都由同一個 `xdl` 提供，不需要 Scala 或 Python。選用合成、形式驗證或實體實作等外部流程時，才需要提供對應的工具。
-
-以下指令使用從目前原始碼建置的開發版。範例預設為 50 MHz 輸入、2 Hz 輸出。
-
-```sh
-cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/compare/Blink.xdl --emit sv
-```
-
-產生的 SystemVerilog 用 `count == 24'd12499999` 判斷何時切換 LED 的亮滅狀態。反相邏輯旁的 `// xdl:12:25` 指向[原始檔第 12 行](examples/blink/compare/Blink.xdl#L12)第 25 個字元。
-
-```systemverilog
-lit <= (tick ? (!lit) : lit);  // xdl:12:25
-```
-
-改用 `--emit v` 可輸出 Verilog-2001，`--emit rtlil` 輸出字組層級的 RTLIL，`--emit gates` 輸出通用閘級 RTLIL。需要讓合成工具推導出區塊 RAM 時，請選 RTL 或字組層級的 RTLIL。閘級輸出會把記憶體[展開成正反器和邏輯閘](docs/stage-101-devices.md)。
-
-在 Linux x86-64 上需要 JIT 加速時，可[將 LLVM ORC 靜態連結至 `xdl`](docs/stage-7d3.md#静态单文件构建)。執行時加上 `--engine orc`，目標機器無須安裝 LLVM。開發版的 [512 位元非同步 FIFO](experiments/stage143fifo/README.md) 直接傳送完整資料框，直譯器與 ORC 都不需要拆分匯流排。
-
-### 不用開發板，模擬一次完整的亮滅週期
-
-```sh
-target/release/xdl examples/blink/compare/Blink.xdl \
-  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
-```
-
-快速模擬時，只將輸入時脈參數降為 12 Hz，閃爍頻率仍為 2 Hz，LED 每 3 個時脈週期切換一次。[這組測試](examples/blink/cycle.jsonl)涵蓋七個正緣：第 1 個正緣同步重設，第 4 個正緣亮起，第 7 個正緣熄滅。最後一行應顯示 `"checked":7` 和 `"status":"ok"`。
-
-試著把測試指令中的 `12` 換成 `13`。這時半週期需要 3.25 個時脈週期，編譯器會在[第 4 行的除號](examples/blink/compare/Blink.xdl#L4)回報 `E_DIV`，避免取整後改變閃爍頻率。
-
 <a name="hardware-diff"></a>
 
 ### 閃爍頻率減半，硬體會變大嗎？
-
-維持 50 MHz 輸入，將閃爍頻率從 2 Hz 改為 1 Hz。用同一個檔案比較兩組參數：
 
 ```sh
 f=examples/blink/compare/Blink.xdl
 target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
-報告顯示 `register_bits: 25 -> 26 (+1)`。半週期從 12,500,000 拍變成 25,000,000 拍，`count` 從 24 位元增加到 25 位元，`lit` 仍是 1 位元。這是邏輯暫存器的位元數，實際資源用量要看合成與佈局。
-
-用 [`xdl diff old.xdl new.xdl`](docs/stage-113.md) 比較兩個專案，加上 `--json` 方便程式讀取。[多檔案取樣範例](examples/sampling/README.md)結合陣列、泛型資料、編譯期串列和 `connect`：只改一個子模組，暫存器從 28 位元減為 6 位元，合成後最長的組合路徑多一級。
-
-加上 `--sim` 就能[用同一組輸入比對行為](docs/stage-128.md)。在寫入埠範例中，接錯一條等寬訊號線，第 2 拍內部狀態就改變了，第 6 拍才真的寫錯，最後一次讀回的值卻相同。還能加上[合成預算、等價或繞線檢查](docs/stage-136.md#同一次改动的五类证据)，分別查看功能和硬體成本。
+從 2 Hz 改為 1 Hz，[`xdl diff`](docs/stage-113.md) 顯示 `register_bits: 25 -> 26 (+1)`：計數器多用 1 位元，LED 狀態仍占 1 位元。
 
 <a name="comparison"></a>
 
@@ -290,6 +266,7 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **查詢目前版本的寫法**：執行 [`xdl explain sync`](docs/stage-157.md) 取得含預期結果的完整電路。參數可用 [`nat` 表示展開零次、`bool` 表示開關](docs/stage-158-params.md)。
 - **整合編輯器或 AI**：用 [`xdl editor edit` 或 LSP](docs/stage-162.md) 預覽跨檔案修改，透過 [`--session-v1`](docs/stage-159.md) 連續檢查草稿。
 - **排查錯誤**：用 [`assist --review --compact`](docs/stage-160.md) 查第一處差異，透過 [`trace`](docs/stage-161.md) 追查實際寫入，用 [`mutants`](docs/stage-163.md) 檢查現有測試會漏掉哪些錯誤。
+- **模擬**：[靜態連結 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [512 位元非同步 FIFO](experiments/stage143fifo/README.md) · [不需 Python 的工具鏈](docs/python-independence.md)。
 - **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [合併版冷啟動與暖機後的耗時](docs/stage-156.md#合并后实际等待) · [三類系統驗證](docs/stage-112-systems.md)。
 
 ## 版本與使用範圍

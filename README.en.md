@@ -77,6 +77,22 @@ The `$` prefix distinguishes [compile-time built-ins](docs/syntax.md#编译期�
 
 `tick` tells the LED when to toggle. The only clock is `clk`. Both `next` equations read the values just before the rising edge, then update their registers together. `drive` connects the current value of `lit` to the output pin without adding another cycle.
 
+<a name="run-blink"></a>
+
+**Run Blink** from the repository root with Rust and Cargo:
+
+```sh
+cargo build --release --locked --bin xdl
+f=examples/blink/compare/Blink.xdl
+target/release/xdl "$f" --emit sv    -o target/Blink.sv
+target/release/xdl "$f" --emit v     -o target/Blink.v
+target/release/xdl "$f" --emit rtlil -o target/Blink.il
+target/release/xdl "$f" --emit gates -o target/Blink.gates.il
+target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+```
+
+Only the [seven-cycle simulation](examples/blink/cycle.jsonl) uses a 12 Hz input. The LED turns on at cycle 4 and off at cycle 7.
+
 <h3 align="center"><a name="blink-systemverilog" href="examples/blink/compare/Blink.sv">SystemVerilog</a></h3>
 
 ```systemverilog
@@ -156,56 +172,16 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 }
 ```
 
-<a name="run-blink"></a>
-
-## Generate RTL and netlists
-
-Build from the repository root with Rust and Cargo. The same `xdl` binary provides compilation, simulation, [project management and editor support](docs/python-independence.md) without Scala or Python. Supply external tools only for the workflows you choose, such as synthesis, formal verification or place and route.
-
-These commands use the development build. The example defaults to a 50 MHz input and a 2 Hz output.
-
-```sh
-cargo build --release --locked --bin xdl
-target/release/xdl examples/blink/compare/Blink.xdl --emit sv
-```
-
-The generated SystemVerilog uses `count == 24'd12499999` to decide when to toggle the LED. The comment `// xdl:12:25` next to the toggle points to [line 12](examples/blink/compare/Blink.xdl#L12), column 25 of the XDL source.
-
-```systemverilog
-lit <= (tick ? (!lit) : lit);  // xdl:12:25
-```
-
-Use `--emit v` for Verilog-2001, `--emit rtlil` for word-level RTLIL or `--emit gates` for generic gate-level RTLIL. For block RAM inference, choose RTL or word-level RTLIL. Gate-level output [expands memories into flip-flops and gates](docs/stage-101-devices.md).
-
-For JIT simulation on Linux x86-64, [link LLVM ORC statically into `xdl`](docs/stage-7d3.md#静态单文件构建). Run with `--engine orc` without installing LLVM on the target machine. The development build passes a complete frame through a [512-bit asynchronous FIFO](experiments/stage143fifo/README.md). Neither the interpreter nor ORC requires you to split the bus.
-
-### Run a full blink without a board
-
-```sh
-target/release/xdl examples/blink/compare/Blink.xdl \
-  -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
-```
-
-For a quick simulation, lower just the input clock parameter to 12 Hz. The blink rate stays at 2 Hz, so the LED toggles every three cycles. The [seven-cycle test](examples/blink/cycle.jsonl) resets the circuit on the first rising edge. The LED turns on at edge 4 and off at edge 7. Look for `"checked":7` and `"status":"ok"` on the last line.
-
-Try replacing `12` with `13` in the test. Each half-period would take 3.25 cycles. The compiler reports `E_DIV` at the [division operator on line 4](examples/blink/compare/Blink.xdl#L4) rather than silently changing the blink rate.
-
 <a name="hardware-diff"></a>
 
 ### Does a slower blink need more hardware?
-
-Keep the 50 MHz clock and change the blink rate from 2 Hz to 1 Hz. Compare both configurations without copying the source:
 
 ```sh
 f=examples/blink/compare/Blink.xdl
 target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
-The report shows `register_bits: 25 -> 26 (+1)`. A half-period now takes 25,000,000 cycles instead of 12,500,000. The counter grows from 24 bits to 25, while `lit` stays at one bit. These are logical register bits. Device utilization depends on synthesis and placement.
-
-Use [`xdl diff old.xdl new.xdl`](docs/stage-113.md) to compare two designs, or add `--json` for scripts. The [multi-file sampling example](examples/sampling/README.md) combines arrays, generic payloads, compile-time lists and `connect`. Changing one leaf cuts register bits from 28 to 6 at the cost of one extra logic level after synthesis.
-
-Add `--sim` to [compare behavior on the same inputs](docs/stage-128.md). In the write-port example, a swapped connection changes internal state in cycle 2 and corrupts a write in cycle 6. The final readback still matches. Add [synthesis budgets, equivalence or routing checks](docs/stage-136.md#同一次改动的五类证据) to compare hardware costs alongside behavior.
+At 1 Hz instead of 2 Hz, [`xdl diff`](docs/stage-113.md) reports `register_bits: 25 -> 26 (+1)`. The counter needs one extra bit; the LED state still takes one.
 
 <a name="comparison"></a>
 
@@ -290,6 +266,7 @@ The timing column shows the longest register-to-register path in a single clock 
 - **Check syntax for your build:** Run [`xdl explain sync`](docs/stage-157.md) for a complete circuit with expected outputs. Use [`nat` for counts that can be zero and `bool` for switches](docs/stage-158-params.md).
 - **Connect an editor or AI agent:** Preview multi-file edits with [`xdl editor edit` or LSP](docs/stage-162.md). Use [`--session-v1`](docs/stage-159.md) to review successive drafts in one process.
 - **Debug a failure:** Find the first mismatch with [`assist --review --compact`](docs/stage-160.md), follow actual writes with [`trace`](docs/stage-161.md), and use [`mutants`](docs/stage-163.md) to find faults your tests miss.
+- **Simulation:** [Static LLVM ORC build](docs/stage-7d3.md#静态单文件构建) · [512-bit asynchronous FIFO](experiments/stage143fifo/README.md) · [Python-free toolchain](docs/python-independence.md).
 - **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [Cold and warm replay times](docs/stage-156.md#合并后实际等待) · [System tests](docs/stage-112-systems.md).
 
 ## Versions and access
