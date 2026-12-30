@@ -1,0 +1,7 @@
+module mix_lane[W: pos = 8, G: pos = 6, F: nat = 4](
+    in x: sint[W], in gain: sint[G], out y: sint[W]
+) where W >= 2 where F < G {
+    let product = smul(x, gain)
+    let scaled = sar(product, F)
+    drive y = as_sint(slice(scaled, W - 1, 0))
+}

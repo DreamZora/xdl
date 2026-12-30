@@ -1,0 +1,13 @@
+module phase_history[W: pos = 8](
+    in clk: clock, in rst: bit, in capture: bit, in flush: bit,
+    in frame: uint[3 * W], out recent: uint[3 * W], out prior: uint[3 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg newest: uint[3 * W] = 0
+        reg older: uint[3 * W] = 0
+        next newest = flush ? 0 : capture ? frame : newest
+        next older = flush ? 0 : capture ? newest : older
+        drive recent = newest
+        drive prior = older
+    }
+}

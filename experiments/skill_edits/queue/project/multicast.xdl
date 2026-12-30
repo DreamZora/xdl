@@ -1,0 +1,20 @@
+module multicast[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in valid: bit, in mask: uint[2], in data: uint[W],
+    in a_ready: bit, in b_ready: bit,
+    out ready: bit, out a_valid: bit, out a_data: uint[W],
+    out b_valid: bit, out b_data: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        inst ctrl = dispatch(clk = clk, rst = rst, valid = valid,
+            mask = mask, a_ready = a_ready, b_ready = b_ready)
+        next held = ctrl.take ? data : held
+
+        drive ready = ctrl.ready
+        drive a_valid = ctrl.a_valid
+        drive a_data = ctrl.a_valid ? held : 0
+        drive b_valid = ctrl.b_valid
+        drive b_data = ctrl.b_valid ? held : 0
+    }
+}

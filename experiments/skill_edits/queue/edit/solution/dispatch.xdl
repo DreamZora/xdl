@@ -1,0 +1,22 @@
+module dispatch(
+    in clk: clock, in rst: bit,
+    in valid: bit, in mask: uint[2],
+    in a_ready: bit, in b_ready: bit,
+    out ready: bit, out take: bit, out a_valid: bit, out b_valid: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg due_a: bit = 0
+        reg due_b: bit = 0
+        let waiting_a = due_a & !a_ready
+        let waiting_b = due_b & !b_ready
+        let room = !(waiting_a | waiting_b)
+        let load_word = valid & room
+        next due_a = waiting_a | (load_word & bit_at(mask, 0))
+        next due_b = waiting_b | (load_word & bit_at(mask, 1))
+
+        drive ready = room
+        drive take = load_word
+        drive a_valid = due_a
+        drive b_valid = due_b
+    }
+}

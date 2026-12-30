@@ -1,0 +1,5 @@
+{
+  "tests": [{"name":"samples","sim":"public.jsonl"}],
+  "wiring":"wiring.json",
+  "limits":{"register_bits":48}
+}

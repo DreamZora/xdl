@@ -1,0 +1,25 @@
+{
+  "top":"phase_log",
+  "instances":{"phase_log.pair":"phase_pair$W$8","phase_log.history":"phase_history$W$8"},
+  "complete":["phase_log.pair","phase_log.history"],
+  "checks":{
+    "phase_log.pair.clk":["input",1,"clk"],
+    "phase_log.pair.rst":["input",1,"rst"],
+    "phase_log.pair.swap":["input",1,"swap"],
+    "phase_log.pair.write_a":["input",1,"write_a"],
+    "phase_log.pair.write_b":["input",1,"write_b"],
+    "phase_log.pair.a":["input",8,"a"],
+    "phase_log.pair.b":["input",8,"b"],
+    "phase_log.pair.frame":["output",24],
+    "phase_log.history.clk":["input",1,"clk"],
+    "phase_log.history.rst":["input",1,"rst"],
+    "phase_log.history.capture":["input",1,"capture"],
+    "phase_log.history.flush":["input",1,"flush"],
+    "phase_log.history.frame":["input",24,"pair.frame"],
+    "phase_log.history.recent":["output",24],
+    "phase_log.history.prior":["output",24],
+    "phase_log.live":["drive",24,"pair.frame"],
+    "phase_log.recent":["drive",24,"history.recent"],
+    "phase_log.prior":["drive",24,"history.prior"]
+  }
+}

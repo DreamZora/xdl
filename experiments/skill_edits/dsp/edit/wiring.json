@@ -1,0 +1,13 @@
+{
+  "top": "stereo",
+  "checks": {
+    "stereo.l.x": ["input",8,"left"],
+    "stereo.l.gain": ["input",6,"a"],
+    "stereo.l.cross_x": ["input",8,"right"],
+    "stereo.l.cross_gain": ["input",6,"b"],
+    "stereo.r.x": ["input",8,"right"],
+    "stereo.r.gain": ["input",6,"a"],
+    "stereo.r.cross_x": ["input",8,"left"],
+    "stereo.r.cross_gain": ["input",6,"b"]
+  }
+}

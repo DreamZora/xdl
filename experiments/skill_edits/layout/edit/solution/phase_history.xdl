@@ -1,0 +1,21 @@
+module phase_history[W: pos = 8](
+    in clk: clock, in rst: bit, in capture: bit, in flush: bit,
+    in frame: uint[3 * W], out recent: uint[3 * W], out prior: uint[3 * W]
+) {
+    struct Frame { first: uint[W], distance: uint[W], second: uint[W] }
+    struct Pair { first: uint[W], second: uint[W] }
+    fn expand(p: Pair) -> uint[3 * W] {
+        return pack(Frame(first = p.first, distance = p.second -% p.first, second = p.second))
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg newest: Pair = Pair.zero
+        reg older: Pair = Pair.zero
+        let src = unpack(Frame, frame)
+        let sample = Pair(first = src.first, second = src.second)
+        next newest = flush ? Pair.zero : capture ? sample : newest
+        next older = flush ? Pair.zero : capture ? newest : older
+        drive recent = expand(newest)
+        drive prior = expand(older)
+    }
+}

@@ -1,0 +1,16 @@
+module phase_log[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in write_a: bit, in write_b: bit, in swap: bit,
+    in a: uint[W], in b: uint[W], in capture: bit, in flush: bit,
+    out live: uint[3 * W], out recent: uint[3 * W], out prior: uint[3 * W]
+) {
+    sync rising(clk) reset high(rst) {
+        inst pair = phase_pair[W = W](clk = clk, rst = rst, swap = swap,
+            write_a = write_a, write_b = write_b, a = a, b = b)
+        inst history = phase_history[W = W](clk = clk, rst = rst,
+            capture = capture, flush = flush, frame = pair.frame)
+        drive live = pair.frame
+        drive recent = history.recent
+        drive prior = history.prior
+    }
+}

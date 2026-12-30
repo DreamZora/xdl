@@ -1,0 +1,23 @@
+module stereo[W: pos = 8, G: pos = 6, F: nat = 4](
+    in clk: clock, in rst: bit, in advance: bit, in fresh: bit,
+    in left: sint[W], in right: sint[W], in a: sint[G], in b: sint[G],
+    out valid: bit, out yl: sint[W], out yr: sint[W]
+) where W >= 2 where F < G {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg saved_l: sint[W] = 0
+        reg saved_r: sint[W] = 0
+
+        inst l = mix_lane[W = W, G = G, F = F](
+            x = left, gain = a, cross_x = right, cross_gain = b)
+        inst r = mix_lane[W = W, G = G, F = F](
+            x = right, gain = a, cross_x = left, cross_gain = b)
+
+        next full = advance ? fresh : full
+        next saved_l = advance & fresh ? l.y : saved_l
+        next saved_r = advance & fresh ? r.y : saved_r
+        drive valid = full
+        drive yl = saved_l
+        drive yr = saved_r
+    }
+}

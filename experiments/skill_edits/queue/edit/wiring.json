@@ -1,0 +1,11 @@
+{
+  "top":"multicast",
+  "checks":{
+    "multicast.ctrl.clk":["input",1,"clk"],
+    "multicast.ctrl.rst":["input",1,"rst"],
+    "multicast.ctrl.valid":["input",1,"valid"],
+    "multicast.ctrl.mask":["input",2,"mask"],
+    "multicast.ctrl.a_ready":["input",1,"a_ready"],
+    "multicast.ctrl.b_ready":["input",1,"b_ready"]
+  }
+}
