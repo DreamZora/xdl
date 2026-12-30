@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"cancel":1,"valid":0,"data":0,"tag":0,"last":0,"take":0},"expect":{"ready":0,"pending":0,"peak":0,"peak_tag":0}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":120,"tag":2,"last":0,"take":0},"before":{"ready":1,"pending":0,"peak":0,"peak_tag":0},"expect":{"ready":1,"pending":0,"peak":0,"peak_tag":0}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":201,"tag":7,"last":0,"take":0},"before":{"ready":1,"pending":0,"peak":0,"peak_tag":0},"expect":{"ready":1,"pending":0,"peak":0,"peak_tag":0}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":201,"tag":3,"last":1,"take":0},"before":{"ready":1,"pending":0,"peak":0,"peak_tag":0},"expect":{"ready":0,"pending":1,"peak":201,"peak_tag":7}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":60,"tag":5,"last":0,"take":0},"before":{"ready":1,"pending":1,"peak":201,"peak_tag":7},"expect":{"ready":1,"pending":1,"peak":201,"peak_tag":7}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":10,"tag":6,"last":1,"take":0},"before":{"ready":0,"pending":1,"peak":201,"peak_tag":7},"expect":{"ready":0,"pending":1,"peak":201,"peak_tag":7}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":10,"tag":6,"last":1,"take":1},"before":{"ready":1,"pending":1,"peak":201,"peak_tag":7},"expect":{"ready":1,"pending":1,"peak":60,"peak_tag":5}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":820,"tag":1,"last":0,"take":0},"before":{"ready":1,"pending":1,"peak":60,"peak_tag":5},"expect":{"ready":1,"pending":1,"peak":60,"peak_tag":5}}
+{"inputs":{"rst":0,"cancel":1,"valid":0,"data":0,"tag":0,"last":0,"take":0},"before":{"ready":0,"pending":1,"peak":60,"peak_tag":5},"expect":{"ready":0,"pending":1,"peak":60,"peak_tag":5}}
+{"inputs":{"rst":0,"cancel":0,"valid":1,"data":4,"tag":9,"last":1,"take":1},"before":{"ready":1,"pending":1,"peak":60,"peak_tag":5},"expect":{"ready":1,"pending":1,"peak":4,"peak_tag":9}}
+{"inputs":{"rst":0,"cancel":0,"valid":0,"data":0,"tag":0,"last":0,"take":1},"before":{"ready":1,"pending":1,"peak":4,"peak_tag":9},"expect":{"ready":1,"pending":0,"peak":0,"peak_tag":0}}

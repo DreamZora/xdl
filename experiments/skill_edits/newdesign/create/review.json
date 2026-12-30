@@ -1,0 +1,5 @@
+{
+  "tests": [{"name":"bursts","sim":"public.jsonl","outputs":["ready","pending","peak","peak_tag"]}],
+  "limits": {"register_bits":36},
+  "wiring": "wiring.json"
+}

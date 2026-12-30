@@ -1,0 +1,17 @@
+{
+  "top": "burst_peak",
+  "checks": {
+    "burst_peak.clk": ["input", 1],
+    "burst_peak.rst": ["input", 1],
+    "burst_peak.cancel": ["input", 1],
+    "burst_peak.valid": ["input", 1],
+    "burst_peak.data": ["input", 12],
+    "burst_peak.tag": ["input", 5],
+    "burst_peak.last": ["input", 1],
+    "burst_peak.take": ["input", 1],
+    "burst_peak.ready": ["output", 1],
+    "burst_peak.pending": ["output", 1],
+    "burst_peak.peak": ["output", 12],
+    "burst_peak.peak_tag": ["output", 5]
+  }
+}
