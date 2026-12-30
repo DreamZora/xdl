@@ -10,7 +10,7 @@ use num_bigint::BigUint;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::{self, BufRead, Write};
+use std::io::{self, BufRead, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use vectors::Expectations;
@@ -242,6 +242,7 @@ enum Input<'a> {
     Import(&'a str, Span),
     Timing,
     Data,
+    Stimulus,
 }
 
 struct Snapshot<'a> {
@@ -253,7 +254,7 @@ struct Snapshot<'a> {
 }
 
 impl<'a> Snapshot<'a> {
-    fn read(req: &'a Request) -> Result<Self, Value> {
+    fn read(req: &'a Request, buffer: &mut String) -> Result<Self, Value> {
         let mut check_import = req.import_check();
         let mut selected = BTreeSet::new();
         let snapshot = Snapshot::load(
@@ -298,6 +299,15 @@ impl<'a> Snapshot<'a> {
                         &format!("duplicate timing file {name}"),
                     ));
                 }
+                // Reuse pages, never contents: even an unchanged path can
+                // change between requests. Keep image reads separate.
+                if matches!(kind, Input::Stimulus) && buffer.capacity() != 0 {
+                    buffer.clear();
+                    std::fs::File::open(name)
+                        .and_then(|mut file| file.read_to_string(buffer))
+                        .map_err(io_error)?;
+                    return Ok(std::mem::take(buffer));
+                }
                 std::fs::read_to_string(name).map_err(io_error)
             },
         )?;
@@ -336,7 +346,10 @@ impl<'a> Snapshot<'a> {
             sources,
             timing,
             images,
-            stimulus: req.stimulus().map(|p| read(Input::Data, p)).transpose()?,
+            stimulus: req
+                .stimulus()
+                .map(|p| read(Input::Stimulus, p))
+                .transpose()?,
         })
     }
 
@@ -600,7 +613,7 @@ fn request(
                 .check_sources(req.sources())
                 .map_err(|e| failure("E_EXTENSION", &e))?;
         }
-        let snapshot = Snapshot::read(&req)?;
+        let mut snapshot = Snapshot::read(&req, &mut cache.buffer)?;
         // Validate before touching the incremental project or starting a trace.
         // Reuse the exact graph that was checked if it was also requested.
         let mut artifacts = BTreeMap::new();
@@ -649,6 +662,14 @@ fn request(
                 || trace.insert(Vec::with_capacity(256)),
             )
         };
+        // A failing capture takes ownership of the exact input text.
+        // Retain at most 1 MiB of scratch storage for subsequent reads.
+        if result.is_ok() || !req.capture {
+            if let Some(mut text) = snapshot.stimulus.take().filter(|s| s.capacity() <= 1 << 20) {
+                text.clear();
+                cache.buffer = text;
+            }
+        }
         result.map_err(|e| {
             let mut reply = diagnostic(&req, e);
             if req.capture {
@@ -725,7 +746,8 @@ pub(crate) fn inspect(
     let request_error = |e: String| failure("E_REQUEST", &e)["diagnostic"].take();
     let req = Request::parse(line.as_bytes()).map_err(request_error)?;
     req.check_image_paths().map_err(request_error)?;
-    let snapshot = Snapshot::read(&req).map_err(|mut e| e["diagnostic"].take())?;
+    let snapshot =
+        Snapshot::read(&req, &mut String::new()).map_err(|mut e| e["diagnostic"].take())?;
     let error = |e| diagnostic(&req, e)["diagnostic"].take();
     if let Some(e) = &snapshot.selection.error {
         return Err(error(e.clone()));

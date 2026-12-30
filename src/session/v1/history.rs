@@ -9,6 +9,7 @@ use xdl::project::Build;
 #[derive(Default)]
 pub(super) struct Cache {
     pub ordinary: ReplayCache,
+    pub buffer: String,
     current: Option<Box<Revision>>,
     undo: Option<Box<Revision>>,
 }
