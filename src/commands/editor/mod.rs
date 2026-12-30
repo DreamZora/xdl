@@ -1,4 +1,5 @@
 //! Native editor: keep the input snapshot, elaborator and LSP transport in one process.
+mod edit;
 mod format;
 mod nav;
 mod protocol;
@@ -13,10 +14,13 @@ use workspace::Workspace;
 
 const LIMIT: usize = 16 * 1024 * 1024;
 const HELP: &str = "Usage: xdl editor fmt [FILE|-] [--check | --write [OPTIONS]]
+       xdl editor edit --project xdl.toml [PLAN.json|-] [--library KEY=FILE]...
        xdl editor lsp [OPTIONS]
 OPTIONS: [--project xdl.toml] [--library KEY=FILE]...
 fmt previews to stdout. --check exits 1 when formatting would change the source.
 --write checks both layouts before replacing one named file. Errors exit 2.
+edit without a plan returns a snapshot. Supply baseline, edits and optional wiring
+to preview versioned overlays, a hardware diff and an undo plan. No source is written.
 lsp speaks UTF-16 LSP on stdin/stdout; use only with trusted workspaces.
 Imports may read relative paths including ../. No compiler subprocess is needed.";
 
@@ -30,6 +34,7 @@ pub(crate) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
 fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let command = args.next().ok_or(HELP)?;
     let fmt = command == "fmt";
+    let edit = command == "edit";
     let mut manifest = None;
     let mut bindings = libraries::Paths::new();
     let mut file = None;
@@ -38,7 +43,7 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
-    if !fmt && command != "lsp" {
+    if !fmt && !edit && command != "lsp" {
         return Err(HELP.into());
     }
     while let Some(arg) = args.next() {
@@ -58,8 +63,8 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
                 let path = text::absolute(Path::new(value))?;
                 libraries::add(&mut bindings, key, &path)?;
             }
-            "-" if fmt && file.is_none() => file = Some(arg),
-            path if fmt && file.is_none() && !path.starts_with('-') => file = Some(arg),
+            "-" if (fmt || edit) && file.is_none() => file = Some(arg),
+            path if (fmt || edit) && file.is_none() && !path.starts_with('-') => file = Some(arg),
             _ => return Err(format!("unexpected argument {arg}\n{HELP}")),
         }
     }
@@ -67,7 +72,9 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
         return Err("project and library options require --write".into());
     }
     let workspace = Workspace::new(manifest.as_deref(), bindings)?;
-    if fmt {
+    if edit {
+        edit::run(workspace, file.as_deref())
+    } else if fmt {
         format::run(
             file.as_deref().unwrap_or("-"),
             check,

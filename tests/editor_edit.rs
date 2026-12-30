@@ -1,0 +1,268 @@
+//! The editor never writes sources. The test client adopts one preview at a
+//! time only in a private workspace and checks inverses against its own bytes.
+use serde_json::{json, Value};
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+use std::process::{Command, Output, Stdio};
+
+struct Case(PathBuf);
+
+impl Case {
+    fn new(case: &str, top: &str, libs: &[(&str, &str)]) -> Self {
+        let root = std::env::temp_dir().join(format!("xdl-edit-{case}-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        fs::write(root.join("top.xdl"), top).unwrap();
+        let mut names = vec![];
+        for (name, contents) in libs {
+            fs::write(root.join(name), contents).unwrap();
+            names.push(*name);
+        }
+        fs::write(
+            root.join("xdl.toml"),
+            format!("version = 1\nsource = \"top.xdl\"\ntop = \"top\"\nlibs = {names:?}\n"),
+        )
+        .unwrap();
+        Self(root)
+    }
+
+    fn file(&self, name: &str) -> String {
+        self.0.join(name).into_os_string().into_string().unwrap()
+    }
+
+    fn run(&self, plan: Option<Value>) -> Output {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        cmd.current_dir(&self.0)
+            .args(["editor", "edit", "--project", "xdl.toml"])
+            .env_clear()
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        if let Some(plan) = plan {
+            let mut child = cmd.arg("-").stdin(Stdio::piped()).spawn().unwrap();
+            child
+                .stdin
+                .take()
+                .unwrap()
+                .write_all(plan.to_string().as_bytes())
+                .unwrap();
+            child.wait_with_output().unwrap()
+        } else {
+            cmd.output().unwrap()
+        }
+    }
+
+    fn ok(&self, plan: Option<Value>) -> Value {
+        let out = self.run(plan);
+        assert!(out.status.success(), "{out:?}");
+        serde_json::from_slice(&out.stdout).unwrap()
+    }
+
+    fn pin(&self) -> Value {
+        self.ok(None)["snapshot"].take()
+    }
+
+    fn reject(&self, plan: Value, error: &str) {
+        let out = self.run(Some(plan));
+        assert_eq!(out.status.code(), Some(2), "{out:?}");
+        assert!(out.stdout.is_empty());
+        assert!(
+            String::from_utf8(out.stderr).unwrap().contains(error),
+            "expected {error:?}"
+        );
+    }
+}
+
+impl Drop for Case {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+
+const TOP: &str = "module top(in a:bit,in b:bit,out x:bit,out y:bit){\r\n\
+    inst left=cell(d=a) // 🟠\r\n\
+    inst right=cell[N=1](d=b,) drive x=left.q drive y=right.q\r\n}";
+const CELL: &str =
+    "module cell[N:pos=1,M:pos=1](in d:bit,out q:bit){\r\n    drive q=(d // 🟢\r\n    )\r\n}";
+
+fn shared() -> Value {
+    json!({
+        "edits":[{"op":"add_input","module":"cell","name":"gate","type":"bit",
+                  "bindings":{"top.left":"b","top.right":"a"}},
+                 {"op":"drive","module":"cell","name":"q","let":"gated","value":"gate & d"}],
+        "wiring":{"top":"top","checks":{"top.left.gate":["input",1,"b"],"top.right.gate":["input",1,"a"]}}
+    })
+}
+
+#[test]
+fn complete_shared_plan_and_undo_preserve_comments_and_line_endings() {
+    let case = Case::new("shared", TOP, &[("cell.xdl", CELL)]);
+    let mut plan = shared();
+    plan["baseline"] = case.pin();
+    let result = case.ok(Some(plan.clone()));
+    assert_eq!(result["wiring"]["checked"], 2);
+    let top = case.file("top.xdl");
+    let leaf = case.file("cell.xdl");
+    let files = result["overlays"].as_object().unwrap();
+    assert_eq!(files.len(), 2);
+    assert_eq!(fs::read_to_string(&top).unwrap(), TOP);
+    assert_eq!(fs::read_to_string(&leaf).unwrap(), CELL);
+    assert!(files[&leaf]
+        .as_str()
+        .unwrap()
+        .contains("let gated = gate & d\r\n    drive q=gated // 🟢"));
+    assert!(files[&top]
+        .as_str()
+        .unwrap()
+        .contains("(d=a, gate = b) // 🟠"));
+    assert!(files[&top].as_str().unwrap().contains("(d=b, gate = a)"));
+    let undo = result["undo"].clone();
+    case.reject(undo.clone(), "E_STALE");
+    for (path, body) in files {
+        let text = body.as_str().unwrap();
+        assert!(!text.replace("\r\n", "").contains('\n'));
+        fs::write(path, text).unwrap();
+    }
+    case.reject(plan, "E_STALE");
+    let mut bad = undo.clone();
+    bad["restore"]["overlays"][&top] = json!(format!("{TOP}\r\n"));
+    case.reject(bad, "E_STALE");
+    let restored = case.ok(Some(undo));
+    assert_eq!(restored["overlays"][&top], TOP);
+    assert_eq!(restored["overlays"][&leaf], CELL);
+    assert_eq!(restored["snapshot"], result["baseline"]);
+}
+
+#[test]
+fn instance_changes_target_one_site_and_preserve_other_formals() {
+    let case = Case::new("local", TOP, &[("cell.xdl", CELL)]);
+    let base = case.pin();
+    let out = case.ok(Some(json!({"baseline":base,"edits":[
+        {"op":"parameter","instance":"top.left","name":"N","value":"2"},
+        {"op":"parameter","instance":"top.left","name":"M","value":"3"},
+        {"op":"default","module":"cell","name":"M","value":"4"},
+        {"op":"bind","instance":"top.right","name":"d","value":"a"}
+    ],"wiring":{"top":"top","checks":{"top.right.d":["input",1,"a"]}}})));
+    assert_eq!(
+        out["overlays"][case.file("top.xdl")],
+        TOP.replace("cell(d=a)", "cell[N = 2, M = 3](d=a)")
+            .replace("d=b", "d=a")
+    );
+    assert_eq!(
+        out["overlays"][case.file("cell.xdl")],
+        CELL.replace("M:pos=1", "M:pos=4")
+    );
+    assert!(out["diff"]["changes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|change| change["path"] == "top.right.d"));
+}
+
+#[test]
+fn partial_invalid_or_stale_input_never_leaks_an_overlay() {
+    let case = Case::new("invalid", TOP, &[("cell.xdl", CELL)]);
+    let mut good = shared();
+    good["baseline"] = case.pin();
+    let mut bad = good.clone();
+    bad["edits"][0]["bindings"]["top.right"] = json!("b");
+    case.reject(bad, "E_WIRING");
+    let mut bad = good.clone();
+    bad["edits"][0]["bindings"]
+        .as_object_mut()
+        .unwrap()
+        .remove("top.right");
+    case.reject(bad, "missing top.right.gate");
+    let mut bad = good.clone();
+    bad["wiring"]["checks"]
+        .as_object_mut()
+        .unwrap()
+        .remove("top.right.gate");
+    case.reject(bad, "missing rule for top.right.gate");
+    let mut bad = good.clone();
+    bad["edits"]
+        .as_array_mut()
+        .unwrap()
+        .push(good["edits"][1].clone());
+    case.reject(bad, "E_DUP");
+    for (key, v, code) in [
+        ("let", "d", "E_DUP"),
+        ("let", "reg", "E_NAME"),
+        ("value", "unknown & d", "E_NAME"),
+        ("value", "d drive q=d", "exactly one expression"),
+    ] {
+        let mut bad = good.clone();
+        bad["edits"][1][key] = json!(v);
+        case.reject(bad, code);
+    }
+    fs::write(case.file("top.xdl"), TOP.replace('🟠', "🟡")).unwrap();
+    case.reject(good.clone(), "E_STALE");
+    fs::write(case.file("top.xdl"), TOP).unwrap();
+    case.ok(Some(good));
+    assert_eq!(fs::read_to_string(case.file("cell.xdl")).unwrap(), CELL);
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn unexpanded_and_repeated_calls_are_not_unique_sites() {
+    let text = TOP.replace("drive x=", "if 0 == 1 { inst hidden=cell(d=a) } drive x=");
+    let case = Case::new("unused", &text, &[("cell.xdl", CELL)]);
+    let mut plan = shared();
+    plan["baseline"] = case.pin();
+    case.reject(plan, "unchecked potential reference");
+
+    let outer = TOP
+        .replace("cell(d=a)", "wrap(d=a)")
+        .replace("cell[N=1](d=b,)", "wrap(d=b)");
+    let wrapper = "module wrap(in d:bit,out q:bit){inst inner=cell(d=d) drive q=inner.q}";
+    let case = Case::new(
+        "nested",
+        &outer,
+        &[("cell.xdl", CELL), ("wrap.xdl", wrapper)],
+    );
+    case.reject(
+        json!({"baseline":case.pin(),"edits":[
+            {"op":"parameter","instance":"top.left.inner","name":"N","value":"2"}
+        ]}),
+        "shares its source call",
+    );
+}
+
+#[test]
+fn imported_modules_are_not_owned_by_the_caller() {
+    let top="import Lib from \"lib.xdl\"\nmodule top(in d:bit,out q:bit){inst c=Lib.cell(d=d) drive q=c.q}";
+    let case = Case::new("lib", top, &[]);
+    fs::write(
+        case.file("lib.xdl"),
+        "library Lib { export cell from \"cell.xdl\" }",
+    )
+    .unwrap();
+    fs::write(case.file("cell.xdl"), CELL).unwrap();
+    case.reject(
+        json!({"baseline":case.pin(),"edits":[
+            {"op":"drive","module":"cell","name":"q","value":"!d"}
+        ]}),
+        "E_VISIBILITY",
+    );
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn changing_configuration_cannot_redirect_a_second_edit() {
+    let outer = "module top(in d:bit,out q:bit){inst a=wrap(d=d) drive q=a.q}";
+    let wrapper = "module wrap[N:pos=1](in d:bit,out q:bit){
+        if N == 1 { inst inner=cell(d=d) } else { inst inner=cell(d=!d) }
+        drive q=inner.q
+    }";
+    let case = Case::new(
+        "redirect",
+        outer,
+        &[("cell.xdl", CELL), ("wrap.xdl", wrapper)],
+    );
+    case.reject(
+        json!({"baseline":case.pin(),"edits":[
+            {"op":"parameter","instance":"top.a","name":"N","value":"2"},
+            {"op":"parameter","instance":"top.a.inner","name":"N","value":"3"}
+        ]}),
+        "redirected",
+    );
+}

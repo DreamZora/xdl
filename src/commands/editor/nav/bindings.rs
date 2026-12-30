@@ -56,6 +56,7 @@ fn graph(
                 return Err("ambiguous instance ownership".into());
             }
             instances.push(Call {
+                token: i,
                 name: call.name.clone(),
                 child,
                 inputs: call.inputs.clone(),
@@ -197,7 +198,7 @@ impl File {
         i
     }
 
-    fn callee(&self, i: usize) -> Result<(Option<usize>, usize), String> {
+    pub(super) fn callee(&self, i: usize) -> Result<(Option<usize>, usize), String> {
         let eq = self.skip_indices(i + 1);
         if self.word(eq) != "=" {
             return Err("unknown instance syntax".into());

@@ -1,6 +1,8 @@
 //! One index per checked document snapshot. Use token ordinals for source
 //! identity within a preview: a name may change width, but not the token order.
 mod bindings;
+mod edits;
+pub(super) use edits::{plan, Action, Draft};
 mod outline;
 
 use super::{offset, range, LIMIT};
@@ -28,6 +30,7 @@ struct Definition {
 
 #[derive(PartialEq)]
 struct Call {
+    token: usize,
     name: String,
     child: usize,
     inputs: BTreeMap<String, usize>,
