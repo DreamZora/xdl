@@ -20,3 +20,32 @@ python3 -m experiments.stage146.oracle "$oldjit"
 ```
 
 旧入口用独立生成的固定轨迹重放 155 拍。用 `3f2e46a8` 的解释器和 ORC 都得到 51 次受理、49 次交付、2 次取消。这里的随机输入由宿主生成，故只验证设计与参考模型，不作为原生测试台的输入或期望计数。
+
+## 运行原生测试台
+
+在仓库根执行，只需 `xdl`、设计和计划。先正常运行，再要求按提交顺序交付（预期退出 1），最后重放同一首错（退出 0）。若使用带 LLVM 的版本，可给三条命令都加 `--engine orc`。
+
+```sh
+x=target/release/xdl
+d=experiments/stage146
+out=$(mktemp -d)
+"$x" bench "$d/dispatcher.xdl" --plan "$d/return.toml"
+sed 's/order = "any"/order = "fifo"/' "$d/return.toml" > "$out/fifo.toml"
+"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --shrink > "$out/failure.json"
+"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --replay "$out/failure.json"
+```
+
+[完整验收](__main__.py)由宿主启动，另需 ldd 与 readelf 核对运行库。只挂载指定的可信程序、必要运行库和临时输入。使用静态版时不挂载系统库：
+
+```sh
+python3 -m experiments.stage146 "$x"
+python3 -m experiments.stage146 "$jit" --jit
+```
+
+核对反馈输入来自上拍输出，约束随机输入在指定集合或范围内。155 拍的输出、逐项交付及每个交叉覆盖箱按独立模型计算。另改种子、翻转 B 返回值的最低位、只执行空闲段、截掉最后一次复位、使用非法条件分支，最后恢复并核对四种硬件输出与初始设计逐字节相同。
+
+## 硬件与故障复验
+
+给上面的验收命令加 `--hardware`，宿主再用 Yosys 0.52、Icarus 12.0 和 vvp，按原生计划实际生成的激励回放。解释和 ORC 逐拍结果必须相同。Verilog 和 SystemVerilog 各自单独解析。每种 RTL 和两级 RTLIL 在综合前后分别核对 310 个时刻（含初始复位前的未知位）。用 `synth -flatten -noabc` 得到 22 位触发器、76 个组合单元、16 级逻辑。
+
+种子 146 的计分结果是 51 = 49 + 2。四个覆盖箱按 `(done, issue)` 从 00 到 11 分别命中 47、57、16、33 次。计数恰与旧固定轨迹的总收支相同，取样及交叉分布不同。严格顺序与返回值翻转分别产生 34、35 两个首差；缩减均仅保留源步 1、10、11、12。改正设计后重放旧故障必须拒绝。若空闲时提前返回，第 2 拍报意外交付；若完成时从从未写入的 RAM 取结果，第 11 拍报 `E_UNINITIALIZED`，只提供前 10 拍，未知不能当作零。
