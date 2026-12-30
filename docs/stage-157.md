@@ -1,0 +1,34 @@
+# 用手里的 xdl 查询可运行的写法
+
+同为四位，`a < b` 为什么报 `E_TYPE`？如果 `a` 是 `sint[4]`、`b` 是 `uint[4]`，先确定 `b` 表示什么。若它传输的是补码位型，用 `as_sint(b)` 按原位型解释；如果它真的是无符号数，不能直接套用这个改法。四位的 15 会被解释成 −1。
+
+用开发版在新目录保存一份完整电路，直接检查这一组输入。只需一个 `xdl`：
+
+```sh
+xdl explain E_TYPE > less.xdl
+xdl less.xdl --sim - <<'JSONL'
+{"inputs":{"a":0,"b":15},"expect":{"lt":0}}
+{"inputs":{"a":15,"b":0},"expect":{"lt":1}}
+JSONL
+```
+
+末行应为 `checked: 2`。删去 `as_sint` 就会重现诊断。每份示例都带有注释形式的 JSONL 预期，使用默认参数时可把末尾各行去掉开头的 `// ` 后交给 `--sim -`。
+
+## 按眼下的问题选例
+
+运行 `xdl explain` 查看当前构建提供的主题。每次只查一个主题；名称区分大小写。输出本身是 XDL，既能直接阅读也能另存为普通源文件。
+
+| 命令 | 要点 |
+| --- | --- |
+| `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位 |
+| `xdl explain parameters` | 模块参数、派生常量与编译期函数；改到一位时最高位下标是 0 |
+| `xdl explain sync` | 上升沿、同步高复位、使能与保持；先读旧值，沿后再看新值 |
+| `xdl explain if` | 编译期选择与运行时 `?:` 的区别；用 `-P MODE=2` 选另一条分支 |
+| `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
+| `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
+| `xdl explain E_TYPE` | 区分位宽和有符号性 |
+| `xdl explain E_DIV` | 编译期整除与向上、向下取整；按字节计数不会产生硬件除法器 |
+
+[主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。静态分支需要 `static-generate`，按坐标收集另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
+
+[复测方法与三条原始诊断](../experiments/stage157/README.md) · [完整语法](syntax.md) · [为什么要验证示例](ai-edit-efficiency.md#首稿为什么失败)
