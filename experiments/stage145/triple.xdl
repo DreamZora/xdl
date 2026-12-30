@@ -1,0 +1,9 @@
+module triple(in x:uint[3], in y:uint[4], in i:sint[3], in j:sint[4],
+              out a:uint[7], out b:sint[7], out c:uint[4], out d:sint[4]) {
+    fn product[A:type(int), B:type(int)](x:A, y:B) -> auto { return mul(x,y) }
+    fn plus[T:type(int)](x:T, y:T) -> auto { return x +& y }
+    drive a = product(x,y)
+    drive b = product(i,j)
+    drive c = plus(x,x)
+    drive d = plus(i,i)
+}

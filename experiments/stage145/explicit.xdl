@@ -1,0 +1,11 @@
+module triple(in x:uint[3], in y:uint[4], in i:sint[3], in j:sint[4],
+              out a:uint[7], out b:sint[7], out c:uint[4], out d:sint[4]) {
+    fn unsigned_pair(x:uint[3], y:uint[4]) -> uint[7] { return umul(x,y) }
+    fn signed_pair(i:sint[3], j:sint[4]) -> sint[7] { return smul(i,j) }
+    fn unsigned_add(x:uint[3], y:uint[3]) -> uint[4] { return x +& y }
+    fn signed_add(i:sint[3], j:sint[3]) -> sint[4] { return i +& j }
+    drive a = unsigned_pair(x,y)
+    drive b = signed_pair(i,j)
+    drive c = unsigned_add(x,x)
+    drive d = signed_add(i,i)
+}
