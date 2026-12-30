@@ -1,0 +1,30 @@
+// Zero-latency round robin. Hold each valid input and its data until accepted.
+// Lane 0 goes first. A stalled offer stays ahead of any new claimant.
+module arbitrate[T: type, N: pos = 3](
+    in clk: clock, in rst: bit, sink src: Ports, source dst: Link,
+    out grant: uint[N]
+) {
+    array Lanes[N]: T
+    interface Ports { out data: Lanes, out valid: uint[N], in ready: uint[N] }
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg priority_mask: uint[N] = 0
+        let zeros: uint[N] = 0
+        let preferred = priority_mask & src.valid
+        let candidates = (preferred != 0) ? preferred : src.valid
+        let selected = candidates & (zeros -% candidates)
+        let active = src.valid != 0
+        // From the selected bit up: keep that bit on a stall, skip it on delivery.
+        let remaining = zeros -% selected
+        let head = dst.ready ? shl(remaining, 1) : remaining
+        let data[0] = T.zero
+        for i in N {
+            let data[i + 1] = bit_at(selected, i) ? src.data[i] : data[i]
+        }
+        next priority_mask = active ? head : priority_mask
+        drive src.ready = selected & repeat(dst.ready, N)
+        drive dst.valid = active
+        drive dst.data = data[N]
+        drive grant = selected
+    }
+}
