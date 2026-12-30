@@ -1,4 +1,5 @@
-// Select one binding at compile time, without a hardware selector.
+// For a parameter use static if MODE == 2, not (MODE == 2) ? a : b.
+// No generate keyword is needed. Only the chosen branch becomes hardware.
 // Static if/for can follow drive or next. Bind a local in each branch,
 // then use it outside. Keep reg, next and drive outside the static block.
 // For a selector that changes while the circuit runs, use ?:.

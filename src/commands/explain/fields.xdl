@@ -1,0 +1,8 @@
+// For an integer use bit_at(word, i), not word[i].
+// Count from bit 0 (least significant). Indices here are compile-time
+// constants. bit_at returns bit; slice(word, high, low) includes both
+// ends and returns uint, even for one bit. Use $uint_bits(n) for a width.
+module fields(in word: uint[8], out valid: bit, out part: uint[3]) {
+    drive valid = bit_at(word, 3)
+    drive part = slice(word, 5, 3)
+}
