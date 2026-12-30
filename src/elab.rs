@@ -87,6 +87,8 @@ pub(crate) struct Builder {
     array_pieces: usize,
     #[cfg(all(feature = "named-data", feature = "static-generate"))]
     updates: Vec<array::combine::Update>,
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    update_reads: Vec<u8>,
     pub(crate) design: Design,
     pub(crate) unverified: bool,
     pub(crate) images: std::sync::Arc<BTreeMap<String, String>>,
@@ -200,6 +202,8 @@ impl Builder {
             array_pieces: 0,
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             updates: Vec::new(),
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            update_reads: Vec::new(),
             unverified: false,
             design: Design {
                 #[cfg(feature = "interfaces")]
@@ -456,7 +460,10 @@ impl Builder {
     ) -> Result<Checked> {
         // Pure function templates have their own local node indices.
         #[cfg(all(feature = "named-data", feature = "static-generate"))]
-        self.updates.clear();
+        {
+            self.updates.clear();
+            self.update_reads.clear();
+        }
         let verification = self
             .body(m, path, children)
             .and_then(|()| self.verification(&m.verification))
@@ -749,6 +756,15 @@ impl Builder {
             return Err(Error::new(at, "E_RESET", "reset used as data"));
         }
         self.check_domain(name, s.domain.as_deref(), at)?;
+        // Each possible predecessor was declared after its static update.
+        // Count uses by local signal ID while name resolution has it to hand.
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        if !self.updates.is_empty() && matches!(s.role, Role::Let { .. }) {
+            if i >= self.update_reads.len() {
+                self.update_reads.resize(self.design.signals.len(), 0);
+            }
+            self.update_reads[i] = self.update_reads[i].saturating_add(1);
+        }
         // Channel fields have source aliases (link.ready) distinct from
         // their local graph names (link$ready) and from instance outputs.
         Ok(self.node(at, s.ty, Op::Ref(s.name.clone())))

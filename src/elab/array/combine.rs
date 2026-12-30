@@ -4,7 +4,6 @@
 //! source values without evaluating them in the ordinary replay plan.
 use super::*;
 use crate::ir::Node;
-use std::collections::HashMap;
 
 #[derive(Clone, Copy)]
 pub(crate) struct Update {
@@ -20,36 +19,27 @@ pub(crate) struct Update {
 pub(crate) struct Views {
     pub nodes: Vec<Node>,
     pub signals: Vec<Signal>,
-    pub layouts: Payloads,
 }
 
 // A previous result is eligible only when the next update is its one
 // reader. Observing that value in another expression (including an update's
 // RHS), exporting it, or using a dynamic index splits the chain.
-fn chains(d: &Design, updates: &[Update]) -> Vec<Vec<Update>> {
-    let mut uses = HashMap::new();
-    for node in &d.nodes {
-        if let Op::Ref(name) = &node.op {
-            *uses.entry(name.as_str()).or_insert(0usize) += 1;
-        }
-    }
-    let bindings: HashMap<_, _> = d
-        .signals
-        .iter()
-        .filter_map(|s| {
-            if let Role::Let { bind } = s.role {
-                if uses.get(s.name.as_str()) == Some(&1) {
-                    return Some((s.name.as_str(), bind));
-                }
-            }
-            None
-        })
-        .collect();
-    let mut tails: HashMap<Id, usize> = HashMap::new();
+fn chains(b: &Builder, updates: &[Update]) -> Vec<Vec<Update>> {
+    let d = &b.design;
+    let mut tails: Vec<Option<usize>> = vec![None; d.nodes.len()];
     let mut groups: Vec<(BTreeSet<usize>, Vec<Update>)> = Vec::new();
     for &step in updates {
         let chain = match &d.nodes[step.input].op {
-            Op::Ref(name) => bindings.get(name.as_str()).and_then(|id| tails.remove(id)),
+            Op::Ref(name) => b.index.get(name).and_then(|&i| {
+                // Compiler-created array temporaries have one private reference,
+                // so do not encounter the source-level reference counter.
+                match d.signals[i].role {
+                    Role::Let { bind } if b.update_reads.get(i).copied().unwrap_or(0) <= 1 => {
+                        tails[bind].take()
+                    }
+                    _ => None,
+                }
+            }),
             _ => None,
         };
         // A pack/reinterpret boundary may change the lane width without
@@ -67,7 +57,7 @@ fn chains(d: &Design, updates: &[Update]) -> Vec<Vec<Update>> {
         };
         groups[key].0.insert(step.low);
         groups[key].1.push(step);
-        tails.insert(step.result, key);
+        tails[step.result] = Some(key);
     }
     groups
         .into_iter()
@@ -81,20 +71,23 @@ impl Builder {
         if updates.len() < 2 {
             return Views::default();
         }
-        let groups = chains(&self.design, &updates);
+        let groups = chains(self, &updates);
         if groups.is_empty() {
             return Views::default();
         }
-        let old = std::mem::take(&mut self.design.nodes);
+        let count = self.design.nodes.len();
+        let old = std::mem::replace(&mut self.design.nodes, Vec::with_capacity(count));
         #[derive(Clone, Copy)]
         enum Use {
             Hardware,
             Probe,
             Replaced,
+            Assemble(usize),
         }
         let mut uses = vec![Use::Hardware; old.len()];
-        let mut hidden = BTreeSet::new();
-        let mut replacements = BTreeMap::new();
+        let mut replacements = Vec::with_capacity(groups.len());
+        let mut probe_nodes = 0;
+        let mut hidden = 0;
         for chain in groups {
             let end = chain.last().unwrap().result;
             for (i, update) in chain.iter().enumerate() {
@@ -108,19 +101,27 @@ impl Builder {
                     uses[update.input] = usage;
                 }
                 if update.result != end {
-                    hidden.insert(update.result);
+                    hidden += 1;
+                    probe_nodes += update.result - update.first + 1 + usize::from(i != 0);
                 }
             }
-            replacements.insert(end, chain);
+            uses[end] = Use::Assemble(replacements.len());
+            replacements.push(chain);
         }
 
-        let mut views = Views::default();
+        let mut views = Views {
+            nodes: Vec::with_capacity(probe_nodes),
+            signals: Vec::with_capacity(hidden),
+        };
         let mut target = vec![0; old.len()];
-        let mut boundaries = vec![0; old.len() + 1];
-        let mut debug_ids = Vec::new();
+        let mut boundaries = (!self.design.instances.is_empty()).then(|| vec![0; old.len() + 1]);
+        let mut debug_ids = Vec::with_capacity(probe_nodes);
         for (id, mut node) in old.into_iter().enumerate() {
-            boundaries[id] = self.design.nodes.len();
-            if let Some(chain) = replacements.remove(&id) {
+            if let Some(b) = &mut boundaries {
+                b[id] = self.design.nodes.len();
+            }
+            if let Use::Assemble(i) = uses[id] {
+                let chain = std::mem::take(&mut replacements[i]);
                 // Operands have already been remapped. The last assignment
                 // keeps its own name and location, even on a complete write.
                 target[id] = self.assemble(&target, chain, node.at);
@@ -134,21 +135,21 @@ impl Builder {
             }
         }
         let d = &mut self.design;
-        *boundaries.last_mut().unwrap() = d.nodes.len();
+        if let Some(b) = &mut boundaries {
+            *b.last_mut().unwrap() = d.nodes.len();
+        }
         for (id, slot) in debug_ids.into_iter().zip(d.nodes.len()..) {
             target[id] = slot;
         }
         for node in &mut views.nodes {
             node.op.remap(&target);
         }
-        for signal in std::mem::take(&mut d.signals) {
-            let mut signal = signal;
-            let remove = matches!(signal.role, Role::Let{bind} if hidden.contains(&bind));
+        let signals = Vec::with_capacity(d.signals.len() - hidden);
+        for mut signal in std::mem::replace(&mut d.signals, signals) {
+            let remove = matches!(signal.role, Role::Let{bind} if matches!(uses[bind],Use::Probe));
             signal.role.remap(&target);
             if remove {
-                if let Some(layout) = d.layouts.remove(&signal.name) {
-                    views.layouts.insert(signal.name.clone(), layout);
-                }
+                // Layouts describe logical names, including debug-only wires.
                 views.signals.push(signal);
             } else {
                 d.signals.push(signal);
@@ -158,7 +159,7 @@ impl Builder {
             m.remap_ports(&target);
         }
         for call in &mut d.instances {
-            call.node_start = boundaries[call.node_start];
+            call.node_start = boundaries.as_ref().unwrap()[call.node_start];
             for input in call.inputs.values_mut() {
                 *input = target[*input];
             }

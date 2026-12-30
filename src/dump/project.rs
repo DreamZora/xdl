@@ -44,7 +44,7 @@ impl Definition {
                 let mut entry = signal_type(s);
                 entry["role"] = json!("wire");
                 entry["bind"] = json!(bind + extra);
-                if let Some(layout) = views.layouts.get(&s.name) {
+                if let Some(layout) = self.design.layouts.get(&s.name) {
                     entry["layout"] = super::data_layout(layout);
                 }
                 signals.insert(s.name.clone(), entry);

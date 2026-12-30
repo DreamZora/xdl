@@ -197,8 +197,42 @@ impl Builder {
             data = self.word_wire("replacement", data, item.at)?;
         }
         let value = self.word_wire("array", value, source.at)?;
-        let fixed = dynamic.is_empty() && array.element.width() < layout.width;
-        let first = self.design.nodes.len();
+        if dynamic.is_empty() && array.element.width() < layout.width {
+            let first = self.design.nodes.len();
+            // At most three pieces. Keep the original concatenation order,
+            // without building a decoder or allocating tiny vectors per lane.
+            let low =
+                (start > 0).then(|| self.node(at, Type::Uint(start), Op::Slice { value, low: 0 }));
+            let end = start + array.element.width();
+            let mut result = data;
+            if end < layout.width {
+                let high = self.node(
+                    at,
+                    Type::Uint(layout.width - end),
+                    Op::Slice { value, low: end },
+                );
+                result = self.node(
+                    at,
+                    Type::Uint(layout.width - start),
+                    Op::Binary(Bin::Cat, high, data),
+                );
+            }
+            if let Some(bits) = low {
+                result = self.node(
+                    at,
+                    Type::Uint(layout.width),
+                    Op::Binary(Bin::Cat, result, bits),
+                );
+            }
+            self.updates.push(combine::Update {
+                input: value,
+                item: data,
+                low: start,
+                first,
+                result,
+            });
+            return Ok(Value::Packed(result, layout));
+        }
         let mut targets = vec![(start, None)];
         for (id, bits, count, step, pos) in dynamic {
             let decode = self.decode_axis(id, bits, count, pos)?;
@@ -239,16 +273,6 @@ impl Builder {
             ));
         }
         pieces.reverse();
-        let result = self.concatenate(pieces, at);
-        if fixed {
-            self.updates.push(combine::Update {
-                input: value,
-                item: data,
-                low: start,
-                first,
-                result,
-            });
-        }
-        Ok(Value::Packed(result, layout))
+        Ok(Value::Packed(self.concatenate(pieces, at), layout))
     }
 }
