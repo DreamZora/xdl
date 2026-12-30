@@ -408,3 +408,26 @@ fn missing_ram_write_preserves_disabled_control_but_never_invents_data() {
         json!({"bits":"0xf","source":"uninitialized"})
     );
 }
+
+#[test]
+fn trace_accepts_an_event_diagnostic_with_an_unknown_port() {
+    let tmp = Inputs::new("mismatch");
+    let events = tmp.put(
+        "events.jsonl",
+        &include_str!("../experiments/stage161/lanes.jsonl").replacen("\"q\":null", "\"q\":255", 1),
+    );
+    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .args([LANES, "--events", &events])
+        .output()
+        .unwrap();
+    assert!(!result.status.success());
+    let error = tmp.put("error", &String::from_utf8(result.stderr).unwrap());
+    let r = ok(&[LANES, "--events", &events, "--mismatch", &error]);
+    assert_eq!(r["query"]["sample"], 1);
+    assert_eq!(r["query"]["observed"], json!({"value":0,"known":0}));
+    assert_eq!(r["query"]["projected_unknown"], true);
+    reject(
+        &[LANES, "--sim", &events, "--mismatch", &error],
+        "E_MISMATCH",
+    );
+}
