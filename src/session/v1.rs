@@ -1,5 +1,6 @@
 //! One complete manifest per line. Checked definitions and validated ORC stimuli may be reused.
 mod bundle;
+mod history;
 mod stream;
 use super::{images, libraries, parameters};
 use crate::{extensions, source_key, vectors, Files};
@@ -26,6 +27,8 @@ struct Request {
     capture: bool,
     #[serde(default)]
     stream_trace: bool,
+    #[serde(default)]
+    edit_history: bool,
     // Metadata for deterministic generators. Replay uses the actual recorded rows.
     #[serde(default, rename = "seed")]
     _seed: u64,
@@ -122,6 +125,9 @@ impl Request {
         }
         if req.stream_trace && req.stimulus().is_none() {
             return Err("stream_trace requires sim or events".into());
+        }
+        if req.edit_history && req.stimulus().is_none() {
+            return Err("edit_history requires sim or events".into());
         }
         vectors::select_engine(req.engine.as_deref(), req.stimulus().is_some())?;
         for root in &req.library_roots {
@@ -340,7 +346,7 @@ impl<'a> Snapshot<'a> {
         req: &Request,
         mut artifacts: BTreeMap<String, Artifact>,
         expectations: Expectations,
-        cache: Option<&mut vectors::ReplayCache>,
+        cache: Option<&mut history::Cache>,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
@@ -360,6 +366,7 @@ impl<'a> Snapshot<'a> {
             &self.selection.bindings,
         )?;
         let mut plan_reused = false;
+        let mut edit = None;
         let result = (|| {
             for target in &req.emit {
                 if !req.extensions.is_empty() && artifacts.contains_key(target) {
@@ -381,16 +388,35 @@ impl<'a> Snapshot<'a> {
                 artifacts.insert(target.clone(), artifact);
             }
             if let Some(text) = &self.stimulus {
-                let plan = build.simulation_plan()?;
                 let events = req.events.is_some();
-                let bytes = begin();
-                if req.engine.as_deref() == Some("orc") {
-                    plan_reused = vectors::has_orc(plan, events);
-                    let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
-                    vectors::orc_snapshot(plan, events, text, &mut out, expectations, cache)?;
-                } else {
-                    plan_reused = plan.has_program(events);
-                    vectors::planned_with_expectations(plan, events, text, bytes, expectations)?;
+                let run = |selected: &xdl::project::Build,
+                           inputs: Option<&mut vectors::ReplayCache>| {
+                    let plan = selected.simulation_plan()?;
+                    let bytes = begin();
+                    if req.engine.as_deref() == Some("orc") {
+                        let hit = vectors::has_orc(plan, events);
+                        let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
+                        vectors::orc_snapshot(plan, events, text, &mut out, expectations, inputs)?;
+                        Ok(hit)
+                    } else {
+                        let hit = plan.has_program(events);
+                        vectors::planned_with_expectations(
+                            plan,
+                            events,
+                            text,
+                            bytes,
+                            expectations,
+                        )?;
+                        Ok(hit)
+                    }
+                };
+                match cache {
+                    Some(c) if req.edit_history => {
+                        let (hit, report) = c.replay(build, &self.selection.bindings, req, run)?;
+                        plan_reused = hit;
+                        edit = Some(report);
+                    }
+                    _ => plan_reused = run(build, cache.map(|c| &mut c.ordinary))?,
                 }
             }
             Ok(())
@@ -431,6 +457,7 @@ impl<'a> Snapshot<'a> {
         })?;
         Ok(Success {
             artifacts,
+            edit,
             notices: build.notices(),
             ok: true,
             plan_reused,
@@ -455,6 +482,8 @@ enum Artifact {
 #[derive(Serialize)]
 struct Success<'a> {
     artifacts: BTreeMap<String, Artifact>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    edit: Option<Value>,
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     notices: &'a [xdl::ParameterNotice],
     ok: bool,
@@ -531,11 +560,11 @@ fn diagnostic(req: &Request, error: Error) -> Value {
 
 fn request(
     project: &mut Project,
-    cache: &mut vectors::ReplayCache,
+    cache: &mut history::Cache,
     line: &[u8],
     out: &mut impl Write,
 ) -> io::Result<bool> {
-    cache.begin_request();
+    cache.ordinary.begin_request();
     let mut writer = Some(out);
     let mut live = None;
     let mut trace = None;
@@ -580,6 +609,9 @@ fn request(
             if req.emit.iter().any(|s| s == "extension-lock") {
                 artifacts.insert("extension-lock".into(), Artifact::Data(registry.lock));
             }
+        }
+        if !req.edit_history {
+            cache.forget_edits();
         }
         let result = if req.stream_trace {
             snapshot.execute(
@@ -637,7 +669,7 @@ fn request(
 
 pub fn run() -> io::Result<ExitCode> {
     let mut project = Project::default();
-    let mut cache = vectors::ReplayCache::default();
+    let mut cache = history::Cache::default();
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
     let mut input = io::stdin().lock();

@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"index":0,"save":0,"value":0},"expect":{"result":0}}
+{"inputs":{"rst":0,"index":1,"save":1,"value":17},"before":{"result":0},"expect":{"result":3089}}
+{"inputs":{"rst":0,"index":0,"save":0,"value":41},"before":{"result":3089},"expect":{"result":3089}}
+{"inputs":{"rst":0,"index":0,"save":1,"value":41},"before":{"result":3089},"expect":{"result":1321}}

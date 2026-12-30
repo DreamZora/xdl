@@ -1,0 +1,12 @@
+module sample[W: pos = 8](
+    in clk: clock, in rst: bit, in save: bit, in index: uint[1],
+    in value: uint[W], out result: uint[W + 4]
+) {
+    struct Reading { code: uint[4], data: uint[W] }
+    sync rising(clk) reset high(rst) {
+        inst label = lookup(clk = clk, rst = rst, index = index)
+        let item = Reading(code = label.code, data = value)
+        inst box = register[T = Reading](clk = clk, rst = rst, save = save, item = item)
+        drive result = pack(box.saved)
+    }
+}
