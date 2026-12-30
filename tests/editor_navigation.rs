@@ -366,3 +366,34 @@ drive q=choose[T=Item](take,l,r)
     assert_eq!(edits[0]["range"]["start"], at("=Item]", "Item")["position"]);
     client.shutdown();
 }
+
+#[cfg(all(
+    feature = "named-data",
+    feature = "pure-functions",
+    feature = "static-generate"
+))]
+#[test]
+fn inferred_numeric_calls_and_static_array_callbacks_keep_function_references() {
+    let source = "module top(in x:Row,out y:uint[3]){
+array Row[1]:uint[3]
+fn keep[T:type(int)](a:T)->T{return a}
+fn plus[P:type(int)](a:P,b:P)->P{return a +% b}
+let cells=array_map(Row,x,keep)
+let v=array_reduce(cells,plus)
+drive y=keep(v)
+}";
+    let sources = Sources::new("numeric-calls", &[]);
+    let mut client = Client::start(&[]);
+    let uri = sources.open(&mut client, "top.xdl", source, 1);
+    let at = |marker, name| site(&uri, source, marker, name);
+    expect(&mut client, at("x,keep", "keep"), at("fn keep", "keep"), 3);
+    expect(&mut client, at("keep(v)", "keep"), at("fn keep", "keep"), 3);
+    expect(
+        &mut client,
+        at("cells,plus", "plus"),
+        at("fn plus", "plus"),
+        2,
+    );
+    expect(&mut client, at("(Row,x", "Row"), at("array Row", "Row"), 3);
+    client.shutdown();
+}
