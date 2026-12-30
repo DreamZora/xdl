@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {"name":"adjustments", "sim":"adjustments.jsonl", "outputs":["left","right"]},
+    {"name":"activity", "sim":"activity.jsonl", "outputs":["busy"]}
+  ],
+  "limits":{"register_bits":14},
+  "wiring":"wiring.json"
+}

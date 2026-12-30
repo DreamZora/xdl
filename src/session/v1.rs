@@ -456,6 +456,7 @@ impl<'a> Snapshot<'a> {
             e
         })?;
         Ok(Success {
+            build,
             artifacts,
             edit,
             notices: build.notices(),
@@ -481,6 +482,9 @@ enum Artifact {
 // object tree. No reference survives the current reply.
 #[derive(Serialize)]
 struct Success<'a> {
+    // Kept only for in-process inspection. Not part of the V1 response.
+    #[serde(skip)]
+    build: &'a xdl::project::Build,
     artifacts: BTreeMap<String, Artifact>,
     #[serde(skip_serializing_if = "Option::is_none")]
     edit: Option<Value>,
@@ -693,6 +697,7 @@ pub fn run() -> io::Result<ExitCode> {
 /// A single immutable load for the checked prefix, complete replay and bundle.
 /// No user-facing V1 request can disable expectation checks.
 pub(crate) struct Inspection {
+    pub build: xdl::project::Build,
     pub sources: Value,
     pub ir: Value,
     pub rows: Vec<Value>,
@@ -780,6 +785,7 @@ pub(crate) fn inspect(
         )
     });
     Ok(Inspection {
+        build: result.build.clone(),
         sources,
         ir,
         rows,

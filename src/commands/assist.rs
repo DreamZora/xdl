@@ -2,6 +2,7 @@
 //! draft, against one immutable set of expectations.
 mod differences;
 mod lookup;
+mod review;
 mod workspace;
 
 use super::trace::{Graph, Options};
@@ -23,6 +24,12 @@ const HELP: &str =
        [--sim FILE | --events FILE] [--replace SOURCE=DRAFT]... [--baseline REPORT]
        [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
+       xdl assist TOP.xdl|xdl.toml [design options] --review PLAN.json [--path SIGNAL]
+       [--limit N] [--baseline BASE.json --replace SOURCE=DRAFT ...] [--full]
+Review a bounded source context, then select replay tests by affected outputs.
+Save the context report as BASE.json before previewing replacements.
+Plans specify tests [{name, sim|events, outputs?}], optional wiring and logical limits.
+--full checks all tests. No draft is installed, even when all checks pass.
 Workspace design options come from the manifest. Dependencies require a matching lock.
 Supply a signal path or a checked JSONL stimulus. Reports are JSON; paths and captures
 refer to the original design. --replace replays the same inputs without writing sources.
@@ -57,6 +64,8 @@ struct Config {
     changes: Vec<(String, String)>,
     capture: Option<String>,
     baseline: Option<String>,
+    review: Option<String>,
+    full: bool,
 }
 
 impl Config {
@@ -75,6 +84,8 @@ impl Config {
             changes: Vec::new(),
             capture: None,
             baseline: None,
+            review: None,
+            full: false,
         };
         let mut seen = BTreeSet::new();
         let mut stimulus = None;
@@ -110,6 +121,8 @@ impl Config {
                     stimulus = Some(take()?);
                 }
                 "--baseline" => cfg.baseline = Some(take()?),
+                "--review" => cfg.review = Some(take()?),
+                "--full" => cfg.full = true,
                 "--capture" => cfg.capture = Some(take()?),
                 "--replace" => {
                     let item = take()?;
@@ -144,7 +157,32 @@ impl Config {
         {
             return Err("sample, phase and bit require --path".into());
         }
-        if stimulus.is_none()
+        if cfg.review.is_some() {
+            if [
+                "stimulus",
+                "sample",
+                "--phase",
+                "--bit",
+                "--history",
+                "--witnesses",
+                "--capture",
+            ]
+            .iter()
+            .any(|key| seen.contains(*key))
+            {
+                return Err(
+                    "use --path and --limit with --review; put replay inputs in the plan".into(),
+                );
+            }
+            if cfg.full && cfg.changes.is_empty() {
+                return Err("use --full with at least one replacement".into());
+            }
+            if !cfg.changes.is_empty() && cfg.baseline.is_none() {
+                return Err("save the --review report first and supply it with --baseline".into());
+            }
+        } else if cfg.full {
+            return Err("--full requires --review".into());
+        } else if stimulus.is_none()
             && (cfg.path.is_none() || !cfg.changes.is_empty() || cfg.capture.is_some())
         {
             return Err(
@@ -260,6 +298,7 @@ fn capture(path: &str, bundle: &Value) -> Result<(), Value> {
 
 fn assess(mut cfg: Config) -> Result<Value, Value> {
     let workspace = workspace::Workspace::resolve(&mut cfg.request)?;
+    let review = cfg.review.as_deref().map(review::Plan::load).transpose()?;
     let mut project = Project::default();
     let mut report = json!({"format":FORMAT,"compiler":compiler_identity()?});
     let mut request = cfg.request.clone();
@@ -281,6 +320,9 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
         }
         let mut context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
             "compiler":report["compiler"],"cwd":std::env::current_dir().map_err(io_error)?});
+        if let Some(plan) = &review {
+            context["review"] = plan.identity.clone();
+        }
         if let Some(ws) = &workspace {
             ws.verify_inputs(sources, &inputs["images"], &inputs["timing"])?;
             context["workspace"] = ws.identity.clone();
@@ -307,27 +349,8 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
     if let Some(ws) = &workspace {
         ws.check(&original.ir)?;
     }
-    report["sources"] = original.sources.clone();
-    let graph = Graph::new(
-        &original.ir,
-        None,
-        cfg.events.then_some(original.rows.as_slice()),
-    )
-    .map_err(invalid)?;
-    if let Some(path) = &cfg.path {
-        report["query"] = lookup::signal(&cfg, &original, &graph, path).map_err(invalid)?;
-    }
-    if original.rows.is_empty() {
-        return Ok(report);
-    }
-    let old = differences::summarize(&cfg, &original, &graph, &mut report["simulation"])?;
-    if !original.diagnostic.is_null() {
-        report["diagnostic"] = original.diagnostic;
-    }
-    if !cfg.changes.is_empty() {
-        // Only the difference keys and values need to outlive the first replay.
-        drop((graph, original.ir, original.rows, original.trace));
-        let mut planned = file_hashes(&original.sources);
+    let mut draft = |sources: &Value| {
+        let mut planned = file_hashes(sources);
         let (replacements, changes) = overlays(&cfg, &mut planned)?;
         request["overlays"] = replacements;
         request["capture"] = json!(false);
@@ -350,6 +373,44 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
         if let Some(ws) = &workspace {
             ws.check(&candidate.ir)?;
         }
+        Ok::<_, Value>((candidate, changes))
+    };
+    if let Some(plan) = review {
+        let candidate = if cfg.changes.is_empty() {
+            None
+        } else {
+            Some(draft(&original.sources)?)
+        };
+        report["review"] = plan.compare(&cfg, &original, candidate)?;
+        return Ok(report);
+    }
+    report["sources"] = original.sources.clone();
+    let graph = Graph::new(
+        &original.ir,
+        None,
+        cfg.events.then_some(original.rows.as_slice()),
+    )
+    .map_err(invalid)?;
+    if let Some(path) = &cfg.path {
+        report["query"] = lookup::signal(&cfg, &original, &graph, path).map_err(invalid)?;
+    }
+    if original.rows.is_empty() {
+        return Ok(report);
+    }
+    let old = differences::summarize(&cfg, &original, &graph, &mut report["simulation"])?;
+    if !original.diagnostic.is_null() {
+        report["diagnostic"] = original.diagnostic;
+    }
+    if !cfg.changes.is_empty() {
+        // Only the difference keys and values need to outlive the first replay.
+        drop((
+            graph,
+            original.ir,
+            original.rows,
+            original.trace,
+            original.build,
+        ));
+        let (candidate, changes) = draft(&original.sources)?;
         let graph = Graph::new(
             &candidate.ir,
             None,
@@ -382,7 +443,8 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let (report, status) = match parsed.map_err(invalid).and_then(assess) {
         Ok(report) => {
             let checked = report.get("candidate").unwrap_or(&report["simulation"]);
-            let failed = checked["differences"].as_u64().is_some_and(|n| n > 0);
+            let failed = checked["differences"].as_u64().is_some_and(|n| n > 0)
+                || report["review"]["status"] == "rejected";
             (report, ExitCode::from(u8::from(failed)))
         }
         Err(e) => (json!({"format":FORMAT,"diagnostic":e}), ExitCode::from(2)),

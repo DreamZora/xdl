@@ -315,6 +315,36 @@ impl Graph {
         netmap: Option<&Value>,
         events: Option<&[Value]>,
     ) -> Result<Self, String> {
+        Self::load(ir, netmap, events, false)
+    }
+
+    /// Selection needs the complete static dependency graph, not a trace
+    /// clipped by time, presentation limits or the current reset state.
+    pub(crate) fn dependencies(ir: &Value) -> Result<Self, String> {
+        Self::load(ir, None, None, true)
+    }
+
+    pub(crate) fn neighbors(&self, path: &str, forward: bool) -> impl Iterator<Item = &str> {
+        let edges = if forward {
+            &self.outgoing
+        } else {
+            &self.incoming
+        };
+        edges.get(path).into_iter().flatten().map(move |&i| {
+            if forward {
+                self.arcs[i].target.as_str()
+            } else {
+                self.arcs[i].source.as_str()
+            }
+        })
+    }
+
+    fn load(
+        ir: &Value,
+        netmap: Option<&Value>,
+        events: Option<&[Value]>,
+        dependencies: bool,
+    ) -> Result<Self, String> {
         let invalid = |e| format!("E_IR: {e}");
         let (top, mut defs): (String, BTreeMap<String, Unit>) = match ir["format"].as_str() {
             Some("xdl-ir-v1" | "xdl-ir-v2") => {
@@ -331,7 +361,7 @@ impl Graph {
             _ => return Err("E_IR: unsupported IR format".into()),
         };
         for unit in defs.values_mut() {
-            unit.validate(events.is_some())?;
+            unit.validate(events.is_some() || dependencies)?;
             if !unit.array_views.signals.is_empty() {
                 for (pin, s) in &unit.array_views.signals {
                     if unit.signals.contains_key(pin)
@@ -350,7 +380,7 @@ impl Graph {
                     }
                 }
                 unit.nodes.append(&mut unit.array_views.nodes);
-                unit.validate(events.is_some())?;
+                unit.validate(events.is_some() || dependencies)?;
             }
         }
         if let Some(map) = netmap {
@@ -410,7 +440,7 @@ impl Graph {
                         (path == top).then_some(k.as_str()),
                         rows,
                     )?;
-                } else {
+                } else if !dependencies {
                     if domain.edge == "both"
                         || graph.edge.as_ref().is_some_and(|edge| edge != &domain.edge)
                         || domain.reset.as_ref().is_some_and(|r| r.mode != "sync")
