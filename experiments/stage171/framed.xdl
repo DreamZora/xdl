@@ -1,0 +1,12 @@
+// One extra bit per frame must fit in the receiver's declared link budget.
+module framed[W: pos = 7, LIMIT: pos = 16, const FRAME = W + 1](
+    in clk: clock, in rst: bit,
+    in d: uint[FRAME], out q: uint[FRAME]
+) where FRAME <= LIMIT
+  @verified(W == 7, LIMIT == 16) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[FRAME] = 0
+        next saved = d
+        drive q = saved
+    }
+}
