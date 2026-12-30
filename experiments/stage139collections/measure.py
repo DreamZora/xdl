@@ -35,12 +35,14 @@ def inputs(root, oracle, leaf, plain):
         filename = "base.jsonl" if case == old else "edit.jsonl"
         data = dict(version=1, top=name, libs=[leaf], emit=emit, sim=filename,
                     overlays={str(root / name): replace(source, decision)})
+        if key == "build":
+            del data["sim"]
         return key, (json.dumps(data) + "\n").encode(), case
 
     edits, _, rejected = oracle.edits(plain)
     return [request("open", [], old), request("reuse", [], old),
             request("error", rejected, None), request("edit", edits, new),
-            request("emit", edits, new, list(FORMATS))]
+            request("emit", edits, new, list(FORMATS)), request("build", [], old)]
 
 
 def measure(compiler, root, oracle, leaf):
@@ -61,7 +63,9 @@ def measure(compiler, root, oracle, leaf):
                     raw = proc.stdout.readline()
                     values[action] = (perf_counter_ns() - start) // 1000
                     out = json.loads(raw)
-                    if not case:
+                    if action == "build":
+                        require(out["ok"] and not out.get("trace") and case.name in out["rebuilt"], action)
+                    elif not case:
                         require(not out["ok"] and out["diagnostic"]["code"] ==
                                 oracle.ERROR[kind != "collections"], action)
                     else:
@@ -80,7 +84,7 @@ if __name__ == "__main__":
     parser.add_argument("--compiler", required=True, type=Path)
     exe = parser.parse_args().compiler.resolve(strict=True)
     data = dict(affinity=sorted(os.sched_getaffinity(0)), start_load=os.getloadavg()[0],
-                columns=["open_us", "reuse_us", "error_us", "edit_us", "emit_us", "peak_kib"])
+                columns=["open_us", "reuse_us", "error_us", "edit_us", "emit_us", "build_us", "peak_kib"])
     for name, oracle, leaf in [("ring", ring, "lane.xdl"), ("watchdog", watchdog, "timer.xdl")]:
         with TemporaryDirectory() as directory:
             data[name] = measure(exe, Path(directory), oracle, leaf)
