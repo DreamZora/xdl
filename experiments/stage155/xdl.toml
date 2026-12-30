@@ -1,0 +1,7 @@
+version = 1
+top = "LimitStage"
+source = "LimitStage.xdl"
+library_roots = ["stdlib"]
+
+[tests]
+suite = "short.jsonl"
