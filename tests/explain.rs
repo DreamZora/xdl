@@ -36,6 +36,10 @@ fn index_and_circuits_follow_the_build() {
             "array_collect",
             cfg!(all(feature = "static-generate", feature = "named-data")),
         ),
+        (
+            "unpack",
+            cfg!(all(feature = "static-generate", feature = "named-data")),
+        ),
         ("E_SYNTAX", true),
         ("E_TYPE", true),
         ("E_DIV", true),
@@ -80,6 +84,7 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
         ("parameters", &["where"]),
         ("if", &["generate"]),
         ("array_collect", &["array", "arrays"]),
+        ("unpack", &["pack"]),
         ("cat", &["concat"]),
         ("bit_at", &["bit", "bits", "slice"]),
         ("ram", &["memory", "storage", "read_old"]),
@@ -119,4 +124,14 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
         assert_eq!(e.code, code);
         assert_eq!(e.at.line, 2);
     }
+}
+
+#[cfg(all(feature = "static-generate", feature = "named-data"))]
+#[test]
+fn arrays_need_their_own_constructor() {
+    let text =
+        query(&["unpack"], true).replace("let items = Pair(raw)", "let items = unpack(Pair, raw)");
+    let error = xdl::compile("layout.xdl", &text, &Default::default()).unwrap_err();
+    assert_eq!(error.code, "E_TYPE");
+    assert!(error.message.contains("record"), "{error:?}");
 }

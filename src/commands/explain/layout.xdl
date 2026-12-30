@@ -1,0 +1,15 @@
+// Use unpack(Header, raw) for a record, Pair(raw) for an array.
+// Both need a uint of exactly the packed width. pack(value) reverses
+// either conversion without changing the bits or adding a cycle.
+// The first field starts at the high end; element 0 starts at the low end.
+module layout(in raw: uint[4], out first_field: uint[2], out first_item: uint[2],
+              out from_record: uint[4], out from_array: uint[4]) {
+    struct Header { tag: uint[2], data: uint[2] }
+    array Pair[2]: uint[2]
+    let header = unpack(Header, raw)
+    let items = Pair(raw)
+    drive first_field = header.tag
+    drive first_item = items[0]
+    drive from_record = pack(header)
+    drive from_array = pack(items)
+}
