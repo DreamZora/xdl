@@ -1,0 +1,21 @@
+module box_sum[TAPS: pos = 1, FILM: pos = 1, const EXTRA = TAPS - 1](
+    in clk: clock, in rst: bit, in sample: bit,
+    in pixels: Row, out intensity: uint[10]
+) where EXTRA <= 3 where FILM <= 2 {
+    array Row[4]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg total: uint[10] = 0
+        let zero: uint[2] = 0
+        if FILM == 2 {
+            let mask: uint[8] = 255
+        } else {
+            let mask: uint[8] = 0
+        }
+        let sum[0] = cat(zero, pixels[0] ^ mask)
+        for i in EXTRA {
+            let sum[i + 1] = sum[i] +% cat(zero, pixels[i + 1] ^ mask)
+        }
+        next total = sample ? sum[EXTRA] : total
+        drive intensity = total
+    }
+}
