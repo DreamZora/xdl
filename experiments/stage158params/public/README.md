@@ -47,3 +47,19 @@ JSON
 第二条命令只取最低字节 1，沿后应得 254。`-P ACTIVE_LOW=1` 或 `-P GAP=false` 应报 `E_PARAM`；`-P EXTRA=4` 应报 `E_CONSTRAINT`。
 
 复测两种写法用 `python3 -m experiments.stage158params.public "$jit" --typed --jit`，其中 `jit` 为候选 ORC 程序。脚本在同一进程交替切换六个配置，故意混用两种参数类型并恢复首个合法配置，逐项对比冷进程产物、轨迹、IR 与签名中的参数值和 JSON 类型。只验解释器可省略 `--jit`。加 `--simulation-only` 跳过外部综合和硬件回放。
+
+## 两种参数表达是否改变硬件
+
+修订 `f3853e8d`，普通与动态 LLVM 21.1.8 ORC 调试程序，Icarus 12.0、Yosys 0.52。两套程序分别执行以下命令；`x`、`jit` 指向各自的 `xdl`。
+
+```sh
+python3 -m experiments.stage158params.public "$x" --typed --simulation-only
+python3 -m experiments.stage158params.public "$jit" --typed --jit > target/pairs158.jsonl
+cmp experiments/stage158params/public/results.jsonl target/pairs158.jsonl
+```
+
+[12 档对照](results.jsonl)中 `params` 和 `typed` 分别记录原编码与直接传参。每档两种写法的首差、声明状态、四种输出各自综合成本均相同，故每对只列一份共同结果；这些字段也与旧程序基线逐项一致。每种写法每个引擎都按独立模型验了 1,548 拍。故障均在第 2 拍沿后检出，撤回后恢复。两种写法共 192 条硬件回放分别核对 257 个观察时刻。两份工程切换配置后，V1 与冷构建一致；把 `false` 改成 0 或把计数 0 改成 `false` 都拒绝，改回合法输入后重新通过。
+
+- 同一输出格式内没有因改用 `nat`、`bool` 增加单元或组合级数。结构成本仍取决于配置：低有效请求在零间隔时有 1 位触发器和 1 个反相器，间隔 3 拍时有 3 位触发器、10 个组合单元和 4 级组合路径。
+- 不同输出格式的成本不能混用。间隔 1 拍时，双 RTL 与字级 RTLIL 综合后仅余 1 位触发器，门级 RTLIL 为 2 位。四像素负片求和的两种 RTL 与字级 RTLIL 均有 158 个组合单元，门级 RTLIL 为 106 个；四者均为 10 位触发器和 16 级组合路径。原编码也有这些差异。
+- 每个工程只改模块头、约束和静态条件这三处，更新表达式、寄存器和引脚保持原样。直接编码适合“可选多少个”“是否开启”；若参数本来就表示最少一项的总数，保留 `pos` 可直接拒绝零。
