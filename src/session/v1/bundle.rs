@@ -182,6 +182,7 @@ pub(crate) fn reproduce(bytes: &[u8], verify: bool) -> Result<Value, Value> {
             &req,
             Default::default(),
             crate::vectors::Expectations::Check,
+            None,
             || trace.insert(super::stream::Prefix::default()),
         )
         .err()

@@ -316,7 +316,7 @@ pub fn orc<const STRUCTURED: bool>(
 ) -> Result<()> {
     #[cfg(feature = "llvm-orc")]
     {
-        jit::run::<STRUCTURED>(plan, reader, out, interactive)
+        jit::run::<STRUCTURED>(plan, reader, out, interactive, None)
     }
     #[cfg(not(feature = "llvm-orc"))]
     {
@@ -663,29 +663,44 @@ pub fn replay_events<const STRUCTURED: bool>(
         out,
         "event",
         sim.engine(),
-        |index, mut row: Event, line| {
-            if let Some(Pins(expected)) = &row.expect {
-                sim.validate_expected(expected)?;
-            }
-            if matches!(expectations, Expectations::Observe) {
-                row.expect = None;
-            }
-            let inputs = &row.inputs.0;
-            let after = sim.event_slots(inputs)?;
-            if let Some(Pins(expected)) = &row.expect {
-                outputs.compare::<STRUCTURED, _>(design, index, None, inputs, after, expected)?;
-            }
-            encode(
-                line,
-                &EventLine {
-                    after: View(&outputs, after),
-                    event: index,
-                },
-            );
-            Ok(row.expect.is_some())
+        |index, row: Event, line| {
+            row.report::<STRUCTURED>(design, index, &mut sim, &outputs, expectations, line)
         },
     )
 }
+
+impl Event {
+    fn report<const STRUCTURED: bool>(
+        &self,
+        design: &Design,
+        index: usize,
+        sim: &mut EventInterpreter<'_>,
+        outputs: &Outputs<'_>,
+        expectations: Expectations,
+        line: &mut Vec<u8>,
+    ) -> Result<bool> {
+        if let Some(Pins(expected)) = &self.expect {
+            sim.validate_expected(expected)?;
+        }
+        let inputs = &self.inputs.0;
+        let after = sim.event_slots(inputs)?;
+        let check = matches!(expectations, Expectations::Check);
+        if let (true, Some(Pins(expected))) = (check, &self.expect) {
+            outputs.compare::<STRUCTURED, _>(design, index, None, inputs, after, expected)?;
+        }
+        encode(
+            line,
+            &EventLine {
+                after: View(outputs, after),
+                event: index,
+            },
+        );
+        Ok(check && self.expect.is_some())
+    }
+}
+
+mod snapshot;
+pub(crate) use snapshot::{orc_snapshot, ReplayCache};
 
 pub fn verify(
     build: &xdl::project::Build,
