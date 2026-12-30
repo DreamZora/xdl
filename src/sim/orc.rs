@@ -1,5 +1,5 @@
 //! Native implicit-edge batches and explicit event graphs. A plan owns the code,
-//! each runner owns its registers and memories, and prepared data borrows the plan.
+//! each runner owns its registers and memories. Packed data retains a plan key.
 mod event;
 pub(super) use event::{EventKernel, Settle};
 mod lower;
@@ -11,11 +11,15 @@ use super::{Bank, Interpreter};
 use crate::{Error, Result};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive};
+use std::borrow::Cow;
 use std::sync::Arc;
 use std::time::Instant;
 
 #[derive(Debug)]
 pub(super) struct Compiled {
+    // Clones of this key neither retain the graph nor allow a later plan
+    // allocated at the same address to accept the old packed layout.
+    key: Arc<()>,
     kernel: native::Kernel,
     lower_ns: u64,
     layout: Layout,
@@ -59,6 +63,7 @@ impl SimulationPlan {
         let kernel = native::compile(&ir)
             .map_err(|message| Error::new(self.design().at, "E_ORC", message))?;
         Ok(Compiled {
+            key: Arc::new(()),
             kernel,
             lower_ns,
             layout,
@@ -139,13 +144,24 @@ pub struct Orc<'a> {
 /// Packed stimuli can be reused by a fresh runner on the same plan.
 #[derive(Debug)]
 pub struct OrcInputs<'a> {
-    plan: &'a SimulationPlan,
+    key: Cow<'a, Arc<()>>,
     rows: usize,
     first_active: bool,
     data: Vec<u128>,
 }
 
 impl OrcInputs<'_> {
+    /// Retain these packed words without keeping the graph or JIT alive.
+    /// A fresh runner must still pass the same plan identity check.
+    pub fn into_owned(self) -> OrcInputs<'static> {
+        OrcInputs {
+            key: Cow::Owned(self.key.into_owned()),
+            rows: self.rows,
+            first_active: self.first_active,
+            data: self.data,
+        }
+    }
+
     pub fn len(&self) -> usize {
         self.rows
     }
@@ -270,15 +286,20 @@ impl<'a> Orc<'a> {
 
     pub fn batch(&self) -> OrcInputs<'a> {
         OrcInputs {
-            plan: self.plan,
+            key: Cow::Borrowed(&self.compiled.key),
             rows: 0,
             data: Vec::new(),
             first_active: false,
         }
     }
 
+    /// True when the inputs belong to exactly this compiled plan.
+    pub fn accepts(&self, batch: &OrcInputs<'_>) -> bool {
+        Arc::ptr_eq(&self.compiled.key, &batch.key)
+    }
+
     fn check_plan(&self, batch: &OrcInputs<'_>) -> Result<()> {
-        if !std::ptr::eq(self.plan, batch.plan) {
+        if !self.accepts(batch) {
             return Err(Error::new(
                 self.plan.design().at,
                 "E_VECTOR",

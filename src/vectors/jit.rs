@@ -1,12 +1,19 @@
 //! Bound read-ahead for files and V1 snapshots. Stdin must work with a
 //! producer that waits for each response before sending its next line.
 use super::*;
+use xdl::sim::{Orc, OrcInputs};
+
+pub(super) struct Chunk {
+    batch: OrcInputs<'static>,
+    rows: Vec<Row>,
+}
 
 pub(super) fn run<const STRUCTURED: bool>(
     plan: &SimulationPlan,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
     interactive: bool,
+    mut cache: Option<(&mut ReplayCache, &str)>,
 ) -> Result<()> {
     let design = plan.design();
     let stream = Stream::<STRUCTURED> {
@@ -20,19 +27,53 @@ pub(super) fn run<const STRUCTURED: bool>(
     let mut encoded = Vec::with_capacity(256);
     let mut count = 0;
     let mut checked = 0;
+    let mut execute = |sim: &mut Orc<'_>,
+                       batch: &OrcInputs<'_>,
+                       rows: &[Row],
+                       count: &mut usize,
+                       out: &mut Trace<_>| {
+        let (trace, failure) = sim
+            .replay_prefix(batch)
+            .map_err(|e| stream.fail(*count + 1, e, out))?;
+        for (i, row) in rows.iter().take(trace.len()).enumerate() {
+            *count += 1;
+            let old = trace.before(i).map(|v| {
+                trace.copy_outputs(v, &mut before);
+                before.as_slice()
+            });
+            trace.copy_outputs(trace.after(i), &mut after);
+            let compared = row
+                .report::<STRUCTURED>(design, *count, &outputs, old, &after, &mut encoded)
+                .map_err(|e| stream.fail(*count, e, out))?;
+            checked += usize::from(compared);
+            stream.record(*count, &encoded, out)?;
+        }
+        if let Some(e) = failure {
+            return Err(stream.fail(*count + 1, stream.at(*count + 1, e), out));
+        }
+        Ok(())
+    };
+
+    if let Some((state, text)) = cache.as_mut() {
+        if let Some((_, chunks)) = state.samples.as_ref().filter(|(old, chunks)| {
+            old.as_ref() == *text
+                && chunks
+                    .first()
+                    .is_some_and(|first| sim.accepts(&first.batch))
+        }) {
+            for chunk in chunks {
+                execute(&mut sim, &chunk.batch, &chunk.rows, &mut count, out)?;
+            }
+            state.reused = true;
+            return stream.finish(count, checked, "orc", out);
+        }
+    }
+
     let mut lines = reader.lines();
     // Do not let the decoded input and expectation maps evict each other
     // before comparison. Limit the packed cells as well as the row count.
-    let cells = design
-        .signals
-        .iter()
-        .filter(|s| matches!(s.role, Role::Input))
-        .map(|s| s.ty.width().div_ceil(128))
-        .sum::<usize>()
-        + 2 * sim
-            .outputs()
-            .map(|s| s.ty.width().div_ceil(128))
-            .sum::<usize>();
+    let cells = snapshot::cells(design);
+    let mut chunks = Vec::new();
     let limit = if interactive {
         1
     } else {
@@ -58,34 +99,29 @@ pub(super) fn run<const STRUCTURED: bool>(
                 }
             }
         }
+        let partial = batch.len() < limit;
         // A mismatch in the accepted prefix precedes any later parse error.
         if !batch.is_empty() {
-            let (trace, failure) = sim
-                .replay_prefix(&batch)
-                .map_err(|e| stream.fail(count + 1, e, out))?;
-            for (i, row) in rows.drain(..trace.len()).enumerate() {
-                count += 1;
-                let old = trace.before(i).map(|v| {
-                    trace.copy_outputs(v, &mut before);
-                    before.as_slice()
+            execute(&mut sim, &batch, &rows, &mut count, out)?;
+            if cache.is_some() {
+                chunks.push(Chunk {
+                    batch: batch.into_owned(),
+                    rows: std::mem::take(&mut rows),
                 });
-                trace.copy_outputs(trace.after(i), &mut after);
-                let compared = row
-                    .report::<STRUCTURED>(design, count, &outputs, old, &after, &mut encoded)
-                    .map_err(|e| stream.fail(count, e, out))?;
-                checked += usize::from(compared);
-                stream.record(count, &encoded, out)?;
-            }
-            if let Some(e) = failure {
-                return Err(stream.fail(count + 1, stream.at(count + 1, e), out));
+            } else {
+                rows.clear();
             }
         }
         if let Some(e) = pending {
             return Err(stream.fail(count + 1, e, out));
         }
-        if batch.len() < limit {
+        if partial {
             break;
         }
     }
-    stream.finish(count, checked, "orc", out)
+    stream.finish(count, checked, "orc", out)?;
+    if let Some((cache, text)) = cache {
+        cache.samples = Some((text.into(), chunks));
+    }
+    Ok(())
 }
