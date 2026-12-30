@@ -24,3 +24,13 @@ python3 -B -m experiments.stage145hold "$jit" --baseline --static-orc --simulati
 ```
 
 宿主需要 Linux、Python 3.10+、bubblewrap；完整硬件回放还需 Icarus、vvp 和 Yosys。临时隔离项目只含源文件、输入和可执行文件，普通版另挂载系统运行库。每份源码执行参数切换、撤销与错误恢复；解释或 ORC 每次比较各自独立期望。四份输出分别在综合前后逐项回放，双 RTL 在接入测试台前单独解析。`--simulation-only` 不执行硬件回放。
+
+## 迁移测量协议
+
+冻结候选后用同一份 release 的两份独立副本，在允许的一个逻辑核上执行：
+
+```sh
+taskset -c 8 python3 -B -m experiments.stage145hold.measure "$x" > target/meter.csv
+```
+
+每种写法先建立初始会话，再交错 101 轮：原码从 5 位增至 65 位、误将压差输出接成同宽无符号、还原签名、撤销改宽。新进程和常驻 V1 均从保存源文件前计到读完整个响应并核验五个输入或诊断为止，首请求单列，按升序第 51/96 项报告 P50/P95。每批运行另记进程 VmHWM。结果限此输入和环境，不等价于 AI 或人工效率。
