@@ -11,7 +11,7 @@ xdl=target/release/xdl
 "$xdl" catalog select std.flow std.bits --library-root stdlib --json
 ```
 
-第一行查询的 FIFO 有 17 位输入和输出，深度沿用 3。批量检查直接读取[标准库清单](../stdlib/catalog.toml)。当前结果为 `Checked 32 public signatures in 7 libraries (46 files)`，文件数含库索引和私有模块。24 项按模块默认值展开，另 8 项列出实际使用的类型样例。
+第一行查询的 FIFO 有 17 位输入和输出，深度沿用 3。批量检查直接读取[标准库清单](../stdlib/catalog.toml)。当前结果为 `Checked 39 public signatures in 7 libraries (54 files)`，文件数含库索引和私有模块。24 项按模块默认值展开，另 15 项列出实际使用的类型样例。
 
 ## 给泛型组件指定载荷
 

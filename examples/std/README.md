@@ -17,6 +17,36 @@ target/release/xdl examples/std/dispatch.xdl --library-root stdlib --sim example
 
 [九拍预期](dispatch.jsonl)中，第 2、3 拍分别接收 13、5。第 7 拍只有执行端接收 13，审计端停顿。第 8 拍审计端补收 13 后，两个接收端都能看见 5，第 9 拍同时取走。查看[各级状态与代价](../../docs/stage-126.md#选择缓冲还是流水)时，注意 `used` 只计 FIFO 里的命令。
 
+## 接收乱序响应，按发出顺序交付
+
+[三槽窗口](retirement.xdl)用 `stream.reorder` 在请求发出时预留结果槽。对比 `available`（能预留的槽数）与 `waiting`（还没收到结果的请求数）。结果先到只会减少后者；按发出顺序交付才归还槽位。
+
+```sh
+target/release/xdl examples/std/retirement.xdl --library-root stdlib --sim examples/std/retirement.jsonl
+```
+
+[13 拍输入](retirement.jsonl)中，前三个响应按标签 1、2、0 返回。标签 1 的 `response=18` 表示失败位为 1、数值为 2。按**沿前**引脚计，第 5 拍的重复响应和第 9 拍的非法标签 3 被拒绝。第 8～11 拍依次交付 9、18、7、11；第 8 拍交付和新发同时发生，标签 0 立即复用。末拍复位取消未返回的请求，上游也必须撤销旧响应。
+
+## 让有效掩码和帧尾随数据一起排队
+
+[分组器](packetizer.xdl)用 `stream.repack` 把每拍三个输入字节紧排成每拍两个字节。把数据、有效掩码与尾标一起存成一条 `Packet`，先经 `stream.cut` 切断正反向组合路径，再交给深度 2 的 `stream.ram_fifo`。`used` 只统计 RAM 队列。
+
+```sh
+target/release/xdl examples/std/packetizer.xdl --library-root stdlib --sim examples/std/packetizer.jsonl
+```
+
+[18 拍输入](packetizer.jsonl)的第 2 拍，`src_keep=5` 从 `0x02ff01` 选出 1 和 2。接收端阻塞，队列在第 5 拍沿后占满。第 10 拍起首帧依次交付 `0x0201`、`0x0403` 和 `0x0005`，末项只有一个有效字节。第 16 拍沿前的空尾带有 `dst_valid=1` 和 `dst_last=1`，不能因掩码为零而忽略。
+
+## 将检查结果按目的地汇合
+
+[检查点收集器](inspection.xdl)每组对每个检查点收一项。`stream.arbitrate` 按来源轮转，`stream.route` 用结果高两位选目的地，`stream.join_many` 分别暂存并在收齐后交出一组。输入方须保证本组不会先重复发送某个检查点而阻塞尚缺的检查点。
+
+```sh
+target/release/xdl examples/std/inspection.xdl --library-root stdlib --sim examples/std/inspection.jsonl
+```
+
+[11 拍输入](inspection.jsonl)中，第 2～4 拍按来源顺序接受 17、3、13；按检查点顺序从低位到高位是 3、13、17，每项 5 位，所以 `frame=17827`。第 5 拍保持本组；第 6 拍交付的同时收下下一组首项。第 10 拍目的地为 3，越界导致 `miss=1`，未接受数据，随后复位取消该输入。
+
 ## 累计用量并区分刚好用完与超额
 
 [额度计数器](quota.xdl)只计入 `grants` 选中的请求。三路 4 位无符号请求可同时获准。`sum_tree` 计算本拍合计，`sat_add` 把它加到当前 6 位计数。同步复位或 `clear` 优先，清空计数和超额标志，但不改变当拍的组合合计。

@@ -41,13 +41,15 @@ reject E_CATALOG catalog list --std
 reject E_SIGNATURE catalog show std.stream.fifo --library-root .
 reject E_SIGNATURE catalog show std.stream.fifo --library-root . --type 'T=uint[1048577]'
 reject E_VISIBILITY catalog show std.stream.fifo_cell --std --library-root .
+reject E_VISIBILITY catalog show std.stream.cut_stage --std --library-root .
 run catalog show std.stream.fifo --library-root . --type 'T=sint[17]' -P D=5 >"$work/typed"
 grep -Fq 'src_data: sint[17]' "$work/typed"
 grep -Fq 'dst_data: sint[17]' "$work/typed"
 grep -Fq 'used: uint[3]' "$work/typed"
 run catalog check --std --library-root . >"$work/check"
-grep -Fx 'Checked 32 public signatures in 7 libraries (46 files)' "$work/check"
-for name in slot fifo pipeline merge broadcast gather scatter crossing; do
+grep -Fx 'Checked 39 public signatures in 7 libraries (54 files)' "$work/check"
+for name in arbitrate broadcast crossing cut fifo gather join_many merge pipeline \
+            ram_fifo reorder repack route scatter slot; do
     grep -Fx "  std.stream.$name  sample T=uint[8]" "$work/check"
 done
 run catalog show demo.samples.readout --library demo.samples=samples.xdl >"$work/member"

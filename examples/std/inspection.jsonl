@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"reports":0,"present":0,"take":0},"expect":{"accepted":0,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":13425,"present":7,"take":0},"before":{"accepted":1,"miss":0,"complete":0,"frame":0},"expect":{"accepted":2,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":13408,"present":6,"take":0},"before":{"accepted":2,"miss":0,"complete":0,"frame":0},"expect":{"accepted":4,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":13312,"present":4,"take":0},"before":{"accepted":4,"miss":0,"complete":0,"frame":0},"expect":{"accepted":0,"miss":0,"complete":1,"frame":17827}}
+{"inputs":{"rst":0,"reports":20806,"present":7,"take":0},"before":{"accepted":0,"miss":0,"complete":1,"frame":17827},"expect":{"accepted":0,"miss":0,"complete":1,"frame":17827}}
+{"inputs":{"rst":0,"reports":20806,"present":7,"take":1},"before":{"accepted":1,"miss":0,"complete":1,"frame":17827},"expect":{"accepted":2,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":20800,"present":6,"take":0},"before":{"accepted":2,"miss":0,"complete":0,"frame":0},"expect":{"accepted":4,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":20480,"present":4,"take":1},"before":{"accepted":4,"miss":0,"complete":0,"frame":0},"expect":{"accepted":4,"miss":0,"complete":1,"frame":20806}}
+{"inputs":{"rst":0,"reports":0,"present":0,"take":1},"before":{"accepted":0,"miss":0,"complete":1,"frame":20806},"expect":{"accepted":0,"miss":0,"complete":0,"frame":0}}
+{"inputs":{"rst":0,"reports":26,"present":1,"take":0},"before":{"accepted":0,"miss":1,"complete":0,"frame":0},"expect":{"accepted":0,"miss":1,"complete":0,"frame":0}}
+{"inputs":{"rst":1,"reports":0,"present":0,"take":0},"before":{"accepted":0,"miss":0,"complete":0,"frame":0},"expect":{"accepted":0,"miss":0,"complete":0,"frame":0}}

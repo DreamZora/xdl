@@ -24,12 +24,19 @@
     "std.queues.delay",
     "std.queues.fifo",
     "std.queues.sync_fifo",
+    "std.stream.arbitrate",
     "std.stream.broadcast",
     "std.stream.crossing",
+    "std.stream.cut",
     "std.stream.fifo",
     "std.stream.gather",
+    "std.stream.join_many",
     "std.stream.merge",
     "std.stream.pipeline",
+    "std.stream.ram_fifo",
+    "std.stream.reorder",
+    "std.stream.repack",
+    "std.stream.route",
     "std.stream.scatter",
     "std.stream.slot"
   ],
@@ -214,6 +221,75 @@
         "dst_data": 5
       },
       "observations_per_path": 58,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "inspection": {
+      "ports": {
+        "accepted": 3,
+        "miss": 1,
+        "complete": 1,
+        "frame": 15
+      },
+      "observations_per_path": 21,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "retirement": {
+      "ports": {
+        "available": 2,
+        "waiting": 2,
+        "can_issue": 1,
+        "ticket": 2,
+        "rejected": 1,
+        "complete": 1,
+        "retired": 2,
+        "result": 5
+      },
+      "observations_per_path": 25,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "packetizer": {
+      "ports": {
+        "src_ready": 1,
+        "dst_valid": 1,
+        "dst_data": 16,
+        "dst_keep": 2,
+        "dst_last": 1,
+        "used": 2
+      },
+      "observations_per_path": 35,
       "raw": [
         "gates",
         "rtlil",

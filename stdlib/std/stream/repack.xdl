@@ -1,0 +1,55 @@
+// Compact selected items, oldest first. An empty final beat closes a frame
+// even when nothing is buffered. Input and output handshakes are independent.
+module repack[T: type, A: pos = 2, B: pos = 3](
+    in clk: clock, in rst: bit, sink src: InBeat, source dst: OutBeat
+) {
+    const CAP = A + B - 1
+    array Input[A]: T
+    array Output[B]: T
+    array Store[CAP]: T
+    interface InBeat { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface OutBeat { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg held: Store = Store.zero
+        reg count: uint[$uint_bits(CAP)] = 0
+        reg closed: bit = 0
+        let valid = closed | (count >= B)
+        let last = closed & (count <= B)
+        let pop = valid & dst.ready
+        let done = pop & last
+        let remaining = done ? 0 : (pop ? count -% B : count)
+        let ready = (!closed | done) & (remaining < B)
+        let push = src.valid & ready
+
+        // On acceptance at most B-1 old items remain, so A new items fit.
+        let incoming = src.data
+        let shifted = Store(shr(pack(held), B * $packed_width(T)))
+        let staged[0] = pop ? shifted : held
+        let index[0] = remaining
+        for i in A {
+            let selected[i] = bit_at(src.keep, i)
+            let staged[i + 1] = selected[i] ? array_set(staged[i], index[i], incoming[i]) : staged[i]
+            let index[i + 1] = selected[i] ? index[i] +% 1 : index[i]
+        }
+
+        let visible[0] = Output.zero
+        for i in B {
+            let show[i] = valid & (count > i)
+            let visible[i + 1] = array_set(visible[i], i, show[i] ? held[i] : T.zero)
+            if i == 0 {
+                let flags[i] = repeat(show[i], 1)
+            } else {
+                let flags[i] = cat(show[i], flags[i - 1])
+            }
+        }
+        next held = push ? staged[A] : staged[0]
+        next count = push ? index[A] : remaining
+        next closed = push ? src.last : (closed & !done)
+
+        drive src.ready = ready
+        drive dst.valid = valid
+        drive dst.last = last
+        drive dst.keep = flags[B - 1]
+        drive dst.data = visible[B]
+    }
+}

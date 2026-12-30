@@ -9,7 +9,7 @@ from experiments.iteration.standalone import MEMBERS, PUBLIC, RUNTIME, examples,
 from experiments.stage72 import archive, dependencies, digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree
 
-KIT = "xdl-stage143-local-linux-x86_64.tar.gz"
+KIT = "xdl-stage156-local-linux-x86_64.tar.gz"
 
 
 def sources():
@@ -17,8 +17,8 @@ def sources():
     # word components live in different files. Exclude all other materials.
     root = Path("stdlib")
     files = {p for p in root.rglob("*.xdl")}
-    require(len(files) == 46 and all(p.is_file() and p.resolve().is_relative_to(root.resolve())
-                                    for p in files), "expected 46 local standard-library sources")
+    require(len(files) == 54 and all(p.is_file() and p.resolve().is_relative_to(root.resolve())
+                                    for p in files), "expected 54 local standard-library sources")
     return {str(p): p.read_bytes() for p in files | {root / "catalog.toml"}}
 
 
@@ -27,7 +27,7 @@ def catalog(run):
     report = json.loads(run("catalog", "check", *root))
     samples = {"std.stream." + name: {"T": "uint[8]"} for name in PUBLIC["std.stream"]}
     require(report["status"] == "ok" and set(report["keys"]) == set(PUBLIC)
-            and set(report["checked"]) == MEMBERS and report["sources"] == 46
+            and set(report["checked"]) == MEMBERS and report["sources"] == 54
             and report["samples"] == samples, "unexpected installed signatures or samples")
     explicit = json.loads(run("catalog", "check", "--catalog", "stdlib/catalog.toml", "--json"))
     require(report == explicit, "explicit catalog and standard root disagree")
