@@ -1,0 +1,35 @@
+module desk(
+    in clk: clock, in rst: bit, in clear: bit,
+    in send_job: bit, in urgent: bit, in code: uint[5],
+    in grant: bit, in receipt: uint[5],
+    out available: bit, out shown: bit, out ticket: uint[5],
+    out retired: bit, out result: uint[5], out served: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg rush: bit = 0
+        reg rush_code: uint[5] = 0
+        reg waiting: bit = 0
+        reg normal_code: uint[5] = 0
+        reg delay: uint[2] = 0
+        reg completed: bit = 0
+        let visible = rush | (waiting & (delay == 0))
+        let free = !clear & !visible & !(urgent ? rush : waiting)
+        let accepting = send_job & free
+        let tag = rush ? rush_code : (visible ? normal_code : 0)
+        let returning = !clear & visible & grant & (receipt == tag)
+
+        next rush = !clear & ((rush & !returning) | (accepting & urgent))
+        next rush_code = (accepting & urgent) ? code : rush_code
+        next waiting = !clear & ((waiting & !(returning & !rush)) | (accepting & !urgent))
+        next normal_code = (accepting & !urgent) ? code : normal_code
+        next delay = clear ? 0 : ((accepting & !urgent) ? 3 : ((delay == 0) ? 0 : delay -% 1))
+        next completed = !clear & (completed | returning)
+
+        drive available = free
+        drive shown = visible
+        drive ticket = tag
+        drive retired = returning
+        drive result = tag
+        drive served = completed
+    }
+}
