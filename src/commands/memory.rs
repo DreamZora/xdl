@@ -1,6 +1,7 @@
 //! Show expanded instance paths in the checked logical design. This report
 //! deliberately counts declarations, not inferred target primitives.
 mod contract;
+mod generate;
 use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap};
@@ -9,6 +10,7 @@ use xdl::ir::{Design, Id, Op, ReadMode, Role, Type};
 use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl memory FILE [OPTIONS] [--check EXPECT.json]
+       xdl memory generate PLAN.toml --out DIR [--check]
 Report logical banks, clocks, read latency, masks and shared write buses as JSON.
 Accepts -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR,
 --image NAME=FILE, --timing FILE, --extension DIR and --extension-lock FILE.
@@ -118,6 +120,9 @@ fn report(build: &Build, d: &Design) -> Value {
 
 pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let top = args.next().ok_or(HELP)?;
+    if top == "generate" {
+        return generate::run(args);
+    }
     if matches!(top.as_str(), "--help" | "-h") {
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
