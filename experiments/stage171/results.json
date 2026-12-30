@@ -1,0 +1,564 @@
+{
+  "base": {
+    "parameters": {
+      "W": 8,
+      "EXTRA": 0,
+      "TAG_MSB": true
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 9,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 9,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 9,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 9,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 9,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "mix": {
+    "parameters": {
+      "W": 13,
+      "EXTRA": 2,
+      "TAG_MSB": false
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 42,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 42,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 42,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 42,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 42,
+      "combinational": 1,
+      "depth": 1,
+      "faults": {
+        "tag": {
+          "edge": 4,
+          "phase": "after",
+          "expected": 1,
+          "actual": 8192
+        },
+        "flush": {
+          "edge": 5,
+          "phase": "after",
+          "expected": 0,
+          "actual": 1
+        }
+      }
+    }
+  },
+  "wide": {
+    "parameters": {
+      "W": 65,
+      "EXTRA": 1,
+      "TAG_MSB": true
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 132,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 132,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 132,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 132,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 132,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "edge": {
+    "parameters": {
+      "W": 1,
+      "EXTRA": 0,
+      "TAG_MSB": false
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 2,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 2,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 2,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 2,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 2,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "deep": {
+    "parameters": {
+      "W": 7,
+      "EXTRA": 4,
+      "TAG_MSB": false
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 40,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 40,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 40,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 40,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 40,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "odd": {
+    "parameters": {
+      "W": 17,
+      "EXTRA": 3,
+      "TAG_MSB": true
+    },
+    "samples": 257,
+    "observations": 513,
+    "notice": false,
+    "v": {
+      "flops": 72,
+      "combinational": 1,
+      "depth": 1
+    },
+    "sv": {
+      "flops": 72,
+      "combinational": 1,
+      "depth": 1
+    },
+    "rtlil": {
+      "flops": 72,
+      "combinational": 1,
+      "depth": 1
+    },
+    "gates": {
+      "flops": 72,
+      "combinational": 1,
+      "depth": 1
+    },
+    "parametric": {
+      "flops": 72,
+      "combinational": 1,
+      "depth": 1
+    }
+  },
+  "minimum": {
+    "parameters": {
+      "CLK_HZ": 4,
+      "BLINK_HZ": 2
+    },
+    "samples": 129,
+    "observations": 257,
+    "notice": false,
+    "v": {
+      "flops": 2,
+      "combinational": 3,
+      "depth": 2
+    },
+    "sv": {
+      "flops": 2,
+      "combinational": 3,
+      "depth": 2
+    },
+    "rtlil": {
+      "flops": 2,
+      "combinational": 3,
+      "depth": 2
+    },
+    "gates": {
+      "flops": 2,
+      "combinational": 3,
+      "depth": 2
+    },
+    "parametric": {
+      "flops": 2,
+      "combinational": 3,
+      "depth": 2
+    }
+  },
+  "third": {
+    "parameters": {
+      "CLK_HZ": 12,
+      "BLINK_HZ": 2
+    },
+    "samples": 129,
+    "observations": 257,
+    "notice": false,
+    "v": {
+      "flops": 3,
+      "combinational": 7,
+      "depth": 4
+    },
+    "sv": {
+      "flops": 3,
+      "combinational": 7,
+      "depth": 4
+    },
+    "rtlil": {
+      "flops": 3,
+      "combinational": 7,
+      "depth": 4
+    },
+    "gates": {
+      "flops": 3,
+      "combinational": 7,
+      "depth": 4
+    },
+    "parametric": {
+      "flops": 3,
+      "combinational": 7,
+      "depth": 4
+    }
+  },
+  "power": {
+    "parameters": {
+      "CLK_HZ": 80,
+      "BLINK_HZ": 5
+    },
+    "samples": 129,
+    "observations": 257,
+    "notice": false,
+    "v": {
+      "flops": 4,
+      "combinational": 11,
+      "depth": 5
+    },
+    "sv": {
+      "flops": 4,
+      "combinational": 11,
+      "depth": 5
+    },
+    "rtlil": {
+      "flops": 4,
+      "combinational": 11,
+      "depth": 5
+    },
+    "gates": {
+      "flops": 4,
+      "combinational": 11,
+      "depth": 5
+    },
+    "parametric": {
+      "flops": 4,
+      "combinational": 11,
+      "depth": 5
+    }
+  },
+  "nominal": {
+    "parameters": {
+      "CLK_HZ": 50000000,
+      "BLINK_HZ": 2
+    },
+    "samples": 129,
+    "observations": 257,
+    "notice": false,
+    "v": {
+      "flops": 25,
+      "combinational": 102,
+      "depth": 8
+    },
+    "sv": {
+      "flops": 25,
+      "combinational": 102,
+      "depth": 8
+    },
+    "rtlil": {
+      "flops": 25,
+      "combinational": 102,
+      "depth": 8
+    },
+    "gates": {
+      "flops": 25,
+      "combinational": 87,
+      "depth": 23
+    },
+    "parametric": {
+      "flops": 25,
+      "combinational": 102,
+      "depth": 8
+    }
+  },
+  "high": {
+    "parameters": {
+      "CLK_HZ": 18446744073709551620,
+      "BLINK_HZ": 2
+    },
+    "samples": 129,
+    "observations": 257,
+    "notice": false,
+    "v": {
+      "flops": 64,
+      "combinational": 242,
+      "depth": 10
+    },
+    "sv": {
+      "flops": 64,
+      "combinational": 242,
+      "depth": 10
+    },
+    "rtlil": {
+      "flops": 64,
+      "combinational": 242,
+      "depth": 10
+    },
+    "gates": {
+      "flops": 64,
+      "combinational": 190,
+      "depth": 62
+    },
+    "parametric": {
+      "flops": 64,
+      "combinational": 242,
+      "depth": 10
+    }
+  },
+  "listed": {
+    "parameters": {
+      "W": 7,
+      "LIMIT": 16
+    },
+    "samples": 36,
+    "observations": 71,
+    "notice": false,
+    "v": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    },
+    "sv": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    },
+    "rtlil": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    },
+    "gates": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    },
+    "parametric": {
+      "flops": 8,
+      "combinational": 0,
+      "depth": 0
+    }
+  },
+  "unlisted": {
+    "parameters": {
+      "W": 15,
+      "LIMIT": 16
+    },
+    "samples": 36,
+    "observations": 71,
+    "notice": true,
+    "v": {
+      "flops": 16,
+      "combinational": 0,
+      "depth": 0
+    },
+    "sv": {
+      "flops": 16,
+      "combinational": 0,
+      "depth": 0
+    },
+    "rtlil": {
+      "flops": 16,
+      "combinational": 0,
+      "depth": 0
+    },
+    "gates": {
+      "flops": 16,
+      "combinational": 0,
+      "depth": 0
+    },
+    "parametric": {
+      "flops": 16,
+      "combinational": 0,
+      "depth": 0
+    }
+  },
+  "pair": {
+    "flops": 174,
+    "combinational": 2,
+    "depth": 1
+  },
+  "rejected": [
+    {
+      "top": "Trial",
+      "parameters": {
+        "W": 0
+      },
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C14",
+      "yosys": "XDL_INVALID_CONNECTION_L9_C17"
+    },
+    {
+      "top": "Trial",
+      "parameters": {
+        "EXTRA": -1
+      },
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C26",
+      "yosys": "XDL_INVALID_INDEX_L18_C29"
+    },
+    {
+      "top": "Trial",
+      "parameters": {
+        "TAG_MSB": 2
+      },
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C42",
+      "yosys": "XDL_INVALID_PARAMETER_L1_C42"
+    },
+    {
+      "top": "Blink",
+      "parameters": {
+        "CLK_HZ": 10,
+        "BLINK_HZ": 2
+      },
+      "native": "E_DIV",
+      "icarus": "XDL_INVALID_EXACT_DIVISION_L4_C25",
+      "yosys": "XDL_INVALID_EXACT_DIVISION_L4_C25"
+    },
+    {
+      "top": "Blink",
+      "parameters": {
+        "BLINK_HZ": 0
+      },
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C40",
+      "yosys": "XDL_INVALID_DIVISOR_L4_C25"
+    },
+    {
+      "top": "framed",
+      "parameters": {
+        "W": 16
+      },
+      "native": "E_CONSTRAINT",
+      "icarus": "XDL_INVALID_WHERE_L5_C3",
+      "yosys": "XDL_INVALID_WHERE_L5_C3"
+    },
+    {
+      "top": "framed",
+      "parameters": {
+        "W": 15,
+        "FRAME": 8
+      },
+      "native": "E_PARAM",
+      "icarus": "Cannot override localparam FRAME",
+      "yosys": "No parameter named FRAME"
+    },
+    {
+      "top": "Trial",
+      "parameters": {
+        "W": 18446744073709551624
+      },
+      "native": "E_RANGE",
+      "icarus": "XDL_INVALID_WIDTH_L5_C38",
+      "yosys": "XDL_INVALID_CONNECTION_L9_C17"
+    },
+    {
+      "top": "Trial",
+      "parameters": {
+        "TAG_MSB": 18446744073709551617
+      },
+      "native": "E_PARAM",
+      "icarus": "XDL_INVALID_PARAMETER_L1_C42",
+      "yosys": "XDL_INVALID_PARAMETER_L1_C42"
+    },
+    {
+      "top": "Blink",
+      "parameters": {
+        "CLK_HZ": 18446744073709551628,
+        "BLINK_HZ": 3
+      },
+      "native": "E_DIV",
+      "icarus": "XDL_INVALID_EXACT_DIVISION_L4_C25",
+      "yosys": "XDL_INVALID_EXACT_DIVISION_L4_C25"
+    }
+  ]
+}
