@@ -1,0 +1,8 @@
+module = "thresholds"
+depth = 12
+read_width = 12
+write_width = 12
+mask_grain = 12
+readers = 2
+writers = 2
+policy = "arbitrate"
