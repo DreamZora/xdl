@@ -2,7 +2,8 @@
 //! A completed kernel owns its LLJIT and never exposes the code address.
 use std::ffi::{c_char, c_int, c_uint, c_void, CStr};
 use std::ptr::null_mut;
-use std::sync::Once;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Once};
 use std::time::Instant;
 
 #[cfg(target_feature = "crt-static")]
@@ -21,6 +22,13 @@ unsafe extern "C" {
     fn LLVMOrcLLJITGetTripleString(jit: Handle) -> *const c_char;
     fn LLVMOrcLLJITGetDataLayoutStr(jit: Handle) -> *const c_char;
     fn LLVMOrcLLJITGetMainJITDylib(jit: Handle) -> Handle;
+    fn LLVMOrcLLJITGetObjTransformLayer(jit: Handle) -> Handle;
+    fn LLVMOrcObjectTransformLayerSetTransform(
+        layer: Handle,
+        transform: unsafe extern "C" fn(Handle, *mut Handle) -> Handle,
+        context: Handle,
+    );
+    fn LLVMGetBufferSize(buffer: Handle) -> usize;
     fn LLVMOrcLLJITAddLLVMIRModule(jit: Handle, dylib: Handle, module: Handle) -> Handle;
     fn LLVMOrcLLJITLookup(jit: Handle, address: *mut u64, name: *const c_char) -> Handle;
     fn LLVMContextCreate() -> Handle;
@@ -75,12 +83,29 @@ impl Drop for Owned {
 }
 
 #[derive(Debug)]
-struct Jit(Handle);
+struct Jit {
+    raw: Handle,
+    // Stable callback context until LLVMOrcDisposeLLJIT finishes, even when
+    // the Rust handle moves or materialization fails.
+    object_bytes: Arc<AtomicUsize>,
+}
+
+// LLVM retains the object buffer: observe it before linking without replacing
+// or disposing it. Count the entire object, not just its executable sections.
+unsafe extern "C" fn measure_object(context: Handle, object: *mut Handle) -> Handle {
+    // SAFETY: this JIT's transform receives the live counter and a pointer to
+    // LLVM's current buffer handle (llvm-c/Orc.h). Neither escapes this call.
+    unsafe {
+        let bytes = &*context.cast::<AtomicUsize>();
+        bytes.fetch_add(LLVMGetBufferSize(*object), Ordering::Relaxed);
+    }
+    null_mut()
+}
 
 impl Drop for Jit {
     fn drop(&mut self) {
         unsafe {
-            let error = LLVMOrcDisposeLLJIT(self.0);
+            let error = LLVMOrcDisposeLLJIT(self.raw);
             if !error.is_null() {
                 LLVMConsumeError(error);
             }
@@ -95,6 +120,7 @@ pub(super) struct Kernel {
     pub(super) parse_ns: u64,
     pub(super) optimize_ns: u64,
     pub(super) compile_ns: u64,
+    pub(super) object_bytes: usize,
 }
 
 // SAFETY: construction fully materializes the single replay symbol before
@@ -189,10 +215,13 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
     unsafe {
         let mut jit = null_mut();
         status(LLVMOrcCreateLLJIT(&mut jit, null_mut()))?;
-        let jit = Jit(jit);
-        let dylib = LLVMOrcLLJITGetMainJITDylib(jit.0);
+        let jit = Jit {
+            raw: jit,
+            object_bytes: Arc::new(AtomicUsize::new(0)),
+        };
+        let dylib = LLVMOrcLLJITGetMainJITDylib(jit.raw);
         #[cfg(target_feature = "crt-static")]
-        static_runtime::register(jit.0, dylib)?;
+        static_runtime::register(jit.raw, dylib)?;
         let ctx = LLVMContextCreate();
         let shared = Owned(
             LLVMOrcCreateNewThreadSafeContextFromLLVMContext(ctx),
@@ -208,8 +237,8 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         );
         diagnostic(LLVMParseIRInContext(ctx, buf, &mut raw, &mut msg), msg)?;
         let module = Owned(raw, LLVMDisposeModule);
-        LLVMSetTarget(raw, LLVMOrcLLJITGetTripleString(jit.0));
-        LLVMSetDataLayout(raw, LLVMOrcLLJITGetDataLayoutStr(jit.0));
+        LLVMSetTarget(raw, LLVMOrcLLJITGetTripleString(jit.raw));
+        LLVMSetDataLayout(raw, LLVMOrcLLJITGetDataLayoutStr(jit.raw));
         let mut msg = null_mut();
         const RETURN_STATUS: c_int = 2;
         diagnostic(LLVMVerifyModule(raw, RETURN_STATUS, &mut msg), msg)?;
@@ -232,14 +261,20 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         let tsm = LLVMOrcCreateNewThreadSafeModule(module.0, shared.0);
         std::mem::forget(module);
         drop(shared);
-        status(LLVMOrcLLJITAddLLVMIRModule(jit.0, dylib, tsm))?;
+        LLVMOrcObjectTransformLayerSetTransform(
+            LLVMOrcLLJITGetObjTransformLayer(jit.raw),
+            measure_object,
+            Arc::as_ptr(&jit.object_bytes).cast_mut().cast(),
+        );
+        status(LLVMOrcLLJITAddLLVMIRModule(jit.raw, dylib, tsm))?;
         let mut address = 0;
-        status(LLVMOrcLLJITLookup(jit.0, &mut address, SYMBOL.as_ptr()))?;
+        status(LLVMOrcLLJITLookup(jit.raw, &mut address, SYMBOL.as_ptr()))?;
         if address == 0 {
             return Err("null xdl_replay address".into());
         }
         // 64-bit in-process executor. Kernel keeps the executable code alive.
         Ok(Kernel {
+            object_bytes: jit.object_bytes.load(Ordering::Relaxed),
             _jit: jit,
             entry: std::mem::transmute::<u64, Entry>(address),
             parse_ns: (parsed - start).as_nanos() as u64,
@@ -263,6 +298,7 @@ mod tests {
     #[test]
     fn linked_code_can_be_shared_with_private_buffers() {
         let kernel = compile(COPY).unwrap();
+        assert!(kernel.object_bytes > 0);
         std::thread::scope(|scope| {
             for bit in 0..=1 {
                 let k = &kernel;
