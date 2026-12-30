@@ -1,0 +1,28 @@
+// One simultaneous column enters at the right, oldest column exits on the left.
+module window[R: pos = 2, C: pos = 3, W: pos = 3](
+    in clk: clock, in rst: bit, in take: bit, in column: Column,
+    out tile: Tile, out lit: bit, out oldest: uint[W]
+) {
+    struct Pixel { good: bit, lum: uint[W] }
+    array Column[R]: Pixel
+    array Tile[R,C]: Pixel
+
+    sync rising(clk) reset high(rst) {
+        reg history: Tile = Tile.zero
+        let build[0] = history
+        for r in R {
+            for c in C {
+                if c + 1 == C {
+                    let tap[r][c] = column[r]
+                } else {
+                    let tap[r][c] = history[r][c + 1]
+                }
+                let build[r * C + c + 1] = array_set(build[r * C + c], r, c, tap[r][c])
+            }
+        }
+        next history = take ? build[R * C] : history
+        drive tile = history
+        drive lit = history[0][0].good
+        drive oldest = history[0][0].lum
+    }
+}
