@@ -1,0 +1,49 @@
+module thresholds(
+    in clk: clock, in rst: bit @core,
+    in re: uint[3] @core, in we: uint[2] @core,
+    in ra: uint[12] @core, in wa: uint[8] @core,
+    in data: uint[24] @core, in mask: uint[4] @core,
+    out grant: uint[2] @core, out collision: bit @core, out q: uint[36] @core
+) {
+    domain core = rising(clk) reset none
+    sync core {
+        reg prefer_b: bit
+        reg valid: uint[3]
+        ram a: uint[12] depth 12
+        ram b: uint[12] depth 12
+        ram c: uint[12] depth 12
+
+        for i in 2 {
+            let row[i] = slice(wa, 4*i+3, 4*i)
+            let lanes[i] = slice(mask, 2*i+1, 2*i)
+            let pending[i] = !rst & bit_at(we,i) & (row[i] <= 11) & !(lanes[i] == 0)
+        }
+        let take_b = pending[1] & (!pending[0] | prefer_b)
+        let take_a = pending[0] & !take_b
+        let accepted = take_a | take_b
+        let waddr = take_b ? row[1] : row[0]
+        let wdata = take_b ? slice(data,23,12) : slice(data,11,0)
+        let wmask = take_b ? lanes[1] : lanes[0]
+        let bits = cat(repeat(bit_at(wmask,1),6),repeat(bit_at(wmask,0),6))
+        for j in 3 {
+            let rd[j] = slice(ra,4*j+3,4*j)
+            let enable[j] = !rst & bit_at(re,j) & (rd[j] <= 11)
+            let sampled[j] = bit_at(re,j) ? enable[j] : bit_at(valid,j)
+        }
+
+        port first = read_old(a, rd[0], enable[0])
+        port second = read_old(b, rd[1], enable[1])
+        port third = read_old(c, rd[2], enable[2])
+        let x = bit_at(valid,0) ? first : 0
+        let y = bit_at(valid,1) ? second : 0
+        let z = bit_at(valid,2) ? third : 0
+        write a(waddr,wdata,accepted,bits)
+        write b(waddr,wdata,accepted,bits)
+        write c(waddr,wdata,accepted,bits)
+        next prefer_b = rst ? 0 : (take_a ? 1 : (take_b ? 0 : prefer_b))
+        next valid = rst ? 0 : cat(sampled[2],cat(sampled[1],sampled[0]))
+        drive grant = cat(take_b,take_a)
+        drive collision = pending[0] & pending[1] & (row[0] == row[1]) & !((lanes[0] & lanes[1]) == 0)
+        drive q = cat(z,cat(y,x))
+    }
+}
