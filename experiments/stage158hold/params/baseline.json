@@ -1,0 +1,884 @@
+{
+  "explicit": {
+    "base": {
+      "results": [
+        {
+          "config": [
+            5,
+            0,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 5,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$1",
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            0,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "TYPE_CODE": 2,
+            "W": 5
+          },
+          "state_bits": 10,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            1,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 2,
+            "TYPE_CODE": 2,
+            "W": 5
+          },
+          "state_bits": 15,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 15,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 15,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 15,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 15,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            1,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 2,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 10,
+          "rebuilt": [
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 10,
+                "combinational": 1,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 10,
+                "combinational": 1,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 10,
+                "combinational": 1,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 10,
+                "combinational": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            1,
+            3,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 4,
+            "TYPE_CODE": 2,
+            "W": 1
+          },
+          "state_bits": 5,
+          "rebuilt": [
+            "tap$W$1",
+            "trail$W$1$LAG_CODE$4$TYPE_CODE$2",
+            "trail$W$1$LAG_CODE$2$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 5,
+                "combinational": 2,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 5,
+                "combinational": 2,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 5,
+                "combinational": 2,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 5,
+                "combinational": 2,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            65,
+            2,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 3,
+            "TYPE_CODE": 1,
+            "W": 65
+          },
+          "state_bits": 195,
+          "rebuilt": [
+            "tap$W$65",
+            "trail$W$65$LAG_CODE$3$TYPE_CODE$1",
+            "trail$W$65$LAG_CODE$2$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 195,
+                "combinational": 1,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 195,
+                "combinational": 1,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 195,
+                "combinational": 1,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 195,
+                "combinational": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            3,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 4,
+            "TYPE_CODE": 2,
+            "W": 5
+          },
+          "state_bits": 25,
+          "rebuilt": [
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$4$TYPE_CODE$2",
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 25,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 25,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 25,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 25,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        }
+      ],
+      "faults": {
+        "width": {
+          "code": "E_PARAM",
+          "event": null,
+          "instance": "scope",
+          "message": "expected positive W, got 0 (default 5) in scope {}",
+          "params": {
+            "W": 0
+          },
+          "primary": {
+            "column": 14,
+            "end_column": 15,
+            "file": "scope.xdl",
+            "line": 1
+          },
+          "secondary": null
+        },
+        "missed_clear": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 19,
+            "expected": 0,
+            "index": 11,
+            "inputs": {
+              "cal": 1,
+              "clear": 1,
+              "probe": 18,
+              "rst": 0,
+              "take": 0
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "reference"
+          },
+          "instance": "scope",
+          "message": "sample 11 phase=after signal=reference expected=0 actual=19 inputs={\"cal\":1,\"clear\":1,\"probe\":18,\"rst\":0,\"take\":0} in scope {\"LAG_CODE\": 1, \"TYPE_CODE\": 1, \"W\": 5}",
+          "params": {
+            "LAG_CODE": 1,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "primary": {
+            "column": 35,
+            "end_column": 40,
+            "file": "scope.xdl",
+            "line": 13
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 174,
+            "file": "0.jsonl",
+            "line": 11
+          }
+        },
+        "count": {
+          "code": "E_PARAM",
+          "event": null,
+          "instance": "scope",
+          "message": "expected positive LAG_CODE, got 0 (default 1) in scope {\"W\": 5}",
+          "params": {
+            "LAG_CODE": 0,
+            "W": 5
+          },
+          "primary": {
+            "column": 26,
+            "end_column": 34,
+            "file": "scope.xdl",
+            "line": 1
+          },
+          "secondary": null
+        },
+        "switch": {
+          "code": "E_CONSTRAINT",
+          "event": null,
+          "instance": "scope",
+          "message": "TYPE_CODE <= 2 failed (3 <= 2) in scope {\"LAG_CODE\": 1, \"TYPE_CODE\": 3, \"W\": 5}",
+          "params": {
+            "LAG_CODE": 1,
+            "TYPE_CODE": 3,
+            "W": 5
+          },
+          "primary": {
+            "column": 3,
+            "end_column": 8,
+            "file": "scope.xdl",
+            "line": 5
+          },
+          "secondary": null
+        },
+        "wrong_mode": {
+          "code": "E_MISMATCH",
+          "event": {
+            "actual": 2,
+            "expected": 6,
+            "index": 3,
+            "inputs": {
+              "cal": 6,
+              "clear": 0,
+              "probe": 28,
+              "rst": 0,
+              "take": 1
+            },
+            "kind": "sample",
+            "phase": "after",
+            "signal": "reference"
+          },
+          "instance": "scope",
+          "message": "sample 3 phase=after signal=reference expected=6 actual=2 inputs={\"cal\":6,\"clear\":0,\"probe\":28,\"rst\":0,\"take\":1} in scope {\"LAG_CODE\": 1, \"TYPE_CODE\": 1, \"W\": 5}",
+          "params": {
+            "LAG_CODE": 1,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "primary": {
+            "column": 35,
+            "end_column": 40,
+            "file": "scope.xdl",
+            "line": 13
+          },
+          "secondary": {
+            "column": 1,
+            "end_column": 173,
+            "file": "0.jsonl",
+            "line": 3
+          }
+        }
+      }
+    },
+    "reference": {
+      "results": [
+        {
+          "config": [
+            5,
+            0,
+            false,
+            5,
+            0,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 1,
+            "REF_TYPE": 1,
+            "REF_W": 5,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 0,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 0,
+                "combinational": 0,
+                "depth": 0
+              },
+              "sv": {
+                "flops": 0,
+                "combinational": 0,
+                "depth": 0
+              },
+              "rtlil": {
+                "flops": 0,
+                "combinational": 0,
+                "depth": 0
+              },
+              "gates": {
+                "flops": 0,
+                "combinational": 0,
+                "depth": 0
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            0,
+            false,
+            5,
+            0,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 1,
+            "REF_TYPE": 2,
+            "REF_W": 5,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 5,
+          "rebuilt": [
+            "tap$W$5",
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$1"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            0,
+            false,
+            5,
+            1,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 2,
+            "REF_TYPE": 2,
+            "REF_W": 5,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 10,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$1",
+            "tap$W$5"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 10,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            0,
+            false,
+            5,
+            1,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 2,
+            "REF_TYPE": 1,
+            "REF_W": 5,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 5,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$1",
+            "tap$W$5"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 5,
+                "combinational": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            0,
+            true,
+            1,
+            0,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 1,
+            "REF_TYPE": 1,
+            "REF_W": 1,
+            "TYPE_CODE": 2,
+            "W": 5
+          },
+          "state_bits": 5,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$1$TYPE_CODE$2",
+            "trail$W$1$LAG_CODE$1$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 5,
+                "combinational": 6,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            1,
+            true,
+            5,
+            0,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 2,
+            "OFFSET_CODE": 1,
+            "REF_TYPE": 2,
+            "REF_W": 5,
+            "TYPE_CODE": 2,
+            "W": 5
+          },
+          "state_bits": 20,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$2$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 20,
+                "combinational": 11,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 20,
+                "combinational": 11,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 20,
+                "combinational": 11,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 20,
+                "combinational": 11,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            5,
+            3,
+            false,
+            7,
+            2,
+            true
+          ],
+          "parameters": {
+            "LAG_CODE": 4,
+            "OFFSET_CODE": 3,
+            "REF_TYPE": 2,
+            "REF_W": 7,
+            "TYPE_CODE": 1,
+            "W": 5
+          },
+          "state_bits": 57,
+          "rebuilt": [
+            "trail$W$5$LAG_CODE$4$TYPE_CODE$1",
+            "tap$W$7",
+            "trail$W$7$LAG_CODE$6$TYPE_CODE$2",
+            "scope"
+          ],
+          "reused": [
+            "tap$W$5"
+          ],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 57,
+                "combinational": 8,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 57,
+                "combinational": 8,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 57,
+                "combinational": 8,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 57,
+                "combinational": 8,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "config": [
+            1,
+            0,
+            true,
+            65,
+            2,
+            false
+          ],
+          "parameters": {
+            "LAG_CODE": 1,
+            "OFFSET_CODE": 3,
+            "REF_TYPE": 1,
+            "REF_W": 65,
+            "TYPE_CODE": 2,
+            "W": 1
+          },
+          "state_bits": 131,
+          "rebuilt": [
+            "tap$W$1",
+            "trail$W$1$LAG_CODE$1$TYPE_CODE$2",
+            "tap$W$65",
+            "trail$W$65$LAG_CODE$3$TYPE_CODE$1",
+            "scope"
+          ],
+          "reused": [],
+          "hardware": {
+            "samples": 193,
+            "observations": 385,
+            "costs": {
+              "v": {
+                "flops": 131,
+                "combinational": 2,
+                "depth": 1
+              },
+              "sv": {
+                "flops": 131,
+                "combinational": 2,
+                "depth": 1
+              },
+              "rtlil": {
+                "flops": 131,
+                "combinational": 2,
+                "depth": 1
+              },
+              "gates": {
+                "flops": 131,
+                "combinational": 2,
+                "depth": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

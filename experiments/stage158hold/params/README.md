@@ -13,3 +13,14 @@ d=experiments/stage158hold/params
 "$x" "$d/solution/explicit/scope.xdl" --lib "$d/explicit/trail.xdl" --lib "$d/tap.xdl" --sim "$d/public0.jsonl"
 "$x" "$d/solution/explicit/scope.xdl" --lib "$d/explicit/trail.xdl" --lib "$d/tap.xdl" -P LAG_CODE=4 -P REF_W=7 -P OFFSET_CODE=3 -P REF_TYPE=2 --sim "$d/public1.jsonl"
 ```
+
+## 核对实际行为与状态
+
+在仓库根运行，下列两条只验证显式版。分别传入上述普通程序和静态 ORC 程序。宿主用 Python 3.10+ 整理激励与评分，需 Linux、bubblewrap、ldd、readelf。完整检查另用 Yosys 0.52、Icarus 12 和 vvp；两种 RTL 接入测试台前按各自语言模式单独解析。V1 只挂载指定程序、必要的系统库和当前只读工程，不挂 Python 或仓库。
+
+```sh
+python3 -B -m experiments.stage158hold.params "$x" --baseline
+python3 -B -m experiments.stage158hold.params "$jit" --baseline --engine orc --simulation-only
+```
+
+[旧程序记录](baseline.json)包含七档原工程和八档参考解。每档 193 拍，385 个观察时刻。两种引擎各核对 2,895 拍，均按独立预期逐个输出比较。四种硬件输出在综合前后共 120 次完整回放；默认参考解确实消去所有寄存器。错把参考轨设为差分模式，第 3 拍沿后应为 6、实际 2；把参考轨清空接零，第 11 拍停采时应为 0、实际 19。旧程序拒绝候选首行的 `N: nat`。
