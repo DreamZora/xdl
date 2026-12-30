@@ -1,0 +1,36 @@
+// A source holds each offered word and its last bit until accepted.
+// Gaps between accepted words preserve ownership, even with no claimant.
+module group_arbiter[T: type, N: pos = 3](
+    in clk: clock, in rst: bit, sink src: Ports, source dst: Link,
+    in last: uint[N], out final_item: bit, out grant: uint[N]
+) {
+    array Lanes[N]: T
+    interface Ports { out data: Lanes, out valid: uint[N], in ready: uint[N] }
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg priority_mask: uint[N] = 0
+        reg locked: bit = 0
+        let zeros: uint[N] = 0
+        let preferred = priority_mask & src.valid
+        let pending = (preferred != 0) ? preferred : src.valid
+        let pick = pending & (zeros -% pending)
+        // While locked, the first set bit of the suffix mask is the owner.
+        let owner = priority_mask ^ shl(priority_mask, 1)
+        let selected = locked ? (owner & src.valid) : pick
+        let active = selected != 0
+        let tail = (selected & last) != 0
+        let finished = dst.ready & tail
+        let suffix = zeros -% selected
+        let data[0] = T.zero
+        for i in N {
+            let data[i + 1] = bit_at(selected, i) ? src.data[i] : data[i]
+        }
+        next locked = active ? !finished : locked
+        next priority_mask = active ? (finished ? shl(suffix, 1) : suffix) : priority_mask
+        drive src.ready = selected & repeat(dst.ready, N)
+        drive dst.valid = active
+        drive dst.data = data[N]
+        drive grant = selected
+        drive final_item = tail
+    }
+}
