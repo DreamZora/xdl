@@ -1,0 +1,19 @@
+// Cache a translated record. Clearing the request does not wipe the image.
+module pages(
+    in clk: clock, in rst: bit, in replace: bit, in fetch: bit,
+    in src: uint[3], in dst: uint[3], in marks: uint[13], in value: uint[13],
+    out item: uint[13], out previous: uint[13], out writes: uint[7]
+) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[13] = 0
+        reg changed: uint[7] = 0
+        ram cache: uint[13] depth 5 init IMAGE
+        port data = read_new(cache, src, fetch)
+        write cache(dst, value, replace, marks)
+        next saved = data
+        next changed = (replace & (dst < 5) & !(marks == 0)) ? changed +% 1 : changed
+        drive item = data
+        drive previous = saved
+        drive writes = changed
+    }
+}
