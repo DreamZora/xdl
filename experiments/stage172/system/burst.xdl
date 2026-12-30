@@ -1,0 +1,18 @@
+module burst(
+    in clk: clock, in rst: bit, in load: bit, in header: uint[8],
+    in reading: uint[16], in advance: bit,
+    out busy: bit, out data: uint[8], out last: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg first: uint[8] = 0
+        reg sample: uint[16] = 0
+        reg remaining: uint[2] = 0
+        next first = load ? header : first
+        next sample = load ? reading : sample
+        next remaining = load ? 3 : (advance ? (remaining -% 1) : remaining)
+        drive busy = remaining != 0
+        let part = (remaining == 2) ? slice(sample, 7, 0) : slice(sample, 15, 8)
+        drive data = (remaining == 3) ? first : part
+        drive last = remaining == 1
+    }
+}

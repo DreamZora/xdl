@@ -1,0 +1,8 @@
+--- sampler.xdl.in
++++ sampler.xdl.in
+@@ -35 +35 @@
+-            header = cat(channel_a, commands.dst.data), reading = temp,
++            header = cat(channel_a, commands.dst.data), reading = volts,
+@@ -38 +38 @@
+-            header = cat(channel_b, commands.dst.data), reading = volts,
++            header = cat(channel_b, commands.dst.data), reading = temp,
