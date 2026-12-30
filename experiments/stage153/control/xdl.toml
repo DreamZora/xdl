@@ -1,0 +1,23 @@
+version = 1
+top = "control"
+source = "control.xdl"
+libs = ["grant.xdl", "bucket.xdl", "head_counter.xdl"]
+params = { N = 3 }
+tests = { counters = "default.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "irregular"
+params = { N = 5 }
+tests = { counters = "irregular.jsonl" }
+
+[[config]]
+name = "stress"
+params = { N = 98 }
+tests = { counters = "stress.jsonl" }
+
+[[config]]
+name = "external"
+libs = ["grant.xdl", "bucket.xdl", "ip/head_counter.xdl"]

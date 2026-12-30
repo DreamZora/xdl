@@ -4,23 +4,35 @@ use super::*;
 use serde::Deserialize;
 use xdl::project::valid_library_key;
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Package {
     name: String,
     version: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Pin {
     path: String,
     version: String,
 }
 
-#[derive(Deserialize, Default)]
+#[derive(Clone, Deserialize, Default)]
+#[serde(default, deny_unknown_fields)]
+struct Config {
+    name: String,
+    top: Option<String>,
+    source: Option<String>,
+    libs: Option<Vec<String>>,
+    tests: Option<BTreeMap<String, String>>,
+    params: BTreeMap<String, u64>,
+}
+
+#[derive(Clone, Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 struct Manifest {
+    config: Vec<Config>,
     version: u8,
     top: String,
     source: String,
@@ -35,6 +47,64 @@ struct Manifest {
     library_roots: Vec<String>,
     extensions: Option<toml::Value>,
     target: Option<BTreeMap<String, String>>,
+}
+
+// Freeze the root manifest once. Every requested entry starts from its
+// declared defaults, never from the effects of the preceding entry.
+pub(super) struct Root {
+    path: PathBuf,
+    doc: Manifest,
+    entries: Vec<Config>,
+    checksum: String,
+}
+
+impl Root {
+    pub fn read(path: &Path) -> Result<Self> {
+        let path = file(path)?;
+        let text = fs::read_to_string(&path).map_err(|e| Error::at("E_INPUT", &path, e))?;
+        let mut doc: Manifest =
+            toml::from_str(&text).map_err(|e| Error::at("E_MANIFEST", &path, e))?;
+        let mut seen = BTreeSet::new();
+        for item in &doc.config {
+            if !identifier(&item.name) || !seen.insert(&item.name) {
+                return Err(Error::at(
+                    "E_CONFIG",
+                    &path,
+                    format!("expected unique config name, got {:?}", item.name),
+                ));
+            }
+        }
+        Ok(Self {
+            path,
+            entries: std::mem::take(&mut doc.config),
+            doc,
+            checksum: hash(text.as_bytes()),
+        })
+    }
+
+    pub fn names(&self) -> impl Iterator<Item = &str> {
+        self.entries.iter().map(|item| item.name.as_str())
+    }
+
+    fn select(&self, name: Option<&str>) -> Result<Manifest> {
+        let mut doc = self.doc.clone();
+        if let Some(name) = name {
+            let item = self
+                .entries
+                .iter()
+                .find(|item| item.name == name)
+                .ok_or_else(|| {
+                    Error::at("E_CONFIG", &self.path, format!("unknown config {name}"))
+                })?;
+            let item = item.clone();
+            doc.top = item.top.unwrap_or(doc.top);
+            doc.source = item.source.unwrap_or(doc.source);
+            doc.libs = item.libs.unwrap_or(doc.libs);
+            doc.tests = item.tests.unwrap_or(doc.tests);
+            doc.params.extend(item.params);
+        }
+        Ok(doc)
+    }
 }
 
 pub(super) struct Unit {
@@ -197,7 +267,12 @@ struct Loader {
 }
 
 impl Loader {
-    fn visit(&mut self, path: PathBuf, extra: &[PathBuf]) -> Result<String> {
+    fn visit(
+        &mut self,
+        path: PathBuf,
+        extra: &[PathBuf],
+        root: Option<(&Root, Option<&str>)>,
+    ) -> Result<String> {
         if let Some(name) = self.loaded.get(&path) {
             return Ok(name.clone());
         }
@@ -213,9 +288,14 @@ impl Loader {
         }
         let base = path.parent().unwrap();
         let is_root = self.visiting.is_empty();
-        let raw = fs::read_to_string(&path).map_err(|e| Error::at("E_INPUT", &path, e))?;
-        let doc: Manifest = toml::from_str(&raw).map_err(|e| Error::at("E_MANIFEST", &path, e))?;
-        self.ws.hashes.insert(path.clone(), hash(raw.as_bytes()));
+        let (doc, checksum) = match root {
+            Some((root, name)) => (root.select(name)?, root.checksum.clone()),
+            None => {
+                let root = Root::read(&path)?;
+                (root.doc, root.checksum)
+            }
+        };
+        self.ws.hashes.insert(path.clone(), checksum);
         if doc.version != 1
             || !identifier(&doc.top)
             || doc.params.keys().any(|k| !identifier(k))
@@ -345,7 +425,7 @@ impl Loader {
         let mut dependencies = BTreeSet::new();
         for (dep, pin) in doc.dependencies {
             check_version(&dep, &pin.version, &path)?;
-            let resolved = self.visit(select(base, &pin.path, "toml")?, &[])?;
+            let resolved = self.visit(select(base, &pin.path, "toml")?, &[], None)?;
             let pkg = &self.ws.units[&resolved];
             if dep != resolved || pkg.version.as_ref() != Some(&pin.version) {
                 return Err(Error::at(
@@ -393,8 +473,12 @@ impl Loader {
 
 impl Workspace {
     pub fn resolve(path: &Path, extra: &[PathBuf]) -> Result<Self> {
+        Self::configured(&Root::read(path)?, extra, None)
+    }
+
+    pub fn configured(root: &Root, extra: &[PathBuf], name: Option<&str>) -> Result<Self> {
         let mut loader = Loader::default();
-        loader.visit(file(path)?, extra)?;
+        loader.visit(root.path.clone(), extra, Some((root, name)))?;
         let mut ws = loader.ws;
         imports::discover(&mut ws, loader.extensions.as_ref())?;
         let mut images = Paths::new();
@@ -529,6 +613,27 @@ impl Closure<'_> {
         records
     }
 
+    /// An edit to a sibling matrix entry must not invalidate this unit.
+    /// Replace only the root manifest digest by its effective compilation
+    /// options. Keep the real manifest and package digests in v1 lock data.
+    pub fn compiler_inputs(&self, configured: bool) -> Value {
+        let mut records = self.records(true);
+        if configured {
+            let root = self.root;
+            let base = root.base();
+            let row = &mut records[&root.name];
+            row["sha256"]
+                .as_object_mut()
+                .unwrap()
+                .remove(&relative(base, &root.manifest));
+            let paths =
+                |items: &[PathBuf]| items.iter().map(|p| relative(base, p)).collect::<Vec<_>>();
+            row["config"] = json!({"params":root.params,"source":relative(base,&root.source),
+                "libs":paths(&root.libs),"timing":paths(&root.timing),"tests":rebase(base,&root.tests)});
+        }
+        records
+    }
+
     pub fn lock(&self, records: &Value) -> Value {
         let mut packages = records.clone();
         let root = packages
@@ -592,7 +697,7 @@ pub(super) fn verify(path: &Path, lock: &Value) -> Result<()> {
 
 pub(super) fn editor_design(path: &Path) -> Result<Value> {
     let mut loader = Loader::default();
-    loader.visit(file(path)?, &[])?;
+    loader.visit(file(path)?, &[], None)?;
     let ws = loader.ws;
     Ok(ws.closure(ws.root()).design())
 }

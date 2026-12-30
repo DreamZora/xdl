@@ -1,0 +1,8 @@
+module head_counter(in clk: clock, in rst: bit, in take: bit, in step_in: uint[4], out q: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[4] = 0
+        let delta: uint[4] = take ? step_in : 0
+        next saved = saved +% delta
+        drive q = saved
+    }
+}
