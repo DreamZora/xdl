@@ -113,14 +113,19 @@ def evaluate(work, run, args, source, upgraded, exports):
     return report, requests[0], replies[0]
 
 
-def check(work, args, arm):
-    cmd = sandbox(args.compiler, work)
+def isolated_run(compiler, work):
+    cmd = sandbox(compiler, work)
 
     def run(*flags, data, status):
         result = subprocess.run([*cmd, *flags], input=data, capture_output=True, timeout=90)
         require(result.returncode == status and not result.stderr, (result.stderr, result.stdout[-500:]))
         return result.stdout
 
+    return run
+
+
+def check(work, args, arm):
+    run = isolated_run(args.compiler, work)
     (work / LEAF).write_bytes((HERE / LEAF).read_bytes())
     src = (HERE / arm / TOP).read_text()
     measurements, req, good = evaluate(work, run, args, src, False, not args.simulation_only)
@@ -153,6 +158,8 @@ def main():
     for arm in ["explicit"] if args.baseline else ["explicit", "interleaved"]:
         with TemporaryDirectory() as folder:
             report[arm] = check(Path(folder), args, arm)
+    if not args.baseline:
+        equal(report["explicit"]["design"], report["interleaved"]["design"], "placement cost")
     print(json.dumps(report, indent=2))
 
 
