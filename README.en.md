@@ -277,7 +277,8 @@ The [dual-clock recorder](experiments/stage136/README.md) grows an 8-bit word in
 - **Move records between clocks:** [Group, cross and unpack samples](examples/std/transport.xdl), or see how [reordering two flags](docs/stage-137-recorder.md) broke hand-written bit slices in the recorder.
 - **Build a project:** Run tests with [`xdl project`](docs/stage-131-project.md). Pass [source libraries](docs/logical-libraries.md) with `--library-root` and [primitive packages](docs/stage-133-packages.md) with `--extension`. XDL does not search beside source files automatically.
 - **Connect an editor or AI agent:** Inspect unsaved hardware changes with [`xdl editor lsp`](docs/stage-136-editor.md) or reuse compiled designs and simulation plans with [`--session-v1`](docs/development-validation.md#日常操作).
-- **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [System tests](docs/stage-112-systems.md).
+- **Review a draft:** Use [`xdl assist --review`](docs/stage-156.md) to find outputs affected by a shared module, inspect rewired inputs and check the register budget.
+- **Explore the results:** [Compiler and simulator performance](docs/stage-111.md) · [Cold and warm replay times](docs/stage-156.md#合并后实际等待) · [System tests](docs/stage-112-systems.md).
 
 ## Versions and access
 

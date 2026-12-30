@@ -277,7 +277,8 @@ target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
 - **傳送一組記錄**：用[分組收發與跨時脈佇列](examples/std/transport.xdl)傳送記錄；[雙時脈記錄器](docs/stage-137-recorder.md)展示欄位換序如何讓手寫的位元切片讀錯。
 - **建立專案**：用 [`xdl project`](docs/stage-131-project.md) 建置與測試。用 `--library-root` 指定[原始碼函式庫](docs/logical-libraries.md)，用 `--extension` 指定[原語套件](docs/stage-133-packages.md)，不會自動從原始碼所在的目錄載入。
 - **整合編輯器或 AI**：用 [`xdl editor lsp`](docs/stage-136-editor.md) 比對尚未儲存的硬體修改，用 [`--session-v1`](docs/development-validation.md#日常操作) 重複使用編譯結果與模擬計畫。
-- **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [三類系統驗證](docs/stage-112-systems.md)。
+- **檢查修改草稿**：用 [`xdl assist --review`](docs/stage-156.md) 查看共用模組影響哪些輸出，檢查等寬訊號改接和新增的暫存器。
+- **查看實測結果**：[編譯與模擬效能](docs/stage-111.md) · [合併版冷啟動與暖機後的耗時](docs/stage-156.md#合并后实际等待) · [三類系統驗證](docs/stage-112-systems.md)。
 
 ## 版本與使用範圍
 
