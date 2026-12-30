@@ -41,3 +41,14 @@ taskset -c 10 python3 -m experiments.stage141ram.measure "$x" target/ram-windows
 [两窗原始样本](timings.json.gz)交错执行 `b9d77807`（`baseline`）和 `62e4a279`（`candidate`）。用 Rust 1.99.0、LLVM 21.1.8、CPU 10。首轮只测旧程序的样本仍可用 `git show fe9602e7:experiments/stage141ram/timings.json` 查阅；跨版本比较只用同窗数据。
 
 候选缩短了两例的 ORC 常驻首次请求等待，降低了常驻峰值。调色表的 ORC 热等待中位数只减少了 0.037 和 0.127 ms；采样的单次 ORC CLI 等待反而增加了 0.115 和 0.270 ms。两窗内，候选两个例子的 ORC 热请求耗时和进程 CPU 时间仍高于同程序的解释器。短小存储电路优先用解释器；是否值得改用 ORC，应连同真实输入、比较和输出一起测。
+
+## 区分执行、打包与用户等待
+
+[不带计数器的进程内探针](../../examples/engine_reuse.rs)在每个进程内运行两次，命中计划仍从镜像重新初始化。两窗各 12 轮，每轮交错运行两例和两引擎。用同一批 4,096 拍完整输入，进程内核对每个沿前、沿后的独立预期，进程外另核两次输出的完整字节。
+
+```sh
+cargo build --release --locked --features llvm-orc --example engine_reuse
+taskset -c 10 python3 -m experiments.stage141ram.kernel target/release/examples/engine_reuse target/ram-kernel.json
+```
+
+[内核样本](kernel.json.gz)对应 `ee587bd5`，环境与 CLI 相同。解压后每窗每例每引擎 12 项，时间为纳秒。ORC 的 `prepare_ns` 是一次性校验与打包。两次 `runs` 各自保存初始化、执行和采集、转换、检查、编码、写出的耗时；ORC 第二次重用已打包的输入，解释器每次按名称驱动。探针两次都把整批结果留在内存后才开始核对和编码；日常 CLI 为流式接口，不能从探针推算它的等待。
