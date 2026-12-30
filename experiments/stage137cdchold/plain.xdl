@@ -1,0 +1,37 @@
+module lookup[D: pos = 2](
+    in home: clock, in remote: clock, in rst_n: reset,
+    in offer: bit @near, in code: uint[4] @near, in rack: uint[4] @near,
+    in audit: bit @near, in rush: bit @near, in take: bit @near,
+    in pause: bit @far,
+    out ready: bit @near, out issued: bit @far,
+    out valid: bit @near, out result: uint[4] @near, out source_id: uint[4] @near,
+    out audited: bit @near, out urgent: bit @near
+) {
+    struct Ticket { code: uint[4], rack: uint[4], audit: bit, rush: bit }
+    domain near = rising(home) reset async_sync low(rst_n)
+    domain far = falling(remote) reset async_sync low(rst_n)
+    channel query: async_fifo[$packed_width(Ticket), D] from near to far
+    channel reply: async_fifo[$packed_width(Ticket), D] from far to near
+
+    sync near {
+        let ask = Ticket(code = code, rack = rack, audit = audit, rush = rush)
+        let answer = Ticket(code = slice(reply.data, 9, 6), rack = slice(reply.data, 5, 2),
+                            audit = bit_at(reply.data, 1), rush = bit_at(reply.data, 0))
+        send query(offer, pack(ask))
+        accept reply(take)
+        drive ready = query.ready
+        drive valid = reply.valid
+        drive result = answer.code
+        drive source_id = answer.rack
+        drive audited = answer.audit
+        drive urgent = answer.rush
+    }
+    sync far {
+        let receipt = Ticket(code = slice(query.data, 9, 6), rack = slice(query.data, 5, 2),
+                            audit = bit_at(query.data, 1), rush = bit_at(query.data, 0))
+        let advance = reply.ready & !pause
+        accept query(advance)
+        send reply(query.valid & !pause, pack(receipt))
+        drive issued = query.valid & advance
+    }
+}
