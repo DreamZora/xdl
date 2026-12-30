@@ -300,13 +300,23 @@ impl<'a> Orc<'a> {
                 }
             }
         }
-        match self.runner {
-            Runner::Batch(_) => batch.data.extend(
+        match &self.compiled.layout {
+            Layout::Batch(_) => batch.data.extend(
                 self.inputs
                     .iter()
                     .map(|s| inputs[&s.name].to_u128().expect("validated scalar graph")),
             ),
-            Runner::Wide(_) => {
+            Layout::Wide(layout) => {
+                if batch.rows >= layout.batch_rows {
+                    return Err(Error::new(
+                        self.plan.design().at,
+                        "E_VECTOR",
+                        format!(
+                            "packed ORC input and trace exceed 256 MiB; at most {} rows per batch",
+                            layout.batch_rows
+                        ),
+                    ));
+                }
                 for signal in &self.inputs {
                     batch
                         .data

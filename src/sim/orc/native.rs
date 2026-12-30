@@ -136,7 +136,9 @@ impl Kernel {
     /// All inputs must be initialized and state must be valid for initialized.
     /// Event kernels instead bind the three opaque pointers to a read-only
     /// array of port addresses and disjoint mutable value and unknown planes.
-    /// Both layouts are checked at their respective call sites.
+    /// Multiword settles use a read-only Memory<BigUint> array followed
+    /// by the two disjoint u64 arenas. The untracked kernel never accesses
+    /// its empty mask arena. Call sites check the corresponding layout.
     pub(super) unsafe fn run(
         &self,
         inputs: *const u128,

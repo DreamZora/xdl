@@ -33,6 +33,7 @@ pub(super) struct Layout {
     external: usize,
     export: Vec<usize>,
     words: usize,
+    pub(super) batch_rows: usize,
 }
 
 pub(super) fn lower(c: &Circuit<'_>, explicit: bool) -> Result<(String, Layout)> {
@@ -73,6 +74,12 @@ pub(super) fn lower(c: &Circuit<'_>, explicit: bool) -> Result<(String, Layout)>
             format!("ORC settle needs {bytes} bytes, exceeding the 256 MiB scratch budget"),
         ));
     }
+    // Packed traces may repeat a single slot many times (e.g. a wide
+    // status bus exposed on multiple ports). Count ports, not producers.
+    let cells = |(pin, _): &(&crate::ir::Signal, usize)| pin.ty.width().div_ceil(128);
+    let stride =
+        c.inputs.iter().map(cells).sum::<usize>() + 2 * c.outputs.iter().map(cells).sum::<usize>();
+    let batch_rows = (256 << 20) / size_of::<u128>() / stride.max(1);
     let export = lower::event::exports(c)
         .into_iter()
         .take(p.code.len())
@@ -87,6 +94,7 @@ pub(super) fn lower(c: &Circuit<'_>, explicit: bool) -> Result<(String, Layout)>
             external: p.external,
             export,
             words,
+            batch_rows,
         },
     ))
 }

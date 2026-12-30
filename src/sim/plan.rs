@@ -126,6 +126,19 @@ impl Program {
                     let slot = if target >= n {
                         target - n
                     } else if target < id {
+                        // A Build can combine public definition maps from
+                        // different projects. Never alias slots of unequal
+                        // sizes, even if both definitions were valid alone.
+                        let bound = design.nodes[target].ty.width();
+                        if bound != width {
+                            return Err(Error::new(
+                                node.at,
+                                "E_IR",
+                                format!(
+                                    "reference {name} expects {width} bits, bound to {bound} bits"
+                                ),
+                            ));
+                        }
                         nodes[target]
                     } else {
                         return Err(Error::new(node.at, "E_IR", "forward wire reference"));
