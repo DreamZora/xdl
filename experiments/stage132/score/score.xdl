@@ -1,0 +1,23 @@
+module score[W: pos = 9](
+    in edit_clk: clock, in edit_reset: reset,
+    in play_clk: clock, in play_n: reset,
+    in save: bit @edit, in slot: uint[3] @edit,
+    in mark: uint[W] @edit, in mask: uint[W] @edit,
+    in fetch: bit @play, in offset: uint[3] @play, in stride: uint[3] @play,
+    out head: uint[3] @play, out q: uint[W] @play
+) {
+    domain edit = rising(edit_clk) reset sync high(edit_reset)
+    domain play = falling(play_clk) reset sync low(play_n)
+
+    sync edit {
+        ram entries: uint[W] depth 8
+        write entries(slot, mark, save, mask)
+    }
+    sync play {
+        reg cursor: uint[3] = 0
+        port value = read_disjoint(entries, cursor +% offset, fetch)
+        next cursor = fetch ? cursor +% stride : cursor
+        drive head = cursor
+        drive q = value
+    }
+}
