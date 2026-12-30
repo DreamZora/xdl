@@ -1,0 +1,22 @@
+// Four data sources and two alarms feed an independently gated recorder bus.
+module switchboard[N: pos = 5, W: pos = 4, const PINS = [3,0,4,1,1,5]](
+    in clk: clock, in rst: bit, in capture: bit,
+    in incoming: Sources, in permit: uint[N],
+    out view: Recorders, out critical: bit, out correction: sint[W]
+) where N <= $len(PINS) {
+    struct Report { fault: bit, offset: sint[W], source_id: uint[3] }
+    array Sources[6]: Report
+    array Recorders[N]: Report
+
+    sync rising(clk) reset high(rst) {
+        reg samples: Sources = Sources.zero
+        for i in N {
+            let selected[i] = bit_at(permit, i) ? samples[$at(PINS, i)] : Report.zero
+        }
+        let routed = array_collect(Recorders, selected)
+        next samples = capture ? incoming : samples
+        drive view = routed
+        drive critical = routed[0].fault
+        drive correction = routed[0].offset
+    }
+}
