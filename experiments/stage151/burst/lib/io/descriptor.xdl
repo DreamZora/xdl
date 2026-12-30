@@ -1,0 +1,14 @@
+// Address in bytes; offsets in words. Reject the entire interval before access.
+module descriptor[WORDS: pos = 8, LIMIT: pos = 1028](
+    in addr: uint[32], in len: uint[8], in size: uint[3], in burst: uint[2],
+    out start: uint[30], out legal: bit
+) where LIMIT <= 1073741824 {
+    const BASE = LIMIT - WORDS
+    let first = slice(addr, 31, 2)
+    let last = first +& cat(slice(addr, 31, 10) & 0, len)
+    let in_page = slice(first, 29, 10) == slice(last, 29, 10)
+    drive start = first -% BASE
+    drive legal = (size == 2) & (burst == 1) & (len < 4) &
+                  (slice(addr, 1, 0) == 0) & in_page &
+                  (first >= BASE) & (last < LIMIT)
+}

@@ -1,0 +1,139 @@
+// Two outstanding AW and two outstanding AR. W is ordered by AW admission.
+// Admission closes at first read issue or first W burst completion until drain.
+module target[WORDS: pos = 8, LIMIT: pos = 1028](
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awid: bit, in awaddr: uint[32],
+    in awlen: uint[8], in awsize: uint[3], in awburst: uint[2],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4], in wlast: bit,
+    out bvalid: bit, in bready: bit, out bid: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in arid: bit, in araddr: uint[32],
+    in arlen: uint[8], in arsize: uint[3], in arburst: uint[2],
+    out rvalid: bit, in rready: bit, out rid: bit, out rdata: uint[32],
+    out rresp: uint[2], out rlast: bit,
+
+    in prefer_new: bit, in enable_read: bit, in enable_reply: bit,
+    in read_value: uint[32], out read_fire: bit, out read_offset: uint[30],
+    out write_fire: bit, out write_offset: uint[30], out write_data: uint[32],
+    out write_lanes: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg wa: bit = 0
+        reg wb: bit = 0
+        reg wa_id: bit = 0
+        reg wb_id: bit = 0
+        reg wa_cursor: uint[30] = 0
+        reg wb_cursor: uint[30] = 0
+        reg wa_left: uint[8] = 0
+        reg wb_left: uint[8] = 0
+        reg wa_error: bit = 0
+        reg wb_error: bit = 0
+        reg wa_done: bit = 0
+        reg wb_done: bit = 0
+        reg pending_b: bit = 0
+        reg from_b: bit = 0
+
+        reg ra: bit = 0
+        reg rb: bit = 0
+        reg ra_id: bit = 0
+        reg rb_id: bit = 0
+        reg ra_cursor: uint[30] = 0
+        reg rb_cursor: uint[30] = 0
+        reg ra_left: uint[8] = 0
+        reg rb_left: uint[8] = 0
+        reg ra_error: bit = 0
+        reg rb_error: bit = 0
+        reg pending_r: bit = 0
+        reg from_r: bit = 0
+        reg last_r: bit = 0
+        reg data_r: uint[32] = 0
+        reg sealed: bit = 0
+
+        inst wc = descriptor[WORDS = WORDS, LIMIT = LIMIT](
+            addr = awaddr, len = awlen, size = awsize, burst = awburst)
+        inst rc = descriptor[WORDS = WORDS, LIMIT = LIMIT](
+            addr = araddr, len = arlen, size = arsize, burst = arburst)
+
+        // AW and W have no combinational dependency on any AXI input.
+        // Refuse another address once the first burst has completed its data.
+        let admit_w = !wb & (!wa | !wa_done)
+        let push_wa = admit_w & awvalid & !wa
+        let push_wb = admit_w & awvalid & wa
+        let first_w = wa & !wa_done
+        let second_w = wb & !wb_done & !first_w
+        let step_wa = first_w & wvalid
+        let step_wb = second_w & wvalid
+        let final_w = first_w ? (wa_left == 0) : (wb_left == 0)
+        let last_error = wlast != final_w
+        let bad_w = last_error | (first_w ? wa_error : wb_error)
+        let store = (step_wa | step_wb) & !bad_w & (wstrb != 0)
+
+        // Select only complete bursts. Never change a held response's owner.
+        let due_a = wa & wa_done
+        let due_b = wb & wb_done
+        let choose_b = due_b & (!due_a | (prefer_new & (wa_id != wb_id)))
+        let offer_b = !pending_b & enable_reply & (due_a | due_b)
+        let pop_b = pending_b & bready
+
+        // A read samples local data once, not on every stalled response cycle.
+        let admit_r = !rb & (!ra | !sealed)
+        let push_ra = admit_r & arvalid & !ra
+        let push_rb = admit_r & arvalid & ra
+        let pick_r = rb & (!ra | (prefer_new & (ra_id != rb_id)))
+        let sample = !pending_r & enable_read & (ra | rb)
+        let step_ra = sample & !pick_r
+        let step_rb = sample & pick_r
+        let load = sample & !(pick_r ? rb_error : ra_error)
+        let pop_r = pending_r & rready
+        let finish_r = pop_r & last_r
+
+        next wa = push_wa | (wa & !(pop_b & !from_b))
+        next wb = push_wb | (wb & !(pop_b & from_b))
+        next wa_id = push_wa ? awid : wa_id
+        next wb_id = push_wb ? awid : wb_id
+        next wa_cursor = push_wa ? wc.start : step_wa ? wa_cursor +% 1 : wa_cursor
+        next wb_cursor = push_wb ? wc.start : step_wb ? wb_cursor +% 1 : wb_cursor
+        next wa_left = push_wa ? awlen : step_wa ? wa_left -% 1 : wa_left
+        next wb_left = push_wb ? awlen : step_wb ? wb_left -% 1 : wb_left
+        next wa_error = push_wa ? !wc.legal : wa_error | (step_wa & last_error)
+        next wb_error = push_wb ? !wc.legal : wb_error | (step_wb & last_error)
+        next wa_done = !push_wa & (wa_done | (step_wa & final_w))
+        next wb_done = !push_wb & (wb_done | (step_wb & final_w))
+        next pending_b = offer_b | (pending_b & !pop_b)
+        next from_b = offer_b ? choose_b : from_b
+
+        next ra = push_ra | (ra & !(finish_r & !from_r))
+        next rb = push_rb | (rb & !(finish_r & from_r))
+        next sealed = push_ra ? 0 : sealed | sample
+        next ra_id = push_ra ? arid : ra_id
+        next rb_id = push_rb ? arid : rb_id
+        next ra_cursor = push_ra ? rc.start : step_ra ? ra_cursor +% 1 : ra_cursor
+        next rb_cursor = push_rb ? rc.start : step_rb ? rb_cursor +% 1 : rb_cursor
+        next ra_left = push_ra ? arlen : step_ra ? ra_left -% 1 : ra_left
+        next rb_left = push_rb ? arlen : step_rb ? rb_left -% 1 : rb_left
+        next ra_error = push_ra ? !rc.legal : ra_error
+        next rb_error = push_rb ? !rc.legal : rb_error
+        next pending_r = sample | (pending_r & !pop_r)
+        next from_r = sample ? pick_r : from_r
+        next last_r = sample ? (pick_r ? (rb_left == 0) : (ra_left == 0)) : last_r
+        next data_r = sample ? (load ? read_value : 0) : data_r
+
+        drive awready = admit_w
+        drive wready = first_w | second_w
+        drive bvalid = pending_b
+        drive bid = pending_b & (from_b ? wb_id : wa_id)
+        drive bresp = (pending_b & (from_b ? wb_error : wa_error)) ? 2 : 0
+        drive arready = admit_r
+        drive rvalid = pending_r
+        drive rid = pending_r & (from_r ? rb_id : ra_id)
+        drive rdata = pending_r ? data_r : 0
+        drive rlast = pending_r & last_r
+        drive rresp = (pending_r & (from_r ? rb_error : ra_error)) ? 2 : 0
+
+        drive read_fire = load
+        drive read_offset = load ? (pick_r ? rb_cursor : ra_cursor) : 0
+        drive write_fire = store
+        drive write_offset = store ? (first_w ? wa_cursor : wb_cursor) : 0
+        drive write_data = store ? wdata : 0
+        drive write_lanes = store ? wstrb : 0
+    }
+}

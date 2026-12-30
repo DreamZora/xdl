@@ -1,0 +1,27 @@
+// Passive: no output is wired into the device's control path.
+// A stalled B/R must still be offered unchanged. EXOKAY is not in this subset.
+module response_watch(
+    in clk: clock, in rst: bit,
+    in bvalid: bit, in bready: bit, in bid: bit, in bresp: uint[2],
+    in rvalid: bit, in rready: bit, in rid: bit, in rdata: uint[32],
+    in rresp: uint[2], in rlast: bit, out violated: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg stall_b: bit = 0
+        reg stall_r: bit = 0
+        reg prior_b: uint[3] = 0
+        reg prior_r: uint[36] = 0
+        reg failed: bit = 0
+        let b = cat(bid, bresp)
+        let r = cat(cat(rid, rlast), cat(rresp, rdata))
+        let moved_b = stall_b & (!bvalid | (b != prior_b))
+        let moved_r = stall_r & (!rvalid | (r != prior_r))
+        let exclusive = (bvalid & (bresp == 1)) | (rvalid & (rresp == 1))
+        next stall_b = bvalid & !bready
+        next stall_r = rvalid & !rready
+        next prior_b = b
+        next prior_r = r
+        next failed = failed | moved_b | moved_r | exclusive
+        drive violated = failed
+    }
+}

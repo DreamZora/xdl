@@ -1,0 +1,68 @@
+import io.axi_burst
+
+// The local read and write strobes are qualified by the shared synchronous reset.
+module store(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, out awready: bit, in awid: bit, in awaddr: uint[32],
+    in awlen: uint[8], in awsize: uint[3], in awburst: uint[2],
+    in wvalid: bit, out wready: bit, in wdata: uint[32], in wstrb: uint[4], in wlast: bit,
+    out bvalid: bit, in bready: bit, out bid: bit, out bresp: uint[2],
+    in arvalid: bit, out arready: bit, in arid: bit, in araddr: uint[32],
+    in arlen: uint[8], in arsize: uint[3], in arburst: uint[2],
+    out rvalid: bit, in rready: bit, out rid: bit, out rdata: uint[32],
+    out rresp: uint[2], out rlast: bit,
+
+    in prefer_new: bit, in enable_read: bit, in enable_reply: bit,
+    out rd: bit, out rd_word: uint[3], out wr: bit, out wr_word: uint[3],
+    out wr_data: uint[32], out wr_strb: uint[4],
+    out writes: uint[16], out violation: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg posted: uint[16] = 0
+        ram cells: uint[32] depth 8 init WORDS
+        port current = read_now(cells, slice(bus.read_offset, 2, 0))
+        inst bus = axi_burst.target[WORDS = 8, LIMIT = 1028](
+            clk = clk, rst = rst, awvalid = awvalid, awid = awid, awaddr = awaddr,
+            awlen = awlen, awsize = awsize, awburst = awburst,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, wlast = wlast, bready = bready,
+            arvalid = arvalid, arid = arid, araddr = araddr, arlen = arlen,
+            arsize = arsize, arburst = arburst, rready = rready,
+            prefer_new = prefer_new, enable_read = enable_read, enable_reply = enable_reply,
+            read_value = current
+        )
+        inst watch = axi_burst.response_watch(
+            clk = clk, rst = rst, bvalid = bus.bvalid, bready = bready, bid = bus.bid,
+            bresp = bus.bresp, rvalid = bus.rvalid, rready = rready, rid = bus.rid,
+            rdata = bus.rdata, rresp = bus.rresp, rlast = bus.rlast
+        )
+
+        let address = slice(bus.write_offset, 2, 0)
+        let zero = slice(wdata, 7, 0) & 0
+        let m0 = bit_at(bus.write_lanes, 0) ? 255 : zero
+        let m1 = bit_at(bus.write_lanes, 1) ? 255 : zero
+        let m2 = bit_at(bus.write_lanes, 2) ? 255 : zero
+        let m3 = bit_at(bus.write_lanes, 3) ? 255 : zero
+        write cells(address, bus.write_data, bus.write_fire, cat(cat(m3, m2), cat(m1, m0)))
+        next posted = bus.write_fire ? posted +% 1 : posted
+
+        drive awready = bus.awready
+        drive wready = bus.wready
+        drive bvalid = bus.bvalid
+        drive bid = bus.bid
+        drive bresp = bus.bresp
+        drive arready = bus.arready
+        drive rvalid = bus.rvalid
+        drive rid = bus.rid
+        drive rdata = bus.rdata
+        drive rresp = bus.rresp
+        drive rlast = bus.rlast
+        drive rd = bus.read_fire
+        drive rd_word = slice(bus.read_offset, 2, 0)
+        drive wr = bus.write_fire
+        drive wr_word = address
+        drive wr_data = bus.write_data
+        drive wr_strb = bus.write_lanes
+        drive writes = posted
+        drive violation = watch.violated
+    }
+}
