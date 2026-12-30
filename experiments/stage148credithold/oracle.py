@@ -16,6 +16,9 @@ def ports(depth, width, station=False, upgraded=False):
     if station:
         inputs["paused"] = 1
     outputs["in_use"] = depth.bit_length()
+    if not station:
+        outputs.update(spare=depth.bit_length(), in_review=depth.bit_length(),
+                       ready_reply=1, pay_tag=bits)
     return inputs, outputs
 
 
@@ -37,6 +40,9 @@ def generate(depth, width, *, station=False, upgraded=False, public=False):
                        valid=int(valid), paid=head[0] if valid else 0, in_use=len(order))
         if not station or upgraded:
             outputs["alert"] = head[1] if valid else 0
+        if not station:
+            outputs.update(spare=depth-len(order), in_review=len(waiting),
+                           ready_reply=int(p["ticket"] in waiting), pay_tag=order[0] % depth if valid else 0)
         return outputs
 
     def step(*, rst=0, lodge=0, ticket=None, amount=0, flagged=0, pay=0, paused=0):

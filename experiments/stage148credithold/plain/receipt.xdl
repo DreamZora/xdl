@@ -3,7 +3,9 @@ module receipt[D: pos = 3, W: pos = 5, const B = $uint_bits(D - 1)](
     in clk: clock, in rst: bit, in lodge: bit, in reply: bit,
     in ticket: uint[B], in amount: uint[W], in flagged: bit, in pay: bit,
     out room: bit, out issued: uint[B], out rejected: bit,
-    out valid: bit, out paid: uint[W], out alert: bit, out in_use: uint[$uint_bits(D)]
+    out valid: bit, out paid: uint[W], out alert: bit, out in_use: uint[$uint_bits(D)],
+    out spare: uint[$uint_bits(D)], out in_review: uint[$uint_bits(D)],
+    out ready_reply: bit, out pay_tag: uint[B]
 ) {
     struct Fee { flagged: bit, amount: uint[W] }
     array Fees[D]: Fee
@@ -13,6 +15,7 @@ module receipt[D: pos = 3, W: pos = 5, const B = $uint_bits(D - 1)](
         reg done: Flags = Flags.zero
         reg fees: Fees = Fees.zero
         reg depth_used: uint[$uint_bits(D)] = 0
+        reg unverified: uint[$uint_bits(D)] = 0
         reg tail: uint[B] = 0
         reg head: uint[B] = 0
 
@@ -34,6 +37,8 @@ module receipt[D: pos = 3, W: pos = 5, const B = $uint_bits(D - 1)](
         next tail = push ? (tail == D - 1 ? 0 : tail +% 1) : tail
         next depth_used = push ? (pop ? depth_used : depth_used +% 1)
                                : (pop ? depth_used -% 1 : depth_used)
+        next unverified = push ? (put ? unverified : unverified +% 1)
+                               : (put ? unverified -% 1 : unverified)
         drive room = allow
         drive issued = push ? tail : 0
         drive rejected = reply & !good
@@ -41,5 +46,9 @@ module receipt[D: pos = 3, W: pos = 5, const B = $uint_bits(D - 1)](
         drive paid = show ? first.amount : 0
         drive alert = show ? first.flagged : 0
         drive in_use = depth_used
+        drive spare = D -% depth_used
+        drive in_review = unverified
+        drive ready_reply = good
+        drive pay_tag = show ? head : 0
     }
 }
