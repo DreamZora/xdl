@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 208" width="920" height="208" role="img" aria-labelledby="title desc">
   <title id="title">Blink · 50 MHz → 2 Hz</title>
   <desc id="desc">After reset, the LED is on from 250 to 500 ms and from 750 to 1000 ms.</desc>
+  <style>
+    @media (max-width: 620px) {
+      text { font-size: 24px }
+      .axis text { font-size: 27px }
+    }
+  </style>
   <defs>
     <radialGradient id="halo">
       <stop stop-color="#bdff72" stop-opacity=".42"/>
@@ -15,7 +21,7 @@
   </defs>
   <rect width="920" height="208" rx="14" fill="#101b2c"/>
   <path d="M32 37h10V21h15v16h15V21h15v16h10" fill="none" stroke="#63d8f3" stroke-width="2.5"/>
-  <path d="M260 29H380m-7-6 7 6-7 6M560 29H680m-7-6 7 6-7 6" fill="none" stroke="#617489" stroke-width="2"/>
+  <path d="M280 29H365m-7-6 7 6-7 6M575 29H680m-7-6 7 6-7 6" fill="none" stroke="#617489" stroke-width="2"/>
   <path d="M32 55H888" stroke="#2c3b50"/>
   <path fill="#a9fa6b" opacity=".07" d="M278 88h188v51H278zM654 88h188v51H654z"/>
   <use href="#guide" x="90"/><use href="#guide" x="278"/><use href="#guide" x="466"/>
@@ -26,7 +32,7 @@
       <text x="470" y="36" text-anchor="middle" fill="#d6e0ed">÷ 25,000,000</text>
       <text x="718" y="36" fill="#b3fc69">led 2 Hz</text>
     </g>
-    <g text-anchor="middle" fill="#bccddd">
+    <g class="axis" text-anchor="middle" fill="#bccddd">
       <text x="50" y="95">1</text><text x="50" y="146">0</text>
       <text x="90" y="186">0 ms</text><text x="278" y="186">250 ms</text>
       <text x="466" y="186">500 ms</text><text x="654" y="186">750 ms</text>

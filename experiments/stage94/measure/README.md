@@ -36,3 +36,13 @@ python3 -m experiments.stage94.measure.summary target/stage94/warm/warm.csv
 | `xdl`、`veryl` | 每次新启 CLI 作对照。Veryl 0.23.0 使用 `veryl build`，未测常驻入口 |
 
 每次都先移除旧 SV，再沿用上面的 Icarus 256 步检查。计时外逐对比较 XDL 两条路径的 SV 字节。归档的 1,015 条请求中，XDL V1 首次及其后 202 次均报告重建 `Trial`，没有复用已展开的顶层；203 对 SV 全部相同。
+
+## 从归档数据生成三语 README 的图表
+
+在仓库根目录用 Python 3.10+ 标准库运行，无需重新计时：
+
+```sh
+python3 -m experiments.stage94.measure.charts docs/measurements/hdl-2026-12-30
+```
+
+[绘图脚本](charts.py)从该目录的 `warm.csv` 取 9 位改参的 101 轮中位数，生成 `mac.svg`。两列同为 0～24 ms，右列已经包含左列的生成时间。五路仲裁的 `arbiter.svg` 用 `stream.json` 中的标准库实现和[原题](../../../docs/measurements/stage-94/baseline.json)四份实现，分列逻辑单元数和三个种子中最慢的同域建立路径。两图均从零起画，绿色标出各列最小值。换用另一轮数据时先核对[报告](../../../docs/hdl-comparison-2026-12-30.md)中的版本、原题结果和测试条件，再更新对应图表、替代文字及链接。

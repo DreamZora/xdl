@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">Five-way arbiter: logic cells and worst internal setup path (ns)</title>
+  <desc id="desc">XDL std: 33, 10.539; XDL base: 34, 11.869; Chisel: 38, 8.859; Veryl: 43, 11.68; SpinalHDL: 46, 8.32</desc>
+  <style>
+    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
+    .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
+    .value { font: bold 22px "Liberation Mono", monospace; text-anchor: end }
+    .best { fill: #b3fc69 }
+    .unit { fill: #aabfd8; font-size: 18px; font-weight: 400 }
+    @media (max-width: 620px) {
+      text { font-size: 29px }
+      .unit, .mode { font-size: 24px }
+      .mode { transform: translateX(32px) }
+      .value { font-size: 31px }
+      .bars { transform: translateX(24px) scaleX(.74) }
+      .heading { transform: translateX(24px) }
+    }
+  </style>
+  <rect width="920" height="340" rx="14" fill="#101b2c"/>
+  <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <text x="90" y="39">HX8K</text>
+  <path d="M30 61h860M566 19v300" stroke="#344960"/>
+  <g transform="translate(0 90)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">std</text>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">base</text>
+  </g>
+  <g transform="translate(0 192)">
+    <text x="30" y="7">Chisel</text>
+  </g>
+  <g transform="translate(0 243)">
+    <text x="30" y="7">Veryl</text>
+  </g>
+  <g transform="translate(0 294)">
+    <text x="30" y="7">SpinalHDL</text>
+  </g>
+  <text class="heading" x="240" y="39">Area<tspan class="unit" dx="9">(LC)</tspan></text>
+  <g transform="translate(240 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="132.00" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">33</text>
+  </g>
+  <g transform="translate(240 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="136.00" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">34</text>
+  </g>
+  <g transform="translate(240 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="152.00" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">38</text>
+  </g>
+  <g transform="translate(240 243)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="172.00" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">43</text>
+  </g>
+  <g transform="translate(240 294)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="184.00" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">46</text>
+  </g>
+  <text class="heading" x="590" y="39">Setup<tspan class="unit" dx="9">(ns)</tspan></text>
+  <g transform="translate(590 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="175.65" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">10.539</text>
+  </g>
+  <g transform="translate(590 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="197.82" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">11.869</text>
+  </g>
+  <g transform="translate(590 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="147.65" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">8.859</text>
+  </g>
+  <g transform="translate(590 243)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="194.67" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">11.680</text>
+  </g>
+  <g transform="translate(590 294)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="138.67" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">8.320</text>
+  </g>
+</svg>

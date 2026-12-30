@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">9-bit MAC: median time to SV and to 256 checked steps (ms)</title>
+  <desc id="desc">XDL V1: 0.248, 8.966; SpinalHDL JVM: 4.654, 14.394; Chisel JVM: 12.395, 21.41; XDL CLI: 1.766, 10.354; Veryl CLI: 7.402, 15.732</desc>
+  <style>
+    text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
+    .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
+    .value { font: bold 22px "Liberation Mono", monospace; text-anchor: end }
+    .best { fill: #b3fc69 }
+    .unit { fill: #aabfd8; font-size: 18px; font-weight: 400 }
+    @media (max-width: 620px) {
+      text { font-size: 29px }
+      .unit, .mode { font-size: 24px }
+      .mode { transform: translateX(32px) }
+      .value { font-size: 31px }
+      .bars { transform: translateX(24px) scaleX(.74) }
+      .heading { transform: translateX(24px) }
+    }
+  </style>
+  <rect width="920" height="340" rx="14" fill="#101b2c"/>
+  <path d="M30 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
+  <text x="90" y="39">9-bit MAC</text>
+  <path d="M30 61h860M566 19v300" stroke="#344960"/>
+  <path d="M30 218h860" stroke="#425770" stroke-dasharray="4 5"/>
+  <g transform="translate(0 90)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">V1</text>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="30" y="7">SpinalHDL</text>
+    <text class="mode" x="208" y="6">JVM</text>
+  </g>
+  <g transform="translate(0 192)">
+    <text x="30" y="7">Chisel</text>
+    <text class="mode" x="208" y="6">JVM</text>
+  </g>
+  <g transform="translate(0 253)">
+    <text x="30" y="7">XDL</text>
+    <text class="mode" x="208" y="6">CLI</text>
+  </g>
+  <g transform="translate(0 304)">
+    <text x="30" y="7">Veryl</text>
+    <text class="mode" x="208" y="6">CLI</text>
+  </g>
+  <text class="heading" x="240" y="39">SV<tspan class="unit" dx="9">(ms)</tspan></text>
+  <g transform="translate(240 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="2.07" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">0.248</text>
+  </g>
+  <g transform="translate(240 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="38.78" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">4.654</text>
+  </g>
+  <g transform="translate(240 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="103.29" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">12.395</text>
+  </g>
+  <g transform="translate(240 253)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="14.72" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">1.766</text>
+  </g>
+  <g transform="translate(240 304)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="61.68" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">7.402</text>
+  </g>
+  <text class="heading" x="590" y="39">SV + Icarus<tspan class="unit" dx="9">(ms)</tspan></text>
+  <g transform="translate(590 90)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="74.72" height="14" fill="#b3fc69" rx="2"/>
+    </g>
+    <text class="value best" x="298" y="7">8.966</text>
+  </g>
+  <g transform="translate(590 141)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="119.95" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">14.394</text>
+  </g>
+  <g transform="translate(590 192)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="178.42" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">21.410</text>
+  </g>
+  <g transform="translate(590 253)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="86.28" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">10.354</text>
+  </g>
+  <g transform="translate(590 304)">
+    <g class="bars">
+      <rect y="-7" width="200" height="14" fill="#263a52" rx="3"/>
+      <rect y="-7" width="131.10" height="14" fill="#63d8f3" rx="2"/>
+    </g>
+    <text class="value" x="298" y="7">15.732</text>
+  </g>
+</svg>
