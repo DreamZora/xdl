@@ -11,7 +11,7 @@ sh source/build.sh
 source/target/x86_64-unknown-linux-gnu/release/xdl --version
 ```
 
-`source/` 是本次默认静态程序的构建输入。锁定依赖的可编辑源码随附在 `source/vendor/`，`offline.toml` 明确从这里读取。无需 Git、联网或预热 Cargo 缓存。用 `inventory.json` 的 `compiler` 字段核对产物；工具链、环境或配置变化可能改变结果。编译器使用 ThinLTO，链接输入段数不代表各依赖的代码体积。
+`source/` 是本次默认静态程序的构建输入。锁定依赖的可编辑源码随附在 `source/vendor/`，`.cargo/offline.toml` 明确从这里读取。无需 Git、联网或预热 Cargo 缓存。用 `inventory.json` 的 `compiler` 字段核对产物；工具链、环境或配置变化可能改变结果。编译器使用 ThinLTO，链接输入段数不代表各依赖的代码体积。
 
 ## 重新链接，或替换系统库
 

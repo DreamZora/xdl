@@ -61,7 +61,8 @@ def inputs(rev, tree):
 
 def compile_static(work, tree):
     """Use the very build script and offline dependencies delivered to the recipient."""
-    offline = tree / "offline.toml"
+    offline = tree / ".cargo/offline.toml"
+    offline.parent.mkdir()
     with offline.open("xb") as out:
         subprocess.run(["cargo", "vendor", "--frozen", "--versioned-dirs", "vendor"],
                        cwd=tree, check=True, stdout=out)
@@ -109,7 +110,7 @@ def build_once(rev, out, cache):
         links = link(work, tree, deps, materials, notices, VERSION)
         materials.update({"notices/" + k: v for k, v in notices.items()})
         materials.update(glibc_files(cache))
-        materials["source/offline.toml"] = (tree / "offline.toml").read_bytes()
+        materials["source/.cargo/offline.toml"] = (tree / ".cargo/offline.toml").read_bytes()
         safe(materials)
         # Vendored upstream fixtures may contain their own /home/ paths. Keep
         # them unchanged and check Cargo's per-file inventory against the lock.
