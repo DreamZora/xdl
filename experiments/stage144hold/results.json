@@ -1,0 +1,513 @@
+{
+  "edits": {
+    "original": {
+      "changes": {
+        "added": 6,
+        "removed": 1
+      },
+      "elapsed_ns": 11549296387,
+      "hidden": {
+        "1": {
+          "costs": {
+            "gates": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "rtlil": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "sv": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "v": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 27,
+          "observations": 513,
+          "steps": 257
+        },
+        "3": {
+          "costs": {
+            "gates": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "rtlil": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "sv": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "v": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 90,
+          "observations": 513,
+          "steps": 257
+        },
+        "8": {
+          "costs": {
+            "gates": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "rtlil": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "sv": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "v": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 235,
+          "observations": 513,
+          "steps": 257
+        }
+      }
+    },
+    "parallel": {
+      "changes": {
+        "added": 6,
+        "removed": 3
+      },
+      "elapsed_ns": 15026845782,
+      "hidden": {
+        "1": {
+          "costs": {
+            "gates": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "rtlil": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "sv": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            },
+            "v": {
+              "combinational": 3,
+              "depth": 2,
+              "flops": 6
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 24,
+          "observations": 513,
+          "steps": 257
+        },
+        "3": {
+          "costs": {
+            "gates": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "rtlil": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "sv": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            },
+            "v": {
+              "combinational": 19,
+              "depth": 2,
+              "flops": 18
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 79,
+          "observations": 513,
+          "steps": 257
+        },
+        "8": {
+          "costs": {
+            "gates": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "rtlil": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "sv": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            },
+            "v": {
+              "combinational": 65,
+              "depth": 2,
+              "flops": 48
+            }
+          },
+          "engines": [
+            "interpreter"
+          ],
+          "nodes": 204,
+          "observations": 513,
+          "steps": 257
+        }
+      }
+    }
+  },
+  "original": {
+    "1": {
+      "costs": {
+        "gates": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "rtlil": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "sv": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "v": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 39,
+      "observations": 513,
+      "steps": 257
+    },
+    "17": {
+      "costs": {
+        "gates": {
+          "combinational": 707,
+          "depth": 6,
+          "flops": 136
+        },
+        "rtlil": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "sv": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "v": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 412,
+      "observations": 513,
+      "steps": 257
+    },
+    "5": {
+      "costs": {
+        "gates": {
+          "combinational": 204,
+          "depth": 5,
+          "flops": 40
+        },
+        "rtlil": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "sv": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "v": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "faults": {
+        "identity": {
+          "at": {
+            "column": 54,
+            "end_column": 58,
+            "file": "board.xdl",
+            "line": 21
+          },
+          "code": "E_TYPE"
+        },
+        "mirror": {
+          "actual": 689872211332,
+          "expected": 569311141792,
+          "index": 3,
+          "signal": "display"
+        },
+        "priority": {
+          "actual": 569311141792,
+          "expected": 569311141632,
+          "index": 4,
+          "signal": "display"
+        },
+        "sign": {
+          "actual": 0,
+          "expected": 1,
+          "index": 3,
+          "signal": "last_late"
+        }
+      },
+      "nodes": 136,
+      "observations": 513,
+      "steps": 257
+    },
+    "9": {
+      "costs": {
+        "gates": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "rtlil": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "sv": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "v": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 228,
+      "observations": 513,
+      "steps": 257
+    }
+  },
+  "parallel": {
+    "1": {
+      "costs": {
+        "gates": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "rtlil": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "sv": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        },
+        "v": {
+          "combinational": 33,
+          "depth": 4,
+          "flops": 8
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 36,
+      "observations": 513,
+      "steps": 257
+    },
+    "17": {
+      "costs": {
+        "gates": {
+          "combinational": 707,
+          "depth": 6,
+          "flops": 136
+        },
+        "rtlil": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "sv": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        },
+        "v": {
+          "combinational": 719,
+          "depth": 6,
+          "flops": 136
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 345,
+      "observations": 513,
+      "steps": 257
+    },
+    "5": {
+      "costs": {
+        "gates": {
+          "combinational": 204,
+          "depth": 5,
+          "flops": 40
+        },
+        "rtlil": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "sv": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        },
+        "v": {
+          "combinational": 205,
+          "depth": 5,
+          "flops": 40
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "faults": {
+        "collect": {
+          "at": {
+            "column": 44,
+            "end_column": 52,
+            "file": "board.xdl",
+            "line": 17
+          },
+          "code": "E_TYPE"
+        },
+        "identity": {
+          "at": {
+            "column": 54,
+            "end_column": 58,
+            "file": "board.xdl",
+            "line": 19
+          },
+          "code": "E_TYPE"
+        },
+        "mirror": {
+          "actual": 689872211332,
+          "expected": 569311141792,
+          "index": 3,
+          "signal": "display"
+        },
+        "priority": {
+          "actual": 569311141792,
+          "expected": 569311141632,
+          "index": 4,
+          "signal": "display"
+        },
+        "sign": {
+          "actual": 0,
+          "expected": 1,
+          "index": 3,
+          "signal": "last_late"
+        }
+      },
+      "nodes": 117,
+      "observations": 513,
+      "steps": 257
+    },
+    "9": {
+      "costs": {
+        "gates": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "rtlil": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "sv": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        },
+        "v": {
+          "combinational": 373,
+          "depth": 5,
+          "flops": 72
+        }
+      },
+      "engines": [
+        "interpreter"
+      ],
+      "nodes": 193,
+      "observations": 513,
+      "steps": 257
+    }
+  }
+}
