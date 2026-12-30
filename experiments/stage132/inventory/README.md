@@ -21,3 +21,11 @@ diff -u "$d/results.json" target/inventory.json
 ```
 
 [结果](results.json)包含最小电路、两种公开用途和两档库存，另按[原验收](../hold/README.md)重放配额表的两份独立首稿。对每个正常电路，比较解释器逐事件输出及 SV、Verilog、字级 RTLIL、通用门图综合前后结果。另对库存和配额表做 HX8K-CT256 映射网表数字回放。常驻执行 `D=5 → 5 → 8 → 5` 始终使用同一份 14 拍输入，地址 7 变为有效时末拍必须报错，撤回后恢复。
+
+另在 Linux 上自选测量冷、热路径：
+
+```sh
+python3 -m experiments.stage132.inventory.measure "$x" target/inventory-samples.json
+```
+
+[冻结版样本](samples.json)按新进程和常驻改参分别记录两写法的纳秒值，每列从第 1 对开始，D=5、8 交替。两档各用自己的 14 拍预期，不同于上面的错误注入。参见[结果与限度](../../../docs/stage-132-inventory.md)。
