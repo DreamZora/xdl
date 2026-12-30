@@ -120,6 +120,16 @@ fn checked(v: uint[W], op: Mode) -> Result {
 
 至少一个具名且有类型的形参。按位置传实参。函数体可以用参数、常量、局部类型、局部 `let` 和其他无递归调用，最后返回一个值。禁止捕获模块端口、寄存器或实例，不能改变状态。定义即检查，调用在当前时钟域展开。函数复用源码，多处调用可能复制组合逻辑。输出类型不会反向消除所有位宽歧义。给条件增量先写 `let delta: uint[W] = ok ? 1 : 0`，再写 `return v +% delta`。避免把加法和选择器的先后关系留给综合器猜测。
 
+多种载荷共用一条组合规则时，定义[局部泛型函数](stage-139-functions.md)。类型实参按名称显式给出，值实参仍按位置传入。`T` 只代表整体值；函数不能猜测字段。同宽的另一种记录也不能替代 `Reading`。
+
+```xdl
+fn hold[T: type](take: bit, fresh: T, prior: T) -> T {
+    return take ? fresh : prior
+}
+```
+
+[测量记录器](../experiments/through142/measurement/after/meter.xdl)用 `hold[T = Reading](capture, update, latest)` 选择记录，用 `hold[T = uint[3]](capture & cal.clipped, cfg.tag, alarm)` 保留告警标签。状态在调用方的 `next` 中更新。
+
 读取函数返回的记录字段，先用 `let r = checked(v, op)` 绑定结果，再写 `r.value`。1.0.1 不接受 `checked(v, op).value`。参见[有嵌套记录的完整例子](../experiments/stage91/types/Fold.xdl)。跨模块的补码比较可用[具名记录限制实参](stage-95-packed.md)，在需要位串时再显式 `pack`。
 
 ### 静态生成和索引
@@ -202,6 +212,8 @@ module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
 接口从 `source` 角度声明方向，`sink` 逐字段反转。数据字段可用 `bit`、`uint`、`sint`，也可用[本地记录、枚举、定长数组及显式载荷形参](stage-125.md)。时钟和复位单列，域名可标在整个端点上。内部使用 `src.data`。逐脚实参和驱动仍可单独使用。实际输入引脚为 `src_data`，签名和网表映射的 `interface_pins` 保留声明与方向。扁平名冲突会报错。接口本身不提供缓存、握手、跨域同步或同向同宽字段错接保护。等待期间的稳定性仍由协议和验证负责。可用[接线检查](stage-126-wiring.md)验证端点和中间量来源，用 [`verify`](#沿前和沿后验证) 检查有界响应。
 
 例如在 `module slot[T: type]` 内声明 `interface Link { out item: T, out valid: bit, in ready: bit }`，在调用方声明对应字段为 `out item: Packet`，例化时写 `slot[T = Packet]`。无需把 `Packet` 的字段搬进通用模块。反向字段也可以是具名数据。一个字段仍只产生一个物理引脚，不增加状态。见[完整队列](../experiments/stage125/public/queue/README.md)及[带类型的流控组件](stage-126.md)。
+
+多时钟实例按[端点映射后的实际域](stage-140-connect.md)连接。比如实例声明在发送域，而其输出端和下游都在接收域，`connect` 就写在接收域。跨域必须由显式的跨域电路完成。
 
 在组合块或 `sync` 的绑定区写 [`connect`](stage-116.md)，放在写口、`next` 和 `drive` 前。左端是本模块的 `sink` 或直接子实例的 `source`，右端相反。按字段名、方向、类型和位宽严格配对，不要求接口局部名或接口字段声明顺序相同。具名数据本身必须同名且递归布局相同，记录字段或枚举成员换序、数组维度改变会报 `E_TYPE`。示例中 `valid` 和 `data` 向右，`ready` 向左。不能再重复驱动任一接收脚。需要变宽、重排、掩码时用显式逐脚转换。对同型通道用[来源与事务检查](stage-118.md)核对交付语义。
 
