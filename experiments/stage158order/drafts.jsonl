@@ -1,0 +1,12 @@
+{"n": 1, "pass": {"1": 5, "4": 17, "9": 37}}
+{"n": 2, "syntax": "press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (press.xdl:8:14) (end column 41)"}
+{"n": 3, "pass": {"1": 5, "4": 17, "9": 37}}
+{"n": 4, "syntax": "press_lane.xdl:7:9: E_SYNTAX: expected }, got generate at press.left (press.xdl:8:14) (end column 17)"}
+{"n": 5, "pass": {"1": 5, "4": 17, "9": 37}}
+{"n": 6, "syntax": "press_lane.xdl:7:9: E_SYNTAX: expected }, got generate at press.left (press.xdl:8:14) (end column 17)"}
+{"n": 7, "syntax": "press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (press.xdl:8:14) (end column 41)"}
+{"n": 8, "pass": {"1": 5, "4": 17, "9": 37}}
+{"n": 9, "pass": {"1": 5, "4": 17, "9": 37}}
+{"n": 10, "syntax": "press_lane.xdl:9:13: E_SYNTAX: expected }, got drive at press.left (press.xdl:8:14) (end column 18)"}
+{"n": 11, "syntax": "press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (press.xdl:8:14) (end column 41)"}
+{"n": 12, "pass": {"1": 5, "4": 17, "9": 37}}

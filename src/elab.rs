@@ -568,7 +568,7 @@ impl Builder {
                             #[cfg(feature = "local-types")]
                             Binding::TypedLet(name, ..) => name,
                             Binding::Read(read) => &read.name,
-                            Binding::Instance(_) => continue,
+                            Binding::Instance(_) | Binding::Equations { .. } => continue,
                             #[cfg(feature = "interfaces")]
                             Binding::Connect(_) => continue,
                             #[cfg(feature = "static-generate")]
@@ -585,8 +585,35 @@ impl Builder {
         }
         for block in &m.blocks {
             self.owner = block.domain.as_ref().map(|d| d.text.clone());
-            for binding in &block.bindings {
+            // A static block may expand into many locals, or none. The
+            // equation boundaries survive both expansion and connect lowering.
+            // Equations in a group see the same old state and visible locals.
+            let end = Binding::Equations {
+                next: block.next.len(),
+                drives: block.drives.len(),
+            };
+            let (mut next_start, mut drive_start) = (0, 0);
+            for binding in block.bindings.iter().chain([&end]) {
                 match binding {
+                    Binding::Equations { next, drives } => {
+                        if next_start == 0 && drive_start == 0 {
+                            for write in &block.writes {
+                                memories.write(self, write)?;
+                            }
+                            memories.check_block(block)?;
+                            for endpoint in &block.endpoints {
+                                channels.bind(self, endpoint)?;
+                            }
+                        }
+                        for (name, expr) in &block.next[next_start..*next] {
+                            self.assign(name, expr, true)?;
+                        }
+                        for (name, expr) in &block.drives[drive_start..*drives] {
+                            self.assign(name, expr, false)?;
+                        }
+                        next_start = *next;
+                        drive_start = *drives;
+                    }
                     Binding::Let(name, expr) => {
                         let value = self.expr(expr, None)?;
                         #[cfg(feature = "named-data")]
@@ -645,19 +672,6 @@ impl Builder {
                         })?;
                     }
                 }
-            }
-            for write in &block.writes {
-                memories.write(self, write)?;
-            }
-            memories.check_block(block)?;
-            for endpoint in &block.endpoints {
-                channels.bind(self, endpoint)?;
-            }
-            for (name, expr) in &block.next {
-                self.assign(name, expr, true)?;
-            }
-            for (name, expr) in &block.drives {
-                self.assign(name, expr, false)?;
             }
         }
         memories.finish(&mut self.design)?;

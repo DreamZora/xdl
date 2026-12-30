@@ -613,7 +613,7 @@ impl<'a> Parser<'a> {
         let first_after_levels = self.here();
         let memories = if clocked { self.memories()? } else { vec![] };
         let first_binding = self.here();
-        let bindings = self.bindings(clocked)?;
+        let mut bindings = self.bindings(clocked)?;
         let first_statement = self.here();
         let writes = if clocked { self.writes()? } else { vec![] };
         let first_after_writes = self.here();
@@ -622,13 +622,30 @@ impl<'a> Parser<'a> {
             endpoints.push(self.endpoint()?);
         }
         let first_after_endpoints = self.here();
-        let next = if clocked {
-            self.equations("next")?
-        } else {
-            vec![]
-        };
-        let first_drive = self.here();
-        let drives = self.equations("drive")?;
+        let mut next = vec![];
+        let mut drives = vec![];
+        while self.here().text == "drive" || clocked && self.here().text == "next" {
+            let keyword = self.take().text;
+            let target = if keyword == "drive" {
+                &mut drives
+            } else {
+                &mut next
+            };
+            target.push(self.equation(keyword)?);
+
+            // Record a boundary only when another declaration follows.
+            // Never hoist a local across an equation that could read it.
+            if let Some(first) = self.local_binding(0)? {
+                bindings.push(Binding::Equations {
+                    next: next.len(),
+                    drives: drives.len(),
+                });
+                bindings.push(first);
+                while let Some(item) = self.local_binding(0)? {
+                    bindings.push(item);
+                }
+            }
+        }
         let late = self.here();
         // Check scope before suggesting reordering. Moving a state equation
         // ahead of a drive cannot make it legal in a combinational module.
@@ -652,7 +669,6 @@ impl<'a> Parser<'a> {
             "if" | "for" => Some(first_statement),
             "write" => Some(first_after_writes),
             "send" | "accept" if named => Some(first_after_endpoints),
-            "next" if !drives.is_empty() => Some(first_drive),
             _ => None,
         };
         if let Some(first) = boundary {
@@ -685,14 +701,9 @@ impl<'a> Parser<'a> {
         self.binding_list(clocked, 0)
     }
 
-    fn binding_list(&mut self, clocked: bool, _depth: usize) -> Result<Vec<Binding>> {
+    fn binding_list(&mut self, clocked: bool, depth: usize) -> Result<Vec<Binding>> {
         let mut bindings = vec![];
         loop {
-            #[cfg(feature = "static-generate")]
-            if matches!(self.here().text, "for" | "if") {
-                bindings.push(self.generate(_depth)?);
-                continue;
-            }
             #[cfg(feature = "interfaces")]
             if self.eat("connect") {
                 let from = self.interface_end()?;
@@ -701,37 +712,58 @@ impl<'a> Parser<'a> {
                 bindings.push(Binding::Connect(Box::new((from, to))));
                 continue;
             }
-            if !matches!(self.here().text, "let" | "inst" | "port") {
-                break;
-            }
-            let keyword = self.take();
-            let name = self.binding_name(false)?;
-            #[cfg(feature = "static-generate")]
-            let indices = if keyword.text == "port" {
-                if _depth != 0 {
+            if self.here().text == "port" {
+                let keyword = self.take();
+                let name = self.binding_name(false)?;
+                if depth != 0 {
                     return Err(Error::new(
                         keyword.at,
                         "E_SYNTAX",
                         "generate accepts only let, inst, for and if",
                     ));
                 }
-                vec![]
+                // Diagnose malformed port declarations before checking scope.
+                self.need("=")?;
+                if !clocked {
+                    return Err(Error::new(
+                        keyword.at,
+                        "E_RAM",
+                        "expected a sync block for memory access, got port",
+                    ));
+                }
+                bindings.push(Binding::Read(self.read_port(name)?));
+            } else if let Some(item) = self.local_binding(depth)? {
+                bindings.push(item);
             } else {
-                self.indices(0)?.0
-            };
-            let item = self.binding(clocked, keyword, name)?;
-            #[cfg(feature = "static-generate")]
-            let item = if indices.is_empty() {
-                item
-            } else {
-                Binding::Generate(Box::new(super::Generate::Indexed(indices, item)))
-            };
-            bindings.push(item);
+                break;
+            }
         }
         Ok(bindings)
     }
 
-    fn binding(&mut self, clocked: bool, keyword: Token<'_>, name: Name) -> Result<Binding> {
+    fn local_binding(&mut self, _depth: usize) -> Result<Option<Binding>> {
+        #[cfg(feature = "static-generate")]
+        if matches!(self.here().text, "for" | "if") {
+            return self.generate(_depth).map(Some);
+        }
+        if !matches!(self.here().text, "let" | "inst") {
+            return Ok(None);
+        }
+        let keyword = self.take();
+        let name = self.binding_name(false)?;
+        #[cfg(feature = "static-generate")]
+        let indices = self.indices(0)?.0;
+        let item = self.binding(keyword, name)?;
+        #[cfg(feature = "static-generate")]
+        if !indices.is_empty() {
+            return Ok(Some(Binding::Generate(Box::new(super::Generate::Indexed(
+                indices, item,
+            )))));
+        }
+        Ok(Some(item))
+    }
+
+    fn binding(&mut self, keyword: Token<'_>, name: Name) -> Result<Binding> {
         #[cfg(feature = "local-types")]
         if keyword.text == "let" && self.eat(":") {
             let ty = self.ty(false)?;
@@ -741,17 +773,6 @@ impl<'a> Parser<'a> {
         self.need("=")?;
         if keyword.text == "let" {
             Ok(Binding::Let(name, self.expr()?))
-        } else if keyword.text == "port" {
-            // Diagnose malformed declarations (including a local type
-            // annotation on a port) before checking the enclosing scope.
-            if !clocked {
-                return Err(Error::new(
-                    keyword.at,
-                    "E_RAM",
-                    "expected a sync block for memory access, got port",
-                ));
-            }
-            Ok(Binding::Read(self.read_port(name)?))
         } else {
             let mut module = self.name()?;
             if self.eat(".") {
@@ -808,13 +829,17 @@ impl<'a> Parser<'a> {
     fn equations(&mut self, keyword: &str) -> Result<Vec<(Name, Expr)>> {
         let mut assignments = vec![];
         while self.eat(keyword) {
-            let name = self.name()?;
-            #[cfg(feature = "interfaces")]
-            let name = self.field_name(name, matches!(keyword, "drive" | "follow"))?;
-            self.need("=")?;
-            assignments.push((name, self.expr()?));
+            assignments.push(self.equation(keyword)?);
         }
         Ok(assignments)
+    }
+
+    fn equation(&mut self, _keyword: &str) -> Result<(Name, Expr)> {
+        let name = self.name()?;
+        #[cfg(feature = "interfaces")]
+        let name = self.field_name(name, matches!(_keyword, "drive" | "follow"))?;
+        self.need("=")?;
+        Ok((name, self.expr()?))
     }
 
     fn expr(&mut self) -> Result<Expr> {

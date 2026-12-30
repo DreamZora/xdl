@@ -194,6 +194,13 @@ pub enum Binding {
     #[cfg(feature = "interfaces")]
     Connect(Box<(InterfaceEnd, InterfaceEnd)>),
     Read(ReadPort),
+    /// A local group following a run of next/drive equations. The counts
+    /// are exclusive ends in Block.next and Block.drives. Static expansion
+    /// may change the number of bindings but never these two ranges.
+    Equations {
+        next: usize,
+        drives: usize,
+    },
     #[cfg(feature = "static-generate")]
     Generate(Box<Generate>),
 }
