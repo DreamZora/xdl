@@ -200,7 +200,7 @@ impl<'a> EventInterpreter<'a> {
     /// The engine bound to this run, independent of other modes on the plan.
     pub fn engine(&self) -> &'static str {
         #[cfg(feature = "llvm-orc")]
-        if self.circuit.native_events.is_some() {
+        if self.circuit.native.is_some() {
             return "orc";
         }
         "interpreter"

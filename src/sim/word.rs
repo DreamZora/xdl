@@ -18,6 +18,7 @@ impl Bank {
             .iter()
             .map(|n| n.ty.width())
             .chain(design.signals.iter().map(|s| s.ty.width()))
+            .chain(design.memories.iter().map(|m| m.width))
             .max()
             .unwrap_or(1);
         match width {

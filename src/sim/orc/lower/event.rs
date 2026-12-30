@@ -100,6 +100,24 @@ pub(in crate::sim::orc) fn lower(c: &Circuit<'_>) -> String {
         values[i] = v;
         unknown[i] = x;
     }
+    let export = exports(c);
+    for (slot, needed) in export.into_iter().take(p.code.len()).enumerate() {
+        if needed {
+            for (plane, row) in [("values", &values), ("unknown", &unknown)] {
+                let ptr = b.plane_slot(plane, slot, bits);
+                let word = b.cast(&row[slot], bits);
+                use std::fmt::Write;
+                writeln!(b.ir, "  store {word}, ptr {ptr}, align 8").unwrap();
+            }
+        }
+    }
+    b.ir.push_str("  ret void\n}\n");
+    b.ir
+}
+
+// Only sampled operands and observations cross back to the scheduler.
+pub(in crate::sim::orc) fn exports(c: &Circuit<'_>) -> Vec<bool> {
+    let p = &c.program;
     let mut export = vec![false; p.slots];
     for &(_, slot) in &c.outputs {
         export[slot] = true;
@@ -123,16 +141,5 @@ pub(in crate::sim::orc) fn lower(c: &Circuit<'_>) -> String {
             }
         }
     }
-    for (slot, needed) in export.into_iter().take(p.code.len()).enumerate() {
-        if needed {
-            for (plane, row) in [("values", &values), ("unknown", &unknown)] {
-                let ptr = b.plane_slot(plane, slot, bits);
-                let word = b.cast(&row[slot], bits);
-                use std::fmt::Write;
-                writeln!(b.ir, "  store {word}, ptr {ptr}, align 8").unwrap();
-            }
-        }
-    }
-    b.ir.push_str("  ret void\n}\n");
-    b.ir
+    export
 }

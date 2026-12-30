@@ -11,7 +11,7 @@ impl Build {
     /// Prepare one immutable model. Interpreter instances created from it each
     /// own a fresh register bank, even across a cache hit on the entire project.
     pub fn simulation_design(&self) -> Result<Design> {
-        self.expand(&self.top, |_, _| {})
+        self.expand(&self.top)
     }
 
     /// Reuse the root's immutable model and compiled instructions across runs.
@@ -54,39 +54,14 @@ impl Build {
     fn expanded_plan(&self, symbol: &str, paths: &[String]) -> Result<SimulationPlan> {
         // Top and child exports can share a definition but have different
         // symbols in expansion diagnostics. Only cache successful expansions.
-        // Only an original definition can identify the source of an inlined
-        // node. Keep the first ORC limitation separate from expansion errors
-        // so interpreters can still run the same model.
-        #[cfg(feature = "llvm-orc")]
-        let mut unsupported = None;
-        #[cfg(feature = "llvm-orc")]
-        let inspect = |child: &Design, path: &str| {
-            if unsupported.is_none() {
-                if let Err(e) = super::orc::check_width(child) {
-                    let root = &self.definitions[symbol].design.module;
-                    let instance = format!("{root}.{}", path.trim_end_matches('.'));
-                    unsupported = Some(e.in_instance(&instance, &child.parameters));
-                }
-            }
-        };
-        #[cfg(not(feature = "llvm-orc"))]
-        let inspect = |_: &Design, _: &str| {};
-        let mut design = self.expand(symbol, inspect)?;
+        let mut design = self.expand(symbol)?;
         if !paths.is_empty() {
             add_probes(&mut design, paths)?;
         }
-        let plan = SimulationPlan::new(design);
-        #[cfg(feature = "llvm-orc")]
-        if let Some(error) = unsupported {
-            plan.native_events
-                .set(Err(error.clone()))
-                .expect("new simulation plan");
-            plan.native.set(Err(error)).expect("new simulation plan");
-        }
-        Ok(plan)
+        Ok(SimulationPlan::new(design))
     }
 
-    fn expand(&self, symbol: &str, mut inspect: impl FnMut(&Design, &str)) -> Result<Design> {
+    fn expand(&self, symbol: &str) -> Result<Design> {
         let top = &self.definitions[symbol].design;
         if top.instances.is_empty() {
             return Ok(top.clone());
@@ -124,7 +99,6 @@ impl Build {
                 frame.emit(&mut model.nodes, call.node_start);
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
-                inspect(child, &path);
                 let layout = &layouts[call.definition.as_str()];
                 let next = Frame::new(child, path, Some((call, frame)), layout);
                 stack.push(next);

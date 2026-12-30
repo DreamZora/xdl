@@ -6,11 +6,12 @@ use std::ops::{BitAnd, BitOr, BitXor, Shl};
 
 impl Circuit<'_> {
     pub(super) fn settle_tracked(&mut self) {
-        #[cfg(feature = "llvm-orc")]
-        if let Some(kernel) = self.native_events {
-            return kernel.settle(&mut self.bank);
-        }
         self.settle();
+        #[cfg(feature = "llvm-orc")]
+        if self.native.is_some() {
+            // A compiled settle already computed both planes.
+            return;
+        }
         with_bank!(&mut self.bank, state => state.track(&self.program.code));
     }
 }

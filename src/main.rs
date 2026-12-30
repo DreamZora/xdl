@@ -70,8 +70,8 @@ Legal parameters outside @verified coverage produce N_UNVERIFIED_PARAMS on succe
 Notices go to stderr, or to a nonempty notices array in either session protocol.
 --timing adds explicit constraints to any mode. --emit timing prints L0 clock checks as JSON.
 For simulation, use - for stdin. Each JSON line has inputs and optional expect.
-The default engine is interpreter. orc requires an llvm-orc build and values up to
-128 bits. Use --events for multiple clocks, asynchronous resets and partial unknowns.
+The default engine is interpreter. orc requires an llvm-orc build.
+Use --events for multiple clocks, asynchronous resets and partial unknowns.
 --batch-size N groups up to N results per write (default 1). A full buffer,
 EOF or a failing input flushes earlier results. Use 1 for request/reply.
 --sim assumes one active edge and allows before. --events requires all clock levels

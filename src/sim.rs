@@ -125,7 +125,7 @@ struct Circuit<'a> {
     bank: Bank,
     track_bits: bool,
     #[cfg(feature = "llvm-orc")]
-    native_events: Option<&'a orc::EventKernel>,
+    native: Option<orc::Settle<'a>>,
     #[cfg(feature = "profile-replay")]
     profile: ReplayProfile,
 }
@@ -273,7 +273,7 @@ impl<'a> Interpreter<'a> {
     fn advance<T>(
         &mut self,
         inputs: &Values,
-        mut capture: impl FnMut(&Circuit<'a>, bool) -> T,
+        capture: impl FnMut(&Circuit<'a>, bool) -> T,
     ) -> Result<(Option<T>, T)> {
         #[cfg(feature = "profile-replay")]
         let start = std::time::Instant::now();
@@ -292,10 +292,24 @@ impl<'a> Interpreter<'a> {
             circuit.profile.drive += checked.elapsed();
             circuit.profile.validate += checked - start;
         }
+        let reset = circuit.design.domains.values().next().is_some_and(|d| {
+            let pin = d.reset.as_ref().expect("validated synchronous reset");
+            inputs[pin].is_one() == d.active_high
+        });
+        self.advance_driven(reuse, reset, capture)
+    }
+
+    // Both the interpreter and the compiled multiword graph use the same
+    // clock, control validation and atomic commit after installing inputs.
+    fn advance_driven<T>(
+        &mut self,
+        reuse: bool,
+        reset: bool,
+        mut capture: impl FnMut(&Circuit<'a>, bool) -> T,
+    ) -> Result<(Option<T>, T)> {
+        let circuit = &mut self.circuit;
         let mut before = None;
         if let Some(d) = circuit.design.domains.values().next() {
-            let pin = d.reset.as_ref().expect("validated synchronous reset");
-            let reset = inputs[pin].is_one() == d.active_high;
             if self.initialized {
                 if !reuse {
                     circuit.settle_implicit()?;
@@ -426,7 +440,7 @@ impl<'a> Circuit<'a> {
             bank,
             track_bits,
             #[cfg(feature = "llvm-orc")]
-            native_events: None,
+            native: None,
             #[cfg(feature = "profile-replay")]
             profile: ReplayProfile::default(),
         })
@@ -491,6 +505,10 @@ impl<'a> Circuit<'a> {
     }
 
     fn settle(&mut self) {
+        #[cfg(feature = "llvm-orc")]
+        if let Some(kernel) = &mut self.native {
+            return kernel.settle(&mut self.bank);
+        }
         #[cfg(feature = "profile-replay")]
         let start = std::time::Instant::now();
         with_bank!(&mut self.bank, state => state.settle(&self.program.code));

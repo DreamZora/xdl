@@ -1,20 +1,30 @@
 //! Native implicit-edge batches and explicit event graphs. A plan owns the code,
 //! each runner owns its registers and memories, and prepared data borrows the plan.
 mod event;
-pub(super) use event::EventKernel;
+pub(super) use event::{EventKernel, Settle};
 mod lower;
 mod native;
+mod wide;
 
 use super::{first_reset, storage, validate_ports, Role, Sample, Signal, SimulationPlan, Values};
+use super::{Bank, Interpreter};
 use crate::{Error, Result};
+use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive};
+use std::sync::Arc;
 use std::time::Instant;
 
 #[derive(Debug)]
 pub(super) struct Compiled {
     kernel: native::Kernel,
     lower_ns: u64,
-    layout: lower::Layout,
+    layout: Layout,
+}
+
+#[derive(Debug)]
+enum Layout {
+    Batch(lower::Layout),
+    Wide(wide::Layout),
 }
 
 /// Timings of the original compilation, unchanged on a plan hit.
@@ -26,38 +36,25 @@ pub struct OrcTimings {
     pub compile_ns: u64,
 }
 
-pub(super) fn check_width(design: &crate::ir::Design) -> Result<()> {
-    let types = design
-        .signals
-        .iter()
-        .map(|s| (s.at, s.ty.width()))
-        .chain(design.nodes.iter().map(|n| (n.at, n.ty.width())))
-        .chain(design.memories.iter().map(|m| (m.width_at, m.width)));
-    for (at, width) in types {
-        if width > 128 {
-            let mut error = Error::new(
-                at,
-                "E_TARGET",
-                format!("LLVM ORC supports values up to 128 bits, got {width} bits"),
-            );
-            error.source = Some(design.source.clone());
-            return Err(error);
-        }
-    }
-    Ok(())
-}
-
 impl SimulationPlan {
     pub fn has_orc(&self) -> bool {
         matches!(self.native.get(), Some(Ok(_)))
     }
 
     fn compile_orc(&self) -> Result<Compiled> {
-        check_width(self.design())?;
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
         let sim = super::Interpreter::create(self.design(), Some(&self.steps), "ORC")?;
         let start = Instant::now();
-        let (ir, layout) = lower::lower(&sim);
+        let (ir, layout) = match sim.circuit.bank {
+            Bank::Big(_) => {
+                let (ir, layout) = wide::lower(&sim.circuit, false)?;
+                (ir, Layout::Wide(layout))
+            }
+            _ => {
+                let (ir, layout) = lower::lower(&sim);
+                (ir, Layout::Batch(layout))
+            }
+        };
         let lower_ns = start.elapsed().as_nanos() as u64;
         let kernel = native::compile(&ir)
             .map_err(|message| Error::new(self.design().at, "E_ORC", message))?;
@@ -78,30 +75,64 @@ impl SimulationPlan {
         let inputs = storage(self.design(), false)
             .take_while(|s| matches!(s.role, Role::Input))
             .collect();
-        let outputs = self
+        let outputs: Vec<_> = self
             .design()
             .signals
             .iter()
             .filter(|s| matches!(s.role, Role::Output { .. }))
             .collect();
+        let runner = match &compiled.layout {
+            Layout::Batch(layout) => Runner::Batch(layout.initial(self.design())),
+            Layout::Wide(layout) => {
+                let mut sim = Box::new(Interpreter::create(
+                    self.design(),
+                    Some(&self.steps),
+                    "ORC",
+                )?);
+                sim.circuit.native =
+                    Some(Settle::Wide(layout.bind(&compiled.kernel, &sim.circuit)));
+                Runner::Wide(sim)
+            }
+        };
+        let wide_outputs = outputs.iter().any(|s| s.ty.width() > 128).then(|| {
+            outputs
+                .iter()
+                .map(|s| s.ty.width().div_ceil(128))
+                .collect::<Arc<[usize]>>()
+        });
         Ok(Orc {
             plan: self,
             compiled,
             inputs,
             outputs,
-            state: compiled.layout.initial(self.design()),
+            runner,
+            wide_outputs,
             initialized: false,
         })
     }
 }
 
-#[derive(Debug)]
+enum Runner<'a> {
+    Batch(Vec<u128>),
+    Wide(Box<Interpreter<'a>>),
+}
+
+impl std::fmt::Debug for Orc<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Orc")
+            .field("compiled", self.compiled)
+            .field("initialized", &self.initialized)
+            .finish_non_exhaustive()
+    }
+}
+
 pub struct Orc<'a> {
     plan: &'a SimulationPlan,
     compiled: &'a Compiled,
     inputs: Vec<&'a Signal>,
     outputs: Vec<&'a Signal>,
-    state: Vec<u128>,
+    runner: Runner<'a>,
+    wide_outputs: Option<Arc<[usize]>>,
     initialized: bool,
 }
 
@@ -124,11 +155,15 @@ impl OrcInputs<'_> {
 }
 
 /// Each sample occupies two contiguous rows in output declaration order.
+/// A port occupies ceil(width/128) low-first chunks. For designs with only
+/// narrow outputs this remains one entry per port. Use copy_outputs to
+/// decode a full row without inspecting the packing.
 #[derive(Debug)]
 pub struct OrcTrace {
     data: Vec<u128>,
     rows: usize,
     width: usize,
+    wide_outputs: Option<Arc<[usize]>>,
     clocked: bool,
     initial: bool,
 }
@@ -148,13 +183,62 @@ impl OrcTrace {
         assert!(index < self.rows);
         self.row(2 * index + 1)
     }
+    /// Decode a row from before/after into one integer per output pin.
+    pub fn copy_outputs(&self, mut row: &[u128], out: &mut [BigUint]) {
+        assert_eq!(row.len(), self.width);
+        if let Some(widths) = &self.wide_outputs {
+            assert_eq!(widths.len(), out.len());
+            for (&size, value) in widths.iter().zip(out) {
+                unpack(value, row.split_off(..size).unwrap());
+            }
+        } else {
+            assert_eq!(out.len(), row.len());
+            for (value, &v) in out.iter_mut().zip(row) {
+                value.assign_from_slice(&[
+                    v as u32,
+                    (v >> 32) as u32,
+                    (v >> 64) as u32,
+                    (v >> 96) as u32,
+                ]);
+            }
+        }
+    }
+
     fn row(&self, index: usize) -> &[u128] {
         let start = index * self.width;
         &self.data[start..start + self.width]
     }
 }
 
+// LLVM ORC targets little-endian x86-64. The JIT limb and packed trace
+// formats both order words least significant first.
+fn assign_digits(value: &mut BigUint, words: &[u64]) {
+    // SAFETY: u64s are aligned for u32, all bits initialized, no padding.
+    let digits = unsafe { std::slice::from_raw_parts(words.as_ptr().cast(), words.len() * 2) };
+    value.assign_from_slice(digits);
+}
+
+fn unpack(value: &mut BigUint, row: &[u128]) {
+    // SAFETY: same alignment and layout guarantees as assign_digits.
+    let words = unsafe { std::slice::from_raw_parts(row.as_ptr().cast(), row.len() * 2) };
+    assign_digits(value, words);
+}
+
+fn chunks(value: &BigUint, width: usize) -> impl Iterator<Item = u128> + '_ {
+    let mut digits = value.iter_u64_digits();
+    (0..width.div_ceil(128)).map(move |_| {
+        let lo = digits.next().unwrap_or(0);
+        let hi = digits.next().unwrap_or(0);
+        u128::from(lo) | (u128::from(hi) << 64)
+    })
+}
+
 impl<'a> Orc<'a> {
+    /// Complete in-memory object submitted to the native linker, in bytes.
+    pub fn object_bytes(&self) -> usize {
+        self.compiled.kernel.object_bytes
+    }
+
     pub fn timings(&self) -> OrcTimings {
         let kernel = &self.compiled.kernel;
         OrcTimings {
@@ -216,11 +300,20 @@ impl<'a> Orc<'a> {
                 }
             }
         }
-        batch.data.extend(
-            self.inputs
-                .iter()
-                .map(|s| inputs[&s.name].to_u128().expect("validated width")),
-        );
+        match self.runner {
+            Runner::Batch(_) => batch.data.extend(
+                self.inputs
+                    .iter()
+                    .map(|s| inputs[&s.name].to_u128().expect("validated scalar graph")),
+            ),
+            Runner::Wide(_) => {
+                for signal in &self.inputs {
+                    batch
+                        .data
+                        .extend(chunks(&inputs[&signal.name], signal.ty.width()));
+                }
+            }
+        }
         batch.rows += 1;
         Ok(())
     }
@@ -269,7 +362,10 @@ impl<'a> Orc<'a> {
             }
         }
         let too_large = || Error::new(self.plan.design().at, "E_VECTOR", "ORC trace too large");
-        let width = self.outputs.len();
+        let width = self
+            .wide_outputs
+            .as_ref()
+            .map_or(self.outputs.len(), |sizes| sizes.iter().sum());
         let size = batch
             .rows
             .checked_mul(2)
@@ -279,29 +375,36 @@ impl<'a> Orc<'a> {
         data.try_reserve_exact(size).map_err(|_| too_large())?;
         data.resize(size, 0);
         let initial = self.initialized;
-        // SAFETY: the borrowed plan owns this kernel and fixes all three strides.
-        // Only push constructs input rows, including for zero input ports. The
-        // two output rows per sample and layout-sized state are disjoint owned
-        // slices. Zero-width buffers are never accessed by the generated IR.
-        unsafe {
-            self.compiled.kernel.run(
-                batch.data.as_ptr(),
-                data.as_mut_ptr(),
-                self.state.as_mut_ptr(),
-                batch.rows as u64,
-                u64::from(initial),
-            );
-        }
-        self.initialized = domain.is_some();
-        let failure =
-            self.compiled
-                .layout
-                .error(&mut self.state, self.plan.design(), &self.outputs);
+        let failure = match (&mut self.runner, &self.compiled.layout) {
+            (Runner::Batch(state), Layout::Batch(layout)) => {
+                // SAFETY: the borrowed plan owns this kernel and fixes all three strides.
+                // push constructs the input rows. State and output storage are disjoint;
+                // zero-width buffers are never accessed by the generated IR.
+                unsafe {
+                    self.compiled.kernel.run(
+                        batch.data.as_ptr(),
+                        data.as_mut_ptr(),
+                        state.as_mut_ptr(),
+                        batch.rows as u64,
+                        u64::from(initial),
+                    );
+                }
+                self.initialized = domain.is_some();
+                layout.error(state, self.plan.design(), &self.outputs)
+            }
+            (Runner::Wide(sim), Layout::Wide(_)) => {
+                let failure = wide::replay(sim, batch, &mut data, width);
+                self.initialized = sim.initialized;
+                failure
+            }
+            _ => unreachable!("runner belongs to this compiled layout"),
+        };
         let rows = failure.as_ref().map_or(batch.rows, |(row, _)| *row);
         Ok((
             OrcTrace {
                 data,
                 width,
+                wide_outputs: self.wide_outputs.clone(),
                 rows,
                 clocked: self.initialized,
                 initial,
@@ -314,9 +417,11 @@ impl<'a> Orc<'a> {
         let batch = self.prepare([inputs])?;
         let trace = self.replay(&batch)?;
         let pins = |row: &[u128]| {
+            let mut values = vec![BigUint::ZERO; self.outputs.len()];
+            trace.copy_outputs(row, &mut values);
             self.outputs()
-                .zip(row)
-                .map(|(s, v)| (s.name.clone(), (*v).into()))
+                .zip(values)
+                .map(|(s, v)| (s.name.clone(), v))
                 .collect()
         };
         Ok(Sample {

@@ -27,8 +27,12 @@ pub(super) fn run<const STRUCTURED: bool>(
         .signals
         .iter()
         .filter(|s| matches!(s.role, Role::Input))
-        .count()
-        + 2 * outputs.ports.len();
+        .map(|s| s.ty.width().div_ceil(128))
+        .sum::<usize>()
+        + 2 * sim
+            .outputs()
+            .map(|s| s.ty.width().div_ceil(128))
+            .sum::<usize>();
     let limit = if interactive {
         1
     } else {
@@ -62,10 +66,10 @@ pub(super) fn run<const STRUCTURED: bool>(
             for (i, row) in rows.drain(..trace.len()).enumerate() {
                 count += 1;
                 let old = trace.before(i).map(|v| {
-                    convert(v, &mut before);
+                    trace.copy_outputs(v, &mut before);
                     before.as_slice()
                 });
-                convert(trace.after(i), &mut after);
+                trace.copy_outputs(trace.after(i), &mut after);
                 let compared = row
                     .report::<STRUCTURED>(design, count, &outputs, old, &after, &mut encoded)
                     .map_err(|e| stream.fail(count, e, out))?;
@@ -84,16 +88,4 @@ pub(super) fn run<const STRUCTURED: bool>(
         }
     }
     stream.finish(count, checked, "orc", out)
-}
-
-fn convert(input: &[u128], output: &mut [BigUint]) {
-    for (dst, &v) in output.iter_mut().zip(input) {
-        // Reuse the destination digits across observations.
-        dst.assign_from_slice(&[
-            v as u32,
-            (v >> 32) as u32,
-            (v >> 64) as u32,
-            (v >> 96) as u32,
-        ]);
-    }
 }
