@@ -23,3 +23,19 @@ python3 -B -m experiments.stage159 "$jit" --static-orc --prior "$prior"
 [隔离回放](__main__.py)只挂载待测程序、只读工作副本和普通版所需的系统运行库。程序在没有仓库和 Python 的环境中直接执行 `assist` 和 `--session-v1`。先由 CLI 保存快照，V1 连续处理七条请求，再把 V1 的快照交给新进程复核全部测试。用另一程序的令牌时，先拒绝，换回正确令牌后成功。失败项有意注入，V1 进程最终退出 1。任何偏离独立判据的回复都会使宿主检查失败。
 
 [调用方法及结果](../../docs/stage-159.md) · [计时方法](perf/README.md)
+
+## 从系统调用核对读取次数
+
+Linux 宿主可另用 strace。三次相同查询中，计划的三项测试各自使用 `public.jsonl`。应看到程序自身只被打开 1 次，而 `public.jsonl` 打开 3 次：每次请求都验证当前字节，但每条请求内不重复打开。
+
+```sh
+x="$PWD/target/release/xdl"
+w=$(mktemp -d)
+(
+    cd experiments/stage156hold/hub || exit 1
+    q='{"version":1,"top":"hub.xdl","libs":["frame.xdl","unframe.xdl","bypass.xdl"],"review":{"plan":"review.json"}}'
+    printf '%s\n' "$q" "$q" "$q" | strace -qq -e trace=openat -o "$w/log" "$x" --session-v1 > "$w/replies"
+)
+grep -Fc "$x" "$w/log"
+grep -Fc public.jsonl "$w/log"
+```
