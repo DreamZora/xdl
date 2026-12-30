@@ -3,8 +3,8 @@
 从仓库根运行，`x` 和 `jit` 是 `4a0af7b5` 普通及静态 ORC 的解包程序：
 
 ```sh
-python3 -B -m experiments.stage164.accept "$x"
-python3 -B -m experiments.stage164.accept "$jit" --static-orc
+python3 -B -m experiments.stage164.accept "$x" --baseline
+python3 -B -m experiments.stage164.accept "$jit" --static-orc --baseline
 ```
 
 宿主需要 Linux x86-64、Python 3.11+ 和 bubblewrap。沿用[只读隔离](../../iteration/standalone.py)，只挂载程序、试验输入和普通程序需用的系统运行库；不挂载仓库、Python 和外部工具。两个程序均用默认解释器。宿主只把输入值交给独立启动的 `xdl`，逐拍比较沿前、沿后引脚与原始预期，再与审阅结果核对。
@@ -12,3 +12,19 @@ python3 -B -m experiments.stage164.accept "$jit" --static-orc
 - 修复：[原工程](../README.md)不清空。只改停采时的行为，会在同时清空和接收时错误输出 5。错标为只检查 `ready` 后，旧审阅只在全量发现。默认 4 位先通过的低四位掩码，改到 9 位则应把 257 完整存回，不能变成 1。
 - 重构：在正确版本中用 `take | flush` 统一控制更新，仍按清空优先。换成下降沿不是等价重构。[事件表](edges.jsonl)第二次输入是复位时的上升沿，此时原设计清零，下降沿版仍为未知。第 5、6 次输入符合停采清空条件但无上升沿；第 7 次才真正采到清空。
 - 功能变更：[转发器](../../stage156hold/hub/task.md)同时改写两个格式端。将 B 路尾标改接标志不改变六拍公开输出，原来源合同未覆盖这个位置。[独立模型](../../stage156hold/oracle.py)另测 257 拍，在第 10 拍沿后看到错误的 83，期望 82。
+
+## 在合并程序上核对
+
+不加 `--baseline` 会先跑上述独立对照，再以同一个程序核对下列操作。以下 `x` 和 `jit` 为合入相应功能后的两份优化构建：
+
+```sh
+python3 -B -m experiments.stage164.accept "$x"
+python3 -B -m experiments.stage164.accept "$jit" --static-orc
+```
+
+每次取一份快照，使用同一草稿先筛选再加 `--full`，逐项核对已执行的结果、未覆盖项和总体退出码。另查：
+
+1. 将同时清空的输入故意标为与 `value` 无关，不能因此跳过。只有与已选项完全相同的短前缀可以暂缓。用 `trace --mismatch` 读取精简报告，核对真实控制选择。
+2. 隐式沿中只在复位期间满足的输入条件不能算有效采样。显式事件区分保持电平、反向沿和有效采样沿。
+3. 在接线合同中补全 `hub.tx_b.tail`，确认未覆盖警告转为实际来源拒绝，正确改接可通过。
+4. `mutants` 以正确稿注入接受优先的错误。先将同时清空放在探针中，再移入正式测试。核对漏检、旧快照拒绝、重新审阅和同名测试替换后的证据失效。
