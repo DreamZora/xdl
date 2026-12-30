@@ -1,0 +1,117 @@
+{
+  "arbitrate": {
+    "chip": {
+      "at_reset": 4,
+      "bits": {
+        "bank_0_0": 12320,
+        "bank_0_1": 12320
+      },
+      "duplicate_event": 6,
+      "observations": 3369,
+      "writes": {
+        "bank_0_0": 1154,
+        "bank_0_1": 1154
+      }
+    },
+    "clock_MHz": 189.825,
+    "counts": {
+      "batches": 1156,
+      "bytes": 1540,
+      "collision": 56,
+      "cycles": 1685,
+      "empty_mask": 128,
+      "hold_0": 785,
+      "hold_1": 785,
+      "read_old": 257,
+      "reads": 1794,
+      "retries": 529,
+      "split_word": 0,
+      "two_writes": 0,
+      "writes_0": 577,
+      "writes_1": 577
+    },
+    "critical_ns": {
+      "input": 9.609,
+      "internal": 5.268,
+      "output": 8.267
+    },
+    "mapped": {
+      "SB_DFF": 26,
+      "SB_DFFE": 38,
+      "SB_DFFESR": 1,
+      "SB_DFFSR": 2,
+      "SB_LUT4": 109,
+      "SB_RAM40_4K": 2
+    },
+    "routed": {
+      "ICESTORM_LC": 146,
+      "ICESTORM_RAM": 2,
+      "SB_GB": 3,
+      "SB_IO": 95
+    },
+    "sites": {
+      "bank_0_0": "X8/Y11/ram",
+      "bank_0_1": "X8/Y9/ram"
+    }
+  },
+  "parallel": {
+    "chip": {
+      "at_reset": 8,
+      "bits": {
+        "bank_0_0": 6160,
+        "bank_0_1": 6160,
+        "bank_1_0": 6160,
+        "bank_1_1": 6160
+      },
+      "duplicate_event": 6,
+      "observations": 2535,
+      "writes": {
+        "bank_0_0": 577,
+        "bank_0_1": 577,
+        "bank_1_0": 577,
+        "bank_1_1": 577
+      }
+    },
+    "clock_MHz": 112.752,
+    "counts": {
+      "batches": 1156,
+      "bytes": 1540,
+      "collision": 56,
+      "cycles": 1268,
+      "empty_mask": 128,
+      "hold_0": 368,
+      "hold_1": 368,
+      "read_old": 514,
+      "reads": 1794,
+      "retries": 112,
+      "split_word": 272,
+      "two_writes": 473,
+      "writes_0": 577,
+      "writes_1": 577
+    },
+    "critical_ns": {
+      "input": 15.427,
+      "internal": 8.869,
+      "output": 9.503
+    },
+    "mapped": {
+      "SB_DFF": 562,
+      "SB_DFFE": 78,
+      "SB_DFFSR": 4,
+      "SB_LUT4": 2415,
+      "SB_RAM40_4K": 4
+    },
+    "routed": {
+      "ICESTORM_LC": 2535,
+      "ICESTORM_RAM": 4,
+      "SB_GB": 3,
+      "SB_IO": 95
+    },
+    "sites": {
+      "bank_0_0": "X8/Y9/ram",
+      "bank_0_1": "X8/Y7/ram",
+      "bank_1_0": "X8/Y3/ram",
+      "bank_1_1": "X8/Y1/ram"
+    }
+  }
+}
