@@ -1,15 +1,17 @@
 """Compare unsigned vs. signed calibrations and verify independently repaired windows."""
 import argparse
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage78lang import require
 from experiments.stage92.mask.clients import edit
 from experiments.stage96.runner import EMIT, equal
 from experiments.stage107.__main__ import expected, write_rows
+from experiments.stage125hold.__main__ import changes
 from experiments.stage140mathhold.__main__ import hardware, session
+from experiments.stage141events.__main__ import sandbox
 from .oracle import METERS, WINDOWS, meters, window
 
 HERE = Path(__file__).resolve().parent
@@ -56,18 +58,51 @@ def compare(run, work, top, configs, oracle, engine, exports):
     return measurements, reqs[0], replies[0]
 
 
-def faults(source):
-    return {
+def faults(source, arm):
+    cases = {
         "lost_sign": (edit(source, "out pressure: sint[S]", "out pressure: uint[S]"), "E_TYPE"),
         "short": (edit(source, "out flow_low: uint[W]", "out flow_low: uint[W - 1]"), "E_TYPE"),
         "inverted": (edit(source, "bit_at(active, i)", "!bit_at(active, i)"), "E_MISMATCH"),
     }
 
+    if arm == "generic":
+        cases.update({
+            "ambiguous": (edit(source, "d.reading, d.factor", "d.reading, 1"), "E_PARAM"),
+            "mixed": (edit(source, "d.reading, d.factor", "d.reading, as_sint(d.factor)"), "E_TYPE"),
+            "map_width": (edit(source, "Flow[N]: uint[P]", "Flow[N]: uint[P - 1]"), "E_TYPE"),
+            "reduce_width": (edit(source, "sum_u[N], add", "sum_u[N], product"), "E_TYPE"),
+        })
+    return cases
+
+
+def disambiguate(run, work, req, good, source):
+    label = "product(d.reading, d.factor)"
+    explicit = edit(source, label, "product[A = uint[W], B = uint[G]](d.reading, d.factor)")
+    fixed = edit(source, label, "product[B = uint[G]](d.reading, 1)")
+    # Gain one on each unsigned lane leaves its raw reading intact. The signed
+    # path must still use the live input, including gains with their sign set.
+    rows = meters()[2]
+    for row in rows:
+        pins = row["inputs"]
+        samples = [(pins["raw"] >> (5*i)) & 31 for i in range(3)]
+        amount = sum(x for i, x in enumerate(samples) if (pins["active"] >> i) & 1)
+        row["expect"].update(flow=int.from_bytes(bytes(samples), "little"),
+                             total=amount, flow_low=amount % 32)
+    write_rows(work, rows, "unity.jsonl")
+    request = dict(req, overlays={"/case/calibrate.xdl": explicit})
+    repair = dict(req, overlays={"/case/calibrate.xdl": fixed}, sim="unity.jsonl")
+    every, partial, restored = session(run, [request, repair, req])
+    require(every["ok"] and every["trace"] == good["trace"], "explicit specialization")
+    ref = expected(rows)
+    ref[-1]["engine"] = req["engine"]
+    require(partial["ok"] and partial["trace"] == ref, "partial specialization")
+    same(good, restored)
+
 
 def rejected(run, req, good, changes):
     result = {}
     for name, (text, code) in changes.items():
-        bad = dict(req, overlays={f"/project/{req['top']}": text})
+        bad = dict(req, overlays={f"/case/{req['top']}": text})
         first, wrong, restored = session(run, [req, bad, req], 1)
         cold, = session(run, [bad], 1)
         same(first, good)
@@ -79,6 +114,12 @@ def rejected(run, req, good, changes):
         equal(at["file"], req["top"], name)
         token = text.splitlines()[at["line"]-1][at["column"]-1:at["end_column"]-1]
         result[name] = dict(code=code, at=at, token=token)
+        location = {"ambiguous": "product", "mixed": "product",
+                    "map_width": "flow_product", "reduce_width": "product"}
+        if name in location:
+            equal(token, location[name], name)
+        if name == "ambiguous":
+            require("product.B" in diag["message"], diag)
         if code == "E_MISMATCH":
             event = diag["event"]
             witness = {k: event[k] for k in ("index", "phase", "signal", "expected", "actual")}
@@ -89,13 +130,44 @@ def rejected(run, req, good, changes):
     return result
 
 
-def check(work, exe, arm, static, exports):
-    run = isolated_run(work, exe, runtime=() if static else RUNTIME)
-    engine = "orc" if static else "interpreter"
+def answer(work, run, arm, engine, exports, starter, public_request):
+    folder = HERE / "answers" / arm
+    elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
+    require(0 < elapsed <= 900_000_000_000, elapsed)
+    source = (folder / "window.xdl").read_text()
+    equal(source.partition("{")[0], starter.partition("{")[0], "port signature")
+    for spelling in ("type(int)", "array_map(", "array_reduce("):
+        equal(source.count(spelling), starter.count(spelling), spelling)
+    saved = [json.loads(row) for row in (folder / "public.log").read_text().splitlines()]
+    equal(saved, expected(window(public=True)[2]), "saved draft")
+    changed = dict(public_request, overlays={"/case/window.xdl": source})
+    before, after = session(run, [public_request, changed], 1)
+    equal(before["diagnostic"]["code"], "E_MISMATCH", "old behavior")
+    public_trace = expected(window(public=True)[2])
+    public_trace[-1]["engine"] = engine
+    equal(after["trace"], public_trace, "published answer")
+    (work / "window.xdl").write_text(source)
+    reports, req, good = compare(run, work, "window", WINDOWS, window, engine, exports)
+    unsigned = edit(source, "out total_s: sint[S]", "out total_s: uint[S]")
+    fault = rejected(run, req, good, {"wrong_sign": (unsigned, "E_TYPE")})
+    return dict(elapsed_ns=elapsed, measurements=reports, faults=fault,
+                changes=changes(HERE / "edit" / arm, folder))
+
+
+def check(work, exe, arm, engine, exports, baseline):
+    cmd = sandbox(exe, work)
+
+    def run(*args, data, status):
+        proc = subprocess.run([*cmd, *args], input=data, capture_output=True, timeout=90)
+        require(proc.returncode == status and not proc.stderr, (proc.returncode, proc.stderr[:500]))
+        return proc.stdout
+
     source = (HERE / arm / "calibrate.xdl").read_text()
     (work / "calibrate.xdl").write_text(source)
     versions, req, first = compare(run, work, "calibrate", METERS, meters, engine, exports)
-    errors = rejected(run, req, first, faults(source))
+    errors = rejected(run, req, first, faults(source, arm))
+    if arm == "generic":
+        disambiguate(run, work, req, first, source)
     starter = (HERE / "edit" / arm / "window.xdl").read_text()
     (work / "window.xdl").write_text(starter)
     original, _, _ = compare(run, work, "window", WINDOWS,
@@ -107,19 +179,22 @@ def check(work, exe, arm, static, exports):
     event = diag["event"]
     equal((diag["code"], event["index"], event["signal"], event["expected"], event["actual"]),
           ("E_MISMATCH", 2, "pair_u", 16, 2), "public starter")
-    return dict(meters=versions, errors=errors, starter=original)
+    result = dict(meters=versions, errors=errors, starter=original)
+    if not baseline:
+        result["answer"] = answer(work, run, arm, engine, exports, starter, req)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--baseline", action="store_true")
-    parser.add_argument("--static-orc", action="store_true")
+    parser.add_argument("--engine", choices=["interpreter", "orc"], default="interpreter")
     parser.add_argument("--simulation-only", action="store_true")
     args = parser.parse_args()
     output = {}
     for arm in (["explicit"] if args.baseline else ["explicit", "generic"]):
         with TemporaryDirectory() as directory:
             output[arm] = check(Path(directory), args.compiler.resolve(strict=True), arm,
-                                args.static_orc, not args.simulation_only)
+                                args.engine, not args.simulation_only, args.baseline)
     print(json.dumps(output, indent=2, sort_keys=True))

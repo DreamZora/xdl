@@ -1,0 +1,732 @@
+{
+  "explicit": {
+    "answer": {
+      "changes": {
+        "added": 3,
+        "files": [
+          "window.xdl"
+        ],
+        "removed": 2
+      },
+      "elapsed_ns": 6312053818,
+      "faults": {
+        "wrong_sign": {
+          "at": {
+            "column": 21,
+            "end_column": 26,
+            "file": "window.xdl",
+            "line": 50
+          },
+          "code": "E_TYPE",
+          "token": "sum_s"
+        }
+      },
+      "measurements": [
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 92,
+              "depth": 13,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            }
+          },
+          "nodes": 189,
+          "params": {
+            "N": 3,
+            "W": 4
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 4,
+              "depth": 4,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            }
+          },
+          "nodes": 53,
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 429,
+              "depth": 25,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            }
+          },
+          "nodes": 381,
+          "params": {
+            "N": 6,
+            "W": 9
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 721,
+              "depth": 71,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            }
+          },
+          "nodes": 125,
+          "params": {
+            "N": 2,
+            "W": 65
+          },
+          "samples": 262
+        }
+      ]
+    },
+    "errors": {
+      "inverted": {
+        "at": {
+          "column": 19,
+          "end_column": 24,
+          "file": "calibrate.xdl",
+          "line": 49
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 651,
+          "index": 1,
+          "phase": "after",
+          "signal": "total"
+        },
+        "token": "sum_u"
+      },
+      "lost_sign": {
+        "at": {
+          "column": 22,
+          "end_column": 27,
+          "file": "calibrate.xdl",
+          "line": 50
+        },
+        "code": "E_TYPE",
+        "token": "sum_s"
+      },
+      "short": {
+        "at": {
+          "column": 22,
+          "end_column": 27,
+          "file": "calibrate.xdl",
+          "line": 51
+        },
+        "code": "E_TYPE",
+        "token": "slice"
+      }
+    },
+    "meters": [
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 377,
+            "depth": 18,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          }
+        },
+        "nodes": 189,
+        "params": {
+          "G": 3,
+          "N": 3,
+          "W": 5
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          }
+        },
+        "nodes": 55,
+        "params": {
+          "G": 1,
+          "N": 1,
+          "W": 1
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 1144,
+            "depth": 26,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 1759,
+            "depth": 34,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 1759,
+            "depth": 34,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 1759,
+            "depth": 34,
+            "flops": 0
+          }
+        },
+        "nodes": 316,
+        "params": {
+          "G": 4,
+          "N": 5,
+          "W": 7
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 4022,
+            "depth": 76,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          }
+        },
+        "nodes": 189,
+        "params": {
+          "G": 2,
+          "N": 3,
+          "W": 65
+        },
+        "samples": 261
+      }
+    ],
+    "starter": [
+      {
+        "nodes": 174,
+        "params": {
+          "N": 3,
+          "W": 4
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 48,
+        "params": {
+          "N": 1,
+          "W": 1
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 351,
+        "params": {
+          "N": 6,
+          "W": 9
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 115,
+        "params": {
+          "N": 2,
+          "W": 65
+        },
+        "samples": 262
+      }
+    ]
+  },
+  "generic": {
+    "answer": {
+      "changes": {
+        "added": 1,
+        "files": [
+          "window.xdl"
+        ],
+        "removed": 1
+      },
+      "elapsed_ns": 4868156989,
+      "faults": {
+        "wrong_sign": {
+          "at": {
+            "column": 21,
+            "end_column": 33,
+            "file": "window.xdl",
+            "line": 54
+          },
+          "code": "E_TYPE",
+          "token": "array_reduce"
+        }
+      },
+      "measurements": [
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 92,
+              "depth": 13,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 144,
+              "depth": 16,
+              "flops": 0
+            }
+          },
+          "nodes": 230,
+          "params": {
+            "N": 3,
+            "W": 4
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 4,
+              "depth": 4,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 4,
+              "depth": 3,
+              "flops": 0
+            }
+          },
+          "nodes": 58,
+          "params": {
+            "N": 1,
+            "W": 1
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 415,
+              "depth": 21,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 704,
+              "depth": 27,
+              "flops": 0
+            }
+          },
+          "nodes": 476,
+          "params": {
+            "N": 6,
+            "W": 9
+          },
+          "samples": 262
+        },
+        {
+          "hardware": {
+            "gates": {
+              "combinational": 721,
+              "depth": 71,
+              "flops": 0
+            },
+            "rtlil": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            },
+            "sv": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            },
+            "v": {
+              "combinational": 1628,
+              "depth": 37,
+              "flops": 0
+            }
+          },
+          "nodes": 148,
+          "params": {
+            "N": 2,
+            "W": 65
+          },
+          "samples": 262
+        }
+      ]
+    },
+    "errors": {
+      "ambiguous": {
+        "at": {
+          "column": 16,
+          "end_column": 23,
+          "file": "calibrate.xdl",
+          "line": 20
+        },
+        "code": "E_PARAM",
+        "token": "product"
+      },
+      "inverted": {
+        "at": {
+          "column": 19,
+          "end_column": 25,
+          "file": "calibrate.xdl",
+          "line": 56
+        },
+        "code": "E_MISMATCH",
+        "event": {
+          "actual": 0,
+          "expected": 651,
+          "index": 1,
+          "phase": "after",
+          "signal": "total"
+        },
+        "token": "volume"
+      },
+      "lost_sign": {
+        "at": {
+          "column": 22,
+          "end_column": 33,
+          "file": "calibrate.xdl",
+          "line": 57
+        },
+        "code": "E_TYPE",
+        "token": "force_delta"
+      },
+      "map_width": {
+        "at": {
+          "column": 43,
+          "end_column": 55,
+          "file": "calibrate.xdl",
+          "line": 35
+        },
+        "code": "E_TYPE",
+        "token": "flow_product"
+      },
+      "mixed": {
+        "at": {
+          "column": 16,
+          "end_column": 23,
+          "file": "calibrate.xdl",
+          "line": 20
+        },
+        "code": "E_TYPE",
+        "token": "product"
+      },
+      "reduce_width": {
+        "at": {
+          "column": 41,
+          "end_column": 48,
+          "file": "calibrate.xdl",
+          "line": 52
+        },
+        "code": "E_TYPE",
+        "token": "product"
+      },
+      "short": {
+        "at": {
+          "column": 22,
+          "end_column": 27,
+          "file": "calibrate.xdl",
+          "line": 58
+        },
+        "code": "E_TYPE",
+        "token": "slice"
+      }
+    },
+    "meters": [
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 377,
+            "depth": 18,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 578,
+            "depth": 23,
+            "flops": 0
+          }
+        },
+        "nodes": 232,
+        "params": {
+          "G": 3,
+          "N": 3,
+          "W": 5
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 2,
+            "depth": 2,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 9,
+            "depth": 5,
+            "flops": 0
+          }
+        },
+        "nodes": 63,
+        "params": {
+          "G": 1,
+          "N": 1,
+          "W": 1
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 1137,
+            "depth": 24,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 1759,
+            "depth": 34,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 1872,
+            "depth": 34,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 1903,
+            "depth": 34,
+            "flops": 0
+          }
+        },
+        "nodes": 395,
+        "params": {
+          "G": 4,
+          "N": 5,
+          "W": 7
+        },
+        "samples": 261
+      },
+      {
+        "hardware": {
+          "gates": {
+            "combinational": 4022,
+            "depth": 76,
+            "flops": 0
+          },
+          "rtlil": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          },
+          "sv": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          },
+          "v": {
+            "combinational": 6214,
+            "depth": 43,
+            "flops": 0
+          }
+        },
+        "nodes": 232,
+        "params": {
+          "G": 2,
+          "N": 3,
+          "W": 65
+        },
+        "samples": 261
+      }
+    ],
+    "starter": [
+      {
+        "nodes": 215,
+        "params": {
+          "N": 3,
+          "W": 4
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 54,
+        "params": {
+          "N": 1,
+          "W": 1
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 446,
+        "params": {
+          "N": 6,
+          "W": 9
+        },
+        "samples": 262
+      },
+      {
+        "nodes": 138,
+        "params": {
+          "N": 2,
+          "W": 65
+        },
+        "samples": 262
+      }
+    ]
+  }
+}

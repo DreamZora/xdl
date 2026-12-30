@@ -20,7 +20,7 @@ JSON
 
 ```sh
 python3 -B -m experiments.stage145hold "$x" --baseline
-python3 -B -m experiments.stage145hold "$jit" --baseline --static-orc --simulation-only
+python3 -B -m experiments.stage145hold "$jit" --baseline --engine orc --simulation-only
 ```
 
 宿主需要 Linux、Python 3.10+、bubblewrap；完整硬件回放还需 Icarus、vvp 和 Yosys。临时隔离项目只含源文件、输入和可执行文件，普通版另挂载系统运行库。每份源码执行参数切换、撤销与错误恢复；解释或 ORC 每次比较各自独立期望。四份输出分别在综合前后逐项回放，双 RTL 在接入测试台前单独解析。`--simulation-only` 不执行硬件回放。
@@ -34,3 +34,15 @@ taskset -c 8 python3 -B -m experiments.stage145hold.measure "$x" > target/meter.
 ```
 
 每种写法先建立初始会话，再交错 101 轮：原码从 5 位增至 65 位、误将压差输出接成同宽无符号、还原签名、撤销改宽。新进程和常驻 V1 均从保存源文件前计到读完整个响应并核验五个输入或诊断为止，首请求单列，按升序第 51/96 项报告 P50/P95。每批运行另记进程 VmHWM。结果限此输入和环境，不等价于 AI 或人工效率。
+
+## 两轮完整复测
+
+第三轮登记 `8cfc61d8`，独立预期 `7845cf06`，数值函数冻结点 `f83cd207`，接入的[泛型版](generic/calibrate.xdl)和两份窗口起点 `1e6477a8`。第四轮[两份首稿](answers/)在 `a3bf93cb` 保存。分别用显式与泛型答卷执行另一组预期；重放只检查原稿，不增加独立样本。
+
+```sh
+python3 -B -m experiments.stage145hold "$x" > target/meters.json
+python3 -B -m experiments.stage145hold "$jit" --engine orc --simulation-only
+python3 -B -m experiments.stage145hold.order "$x"
+```
+
+把上面短例的 `explicit` 替换成 `generic`，也能直接执行冻结后的写法。两引擎用同一套输入，`--engine orc` 要求实际返回 ORC。隔离检查通过 ldd 列出所指定可信程序的运行库；静态版另用 readelf 检查且不挂运行库。复核交错修改和硬件时，见[分档结果](results.json)及[顺序累加对照](order.json)。程序升级后重新记录 IR 节点和门数，不能用历史统计替代当前验收。
