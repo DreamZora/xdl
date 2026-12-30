@@ -18,6 +18,7 @@ from experiments.stage86edits.measure import exchange
 from experiments.stage92.mask.clients import edit
 from experiments.stage107.__main__ import expected, write_rows
 from .oracle import meters
+from .specialize import concrete
 
 HERE = Path(__file__).resolve().parent
 ARMS = ("explicit", "generic")
@@ -25,7 +26,7 @@ MODES = ("fresh", "resident")
 
 
 def fixtures(work, arm):
-    normal = (HERE / arm / "calibrate.xdl").read_text()
+    normal = concrete() if arm == "concrete" else (HERE / arm / "calibrate.xdl").read_text()
     wide = edit(normal, "W: pos = 5,", "W: pos = 65,")
     wrong = edit(wide, "out pressure: sint[S]", "out pressure: uint[S]")
     for step, source, width in [("initial", normal, 5), ("widen", wide, 65),
@@ -51,11 +52,11 @@ def verify(proc, job, fault):
     return int(bool(result.get("plan_reused")))
 
 
-def sample(exe, root, out):
+def sample(exe, root, out, arms):
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(("round", "mode", "arm", "step", "checked_ns", "peak_kib", "reused"))
     jobs, servers = {}, {}
-    for arm in ARMS:
+    for arm in arms:
         work = root / arm
         work.mkdir()
         copy(exe, work / "xdl")
@@ -65,7 +66,7 @@ def sample(exe, root, out):
             ops = ("widen", "error", "repair", "undo") if i else ("initial",)
             for j, step in enumerate(ops):
                 for mode in (MODES if (i+j) % 2 else MODES[::-1]):
-                    for arm in (ARMS if (i+j) % 2 else ARMS[::-1]):
+                    for arm in (arms if (i+j) % 2 else arms[::-1]):
                         work = root / arm
                         job = jobs[arm][step]
                         start = perf_counter_ns()
@@ -91,8 +92,10 @@ def sample(exe, root, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
+    parser.add_argument("--concrete", action="store_true", help="keep mappings; use concrete types")
     args = parser.parse_args()
     require(len(os.sched_getaffinity(0)) == 1, "pin to one CPU using taskset")
     signal.signal(signal.SIGALRM, timeout)
+    compare = ("concrete", "generic") if args.concrete else ARMS
     with TemporaryDirectory() as folder:
-        sample(args.compiler.resolve(strict=True), Path(folder), sys.stdout)
+        sample(args.compiler.resolve(strict=True), Path(folder), sys.stdout, compare)
