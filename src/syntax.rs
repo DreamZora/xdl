@@ -15,7 +15,7 @@ pub(crate) const ROW_LITERAL: &str = "$row";
 pub(crate) const LIST_LIMIT: usize = 65_536;
 
 pub(crate) fn list_transform(name: &str) -> bool {
-    matches!(name, "$gather" | "$map")
+    matches!(name, "$gather" | "$map" | "$range" | "$concat" | "$filter")
 }
 
 pub(crate) fn list_builtin(name: &str) -> bool {

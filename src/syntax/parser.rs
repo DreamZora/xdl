@@ -925,6 +925,12 @@ impl<'a> Parser<'a> {
             // Only documented calls may enter through '$'. Internal tags
             // such as the generated-index marker are not source functions.
             if token.text.starts_with('$') {
+                if super::list_transform(token.text) {
+                    return Err(self.expected(
+                        "E_CALL",
+                        "a scalar expression; bind the collection to a separate const",
+                    ));
+                }
                 if !super::constant_builtin(token.text) {
                     return Err(self.expected(
                         "E_CALL",
