@@ -3,21 +3,10 @@
 use super::*;
 use crate::commands::verify::formal::{model, proved, read, validate_flat};
 
-// Escape user names even when they are Verilog keywords.
-fn id(name: &str) -> String {
-    format!("\\{name} ")
-}
+use super::verilog::{self, id};
 
 fn monitor(top: &Interface, check: &Check, domain: &Domain) -> Result<(String, usize)> {
-    let mut ports = top
-        .inputs
-        .iter()
-        .map(|(name, width)| format!("input [{}:0] {}", width - 1, id(name)))
-        .collect::<Vec<_>>();
-    for pin in ["xdl_hit", "xdl_checked", "xdl_failed"] {
-        ports.push(format!("output {pin}"));
-    }
-    let mut text = format!("module XdlCheck({});\n", ports.join(", "));
+    let mut text = verilog::header("XdlCheck", top.inputs.iter());
     for (name, width) in &top.outputs {
         writeln!(text, "wire [{}:0] {};", width - 1, id(name)).unwrap();
     }
@@ -51,22 +40,14 @@ fn monitor(top: &Interface, check: &Check, domain: &Domain) -> Result<(String, u
     } else if trigger.is_empty() {
         trigger = "1'b1".into();
     }
-    writeln!(
-        text,
-        "wire xdl_live = {live};\nassign xdl_hit = xdl_live && {trigger};"
-    )
-    .unwrap();
+    verilog::gate(&mut text, &live, &trigger);
     let width = |key: &str| top.inputs.get(key).unwrap_or_else(|| &top.outputs[key]);
     let history = match &check.rule {
         Rule::Assert { pin, equals } => {
-            writeln!(
-                text,
-                "assign xdl_checked = xdl_hit;
-assign xdl_failed = xdl_hit && ({} != {}'d{equals});",
-                id(pin),
-                width(pin)
-            )
-            .unwrap();
+            verilog::assertion(
+                &mut text,
+                &format!("{} != {}'d{equals}", id(pin), width(pin)),
+            );
             0
         }
         Rule::Response { pin, within, .. } => {

@@ -5,6 +5,7 @@ mod formal;
 mod probe;
 mod replay;
 mod rules;
+pub(super) mod verilog;
 
 use crate::commands::verify::formal::{values, Interface, Work};
 use crate::vectors::Pins;

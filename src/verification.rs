@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Serialize)]
-pub(crate) struct Block {
+pub struct Block {
     pub domain: String,
     pub clock: String,
     pub edge: String,
@@ -26,13 +26,13 @@ pub(crate) struct Block {
 }
 
 #[derive(Debug, Clone, Serialize)]
-pub(crate) struct Reset {
+pub struct Reset {
     pub signal: String,
     pub active_high: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
-pub(crate) struct Signal {
+pub struct Signal {
     pub name: String,
     pub pin: String,
     pub at: Span,
@@ -43,7 +43,7 @@ pub(crate) struct Signal {
 }
 
 #[derive(Debug, Clone, Serialize)]
-pub(crate) struct Rule {
+pub struct Rule {
     pub kind: PropertyKind,
     pub name: String,
     pub at: Span,
@@ -54,7 +54,7 @@ pub(crate) struct Rule {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "op", rename_all = "snake_case")]
-pub(crate) enum Node {
+pub enum Node {
     Read {
         signal: usize,
         ago: usize,
@@ -90,6 +90,14 @@ fn parameters(design: &crate::ir::Design) -> BTreeMap<&str, String> {
                 .map(|(k, v)| (k.as_str(), v.to_string())),
         )
         .collect()
+}
+
+impl crate::project::Definition {
+    /// Checked, read-only rules of this specialization. Each block owns its
+    /// expression indices; its monitor history lives outside the hardware IR.
+    pub fn verification_blocks(&self) -> &[Block] {
+        &self.verification
+    }
 }
 
 impl Build {
