@@ -9,8 +9,8 @@ pub(super) use packed::Rows;
 pub(crate) struct ReplayCache {
     pub(super) reused: bool,
     #[cfg(feature = "llvm-orc")]
-    pub(super) samples: Option<(Box<str>, jit::Batches)>,
-    events: Option<(Box<str>, Rows<Event>)>,
+    pub(super) samples: Vec<Page<jit::Batch>>,
+    events: Vec<Page<Rows<Event>>>,
 }
 
 impl ReplayCache {
@@ -20,6 +20,77 @@ impl ReplayCache {
 
     pub(crate) fn reused(&self) -> bool {
         self.reused
+    }
+}
+
+pub(super) struct Page<T> {
+    text: Box<str>,
+    data: T,
+}
+
+// Reuse an unchanged page at its original position. New pages are staged
+// until all observations pass so a rejected edit cannot evict good inputs.
+pub(super) struct Refresh<'a, T> {
+    saved: &'a mut Vec<Page<T>>,
+    rest: &'a str,
+    active: &'a str,
+    changed: Vec<(usize, Page<T>)>,
+    count: usize,
+}
+
+impl<'a, T> Refresh<'a, T> {
+    pub(super) fn new(saved: &'a mut Vec<Page<T>>, text: &'a str) -> Self {
+        Self {
+            saved,
+            rest: text,
+            active: "",
+            changed: Vec::new(),
+            count: 0,
+        }
+    }
+
+    pub(super) fn next(&mut self, limit: usize) -> Option<(&'a str, Option<&mut T>)> {
+        if self.rest.is_empty() {
+            return None;
+        }
+        let size = self
+            .rest
+            .split_inclusive('\n')
+            .take(limit)
+            .map(str::len)
+            .sum();
+        (self.active, self.rest) = self.rest.split_at(size);
+        let page = self
+            .saved
+            .get_mut(self.count)
+            .filter(|entry| entry.text.as_ref() == self.active)
+            .map(|entry| &mut entry.data);
+        self.count += 1;
+        Some((self.active, page))
+    }
+
+    pub(super) fn replace(&mut self, data: T) {
+        self.changed.push((
+            self.count - 1,
+            Page {
+                text: self.active.into(),
+                data,
+            },
+        ));
+    }
+
+    // Only a complete hit (including the final length) counts as reused.
+    pub(super) fn commit(self) -> bool {
+        let reused = self.changed.is_empty() && self.count == self.saved.len();
+        self.saved.truncate(self.count);
+        for (index, page) in self.changed {
+            if index == self.saved.len() {
+                self.saved.push(page);
+            } else {
+                self.saved[index] = page;
+            }
+        }
+        reused
     }
 }
 
@@ -58,6 +129,7 @@ pub(crate) fn orc_snapshot(
     expectations: Expectations,
     cache: Option<&mut ReplayCache>,
 ) -> Result<()> {
+    debug_assert!(cache.as_deref().is_none_or(|state| !state.reused()));
     let design = plan.design();
     let cache = cache.filter(|_| fits(design, text));
     if !events {
@@ -78,8 +150,7 @@ pub(crate) fn orc_snapshot(
     let mut count = 0;
     let mut checked = 0;
     let mut line = Vec::with_capacity(256);
-    let mut step = |row: &Event, out: &mut Trace<_>| {
-        count += 1;
+    let mut step = |row: &Event, count: usize, out: &mut Trace<_>| {
         let compared = row
             .report::<true>(design, count, &mut sim, &outputs, expectations, &mut line)
             .map_err(|e| stream.fail(count, stream.at(count, e), out))?;
@@ -88,30 +159,30 @@ pub(crate) fn orc_snapshot(
     };
     // Event rows are names and numbers, never indices into the old graph.
     // Validate against the current ports on every call, even on a cache hit.
-    cache.reused = cache
-        .events
-        .as_ref()
-        .is_some_and(|(old, _)| old.as_ref() == text);
-    if cache.reused() {
-        let rows = &mut cache.events.as_mut().unwrap().1;
-        let mut cursor = 0;
-        while cursor < rows.len() {
-            step(rows.next(&mut cursor), out)?;
+    let mut refresh = Refresh::new(&mut cache.events, text);
+    while let Some((body, old)) = refresh.next(32) {
+        if let Some(rows) = old {
+            let mut cursor = 0;
+            while cursor < rows.len() {
+                count += 1;
+                step(rows.next(&mut cursor), count, out)?;
+            }
+        } else {
+            let mut rows = Rows::<Event>::new();
+            for raw in body.lines() {
+                count += 1;
+                let row = stream
+                    .parse(count, raw)
+                    .map_err(|e| stream.fail(count, e, out))?;
+                step(&row, count, out)?;
+                rows.push(&row);
+            }
+            refresh.replace(rows);
         }
-        stream.finish(count, checked, "orc", out)
-    } else {
-        let mut rows = Rows::<Event>::new();
-        for (i, raw) in text.as_bytes().lines().enumerate() {
-            let row = stream
-                .decode(i + 1, raw)
-                .map_err(|e| stream.fail(i + 1, e, out))?;
-            step(&row, out)?;
-            rows.push(&row);
-        }
-        stream.finish(count, checked, "orc", out)?;
-        cache.events = Some((text.into(), rows));
-        Ok(())
     }
+    stream.finish(count, checked, "orc", out)?;
+    cache.reused = refresh.commit();
+    Ok(())
 }
 
 #[cfg(all(test, feature = "llvm-orc"))]
@@ -232,6 +303,44 @@ mod tests {
     }
 
     #[test]
+    fn cached_pages_consume_new_state_and_report_full_hits_only() {
+        let src = "module counter(in c: clock,in r: bit,in a:bit,out y:uint[8]){
+             sync rising(c) reset high(r) {reg q:uint[8]=0 next q=a ? q +% 1 : q drive y=q}
+        }";
+        let d = Project::default()
+            .build(&[("c".into(), src.into())].into(), "c", &Values::new())
+            .unwrap();
+        let mut cache = ReplayCache::default();
+        let reset = "{\"inputs\":{\"r\":1,\"a\":0}}\n";
+        let step = "{\"inputs\":{\"r\":0,\"a\":1}}\n";
+        let original = format!("{reset}{}", step.repeat(63));
+        let (first, err) = run(&mut cache, &d, &original, false);
+        assert!(err.is_none() && !cache.reused());
+        let page = cache.samples[1].text.as_ptr();
+        // Only the first page changes. Reusing the second page cannot skip
+        // its execution: its first pre-edge value is now one smaller.
+        let edit = original.replacen("\"a\":1", "\"a\":0", 1);
+        let (edited, err) = run(&mut cache, &d, &edit, false);
+        assert!(err.is_none() && !cache.reused());
+        assert_eq!(page, cache.samples[1].text.as_ptr());
+        assert_ne!(first, edited);
+        let row = edited.as_slice().lines().nth(32).unwrap().unwrap();
+        let value: Value = serde_json::from_str(&row).unwrap();
+        assert_eq!(value["before"]["y"], 30);
+        assert_eq!(value["after"]["y"], 31);
+        let (restored, err) = run(&mut cache, &d, &original, false);
+        assert!(err.is_none() && !cache.reused());
+        assert_eq!(restored, first);
+        let short = format!("{reset}{}", step.repeat(31));
+        for hit in [false, true] {
+            let (shorter, err) = run(&mut cache, &d, &short, false);
+            assert!(err.is_none());
+            assert_eq!(cache.reused(), hit);
+            assert_eq!(shorter.as_slice().lines().count(), 33);
+        }
+    }
+
+    #[test]
     fn retention_limits_do_not_limit_valid_traces() {
         let original = build(8, "+%");
         let mut cache = ReplayCache::default();
@@ -241,6 +350,6 @@ mod tests {
             assert!(error.is_none());
             assert_eq!(rows.as_slice().lines().count(), 8194);
         }
-        assert!(cache.samples.is_none() && cache.events.is_none());
+        assert!(cache.samples.is_empty() && cache.events.is_empty());
     }
 }

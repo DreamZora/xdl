@@ -340,6 +340,9 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
         Error::new(self.design.at, "E_IO", format!("simulation I/O: {e}"))
     }
     fn decode<R: DeserializeOwned>(&self, index: usize, line: io::Result<String>) -> Result<R> {
+        self.parse(index, &line.map_err(|e| self.io(e))?)
+    }
+    fn parse<R: DeserializeOwned>(&self, index: usize, line: &str) -> Result<R> {
         let invalid = |s: String| {
             Error::new(
                 self.design.at,
@@ -347,11 +350,10 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
                 format!("{} {index}: {s}", self.kind),
             )
         };
-        let line = line.map_err(|e| self.io(e))?;
         if !line.trim_start().starts_with('{') {
             return Err(invalid("expected a JSON object".into()));
         }
-        serde_json::from_str(&line).map_err(|e| invalid(e.to_string()))
+        serde_json::from_str(line).map_err(|e| invalid(e.to_string()))
     }
 
     fn at(&self, index: usize, mut error: Error) -> Error {
