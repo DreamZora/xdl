@@ -179,17 +179,21 @@ impl Path<'_> {
         let mut offer_at = None;
         let mut first = None;
         let mut held = 0;
-        let mut stalled = None;
+        let mut stalled = false;
         let mut expected = VecDeque::new();
         let mut pending = BigUint::ZERO;
-        let msb = BigUint::one() << (s.from.width - 1);
-        let mask = (&msb << 1usize) - 1u8;
+        let mask = (BigUint::one() << s.from.width) - 1u8;
         let output_mask = (BigUint::one() << s.to.width) - 1u8;
         for edge in 0..limit {
             let can_send = sent < sent_goal;
             let ready = sent >= goal;
             // Only accepted transfers change the offered payload.
-            let data = (&msb ^ BigUint::from(sent)) & &mask;
+            let data = match sent {
+                0 => mask.clone(),
+                1 => BigUint::ZERO,
+                2 => BigUint::one() << (s.from.width - 1),
+                _ => BigUint::from(sent) & &mask,
+            };
             pins.insert(self.src.valid.clone(), can_send.into());
             pins.insert(self.src.data.clone(), data.clone());
             pins.insert(self.dst.ready.clone(), ready.into());
@@ -227,12 +231,12 @@ impl Path<'_> {
                 if ready {
                     first.get_or_insert(edge);
                     expected.pop_front();
-                    stalled = None;
+                    stalled = false;
                     delivered += 1;
                 } else {
-                    stalled = Some(edge);
+                    stalled = true;
                 }
-            } else if stalled.is_some() {
+            } else if stalled {
                 return Err(format!(
                     "edge {edge}: {} dropped while stalled",
                     self.dst.valid

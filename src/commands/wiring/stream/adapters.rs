@@ -13,6 +13,17 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
     let cap = s.capacity;
     let dual = tx != rx;
     let ratio = w.max(v) / w.min(v);
+    // Preserve user pin names when an endpoint is itself called tx, rx,
+    // bridge or one of the other implementation names.
+    let fresh = |base: &str| {
+        let mut name = base.to_owned();
+        while [a, b, tx, rx, rst].contains(&&name) {
+            name.push('_');
+        }
+        name
+    };
+    let (source, sink) = (fresh("tx"), fresh("rx"));
+    let (input, output) = (fresh("InputLink"), fresh("OutputLink"));
     let header = |body: String, batch: bool, imported: bool| {
         let clocks = if dual {
             format!("in {tx}: clock, in {rx}: clock")
@@ -22,25 +33,25 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
         let (reset, from_domain, to_domain, domains, block) = if s.mode == "sync" {
             (
                 "bit",
-                "",
-                "",
+                String::new(),
+                String::new(),
                 String::new(),
                 format!("rising({tx}) reset high({rst})"),
             )
         } else {
             let mut domains =
-                format!("    domain tx = rising({tx}) reset async_sync high({rst})\n");
+                format!("    domain {source} = rising({tx}) reset async_sync high({rst})\n");
             if dual {
                 domains.push_str(&format!(
-                    "    domain rx = rising({rx}) reset async_sync high({rst})\n"
+                    "    domain {sink} = rising({rx}) reset async_sync high({rst})\n"
                 ));
             }
             (
                 "reset",
-                " @tx",
-                if dual { " @rx" } else { " @tx" },
+                format!(" @{source}"),
+                format!(" @{}", if dual { &sink } else { &source }),
                 domains,
-                "tx".to_owned(),
+                source.clone(),
             )
         };
         let group = if batch {
@@ -56,10 +67,10 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
         format!(
             "{import}module {top}(
     {clocks}, in {rst}: {reset},
-    sink {a}: InputLink{from_domain}, source {b}: OutputLink{to_domain}
+    sink {a}: {input}{from_domain}, source {b}: {output}{to_domain}
 ) {{
-{group}    interface InputLink {{ out data: uint[{w}], out valid: bit, in ready: bit }}
-    interface OutputLink {{ out data: uint[{v}], out valid: bit, in ready: bit }}
+{group}    interface {input} {{ out data: uint[{w}], out valid: bit, in ready: bit }}
+    interface {output} {{ out data: uint[{v}], out valid: bit, in ready: bit }}
 {domains}    sync {block} {{
 {body}
     }}
@@ -78,12 +89,13 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
         if s.mode == "sync" && s.latency[1] > 0 {
             let n = cap.max(s.latency[0]).max(1);
             let depth = cap.max(1);
+            let stage = fresh("stage_path");
             let wrap = |call: String| {
                 header(
                     format!(
-                        "        inst stage_path = {call}
-        connect {a} -> stage_path.src
-        connect stage_path.dst -> {b}"
+                        "        inst {stage} = {call}
+        connect {a} -> {stage}.src
+        connect {stage}.dst -> {b}"
                     ),
                     false,
                     true,
@@ -101,6 +113,19 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                     "stream.fifo[T = uint[{w}], D = {depth}](clk = {tx}, rst = {rst})"
                 )),
             ));
+            // If neither a single FIFO nor pure pipeline can cover both
+            // bounds, combine a depth-D queue with L-1 elastic registers.
+            if s.latency[0] > 1 && s.latency[1] < cap {
+                let queue = fresh("queue");
+                let extra = s.latency[0] - 1;
+                let slots = cap - extra;
+                recipes.push(("fifo_pipeline",header(format!(
+                    "        inst {queue} = stream.fifo[T = uint[{w}], D = {slots}](clk = {tx}, rst = {rst})
+        inst {stage} = stream.pipeline[T = uint[{w}], N = {extra}](clk = {tx}, rst = {rst}, stop = 0)
+        connect {a} -> {queue}.src
+        connect {queue}.dst -> {stage}.src
+        connect {stage}.dst -> {b}"),false,true)));
+            }
         }
         return if recipes.is_empty() {
             Err("no same-clock recipe for these reset, latency and capacity requirements".into())
@@ -114,20 +139,23 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
     // Size the crossing for whole groups, with a separate holding
     // register for the partial group in the width converter.
     let depth = cap.div_ceil(s.group()).max(2).next_power_of_two();
+    let crossing = fresh("bridge");
+    let packer = fresh("packer");
+    let unpacker = fresh("unpacker");
     let bridge = |ty: &str, extra: &str| {
         format!(
-            "        inst bridge = stream.crossing[T = {ty}, D = {depth}](
+            "        inst {crossing} = stream.crossing[T = {ty}, D = {depth}](
             clk_src = {tx}, clk_dst = {rx}, rst = {rst}{extra})"
         )
     };
     let gather = |extra: &str| {
         format!(
-        "        inst packer = stream.gather[T = uint[{w}], N = {ratio}](clk = {tx}, rst = {rst}{extra})"
+        "        inst {packer} = stream.gather[T = uint[{w}], N = {ratio}](clk = {tx}, rst = {rst}{extra})"
     )
     };
     let scatter = |extra: &str| {
         format!(
-        "        inst unpacker = stream.scatter[T = uint[{v}], N = {ratio}](clk = {rx}, rst = {rst}{extra})"
+        "        inst {unpacker} = stream.scatter[T = uint[{v}], N = {ratio}](clk = {rx}, rst = {rst}{extra})"
     )
     };
     let (name, body, batch) = match (dual, w.cmp(&v)) {
@@ -137,10 +165,10 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                 "crossing",
                 format!(
                     "{channel}
-        connect {a} -> bridge.src
+        connect {a} -> {crossing}.src
     }}
-    sync rx {{
-        connect bridge.dst -> {b}"
+    sync {sink} {{
+        connect {crossing}.dst -> {b}"
                 ),
                 false,
             )
@@ -152,9 +180,9 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                 "gather",
                 format!(
                     "{group}
-        connect {a} -> packer.src
-        drive {b}.valid = packer.dst.valid
-        drive {b}.data = pack(packer.dst.data)"
+        connect {a} -> {packer}.src
+        drive {b}.valid = {packer}.dst.valid
+        drive {b}.data = pack({packer}.dst.data)"
                 ),
                 false,
             )
@@ -167,8 +195,8 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                 "scatter",
                 format!(
                     "{split}
-        connect unpacker.dst -> {b}
-        drive {a}.ready = unpacker.src.ready"
+        connect {unpacker}.dst -> {b}
+        drive {a}.ready = {unpacker}.src.ready"
                 ),
                 true,
             )
@@ -181,12 +209,12 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                 format!(
                     "{group}
 {channel}
-        connect {a} -> packer.src
-        connect packer.dst -> bridge.src
+        connect {a} -> {packer}.src
+        connect {packer}.dst -> {crossing}.src
     }}
-    sync rx {{
-        drive {b}.valid = bridge.dst.valid
-        drive {b}.data = pack(bridge.dst.data)"
+    sync {sink} {{
+        drive {b}.valid = {crossing}.dst.valid
+        drive {b}.data = pack({crossing}.dst.data)"
                 ),
                 true,
             )
@@ -201,12 +229,12 @@ pub(super) fn recipes(s: &Stream, top: &str) -> Result<Vec<(&'static str, String
                 "crossing_scatter",
                 format!(
                     "{channel}
-        drive {a}.ready = bridge.src.ready
+        drive {a}.ready = {crossing}.src.ready
     }}
-    sync rx {{
+    sync {sink} {{
 {split}
-        connect bridge.dst -> unpacker.src
-        connect unpacker.dst -> {b}"
+        connect {crossing}.dst -> {unpacker}.src
+        connect {unpacker}.dst -> {b}"
                 ),
                 true,
             )
