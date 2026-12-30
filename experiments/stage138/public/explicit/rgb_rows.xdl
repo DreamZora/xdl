@@ -1,0 +1,35 @@
+// Two update engines address individual color channels. Each reader samples
+// one complete RGB triplet; distinct channels of one pixel may change together.
+module rgb_rows(
+    in clk: clock, in rst: bit @local,
+    in re: uint[2] @local, in we: uint[2] @local,
+    in ra: uint[4] @local, in wa: uint[8] @local,
+    in data: uint[16] @local, in mask: uint[2] @local,
+    out grant: uint[2] @local, out collision: bit @local, out q: uint[48] @local
+) {
+    array Channels[9]: uint[8]
+    array Colors[3]: uint[24]
+    domain local = rising(clk) reset none
+    sync local {
+        reg bytes: Channels
+        reg left: uint[24]
+        reg right: uint[24]
+        let a = slice(wa, 3, 0)
+        let b = slice(wa, 7, 4)
+        let update = we & mask
+        let first = !rst & bit_at(update, 0) & (a < 9)
+        let second = !rst & bit_at(update, 1) & (b < 9)
+        let clash = first & second & (a == b)
+        let take_a = first & !clash
+        let take_b = second & !clash
+        let changed = take_a ? array_set(bytes, a, slice(data, 7, 0)) : bytes
+        let row = Colors(pack(bytes))
+        next bytes = take_b ? array_set(changed, b, slice(data, 15, 8)) : changed
+
+        next left = rst ? 0 : (bit_at(re, 0) ? row[slice(ra, 1, 0)] : left)
+        next right = rst ? 0 : (bit_at(re, 1) ? row[slice(ra, 3, 2)] : right)
+        drive grant = cat(take_b, take_a)
+        drive collision = clash
+        drive q = cat(right, left)
+    }
+}

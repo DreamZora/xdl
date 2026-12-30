@@ -1,0 +1,48 @@
+// Stream three four-bit coefficients per row into the filter. Two independent
+// readers each select one tap. Even disjoint writes require separate turns.
+module coefficients(
+    in clk: clock, in rst: bit @local,
+    in re: uint[2] @local, in we: uint[2] @local,
+    in ra: uint[8] @local, in wa: uint[4] @local,
+    in data: uint[24] @local, in mask: uint[12] @local,
+    out grant: uint[2] @local, out collision: bit @local, out q: uint[8] @local
+) {
+    array Words[3]: uint[12]
+    array Taps[9]: uint[4]
+    domain local = rising(clk) reset none
+    sync local {
+        reg words: Words
+        reg last_b: bit
+        reg first: uint[4]
+        reg second: uint[4]
+        let a = slice(wa, 1, 0)
+        let b = slice(wa, 3, 2)
+        let mask_a = slice(mask, 5, 0)
+        let mask_b = slice(mask, 11, 6)
+        let ask_a = !rst & bit_at(we, 0) & (a < 3) & (mask_a != 0)
+        let ask_b = !rst & bit_at(we, 1) & (b < 3) & (mask_b != 0)
+        let take_a = ask_a & (!ask_b | last_b)
+        let take_b = ask_b & !take_a
+        let index = take_a ? a : b
+        let lanes = take_a ? mask_a : mask_b
+        let incoming = take_a ? slice(data, 11, 0) : slice(data, 23, 12)
+        let prior = words[index]
+        for k in 6 {
+            let part[k] = bit_at(lanes, k) ? slice(incoming, 2*k+1, 2*k) : slice(prior, 2*k+1, 2*k)
+            if k == 0 {
+                let joined[k] = part[k]
+            } else {
+                let joined[k] = cat(part[k], joined[k - 1])
+            }
+        }
+        let taps = Taps(pack(words))
+        next words = (take_a | take_b) ? array_set(words, index, joined[5]) : words
+        next last_b = rst ? 1 : ((take_a | take_b) ? take_b : last_b)
+
+        next first = rst ? 0 : (bit_at(re, 0) ? taps[slice(ra, 3, 0)] : first)
+        next second = rst ? 0 : (bit_at(re, 1) ? taps[slice(ra, 7, 4)] : second)
+        drive grant = cat(take_b, take_a)
+        drive collision = ask_a & ask_b & (a == b) & ((mask_a & mask_b) != 0)
+        drive q = cat(second, first)
+    }
+}
