@@ -1,0 +1,28 @@
+import std.stream
+
+module frame[N: pos = 5, W: pos = 8](
+    in clk: clock, in rst: bit,
+    in samples: Lanes, in valid: uint[N], in last: uint[N], in take: bit,
+    out ready: uint[N], out grant: uint[N],
+    out sample: uint[W], out active: bit, out final_item: bit, out frame_sum: uint[W]
+) {
+    array Lanes[N]: uint[W]
+    sync rising(clk) reset high(rst) {
+        reg partial: uint[W] = 0
+        inst merge = stream.arbitrate[T = uint[W], N = N](
+            clk = clk, rst = rst, src.valid = valid, src.data = samples, dst.ready = take)
+        let chosen = merge.grant
+        let tail = (chosen & last) != 0
+        let payload = merge.dst.data
+        let active_item = merge.dst.valid
+        let accepted = merge.src.ready
+        let total = partial +% payload
+        next partial = (active_item & take) ? (tail ? 0 : total) : partial
+        drive sample = payload
+        drive frame_sum = tail ? total : 0
+        drive grant = chosen
+        drive ready = accepted
+        drive active = active_item
+        drive final_item = tail
+    }
+}

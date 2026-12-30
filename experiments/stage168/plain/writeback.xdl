@@ -1,0 +1,41 @@
+module writeback[N: pos = 5, W: pos = 8](
+    in clk: clock, in rst: bit,
+    in writes: Lanes, in valid: uint[N], in last: uint[N], in take: bit,
+    out ready: uint[N], out grant: uint[N],
+    out addr: uint[2], out word: uint[W], out active: bit, out final_item: bit,
+    out storage: uint[4 * W]
+) {
+    struct Write { addr: uint[2], word: uint[W] }
+    array Lanes[N]: Write
+    array Slots[4]: uint[W]
+    sync rising(clk) reset high(rst) {
+        reg saved: Slots = Slots.zero
+        reg owner: uint[N] = 0
+        reg priority_mask: uint[N] = 0
+        let zero_mask: uint[N] = 0
+        let preferred = priority_mask & valid
+        let pending = (preferred != 0) ? preferred : valid
+        let pick = pending & (zero_mask -% pending)
+        let chosen = (owner != 0) ? (valid & owner) : pick
+        let active_item = chosen != 0
+        let tail = (chosen & last) != 0
+        let accepted = take ? chosen : zero_mask
+        let finished = take & tail
+        let data[0] = Write.zero
+        for i in N {
+            let data[i + 1] = bit_at(chosen, i) ? writes[i] : data[i]
+        }
+        let payload = data[N]
+        next owner = finished ? zero_mask : (active_item ? chosen : owner)
+        next priority_mask = finished ? shl(zero_mask -% chosen, 1) : priority_mask
+        let updated = array_set(saved, payload.addr, payload.word)
+        next saved = (active_item & take) ? updated : saved
+        drive addr = payload.addr
+        drive word = payload.word
+        drive storage = pack(saved)
+        drive grant = chosen
+        drive ready = accepted
+        drive active = active_item
+        drive final_item = tail
+    }
+}
