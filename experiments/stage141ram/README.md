@@ -37,3 +37,5 @@ taskset -c 10 python3 -m experiments.stage141ram.measure "$x" target/ram-windows
 - `cli.wall` 含启动、仿真、收包和退出；`cli.cpu` 是子进程的用户态和内核态 CPU 时间之和。
 - `launch` 到建立 V1 管道为止。`first.wall` 与 `hot.wall` 从发送请求计到收齐回复，首次含剩余启动和计划构建。两个请求另列首字节、余下回包、子进程 CPU 和调度等待；`peak_kib` 是常驻进程累计峰值。
 - 读文件、解码、执行、检查、编码和传输都在等待时间内；生成测试输入及宿主机对照不计入。不能据此推断纯执行速度或通用的引擎切换阈值。
+
+[原始样本](timings.json)使用 `b9d77807` 的动态 ORC release（Rust 1.99.0、LLVM 21.1.8、CPU 10）。两窗中调色表和采样的 ORC 热请求中位数都高于同程序的解释器，进程 CPU 时间也更长。短小存储电路优先用解释器；是否值得改用 ORC，应连同真实输入、比较和输出一起测。
