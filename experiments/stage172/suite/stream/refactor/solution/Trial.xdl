@@ -1,0 +1,45 @@
+module Trial[W: pos = 8](
+    in clk: clock, in rst: bit,
+    in s_valid: bit, out s_ready: bit, in s_dst: bit, in s_last: bit, in s_data: uint[W],
+    out a_valid: bit, in a_ready: bit, out a_last: bit, out a_data: uint[W],
+    out b_valid: bit, in b_ready: bit, out b_last: bit, out b_data: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg head_valid: bit = 0
+        reg tail_valid: bit = 0
+        reg head_dst: bit = 0
+        reg tail_dst: bit = 0
+        reg head_last: bit = 0
+        reg tail_last: bit = 0
+        // BEGIN storage
+        reg head_word: uint[W] = 0
+        reg tail_word: uint[W] = 0
+        // END storage
+
+        let show_a = head_valid & !head_dst
+        let show_b = head_valid & head_dst
+        let pop = (show_a & a_ready) | (show_b & b_ready)
+        let push = s_valid & !tail_valid
+        let advance = pop & tail_valid
+        let to_head = push & (!head_valid | pop)
+        let to_tail = push & head_valid & !pop
+        next head_valid = (head_valid & !pop) | advance | to_head
+        next tail_valid = (tail_valid & !pop) | to_tail
+        next head_dst = advance ? tail_dst : (to_head ? s_dst : head_dst)
+        next tail_dst = to_tail ? s_dst : tail_dst
+        next head_last = advance ? tail_last : (to_head ? s_last : head_last)
+        next tail_last = to_tail ? s_last : tail_last
+
+        drive s_ready = !tail_valid
+        drive a_valid = show_a
+        drive b_valid = show_b
+        drive a_last = show_a & head_last
+        drive b_last = show_b & head_last
+        // BEGIN payload
+        next head_word = advance ? tail_word : (to_head ? s_data : head_word)
+        next tail_word = to_tail ? s_data : tail_word
+        drive a_data = show_a ? head_word : 0
+        drive b_data = show_b ? head_word : 0
+        // END payload
+    }
+}

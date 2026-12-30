@@ -1,0 +1,8 @@
+{
+  "kind": "refactor",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8}, "state": [0, 22]},
+    {"tb": "hidden_full.sv", "params": {"W": 1}, "state": [0, 8]},
+    {"tb": "hidden_stream.sv", "params": {"W": 69}, "state": [0, 144]}
+  ]
+}
