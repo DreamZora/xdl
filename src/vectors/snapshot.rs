@@ -23,6 +23,23 @@ impl ReplayCache {
     }
 }
 
+// Split once when admitting a bounded text snapshot. Keep line endings in
+// the cache key but strip them for parsing, just like BufRead::lines.
+#[derive(Clone, Copy)]
+pub(super) struct Source<'a> {
+    pub(super) text: &'a str,
+    lines: &'a [&'a str],
+}
+
+impl<'a> Source<'a> {
+    pub(super) fn records(self) -> impl Iterator<Item = &'a str> {
+        self.lines.iter().map(|&raw| match raw.strip_suffix('\n') {
+            Some(line) => line.strip_suffix('\r').unwrap_or(line),
+            None => raw,
+        })
+    }
+}
+
 pub(super) struct Page<T> {
     text: Box<str>,
     data: T,
@@ -32,41 +49,44 @@ pub(super) struct Page<T> {
 // until all observations pass so a rejected edit cannot evict good inputs.
 pub(super) struct Refresh<'a, T> {
     saved: &'a mut Vec<Page<T>>,
-    rest: &'a str,
+    rest: Source<'a>,
     active: &'a str,
     changed: Vec<(usize, Page<T>)>,
     count: usize,
 }
 
 impl<'a, T> Refresh<'a, T> {
-    pub(super) fn new(saved: &'a mut Vec<Page<T>>, text: &'a str) -> Self {
+    pub(super) fn new(saved: &'a mut Vec<Page<T>>, source: Source<'a>) -> Self {
         Self {
             saved,
-            rest: text,
+            rest: source,
             active: "",
             changed: Vec::new(),
             count: 0,
         }
     }
 
-    pub(super) fn next(&mut self, limit: usize) -> Option<(&'a str, Option<&mut T>)> {
-        if self.rest.is_empty() {
+    pub(super) fn next(&mut self, limit: usize) -> Option<(Source<'a>, Option<&mut T>)> {
+        if self.rest.lines.is_empty() {
             return None;
         }
-        let size = self
-            .rest
-            .split_inclusive('\n')
-            .take(limit)
-            .map(str::len)
-            .sum();
-        (self.active, self.rest) = self.rest.split_at(size);
+        let (lines, remaining) = self.rest.lines.split_at(limit.min(self.rest.lines.len()));
+        self.rest.lines = remaining;
+        let size = lines.iter().map(|line| line.len()).sum();
+        (self.active, self.rest.text) = self.rest.text.split_at(size);
         let page = self
             .saved
             .get_mut(self.count)
             .filter(|entry| entry.text.as_ref() == self.active)
             .map(|entry| &mut entry.data);
         self.count += 1;
-        Some((self.active, page))
+        Some((
+            Source {
+                text: self.active,
+                lines,
+            },
+            page,
+        ))
     }
 
     pub(super) fn replace(&mut self, data: T) {
@@ -112,13 +132,13 @@ pub(super) fn cells(design: &Design) -> usize {
 
 // This is a retention policy, not a limit on accepted files. Large streams
 // still use bounded read-ahead. Charge expected ports as well as inputs.
-fn fits(design: &Design, text: &str) -> bool {
+fn admitted<'a>(design: &Design, text: &'a str) -> Option<Vec<&'a str>> {
     if text.len() > 4 << 20 {
-        return false;
+        return None;
     }
-    let cells = cells(design);
-    let rows = text.lines().count();
-    rows <= 8192 && rows.saturating_mul(cells) <= 256 * 1024
+    let limit = (256 * 1024 / cells(design).max(1)).min(8192);
+    let lines: Vec<_> = text.split_inclusive('\n').take(limit + 1).collect();
+    (lines.len() <= limit).then_some(lines)
 }
 
 pub(crate) fn orc_snapshot(
@@ -131,15 +151,17 @@ pub(crate) fn orc_snapshot(
 ) -> Result<()> {
     debug_assert!(cache.as_deref().is_none_or(|state| !state.reused()));
     let design = plan.design();
-    let cache = cache.filter(|_| fits(design, text));
+    let lines = cache.as_ref().and_then(|_| admitted(design, text));
+    let source = lines.as_deref().map(|lines| Source { text, lines });
+    let cache = cache.zip(source);
     if !events {
         #[cfg(feature = "llvm-orc")]
-        return jit::run::<true>(plan, text.as_bytes(), out, false, cache.map(|c| (c, text)));
+        return jit::run::<true>(plan, text.as_bytes(), out, false, cache);
         #[cfg(not(feature = "llvm-orc"))]
         return orc::<true>(plan, text.as_bytes(), out, false);
     }
     let mut sim = orc_events(plan)?;
-    let Some(cache) = cache else {
+    let Some((cache, source)) = cache else {
         return replay_events::<true>(design, sim, text.as_bytes(), out, expectations);
     };
     let outputs = Outputs::new(sim.outputs());
@@ -159,7 +181,7 @@ pub(crate) fn orc_snapshot(
     };
     // Event rows are names and numbers, never indices into the old graph.
     // Validate against the current ports on every call, even on a cache hit.
-    let mut refresh = Refresh::new(&mut cache.events, text);
+    let mut refresh = Refresh::new(&mut cache.events, source);
     while let Some((body, old)) = refresh.next(32) {
         if let Some(rows) = old {
             let mut cursor = 0;
@@ -168,8 +190,8 @@ pub(crate) fn orc_snapshot(
                 step(rows.next(&mut cursor), count, out)?;
             }
         } else {
-            let mut rows = Rows::<Event>::new();
-            for raw in body.lines() {
+            let mut rows = Rows::<Event>::new(body.text.len());
+            for raw in body.records() {
                 count += 1;
                 let row = stream
                     .parse(count, raw)

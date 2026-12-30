@@ -18,7 +18,7 @@ pub(super) fn run<const STRUCTURED: bool>(
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
     interactive: bool,
-    cache: Option<(&mut ReplayCache, &str)>,
+    cache: Option<(&mut ReplayCache, snapshot::Source<'_>)>,
 ) -> Result<()> {
     let design = plan.design();
     let stream = Stream::<STRUCTURED> {
@@ -95,7 +95,7 @@ pub(super) fn run<const STRUCTURED: bool>(
                 )?;
                 continue;
             }
-            Some(body.lines())
+            Some((body.records(), body.text.len()))
         } else {
             None
         };
@@ -104,7 +104,7 @@ pub(super) fn run<const STRUCTURED: bool>(
         for _ in 0..limit {
             let index = count + rows.len() + 1;
             let next = match &mut raw {
-                Some(lines) => lines.next().map(|line| stream.parse::<Row>(index, line)),
+                Some((lines, _)) => lines.next().map(|line| stream.parse::<Row>(index, line)),
                 None => lines.next().map(|line| stream.decode::<Row>(index, line)),
             };
             let Some(result) = next else { break };
@@ -126,8 +126,8 @@ pub(super) fn run<const STRUCTURED: bool>(
         // A mismatch in the accepted prefix precedes any later parse error.
         if !batch.is_empty() {
             execute(&mut sim, &batch, Samples::FromFile(&rows), &mut count, out)?;
-            if let Some((pages, _)) = &mut refresh {
-                let mut saved = snapshot::Rows::<Row>::new();
+            if let (Some((pages, _)), Some((_, bytes))) = (&mut refresh, raw) {
+                let mut saved = snapshot::Rows::<Row>::new(bytes);
                 for row in &rows {
                     saved.push(row);
                 }
