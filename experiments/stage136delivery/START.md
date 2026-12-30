@@ -14,4 +14,4 @@
 
 `quota` 先合计获准的请求，再累加到饱和计数器。第 3、4 拍的计数都是 63，只有第 4 拍超限。`transport` 把成对的记录送入异步 FIFO，从另一时钟域逐条取回。事件 36 复位取消半组，重启后交付 18、28。使用静态 ORC 包时，可在仿真命令后加 `--engine orc`，检查末行 `engine`。
 
-这是内部本机验证材料，适用 [RIGHTS.md](RIGHTS.md) 的范围，不能作为正式发行包分发。`dependencies.json` 列出对应工作区的 Rust 目标依赖，不包含 LLVM 或外部 EDA。解包目录外的 `report.json` 标明实际执行程序的摘要与验收结果。
+这是内部本机验证材料，分发范围见包内 `RIGHTS.md`，不能作为正式发行包分发。`dependencies.json` 列出对应工作区的 Rust 目标依赖，不包含 LLVM 或外部 EDA。解包目录外的 `report.json` 标明实际执行程序的摘要与验收结果。

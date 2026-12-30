@@ -12,13 +12,14 @@ module transport[N: pos = 2, D: pos = 4](
     sync tx {
         inst make = stream.gather[T = Item, N = N](clk = clk_src, rst = rst)
         inst path = stream.crossing[T = Batch, D = D](
-            clk_src = clk_src, clk_dst = clk_dst, rst = rst, dst.ready = split.src.ready)
+            clk_src = clk_src, clk_dst = clk_dst, rst = rst)
         connect src -> make.src
         connect make.dst -> path.src
     }
     sync rx {
         inst split = stream.scatter[T = Item, N = N](
-            clk = clk_dst, rst = rst, src.data = path.dst.data, src.valid = path.dst.valid)
+            clk = clk_dst, rst = rst)
+        connect path.dst -> split.src
         connect split.dst -> dst
     }
 }
