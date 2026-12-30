@@ -1,4 +1,4 @@
-//! One complete manifest per line. Only checked definitions survive a request.
+//! One complete manifest per line. Checked definitions and validated ORC stimuli may be reused.
 mod bundle;
 mod stream;
 use super::{images, libraries, parameters};
@@ -340,6 +340,7 @@ impl<'a> Snapshot<'a> {
         req: &Request,
         mut artifacts: BTreeMap<String, Artifact>,
         expectations: Expectations,
+        cache: Option<&mut vectors::ReplayCache>,
         begin: impl FnOnce() -> W,
     ) -> xdl::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
@@ -386,17 +387,7 @@ impl<'a> Snapshot<'a> {
                 if req.engine.as_deref() == Some("orc") {
                     plan_reused = vectors::has_orc(plan, events);
                     let mut out = vectors::Trace::new(bytes, std::num::NonZeroUsize::MIN);
-                    if events {
-                        vectors::replay_events::<true>(
-                            plan.design(),
-                            vectors::orc_events(plan)?,
-                            text.as_bytes(),
-                            &mut out,
-                            expectations,
-                        )?;
-                    } else {
-                        vectors::orc::<true>(plan, text.as_bytes(), &mut out, false)?;
-                    }
+                    vectors::orc_snapshot(plan, events, text, &mut out, expectations, cache)?;
                 } else {
                     plan_reused = plan.has_program(events);
                     vectors::planned_with_expectations(plan, events, text, bytes, expectations)?;
@@ -538,7 +529,13 @@ fn diagnostic(req: &Request, error: Error) -> Value {
     reply
 }
 
-fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Result<bool> {
+fn request(
+    project: &mut Project,
+    cache: &mut vectors::ReplayCache,
+    line: &[u8],
+    out: &mut impl Write,
+) -> io::Result<bool> {
+    cache.begin_request();
     let mut writer = Some(out);
     let mut live = None;
     let mut trace = None;
@@ -585,16 +582,28 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
             }
         }
         let result = if req.stream_trace {
-            snapshot.execute(project, &req, artifacts, Expectations::Check, || {
-                live.insert(stream::Array::new(
-                    writer.take().expect("first trace"),
-                    req.capture,
-                ))
-            })
+            snapshot.execute(
+                project,
+                &req,
+                artifacts,
+                Expectations::Check,
+                Some(cache),
+                || {
+                    live.insert(stream::Array::new(
+                        writer.take().expect("first trace"),
+                        req.capture,
+                    ))
+                },
+            )
         } else {
-            snapshot.execute(project, &req, artifacts, Expectations::Check, || {
-                trace.insert(Vec::with_capacity(256))
-            })
+            snapshot.execute(
+                project,
+                &req,
+                artifacts,
+                Expectations::Check,
+                Some(cache),
+                || trace.insert(Vec::with_capacity(256)),
+            )
         };
         result.map_err(|e| {
             let mut reply = diagnostic(&req, e);
@@ -628,13 +637,14 @@ fn request(project: &mut Project, line: &[u8], out: &mut impl Write) -> io::Resu
 
 pub fn run() -> io::Result<ExitCode> {
     let mut project = Project::default();
+    let mut cache = vectors::ReplayCache::default();
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
     let mut input = io::stdin().lock();
     let mut line = Vec::new();
     while input.read_until(b'\n', &mut line)? != 0 {
         let bytes = line.strip_suffix(b"\n").unwrap_or(&line);
-        if !request(&mut project, bytes, &mut out)? {
+        if !request(&mut project, &mut cache, bytes, &mut out)? {
             status = ExitCode::FAILURE;
         }
         writeln!(out)?;
@@ -686,33 +696,38 @@ pub(crate) fn inspect(
 
     let mut checked = Vec::new();
     let mut trace = Vec::new();
-    let (mut result, diagnostic) =
-        match snapshot.execute(project, &req, BTreeMap::new(), Expectations::Check, || {
-            &mut checked
-        }) {
-            Ok(reply) => {
-                trace = std::mem::take(&mut checked);
-                (reply, Value::Null)
+    let (mut result, diagnostic) = match snapshot.execute(
+        project,
+        &req,
+        BTreeMap::new(),
+        Expectations::Check,
+        None,
+        || &mut checked,
+    ) {
+        Ok(reply) => {
+            trace = std::mem::take(&mut checked);
+            (reply, Value::Null)
+        }
+        Err(e) if e.code == "E_MISMATCH" => {
+            let reply = snapshot
+                .execute(
+                    project,
+                    &req,
+                    BTreeMap::new(),
+                    Expectations::Observe,
+                    None,
+                    || &mut trace,
+                )
+                .map_err(error)?;
+            if !trace.starts_with(&checked) {
+                return Err(request_error(
+                    "checked and full replay prefixes differ".into(),
+                ));
             }
-            Err(e) if e.code == "E_MISMATCH" => {
-                let reply = snapshot
-                    .execute(
-                        project,
-                        &req,
-                        BTreeMap::new(),
-                        Expectations::Observe,
-                        || &mut trace,
-                    )
-                    .map_err(error)?;
-                if !trace.starts_with(&checked) {
-                    return Err(request_error(
-                        "checked and full replay prefixes differ".into(),
-                    ));
-                }
-                (reply, error(e))
-            }
-            Err(e) => return Err(error(e)),
-        };
+            (reply, error(e))
+        }
+        Err(e) => return Err(error(e)),
+    };
     let Some(Artifact::Data(ir)) = result.artifacts.remove("ir") else {
         return Err(request_error("inspection requires IR".into()));
     };
