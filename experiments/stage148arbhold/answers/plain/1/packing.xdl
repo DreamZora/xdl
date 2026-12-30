@@ -1,0 +1,49 @@
+module packing[N: pos = 3](
+    in clk: clock, in rst: bit, in online: bit,
+    in offers: uint[N], in cargo: uint[8 * N],
+    in permit: uint[N], in halt: uint[N],
+    in receipts: uint[N], in labels: uint[8 * N], in seal: bit,
+    out offered: uint[N], out parcels: uint[8 * N], out accepted: uint[N],
+    out complete: bit, out manifest: uint[8 * N], out consumed: uint[N]
+) {
+    const fn station(i: nat, count: pos) -> nat {
+        return i + 1 == count ? 0 : i + 1
+    }
+    array Lanes[N]: bit
+    array Octets[N]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg preference: uint[N] = 0
+        let zero: uint[N] = 0
+        let all: uint[N] = zero -% 1
+        let first = offers & preference
+        let waiting = first != 0 ? first : offers
+        let opposite = zero -% waiting
+        let pick = waiting & opposite
+        let above = waiting ^ opposite
+        let allow = permit & (all ^ halt)
+        let valid = (offers != 0) & online
+
+        let products = Octets(cargo)
+        let codes = Octets(labels)
+        let routed[0] = Lanes.zero
+        let placed[0] = Octets.zero
+        let returned[0] = Octets.zero
+        for i in N {
+            let routed[i + 1] = array_set(routed[i], station(i, N), bit_at(pick, i))
+            let parcel[i]: uint[8] = bit_at(pick, i) ? products[i] : 0
+            let placed[i + 1] = array_set(placed[i], station(i, N), parcel[i])
+            let returned[i + 1] = array_set(returned[i], i, codes[station(i, N)])
+        }
+        let destination = pack(routed[N])
+        let moved = (destination & allow) != 0
+        let joined = (receipts == all) & online
+
+        next preference = valid ? (moved ? above : (above | pick)) : preference
+        drive offered = valid ? destination : zero
+        drive parcels = valid ? pack(placed[N]) : 0
+        drive accepted = valid & moved ? pick : zero
+        drive complete = joined
+        drive manifest = joined ? pack(returned[N]) : 0
+        drive consumed = joined & seal ? all : zero
+    }
+}
