@@ -1,0 +1,90 @@
+"""Produce or verify the four Linux x86-64 alpha assets."""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from experiments.iteration.standalone import exercise, isolated_run
+from experiments.release.__main__ import INDEX, SUMMARY, sums
+from experiments.release_bom.replay import replay_verified
+from experiments.stage18.source import revision
+from experiments.stage72 import encode, install, read_members, require
+from experiments.stage84bom import check_tree, output
+from experiments.stage136delivery.__main__ import catalog, launches
+from . import BLINK, KIT, MATERIALS, SHORT, TAG, VERSION, build_once, hashes
+from .verify import review, verify
+
+
+def exercise_kit(root, trace):
+    exe = root / "xdl"
+    run = isolated_run(root, exe, runtime=(), trace=trace)
+    version = run("--version").decode().strip()
+    require(version == "xdl " + VERSION, "wrong compiler version")
+    run(BLINK, "-P", "CLK_HZ=13", "--sim", SHORT, error="E_DIV")
+    rows = list(map(json.loads, run(BLINK, "-P", "CLK_HZ=12", "--sim", SHORT).splitlines()))
+    require([row["after"]["led"] for row in rows[:-1]] == [0, 0, 0, 1, 0]
+            and rows[-1]["checked"] == 5, "divider or recovery")
+    for kind in ("sv", "v", "rtlil", "gates"):
+        require(b"Blink" in run(BLINK, "--emit", kind), f"missing Blink: {kind}")
+    report = dict(version=version, blink_samples=5, catalog=catalog(run))
+    report.update(exercise(root, exe, trace=trace))
+    report["isolated_invocations"] = launches(trace)
+    return report
+
+
+def accept(rev, first, second, out):
+    archives = {k: (first / k).read_bytes() for k in (KIT, MATERIALS)}
+    for name, data in archives.items():
+        require((second / name).read_bytes() == data, "build drift: " + name)
+    kit, materials = (read_members(archives[name]) for name in (KIT, MATERIALS))
+    inventory = review(rev, kit, materials)
+    relink = replay_verified(kit, materials, VERSION, Path("/usr/lib/x86_64-linux-gnu"))
+    root = out / "kit"
+    install(kit, root)
+    check_tree(root, kit)
+    isolation = exercise_kit(root, out / "exec.log")
+    check_tree(root, kit)
+    report = dict(version=VERSION, tag=TAG, commit=rev, builds=2, archives=hashes(archives),
+                  inventory=inventory, relink=relink, isolation=isolation,
+                  tools={"yosys": output("yosys", "-V"), "iverilog": output("iverilog", "-V").splitlines()[0]})
+    (first / SUMMARY).write_bytes(encode(report))
+    (first / INDEX).write_bytes(sums(report))
+    first.rename(out / "assets")
+    return inventory
+
+
+def build(rev, out, cache):
+    out.mkdir(parents=True)
+    with TemporaryDirectory(dir=out) as temp:
+        dirs = [Path(temp) / slot for slot in ("one", "two")]
+        with ProcessPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(build_once, rev, dest, cache) for dest in dirs]
+            for job in jobs:
+                job.result()
+        return accept(rev, *dirs, out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    make = actions.add_parser("build")
+    make.add_argument("revision", help="trusted Git revision")
+    make.add_argument("out", type=Path, help="new output directory")
+    make.add_argument("--glibc", required=True, type=Path, help="pinned Ubuntu glibc source directory")
+    check = actions.add_parser("verify")
+    check.add_argument("revision", help="trusted Git revision")
+    check.add_argument("reference", type=Path, help="independently obtained SHA256SUMS")
+    check.add_argument("dist", type=Path, help="directory with all four downloaded assets")
+    args = parser.parse_args()
+    rev = revision(args.revision)
+    if args.action == "build":
+        report = build(rev, args.out.resolve(), args.glibc.resolve(strict=True))
+    else:
+        report = verify(rev, args.reference, args.dist)
+    print(encode(report).decode(), end="")
+
+
+if __name__ == "__main__":
+    main()
