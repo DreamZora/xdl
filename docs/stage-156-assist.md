@@ -18,6 +18,12 @@
 - [接线合同](stage-126-wiring.md)通过 `wiring` 指定，`limits` 是 [`xdl diff`](stage-113.md) 中各项逻辑 `metrics` 的绝对上限。两者在筛选和全量模式下都检查候选的完整硬件。未提供接线合同则不推断意图；面积与物理约束需另做[综合](stage-129.md)和[布线检查](stage-135.md)。
 - 退出 0：`context` 仅展示原设计；`checked` 通过本次选中的检查。退出 1：`rejected`，检查 `tests` 的首差、`wiring` 的诊断及 `budget.violations`。退出 2：请求、基线、编译或检查前提不合法，读取顶层 `diagnostic`。只有 `selection.scope=full` 且 `status=checked` 才表示整份计划通过，仍是采样结果。
 
+### 接线合同检查了哪些改动
+
+`wiring` 也可使用[带容量和时延的流合同](stage-150.md)。在内存中的候选上执行检查，`review.wiring.stream` 返回实测结果。接线表达式按合并独立数组写入之前的源码检查，预算仍按实际硬件图计算。
+
+若接线未报错误，`review.wiring.unchecked_changes` 会列出新增或改接、但没有独立驱动规则的子实例数据输入。即使报告为 `matched`，也只代表列入合同的引脚匹配。检查这些路径，按接口意图补全来源约束，更新快照后再审阅。见[未登记的同宽尾标](stage-156-hold.md)。容量测试不代替接线规则。
+
 ## 公开反例与恢复
 
 `70aff8ee` 固定[采样升级要求](../experiments/stage156/README.md)，`9bc33dcd` 实现原生审阅。基线的 `assist --sim` 在两份加一草稿上都看到零失配。新入口在只读隔离工程中从 `left` 定位两份源文件的 9 行、398 字节，不含无关的 activity 实现。把显示上限改为 1 仍检测到两路输出受影响，实际重建共享采样级和调用者，复用活动检测器。

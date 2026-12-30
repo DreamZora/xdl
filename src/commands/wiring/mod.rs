@@ -5,7 +5,7 @@ mod stream;
 use crate::{DesignArgs, Files};
 pub(crate) use check::verify;
 pub(crate) use layout::{generate, identifier, layout, Field};
-use serde_json::{Map, Value};
+use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::process::ExitCode;
@@ -137,6 +137,38 @@ fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<
     })
 }
 
+impl Snapshot {
+    fn check(&self, mut spec: Value, path: &str) -> Result<Value, String> {
+        match spec.as_object_mut().and_then(|s| s.remove("stream")) {
+            Some(value) => stream::check(&spec, value, path, self),
+            None => verify(&spec, path, &self.ir, &self.mapping),
+        }
+    }
+}
+
+// A review must check the draft's actual bindings and stream behavior,
+// not the files still on disk. Return canonical input IDs for the diff.
+pub(super) fn review(
+    build: Build,
+    spec: Value,
+    path: &str,
+) -> Result<(Value, std::collections::BTreeSet<String>), String> {
+    let snapshot = Snapshot {
+        mapping: build.rtl_map(true, false).map_err(|e| e.message)?,
+        ir: build.dump(),
+        notices: Vec::new(),
+        build,
+    };
+    let report = snapshot.check(spec, path)?;
+    let pins = check::checked_inputs(&report, &snapshot.ir, &snapshot.mapping)?;
+    let mut summary =
+        json!({"status":"matched", "checked":report["checked"].as_object().map_or(0, Map::len)});
+    if let Some(stream) = report.get("stream") {
+        summary["stream"] = stream["sampled"].clone();
+    }
+    Ok((summary, pins))
+}
+
 pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let action = args.next().ok_or(HELP)?;
     let mut design = DesignArgs::default();
@@ -172,7 +204,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     };
     let produce = || -> Result<ExitCode, String> {
         let text = std::fs::read_to_string(contract).map_err(|e| e.to_string())?;
-        let mut spec = xdl::strict_json(&text).map_err(|e| e.to_string())?;
+        let spec = xdl::strict_json(&text).map_err(|e| e.to_string())?;
         let mut notices = Vec::new();
         let result = match (action.as_str(), name) {
             ("layout", Some(name)) => {
@@ -184,10 +216,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
             }
             ("check", Some(name)) => {
                 let snapshot = snapshot(name, None, design)?;
-                let mut report = match spec.as_object_mut().and_then(|s| s.remove("stream")) {
-                    Some(value) => stream::check(&spec, value, contract, &snapshot)?,
-                    None => verify(&spec, contract, &snapshot.ir, &snapshot.mapping)?,
-                };
+                let mut report = snapshot.check(spec, contract)?;
                 notices = snapshot.notices;
                 report["contract"] = Value::from(contract.clone());
                 report

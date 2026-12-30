@@ -4,11 +4,23 @@ use super::*;
 use std::borrow::Cow;
 
 impl Build {
+    /// Whether optimized array updates have separately retained source wires.
+    pub fn has_array_views(&self) -> bool {
+        #[cfg(all(feature = "named-data", feature = "static-generate"))]
+        {
+            self.definitions.values().any(|d| d.views.is_some())
+        }
+        #[cfg(not(all(feature = "named-data", feature = "static-generate")))]
+        {
+            false
+        }
+    }
+
     /// Restore source wires coalesced by static array lowering for a debug
     /// replay. No rendered RTL or execution plan is shared with this view.
     pub fn with_array_views(&self) -> Cow<'_, Self> {
         #[cfg(all(feature = "named-data", feature = "static-generate"))]
-        if self.definitions.values().any(|d| d.views.is_some()) {
+        if self.has_array_views() {
             let mut observed = self.clone();
             for (symbol, definition) in &mut observed.definitions {
                 *definition = Arc::new(definition.with_views());

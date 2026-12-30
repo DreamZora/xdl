@@ -304,72 +304,83 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
     let mut request = cfg.request.clone();
     request["capture"] = json!(cfg.capture.is_some());
     let mut dependencies = json!({});
-    let original = v1::inspect(&mut project, &request, |sources, images, timing, text| {
-        let mut inputs = json!({});
-        for (name, data) in images {
-            let item = json!({"path":cfg.request["images"][name],"sha256":digest(data)});
-            report["images"][name] = item.clone();
-            inputs["images"][name] = item;
-        }
-        for (file, data) in timing {
-            inputs["timing"][file] = json!(digest(data));
-        }
-        if let Some(text) = text {
-            report["stimulus"] = json!(digest(text));
-            inputs["stimulus"] = report["stimulus"].clone();
-        }
-        let mut context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
+    let original = v1::inspect(
+        &mut project,
+        &request,
+        false,
+        |sources, images, timing, text| {
+            let mut inputs = json!({});
+            for (name, data) in images {
+                let item = json!({"path":cfg.request["images"][name],"sha256":digest(data)});
+                report["images"][name] = item.clone();
+                inputs["images"][name] = item;
+            }
+            for (file, data) in timing {
+                inputs["timing"][file] = json!(digest(data));
+            }
+            if let Some(text) = text {
+                report["stimulus"] = json!(digest(text));
+                inputs["stimulus"] = report["stimulus"].clone();
+            }
+            let mut context = json!({"request":cfg.request,"sources":sources,"inputs":inputs,
             "compiler":report["compiler"],"cwd":std::env::current_dir().map_err(io_error)?});
-        if let Some(plan) = &review {
-            context["review"] = plan.identity.clone();
-        }
-        if let Some(ws) = &workspace {
-            ws.verify_inputs(sources, &inputs["images"], &inputs["timing"])?;
-            context["workspace"] = ws.identity.clone();
-            if !ws.images.as_object().unwrap().is_empty() {
-                report["images"] = ws.images.clone();
+            if let Some(plan) = &review {
+                context["review"] = plan.identity.clone();
             }
-        }
-        report["snapshot"] = json!(digest(context.to_string()));
-        if let Some(path) = &cfg.baseline {
-            let previous: Baseline =
-                serde_json::from_str(&read_source(path).map_err(invalid)?).map_err(invalid)?;
-            if previous.format != FORMAT || previous.snapshot != report["snapshot"] {
-                return Err(stale(
-                    "previous report has different build or replay inputs",
-                ));
+            if let Some(ws) = &workspace {
+                ws.verify_inputs(sources, &inputs["images"], &inputs["timing"])?;
+                context["workspace"] = ws.identity.clone();
+                if !ws.images.as_object().unwrap().is_empty() {
+                    report["images"] = ws.images.clone();
+                }
             }
-        }
-        if text.is_some_and(|t| !(1..=100_000).contains(&t.lines().count())) {
-            return Err(invalid("expected 1..100000 samples or events"));
-        }
-        dependencies = inputs;
-        Ok(())
-    })?;
+            report["snapshot"] = json!(digest(context.to_string()));
+            if let Some(path) = &cfg.baseline {
+                let previous: Baseline =
+                    serde_json::from_str(&read_source(path).map_err(invalid)?).map_err(invalid)?;
+                if previous.format != FORMAT || previous.snapshot != report["snapshot"] {
+                    return Err(stale(
+                        "previous report has different build or replay inputs",
+                    ));
+                }
+            }
+            if text.is_some_and(|t| !(1..=100_000).contains(&t.lines().count())) {
+                return Err(invalid("expected 1..100000 samples or events"));
+            }
+            dependencies = inputs;
+            Ok(())
+        },
+    )?;
     if let Some(ws) = &workspace {
         ws.check(&original.ir)?;
     }
+    let check_wiring = review.as_ref().is_some_and(|p| p.wiring.is_some());
     let mut draft = |sources: &Value| {
         let mut planned = file_hashes(sources);
         let (replacements, changes) = overlays(&cfg, &mut planned)?;
         request["overlays"] = replacements;
         request["capture"] = json!(false);
-        let candidate = v1::inspect(&mut project, &request, |sources, images, timing, text| {
-            if file_hashes(sources) != planned
-                || json!(text.map(digest)) != dependencies["stimulus"]
-                || images
-                    .iter()
-                    .any(|(name, data)| dependencies["images"][name]["sha256"] != digest(data))
-                || timing
-                    .iter()
-                    .any(|(path, data)| dependencies["timing"][path] != digest(data))
-            {
-                return Err(stale(
-                    "replacement changed the source inventory or replay inputs",
-                ));
-            }
-            Ok(())
-        })?;
+        let candidate = v1::inspect(
+            &mut project,
+            &request,
+            check_wiring,
+            |sources, images, timing, text| {
+                if file_hashes(sources) != planned
+                    || json!(text.map(digest)) != dependencies["stimulus"]
+                    || images
+                        .iter()
+                        .any(|(name, data)| dependencies["images"][name]["sha256"] != digest(data))
+                    || timing
+                        .iter()
+                        .any(|(path, data)| dependencies["timing"][path] != digest(data))
+                {
+                    return Err(stale(
+                        "replacement changed the source inventory or replay inputs",
+                    ));
+                }
+                Ok(())
+            },
+        )?;
         if let Some(ws) = &workspace {
             ws.check(&candidate.ir)?;
         }

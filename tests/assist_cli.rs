@@ -408,3 +408,62 @@ fn review_pins_all_cases_and_distinguishes_a_local_pass_from_a_full_pass() {
         "checked"
     );
 }
+
+#[cfg(feature = "native")]
+#[test]
+fn stream_review_probes_the_replacement_instead_of_the_saved_file() {
+    let temp = Work::new("draft-stream");
+    let original = fs::read_to_string("experiments/stage150/pair.xdl").unwrap();
+    let src = temp.write("pair.xdl", &original);
+    let wrong = temp.write("short.xdl", &original.replace("pos = 3", "pos = 2"));
+    let spec = fs::read_to_string("experiments/stage150/pair.json").unwrap();
+    temp.write("wiring.json", &spec);
+    let mut row = json!({"inputs":{"rst":1},"expect":{}});
+    for port in ["a", "b"] {
+        row["inputs"][format!("{port}_data")] = json!(0);
+        row["inputs"][format!("{port}_valid")] = json!(0);
+        row["expect"][format!("{port}_ready")] = json!(1);
+    }
+    for port in ["x", "y"] {
+        row["inputs"][format!("{port}_ready")] = json!(1);
+        row["expect"][format!("{port}_data")] = json!(0);
+        row["expect"][format!("{port}_valid")] = json!(0);
+    }
+    temp.write("reset.jsonl", &row.to_string());
+    let plan = temp.write(
+        "tests.json",
+        r#"{"tests":[{"name":"reset","sim":"reset.jsonl"}],"wiring":"wiring.json"}"#,
+    );
+    let args = [
+        "assist",
+        &src,
+        "--library-root",
+        "stdlib",
+        "--review",
+        &plan,
+    ];
+    let baseline = temp.write("base.json", &cli(0, &args).to_string());
+    let check = |candidate: &str, code| {
+        cli(
+            code,
+            &[
+                args.as_slice(),
+                &[
+                    "--baseline",
+                    &baseline,
+                    "--replace",
+                    &format!("{src}={candidate}"),
+                ],
+            ]
+            .concat(),
+        )["review"]
+            .clone()
+    };
+    let broken = check(&wrong, 1);
+    assert_eq!(broken["tests"]["reset"]["status"], "passed", "{broken}");
+    assert_eq!(broken["wiring"]["diagnostic"]["code"], "E_WIRING");
+    let fixed = check(&temp.write("fixed.xdl", &(original + "\n")), 0);
+    assert_eq!(fixed["wiring"]["status"], "matched", "{fixed}");
+    assert!(fixed["wiring"]["stream"].is_object());
+    assert_eq!(fixed["wiring"]["unchecked_changes"], json!([]));
+}

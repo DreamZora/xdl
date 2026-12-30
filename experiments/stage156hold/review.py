@@ -48,6 +48,8 @@ def check(exe, task, work):
             equal((work/original).read_bytes() == value, True, original)
         review = data['review']
         equal(review['status'], 'checked' if code == 0 else 'rejected', name)
+        if name in ('unlisted_flag', 'unlisted_flag_all'):
+            equal(review['wiring']['unchecked_changes'], ['hub.tx_b.tail'], name)
         first = {}
         for test, result in review['tests'].items():
             if result['status'] == 'passed':

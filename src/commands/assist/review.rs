@@ -45,7 +45,7 @@ pub(super) struct Plan {
     pub identity: Value,
     tests: Vec<Test>,
     limits: BTreeMap<String, u64>,
-    wiring: Option<(String, Value)>,
+    pub(super) wiring: Option<(String, Value)>,
 }
 
 impl Plan {
@@ -140,23 +140,34 @@ impl Plan {
             }
         }
         let mut failed = !violations.is_empty();
-        let connections = if let Some((path, spec)) = &self.wiring {
-            let map = next
-                .build
-                .rtl_map(true, false)
-                .map_err(|e| error(e.code, e.message))?;
-            match wiring::verify(spec, path, &next.ir, &map) {
-                Ok(report) => {
-                    json!({"status":"matched","checked":report["checked"].as_object().unwrap().len()})
-                }
+        let (mut connections, covered) = if let Some((path, spec)) = &self.wiring {
+            let build = next.wiring.unwrap_or_else(|| next.build.clone());
+            match wiring::review(build, spec.clone(), path) {
+                Ok(checked) => checked,
                 Err(e) => {
                     failed = true;
-                    json!({"status":"failed","diagnostic":error("E_WIRING",e)})
+                    (
+                        json!({"status":"failed","diagnostic":error("E_WIRING",e)}),
+                        BTreeSet::new(),
+                    )
                 }
             }
         } else {
-            json!({"status":"not_requested"})
+            (json!({"status":"not_requested"}), BTreeSet::new())
         };
+        // A passing trace cannot establish the origin of two equal inputs.
+        // Do not guess the intended wire or count missing rules as matches.
+        if connections["status"] != "failed" {
+            let unchecked: Vec<_> = diff["changes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|change| change["kind"] == "connection" && !change["new"].is_null())
+                .filter_map(|change| change["path"].as_str())
+                .filter(|path| !covered.contains(*path))
+                .collect();
+            connections["unchecked_changes"] = json!(unchecked);
+        }
 
         let mut results = BTreeMap::new();
         let mut deferred = Vec::new();

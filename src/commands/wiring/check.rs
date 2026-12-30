@@ -261,6 +261,29 @@ impl<'a> Design<'a> {
     }
 }
 
+// Resolve logical interface fields and generated coordinates exactly
+// as in the verifier. The diff names the underlying physical input pins.
+pub(super) fn checked_inputs(
+    report: &Value,
+    ir: &Value,
+    mapping: &Value,
+) -> Result<BTreeSet<String>, String> {
+    let design = Design {
+        top: mapping["top"].as_str().ok_or("missing top")?,
+        ir,
+        mapping,
+        fields: BTreeMap::new(),
+    };
+    let mut pins = BTreeSet::new();
+    for (name, item) in object(report, "checked")? {
+        if item["role"] == "input" {
+            let (path, pin) = design.endpoint(name)?;
+            pins.insert(format!("{path}.{pin}"));
+        }
+    }
+    Ok(pins)
+}
+
 pub(crate) fn verify(
     spec: &Value,
     path: &str,

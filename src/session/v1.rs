@@ -340,6 +340,26 @@ impl<'a> Snapshot<'a> {
         })
     }
 
+    fn build<'p>(
+        &self,
+        project: &'p mut Project,
+        req: &Request,
+    ) -> xdl::Result<&'p xdl::project::Build> {
+        let timing: Vec<_> = self
+            .timing
+            .iter()
+            .map(|(p, t)| (p.as_str(), t.as_str()))
+            .collect();
+        project.build_with_libraries_ref(
+            &self.sources,
+            &req.top,
+            &req.params,
+            &timing,
+            &self.images,
+            &self.selection.bindings,
+        )
+    }
+
     fn execute<'p, W: Write>(
         &self,
         project: &'p mut Project,
@@ -352,19 +372,7 @@ impl<'a> Snapshot<'a> {
         if let Some(err) = &self.selection.error {
             return Err(err.clone());
         }
-        let timing: Vec<_> = self
-            .timing
-            .iter()
-            .map(|(p, t)| (p.as_str(), t.as_str()))
-            .collect();
-        let build = project.build_with_libraries_ref(
-            &self.sources,
-            &req.top,
-            &req.params,
-            &timing,
-            &self.images,
-            &self.selection.bindings,
-        )?;
+        let build = self.build(project, req)?;
         let mut plan_reused = false;
         let mut edit = None;
         let result = (|| {
@@ -697,6 +705,7 @@ pub fn run() -> io::Result<ExitCode> {
 /// A single immutable load for the checked prefix, complete replay and bundle.
 /// No user-facing V1 request can disable expectation checks.
 pub(crate) struct Inspection {
+    pub wiring: Option<xdl::project::Build>,
     pub build: xdl::project::Build,
     pub sources: Value,
     pub ir: Value,
@@ -709,6 +718,7 @@ pub(crate) struct Inspection {
 pub(crate) fn inspect(
     project: &mut Project,
     payload: &Value,
+    check_wiring: bool,
     validate: impl FnOnce(&Value, &Texts, &Texts, Option<&str>) -> Result<(), Value>,
 ) -> Result<Inspection, Value> {
     let line = payload.to_string();
@@ -775,6 +785,18 @@ pub(crate) fn inspect(
     };
     let rows = decode(snapshot.stimulus.as_deref().unwrap_or_default())?;
     let trace = decode(std::str::from_utf8(&trace).expect("encoded JSONL"))?;
+    // Only driver contracts need the pre-fusion expressions. Rebuild
+    // from the same immutable overlay, never from a second filesystem read.
+    let wiring = if check_wiring && result.build.has_array_views() {
+        Some(
+            snapshot
+                .build(&mut Project::for_wiring(), &req)
+                .map_err(error)?
+                .clone(),
+        )
+    } else {
+        None
+    };
     let bundle = (req.capture && !diagnostic.is_null()).then(|| {
         bundle::capture(
             &req,
@@ -785,6 +807,7 @@ pub(crate) fn inspect(
         )
     });
     Ok(Inspection {
+        wiring,
         build: result.build.clone(),
         sources,
         ir,
