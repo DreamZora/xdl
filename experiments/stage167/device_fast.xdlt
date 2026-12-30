@@ -1,0 +1,4 @@
+timing for fabric {
+    clock clk = 50ns
+    clock s2_clk = 20ns
+}

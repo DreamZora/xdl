@@ -23,11 +23,35 @@ import io.axi_lite
 import io.windows
 
 module fabric(
+#if DOMAIN[N-1] == 0
+    in clk: clock, in rst: bit,
+#for m in 2
+    in m${m}_awvalid: bit, out m${m}_awready: bit, in m${m}_awaddr: uint[32], in m${m}_awprot: uint[3],
+    in m${m}_wvalid: bit, out m${m}_wready: bit, in m${m}_wdata: uint[32], in m${m}_wstrb: uint[4],
+    out m${m}_bvalid: bit, in m${m}_bready: bit, out m${m}_bresp: uint[2],
+    in m${m}_arvalid: bit, out m${m}_arready: bit, in m${m}_araddr: uint[32], in m${m}_arprot: uint[3],
+    out m${m}_rvalid: bit, in m${m}_rready: bit, out m${m}_rdata: uint[32], out m${m}_rresp: uint[2],
+#if MONITOR == 1
+    out m${m}_violation: bit,
+#end
+#end
+#for i in N
+    in s${i}_ready: bit, in s${i}_version: uint[8],
+    in s${i}_pending: uint[12], in s${i}_errors: uint[8],
+    out s${i}_req: bit, out s${i}_wr: bit, out s${i}_addr: uint[32], out s${i}_prot: uint[3],
+    out s${i}_wdata: uint[32], out s${i}_wstrb: uint[4], out s${i}_owner: bit,
+    out s${i}_ack: bit, out s${i}_err: bit, out s${i}_rdata: uint[32],
+    out s${i}_q_gain: uint[12], out s${i}_q_pending: uint[12],
+#if i + 1 < N
+    out s${i}_q_errors: uint[8],
+#else
+    out s${i}_q_errors: uint[8]
+#end
+#end
+#else
     in clk: clock, in rst: reset,
-#if DOMAIN[N-1] == 1
     in s${N-1}_clk: clock, in s${N-1}_rst: reset,
     out s${N-1}_dispatched: bit @d0, out s${N-1}_waiting: bit @d0, out s${N-1}_returning: bit @d0,
-#end
 #for m in 2
     in m${m}_awvalid: bit @d0, out m${m}_awready: bit @d0, in m${m}_awaddr: uint[32] @d0, in m${m}_awprot: uint[3] @d0,
     in m${m}_wvalid: bit @d0, out m${m}_wready: bit @d0, in m${m}_wdata: uint[32] @d0, in m${m}_wstrb: uint[4] @d0,
@@ -51,15 +75,18 @@ module fabric(
     out s${i}_q_errors: uint[8] @d${DOMAIN[i]}
 #end
 #end
+#end
 ) {
 #for i in N
     const PAGE${i} = ${BASE[i]} / 32
 #end
+#if DOMAIN[N-1] == 0
+    sync rising(clk) reset high(rst) {
+#else
     domain d0 = rising(clk) reset sync high(rst)
-#if DOMAIN[N-1] == 1
     domain d1 = rising(s${N-1}_clk) reset sync high(s${N-1}_rst)
-#end
     sync d0 {
+#end
 #for m in 2
         // Keep the selected operation stable while the other direction fills.
         reg writing${m}: bit = 0

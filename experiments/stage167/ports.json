@@ -1,0 +1,30 @@
+{
+  "format": "xdl-memory-contract-v1",
+  "top": "fabric",
+  "banks": [
+    {
+      "path": "fabric.bank2.request.slot",
+      "depth": 1, "width": 73, "word": {"type": "uint[73]"},
+      "write": {
+        "mask_bits": 0,
+        "control": {"domain":"d0","clock":"clk","edge":"Rising","reset":"rst","reset_mode":"Sync","active_high":true}
+      },
+      "read": {
+        "mode": "read_disjoint", "latency": 1,
+        "control": {"domain":"d1","clock":"s2_clk","edge":"Rising","reset":"s2_rst","reset_mode":"Sync","active_high":true}
+      }
+    },
+    {
+      "path": "fabric.bank2.response.slot",
+      "depth": 1, "width": 33, "word": {"type": "uint[33]"},
+      "write": {
+        "mask_bits": 0,
+        "control": {"domain":"d1","clock":"s2_clk","edge":"Rising","reset":"s2_rst","reset_mode":"Sync","active_high":true}
+      },
+      "read": {
+        "mode": "read_disjoint", "latency": 1,
+        "control": {"domain":"d0","clock":"clk","edge":"Rising","reset":"rst","reset_mode":"Sync","active_high":true}
+      }
+    }
+  ]
+}
