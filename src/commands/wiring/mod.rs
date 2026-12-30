@@ -1,4 +1,5 @@
 //! Check independent endpoint intent against one elaboration, not saved RTL.
+mod chain;
 mod check;
 mod layout;
 mod stream;
@@ -16,7 +17,8 @@ const HELP: &str = "Usage: xdl wiring check CONTRACT.json TOP.xdl [OPTIONS]
        xdl wiring plan CONTRACT.json [--library-root DIR]
        xdl wiring emit CONTRACT.json CHOICE [--library-root DIR]
 check reports drivers and links; stream adds clock, capacity and latency probes.
-plan compares stream adapters without changing the design.
+plan compares stream adapters or checks an explicit chain and its state budgets.
+Use choice chain to emit the specified sequence, including each input branch.
 emit checks an explicit choice and writes its ordinary XDL source to stdout.
 layout writes an ordinary combinational XDL module to stdout.
 OPTIONS: [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
@@ -139,6 +141,9 @@ fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<
 
 impl Snapshot {
     fn check(&self, mut spec: Value, path: &str) -> Result<Value, String> {
+        if spec.get("chain").is_some() {
+            return chain::check(spec, path, self);
+        }
         match spec.as_object_mut().and_then(|s| s.remove("stream")) {
             Some(value) => stream::check(&spec, value, path, self),
             None => verify(&spec, path, &self.ir, &self.mapping),
@@ -222,7 +227,11 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 report
             }
             ("plan" | "emit", choice) => {
-                let (out, advisories) = stream::plan(spec, choice, design)?;
+                let (out, advisories) = if spec.get("chain").is_some() {
+                    chain::plan(spec, choice, design)?
+                } else {
+                    stream::plan(spec, choice, design)?
+                };
                 notices = advisories;
                 out
             }
