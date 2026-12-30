@@ -1,0 +1,39 @@
+module journal[W: pos = 3](
+    in clk: clock, in rst: bit, in flush: bit, in offer: bit,
+    in origin: Key, in message: uint[W],
+    out recorded: bit, out duplicate: bit,
+    out last_key: Key, out last_code: uint[W]
+) {
+    struct Key { node: uint[2], urgent: bit }
+
+    fn same_key(a: Key, b: Key) -> bit {
+        return a == b
+    }
+    fn same_code(a: uint[W], b: uint[W]) -> bit {
+        return a == b
+    }
+    fn repeated(a: Key, b: Key, x: uint[W], y: uint[W]) -> bit {
+        return same_key(a, b) & same_code(x, y)
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg seen: bit = 0
+        reg key_q: Key = Key(node = 0, urgent = 0)
+        reg code_q: uint[W] = 0
+        reg emit_q: bit = 0
+        reg drop_q: bit = 0
+        let match_all = repeated(origin, key_q, message, code_q)
+        let hit = seen & match_all
+        let keep = offer & !hit & !flush
+
+        next seen = !flush & (seen | offer)
+        next key_q = keep ? origin : key_q
+        next code_q = keep ? message : code_q
+        next emit_q = keep
+        next drop_q = offer & hit & !flush
+        drive recorded = emit_q
+        drive duplicate = drop_q
+        drive last_key = key_q
+        drive last_code = code_q
+    }
+}
