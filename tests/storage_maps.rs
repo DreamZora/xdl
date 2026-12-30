@@ -271,3 +271,43 @@ fn word_forwarding_has_named_state_only_for_new_reads() {
         }
     }
 }
+
+// A $mem_v2 count alone cannot tell whether a synchronous primitive can
+// absorb the output FF, or whether the port forwards a simultaneous write.
+#[cfg(not(feature = "experimental-rtlil-forwarding"))]
+#[test]
+#[ignore = "set XDL_YOSYS to an explicit Yosys executable"]
+fn whole_word_read_new_is_a_clocked_transparent_port_after_memory_dff() {
+    use std::{env, fs, path::PathBuf, process::Command};
+
+    let yosys = PathBuf::from(env::var_os("XDL_YOSYS").unwrap())
+        .canonicalize()
+        .unwrap();
+    let dir = env::temp_dir().join(format!("xdl-whole-word-{}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    let text = RAM
+        .replace("read_old", "read_new")
+        .replace("we, mask)", "we)")
+        .replace("D: pos = 5", "D: pos = 256");
+    fs::write(
+        dir.join("ram.il"),
+        unit(&text).rtl("rtlil", true, false).unwrap(),
+    )
+    .unwrap();
+    let result = Command::new(yosys)
+        .current_dir(&dir)
+        .args(["-qp", "read_rtlil ram.il; opt; memory_dff; opt_clean; memory_collect; check -assert; write_json"])
+        .output();
+    fs::remove_dir_all(&dir).unwrap();
+    let out = result.unwrap();
+    assert!(out.status.success(), "{out:?}");
+    let net: Value = serde_json::from_slice(&out.stdout).unwrap();
+    let ram = net["modules"]["Ram"]["cells"]
+        .as_object()
+        .unwrap()
+        .values()
+        .find(|v| v["type"] == "$mem_v2")
+        .unwrap();
+    assert_eq!(ram["parameters"]["RD_CLK_ENABLE"], "1");
+    assert_eq!(ram["parameters"]["RD_TRANSPARENCY_MASK"], "1");
+}
