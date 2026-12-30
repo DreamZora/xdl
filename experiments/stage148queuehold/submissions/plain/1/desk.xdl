@@ -1,0 +1,84 @@
+module desk[D: pos = 3](
+    in clk: clock, in rst: bit,
+    in offer_f: bit, in label_f: uint[13], in take_f: bit,
+    out room_f: bit, out valid_f: bit, out data_f: uint[13],
+    in offer_h: bit, in label_h: uint[13], in take_h: bit,
+    out room_h: bit, out valid_h: bit, out data_h: uint[13],
+    in offer_b: bit, in label_b: uint[13], in take_b: bit,
+    out room_b: bit, out valid_b: bit, out data_b: uint[13],
+    in offer_r: bit, in label_r: uint[13], in take_r: bit,
+    out room_r: bit, out valid_r: bit, out data_r: uint[13],
+    in offer_p: bit, in label_p: uint[13], in take_p: bit,
+    out room_p: bit, out valid_p: bit, out data_p: uint[13]
+) {
+    sync rising(clk) reset high(rst) {
+        // One place: break the data path, but permit a replacement on a pop.
+        reg filled: bit = 0
+        reg single: uint[13] = 0
+        // A sudden stop holds the item that was in flight.
+        reg holding: bit = 0
+        reg skid: uint[13] = 0
+        // Two places: no combinational path in either direction.
+        reg front_used: bit = 0
+        reg rear_used: bit = 0
+        reg front: uint[13] = 0
+        reg rear: uint[13] = 0
+
+        // Two independent circular receipt stores, with and without bypass.
+        reg n: uint[$uint_bits(D)] = 0
+        reg head: uint[$uint_bits(D - 1)] = 0
+        reg tail: uint[$uint_bits(D - 1)] = 0
+        reg m: uint[$uint_bits(D)] = 0
+        reg first: uint[$uint_bits(D - 1)] = 0
+        reg last: uint[$uint_bits(D - 1)] = 0
+        ram receipts: uint[13] depth D
+        ram expedited: uint[13] depth D
+        let admit = !filled | take_f
+        let incoming = offer_b & !rear_used
+        let shifting = front_used & take_b
+        let spill = incoming & front_used & !shifting
+        let ready = (n != D) | take_r
+        let push = offer_r & ready
+        let pop = (n != 0) & take_r
+        let addr = pop ? (head == D - 1 ? 0 : head +% 1) : head
+        let available = (m != D) | take_p
+        let enter = offer_p & available & !((m == 0) & take_p)
+        let leave = (m != 0) & take_p
+        let fetch = leave ? (first == D - 1 ? 0 : first +% 1) : first
+        port receipt = read_new(receipts, addr, 1)
+        port direct = read_new(expedited, fetch, 1)
+        write receipts(tail, label_r, push)
+        write expedited(last, label_p, enter)
+
+        next filled = admit ? offer_f : filled
+        next single = (admit & offer_f) ? label_f : single
+        next holding = (holding | offer_h) & !take_h
+        next skid = (!holding & offer_h & !take_h) ? label_h : skid
+        next front_used = rear_used | incoming | (front_used & !shifting)
+        next rear_used = spill | (rear_used & !shifting)
+        next front = (shifting & rear_used) ? rear : ((incoming & !spill) ? label_b : front)
+        next rear = spill ? label_b : rear
+        next n = (push & !pop) ? n +% 1 : ((pop & !push) ? n -% 1 : n)
+        next head = addr
+        next tail = push ? (tail == D - 1 ? 0 : tail +% 1) : tail
+        next m = (enter & !leave) ? m +% 1 : ((leave & !enter) ? m -% 1 : m)
+        next first = fetch
+        next last = enter ? (last == D - 1 ? 0 : last +% 1) : last
+
+        drive room_f = admit
+        drive valid_f = filled
+        drive data_f = filled ? single : 0
+        drive room_h = !holding
+        drive valid_h = holding | offer_h
+        drive data_h = holding ? skid : (offer_h ? label_h : 0)
+        drive room_b = !rear_used
+        drive valid_b = front_used
+        drive data_b = front_used ? front : 0
+        drive room_r = ready
+        drive valid_r = n != 0
+        drive data_r = (n != 0) ? receipt : 0
+        drive room_p = available
+        drive valid_p = (m != 0) | offer_p
+        drive data_p = (m != 0) ? direct : (offer_p ? label_p : 0)
+    }
+}
