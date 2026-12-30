@@ -1,0 +1,23 @@
+module lane[W: pos = 512](
+    in a: uint[W], in b: uint[W], in distance: uint[13],
+    out total: uint[W + 1], out delta: uint[W], out signed_total: sint[W + 1],
+    out eq: bit, out lower: bit, out signed_lower: bit,
+    out left: uint[W], out right: uint[W], out sign_fill: sint[W],
+    out middle: uint[W], out selected: uint[W]
+) where W > 65 {
+    let sa = as_sint(a)
+    let sb = as_sint(b)
+    let joined = cat(a, b)
+    let window = slice(joined, W + 64, 65)
+    drive total = a +& b
+    drive delta = a -% b
+    drive signed_total = sa +& sb
+    drive eq = a == b
+    drive lower = a < b
+    drive signed_lower = sa < sb
+    drive left = shl(a, distance)
+    drive right = shr(a, distance)
+    drive sign_fill = sar(sa, distance)
+    drive middle = window
+    drive selected = (a & b) | ((a ^ b) & window)
+}
