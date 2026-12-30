@@ -5,6 +5,7 @@ type Handler = fn(std::iter::Skip<std::env::Args>) -> Result<ExitCode, String>;
 pub(crate) use crate::session::v1::digest;
 
 mod assist;
+mod bench;
 mod bind;
 mod clock_model;
 mod clockpaths;
@@ -54,6 +55,7 @@ macro_rules! tools {
 
 tools! {
     assist => "Compare complete checked replays with unsaved source changes",
+    bench => "Run seeded feedback stimuli, score transactions and reduce failures",
     bind => "Deliver logical and physical RTL with optional model verification",
     clock_model => "Check a multiplied clock against its digital and OpenSTA models",
     clockpaths => "Check synchronizer chains against explicit clock relations",
