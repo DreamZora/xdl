@@ -1,0 +1,10 @@
+{"inputs": {"rst": 1, "clear": 0, "take": 1, "probe": 4, "cal": 13}, "expect": {"raw": 4, "coded": 4, "reference": 13}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 30, "cal": 4}, "before": {"raw": 30, "coded": 30, "reference": 4}, "expect": {"raw": 30, "coded": 30, "reference": 4}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 28, "cal": 6}, "before": {"raw": 28, "coded": 28, "reference": 6}, "expect": {"raw": 28, "coded": 28, "reference": 6}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 29, "cal": 0}, "before": {"raw": 29, "coded": 29, "reference": 0}, "expect": {"raw": 29, "coded": 29, "reference": 0}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 30, "cal": 25}, "before": {"raw": 30, "coded": 30, "reference": 25}, "expect": {"raw": 30, "coded": 30, "reference": 25}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 17, "cal": 5}, "before": {"raw": 17, "coded": 17, "reference": 5}, "expect": {"raw": 17, "coded": 17, "reference": 5}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 12, "cal": 16}, "before": {"raw": 12, "coded": 12, "reference": 16}, "expect": {"raw": 12, "coded": 12, "reference": 16}}
+{"inputs": {"rst": 0, "clear": 0, "take": 0, "probe": 25, "cal": 10}, "before": {"raw": 25, "coded": 25, "reference": 10}, "expect": {"raw": 25, "coded": 25, "reference": 10}}
+{"inputs": {"rst": 0, "clear": 0, "take": 0, "probe": 16, "cal": 13}, "before": {"raw": 16, "coded": 16, "reference": 13}, "expect": {"raw": 16, "coded": 16, "reference": 13}}
+{"inputs": {"rst": 0, "clear": 0, "take": 1, "probe": 6, "cal": 19}, "before": {"raw": 6, "coded": 6, "reference": 19}, "expect": {"raw": 6, "coded": 6, "reference": 19}}
