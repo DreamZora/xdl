@@ -1,6 +1,7 @@
 //! One immutable elaboration provides the RTL, the interface and the line map.
 //! Consumers never need to load the source tree or run the XDL compiler.
 mod checks;
+mod parametric;
 
 use super::digest;
 use crate::extensions::output::{output_error, Staging};
@@ -12,6 +13,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const HELP: &str = "Usage: xdl export TOP.xdl --out DIR --format v|sv [OPTIONS]
+  --parametric             preserve public parameters of one standalone SV module; no -P or --require
   --example TB.v|TB.sv     include a self-contained consumer testbench, without running it
   --require NAME           require an exportable top-level verify assertion (repeatable)
   --check                  compare the whole directory with a fresh export; never write
@@ -27,6 +29,7 @@ struct Options {
     required: BTreeSet<String>,
     example: Option<String>,
     check: bool,
+    parametric: bool,
 }
 
 fn pretty(value: &Value) -> Vec<u8> {
@@ -36,19 +39,33 @@ fn pretty(value: &Value) -> Vec<u8> {
 }
 
 fn package(top: String, language: &str, options: Options) -> Result<(Products, Value), String> {
+    if options.parametric
+        && (language != "sv" || !options.design.params.is_empty() || !options.required.is_empty())
+    {
+        return Err(
+            "E_PARAMETRIC: --parametric requires --format sv without -P or --require".into(),
+        );
+    }
     let (sources, build) = options.design.snapshot(top)?;
     for notice in build.notices() {
         eprintln!("{notice}");
     }
-    let (verification, observers) = checks::render(&build, &options.required)?;
-    let rtl = build
-        .rtl(language, true, false)
-        .map_err(|e| sources.diagnostic(e))?;
-    let map = build
-        .rtl_map(true, false)
-        .map_err(|e| sources.diagnostic(e))?;
     let design = format!("design.{language}");
     let mut files = Products::new();
+    let (rtl, map) = if options.parametric {
+        let (rtl, contract, map) = parametric::generate(&build)?;
+        files.insert("params.json".into(), pretty(&contract));
+        (rtl, map)
+    } else {
+        let rtl = build
+            .rtl(language, true, false)
+            .map_err(|e| sources.diagnostic(e))?;
+        let map = build
+            .rtl_map(true, false)
+            .map_err(|e| sources.diagnostic(e))?;
+        (rtl, map)
+    };
+    let (verification, observers) = checks::render(&build, &options.required)?;
     files.insert(design.clone(), rtl.into_bytes());
     files.insert("map.json".into(), pretty(&map));
     if !observers.is_empty() {
@@ -71,10 +88,11 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
     };
     let manifest = json!({
         "format":"xdl-rtl-export-v1", "compiler":env!("CARGO_PKG_VERSION"),
-        "top":build.top, "language":language, "mode":"fixed",
+        "top":build.top, "language":language,
+        "mode":if options.parametric {"parametric"} else {"fixed"},
         "compile_order":[design], "definitions":build.order,
-        "signature":build.signature(), "signature_scope":"fixed",
-        "map":"map.json", "parameters_file":null,
+        "signature":build.signature(), "signature_scope":if options.parametric {"default"} else {"fixed"},
+        "map":"map.json", "parameters_file":options.parametric.then_some("params.json"),
         "verification":verification, "example":example
     });
     files.insert("manifest.json".into(), pretty(&manifest));
@@ -142,6 +160,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                     ));
                 }
             }
+            "--parametric" if !options.parametric => options.parametric = true,
             "--check" if !options.check => options.check = true,
             "-P" | "--lib" | "--library" | "--library-root" | "--image" => {
                 options.design.option(&arg, take)?;

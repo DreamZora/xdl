@@ -162,3 +162,35 @@ fn stale_checks_are_read_only_and_never_trust_the_delivered_manifest() {
     w.cli(&format!("{check} -P W=3"), Some("E_STALE"));
     w.cli(&check, None);
 }
+
+#[test]
+fn symbolic_mode_cannot_mix_fixed_inputs_or_reuse_a_fixed_map() {
+    let w = Work::new("symbolic");
+    w.write(
+        "blink.xdl",
+        include_str!("../examples/blink/compare/Blink.xdl"),
+    );
+    let base = "export blink.xdl --out ip --parametric --format";
+    for flags in ["v", "sv -P CLK_HZ=12", "sv --require toggles"] {
+        w.cli(&format!("{base} {flags}"), Some("E_PARAMETRIC"));
+        assert!(!w.0.join("ip").exists());
+    }
+    #[cfg(all(feature = "named-data", feature = "static-generate"))]
+    {
+        let report = w.cli(&format!("{base} sv"), None);
+        let manifest: Value = serde_json::from_str(&report).unwrap();
+        assert_eq!(manifest["signature_scope"], "default");
+        assert_eq!(manifest["parameters_file"], "params.json");
+        let map: Value = serde_json::from_str(&w.read("ip/map.json")).unwrap();
+        assert_eq!(map["format"], "xdl-parametric-map-v1");
+        assert_eq!(
+            map["lines"].as_array().unwrap().len(),
+            w.read("ip/design.sv").lines().count()
+        );
+        w.cli(
+            "export blink.xdl --out ip --format sv --check",
+            Some("E_STALE"),
+        );
+        w.cli(&format!("{base} sv --check"), None);
+    }
+}
