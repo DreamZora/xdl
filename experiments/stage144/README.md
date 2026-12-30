@@ -58,3 +58,13 @@ taskset -c 10,12 python3 -m experiments.stage144.edits "$old" "$jit" target/f74-
 ```
 
 沿用 `fault` 误改加法，`repair` 恢复原稿和首拍。然后把 N 增加 1：`build` 仅请求编译，`run` 执行刚编译的工程，`edit` 把 N 改回原值并启动首拍。另给每个前缀加入一次 `let saved[i] = row[i]`，`exposed` 测这份不允许融合的变体把 N 增加 1 的仅编译耗时，`restore` 恢复原源码及原 N。各列为 ns，带 `_cpu` 为进程 CPU 时间。命令行摘要按每组的中位数列出微秒和配对变化量。
+
+### 回放后首次错误为何比重复错误慢
+
+[诊断脚本](diagnosis.py)每个进程先成功回放两次 512 位题，再连续提交两次相同的错误，检查 `E_TYPE` 和具体列。在发请求前和收到完整回复后，分别读子进程的 `/proc/PID/stat` 第 10 项。使用 Linux/glibc，保持 `MALLOC_MMAP_THRESHOLD_` 未设置，从仓库根执行：
+
+```sh
+taskset -c 10,12 python3 -m experiments.stage144.diagnosis "$old" "$jit" target/f74-fault.csv
+```
+
+三种路径交错运行，均为两窗各 12 轮。`request` 为原错误请求，包含旧激励文件；`build` 保留相同的源码改动但不附仿真；`heap` 保留原请求，仅把该诊断子进程的 glibc 映射阈值设为 2 MiB，用于区分大块分配带来的影响。这个参数不用于正式样本或部署。CSV 的 `fault` 和 `again` 分别为第一次、第二次报告错误的等待（ns），`_cpu` 为子进程 CPU 时间（ns），`_minor` 为子进程次缺页次数。
