@@ -60,7 +60,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 开发版已完成[第 165 阶段联验](docs/stage-165.md)。查[逐项交付和边界](docs/roadmap.md#第-157-至-165-阶段)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建验收包](experiments/stage136delivery/README.md)，用解包后的 `kit/xdl` 和库根[分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 
-- **写电路。** 需要语法、命令或例子时用 [`$xdl` 技能](.agents/skills/xdl/SKILL.md)，按任务读取对应参考。用 [`xdl explain`](docs/stage-157.md) 查本构建可运行的示例。`pos` 要求正值，额外级数可用 [`nat`，开关用 `bool`](docs/stage-158-params.md)。[独立绑定可与方程交错](docs/stage-158-order.md)；局部值先定义再引用。改动后跑 `cargo test --locked --test explain --test statement_order --test value_parameters --test local_types`。
+- **写电路。** 用 [`$xdl` 技能](.agents/skills/xdl/SKILL.md)区分新建、扩展、修复和重构。已有信息够用就直接修改；需要补充时只查相关参考或 [`xdl explain`](docs/stage-157.md) 的一个主题。`pos` 要求正值，额外级数可用 [`nat`，开关用 `bool`](docs/stage-158-params.md)。[独立绑定可与方程交错](docs/stage-158-order.md)；局部值先定义再引用。改动后跑 `cargo test --locked --test explain --test statement_order --test value_parameters --test local_types`。
 - **类型与布局。** [数值泛型函数](docs/stage-145.md)由输入唯一推导类型，歧义按名消解；[模块载荷](docs/stage-131-types.md)仍显式传入。静态坐标用 [`array_collect`](docs/stage-144-public.md)，局部更新用 [`array_set`](docs/stage-130.md)。改[写入合并](docs/stage-144-ir.md)须核对同址优先级、探针、接线和未知位。运行 `cargo test --locked --test generic_functions --test numeric_functions --test array_collect --test array_fusion --test array_updates --test signed_words`。
 - **接口与存储。** [`wiring check`](docs/stage-150.md) 核对同型端点与流合同，`plan` 比较、`emit` 显式生成。`connect` 按[实际端点时钟域](docs/stage-140-connect.md)检查。[存储选择](docs/stage-149.md)须同时检查 [RAM 推断](docs/stage-148-ram-mapping.md)和真实写入。运行 `cargo test --locked --test wiring_cli --test wiring_stream --test memory_generate --test memory_select --test memory_layouts --test memory_contract --test storage_ports`。独立时钟的物理碰撞窗口不能从同刻事件推断。
 - **验证。** 设计内 [`verify`](docs/stage-127.md) 使用独立验证 IR。反馈激励与故障缩减用 [`xdl bench`](docs/stage-146.md)，期限与逐笔交付分别查 [`properties`](docs/stage-134-properties.md) 和 [`contracts`](docs/stage-134-contracts.md)。区分[有限日历穷举](docs/stage-152.md)、[SAT 等价](docs/stage-134-equivalence.md)、采样、未触发和未知。运行 `cargo test --locked --test native_bench --test native_contracts --test verify_calendar --test verify_sat --test verify_trials`。
@@ -149,7 +149,7 @@ docs(agents): require concise bullet points in commit bodies
 
 ## 修改语言或工具链时
 
-- 改动影响电路写法、命令或诊断时，同步更新 [XDL 技能](.agents/skills/xdl/SKILL.md)中受影响的写法和预期。用本次构建执行 `sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib`，带 LLVM 的程序可在末尾追加 `orc`。编译器开发规则留在本文件，不要求电路作者加载。
+- 改动影响电路写法、命令或诊断时，同步更新 [XDL 技能](.agents/skills/xdl/SKILL.md)中受影响的写法和预期。入口控制在 2,000 字节内，细节放到按需参考。用本次构建执行 `sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib` 检查正文示例和八组工程，带 LLVM 的程序可在末尾追加 `orc`。编译器开发规则留在本文件，不要求电路作者加载。
 - 分清展开期常量、类型、硬件信号和有状态实例。检查参数边界、特化复用与状态隔离。让展开所读的外部输入可追踪。
 - 算术变更分别检查运算结果和连接时的位宽、符号、扩展、截断及溢出。时序变更明确时钟域、复位优先级、采样时刻、延迟、未初始化值和存储器冲突行为中受影响的部分。
 - 让错误能被一次定位。诊断提供稳定错误码、源区间、期望与实际值，展开错误附实例路径和关键参数。命令行失败返回非零状态，保留易解析的输出，避免只给后端栈或整段生成代码。

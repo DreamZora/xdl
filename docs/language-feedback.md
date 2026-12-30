@@ -28,6 +28,8 @@
 
 [实测作答](stage-165-hold.md)又暴露拼接、取位和静态分支三类误用。原程序 110 次查询有 54 次未命中。`0e280ba2` 已补检索词，并在原错误位置提示 `cat`、`bit_at` 或静态 `if`，保留用户同名函数与数组访问。见[逐稿复查](../experiments/through165/README.md#按盲测留下的诊断复查)。
 
+[技能对照](xdl-skill-edits.md)把 `low`、`high` 用作名字的失误与 F17 联系起来。`xdl explain E_NAME` 现能直接给出改法。对照中又遇到同步块外的静态分支和把多位字当作单比特取反的问题；修正后的诊断分别指向 `sync` 与 `invert`，五份原错稿仍被拒绝。
+
 ## F75 全量回放仍可能漏掉未约束的同宽改接
 
 在[转发器](../experiments/stage156hold/hub/hub.xdl)中只将 `tail = tail_b` 改为 `tail = mark_b`。公开激励上两路输入相同，四个已列入合同的输入均正确，局部与全量都未报错。独立激励在第 10 拍看到 `wire_b` 应为 82，实际 83。当前 [`assist --review`](stage-156-assist.md) 明列未核对的改接点；把来源规则写入合同即可拒绝。详见[独立修改记录](stage-156-hold.md)。新计划启用 [`intent`](stage-164.md) 后，缺少来源合同的改接本身就会阻止通过。
