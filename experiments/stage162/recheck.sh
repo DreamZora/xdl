@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Only this host-side client sees jq and the checkout. The compiler sees a
+# read-only user workspace; each preview is adopted only in a private copy.
+set -euo pipefail
+bin=$(realpath -- "${1:?usage: recheck.sh PATH/TO/xdl [interpreter|orc]}")
+engine=${2:-interpreter}
+src=experiments/stage162
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+work=$tmp/work
+mkdir "$work"
+cp "$src"/{*.xdl,*.jsonl,xdl.toml} "$work/"
+box=(bwrap --die-with-parent --unshare-all --clearenv --ro-bind "$bin" /xdl
+     --ro-bind "$work" /work --chdir /work)
+while read -r lib; do
+    box+=(--ro-bind "$lib" "$lib")
+done < <(ldd "$bin" 2>/dev/null | awk '/=> \//{print $3} /^[[:space:]]*\//{print $1}')
+run() { "${box[@]}" /xdl "$@"; }
+edit() { run editor edit --project xdl.toml "$@"; }
+reject() {
+    local code=0
+    edit "$1" >"$tmp/out" 2>"$tmp/error" || code=$?
+    [[ $code == 2 && ! -s $tmp/out ]] && grep -q "$2" "$tmp/error" ||
+        { cat "$tmp/out" "$tmp/error" >&2; exit 1; }
+}
+original() {
+    for file in panel.xdl monitor.xdl capture.xdl xdl.toml; do
+        cmp "$work/$file" "$src/$file"
+    done
+}
+request() {
+    jq -cn --arg sim "$1.jsonl" --arg engine "$engine" '{
+        version:1,$engine,top:"/work/panel.xdl",libs:["/work/capture.xdl","/work/monitor.xdl"],
+        emit:["sv","v","rtlil","gates"],sim:$sim
+    }'
+}
+# Keep exactly what is externally visible, not cache hit statistics.
+observe() {
+    run --session-v1 | jq -ce --arg engine "$engine" '
+        if .ok and (.trace[-1].checked==4) and (.trace[-1].engine==$engine) and
+           (.artifacts|keys)==["gates","rtlil","sv","v"]
+        then {trace,artifacts} else error(.diagnostic|tostring) end'
+}
+adopt() {
+    local report=$1 file
+    shift
+    for file in "$@"; do
+        jq -ej --arg key "/work/$file" '.overlays[$key]' "$report" >"$work/$file"
+    done
+}
+
+request start >"$tmp/base"
+observe <"$tmp/base" >"$tmp/start"
+{ request local; request shared; } | { run --session-v1 || test "$?" = 1; } | jq -es '
+    map([.diagnostic.code,.diagnostic.event.index,.diagnostic.event.signal]) ==
+    [["E_MISMATCH",2,"right"],["E_MISMATCH",2,"left"]]' >/dev/null
+
+base=$(edit | jq -er '.snapshot')
+for mode in local shared; do
+    files=(panel.xdl)
+    jq --arg baseline "$base" '. + {$baseline}' "$src/$mode.json" >"$work/plan.json"
+    if [[ $mode == shared ]]; then
+        files+=(capture.xdl)
+        jq '.edits[0].bindings={"panel.first":"clear_b","panel.other":"clear_a"}' \
+           "$work/plan.json" >"$work/wrong.json"
+        reject wrong.json E_WIRING
+    fi
+    edit plan.json >"$tmp/edit"
+    original
+    jq -e --arg base "$base" --argjson count "${#files[@]}" '
+        .baseline==$base and .snapshot!=$base and .diff.changed and
+        .diff.old.metrics.register_bits==2 and .diff.new.metrics.register_bits==2 and
+        .diff.new.outputs.left.latency==1 and .diff.new.outputs.right.latency==1 and
+        (.overlays|length)==$count' "$tmp/edit" >/dev/null
+
+    # In one process compare base -> unsaved edit -> discarded edit.
+    request "$mode" >"$tmp/candidate"
+    {
+        cat "$tmp/base"
+        jq -c --slurpfile draft "$tmp/edit" '. + {overlays:$draft[0].overlays}' "$tmp/candidate"
+        cat "$tmp/base"
+    } | observe >"$tmp/session"
+
+    adopt "$tmp/edit" "${files[@]}"
+    cmp "$work/monitor.xdl" "$src/monitor.xdl"
+    if [[ $mode == local ]]; then cmp "$work/capture.xdl" "$src/capture.xdl"; fi
+    grep -q '// right' "$work/panel.xdl"
+    grep -q '// retain source location' "$work/capture.xdl"
+    observe <"$tmp/candidate" >"$tmp/cold"
+    cat "$tmp/start" "$tmp/cold" "$tmp/start" | cmp - "$tmp/session"
+    reject plan.json E_STALE
+
+    jq '.undo' "$tmp/edit" >"$work/undo.json"
+    edit undo.json >"$tmp/undo"
+    jq -e --arg base "$base" '.snapshot==$base' "$tmp/undo" >/dev/null
+    adopt "$tmp/undo" "${files[@]}"
+    original
+    observe <"$tmp/base" | cmp - "$tmp/start"
+    echo "$mode: four samples, 2 register bits, cold and overlay outputs match; stale plan rejected and undo restored original"
+done
+
+# An interleaved module and two different parameter types. Merely comparing
+# parameter spellings would miss both mistakes below.
+cp -R "$src/typed" "$work/typed"
+typed() { run editor edit --project typed/xdl.toml "$@"; }
+base=$(typed | jq -er '.snapshot')
+jq --arg baseline "$base" '. + {$baseline}' "$work/typed/update.json" >"$work/plan.json"
+for pair in "0 false" "1 0"; do
+    read -r index value <<<"$pair"
+    jq --argjson i "$index" --arg val "$value" '.edits[$i].value=$val' "$work/plan.json" >"$work/wrong.json"
+    status=0
+    typed wrong.json >"$tmp/out" 2>"$tmp/error" || status=$?
+    [[ $status == 2 && ! -s $tmp/out ]] && grep -q E_PARAM "$tmp/error" || exit 1
+done
+typed plan.json >"$tmp/edit"
+jq -e '
+    .diff.old.outputs.flagged.depth==0 and .diff.new.outputs.flagged.depth==2 and
+    [.diff.changes[]|select(.kind=="parameter")|.new.value]==["true","3"] and
+    .notices[0].code=="N_UNVERIFIED_PARAMS" and .notices[0].parameters=={N:3,INVERT:true} and
+    (.overlays["/work/typed/input_gate.xdl"]|contains("}\n    let qualified = sensed & take\n    drive q = qualified"))
+' "$tmp/edit" >/dev/null
+jq -cn --arg engine "$engine" --slurpfile draft "$tmp/edit" '
+    {version:1,$engine,params:{COUNT:0,FLIP:false},top:"/work/typed/qualifier.xdl",
+     libs:["/work/typed/input_gate.xdl"],sim:"typed/start.jsonl",emit:["sv","v","rtlil","gates"]}
+    | ., (. + {sim:"typed/updated.jsonl",overlays:$draft[0].overlays}), .
+' | observe | jq -es 'length==3 and .[0]==.[2] and .[0]!=.[1]' >/dev/null
+echo "typed: true/3 after false/0, 2 rejected type swaps, four input combinations; $engine"

@@ -32,7 +32,11 @@ struct Restore {
 }
 
 pub(super) fn diagnostic(e: xdl::Error) -> String {
-    let instance = e.context.as_ref().and_then(|c| c.instance.as_deref());
+    let instance = e
+        .context
+        .as_ref()
+        .and_then(|c| c.instance.as_deref())
+        .filter(|name| !e.message.contains(*name));
     format!(
         "{}:{}:{}-{}: {}: {}{}",
         e.source.as_deref().unwrap_or("edit"),
@@ -145,8 +149,14 @@ pub(super) fn preview(
     if original.members != candidate.members
         || original.bindings != candidate.bindings
         || workspace.tracked(&candidate) != workspace.tracked(original)
+        || original.members.iter().any(|path| {
+            let expected = overlays
+                .get(path)
+                .map_or_else(|| original.text(path), String::as_str);
+            candidate.text(path) != expected
+        })
     {
-        return Err("E_STALE: source inventory changed".into());
+        return Err("E_STALE: source inventory or underlying inputs changed".into());
     }
     let snapshot = version(&candidate, tracked);
     if target.is_some_and(|v| v != snapshot) {
@@ -159,7 +169,7 @@ pub(super) fn preview(
     let report = json!({
         "format":"xdl-edit-v1", "baseline":baseline, "snapshot":snapshot,
         "undo":{"baseline":snapshot, "restore":{"target":baseline,"overlays":before}},
-        "diff":diff, "wiring":wiring
+        "diff":diff, "wiring":wiring,"notices":after.notices()
     });
     if report["undo"].to_string().len() > LIMIT {
         return Err("E_LIMIT: inverse exceeds editor limit".into());
@@ -203,7 +213,7 @@ pub(super) fn run(workspace: Workspace, file: Option<&str>) -> Result<ExitCode, 
     let build = check(&workspace, &group, &mut Project::default())?;
     let report = match file {
         None => {
-            json!({"format":"xdl-edit-v1","snapshot":version(&group, &tracked),"root":group.root})
+            json!({"format":"xdl-edit-v1","snapshot":version(&group, &tracked),"root":group.root,"notices":build.notices()})
         }
         Some(file) => {
             let mut result = preview(&workspace, &docs, &group, &build, &tracked, read(file)?)?;

@@ -1,0 +1,11 @@
+module input_gate[N: nat = 0, INVERT: bool = false](
+    in d: bit, in take: bit, out span: uint[3], out q: bit
+) where N <= 7 @verified(N == 0, INVERT == false) {
+    drive span = N
+    if INVERT {
+        let sensed = !d
+    } else {
+        let sensed = d
+    }
+    drive q = sensed
+}
