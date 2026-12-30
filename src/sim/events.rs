@@ -35,9 +35,9 @@ impl Clock {
         Ok(self.advance_with_edge(domain, inputs)?.1)
     }
 
-    // Asynchronous reset can be active with the clock stopped. Monitors
-    // invalidate history then, but should only count real sampling edges.
-    pub(crate) fn advance_with_edge(
+    /// Report whether the selected clock edge occurred separately from
+    /// reset. An asynchronous reset can be active with the clock stopped.
+    pub fn advance_with_edge(
         &mut self,
         domain: &Domain,
         inputs: &Values,
@@ -273,7 +273,7 @@ impl<'a> EventInterpreter<'a> {
         Ok(&self.slots)
     }
 
-    fn advance<T>(
+    pub(super) fn advance<T>(
         &mut self,
         inputs: &Values,
         before: impl FnOnce(&Circuit<'_>, bool, Option<&[Option<BigUint>]>) -> T,
