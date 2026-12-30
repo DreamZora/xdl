@@ -1,0 +1,29 @@
+// Accept one item per independent lane, then offer the entire group together.
+// Each lane can refill on the same edge a full group retires.
+module join_many[T: type, N: pos = 3](
+    in clk: clock, in rst: bit, sink src: Ports, source dst: Group
+) {
+    array Lanes[N]: T
+    interface Ports { out data: Lanes, out valid: uint[N], in ready: uint[N] }
+    interface Group { out data: Lanes, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg held: Lanes = Lanes.zero
+        reg full: uint[N] = 0
+        let one: bit = 1
+        let lanes = repeat(one, N)
+        let complete = full == lanes
+        let pop = complete & dst.ready
+        let room = (lanes ^ full) | repeat(pop, N)
+        let take = room & src.valid
+        let words[0] = held
+        for i in N {
+            let item[i] = bit_at(take, i) ? src.data[i] : held[i]
+            let words[i + 1] = array_set(words[i], i, item[i])
+        }
+        next held = words[N]
+        next full = pop ? take : (full | take)
+        drive src.ready = room
+        drive dst.valid = complete
+        drive dst.data = complete ? held : Lanes.zero
+    }
+}

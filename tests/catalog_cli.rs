@@ -299,11 +299,11 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
     let cwd = Path::new(".");
     let checked = query(cwd, &["check", "--catalog", "stdlib/catalog.toml"]);
     assert_eq!(checked["status"], "ok");
-    assert_eq!(checked["checked"].as_object().unwrap().len(), 32);
-    assert_eq!(checked["sources"], 46);
+    assert_eq!(checked["checked"].as_object().unwrap().len(), 39);
+    assert_eq!(checked["sources"], 54);
     assert_eq!(checked["keys"].as_array().unwrap().len(), 7);
     let samples = checked["samples"].as_object().unwrap();
-    assert_eq!(samples.len(), 8);
+    assert_eq!(samples.len(), 15);
     for op in [
         "slot",
         "fifo",
@@ -313,6 +313,13 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
         "gather",
         "scatter",
         "crossing",
+        "arbitrate",
+        "cut",
+        "join_many",
+        "ram_fifo",
+        "reorder",
+        "repack",
+        "route",
     ] {
         assert_eq!(samples[&format!("std.stream.{op}")], json!({"T":"uint[8]"}));
     }
@@ -370,7 +377,11 @@ fn sample_is_visible_in_catalog_only_and_never_replaces_an_explicit_binding() {
         &[&mapped[..], &["--type", "T=bit", "--type", "T=uint[1]"]].concat(),
         "E_CATALOG",
     );
-    for private in ["std.stream.stage", "std.stream.fifo_cell"] {
+    for private in [
+        "std.stream.stage",
+        "std.stream.fifo_cell",
+        "std.stream.cut_stage",
+    ] {
         reject(
             cwd,
             &["show", private, "--std", "--library-root", "stdlib"],
