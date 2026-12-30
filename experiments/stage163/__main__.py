@@ -50,6 +50,14 @@ def audit(task, work, run, expected, cases):
         report = json.loads(run(*cmd, codes=(code,)))
         equal(report['format'], 'xdl-mutants-v1', mode)
         equal(set(report['mutants']), set(cases), mode)
+        equal(set(report['detected']), caught, mode)
+        for test in all_tests:
+            ref = report['reference']['tests' if test in selected else 'probes'][test]
+            equal((ref['status'], ref['rows']), ('passed', 257 if test in hidden else 6),
+                  (mode, task, 'reference', test))
+        if mode != 'public':
+            equal(report['reference']['wiring']['status'], 'matched', task)
+            equal(report['reference']['budget']['violations'], [], task)
         missed = set()
         unresolved = set()
         for name, item in report['mutants'].items():
@@ -57,6 +65,7 @@ def audit(task, work, run, expected, cases):
             checks = {t for t in selected if int(spec[t])}
             probes = {t for t in all_tests if t not in selected and int(spec[t])}
             if mode != 'public':
+                equal(item['budget']['metrics']['register_bits'], int(spec['bits']), name)
                 if int(spec['wiring']):
                     checks.add('@wiring')
                 if int(spec['over']):
@@ -109,7 +118,8 @@ def replay_stall(work, cmd, run, report, change):
     failed = json.loads(run('--session-v1', codes=(1,), data=json.dumps(request)+'\n'))
     failure = failed['diagnostic']['event']
     equal(failure, reduced['first'], 'reduced fault')
-    equal(failure['index'] < first['index'], True, 'reduction')
+    equal(failure, dict(first, index=4), 'same earlier mismatch')
+    equal(reduced['indices'], [1, 3, 4, 5], 'retained samples')
     equal(any(r['inputs']['clear'] and not r['inputs']['er'] for r in reduced['rows']),
           True, 'stall guard')
     print('priority witness', first['index'], '->', failure['index'], reduced['indices'])
@@ -133,8 +143,9 @@ def sat(task, compiler, solver, work, run, expected, cases):
                 equal(item['status'], 'missed', (name, width))
                 totals[key] += 1
         save(work, 'solver.json', report)
-        equal(json.loads(run(*cmd, '--replay', 'solver.json'))['status'], 'reproduced',
-              'replay without solver')
+        replay = json.loads(run(*cmd, '--replay', 'solver.json'))
+        equal((replay['status'], replay['solver_invoked'], replay['witnessed_mutants']),
+              ('reproduced', False, totals[key]), 'replay without solver')
     return totals
 
 
