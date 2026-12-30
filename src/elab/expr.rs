@@ -486,6 +486,8 @@ impl Builder {
                 return self.array_access(source, indices, true, at);
             }
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
+            ("array_collect", [target, family]) => return self.array_collect(target, family, at),
+            #[cfg(all(feature = "named-data", feature = "static-generate"))]
             ("array_of", [target, values @ ..]) => return self.array_of(target, values, at),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
             ("array_set", [source, indices @ .., value]) => {

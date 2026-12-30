@@ -120,6 +120,83 @@ impl Builder {
         Ok(Value::Packed(self.concatenate(pieces, at), layout))
     }
 
+    // Collect the visible indexed lets by coordinate, not lexical order
+    // ("10" before "2") or the order in which the bindings were generated.
+    pub(super) fn array_collect(
+        &mut self,
+        target: &Expr,
+        family: &Expr,
+        at: Span,
+    ) -> Result<Value> {
+        use std::fmt::Write;
+        let layout = self.array_target(target)?;
+        let array = self.array(&layout, target.at)?;
+        let ExprKind::Ref(base) = &family.kind else {
+            return Err(Error::new(
+                family.at,
+                "E_TYPE",
+                "expected a generated let family",
+            ));
+        };
+        if base.contains('.') || self.names.contains_key(base) {
+            return Err(Error::new(
+                family.at,
+                "E_NAME",
+                format!("expected a generated let family, got {base}"),
+            ));
+        }
+        let count = array.shape.iter().product();
+        self.charge_array(count, at)?;
+        let prefix = format!("{base}$gen$");
+        let mut pieces = Vec::with_capacity(count);
+        for index in 0..count {
+            let mut name = format!("{base}$gen");
+            let mut stride = count;
+            for &extent in array.shape {
+                stride /= extent;
+                write!(&mut name, "${}", index / stride % extent).unwrap();
+            }
+            let coordinate = || format!("{base}[{}]", name[prefix.len()..].replace('$', "]["));
+            let Some(&slot) = self.index.get(&name) else {
+                return Err(Error::new(
+                    family.at,
+                    "E_NAME",
+                    format!("{} requires generated let {}", layout.name, coordinate()),
+                ));
+            };
+            let decl = self.design.signals[slot].at;
+            let element = Expr {
+                at: family.at,
+                kind: ExprKind::Ref(name.clone()),
+            };
+            let item = array.operand(self, &element).map_err(|mut e| {
+                e.message.push_str(&format!(" at {}", coordinate()));
+                e.related(&self.design.source, decl)
+            })?;
+            pieces.push(item);
+        }
+        // Do not silently drop a surplus coordinate. Indexed instances
+        // contribute dotted pins, not let declarations.
+        let actual = self
+            .index
+            .range(prefix.clone()..)
+            .take_while(|(key, _)| key.starts_with(&prefix))
+            .filter(|(key, _)| !key.contains('.'))
+            .count();
+        if actual != count {
+            return Err(Error::new(
+                family.at,
+                "E_TYPE",
+                format!(
+                    "{} requires {count} elements, {base} has {actual}",
+                    layout.name
+                ),
+            ));
+        }
+        pieces.reverse();
+        Ok(Value::Packed(self.concatenate(pieces, at), layout))
+    }
+
     pub(super) fn array_init(&self, expected: &Layout, args: &[Expr], at: Span) -> Result<BigUint> {
         let (target, values) = args.split_first().unwrap();
         let layout = self.array_target(target)?;
