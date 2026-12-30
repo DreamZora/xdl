@@ -231,3 +231,44 @@ fn parent_child_and_gate_origins_reject_modified_maps() {
     rejected(&[&["trace"][..], &pair, &query].concat(), "E_STALE_MAP");
     fs::remove_dir_all(&dir).unwrap();
 }
+
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+#[test]
+fn debug_views_retain_origins_without_inventing_a_gate_name() {
+    let dir = std::env::temp_dir().join(format!("trace views {}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    let write = |name: &str, data: &Value| {
+        let path = dir.join(name);
+        fs::write(&path, data.to_string()).unwrap();
+        path.into_os_string().into_string().unwrap()
+    };
+    let source = ["experiments/stage144/Trial.xdl", "-P", "N=4"];
+    let mut data = success(&[&source[..], &["--emit", "ir"]].concat());
+    let ir = write("view.json", &data);
+    let map = write(
+        "netmap.json",
+        &success(&[&source[..], &["--emit", "netmap"]].concat()),
+    );
+    let query = [
+        "--path",
+        "row$gen$2",
+        "--sample",
+        "1",
+        "--bit",
+        "1",
+        "--netmap",
+        &map,
+        "--json",
+    ];
+    let trace = success(&[&["trace", ir.as_str()][..], &query].concat());
+    assert_eq!(trace, success(&[&["trace"][..], &source, &query].concat()));
+    let view = row(&trace, "Trial.row$gen$1", 1, "after");
+    assert_eq!(view["array_view"], true);
+    assert_eq!(view["driver"]["line"], 15);
+    assert!(view.get("gates").is_none());
+    assert!(row(&trace, "Trial.lane$gen$0", 1, "after")["gates"]["name"].is_string());
+    data["array_views"]["signals"]["row$gen$2"]["bind"] = json!(0);
+    write("view.json", &data);
+    rejected(&[&["trace", ir.as_str()][..], &query].concat(), "E_IR");
+    fs::remove_dir_all(dir).unwrap();
+}
