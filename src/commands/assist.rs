@@ -19,6 +19,7 @@ use std::process::ExitCode;
 use xdl::project::Project;
 
 const FORMAT: &str = "xdl-assist-v1";
+const COMPACT_LIMIT: usize = 64;
 const HELP: &str =
     "Usage: xdl assist TOP.xdl|xdl.toml [--lib FILE] [--library KEY=FILE] [--library-root DIR]
        [-P NAME=VALUE] [--image NAME=FILE] [--timing FILE]
@@ -182,7 +183,7 @@ impl Config {
                 return Err("--compact requires --review".into());
             }
             if !seen.contains("--limit") {
-                cfg.limit = 64;
+                cfg.limit = COMPACT_LIMIT;
             }
         }
         if cfg.review.is_some() {

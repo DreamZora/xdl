@@ -25,6 +25,9 @@ pub(crate) struct Review {
     path: Option<String>,
     baseline: Option<String>,
     limit: Option<usize>,
+    history: Option<usize>,
+    #[serde(default)]
+    compact: bool,
     #[serde(default)]
     full: bool,
 }
@@ -68,6 +71,18 @@ impl Session {
         }
         if !buffers.is_empty() && review.baseline.is_none() {
             return Err(invalid("review.baseline is required for overlays"));
+        }
+        config.compact = review.compact;
+        if config.compact {
+            config.limit = super::COMPACT_LIMIT;
+        }
+        if let Some(history) = review.history {
+            if !config.compact || history > 32 {
+                return Err(invalid(
+                    "review.history requires compact and a depth of 0..32",
+                ));
+            }
+            config.history = history;
         }
         if let Some(limit) = review.limit {
             if !(1..=4096).contains(&limit) {

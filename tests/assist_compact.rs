@@ -209,3 +209,41 @@ fn event_history_distinguishes_unknown_and_does_not_advance_on_idle_clocks() {
     assert_eq!(register[6]["event"], 2);
     assert_eq!(register[6]["action"], "capture");
 }
+
+#[test]
+fn resident_review_consumes_the_same_snapshot_and_reports_invalid_history() {
+    use std::io::Write;
+    use std::process::Stdio;
+    let project = "experiments/stage124/ports/xdl.toml";
+    let plan = "experiments/stage156/review.json";
+    let cli = assist(0, &[project, "--review", plan, "--compact"]);
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        .arg("--session-v1")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = child.stdin.take().unwrap();
+    for req in [
+        json!({"plan":plan,"history":1}),
+        json!({"plan":plan,"compact":true,"history":33}),
+        json!({"plan":plan,"compact":true,"history":1,"baseline":cli["snapshot"]}),
+        json!({"plan":plan,"compact":true,"limit":1,"baseline":cli["snapshot"]}),
+    ] {
+        writeln!(input, "{}", json!({"top":project,"version":1,"review":req})).unwrap();
+    }
+    drop(input);
+    let output = child.wait_with_output().unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    let replies: Vec<_> = serde_json::Deserializer::from_slice(&output.stdout)
+        .into_iter::<Value>()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(replies.len(), 4);
+    for r in &replies[..2] {
+        assert_eq!(r["diagnostic"]["code"], "E_REQUEST");
+    }
+    assert_eq!(replies[2]["review"], cli["review"]);
+    assert_eq!(replies[3]["review"]["context"]["truncated"], true);
+    assert_eq!(replies[3]["snapshot"], cli["snapshot"]);
+}
