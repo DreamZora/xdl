@@ -1,0 +1,212 @@
+[
+  {
+    "windows": 2,
+    "monitor": true,
+    "samples": 1399,
+    "engines": [
+      "interpreter",
+      "orc"
+    ],
+    "transactions": {
+      "aw_first": 26,
+      "w_first": 34,
+      "together": 132,
+      "b_replies": 186,
+      "slverr": 76,
+      "decerr": 150,
+      "r_replies": 214,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "dual_commit": 8,
+      "read": 114,
+      "wait": 118,
+      "while_peer_stalled": 91,
+      "write": 65,
+      "read_clear": 24,
+      "set_on_read_clear": 7
+    },
+    "hardware": {
+      "v": {
+        "flops": 470,
+        "combinational": 1118,
+        "depth": 18
+      },
+      "sv": {
+        "flops": 470,
+        "combinational": 1118,
+        "depth": 18
+      },
+      "rtlil": {
+        "flops": 470,
+        "combinational": 1118,
+        "depth": 18
+      },
+      "gates": {
+        "flops": 470,
+        "combinational": 1116,
+        "depth": 18
+      }
+    },
+    "gate_paths": {
+      "axi_input_bits": 222,
+      "axi_output_bits": 82,
+      "registers": 470,
+      "paths": 0
+    }
+  },
+  {
+    "windows": 3,
+    "monitor": true,
+    "samples": 1399,
+    "engines": [
+      "interpreter",
+      "orc"
+    ],
+    "faults": {
+      "rejections": [
+        "overlap",
+        "alignment",
+        "unknown_master"
+      ],
+      "reversed": "sample 833 phase=after signal=m0_rvalid expected=1 actual=0",
+      "swapped": "sample 4 phase=after signal=m0_rdata expected=49 actual=50",
+      "orphan": "sample 2 phase=after signal=m0_violation expected=0 actual=1",
+      "unauthorized_clear": {
+        "sample": 836,
+        "owner": 0,
+        "address": 32780,
+        "read": 165,
+        "remaining": 0
+      }
+    },
+    "transactions": {
+      "aw_first": 26,
+      "w_first": 34,
+      "together": 132,
+      "b_replies": 186,
+      "slverr": 81,
+      "decerr": 94,
+      "r_replies": 214,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "m0_r_denied": 28,
+      "s2_wait": 97,
+      "s2_read": 35,
+      "s2_parallel": 2,
+      "m0_b_denied": 19,
+      "s2_write": 16,
+      "s2_error": 5,
+      "s0_s1": {
+        "dual_commit": 8,
+        "read": 114,
+        "wait": 122,
+        "write": 65,
+        "read_clear": 24,
+        "set_on_read_clear": 7,
+        "while_peer_stalled": 76
+      },
+      "s2_read_clear": 10,
+      "s2_first_clear_pair": [
+        165,
+        0
+      ]
+    },
+    "hardware": {
+      "v": {
+        "flops": 507,
+        "combinational": 1547,
+        "depth": 19
+      },
+      "sv": {
+        "flops": 507,
+        "combinational": 1547,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 507,
+        "combinational": 1547,
+        "depth": 19
+      },
+      "gates": {
+        "flops": 507,
+        "combinational": 1545,
+        "depth": 19
+      }
+    },
+    "gate_paths": {
+      "axi_input_bits": 222,
+      "axi_output_bits": 82,
+      "registers": 507,
+      "paths": 0
+    }
+  },
+  {
+    "windows": 3,
+    "monitor": false,
+    "samples": 1399,
+    "engines": [
+      "interpreter",
+      "orc"
+    ],
+    "transactions": {
+      "aw_first": 26,
+      "w_first": 34,
+      "together": 132,
+      "b_replies": 186,
+      "slverr": 81,
+      "decerr": 94,
+      "r_replies": 214,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "m0_r_denied": 28,
+      "s2_wait": 97,
+      "s2_read": 35,
+      "s2_parallel": 2,
+      "m0_b_denied": 19,
+      "s2_write": 16,
+      "s2_error": 5,
+      "s0_s1": {
+        "dual_commit": 8,
+        "read": 114,
+        "wait": 122,
+        "write": 65,
+        "read_clear": 24,
+        "set_on_read_clear": 7,
+        "while_peer_stalled": 76
+      },
+      "s2_read_clear": 10,
+      "s2_first_clear_pair": [
+        165,
+        0
+      ]
+    },
+    "hardware": {
+      "v": {
+        "flops": 499,
+        "combinational": 1502,
+        "depth": 19
+      },
+      "sv": {
+        "flops": 499,
+        "combinational": 1502,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 499,
+        "combinational": 1502,
+        "depth": 19
+      },
+      "gates": {
+        "flops": 499,
+        "combinational": 1500,
+        "depth": 19
+      }
+    },
+    "gate_paths": {
+      "axi_input_bits": 222,
+      "axi_output_bits": 82,
+      "registers": 499,
+      "paths": 0
+    }
+  }
+]
