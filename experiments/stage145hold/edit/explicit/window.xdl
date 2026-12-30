@@ -1,0 +1,50 @@
+module window[N: pos = 3, W: pos = 4,
+              const P = W + 1, const S = W + $uint_bits(2 * N - 1)](
+    in left: uint[N * W], in right: uint[N * W],
+    in repair: uint[N * W], in bad: uint[N],
+    out pair_u: uint[N * P], out pair_s: uint[N * P],
+    out total_u: uint[S], out total_s: sint[S]
+) {
+    array Samples[N]: uint[W]
+    array Unsigned[N]: uint[P]
+    array Signed[N]: sint[P]
+    fn add_u(x: uint[W], y: uint[W]) -> uint[P] {
+        return x +& y
+    }
+    fn add_s(x: sint[W], y: sint[W]) -> sint[P] {
+        return x +& y
+    }
+    fn combine_u(x: uint[S], y: uint[S]) -> uint[S] {
+        return x +% y
+    }
+    fn combine_s(x: sint[S], y: sint[S]) -> sint[S] {
+        return x +% y
+    }
+    let a = Samples(left)
+    let b = Samples(right)
+    let fixed = Samples(repair)
+    let all_u[0] = Unsigned.zero
+    let all_s[0] = Signed.zero
+    let sum_u[0]: uint[S] = 0
+    let sum_s[0]: sint[S] = 0
+    for i in N {
+        let u[i] = add_u(a[i], b[i])
+        let s[i] = add_s(as_sint(a[i]), as_sint(b[i]))
+        let all_u[i + 1] = array_set(all_u[i], i, u[i])
+        let all_s[i + 1] = array_set(all_s[i], i, s[i])
+        if N == 1 {
+            let wu[i] = u[i]
+            let ws[i] = s[i]
+        } else {
+            let pad[i]: uint[S - P] = 0
+            let wu[i] = cat(pad[i], u[i])
+            let ws[i] = as_sint(cat(repeat(bit_at(s[i], P - 1), S - P), s[i]))
+        }
+        let sum_u[i + 1] = combine_u(sum_u[i], wu[i])
+        let sum_s[i + 1] = combine_s(sum_s[i], ws[i])
+    }
+    drive pair_u = pack(all_u[N])
+    drive pair_s = pack(all_s[N])
+    drive total_u = sum_u[N]
+    drive total_s = sum_s[N]
+}
