@@ -7,6 +7,8 @@ use crate::{
 };
 use std::fmt::{self, Write};
 
+mod unknown;
+
 #[derive(Clone, Default)]
 struct Value {
     width: usize,
@@ -61,61 +63,66 @@ impl Builder {
     }
 
     fn settle(&mut self, code: &[Instruction], slots: &mut [Value]) {
-        use Instruction::*;
         for (i, &op) in code.iter().enumerate() {
-            let mut binary = |op: &str, a: usize, b: usize, width: usize| {
-                self.value(width, format_args!("{op} {}, {}", slots[a], slots[b].name))
-            };
-            slots[i] = match op {
-                Read(..) => unreachable!("memory design rejected before ORC lowering"),
-                Copy(a) => slots[a].clone(),
-                Not(a) => self.value(1, format_args!("xor {}, true", slots[a])),
-                Mux(c, a, b) => self.value(
-                    slots[a].width,
-                    format_args!("select {}, {}, {}", slots[c], slots[a], slots[b]),
-                ),
-                Slice(a, low, width) => {
-                    // The checked slice starts below the source width. Shift
-                    // at that width, then truncate, including full-width slices.
-                    let shifted =
-                        self.value(slots[a].width, format_args!("lshr {}, {low}", slots[a]));
-                    self.cast(&shifted, width)
-                }
-                AddWrap(a, b, w) => binary("add", a, b, w),
-                SubWrap(a, b, w) => binary("sub", a, b, w),
-                AddWide(a, b, w) => {
-                    let x = self.cast(&slots[a], w);
-                    let y = self.cast(&slots[b], w);
-                    self.value(w, format_args!("add {x}, {}", y.name))
-                }
-                UMul(a, b, _) | SMul(a, b, ..) => {
-                    let w = slots[a].width + slots[b].width;
-                    let extend = if matches!(op, SMul(..)) {
-                        "sext"
-                    } else {
-                        "zext"
-                    };
-                    let x = self.value(w, format_args!("{extend} {} to i{w}", slots[a]));
-                    let y = self.value(w, format_args!("{extend} {} to i{w}", slots[b]));
-                    self.value(w, format_args!("mul {x}, {}", y.name))
-                }
-                And(a, b) => binary("and", a, b, slots[a].width),
-                Or(a, b, w) => binary("or", a, b, w),
-                Xor(a, b) => binary("xor", a, b, slots[a].width),
-                Eq(a, b) => binary("icmp eq", a, b, 1),
-                Ne(a, b) => binary("icmp ne", a, b, 1),
-                Lt(a, b) => binary("icmp ult", a, b, 1),
-                Le(a, b) => binary("icmp ule", a, b, 1),
-                Gt(a, b) => binary("icmp ugt", a, b, 1),
-                Ge(a, b) => binary("icmp uge", a, b, 1),
-                Cat(a, b, low) => {
-                    let w = slots[a].width + low;
-                    let x = self.cast(&slots[a], w);
-                    let y = self.cast(&slots[b], w);
-                    let hi = self.value(w, format_args!("shl {x}, {low}"));
-                    self.value(w, format_args!("or {hi}, {}", y.name))
-                }
-            };
+            slots[i] = self.eval(op, slots);
+        }
+    }
+
+    fn eval(&mut self, op: Instruction, slots: &[Value]) -> Value {
+        use Instruction::*;
+        let mut binary = |op: &str, a: usize, b: usize, width: usize| {
+            self.value(width, format_args!("{op} {}, {}", slots[a], slots[b].name))
+        };
+        match op {
+            Read(..) => {
+                unreachable!("lowering must bind memory reads before evaluating pure instructions")
+            }
+            Copy(a) => slots[a].clone(),
+            Not(a) => self.value(1, format_args!("xor {}, true", slots[a])),
+            Mux(c, a, b) => self.value(
+                slots[a].width,
+                format_args!("select {}, {}, {}", slots[c], slots[a], slots[b]),
+            ),
+            Slice(a, low, width) => {
+                // The checked slice starts below the source width. Shift
+                // at that width, then truncate, including full-width slices.
+                let shifted = self.value(slots[a].width, format_args!("lshr {}, {low}", slots[a]));
+                self.cast(&shifted, width)
+            }
+            AddWrap(a, b, w) => binary("add", a, b, w),
+            SubWrap(a, b, w) => binary("sub", a, b, w),
+            AddWide(a, b, w) => {
+                let x = self.cast(&slots[a], w);
+                let y = self.cast(&slots[b], w);
+                self.value(w, format_args!("add {x}, {}", y.name))
+            }
+            UMul(a, b, _) | SMul(a, b, ..) => {
+                let w = slots[a].width + slots[b].width;
+                let extend = if matches!(op, SMul(..)) {
+                    "sext"
+                } else {
+                    "zext"
+                };
+                let x = self.value(w, format_args!("{extend} {} to i{w}", slots[a]));
+                let y = self.value(w, format_args!("{extend} {} to i{w}", slots[b]));
+                self.value(w, format_args!("mul {x}, {}", y.name))
+            }
+            And(a, b) => binary("and", a, b, slots[a].width),
+            Or(a, b, w) => binary("or", a, b, w),
+            Xor(a, b) => binary("xor", a, b, slots[a].width),
+            Eq(a, b) => binary("icmp eq", a, b, 1),
+            Ne(a, b) => binary("icmp ne", a, b, 1),
+            Lt(a, b) => binary("icmp ult", a, b, 1),
+            Le(a, b) => binary("icmp ule", a, b, 1),
+            Gt(a, b) => binary("icmp ugt", a, b, 1),
+            Ge(a, b) => binary("icmp uge", a, b, 1),
+            Cat(a, b, low) => {
+                let w = slots[a].width + low;
+                let x = self.cast(&slots[a], w);
+                let y = self.cast(&slots[b], w);
+                let hi = self.value(w, format_args!("shl {x}, {low}"));
+                self.value(w, format_args!("or {hi}, {}", y.name))
+            }
         }
     }
 }
