@@ -1,0 +1,38 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param SWAP: bbool = $prop::SWAP,
+    param LOCK_A: bbool = $prop::LOCK_A,
+) (
+    req: input logic,
+    bank: input logic,
+    admin: input logic,
+    peek: input logic,
+    has_a: input logic,
+    has_b: input logic,
+    word_a: input logic<W>,
+    word_b: input logic<W>,
+    deny: output logic,
+    retry: output logic,
+    data: output logic<W>,
+    take_a: output logic,
+    take_b: output logic,
+) {
+    let is_b: logic = if SWAP ? !bank : bank;
+    let available: logic = if is_b ? has_b : has_a;
+
+    // BEGIN access
+    let limited: logic = if LOCK_A ? !is_b : is_b;
+    // END access
+    let blocked: logic = limited && !admin;
+    let success: logic = req && !blocked && available;
+    let pop: logic = success && !peek;
+    assign deny = req && blocked;
+    assign retry = req && !blocked && !available;
+
+    // BEGIN delivery
+    let front: logic<W> = if is_b ? word_b : word_a;
+    assign data = if success ? front : '0;
+    assign take_a = pop && !is_b;
+    assign take_b = pop && is_b;
+    // END delivery
+}

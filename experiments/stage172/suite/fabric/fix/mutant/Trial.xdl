@@ -1,0 +1,25 @@
+module Trial[W: pos = 8, SWAP: bool = true, LOCK_A: bool = true](
+    in req: bit, in bank: bit, in admin: bit, in peek: bit,
+    in has_a: bit, in has_b: bit, in word_a: uint[W], in word_b: uint[W],
+    out deny: bit, out retry: bit, out data: uint[W],
+    out take_a: bit, out take_b: bit
+) {
+    if SWAP { let is_b = !bank } else { let is_b = bank }
+    let available = is_b ? has_b : has_a
+
+    // BEGIN access
+    if LOCK_A { let limited = !is_b } else { let limited = bank }
+    // END access
+    let blocked = limited & !admin
+    let success = req & !blocked & available
+    let pop = success & !peek
+    drive deny = req & blocked
+    drive retry = req & !blocked & !available
+
+    // BEGIN delivery
+    let front = is_b ? word_b : word_a
+    drive data = success ? front : 0
+    drive take_a = pop & !is_b
+    drive take_b = pop & is_b
+    // END delivery
+}

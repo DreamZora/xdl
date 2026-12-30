@@ -1,0 +1,9 @@
+{
+  "kind": "fix",
+  "cases": [
+    {"tb":"public.sv", "params":{"W":8,"SWAP":true,"LOCK_A":true}, "state":[0,0], "comb_max":64, "depth_max":10},
+    {"tb":"hidden_direct.sv", "params":{"W":13,"SWAP":false,"LOCK_A":false}, "state":[0,0], "comb_max":84, "depth_max":10},
+    {"tb":"hidden_wide.sv", "params":{"W":65,"SWAP":true,"LOCK_A":false}, "state":[0,0], "comb_max":292, "depth_max":10},
+    {"tb":"hidden_bit.sv", "params":{"W":1,"SWAP":false,"LOCK_A":true}, "state":[0,0], "comb_max":36, "depth_max":10}
+  ]
+}
