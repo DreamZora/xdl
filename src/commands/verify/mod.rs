@@ -1,8 +1,8 @@
 //! Explicit formal equivalence and independent sampled scoreboards.
-mod calendar;
+pub(super) mod calendar;
 pub(crate) mod formal;
-mod replay;
-mod sat;
+pub(super) mod replay;
+pub(super) mod sat;
 mod trials;
 
 use crate::DesignArgs;

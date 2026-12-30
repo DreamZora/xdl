@@ -1,0 +1,15 @@
+{
+  "tests": [
+    {"name": "public", "sim": "../stage156hold/press/public.jsonl"}
+  ],
+  "probes": [
+    {"name": "stall", "sim": "../../docs/measurements/ai-edits/guard/press/directed.jsonl"}
+  ],
+  "mutants": [
+    {
+      "name": "hold_during_clear",
+      "file": "../stage156hold/answers/press/review/3/press_lane.xdl",
+      "changes": [["flush ? 0 : (en ? d : sample)", "en ? (flush ? 0 : d) : sample"]]
+    }
+  ]
+}
