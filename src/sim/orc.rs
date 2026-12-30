@@ -25,32 +25,18 @@ pub struct OrcTimings {
 }
 
 pub(super) fn check_width(design: &crate::ir::Design) -> Result<()> {
-    if let Some(memory) = design.memories.first() {
-        let mut error = Error::new(
-            memory.at,
-            "E_TARGET",
-            format!(
-                "LLVM ORC does not support memory {}. Use the interpreter",
-                memory.name
-            ),
-        );
-        error.source = Some(design.source.clone());
-        return Err(error);
-    }
     let types = design
         .signals
         .iter()
-        .map(|s| (s.at, s.ty))
-        .chain(design.nodes.iter().map(|n| (n.at, n.ty)));
-    for (at, ty) in types {
-        if ty.width() > 128 {
+        .map(|s| (s.at, s.ty.width()))
+        .chain(design.nodes.iter().map(|n| (n.at, n.ty.width())))
+        .chain(design.memories.iter().map(|m| (m.width_at, m.width)));
+    for (at, width) in types {
+        if width > 128 {
             let mut error = Error::new(
                 at,
                 "E_TARGET",
-                format!(
-                    "LLVM ORC supports values up to 128 bits, got {} bits",
-                    ty.width()
-                ),
+                format!("LLVM ORC supports values up to 128 bits, got {width} bits"),
             );
             error.source = Some(design.source.clone());
             return Err(error);
@@ -66,6 +52,19 @@ impl SimulationPlan {
 
     fn compile_orc(&self) -> Result<Compiled> {
         check_width(self.design())?;
+        if let Some(memory) = self.design().memories.first() {
+            let mut error = Error::new(
+                memory.at,
+                "E_TARGET",
+                format!(
+                    "LLVM ORC does not support memory {}. Use the interpreter",
+                    memory.name
+                ),
+            );
+            error.source = Some(self.design().source.clone());
+            return Err(error);
+        }
+
         // Reuse implicit-edge eligibility, checked operand slots and snapshots.
         let sim = super::Interpreter::create(self.design(), Some(&self.steps), "ORC")?;
         let start = Instant::now();
