@@ -1,0 +1,25 @@
+module notify[D: pos = 4](
+    in home: clock, in remote: clock, in rst_n: reset,
+    in offer: bit @near, in load: uint[6] @near, in lane: uint[3] @near,
+    in bad: bit @near, in last: bit @near, in take: bit @far,
+    out ready: bit @near, out valid: bit @far, out value: uint[6] @far,
+    out origin: uint[3] @far, out fault: bit @far, out tail: bit @far
+) {
+    struct Notice { last: bit, lane: uint[3], load: uint[6], bad: bit }
+    domain near = rising(home) reset async_sync low(rst_n)
+    domain far = falling(remote) reset async_sync low(rst_n)
+    channel link: async_fifo[$packed_width(Notice), D] from near to far
+    sync near {
+        let sent = Notice(last = last, lane = lane, load = load, bad = bad)
+        send link(offer, pack(sent))
+        drive ready = link.ready
+    }
+    sync far {
+        accept link(take)
+        drive valid = link.valid
+        drive value = slice(link.data, 6, 1)
+        drive origin = slice(link.data, 9, 7)
+        drive fault = bit_at(link.data, 0)
+        drive tail = bit_at(link.data, 10)
+    }
+}
