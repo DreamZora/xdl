@@ -8,3 +8,16 @@
 2. 24 组同时写两次，掩码序列固定。4 组同址互补字节，允许并行；另有 2 组（[稀疏](sparse.jsonl)）或 18 组（[密集](dense.jsonl)）同址掩码相交。其余为异址。两个输入只有写地址不同。
 3. 再次复位，下一沿应落地的最后一批授权仍须写入。用 8 批双读取回 16 个字节。每组须接受 56 次写。轮转每次双写只需重试一次，故均为 66 拍。并行遇相交须重试两次，预期分别为 46、78 拍。
 4. 两个候选同样以 HX8K-CT256、95 脚、25 MHz 和种子 41 生成硬件。核对 XDL、映射后、布线后及位流回读的每个观察点。在位流的原始 RAM 模型上，按地址、数据、低有效掩码和实际写沿检查每次授权在下一沿落地两份，共 112 次物理写。登记一次重复写应被拒绝；撤回后须恢复。资源取实际映射与布线结果，不能从策略名称推断。
+
+## 复测两种策略的器件基线
+
+从仓库根运行。宿主需要 Python 3.11+、Yosys 0.52 和同目录 ABC、Icarus 12、nextpnr-ice40 0.9-3、IceStorm 及 bubblewrap；非系统安装将 `XDL_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的工具前缀，见[工具环境](../../stage119/device/README.md)。每次使用新目录：
+
+```sh
+x=target/release/xdl
+out=$(mktemp -d)
+python3 -m experiments.stage149.device "$x" "$out/run"
+diff -u experiments/stage149/device/results.json "$out/run/results.json"
+```
+
+[逐项基线](results.json)保留同种子 41 下的实测值。每种策略只做一次映射和布线，同一份位流读取两组请求，避免把布线差异当作重试收益。运行目录中每个策略下的 `sparse` 与 `dense` 各自有 `events.jsonl`（含实际重试）、`chip.trace`（每沿物理引脚）与 `bank_*.json`（可直接给 `xdl replay writes`）。先看实际计数并确认工具与器件版本相同，再比较时间值。
