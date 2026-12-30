@@ -1,4 +1,5 @@
 //! Explicit formal equivalence and independent sampled scoreboards.
+mod calendar;
 pub(crate) mod formal;
 mod replay;
 mod sat;
@@ -14,7 +15,11 @@ use xdl::project::Build;
 
 const HELP: &str = "Usage: xdl verify SOURCE --spec FILE --yosys PATH [options]
        xdl verify OLD --equiv NEW --yosys PATH [options]
-       xdl verify replay SOURCE --report REPORT
+       xdl verify SOURCE [--equiv NEW] --calendar FILE [--timeout SECONDS]
+       xdl verify replay SOURCE [--equiv NEW] --report REPORT
+--calendar exhausts an explicit finite input product on the event interpreter.
+Check output properties in xdl-calendar-v1, or compare OLD and NEW after events.
+The following SAT options apply only to non-calendar comparisons:
 Use a trusted local Verilog Reference and Monitor, or compare two XDL designs.
 --target sv|v|rtlil|gates (default sv), --depth N (default 8, range 2..4096),
 --timeout SECONDS (default 120). Synchronous comparisons cover steps 2..N
@@ -115,6 +120,7 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
     let mut design = DesignArgs::default();
     let mut options = DiffOptions::default();
     let mut trial_args = Vec::new();
+    let mut calendar = None;
     let mut saved = None;
     let mut spec = None;
     let mut second = None;
@@ -129,7 +135,9 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         match arg.as_str() {
             _ if trial => trial_args.extend([arg.clone(), take()?]),
             "--report" if replay && saved.is_none() => saved = Some(take()?),
+            "--equiv" if replay && second.is_none() => second = Some(take()?),
             _ if replay => return Err("E_VERIFY: expected --report FILE".into()),
+            "--calendar" if calendar.is_none() => calendar = Some(take()?),
             "--spec" if spec.is_none() && second.is_none() => spec = Some(take()?),
             "--equiv" if spec.is_none() && second.is_none() => {
                 second = Some(take()?);
@@ -139,6 +147,37 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
                 if options.option(&format!("--equiv-{}", &arg[2..]), &mut take)? => {}
             _ => return Err(format!("E_VERIFY: duplicate or unexpected argument {arg}")),
         }
+    }
+    if replay || calendar.is_some() {
+        if spec.is_some()
+            || options.yosys.is_some()
+            || options.target.is_some()
+            || options.depth.is_some()
+        {
+            return Err(
+                "E_VERIFY: --calendar excludes --spec, --yosys, --target and --depth".into(),
+            );
+        }
+        let left = design.clone().elaborate(top)?;
+        let right = second.map(|file| design.elaborate(file)).transpose()?;
+        if replay {
+            let text = crate::read_source(&saved.ok_or("E_VERIFY: expected --report FILE")?)?;
+            let report =
+                xdl::strict_json(&text).map_err(|e| format!("E_VERIFY: invalid report: {e}"))?;
+            if report["format"] == calendar::FORMAT {
+                return calendar::replay(&left, right.as_ref(), report);
+            }
+            if right.is_some() {
+                return Err("E_VERIFY: --equiv in replay requires a calendar report".into());
+            }
+            return replay::run(&left, &text);
+        }
+        return calendar::check(
+            &left,
+            right.as_ref(),
+            &calendar.unwrap(),
+            options.timeout.unwrap_or(Duration::from_secs(120)),
+        );
     }
     if let Some(second) = second {
         if options.yosys.is_none() {
@@ -151,9 +190,7 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         Ok(report["equivalence"].take())
     } else {
         let build = design.elaborate(top)?;
-        if replay {
-            replay::run(&build, &saved.ok_or("E_VERIFY: expected --report FILE")?)
-        } else if trial {
+        if trial {
             trials::run(&first, &build, &formal::Interface::new(&build)?, trial_args)
         } else {
             options.check(

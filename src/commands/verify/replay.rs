@@ -42,9 +42,9 @@ struct Sample {
     expected: Fields,
 }
 
-pub(super) fn run(build: &Build, path: &str) -> Result<Value, String> {
-    let report: Report = serde_json::from_str(&crate::read_source(path)?)
-        .map_err(|e| format!("E_VERIFY: {path}: expected an equivalence counterexample: {e}"))?;
+pub(super) fn run(build: &Build, text: &str) -> Result<Value, String> {
+    let report: Report = serde_json::from_str(text)
+        .map_err(|e| format!("E_VERIFY: expected an equivalence counterexample: {e}"))?;
     let top = Interface::new(build)?;
     let (first, phase) = if top.clock.is_some() {
         (2, "before")
