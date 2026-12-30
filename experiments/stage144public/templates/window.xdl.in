@@ -1,0 +1,35 @@
+#param R = 2
+#param C = 3
+#param W = 3
+module window(
+    in clk: clock, in rst: bit, in take: bit, in column: Column,
+    out tile: Tile, out lit: bit, out oldest: uint[${W}]
+) {
+    struct Pixel { good: bit, lum: uint[${W}] }
+    array Column[${R}]: Pixel
+    array Tile[${R},${C}]: Pixel
+
+    sync rising(clk) reset high(rst) {
+        reg history: Tile = Tile.zero
+        for r in ${R} {
+            for c in ${C} {
+                if c + 1 == ${C} {
+                    let tap[r][c] = column[r]
+                } else {
+                    let tap[r][c] = history[r][c + 1]
+                }
+            }
+        }
+        let updated = array_of(Tile
+#for r in R
+#for c in C
+            , tap[${r}][${c}]
+#end
+#end
+        )
+        next history = take ? updated : history
+        drive tile = history
+        drive lit = history[0][0].good
+        drive oldest = history[0][0].lum
+    }
+}
