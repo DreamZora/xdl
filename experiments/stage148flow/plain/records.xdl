@@ -1,0 +1,21 @@
+// The mark is part of the stored record. Keep controls whether it exists.
+module records[A: pos = 2, B: pos = 3](
+    in clk: clock, in rst: bit, sink src: Chunk, source dst: Group
+) {
+    struct Entry { mark: bit, data: uint[8] }
+    array Input[A]: Entry
+    array Output[B]: Entry
+    interface Chunk { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface Group { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst packer = bit_buffer[A = A, B = B, W = 9](clk = clk, rst = rst,
+            src_data = pack(src.data), src_keep = src.keep, src_last = src.last,
+            src_valid = src.valid, dst_ready = dst.ready)
+        let items = Output(packer.dst_data)
+        drive src.ready = packer.src_ready
+        drive dst.data = items
+        drive dst.keep = packer.dst_keep
+        drive dst.last = packer.dst_last
+        drive dst.valid = packer.dst_valid
+    }
+}

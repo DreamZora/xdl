@@ -1,0 +1,12 @@
+{"inputs":{"rst":1,"addr":0,"data":0,"mask":0,"valid":1,"keep":3,"last":1,"ready":0,"clk":0},"expect":{"raw":null,"room":null,"present":null,"items":null,"used":null,"tail":null}}
+{"inputs":{"rst":1,"addr":0,"data":0,"mask":0,"valid":1,"keep":3,"last":1,"ready":0,"clk":1},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":0,"data":149,"mask":245,"valid":0,"keep":3,"last":1,"ready":0,"clk":0},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":0,"data":149,"mask":245,"valid":0,"keep":3,"last":1,"ready":0,"clk":1},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":1,"data":192,"mask":240,"valid":0,"keep":3,"last":1,"ready":0,"clk":0},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":1,"data":192,"mask":240,"valid":0,"keep":3,"last":1,"ready":0,"clk":1},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":1,"data":0,"mask":0,"valid":1,"keep":2,"last":0,"ready":0,"clk":0},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":1,"data":0,"mask":0,"valid":1,"keep":2,"last":0,"ready":0,"clk":1},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":0,"data":0,"mask":0,"valid":1,"keep":3,"last":1,"ready":0,"clk":0},"expect":{"raw":null,"items":0,"used":0,"tail":0,"present":0,"room":1}}
+{"inputs":{"rst":0,"addr":0,"data":0,"mask":0,"valid":1,"keep":3,"last":1,"ready":0,"clk":1},"expect":{"raw":null,"items":null,"used":7,"tail":1,"present":1,"room":0}}
+{"inputs":{"rst":0,"addr":0,"data":10,"mask":10,"valid":0,"keep":3,"last":1,"ready":0,"clk":0},"expect":{"raw":null,"items":null,"used":7,"tail":1,"present":1,"room":0}}
+{"inputs":{"rst":0,"addr":0,"data":10,"mask":10,"valid":0,"keep":3,"last":1,"ready":0,"clk":1},"expect":{"raw":159,"items":null,"used":7,"tail":1,"present":1,"room":0}}

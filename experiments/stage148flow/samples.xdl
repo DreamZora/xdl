@@ -1,0 +1,26 @@
+import trial.flows
+
+// Accumulate only the delivered negative samples, not the stalled or unused lanes.
+module samples[A: pos = 3, B: pos = 2, W: pos = 6](
+    in clk: clock, in rst: bit, sink src: Block, source dst: Window,
+    out negatives: uint[16]
+) {
+    array Input[A]: sint[W]
+    array Output[B]: sint[W]
+    interface Block { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface Window { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg total: uint[16] = 0
+        inst packer = flows.repack[T = sint[W], A = A, B = B](clk = clk, rst = rst)
+        connect src -> packer.src
+        connect packer.dst -> dst
+        let items = packer.dst.data
+        let count[0] = total
+        for i in B {
+            let negative[i] = bit_at(packer.dst.keep, i) & (items[i] < 0)
+            let count[i + 1] = negative[i] ? count[i] +% 1 : count[i]
+        }
+        next total = (packer.dst.valid & dst.ready) ? count[B] : total
+        drive negatives = total
+    }
+}

@@ -1,0 +1,30 @@
+import trial.flows
+
+// A masked RAM write defines exactly the selected bits. Repacking must not
+// hide unknowns from accepted items or expose them from discarded lanes.
+module ram_lanes(
+    in clk: clock, in rst: bit, in addr: uint[1],
+    in data: uint[8], in mask: uint[8],
+    in valid: bit, in keep: uint[2], in last: bit, in ready: bit,
+    out raw: uint[8], out room: bit, out present: bit,
+    out items: uint[12], out used: uint[3], out tail: bit
+) {
+    array Input[2]: uint[4]
+    sync rising(clk) reset high(rst) {
+        ram table: uint[8] depth 2
+        port sample = read_now(table, addr)
+        // Invalid offers may carry unknown control fields as well.
+        let selected = valid ? keep : slice(sample, 1, 0)
+        let ending = valid ? last : bit_at(sample, 0)
+        inst adapter = flows.repack[T = uint[4], A = 2, B = 3](
+            clk = clk, rst = rst, src.data = Input(sample),
+            src.valid = valid, src.keep = selected, src.last = ending, dst.ready = ready)
+        write table(addr, data, 1, mask)
+        drive raw = sample
+        drive room = adapter.src.ready
+        drive present = adapter.dst.valid
+        drive items = pack(adapter.dst.data)
+        drive used = adapter.dst.keep
+        drive tail = adapter.dst.last
+    }
+}
