@@ -1,0 +1,38 @@
+module LampBank(
+    in bus_clk: clock, in panel_clk: clock, in rst_n: reset,
+    in request: bit @bus, in pattern: Pattern @bus, out ready: bit @bus,
+    in ack: bit @bus, out pending: bit @bus, out presses: uint[8] @bus,
+    in button: bit @panel, out button_ready: bit @panel,
+    in apply: bit @panel, out active: bit @panel, out available: bit @panel,
+    out next_pattern: uint[8] @panel, out lamps: uint[8] @panel
+) {
+    struct Pattern { left: uint[4], right: uint[4] }
+    domain bus = rising(bus_clk) reset async_sync low(rst_n)
+    domain panel = rising(panel_clk) reset async_sync low(rst_n)
+    channel commands: async_fifo[Pattern, 2] from bus to panel
+    channel presses_in: event_bridge from panel to bus
+    sync bus {
+        reg count: uint[8] = 0
+        send commands(request, pattern)
+        accept presses_in(ack)
+        next count = presses_in.valid & ack ? count +% 1 : count
+        drive ready = commands.ready
+        drive pending = presses_in.valid
+        drive presses = count
+    }
+    sync panel {
+        reg lights: uint[8] = 0
+        reg elapsed: uint[3] = 0
+        let up = elapsed == 7
+        let visible = cat(commands.data.left, commands.data.right)
+        accept commands(apply & up)
+        send presses_in(button)
+        next elapsed = up ? elapsed : elapsed +% 1
+        next lights = commands.valid & apply & up ? visible : lights
+        drive active = up
+        drive button_ready = presses_in.ready
+        drive available = commands.valid & up
+        drive next_pattern = up ? visible : 0
+        drive lamps = lights
+    }
+}

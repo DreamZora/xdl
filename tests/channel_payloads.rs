@@ -124,3 +124,41 @@ fn a_fifo_does_not_expose_the_callers_payload() {
         assert_eq!(e.code, expected, "{replacement}: {e:?}");
     }
 }
+
+#[test]
+fn crossing_a_partly_written_record_keeps_unknown_bits_until_flush() {
+    let source = ROUTER.replace(
+        "send link(1,d)",
+        "ram partial:Item depth 1
+         port sample=read_now(partial,0)
+         write partial(0,d,1,33)
+         send link(1,sample)",
+    );
+    let design = compile("partial", &source, &Values::new()).unwrap();
+    let mut sim = xdl::sim::EventInterpreter::new(&design).unwrap();
+    let mut event = |a: u32, b: u32, r: u32| {
+        sim.event_bits(&Values::from([
+            ("a".into(), a.into()),
+            ("b".into(), b.into()),
+            ("r".into(), r.into()),
+            ("d".into(), 63u32.into()),
+            ("f".into(), 0u32.into()),
+        ]))
+        .unwrap()
+    };
+    let reset = event(0, 1, 1);
+    assert_eq!(reset["q"].known, 63u32.into());
+    for _ in 0..6 {
+        event(0, 1, 0);
+        assert_eq!(event(1, 0, 0), reset);
+    }
+    event(0, 1, 0);
+    let shown = event(1, 0, 0);
+    assert_eq!(shown["q"].known, 33u32.into());
+    assert_eq!(shown["q"].value, 33u32.into());
+    assert_eq!(shown["old"].known, 1u32.into());
+    assert_eq!(shown["old"].value, 1u32.into());
+    assert_eq!(event(0, 0, 0), shown);
+    assert_eq!(event(1, 0, 0), shown);
+    assert_eq!(event(1, 0, 1), reset);
+}
