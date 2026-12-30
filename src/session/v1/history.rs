@@ -2,7 +2,7 @@
 //! and exports the current snapshot. Only replay can select an older plan.
 use super::{libraries, Request};
 use crate::vectors::ReplayCache;
-use serde_json::{json, Value};
+use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use xdl::project::Build;
 
@@ -13,12 +13,34 @@ pub(super) struct Cache {
     undo: Option<Box<Revision>>,
 }
 
-#[derive(Clone, Copy, serde::Serialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Clone, Copy)]
 enum Origin {
     Current,
     Undo,
     Project,
+}
+
+#[derive(Serialize)]
+pub(super) struct Report {
+    plan: &'static str,
+    mode: &'static str,
+    engine: &'static str,
+    inputs: &'static str,
+    changes: Option<Changes>,
+    advice: &'static str,
+}
+
+#[derive(Default, Serialize)]
+struct Changes {
+    sources: BTreeSet<String>,
+    bindings: BTreeSet<String>,
+    images: BTreeSet<String>,
+    params: BTreeSet<String>,
+    layouts: Vec<String>,
+    specializations: Vec<String>,
+    top: bool,
+    mode: bool,
+    engine: bool,
 }
 
 struct Revision {
@@ -46,18 +68,32 @@ impl Revision {
         &self,
         build: &Build,
         bindings: &libraries::Paths,
+        origin: Origin,
         events: bool,
         orc: bool,
-    ) -> Value {
+    ) -> Changes {
         fn sources(b: &Build) -> BTreeMap<&str, &str> {
             b.source_files().collect()
         }
+        let mut delta = Changes {
+            mode: self.events != events,
+            engine: self.orc != orc,
+            ..Default::default()
+        };
+        // An exact match has already compared the entire manifest. Do not
+        // walk its instance tree or materialize two new source indices.
+        if matches!(origin, Origin::Current) {
+            return delta;
+        }
         let old = &self.build;
-        #[cfg(feature = "named-data")]
-        let mut layouts = Vec::<String>::new();
-        #[cfg(not(feature = "named-data"))]
-        let layouts = Vec::<String>::new();
-        let mut specializations = Vec::new();
+        delta.sources = changed(&sources(old), &sources(build));
+        delta.params = changed(
+            &old.root().design.parameters,
+            &build.root().design.parameters,
+        );
+        delta.bindings = changed(&self.bindings, bindings);
+        delta.images = changed(old.images(), build.images());
+        delta.top = build.top != old.top;
         for key in &build.order {
             let design = &build.definitions[key].design;
             let Some(before) = old.definitions.get(key) else {
@@ -68,7 +104,7 @@ impl Revision {
             }
             #[cfg(feature = "named-data")]
             for name in changed(&before.design.layouts, &design.layouts) {
-                layouts.push(format!("{key}.{name}"));
+                delta.layouts.push(format!("{key}.{name}"));
             }
             // Report the instance site, not an inferred meaning of the
             // specialization suffix: type and numeric edits both change it.
@@ -83,31 +119,22 @@ impl Revision {
                     .get(call.name.as_str())
                     .is_some_and(|&v| v != call.definition)
                 {
-                    specializations.push(format!("{key}.{}", call.name));
+                    delta.specializations.push(format!("{key}.{}", call.name));
                 }
             }
         }
-        json!({
-            "sources":changed(&sources(old), &sources(build)),
-            "params":changed(&old.root().design.parameters,&build.root().design.parameters),
-            "bindings":changed(&self.bindings,bindings),
-            "images":changed(old.images(),build.images()),
-            "layouts":layouts,
-            "specializations":specializations,
-            "top":build.top != old.top,
-            "mode":self.events != events,
-            "engine":self.orc != orc,
-        })
+        delta
     }
 }
 
-fn changed<'a, K: Ord, V: PartialEq>(
-    a: &'a BTreeMap<K, V>,
-    b: &'a BTreeMap<K, V>,
-) -> BTreeSet<&'a K> {
+fn changed<K: Ord + ToString, V: PartialEq>(
+    a: &BTreeMap<K, V>,
+    b: &BTreeMap<K, V>,
+) -> BTreeSet<String> {
     a.keys()
-        .chain(b.keys())
         .filter(|key| a.get(*key) != b.get(*key))
+        .chain(b.keys().filter(|key| !a.contains_key(*key)))
+        .map(ToString::to_string)
         .collect()
 }
 
@@ -123,7 +150,7 @@ impl Cache {
         bindings: &libraries::Paths,
         req: &Request,
         run: impl FnOnce(&Build, Option<&mut ReplayCache>) -> xdl::Result<bool>,
-    ) -> xdl::Result<(bool, Value)> {
+    ) -> xdl::Result<(bool, Box<Report>)> {
         let mut fresh = std::mem::take(&mut self.ordinary);
         let (origin, selected, inputs) = if let Some(slot) = self
             .current
@@ -148,18 +175,16 @@ impl Cache {
         let changes = self
             .current
             .as_ref()
-            .map(|r| r.changes(build, bindings, events, orc));
-        let advice = match self.current.as_ref() {
-            Some(old) if old.events != events || old.orc != orc => "compare_same_engine_and_mode",
-            Some(old) if old.build.images() != build.images() => "check_memory_initialization",
-            Some(old) if old.build.root().design.parameters != build.root().design.parameters => {
-                "check_specialized_ports"
-            }
+            .map(|r| r.changes(build, bindings, origin, events, orc));
+        let advice = match changes.as_ref() {
+            Some(c) if c.mode || c.engine => "compare_same_engine_and_mode",
+            Some(c) if !c.images.is_empty() => "check_memory_initialization",
+            Some(c) if !c.params.is_empty() => "check_specialized_ports",
+            Some(c) if !c.layouts.is_empty() => "check_payload_layout",
             _ if !hit => "repeat_to_measure_warm_replay",
             _ if orc && !cached => "check_stimulus_cache_limits",
             _ => "reuse_plan_from_reset",
         };
-
         // A failed edit or a bad expectation cannot evict either good replay.
         match origin {
             Origin::Undo => std::mem::swap(&mut self.current, &mut self.undo),
@@ -179,15 +204,22 @@ impl Cache {
         active.orc = orc;
         Ok((
             hit,
-            json!({
-                "plan":if hit {json!(origin)} else {json!("compiled")},
-                "mode":if events {"events"} else {"sim"},
-                "engine":if orc {"orc"} else {"interpreter"},
-                "inputs":match (cached,events) {
-                    (false,_)=>"fresh",(true,true)=>"decoded",(true,false)=>"packed"
+            Box::new(Report {
+                plan: match (hit, origin) {
+                    (false, _) => "compiled",
+                    (true, Origin::Undo) => "undo",
+                    (true, Origin::Current) => "current",
+                    (true, Origin::Project) => "project",
                 },
-                "changes":changes,
-                "advice":advice,
+                mode: if events { "events" } else { "sim" },
+                engine: if orc { "orc" } else { "interpreter" },
+                inputs: match (cached, events) {
+                    (false, _) => "fresh",
+                    (true, true) => "decoded",
+                    (true, false) => "packed",
+                },
+                changes,
+                advice,
             }),
         ))
     }
