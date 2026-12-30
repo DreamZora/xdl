@@ -322,6 +322,10 @@ impl Expansion<'_> {
                     Binding::Let(name, _) | Binding::TypedLet(name, ..) => name,
                     Binding::Instance(call) => &call.name,
                     Binding::Read(read) => &read.name,
+                    Binding::Equations { .. } => {
+                        result.push(item.clone());
+                        continue;
+                    }
                     #[cfg(feature = "interfaces")]
                     Binding::Connect(_) => {
                         result.push(item.clone());
