@@ -1,0 +1,11 @@
+// E_SYNTAX: check the indicated token and the preceding declaration.
+// A reg after next is too late. Declare state at the start of sync.
+// For other positions see xdl explain sync or xdl explain parameters.
+// The register resets to 0; drive exposes it without adding another stage.
+module store_bit(in clk: clock, in rst: bit, in d: bit, out q: bit) {
+    sync rising(clk) reset high(rst) {
+        reg saved: bit = 0
+        next saved = d
+        drive q = saved
+    }
+}

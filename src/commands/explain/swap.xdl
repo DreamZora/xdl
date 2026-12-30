@@ -1,0 +1,11 @@
+// Build one array from indexed bindings, without a chain of updates.
+// Declare the array type in the module. Generate one let per coordinate
+// before using the unindexed family name. Match element type and shape.
+// Here element 0 occupies the low two bits, so 0b0110 becomes 0b1001.
+module swap(in d: uint[4], out q: Pair) {
+    array Pair[2]: uint[2]
+    for i in 2 {
+        let part[1 - i] = slice(d, 2 * i + 1, 2 * i)
+    }
+    drive q = array_collect(Pair, part)
+}

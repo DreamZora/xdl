@@ -1,0 +1,7 @@
+// E_TYPE: equal widths do not make types interchangeable.
+// Here "a < b" mixes signed and unsigned operands. Only use as_sint
+// if b already carries two's-complement data. It changes no bits:
+// the unsigned input pattern 15 represents -1 for this comparison.
+module less(in a: sint[4], in b: uint[4], out lt: bit) {
+    drive lt = a < as_sint(b)
+}
