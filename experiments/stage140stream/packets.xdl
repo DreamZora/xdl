@@ -1,0 +1,42 @@
+// Byte-stream subset: preserve every accepted KEEP/LAST combination, including null beats.
+// Pad a short packet internally; a padding lane is distinct from a real beat with KEEP=0.
+module packets[N: pos = 3, D: pos = 4](
+    in clk_src: clock, in clk_dst: clock, in rst: reset,
+    in s_tdata: uint[8] @tx, in s_tkeep: bit @tx, in s_tlast: bit @tx,
+    in s_tvalid: bit @tx, out s_tready: bit @tx,
+    out m_tdata: uint[8] @rx, out m_tkeep: bit @rx, out m_tlast: bit @rx,
+    out m_tvalid: bit @rx, in m_tready: bit @rx,
+    out grouped: bit @tx, out room: bit @tx, out batch_in: uint[N * $packed_width(Beat)] @tx,
+    out available: bit @rx, out take: bit @rx, out batch_out: uint[N * $packed_width(Beat)] @rx
+) {
+    struct Beat { present: bit, last: bit, keep: bit, data: uint[8] }
+    domain tx = rising(clk_src) reset async_sync high(rst)
+    domain rx = rising(clk_dst) reset async_sync high(rst)
+    sync tx {
+        reg lane: uint[$uint_bits(N - 1)] = 0
+        reg padding: bit = 0
+        let real = Beat(present = 1, last = s_tlast, keep = s_tkeep, data = s_tdata)
+        let empty = Beat(present = 0, last = 0, keep = 0, data = 0)
+        inst link = transport[T = Beat, N = N, D = D](
+            clk_src = clk_src, clk_dst = clk_dst, rst = rst,
+            src.valid = padding | s_tvalid, src.data = padding ? empty : real,
+            dst.ready = !link.dst.data.present | m_tready)
+        let push = link.src.ready & (padding | s_tvalid)
+        let full = lane == N - 1
+        next lane = push ? (full ? 0 : lane +% 1) : lane
+        next padding = push ? (!full & (padding | s_tlast)) : padding
+        drive s_tready = link.src.ready & !padding
+        drive grouped = link.grouped
+        drive room = link.room
+        drive batch_in = link.batch_in
+    }
+    sync rx {
+        drive m_tvalid = link.dst.valid & link.dst.data.present
+        drive m_tdata = link.dst.data.data
+        drive m_tlast = link.dst.data.last
+        drive m_tkeep = link.dst.data.keep
+        drive available = link.available
+        drive take = link.take
+        drive batch_out = link.batch_out
+    }
+}

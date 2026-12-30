@@ -1,0 +1,30 @@
+// Keep samples signed; count delivered negative samples, not stalled cycles.
+module audio[N: pos = 3, D: pos = 4, W: pos = 8](
+    in clk_src: clock, in clk_dst: clock, in rst: reset,
+    sink src: Sample @tx, source dst: Sample @rx, out negatives: uint[8] @rx,
+    out grouped: bit @tx, out room: bit @tx, out batch_in: uint[N * W] @tx,
+    out available: bit @rx, out take: bit @rx, out batch_out: uint[N * W] @rx
+) {
+    interface Sample { out data: sint[W], out valid: bit, in ready: bit }
+    domain tx = rising(clk_src) reset async_sync high(rst)
+    domain rx = rising(clk_dst) reset async_sync high(rst)
+    sync tx {
+        inst link = transport[T = sint[W], N = N, D = D](
+            clk_src = clk_src, clk_dst = clk_dst, rst = rst, dst.ready = dst.ready)
+        connect src -> link.src
+        drive grouped = link.grouped
+        drive room = link.room
+        drive batch_in = link.batch_in
+    }
+    sync rx {
+        reg count: uint[8] = 0
+        let accepted = link.dst.valid & dst.ready
+        next count = accepted & (link.dst.data < 0) ? count +% 1 : count
+        drive negatives = count
+        drive dst.valid = link.dst.valid
+        drive dst.data = link.dst.data
+        drive available = link.available
+        drive take = link.take
+        drive batch_out = link.batch_out
+    }
+}

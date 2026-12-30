@@ -1,0 +1,34 @@
+import trial.stream
+
+// Transfer whole batches between two clock domains. Both probes expose packed lane order.
+module transport[T: type, N: pos = 3, D: pos = 4](
+    in clk_src: clock, in clk_dst: clock, in rst: reset,
+    sink src: Link @tx, source dst: Link @rx,
+    out grouped: bit @tx, out room: bit @tx,
+    out batch_in: uint[N * $packed_width(T)] @tx,
+    out available: bit @rx, out take: bit @rx,
+    out batch_out: uint[N * $packed_width(T)] @rx
+) {
+    array Batch[N]: T
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    domain tx = rising(clk_src) reset async_sync high(rst)
+    domain rx = rising(clk_dst) reset async_sync high(rst)
+    sync tx {
+        inst make = stream.gather[T = T, N = N](clk = clk_src, rst = rst)
+        inst path = stream.crossing[T = Batch, D = D](
+            clk_src = clk_src, clk_dst = clk_dst, rst = rst, dst.ready = split.src.ready)
+        connect src -> make.src
+        connect make.dst -> path.src
+        drive grouped = make.dst.valid
+        drive batch_in = pack(make.dst.data)
+        drive room = path.src.ready
+    }
+    sync rx {
+        inst split = stream.scatter[T = T, N = N](
+            clk = clk_dst, rst = rst, src.data = path.dst.data, src.valid = path.dst.valid)
+        connect split.dst -> dst
+        drive available = path.dst.valid
+        drive take = split.src.ready
+        drive batch_out = pack(path.dst.data)
+    }
+}
