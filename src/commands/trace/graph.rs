@@ -13,6 +13,7 @@ pub(super) fn mask(width: usize) -> BigUint {
 #[derive(Clone, Copy)]
 enum Relation {
     All,
+    Condition,
     Carry,
     Shift(isize),
 }
@@ -31,7 +32,7 @@ impl Step {
             return bits;
         }
         match self.relation {
-            Relation::All => mask(width),
+            Relation::All | Relation::Condition => mask(width),
             Relation::Carry if forward => {
                 mask(width) ^ mask(width.min(bits.trailing_zeros().unwrap() as usize))
             }
@@ -216,7 +217,7 @@ impl Unit {
             "cat" if i == 0 => Relation::Shift(self.nodes[node.args[1]].width as isize),
             "+%" | "-%" | "+&" | "smul" | "umul" => Relation::Carry,
             "==" | "!=" | "<" | "<=" | ">" | ">=" => Relation::All,
-            "mux" if i == 0 => Relation::All,
+            "mux" if i == 0 => Relation::Condition,
             _ => Relation::Shift(0),
         };
         Step {
@@ -336,6 +337,19 @@ impl Graph {
             } else {
                 self.arcs[i].source.as_str()
             }
+        })
+    }
+
+    // Keep each occurrence: one source can be both a selector and a data operand.
+    pub(crate) fn sources(&self, path: &str) -> impl Iterator<Item = (&str, bool)> {
+        self.incoming.get(path).into_iter().flatten().map(|&i| {
+            let arc = &self.arcs[i];
+            let control = matches!(arc.kind, "clock" | "reset" | "control")
+                || arc
+                    .steps
+                    .iter()
+                    .any(|step| matches!(step.relation, Relation::Condition));
+            (arc.source.as_str(), control)
         })
     }
 

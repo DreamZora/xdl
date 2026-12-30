@@ -19,6 +19,7 @@ use std::process::ExitCode;
 use xdl::project::Project;
 
 const FORMAT: &str = "xdl-assist-v1";
+const COMPACT_LIMIT: usize = 64;
 const HELP: &str =
     "Usage: xdl assist TOP.xdl|xdl.toml [--lib FILE] [--library KEY=FILE] [--library-root DIR]
        [-P NAME=VALUE] [--image NAME=FILE] [--timing FILE]
@@ -26,8 +27,10 @@ const HELP: &str =
        [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
        xdl assist TOP.xdl|xdl.toml [design options] --review PLAN.json [--path SIGNAL]
-       [--limit N] [--baseline BASE.json --replace SOURCE=DRAFT ...] [--full]
+       [--compact [--history 0..32]] [--limit N] [--baseline BASE.json --replace SOURCE=DRAFT ...] [--full]
 Review a bounded source context, then select replay tests by affected outputs.
+--compact shows numbered lines, the first mismatch and static sources (default limit 64).
+Raise --limit or --history with the same --baseline to expand; omit --compact for full JSON.
 Save the context report as BASE.json before previewing replacements.
 Plans specify tests [{name, sim|events, outputs?}], optional wiring and logical limits.
 --full checks all tests. No draft is installed, even when all checks pass.
@@ -77,6 +80,7 @@ struct Config {
     baseline: Option<Previous>,
     review: Option<String>,
     full: bool,
+    compact: bool,
 }
 
 impl Config {
@@ -96,6 +100,7 @@ impl Config {
             baseline: None,
             review: None,
             full: false,
+            compact: false,
         }
     }
 
@@ -138,6 +143,7 @@ impl Config {
                 "--baseline" => cfg.baseline = Some(Previous::File(take()?)),
                 "--review" => cfg.review = Some(take()?),
                 "--full" => cfg.full = true,
+                "--compact" => cfg.compact = true,
                 "--capture" => cfg.capture = Some(take()?),
                 "--replace" => {
                     let item = take()?;
@@ -172,21 +178,29 @@ impl Config {
         {
             return Err("sample, phase and bit require --path".into());
         }
+        if cfg.compact {
+            if cfg.review.is_none() {
+                return Err("--compact requires --review".into());
+            }
+            if !seen.contains("--limit") {
+                cfg.limit = COMPACT_LIMIT;
+            }
+        }
         if cfg.review.is_some() {
             if [
                 "stimulus",
                 "sample",
                 "--phase",
                 "--bit",
-                "--history",
                 "--witnesses",
                 "--capture",
             ]
             .iter()
             .any(|key| seen.contains(*key))
+                || (!cfg.compact && seen.contains("--history"))
             {
                 return Err(
-                    "use --path and --limit with --review; put replay inputs in the plan".into(),
+                    "use --path, --limit or --compact [--history N] with --review; put replay inputs in the plan".into(),
                 );
             }
             if cfg.full && cfg.changes.is_empty() {

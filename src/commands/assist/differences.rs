@@ -30,6 +30,10 @@ fn numeric(v: &Value) -> BigUint {
         .expect("validated unsigned port value")
 }
 
+pub(super) fn mask(expected: &Value, actual: &Value) -> Option<BigUint> {
+    (!expected.is_null() && !actual.is_null()).then(|| numeric(expected) ^ numeric(actual))
+}
+
 pub(super) fn summarize(
     cfg: &Config,
     inspection: &Inspection,
@@ -67,7 +71,7 @@ pub(super) fn summarize(
                         signal: pin.clone(),
                         expected: want.clone(),
                         actual: got.clone(),
-                        bits: (!projected).then(|| numeric(want) ^ numeric(got)),
+                        bits: mask(want, got),
                     });
                 }
             }
@@ -172,7 +176,7 @@ fn explain(
             };
             let path = row["path"].as_str().unwrap();
             if drivers.get(path).is_none() {
-                drivers[path] = json!({"driver":driver,"expression_lines":lookup::expression_lines(ir,row),"witness_bits":{}});
+                drivers[path] = json!({"driver":driver,"expression_lines":lookup::driver_lines(ir,path,row),"witness_bits":{}});
             }
             let candidate = &mut drivers[path];
             if let Some(event) = row.get("driver_event") {

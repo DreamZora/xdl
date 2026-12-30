@@ -1,6 +1,7 @@
 //! Bind a review plan and its actual test inputs to the source snapshot.
 //! A draft only ever exists in a local Project; compare and check precisely
 //! that elaboration, without asking another process to reread sources.
+mod compact;
 mod context;
 mod intent;
 
@@ -156,8 +157,15 @@ impl Plan {
         candidate: Option<(Inspection, Value)>,
     ) -> Result<Value, Value> {
         let old = Graph::dependencies(&original.ir).map_err(invalid)?;
-        let context = context::excerpt(&old, original, cfg.path.as_deref(), cfg.limit)?;
-        let Some((next, changes)) = candidate else {
+        let mut context = if cfg.compact {
+            Value::Null
+        } else {
+            context::excerpt(&old, original, cfg.path.as_deref(), cfg)?
+        };
+        let Some((mut next, changes)) = candidate else {
+            if cfg.compact {
+                context = compact::baseline(cfg, &old, original, &self.tests)?;
+            }
             return Ok(json!({"status":"context", "context":context,
                     "tests":self.tests.iter().map(|t| &t.name).collect::<Vec<_>>(),
                     "limits":self.limits,"wiring":self.wiring.as_ref().map(|(path,_)|path)}));
@@ -188,7 +196,7 @@ impl Plan {
         }
         let mut failed = !violations.is_empty();
         let (mut connections, covered) = if let Some((path, spec)) = &self.wiring {
-            let build = next.wiring.unwrap_or_else(|| next.build.clone());
+            let build = next.wiring.take().unwrap_or_else(|| next.build.clone());
             match wiring::review(build, spec.clone(), path) {
                 Ok(checked) => checked,
                 Err(e) => {
@@ -252,6 +260,16 @@ impl Plan {
             "focused"
         };
         failed |= audit.as_ref().is_some_and(|a| !a.gaps.is_empty());
+        if cfg.compact {
+            // Follow plan order, not the lexicographic order of result keys.
+            let failure = self.tests.iter().find_map(|test| {
+                results
+                    .get(&test.name)?
+                    .get("diagnostic")
+                    .map(|d| (test, d))
+            });
+            context = compact::view(cfg, &graph, &next, failure)?;
+        }
         let mut report = json!({
             "status":if failed {"rejected"} else {"checked"},
             "context":context,"overlays":changes,"diff":diff,
@@ -263,6 +281,9 @@ impl Plan {
         });
         if let Some(audit) = audit {
             report["intent"] = audit.report();
+        }
+        if cfg.compact {
+            compact::fold(&mut report["diff"]);
         }
         Ok(report)
     }
