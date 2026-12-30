@@ -1,0 +1,15 @@
+module press_lane[W: pos = 4, DELAY: nat = 0](
+    in clk: clock, in rst: bit, in flush: bit, in en: bit, in d: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg sample: uint[W] = 0
+        next sample = flush ? 0 : (en ? d : sample)
+        if DELAY == 1 {
+            inst history = sample_delay[W = W](clk = clk, rst = rst, flush = flush, en = en, d = sample)
+            let view = history.q
+        } else {
+            let view = sample
+        }
+        drive q = view
+    }
+}
