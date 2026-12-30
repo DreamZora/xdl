@@ -1,0 +1,55 @@
+// Parts arrive in a low-packed prefix, oldest part at bit 0. The tail
+// input can be short; the next shipment may never fill this one's tail.
+module carton[I: pos = 3, O: pos = 2, const C = I + O, const B = $uint_bits(C)](
+    in clk: clock, in rst: bit,
+    in vi: bit, in di: uint[I * 8], in keep: uint[I], in finish: bit,
+    out ri: bit, in ro: bit,
+    out vo: bit, out items: uint[O * 8], out present: uint[O], out end_box: bit,
+    out amount: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg bytes: uint[C * 8] = 0
+        reg used: uint[B] = 0
+        reg closing: bit = 0
+        reg partial: uint[8] = 0
+        reg previous: uint[8] = 0
+
+        let valid = (used >= O) | closing
+        let tail = closing & (used <= O)
+        let sent = valid & ro
+        let left = sent ? (tail ? 0 : used -% O) : used
+        let ready = (left <= O) & (!closing | (sent & tail))
+        let push = vi & ready
+        let size[0]: uint[B] = 0
+        let expanded[0]: uint[C * 8] = 0
+        let padding: uint[(C - 1) * 8] = 0
+        for i in I {
+            let selected[i] = bit_at(keep, i)
+            let size[i + 1] = selected[i] ? size[i] +% 1 : size[i]
+            let octet[i] = selected[i] ? slice(di, i * 8 + 7, i * 8) : 0
+            let expanded[i + 1] = expanded[i] | shl(cat(padding, octet[i]), i * 8)
+        }
+        let after_send = sent ? shr(bytes, O * 8) : bytes
+        let offset: uint[3] = 0
+        let append = shl(expanded[I], cat(left, offset))
+        let mask[0]: uint[O] = 0
+        let one: uint[O] = 1
+        let count[0] = partial
+        for j in O {
+            let has[j] = valid & (used > j)
+            let mask[j + 1] = has[j] ? mask[j] | shl(one, j) : mask[j]
+            let count[j + 1] = (has[j] & !bit_at(bytes, j * 8 + 3)) ? count[j] +% 1 : count[j]
+        }
+        next bytes = push ? after_send | append : after_send
+        next used = push ? left +% size[I] : left
+        next closing = push ? finish : (closing & !(sent & tail))
+        next partial = sent ? (tail ? 0 : count[O]) : partial
+        next previous = sent & tail ? count[O] : previous
+        drive ri = ready
+        drive vo = valid
+        drive items = valid ? slice(bytes, O * 8 - 1, 0) : 0
+        drive present = mask[O]
+        drive end_box = tail
+        drive amount = previous
+    }
+}

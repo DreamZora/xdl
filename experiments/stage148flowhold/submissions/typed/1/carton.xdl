@@ -1,0 +1,33 @@
+import trial.flows
+
+module carton[I: pos = 3, O: pos = 2](
+    in clk: clock, in rst: bit,
+    in vi: bit, in di: uint[I * 8], in keep: uint[I], in finish: bit,
+    out ri: bit, in ro: bit,
+    out vo: bit, out items: uint[O * 8], out present: uint[O], out end_box: bit,
+    out amount: uint[8]
+) {
+    array Input[I]: uint[8]
+    sync rising(clk) reset high(rst) {
+        reg partial: uint[8] = 0
+        reg previous: uint[8] = 0
+        inst boxes = flows.repack[T = uint[8], A = I, B = O](
+            clk = clk, rst = rst, src.data = Input(di), src.keep = keep,
+            src.valid = vi, src.last = finish, dst.ready = ro)
+        let sent = boxes.dst.valid & ro
+        let tail = boxes.dst.last
+        let count[0] = partial
+        for j in O {
+            let has[j] = bit_at(boxes.dst.keep, j) & (bit_at(boxes.dst.data[j], 3) == 0)
+            let count[j + 1] = has[j] ? count[j] +% 1 : count[j]
+        }
+        next partial = sent ? (tail ? 0 : count[O]) : partial
+        next previous = sent & tail ? count[O] : previous
+        drive ri = boxes.src.ready
+        drive vo = boxes.dst.valid
+        drive items = pack(boxes.dst.data)
+        drive present = boxes.dst.keep
+        drive end_box = tail
+        drive amount = previous
+    }
+}
