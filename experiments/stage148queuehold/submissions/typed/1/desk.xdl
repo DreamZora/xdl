@@ -1,0 +1,48 @@
+import trial.queue
+module desk[D: pos = 3](
+    in clk: clock, in rst: bit,
+    in offer_f: bit, in label_f: uint[13], in take_f: bit,
+    out room_f: bit, out valid_f: bit, out data_f: uint[13],
+    in offer_h: bit, in label_h: uint[13], in take_h: bit,
+    out room_h: bit, out valid_h: bit, out data_h: uint[13],
+    in offer_b: bit, in label_b: uint[13], in take_b: bit,
+    out room_b: bit, out valid_b: bit, out data_b: uint[13],
+    in offer_r: bit, in label_r: uint[13], in take_r: bit,
+    out room_r: bit, out valid_r: bit, out data_r: uint[13],
+    in offer_p: bit, in label_p: uint[13], in take_p: bit,
+    out room_p: bit, out valid_p: bit, out data_p: uint[13]
+) {
+    struct Ticket { priority: uint[2], dest: uint[3], serial: uint[8] }
+    sync rising(clk) reset high(rst) {
+        inst send_slot = queue.cut[T = Ticket, MODE = 1](
+            clk = clk, rst = rst, src.data = unpack(Ticket, label_f),
+            src.valid = offer_f, dst.ready = take_f)
+        inst halt = queue.cut[T = Ticket, MODE = 2](
+            clk = clk, rst = rst, src.data = unpack(Ticket, label_h),
+            src.valid = offer_h, dst.ready = take_h)
+        inst back = queue.cut[T = Ticket, MODE = 3](
+            clk = clk, rst = rst, src.data = unpack(Ticket, label_b),
+            src.valid = offer_b, dst.ready = take_b)
+        inst regular = queue.ram_fifo[T = Ticket, D = D, EMPTY = 1, FULL = 1](
+            clk = clk, rst = rst, src.data = unpack(Ticket, label_r),
+            src.valid = offer_r, dst.ready = take_r)
+        inst express = queue.ram_fifo[T = Ticket, D = D, EMPTY = 2, FULL = 1](
+            clk = clk, rst = rst, src.data = unpack(Ticket, label_p),
+            src.valid = offer_p, dst.ready = take_p)
+        drive room_f = send_slot.src.ready
+        drive valid_f = send_slot.dst.valid
+        drive data_f = pack(send_slot.dst.data)
+        drive room_h = halt.src.ready
+        drive valid_h = halt.dst.valid
+        drive data_h = pack(halt.dst.data)
+        drive room_b = back.src.ready
+        drive valid_b = back.dst.valid
+        drive data_b = pack(back.dst.data)
+        drive room_r = regular.src.ready
+        drive valid_r = regular.dst.valid
+        drive data_r = pack(regular.dst.data)
+        drive room_p = express.src.ready
+        drive valid_p = express.dst.valid
+        drive data_p = pack(express.dst.data)
+    }
+}
