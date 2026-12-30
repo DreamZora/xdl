@@ -1,0 +1,28 @@
+module Trial[W: pos = 8, SLOT_A: nat = 0, SLOT_B: nat = 2,
+             LOCK_A: bool = true, LOCK_B: bool = false](
+    in clk: clock, in rst: bit, in valid: bit, in admin: bit,
+    in addr: uint[2], in data: uint[W], in mask: uint[W],
+    out grant_a: bit, out grant_b: bit, out fault: bit,
+    out value_a: uint[W], out value_b: uint[W]
+) where SLOT_A <= 3 where SLOT_B <= 3 where SLOT_A != SLOT_B {
+    sync rising(clk) reset high(rst) {
+        // BEGIN storage
+        reg a: uint[W] = 0
+        // END storage
+        let nonempty = valid & (mask != 0)
+        if LOCK_A {
+            let hit_a = nonempty & (addr == SLOT_A) & admin
+        } else {
+            let hit_a = nonempty & (addr == SLOT_A)
+        }
+        next a = hit_a ? (a ^ ((data ^ a) & mask)) : a
+        drive value_a = a
+        drive grant_a = hit_a
+
+        // BEGIN target
+        drive value_b = 0
+        drive grant_b = 0
+        drive fault = valid & !hit_a
+        // END target
+    }
+}

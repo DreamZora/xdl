@@ -1,0 +1,41 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param SLOT_A: u32 = $prop::SLOT_A,
+    param SLOT_B: u32 = $prop::SLOT_B,
+    param LOCK_A: bbool = $prop::LOCK_A,
+    param LOCK_B: bbool = $prop::LOCK_B,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    valid: input logic,
+    admin: input logic,
+    addr: input logic<2>,
+    data: input logic<W>,
+    mask: input logic<W>,
+    grant_a: output logic,
+    grant_b: output logic,
+    fault: output logic,
+    value_a: output logic<W>,
+    value_b: output logic<W>,
+) {
+    // BEGIN storage
+    var a: logic<W>;
+    // END storage
+    let nonempty: logic = valid && (mask != 0);
+    let hit_a: logic = nonempty && (addr == SLOT_A) && (!LOCK_A || admin);
+    always_ff {
+        if_reset {
+            a = '0;
+        } else if hit_a {
+            a = (a & ~mask) | (data & mask);
+        }
+    }
+    assign value_a = a;
+    assign grant_a = hit_a;
+
+    // BEGIN target
+    assign value_b = '0;
+    assign grant_b = 0;
+    assign fault = valid && !hit_a;
+    // END target
+}
