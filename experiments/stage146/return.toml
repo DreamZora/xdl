@@ -1,0 +1,62 @@
+seed = 146
+
+[[phase]]
+cycles = 1
+drive = {rst=1, flush=0, issue=0, lane=0, value=0, delay=0, ack=0, ticket=0}
+
+[[phase]]
+cycles = 8
+drive = {rst=0, flush=0, issue=0, lane=0, value=0, delay=0, ack=0, ticket=0}
+
+# The first job, 17, finishes after 34.
+[[phase]]
+cycles = 1
+drive = {rst=0, flush=0, issue=1, lane=0, value=17, delay=3, ack=0, ticket=0}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, flush=0, issue=1, lane=1, value=34, delay=0, ack=0, ticket=0}
+
+[[phase]]
+cycles = 2
+drive = {rst=0, flush=0, issue=0, lane=0, value=0, delay=0, ack={when={"prev.done"=1},then=1,else=0}, ticket="prev.reply"}
+
+# Retire 17, issue 99, then cancel 99.
+[[phase]]
+cycles = 1
+drive = {rst=0, flush=0, issue=1, lane=1, value=99, delay=3, ack={when={"prev.done"=1},then=1,else=0}, ticket="prev.reply"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, flush=1, issue=0, lane=0, value=0, delay=0, ack=0, ticket=0}
+
+[[phase]]
+cycles = 128
+drive = {rst=0, flush=0, issue={choose=[0,1,1]}, lane={choose=[0,1]}, value={range=[101,249]}, delay={range=[0,3]}, ack={when={"prev.done"=1},then=1,else=0}, ticket="prev.reply"}
+
+[[phase]]
+cycles = 10
+drive = {rst=0, flush=0, issue=0, lane=0, value=0, delay=0, ack={when={"prev.done"=1},then=1,else=0}, ticket="prev.reply"}
+
+# Reset cancels 51 without a later acknowledgement.
+[[phase]]
+cycles = 1
+drive = {rst=0, flush=0, issue=1, lane=0, value=51, delay=2, ack=0, ticket=0}
+
+[[phase]]
+cycles = 1
+drive = {rst=1, flush=0, issue=0, lane=0, value=0, delay=0, ack=0, ticket=0}
+
+[[score]]
+name = "work"
+order = "any"
+accept = {"in.issue"=1, "before.ready"=1}
+deliver = {"before.retired"=1}
+expected = ["in.value"]
+actual = ["before.reply"]
+cancel = {"in.flush"=1}
+
+[[cross]]
+name = "turnaround"
+axes = ["before.done", "in.issue"]
+bins = [[0,0], [0,1], [1,0], [1,1]]

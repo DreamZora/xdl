@@ -16,7 +16,7 @@ const LIMIT: usize = 100_000;
 
 // Keep arbitrary-width JSON integers exact. Reject duplicate keys even in
 // nested pin maps and saved evidence, before any data can be overwritten.
-fn decode(text: &str) -> Result<Value, String> {
+pub(in crate::commands) fn decode(text: &str) -> Result<Value, String> {
     struct Object(usize);
     impl<'de> Visitor<'de> for Object {
         type Value = Value;

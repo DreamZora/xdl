@@ -3,6 +3,8 @@ mod monitor;
 mod replay;
 mod temporal;
 
+pub(super) use replay::decode as decode_report;
+
 use crate::{vectors, DesignArgs};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
