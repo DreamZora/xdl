@@ -1,0 +1,17 @@
+module outbox[W: pos = 8](
+    in clk: clock, in rst: bit, in pop: bit,
+    in push: bit, in sender: uint[3], in data: uint[W],
+    out ready: bit, out who: uint[3], out word: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg owner: uint[3] = 0
+        reg held: uint[W] = 0
+        next full = push | (full & !pop)
+        next owner = push ? sender : owner
+        next held = push ? data : held
+        drive ready = !full | pop
+        drive who = full ? owner : 0
+        drive word = full ? held : 0
+    }
+}
