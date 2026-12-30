@@ -1,6 +1,7 @@
 // Select one binding at compile time, without a hardware selector.
-// Inside sync use reg first, then let, inst and static if/for, then next
-// and drive. Do not wrap reg or next in if. Use ?: for a live input.
+// Static if/for can follow drive or next. Bind a local in each branch,
+// then use it outside. Keep reg, next and drive outside the static block.
+// For a selector that changes while the circuit runs, use ?:.
 // MODE = 1 passes d unchanged; -P MODE=2 inverts it.
 module choose[MODE: pos = 1](in d: bit, out q: bit) where MODE <= 2 {
     if MODE == 2 {

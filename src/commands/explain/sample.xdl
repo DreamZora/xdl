@@ -1,12 +1,13 @@
 // Sample on a rising edge, clear on synchronous active-high reset.
-// Declare reg first, then let and inst, then next, then drive.
-// next reads old state. Registers on this edge update together.
+// Declare registers first. Separate let, inst, drive and next statements
+// may interleave. Define each local before reading it.
+// next reads old state; registers on this edge update together.
 // Reset wins over en. Otherwise en = 0 holds the old bit.
 module sample(in clk: clock, in rst: bit, in en: bit, in d: bit, out q: bit) {
     sync rising(clk) reset high(rst) {
         reg saved: bit = 0
+        drive q = saved
         let value = en ? d : saved
         next saved = value
-        drive q = saved
     }
 }
