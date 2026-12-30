@@ -215,3 +215,86 @@ expr.pick = {op="select",index="addr",items=["a","b","c","d"]}
     p.write("plan.toml", plan);
     p.ok(&[&args[..], &["--check"]].concat());
 }
+
+#[test]
+fn one_checked_table_drives_both_the_design_and_its_software_constants() {
+    let p = Project::new("table");
+    let config = "N = 2\nOFFSET = [0x20, 0xffffffe0]\n";
+    p.write("values.toml", config);
+    let common = "#param N\n#param OFFSET[N]\n#for i in N\n#require OFFSET[i] % 32 == 0\n#end\n";
+    p.write(
+        "bank.in",
+        &format!("{common}module bank(out q: uint[32]) {{ drive q = ${{OFFSET[N-1]}} }}\n"),
+    );
+    p.write(
+        "api.in",
+        &format!("{common}#for i in N\n##define START_${{i}} ${{OFFSET[i]}}u\n#end"),
+    );
+    let headers = [
+        "expand",
+        "api.in",
+        "--config",
+        "values.toml",
+        "-o",
+        "bank.h",
+    ];
+    let design = [
+        "expand",
+        "bank.in",
+        "--config",
+        "values.toml",
+        "-o",
+        "bank.xdl",
+        "--compile",
+    ];
+    p.ok(&headers);
+    p.ok(&design);
+    assert_eq!(
+        p.read("bank.h"),
+        "#define START_0 32u\n#define START_1 4294967264u\n"
+    );
+    assert!(p.read("bank.xdl").contains("drive q = 4294967264"));
+    let site = p.ok(&["topology", "bank.h", "2"]);
+    assert_eq!(site["coordinate"], json!([1]));
+    p.error(&[&headers[..], &["--compile"]].concat(), "E_OUTPUT");
+    p.error(&[&headers[..], &["-P", "N=1"]].concat(), "E_PARAM");
+    p.error(&[&headers[..], &["-P", "OFFSET=1"]].concat(), "E_PARAM");
+    p.write("values.toml", "N=2\nOFFSET=[32,65]");
+    let msg = p.error(&design, "E_REQUIRE");
+    assert!(msg.contains("bank.in:4:") && msg.contains("i=1"), "{msg}");
+    p.write("values.toml", "N=2\nOFFSET=[32,64]");
+    p.error(&[&headers[..], &["--check"]].concat(), "E_STALE");
+    p.write("values.toml", config);
+    p.ok(&[&design[..], &["--check"]].concat());
+    p.ok(&[&headers[..], &["--check"]].concat());
+}
+
+#[test]
+fn reject_bad_columns_and_static_arithmetic_before_writing() {
+    let p = Project::new("column");
+    let args = ["expand", "in", "--config", "params.toml", "-o", "a.h"];
+    p.write("in", "#param C[1]\n${C[0]}");
+    for data in [
+        "",
+        "C=0",
+        "C=[]",
+        "C=[-1]",
+        "C=[0,1]",
+        "C=[4294967296]",
+        "C=[0]\nx=0",
+    ] {
+        p.write("params.toml", data);
+        p.error(&args, "E_PARAM");
+    }
+    p.write("params.toml", "C=[4294967295]");
+    for (expr, code) in [
+        ("C[]", "E_EXPR"),
+        ("C[1]", "E_INDEX"),
+        ("C[0] % 0", "E_STATIC"),
+        ("C[0] * C[0]", "E_STATIC"),
+    ] {
+        p.write("in", &format!("#param C[1]\n${{{expr}}}"));
+        p.error(&args, code);
+    }
+    assert!(!p.0.join("a.h").exists());
+}

@@ -100,7 +100,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](docs/syntax.md#rust-具名数据与参数化结构)。修改这些语义时按[第 52 阶段](docs/stage-52.md)复核源位置、类型身份、展开预算、缓存和实际端口。用 `cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system` 短测。块 RAM 的主验证目标为 [HX1K-TQ144](docs/stage-52ram.md)。分别报告模型是否能执行、[原始引脚冷启动](docs/stage-52cold.md)、位流回放和[时序覆盖](docs/stage-52coverage.md)。
 
-Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。按表生成普通 XDL 时用[模板与拓扑](docs/stage-131-generation.md)或[记录与枚举工具](docs/stage-130-records.md)。变更时按实际层次保留原始输入、来源和端点。
+Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。硬件与软件常量来自同一张表时，分别用 `xdl expand --config` 生成，按[参数列规则](docs/stage-131-generation.md#从一张表生成硬件和软件常量)对两端执行 `--check`，修改展开器运行 `cargo test --locked --test generation_cli`。按表生成普通 XDL 时用[模板与拓扑](docs/stage-131-generation.md)或[记录与枚举工具](docs/stage-130-records.md)。变更时按实际层次保留原始输入、来源和端点。
 
 Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 支持[隐式沿存储](docs/stage-141-ram.md)和[显式多钟事件](docs/stage-141-events.md)。改动时运行 `cargo test --locked --features llvm-orc --test orc_events --test orc_memory --test orc_wide --test orc_width_source --test sim_expansion`。更改端口打包、求值或调度时按[宽算术、存储与异步 FIFO](docs/stage-143.md#用解包程序复验)分别检查高位、未知位、进位和失败恢复。读取 `OrcTrace` 用 `copy_outputs`，不能把打包片数当作端口数。默认与 ORC 构建若并行运行集成测试，必须分开 `--target-dir`，否则子进程可能启动另一版本的 `xdl`。Rust 支持[RAM、ROM、独立读写时钟与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 

@@ -35,6 +35,21 @@
 - [标准库流水](../assets/stream/pixel_pipe.xdl)：先查真实模块签名，再传载荷类型 `T = Pixel`。库只导出模块，不导出共享声明。接口按 `source` 声明，`sink` 反转方向。用 `connect` 连正向数据和反向就绪，放在写口、更新与输出之前。模拟器用扁平引脚名，例如 `src_valid`，按实际签名核对引脚。
 - `--library-root` 是源码库根，`--extension DIR` 是显式器件或原语包，不能互代。普通仿真不需要厂商工具。不要把 XDL 行为模型通过当作器件验证。
 
+## 用一张表同步生成多份文件
+
+`xdl expand fabric.xdl.in --config three.toml -o fabric.xdl` 展开普通硬件源码。给软件模板传同一张表：`xdl expand windows.h.in --config three.toml -o windows.h`。更新配置后两条命令分别加 `--check` 查旧文件；不通过时先确认没有手改，再去掉检查选项重新生成。
+
+例如 TOML 分两行写 `N=2`、`BASE=[32, 128]`，模板如下。若把 128 改为 129，第 4 行应报 `E_REQUIRE`，坐标 `i=1`。
+
+```text
+#param N
+#param BASE[N]
+#for i in N
+#require BASE[i] % 32 == 0
+##define WINDOW_${i} ${BASE[i]}u
+#end
+```
+
 ## 导出硬件
 
 ```sh

@@ -1,5 +1,5 @@
 //! Integer-only template controls. Parse all branches, but only evaluate selected ones.
-use super::Parameters;
+use super::{Parameters, Value};
 
 const MAX: i64 = i32::MAX as i64;
 
@@ -37,16 +37,18 @@ pub(super) struct Scope<'a> {
 
 impl Scope<'_> {
     pub fn get(&self, key: &str) -> Option<u32> {
-        self.params
-            .get(key)
-            .copied()
-            .or_else(|| self.axes.iter().find(|a| a.0 == key).map(|a| a.1))
+        match self.params.get(key) {
+            Some(Value::Scalar(n)) => Some(*n),
+            Some(Value::Column(_)) => None,
+            None => self.axes.iter().find(|a| a.0 == key).map(|a| a.1),
+        }
     }
 }
 
 pub(super) enum Expr<'a> {
     Value(u32),
     Ref(&'a str),
+    Cell(&'a str, Box<Expr<'a>>),
     Neighbor(&'a str, i64),
     Binary(&'a str, Box<Expr<'a>>, Box<Expr<'a>>),
 }
@@ -113,9 +115,9 @@ impl<'a> Expr<'a> {
                         }
                     }
                     _ if !nesting.is_empty() => (),
-                    b'+' | b'-' | b'*' | b'<' | b'>' | b'!' | b'=' => {
+                    b'+' | b'-' | b'*' | b'%' | b'<' | b'>' | b'!' | b'=' => {
                         let rank = match c {
-                            b'*' => 3,
+                            b'*' | b'%' => 3,
                             b'+' | b'-' => 2,
                             _ => 1,
                         };
@@ -128,7 +130,7 @@ impl<'a> Expr<'a> {
                         };
                         if rank == 1 && (!condition || precedence == 1) {
                             return Err(
-                                "E_EXPR: expected a single integer comparison in #if only".into()
+                                "E_EXPR: expected a single comparison in #if or #require".into()
                             );
                         }
                         if rank <= precedence {
@@ -163,6 +165,10 @@ impl<'a> Expr<'a> {
         if let Some((key, rest)) = text.split_once('[') {
             let key = key.trim();
             let shift = rest.strip_suffix(']').unwrap_or("").trim();
+            if matches!(scope.params.get(key), Some(Value::Column(_))) {
+                let index = Self::part(shift, scope, false, depth + 1)?;
+                return Ok(Self::Cell(key, Box::new(index)));
+            }
             let error = "E_INDEX: expected loop coordinate with signed offset, e.g. r[-1]";
             if !scope.axes.iter().any(|a| a.0 == key) || !shift.starts_with(['+', '-']) {
                 return Err(error.into());
@@ -180,7 +186,7 @@ impl<'a> Expr<'a> {
                 if shift.starts_with('-') { -n } else { n },
             ));
         }
-        if text.as_bytes()[0].is_ascii_digit() {
+        if text.as_bytes().first().is_some_and(u8::is_ascii_digit) {
             literal(text).map(Self::Value)
         } else if scope.get(text).is_some() {
             Ok(Self::Ref(text))
@@ -197,6 +203,18 @@ impl<'a> Expr<'a> {
         match self {
             Self::Value(n) => Ok(*n),
             Self::Ref(key) => Ok(scope.get(key).unwrap()),
+            Self::Cell(key, offset) => {
+                let index = offset.eval(scope)? as usize;
+                let Value::Column(values) = &scope.params[*key] else {
+                    unreachable!()
+                };
+                values.get(index).copied().ok_or_else(|| {
+                    format!(
+                        "E_INDEX: {key}[{index}] outside column of length {}",
+                        values.len()
+                    )
+                })
+            }
             Self::Neighbor(key, shift) => {
                 let (_, index, limit) = *scope.axes.iter().find(|a| a.0 == *key).unwrap();
                 let n = i64::from(index) + shift;
@@ -215,7 +233,14 @@ impl<'a> Expr<'a> {
                 let condition = match *op {
                     "+" => return number(l + r),
                     "-" => return number(l - r),
-                    "*" => return number(l * r),
+                    "*" => {
+                        return number(
+                            l.checked_mul(r)
+                                .ok_or("E_STATIC: integer product overflow")?,
+                        )
+                    }
+                    "%" if r == 0 => return Err("E_STATIC: remainder by zero".into()),
+                    "%" => return number(l % r),
                     "==" => l == r,
                     "!=" => l != r,
                     ">" => l > r,

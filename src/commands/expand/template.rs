@@ -1,5 +1,5 @@
 use super::expr::{decimal, name, Expr, Scope};
-use super::{Generated, Parameters, Template, MAX_WORK};
+use super::{Generated, Parameters, Template, Value, MAX_WORK};
 use std::fmt::Write;
 
 enum Part<'a> {
@@ -11,6 +11,7 @@ enum Statement<'a> {
     Text(Vec<Part<'a>>),
     Loop(&'a str, Expr<'a>, Block<'a>),
     If(Expr<'a>, Block<'a>, Block<'a>),
+    Require(&'a str, Expr<'a>),
 }
 
 type Block<'a> = Vec<(usize, Statement<'a>)>;
@@ -27,6 +28,45 @@ fn code(line: &str) -> &str {
 }
 
 impl<'a> Parser<'a> {
+    fn parameter(&mut self, declaration: &'a str) -> Result<(), String> {
+        let (name_and_size, default) = match declaration.split_once('=') {
+            Some((key, n)) => (key, Some(Value::Scalar(decimal(n.trim())?))),
+            None => (declaration, None),
+        };
+        let (key, size) = match name_and_size.trim().split_once('[') {
+            Some((key, size)) => {
+                let size = size
+                    .strip_suffix(']')
+                    .ok_or("E_PARAM: expected NAME[COUNT]")?;
+                let len = Expr::parse(size, &self.scope, false)?.eval(&self.scope)?;
+                if default.is_some() || !(1..=4096).contains(&len) {
+                    return Err("E_PARAM: expected a required column of 1..4096 elements".into());
+                }
+                (key.trim(), Some(len as usize))
+            }
+            None => (name_and_size.trim(), None),
+        };
+        if !name(key) || self.scope.params.contains_key(key) || self.scope.params.len() >= 64 {
+            return Err("E_PARAM: expected up to 64 unique parameters before the body".into());
+        }
+        let value = self
+            .overrides
+            .get(key)
+            .cloned()
+            .or(default)
+            .ok_or_else(|| format!("E_PARAM: missing required parameter {key}"))?;
+        match (size, &value) {
+            (Some(n), Value::Column(values)) if values.len() == n => (),
+            (Some(n), _) => return Err(format!("E_PARAM: expected {key} to have {n} elements")),
+            (None, Value::Column(_)) => {
+                return Err(format!("E_PARAM: expected a scalar for {key}"))
+            }
+            (None, Value::Scalar(_)) => (),
+        }
+        self.scope.params.insert(key.to_owned(), value);
+        Ok(())
+    }
+
     fn at(&self, token: &str) -> bool {
         self.lines
             .get(self.line)
@@ -51,28 +91,15 @@ impl<'a> Parser<'a> {
                 .unwrap_or((command, ""));
             let item = match kind {
                 "#param" => {
-                    let (key, default) = arg
-                        .split_once('=')
-                        .ok_or("E_PARAM: expected #param NAME = NUMBER")?;
-                    let key = key.trim();
-                    if depth != 0
-                        || started
-                        || !name(key)
-                        || self.scope.get(key).is_some()
-                        || self.scope.params.len() >= 64
-                    {
+                    if depth != 0 || started {
                         return Err(
                             "E_PARAM: expected up to 64 unique parameters before the body".into(),
                         );
                     }
-                    let n = self
-                        .overrides
-                        .get(key)
-                        .copied()
-                        .unwrap_or(decimal(default.trim())?);
-                    self.scope.params.insert(key.to_owned(), n);
+                    self.parameter(arg)?;
                     continue;
                 }
+                "#require" => Statement::Require(arg, Expr::parse(arg, &self.scope, true)?),
                 "#for" => {
                     let expected = "E_TEMPLATE: expected #for NAME in COUNT";
                     let (axis, tail) =
@@ -84,7 +111,10 @@ impl<'a> Parser<'a> {
                     if token != "in" {
                         return Err(expected.into());
                     }
-                    if !name(axis) || self.scope.get(axis).is_some() {
+                    if !name(axis)
+                        || self.scope.get(axis).is_some()
+                        || self.scope.params.contains_key(axis)
+                    {
                         return Err(format!("E_STATIC: invalid or shadowed coordinate {axis:?}"));
                     }
                     let bound = Expr::parse(count, &self.scope, false)?;
@@ -106,12 +136,17 @@ impl<'a> Parser<'a> {
                     self.end(line)?;
                     Statement::If(test, yes, no)
                 }
-                _ if command.starts_with('#') => {
+                _ if command.starts_with('#') && !command.starts_with("##") => {
                     return Err(format!("E_TEMPLATE: unsupported directive {command:?}"))
                 }
                 _ => {
                     let mut parts = Vec::new();
                     let mut rest = code(raw);
+                    if command.starts_with("##") {
+                        let indent = rest.len() - rest.trim_start().len();
+                        parts.push(Part::Text(&rest[..indent]));
+                        rest = &rest[indent + 1..];
+                    }
                     while let Some((prefix, tail)) = rest.split_once("${") {
                         let (text, suffix) = tail
                             .split_once('}')
@@ -164,6 +199,11 @@ impl<'a> Renderer<'a> {
             self.line = *line;
             self.charge(1)?;
             match item {
+                Statement::Require(condition, test) => {
+                    if test.eval(&self.scope)? == 0 {
+                        return Err(format!("E_REQUIRE: expected {condition}"));
+                    }
+                }
                 Statement::Loop(axis, bound, body) => {
                     let size = bound.eval(&self.scope)?;
                     if size == 0 {

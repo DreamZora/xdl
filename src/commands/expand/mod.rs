@@ -13,15 +13,38 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl expand TEMPLATE -o FILE.xdl [--root DIR] [-P NAME=NUMBER]...
+const HELP: &str = "Usage: xdl expand TEMPLATE -o FILE.xdl [--root DIR] [--config VALUES.toml] [-P NAME=NUMBER]...
                   [--check] [--compile] [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
-Generate FILE.xdl and FILE.xdl.json. --check compares both without writing.
+Generate FILE.xdl or FILE.h and a .json source map. --check compares both without writing.
+Template values come from a flat TOML table of integers and integer arrays. -P overrides scalars.
 --compile or any explicit library checks the generated top before publication.";
 
 const MAX_INPUT: usize = 1 << 20;
 pub(super) const MAX_OUTPUT: usize = 4 << 20;
 pub(super) const MAX_WORK: usize = 65536;
-type Parameters = BTreeMap<String, u32>;
+#[derive(Clone, Serialize, Deserialize, PartialEq)]
+#[serde(untagged)]
+pub(super) enum Value {
+    Scalar(u32),
+    Column(Vec<u32>),
+}
+
+type Parameters = BTreeMap<String, Value>;
+
+fn configured(path: &Path, overrides: Parameters) -> Result<Parameters, String> {
+    let input = Template::read(path, crate::containing_dir(path))?;
+    let mut values: Parameters =
+        toml::from_str(&input.text).map_err(|e| format!("{}: E_PARAM: {e}", path.display()))?;
+    for (key, value) in overrides {
+        if matches!(values.get(&key), Some(Value::Column(_))) {
+            return Err(format!(
+                "E_PARAM: cannot override column {key} with a scalar"
+            ));
+        }
+        values.insert(key, value);
+    }
+    Ok(values)
+}
 
 fn digest(bytes: &[u8]) -> String {
     Sha256::digest(bytes)
@@ -181,12 +204,14 @@ impl Generated {
 
     fn render(input: &Template, file: &str, params: Option<&Parameters>) -> Result<Self, String> {
         if let Some(params) = params {
-            if let Some((name, value)) = params.iter().find(|(_, value)| **value > i32::MAX as u32)
-            {
-                return Err(format!(
-                    "{}: E_STATIC: invalid parameter {name}={value}",
-                    input.name
-                ));
+            for (name, value) in params {
+                let Value::Scalar(n) = value else { continue };
+                if *n > i32::MAX as u32 {
+                    return Err(format!(
+                        "{}: E_STATIC: invalid parameter {name}={n}",
+                        input.name
+                    ));
+                }
             }
         }
         let mut out = match params {
@@ -261,6 +286,7 @@ pub(super) fn generate(
     let mut output = None;
     let mut root = PathBuf::from(".");
     let mut params = Parameters::new();
+    let mut config = None;
     let mut check = false;
     let mut compile = false;
     let mut design = DesignArgs::default();
@@ -276,6 +302,7 @@ pub(super) fn generate(
             }
             "-o" | "--output" if output.is_none() => output = Some(PathBuf::from(take()?)),
             "--root" => root = take()?.into(),
+            "--config" if !plan && config.is_none() => config = Some(PathBuf::from(take()?)),
             "--check" => check = true,
             "--compile" => compile = true,
             "--lib" | "--library" | "--library-root" => {
@@ -289,7 +316,7 @@ pub(super) fn generate(
                     .ok_or("E_PARAM: expected NAME=NUMBER")?;
                 if !expr::name(name)
                     || params
-                        .insert(name.to_owned(), expr::decimal(value)?)
+                        .insert(name.to_owned(), Value::Scalar(expr::decimal(value)?))
                         .is_some()
                 {
                     return Err(format!(
@@ -303,8 +330,13 @@ pub(super) fn generate(
     }
     let path = input.ok_or("E_TEMPLATE: missing input file")?;
     let dest = output.ok_or("E_OUTPUT: missing -o FILE.xdl")?;
-    if dest.extension().is_none_or(|s| s != "xdl") {
-        return Err("E_OUTPUT: expected a .xdl destination".into());
+    match dest.extension().and_then(|s| s.to_str()) {
+        Some("xdl") => (),
+        Some("h") if !plan && !compile => (),
+        _ => return Err("E_OUTPUT: expected .xdl (or .h for expand without compilation)".into()),
+    }
+    if let Some(path) = config {
+        params = configured(&path, params)?;
     }
     let file = dest.file_name().unwrap().to_str().unwrap();
     let input = Template::read(&path, &root)?;
