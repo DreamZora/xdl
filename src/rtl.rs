@@ -5,6 +5,8 @@ mod clocks;
 mod mapping;
 mod memory;
 mod names;
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+pub mod parametric;
 mod verilog;
 
 use crate::ir::{Bin, Design, Edge, Id, Instance, Op, ReadMode, ResetMode, Role, Signal};
