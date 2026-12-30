@@ -162,6 +162,111 @@ mod enabled {
         assert_eq!((e.code, e.at.line), ("E_CDC", 6));
     }
 
+    #[test]
+    fn connect_uses_the_bound_domain_of_each_endpoint_not_the_instance_site() {
+        // Two instances in the rising block also serve falling-edge data.
+        // Put a link before an instance so lowering cannot discard it early
+        // and shift the index for reverse bindings in another block.
+        let child = "module pass(in first:clock, in second:clock,
+            sink a:Link @up, source b:Link @up, sink c:Link @down, source d:Link @down) {
+            interface Link {out data:bit, in ack:bit}
+            domain up=rising(first) reset none
+            domain down=falling(second) reset none
+            sync up {connect a -> b}
+            sync down {connect c -> d}
+        }";
+        let header = "module top(in u:clock, in v:clock,
+            sink tx:Link @left, source sent:Link @left,
+            sink rx:Link @right, source received:Link @right) {
+            interface Link {out data:bit, in ack:bit}
+            domain left=rising(u) reset none
+            domain right=falling(v) reset none";
+        let left = "sync left {
+            inst x=pass(first=u, second=v)
+            connect tx -> x.a
+            inst y=pass(first=u, second=v)
+            connect x.b -> y.a
+            connect y.b -> sent
+        }";
+        let right = "sync right {
+            connect rx -> x.c
+            connect x.d -> y.c
+            connect y.d -> received
+        }";
+        for blocks in [format!("{left} {right}"), format!("{right} {left}")] {
+            let top = format!("{header} {blocks} }}");
+            let b = build(&top, child).unwrap();
+            let map = b.netmap(true).unwrap();
+            let pins = &map["definitions"]["top"]["instances"];
+            for (inst, pin, wire) in [("x", "d_ack", "y.c_ack"), ("y", "c_data", "x.d_data")] {
+                let row = &pins[inst]["pins"][pin];
+                assert_eq!(row["references"], serde_json::json!([wire]));
+                let line = row["source"]["line"].as_u64().unwrap() as usize;
+                assert_eq!(
+                    top.lines().nth(line - 1).unwrap().trim(),
+                    "connect x.d -> y.c"
+                );
+            }
+            let mut sim = b.simulation_plan().unwrap().event_interpreter().unwrap();
+            for n in 0u8..16 {
+                let bit = |i: u8| (n >> i) & 1;
+                let input = BTreeMap::from([
+                    ("u".into(), bit(0).into()),
+                    ("v".into(), bit(1).into()),
+                    ("tx_data".into(), bit(0).into()),
+                    ("sent_ack".into(), bit(1).into()),
+                    ("rx_data".into(), bit(2).into()),
+                    ("received_ack".into(), bit(3).into()),
+                ]);
+                let sample = sim.event(&input).unwrap();
+                for (i, name) in ["sent_data", "tx_ack", "received_data", "rx_ack"]
+                    .iter()
+                    .enumerate()
+                {
+                    assert_eq!(sample[*name], Some(bit(i as u8).into()));
+                }
+            }
+        }
+        // Both calls are physically declared in left. Their c/d endpoints
+        // are nevertheless owned by right, even if both ends move together.
+        let miswired = format!(
+            "{header} {} {} }}",
+            left.replace("connect tx", "connect x.d -> y.c connect tx"),
+            right.replace("connect x.d -> y.c", "")
+        );
+        let err = build(&miswired, child).unwrap_err();
+        assert_eq!(err.code, "E_CDC");
+        assert!(err
+            .message
+            .contains("x.d belongs to right, accessed from left"));
+    }
+
+    #[test]
+    fn a_single_domain_or_combinational_child_still_belongs_to_its_block() {
+        let top = "module top(in c:clock, sink i:L @up, source o:L @up) {
+            interface L {out data:sint[5], in ack:bit}
+            domain up=rising(c) reset none
+            domain down=falling(c) reset none
+            sync up {inst x=pass() connect i -> x.a}
+            sync down {connect x.b -> o}
+        }";
+        let clocked = "module pass(in c:clock, sink a:A @local, source b:A @local) {
+            interface A {out data:sint[5], in ack:bit}
+            domain local=rising(c) reset none
+            sync local {connect a -> b}
+        }";
+        for (top, child) in [
+            (top.to_owned(), PASS),
+            (top.replace("pass()", "pass(c=c)"), clocked),
+        ] {
+            let err = build(&top, child).unwrap_err();
+            assert_eq!(err.code, "E_CDC", "{err:?}");
+            assert!(err
+                .message
+                .contains("x.b belongs to up, accessed from down"));
+        }
+    }
+
     #[cfg(feature = "static-generate")]
     #[test]
     fn specialize_then_connect_and_recover() {

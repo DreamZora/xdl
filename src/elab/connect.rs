@@ -21,6 +21,12 @@ fn groups(d: &Design) -> Groups<'_> {
     result
 }
 
+struct Site<'a> {
+    block: usize,
+    binding: usize,
+    owner: Option<&'a str>,
+}
+
 struct End<'a> {
     port: &'a Name,
     instance: Option<String>,
@@ -43,7 +49,8 @@ impl Builder {
         &'a self,
         endpoint: &'a InterfaceEnd,
         upstream: bool,
-        calls: &BTreeMap<&str, usize>,
+        owner: Option<&str>,
+        calls: &BTreeMap<&str, Site<'_>>,
         children: &BTreeMap<String, (&str, &'a Design)>,
         tables: &'a BTreeMap<&str, Groups<'a>>,
     ) -> Result<End<'a>> {
@@ -60,13 +67,6 @@ impl Builder {
             let &(symbol, _) = children.get(&name).ok_or_else(|| {
                 Error::new(site.at, "E_NAME", format!("unknown child instance {name}"))
             })?;
-            if !calls.contains_key(name.as_str()) {
-                return Err(Error::new(
-                    site.at,
-                    "E_CDC",
-                    format!("connect {name} in the sync block of its instance"),
-                ));
-            }
             (Some(name), symbol)
         } else {
             (None, "")
@@ -85,7 +85,32 @@ impl Builder {
         } else {
             "sink"
         };
-        let (pin, _) = fields.first_key_value().expect("nonempty interface").1;
+        // All fields in a group share a domain. A combinational or
+        // single-clock child inherits its site; a multiclock child's
+        // formal domain is translated by the actual clock/reset bindings.
+        let (pin, field) = fields.first_key_value().expect("nonempty interface").1;
+        let domain = match instance.as_deref() {
+            None => field.domain.as_deref(),
+            Some(name) => match self.multi.get(name) {
+                Some(binding) => field.domain.as_ref().map(|d| binding.domains[d].as_str()),
+                None => calls[name].owner,
+            },
+        };
+        if domain != owner {
+            let name = match &instance {
+                Some(site) => format!("{site}.{}", port.text),
+                None => port.text.clone(),
+            };
+            return Err(Error::new(
+                port.at,
+                "E_CDC",
+                format!(
+                    "{name} belongs to {}, accessed from {}",
+                    domain.unwrap_or("outside sync"),
+                    owner.unwrap_or("outside sync")
+                ),
+            ));
+        }
         if pin.role != role {
             return Err(Error::new(
                 port.at,
@@ -125,19 +150,25 @@ impl Builder {
         let mut lowered = Box::new(module.clone());
         let mut pins = 65_536usize;
         let mut bytes = 1usize << 24;
-        for (block, output) in module.blocks.iter().zip(&mut lowered.blocks) {
-            let calls: BTreeMap<_, _> = block
-                .bindings
-                .iter()
-                .enumerate()
-                .filter_map(|(i, b)| {
-                    if let Binding::Instance(call) = b {
-                        Some((call.name.text.as_str(), i))
-                    } else {
-                        None
-                    }
-                })
-                .collect();
+        // A reverse field may belong to a call in an earlier or later
+        // block. Keep the original binding indices until every link is wired.
+        let mut calls = BTreeMap::new();
+        for (i, block) in module.blocks.iter().enumerate() {
+            for (j, binding) in block.bindings.iter().enumerate() {
+                if let Binding::Instance(call) = binding {
+                    calls.insert(
+                        call.name.text.as_str(),
+                        Site {
+                            block: i,
+                            binding: j,
+                            owner: block.domain.as_ref().map(|d| d.text.as_str()),
+                        },
+                    );
+                }
+            }
+        }
+        for (i, block) in module.blocks.iter().enumerate() {
+            let owner = block.domain.as_ref().map(|d| d.text.as_str());
             for binding in &block.bindings {
                 let Binding::Connect(link) = binding else {
                     continue;
@@ -149,8 +180,8 @@ impl Builder {
                         "use follow for latch outputs",
                     ));
                 }
-                let a = self.link_end(&link.0, true, &calls, children, &tables)?;
-                let b = self.link_end(&link.1, false, &calls, children, &tables)?;
+                let a = self.link_end(&link.0, true, owner, &calls, children, &tables)?;
+                let b = self.link_end(&link.1, false, owner, &calls, children, &tables)?;
                 let limit = || {
                     Error::new(
                         a.port.at,
@@ -239,16 +270,20 @@ impl Builder {
                         text: target.path.clone(),
                     };
                     if let Some(site) = &dst.instance {
-                        let idx = calls[site.as_str()];
-                        let Binding::Instance(call) = &mut output.bindings[idx] else {
+                        let pos = &calls[site.as_str()];
+                        let Binding::Instance(call) =
+                            &mut lowered.blocks[pos.block].bindings[pos.binding]
+                        else {
                             unreachable!()
                         };
                         call.inputs.push((receiver, value));
                     } else {
-                        output.drives.push((receiver, value));
+                        lowered.blocks[i].drives.push((receiver, value));
                     }
                 }
             }
+        }
+        for output in &mut lowered.blocks {
             output
                 .bindings
                 .retain(|b| !matches!(b, Binding::Connect(_)));
