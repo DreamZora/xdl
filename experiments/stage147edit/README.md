@@ -47,3 +47,5 @@ python3 -m experiments.stage147edit.measure experiments/stage147edit/undo.csv
 ```
 
 每窗各 12 次新进程（单条 V1 至退出）、常驻首次、同参数重复请求及第一次换参。另开三个常驻进程分别预热两个配置，再轮换 101 对撤回、重做。每次收齐回复后核对所有读数、引擎和命中，不缓存输出。CSV 的 `wall` 是发出请求至收到完整一行的 ns，`cold` 是新进程含退出在内的 ns，`peak_kib` 为常驻进程已达到的峰值 KiB。汇总按 A、B、R 分列中位数 / P95（ms），再列逐轮 B 对 A、R 几何均值和 R 对 A 的变化率中位数，最后列各臂峰值中位数。
+
+[开销和选择建议](../../docs/stage-147-edit.md)对应 `7f6f4300`。重放 `initial.csv` 时按 `2bb85193` 构建程序，保留当前版本的测量脚本。
