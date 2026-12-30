@@ -1,0 +1,4483 @@
+{
+  "device": "HX8K-CT256",
+  "runs": {
+    "cancel_group": {
+      "bare": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 8,
+        "SB_LUT4": 136
+      },
+      "mapped": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 8,
+        "SB_LUT4": 136
+      },
+      "mapped_samples": 813,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 142,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.351,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 16.164,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.401
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 13.214,
+              "slack_ns": 6.786
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 142,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.302,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 17.631,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 15.024
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 13.353,
+              "slack_ns": 6.647
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 142,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.081,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.966,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.309
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 12.194,
+              "slack_ns": 7.806
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        }
+      },
+      "rows": 407,
+      "socket": {
+        "data_in": 58,
+        "data_out": 23,
+        "loader_bits": 0,
+        "pins": 83
+      },
+      "top": "scanner"
+    },
+    "cancel_plain": {
+      "bare": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 11,
+        "SB_LUT4": 123
+      },
+      "mapped": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 11,
+        "SB_LUT4": 123
+      },
+      "mapped_samples": 813,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 134,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.01,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.376,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.119
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.owner_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.485,
+              "slack_ns": 7.515
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 134,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.389,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.937,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.846
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.owner_SB_DFFESR_Q_3_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.394,
+              "slack_ns": 7.606
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 134,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.816,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.568,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.12
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 11.872,
+              "slack_ns": 8.128
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        }
+      },
+      "rows": 407,
+      "socket": {
+        "data_in": 58,
+        "data_out": 23,
+        "loader_bits": 0,
+        "pins": 83
+      },
+      "top": "scanner"
+    },
+    "cross_generated": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFE": 9,
+        "SB_DFFESR": 20,
+        "SB_DFFSR": 15,
+        "SB_LUT4": 59
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFE": 9,
+        "SB_DFFESR": 20,
+        "SB_DFFSR": 15,
+        "SB_LUT4": 59
+      },
+      "mapped_samples": 1200,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.411,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 5.886,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.7,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 8.205,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 5.979,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.282
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "take_SB_LUT4_I0_LC",
+              "ns": 5.194,
+              "slack_ns": 14.806
+            },
+            "clk": {
+              "capture": "dut.path.mail.slot[0]_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.331,
+              "slack_ns": 14.669
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.259,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 5.999,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.623,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 7.542,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 6.091,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.282
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.mail.value_SB_DFFESR_Q_7_DFFLC",
+              "ns": 5.075,
+              "slack_ns": 14.925
+            },
+            "clk": {
+              "capture": "dut.path.pick.locked_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 4.799,
+              "slack_ns": 15.201
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.167,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 6.208,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.338,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 7.652,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 5.904,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.338
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.mail.value_SB_DFFESR_Q_5_DFFLC",
+              "ns": 4.823,
+              "slack_ns": 15.177
+            },
+            "clk": {
+              "capture": "dut.path.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.138,
+              "slack_ns": 14.862
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        }
+      },
+      "rows": 1200,
+      "socket": {
+        "data_in": 30,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 63
+      },
+      "top": "capture"
+    },
+    "cross_hand": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFE": 9,
+        "SB_DFFESR": 20,
+        "SB_DFFSR": 15,
+        "SB_LUT4": 59
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFE": 9,
+        "SB_DFFESR": 20,
+        "SB_DFFSR": 15,
+        "SB_LUT4": 59
+      },
+      "mapped_samples": 1200,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.411,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 5.886,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.7,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 8.205,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 5.979,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.282
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "take_SB_LUT4_I0_LC",
+              "ns": 5.194,
+              "slack_ns": 14.806
+            },
+            "clk": {
+              "capture": "dut.path.mail.slot[0]_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.331,
+              "slack_ns": 14.669
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.259,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 5.999,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.623,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 7.542,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 6.091,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.282
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.mail.value_SB_DFFESR_Q_7_DFFLC",
+              "ns": 5.075,
+              "slack_ns": 14.925
+            },
+            "clk": {
+              "capture": "dut.path.pick.locked_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 4.799,
+              "slack_ns": 15.201
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 83,
+            "SB_GB": 3,
+            "SB_IO": 63
+          },
+          "checked_pins": 154,
+          "decoded_samples": 1200,
+          "ff_by_clock": {
+            "aux": 21,
+            "clk": 23
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.167,
+            "<async> -> posedge aux$SB_IO_IN_$glb_clk": 6.208,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.338,
+            "posedge aux$SB_IO_IN_$glb_clk -> <async>": 7.652,
+            "posedge aux$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 5.904,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge aux$SB_IO_IN_$glb_clk": 2.338
+          },
+          "placed_samples": 1200,
+          "setup": {
+            "aux": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.mail.value_SB_DFFESR_Q_5_DFFLC",
+              "ns": 4.823,
+              "slack_ns": 15.177
+            },
+            "clk": {
+              "capture": "dut.path.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.138,
+              "slack_ns": 14.862
+            }
+          },
+          "synchronizers": [
+            "dut.path.mail.xdl$confirmed$meta",
+            "dut.path.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 308
+        }
+      },
+      "rows": 1200,
+      "socket": {
+        "data_in": 30,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 63
+      },
+      "top": "capture"
+    },
+    "cut_generated": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 38,
+        "SB_DFFSR": 11,
+        "SB_LUT4": 80
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 38,
+        "SB_DFFSR": 11,
+        "SB_LUT4": 80
+      },
+      "mapped_samples": 108,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.096,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.601,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.023
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.pick.locked_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.31,
+              "slack_ns": 14.69
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.096,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.876,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.445
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.store.lane$gen$0.held_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.052,
+              "slack_ns": 13.948
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.152,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.498,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.492
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.store.lane$gen$0.held_SB_DFFESR_Q_6_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.052,
+              "slack_ns": 13.948
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        }
+      },
+      "rows": 108,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "cut_hand": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 38,
+        "SB_DFFSR": 11,
+        "SB_LUT4": 80
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 38,
+        "SB_DFFSR": 11,
+        "SB_LUT4": 80
+      },
+      "mapped_samples": 108,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.096,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.601,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.023
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.pick.locked_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 5.31,
+              "slack_ns": 14.69
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.096,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.876,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.445
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.store.lane$gen$0.held_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.052,
+              "slack_ns": 13.948
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 99,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 181,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 49
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.152,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.498,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 8.492
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.store.lane$gen$0.held_SB_DFFESR_Q_6_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.052,
+              "slack_ns": 13.948
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 362
+        }
+      },
+      "rows": 108,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "direct_generated": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 11,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 46
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 11,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 46
+      },
+      "mapped_samples": 108,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.093,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.208,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.64
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.857,
+              "slack_ns": 13.143
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 11.56,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.675,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.269
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.384,
+              "slack_ns": 13.616
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.092,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.675,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.801
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.384,
+              "slack_ns": 13.616
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        }
+      },
+      "rows": 108,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "direct_hand": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 11,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 46
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 11,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 46
+      },
+      "mapped_samples": 108,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.093,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.208,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.64
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.857,
+              "slack_ns": 13.143
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 11.56,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.675,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.269
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.384,
+              "slack_ns": 13.616
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 57,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 60,
+          "decoded_samples": 108,
+          "ff_by_clock": {
+            "clk": 19
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.092,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.675,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.801
+          },
+          "placed_samples": 108,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.384,
+              "slack_ns": 13.616
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 120
+        }
+      },
+      "rows": 108,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "fixed_blink": {
+      "bare": {
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 2,
+        "SB_LUT4": 4
+      },
+      "mapped": {
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 2,
+        "SB_LUT4": 4
+      },
+      "mapped_samples": 257,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.475,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 1.128
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.lit_SB_LUT4_I3_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.441,
+              "slack_ns": 16.559
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.384,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 2.031
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.count_SB_DFFSR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.3,
+              "slack_ns": 16.7
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.426,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 1.128
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.lit_SB_LUT4_I3_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.28,
+              "slack_ns": 16.72
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        }
+      },
+      "rows": 129,
+      "socket": {
+        "data_in": 0,
+        "data_out": 1,
+        "loader_bits": 0,
+        "pins": 3
+      },
+      "top": "Blink"
+    },
+    "fixed_history": {
+      "bare": {
+        "SB_DFFESR": 42,
+        "SB_LUT4": 2
+      },
+      "mapped": {
+        "SB_DFFESR": 42,
+        "SB_LUT4": 2
+      },
+      "mapped_samples": 513,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.575,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.938
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.trail.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.trail.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.89,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.186
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.trail.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.trail.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.496,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.501
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.trail.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.trail.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        }
+      },
+      "rows": 257,
+      "socket": {
+        "data_in": 16,
+        "data_out": 14,
+        "loader_bits": 0,
+        "pins": 32
+      },
+      "top": "capture"
+    },
+    "fixed_multi": {
+      "bare": {
+        "SB_DFFSR": 16
+      },
+      "mapped": {
+        "SB_DFFSR": 16
+      },
+      "mapped_samples": 519,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 17,
+            "SB_GB": 2,
+            "SB_IO": 18
+          },
+          "checked_pins": 32,
+          "decoded_samples": 519,
+          "ff_by_clock": {
+            "clk": 16
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.519,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.713
+          },
+          "placed_samples": 519,
+          "setup": {
+            "clk": {
+              "capture": "dut.second.saved_SB_DFFSR_Q_DFFLC",
+              "launch": "dut.first.saved_SB_DFFSR_Q_7_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 64
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 17,
+            "SB_GB": 2,
+            "SB_IO": 18
+          },
+          "checked_pins": 32,
+          "decoded_samples": 519,
+          "ff_by_clock": {
+            "clk": 16
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 3.979,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.938
+          },
+          "placed_samples": 519,
+          "setup": {
+            "clk": {
+              "capture": "dut.second.saved_SB_DFFSR_Q_DFFLC",
+              "launch": "dut.first.saved_SB_DFFSR_Q_7_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 64
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 17,
+            "SB_GB": 2,
+            "SB_IO": 18
+          },
+          "checked_pins": 32,
+          "decoded_samples": 519,
+          "ff_by_clock": {
+            "clk": 16
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.519,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.074
+          },
+          "placed_samples": 519,
+          "setup": {
+            "clk": {
+              "capture": "dut.second.saved_SB_DFFSR_Q_DFFLC",
+              "launch": "dut.first.saved_SB_DFFSR_Q_7_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 64
+        }
+      },
+      "rows": 260,
+      "socket": {
+        "data_in": 8,
+        "data_out": 8,
+        "loader_bits": 0,
+        "pins": 18
+      },
+      "top": "relay"
+    },
+    "frame_group": {
+      "bare": {
+        "SB_CARRY": 13,
+        "SB_DFFESR": 14,
+        "SB_LUT4": 116
+      },
+      "faults": {
+        "swapped_grant": "swap step=2 before.grant: expected=10000 got=00001",
+        "undriven_carry": "n101"
+      },
+      "mapped": {
+        "SB_CARRY": 13,
+        "SB_DFFESR": 14,
+        "SB_LUT4": 116
+      },
+      "mapped_samples": 421,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 123,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 59,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 14
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.56,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 16.36,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 17.76
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 14.56,
+              "slack_ns": 5.44
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 118
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 123,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 59,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 14
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.966,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.395,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.276
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.705,
+              "slack_ns": 7.295
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 118
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 123,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 59,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 14
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.755,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.555,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.808
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 13.608,
+              "slack_ns": 6.392
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 118
+        }
+      },
+      "rows": 211,
+      "socket": {
+        "data_in": 51,
+        "data_out": 28,
+        "loader_bits": 0,
+        "pins": 81
+      },
+      "top": "frame"
+    },
+    "frame_item": {
+      "bare": {
+        "SB_CARRY": 13,
+        "SB_DFFESR": 13,
+        "SB_LUT4": 95
+      },
+      "mapped": {
+        "SB_CARRY": 13,
+        "SB_DFFESR": 13,
+        "SB_LUT4": 95
+      },
+      "mapped_samples": 423,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 56,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 13
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.936,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 13.736,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.974
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 11.774,
+              "slack_ns": 8.226
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 112
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 56,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 13
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.529,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 13.455,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.848
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 11.774,
+              "slack_ns": 8.226
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 112
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 56,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 13
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.688,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 13.488,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.89
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 11.69,
+              "slack_ns": 8.31
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 112
+        }
+      },
+      "rows": 212,
+      "socket": {
+        "data_in": 51,
+        "data_out": 28,
+        "loader_bits": 0,
+        "pins": 81
+      },
+      "top": "frame"
+    },
+    "frame_plain": {
+      "bare": {
+        "SB_CARRY": 12,
+        "SB_DFFESR": 17,
+        "SB_LUT4": 95
+      },
+      "mapped": {
+        "SB_CARRY": 12,
+        "SB_DFFESR": 17,
+        "SB_LUT4": 95
+      },
+      "mapped_samples": 421,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 106,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 62,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 17
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.594,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.45,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.003
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 12.859,
+              "slack_ns": 7.141
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 124
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 106,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 62,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 17
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.483,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.283,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.437
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 13.237,
+              "slack_ns": 6.763
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 124
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 106,
+            "SB_GB": 1,
+            "SB_IO": 81
+          },
+          "checked_pins": 62,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 17
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.022,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.633,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 17.158
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 13.769,
+              "slack_ns": 6.231
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 124
+        }
+      },
+      "rows": 211,
+      "socket": {
+        "data_in": 51,
+        "data_out": 28,
+        "loader_bits": 0,
+        "pins": 81
+      },
+      "top": "frame"
+    },
+    "hand": {
+      "bare": {
+        "SB_DFF": 6,
+        "SB_DFFESR": 406,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 52,
+        "SB_LUT4": 603
+      },
+      "mapped": {
+        "SB_DFF": 6,
+        "SB_DFFE": 280,
+        "SB_DFFESR": 406,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 52,
+        "SB_LUT4": 811
+      },
+      "mapped_samples": 2797,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1437,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2210,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 472,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.547,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.774,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.978,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.628,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.49,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.92
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.port0.result_SB_DFFESR_Q_10_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_arvalid_SB_LUT4_I1_LC",
+              "ns": 10.952,
+              "slack_ns": 9.048
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4420
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1437,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2210,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 472,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.393,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.144,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.94,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 15.807,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.914,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.874
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.port0.response_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.m0_arvalid_SB_LUT4_I1_LC",
+              "ns": 11.064,
+              "slack_ns": 8.936
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4420
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1437,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2210,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 472,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.899,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.779,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.781,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.974,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.082,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.258
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.port0.response_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 10.372,
+              "slack_ns": 9.628
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4420
+        }
+      },
+      "rows": 1399,
+      "socket": {
+        "data_in": 280,
+        "data_out": 364,
+        "loader_bits": 280,
+        "pins": 71
+      },
+      "top": "two_windows"
+    },
+    "lanes_generated": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 29,
+        "SB_DFFSR": 10,
+        "SB_LUT4": 71
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 29,
+        "SB_DFFSR": 10,
+        "SB_LUT4": 71
+      },
+      "mapped_samples": 97,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 13.01,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.891,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 10.018
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.spill_1.front.held_SB_DFFESR_Q_2_DFFLC",
+              "launch": "dut.path.spill_0.front.full_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.899,
+              "slack_ns": 13.101
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.982,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.611,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 10.207
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.path.spill_0.front.held_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.path.spill_0.front.full_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.836,
+              "slack_ns": 13.164
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.366,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.166,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 10.018
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.spill_0.front.full_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.818,
+              "slack_ns": 13.182
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        }
+      },
+      "rows": 98,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "lanes_hand": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 29,
+        "SB_DFFSR": 10,
+        "SB_LUT4": 71
+      },
+      "mapped": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 29,
+        "SB_DFFSR": 10,
+        "SB_LUT4": 71
+      },
+      "mapped_samples": 97,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 13.451,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.88,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 10.732
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.slot$gen$0.front.full_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 7.161,
+              "slack_ns": 12.839
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.506,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.25,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.731
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.slot$gen$0.front.full_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 6.475,
+              "slack_ns": 13.525
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 100,
+            "SB_GB": 2,
+            "SB_IO": 61
+          },
+          "checked_pins": 123,
+          "decoded_samples": 97,
+          "ff_by_clock": {
+            "clk": 39
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 12.498,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 9.613,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 9.668
+          },
+          "placed_samples": 97,
+          "setup": {
+            "clk": {
+              "capture": "dut.result.partial_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.path.pick.locked_SB_DFFESR_Q_DFFLC",
+              "ns": 6.783,
+              "slack_ns": 13.217
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 246
+        }
+      },
+      "rows": 98,
+      "socket": {
+        "data_in": 29,
+        "data_out": 30,
+        "loader_bits": 0,
+        "pins": 61
+      },
+      "top": "capture"
+    },
+    "param_blink": {
+      "bare": {
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 2,
+        "SB_LUT4": 4
+      },
+      "mapped": {
+        "SB_DFFESR": 1,
+        "SB_DFFSR": 2,
+        "SB_LUT4": 4
+      },
+      "mapped_samples": 257,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.475,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 1.128
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.lit_SB_LUT4_I3_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.441,
+              "slack_ns": 16.559
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.384,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 2.031
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.count_SB_DFFSR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.3,
+              "slack_ns": 16.7
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 6,
+            "SB_GB": 1,
+            "SB_IO": 3
+          },
+          "checked_pins": 8,
+          "decoded_samples": 257,
+          "ff_by_clock": {
+            "clk": 3
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.426,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 1.128
+          },
+          "placed_samples": 257,
+          "setup": {
+            "clk": {
+              "capture": "dut.lit_SB_LUT4_I3_LC",
+              "launch": "dut.count_SB_DFFSR_Q_D_SB_LUT4_O_LC",
+              "ns": 3.28,
+              "slack_ns": 16.72
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 16
+        }
+      },
+      "rows": 129,
+      "socket": {
+        "data_in": 0,
+        "data_out": 1,
+        "loader_bits": 0,
+        "pins": 3
+      },
+      "top": "Blink"
+    },
+    "param_history": {
+      "bare": {
+        "SB_DFFESR": 42,
+        "SB_LUT4": 2
+      },
+      "mapped": {
+        "SB_DFFESR": 42,
+        "SB_LUT4": 2
+      },
+      "mapped_samples": 513,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.575,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.938
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.89,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.186
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 1,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 46,
+            "SB_GB": 3,
+            "SB_IO": 32
+          },
+          "checked_pins": 126,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 42
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.496,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 3.501
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_14_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 252
+        }
+      },
+      "rows": 257,
+      "socket": {
+        "data_in": 16,
+        "data_out": 14,
+        "loader_bits": 0,
+        "pins": 32
+      },
+      "top": "Trial"
+    },
+    "param_wide": {
+      "bare": {
+        "SB_DFFESR": 132,
+        "SB_LUT4": 2
+      },
+      "mapped": {
+        "SB_DFFE": 68,
+        "SB_DFFESR": 132,
+        "SB_LUT4": 40
+      },
+      "mapped_samples": 513,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 242,
+            "SB_GB": 6,
+            "SB_IO": 71
+          },
+          "checked_pins": 532,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 132,
+            "load": 68
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.508,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.575,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.958,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 6.077,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 5.052
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_66_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 1064
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 242,
+            "SB_GB": 6,
+            "SB_IO": 71
+          },
+          "checked_pins": 532,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 132,
+            "load": 68
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.596,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.519,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.172,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 5.931,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 4.996
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_66_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 1064
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 242,
+            "SB_GB": 6,
+            "SB_IO": 71
+          },
+          "checked_pins": 532,
+          "decoded_samples": 513,
+          "ff_by_clock": {
+            "clk": 132,
+            "load": 68
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.757,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 5.849,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.804,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 6.077,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 5.311
+          },
+          "placed_samples": 513,
+          "setup": {
+            "clk": {
+              "capture": "dut.slots_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.slots_SB_DFFESR_Q_66_DFFLC",
+              "ns": 1.596,
+              "slack_ns": 18.404
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 1064
+        }
+      },
+      "rows": 257,
+      "socket": {
+        "data_in": 68,
+        "data_out": 66,
+        "loader_bits": 68,
+        "pins": 71
+      },
+      "top": "Trial"
+    },
+    "path_generated": {
+      "bare": {
+        "SB_DFFE": 33,
+        "SB_DFFESR": 66,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 75
+      },
+      "mapped": {
+        "SB_DFFE": 33,
+        "SB_DFFESR": 66,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 75
+      },
+      "mapped_samples": 254,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 5.57,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.559,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.179,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.096,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.mail.value_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 5.493,
+              "slack_ns": 14.507
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.639,
+              "slack_ns": 15.361
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 6.53,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.5,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.529,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.567,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.spill.front.held_SB_DFFESR_Q_25_D_SB_LUT4_O_LC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 4.786,
+              "slack_ns": 15.214
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.842,
+              "slack_ns": 15.158
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 6.111,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.188,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.186,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.096,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.spill.front.held_SB_DFFESR_Q_25_D_SB_LUT4_O_LC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 5.228,
+              "slack_ns": 14.772
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.268,
+              "slack_ns": 15.732
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        }
+      },
+      "rows": 256,
+      "socket": {
+        "data_in": 36,
+        "data_out": 35,
+        "loader_bits": 0,
+        "pins": 74
+      },
+      "top": "reply_path"
+    },
+    "path_hand": {
+      "bare": {
+        "SB_DFFE": 33,
+        "SB_DFFESR": 66,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 75
+      },
+      "mapped": {
+        "SB_DFFE": 33,
+        "SB_DFFESR": 66,
+        "SB_DFFSR": 8,
+        "SB_LUT4": 75
+      },
+      "mapped_samples": 254,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 5.57,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.559,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.179,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.096,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.mail.value_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 5.493,
+              "slack_ns": 14.507
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.639,
+              "slack_ns": 15.361
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 6.53,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.5,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.529,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.567,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.spill.front.held_SB_DFFESR_Q_25_D_SB_LUT4_O_LC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 4.786,
+              "slack_ns": 15.214
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.842,
+              "slack_ns": 15.158
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 3,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 147,
+            "SB_GB": 6,
+            "SB_IO": 74
+          },
+          "checked_pins": 322,
+          "decoded_samples": 254,
+          "ff_by_clock": {
+            "clk_dst": 71,
+            "clk_src": 36
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> posedge clk_dst$SB_IO_IN_$glb_clk": 6.111,
+            "<async> -> posedge clk_src$SB_IO_IN_$glb_clk": 6.188,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> <async>": 7.186,
+            "posedge clk_dst$SB_IO_IN_$glb_clk -> posedge clk_src$SB_IO_IN_$glb_clk": 1.596,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> <async>": 4.096,
+            "posedge clk_src$SB_IO_IN_$glb_clk -> posedge clk_dst$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 254,
+          "setup": {
+            "clk_dst": {
+              "capture": "dut.spill.front.held_SB_DFFESR_Q_25_D_SB_LUT4_O_LC",
+              "launch": "dut.mail.visible_SB_LUT4_I1_LC",
+              "ns": 5.228,
+              "slack_ns": 14.772
+            },
+            "clk_src": {
+              "capture": "dut.mail.slot[0]_SB_DFFE_Q_DFFLC",
+              "launch": "dut.mail.confirmed_SB_DFFSR_Q_DFFLC",
+              "ns": 4.268,
+              "slack_ns": 15.732
+            }
+          },
+          "synchronizers": [
+            "dut.mail.xdl$confirmed$meta",
+            "dut.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 644
+        }
+      },
+      "rows": 256,
+      "socket": {
+        "data_in": 36,
+        "data_out": 35,
+        "loader_bits": 0,
+        "pins": 74
+      },
+      "top": "reply_path"
+    },
+    "remote": {
+      "bare": {
+        "SB_DFFE": 15,
+        "SB_DFFESR": 570,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 97,
+        "SB_LUT4": 894
+      },
+      "faults": {
+        "missing_enable": "('dut.address0_SB_DFFESR_Q_DFFLC', 'missing or repeated (SETUPHOLD (negedge CEN) (posedge CLK)')"
+      },
+      "mapped": {
+        "SB_DFFE": 325,
+        "SB_DFFESR": 570,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 97,
+        "SB_LUT4": 1148
+      },
+      "mapped_samples": 3276,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1909,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3146,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 569,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.044,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.431,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.737,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.968,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.597,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.348,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.197,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 6.265,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.977,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 2.499
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.response0_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 13.85,
+              "slack_ns": 6.15
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.slot[0]_SB_DFFE_Q_10_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 7.294,
+              "slack_ns": 12.706
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.xdl$confirmed$meta",
+            "dut.bank2.response.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6292
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1909,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3146,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 569,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.479,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.457,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.888,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 17.964,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.282,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.07,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.053,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.502,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 12.548,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result1_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "launch": "dut.m1_awvalid_SB_LUT4_I1_LC",
+              "ns": 12.772,
+              "slack_ns": 7.228
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.slot[0]_SB_DFFE_Q_3_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 7.175,
+              "slack_ns": 12.825
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.xdl$confirmed$meta",
+            "dut.bank2.response.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6292
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1909,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3146,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 569,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.006,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.7,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.223,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.824,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.709,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.453,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.053,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.054,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.056,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 2.338
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_10_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 14.298,
+              "slack_ns": 5.702
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.slot[0]_SB_DFFE_Q_4_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_33_DFFLC",
+              "ns": 7.483,
+              "slack_ns": 12.517
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.xdl$confirmed$meta",
+            "dut.bank2.response.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6292
+        }
+      },
+      "rows": 3278,
+      "socket": {
+        "data_in": 310,
+        "data_out": 507,
+        "loader_bits": 310,
+        "pins": 72
+      },
+      "top": "fabric"
+    },
+    "reply_generated": {
+      "bare": {
+        "SB_DFFE": 15,
+        "SB_DFFESR": 583,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 98,
+        "SB_LUT4": 920
+      },
+      "mapped": {
+        "SB_DFFE": 325,
+        "SB_DFFESR": 583,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 98,
+        "SB_LUT4": 1148
+      },
+      "mapped_samples": 3276,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.204,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.441,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.569,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.118,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.338,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.131,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.028,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.523,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.231,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result1_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "launch": "dut.m1_arvalid_SB_LUT4_I1_LC",
+              "ns": 12.904,
+              "slack_ns": 7.096
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.target.r_gain_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 7.361,
+              "slack_ns": 12.639
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.567,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.774,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 11.516,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 15.759,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.653,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.901,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.958,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.879,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 12.763,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_11_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 12.289,
+              "slack_ns": 7.711
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.mail.slot[0]_SB_DFFE_Q_10_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 6.923,
+              "slack_ns": 13.077
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.122,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.104,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 12.763,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 17.097,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 3.024,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.726,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 8.015,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.929,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.002,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.967
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.response1_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.m1_arvalid_SB_LUT4_I1_LC",
+              "ns": 12.415,
+              "slack_ns": 7.585
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.mail.slot[0]_SB_DFFE_Q_3_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 6.916,
+              "slack_ns": 13.084
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        }
+      },
+      "rows": 3278,
+      "socket": {
+        "data_in": 310,
+        "data_out": 507,
+        "loader_bits": 310,
+        "pins": 72
+      },
+      "top": "fabric"
+    },
+    "reply_hand": {
+      "bare": {
+        "SB_DFFE": 15,
+        "SB_DFFESR": 583,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 98,
+        "SB_LUT4": 920
+      },
+      "mapped": {
+        "SB_DFFE": 325,
+        "SB_DFFESR": 583,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 98,
+        "SB_LUT4": 1148
+      },
+      "mapped_samples": 3276,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.204,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.441,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.569,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.118,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.338,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.131,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.028,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.523,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.231,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result1_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "launch": "dut.m1_arvalid_SB_LUT4_I1_LC",
+              "ns": 12.904,
+              "slack_ns": 7.096
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.target.r_gain_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 7.361,
+              "slack_ns": 12.639
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.567,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.774,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 11.516,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 15.759,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 2.653,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.901,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.958,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.879,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 12.763,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.596
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_11_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 12.289,
+              "slack_ns": 7.711
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.mail.slot[0]_SB_DFFE_Q_10_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 6.923,
+              "slack_ns": 13.077
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 1,
+            "clk": 3,
+            "sr": 4
+          },
+          "cells": {
+            "ICESTORM_LC": 1922,
+            "SB_GB": 8,
+            "SB_IO": 72
+          },
+          "checked_pins": 3185,
+          "decoded_samples": 3276,
+          "ff_by_clock": {
+            "clk": 583,
+            "load": 310,
+            "s2_clk": 125
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.122,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.104,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 12.763,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 17.097,
+            "posedge clk$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 3.024,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.726,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 8.015,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge s2_clk$SB_IO_IN_$glb_clk": 5.929,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> <async>": 13.002,
+            "posedge s2_clk$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 1.967
+          },
+          "placed_samples": 3276,
+          "setup": {
+            "clk": {
+              "capture": "dut.response1_SB_DFFESR_Q_1_DFFLC",
+              "launch": "dut.m1_arvalid_SB_LUT4_I1_LC",
+              "ns": 12.415,
+              "slack_ns": 7.585
+            },
+            "s2_clk": {
+              "capture": "dut.bank2.response.mail.slot[0]_SB_DFFE_Q_3_DFFLC",
+              "launch": "dut.bank2.request.value_SB_DFFESR_Q_32_DFFLC",
+              "ns": 6.916,
+              "slack_ns": 13.084
+            }
+          },
+          "synchronizers": [
+            "dut.bank2.request.xdl$confirmed$meta",
+            "dut.bank2.request.xdl$visible$meta",
+            "dut.bank2.response.mail.xdl$confirmed$meta",
+            "dut.bank2.response.mail.xdl$visible$meta"
+          ],
+          "zero_hold_arcs": 6370
+        }
+      },
+      "rows": 3278,
+      "socket": {
+        "data_in": 310,
+        "data_out": 507,
+        "loader_bits": 310,
+        "pins": 72
+      },
+      "top": "fabric"
+    },
+    "scanner_group": {
+      "bare": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 8,
+        "SB_LUT4": 126
+      },
+      "mapped": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 8,
+        "SB_LUT4": 126
+      },
+      "mapped_samples": 813,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 132,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.362,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 15.366,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.371
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.select.locked_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 11.375,
+              "slack_ns": 8.625
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 132,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.705,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 16.024,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.812
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 12.131,
+              "slack_ns": 7.869
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 132,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 40,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 8
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 17.724,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 16.463,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.623
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.progress_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "launch": "dut.select.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 12.362,
+              "slack_ns": 7.638
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 80
+        }
+      },
+      "rows": 407,
+      "socket": {
+        "data_in": 58,
+        "data_out": 23,
+        "loader_bits": 0,
+        "pins": 83
+      },
+      "top": "scanner"
+    },
+    "scanner_plain": {
+      "bare": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 11,
+        "SB_LUT4": 122
+      },
+      "mapped": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 11,
+        "SB_LUT4": 122
+      },
+      "mapped_samples": 813,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 133,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.501,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.964,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.588
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.owner_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.051,
+              "slack_ns": 7.949
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 133,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 15.661,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.866,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.846
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.owner_SB_DFFESR_Q_2_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.051,
+              "slack_ns": 7.949
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "clk": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 133,
+            "SB_GB": 1,
+            "SB_IO": 83
+          },
+          "checked_pins": 42,
+          "decoded_samples": 813,
+          "ff_by_clock": {
+            "clk": 11
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.389,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 14.554,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.903
+          },
+          "placed_samples": 813,
+          "setup": {
+            "clk": {
+              "capture": "dut.owner_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 12.051,
+              "slack_ns": 7.949
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 84
+        }
+      },
+      "rows": 407,
+      "socket": {
+        "data_in": 58,
+        "data_out": 23,
+        "loader_bits": 0,
+        "pins": 83
+      },
+      "top": "scanner"
+    },
+    "three": {
+      "bare": {
+        "SB_DFFESR": 413,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 82,
+        "SB_LUT4": 785
+      },
+      "mapped": {
+        "SB_DFFE": 309,
+        "SB_DFFESR": 413,
+        "SB_DFFESS": 12,
+        "SB_DFFSR": 82,
+        "SB_LUT4": 1076
+      },
+      "mapped_samples": 2797,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1728,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2461,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 507,
+            "load": 309
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 18.457,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.766,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.417,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.732,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.14,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.21
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result1_SB_DFFESR_Q_7_D_SB_LUT4_O_LC",
+              "launch": "dut.queue1.prefer_write_SB_DFFESR_Q_DFFLC",
+              "ns": 12.478,
+              "slack_ns": 7.522
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4922
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1728,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2461,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 507,
+            "load": 309
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.17,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 6.535,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.791,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 15.269,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.93,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.801
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_arvalid_SB_LUT4_I1_LC",
+              "ns": 12.345,
+              "slack_ns": 7.655
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4922
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1728,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2461,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 507,
+            "load": 309
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.81,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 8.256,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 11.117,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.601,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.763,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.714
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result1_SB_DFFESR_Q_11_D_SB_LUT4_O_LC",
+              "launch": "dut.m1_wvalid_SB_LUT4_I1_LC",
+              "ns": 13.094,
+              "slack_ns": 6.906
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4922
+        }
+      },
+      "rows": 1399,
+      "socket": {
+        "data_in": 309,
+        "data_out": 504,
+        "loader_bits": 309,
+        "pins": 71
+      },
+      "top": "fabric"
+    },
+    "two": {
+      "bare": {
+        "SB_DFFESR": 404,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 58,
+        "SB_LUT4": 574
+      },
+      "mapped": {
+        "SB_DFFE": 280,
+        "SB_DFFESR": 404,
+        "SB_DFFESS": 8,
+        "SB_DFFSR": 58,
+        "SB_LUT4": 777
+      },
+      "mapped_samples": 2797,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1398,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2232,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 470,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.097,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.127,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 11.621,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.132,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 10.244,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 7.116
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_10_D_SB_LUT4_O_LC",
+              "launch": "dut.queue0.prefer_write_SB_DFFESR_Q_DFFLC",
+              "ns": 11.892,
+              "slack_ns": 8.108
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4464
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1398,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2232,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 470,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 16.573,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.405,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 10.465,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 14.452,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 9.563,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.216
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_10_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_wvalid_SB_LUT4_I1_LC",
+              "ns": 11.295,
+              "slack_ns": 8.705
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4464
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 4,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 1398,
+            "SB_GB": 7,
+            "SB_IO": 71
+          },
+          "checked_pins": 2232,
+          "decoded_samples": 2797,
+          "ff_by_clock": {
+            "clk": 470,
+            "load": 280
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 19.288,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 7.773,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.721,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 16.248,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.146,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 6.93
+          },
+          "placed_samples": 2797,
+          "setup": {
+            "clk": {
+              "capture": "dut.result0_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "launch": "dut.m0_arvalid_SB_LUT4_I1_LC",
+              "ns": 11.652,
+              "slack_ns": 8.348
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 4464
+        }
+      },
+      "rows": 1399,
+      "socket": {
+        "data_in": 280,
+        "data_out": 364,
+        "loader_bits": 280,
+        "pins": 71
+      },
+      "top": "fabric"
+    },
+    "writeback_group": {
+      "bare": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 38,
+        "SB_LUT4": 108
+      },
+      "mapped": {
+        "SB_CARRY": 6,
+        "SB_DFFE": 61,
+        "SB_DFFESR": 38,
+        "SB_LUT4": 170
+      },
+      "mapped_samples": 421,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 267,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 251,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 38,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.72,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.721,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.482,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.029,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 12.099,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.088
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_18_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 11.018,
+              "slack_ns": 8.982
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 502
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 267,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 251,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 38,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.81,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.882,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.777,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.086,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 13.156,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.505
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_17_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 11.435,
+              "slack_ns": 8.565
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 502
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 267,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 251,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 38,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.495,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.645,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.784,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 13.149,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 13.219,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.351
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_27_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_1_D_SB_LUT4_O_LC",
+              "ns": 11.281,
+              "slack_ns": 8.719
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 502
+        }
+      },
+      "rows": 211,
+      "socket": {
+        "data_in": 61,
+        "data_out": 54,
+        "loader_bits": 61,
+        "pins": 71
+      },
+      "top": "writeback"
+    },
+    "writeback_item": {
+      "bare": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 37,
+        "SB_LUT4": 76
+      },
+      "mapped": {
+        "SB_CARRY": 6,
+        "SB_DFFE": 61,
+        "SB_DFFESR": 37,
+        "SB_LUT4": 125
+      },
+      "mapped_samples": 423,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 223,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 242,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 37,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.853,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.658,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 8.798,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.587,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 12.657,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 10.875
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 10.805,
+              "slack_ns": 9.195
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 484
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 223,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 242,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 37,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 10.44,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.721,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 9.016,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 11.463,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.533,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.19
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_17_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 11.12,
+              "slack_ns": 8.88
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 484
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 223,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 242,
+          "decoded_samples": 423,
+          "ff_by_clock": {
+            "clk": 37,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 8.942,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.721,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.777,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 11.742,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 11.812,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.778
+          },
+          "placed_samples": 423,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_17_DFFLC",
+              "launch": "dut.merge.priority_mask_SB_DFFESR_Q_2_D_SB_LUT4_O_LC",
+              "ns": 11.708,
+              "slack_ns": 8.292
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 484
+        }
+      },
+      "rows": 212,
+      "socket": {
+        "data_in": 61,
+        "data_out": 54,
+        "loader_bits": 61,
+        "pins": 71
+      },
+      "top": "writeback"
+    },
+    "writeback_plain": {
+      "bare": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 88
+      },
+      "mapped": {
+        "SB_CARRY": 5,
+        "SB_DFFE": 61,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 124
+      },
+      "mapped_samples": 421,
+      "routes": {
+        "1": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 225,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 257,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 41,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 10.373,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.814,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 8.848,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.934,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 13.004,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.001
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_17_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 10.931,
+              "slack_ns": 9.069
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 514
+        },
+        "7": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 225,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 257,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 41,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.482,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.484,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.824,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.618,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 12.688,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 11.19
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_24_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 11.12,
+              "slack_ns": 8.88
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 514
+        },
+        "41": {
+          "bitstream_bytes": 135100,
+          "buffers": {
+            "ce": 2,
+            "clk": 2,
+            "sr": 1
+          },
+          "cells": {
+            "ICESTORM_LC": 225,
+            "SB_GB": 5,
+            "SB_IO": 71
+          },
+          "checked_pins": 257,
+          "decoded_samples": 421,
+          "ff_by_clock": {
+            "clk": 41,
+            "load": 61
+          },
+          "no_registered_path": [],
+          "other_ns": {
+            "<async> -> <async>": 9.217,
+            "<async> -> posedge clk$SB_IO_IN_$glb_clk": 4.721,
+            "<async> -> posedge load$SB_IO_IN_$glb_clk": 7.909,
+            "posedge clk$SB_IO_IN_$glb_clk -> <async>": 12.142,
+            "posedge load$SB_IO_IN_$glb_clk -> <async>": 12.212,
+            "posedge load$SB_IO_IN_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk": 10.791
+          },
+          "placed_samples": 421,
+          "setup": {
+            "clk": {
+              "capture": "dut.saved_SB_DFFESR_Q_24_DFFLC",
+              "launch": "dut.priority_mask_SB_DFFESR_Q_D_SB_LUT4_O_LC",
+              "ns": 10.721,
+              "slack_ns": 9.279
+            }
+          },
+          "synchronizers": [],
+          "zero_hold_arcs": 514
+        }
+      },
+      "rows": 211,
+      "socket": {
+        "data_in": 61,
+        "data_out": 54,
+        "loader_bits": 61,
+        "pins": 71
+      },
+      "top": "writeback"
+    }
+  },
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "target_mhz": 50,
+  "version": "xdl 0.1.0-alpha"
+}
