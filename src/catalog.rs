@@ -435,7 +435,7 @@ impl Request {
             let probe;
             let build = if sample.is_none() && self.types.is_empty() {
                 project
-                    .build_with_libraries_ref(
+                    .build_configured_ref(
                         files,
                         entry.source,
                         &self.args.params,
@@ -459,7 +459,7 @@ impl Request {
                         };
                         words.insert(name.clone(), ty);
                     }
-                    probe = Project::probe_words(
+                    probe = Project::probe_configured_words(
                         files,
                         entry.source,
                         &self.args.params,

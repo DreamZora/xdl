@@ -151,7 +151,7 @@ fn model(plan: &SimulationPlan) -> Value {
             })
         })
         .collect();
-    json!({"module":d.module,"parameters":values(&d.parameters),"domains":domains,
+    json!({"module":d.module,"parameters":d.parameter_values(),"domains":domains,
         "memories":memories,"registers":"unknown until initialized by events"})
 }
 

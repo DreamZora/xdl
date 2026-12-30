@@ -118,7 +118,7 @@ impl<'a> Parser<'a> {
         self.need(">")
     }
 
-    fn const_type(&mut self) -> Result<ConstType> {
+    pub(super) fn const_type(&mut self) -> Result<ConstType> {
         let kind = match self.here().text {
             "nat" => ConstType::Nat,
             "pos" => ConstType::Pos,

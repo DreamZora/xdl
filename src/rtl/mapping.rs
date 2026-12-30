@@ -1,7 +1,7 @@
 //! Sidecar for the two RTL renderings. Offsets come from the emitter, never
 //! from parsing generated comments. All graph indices stay local to this pass.
 use super::render;
-use crate::dump::{domains, hex, integer, memories};
+use crate::dump::{domains, hex, memories};
 use crate::ir::{Design, Id, Op, ResetMode, Role, Signal, Type};
 use crate::project::Build;
 use crate::syntax::Binding;
@@ -151,11 +151,6 @@ impl Build {
             }
         }
         let d = &*physical;
-        let parameters: Map<_, _> = d
-            .parameters
-            .iter()
-            .map(|(k, v)| (k.clone(), integer(v)))
-            .collect();
         let signals: Map<_, _> = d
             .signals
             .iter()
@@ -221,7 +216,7 @@ impl Build {
         });
         // Move assembled subtrees into place. json! would serialize each
         // nested Value again, including every pin and source coordinate.
-        def["parameters"] = Value::Object(parameters);
+        def["parameters"] = json!(d.parameter_values());
         def["signals"] = Value::Object(signals);
         def["instances"] = Value::Object(instances);
         #[cfg(feature = "interfaces")]
@@ -469,7 +464,7 @@ impl Build {
                                 self.top, s.name
                             ),
                         )
-                        .in_instance(&self.top, &d.parameters));
+                        .in_instance(&self.top, &d.parameter_values()));
                     }
                 }
             }
@@ -477,9 +472,9 @@ impl Build {
         // Prefer the first changed specialization over derived timing
         // fields (which also carry the current parameters).
         if saved["top"] == self.top {
-            for (name, value) in &d.parameters {
+            for (name, value) in &d.parameter_values() {
                 let old = &saved["definitions"][&self.top]["parameters"][name];
-                if old.is_number() && old != &integer(value) {
+                if !old.is_null() && old != &json!(value) {
                     return Err(stale(
                         d.at,
                         format!(

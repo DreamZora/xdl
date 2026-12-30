@@ -114,7 +114,7 @@ fn invalid_requests_do_not_poison_a_session() {
         r#"{"params":{"W":1,"W":1}}"#,
         r#"{"params":{"W":-1}}"#,
         r#"{"params":{"W":2.0}}"#,
-        r#"{"params":{"W":true}}"#,
+        r#"{"params":{"W":[true]}}"#,
         r#"{"params":{"W":"1"}}"#,
         r#"{"emit":"unknown"}"#,
         r#"{"emit":"ir","no_source_comments":true}"#,
@@ -221,4 +221,39 @@ fn output_cannot_overwrite_a_library() {
     failure(err, "overwrite input");
     assert_eq!(fs::read(lane).unwrap(), fs::read(LANE).unwrap());
     fs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn configuration_values_preserve_their_kind_in_cli_and_session() {
+    let design = ["experiments/stage158params/count.xdl"];
+    let rows = exchange(
+        &design,
+        &["--session"],
+        r#"{"params":{"N":0,"INVERT":false},"emit":"signature"}
+{"params":{"N":true}}
+{"params":{"INVERT":0}}
+{"params":{"INVERT":true,"N":3},"emit":"signature"}"#,
+        1,
+    );
+    assert_eq!(
+        rows[0]["signature"]["parameters"],
+        json!({"N":0,"INVERT":false})
+    );
+    for row in &rows[1..3] {
+        assert!(row["error"].as_str().unwrap().contains("E_PARAM"));
+    }
+    let out = command(&design)
+        .args(["-P", "INVERT=true", "-P", "N=3", "--emit", "signature"])
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    assert_eq!(
+        serde_json::from_slice::<Value>(&out.stdout).unwrap(),
+        rows[3]["signature"]
+    );
+    assert_eq!(
+        rows[3]["signature"]["parameters"],
+        json!({"N":3,"INVERT":true})
+    );
 }

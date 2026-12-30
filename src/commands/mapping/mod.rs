@@ -123,7 +123,7 @@ impl Request {
             .map(|(name, path)| Ok((name.clone(), crate::read_source(path)?)))
             .collect::<Result<BTreeMap<_, _>, String>>()?;
         let build = Project::default()
-            .build_with_libraries(
+            .build_configured(
                 &sources,
                 &files.top,
                 &d.params,
@@ -148,21 +148,9 @@ impl Request {
         write(work, "design.il", rtl)?;
         write(work, "ir.json", format!("{ir:#}\n"))?;
         write(work, "sources.json", format!("{manifest:#}\n"))?;
-        let params: BTreeMap<_, _> = d
-            .params
-            .iter()
-            .map(|(k, v)| {
-                (
-                    k,
-                    v.to_string()
-                        .parse::<serde_json::Number>()
-                        .expect("unsigned integer"),
-                )
-            })
-            .collect();
         let request = json!({"version":1,"top":files.top,"libs":files.libs,
             "libraries":files.libraries,"library_roots":files.library_roots,
-            "images":files.images,"params":params,"emit":["ir","sources",backend]});
+            "images":files.images,"params":d.params,"emit":["ir","sources",backend]});
         let image_hashes = images
             .iter()
             .map(|(k, text)| (k.clone(), digest(text)))

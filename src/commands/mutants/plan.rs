@@ -141,7 +141,7 @@ impl Plan {
                 .to_string();
         }
         let mut identity = json!({"top":files.top, "plan":digest(&raw), "libraries":libraries,
-            "params":crate::commands::verify::formal::values(&args.params),
+            "params":args.params,
             "sources":identities(&sources), "images":identities(&images), "inputs":{}});
         let wiring = if let Some(name) = plan.wiring {
             let (path, text) = load(dir, &name)?;
@@ -227,7 +227,7 @@ impl Plan {
         }
         let compile = |project: &mut Project, cfg: &DesignArgs| {
             project
-                .build_with_libraries(
+                .build_configured(
                     &sources,
                     &self.files.top,
                     &cfg.params,

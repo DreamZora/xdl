@@ -206,7 +206,7 @@ impl Scope<'_> {
                                     old.sources[0],
                                     wave,
                                     new,
-                                    d.parameters
+                                    d.parameter_values()
                                 ),
                             )
                             .related(&old.sources[0].file, old.sources[0].at));
@@ -370,7 +370,7 @@ pub(super) fn bind_root(scope: Scope<'_>, files: &[File<'_>]) -> Result<TimingIr
                     clock.waveform,
                     clock.sources[0],
                     actual.frequency().hertz() / req.expected.hertz(),
-                    design.parameters
+                    design.parameter_values()
                 ),
             ).related(&clock.sources[0].file, clock.sources[0].at));
         }

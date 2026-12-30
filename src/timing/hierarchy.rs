@@ -347,7 +347,7 @@ impl Site<'_> {
                 e.message.push_str(&format!(
                     " in {} ({symbol} {:?}) called at {}:{}:{}",
                     self.path,
-                    d.parameters,
+                    d.parameter_values(),
                     self.parent.source,
                     self.call.at.line,
                     self.call.at.column
@@ -464,7 +464,7 @@ pub(crate) fn check_project(build: &Build, files: &[(&str, &str)]) -> Result<Tim
                 &mut remaining_checks,
             )
             .map_err(|e| {
-                e.in_instance(&site.path, &child.parameters)
+                e.in_instance(&site.path, &child.parameter_values())
                     .related(&parent.source, call.at)
             })?;
             pending.push((parent, path, upstream, children));

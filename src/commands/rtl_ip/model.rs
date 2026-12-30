@@ -1,6 +1,5 @@
 use super::{contract::identifier, tools::Ip, Args, Contract, Params, Port, Ports};
 use crate::{vectors, Files};
-use num_bigint::BigUint;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use xdl::ir::{Design, Edge, ResetMode, Role, Type};
@@ -74,11 +73,16 @@ impl Interface {
     }
 }
 
-pub(super) fn parameters(values: &BTreeMap<String, BigUint>) -> Result<Params, String> {
+pub(super) fn parameters(values: &xdl::Parameters) -> Result<Params, String> {
     values
         .iter()
         .map(|(name, n)| {
             identifier(name)?;
+            let xdl::Parameter::Natural(n) = n else {
+                return Err(format!(
+                    "E_PARAM: RTL IP requires an integer parameter {name}, got bool"
+                ));
+            };
             let n = i32::try_from(n)
                 .map_err(|_| format!("E_PARAM: expected nonnegative 31-bit {name}, got {n}"))?;
             Ok((name.clone(), n))

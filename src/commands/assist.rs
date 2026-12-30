@@ -228,18 +228,8 @@ impl Config {
     }
 
     fn design(&mut self, top: String, design: DesignArgs) {
-        let params: BTreeMap<_, Value> = design
-            .params
-            .into_iter()
-            .map(|(k, v)| {
-                (
-                    k,
-                    Value::Number(v.to_string().parse().expect("unsigned decimal")),
-                )
-            })
-            .collect();
         self.request = json!({"version":1,"top":top, "libs":design.libs, "libraries":design.libraries,
-            "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":params,"emit":["ir"]});
+            "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":design.params,"emit":["ir"]});
     }
 
     fn query(&self) -> Options<'_> {

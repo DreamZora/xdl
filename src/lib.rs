@@ -1,4 +1,6 @@
 pub mod ir;
+mod parameters;
+pub use parameters::{Parameter, Parameters};
 pub mod project;
 pub mod sim;
 pub mod syntax;
@@ -15,7 +17,7 @@ pub struct Span {
 pub struct ErrorContext {
     pub secondary: Option<(String, Span)>,
     pub instance: Option<String>,
-    pub parameters: Option<BTreeMap<String, BigUint>>,
+    pub parameters: Option<Parameters>,
     pub event: Option<serde_json::Value>,
 }
 
@@ -52,7 +54,7 @@ impl Error {
         self
     }
 
-    pub(crate) fn in_instance(mut self, path: &str, params: &BTreeMap<String, BigUint>) -> Self {
+    pub(crate) fn in_instance(mut self, path: &str, params: &Parameters) -> Self {
         let ctx = self.context_mut();
         ctx.instance.get_or_insert_with(|| path.to_owned());
         ctx.parameters.get_or_insert_with(|| params.clone());
@@ -95,10 +97,20 @@ pub fn compile_with_timing(
     params: &BTreeMap<String, BigUint>,
     files: &[(&str, &str)],
 ) -> Result<Compilation> {
+    compile_configured(source, text, &parameters::numeric(params), files)
+}
+
+/// Check one module with explicit natural and boolean configuration values.
+pub fn compile_configured(
+    source: &str,
+    text: &str,
+    params: &Parameters,
+    files: &[(&str, &str)],
+) -> Result<Compilation> {
     let module = syntax::parse_standalone(text)?;
     let (design, constants, unverified) = elab::build(source, &module, params)?;
     let timing = timing::check(&design, &module, &constants, files)
-        .map_err(|error| error.in_instance(&design.module, &design.parameters))?;
+        .map_err(|error| error.in_instance(&design.module, &design.parameter_values()))?;
     let notices = if unverified {
         vec![ParameterNotice::new(&design, &module, &design.module)]
     } else {

@@ -350,7 +350,8 @@ pub struct Function {
     pub result: Expr,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
 pub enum ConstType {
     Nat,
     Pos,
@@ -416,6 +417,8 @@ pub struct Module {
     pub data: Vec<DataDecl>,
     pub name: Name,
     pub params: Vec<(Name, Expr)>,
+    /// Parameter kinds in the same declaration order as params.
+    pub param_kinds: Vec<ConstType>,
     /// Private, non-overridable constants following the public parameters.
     pub derived: Vec<(Name, Expr)>,
     pub ports: Vec<Port>,

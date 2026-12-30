@@ -190,11 +190,7 @@ pub(crate) fn interface_pins(result: &mut Value, design: &Design) {
 }
 
 fn interface(design: &Design) -> Value {
-    let parameters: Map<_, _> = design
-        .parameters
-        .iter()
-        .map(|(name, value)| (name.clone(), integer(value)))
-        .collect();
+    let parameters = design.parameter_values();
     let latch = design.latch.as_ref().map(|control| {
         json!({
             "gate": control.gate, "high": control.high, "at": location(control.at)

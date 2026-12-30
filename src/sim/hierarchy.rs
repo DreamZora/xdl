@@ -86,6 +86,7 @@ impl Build {
             module: top.module.clone(),
             at: top.at,
             parameters: top.parameters.clone(),
+            bool_parameters: top.bool_parameters.clone(),
             latch: None,
             domains: top.domains.clone(),
             signals: vec![],

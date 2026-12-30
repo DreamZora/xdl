@@ -48,7 +48,7 @@ impl Paths {
                     "timing expansion exceeds {LIMIT} instance paths or 16 MiB of path names at {child_path} ({} paths, {} bytes)",
                     self.count, self.bytes
                 ),
-            ).in_instance(&child_path, &child.parameters),
+            ).in_instance(&child_path, &child.parameter_values()),
             &parent.source,
         ))
     }

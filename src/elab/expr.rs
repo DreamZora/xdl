@@ -88,6 +88,8 @@ impl Builder {
                     format!("{name} is a named value, not a compile-time natural number"),
                 ))
             }
+            ExprKind::Ref(name) if self.design.bool_parameters.contains_key(name) => Err(Error::new(
+                at, "E_CONST", format!("expected a compile-time natural number, got bool {name}"))),
             ExprKind::Ref(name) if self.lists.contains_key(name) => Err(lists::need_scalar(name, at)),
             ExprKind::Ref(name) => self.constants.get(name).cloned().ok_or_else(|| {
                 if self.index.contains_key(name) {
@@ -222,6 +224,9 @@ impl Builder {
                 return Ok(Value::Natural(self.natural(e)?, at))
             }
             ExprKind::Ref(name) => {
+                if self.design.bool_parameters.contains_key(name) {
+                    return Err(Error::new(at, "E_TYPE", format!("compile-time bool {name} is not hardware data; select hardware with a static if")));
+                }
                 if let Some(n) = self.constants.get(name) {
                     return Ok(Value::Natural(n.clone(), at));
                 }

@@ -173,14 +173,53 @@ impl Builder {
         Ok(move |n| program.run(id, vec![n], &self.meter, at))
     }
 
+    // Value arguments are evaluated in the caller before entering a child.
+    // A numeric constant named true or false must keep its original meaning.
+    fn bool_value(&self, name: &str) -> Option<bool> {
+        self.design.bool_parameters.get(name).copied().or_else(|| {
+            if self.names.contains_key(name) {
+                return None;
+            }
+            name.parse().ok()
+        })
+    }
+
+    pub(super) fn is_condition(&self, e: &Expr) -> bool {
+        match &e.kind {
+            ExprKind::Ref(name) => self.bool_value(name).is_some(),
+            ExprKind::Not(_) => true,
+            ExprKind::Binary(op, _, _) => check::comparison(op),
+            ExprKind::Call(name, _) => self.const_id(name).is_some_and(|id| {
+                self.program.as_ref().unwrap().plan.functions[id].output == ConstType::Bool
+            }),
+            _ => false,
+        }
+    }
+
     pub(super) fn static_condition(&self, e: &Expr) -> Result<bool> {
         match &e.kind {
+            ExprKind::Ref(name) => self.bool_value(name).ok_or_else(|| {
+                Error::new(
+                    e.at,
+                    "E_CONST",
+                    format!("expected a compile-time bool, got {name}"),
+                )
+            }),
             ExprKind::Call(name, args) if self.const_id(name).is_some() => {
                 let id = self.const_id(name).unwrap();
                 Ok(!self.const_invoke(id, args, e.at, true)?.is_zero())
             }
             ExprKind::Binary(op, a, b) if check::comparison(op) => {
-                Ok(instances::compare(op, &self.natural(a)?, &self.natural(b)?))
+                if self.is_condition(a) || self.is_condition(b) {
+                    let equal = self.static_condition(a)? == self.static_condition(b)?;
+                    match op.as_str() {
+                        "==" => Ok(equal),
+                        "!=" => Ok(!equal),
+                        _ => Err(Error::new(e.at, "E_CONST", "bool only supports == and !=")),
+                    }
+                } else {
+                    Ok(instances::compare(op, &self.natural(a)?, &self.natural(b)?))
+                }
             }
             ExprKind::Not(v) => Ok(!self.static_condition(v)?),
             _ => Err(Error::new(e.at, "E_CONST", "expected a compile-time bool")),

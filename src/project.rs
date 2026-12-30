@@ -7,7 +7,7 @@ mod observations;
 use crate::elab::generate::{Budget, Expanded};
 use crate::elab::{constant, Builder};
 use crate::syntax::{self, Binding, Module, Name};
-use crate::{rtl, timing, Error, Result, Span};
+use crate::{rtl, timing, Error, Parameters, Result, Span};
 pub use imports::{
     has_imports, load_imports, load_imports_at, load_imports_with_resolver, load_mapped_imports_at,
     source_graph_with_libraries, source_manifest, source_manifest_with_libraries, source_path,
@@ -502,6 +502,26 @@ impl Project {
         images: &BTreeMap<String, String>,
         libraries: &BTreeMap<String, String>,
     ) -> Result<Build> {
+        self.build_configured(
+            sources,
+            top_path,
+            &crate::parameters::numeric(params),
+            files,
+            images,
+            libraries,
+        )
+    }
+
+    /// Typed value parameter variant of [Self::build_with_libraries].
+    pub fn build_configured(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Parameters,
+        files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+    ) -> Result<Build> {
         self.build_inner(
             SourceSnapshot {
                 #[cfg(feature = "named-data")]
@@ -530,6 +550,26 @@ impl Project {
         images: &BTreeMap<String, String>,
         libraries: &BTreeMap<String, String>,
     ) -> Result<&Build> {
+        self.build_configured_ref(
+            sources,
+            top_path,
+            &crate::parameters::numeric(params),
+            files,
+            images,
+            libraries,
+        )
+    }
+
+    /// Typed value parameter variant of [Self::build_with_libraries_ref].
+    pub fn build_configured_ref(
+        &mut self,
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Parameters,
+        files: &[(&str, &str)],
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+    ) -> Result<&Build> {
         self.build_inner(
             SourceSnapshot {
                 #[cfg(feature = "named-data")]
@@ -553,6 +593,26 @@ impl Project {
         sources: &BTreeMap<String, String>,
         top_path: &str,
         params: &Params,
+        images: &BTreeMap<String, String>,
+        libraries: &BTreeMap<String, String>,
+        words: &BTreeMap<String, crate::ir::Type>,
+    ) -> Result<Build> {
+        Self::probe_configured_words(
+            sources,
+            top_path,
+            &crate::parameters::numeric(params),
+            images,
+            libraries,
+            words,
+        )
+    }
+
+    /// Probe a payload specialization with typed value arguments.
+    #[cfg(feature = "named-data")]
+    pub fn probe_configured_words(
+        sources: &BTreeMap<String, String>,
+        top_path: &str,
+        params: &Parameters,
         images: &BTreeMap<String, String>,
         libraries: &BTreeMap<String, String>,
         words: &BTreeMap<String, crate::ir::Type>,
@@ -591,7 +651,7 @@ impl Project {
                 libraries: &BTreeMap::new(),
             },
             top_path,
-            params,
+            &crate::parameters::numeric(params),
             files,
             &BTreeMap::new(),
             Some(&mut times),
@@ -603,7 +663,7 @@ impl Project {
         &mut self,
         sources: SourceSnapshot<'_>,
         top_path: &str,
-        params: &Params,
+        params: &Parameters,
         files: &[(&str, &str)],
         images: &BTreeMap<String, String>,
         profile: Option<&mut BuildTimes>,
@@ -623,7 +683,7 @@ impl Project {
                 && match self.replay {
                     ReplayArgs::Ineligible => false,
                     ReplayArgs::Defaults => params.is_empty(),
-                    ReplayArgs::AllExplicit => b.root().design.parameters == *params,
+                    ReplayArgs::AllExplicit => b.root().design.matches_parameters(params),
                 }
                 && b.external
                     .iter()
@@ -709,7 +769,8 @@ impl Project {
             result.timing = hit.timing.clone();
         } else {
             let checked = timing::check_project(&result, &inputs).map_err(|e| {
-                locate(e, top_path).in_instance(&result.top, &result.root().design.parameters)
+                locate(e, top_path)
+                    .in_instance(&result.top, &result.root().design.parameter_values())
             })?;
             result.timing = Arc::new(checked);
             result.timing_rebound = true;
@@ -733,7 +794,7 @@ impl Project {
             ReplayArgs::Ineligible
         } else if params.is_empty() {
             ReplayArgs::Defaults
-        } else if result.root().design.parameters == *params {
+        } else if result.root().design.matches_parameters(params) {
             ReplayArgs::AllExplicit
         } else {
             ReplayArgs::Ineligible
@@ -790,7 +851,7 @@ struct Walk<'a> {
 
 impl Walk<'_> {
     /// Explicit postorder traversal also covers long chains and diamonds.
-    fn run(&mut self, params: &Params) -> Result<()> {
+    fn run(&mut self, params: &Parameters) -> Result<()> {
         let top = self.next.top.clone();
         let source = self.next.sources[&top].clone();
         self.enter(source.clone(), top, params, None)
@@ -909,7 +970,7 @@ impl Walk<'_> {
         &mut self,
         source: Arc<Source>,
         path: String,
-        params: &Params,
+        params: &Parameters,
         caller: Option<&Request>,
     ) -> Result<String> {
         let m = source.parse()?;
@@ -940,12 +1001,12 @@ impl Walk<'_> {
         let specialized = || {
             let mut key = m.name.text.clone();
             for (name, _) in &m.params {
-                write!(
-                    key,
-                    "${}${}",
-                    name.text, builder.design.parameters[&name.text]
-                )
-                .unwrap();
+                let name = &name.text;
+                if let Some(value) = builder.design.bool_parameters.get(name) {
+                    write!(key, "${name}${value}").unwrap();
+                } else {
+                    write!(key, "${name}${}", builder.design.parameters[name]).unwrap();
+                }
             }
             #[cfg(feature = "named-data")]
             for formal in m.type_parameters() {
@@ -1000,7 +1061,9 @@ impl Walk<'_> {
                 &symbol
             };
             if self.clean.contains(previous)
-                && old.definitions[previous].design.parameters == builder.design.parameters
+                && old.definitions[previous]
+                    .design
+                    .same_parameters(&builder.design)
                 && self.try_reuse(old, previous, &symbol)
             {
                 return Ok(symbol);
@@ -1023,14 +1086,14 @@ impl Walk<'_> {
                         format!("duplicate instance {}", call.name.text),
                     )
                     .related(&source.path, previous)
-                    .in_instance(&path, &builder.design.parameters));
+                    .in_instance(&path, &builder.design.parameter_values()));
                 }
                 requests.push(Request {
                     site: call.name.clone(),
                     module: source.scope.resolve(&call.module).map_err(|e| {
                         e.in_instance(
                             &format!("{path}.{}", call.name.text),
-                            &builder.design.parameters,
+                            &builder.design.parameter_values(),
                         )
                     })?,
                     args: builder.arguments(call).map_err(|mut e| {
@@ -1094,7 +1157,7 @@ impl Walk<'_> {
         #[cfg(feature = "interfaces")]
         let connected = builder
             .connect(m, &children)
-            .map_err(|e| e.in_instance(&frame.path, &builder.design.parameters))?;
+            .map_err(|e| e.in_instance(&frame.path, &builder.design.parameter_values()))?;
         #[cfg(feature = "interfaces")]
         let m = connected.as_deref().unwrap_or(m);
         let unverified = builder.unverified;
@@ -1118,12 +1181,12 @@ impl Walk<'_> {
         };
         self.eval_cost
             .charge_project(eval_cost, design.at)
-            .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
+            .map_err(|e| e.in_instance(&frame.path, &design.parameter_values()))?;
         let forward = connections::has_forward(&design);
         if forward {
             self.transfer();
             connections::check(&self.next, &design, &frame.path, &mut self.cones)
-                .map_err(|e| e.in_instance(&frame.path, &design.parameters))?;
+                .map_err(|e| e.in_instance(&frame.path, &design.parameter_values()))?;
         }
         self.active.remove(&design.module);
         let release_domains = rtl::release_domains(&design, |call, key| {

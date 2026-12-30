@@ -87,7 +87,7 @@ fn graph(
         }
         result.push(Definition {
             file,
-            params: design.parameters.clone(),
+            params: design.parameter_values(),
             instances,
         });
     }

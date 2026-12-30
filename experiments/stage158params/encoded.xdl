@@ -1,0 +1,14 @@
+module encoded[COUNT: pos = 1, LEVEL: pos = 1, const N = COUNT - 1](
+    in d: uint[8], out q: uint[8]
+) where LEVEL <= 2 {
+    let row[0] = d
+    for i in N {
+        let row[i + 1] = row[i] +% 1
+    }
+    if LEVEL == 2 {
+        let result = row[N] ^ 255
+    } else {
+        let result = row[N]
+    }
+    drive q = result
+}
