@@ -1,0 +1,27 @@
+import std.stream
+import trial.arb
+
+// Record {absolute byte address, read data}. This tap does not drive the bus.
+// The sampler must reject a trace if either pulse arrives with ready low.
+module audit(
+    in clk: clock, in rst: bit, sink left: Link, sink right: Link,
+    source dst: Link, out grant: uint[2], out lost: bit
+) {
+    array Lanes[2]: uint[64]
+    interface Link { out data: uint[64], out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg dropped: bit = 0
+        inst a = stream.slot[T = uint[64]](clk = clk, rst = rst, dst.ready = bit_at(pick.src.ready, 0))
+        inst b = stream.slot[T = uint[64]](clk = clk, rst = rst, dst.ready = bit_at(pick.src.ready, 1))
+        let words = array_of(Lanes, a.dst.data, b.dst.data)
+        let valid = cat(b.dst.valid, a.dst.valid)
+        inst pick = arb.arbitrate[T = uint[64], N = 2](
+            clk = clk, rst = rst, src.valid = valid, src.data = words)
+        connect left -> a.src
+        connect right -> b.src
+        connect pick.dst -> dst
+        next dropped = dropped | (left.valid & !a.src.ready) | (right.valid & !b.src.ready)
+        drive lost = dropped
+        drive grant = pick.grant
+    }
+}
