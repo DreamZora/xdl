@@ -2,15 +2,15 @@
   "format": "xdl-calendar-v1",
   "first": 2,
   "events": [
-    {"inputs":{"w":0,"r":1,"rst":1,"save":0,"mask":0,"data":0,"fetch":0}},
-    {"inputs":{"w":1,"r":0,"rst":1,"save":1,"mask":3,"data":0,"fetch":1}, "expect":{"q":0}},
-    {"inputs":{"w":0,"r":1,"rst":0,"save":0,"mask":0,"data":0,"fetch":0}},
-    {"inputs":{"w":1,"r":1,"rst":0,"save":1,"mask":3,"data":[0,1,2,3],"fetch":0}},
-    {"inputs":{"w":0,"r":1,"rst":0,"save":0,"mask":0,"data":0,"fetch":0}},
-    {"inputs":{"w":1,"r":1,"rst":0,"save":1,"mask":1,"data":[0,1,2,3],"fetch":0}},
-    {"inputs":{"w":0,"r":0,"rst":0,"save":0,"mask":0,"data":0,"fetch":1},
+    {"inputs":{"w":0,"r":1,"rst":1,"clear":1,"save":0,"mask":0,"data":0,"fetch":0}},
+    {"inputs":{"w":1,"r":0,"rst":1,"clear":1,"save":1,"mask":3,"data":0,"fetch":1}, "expect":{"q":0}},
+    {"inputs":{"w":0,"r":1,"rst":0,"clear":0,"save":0,"mask":0,"data":0,"fetch":0}},
+    {"inputs":{"w":1,"r":1,"rst":0,"clear":0,"save":1,"mask":3,"data":[0,1,2,3],"fetch":0}},
+    {"inputs":{"w":0,"r":1,"rst":0,"clear":0,"save":0,"mask":0,"data":0,"fetch":0}},
+    {"inputs":{"w":1,"r":1,"rst":0,"clear":0,"save":1,"mask":1,"data":[0,1,2,3],"fetch":0}},
+    {"inputs":{"w":0,"r":0,"rst":0,"clear":0,"save":0,"mask":0,"data":0,"fetch":1},
      "expect":{"q":"inputs.4.data"},"mask":{"q":2}},
-    {"inputs":{"w":1,"r":1,"rst":0,"save":0,"mask":0,"data":0,"fetch":0},
+    {"inputs":{"w":1,"r":1,"rst":0,"clear":0,"save":0,"mask":0,"data":0,"fetch":0},
      "expect":{"q":"inputs.6.data"},"mask":{"q":1}}
   ]
 }
