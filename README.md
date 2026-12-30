@@ -179,8 +179,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ![XDL 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 XDL、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
 
-<details>
-<summary>冷启动、常驻首次请求与峰值内存</summary>
+### 冷启动、常驻首次请求与峰值内存
 
 [冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。左列计到验证通过，右列计到首次报出未定义变量。Scala 每轮重新编译。
 
@@ -189,8 +188,6 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 [常驻首次请求](docs/measurements/hdl-2026-12-30/warm.csv)计到验证通过，只测一次。CLI 每次重启，不适用（—）。右列为改参生成 SV 时的峰值内存。
 
 ![常驻首次请求（ms）：XDL 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；XDL CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
-
-</details>
 
 ### 五路仲裁：面积与时序
 

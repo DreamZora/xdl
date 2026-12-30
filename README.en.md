@@ -179,8 +179,7 @@ Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV 
 
 ![Resident XDL: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh XDL and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/mac.svg)
 
-<details>
-<summary>Cold builds, first requests and peak memory</summary>
+### Cold builds, first requests and peak memory
 
 [Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Left: time through verification. Right: time to the first undefined-name diagnostic. Scala recompiles each time.
 
@@ -189,8 +188,6 @@ Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV 
 [First request](docs/measurements/hdl-2026-12-30/warm.csv) includes verification, measured once per resident process. Fresh CLI runs have no resident request (—). Peak RSS covers SV generation during parameter changes.
 
 ![First resident request (ms): XDL 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; XDL CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/session.svg)
-
-</details>
 
 ### Five-way arbitration: area and timing
 
