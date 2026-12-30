@@ -1,0 +1,8 @@
+{
+  "kind": "add",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8}, "state": [10, 10], "comb_max": 52, "depth_max": 12},
+    {"tb": "hidden_edge.sv", "params": {"W": 1}, "state": [3, 3], "comb_max": 31, "depth_max": 12},
+    {"tb": "hidden_wide.sv", "params": {"W": 67}, "state": [69, 69], "comb_max": 229, "depth_max": 12}
+  ]
+}

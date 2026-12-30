@@ -1,0 +1,42 @@
+module Trial #(
+    param W: u32 = $prop::W,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    vi: input logic,
+    di: input logic<W>,
+    mirror: input logic,
+    ra: input logic,
+    rb: input logic,
+    ri: output logic,
+    va: output logic,
+    da: output logic<W>,
+    vb: output logic,
+    db: output logic<W>,
+) {
+    var held: logic<W>;
+    // BEGIN slot
+    var pa: logic;
+    let room: logic = !pa || ra;
+    let take: logic = room && vi;
+    always_ff {
+        if_reset {
+            pa = 0;
+        } else {
+            pa = take || (pa && !ra);
+        }
+    }
+    assign vb = 0;
+    assign db = '0;
+    // END slot
+    always_ff {
+        if_reset {
+            held = '0;
+        } else if take {
+            held = di;
+        }
+    }
+    assign ri = room;
+    assign va = pa;
+    assign da = if pa ? held : '0;
+}

@@ -1,0 +1,21 @@
+module Trial[W: pos = 8](
+    in clk: clock, in rst: bit, in vi: bit, in di: uint[W], in mirror: bit,
+    in ra: bit, in rb: bit, out ri: bit,
+    out va: bit, out da: uint[W], out vb: bit, out db: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[W] = 0
+        // BEGIN slot
+        reg pa: bit = 0
+        let room = !pa | ra
+        let take = room & vi
+        next pa = take | (pa & !ra)
+        drive vb = 0
+        drive db = 0
+        // END slot
+        next held = take ? di : held
+        drive ri = room
+        drive va = pa
+        drive da = pa ? held : 0
+    }
+}
