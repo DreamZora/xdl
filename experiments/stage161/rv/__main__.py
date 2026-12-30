@@ -53,8 +53,57 @@ def watches(rows):
     ]
 
 
-def exercise(exe, work):
+def trace_updates(run, fault, broken, reference):
+    _, _, _, (sample, phase, signal, expected, actual) = FAULTS[fault]
+    depth = 2 if fault == "miss_x5" else 3
+    args = ("trace", *DESIGN, "--sim", "inputs.jsonl", "--path", signal, "--sample", str(sample),
+            "--phase", phase, "--limit", "256", "--reference", "writes.json", "--json")
+    if broken:
+        short = json.loads(run(*args, "--history", "0").stdout)
+        require(short["reference"][0]["status"] == "outside_history", short["reference"])
+    report = json.loads(run(*args, "--history", str(depth)).stdout)
+    require(report["scope"] == "observed", report["scope"])
+    updates = report["reference"]
+    for update, check in zip(updates, reference, strict=True):
+        path = check["path"]
+        require(all(update[k] == check[k] for k in ("path", "sample", "transaction")), update)
+        status = "matched"
+        if broken:
+            status = "wrong_value" if path == TOP + "killed" else "missing_write"
+        require(update["status"] == status, update)
+        before = 0x004002EF if path == TOP + "instruction" else 0
+        after = {"matched": check["value"], "wrong_value": 1, "missing_write": before}[status]
+        require((update["before"], update["after"]) == (before, after), update)
+        clock = update["clock"]
+        require(clock["edge"] == "rising" and clock["sample"] == check["sample"] and clock["triggered"], update)
+        row, = [r for r in report["rows"] if r["via"] == "reference" and r["path"] == path]
+        held = status == "missing_write"
+        require(row["update"]["effect"] == ("hold" if held else "write"), row)
+        require(row["choices"][0]["selected"] == ("else" if held else "then"), row)
+        if path == TOP + "instruction":
+            require(row["latest"]["sample"] == (316 if held else 318), row)
+
+    def observe(path, at, when, value, line=None):
+        found = [r for r in report["rows"] if r["path"] == TOP+path
+                 and r["sample"] == at and r["phase"] == when]
+        require(found and all(r["value"] == value for r in found), (path, at, when, found))
+        if line is not None:
+            require(any(r["driver"]["file"] == DESIGN[0] and r["driver"]["line"] == line for r in found),
+                    (path, line, found))
+
+    observe(signal, sample, phase, actual if broken else expected)
+    if fault == "miss_x5":
+        observe("regs.we", 6, "before", int(not broken), 122)
+    else:
+        observe("killed", 317, "after", int(broken), 141)
+        observe("discard", 318, "before", int(broken))
+        observe("delivered", 318, "before", int(not broken))
+
+
+def exercise(exe, work, baseline):
     rows, _ = prepare()
+    example = Path(__file__).with_name("addi.jsonl").read_text().splitlines()
+    require([json.loads(s)["inputs"] for s in example] == [r[0] for r in rows[:7]], "addi inputs")
     for source in map(Path, SOURCES):
         (work / source.name).write_bytes(source.read_bytes())
     with (work / "check.jsonl").open("w") as full, (work / "inputs.jsonl").open("w") as inputs:
@@ -96,12 +145,16 @@ def exercise(exe, work):
                 actual = json.loads(trace[n-1])[when][TOP + pin]
                 require(actual == (injected if broken else correct), (fault, n, when, pin, actual))
 
+            if not baseline:
+                trace_updates(run, fault, broken, reference)
+
         print(f"{fault}: {message}; {len(checks)} probes match both versions; restored {len(rows)} samples")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("exe", type=Path)
+    parser.add_argument("--baseline", action="store_true", help="replay only the original pin and probe checks")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        exercise(args.exe, Path(tmp))
+        exercise(args.exe, Path(tmp), args.baseline)
