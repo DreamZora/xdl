@@ -63,7 +63,7 @@ def v1(proc, line, expected):
         require(sorted(old["rebuilt"] + old["reused"]) == sorted(new["rebuilt"] + new["reused"]),
                 (old, new))
     require(current == cold, [k for k in current.keys() | cold.keys() if current.get(k) != cold.get(k)])
-    return stats["wall"], peak(proc)
+    return stats
 
 
 def once(exe, work, args, expected, rss=False):
@@ -103,7 +103,8 @@ def collect(root, compiler, cpus):
                             start = perf_counter_ns()
                             proc = stack.enter_context(child(case.work, root/"b", 1))
                             launch = perf_counter_ns() - start
-                        ns["b"], rss = v1(proc, data, expected)
+                        ns["b"] = v1(proc, data, expected)["wall"]
+                        rss = peak(proc)
                     else:
                         ns[arm] = once(root / arm, case.work, args, expected)
                 row = dict(cpu=cpu, task=case.task, trial=trial, step=step, phase=phase,
@@ -134,7 +135,7 @@ def summary(ns):
 def report(data):
     cores = sorted({int(r["cpu"]) for r in data})
     require(len(cores) == 2 and len(data) == 6 * (101 + 12 * len(STEPS)), "incomplete samples")
-    print("cpu task step CLI / V1 / CLI repeat (ms P50/P95); paired %, noise %, peak KiB A/B/R")
+    print("cpu task step CLI / V1 / CLI repeat / geometric CLI (ms P50/P95); paired %, noise %, peak KiB A/B/R")
     for cpu in cores:
         for task in ("press", "hub", "control"):
             for step in (*STEPS, "hot"):
@@ -148,7 +149,8 @@ def report(data):
                 ratio = median(b / (a*r)**.5 for a, b, r in pairs)
                 noise = median(max(a/r, r/a) for a, _, r in pairs)
                 peaks = [max(int(r["peak_" + arm]) for r in g if r["peak_" + arm]) for arm in "abr"]
-                print(cpu, task, step, *map(summary, times), f"{100*(ratio-1):+.2f}",
+                print(cpu, task, step, *map(summary, times), summary([(a*r)**.5 for a, _, r in pairs]),
+                      f"{100*(ratio-1):+.2f}",
                       f"{100*(noise-1):.2f}", *peaks)
                 if step == "hot":
                     a, b, r = map(median, times)

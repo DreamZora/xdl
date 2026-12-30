@@ -33,3 +33,12 @@ python3 -B -m experiments.stage159.perf experiments/stage159/perf/samples.csv
 - `step=base/edit/alternate/fault/repair/undo` 每窗每题 12 轮，每轮一个进程，依次建立原设计上下文、发送两种正确编辑、注错、全量恢复、撤销全部草稿。撤销只查询原上下文，不是再次验证原始行为。
 - `step=hot` 在同一进程中先建立上下文并发送第二种正确编辑，再交替切换两份正确草稿，`phase` 标明具体是哪一份。命令行与 V1 均带基线，原始工程和参考结果各自重新核对。
 - `a/b/r/launch` 单位 ns，`launch` 仅在建基线时记录启动 V1 至返回进程句柄的用时。`peak_*` 单位 KiB，B 为请求结束时读取的累计 VmHWM；A、R 在前三轮针对相同输入另用 GNU time 各测一遍。首笔 V1 请求可能仍包含部分启动开销。
+
+## 转发器首次请求复查
+
+12 轮中第二窗最慢一笔 V1 请求达 30.489 ms。只对这项操作增加到每窗 101 轮，仍在三份独立程序上交错测量。每次均启动新的 V1 进程、只审阅原设计。另记录 V1 发送前后 `/proc/PID/schedstat` 中的 CPU 时间（`work`）和等待调度时间（`wait`）增量，单位 ns。评估一次抖动是否持续，保留原记录。复跑与查表：
+
+```sh
+taskset -c 10,12 python3 -B -m experiments.stage159.perf.first series-first.csv --run "$x"
+python3 -B -m experiments.stage159.perf.first experiments/stage159/perf/first.csv
+```
