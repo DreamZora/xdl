@@ -46,3 +46,5 @@ python3 -m experiments.stage155 target/static-orc/x86_64-unknown-linux-gnu/relea
 [验收器](__main__.py)先运行真实 CLI 和[外部构建示例](build.sh)，然后把迁移、搬移和撤销各自与原始输入对照。只有宿主使用 Git 取样、jq 解析和 Python 编排。隔离环境挂载工具、临时工程及其必需的运行库，不挂载源码仓库、Python 或包缓存，断网并清空环境变量。只有受信扩展任务另挂载 procfs 和设备节点。`--static` 要求无共享库依赖。
 
 [独立判据](contract.md)包含两个同名顶层分别从新旧根编译、未选中库文件检查、声明无关文件排除、错版本及错根的会话恢复、第 2 拍错值与错误行号、坏锁和损坏缓存、无原工程路径的离线重建、旧工具拒绝和新任务重验。
+
+同一入口还检查[四配置计数器](../stage153/control/README.md)。仅替换 `external` 配置下的首目标，默认构建仍可通过；错误版由 `compat check` 指出配置名，正确版随迁移保留专用模型和非规则激励。移走两套源目录后，分别在迁移版和回退版运行 `project --matrix --locked` 并核对 94、99、285、94 拍。见[接口和回退条件](../../docs/stage-155.md)。
