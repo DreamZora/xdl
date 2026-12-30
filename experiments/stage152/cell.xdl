@@ -1,0 +1,14 @@
+module cell(in w:clock, in r:clock, in rst:reset, in clear:reset,
+    in save:bit @writer, in mask:uint[2] @writer, in data:uint[2] @writer,
+    in fetch:bit @reader, out q:uint[2] @reader) {
+    domain writer = rising(w) reset sync high(rst)
+    domain reader = falling(r) reset sync high(clear)
+    sync writer {
+        ram store:uint[2] depth 1
+        write store(0,data,save,mask)
+    }
+    sync reader {
+        port sampled=read_disjoint(store,0,fetch)
+        drive q=sampled
+    }
+}

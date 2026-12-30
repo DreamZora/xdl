@@ -1,0 +1,18 @@
+module bridge(
+    in w: clock, in r: clock, in rst: reset,
+    in put: bit @src, in d: uint[2] @src, out ready: bit @src,
+    in take: bit @dst, out valid: bit @dst, out dout: uint[2] @dst
+) {
+    domain src = rising(w) reset async_sync high(rst)
+    domain dst = rising(r) reset async_sync high(rst)
+    channel link: async_fifo[2, 2] from src to dst
+    sync src {
+        send link(put, d)
+        drive ready = link.ready
+    }
+    sync dst {
+        accept link(take)
+        drive valid = link.valid
+        drive dout = link.data
+    }
+}
