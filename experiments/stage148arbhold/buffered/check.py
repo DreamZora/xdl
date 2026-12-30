@@ -155,30 +155,43 @@ endmodule
 """)
 
 
+def replay_hardware(work, mode, design, samples):
+    run(work, "iverilog", mode, "-tnull", "-s", "spectrum", design)
+    run(work, "iverilog", mode, "-o", "sim", "-s", "bench", design, "bench.v")
+    output = run(work, "vvp", "sim")
+    assert output.strip() == f"matched {samples}", output
+    return samples
+
+
 def hardware(work, cli, rows, n):
     bench(work, rows, n)
-    area = {}
+    results = {}
     for fmt in ("sv", "v", "rtlil", "gates"):
         design = "design." + fmt
         run(work, *cli, "--emit", fmt, "-o", design)
         mode = "-g2012" if fmt == "sv" else "-g2005"
         if fmt in ("rtlil", "gates"):
-            script = f"read_rtlil {design}; hierarchy -check -top spectrum; check -assert; "
-            script += "write_verilog -noattr net.v; synth -top spectrum -flatten -lut 4; "
-            script += "check -assert; ltp -noff; write_json mapped.json"
-            report = run(work, "yosys", "-Q", "-p", script)
-            depth = int(re.search(r"Longest topological path in spectrum \(length=(\d+)\)", report)[1])
-            cells = json.loads((work / "mapped.json").read_text())["modules"]["spectrum"]["cells"]
-            counts = collections.Counter(cell["type"] for cell in cells.values())
-            ff = sum(v for k, v in counts.items() if "DFF" in k)
-            assert ff == (FORMATS[n][0] + 1) * n, counts
-            area[fmt] = dict(ff=ff, lut4=counts["$lut"], levels=depth)
+            read = f"read_rtlil {design}"
+            run(work, "yosys", "-p", f"{read}; hierarchy -check -top spectrum; check -assert; "
+                                      "write_verilog -noattr net.v")
             design = "net.v"
-        run(work, "iverilog", mode, "-tnull", "-s", "spectrum", design)
-        run(work, "iverilog", mode, "-o", "sim", "-s", "bench", design, "bench.v")
-        output = run(work, "vvp", "sim")
-        assert output.strip() == f"matched {len(rows)}", output
-    return area
+        else:
+            reader = "read_verilog -sv" if fmt == "sv" else "read_verilog"
+            read = f"{reader} {design}"
+        raw = replay_hardware(work, mode, design, len(rows))
+        script = f"{read}; hierarchy -check -top spectrum; design -save original; "
+        script += "synth -top spectrum -flatten -noabc; check -assert; write_verilog -noattr post.v; "
+        script += "design -load original; synth -top spectrum -flatten -lut 4; "
+        script += "check -assert; ltp -noff; write_json mapped.json"
+        report = run(work, "yosys", "-Q", "-p", script)
+        post = replay_hardware(work, "-g2005", "post.v", len(rows))
+        depth = int(re.search(r"Longest topological path in spectrum \(length=(\d+)\)", report)[1])
+        cells = json.loads((work / "mapped.json").read_text())["modules"]["spectrum"]["cells"]
+        counts = collections.Counter(cell["type"] for cell in cells.values())
+        ff = sum(v for k, v in counts.items() if "DFF" in k)
+        assert ff == (FORMATS[n][0] + 1) * n, counts
+        results[fmt] = dict(raw=raw, post=post, ff=ff, lut4=counts["$lut"], levels=depth)
+    return results
 
 
 def simulate(work, cli, rows, engine):
@@ -187,17 +200,51 @@ def simulate(work, cli, rows, engine):
     assert result == dict(engine=engine, samples=len(rows), checked=len(rows), status="ok"), result
 
 
-def receipt_fault(work, cli, n):
+def check_join(work, cli, n):
+    ir = json.loads(run(work, *cli, "--emit", "ir"))
+    top = ir["definitions"]["spectrum"]
+    assert not any(s["role"] == "register" for s in top["signals"].values())
+    (instance,) = top["instances"].values()
+    join = ir["definitions"][instance["definition"]]
+    assert join["module"].endswith("$$join_many") and join["parameters"]["N"] == n
+    layout = join["signals"]["held"]["layout"]
+    assert layout["shape"] == [n] and layout["element"] == f"uint[{FORMATS[n][0]}]"
+
+    def sources(idx):
+        node = top["nodes"][idx]
+        if node["op"] == "ref":
+            signal = top["signals"][node["signal"]]
+            return sources(signal["bind"]) if "bind" in signal else {node["signal"]}
+        return set().union(*(sources(i) for i in node["args"]))
+
+    for port, source in (("src_data", "readings"), ("src_valid", "offers"),
+                         ("src_valid", "permit"), ("dst_ready", "consume")):
+        assert source in sources(instance["inputs"][port]), port
+    for port, source in (("ready", "src_ready"), ("receipts", "src_ready"),
+                         ("visible", "dst_valid"), ("frame", "dst_data")):
+        assert instance["outputs"][source] in sources(top["signals"][port]["drive"]), port
+    return join["module"]
+
+
+def faults(work, cli, n, join):
     src = (work / "spectrum.xdl").read_text()
-    # Flip receipt identities, leaving grants, state and payload untouched.
-    wrong = f"cat(slice(bad, {n-1}, 2), cat(bit_at(bad, 0), bit_at(bad, 1)))"
-    src, count = re.subn(r"drive receipts = (.*)", rf"drive receipts = {wrong}".replace("bad", r"(\1)"), src)
-    assert count == 1
-    (work / "swap.xdl").write_text(src)
-    proc = subprocess.run([cli[0], "swap.xdl", *cli[2:], "--sim", "trace.jsonl"],
-                          cwd=work, text=True, capture_output=True, timeout=60)
-    assert proc.returncode and "E_MISMATCH" in proc.stderr and "receipts" in proc.stderr, proc.stderr
-    return proc.stderr.strip()
+    wrong = f"cat(slice(accepted, {n-1}, 2), cat(bit_at(accepted, 0), bit_at(accepted, 1)))"
+    tests = [("drive receipts = accepted", "drive receipts = " + wrong, "receipts")]
+    if join:
+        tests.extend([("capture.dst.data", "Lanes.zero", "frame"),
+                      ("capture.src.ready", "0", "ready"),
+                      ("capture.dst.valid", "0", "visible")])
+    errors = {}
+    for old, new, signal in tests:
+        assert src.count(old) == 1
+        (work / "fault.xdl").write_text(src.replace(old, new))
+        proc = subprocess.run([cli[0], "fault.xdl", *cli[2:], "--sim", "trace.jsonl"],
+                              cwd=work, text=True, capture_output=True, timeout=60)
+        assert proc.returncode and "E_MISMATCH" in proc.stderr, proc.stderr
+        diff = proc.stderr.split("E_MISMATCH: ")[1].split(" inputs=")[0]
+        assert f"signal={signal} " in diff, diff
+        errors[signal] = diff
+    return errors
 
 
 def main():
@@ -206,13 +253,13 @@ def main():
     parser.add_argument("jit", type=Path)
     parser.add_argument("--std", action="store_true")
     parser.add_argument("--library-root", type=Path)
-    parser.add_argument("cases", nargs="*", default=["plain"])
-    args = parser.parse_args()
+    parser.add_argument("cases", nargs="*", default=["plain", "component", "edit_plain", "edit_component"])
+    args = parser.parse_intermixed_args()
     root = args.library_root or Path("stdlib" if args.std else "experiments/stage148arb/lib")
     for name in args.cases:
         n = 4 if name.startswith("edit_") else 3
         rows, coverage = replay(n)
-        with TemporaryDirectory(dir=HERE) as tmp:
+        with TemporaryDirectory() as tmp:
             work = Path(tmp)
             src = (HERE / name / "spectrum.xdl").read_text()
             if args.std:
@@ -223,10 +270,11 @@ def main():
             (work / "trace.jsonl").write_text(vectors)
             simulate(work, cli, rows, "interpreter")
             simulate(work, [args.jit.resolve(), *cli[1:]], rows, "orc")
-            area = hardware(work, cli, rows, n)
-            fault = receipt_fault(work, cli, n)
+            outputs = hardware(work, cli, rows, n)
+            join = check_join(work, cli, n) if name.endswith("component") else None
+            errors = faults(work, cli, n, join)
             print(json.dumps(dict(case=name, samples=len(rows), coverage=coverage,
-                                  area=area, fault=fault), ensure_ascii=False))
+                                  outputs=outputs, join=join, faults=errors), ensure_ascii=False))
 
 
 if __name__ == "__main__":
