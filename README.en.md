@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub repository"></a>
-  <a href="https://github.com/DreamZora/xdl/releases/tag/v1.0.1"><img src="docs/badges/release.svg" height="24" alt="Release v1.0.1"></a>
+  <a href="https://github.com/DreamZora/xdl/releases"><img src="docs/badges/release.svg" height="24" alt="Pre-release 0.1.0 Alpha"></a>
   <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="Report an issue"></a>
 </p>
 
