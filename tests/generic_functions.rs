@@ -28,6 +28,15 @@ fn reject(text: &str, code: &str, token: &str) {
 
 #[test]
 fn explicit_types_are_checked_at_every_call() {
+    // A previously missing type argument now has a unique input witness.
+    // Another named layout of the same width must still fail.
+    let inferred = PICK.replace("[T=Item]", "");
+    compile("inferred", &inferred, &Values::new()).unwrap();
+    reject(
+        &inferred.replace("use_x,x,y", "use_x,x,bad"),
+        "E_TYPE",
+        "bad",
+    );
     for (before, after, code, token) in [
         ("[T=Item]", "[Q=Item]", "E_PARAM", "Q"),
         ("[T=Item]", "[T=Item,T=Other]", "E_DUP", "T"),

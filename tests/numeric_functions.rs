@@ -180,3 +180,65 @@ fn deep_implicit_calls_obey_the_expression_limit() {
     );
     compile("m", &source, &Values::new()).unwrap();
 }
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn mapped_records_keep_nominal_identity_and_callbacks_cannot_capture_inputs() {
+    let text = "module m(in x:Src,out y:Dest) {
+        struct Tag{code:uint[3]}
+        struct Other{code:uint[3]}
+        array Src[2,3]:Tag
+        array Dest[2,3]:Tag
+        fn relay[A:type](a:A)->A {return a}
+        drive y=array_map(Dest,x,relay)
+    }";
+    let d = compile("t", text, &Values::new()).unwrap();
+    let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+    let bits = BigUint::from(0x23456u32);
+    assert_eq!(
+        sim.step(&Values::from([("x".into(), bits.clone())]))
+            .unwrap()
+            .after["y"],
+        bits
+    );
+    reject(
+        &text.replace("Dest[2,3]:Tag", "Dest[2,3]:Other"),
+        "E_TYPE",
+        "relay",
+    );
+    reject(&text.replace("return a", "return x"), "E_NAME", "x");
+    let recursive = "module m(in x:Src,out y:uint[3]) {
+        array Src[2]:uint[3]
+        fn recur(x:uint[3],y:uint[3])->uint[3] {
+            return array_reduce(array_of(Src,x,y),recur)
+        }
+        drive y=array_reduce(x,recur)
+    }";
+    reject(recursive, "E_RECURSION", "recur");
+}
+
+#[test]
+fn numeric_work_can_be_forwarded_without_exposing_the_callers_type() {
+    let leaf = "module leaf[A:type(int)](in a:A,out q:sint[4]) {
+        fn pair[T:type(int)](x:T,y:T)->auto{return x +& y}
+        drive q=pair(a,a)
+    }";
+    let top = "module top(in x:sint[3],out y:sint[4]) {
+        inst c=leaf[A=sint[3]](a=x)
+        drive y=c.q
+    }";
+    let files = BTreeMap::from([
+        ("top".to_string(), top.into()),
+        ("leaf".to_string(), leaf.into()),
+    ]);
+    let build = Project::default()
+        .build(&files, "top", &Values::new())
+        .unwrap();
+    let mut sim = build.simulation_plan().unwrap().interpreter().unwrap();
+    assert_eq!(
+        sim.step(&Values::from([("x".into(), 7u32.into())]))
+            .unwrap()
+            .after["y"],
+        14u32.into()
+    );
+}
