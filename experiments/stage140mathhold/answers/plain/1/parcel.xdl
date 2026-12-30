@@ -1,0 +1,24 @@
+module parcel(
+    in parcels: uint[20], in usable: uint[5], in prior: uint[7],
+    in discard: bit, out amount: uint[7], out load: uint[7], out over: bit
+) {
+    let zero: uint[4] = 0
+    let pad: uint[2] = 0
+    let limit: uint[7] = 127
+    let clear: bit = 0
+    for i in 5 {
+        let entry[i] = slice(parcels, 4*i+3, 4*i)
+        let count[i] = bit_at(usable, i) ? entry[i] : zero
+    }
+    let first = count[0] +& count[1]
+    let second = count[2] +& count[3]
+    let subtotal = first +& second
+    let total = subtotal +& cat(pad, count[4])
+    let combined = prior +& total
+    let overflow = bit_at(combined, 7)
+    let clamped = overflow ? limit : slice(combined, 6, 0)
+
+    drive amount = total
+    drive load = discard ? prior : clamped
+    drive over = discard ? clear : overflow
+}
