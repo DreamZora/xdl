@@ -55,3 +55,13 @@ for name, exe in (("original", sys.argv[2]), ("revised", sys.argv[1])):
             assert all(actual[k] == mark["independent"][k] for k in ("compiled", "ok")), archive
 PY
 ```
+
+## 复查通过的作答实际生成了什么硬件
+
+从仓库根运行，`jit` 指向 `0e280ba2` 的静态 ORC 解包程序；需要与[原整机复测](../README.md#独立复验)相同的宿主工具。各组的程序计时不包括这次收卷后的检查。
+
+```sh
+python3 -B -m experiments.stage165.feedback.hardware "$jit" > "$w/hardware.jsonl"
+```
+
+[实测](hardware.jsonl)按题目和源码去重：18 份终稿有 17 个不同版本，重复源码保留两份路径。每个版本按原独立判据检查三档参数、解释器和 ORC，以及双 RTL 和两级 RTLIL 综合前后的全部观测。控制工程的 `hardware` 和互连工程的 `costs` 分格式列出触发器、组合单元和最长组合逻辑级数。单独的仲裁器探针 `schedule_samples` 不是额外的工程配置。

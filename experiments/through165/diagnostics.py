@@ -12,10 +12,10 @@ from experiments.stage165.trial import design
 from experiments.stage72 import require
 
 
-def check(exe):
+def check(exe, archive, queries, failures):
     topics = Counter()
     errors = Counter()
-    for line in (HERE/'answers/attempts.jsonl').read_text().splitlines():
+    for line in (archive/'attempts.jsonl').read_text().splitlines():
         row = json.loads(line)
         for event in row['events']:
             if event['action'] == 'explain':
@@ -34,7 +34,7 @@ def check(exe):
                 ('E_TYPE', 'unpack requires', 'Flags(word)'),
                 ('E_SYNTAX', 'expected an expression, got >', 'shr(word, amount)'),
             ] if code in original and issue in original)
-            saved = HERE/'answers'/row['id']/str(event['number'])
+            saved = archive/row['id']/str(event['number'])
             with TemporaryDirectory() as folder:
                 work = Path(folder)
                 spec = inputs(row['domain'], row['task'], saved, work)
@@ -45,11 +45,14 @@ def check(exe):
     for term in topics:
         r = subprocess.run([exe, 'explain', term], check=True, capture_output=True, timeout=15)
         require(b'module ' in r.stdout or term == '--help', term)
-    require(sum(topics.values()) == 110 and sum(errors.values()) == 18, (topics, errors))
-    print(json.dumps(dict(requests=topics, hints=errors), sort_keys=True))
+    require(sum(topics.values()) == queries and sum(errors.values()) == failures, (topics, errors))
+    print(json.dumps(dict(archive=archive.name, requests=topics, hints=errors), sort_keys=True))
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('compiler', type=Path)
-    check(parser.parse_args().compiler.resolve(strict=True))
+    program = parser.parse_args().compiler.resolve(strict=True)
+    check(program, HERE/'answers', 110, 18)
+    check(program, HERE/'feedback/original', 43, 6)
+    check(program, HERE/'feedback/revised', 19, 0)

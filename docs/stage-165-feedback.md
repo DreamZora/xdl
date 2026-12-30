@@ -20,3 +20,9 @@
 - 旧 12 号用 `MODE == 2` 作硬件选择器的条件，两边均无定宽类型。[新 12 号](../experiments/stage165/feedback/revised/12/1/endpoint.xdl)在首稿前查询了 `where`、`concat` 和 `generate`，按模块参数展开绑定。
 
 [旧版](../experiments/stage165/feedback/original/attempts.jsonl)与[修订版](../experiments/stage165/feedback/revised/attempts.jsonl)共 24 份稿均用另一程序交叉检查。两版的编译、公开检查及独立验收判定全部一致。旧组六份失败稿均在编译阶段被拒绝；新组没有首稿失败，因而此次对照不能将收益单独归给报错后的修正提示。原 54 份独立作答仍按旧程序和原计时报告。
+
+## 收卷后复核
+
+补验的 18 份终稿有 17 个不同的工程版本，三档参数共 51 个配置。在 `0e280ba2` 静态 ORC 包中按独立预期逐项核对，解释器、ORC 和四种输出综合前后的 408 条硬件轨迹通过。[逐项记录](../experiments/stage165/feedback/hardware.jsonl)保留每项作答的对应关系与成本。
+
+`9c9e57ec` 为最后一个漏查词增加了 [`xdl explain unpack`](stage-157.md)。记录用 `unpack(Header, raw)`、数组用 `Pair(raw)`，两种写法都能往返恢复全部 16 种四位输入。两套解包程序按[原记录复查](../experiments/through165/README.md#按盲测留下的诊断复查)，两次试验出现的所有检索词现在都能返回示例或索引。原来 24 份编译失败稿仍以原错误码拒绝，并给出对应写法。该次复查未重计 AI 作答。

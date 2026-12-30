@@ -34,7 +34,7 @@ done
 
 ## 按盲测留下的诊断复查
 
-`e5c589e8` 是首批作答实际使用的程序。加入查询词和纠错提示后的程序从 `0e280ba2` 构建。以下命令用后者重读[作答记录](../stage165/answers/attempts.jsonl)，按不同词各查一次，再还原 18 份失败原稿。每份仍应被原错误码拒绝，且指出相应的合法写法。文件旁的 [drafts.jsonl](drafts.jsonl) 则来自第 156 阶段的旧题，两次试验独立计数。
+`e5c589e8` 是首批作答实际使用的程序。定向补验比较它与 `0e280ba2`。`9c9e57ec` 另补了最后一个漏查词 `unpack`。以下命令用最后一版重读[九题的作答记录](../stage165/answers/attempts.jsonl)和[三题补验](../stage165/feedback/README.md)，按各组实际检索词逐个查询，再还原 18 + 6 份失败原稿。每份仍应被原错误码拒绝，且指出相应的合法写法。文件旁的 [drafts.jsonl](drafts.jsonl) 则来自第 156 阶段的旧题，两次试验独立计数。
 
 ```sh
 python3 -B -m experiments.through165.diagnostics "$out/default/kit/xdl"
