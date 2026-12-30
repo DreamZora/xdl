@@ -29,6 +29,9 @@ struct Stream {
 
 impl Stream {
     fn parse(value: Value) -> Result<Self, String> {
+        if !value.is_object() || !value["from"].is_object() || !value["to"].is_object() {
+            return Err("expected stream with from and to objects".into());
+        }
         let spec: Self = serde_json::from_value(value).map_err(|e| format!("stream: {e}"))?;
         let (a, b) = (&spec.from, &spec.to);
         for name in [&a.port, &b.port, &a.clock, &b.clock, &spec.reset] {
@@ -81,7 +84,14 @@ impl Stream {
     fn evaluate(&self, snapshot: &Snapshot) -> Result<Value, String> {
         let probe = probe::measure(self, snapshot)?;
         let build = &snapshot.build;
-        let report = resources::inventory(build, &snapshot.mapping, &build.dump())?;
+        let complete;
+        let ir = if snapshot.ir["definitions"].is_null() {
+            complete = build.dump();
+            &complete
+        } else {
+            &snapshot.ir
+        };
+        let report = resources::inventory(build, &snapshot.mapping, ir)?;
         Ok(json!({"contract":self, "sampled":probe, "estimate":report["estimate"]}))
     }
 }
@@ -125,6 +135,9 @@ pub(super) fn plan(
     choice: Option<&str>,
     design: DesignArgs,
 ) -> Result<(Value, Vec<String>), String> {
+    if !spec.is_object() {
+        return Err("expected adapter object with top and stream".into());
+    }
     let Request { top, stream } =
         serde_json::from_value(spec).map_err(|e| format!("adapter: {e}"))?;
     if !identifier(&top) {
@@ -139,22 +152,25 @@ pub(super) fn plan(
         if choice.is_some_and(|wanted| wanted != name) {
             continue;
         }
-        let snapshot = snapshot(&format!("{top}.xdl"), Some(&source), design.clone())
-            .map_err(|e| format!("{label}: {name}: {e}"))?;
-        match stream.evaluate(&snapshot) {
-            Ok(report) => {
+        let evaluate = || {
+            let snapshot = snapshot(&format!("{top}.xdl"), Some(&source), design.clone())?;
+            let report = stream.evaluate(&snapshot)?;
+            Ok::<_, String>((report, snapshot.notices))
+        };
+        match evaluate() {
+            Ok((report, advisory)) => {
                 if choice.is_some() {
-                    return Ok((Value::String(source), snapshot.notices));
+                    return Ok((Value::String(source), advisory));
                 }
                 candidates.push(json!({"choice":name,"sampled":report["sampled"],"estimate":report["estimate"]}));
-                notices.extend(snapshot.notices);
+                notices.extend(advisory);
             }
             Err(message) => rejected.push(json!({"choice":name,"reason":message})),
         }
     }
     if candidates.is_empty() {
-        let reason = if rejected.is_empty() {
-            format!("unknown or incompatible choice {}", choice.unwrap())
+        let reason = if let Some(name) = choice.filter(|_| rejected.is_empty()) {
+            format!("unknown or incompatible choice {name}")
         } else {
             rejected
                 .iter()
