@@ -19,3 +19,17 @@ x=target/release/xdl
 d=experiments/stage148queuehold
 "$x" "$d/plain/desk.xdl" --sim "$d/short.jsonl"
 ```
+
+## 检查组件和独立修改
+
+[组件实现](typed/desk.xdl)在入口按同一布局拆成记录，出口再打包成原引脚。要手工试用，从仓库根传入显式的库根：
+
+```sh
+"$x" "$d/typed/desk.xdl" --library-root experiments/stage148queue/lib --sim "$d/short.jsonl"
+python3 -B -m experiments.stage148queuehold "$x"
+python3 -B -m experiments.stage148queuehold "$x" --cones
+```
+
+宿主需要 Python 3.10+、Yosys、Icarus Verilog 和 vvp。脚本对每个深度各运行两版 11 位起点与两份原始 13 位答卷。普通版程序验证解释器，带 LLVM ORC 的程序加 `--orc` 另查 ORC。加 `--simulation-only` 跳过外部硬件检查；`--cones` 则只保留单个通道的输出，其余输出改为常零，比较 D=3 下各通道的通用综合成本。组件进入标准根后用 `--std stdlib` 换为正式导入；另一个试用目录用 `--trial DIR`，两者均不修改磁盘原稿。
+
+[完整结果与限制](../../docs/stage-148-queue-hold.md)。
