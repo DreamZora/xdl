@@ -1,0 +1,7 @@
+module sample_stage[W: pos = 3](in clk: clock, in rst: bit, in din: uint[W], out q: uint[W]) {
+    sync rising(clk) reset high(rst) {
+        reg sample: uint[W] = 0
+        next sample = din +% 1
+        drive q = sample
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "top":"readout",
+  "checks":{
+    "readout.a.din":["input", 7, "first"],
+    "readout.b.din":["input", 7, "second"]
+  }
+}

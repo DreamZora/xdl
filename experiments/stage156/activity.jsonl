@@ -1,0 +1,2 @@
+{"inputs":{"rst":1,"first":0,"second":0},"expect":{"left":0,"right":0,"busy":0}}
+{"inputs":{"rst":0,"first":3,"second":3},"expect":{"left":4,"right":4,"busy":1}}
