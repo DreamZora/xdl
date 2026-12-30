@@ -1,0 +1,13 @@
+n,arm,public,hidden,nat,post_next,diag
+1,C,True,pass,False,False,
+2,A,False,not run,True,True,"draft/press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (draft/press.xdl:8:14) (end column 41)"
+3,B,False,not run,False,True,"draft/press_lane.xdl:7:9: E_SYNTAX: expected }, got if. Move if before next at 6:9 at press.left (draft/press.xdl:8:14) (end column 11)"
+4,N,False,not run,False,True,"draft/press_lane.xdl:7:9: E_SYNTAX: expected }, got generate at press.left (draft/press.xdl:8:14) (end column 17)"
+5,B,False,not run,False,True,"draft/press_lane.xdl:7:9: E_SYNTAX: expected }, got if. Move if before next at 6:9 at press.left (draft/press.xdl:8:14) (end column 11)"
+6,N,False,not run,False,True,"draft/press_lane.xdl:7:9: E_SYNTAX: expected }, got generate at press.left (draft/press.xdl:8:14) (end column 17)"
+7,A,False,not run,True,True,"draft/press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (draft/press.xdl:8:14) (end column 41)"
+8,C,True,pass,False,False,
+9,C,True,pass,False,False,
+10,N,False,not run,False,True,"draft/press_lane.xdl:7:9: E_SYNTAX: expected }, got if. Move if before next at 6:9 at press.left (draft/press.xdl:8:14) (end column 11)"
+11,A,False,not run,True,True,"draft/press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (draft/press.xdl:8:14) (end column 41)"
+12,B,True,pass,False,False,

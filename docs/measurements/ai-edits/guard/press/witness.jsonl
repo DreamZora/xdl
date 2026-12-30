@@ -1,0 +1,4 @@
+{"inputs": {"rst": 1, "clear": 0, "el": 0, "er": 0, "ed": 0, "dl": 0, "dr": 1, "dd": 0}, "expect": {"yl": 0, "yr": 0, "yd": 0}}
+{"inputs": {"rst": 0, "clear": 0, "el": 1, "er": 1, "ed": 1, "dl": 15, "dr": 9, "dd": 3}, "before": {"yl": 0, "yr": 0, "yd": 0}, "expect": {"yl": 15, "yr": 0, "yd": 3}}
+{"inputs": {"rst": 0, "clear": 1, "el": 1, "er": 0, "ed": 0, "dl": 2, "dr": 3, "dd": 4}, "before": {"yl": 15, "yr": 0, "yd": 3}, "expect": {"yl": 2, "yr": 0, "yd": 3}}
+{"inputs": {"rst": 0, "clear": 0, "el": 0, "er": 1, "ed": 0, "dl": 4, "dr": 1, "dd": 7}, "before": {"yl": 2, "yr": 0, "yd": 3}, "expect": {"yl": 2, "yr": 0, "yd": 3}}

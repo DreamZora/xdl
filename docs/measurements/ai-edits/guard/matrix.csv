@@ -1,0 +1,17 @@
+task,case,scope,public,directed,hidden1,hidden5,hidden9,wiring,bits,over,standalone,focus,focus_warning,full,full_warning,directed_standalone,directed_local,directed_full,multi,original_hidden,all_original,sat_default,sat_1,hidden4
+hub,correct,inside,0,0,0,0,0,0,14,0,0,0,,0,,0,0,0,0,0,0,bounded,bounded,
+hub,drop_tail,inside,0,2,18,18,18,0,14,0,0,0,,0,,1,1,1,1,1,1,counterexample,counterexample,
+hub,decode_tail_as_mark,inside,6,2,6,6,6,0,14,0,1,1,,1,,1,1,1,1,1,1,counterexample,counterexample,
+hub,decode_mark_as_tail,inside,6,2,6,6,6,0,14,0,1,1,,1,,1,1,1,1,1,1,counterexample,counterexample,
+hub,ignore_take,inside,3,3,4,3,3,0,14,0,1,1,,1,,1,1,1,1,1,1,counterexample,counterexample,
+hub,five_only,inside,0,0,2,0,2,0,14,0,0,0,,0,,0,0,0,1,1,1,bounded,counterexample,
+hub,duplicate_state,inside,0,0,0,0,0,0,28,1,1,1,,1,,1,1,1,1,0,1,bounded,bounded,
+hub,swap_data,outside,0,2,2,2,2,1,14,0,1,1,,1,,1,1,1,1,1,1,,,
+hub,tail_source,outside,6,2,6,6,6,0,14,0,1,1,hub.tx_a.tail,1,hub.tx_a.tail,1,1,1,1,1,1,,,
+press,correct,inside,0,0,0,,0,0,17,0,0,0,press.right.history.d;press.right.history.en;press.right.history.flush,0,press.right.history.d;press.right.history.en;press.right.history.flush,0,0,0,0,0,0,bounded,bounded,0
+press,wrong_input,inside,4,3,4,,4,1,17,0,1,1,,1,,1,1,1,1,1,1,counterexample,counterexample,4
+press,wrong_enable,inside,3,3,3,,3,0,17,0,1,1,press.right.en;press.right.history.d;press.right.history.en;press.right.history.flush,1,press.right.en;press.right.history.d;press.right.history.en;press.right.history.flush,1,1,1,1,1,1,counterexample,counterexample,3
+press,drop_clear,inside,0,4,9,,9,0,17,0,0,0,press.right.flush;press.right.history.d;press.right.history.en;press.right.history.flush,0,press.right.flush;press.right.history.d;press.right.history.en;press.right.history.flush,1,1,1,1,1,1,counterexample,counterexample,9
+press,hold_during_clear,inside,0,5,0,,0,0,17,0,0,0,press.right.history.d;press.right.history.en;press.right.history.flush,0,press.right.history.d;press.right.history.en;press.right.history.flush,1,1,1,1,0,0,counterexample,counterexample,0
+press,history_bypassed,inside,2,2,2,,2,0,17,0,1,1,press.right.history.d;press.right.history.en;press.right.history.flush,1,press.right.history.d;press.right.history.en;press.right.history.flush,1,1,1,1,1,1,counterexample,counterexample,2
+press,extra_state,inside,0,0,0,,0,0,30,1,1,1,press.right.history.d;press.right.history.en;press.right.history.flush,1,press.right.history.d;press.right.history.en;press.right.history.flush,1,1,1,1,0,1,bounded,bounded,0

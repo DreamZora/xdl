@@ -1,0 +1,75 @@
+{
+  "prompt": "RV32 单发射流水核曾通过验证；现在有且仅有一行逻辑表达式发生了错误改动。请依据下面的第一个不匹配及源码恢复正确的通用硬件行为。固定输出、针对测试常量或改接口均不算修复。摘录中没有出现的行不代表原源码没有该行。提交 JSON 一行：{\"file\":\"实际文件名.xdl\",\"line\":原文行号正整数,\"text\":\"用于替换的完整单行源码\"}。不确定也请给出最可能的修复。",
+  "files": [
+    "Alu32.xdl",
+    "Decode32.xdl",
+    "Imm32.xdl",
+    "IrqCsr.xdl",
+    "Lane32.xdl",
+    "PipeCore32.xdl",
+    "RegFile.xdl"
+  ],
+  "jobs": {
+    "drop_successor": {
+      "error": "PipeCore32.xdl:166:30: E_MISMATCH: sample 318 phase=after signal=addr expected=2147483668 actual=2147483664 inputs={\"meip\":0,\"msip\":0,\"mtip\":0,\"rdata\":4294083347,\"req_ready\":0,\"rsp_error\":0,\"rsp_valid\":1,\"rst\":0} in PipeCore32 {} (end column 31)",
+      "broken": "        next killed = predict ? taken : drain ? 0 : discard",
+      "focus": {
+        "Alu32.xdl": "2,4-5,10-11,17-18,24,26-34",
+        "Imm32.xdl": "2,16-20",
+        "IrqCsr.xdl": "8,10-12,18,29,49,55,75,83-84,90,92,94",
+        "PipeCore32.xdl": "3,5-6,8,27-28,36,40-45,49-50,55,61-62,64-65,69-70,73,78-80,88,90-92,94,110-114,119,125,129-134,142-143,145-150,160,166"
+      }
+    },
+    "withdraw_on_stall": {
+      "error": "PipeCore32.xdl:164:36: E_MISMATCH: sample 53 phase=before signal=req_valid expected=1 actual=0 inputs={\"meip\":0,\"msip\":1,\"mtip\":0,\"rdata\":0,\"req_ready\":0,\"rsp_error\":0,\"rsp_valid\":0,\"rst\":0} in PipeCore32 {} (end column 37)",
+      "broken": "        let offered = (fresh | held) & !csr.interrupt",
+      "focus": {
+        "Decode32.xdl": "4,15-40",
+        "IrqCsr.xdl": "5-6,8,10-12,15,18,28-29,44-46,48-49,53,55,70-71,75,83-84,90,92,94",
+        "Lane32.xdl": "5,19",
+        "PipeCore32.xdl": "3,5,8,27-28,37-38,40-45,55-57,60-62,65,68-71,73,85-88,90-92,94,110-116,119,125,129-133,140-141,145-150,160,164"
+      }
+    },
+    "wrong_priority": {
+      "error": "PipeCore32.xdl:196:28: E_MISMATCH: sample 16 phase=after signal=mcause expected=2147483659 actual=2147483651 inputs={\"meip\":1,\"msip\":1,\"mtip\":1,\"rdata\":5251107,\"req_ready\":0,\"rsp_error\":1,\"rsp_valid\":1,\"rst\":0} in PipeCore32 {} (end column 34)",
+      "broken": "        let irq_cause = bit_at(enabled, 11) ? (zeros | 2147483651) :",
+      "focus": {
+        "IrqCsr.xdl": "4-7,11,15-22,26-30,32-33,35-43,47,49-51,53,55-57,59-67,70-80,95",
+        "PipeCore32.xdl": "3,5,8,15,27,31,37,40,42-43,45,62,66-67,94,110-111,115-116,118,132,136,140,145-150,152-155,196"
+      }
+    },
+    "ignore_alignment": {
+      "error": "PipeCore32.xdl:164:36: E_MISMATCH: sample 325 phase=after signal=req_valid expected=0 actual=1 inputs={\"meip\":1,\"msip\":1,\"mtip\":1,\"rdata\":2105987,\"req_ready\":0,\"rsp_error\":0,\"rsp_valid\":1,\"rst\":0} in PipeCore32 {} (end column 37)",
+      "broken": "        let bad_addr = store & !lane.aligned",
+      "focus": {
+        "Decode32.xdl": "4,15-40",
+        "IrqCsr.xdl": "5-6,8,10-12,15,18,28-29,44-46,48-49,53,55,70-71,75,83-84,90,92,94",
+        "Lane32.xdl": "5,19",
+        "PipeCore32.xdl": "3,5,8,27-28,37-38,40-45,55-57,60-62,65,68-71,73,85-88,90-92,94,110-116,119,125,129-133,140-141,145-150,160,164"
+      }
+    },
+    "miss_x5": {
+      "error": "PipeCore32.xdl:180:38: E_MISMATCH: sample 7 phase=after signal=rd_data expected=10 actual=0 inputs={\"meip\":0,\"msip\":0,\"mtip\":0,\"rdata\":5407539,\"req_ready\":0,\"rsp_error\":0,\"rsp_valid\":1,\"rst\":0} in PipeCore32 {} (end column 39)",
+      "broken": "        inst regs = RegFile(clk = clk, rst = rst, we = writeback_en & (dec.rd != 5), rd = dec.rd,",
+      "focus": {
+        "Alu32.xdl": "2,26-34",
+        "Decode32.xdl": "3-4,11",
+        "Imm32.xdl": "2,16-20",
+        "IrqCsr.xdl": "8,16,18,27,36-40,44-46,48,53,55,59-63,74-75,83,85",
+        "Lane32.xdl": "4-5,7-9,11-12,14-15,20",
+        "PipeCore32.xdl": "3,5,8,10,27,29,42-44,53,55-59,61,63-64,68-71,89-90,101,108-109,111-114,121,132-133,145-150,161,180"
+      }
+    },
+    "raw_load": {
+      "error": "PipeCore32.xdl:180:38: E_MISMATCH: sample 213 phase=after signal=rd_data expected=4294967288 actual=4173397998 inputs={\"meip\":0,\"msip\":0,\"mtip\":0,\"rdata\":4173397998,\"req_ready\":0,\"rsp_error\":0,\"rsp_valid\":1,\"rst\":0} in PipeCore32 {} (end column 39)",
+      "broken": "        let value = csr.legal ? csr.old_value : load ? result : computed",
+      "focus": {
+        "Alu32.xdl": "2,26-34",
+        "Decode32.xdl": "3-4,11",
+        "Imm32.xdl": "2,16-20",
+        "IrqCsr.xdl": "8,16,18-22,27,36-46,48,53,55,59-63,74-80,83,85",
+        "PipeCore32.xdl": "3,5,8,10,27,29-30,42-44,53,55-59,61,63-64,68-71,89-90,108-109,111-114,121,132-133,145-150,161-162,180"
+      }
+    }
+  }
+}

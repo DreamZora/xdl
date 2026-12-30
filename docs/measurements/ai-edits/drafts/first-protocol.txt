@@ -1,0 +1,2 @@
+2026-12-30 XDL single-task prompt ablation. Only task.md changes. Each block: shuffled A archival/B replace nat=0 and selector with pos=1 and 2/C B plus ordering rule/N no hint. Default fork none; separate workspaces. One initial draft, no feedback. Grade public CLI, then independent W1/4/9 (257 cycles each, state paths, cold/overlay) with current default release kit. Count missing responses as missing. Single item, no inference about general model performance, no time ranking.
+['C', 'A', 'B', 'N', 'B', 'N', 'A', 'C', 'C', 'N', 'A', 'B']

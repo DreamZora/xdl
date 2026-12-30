@@ -1,0 +1,12 @@
+{"file":"PipeCore32.xdl","line":141,"text":"        next killed = predict ? (successor != fallthrough) : drain ? 0 : discard","expanded":false}
+{"file":"PipeCore32.xdl","line":141,"text":"        next killed = predict ? (successor != fallthrough) : drain ? 0 : discard","expanded":true}
+{"file":"PipeCore32.xdl","line":125,"text":"        let offered = (fresh & !csr.interrupt) | held","expanded":true}
+{"file":"PipeCore32.xdl","line":125,"text":"        let offered = (fresh & !csr.interrupt) | held","expanded":false}
+{"file":"IrqCsr.xdl","line":32,"text":"        let irq_cause = bit_at(enabled, 11) ? (zeros | 2147483659) :","expanded":false}
+{"file":"IrqCsr.xdl","line":32,"text":"        let irq_cause = bit_at(enabled, 11) ? (zeros | 2147483659) :","expanded":false}
+{"file":"PipeCore32.xdl","line":110,"text":"        let bad_addr = memory & !lane.aligned","expanded":false}
+{"file":"PipeCore32.xdl","line":110,"text":"        let bad_addr = memory & !lane.aligned","expanded":false}
+{"file":"PipeCore32.xdl","line":122,"text":"        inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,","expanded":false}
+{"file":"PipeCore32.xdl","line":122,"text":"        inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,","expanded":true}
+{"file":"PipeCore32.xdl","line":109,"text":"        let value = csr.legal ? csr.old_value : load ? lane.load : computed","expanded":true}
+{"file":"PipeCore32.xdl","line":109,"text":"        let value = csr.legal ? csr.old_value : load ? lane.load : computed","expanded":false}

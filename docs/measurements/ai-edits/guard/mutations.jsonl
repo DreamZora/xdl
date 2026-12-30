@@ -1,0 +1,14 @@
+{"task": "hub", "case": "drop_tail", "file": "frame.xdl", "changes": [["cat(data, tail)", "cat(data, tail & 0)"]]}
+{"task": "hub", "case": "decode_tail_as_mark", "file": "unframe.xdl", "changes": [["bit_at(raw, 0)", "bit_at(raw, W + 1)"]]}
+{"task": "hub", "case": "decode_mark_as_tail", "file": "unframe.xdl", "changes": [["bit_at(raw, W + 1)", "bit_at(raw, 0)"]]}
+{"task": "hub", "case": "ignore_take", "file": "frame.xdl", "changes": [["take ? item : saved", "item"]]}
+{"task": "hub", "case": "five_only", "file": "unframe.xdl", "changes": [["drive data = slice(raw, W, 1)", "if W == 5 {let final_data = slice(raw, W, 1)} else {let final_data = slice(raw, W + 1, 2)} drive data = final_data"]]}
+{"task": "hub", "case": "duplicate_state", "file": "frame.xdl", "changes": [["let item", "reg redundant: uint[W + 2] = 0\n        let item"], ["drive payload = saved", "next redundant = take ? item : redundant\n        drive payload = saved | redundant"]]}
+{"task": "hub", "case": "swap_data", "file": "hub.xdl", "changes": [["data = data_b", "data = data_a"]]}
+{"task": "hub", "case": "tail_source", "file": "hub.xdl", "changes": [["tail = tail_a", "tail = mark_a"]]}
+{"task": "press", "case": "wrong_input", "file": "press.xdl", "changes": [["en = er, d = dr", "en = er, d = dl"]]}
+{"task": "press", "case": "wrong_enable", "file": "press.xdl", "changes": [["en = er, d = dr", "en = el, d = dr"]]}
+{"task": "press", "case": "drop_clear", "file": "press.xdl", "changes": [["flush = clear", "flush = 0"]]}
+{"task": "press", "case": "hold_during_clear", "file": "press_lane.xdl", "changes": [["flush ? 0 : (en ? d : sample)", "en ? (flush ? 0 : d) : sample"]]}
+{"task": "press", "case": "history_bypassed", "file": "press_lane.xdl", "changes": [["let view = history.q", "let view = sample"]]}
+{"task": "press", "case": "extra_state", "file": "press_lane.xdl", "changes": [["if STAGES", "reg mirror: uint[W] = 0\n        if STAGES"], ["drive q = view", "next mirror = 0\n        drive q = view | mirror"]]}

@@ -1,0 +1,13 @@
+index,job,arm,bytes,rest,file,line,hit,expanded,seen,loc,exact,traps,pipe
+1,drop_successor,full,29060,1,PipeCore32.xdl,141,False,False,29060,True,True,True,True
+2,drop_successor,focus,5043,24095,PipeCore32.xdl,141,False,True,29138,True,True,True,True
+3,withdraw_on_stall,focus,6425,22738,PipeCore32.xdl,125,True,True,29163,True,True,True,True
+4,withdraw_on_stall,full,29081,1,PipeCore32.xdl,125,True,False,29081,True,True,True,True
+5,wrong_priority,full,29081,1,IrqCsr.xdl,32,True,False,29081,True,True,True,True
+6,wrong_priority,focus,5418,23705,IrqCsr.xdl,32,True,False,5418,True,True,True,True
+7,ignore_alignment,focus,6424,22738,PipeCore32.xdl,110,True,False,6424,True,True,True,True
+8,ignore_alignment,full,29080,1,PipeCore32.xdl,110,True,False,29080,True,True,True,True
+9,miss_x5,full,29097,1,PipeCore32.xdl,122,False,False,29097,True,True,True,True
+10,miss_x5,focus,5521,23694,PipeCore32.xdl,122,False,True,29215,True,True,True,True
+11,raw_load,focus,5527,23650,PipeCore32.xdl,109,True,True,29177,True,True,True,True
+12,raw_load,full,29078,1,PipeCore32.xdl,109,True,False,29078,True,True,True,True
