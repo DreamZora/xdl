@@ -1,0 +1,26 @@
+module meter[W: pos = 4](
+    in clk: clock, in rst: bit, in capture: bit,
+    in samples: uint[5 * W], in control: uint[W + 6],
+    out tag: uint[3], out reading: uint[W + 2], out clipped: bit, out alarm_tag: uint[3]
+) {
+    struct Header { tag: uint[3], bias: uint[W + 2], bypass: bit }
+    struct Reading { tag: uint[3], value: uint[W + 2], clipped: bit }
+
+    fn hold[T: type](take: bit, fresh: T, prior: T) -> T {
+        return take ? fresh : prior
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg latest: Reading = Reading.zero
+        reg alarm: uint[3] = 0
+        let cfg = unpack(Header, control)
+        inst cal = correct[W = W](samples = samples, bias = cfg.bias, bypass = cfg.bypass)
+        let update = Reading(tag = cfg.tag, value = cal.value, clipped = cal.clipped)
+        next latest = hold[T = Reading](capture, update, latest)
+        next alarm = hold[T = uint[3]](capture & cal.clipped, cfg.tag, alarm)
+        drive tag = latest.tag
+        drive reading = latest.value
+        drive clipped = latest.clipped
+        drive alarm_tag = alarm
+    }
+}

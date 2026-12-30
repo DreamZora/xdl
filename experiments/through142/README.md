@@ -15,3 +15,17 @@
 | 140 归约与算术 | 货架批量计量。非二次幂项、最大边界、舍入或饱和及高位溢出，独立整数判据 |
 | 141 ORC | 同时采样双计数器与掩码更新表；逐拍比对输入、历史、响应、实际写入与首错，检查执行引擎 |
 | 142 联合 | 多文件测量记录升级，改变布局和参数，在真实端点查错、撤回与恢复；独立输出预期，不只比较两个后端 |
+
+## 试一次跨文件测量升级
+
+在仓库根用一个 `xdl` 和标准库重放六拍。`meter` 同步记录读数，`correct` 在五条物理线中选三条求和。新版把第 3 号线换成第 1 号线，控制字最低位由保留位变为偏置旁路。第二拍饱和到 63，第三拍旁路后应读到 45，告警标签仍为 1。
+
+```sh
+x=target/release/xdl
+d=experiments/through142/measurement
+"$x" "$d/after/meter.xdl" --lib "$d/after/correct.xdl" --library-root stdlib --sim "$d/short.jsonl"
+"$x" diff "$d/before/meter.xdl" "$d/after/meter.xdl" --json --library-root stdlib \
+  --old --lib "$d/before/correct.xdl" --new --lib "$d/after/correct.xdl"
+```
+
+[完整验收](measurement/__main__.py)另需 Linux 隔离环境、Python 3.10+、Yosys、Icarus 和 vvp。用 `python3 -m experiments.through142.measurement "$x" --library stdlib`；换成静态 ORC 程序时加 `--static-orc`。参考模型按物理编号取值，不解析生成表。每档 257 拍，分别验证沿前和沿后、错误与修复、保存前的增量请求、撤回和新进程结果。四种输出各自综合前后回放。

@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"capture":1,"samples":761695,"control":90},"expect":{"tag":0,"reading":0,"clipped":0,"alarm_tag":0}}
+{"inputs":{"rst":0,"capture":1,"samples":1048575,"control":254},"before":{"tag":0,"reading":0,"clipped":0,"alarm_tag":0},"expect":{"tag":1,"reading":63,"clipped":1,"alarm_tag":1}}
+{"inputs":{"rst":0,"capture":1,"samples":1048575,"control":383},"before":{"tag":1,"reading":63,"clipped":1,"alarm_tag":1},"expect":{"tag":2,"reading":45,"clipped":0,"alarm_tag":1}}
+{"inputs":{"rst":0,"capture":1,"samples":540450,"control":419},"before":{"tag":2,"reading":45,"clipped":0,"alarm_tag":1},"expect":{"tag":3,"reading":12,"clipped":0,"alarm_tag":1}}
+{"inputs":{"rst":0,"capture":0,"samples":687328,"control":614},"before":{"tag":3,"reading":12,"clipped":0,"alarm_tag":1},"expect":{"tag":3,"reading":12,"clipped":0,"alarm_tag":1}}
+{"inputs":{"rst":0,"capture":1,"samples":47251,"control":644},"before":{"tag":3,"reading":12,"clipped":0,"alarm_tag":1},"expect":{"tag":5,"reading":14,"clipped":0,"alarm_tag":1}}

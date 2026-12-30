@@ -1,0 +1,24 @@
+import std.numeric
+
+// Wiring order is fixed at elaboration. Lane 2 is reserved; lane 0 is least significant.
+module correct[W: pos = 4](
+    in samples: uint[5 * W], in bias: uint[W + 2], in bypass: bit,
+    out value: uint[W + 2], out clipped: bit
+) {
+    const FRONT = $range(0, 2)
+    const REAR = $range(3, 5)
+    const PINS = $concat(FRONT, REAR)
+    const ACTIVE = [1, 1, 0, 1]
+    const IDS = $filter(PINS, ACTIVE)
+    const N = $len(IDS)
+    array Terms[N]: uint[W]
+    let row[0] = Terms.zero
+    for i in N {
+        let sample[i] = slice(samples, W * ($at(IDS, i) + 1) - 1, W * $at(IDS, i))
+        let row[i + 1] = array_set(row[i], i, sample[i])
+    }
+    inst tree = numeric.sum_tree[N = N, W = W](terms = row[N])
+    inst add = numeric.sat_add[W = W + 2](a = tree.total, b = bypass ? 0 : bias)
+    drive value = add.sum
+    drive clipped = add.clipped
+}
