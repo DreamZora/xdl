@@ -1,0 +1,8 @@
+// Packed coefficient: imaginary above real, both signed.
+module mixer(in x: sint[5], in coeff: uint[10],
+             out i_term: sint[10], out q_term: sint[10]) {
+    let real_k = as_sint(slice(coeff, 4, 0))
+    let imag_k = as_sint(slice(coeff, 9, 5))
+    drive i_term = smul(x, real_k)
+    drive q_term = smul(x, imag_k)
+}

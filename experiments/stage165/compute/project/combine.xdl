@@ -1,0 +1,14 @@
+module combine[N: pos = 5, const S = 10 + $uint_bits(N - 1)](
+    in terms: Terms, out total: sint[S]
+) {
+    array Terms[N]: sint[10]
+    array Wide[N]: sint[S]
+    fn widen(a: sint[10]) -> sint[S] {
+        return as_sint(cat(repeat(bit_at(a, 9), S - 10), a))
+    }
+    fn plus(a: sint[S], b: sint[S]) -> sint[S] {
+        return a +% b
+    }
+    let extended = array_map(Wide, terms, widen)
+    drive total = array_reduce(extended, plus)
+}

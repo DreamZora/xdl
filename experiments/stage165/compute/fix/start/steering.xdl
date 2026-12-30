@@ -1,0 +1,12 @@
+module steering[D: pos = 4](
+    in clk: clock, in rst: bit, in re: bit, in raddr: uint[$uint_bits(D - 1)],
+    in we: bit, in waddr: uint[$uint_bits(D - 1)], in wdata: uint[10], in bits: uint[10],
+    out coeff: uint[10]
+) {
+    sync rising(clk) reset high(rst) {
+        ram table: uint[10] depth D
+        port current = read_new(table, raddr, re)
+        write table(waddr, wdata, we, bits)
+        drive coeff = current
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "tests": [{"name": "frames", "sim": "public.jsonl", "outputs": ["i_sum", "q_sum", "valid"]}],
+  "limits": {"register_bits": 58},
+  "wiring": "wiring.json"
+}

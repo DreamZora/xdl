@@ -1,0 +1,9 @@
+{
+  "top": "beam",
+  "checks": {
+    "beam.rx[0].pair": ["input", 10, "pair"],
+    "beam.rx[4].mask": ["input", 10, "mask"],
+    "beam.sink.accept_frame": ["input", 1, "pending"],
+    "beam.frame": ["next", 25, ["mux", "issue", "adc", "frame"]]
+  }
+}
