@@ -1,0 +1,235 @@
+{
+  "after": {
+    "missing": {
+      "rejected": true,
+      "diagnostic": "E_FIELD: unknown field missing"
+    },
+    "omit": {
+      "rejected": true,
+      "diagnostic": "E_FIELD: missing field Item.last"
+    },
+    "cold_ms": {
+      "sv": 4.728,
+      "checked": 37.138
+    },
+    "native": {
+      "checked": 6240,
+      "engine": "interpreter",
+      "events": 6240,
+      "status": "ok"
+    },
+    "synthesis": {
+      "cells": 281,
+      "flops": 140
+    },
+    "device": {
+      "mapped": {
+        "SB_DFFER": 89,
+        "SB_LUT4": 113,
+        "SB_DFFE": 32,
+        "SB_DFFR": 15,
+        "SB_DFFS": 4
+      },
+      "placed": {
+        "SB_GB": 8,
+        "ICESTORM_LC": 195,
+        "SB_IO": 58
+      },
+      "setup_ns": {
+        "1": {
+          "clk_src": 7.033,
+          "clk_dst": 6.111
+        },
+        "7": {
+          "clk_src": 7.656,
+          "clk_dst": 6.83
+        },
+        "41": {
+          "clk_src": 6.83,
+          "clk_dst": 6.111
+        }
+      },
+      "bitstream_steps": 3120
+    },
+    "pin_faults": {
+      "swap_flags": [
+        13,
+        "post",
+        "error",
+        1,
+        0
+      ],
+      "other_tag": [
+        33,
+        "post",
+        "tag",
+        57,
+        56
+      ],
+      "short_tag": [
+        13,
+        "post",
+        "tag",
+        56,
+        24
+      ],
+      "ignore_stop": [
+        6,
+        "pre",
+        "ra",
+        0,
+        1
+      ],
+      "lost_take": [
+        33,
+        "post",
+        "data",
+        5,
+        6
+      ],
+      "miss_reset": [
+        414,
+        "pre",
+        "ra",
+        1,
+        0
+      ],
+      "lost_clock": [
+        13,
+        "post",
+        "valid",
+        1,
+        0
+      ]
+    },
+    "reordered": {
+      "native": "E_MISMATCH: event 40 signal=error expected=0 actual=1",
+      "sv": [
+        19,
+        "post",
+        "error",
+        0,
+        1
+      ]
+    }
+  },
+  "typed": {
+    "missing": {
+      "rejected": true,
+      "diagnostic": "E_FIELD: unknown field missing"
+    },
+    "omit": {
+      "rejected": true,
+      "diagnostic": "E_FIELD: missing field Item.last"
+    },
+    "cold_ms": {
+      "sv": 3.468,
+      "checked": 34.456
+    },
+    "native": {
+      "checked": 6240,
+      "engine": "interpreter",
+      "events": 6240,
+      "status": "ok"
+    },
+    "synthesis": {
+      "cells": 281,
+      "flops": 140
+    },
+    "device": {
+      "mapped": {
+        "SB_DFFER": 89,
+        "SB_LUT4": 113,
+        "SB_DFFE": 32,
+        "SB_DFFR": 15,
+        "SB_DFFS": 4
+      },
+      "placed": {
+        "SB_GB": 8,
+        "ICESTORM_LC": 195,
+        "SB_IO": 58
+      },
+      "setup_ns": {
+        "1": {
+          "clk_src": 6.83,
+          "clk_dst": 7.014
+        },
+        "7": {
+          "clk_src": 7.014,
+          "clk_dst": 6.718
+        },
+        "41": {
+          "clk_src": 7.033,
+          "clk_dst": 6.83
+        }
+      },
+      "bitstream_steps": 3120
+    },
+    "pin_faults": {
+      "swap_flags": [
+        13,
+        "post",
+        "error",
+        1,
+        0
+      ],
+      "other_tag": [
+        33,
+        "post",
+        "tag",
+        57,
+        56
+      ],
+      "short_tag": [
+        13,
+        "post",
+        "tag",
+        56,
+        24
+      ],
+      "ignore_stop": [
+        6,
+        "pre",
+        "ra",
+        0,
+        1
+      ],
+      "lost_take": [
+        33,
+        "post",
+        "data",
+        5,
+        6
+      ],
+      "miss_reset": [
+        414,
+        "pre",
+        "ra",
+        1,
+        0
+      ],
+      "lost_clock": [
+        13,
+        "post",
+        "valid",
+        1,
+        0
+      ]
+    },
+    "reordered": {
+      "native": {
+        "checked": 6240,
+        "engine": "interpreter",
+        "events": 6240,
+        "status": "ok"
+      },
+      "sv_steps": 3120
+    },
+    "payload_faults": {
+      "raw": "expected Item instead of a raw value",
+      "alias": "expected Item with matching layout, got Other"
+    },
+    "reordered_layout": "mismatch",
+    "Trial_layout": "matched"
+  }
+}

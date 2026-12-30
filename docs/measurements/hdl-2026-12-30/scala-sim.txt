@@ -1,0 +1,28 @@
+ChiselSim 7.17.0
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+PASS fifo0 pre=255 post=256 fields=1533
+PASS fifo1 pre=255 post=256 fields=1533
+PASS fifo2 pre=255 post=256 fields=1533
+PASS mac0 pre=255 post=256 fields=1022
+PASS mac1 pre=255 post=256 fields=1022
+PASS arb0 pre=255 post=256 fields=511
+PASS arb1 pre=255 post=256 fields=511
+PASS cdc pre=1536 post=1536 fields=6144 simultaneous=132 idle=667
+PASS array0 pre=168 post=168 fields=1344
+PASS array1 pre=166 post=166 fields=1328
+PASS bus0 pre=396 post=397 fields=3172
+PASS bus1 pre=402 post=403 fields=3220
+
+SpinalSim 1.15.1 / Icarus 12.0
+PASS fifo0 pre=255 post=256
+PASS fifo1 pre=255 post=256
+PASS fifo2 pre=255 post=256
+PASS mac0 pre=255 post=256
+PASS mac1 pre=255 post=256
+PASS arb0 pre=255 post=256
+PASS arb1 pre=255 post=256
+PASS cdc pre=1536 post=1536
+PASS array0 pre=168 post=168
+PASS array1 pre=166 post=166
+PASS bus0 pre=396 post=397
+PASS bus1 pre=402 post=403

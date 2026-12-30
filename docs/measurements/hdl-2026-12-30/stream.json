@@ -1,0 +1,253 @@
+{
+  "arb0": {
+    "steps": 256,
+    "net_steps": 256,
+    "cells": 16,
+    "flops": 2,
+    "device": {
+      "cells": {
+        "SB_DFFESR": 2,
+        "SB_LUT4": 5
+      },
+      "mapped_steps": 256,
+      "pins": 7,
+      "routes": {
+        "1": {
+          "logic_cells": 7,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 290.613,
+              "period_ns": 3.441,
+              "slack_ns": 16.559
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 4.687,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 3.639,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.617
+          }
+        },
+        "7": {
+          "logic_cells": 7,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 242.307,
+              "period_ns": 4.127,
+              "slack_ns": 15.873
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 3.22,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 4.35,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 2.997
+          }
+        },
+        "41": {
+          "logic_cells": 7,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 290.613,
+              "period_ns": 3.441,
+              "slack_ns": 16.559
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 5.821,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 5.185,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 4.077
+          }
+        }
+      }
+    },
+    "native": {
+      "checked": 256,
+      "engine": "interpreter",
+      "samples": 256,
+      "status": "ok"
+    },
+    "comparison": {
+      "before": {
+        "compared": 255,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      },
+      "after": {
+        "compared": 256,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      }
+    }
+  },
+  "arb1": {
+    "steps": 256,
+    "net_steps": 256,
+    "cells": 57,
+    "flops": 5,
+    "device": {
+      "cells": {
+        "SB_DFFESR": 5,
+        "SB_LUT4": 28,
+        "SB_CARRY": 6
+      },
+      "mapped_steps": 256,
+      "pins": 13,
+      "routes": {
+        "1": {
+          "logic_cells": 33,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 94.886,
+              "period_ns": 10.539,
+              "slack_ns": 9.461
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 10.592,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.868,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 9.263
+          }
+        },
+        "7": {
+          "logic_cells": 33,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 98.678,
+              "period_ns": 10.134,
+              "slack_ns": 9.866
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 10.553,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 12.054,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 8.633
+          }
+        },
+        "41": {
+          "logic_cells": 33,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 100.351,
+              "period_ns": 9.965,
+              "slack_ns": 10.035
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 9.525,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 11.205,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 8.285
+          }
+        }
+      }
+    },
+    "native": {
+      "checked": 256,
+      "engine": "interpreter",
+      "samples": 256,
+      "status": "ok"
+    },
+    "comparison": {
+      "before": {
+        "compared": 255,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      },
+      "after": {
+        "compared": 256,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      }
+    }
+  },
+  "fifo2": {
+    "steps": 256,
+    "net_steps": 256,
+    "cells": 148,
+    "flops": 53,
+    "device": {
+      "cells": {
+        "SB_LUT4": 78,
+        "SB_DFFESR": 51,
+        "SB_DFFSR": 2
+      },
+      "mapped_steps": 256,
+      "pins": 40,
+      "routes": {
+        "1": {
+          "logic_cells": 80,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 156.47,
+              "period_ns": 6.391,
+              "slack_ns": 13.609
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 3.206,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 8.703,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.235
+          }
+        },
+        "7": {
+          "logic_cells": 80,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 138.947,
+              "period_ns": 7.197,
+              "slack_ns": 12.803
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 2.898,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.357,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 6.948
+          }
+        },
+        "41": {
+          "logic_cells": 80,
+          "clocks": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "mhz": 149.12,
+              "period_ns": 6.706,
+              "slack_ns": 13.294
+            }
+          },
+          "async_ns": {
+            "<async> → <async>": 2.268,
+            "<async> → posedge clk$SB_IO_IN_$glb_clk": 7.076,
+            "posedge clk$SB_IO_IN_$glb_clk → <async>": 7.024
+          }
+        }
+      }
+    },
+    "native": {
+      "checked": 256,
+      "engine": "interpreter",
+      "samples": 256,
+      "status": "ok"
+    },
+    "comparison": {
+      "before": {
+        "compared": 765,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      },
+      "after": {
+        "compared": 768,
+        "differences": 0,
+        "first_difference": null,
+        "status": "matching",
+        "unknown": 0
+      }
+    }
+  }
+}

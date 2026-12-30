@@ -1,0 +1,595 @@
+{
+  "public": {
+    "cancelled": 4,
+    "resets": 2,
+    "both": 120,
+    "accepted": 30,
+    "cache_replace": 26,
+    "contended_stall": 53,
+    "full_replace": 2,
+    "delivered": 26
+  },
+  "hidden": {
+    "cancelled": 36,
+    "resets": 10,
+    "both": 946,
+    "accepted": 508,
+    "contended_stall": 1447,
+    "cache_replace": 488,
+    "full_replace": 4,
+    "delivered": 472,
+    "locked_late_arrivals": 1
+  },
+  "xdl": {
+    "before": {
+      "cold_ms": {
+        "sv": 4.361,
+        "checked": 29.34
+      },
+      "native": {
+        "checked": 6240,
+        "engine": "interpreter",
+        "events": 6240,
+        "status": "ok"
+      },
+      "synthesis": {
+        "cells": 185,
+        "flops": 84
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFER": 49,
+          "SB_LUT4": 74,
+          "SB_DFFE": 16,
+          "SB_DFFR": 15,
+          "SB_DFFS": 4
+        },
+        "placed": {
+          "SB_GB": 4,
+          "ICESTORM_LC": 124,
+          "SB_IO": 34
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 7.27,
+            "clk_dst": 5.317
+          },
+          "7": {
+            "clk_src": 7.326,
+            "clk_dst": 4.785
+          },
+          "41": {
+            "clk_src": 6.753,
+            "clk_dst": 5.1
+          }
+        },
+        "bitstream_steps": 3120
+      }
+    },
+    "after": {
+      "missing": {
+        "rejected": true,
+        "diagnostic": "E_FIELD: unknown field missing"
+      },
+      "omit": {
+        "rejected": true,
+        "diagnostic": "E_FIELD: missing field Item.last"
+      },
+      "cold_ms": {
+        "sv": 3.714,
+        "checked": 32.451
+      },
+      "native": {
+        "checked": 6240,
+        "engine": "interpreter",
+        "events": 6240,
+        "status": "ok"
+      },
+      "synthesis": {
+        "cells": 281,
+        "flops": 140
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFER": 89,
+          "SB_LUT4": 113,
+          "SB_DFFE": 32,
+          "SB_DFFR": 15,
+          "SB_DFFS": 4
+        },
+        "placed": {
+          "SB_GB": 8,
+          "ICESTORM_LC": 195,
+          "SB_IO": 58
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 7.033,
+            "clk_dst": 6.111
+          },
+          "7": {
+            "clk_src": 7.656,
+            "clk_dst": 6.83
+          },
+          "41": {
+            "clk_src": 6.83,
+            "clk_dst": 6.111
+          }
+        },
+        "bitstream_steps": 3120
+      },
+      "pin_faults": {
+        "swap_flags": [
+          13,
+          "post",
+          "error",
+          1,
+          0
+        ],
+        "other_tag": [
+          33,
+          "post",
+          "tag",
+          57,
+          56
+        ],
+        "short_tag": [
+          13,
+          "post",
+          "tag",
+          56,
+          24
+        ],
+        "ignore_stop": [
+          6,
+          "pre",
+          "ra",
+          0,
+          1
+        ],
+        "lost_take": [
+          33,
+          "post",
+          "data",
+          5,
+          6
+        ],
+        "miss_reset": [
+          414,
+          "pre",
+          "ra",
+          1,
+          0
+        ],
+        "lost_clock": [
+          13,
+          "post",
+          "valid",
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "chisel": {
+    "before": {
+      "cold_ms": {
+        "sv": 2366.208,
+        "checked": 2390.285
+      },
+      "synthesis": {
+        "cells": 176,
+        "flops": 82
+      },
+      "device": {
+        "mapped": {
+          "SB_LUT4": 65,
+          "SB_DFFER": 7,
+          "SB_DFFE": 56,
+          "SB_DFFR": 19
+        },
+        "placed": {
+          "SB_GB": 3,
+          "ICESTORM_LC": 123,
+          "SB_IO": 34
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 5.849,
+            "clk_dst": 5.562
+          },
+          "7": {
+            "clk_src": 5.1,
+            "clk_dst": 5.31
+          },
+          "41": {
+            "clk_src": 5.1,
+            "clk_dst": 5.093
+          }
+        },
+        "bitstream_steps": 3120
+      }
+    },
+    "after": {
+      "missing": {
+        "rejected": true,
+        "diagnostic": "value missing is not a member of Sample"
+      },
+      "omit": {
+        "rejected": false,
+        "first": [
+          45,
+          "post",
+          "last",
+          1,
+          0
+        ]
+      },
+      "cold_ms": {
+        "sv": 2494.78,
+        "checked": 2524.401
+      },
+      "synthesis": {
+        "cells": 264,
+        "flops": 138
+      },
+      "device": {
+        "mapped": {
+          "SB_LUT4": 98,
+          "SB_DFFER": 7,
+          "SB_DFFE": 112,
+          "SB_DFFR": 19
+        },
+        "placed": {
+          "SB_GB": 7,
+          "ICESTORM_LC": 196,
+          "SB_IO": 58
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 7.663,
+            "clk_dst": 5.317
+          },
+          "7": {
+            "clk_src": 7.873,
+            "clk_dst": 5.156
+          },
+          "41": {
+            "clk_src": 7.965,
+            "clk_dst": 5.156
+          }
+        },
+        "bitstream_steps": 3120
+      },
+      "pin_faults": {
+        "swap_flags": [
+          13,
+          "post",
+          "error",
+          1,
+          0
+        ],
+        "other_tag": [
+          33,
+          "post",
+          "tag",
+          57,
+          56
+        ],
+        "short_tag": [
+          13,
+          "post",
+          "tag",
+          56,
+          24
+        ],
+        "ignore_stop": [
+          6,
+          "pre",
+          "ra",
+          0,
+          1
+        ],
+        "lost_take": [
+          33,
+          "post",
+          "data",
+          5,
+          6
+        ],
+        "miss_reset": [
+          414,
+          "pre",
+          "ra",
+          1,
+          0
+        ],
+        "lost_clock": [
+          13,
+          "post",
+          "valid",
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "spinal": {
+    "before": {
+      "cold_ms": {
+        "sv": 2166.589,
+        "checked": 2190.818
+      },
+      "synthesis": {
+        "cells": 192,
+        "flops": 82
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFR": 4,
+          "SB_LUT4": 81,
+          "SB_DFFER": 22,
+          "SB_DFFE": 56
+        },
+        "placed": {
+          "SB_GB": 3,
+          "ICESTORM_LC": 143,
+          "SB_IO": 34
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 6.675,
+            "clk_dst": 5.156
+          },
+          "7": {
+            "clk_src": 6.304,
+            "clk_dst": 4.729
+          },
+          "41": {
+            "clk_src": 6.521,
+            "clk_dst": 5.317
+          }
+        },
+        "bitstream_steps": 3120
+      }
+    },
+    "after": {
+      "missing": {
+        "rejected": true,
+        "diagnostic": "value missing is not a member of Capture"
+      },
+      "omit": {
+        "rejected": true,
+        "diagnostic": "UNASSIGNED REGISTER (toplevel/src_running_aBuf_last"
+      },
+      "cold_ms": {
+        "sv": 2320.465,
+        "checked": 2349.063
+      },
+      "synthesis": {
+        "cells": 296,
+        "flops": 138
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFR": 4,
+          "SB_LUT4": 117,
+          "SB_DFFER": 22,
+          "SB_DFFE": 112
+        },
+        "placed": {
+          "SB_GB": 6,
+          "ICESTORM_LC": 220,
+          "SB_IO": 58
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 7.487,
+            "clk_dst": 7.194
+          },
+          "7": {
+            "clk_src": 7.487,
+            "clk_dst": 6.879
+          },
+          "41": {
+            "clk_src": 7.431,
+            "clk_dst": 7.418
+          }
+        },
+        "bitstream_steps": 3120
+      },
+      "pin_faults": {
+        "swap_flags": [
+          13,
+          "post",
+          "error",
+          1,
+          0
+        ],
+        "other_tag": [
+          33,
+          "post",
+          "tag",
+          57,
+          56
+        ],
+        "short_tag": [
+          13,
+          "post",
+          "tag",
+          56,
+          24
+        ],
+        "ignore_stop": [
+          6,
+          "pre",
+          "ra",
+          0,
+          1
+        ],
+        "lost_take": [
+          33,
+          "post",
+          "data",
+          5,
+          6
+        ],
+        "miss_reset": [
+          414,
+          "pre",
+          "ra",
+          1,
+          0
+        ],
+        "lost_clock": [
+          13,
+          "post",
+          "valid",
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "veryl": {
+    "before": {
+      "cold_ms": {
+        "sv": 21.104,
+        "checked": 45.263
+      },
+      "synthesis": {
+        "cells": 187,
+        "flops": 82
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFER": 78,
+          "SB_LUT4": 68,
+          "SB_DFFR": 4
+        },
+        "placed": {
+          "SB_GB": 3,
+          "ICESTORM_LC": 131,
+          "SB_IO": 34
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 6.836,
+            "clk_dst": 5.331
+          },
+          "7": {
+            "clk_src": 6.836,
+            "clk_dst": 5.331
+          },
+          "41": {
+            "clk_src": 6.15,
+            "clk_dst": 5.331
+          }
+        },
+        "bitstream_steps": 3120
+      }
+    },
+    "after": {
+      "missing": {
+        "rejected": true,
+        "diagnostic": "unknown_member"
+      },
+      "omit": {
+        "rejected": false,
+        "first": [
+          45,
+          "post",
+          "last",
+          1,
+          0
+        ]
+      },
+      "cold_ms": {
+        "sv": 21.109,
+        "checked": 49.784
+      },
+      "synthesis": {
+        "cells": 275,
+        "flops": 138
+      },
+      "device": {
+        "mapped": {
+          "SB_DFFER": 134,
+          "SB_LUT4": 100,
+          "SB_DFFR": 4
+        },
+        "placed": {
+          "SB_GB": 7,
+          "ICESTORM_LC": 203,
+          "SB_IO": 58
+        },
+        "setup_ns": {
+          "1": {
+            "clk_src": 7.236,
+            "clk_dst": 6.851
+          },
+          "7": {
+            "clk_src": 8.188,
+            "clk_dst": 6.844
+          },
+          "41": {
+            "clk_src": 7.663,
+            "clk_dst": 6.125
+          }
+        },
+        "bitstream_steps": 3120
+      },
+      "pin_faults": {
+        "swap_flags": [
+          13,
+          "post",
+          "error",
+          1,
+          0
+        ],
+        "other_tag": [
+          33,
+          "post",
+          "tag",
+          57,
+          56
+        ],
+        "short_tag": [
+          13,
+          "post",
+          "tag",
+          56,
+          24
+        ],
+        "ignore_stop": [
+          6,
+          "pre",
+          "ra",
+          0,
+          1
+        ],
+        "lost_take": [
+          33,
+          "post",
+          "data",
+          5,
+          6
+        ],
+        "miss_reset": [
+          414,
+          "pre",
+          "ra",
+          1,
+          0
+        ],
+        "lost_clock": [
+          13,
+          "post",
+          "valid",
+          1,
+          0
+        ]
+      }
+    }
+  }
+}
