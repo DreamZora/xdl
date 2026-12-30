@@ -16,14 +16,19 @@ JSONL
 
 ## 按眼下的问题选例
 
-运行 `xdl explain` 查看当前构建提供的主题。每次只查一个主题；名称区分大小写。输出本身是 XDL，既能直接阅读也能另存为普通源文件。
+运行 `xdl explain` 查看当前构建提供的主题。每次只查一个主题；名称区分大小写。查不到时，标准错误里也会列出可用主题和纠错提示。查到时，标准输出是能直接保存和编译的 XDL。
+
+索引末尾方括号内的词只用于查找。例如 `xdl explain concat` 和 `xdl explain cat` 返回同一份电路，拼接仍然写 `cat(高位, 低位)`。
 
 | 命令 | 要点 |
 | --- | --- |
 | `xdl explain syntax` | 模块、端口、局部组合逻辑和输出；用 `+&` 保留进位 |
 | `xdl explain parameters` | 用 `pos` 指定位宽、`nat` 指定下标、`bool` 选择模式。`-P HIGH=false -P INDEX=2` 读第 2 位，`HIGH=0` 不是布尔值 |
 | `xdl explain sync` | 寄存器先声明，随后可以交错写 `drive`、`let` 和 `next`；[局部值先定义后使用](stage-158-order.md)，同一沿仍同时更新 |
-| `xdl explain if` | 编译期选择与运行时 `?:` 的区别；用 `-P MODE=2` 选另一条分支 |
+| `xdl explain if` | 参数条件写 `if MODE == 2`，不用 `generate` 前缀。运行时条件用 `?:`；两个无硬件类型的常量不能直接作硬件比较 |
+| `xdl explain cat` | 拼接。高三位为 5、低两位为 2，输出为 22 |
+| `xdl explain bit_at` | 整数的第 i 位写 `bit_at(word, i)`，不是 `word[i]`。查 `bit`、`bits`、`slice` 也能看到静态切片 |
+| `xdl explain ram` | 查 `storage`、`memory`、`read_old` 可看到同址读写的结果。同步复位清读口并阻止写入，[保留存储内容](storage.md#rust-存储与镜像) |
 | `xdl explain array_collect` | 按静态坐标收齐同一类型的元素；把四位输入的两半互换 |
 | `xdl explain E_SYNTAX` | 在 `sync` 开头声明寄存器，避免在更新后才声明状态 |
 | `xdl explain E_TYPE` | 区分位宽和有符号性 |
@@ -31,4 +36,4 @@ JSONL
 
 [主题表](../src/commands/explain/mod.rs)随程序编译，不查外部目录。静态分支需要 `static-generate`，按坐标收集另需 `named-data`。无效或未启用的主题返回 `E_REQUEST`；不能根据版本号推断可用主题。每次查询在内存里重新编译该例并用原生解释器核对默认输入与预期，任一环节失败都返回 `E_EXAMPLE` 和底层错误，不输出失效源码。自定义参数和工程仍要用自己的测试验证。
 
-[复测方法与三条原始诊断](../experiments/stage157/README.md) · [完整语法](syntax.md) · [为什么要验证示例](ai-edit-efficiency.md#首稿为什么失败)
+[复测方法、历史诊断和漏查词](../experiments/stage157/README.md) · [完整语法](syntax.md) · [为什么要验证示例](ai-edit-efficiency.md#首稿为什么失败)
