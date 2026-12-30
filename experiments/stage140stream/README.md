@@ -24,3 +24,14 @@ python3 -m experiments.stage140stream "$x" --library-root stdlib
 [独立判据](traffic.py)根据接受和交付的绝对序号及两级观察历史更新队列，不使用硬件指针。两个宽探针分别检查分组与跨域后的顺序，避免相反方向的错误互相抵消。[复测程序](__main__.py)每种配置输出一行 JSON，含逐项收发、取消、硬件资源与默认规模下的故障首差。两种 RTL 按各自语言解析；两级 RTLIL 独立读入。每项分别核对综合前后行为。隔离环境只挂载程序、基础系统运行库和临时工程，检查漏传库根、非法参数、恢复和实际回放。
 
 [验收、代价和适用范围](../../docs/stage-140-stream.md)
+
+## 交错测量每组项数变更
+
+用 Linux 两个不同物理核，替换下面的核号即可复跑。原始记录使用 `60baa571` 编译器、`0dd2922b` 试用根、`ff804c6f` 输入；复跑同一配置要指定对应修订的程序。普通开发构建用 `CARGO_PROFILE_DEV_DEBUG=0 cargo build --locked`。
+
+```sh
+timeout 120 taskset -c 10,12 python3 -m experiments.stage140stream.measure \
+  target/debug/xdl target/stream-samples.json
+```
+
+[计时脚本](measure.py)为每种实现开一个常驻进程，单列首次三项请求。其后在 2 和 3 之间切换，共 101 次，每次使用各自深度 4 的前 240 个事件。两种实现轮换次序，新进程与常驻程序逆序。计时含启动（新进程或首次请求）、读源、展开、解释、传输与完整 JSON 比对；不含向量生成和退出。保存每次耗时、常驻程序峰值及开始与结束时负载。见[原始记录](samples.json)。
