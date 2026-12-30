@@ -45,12 +45,31 @@ impl<'a> Selection<'a> {
         }
     }
 
+    fn check_rows(&self, rows: usize, op: &str, at: Span) -> Result<()> {
+        let width = match self {
+            Self::Table(columns) => columns.len(),
+            Self::Column(_) => 1,
+        };
+        if rows > syntax::LIST_LIMIT / width {
+            return Err(too_many_cells(op, at));
+        }
+        Ok(())
+    }
+
     fn len(&self) -> usize {
         match self {
             Self::Column(column) => column.cells.len(),
             Self::Table(table) => table.values().next().expect("nonempty record").cells.len(),
         }
     }
+}
+
+fn too_many_cells(op: &str, at: Span) -> Error {
+    Error::new(
+        at,
+        "E_LIMIT",
+        format!("{op} result exceeds {} cells", syntax::LIST_LIMIT),
+    )
 }
 
 pub(super) fn need_scalar(name: &str, at: Span) -> Error {
@@ -83,7 +102,9 @@ impl Builder {
                 List::Values(column)
             }
             syntax::TABLE_LITERAL => List::Records(self.table(name, entries)?),
-            "$gather" => self.gather(&entries[0], &entries[1], at)?,
+            "$range" => self.range(&entries[0], &entries[1], at)?,
+            "$concat" => self.concat(&entries[0], &entries[1], at)?,
+            "$gather" | "$filter" => self.project_rows(tag, &entries[0], &entries[1], at)?,
             "$map" => {
                 let input = self.select(tag, &entries[0])?.column(&entries[0])?;
                 let apply = self.mapper(&entries[1])?;
@@ -201,47 +222,144 @@ impl Builder {
         }
     }
 
-    fn gather(&self, source: &Expr, order: &Expr, at: Span) -> Result<List> {
-        let data = self.select("$gather", source)?;
-        let indices = self.select("$gather", order)?.column(order)?;
-        let width = match &data {
-            Selection::Table(t) => t.len(),
-            Selection::Column(_) => 1,
-        };
-        if indices.cells.len() > syntax::LIST_LIMIT / width {
-            return Err(Error::new(
-                at,
-                "E_LIMIT",
-                "$gather result exceeds 65536 cells",
-            ));
+    fn range(&self, start: &Expr, end: &Expr, at: Span) -> Result<List> {
+        let first = self.natural(start)?;
+        let limit = self.natural(end)?;
+        if limit <= first {
+            return Err(
+                Error::new(end.at, "E_RANGE", "$range requires start < end (exclusive)")
+                    .related(&self.design.source, start.at),
+            );
         }
-        let mut positions = Vec::with_capacity(indices.cells.len());
-        for (row, cell) in indices.cells.iter().enumerate() {
+        // Bound the difference, not the values: a short interval can begin
+        // at a compile-time address wider than the host's machine word.
+        let len = (limit - &first)
+            .to_usize()
+            .filter(|&n| n <= syntax::LIST_LIMIT)
+            .ok_or_else(|| too_many_cells("$range", at))?;
+        let mut cells = Vec::with_capacity(len);
+        for offset in 0..len {
             self.meter.step(at)?;
-            let Some(i) = cell.value.to_usize().filter(|&i| i < data.len()) else {
+            let value = &first + offset;
+            self.meter.value(&value, at)?;
+            cells.push(Cell { value, at });
+        }
+        Ok(List::Values(Column {
+            cells,
+            ..Column::default()
+        }))
+    }
+
+    // Positions, prefix sums and lookup keys belong to one collection.
+    // Preserve the original cell spans, never the source column's caches.
+    fn copy_cells<'a>(&self, cells: impl Iterator<Item = &'a Cell>, at: Span) -> Result<Column> {
+        let mut result = Column::default();
+        for cell in cells {
+            self.meter.step(at)?;
+            self.meter.value(&cell.value, at)?;
+            result.cells.push(cell.clone());
+        }
+        Ok(result)
+    }
+
+    fn concat(&self, a: &Expr, b: &Expr, at: Span) -> Result<List> {
+        let left = self.select("$concat", a)?;
+        let right = self.select("$concat", b)?;
+        let rows = left.len() + right.len();
+        let append = |x: &Column, y: &Column| self.copy_cells(x.cells.iter().chain(&y.cells), at);
+        match (&left, &right) {
+            (Selection::Column(x), Selection::Column(y)) => {
+                left.check_rows(rows, "$concat", at)?;
+                Ok(List::Values(append(x, y)?))
+            }
+            (Selection::Table(x), Selection::Table(y)) => {
+                if !x.keys().eq(y.keys()) {
+                    return Err(Error::new(
+                        b.at,
+                        "E_FIELD",
+                        format!("$concat expects the same fields in {a} and {b}"),
+                    )
+                    .related(&self.design.source, a.at));
+                }
+                left.check_rows(rows, "$concat", at)?;
+                let mut result = Table::new();
+                for (label, column) in *x {
+                    result.insert(label.clone(), append(column, &y[label])?);
+                }
+                Ok(List::Records(result))
+            }
+            _ => Err(Error::new(
+                b.at,
+                "E_CONST",
+                "$concat requires two columns or two tables",
+            )
+            .related(&self.design.source, a.at)),
+        }
+    }
+
+    fn project_rows(&self, op: &str, source: &Expr, order: &Expr, at: Span) -> Result<List> {
+        let data = self.select(op, source)?;
+        let indices = self.select(op, order)?.column(order)?;
+        let count = indices.cells.len();
+        if op == "$filter" {
+            if count != data.len() {
                 return Err(Error::new(
-                    cell.at,
+                    order.at,
                     "E_RANGE",
                     format!(
-                        "$gather {order}[{row}] index {} outside 0..{} for {source}",
-                        constant::display(&cell.value),
+                        "$filter mask length {count} does not match {source} (length {})",
                         data.len()
                     ),
                 )
-                .related(&self.design.source, at));
-            };
-            positions.push(i);
-        }
-        let project = |column: &Column| -> Result<Column> {
-            let mut result = Column::default();
-            for &i in &positions {
-                let cell = &column.cells[i];
-                self.meter.step(at)?;
-                self.meter.value(&cell.value, at)?;
-                result.cells.push(cell.clone());
+                .related(&self.design.source, source.at));
             }
-            Ok(result)
-        };
+        } else {
+            data.check_rows(count, op, at)?;
+        }
+        // A filter can only shrink its input. Compute the positions once so
+        // every column keeps the same order, including duplicate rows.
+        let mut positions = Vec::with_capacity(count);
+        for (row, cell) in indices.cells.iter().enumerate() {
+            self.meter.step(at)?;
+            if op == "$filter" {
+                if cell.value.bits() > 1 {
+                    return Err(Error::new(
+                        cell.at,
+                        "E_RANGE",
+                        format!(
+                            "$filter {order}[{row}] expects 0 or 1, got {}",
+                            constant::display(&cell.value)
+                        ),
+                    )
+                    .related(&self.design.source, at));
+                }
+                if !cell.value.is_zero() {
+                    positions.push(row);
+                }
+            } else {
+                let Some(i) = cell.value.to_usize().filter(|&i| i < data.len()) else {
+                    return Err(Error::new(
+                        cell.at,
+                        "E_RANGE",
+                        format!(
+                            "$gather {order}[{row}] index {} outside 0..{} for {source}",
+                            constant::display(&cell.value),
+                            data.len()
+                        ),
+                    )
+                    .related(&self.design.source, at));
+                };
+                positions.push(i);
+            }
+        }
+        if positions.is_empty() {
+            return Err(
+                Error::new(order.at, "E_RANGE", "$filter must retain at least one row")
+                    .related(&self.design.source, at),
+            );
+        }
+        let project =
+            |column: &Column| self.copy_cells(positions.iter().map(|&i| &column.cells[i]), at);
         Ok(match data {
             Selection::Column(c) => List::Values(project(c)?),
             Selection::Table(t) => {

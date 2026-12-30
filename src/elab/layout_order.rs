@@ -41,8 +41,8 @@ mod named {
                 for (i, a) in args.iter().enumerate() {
                     // A projection reads the whole declaration. The field is
                     // a label, never an independently visible constant.
-                    if (i == 0 && (syntax::list_builtin(op) || syntax::list_transform(op)))
-                        || op == "$gather"
+                    if (i == 0 && (syntax::list_builtin(op) || op == "$map"))
+                        || matches!(op.as_str(), "$gather" | "$concat" | "$filter")
                     {
                         if let ExprKind::Ref(path) = &a.kind {
                             visit(path.split('.').next().unwrap(), a.at, false);
