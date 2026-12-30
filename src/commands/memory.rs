@@ -1,5 +1,6 @@
 //! Show expanded instance paths in the checked logical design. This report
 //! deliberately counts declarations, not inferred target primitives.
+mod contract;
 use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap};
@@ -7,10 +8,12 @@ use std::process::ExitCode;
 use xdl::ir::{Design, Id, Op, ReadMode, Role, Type};
 use xdl::project::Build;
 
-const HELP: &str = "Usage: xdl memory FILE [OPTIONS]
+const HELP: &str = "Usage: xdl memory FILE [OPTIONS] [--check EXPECT.json]
 Report logical banks, clocks, read latency, masks and shared write buses as JSON.
 Accepts -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR,
 --image NAME=FILE, --timing FILE, --extension DIR and --extension-lock FILE.
+Use --check with an xdl-memory-contract-v1 inventory of paths and logical ports.
+Exit 0 for a match, 1 for invalid inputs, 2 for a mismatch, 3 for uncovered banks.
 No target mapping is implied. Compare mapped RAMs and registers separately.";
 
 // Follow only exact aliases; two expressions computing the same bits may be
@@ -120,8 +123,11 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         return Ok(ExitCode::SUCCESS);
     }
     let mut design = DesignArgs::default();
+    let mut check = None;
     while let Some(arg) = args.next() {
-        if !design.option(&arg, || {
+        if arg == "--check" && check.is_none() {
+            check = Some(args.next().ok_or("expected a file after --check")?);
+        } else if !design.option(&arg, || {
             args.next()
                 .ok_or_else(|| format!("missing argument after {arg}"))
         })? {
@@ -132,5 +138,13 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let design = build
         .simulation_design()
         .map_err(|e| format!("{}: {}", e.code, e.message))?;
-    crate::deliver(report(&build, &design), None, std::iter::empty())
+    let report = report(&build, &design);
+    match check {
+        Some(path) => {
+            let (result, code) = contract::compare(&report, &path)?;
+            crate::deliver(result, None, std::iter::empty())?;
+            Ok(ExitCode::from(code))
+        }
+        None => crate::deliver(report, None, std::iter::empty()),
+    }
 }
