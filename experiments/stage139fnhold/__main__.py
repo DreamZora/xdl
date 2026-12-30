@@ -49,9 +49,15 @@ def fault(name, text, reply):
     token = text.splitlines()[at["line"]-1][at["column"]-1:at["end_column"]-1]
     require(at["file"] == "selector.xdl" and diag["instance"] == "selector", diag)
     want = dict(same_width=("E_TYPE", "spare"), lost_sign=("E_TYPE", "spare_bias"),
-                category=("E_CONSTRAINT", "word"))[name]
+                category=("E_CONSTRAINT", "T"))[name]
     require((diag["code"], token) == want and not reply.get("trace"), diag)
-    return dict(code=diag["code"], token=token, at=at)
+    result = dict(code=diag["code"], token=token, at=at)
+    if name == "category":
+        decl = diag["secondary"]
+        constraint = text.splitlines()[decl["line"]-1][decl["column"]-1:decl["end_column"]-1]
+        require(constraint == "word" and "Reading" in diag["message"], diag)
+        result.update(constraint=constraint, declaration=decl)
+    return result
 
 
 def inspect(reply, width, flipped):

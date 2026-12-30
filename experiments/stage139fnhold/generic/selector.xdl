@@ -1,0 +1,40 @@
+module selector[W: pos = 4](
+    in clk: clock, in rst: bit, in sample: bit, in prefer_spare: bit,
+    in online: uint[2], in live: Reading, in spare: Reading,
+    in live_bias: sint[W], in spare_bias: sint[W],
+    in estimate: uint[4], in last_tick: uint[4],
+    out recorded: Reading, out correction: sint[W], out negative: bit,
+    out age: uint[4], out stale: bit, out alarm: bit
+) {
+    struct Reading { station: uint[3], fault: bit }
+    struct Ticket { station: uint[3], fault: bit }
+
+    fn pick[T: type](second: bit, a: T, b: T) -> T {
+        return second ? b : a
+    }
+    fn keep[T: type(word)](valid: bit, prior: T, value: T) -> T {
+        return valid ? value : prior
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg saved: Reading = Reading(station = 0, fault = 0)
+        reg bias: sint[W] = 0
+        reg tick: uint[4] = 0
+        reg empty: bit = 1
+        let found = online != 0
+        let second = bit_at(online, 1) & (prefer_spare | !bit_at(online, 0))
+        let info = pick[T = Reading](second, live, spare)
+        let offset = pick[T = sint[W]](second, live_bias, spare_bias)
+        let chosen_age = pick[T = uint[4]](second, estimate, last_tick)
+        next saved = (found & sample) ? info : saved
+        next bias = keep[T = sint[W]](found & sample, bias, offset)
+        next tick = keep[T = uint[4]](found & sample, tick, chosen_age)
+        next empty = sample ? !found : empty
+        drive recorded = saved
+        drive correction = bias
+        drive negative = bias < 0
+        drive age = tick
+        drive stale = empty
+        drive alarm = !empty & saved.fault
+    }
+}

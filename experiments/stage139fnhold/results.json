@@ -1,0 +1,383 @@
+{
+  "generic": {
+    "faults": {
+      "bias_hold": {
+        "actual": 0,
+        "expected": 8,
+        "index": 2,
+        "phase": "after",
+        "signal": "correction"
+      },
+      "category": {
+        "at": {
+          "column": 25,
+          "end_column": 26,
+          "file": "selector.xdl",
+          "line": 26
+        },
+        "code": "E_CONSTRAINT",
+        "constraint": "word",
+        "declaration": {
+          "column": 21,
+          "end_column": 25,
+          "file": "selector.xdl",
+          "line": 12
+        },
+        "token": "T"
+      },
+      "lost_sign": {
+        "at": {
+          "column": 59,
+          "end_column": 69,
+          "file": "selector.xdl",
+          "line": 27
+        },
+        "code": "E_TYPE",
+        "token": "spare_bias"
+      },
+      "same_width": {
+        "at": {
+          "column": 52,
+          "end_column": 57,
+          "file": "selector.xdl",
+          "line": 26
+        },
+        "code": "E_TYPE",
+        "token": "spare"
+      },
+      "wrong_station": {
+        "actual": 2,
+        "expected": 9,
+        "index": 2,
+        "phase": "after",
+        "signal": "recorded"
+      }
+    },
+    "mailbox": {
+      "changes": {
+        "added": 4,
+        "removed": 2
+      },
+      "costs": {
+        "gates": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "elapsed_ns": 4345748699,
+      "observations": 1029,
+      "steps": 515,
+      "template_fault": {
+        "actual": 24,
+        "expected": 7,
+        "index": 2,
+        "phase": "after",
+        "signal": "head"
+      }
+    },
+    "variants": {
+      "base": {
+        "costs": {
+          "gates": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "flipped": {
+        "costs": {
+          "gates": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "narrow": {
+        "costs": {
+          "gates": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "rtlil": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "sv": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "v": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "wide": {
+        "costs": {
+          "gates": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "rtlil": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "sv": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "v": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      }
+    }
+  },
+  "original": {
+    "faults": {
+      "bias_hold": {
+        "actual": 0,
+        "expected": 8,
+        "index": 2,
+        "phase": "after",
+        "signal": "correction"
+      },
+      "lost_sign": {
+        "at": {
+          "column": 51,
+          "end_column": 61,
+          "file": "selector.xdl",
+          "line": 36
+        },
+        "code": "E_TYPE",
+        "token": "spare_bias"
+      },
+      "same_width": {
+        "at": {
+          "column": 47,
+          "end_column": 52,
+          "file": "selector.xdl",
+          "line": 35
+        },
+        "code": "E_TYPE",
+        "token": "spare"
+      },
+      "wrong_station": {
+        "actual": 2,
+        "expected": 9,
+        "index": 2,
+        "phase": "after",
+        "signal": "recorded"
+      }
+    },
+    "mailbox": {
+      "changes": {
+        "added": 10,
+        "removed": 5
+      },
+      "costs": {
+        "gates": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "rtlil": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "sv": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        },
+        "v": {
+          "combinational": 24,
+          "depth": 4,
+          "flops": 16
+        }
+      },
+      "elapsed_ns": 4741954785,
+      "observations": 1029,
+      "steps": 515,
+      "template_fault": {
+        "actual": 24,
+        "expected": 7,
+        "index": 2,
+        "phase": "after",
+        "signal": "head"
+      }
+    },
+    "variants": {
+      "base": {
+        "costs": {
+          "gates": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "flipped": {
+        "costs": {
+          "gates": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "rtlil": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "sv": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          },
+          "v": {
+            "combinational": 20,
+            "depth": 4,
+            "flops": 13
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "narrow": {
+        "costs": {
+          "gates": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "rtlil": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "sv": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          },
+          "v": {
+            "combinational": 17,
+            "depth": 4,
+            "flops": 10
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      },
+      "wide": {
+        "costs": {
+          "gates": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "rtlil": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "sv": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          },
+          "v": {
+            "combinational": 81,
+            "depth": 4,
+            "flops": 74
+          }
+        },
+        "observations": 1031,
+        "steps": 516
+      }
+    }
+  }
+}
