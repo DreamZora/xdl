@@ -1,0 +1,15 @@
+timing for two_lane {
+    clock emit_clk = 8ns
+    clock read_clk = 12ns
+    reset emit_rst relative rising(emit_clk) min 90ps max 210ps
+    reset read_rst relative rising(read_clk) min 120ps max 240ps
+    input offer_a relative rising(emit_clk) min 100ps max 200ps
+    input offer_b relative rising(emit_clk) min 110ps max 220ps
+    input take_a relative rising(read_clk) min 130ps max 230ps
+    input take_b relative rising(read_clk) min 140ps max 250ps
+    output space_a relative rising(emit_clk) min -0.05ns max 0.15ns
+    output space_b relative rising(emit_clk) min -0.06ns max 0.16ns
+    output valid_a relative rising(read_clk) min -0.07ns max 0.17ns
+    output valid_b relative rising(read_clk) min -0.08ns max 0.18ns
+    output pairs relative rising(read_clk) min -0.01ns max 0.2ns
+}
