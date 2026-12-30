@@ -1,0 +1,89 @@
+seed = 146
+
+[[phase]]
+cycles = 1
+drive = {rst=1, clear=0, send_job=0, urgent=0, code=0, grant=1, receipt=0}
+
+[[phase]]
+cycles = 6
+drive = {rst=0, clear=0, send_job=0, urgent=0, code=0, grant=1, receipt="prev.ticket"}
+
+# Normal ticket 3 and immediate ticket 18. Hold the acknowledgement for a cycle.
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=0, code=3, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=1, code=18, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=0, urgent=0, code=0, grant=0, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 2
+drive = {rst=0, clear=0, send_job=0, urgent=0, code=0, grant=1, receipt="prev.ticket"}
+
+# Cancel two copies of 7 by clearing, then cancel a single 8 by reset.
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=0, code=7, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=1, code=7, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=1, send_job=0, urgent=0, code=0, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=0, code=8, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=1, clear=0, send_job=0, urgent=0, code=0, grant=1, receipt="prev.ticket"}
+
+# Both identical tickets must be delivered, once each.
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=0, code=17, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 1
+drive = {rst=0, clear=0, send_job=1, urgent=1, code=17, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 3
+drive = {rst=0, clear=0, send_job=0, urgent=0, code=0, grant=1, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 256
+drive = {rst=0, clear=0, send_job={choose=[0,1]}, urgent={choose=[0,1]}, code={range=[1,31]}, grant={choose=[0,1]}, receipt="prev.ticket"}
+
+[[phase]]
+cycles = 8
+drive = {rst=0, clear=0, send_job=0, urgent=0, code=0, grant={when={"prev.shown"=1},then=1,else=0}, receipt="prev.ticket"}
+
+[[score]]
+name = "tickets"
+order = "any"
+accept = {"in.send_job"=1, "before.available"=1}
+deliver = {"before.retired"=1}
+expected = ["in.code"]
+actual = ["before.result"]
+cancel = {"in.clear"=1}
+
+[[cross]]
+name = "admission"
+when = {"in.send_job"=1}
+axes = ["in.urgent", "before.available"]
+bins = [[0,0], [0,1], [1,0], [1,1]]
+
+[[cross]]
+name = "respond"
+when = {"before.shown"=1, "in.clear"=0}
+axes = ["in.grant", "before.served"]
+bins = [[0,0], [0,1], [1,0], [1,1]]
