@@ -3,6 +3,7 @@
 mod differences;
 mod lookup;
 mod review;
+pub(crate) mod session;
 mod workspace;
 
 use super::trace::{Graph, Options};
@@ -51,6 +52,16 @@ fn io_error(e: std::io::Error) -> Value {
     error("E_IO", e)
 }
 
+enum Draft {
+    File(String),
+    Text(String),
+}
+
+enum Previous {
+    File(String),
+    Snapshot(String),
+}
+
 struct Config {
     request: Value,
     events: bool,
@@ -61,17 +72,16 @@ struct Config {
     history: usize,
     limit: usize,
     witnesses: usize,
-    changes: Vec<(String, String)>,
+    changes: Vec<(String, Draft)>,
     capture: Option<String>,
-    baseline: Option<String>,
+    baseline: Option<Previous>,
     review: Option<String>,
     full: bool,
 }
 
 impl Config {
-    fn parse(top: String, mut args: impl Iterator<Item = String>) -> Result<Self, String> {
-        let mut design = DesignArgs::default();
-        let mut cfg = Self {
+    fn new() -> Self {
+        Self {
             request: Value::Null,
             events: false,
             path: None,
@@ -86,7 +96,12 @@ impl Config {
             baseline: None,
             review: None,
             full: false,
-        };
+        }
+    }
+
+    fn parse(top: String, mut args: impl Iterator<Item = String>) -> Result<Self, String> {
+        let mut design = DesignArgs::default();
+        let mut cfg = Self::new();
         let mut seen = BTreeSet::new();
         let mut stimulus = None;
         while let Some(arg) = args.next() {
@@ -120,7 +135,7 @@ impl Config {
                     cfg.events = arg == "--events";
                     stimulus = Some(take()?);
                 }
-                "--baseline" => cfg.baseline = Some(take()?),
+                "--baseline" => cfg.baseline = Some(Previous::File(take()?)),
                 "--review" => cfg.review = Some(take()?),
                 "--full" => cfg.full = true,
                 "--capture" => cfg.capture = Some(take()?),
@@ -130,7 +145,7 @@ impl Config {
                         .split_once('=')
                         .filter(|(s, d)| !s.is_empty() && !d.is_empty())
                         .ok_or("expected SOURCE=DRAFT after --replace")?;
-                    cfg.changes.push((source.into(), draft.into()));
+                    cfg.changes.push((source.into(), Draft::File(draft.into())));
                 }
                 "--path" => cfg.path = Some(take()?),
                 "--sample" | "--event" => cfg.sample = number()?,
@@ -190,6 +205,14 @@ impl Config {
                     .into(),
             );
         }
+        cfg.design(top, design);
+        if let Some(file) = stimulus {
+            cfg.request[if cfg.events { "events" } else { "sim" }] = Value::String(file);
+        }
+        Ok(cfg)
+    }
+
+    fn design(&mut self, top: String, design: DesignArgs) {
         let params: BTreeMap<_, Value> = design
             .params
             .into_iter()
@@ -200,12 +223,8 @@ impl Config {
                 )
             })
             .collect();
-        cfg.request = json!({"version":1,"top":top, "libs":design.libs, "libraries":design.libraries,
+        self.request = json!({"version":1,"top":top, "libs":design.libs, "libraries":design.libraries,
             "library_roots":design.library_roots, "images":design.images,"timing":design.timing,"params":params,"emit":["ir"]});
-        if let Some(file) = stimulus {
-            cfg.request[if cfg.events { "events" } else { "sim" }] = Value::String(file);
-        }
-        Ok(cfg)
     }
 
     fn query(&self) -> Options<'_> {
@@ -266,7 +285,10 @@ fn overlays(cfg: &Config, planned: &mut BTreeMap<String, String>) -> Result<(Val
             ))
         })?;
         let path = source_key(&std::path::absolute(&original).map_err(io_error)?);
-        let text = read_source(draft).map_err(invalid)?;
+        let text = match draft {
+            Draft::File(path) => read_source(path).map_err(invalid)?,
+            Draft::Text(data) => data.clone(),
+        };
         let hash = digest(&text);
         planned.insert(original, hash.clone());
         changes.insert(path.clone(), hash);
@@ -296,14 +318,23 @@ fn capture(path: &str, bundle: &Value) -> Result<(), Value> {
     Ok(())
 }
 
-fn assess(mut cfg: Config) -> Result<Value, Value> {
+fn assess(mut cfg: Config, session: Option<&mut session::Session>) -> Result<Value, Value> {
     let workspace = workspace::Workspace::resolve(&mut cfg.request)?;
-    let review = cfg.review.as_deref().map(review::Plan::load).transpose()?;
-    let mut project = Project::default();
-    let mut report = json!({"format":FORMAT,"compiler":compiler_identity()?});
+    let mut local = session::Session::default();
+    let resident = session.is_some();
+    let session = session.unwrap_or(&mut local);
+    let review = cfg
+        .review
+        .as_deref()
+        .map(|file| review::Plan::load(file, &session.stimuli))
+        .transpose()?;
+    let mut project = session.base.clone();
+    let known_compiler = session.compiler.is_some();
+    let mut report = json!({"format":FORMAT,"compiler":session.identity()?});
     let mut request = cfg.request.clone();
     request["capture"] = json!(cfg.capture.is_some());
     let mut dependencies = json!({});
+    let mut manifest = Value::Null;
     let original = v1::inspect(
         &mut project,
         &request,
@@ -335,19 +366,33 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
                 }
             }
             report["snapshot"] = json!(digest(context.to_string()));
-            if let Some(path) = &cfg.baseline {
-                let previous: Baseline =
-                    serde_json::from_str(&read_source(path).map_err(invalid)?).map_err(invalid)?;
-                if previous.format != FORMAT || previous.snapshot != report["snapshot"] {
-                    return Err(stale(
-                        "previous report has different build or replay inputs",
-                    ));
+            if let Some(previous) = &cfg.baseline {
+                let matches = match previous {
+                    Previous::File(path) => {
+                        let previous: Baseline =
+                            serde_json::from_str(&read_source(path).map_err(invalid)?)
+                                .map_err(invalid)?;
+                        previous.format == FORMAT && previous.snapshot == report["snapshot"]
+                    }
+                    Previous::Snapshot(token) => token == &report["snapshot"],
+                };
+                if !matches {
+                    let mut err = stale("previous report has different build or replay inputs");
+                    if let Previous::Snapshot(token) = previous {
+                        if session.snapshot.as_ref() == Some(token) {
+                            err["changed"] = json!(session.changed(&context));
+                        }
+                    }
+                    return Err(err);
                 }
             }
             if text.is_some_and(|t| !(1..=100_000).contains(&t.lines().count())) {
                 return Err(invalid("expected 1..100000 samples or events"));
             }
             dependencies = inputs;
+            if resident {
+                manifest = context;
+            }
             Ok(())
         },
     )?;
@@ -355,13 +400,13 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
         ws.check(&original.ir)?;
     }
     let check_wiring = review.as_ref().is_some_and(|p| p.wiring.is_some());
-    let mut draft = |sources: &Value| {
+    let mut draft = |project: &mut Project, sources: &Value| {
         let mut planned = file_hashes(sources);
         let (replacements, changes) = overlays(&cfg, &mut planned)?;
         request["overlays"] = replacements;
         request["capture"] = json!(false);
         let candidate = v1::inspect(
-            &mut project,
+            project,
             &request,
             check_wiring,
             |sources, images, timing, text| {
@@ -387,12 +432,50 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
         Ok::<_, Value>((candidate, changes))
     };
     if let Some(plan) = review {
+        let snapshot = report["snapshot"].as_str().unwrap();
+        let hit = session.snapshot.as_deref() == Some(snapshot);
+        // A failed compile, stale source, wiring error or exceeded budget
+        // must never replace the last accepted preview or its base.
+        let previous = session.preview.as_ref().filter(|_| hit);
+        let mut preview = None;
         let candidate = if cfg.changes.is_empty() {
             None
         } else {
-            Some(draft(&original.sources)?)
+            let fork = preview.insert(previous.unwrap_or(&project).clone());
+            Some(draft(fork, &original.sources)?)
         };
-        report["review"] = plan.compare(&cfg, &original, candidate)?;
+        let result = plan.compare(&cfg, &original, candidate)?;
+        if resident {
+            let reason = match &session.snapshot {
+                None => "first",
+                Some(_) if hit => "same_snapshot",
+                Some(_) => "inputs_changed",
+            };
+            let source = if preview.is_none() {
+                "none"
+            } else if previous.is_some() {
+                "previous_preview"
+            } else {
+                "baseline"
+            };
+            report["reuse"] = json!({
+                "compiler":known_compiler, "reason":reason, "draft_from":source,
+                "inputs":plan.reuse(), "base":{
+                    "rebuilt":original.build.rebuilt, "reused":original.build.reused,
+                }
+            });
+            if !hit && session.snapshot.is_some() {
+                report["reuse"]["changed"] = json!(session.changed(&manifest));
+            }
+            if result["status"] != "rejected" {
+                session.inputs = manifest;
+                session.snapshot = Some(report["snapshot"].as_str().unwrap().into());
+                session.stimuli = plan.stimuli;
+                session.base = project;
+                session.preview = preview;
+            }
+        }
+        report["review"] = result;
         return Ok(report);
     }
     report["sources"] = original.sources.clone();
@@ -421,7 +504,7 @@ fn assess(mut cfg: Config) -> Result<Value, Value> {
             original.trace,
             original.build,
         ));
-        let (candidate, changes) = draft(&original.sources)?;
+        let (candidate, changes) = draft(&mut project, &original.sources)?;
         let graph = Graph::new(
             &candidate.ir,
             None,
@@ -451,7 +534,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let parsed = top
         .ok_or_else(|| "expected a top file".to_owned())
         .and_then(|top| Config::parse(top, args));
-    let (report, status) = match parsed.map_err(invalid).and_then(assess) {
+    let (report, status) = match parsed.map_err(invalid).and_then(|cfg| assess(cfg, None)) {
         Ok(report) => {
             let checked = report.get("candidate").unwrap_or(&report["simulation"]);
             let failed = checked["differences"].as_u64().is_some_and(|n| n > 0)

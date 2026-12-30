@@ -50,7 +50,9 @@ fn locate(mut e: Error, file: &str) -> Error {
     e
 }
 
-#[derive(Debug, Default)]
+// Drafts may fork the last good build. Cloning shares checked definitions
+// and bounded cone summaries, not live simulation or user input buffers.
+#[derive(Clone, Debug, Default)]
 pub struct Project {
     // Fixed for the lifetime of a project: optimized and source wiring
     // snapshots must never share the incremental cache.
@@ -64,7 +66,7 @@ pub struct Project {
 
 // Repeated requests must never retain an extra copy of an unbounded key map.
 // The root design already has the full effective parameter list.
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 enum ReplayArgs {
     #[default]
     Ineligible,
