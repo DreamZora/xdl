@@ -1,0 +1,1697 @@
+{
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "hardware": true,
+  "frame": {
+    "plain": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "group",
+        "cycles": 211,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 118,
+        "stalled_tails": 27,
+        "delivered": 109,
+        "tails": 51,
+        "gaps": 37,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 18,
+        "cost": {
+          "v": {
+            "flops": 17,
+            "combinational": 169,
+            "depth": 23
+          },
+          "sv": {
+            "flops": 17,
+            "combinational": 169,
+            "depth": 23
+          },
+          "rtlil": {
+            "flops": 17,
+            "combinational": 169,
+            "depth": 23
+          },
+          "gates": {
+            "flops": 17,
+            "combinational": 150,
+            "depth": 23
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "group",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 25,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 3,
+        "cost": {
+          "v": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "sv": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "group",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 105,
+        "stalled_tails": 33,
+        "delivered": 102,
+        "tails": 50,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 8,
+        "cost": {
+          "v": {
+            "flops": 7,
+            "combinational": 51,
+            "depth": 14
+          },
+          "sv": {
+            "flops": 7,
+            "combinational": 51,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 7,
+            "combinational": 51,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 7,
+            "combinational": 47,
+            "depth": 13
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "group",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 110,
+        "stalled_tails": 34,
+        "delivered": 105,
+        "tails": 53,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 71,
+        "cost": {
+          "v": {
+            "flops": 70,
+            "combinational": 853,
+            "depth": 32
+          },
+          "sv": {
+            "flops": 70,
+            "combinational": 853,
+            "depth": 32
+          },
+          "rtlil": {
+            "flops": 70,
+            "combinational": 853,
+            "depth": 32
+          },
+          "gates": {
+            "flops": 70,
+            "combinational": 556,
+            "depth": 76
+          }
+        }
+      }
+    ],
+    "item": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "item",
+        "cycles": 212,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 135,
+        "stalled_tails": 46,
+        "delivered": 126,
+        "tails": 70,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 13,
+        "cost": {
+          "v": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "sv": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "rtlil": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "gates": {
+            "flops": 13,
+            "combinational": 143,
+            "depth": 22
+          }
+        }
+      },
+      {
+        "n": 5,
+        "w": 8,
+        "service": "tails",
+        "cycles": 209,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 132,
+        "stalled_tails": 82,
+        "delivered": 123,
+        "tails": 123,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 13,
+        "cost": {
+          "v": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "sv": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "rtlil": {
+            "flops": 13,
+            "combinational": 163,
+            "depth": 23
+          },
+          "gates": {
+            "flops": 13,
+            "combinational": 143,
+            "depth": 22
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "item",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 2,
+        "cost": {
+          "v": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "sv": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "tails",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 57,
+        "delivered": 90,
+        "tails": 90,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 2,
+        "cost": {
+          "v": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "sv": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "rtlil": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          },
+          "gates": {
+            "flops": 2,
+            "combinational": 10,
+            "depth": 5
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "item",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 114,
+        "stalled_tails": 32,
+        "delivered": 111,
+        "tails": 59,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 6,
+        "cost": {
+          "v": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "sv": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 46,
+            "depth": 13
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "tails",
+        "cycles": 200,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 113,
+        "stalled_tails": 78,
+        "delivered": 110,
+        "tails": 110,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 6,
+        "cost": {
+          "v": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "sv": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 50,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 46,
+            "depth": 13
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "item",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 123,
+        "stalled_tails": 30,
+        "delivered": 118,
+        "tails": 65,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 68,
+        "cost": {
+          "v": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "sv": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "rtlil": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "gates": {
+            "flops": 68,
+            "combinational": 553,
+            "depth": 76
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "tails",
+        "cycles": 203,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 122,
+        "stalled_tails": 81,
+        "delivered": 117,
+        "tails": 117,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 68,
+        "cost": {
+          "v": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "sv": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "rtlil": {
+            "flops": 68,
+            "combinational": 850,
+            "depth": 32
+          },
+          "gates": {
+            "flops": 68,
+            "combinational": 553,
+            "depth": 76
+          }
+        }
+      }
+    ],
+    "group": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "group",
+        "cycles": 211,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 118,
+        "stalled_tails": 27,
+        "delivered": 109,
+        "tails": 51,
+        "gaps": 37,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 14,
+        "cost": {
+          "v": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "sv": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "rtlil": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "gates": {
+            "flops": 14,
+            "combinational": 159,
+            "depth": 23
+          }
+        },
+        "faults": {
+          "no_hold": {
+            "first": [
+              3,
+              "before",
+              "grant",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 29,
+              "file": "frame.xdl",
+              "line": 23
+            }
+          },
+          "rotate_each": {
+            "first": [
+              4,
+              "after",
+              "ready",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 31,
+              "file": "frame.xdl",
+              "line": 24
+            }
+          },
+          "release_gap": {
+            "first": [
+              5,
+              "after",
+              "ready",
+              0,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 31,
+              "file": "frame.xdl",
+              "line": 24
+            }
+          },
+          "tail_seen": {
+            "first": [
+              6,
+              "after",
+              "grant",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 29,
+              "file": "frame.xdl",
+              "line": 23
+            }
+          },
+          "other_last": {
+            "first": [
+              2,
+              "before",
+              "final_item",
+              0,
+              1
+            ],
+            "location": {
+              "column": 28,
+              "end_column": 32,
+              "file": "frame.xdl",
+              "line": 26
+            }
+          }
+        }
+      },
+      {
+        "n": 5,
+        "w": 8,
+        "service": "tails",
+        "cycles": 209,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 132,
+        "stalled_tails": 82,
+        "delivered": 123,
+        "tails": 123,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 14,
+        "cost": {
+          "v": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "sv": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "rtlil": {
+            "flops": 14,
+            "combinational": 179,
+            "depth": 24
+          },
+          "gates": {
+            "flops": 14,
+            "combinational": 159,
+            "depth": 23
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "group",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 25,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 3,
+        "cost": {
+          "v": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "sv": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "tails",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 57,
+        "delivered": 90,
+        "tails": 90,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 3,
+        "cost": {
+          "v": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "sv": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "rtlil": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          },
+          "gates": {
+            "flops": 3,
+            "combinational": 12,
+            "depth": 6
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "group",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 105,
+        "stalled_tails": 33,
+        "delivered": 102,
+        "tails": 50,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 7,
+        "cost": {
+          "v": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "sv": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 7,
+            "combinational": 53,
+            "depth": 14
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "tails",
+        "cycles": 200,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 113,
+        "stalled_tails": 78,
+        "delivered": 110,
+        "tails": 110,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 7,
+        "cost": {
+          "v": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "sv": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 7,
+            "combinational": 57,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 7,
+            "combinational": 53,
+            "depth": 14
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "group",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 110,
+        "stalled_tails": 34,
+        "delivered": 105,
+        "tails": 53,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 69,
+        "cost": {
+          "v": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "sv": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "rtlil": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "gates": {
+            "flops": 69,
+            "combinational": 563,
+            "depth": 77
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "tails",
+        "cycles": 203,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 122,
+        "stalled_tails": 81,
+        "delivered": 117,
+        "tails": 117,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 69,
+        "cost": {
+          "v": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "sv": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "rtlil": {
+            "flops": 69,
+            "combinational": 860,
+            "depth": 33
+          },
+          "gates": {
+            "flops": 69,
+            "combinational": 563,
+            "depth": 77
+          }
+        }
+      }
+    ]
+  },
+  "writeback": {
+    "plain": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "group",
+        "cycles": 211,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 118,
+        "stalled_tails": 27,
+        "delivered": 109,
+        "tails": 51,
+        "gaps": 37,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 42,
+        "cost": {
+          "v": {
+            "flops": 41,
+            "combinational": 137,
+            "depth": 16
+          },
+          "sv": {
+            "flops": 41,
+            "combinational": 137,
+            "depth": 16
+          },
+          "rtlil": {
+            "flops": 41,
+            "combinational": 137,
+            "depth": 16
+          },
+          "gates": {
+            "flops": 41,
+            "combinational": 136,
+            "depth": 18
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "group",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 25,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 6,
+        "cost": {
+          "v": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "sv": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "group",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 105,
+        "stalled_tails": 33,
+        "delivered": 102,
+        "tails": 50,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 20,
+        "cost": {
+          "v": {
+            "flops": 19,
+            "combinational": 47,
+            "depth": 11
+          },
+          "sv": {
+            "flops": 19,
+            "combinational": 47,
+            "depth": 11
+          },
+          "rtlil": {
+            "flops": 19,
+            "combinational": 47,
+            "depth": 11
+          },
+          "gates": {
+            "flops": 19,
+            "combinational": 47,
+            "depth": 11
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "group",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 110,
+        "stalled_tails": 34,
+        "delivered": 105,
+        "tails": 53,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 266,
+        "cost": {
+          "v": {
+            "flops": 265,
+            "combinational": 253,
+            "depth": 13
+          },
+          "sv": {
+            "flops": 265,
+            "combinational": 253,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 265,
+            "combinational": 253,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 265,
+            "combinational": 253,
+            "depth": 13
+          }
+        }
+      }
+    ],
+    "item": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "item",
+        "cycles": 212,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 135,
+        "stalled_tails": 46,
+        "delivered": 126,
+        "tails": 70,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 37,
+        "cost": {
+          "v": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "sv": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "rtlil": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "gates": {
+            "flops": 37,
+            "combinational": 129,
+            "depth": 16
+          }
+        }
+      },
+      {
+        "n": 5,
+        "w": 8,
+        "service": "tails",
+        "cycles": 209,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 132,
+        "stalled_tails": 82,
+        "delivered": 123,
+        "tails": 123,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 37,
+        "cost": {
+          "v": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "sv": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "rtlil": {
+            "flops": 37,
+            "combinational": 131,
+            "depth": 16
+          },
+          "gates": {
+            "flops": 37,
+            "combinational": 129,
+            "depth": 16
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "item",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 5,
+        "cost": {
+          "v": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "sv": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "tails",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 57,
+        "delivered": 90,
+        "tails": 90,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 5,
+        "cost": {
+          "v": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "sv": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "rtlil": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          },
+          "gates": {
+            "flops": 5,
+            "combinational": 23,
+            "depth": 7
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "item",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 114,
+        "stalled_tails": 32,
+        "delivered": 111,
+        "tails": 59,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 18,
+        "cost": {
+          "v": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "sv": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "rtlil": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "gates": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "tails",
+        "cycles": 200,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 113,
+        "stalled_tails": 78,
+        "delivered": 110,
+        "tails": 110,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 18,
+        "cost": {
+          "v": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "sv": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "rtlil": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          },
+          "gates": {
+            "flops": 18,
+            "combinational": 46,
+            "depth": 11
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "item",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 123,
+        "stalled_tails": 30,
+        "delivered": 118,
+        "tails": 65,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 263,
+        "cost": {
+          "v": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "sv": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "tails",
+        "cycles": 203,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 122,
+        "stalled_tails": 81,
+        "delivered": 117,
+        "tails": 117,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 263,
+        "cost": {
+          "v": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "sv": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 263,
+            "combinational": 250,
+            "depth": 13
+          }
+        }
+      }
+    ],
+    "group": [
+      {
+        "n": 5,
+        "w": 8,
+        "service": "group",
+        "cycles": 211,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 118,
+        "stalled_tails": 27,
+        "delivered": 109,
+        "tails": 51,
+        "gaps": 37,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 38,
+        "cost": {
+          "v": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "sv": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "rtlil": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "gates": {
+            "flops": 38,
+            "combinational": 145,
+            "depth": 18
+          }
+        },
+        "faults": {
+          "no_hold": {
+            "first": [
+              3,
+              "before",
+              "grant",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 29,
+              "file": "writeback.xdl",
+              "line": 27
+            }
+          },
+          "rotate_each": {
+            "first": [
+              4,
+              "after",
+              "ready",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 31,
+              "file": "writeback.xdl",
+              "line": 28
+            }
+          },
+          "release_gap": {
+            "first": [
+              5,
+              "after",
+              "ready",
+              0,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 31,
+              "file": "writeback.xdl",
+              "line": 28
+            }
+          },
+          "tail_seen": {
+            "first": [
+              6,
+              "after",
+              "grant",
+              16,
+              1
+            ],
+            "location": {
+              "column": 23,
+              "end_column": 29,
+              "file": "writeback.xdl",
+              "line": 27
+            }
+          },
+          "other_last": {
+            "first": [
+              2,
+              "before",
+              "final_item",
+              0,
+              1
+            ],
+            "location": {
+              "column": 28,
+              "end_column": 32,
+              "file": "writeback.xdl",
+              "line": 30
+            }
+          }
+        }
+      },
+      {
+        "n": 5,
+        "w": 8,
+        "service": "tails",
+        "cycles": 209,
+        "skipped_max": 4,
+        "cancelled": 9,
+        "offered": 132,
+        "stalled_tails": 82,
+        "delivered": 123,
+        "tails": 123,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 38,
+        "cost": {
+          "v": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "sv": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "rtlil": {
+            "flops": 38,
+            "combinational": 147,
+            "depth": 17
+          },
+          "gates": {
+            "flops": 38,
+            "combinational": 145,
+            "depth": 18
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "group",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 30,
+        "delivered": 90,
+        "tails": 48,
+        "gaps": 25,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 6,
+        "cost": {
+          "v": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "sv": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          }
+        }
+      },
+      {
+        "n": 1,
+        "w": 1,
+        "service": "tails",
+        "cycles": 197,
+        "skipped_max": 0,
+        "cancelled": 1,
+        "offered": 91,
+        "stalled_tails": 57,
+        "delivered": 90,
+        "tails": 90,
+        "gaps": 0,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 6,
+        "cost": {
+          "v": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "sv": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "rtlil": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          },
+          "gates": {
+            "flops": 6,
+            "combinational": 25,
+            "depth": 8
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "group",
+        "cycles": 201,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 105,
+        "stalled_tails": 33,
+        "delivered": 102,
+        "tails": 50,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 19,
+        "cost": {
+          "v": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "sv": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "rtlil": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "gates": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          }
+        }
+      },
+      {
+        "n": 2,
+        "w": 4,
+        "service": "tails",
+        "cycles": 200,
+        "skipped_max": 1,
+        "cancelled": 3,
+        "offered": 113,
+        "stalled_tails": 78,
+        "delivered": 110,
+        "tails": 110,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 19,
+        "cost": {
+          "v": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "sv": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "rtlil": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          },
+          "gates": {
+            "flops": 19,
+            "combinational": 53,
+            "depth": 12
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "group",
+        "cycles": 204,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 110,
+        "stalled_tails": 34,
+        "delivered": 105,
+        "tails": 53,
+        "gaps": 20,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "state": 264,
+        "cost": {
+          "v": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "sv": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          }
+        }
+      },
+      {
+        "n": 3,
+        "w": 65,
+        "service": "tails",
+        "cycles": 203,
+        "skipped_max": 2,
+        "cancelled": 5,
+        "offered": 122,
+        "stalled_tails": 81,
+        "delivered": 117,
+        "tails": 117,
+        "full_cycles": 32,
+        "full_delivered": 32,
+        "gaps": 0,
+        "state": 264,
+        "cost": {
+          "v": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "sv": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "rtlil": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          },
+          "gates": {
+            "flops": 264,
+            "combinational": 260,
+            "depth": 14
+          }
+        }
+      }
+    ]
+  }
+}
