@@ -1,6 +1,6 @@
 # 第三阶段验收记录 · RAM、有限队列与跨时钟交付
 
-**开发版用同一个 `xdl` 编译、回放和检查存储结构。** 从[镜像与仿真](#rust-存储与镜像)开始，按[读写端口与冲突](#ram-端口与冲突)选择同址行为。第 132 阶段增加了[类型化存储与独立读写时钟](stage-132.md)。原始单钟与跨域验收分别见 [8b](stage-8b.md) 和 [8c](stage-8c.md)。
+**开发版用同一个 `xdl` 编译、回放和检查存储结构。** 从[镜像与仿真](#rust-存储与镜像)开始，按[读写端口与冲突](#ram-端口与冲突)选择同址行为。用[类型化存储与独立读写时钟](stage-132.md)保留记录及采样域，用[独立合同](stage-132-contract.md)核对端口意图。原始单钟与跨域验收分别见 [8b](stage-8b.md) 和 [8c](stage-8c.md)。
 
 [同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
 
@@ -20,6 +20,7 @@
 ```sh
 xdl examples/storage/fifo.xdl -P D=5 -P W=17 --emit sv
 xdl memory experiments/stage132/dual_capture.xdl
+xdl memory experiments/stage132/score/score.xdl --check experiments/stage132/score/ports.json
 xdl experiments/stage132/dual_capture.xdl --events experiments/stage132/dual_capture.jsonl
 xdl examples/storage/async_fifo.xdl -P D=8 --emit ir
 ```
