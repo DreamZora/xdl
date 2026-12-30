@@ -1,0 +1,12 @@
+module raw_table[W: pos = 8, D: pos = 4, const A = $uint_bits(D - 1)](
+    in clk: clock, in rst: bit, in we: bit, in wa: uint[A],
+    in wd: uint[W], in mask: uint[W], in re: bit, in ra: uint[A],
+    out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        ram entries: uint[W] depth D
+        port word = read_new(entries, ra, re)
+        write entries(wa, wd, we, mask)
+        drive q = word
+    }
+}

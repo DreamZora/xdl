@@ -1,0 +1,493 @@
+{
+  "inventory": {
+    "5": {
+      "costs": {
+        "packed": {
+          "gates": {
+            "combinational": 193,
+            "depth": 10,
+            "flops": 60
+          },
+          "rtlil": {
+            "combinational": 188,
+            "depth": 11,
+            "flops": 60
+          },
+          "sv": {
+            "combinational": 190,
+            "depth": 8,
+            "flops": 60
+          },
+          "v": {
+            "combinational": 190,
+            "depth": 8,
+            "flops": 60
+          }
+        },
+        "typed": {
+          "gates": {
+            "combinational": 193,
+            "depth": 10,
+            "flops": 60
+          },
+          "rtlil": {
+            "combinational": 188,
+            "depth": 11,
+            "flops": 60
+          },
+          "sv": {
+            "combinational": 190,
+            "depth": 8,
+            "flops": 60
+          },
+          "v": {
+            "combinational": 190,
+            "depth": 8,
+            "flops": 60
+          }
+        }
+      },
+      "cycles": 370,
+      "faults": {
+        "ignore_busy": {
+          "actual": 1,
+          "expected": 0,
+          "index": 12,
+          "inputs": {
+            "change": 0,
+            "mask": 512,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "blocked"
+        },
+        "no_hold": {
+          "actual": 128,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "change": 128,
+            "mask": 1023,
+            "ra": 0,
+            "re": 0,
+            "rst": 0,
+            "wa": 0,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        },
+        "read_old": {
+          "actual": 705,
+          "expected": 737,
+          "index": 8,
+          "inputs": {
+            "change": 480,
+            "mask": 32,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        },
+        "write_all": {
+          "actual": 480,
+          "expected": 737,
+          "index": 8,
+          "inputs": {
+            "change": 480,
+            "mask": 32,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        }
+      },
+      "hx8k": {
+        "packed": {
+          "cells": {
+            "SB_DFFE": 50,
+            "SB_DFFESR": 10,
+            "SB_LUT4": 127
+          },
+          "events": 740,
+          "packed_lc": 179,
+          "setup_ns": 3.395
+        },
+        "typed": {
+          "cells": {
+            "SB_DFFE": 50,
+            "SB_DFFESR": 10,
+            "SB_LUT4": 127
+          },
+          "events": 740,
+          "packed_lc": 179,
+          "setup_ns": 3.395
+        }
+      },
+      "wrong_type": "inventory.xdl:11:24: E_TYPE: expected Location with matching layout, got Copy in inventory {\"D\": 5} (end column 30)"
+    },
+    "8": {
+      "costs": {
+        "packed": {
+          "gates": {
+            "combinational": 233,
+            "depth": 7,
+            "flops": 90
+          },
+          "rtlil": {
+            "combinational": 233,
+            "depth": 7,
+            "flops": 90
+          },
+          "sv": {
+            "combinational": 235,
+            "depth": 6,
+            "flops": 90
+          },
+          "v": {
+            "combinational": 235,
+            "depth": 6,
+            "flops": 90
+          }
+        },
+        "typed": {
+          "gates": {
+            "combinational": 233,
+            "depth": 7,
+            "flops": 90
+          },
+          "rtlil": {
+            "combinational": 233,
+            "depth": 7,
+            "flops": 90
+          },
+          "sv": {
+            "combinational": 235,
+            "depth": 6,
+            "flops": 90
+          },
+          "v": {
+            "combinational": 235,
+            "depth": 6,
+            "flops": 90
+          }
+        }
+      },
+      "cycles": 375,
+      "faults": {
+        "ignore_busy": {
+          "actual": 1,
+          "expected": 0,
+          "index": 15,
+          "inputs": {
+            "change": 0,
+            "mask": 512,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "blocked"
+        },
+        "no_hold": {
+          "actual": 128,
+          "expected": 0,
+          "index": 2,
+          "inputs": {
+            "change": 128,
+            "mask": 1023,
+            "ra": 0,
+            "re": 0,
+            "rst": 0,
+            "wa": 0,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        },
+        "read_old": {
+          "actual": 705,
+          "expected": 737,
+          "index": 11,
+          "inputs": {
+            "change": 480,
+            "mask": 32,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        },
+        "write_all": {
+          "actual": 480,
+          "expected": 737,
+          "index": 11,
+          "inputs": {
+            "change": 480,
+            "mask": 32,
+            "ra": 1,
+            "re": 1,
+            "rst": 0,
+            "wa": 1,
+            "we": 1
+          },
+          "kind": "sample",
+          "phase": "after",
+          "signal": "item"
+        }
+      },
+      "hx8k": {
+        "packed": {
+          "cells": {
+            "SB_DFFE": 80,
+            "SB_DFFESR": 10,
+            "SB_LUT4": 183
+          },
+          "events": 750,
+          "packed_lc": 265,
+          "setup_ns": 4.452
+        },
+        "typed": {
+          "cells": {
+            "SB_DFFE": 80,
+            "SB_DFFESR": 10,
+            "SB_LUT4": 183
+          },
+          "events": 750,
+          "packed_lc": 265,
+          "setup_ns": 3.71
+        }
+      },
+      "wrong_type": "inventory.xdl:11:24: E_TYPE: expected Location with matching layout, got Copy in inventory {\"D\": 8} (end column 30)"
+    }
+  },
+  "public": {
+    "coefficients": {
+      "counts": {
+        "reads": 194,
+        "simultaneous": 91,
+        "writes": 136
+      },
+      "events": 540,
+      "fault": {
+        "value": {
+          "bits": 1033,
+          "events": 399,
+          "expected": "11000",
+          "first": 10,
+          "observed": "00101"
+        }
+      },
+      "packed": {
+        "gates": {
+          "combinational": 84,
+          "depth": 5,
+          "flops": 41
+        },
+        "rtlil": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "sv": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "v": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        }
+      },
+      "typed": {
+        "gates": {
+          "combinational": 84,
+          "depth": 5,
+          "flops": 41
+        },
+        "rtlil": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "sv": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        },
+        "v": {
+          "combinational": 86,
+          "depth": 5,
+          "flops": 41
+        }
+      }
+    },
+    "minimal": {
+      "counts": {
+        "initial_data_mask": 512
+      },
+      "events": 4098,
+      "fault": {
+        "q": {
+          "bits": 2304,
+          "events": 1776,
+          "expected": "000",
+          "first": 70,
+          "observed": "001"
+        }
+      },
+      "packed": {
+        "gates": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 6
+        }
+      },
+      "typed": {
+        "gates": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 6
+        },
+        "rtlil": {
+          "combinational": 17,
+          "depth": 6,
+          "flops": 6
+        },
+        "sv": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 6
+        },
+        "v": {
+          "combinational": 20,
+          "depth": 4,
+          "flops": 6
+        }
+      }
+    },
+    "routing": {
+      "counts": {
+        "held": 40,
+        "invalid_read": 54,
+        "same_row": 22,
+        "writes": 107
+      },
+      "events": 538,
+      "fault": {
+        "drop": {
+          "bits": 151,
+          "events": 151,
+          "expected": "0",
+          "first": 18,
+          "observed": "1"
+        }
+      },
+      "packed": {
+        "gates": {
+          "combinational": 110,
+          "depth": 8,
+          "flops": 32
+        },
+        "rtlil": {
+          "combinational": 112,
+          "depth": 8,
+          "flops": 32
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        }
+      },
+      "typed": {
+        "gates": {
+          "combinational": 110,
+          "depth": 8,
+          "flops": 32
+        },
+        "rtlil": {
+          "combinational": 112,
+          "depth": 8,
+          "flops": 32
+        },
+        "sv": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        },
+        "v": {
+          "combinational": 114,
+          "depth": 6,
+          "flops": 32
+        }
+      }
+    }
+  },
+  "resize": {
+    "actual": 1023,
+    "expected": 0,
+    "index": 14,
+    "inputs": {
+      "change": 1023,
+      "mask": 1023,
+      "ra": 7,
+      "re": 1,
+      "rst": 0,
+      "wa": 7,
+      "we": 1
+    },
+    "kind": "sample",
+    "phase": "after",
+    "signal": "item"
+  },
+  "tickets": [
+    "packed",
+    "typed"
+  ]
+}
