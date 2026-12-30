@@ -1,0 +1,16 @@
+version = 1
+top = "correlator"
+source = "correlator.xdl"
+libs = ["bank.xdl", "mac.xdl"]
+tests = { products = "default.jsonl" }
+
+[[config]]
+name = "default"
+[[config]]
+name = "irregular"
+params = { N=5, D=7, S=3 }
+tests = { products = "irregular.jsonl" }
+[[config]]
+name = "stress"
+params = { N=53, D=5, S=7 }
+tests = { products = "stress.jsonl" }
