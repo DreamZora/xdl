@@ -25,6 +25,46 @@ pub fn parse(source: &str) -> Result<Module> {
     Parser::new(&tokens).module()
 }
 
+impl Module {
+    // Editor fragments need the same nominal type lookup as an entire module.
+    fn fragment<'a>(&'a self, tokens: &'a [Token<'a>]) -> Parser<'a> {
+        let parser = Parser::new(tokens);
+        #[cfg(feature = "named-data")]
+        let parser = {
+            let mut parser = parser;
+            parser.type_params.extend(
+                self.type_parameters()
+                    .chain(self.data.iter().map(|d| &d.name))
+                    .map(|name| name.text.as_str()),
+            );
+            parser
+        };
+        parser
+    }
+
+    /// Byte length through the final token of the first expression. This
+    /// excludes comments and whitespace following an assignment, even when
+    /// the next statement is on the same line.
+    pub fn expression_len(&self, source: &str) -> Result<usize> {
+        let tokens = lex(source)?;
+        let mut parser = self.fragment(&tokens);
+        parser.expr()?;
+        let last = tokens[tokens.len() - parser.tokens.len() - 1].text;
+        Ok(last.as_ptr() as usize - source.as_ptr() as usize + last.len())
+    }
+
+    /// Check exactly one data port type, without adding another declaration.
+    pub fn parse_data_type(&self, source: &str) -> Result<Type> {
+        let tokens = lex(source)?;
+        let mut parser = self.fragment(&tokens);
+        let ty = parser.ty(false)?;
+        if !parser.here().text.is_empty() {
+            return Err(parser.expected("E_SYNTAX", "end of type"));
+        }
+        Ok(ty)
+    }
+}
+
 // A single-source compile cannot validate even an unused dependency.
 pub(crate) fn parse_standalone(source: &str) -> Result<Module> {
     let tokens = lex(source)?;

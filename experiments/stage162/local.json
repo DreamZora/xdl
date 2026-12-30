@@ -1,0 +1,5 @@
+{
+  "edits": [
+    { "op": "parameter", "instance": "panel.other", "name": "MODE", "value": "2" }
+  ]
+}

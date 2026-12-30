@@ -1,0 +1,19 @@
+{
+  "edits": [
+    {
+      "op": "add_input", "module": "capture", "name": "clear", "type": "bit",
+      "bindings": { "panel.first": "clear_a", "panel.other": "clear_b" }
+    },
+    {
+      "op": "next", "module": "capture", "name": "saved",
+      "let": "selected", "value": "clear ? 0 : active"
+    }
+  ],
+  "wiring": {
+    "top": "panel",
+    "checks": {
+      "panel.first.clear": ["input", 1, "clear_a"],
+      "panel.other.clear": ["input", 1, "clear_b"]
+    }
+  }
+}

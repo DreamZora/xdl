@@ -1,0 +1,3 @@
+module monitor(in p: bit, in q: bit, out live: bit) {
+    drive live = p | q
+}

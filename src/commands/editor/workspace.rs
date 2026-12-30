@@ -313,6 +313,38 @@ impl Workspace {
         })
     }
 
+    pub fn project_group(&self) -> Result<Group, String> {
+        let design = self.design.as_ref().ok_or("edit requires --project")?;
+        let mut group = Group {
+            root: design.top.clone(),
+            ..Group::default()
+        };
+        group
+            .project(&Documents::new(), design, &self.libraries)
+            .map_err(super::edit::diagnostic)?;
+        Ok(group)
+    }
+
+    // Only root-owned modules can participate in a source transaction.
+    // A logical import is read-only even when the package has no lock yet.
+    pub fn edit_allowed(
+        &self,
+        group: &Group,
+        docs: &Documents,
+        paths: &[String],
+    ) -> Result<(), String> {
+        self.rename_allowed(docs, paths, &group.members)?;
+        for path in paths {
+            let local = self.design.as_ref().map_or(path == &group.root, |d| {
+                group.root == d.top && (path == &d.top || d.local_libs.contains(path))
+            });
+            if !local || !group.sources.contains_key(path) {
+                return Err(format!("E_VISIBILITY: not a local project source: {path}"));
+            }
+        }
+        Ok(())
+    }
+
     pub fn unchanged(&self) -> bool {
         self.manifests
             .iter()
