@@ -1,0 +1,41 @@
+module Trial[W: pos = 8, CROSS: bool = false](
+    in clk: clock, in rst: bit, in push: bit, in pick_b: bit, in admin: bit,
+    in cmd_a: uint[W], in cmd_b: uint[W], in take_a: bit, in take_b: bit,
+    out ready: bit, out valid_a: bit, out valid_b: bit, out denied: bit,
+    out payload: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg va: bit = 0
+        reg vb: bit = 0
+        reg fault: bit = 0
+        // BEGIN storage
+        reg qa: uint[W] = 0
+        reg qb: uint[W] = 0
+        // END storage
+
+        if CROSS { let to_b = !pick_b } else { let to_b = pick_b }
+        let room = (!va | take_a) & (!vb | take_b)
+        let load_a = room & push & !to_b
+        let load_b = room & push & to_b & admin
+        next va = room ? load_a : va
+        next vb = room ? load_b : vb
+        next fault = room & push & to_b & !admin
+        drive ready = room
+        drive valid_a = va
+        drive valid_b = vb
+        drive denied = fault
+
+        // BEGIN route
+        if CROSS {
+            let data_a = cmd_b
+            let data_b = cmd_a
+        } else {
+            let data_a = cmd_a
+            let data_b = cmd_b
+        }
+        next qa = load_a ? data_a : qa
+        next qb = load_b ? data_b : qb
+        drive payload = va ? qa : (vb ? qb : 0)
+        // END route
+    }
+}

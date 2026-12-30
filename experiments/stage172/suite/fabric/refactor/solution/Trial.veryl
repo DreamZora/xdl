@@ -1,0 +1,59 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param CROSS: bbool = $prop::CROSS,
+) (
+    clk: input clock,
+    rst: input reset_sync_high,
+    push: input logic,
+    pick_b: input logic,
+    admin: input logic,
+    cmd_a: input logic<W>,
+    cmd_b: input logic<W>,
+    take_a: input logic,
+    take_b: input logic,
+    ready: output logic,
+    valid_a: output logic,
+    valid_b: output logic,
+    denied: output logic,
+    payload: output logic<W>,
+) {
+    var va: logic;
+    var vb: logic;
+    var fault: logic;
+    // BEGIN storage
+    var saved: logic<W>;
+    // END storage
+
+    let to_b: logic = if CROSS ? !pick_b : pick_b;
+    let room: logic = (!va || take_a) && (!vb || take_b);
+    let load_a: logic = room && push && !to_b;
+    let load_b: logic = room && push && to_b && admin;
+    always_ff {
+        if_reset {
+            va = 0;
+            vb = 0;
+            fault = 0;
+        } else {
+            if room {
+                va = load_a;
+                vb = load_b;
+            }
+            fault = room && push && to_b && !admin;
+        }
+    }
+    assign ready = room;
+    assign valid_a = va;
+    assign valid_b = vb;
+    assign denied = fault;
+
+    // BEGIN route
+    always_ff {
+        if_reset {
+            saved = '0;
+        } else if load_a || load_b {
+            saved = if pick_b ? cmd_b : cmd_a;
+        }
+    }
+    assign payload = if va || vb ? saved : '0;
+    // END route
+}

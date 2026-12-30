@@ -1,0 +1,8 @@
+{
+  "kind": "refactor",
+  "cases": [
+    {"tb": "public.sv", "params": {"W": 8, "CROSS": false}, "state": [11, 11]},
+    {"tb": "hidden_edge.sv", "params": {"W": 1, "CROSS": true}, "state": [4, 4]},
+    {"tb": "hidden_wide.sv", "params": {"W": 65, "CROSS": true}, "state": [68, 68]}
+  ]
+}
