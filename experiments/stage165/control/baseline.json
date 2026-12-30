@@ -1,0 +1,553 @@
+{
+  "fix": {
+    "events": 42,
+    "start_mismatch": "event 34 signal=ready expected=0 actual=1",
+    "faulty_hardware": {
+      "N8_W5_D2": {
+        "events": 2560,
+        "instances": 25,
+        "register_bits": 104,
+        "ram_bits": 50,
+        "synchronizer_bits": 24,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 159,
+        "accepted": 273,
+        "replaced": 23,
+        "executed": 142,
+        "inhibited_load": 66,
+        "delivered": 140,
+        "lost": 127,
+        "expired": 77,
+        "cancelled_commands": 4,
+        "cancelled_receipts": 2,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 174,
+            "combinational": 784,
+            "depth": 13
+          },
+          "v": {
+            "flops": 174,
+            "combinational": 784,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 174,
+            "combinational": 784,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 174,
+            "combinational": 696,
+            "depth": 13
+          }
+        }
+      },
+      "N3_W2_D4": {
+        "events": 2560,
+        "instances": 10,
+        "register_bits": 39,
+        "ram_bits": 72,
+        "synchronizer_bits": 32,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 262,
+        "accepted": 490,
+        "invalid_slot": 25,
+        "replaced": 16,
+        "executed": 272,
+        "inhibited_load": 112,
+        "expired": 157,
+        "delivered": 267,
+        "lost": 213,
+        "cancelled_commands": 5,
+        "cancelled_receipts": 5,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 139,
+            "combinational": 257,
+            "depth": 13
+          },
+          "v": {
+            "flops": 139,
+            "combinational": 257,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 139,
+            "combinational": 257,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 139,
+            "combinational": 262,
+            "depth": 13
+          }
+        }
+      },
+      "N35_W7_D8": {
+        "events": 2560,
+        "instances": 106,
+        "register_bits": 557,
+        "ram_bits": 256,
+        "synchronizer_bits": 40,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 319,
+        "accepted": 678,
+        "invalid_slot": 29,
+        "replaced": 34,
+        "executed": 403,
+        "inhibited_load": 199,
+        "expired": 169,
+        "delivered": 390,
+        "lost": 265,
+        "cancelled_commands": 10,
+        "cancelled_receipts": 13,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 849,
+            "combinational": 4712,
+            "depth": 15
+          },
+          "v": {
+            "flops": 849,
+            "combinational": 4712,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 849,
+            "combinational": 4712,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 849,
+            "combinational": 3935,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "solution": {
+      "N8_W5_D2": {
+        "events": 2560,
+        "instances": 25,
+        "register_bits": 104,
+        "ram_bits": 50,
+        "synchronizer_bits": 24,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 414,
+        "accepted": 169,
+        "replaced": 18,
+        "executed": 164,
+        "inhibited_load": 88,
+        "delivered": 161,
+        "expired": 82,
+        "cancelled_commands": 5,
+        "cancelled_receipts": 3,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 174,
+            "combinational": 786,
+            "depth": 13
+          },
+          "v": {
+            "flops": 174,
+            "combinational": 786,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 174,
+            "combinational": 786,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 174,
+            "combinational": 698,
+            "depth": 13
+          }
+        }
+      },
+      "N3_W2_D4": {
+        "events": 2560,
+        "instances": 10,
+        "register_bits": 39,
+        "ram_bits": 72,
+        "synchronizer_bits": 32,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 435,
+        "accepted": 300,
+        "invalid_slot": 22,
+        "replaced": 22,
+        "executed": 289,
+        "inhibited_load": 137,
+        "expired": 169,
+        "delivered": 284,
+        "cancelled_commands": 11,
+        "cancelled_receipts": 5,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 139,
+            "combinational": 259,
+            "depth": 13
+          },
+          "v": {
+            "flops": 139,
+            "combinational": 259,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 139,
+            "combinational": 259,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 139,
+            "combinational": 264,
+            "depth": 13
+          }
+        }
+      },
+      "N35_W7_D8": {
+        "events": 2560,
+        "instances": 106,
+        "register_bits": 557,
+        "ram_bits": 256,
+        "synchronizer_bits": 40,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 403,
+        "accepted": 431,
+        "invalid_slot": 32,
+        "replaced": 20,
+        "executed": 408,
+        "inhibited_load": 185,
+        "expired": 169,
+        "delivered": 395,
+        "cancelled_commands": 23,
+        "cancelled_receipts": 13,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 849,
+            "combinational": 4714,
+            "depth": 15
+          },
+          "v": {
+            "flops": 849,
+            "combinational": 4714,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 849,
+            "combinational": 4714,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 849,
+            "combinational": 3937,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "missed_public": {
+      "(8, 5, 2)": "event 40 signal=ready expected=0 actual=1",
+      "(3, 2, 4)": "event 100 signal=ready expected=0 actual=1",
+      "(35, 7, 8)": "event 1032 signal=valves expected=8657059840 actual=8657059848"
+    }
+  },
+  "feature": {
+    "events": 34,
+    "start_mismatch": "event 20 signal=warning expected=0 actual=1",
+    "solution": {
+      "N8_W5_D2": {
+        "events": 2560,
+        "instances": 25,
+        "register_bits": 104,
+        "ram_bits": 50,
+        "synchronizer_bits": 24,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 414,
+        "accepted": 169,
+        "replaced": 24,
+        "executed": 164,
+        "inhibited_load": 88,
+        "inhibited_tick": 593,
+        "delivered": 161,
+        "expired": 72,
+        "cancelled_commands": 5,
+        "cancelled_receipts": 3,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 174,
+            "combinational": 794,
+            "depth": 13
+          },
+          "v": {
+            "flops": 174,
+            "combinational": 794,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 174,
+            "combinational": 794,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 174,
+            "combinational": 706,
+            "depth": 13
+          }
+        }
+      },
+      "N3_W2_D4": {
+        "events": 2560,
+        "instances": 10,
+        "register_bits": 39,
+        "ram_bits": 72,
+        "synchronizer_bits": 32,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 435,
+        "accepted": 300,
+        "invalid_slot": 22,
+        "replaced": 61,
+        "executed": 289,
+        "inhibited_load": 137,
+        "inhibited_tick": 289,
+        "delivered": 284,
+        "expired": 125,
+        "cancelled_commands": 11,
+        "cancelled_receipts": 5,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 139,
+            "combinational": 262,
+            "depth": 13
+          },
+          "v": {
+            "flops": 139,
+            "combinational": 262,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 139,
+            "combinational": 262,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 139,
+            "combinational": 267,
+            "depth": 13
+          }
+        }
+      },
+      "N35_W7_D8": {
+        "events": 2560,
+        "instances": 106,
+        "register_bits": 557,
+        "ram_bits": 256,
+        "synchronizer_bits": 40,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 403,
+        "accepted": 431,
+        "invalid_slot": 32,
+        "replaced": 23,
+        "executed": 408,
+        "inhibited_load": 185,
+        "inhibited_tick": 1903,
+        "expired": 155,
+        "delivered": 395,
+        "cancelled_commands": 23,
+        "cancelled_receipts": 13,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 849,
+            "combinational": 4749,
+            "depth": 15
+          },
+          "v": {
+            "flops": 849,
+            "combinational": 4749,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 849,
+            "combinational": 4749,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 849,
+            "combinational": 3972,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "missed_public": {
+      "(8, 5, 2)": "event 48 signal=warning expected=0 actual=8",
+      "(3, 2, 4)": "event 34 signal=warning expected=5 actual=1",
+      "(35, 7, 8)": "event 42 signal=warning expected=0 actual=128"
+    }
+  },
+  "refactor": {
+    "events": 26,
+    "start_mismatch": null,
+    "solution": {
+      "N8_W5_D2": {
+        "events": 2560,
+        "instances": 25,
+        "register_bits": 64,
+        "ram_bits": 50,
+        "synchronizer_bits": 24,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 414,
+        "accepted": 169,
+        "replaced": 18,
+        "executed": 164,
+        "inhibited_load": 88,
+        "delivered": 161,
+        "expired": 82,
+        "cancelled_commands": 5,
+        "cancelled_receipts": 3,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 134,
+            "combinational": 506,
+            "depth": 13
+          },
+          "v": {
+            "flops": 134,
+            "combinational": 506,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 134,
+            "combinational": 506,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 134,
+            "combinational": 466,
+            "depth": 13
+          }
+        }
+      },
+      "N3_W2_D4": {
+        "events": 2560,
+        "instances": 10,
+        "register_bits": 33,
+        "ram_bits": 72,
+        "synchronizer_bits": 32,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 435,
+        "accepted": 300,
+        "invalid_slot": 22,
+        "replaced": 22,
+        "executed": 289,
+        "inhibited_load": 137,
+        "expired": 169,
+        "delivered": 284,
+        "cancelled_commands": 11,
+        "cancelled_receipts": 5,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 133,
+            "combinational": 226,
+            "depth": 13
+          },
+          "v": {
+            "flops": 133,
+            "combinational": 226,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 133,
+            "combinational": 226,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 133,
+            "combinational": 231,
+            "depth": 13
+          }
+        }
+      },
+      "N35_W7_D8": {
+        "events": 2560,
+        "instances": 106,
+        "register_bits": 312,
+        "ram_bits": 256,
+        "synchronizer_bits": 40,
+        "simultaneous": 872,
+        "host_stopped": 260,
+        "field_stopped": 187,
+        "blocked": 403,
+        "accepted": 431,
+        "invalid_slot": 32,
+        "replaced": 20,
+        "executed": 408,
+        "inhibited_load": 185,
+        "expired": 169,
+        "delivered": 395,
+        "cancelled_commands": 23,
+        "cancelled_receipts": 13,
+        "busy_reset": 3,
+        "hardware": {
+          "sv": {
+            "flops": 604,
+            "combinational": 2894,
+            "depth": 15
+          },
+          "v": {
+            "flops": 604,
+            "combinational": 2894,
+            "depth": 15
+          },
+          "rtlil": {
+            "flops": 604,
+            "combinational": 2894,
+            "depth": 15
+          },
+          "gates": {
+            "flops": 604,
+            "combinational": 2502,
+            "depth": 15
+          }
+        }
+      }
+    },
+    "missed_public": {
+      "(3, 2, 4)": "event 306 signal=done expected=1 actual=5"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+// Idle cycles deassert valid but keep the last delivered complex output.
+module capture[S: pos = 13](
+    in clk: clock, in rst: bit, in accept_frame: bit,
+    in i_data: sint[S], in q_data: sint[S],
+    out valid: bit, out i_out: sint[S], out q_out: sint[S]
+) {
+    sync rising(clk) reset high(rst) {
+        reg ready_q: bit = 0
+        reg held_i: sint[S] = 0
+        reg held_q: sint[S] = 0
+        next ready_q = accept_frame
+        next held_i = accept_frame ? i_data : held_i
+        next held_q = accept_frame ? q_data : held_q
+        drive valid = ready_q
+        drive i_out = held_i
+        drive q_out = held_q
+    }
+}

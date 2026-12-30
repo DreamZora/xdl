@@ -1,0 +1,47 @@
+// Host orders and their receipts cross in opposite directions.
+module station[N: pos = 8, W: pos = 5, D: pos = 2, const A = $uint_bits(N - 1)](
+    in host_clk: clock, in zone_clk: clock, in rst_n: reset,
+    in offer: bit @host, in slot: uint[A] @host, in span: uint[W] @host,
+    in tag_in: uint[6] @host, in pop: bit @host,
+    in tick: bit @field, in pause: bit @field,
+    in trip: bit @field, in permit: uint[N] @field,
+    out ready: bit @host, out valid: bit @host,
+    out tag_out: uint[6] @host, out prior: uint[W] @host,
+    out issued: bit @field, out valves: uint[N] @field,
+    out warning: uint[N] @field, out done: uint[N] @field
+) {
+    struct Order { slot: uint[A], span: uint[W], tag: uint[6] }
+    struct Receipt { tag: uint[6], prior: uint[W] }
+    domain host = rising(host_clk) reset async_sync low(rst_n)
+    domain field = falling(zone_clk) reset async_sync low(rst_n)
+    channel requests: async_fifo[Order, D] from host to field
+    channel replies: async_fifo[Receipt, D] from field to host
+
+    sync host {
+        let request = Order(slot = slot, span = span, tag = tag_in)
+        let receipt = replies.data
+        send requests(offer, request)
+        accept replies(pop)
+        drive ready = requests.ready
+        drive valid = replies.valid
+        drive tag_out = receipt.tag
+        drive prior = receipt.prior
+    }
+    sync field {
+        let order = requests.data
+        let allowed = !pause & !trip
+        let execute = requests.valid & allowed & replies.ready
+        inst row = zone_row[N = N, W = W](
+            clk = zone_clk, rst_n = rst_n,
+            tick = tick, trip = trip, commit = execute,
+            slot = order.slot, span = order.span
+        )
+        let report = Receipt(tag = order.tag, prior = row.prior)
+        accept requests(allowed & replies.ready)
+        send replies(execute, report)
+        drive issued = execute
+        drive valves = row.active & permit
+        drive warning = row.warning
+        drive done = row.done
+    }
+}

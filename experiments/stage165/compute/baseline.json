@@ -1,0 +1,478 @@
+{
+  "broken": {
+    "33x3": {
+      "canceled": 2,
+      "children": 102,
+      "collisions": 13,
+      "delivered": 215,
+      "enabled_bits": 1474,
+      "generic": {
+        "gates": {
+          "combinational": 12787,
+          "depth": 31,
+          "flops": 1519
+        },
+        "rtlil": {
+          "combinational": 19478,
+          "depth": 48,
+          "flops": 1519
+        },
+        "sv": {
+          "combinational": 20395,
+          "depth": 44,
+          "flops": 1519
+        },
+        "v": {
+          "combinational": 20395,
+          "depth": 44,
+          "flops": 1519
+        }
+      },
+      "interpreter": 384,
+      "issued": 217,
+      "orc": 384,
+      "partial": 17,
+      "ram_bits": 990,
+      "read_register_bits": 330,
+      "register_bits": 199,
+      "requests": 164,
+      "writes": 155,
+      "zero_mask": 9
+    },
+    "3x5": {
+      "canceled": 2,
+      "children": 12,
+      "collisions": 14,
+      "delivered": 131,
+      "enabled_bits": 385,
+      "generic": {
+        "gates": {
+          "combinational": 1213,
+          "depth": 19,
+          "flops": 221
+        },
+        "rtlil": {
+          "combinational": 1895,
+          "depth": 28,
+          "flops": 221
+        },
+        "sv": {
+          "combinational": 1882,
+          "depth": 27,
+          "flops": 221
+        },
+        "v": {
+          "combinational": 1882,
+          "depth": 27,
+          "flops": 221
+        }
+      },
+      "interpreter": 186,
+      "issued": 133,
+      "orc": 186,
+      "partial": 24,
+      "ram_bits": 150,
+      "read_register_bits": 30,
+      "register_bits": 41,
+      "requests": 60,
+      "writes": 50,
+      "zero_mask": 10
+    },
+    "5x4": {
+      "canceled": 2,
+      "children": 18,
+      "collisions": 25,
+      "delivered": 136,
+      "enabled_bits": 551,
+      "generic": {
+        "gates": {
+          "combinational": 1860,
+          "depth": 22,
+          "flops": 303
+        },
+        "rtlil": {
+          "combinational": 3048,
+          "depth": 30,
+          "flops": 303
+        },
+        "sv": {
+          "combinational": 2828,
+          "depth": 32,
+          "flops": 303
+        },
+        "v": {
+          "combinational": 3028,
+          "depth": 30,
+          "flops": 303
+        }
+      },
+      "interpreter": 198,
+      "issued": 138,
+      "orc": 198,
+      "partial": 33,
+      "ram_bits": 200,
+      "read_register_bits": 50,
+      "register_bits": 53,
+      "requests": 84,
+      "writes": 71,
+      "zero_mask": 13
+    }
+  },
+  "feature": {
+    "33x3": {
+      "canceled": 2,
+      "children": 102,
+      "collisions": 13,
+      "delivered": 215,
+      "enabled_bits": 1474,
+      "generic": {
+        "gates": {
+          "combinational": 12652,
+          "depth": 34,
+          "flops": 1552
+        },
+        "rtlil": {
+          "combinational": 18106,
+          "depth": 54,
+          "flops": 1552
+        },
+        "sv": {
+          "combinational": 18977,
+          "depth": 51,
+          "flops": 1552
+        },
+        "v": {
+          "combinational": 19001,
+          "depth": 51,
+          "flops": 1552
+        }
+      },
+      "interpreter": 384,
+      "issued": 217,
+      "orc": 384,
+      "partial": 17,
+      "ram_bits": 990,
+      "read_register_bits": 330,
+      "register_bits": 232,
+      "requests": 164,
+      "writes": 155,
+      "zero_mask": 9
+    },
+    "3x5": {
+      "canceled": 2,
+      "children": 12,
+      "collisions": 14,
+      "delivered": 131,
+      "enabled_bits": 385,
+      "generic": {
+        "gates": {
+          "combinational": 1196,
+          "depth": 22,
+          "flops": 224
+        },
+        "rtlil": {
+          "combinational": 1678,
+          "depth": 32,
+          "flops": 224
+        },
+        "sv": {
+          "combinational": 1741,
+          "depth": 32,
+          "flops": 224
+        },
+        "v": {
+          "combinational": 1741,
+          "depth": 32,
+          "flops": 224
+        }
+      },
+      "interpreter": 186,
+      "issued": 133,
+      "orc": 186,
+      "partial": 24,
+      "ram_bits": 150,
+      "read_register_bits": 30,
+      "register_bits": 44,
+      "requests": 60,
+      "writes": 50,
+      "zero_mask": 10
+    },
+    "5x4": {
+      "canceled": 2,
+      "children": 18,
+      "collisions": 25,
+      "delivered": 136,
+      "enabled_bits": 551,
+      "generic": {
+        "gates": {
+          "combinational": 1837,
+          "depth": 25,
+          "flops": 308
+        },
+        "rtlil": {
+          "combinational": 2688,
+          "depth": 36,
+          "flops": 308
+        },
+        "sv": {
+          "combinational": 2814,
+          "depth": 37,
+          "flops": 308
+        },
+        "v": {
+          "combinational": 2822,
+          "depth": 37,
+          "flops": 308
+        }
+      },
+      "interpreter": 198,
+      "issued": 138,
+      "orc": 198,
+      "partial": 33,
+      "ram_bits": 200,
+      "read_register_bits": 50,
+      "register_bits": 58,
+      "requests": 84,
+      "writes": 71,
+      "zero_mask": 13
+    }
+  },
+  "fix": {
+    "33x3": {
+      "canceled": 2,
+      "children": 102,
+      "collisions": 13,
+      "delivered": 215,
+      "enabled_bits": 1474,
+      "generic": {
+        "gates": {
+          "combinational": 11134,
+          "depth": 31,
+          "flops": 1519
+        },
+        "rtlil": {
+          "combinational": 17790,
+          "depth": 49,
+          "flops": 1519
+        },
+        "sv": {
+          "combinational": 19375,
+          "depth": 44,
+          "flops": 1519
+        },
+        "v": {
+          "combinational": 19375,
+          "depth": 44,
+          "flops": 1519
+        }
+      },
+      "interpreter": 384,
+      "issued": 217,
+      "orc": 384,
+      "partial": 17,
+      "ram_bits": 990,
+      "read_register_bits": 330,
+      "register_bits": 199,
+      "requests": 164,
+      "writes": 155,
+      "zero_mask": 9
+    },
+    "3x5": {
+      "canceled": 2,
+      "children": 12,
+      "collisions": 14,
+      "delivered": 131,
+      "enabled_bits": 385,
+      "generic": {
+        "gates": {
+          "combinational": 1058,
+          "depth": 19,
+          "flops": 221
+        },
+        "rtlil": {
+          "combinational": 1740,
+          "depth": 28,
+          "flops": 221
+        },
+        "sv": {
+          "combinational": 1745,
+          "depth": 27,
+          "flops": 221
+        },
+        "v": {
+          "combinational": 1745,
+          "depth": 27,
+          "flops": 221
+        }
+      },
+      "interpreter": 186,
+      "issued": 133,
+      "orc": 186,
+      "partial": 24,
+      "ram_bits": 150,
+      "read_register_bits": 30,
+      "register_bits": 41,
+      "requests": 60,
+      "writes": 50,
+      "zero_mask": 10
+    },
+    "5x4": {
+      "canceled": 2,
+      "children": 18,
+      "collisions": 25,
+      "delivered": 136,
+      "enabled_bits": 551,
+      "generic": {
+        "gates": {
+          "combinational": 1607,
+          "depth": 22,
+          "flops": 303
+        },
+        "rtlil": {
+          "combinational": 2795,
+          "depth": 30,
+          "flops": 303
+        },
+        "sv": {
+          "combinational": 2649,
+          "depth": 32,
+          "flops": 303
+        },
+        "v": {
+          "combinational": 2849,
+          "depth": 30,
+          "flops": 303
+        }
+      },
+      "interpreter": 198,
+      "issued": 138,
+      "orc": 198,
+      "partial": 33,
+      "ram_bits": 200,
+      "read_register_bits": 50,
+      "register_bits": 53,
+      "requests": 84,
+      "writes": 71,
+      "zero_mask": 13
+    }
+  },
+  "refactor": {
+    "33x3": {
+      "canceled": 2,
+      "children": 102,
+      "collisions": 13,
+      "delivered": 215,
+      "enabled_bits": 1474,
+      "generic": {
+        "gates": {
+          "combinational": 11134,
+          "depth": 31,
+          "flops": 1519
+        },
+        "rtlil": {
+          "combinational": 17820,
+          "depth": 48,
+          "flops": 1519
+        },
+        "sv": {
+          "combinational": 19372,
+          "depth": 43,
+          "flops": 1519
+        },
+        "v": {
+          "combinational": 19372,
+          "depth": 43,
+          "flops": 1519
+        }
+      },
+      "interpreter": 384,
+      "issued": 217,
+      "orc": 384,
+      "partial": 17,
+      "ram_bits": 990,
+      "read_register_bits": 330,
+      "register_bits": 199,
+      "requests": 164,
+      "writes": 155,
+      "zero_mask": 9
+    },
+    "3x5": {
+      "canceled": 2,
+      "children": 12,
+      "collisions": 14,
+      "delivered": 131,
+      "enabled_bits": 385,
+      "generic": {
+        "gates": {
+          "combinational": 1058,
+          "depth": 19,
+          "flops": 221
+        },
+        "rtlil": {
+          "combinational": 1740,
+          "depth": 28,
+          "flops": 221
+        },
+        "sv": {
+          "combinational": 1739,
+          "depth": 27,
+          "flops": 221
+        },
+        "v": {
+          "combinational": 1739,
+          "depth": 27,
+          "flops": 221
+        }
+      },
+      "interpreter": 186,
+      "issued": 133,
+      "orc": 186,
+      "partial": 24,
+      "ram_bits": 150,
+      "read_register_bits": 30,
+      "register_bits": 41,
+      "requests": 60,
+      "writes": 50,
+      "zero_mask": 10
+    },
+    "5x4": {
+      "canceled": 2,
+      "children": 18,
+      "collisions": 25,
+      "delivered": 136,
+      "enabled_bits": 551,
+      "generic": {
+        "gates": {
+          "combinational": 1607,
+          "depth": 22,
+          "flops": 303
+        },
+        "rtlil": {
+          "combinational": 2795,
+          "depth": 30,
+          "flops": 303
+        },
+        "sv": {
+          "combinational": 2813,
+          "depth": 30,
+          "flops": 303
+        },
+        "v": {
+          "combinational": 2813,
+          "depth": 30,
+          "flops": 303
+        }
+      },
+      "interpreter": 198,
+      "issued": 138,
+      "orc": 198,
+      "partial": 33,
+      "ram_bits": 200,
+      "read_register_bits": 50,
+      "register_bits": 53,
+      "requests": 84,
+      "writes": 71,
+      "zero_mask": 13
+    }
+  }
+}

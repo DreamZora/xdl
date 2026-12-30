@@ -1,0 +1,32 @@
+// Narrowband array: a steering row applies one complex coefficient to each
+// real sample. The control plane can patch any coefficient while streaming.
+module beam[N: pos = 5, D: pos = 4, const S = 10 + $uint_bits(N - 1)](
+    in clk: clock, in rst: bit, in issue: bit,
+    in row: uint[$uint_bits(D - 1)], in adc: uint[5 * N], in rotate: uint[N],
+    in load: bit, in antenna: uint[$uint_bits(N - 1)],
+    in slot: uint[$uint_bits(D - 1)], in pair: uint[10], in mask: uint[10],
+    out valid: bit, out i_sum: sint[S], out q_sum: sint[S]
+) {
+    array Samples[N]: sint[5]
+    array Terms[N]: sint[10]
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        let samples = Samples(adc)
+        for j in N {
+            inst rx[j] = receiver[D = D](
+                clk = clk, rst = rst, issue = issue, row = row, x = samples[j],
+                update = load & (antenna == j), slot = slot, pair = pair, mask = mask
+            )
+            let re[j] = rx[j].i_part
+            let im[j] = rx[j].q_part
+        }
+        inst sum_i = combine[N = N](terms = array_collect(Terms, re))
+        inst sum_q = combine[N = N](terms = array_collect(Terms, im))
+        inst sink = capture[S = S](clk = clk, rst = rst, accept_frame = pending,
+                                   i_data = sum_i.total, q_data = sum_q.total)
+        next pending = issue
+        drive i_sum = sink.i_out
+        drive q_sum = sink.q_out
+        drive valid = sink.valid
+    }
+}

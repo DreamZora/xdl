@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"issue":0,"row":0,"adc":0,"rotate":0,"load":0,"antenna":0,"slot":0,"pair":0,"mask":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":1,"antenna":0,"slot":0,"pair":496,"mask":1023},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":1,"antenna":1,"slot":0,"pair":33,"mask":1023},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":1,"antenna":2,"slot":0,"pair":834,"mask":1023},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":1,"antenna":3,"slot":0,"pair":611,"mask":1023},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":1,"antenna":4,"slot":0,"pair":388,"mask":1023},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":1,"row":0,"adc":22903952,"rotate":1,"load":0,"antenna":0,"slot":0,"pair":0,"mask":0},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":0,"i_sum":0,"q_sum":0}}
+{"inputs":{"rst":0,"issue":1,"row":0,"adc":22903952,"rotate":0,"load":1,"antenna":0,"slot":0,"pair":995,"mask":31},"before":{"valid":0,"i_sum":0,"q_sum":0},"expect":{"valid":1,"i_sum":180,"q_sum":212}}
+{"inputs":{"rst":0,"issue":1,"row":0,"adc":22903952,"rotate":16,"load":0,"antenna":0,"slot":0,"pair":0,"mask":0},"before":{"valid":1,"i_sum":180,"q_sum":212},"expect":{"valid":1,"i_sum":196,"q_sum":7908}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":1,"load":0,"antenna":0,"slot":0,"pair":0,"mask":0},"before":{"valid":1,"i_sum":196,"q_sum":7908},"expect":{"valid":1,"i_sum":68,"q_sum":7996}}
+{"inputs":{"rst":0,"issue":0,"row":0,"adc":0,"rotate":0,"load":0,"antenna":0,"slot":0,"pair":0,"mask":0},"before":{"valid":1,"i_sum":68,"q_sum":7996},"expect":{"valid":0,"i_sum":68,"q_sum":7996}}

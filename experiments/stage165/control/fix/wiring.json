@@ -1,0 +1,8 @@
+{
+  "top":"station",
+  "checks":{
+    "station.row.trip":["input",1,"trip"],
+    "station.row.zone[0].timer.load":["input",1,"load"],
+    "station.row.zone[7].panel.tick":["input",1,"tick"]
+  }
+}

@@ -1,0 +1,16 @@
+// One antenna, one coefficient bank. The beam frame aligns x with the bank read.
+module receiver[D: pos = 4](
+    in clk: clock, in rst: bit, in issue: bit,
+    in row: uint[$uint_bits(D - 1)], in x: sint[5],
+    in update: bit, in slot: uint[$uint_bits(D - 1)],
+    in pair: uint[10], in mask: uint[10],
+    out i_part: sint[10], out q_part: sint[10]
+) {
+    sync rising(clk) reset high(rst) {
+        inst bank = steering[D = D](clk = clk, rst = rst, re = issue, raddr = row,
+                                    we = update, waddr = slot, wdata = pair, bits = mask)
+        inst mix = mixer(x = x, coeff = bank.coeff)
+        drive i_part = mix.i_term
+        drive q_part = mix.q_term
+    }
+}

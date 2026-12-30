@@ -1,0 +1,17 @@
+{
+  "top": "switchboard",
+  "checks": {
+    "switchboard.a.dst": ["input",2,"da"],
+    "switchboard.b.dst": ["input",2,"db"],
+    "switchboard.c.dst": ["input",2,"dc"],
+    "switchboard.north.pop": ["input",1,"pop_n"],
+    "switchboard.east.pop": ["input",1,"pop_e"],
+    "switchboard.south.pop": ["input",1,"pop_s"],
+    "switchboard.east.pa": ["input",8,"pa"],
+    "switchboard.east.pb": ["input",8,"pb"],
+    "switchboard.east.pc": ["input",8,"pc"],
+    "switchboard.east.arb.ra": ["input",1,"ra"],
+    "switchboard.east.arb.rb": ["input",1,"rb"],
+    "switchboard.east.arb.rc": ["input",1,"rc"]
+  }
+}
