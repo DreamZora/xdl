@@ -1,0 +1,12 @@
+{"inputs":{"a":0,"b":1,"clear":1,"reset_n":0,"issue":1,"gate":1},"expect":{"issued":null,"tail":null,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":1,"reset_n":0,"issue":1,"gate":1},"expect":{"issued":0,"tail":0,"measured":0,"parity":0}}
+{"inputs":{"a":0,"b":1,"clear":0,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":0,"tail":0,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":0,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":1,"tail":1,"measured":0,"parity":0}}
+{"inputs":{"a":0,"b":1,"clear":0,"reset_n":1,"issue":1,"gate":0},"expect":{"issued":1,"tail":1,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":0,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":2,"tail":2,"measured":0,"parity":0}}
+{"inputs":{"a":0,"b":1,"clear":0,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":2,"tail":2,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":0,"reset_n":1,"issue":0,"gate":1},"expect":{"issued":2,"tail":2,"measured":0,"parity":0}}
+{"inputs":{"a":0,"b":1,"clear":0,"reset_n":1,"issue":0,"gate":1},"expect":{"issued":2,"tail":2,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":1,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":0,"tail":0,"measured":0,"parity":0}}
+{"inputs":{"a":0,"b":1,"clear":1,"reset_n":1,"issue":0,"gate":1},"expect":{"issued":0,"tail":0,"measured":0,"parity":0}}
+{"inputs":{"a":1,"b":0,"clear":0,"reset_n":1,"issue":1,"gate":1},"expect":{"issued":1,"tail":1,"measured":0,"parity":0}}

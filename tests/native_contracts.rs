@@ -136,16 +136,21 @@ fn event_observation_keeps_both_phases_even_when_inputs_change_on_the_edge() {
         format!(r#"{last},"expect":{{"data_out":{{"value":22,"known":30}}}}}}"#),
     )
     .unwrap();
-    let report = run(
-        &[
-            "experiments/stage47d/UnknownRead.xdl",
-            "--observe",
-            "default",
-            "--events",
-            &path,
-        ],
-        1,
-    );
+    let args = [
+        "experiments/stage47d/UnknownRead.xdl",
+        "--observe",
+        "default",
+        "--events",
+        &path,
+    ];
+    let report = run(&args, 1);
+    #[cfg(feature = "llvm-orc")]
+    {
+        let jit = run(&[&args[..], &["--engine", "orc"]].concat(), 1);
+        assert_eq!(jit["engine"], "orc");
+        assert_eq!(jit["first"], report["first"]);
+        assert_eq!(jit["trace"], report["trace"]);
+    }
     assert_eq!(report["first"]["actual"], json!({"value":15,"known":15}));
     assert_eq!(
         report["first"]["masks"],

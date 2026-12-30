@@ -52,6 +52,10 @@ name = "orc_replay"
 required-features = ["llvm-orc"]
 
 [[example]]
+name = "orc_events"
+required-features = ["llvm-orc"]
+
+[[example]]
 name = "engine_reuse"
 required-features = ["llvm-orc"]
 
