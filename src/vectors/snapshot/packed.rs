@@ -13,11 +13,13 @@ pub(in crate::vectors) struct Rows<R> {
 }
 
 impl<R: Default> Rows<R> {
-    pub(in crate::vectors) fn new() -> Self {
+    pub(in crate::vectors) fn new(bytes: usize) -> Self {
         Self {
             current: R::default(),
             spare: R::default(),
-            digits: Vec::new(),
+            // Provision one u32 per six source bytes: decimal payloads pack
+            // more densely, but short pins also require presence and lengths.
+            digits: Vec::with_capacity(bytes / 6),
         }
     }
 
@@ -35,9 +37,14 @@ fn save<T: Pin + Default>(shape: &mut Pins<T>, row: &Pins<T>, data: &mut Vec<u32
     }
     for value in row.0.values() {
         if let Some(number) = value.number() {
-            let digits = number.iter_u32_digits();
-            data.push(digits.len() as u32);
-            data.extend(digits);
+            if let Some(word) = number.to_u32() {
+                data.push(1);
+                data.push(word);
+            } else {
+                let digits = number.iter_u32_digits();
+                data.push(digits.len() as u32);
+                data.extend(digits);
+            }
         } else {
             data.push(UNKNOWN);
         }
