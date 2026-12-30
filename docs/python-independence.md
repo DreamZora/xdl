@@ -10,7 +10,11 @@ x=target/release/xdl
 "$x" examples/std/dispatch.xdl --library-root stdlib --sim examples/std/dispatch.jsonl
 ```
 
-`project` 按清单检查工程锁并运行测试。`catalog` 核对 7 个库、32 个公开组件和 46 份源码。最后一条通过九拍命令分发，两个接收端分别确认同一项。标准库随包带源码；第三方库、目标包、工程输入和选用的第三方程序仍由调用者提供。
+`project` 按清单检查工程锁并运行测试。`catalog` 核对 7 个库、39 个公开组件和 54 份源码。最后一条通过九拍命令分发，两个接收端分别确认同一项。标准库随包带源码；第三方库、目标包、工程输入和选用的第三方程序仍由调用者提供。
+
+## 当前开发版新增操作
+
+[解包联验](stage-156.md)覆盖 [`bench`](stage-146.md)、[`memory select`](stage-149.md)、[`wiring plan` 与 `emit`](stage-150.md)、[`verify --calendar`](stage-152.md)、[`project --matrix`](stage-153.md)、[`compat`](stage-155.md) 和 [`assist --review`](stage-156-assist.md)。均由同一程序直接运行。显式选择外部宏或[目标任务](stage-154.md)前须审阅输入和工具路径。
 
 ## 怎样查当前状态
 
