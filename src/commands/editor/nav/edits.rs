@@ -29,6 +29,13 @@ pub(crate) enum Action {
         ty: String,
         bindings: Texts,
     },
+    ReplaceInput {
+        module: String,
+        name: String,
+        #[serde(rename = "type")]
+        ty: String,
+        bindings: Texts,
+    },
     Bind {
         instance: String,
         name: String,
@@ -292,15 +299,24 @@ impl Patches {
         if src.word(eq) != "=" {
             return Err(format!("{}: expected simple named assignment", src.path));
         }
-        let start = src.words[eq + 1].start;
-        let end = start
-            + tree.modules[&file]
-                .expression_len(&src.text[start..])
-                .map_err(diagnostic)?;
+        self.rewrite(tree, file, eq + 1, value, Module::expression_len)
+    }
+
+    fn rewrite(
+        &mut self,
+        tree: &Tree,
+        file: usize,
+        first: usize,
+        value: &str,
+        length: fn(&Module, &str) -> xdl::Result<usize>,
+    ) -> Result<(), String> {
+        let src = tree.source(file);
+        let start = src.words[first].start;
+        let end = start + length(&tree.modules[&file], &src.text[start..]).map_err(diagnostic)?;
         // Keep comments and their original line terminators even for an
         // expression split over multiple lines.
         if src.text[start..end].contains('\n') {
-            for (n, token) in src.words[eq + 1..]
+            for (n, token) in src.words[first..]
                 .iter()
                 .take_while(|w| w.start < end)
                 .enumerate()
@@ -377,19 +393,41 @@ impl Patches {
                 name,
                 ty,
                 bindings,
+            }
+            | Action::ReplaceInput {
+                module,
+                name,
+                ty,
+                bindings,
             } => {
                 let file = tree.module(module)?;
                 let m = &tree.modules[&file];
-                self.fresh(tree, file, name)?;
-                fragment(ty)?;
-                m.parse_data_type(ty).map_err(diagnostic)?;
                 let src = tree.source(file);
-                self.append(
-                    tree,
-                    file,
-                    src.port_list(src.token(&m.name)?)?,
-                    &format!("in {name}: {ty}"),
-                )?;
+                fragment(ty)?;
+                if m.data_type_len(ty).map_err(diagnostic)? != ty.len() {
+                    return Err("expected exactly one data type".into());
+                }
+                let add = matches!(action, Action::AddInput { .. });
+                if add {
+                    self.fresh(tree, file, name)?;
+                    self.append(
+                        tree,
+                        file,
+                        src.port_list(src.token(&m.name)?)?,
+                        &format!("in {name}: {ty}"),
+                    )?;
+                } else {
+                    let port = m
+                        .ports
+                        .iter()
+                        .find(|p| p.name.text == *name && p.input)
+                        .ok_or_else(|| format!("no input {module}.{name}"))?;
+                    let token = src.token(&port.name)?;
+                    if src.word(token - 1) != "in" || src.word(token + 1) != ":" {
+                        return Err(format!("not a simple named input: {module}.{name}"));
+                    }
+                    self.rewrite(tree, file, token + 2, ty, Module::data_type_len)?;
+                }
                 let mut sites = BTreeMap::new();
                 let mut count = 0;
                 for (path, call) in tree.callers.iter().filter(|(_, c)| c.target == file) {
@@ -407,13 +445,23 @@ impl Patches {
                     let Site { file, token } = call.site;
                     expression(&tree.modules[&file], value)?;
                     let parent = tree.source(file);
-                    let (_, callee) = parent.callee(token)?;
-                    self.append(
-                        tree,
-                        file,
-                        parent.port_list(callee)?,
-                        &format!("{name} = {value}"),
-                    )?;
+                    if add {
+                        let (_, callee) = parent.callee(token)?;
+                        self.append(
+                            tree,
+                            file,
+                            parent.port_list(callee)?,
+                            &format!("{name} = {value}"),
+                        )?;
+                    } else {
+                        let (key, _) = tree
+                            .call(call.site)?
+                            .inputs
+                            .iter()
+                            .find(|(key, _)| key.text == *name)
+                            .ok_or_else(|| format!("missing explicit binding for {path}.{name}"))?;
+                        self.rhs(tree, file, parent.token(key)?, value)?;
+                    }
                 }
                 if count != bindings.len() {
                     return Err(format!("unexpected caller of {module}"));
@@ -567,7 +615,8 @@ impl Targets {
                     Action::Default { module, .. }
                     | Action::Drive { module, .. }
                     | Action::Next { module, .. }
-                    | Action::AddInput { module, .. } => {
+                    | Action::AddInput { module, .. }
+                    | Action::ReplaceInput { module, .. } => {
                         let file = tree.source(tree.module(module)?);
                         result.modules.insert(module.clone(), file.path.clone());
                     }
@@ -594,6 +643,9 @@ impl Draft {
             }
             for op in ops {
                 if let Action::AddInput {
+                    module, bindings, ..
+                }
+                | Action::ReplaceInput {
                     module, bindings, ..
                 } = op
                 {

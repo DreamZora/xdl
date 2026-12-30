@@ -66,8 +66,9 @@ impl Case {
         assert_eq!(out.status.code(), Some(2), "{out:?}");
         assert!(out.stdout.is_empty());
         assert!(
-            String::from_utf8(out.stderr).unwrap().contains(error),
-            "expected {error:?}"
+            String::from_utf8_lossy(&out.stderr).contains(error),
+            "expected {error:?}, got {}",
+            String::from_utf8_lossy(&out.stderr)
         );
     }
 }
@@ -333,4 +334,35 @@ fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
     }
     assert_eq!(fs::read_to_string(case.file("cell.xdl")).unwrap(), CELL);
     client.shutdown();
+}
+
+#[test]
+fn replace_a_formal_type_and_all_caller_bindings_in_one_plan() {
+    let top =
+        "module top(in a:bit,in b:bit,in first:uint[3],in second:uint[3],out x:bit,out y:bit){
+        inst left=cell(d=a) inst right=cell(d=b) drive x=left.q drive y=right.q
+    }";
+    let cell = "module cell(in d:bit,out q:bit){drive q=d}";
+    let case = Case::new("replace", top, &[("cell.xdl", cell)]);
+    let plan = json!({"baseline":case.pin(),"edits":[
+        {"op":"replace_input","module":"cell","name":"d","type":"uint[3]",
+         "bindings":{"top.left":"first","top.right":"second"}},
+        {"op":"drive","module":"cell","name":"q","value":"d != 0"}
+    ],"wiring":{"top":"top","checks":{"top.left.d":["input",3,"first"],"top.right.d":["input",3,"second"]}}});
+    let bad = |field: &str, value: &str| {
+        let mut bad = plan.clone();
+        bad["edits"][0]["bindings"][field] = json!(value);
+        bad
+    };
+    case.reject(bad("top.left", "second"), "E_WIRING");
+    case.reject(bad("top.right", "a"), "E_TYPE");
+    let ok = case.ok(Some(plan));
+    assert_eq!(
+        ok["overlays"][case.file("top.xdl")],
+        top.replace("d=a", "d=first").replace("d=b", "d=second")
+    );
+    assert_eq!(
+        ok["overlays"][case.file("cell.xdl")],
+        "module cell(in d:uint[3],out q:bit){drive q=d != 0}"
+    );
 }
