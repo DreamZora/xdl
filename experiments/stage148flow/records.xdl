@@ -1,0 +1,17 @@
+import trial.flows
+
+// The mark is part of the stored record. Keep controls whether it exists.
+module records[A: pos = 2, B: pos = 3](
+    in clk: clock, in rst: bit, sink src: Chunk, source dst: Group
+) {
+    struct Entry { mark: bit, data: uint[8] }
+    array Input[A]: Entry
+    array Output[B]: Entry
+    interface Chunk { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface Group { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        inst packer = flows.repack[T = Entry, A = A, B = B](clk = clk, rst = rst)
+        connect src -> packer.src
+        connect packer.dst -> dst
+    }
+}
