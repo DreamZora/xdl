@@ -1,0 +1,54 @@
+{
+  "diagnostics": [
+    {
+      "draft": "029/1",
+      "diagnostic": "Trial.xdl:11:13: E_SYNTAX: expected }, got reg; static branches bind local values. Declare reg at the start of sync; keep next and drive outside the branch. Use let in each branch and sel ? a : b for a signal; see xdl explain if (end column 16)"
+    },
+    {
+      "draft": "029/2",
+      "diagnostic": "Trial.xdl:21:22: E_CALL: unknown function or wrong arity: mux/3; for a bit selector use sel ? a : b; see xdl explain mux in Trial {\"MONITOR\": true, \"W\": 8} (end column 25)"
+    },
+    {
+      "draft": "068/1",
+      "diagnostic": "Trial.xdl:11:13: E_SYNTAX: expected }, got reg; static branches bind local values. Declare reg at the start of sync; keep next and drive outside the branch. Use let in each branch and sel ? a : b for a signal; see xdl explain if (end column 16)"
+    },
+    {
+      "draft": "068/2",
+      "diagnostic": "Trial.xdl:19:38: E_SYNTAX: expected an expression, got ~; ! negates a bit. Invert with word ^ mask (all ones); see xdl explain invert (end column 39)"
+    },
+    {
+      "draft": "068/3",
+      "diagnostic": "Trial.xdl:21:22: E_CALL: unknown function or wrong arity: mux/3; for a bit selector use sel ? a : b; see xdl explain mux in Trial {\"MONITOR\": true, \"W\": 8} (end column 25)"
+    },
+    {
+      "draft": "074/1",
+      "diagnostic": "Trial.xdl:12:13: E_SYNTAX: expected }, got reg; static branches bind local values. Declare reg at the start of sync; keep next and drive outside the branch. Use let in each branch and sel ? a : b for a signal; see xdl explain if (end column 16)"
+    },
+    {
+      "draft": "074/2",
+      "diagnostic": "Trial.xdl:14:34: E_CALL: unknown function or wrong arity: mux/3; for a bit selector use sel ? a : b; see xdl explain mux in Trial {\"MONITOR\": true, \"W\": 8} (end column 37)"
+    },
+    {
+      "draft": "074/3",
+      "diagnostic": "Trial.xdl:17:29: E_CONST: expected a compile-time natural number, got signal empty; - is compile-time arithmetic. For wrapping word arithmetic use -% in Trial {\"MONITOR\": true, \"W\": 8} (end column 34)"
+    }
+  ],
+  "repairs": {
+    "029/1": {
+      "compiled": true,
+      "ok": true
+    },
+    "068/1": {
+      "compiled": false,
+      "ok": false
+    },
+    "068/2": {
+      "compiled": true,
+      "ok": true
+    },
+    "074/1": {
+      "compiled": true,
+      "ok": true
+    }
+  }
+}

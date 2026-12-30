@@ -1,0 +1,26 @@
+[
+  {
+    "draft": "029/1",
+    "public": true,
+    "independent": true,
+    "error": null
+  },
+  {
+    "draft": "068/1",
+    "public": false,
+    "independent": false,
+    "error": "/xdl exit 1: Trial.xdl:19:38: E_SYNTAX: expected an expression, got ~; ! negates a bit. Invert with word ^ mask (all ones); see xdl explain invert (end column 39)"
+  },
+  {
+    "draft": "068/2",
+    "public": true,
+    "independent": true,
+    "error": null
+  },
+  {
+    "draft": "074/1",
+    "public": true,
+    "independent": true,
+    "error": null
+  }
+]
