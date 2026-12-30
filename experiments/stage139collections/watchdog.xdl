@@ -1,0 +1,29 @@
+// The two banks start at pads 1 and 6. Disabled units occupy pins but no state.
+module watchdog[
+    const WEST = [{ticks=2, on=1}, {ticks=6, on=0}, {ticks=5, on=1}],
+    const EAST = [{ticks=3, on=1}, {ticks=7, on=0}, {ticks=4, on=1}],
+    const BANKS = $concat(WEST, EAST),
+    const START = 6,
+    const A = $range(1, 1 + $len(WEST)),
+    const B = $range(START, START + $len(EAST)),
+    const PADS = $concat(A, B),
+    const PINS = $filter(PADS, BANKS.on),
+    const ACTIVE = $filter(BANKS, BANKS.on)
+](
+    in clk: clock, in rst: bit, in tick: bit, in beat: uint[9],
+    out alerts: uint[$len(ACTIVE)]
+) {
+    sync rising(clk) reset high(rst) {
+        for i in $len(ACTIVE) {
+            inst watch[$at(PINS, i)] = timer[K=$at(ACTIVE.ticks, i)](
+                clk=clk, rst=rst, tick=tick, kick=slice(beat, $at(PINS, i), $at(PINS, i))
+            )
+            if i == 0 {
+                let flags[i] = watch[$at(PINS, i)].expired
+            } else {
+                let flags[i] = cat(watch[$at(PINS, i)].expired, flags[i - 1])
+            }
+        }
+        drive alerts = flags[$len(ACTIVE) - 1]
+    }
+}

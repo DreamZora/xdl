@@ -1,0 +1,27 @@
+// Pad numbers and the indices selected for hardware must be maintained separately.
+module watchdog[
+    const BANKS = [
+        {pin=1, ticks=2}, {pin=2, ticks=6}, {pin=3, ticks=5},
+        {pin=6, ticks=3}, {pin=7, ticks=7}, {pin=8, ticks=4}
+    ],
+    const SELECT = [0,2,3,5],
+    const PINS = $gather(BANKS.pin, SELECT),
+    const ACTIVE = $gather(BANKS, SELECT)
+](
+    in clk: clock, in rst: bit, in tick: bit, in beat: uint[9],
+    out alerts: uint[$len(ACTIVE)]
+) {
+    sync rising(clk) reset high(rst) {
+        for i in $len(ACTIVE) {
+            inst watch[$at(PINS, i)] = timer[K=$at(ACTIVE.ticks, i)](
+                clk=clk, rst=rst, tick=tick, kick=slice(beat, $at(PINS, i), $at(PINS, i))
+            )
+            if i == 0 {
+                let flags[i] = watch[$at(PINS, i)].expired
+            } else {
+                let flags[i] = cat(watch[$at(PINS, i)].expired, flags[i - 1])
+            }
+        }
+        drive alerts = flags[$len(ACTIVE) - 1]
+    }
+}

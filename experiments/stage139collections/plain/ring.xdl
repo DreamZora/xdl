@@ -1,0 +1,29 @@
+// Index 0 is wired to pad 0. The output stream starts at the mounting seam.
+module ring[
+    const LIVE = [1,0,1,1,1,1],
+    const ORDER = [4,5,0,2,3]
+](
+    in levels: uint[$len(LIVE)], in glare: uint[$len(LIVE)],
+    out enable: uint[$len(LIVE)], out pixels: uint[2*$len(ORDER)]
+) {
+    for i in $len(LIVE) {
+        let active[i]: uint[1] = $at(LIVE, i)
+        if i == 0 {
+            let flags[i] = active[i]
+        } else {
+            let flags[i] = cat(active[i], flags[i-1])
+        }
+    }
+    for i in $len(ORDER) {
+        inst tap[$at(ORDER, i)] = lane(
+            level = bit_at(levels, $at(ORDER, i)), glare = bit_at(glare, $at(ORDER, i))
+        )
+        if i == 0 {
+            let line[i] = tap[$at(ORDER, i)].pair
+        } else {
+            let line[i] = cat(tap[$at(ORDER, i)].pair, line[i-1])
+        }
+    }
+    drive enable = flags[$len(LIVE)-1]
+    drive pixels = line[$len(ORDER)-1]
+}
