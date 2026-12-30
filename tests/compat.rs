@@ -263,3 +263,37 @@ fn rollback_checks_standby_even_when_the_new_tree_is_broken() {
         None,
     );
 }
+
+#[test]
+fn task_input_renames_block_an_otherwise_valid_migration() {
+    let f = build_pair("tasks");
+    for root in ["v1", "v2"] {
+        let manifest = format!("{root}/app/xdl.toml");
+        let text = fs::read_to_string(f.0.join(&manifest)).unwrap();
+        f.write(&manifest, &format!("extensions=[\"pkg\"]\n{text}"));
+        let task = r#"schema=2
+name="toolbox"
+version="1.0.0"
+[[tasks.emit.steps]]
+tool="xdl"
+args=["${input.source}", "--emit", "signature"]
+stdout="pins.json"
+"#;
+        let task = if root == "v2" {
+            task.replace("input.source", "input.top")
+        } else {
+            task.into()
+        };
+        f.write(&format!("{root}/app/pkg/package.toml"), &task);
+        f.invoke(&["project", &manifest, "--write-lock"], None);
+    }
+    let err = f.invoke(MIGRATE, Some("E_COMPAT"));
+    assert!(
+        err["message"]
+            .as_str()
+            .unwrap()
+            .contains("toolbox:emit task interface: references"),
+        "{err}"
+    );
+    assert!(!f.0.join("installed").exists());
+}

@@ -1,6 +1,7 @@
 //! Machine-facing compatibility checks. Negotiation does not change the
 //! session, manifest or lock formats, nor authorize an extension task.
 mod migrate;
+mod tasks;
 use crate::commands::project;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -15,7 +16,7 @@ const HELP: &str = "Usage: xdl compat describe
        xdl compat rollback INSTALL_DIR
 List accepted format versions or select the highest mutual version per interface.
 Check reads a TOML table of version lists, for example session = [1].
-An explicit project requires its lock and replays its default configuration.
+An explicit project requires its lock and replays the default and every named configuration.
 An extension task is resolved on explicit roots but never executed.
 Migrate installs matching tested trees in active/ and standby/ under a new directory.
 On Linux, rollback verifies standby and atomically exchanges the directories.";
@@ -34,7 +35,7 @@ fn invalid(message: impl std::fmt::Display) -> Value {
 
 fn supported() -> Value {
     json!({
-        "project":[1], "project_lock":[1], "session":[1], "diagnostic":[1],
+        "project":[1], "project_lock":[1], "matrix":[1], "session":[1], "diagnostic":[1],
         "extension":[1,2], "extension_lock":[1,2], "task":[2], "task_report":[1]
     })
 }
@@ -103,7 +104,27 @@ fn project_error(text: String) -> Value {
     e
 }
 
-fn locked(manifest: &Path, events: bool) -> Result<Value> {
+struct Checked {
+    base: Value,
+    configs: BTreeMap<String, Value>,
+}
+
+impl Checked {
+    fn reports(&self) -> impl Iterator<Item = &Value> {
+        std::iter::once(&self.base).chain(self.configs.values())
+    }
+
+    fn inventory(&self) -> Value {
+        let configs: BTreeMap<_, _> = self
+            .configs
+            .iter()
+            .map(|(name, build)| (name, &build["inputs"]))
+            .collect();
+        json!({"default":self.base["inputs"],"configs":configs})
+    }
+}
+
+fn locked(manifest: &Path, events: bool) -> Result<Checked> {
     let expected = project::inputs(manifest, true).map_err(project_error)?;
     let report = project::build(manifest, events).map_err(project_error)?;
     if expected["inputs"] != report["inputs"] || expected["lock"] != report["lock"] {
@@ -112,7 +133,27 @@ fn locked(manifest: &Path, events: bool) -> Result<Value> {
             format!("{} changed during build", manifest.display()),
         ));
     }
-    Ok(report)
+    let configs = project::locked_configurations(manifest, events).map_err(project_error)?;
+    let all = Checked {
+        base: report,
+        configs,
+    };
+    // Do not combine a root and configurations built from different versions
+    // of any shared file, even when that file is outside the dependency lock.
+    let mut seen = BTreeMap::new();
+    for build in all.reports() {
+        for unit in build["inputs"].as_object().unwrap().values() {
+            for (file, digest) in unit["sha256"].as_object().unwrap() {
+                if seen.insert(file, digest).is_some_and(|old| old != digest) {
+                    return Err(failure(
+                        "E_CHANGED",
+                        format!("{file} changed between configurations"),
+                    ));
+                }
+            }
+        }
+    }
+    Ok(all)
 }
 
 fn check(mut args: impl Iterator<Item = String>) -> Result<Value> {
@@ -148,11 +189,16 @@ fn check(mut args: impl Iterator<Item = String>) -> Result<Value> {
     negotiate(&requirements, &used)?;
     let mut result = json!({"format":FORMAT,"status":"compatible"});
     if let Some(path) = manifest {
-        let build = locked(Path::new(&path), events)?;
+        let checked = locked(Path::new(&path), events)?;
+        let build = &checked.base;
         let root = &build["units"][build["unit"].as_str().unwrap()];
         used.insert("project".into(), BTreeSet::from([1]));
         used.insert("project_lock".into(), BTreeSet::from([1]));
         result["project"] = json!({"module":root["top"],"traces":root["traces"]});
+        if !checked.configs.is_empty() {
+            used.insert("matrix".into(), BTreeSet::from([1]));
+            result["project"]["configs"] = json!(checked.configs.keys().collect::<Vec<_>>());
+        }
         if let Some(lock) = build.get("extensions") {
             record_extensions(&mut used, lock);
         }
@@ -177,6 +223,7 @@ fn check(mut args: impl Iterator<Item = String>) -> Result<Value> {
                 };
                 failure(code, e)
             })?;
+            result["task_interfaces"][&task.name] = tasks::interface(task.task)?;
             used.insert("task".into(), BTreeSet::from([2]));
             if !resolved.insert(task.name) {
                 return Err(invalid(format!("duplicate task {name}")));

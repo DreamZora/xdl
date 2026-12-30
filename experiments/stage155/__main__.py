@@ -183,6 +183,45 @@ def relocate(work, run, units):
             require(run("compat", "rollback", install.name)["status"] == "rolled_back", "rollback")
 
 
+def configured(work, run):
+    # Only one named configuration changes. Both the unused-by-default
+    # implementation and the non-uniform stimulus files must relocate.
+    names = ["default", "irregular", "stress", "external"]
+    for version in ("before", "after"):
+        root = work / version
+        copytree(HERE.parent / "stage153/control", root)
+        if version == "after":
+            copyfile(root / "head_counter.xdl", root / "ip/head_counter.xdl")
+        run("project", f"{version}/xdl.toml", "--write-lock")
+    (work / "matrix.toml").write_text("project=[1]\nmatrix=[1]\n")
+    check = ("compat", "check", "matrix.toml", "--project", "after/xdl.toml")
+    result = run(*check)
+    require(result["project"]["configs"] == sorted(names), result)
+    model = work / "after/ip/head_counter.xdl"
+    original = model.read_text()
+    model.write_text(original.replace("drive q = count.q", "drive q = 0"))
+    rejected = run(*check, error="E_MISMATCH")
+    require(rejected["config"] == "external", rejected)
+    model.write_text(original)
+    output = run("compat", "migrate", "before", "after", "xdl.toml", "--out", "counters")
+    require(output["configs"] == sorted(names), output)
+    for version in ("before", "after"):
+        (work / version).rename(work.parent / version)
+    for current in ("after", "before"):
+        active = work / "counters/active"
+        file = "ip/head_counter.xdl"
+        require((active / file).read_bytes() == (work.parent / current / file).read_bytes(), current)
+        require(not (active / "ip/external.v").exists(), "unselected external input")
+        report = run("project", "counters/active/xdl.toml", "--locked", "--matrix")
+        require(report["order"] == names, "configuration order")
+        steps = [report["configs"][name]["units"]["@root"]["traces"]["counters"]["checked"]
+                 for name in names]
+        require(steps == [94, 99, 285, 94], steps)
+        if current == "after":
+            run("compat", "rollback", "counters")
+    print("configured counters: 4 entries x 2 versions; external-only fault rejected")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
@@ -197,6 +236,7 @@ def main():
         run = isolated(compiler, work, args.static)
         sessions(work, run)
         extensions(work, run)
+        configured(work, run)
         units = snapshots(work, run)
         # This external client runs on the build host, not inside xdl's namespace.
         result = subprocess.run(["sh", HERE / "build.sh", compiler, work / "old", work / "new",
