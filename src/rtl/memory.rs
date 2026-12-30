@@ -102,6 +102,11 @@ impl Rtl {
         // still takes a one-bit address. Only size the bound when it fits.
         let bits = d.nodes[read.address].ty.width();
         let check = depth == 1 || !depth.is_power_of_two();
+        // Expose an enabled out-of-range read as a synchronous clear.
+        // Keep the inner bound as well for unknown addresses and enables.
+        let clear_invalid = check
+            && read.mode == ReadMode::New
+            && m.write.as_ref().is_some_and(|w| w.mask.is_none());
         write!(self.text, "    wire [{}:0] ", width - 1).unwrap();
         self.name(&format!("{p}word"), || {
             Site::Generated(read.at, width, "word")
@@ -178,6 +183,12 @@ impl Rtl {
             self.forwarded_read(d, m, &p, &format!("{edge} {clk}"), active.as_deref());
             return;
         }
+        if clear_invalid {
+            self.text.push_str("    wire ");
+            self.name(&format!("{p}hit"), || Site::Generated(read.at, 1, "hit"));
+            write!(self.text, " = {p}write && {p}ra == {p}wa;").unwrap();
+            self.end_line(read.at);
+        }
         let reader = &d.domains[&read.domain];
         let clk = ident(&reader.clock);
         let edge = if reader.edge == Edge::Rising {
@@ -196,9 +207,24 @@ impl Rtl {
         } else {
             self.text.push_str("        ");
         }
+        if clear_invalid {
+            // A valid write cannot hit a spare address. Preserve exactly
+            // the old X behavior when the *write* address is unknown:
+            // hit ^ hit is zero for every known hit and X otherwise.
+            write!(
+                self.text,
+                "if ({p}re && {p}ra >= {bits}'d{depth}) {result} <= ({p}hit ^ {p}hit) ? {p}data : {width}'d0;"
+            ).unwrap();
+            self.end_line(read.at);
+            self.text.push_str("        else ");
+        }
         write!(self.text, "if ({p}re) {result} <= ").unwrap();
         if let Some(w) = m.write.as_ref().filter(|_| read.mode == ReadMode::New) {
-            write!(self.text, "({p}write && {p}ra == {p}wa) ? ").unwrap();
+            if clear_invalid {
+                write!(self.text, "{p}hit ? ").unwrap();
+            } else {
+                write!(self.text, "({p}write && {p}ra == {p}wa) ? ").unwrap();
+            }
             if w.mask.is_some() {
                 write!(self.text, "(({p}data & {p}mask) | ({p}word & ~{p}mask)) : ").unwrap();
             } else {

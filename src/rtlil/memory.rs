@@ -116,12 +116,16 @@ impl Writer<'_> {
             None
         };
         let at = read.at;
+        let mut clear_invalid = None;
         let mut value = if self.gates {
             self.gate_array(mem, ra, write.as_ref(), clk, &zero)
         } else {
             let raw = self.word_array(mem, ra, write.as_ref(), clk);
             if let Some(limit) = bound {
                 let valid = self.binary(at, Bin::Lt, ra, &limit);
+                if whole_bypass {
+                    clear_invalid = Some(self.port_op(at, Op::Not(0), &[&valid], 1));
+                }
                 self.mux(at, &valid, &raw, &zero)
             } else {
                 raw
@@ -171,7 +175,23 @@ impl Writer<'_> {
                 let old = self.binary(at, Bin::Or, &value, &zero);
                 let old = self.mux(at, &same, &old, &value);
                 let new = self.binary(at, Bin::Or, bus.data, &zero);
-                self.mux(at, &hit, &new, &old)
+                let bypass = self.mux(at, &hit, &new, &old);
+                if let Some(invalid) = &clear_invalid {
+                    let clear = self.binary(at, Bin::And, enable, invalid);
+                    // A valid write cannot hit an invalid address. Preserve
+                    // uncertainty on a potential hit with an unknown write
+                    // address, while exposing a constant clear in synthesis.
+                    let unknown = self.binary(at, Bin::Xor, &hit, &hit);
+                    let empty = self.mux(at, &unknown, &new, &zero);
+                    // Keep the original hold mux with its own read enable.
+                    // Gating it with valid would suppress unknown addresses
+                    // after opt_dff folds the mux into the register enable.
+                    let data = self.mux(at, enable, &bypass, q);
+                    let next = self.mux(at, &clear, &empty, &data);
+                    self.flop(at, read_clk, q, &next, &BigUint::ZERO);
+                    return;
+                }
+                bypass
             } else {
                 self.merge_word(at, &same, &value, bus.data, &bus.enables)
             };
