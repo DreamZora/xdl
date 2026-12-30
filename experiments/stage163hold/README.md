@@ -36,3 +36,21 @@ python3 -B -m experiments.stage163hold.baseline "$x" --jit "$jit" --synth
 ```
 
 [基线复查](baseline.py)在临时目录处理所有源码替换。对原版、可交换对照、重复状态和只错在五位的变体，三位配置在复位后遍历 8 个原状态和全部 2,048 组输入，每步前先装入原状态，共 32,769 拍，解释与 ORC 均匹配。另对原版、可交换对照及重复状态在两档核对双 RTL、字级和门级 RTLIL 综合前后输出。三位配置为 3 个触发器、6 个组合单元；五位配置为 5 个触发器、10 个组合单元，均 2 级。重复状态被综合器合并，但仍超出展开声明预算。
+
+## 用冻结后的变异分析检查盲区
+
+先在本目录执行。第一轮的独立输入揭示漏检，退出 1；复放应退出 0，显示六个有证据的变体。第三条命令将五位配置的高位事件作为正式检查，应检出 `bit_four`，退出 0。
+
+```sh
+out=$(mktemp -d)
+set -- mutants pending.xdl --lib flag_bank.xdl --plan
+"$x" "$@" plan.json > "$out/report.json" || test "$?" = 1
+"$x" "$@" plan.json --replay "$out/report.json"
+"$x" "$@" wide.json -P W=5
+```
+
+[独立验收](../../docs/stage-163-hold.md)还逐项比较缩减后的输入与集合预期，另用真实变体复放、修改探针后恢复。宿主从仓库根运行，需 Python 3.10+、Linux 和 bubblewrap。省略 `--yosys` 跳过额外六步有界求解。只读隔离工程中不挂载 Python 或仓库。
+
+```sh
+python3 -B -m experiments.stage163hold "$x" --yosys "$(command -v yosys)"
+```
