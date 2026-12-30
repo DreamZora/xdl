@@ -1,0 +1,8 @@
+module parcel(
+    in parcels: uint[20], in usable: uint[5], in prior: uint[7],
+    in discard: bit, out amount: uint[7], out load: uint[7], out over: bit
+) {
+    drive amount = 0
+    drive load = prior
+    drive over = 0
+}

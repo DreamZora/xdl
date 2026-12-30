@@ -1,0 +1,1 @@
+组合模块体先声明类型、常量，再写 let/inst/for 和 drive，语句无分号。for i in 5 { let entry[i] = slice(parcels, 4*i+3, 4*i) } 按 0..4 静态展开。bit_at(usable, i) 返回 bit。条件选择用条件 ? 同宽真值 : 同宽假值。可写 let z: uint[4] = 0。cat(hi, lo) 拼接位串，slice(raw, hi, lo) 为闭区间。+% 要求相同宽度并保持原宽回绕，+& 得到进位扩展一位。每个输出由一条 drive name = expr 驱动。

@@ -1,0 +1,25 @@
+// Sum only occupied bins. Preserve the exact increment even when the meter clips.
+module shelf[N: pos = 5, W: pos = 4, const B = W + $uint_bits(2 * N - 1) - 1](
+    in weights: uint[N * W], in occupied: uint[N], in base: uint[B],
+    out increment: uint[B], out meter: uint[B], out clipped: bit
+) {
+    for i in N {
+        let item[i] = slice(weights, W * i + W - 1, W * i)
+        let lane[i] = bit_at(occupied, i) ? item[i] : 0
+        if N == 1 {
+            let widened[i] = lane[i]
+        } else {
+            let pad[i]: uint[B - W] = 0
+            let widened[i] = cat(pad[i], lane[i])
+        }
+    }
+    let subtotal[0]: uint[B] = 0
+    for i in N {
+        let subtotal[i + 1] = subtotal[i] +% widened[i]
+    }
+    let raw = base +& subtotal[N]
+    let clip = bit_at(raw, B)
+    drive increment = subtotal[N]
+    drive meter = clip ? repeat(clip, B) : slice(raw, B - 1, 0)
+    drive clipped = clip
+}

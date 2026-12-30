@@ -1,0 +1,19 @@
+import trial.numeric
+
+module shelf[N: pos = 5, W: pos = 4, const B = W + $uint_bits(2 * N - 1) - 1](
+    in weights: uint[N * W], in occupied: uint[N], in base: uint[B],
+    out increment: uint[B], out meter: uint[B], out clipped: bit
+) {
+    array Terms[N]: uint[W]
+    let selected[0] = Terms(0)
+    for i in N {
+        let item[i] = slice(weights, W * i + W - 1, W * i)
+        let lane[i] = bit_at(occupied, i) ? item[i] : 0
+        let selected[i + 1] = array_set(selected[i], i, lane[i])
+    }
+    inst batch = numeric.sum_tree[N = N, W = W](terms = selected[N])
+    inst account = numeric.sat_add[W = B](a = base, b = batch.total)
+    drive increment = batch.total
+    drive meter = account.sum
+    drive clipped = account.clipped
+}
