@@ -1,0 +1,22 @@
+module routes(in clk:clock, in rst:bit, in pause:bit, in clear:bit,
+              in drop:bit, in load:bit, in idx:uint[1], in raw:uint[6],
+              out a:uint[2], out b:uint[2], out a_neg:bit, out b_neg:bit,
+              out a_seen:bit, out b_seen:bit, out words:uint[12]) {
+    struct Route { seen:bit, gate:uint[2], skew:sint[3] }
+    struct Copy { seen:bit, gate:uint[2], skew:sint[3] }
+    array Pair[2]:Route
+    sync rising(clk) reset high(rst) {
+        reg saved:Pair=Pair(0)
+        let incoming=Route(seen=bit_at(raw,5),gate=slice(raw,4,3),skew=as_sint(slice(raw,2,0)))
+        let value=drop ? Route(seen=0,gate=0,skew=0) : incoming
+        let written=array_set(saved,idx,value)
+        next saved=clear ? Pair(0) : ((drop | (load & !pause)) ? written : saved)
+        drive a=saved[0].gate
+        drive b=saved[1].gate
+        drive a_neg=saved[0].skew < 0
+        drive b_neg=saved[1].skew < 0
+        drive a_seen=saved[0].seen
+        drive b_seen=saved[1].seen
+        drive words=pack(saved)
+    }
+}
