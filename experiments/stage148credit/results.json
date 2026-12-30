@@ -1,0 +1,342 @@
+{
+  "explicit_readback": {
+    "cycles": 247,
+    "transactions": {
+      "cancelled": 8,
+      "cancelled_waiting": 3,
+      "cancelled_filled": 5,
+      "stalls": 85,
+      "denials": 26,
+      "replace": 14,
+      "issued": 89,
+      "out_of_order": 11,
+      "answered": 86,
+      "duplicate": 39,
+      "delivered": 81,
+      "errors": 42,
+      "free": 35,
+      "spare": 22
+    },
+    "cost": {
+      "v": {
+        "flops": 40,
+        "combinational": 161,
+        "depth": 14
+      },
+      "sv": {
+        "flops": 40,
+        "combinational": 161,
+        "depth": 14
+      },
+      "rtlil": {
+        "flops": 37,
+        "combinational": 124,
+        "depth": 13
+      },
+      "gates": {
+        "flops": 37,
+        "combinational": 128,
+        "depth": 12
+      }
+    }
+  },
+  "explicit_audio": {
+    "cycles": 214,
+    "transactions": {
+      "cancelled": 8,
+      "cancelled_pending": 3,
+      "issued": 85,
+      "replace": 19,
+      "reversed": 7,
+      "answered": 82,
+      "stalled": 82,
+      "rejected": 80,
+      "delivered": 77,
+      "negative": 35
+    },
+    "cost": {
+      "v": {
+        "flops": 45,
+        "combinational": 209,
+        "depth": 15
+      },
+      "sv": {
+        "flops": 45,
+        "combinational": 207,
+        "depth": 15
+      },
+      "rtlil": {
+        "flops": 42,
+        "combinational": 170,
+        "depth": 17
+      },
+      "gates": {
+        "flops": 42,
+        "combinational": 149,
+        "depth": 16
+      }
+    }
+  },
+  "readback-8-3": {
+    "cycles": 247,
+    "transactions": {
+      "cancelled": 8,
+      "cancelled_waiting": 3,
+      "cancelled_filled": 5,
+      "stalls": 85,
+      "denials": 26,
+      "replace": 14,
+      "issued": 89,
+      "out_of_order": 11,
+      "answered": 86,
+      "duplicate": 39,
+      "delivered": 81,
+      "errors": 42,
+      "free": 35,
+      "spare": 22
+    },
+    "window_bits": 41,
+    "faults": {
+      "missing_root": "E_IMPORT",
+      "zero_depth": "E_PARAM",
+      "same_width": "E_TYPE",
+      "behavior": [
+        9,
+        "after",
+        "error",
+        1,
+        0
+      ]
+    },
+    "cost": {
+      "v": {
+        "flops": 41,
+        "combinational": 122,
+        "depth": 10
+      },
+      "sv": {
+        "flops": 41,
+        "combinational": 122,
+        "depth": 10
+      },
+      "rtlil": {
+        "flops": 41,
+        "combinational": 122,
+        "depth": 10
+      },
+      "gates": {
+        "flops": 41,
+        "combinational": 119,
+        "depth": 9
+      }
+    }
+  },
+  "readback-1-1": {
+    "cycles": 236,
+    "transactions": {
+      "cancelled": 4,
+      "cancelled_waiting": 2,
+      "cancelled_filled": 2,
+      "stalls": 37,
+      "denials": 58,
+      "replace": 17,
+      "issued": 52,
+      "out_of_order": 0,
+      "answered": 50,
+      "duplicate": 33,
+      "delivered": 48,
+      "errors": 26,
+      "free": 37,
+      "spare": 60
+    },
+    "window_bits": 8,
+    "cost": {
+      "v": {
+        "flops": 6,
+        "combinational": 29,
+        "depth": 6
+      },
+      "sv": {
+        "flops": 6,
+        "combinational": 29,
+        "depth": 6
+      },
+      "rtlil": {
+        "flops": 6,
+        "combinational": 29,
+        "depth": 6
+      },
+      "gates": {
+        "flops": 6,
+        "combinational": 28,
+        "depth": 6
+      }
+    }
+  },
+  "readback-5-4": {
+    "cycles": 252,
+    "transactions": {
+      "cancelled": 10,
+      "cancelled_waiting": 6,
+      "cancelled_filled": 4,
+      "stalls": 86,
+      "denials": 21,
+      "replace": 15,
+      "issued": 96,
+      "out_of_order": 18,
+      "answered": 90,
+      "duplicate": 55,
+      "delivered": 86,
+      "errors": 48,
+      "free": 40
+    },
+    "window_bits": 42,
+    "cost": {
+      "v": {
+        "flops": 42,
+        "combinational": 135,
+        "depth": 12
+      },
+      "sv": {
+        "flops": 42,
+        "combinational": 135,
+        "depth": 12
+      },
+      "rtlil": {
+        "flops": 42,
+        "combinational": 135,
+        "depth": 12
+      },
+      "gates": {
+        "flops": 42,
+        "combinational": 133,
+        "depth": 9
+      }
+    }
+  },
+  "audio-8-3": {
+    "cycles": 214,
+    "transactions": {
+      "cancelled": 8,
+      "cancelled_pending": 3,
+      "issued": 85,
+      "replace": 19,
+      "reversed": 7,
+      "answered": 82,
+      "stalled": 82,
+      "rejected": 80,
+      "delivered": 77,
+      "negative": 35
+    },
+    "window_bits": 38,
+    "faults": {
+      "missing_root": "E_IMPORT",
+      "zero_depth": "E_PARAM",
+      "behavior": [
+        8,
+        "after",
+        "filtered",
+        0,
+        192
+      ]
+    },
+    "cost": {
+      "v": {
+        "flops": 46,
+        "combinational": 167,
+        "depth": 13
+      },
+      "sv": {
+        "flops": 46,
+        "combinational": 167,
+        "depth": 13
+      },
+      "rtlil": {
+        "flops": 46,
+        "combinational": 167,
+        "depth": 13
+      },
+      "gates": {
+        "flops": 46,
+        "combinational": 139,
+        "depth": 13
+      }
+    }
+  },
+  "audio-1-1": {
+    "cycles": 209,
+    "transactions": {
+      "cancelled": 1,
+      "cancelled_pending": 0,
+      "issued": 52,
+      "replace": 22,
+      "reversed": 0,
+      "answered": 52,
+      "stalled": 44,
+      "rejected": 94,
+      "delivered": 51,
+      "negative": 33
+    },
+    "window_bits": 7,
+    "cost": {
+      "v": {
+        "flops": 6,
+        "combinational": 31,
+        "depth": 6
+      },
+      "sv": {
+        "flops": 6,
+        "combinational": 31,
+        "depth": 6
+      },
+      "rtlil": {
+        "flops": 6,
+        "combinational": 31,
+        "depth": 6
+      },
+      "gates": {
+        "flops": 6,
+        "combinational": 30,
+        "depth": 6
+      }
+    }
+  },
+  "audio-17-4": {
+    "cycles": 219,
+    "transactions": {
+      "cancelled": 8,
+      "cancelled_pending": 3,
+      "issued": 88,
+      "replace": 11,
+      "reversed": 3,
+      "answered": 85,
+      "stalled": 94,
+      "rejected": 80,
+      "delivered": 80,
+      "negative": 34
+    },
+    "window_bits": 86,
+    "cost": {
+      "v": {
+        "flops": 103,
+        "combinational": 294,
+        "depth": 17
+      },
+      "sv": {
+        "flops": 103,
+        "combinational": 294,
+        "depth": 17
+      },
+      "rtlil": {
+        "flops": 103,
+        "combinational": 294,
+        "depth": 17
+      },
+      "gates": {
+        "flops": 103,
+        "combinational": 228,
+        "depth": 22
+      }
+    }
+  }
+}

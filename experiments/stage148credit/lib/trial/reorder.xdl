@@ -1,0 +1,51 @@
+// Reserve one response slot per issue. Accept only pending tags; retire in issue order.
+// An issue is irrevocable until retirement or a common synchronous reset.
+// Return sources must discard cancelled requests before their tags are reused.
+module reorder[T: type, D: pos = 4](
+    in clk: clock, in rst: bit,
+    in issue_valid: bit, out issue_ready: bit, out issue_tag: uint[$uint_bits(D - 1)],
+    in rsp_valid: bit, in rsp_tag: uint[$uint_bits(D - 1)], in rsp_data: T,
+    out rsp_ready: bit, out reject: bit,
+    source dst: Link, out dst_tag: uint[$uint_bits(D - 1)],
+    out credits: uint[$uint_bits(D)], out inflight: uint[$uint_bits(D)]
+) {
+    array Flags[D]: bit
+    array Slots[D]: T
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg head: uint[$uint_bits(D - 1)] = 0
+        reg tail: uint[$uint_bits(D - 1)] = 0
+        reg free: uint[$uint_bits(D)] = D
+        reg waiting: uint[$uint_bits(D)] = 0
+        reg pending: Flags = Flags.zero
+        reg filled: Flags = Flags.zero
+        reg cells: Slots = Slots.zero
+
+        let valid = filled[head]
+        let retire = valid & dst.ready
+        let ready = (free != 0) | retire
+        let issue = issue_valid & ready
+        let matching = pending[rsp_tag]
+        let complete = rsp_valid & matching
+        let left = complete ? array_set(pending, rsp_tag, 0) : pending
+        let kept = retire ? array_set(filled, head, 0) : filled
+
+        next head = retire ? (head == D - 1 ? 0 : head +% 1) : head
+        next tail = issue ? (tail == D - 1 ? 0 : tail +% 1) : tail
+        next free = (retire & !issue) ? free +% 1 : ((issue & !retire) ? free -% 1 : free)
+        next waiting = (issue & !complete) ? waiting +% 1 : ((complete & !issue) ? waiting -% 1 : waiting)
+        next pending = issue ? array_set(left, tail, 1) : left
+        next filled = complete ? array_set(kept, rsp_tag, 1) : kept
+        next cells = complete ? array_set(cells, rsp_tag, rsp_data) : cells
+
+        drive issue_ready = ready
+        drive issue_tag = tail
+        drive rsp_ready = matching
+        drive reject = rsp_valid & !matching
+        drive dst.valid = valid
+        drive dst.data = valid ? cells[head] : T.zero
+        drive dst_tag = valid ? head : 0
+        drive credits = free
+        drive inflight = waiting
+    }
+}

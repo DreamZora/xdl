@@ -1,0 +1,63 @@
+// Fixed-depth baseline. Each response has its own explicit state and data register.
+module readback[W: pos = 8](
+    in clk: clock, in rst: bit, in req: bit, in ret: bit,
+    in addr: uint[2], in value: uint[W], in fault: bit, in take: bit,
+    out ready: bit, out tag: uint[2], out can_return: bit, out bad: bit,
+    out valid: bit, out result: uint[W], out error: bit, out done: uint[2],
+    out available: uint[2], out outstanding: uint[2]
+) {
+    enum Status { empty, active, arrived }
+    struct Reply { failed: bit, data: uint[W] }
+    sync rising(clk) reset high(rst) {
+        reg issue_id: uint[2] = 0
+        reg drain_id: uint[2] = 0
+        reg a: Status = Status.empty
+        reg b: Status = Status.empty
+        reg c: Status = Status.empty
+        reg va: Reply = Reply.zero
+        reg vb: Reply = Reply.zero
+        reg vc: Reply = Reply.zero
+
+        let free_a: uint[2] = a == Status.empty ? 1 : 0
+        let free_b: uint[2] = b == Status.empty ? 1 : 0
+        let free_c: uint[2] = c == Status.empty ? 1 : 0
+        let free = free_a +% free_b +% free_c
+        let wait_a: uint[2] = a == Status.active ? 1 : 0
+        let wait_b: uint[2] = b == Status.active ? 1 : 0
+        let wait_c: uint[2] = c == Status.active ? 1 : 0
+        let done_a = a == Status.arrived
+        let done_b = b == Status.arrived
+        let done_c = c == Status.arrived
+        let offer = drain_id == 0 ? done_a : (drain_id == 1 ? done_b : done_c)
+        let pop = offer & take
+        let room = (free != 0) | pop
+        let reserve = room & req
+        let match_id = ((addr == 0) & (a == Status.active)) |
+                     ((addr == 1) & (b == Status.active)) |
+                     ((addr == 2) & (c == Status.active))
+        let push = ret & match_id
+        let fresh = Reply(failed = fault, data = value)
+        let out_word = drain_id == 0 ? va : (drain_id == 1 ? vb : vc)
+        next issue_id = reserve ? (issue_id == 2 ? 0 : issue_id +% 1) : issue_id
+        next drain_id = pop ? (drain_id == 2 ? 0 : drain_id +% 1) : drain_id
+        next a = (reserve & (issue_id == 0)) ? Status.active :
+            ((push & (addr == 0)) ? Status.arrived : ((pop & (drain_id == 0)) ? Status.empty : a))
+        next b = (reserve & (issue_id == 1)) ? Status.active :
+            ((push & (addr == 1)) ? Status.arrived : ((pop & (drain_id == 1)) ? Status.empty : b))
+        next c = (reserve & (issue_id == 2)) ? Status.active :
+            ((push & (addr == 2)) ? Status.arrived : ((pop & (drain_id == 2)) ? Status.empty : c))
+        next va = (push & (addr == 0)) ? fresh : va
+        next vb = (push & (addr == 1)) ? fresh : vb
+        next vc = (push & (addr == 2)) ? fresh : vc
+        drive ready = room
+        drive tag = issue_id
+        drive can_return = match_id
+        drive bad = ret & !match_id
+        drive valid = offer
+        drive result = offer ? out_word.data : 0
+        drive error = offer ? out_word.failed : 0
+        drive done = offer ? drain_id : 0
+        drive available = free
+        drive outstanding = wait_a +% wait_b +% wait_c
+    }
+}

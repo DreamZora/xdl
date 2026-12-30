@@ -1,0 +1,32 @@
+import trial.credit
+
+// Workers may finish out of order. Advance the recursive filter exactly
+// once per delivery, averaging in W+1 bits and rounding toward minus infinity.
+module audio[W: pos = 8, D: pos = 3](
+    in clk: clock, in rst: bit, in req: bit, in ret: bit,
+    in addr: uint[$uint_bits(D - 1)], in value: sint[W], in take: bit,
+    out ready: bit, out tag: uint[$uint_bits(D - 1)], out can_return: bit, out bad: bit,
+    out valid: bit, out result: sint[W], out done: uint[$uint_bits(D - 1)],
+    out available: uint[$uint_bits(D)], out outstanding: uint[$uint_bits(D)],
+    out filtered: sint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg level: sint[W] = 0
+        inst book = credit.reorder[T = sint[W], D = D](
+            clk = clk, rst = rst, issue_valid = req,
+            rsp_valid = ret, rsp_tag = addr, rsp_data = value, dst.ready = take)
+        let total = level +& book.dst.data
+        next level = book.dst.valid & take ? as_sint(slice(total, W, 1)) : level
+
+        drive ready = book.issue_ready
+        drive tag = book.issue_tag
+        drive can_return = book.rsp_ready
+        drive bad = book.reject
+        drive valid = book.dst.valid
+        drive result = book.dst.data
+        drive done = book.dst_tag
+        drive available = book.credits
+        drive outstanding = book.inflight
+        drive filtered = level
+    }
+}
