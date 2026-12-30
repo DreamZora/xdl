@@ -173,11 +173,11 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## Four HDLs compared
 
-### How four HDLs express the same design
+### When does a missing `last` field surface?
 
-The [sampling circuit](experiments/hdl_history/README.md) shows how each design sets its depth, creates registers and emits SV. The last shows when a missing `last` field surfaced in the [dual-clock recorder](experiments/stage136/faults.py). Injecting that fault required splitting both Scala designs’ whole-record connections.
+![Before emitting RTL, XDL reported a missing field and SpinalHDL an unassigned register. Chisel and Veryl emitted RTL; simulation first found last at 0 instead of 1 at step 45.](docs/measurements/hdl-2026-12-30/language.en.svg)
 
-![XDL uses nat and array_collect and caught the omission at construction. Chisel uses ShiftRegister and failed at replay step 45. SpinalHDL uses foldLeft and RegNextWhen and failed during elaboration. Veryl uses always_ff and for and failed at step 45. Only Veryl kept SV parameters in this example.](docs/measurements/hdl-2026-12-30/language.en.svg)
+We omitted the end-of-frame flag on input A of the [dual-clock recorder](experiments/stage136/README.md). To [inject the fault](experiments/stage136/faults.py#L82-L89) in both Scala designs, we first split their whole-record connections into field assignments.
 
 ### Iteration time from parameter change to verified output
 

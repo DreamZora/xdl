@@ -189,61 +189,62 @@ def chart(path, title, caption, columns, data, *, separate_cli=False):
     path.write_text("\n".join(svg) + "\n</svg>\n")
 
 
-def language_chart(path, labels, omitted):
-    """Hand-reviewed sampling history idioms plus the recorder's observed diagnostics."""
-    extra, stages, output, missing, fixed, configurable, construction, elaboration, replay = labels
-    cases = (
-        ("xdl", "XDL", ("nat",), ("array_collect", "next"), fixed),
-        ("chisel", "Chisel", ("Int", "require"), ("ShiftRegister",), fixed),
-        ("spinal", "SpinalHDL", ("Int", "require"), ("foldLeft", "RegNextWhen"), fixed),
-        ("veryl", "Veryl", ("u32",), ("always_ff", "for"), configurable),
-    )
-    svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="382" viewBox="0 0 920 382" role="img" aria-labelledby="title desc">
-  <title id="title">HDL · {extra} · {stages} · {output} · {missing}</title>
-  <desc id="desc">Sampling histories: experiments/hdl_history. Missing last: experiments/stage136.</desc>
+def detection_chart(path, recorder, *, title, before, errors, replay, mismatch):
+    """Group the four faulty recorder variants by the first observable failure."""
+    early, late = {}, []
+    differences = set()
+    for key, name in (("xdl", "XDL"), ("spinal", "SpinalHDL"),
+                      ("chisel", "Chisel"), ("veryl", "Veryl")):
+        fault = recorder[key]["after"]["omit"]
+        if fault["rejected"]:
+            early[name] = fault["diagnostic"]
+        else:
+            late.append(name)
+            differences.add(tuple(fault["first"]))
+
+    # The labels name the two diagnostics in order and share a single replay step.
+    if (not early.get("XDL", "").startswith("E_FIELD: missing field Item.last")
+            or not early.get("SpinalHDL", "").startswith("UNASSIGNED REGISTER")
+            or len(late) != 2 or len(differences) != 1):
+        raise ValueError("Recorder results changed; review the detection chart and README captions")
+    (step, phase, signal, expected, actual), = differences
+    if (phase, signal) != ("post", "last"):
+        raise ValueError(differences)
+    replay = replay.format(step=step)
+    mismatch = mismatch.format(expected=expected, actual=actual)
+    early_names = " · ".join(early)
+    late_names = " · ".join(late)
+    path.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="242" viewBox="0 0 920 242" role="img" aria-labelledby="title desc">
+  <title id="title">{title}</title>
+  <desc id="desc">{early_names}: {before}. {late_names}: {replay}. {mismatch}.</desc>
   <style>
-    text {{ text-anchor: middle; font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }}
-    .name {{ text-anchor: start }}
-    .code {{ font: 20px "Liberation Mono", monospace; fill: #63d8f3 }}
-    .note {{ font: 18px "Liberation Mono", monospace; fill: #b7cbe3 }}
+    text {{ font: 600 29px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }}
+    .stage {{ font-size: 35px; font-weight: 700; fill: currentColor }}
+    .detail {{ font-size: 22px; font-weight: 400; fill: #c0d2e8 }}
     @media (max-width: 620px) {{
-      text {{ font-size: 26px }}
-      .code {{ font-size: 24px }}
-      .note {{ font-size: 23px }}
+      text {{ font-size: 34px }}
+      .stage {{ font-size: 39px }}
+      .detail {{ font-size: 25px }}
     }}
   </style>
-  <rect width="920" height="382" rx="14" fill="#101b2c"/>
-  <path d="M26 38h9V24h14v14h14V24h9" stroke="#63d8f3" stroke-width="3" fill="none"/>
-  <path d="M26 61H894M26 138H894M26 215H894M26 292H894M694 18V364" stroke="#344960"/>
-  <text x="114" y="39">HDL</text>
-  <text x="240" y="39">{extra}</text>
-  <text x="430" y="39">{stages}</text>
-  <text x="610" y="39">{output}</text>
-  <text x="797" y="39">{missing}</text>''']
-    for i, (key, name, params, history, sv) in enumerate(cases):
-        fault = omitted[key]["after"]["omit"]
-        if not fault["rejected"]:
-            step, phase, signal, expected, actual = fault["first"]
-            if (phase, signal, expected, actual) != ("post", "last", 1, 0):
-                raise ValueError(fault)
-            stage, detail = replay, f"step {int(step)}"
-        elif fault["diagnostic"].startswith("E_FIELD: missing field"):
-            stage, detail = construction, "E_FIELD"
-        elif fault["diagnostic"].startswith("UNASSIGNED REGISTER"):
-            stage, detail = elaboration, "UNASSIGNED"
-        else:
-            raise ValueError(fault)
-        svg.append(f'  <g transform="translate(0 {100 + i * 77})">')
-        svg.append(f'    <text class="name" x="26" y="7">{name}</text>')
-        for x, lines in ((240, params), (430, history)):
-            for n, line in enumerate(lines):
-                y = 7 if len(lines) == 1 else -7 + 27 * n
-                svg.append(f'    <text class="code" x="{x}" y="{y}">{line}</text>')
-        svg.append(f'''    <text x="610" y="7">{sv}</text>
-    <text x="797" y="-7">{stage}</text>
-    <text class="note" x="797" y="21">{detail}</text>
-  </g>''')
-    path.write_text("\n".join(svg) + "\n</svg>\n")
+  <rect width="920" height="242" rx="14" fill="#101b2c"/>
+  <path d="M40 98H880m-12 -9 12 9-12 9" fill="none" stroke="#607690" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(230 0)" color="#b3fc69">
+    <text y="56">{early_names}</text>
+    <circle cy="98" r="22" fill="#101b2c" stroke="currentColor" stroke-width="3"/>
+    <rect x="-8" y="90" width="16" height="16" rx="2" fill="currentColor"/>
+    <text class="stage" y="169">{before}</text>
+    <text class="detail" y="211">{errors}</text>
+  </g>
+  <g transform="translate(690 0)" color="#ffc16b">
+    <text y="56">{late_names}</text>
+    <circle cy="98" r="22" fill="#101b2c" stroke="currentColor" stroke-width="3"/>
+    <path d="M-13 104h7V92H6v12h7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+    <text class="stage" y="169">{replay}</text>
+    <text class="detail" y="211">{mismatch}</text>
+  </g>
+</svg>
+''')
 
 
 if __name__ == "__main__":
@@ -264,12 +265,12 @@ if __name__ == "__main__":
           arbiters(root / "stream.json", root.parent / "stage-94" / "baseline.json"))
 
     recorder = json.loads((root / "dual-clock.json").read_text())
-    language_chart(root / "language.svg",
-                   ("额外级数", "采样链", "SV 输出", "漏接 last", "已特化", "保留参数",
-                    "构造时", "展开时", "回放时"), recorder)
-    language_chart(root / "language.zh-TW.svg",
-                   ("額外級數", "取樣鏈", "SV 輸出", "漏接 last", "已特化", "保留參數",
-                    "建構時", "展開時", "重播時"), recorder)
-    language_chart(root / "language.en.svg",
-                   ("Extra stages", "History", "SV", "Missing last", "Specialized", "Parameters",
-                    "Construction", "Elaboration", "Replay"), recorder)
+    detection_chart(root / "language.svg", recorder, title="漏接 last：何时发现？",
+                    before="生成 RTL 前", errors="字段缺失 · 寄存器未赋值",
+                    replay="仿真第 {step} 步", mismatch="last 应为 {expected}，实际为 {actual}")
+    detection_chart(root / "language.zh-TW.svg", recorder, title="漏接 last：何時發現？",
+                    before="產生 RTL 前", errors="缺少欄位 · 暫存器未賦值",
+                    replay="模擬第 {step} 步", mismatch="last 應為 {expected}，實際為 {actual}")
+    detection_chart(root / "language.en.svg", recorder, title="When was the missing last field caught?",
+                    before="Before RTL output", errors="Missing field · Unassigned register",
+                    replay="Simulation step {step}", mismatch="last: expected {expected}, got {actual}")

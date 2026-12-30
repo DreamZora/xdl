@@ -45,13 +45,13 @@ python3 -m experiments.stage94.measure.summary target/stage94/warm/warm.csv
 python3 -m experiments.stage94.measure.charts docs/measurements/hdl-2026-12-30
 ```
 
-[绘图脚本](charts.py)在同一目录生成五张实测图和一张有简中、繁中、英文三个版本的写法对照图。横条从零起画，冷启动用对数刻度。绿色标出同一指标中最小的值。
+[绘图脚本](charts.py)在同一目录生成五张实测图和一张有简中、繁中、英文三个版本的故障检出图。横条从零起画，冷启动用对数刻度。绿色标出同一指标中最小的值。
 
 - `mac.svg`：从 `warm.csv` 取 9 位改参的 101 轮中位数。两列同为 0～24 ms，右列已包含生成 SV 的时间。
 - `workloads.svg`：左列取 `warm.csv` 中 101 次 5 位乘加改参，右列取 `recorder.csv` 中标签改回 6 位的 11 次请求，排除第 0 轮预热。两列均为计到验证通过的中位数，刻度均为 0～60 ms。
 - `cold.svg`：按 `edits.csv` 的五种操作各取 7 轮中位数。诊断取 `generate_us`，其余取 `checked_us`。每格 1～10,000 ms，相邻刻度相差 10 倍。
 - `session.svg`：从 `warm.csv` 取常驻进程首个 9 位请求验完的时间，以及随后 101 次 9 位改参中生成进程的最高 RSS。CLI 每次重启，不能把预热样本当作常驻首请求，左列显示“—”。
 - `arbiter.svg`：用 `stream.json` 中的标准库实现和[原题](../../../docs/measurements/stage-94/baseline.json)四份实现，分列五路仲裁器的逻辑单元数和三个种子中最慢的同域建立路径。
-- `language*.svg`：按[四份采样链源码](../../hdl_history/README.md)和[实际导出](../../../docs/hdl-comparison-2026-12-30.md#新题增减采样级数同时改变标志位位置)整理写法，末列取 `dual-clock.json` 中的 `after.omit`。只说明这些实现何时检出指定错稿，不给语言打分。
+- `language*.svg`：按 `dual-clock.json` 的 `after.omit` 将[漏接尾标的四份错稿](../../stage136/faults.py#L82-L89)分为生成 RTL 前拒绝、回放时检出两组。步号从 0 开始，图中位置只表示阶段，不表示耗时。完整写法见[采样链对照](../../../docs/hdl-comparison-2026-12-30.md#新题增减采样级数同时改变标志位位置)。
 
 换用另一轮数据时先核对[报告](../../../docs/hdl-comparison-2026-12-30.md)中的版本、原题结果和测试条件，再更新图表、替代文字及链接。

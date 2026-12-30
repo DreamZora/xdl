@@ -173,11 +173,11 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## 四種 HDL 實測
 
-### 語言表達能力：同一需求，四種寫法
+### 漏接 `last`，何時能發現？
 
-[取樣鏈](experiments/hdl_history/README.md)比較級數設定、暫存器寫法與 SV 輸出。末欄是[雙時脈記錄器](experiments/stage136/faults.py)漏接 `last` 時首次發現錯誤的階段。兩份 Scala 實作都先拆開整組連接才注入此錯誤。
+![XDL 和 SpinalHDL 在產生 RTL 前分別回報缺少欄位、暫存器未賦值；Chisel 和 Veryl 產生了 RTL，模擬第 45 步才發現 last 應為 1、實際為 0。](docs/measurements/hdl-2026-12-30/language.zh-TW.svg)
 
-![XDL 使用 nat 與 array_collect，建構時發現缺少欄位；Chisel 使用 ShiftRegister，重播第 45 步發現；SpinalHDL 使用 foldLeft、RegNextWhen，展開時報錯；Veryl 使用 always_ff 與迴圈，重播第 45 步發現。此例僅 Veryl 匯出的 SV 保留參數。](docs/measurements/hdl-2026-12-30/language.zh-TW.svg)
+在[雙時脈記錄器](experiments/stage136/README.md)中刻意漏接 A 路的訊框結束旗標。兩份 Scala 實作原本整組連接，[注入錯誤時](experiments/stage136/faults.py#L82-L89)先改為逐欄賦值。
 
 ### 迭代效能：從變更參數到驗證通過
 
