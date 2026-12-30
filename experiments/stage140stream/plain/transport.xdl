@@ -1,0 +1,50 @@
+// Handwritten local lane management and an ordinary channel, without library imports.
+module transport[T: type, N: pos = 3, D: pos = 4](
+    in clk_src: clock, in clk_dst: clock, in rst: reset,
+    sink src: Link @tx, source dst: Link @rx,
+    out grouped: bit @tx, out room: bit @tx,
+    out batch_in: uint[N * $packed_width(T)] @tx,
+    out available: bit @rx, out take: bit @rx,
+    out batch_out: uint[N * $packed_width(T)] @rx
+) {
+    array Batch[N]: T
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    domain tx = rising(clk_src) reset async_sync high(rst)
+    domain rx = rising(clk_dst) reset async_sync high(rst)
+    channel bridge: async_fifo[Batch, D] from tx to rx
+    sync tx {
+        reg awake: bit = 0
+        reg filling: Batch = Batch(0)
+        reg count: uint[$uint_bits(N)] = 0
+        let done = count == N
+        let ready = awake & (!done | bridge.ready)
+        let accepted = ready & src.valid
+        let after = done & bridge.ready ? 0 : count
+        send bridge(done, filling)
+        next awake = 1
+        next filling = accepted ? array_set(filling, after, src.data) : filling
+        next count = accepted ? after +% 1 : after
+        drive src.ready = ready
+        drive grouped = done
+        drive room = bridge.ready
+        drive batch_in = done ? pack(filling) : 0
+    }
+    sync rx {
+        reg started: bit = 0
+        reg buffer: Batch = Batch(0)
+        reg left: uint[$uint_bits(N)] = 0
+        let offer = left != 0
+        let used = dst.ready & offer
+        let can_take = started & (!offer | (dst.ready & (left == 1)))
+        let reload = can_take & bridge.valid
+        accept bridge(can_take)
+        next started = 1
+        next buffer = reload ? bridge.data : buffer
+        next left = reload ? N : (used ? left -% 1 : left)
+        drive dst.data = offer ? buffer[N -% left] : T.zero
+        drive dst.valid = offer
+        drive available = bridge.valid
+        drive take = can_take
+        drive batch_out = pack(bridge.data)
+    }
+}
