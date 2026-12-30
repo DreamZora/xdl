@@ -1,0 +1,6 @@
+[
+    {"sample":4,"path":"lanes.store","address":1,"mask":240,"value":160,"owner":{"path":"lanes.source","value":1}},
+    {"sample":6,"path":"lanes.store","address":1,"mask":15,"value":5,"owner":{"path":"lanes.source","value":2}},
+    {"sample":8,"path":"lanes.store","address":2,"mask":255,"value":66,"owner":{"path":"lanes.source","value":3}},
+    {"sample":10,"path":"lanes.store","action":"reset","owner":{"path":"lanes.source","value":7}}
+]
