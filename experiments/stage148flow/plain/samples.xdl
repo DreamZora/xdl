@@ -1,0 +1,29 @@
+// Accumulate only the delivered negative samples, not the stalled or unused lanes.
+module samples[A: pos = 3, B: pos = 2, W: pos = 6](
+    in clk: clock, in rst: bit, sink src: Block, source dst: Window,
+    out negatives: uint[16]
+) {
+    array Input[A]: sint[W]
+    array Output[B]: sint[W]
+    interface Block { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface Window { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+    sync rising(clk) reset high(rst) {
+        reg total: uint[16] = 0
+        inst packer = bit_buffer[A = A, B = B, W = W](clk = clk, rst = rst,
+            src_data = pack(src.data), src_keep = src.keep, src_last = src.last,
+            src_valid = src.valid, dst_ready = dst.ready)
+        let items = Output(packer.dst_data)
+        let count[0] = total
+        for i in B {
+            let negative[i] = bit_at(packer.dst_keep, i) & (items[i] < 0)
+            let count[i + 1] = negative[i] ? count[i] +% 1 : count[i]
+        }
+        next total = (packer.dst_valid & dst.ready) ? count[B] : total
+        drive negatives = total
+        drive src.ready = packer.src_ready
+        drive dst.data = items
+        drive dst.keep = packer.dst_keep
+        drive dst.last = packer.dst_last
+        drive dst.valid = packer.dst_valid
+    }
+}

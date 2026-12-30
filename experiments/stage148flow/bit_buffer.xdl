@@ -1,0 +1,51 @@
+// Explicit baseline: keep offsets in bits. Unconsumed bits are always zero,
+// so adding a selected item needs only a left shift and an OR.
+module bit_buffer[A: pos = 2, B: pos = 3, W: pos = 9](
+    in clk: clock, in rst: bit, in src_data: uint[A * W], in src_keep: uint[A],
+    in src_last: bit, in src_valid: bit, in dst_ready: bit,
+    out src_ready: bit, out dst_data: uint[B * W], out dst_keep: uint[B],
+    out dst_last: bit, out dst_valid: bit
+) {
+    const LENGTH = (A + B - 1) * W
+    const OUT_BITS = B * W
+    sync rising(clk) reset high(rst) {
+        reg payload: uint[LENGTH] = 0
+        reg offset: uint[$uint_bits(LENGTH)] = 0
+        reg ending: bit = 0
+        let valid = ending | (offset >= OUT_BITS)
+        let final_group = ending & (offset <= OUT_BITS)
+        let pop = valid & dst_ready
+        let end_frame = pop & final_group
+        let size[0] = pop ? (final_group ? 0 : offset -% OUT_BITS) : offset
+        let ready = (!ending | end_frame) & (size[0] < OUT_BITS)
+        let stage[0] = pop ? shr(payload, OUT_BITS) : payload
+        for i in A {
+            let insert[i] = ready & src_valid & bit_at(src_keep, i)
+            let datum[i] = slice(src_data, W * (i + 1) - 1, W * i)
+            if LENGTH == W {
+                let item[i] = datum[i]
+            } else {
+                let zero[i]: uint[LENGTH - W] = 0
+                let item[i] = cat(zero[i], datum[i])
+            }
+            let stage[i + 1] = insert[i] ? stage[i] | shl(item[i], size[i]) : stage[i]
+            let size[i + 1] = insert[i] ? size[i] +% W : size[i]
+        }
+        for i in B {
+            let active[i] = valid & (offset > W * i)
+            if i == 0 {
+                let mask[i] = repeat(active[i], 1)
+            } else {
+                let mask[i] = cat(active[i], mask[i - 1])
+            }
+        }
+        next payload = stage[A]
+        next offset = size[A]
+        next ending = src_valid & ready ? src_last : ending & !end_frame
+        drive src_ready = ready
+        drive dst_valid = valid
+        drive dst_last = final_group
+        drive dst_data = valid ? slice(payload, OUT_BITS - 1, 0) : 0
+        drive dst_keep = mask[B - 1]
+    }
+}
