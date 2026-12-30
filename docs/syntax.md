@@ -120,7 +120,7 @@ fn checked(v: uint[W], op: Mode) -> Result {
 
 至少一个具名且有类型的形参。按位置传实参。函数体可以用参数、常量、局部类型、局部 `let` 和其他无递归调用，最后返回一个值。禁止捕获模块端口、寄存器或实例，不能改变状态。定义即检查，调用在当前时钟域展开。函数复用源码，多处调用可能复制组合逻辑。输出类型不会反向消除所有位宽歧义。给条件增量先写 `let delta: uint[W] = ok ? 1 : 0`，再写 `return v +% delta`。避免把加法和选择器的先后关系留给综合器猜测。
 
-多种载荷共用一条组合规则时，定义[局部泛型函数](stage-139-functions.md)。类型实参按名称显式给出，值实参仍按位置传入。`T` 只代表整体值；函数不能猜测字段。同宽的另一种记录也不能替代 `Reading`。
+多种载荷共用一条组合规则时，定义[局部泛型函数](stage-139-functions.md)。值实参按位置传入，带类型的输入可[唯一推导函数的类型实参](stage-145.md)。有歧义时按名显式指定。模块类型实参仍须显式指定。`T` 只代表整体值；函数不能猜测字段。同宽的另一种记录也不能替代 `Reading`。
 
 ```xdl
 fn hold[T: type](take: bit, fresh: T, prior: T) -> T {
@@ -131,6 +131,8 @@ fn hold[T: type](take: bit, fresh: T, prior: T) -> T {
 [测量记录器](../experiments/through142/measurement/after/meter.xdl)用 `hold[T = Reading](capture, update, latest)` 选择记录，用 `hold[T = uint[3]](capture & cal.clipped, cfg.tag, alarm)` 保留告警标签。状态在调用方的 `next` 中更新。
 
 读取函数返回的记录字段，先用 `let r = checked(v, op)` 绑定结果，再写 `r.value`。1.0.1 不接受 `checked(v, op).value`。参见[有嵌套记录的完整例子](../experiments/stage91/types/Fold.xdl)。跨模块的补码比较可用[具名记录限制实参](stage-95-packed.md)，在需要位串时再显式 `pack`。
+
+同一数值规则需要适配不同宽度时，可写 `fn plus[T: type(int)](a: T, b: T) -> auto { return a +& b }`。两个输入必须同型，结果保留符号并多一位。用 `plus[T = uint[3]](0, 0)` 消除无类型字面量的歧义。两个实参同符号但可不同宽时，为它们分别声明数值类型形参，用 `mul(a, b)` 求全积。见[公开对照](stage-145-public.md)。
 
 ### 静态生成和索引
 
@@ -181,6 +183,8 @@ module patch(in a: Cell, in b: Cell, in index: uint[2],
 }
 ```
 
+- `array_collect(Row, lane)` 将已经展开的 `let lane[i]` 按目标数组的坐标收齐。二维时用 `let lane[r][c]`；要求所有坐标恰好出现一次、元素类型匹配、没有多余坐标。第一个元素在最低位，顺序与循环嵌套的书写顺序无关。只构造值，保存它仍要写 `next`。见[按坐标收集](stage-144-public.md)。
+- [`array_map(Target, source, f)` 和 `array_reduce(source, g)`](stage-145.md#展开定长数组)分别对每项调用一元函数、按相邻坐标两两归约。前者保持形状，后者的二元函数必须返回同型元素。奇数个元素时末项直接进入下一层，不能假设等于从左到右依次计算。
 - `array_of` 从低位开始按坐标递增逐项构造；`array_set` 返回新数组。例中 `index=1` 时结果从低到高为 `[a, b, a]`，`index=3` 时仍为 `[a, a, a]` 且 `valid=0`。地址含未知位时，可能命中的元素按位合并新旧值，相同的已知位保留。动态更新产生译码和选择逻辑，不自动仲裁。链式更新同一坐标时后者优先，写入寄存器仍只用一条 `next`。
 - 上面的二维 `Grid` 若另声明 `array Pair[2]: sint[4]` 和 `array Columns[3, 2]: sint[4]`，则 `array_slice(Pair, cells, 1, 1)` 取第 1 行第 1、2 列，`array_permute(Columns, cells, 1, 0)` 交换两轴。切片每轴给一个静态起点，降维时固定前几轴；换轴时每个轴号恰好出现一次。二者都检查结果形状、边界和元素身份，硬件只需接线。见[构造与更新](stage-130.md)和[选择器与未知位](stage-114.md)。
 

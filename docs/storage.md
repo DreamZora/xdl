@@ -109,7 +109,9 @@ JSON
 
 **位宽和端口数。** [双钟采集器](../experiments/stage132/dual_capture.xdl)利用掩码只写一条字节通道，读取完整字；[系数表](../experiments/stage132/coefficients.xdl)一次写一对系数，读端仅在发起读时锁存奇偶选择位。需要多个并发写者时显式组织分银行、复制或仲裁，见[同拍双写与轮转仲裁的代价](../experiments/stage132/physical/README.md)。轮转只接受一笔，未获准的写者必须保留请求。
 
-**目标映射**　相同延迟与读值可能对应不同硬件。在 [iCE40 对照](stage-36c.md)里，带逐位掩码的 `read_new` 默认双 RTL 展开为触发器。项目可[显式旁路](stage-36a.md)，或按[试验构建](stage-36d.md#复跑)选择 `experimental-ram-forwarding`。该开关只改带掩码的同步读新值双 RTL，新增 2W+1 位寄存器与沿后组合逻辑，默认关闭。实际容量和时序需复核目标映射。初值验证见 [HX1K 位流](stage-36a.md)与 [ECP5 调色板](stage-36b.md)。
+**实现选择。** 用 [`xdl memory select`](stage-149.md) 按端口和负载比较实现，再显式选定、验锁。声明 RAM 位数相同不保证物理块数相同。传具名流时还可用 [`std.stream.ram_fifo`](stage-148-queue.md)，按需要选择空队直通和满队替换。
+
+**目标映射**　相同延迟与读值可能对应不同硬件。整字、无写掩码的 `read_new` 在深度 255 和 256 的独立端口对照中，双 RTL 和字级 RTLIL 均恢复[同步块 RAM 推断](stage-148-ram-mapping.md)。在 [iCE40 对照](stage-36c.md)里，带逐位掩码的 `read_new` 默认双 RTL 展开为触发器。项目可[显式旁路](stage-36a.md)，或按[试验构建](stage-36d.md#复跑)选择 `experimental-ram-forwarding`。该开关只改带掩码的同步读新值双 RTL，新增 2W+1 位寄存器与沿后组合逻辑，默认关闭。实际容量和时序需复核目标映射。初值验证见 [HX1K 位流](stage-36a.md)与 [ECP5 调色板](stage-36b.md)。
 
 另一个默认关闭的 [`experimental-rtlil-forwarding`](stage-39a.md) 只影响 `--emit rtlil` 的整字与掩码 `read_new`。它寄存旧字、同址标志、写数据、逐位使能、读使能和上次读值，原始读口寄存器由 W 位变为 4W+2 位。在关读时也采样旧字，最终保持上一次的可见值。延迟仍为原同步读延迟，沿后增加组合逻辑。[四态重放](stage-39four.md)说明最后一次选择的重要性。两开关可独立构建，均不改变直接门级展开。启用前应在目标和调用者上复查[资源、下游路径和编辑代价](stage-40.md)。
 

@@ -6,17 +6,26 @@
 
 ## 当前收录范围
 
-开发版[标准库](../stdlib/README.md)现有 **7 个库键、32 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。第 140 阶段增加[按组收发与跨域](stage-140-stream.md)的 `gather`、`scatter`、`crossing` 和[无符号运算](stage-140-math.md)的 `sum_tree`、`sat_add`。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
+开发版[标准库](../stdlib/README.md)现有 **7 个库键、39 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。第 140 阶段增加[按组收发与跨域](stage-140-stream.md)的 `gather`、`scatter`、`crossing` 和[无符号运算](stage-140-math.md)的 `sum_tree`、`sat_add`。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
 
-用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[十个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 32 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
+用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[十三个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 39 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
 
 [混合位宽和多写口实现](stage-132.md)保留显式策略，按需生成并由工程持有。队列用寄存器、环形 RAM 还是副本和仲裁，应依据深度、实际写沿和资源预算选择，不能只按字段类型替换。
 
 [原实验根](../experiments/stdlib/README.md)按[第 91 阶段口径](stage-91-library.md)有 45 个不同职责。第 92 阶段后有 39 个实验独有，其中 4 个通过[缓冲验收](stage-93-flow.md)，另 2 个通过[选字与译码验收](stage-97-components.md)。其中当时余下的 33 项包含两个格雷码转换；第 110 阶段改用按位宽展开的实现后，当时还剩 31 项未收录。`broadcast` 来自清单外的多路试验，不从当时的 31 项扣除。按任意位偏移读取的 `select_range` 没有写回口，单独计入，不抵消 `window` 的写回需求。
 
-## 下一批候选
+## 第 148 阶段的收录决定
 
-按[第 148 至 151 阶段](roadmap.md#p1让可复用组件安全地组合成系统)推进。先对照位串 `cut_ready`、双路 `merge`、整组 `gather` / `scatter` 和 RAM 队列，验证泛型化、N 路仲裁与非整组尾项。通用组件须说明反压路径、满槽替换、有效掩码和取消归属。存储实现选择与接口适配由工具列出代价，工程决定；协议库另用显式目录接入。逐项通过收录条件后再改正式清单。
+在第 140 阶段的 32 项基础上，`c352fdb1` 增加七项，另有一个私有实现 `cut_stage`。以下均使用公开 XDL 机制；既有位串接口和工程专用结构继续可用。试用根按原修订显式传入，正式调用见[标准库](../stdlib/README.md)。
+
+| 选择 | 各项保留工程和独立修改揭示的边界 |
+| --- | --- |
+| [`arbitrate`、`route`、`join_many`](stage-148-arb.md) | [五路装箱](stage-148-arb-hold.md)中轮选和分发多用 25 个组合单元、6 级。`join_many` 每路提前缓存，不能替代同时接受的组合汇合；另按独立光谱合帧题通过 |
+| [`cut`、`ram_fifo`](stage-148-queue.md) | [派件台](stage-148-queue-hold.md)分别检查三种切断策略和空满选择。切断反压路径时满槽不能同沿换入。深队列另查[实际 RAM](stage-148-ram-mapping.md) |
+| [`repack`](stage-148-flow.md) | [短尾与稀疏掩码](stage-148-flow-hold.md)按有效项核销。只需紧排前缀的 5→3 专用工程少用 368 个组合单元、4 级，不批量替换 |
+| [`reorder`](stage-148-credit.md) | [押金核销](stage-148-credit-hold.md)分别统计已发未回和未按序交付。复位取消后调用者须在标签复用前丢弃旧响应 |
+
+[存储选择](stage-149.md)与[接口适配](stage-150.md)由工具列出代价，工程显式确认。[多 ID 目标、互连与桥](stage-151.md)是可选的协议子集，用外部库根接入。
 
 ## 第 108 至 110 阶段的库评估顺序
 

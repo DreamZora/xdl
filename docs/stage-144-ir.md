@@ -72,3 +72,7 @@ taskset -c 8,9 python3 -m experiments.stage144.edits "$prior" "$jit" target/coor
 ```
 
 输出文件不能已存在。两窗数据仅比较合并后的展开器；与未合并的第 143 阶段相比，使用[完整对照](../experiments/stage144/README.md)的独立样本。
+
+## 同一个选择结果可以有多个源名字
+
+`3acf9fa6` 在[执行计划](../src/sim/plan.rs)中共享条件、两个分支的直接引用和结果类型均相同的选择。两个输出暂时同值并不能共享计算；引用不同的状态仍是不同操作。硬件 IR 保留原节点、名字与源位置。[两个 65 位坐标](../tests/array_collect.rs)分别保留探针，求值从两次选择加一次拼接变成一次选择加一次拼接；切换两支后解释器和 ORC 的结果相同。
