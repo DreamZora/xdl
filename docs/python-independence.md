@@ -14,6 +14,8 @@ x=target/release/xdl
 
 ## 当前开发版新增操作
 
+[两套解包程序](../experiments/through165/README.md#用两套解包程序复验)都能从 [`explain`](stage-157.md) 取出可运行示例，用 [`editor edit`](stage-162.md) 预览跨文件修改，再用[常驻审阅](stage-159.md)或 [`assist --review --compact`](stage-160.md) 查首差。要核对实际更新，用[带轨迹的 `trace`](stage-161.md)；检查测试质量用 [`mutants`](stage-163.md)，把漏检记录交给[按意图选择测试](stage-164.md)。只有显式指定 `--yosys` 的求解步骤需要另备 Yosys。
+
 [解包联验](stage-156.md)覆盖 [`bench`](stage-146.md)、[`memory select`](stage-149.md)、[`wiring plan` 与 `emit`](stage-150.md)、[`verify --calendar`](stage-152.md)、[`project --matrix`](stage-153.md)、[`compat`](stage-155.md) 和 [`assist --review`](stage-156-assist.md)。均由同一程序直接运行。显式选择外部宏或[目标任务](stage-154.md)前须审阅输入和工具路径。
 
 ## 怎样查当前状态

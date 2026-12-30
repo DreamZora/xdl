@@ -37,4 +37,6 @@ target/release/xdl "$d/swap.xdl" --sim "$d/swap.jsonl"
 
 [两项公开工程](../experiments/stage158order/public/README.md)各有三档参数。每种写法的 1,863 组输入均通过隔离环境下的解释器与 ORC，双 RTL 和两级 RTLIL 综合前后共核对 96 条轨迹。对同一后端，分组和交错写法的触发器、组合单元数和最长路径级数一致。W=4 的滤波器把上拍采样错接为当前输入，第 2 拍加权值从 45 变为 60；撤回后恢复原值和硬件产物。两种 RTL 的行列信息仍指向实际的声明和驱动行。
 
-[压机十二份原答](ai-edit-efficiency.md#首稿为什么失败)不用改源码。在只放宽语句顺序的构建中，原来通过的四份全保留，另有第 3、5 份通过，合计 6/12。第 10 份现在能解析 `next` 后的静态分支，但仍在第 9 行拒绝分支内的 `drive`。另有两份误用 `generate if`，三份要求该构建尚不支持的 `nat` 模块参数。[逐稿重放](../experiments/stage158order/README.md#复查原封不动的首稿)不增加独立作答样本，也不替代[第三、四轮](../experiments/through165/README.md)。
+[压机十二份原答](ai-edit-efficiency.md#首稿为什么失败)不用改源码。在只放宽语句顺序的构建中，原来通过的四份全保留，另有第 3、5 份通过，合计 6/12。第 10 份现在能解析 `next` 后的静态分支，但仍在第 9 行拒绝分支内的 `drive`。另有两份误用 `generate if`，三份要求该构建尚不支持的 `nat` 模块参数。[逐稿重放](../experiments/stage158order/README.md#复查原封不动的首稿)不增加独立作答样本，也不替代[第三、四轮](stage-158-hold.md)。
+
+合并[类型化参数](stage-158-params.md)后，`e5c589e8` 的静态 ORC 解包程序按相同预期[重放原答](../experiments/through165/drafts.jsonl)，第 2、7、11 份也通过，共 9/12。剩下的两份 `generate if` 和一份分支内 `drive` 仍报 `E_SYNTAX`。
