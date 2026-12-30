@@ -1,8 +1,6 @@
 #![cfg(feature = "named-data")]
-use std::collections::BTreeMap;
 use xdl::{
     compile,
-    project::Project,
     sim::{Interpreter, Values},
 };
 
@@ -76,7 +74,38 @@ fn reinterpreting_a_record_requires_an_exact_unsigned_word() {
 
 #[cfg(feature = "static-generate")]
 #[test]
+fn array_zero_retains_shape_across_reset_and_selection() {
+    let source = "module delay(in clk:clock,in rst:bit,in clear:bit,in raw:uint[4],out q:Rows){
+        array Rows[2,2]:bit
+        array Flat[4]:bit
+        sync rising(clk) reset high(rst) {
+            reg samples:Rows=Rows.zero
+            next samples=clear ? Rows.zero : Rows(raw)
+            drive q=samples
+        }
+    }";
+    let d = compile("delay.xdl", source, &Values::new()).unwrap();
+    let mut sim = Interpreter::new(&d).unwrap();
+    for (rst, clear, want) in [(1u32, 0u32, 0u32), (0, 0, 11), (0, 1, 0)] {
+        let pins = Values::from([
+            ("raw".into(), 11u32.into()),
+            ("rst".into(), rst.into()),
+            ("clear".into(), clear.into()),
+        ]);
+        assert_eq!(sim.step(&pins).unwrap().after["q"], want.into());
+    }
+    for edit in ["=Rows.zero", "? Rows.zero"] {
+        let bad = source.replace(edit, &edit.replace("Rows", "Flat"));
+        let e = compile("delay.xdl", &bad, &Values::new()).unwrap_err();
+        assert_eq!(e.code, "E_TYPE", "{e:?}");
+    }
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
 fn concrete_wrappers_do_not_make_opaque_payloads_reconstructible() {
+    use std::collections::BTreeMap;
+    use xdl::project::Project;
     let top = "module top(in x:uint[2],out q:uint[2]){
         struct Tag { flag:bit }
         inst u=relay[T=Tag](x=x)
