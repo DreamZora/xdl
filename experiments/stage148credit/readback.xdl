@@ -1,0 +1,29 @@
+import trial.credit
+
+// Responses may return out of order. Never retire the fault flag separately.
+module readback[D: pos = 3, W: pos = 8](
+    in clk: clock, in rst: bit, in req: bit, in ret: bit,
+    in addr: uint[$uint_bits(D - 1)], in value: uint[W], in fault: bit, in take: bit,
+    out ready: bit, out tag: uint[$uint_bits(D - 1)], out can_return: bit, out bad: bit,
+    out valid: bit, out result: uint[W], out error: bit, out done: uint[$uint_bits(D - 1)],
+    out available: uint[$uint_bits(D)], out outstanding: uint[$uint_bits(D)]
+) {
+    struct Reply { failed: bit, data: uint[W] }
+    sync rising(clk) reset high(rst) {
+        let reply = Reply(failed = fault, data = value)
+        inst window = credit.reorder[T = Reply, D = D](
+            clk = clk, rst = rst, issue_valid = req,
+            rsp_valid = ret, rsp_tag = addr, rsp_data = reply, dst.ready = take)
+        let item = window.dst.data
+        drive ready = window.issue_ready
+        drive tag = window.issue_tag
+        drive can_return = window.rsp_ready
+        drive bad = window.reject
+        drive valid = window.dst.valid
+        drive result = item.data
+        drive error = item.failed
+        drive done = window.dst_tag
+        drive available = window.credits
+        drive outstanding = window.inflight
+    }
+}
