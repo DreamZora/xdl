@@ -1,0 +1,7 @@
+{"inputs":{"rst":1,"isolate":1,"offers":15,"permit":15,"consume":1,"readings":453042213929253},"expect":{"ready":0,"receipts":0,"visible":0,"frame":0}}
+{"inputs":{"rst":0,"isolate":0,"offers":1,"permit":15,"consume":0,"readings":614140332696138},"expect":{"ready":14,"receipts":0,"visible":0,"frame":0},"before":{"ready":15,"receipts":1,"visible":0,"frame":0}}
+{"inputs":{"rst":0,"isolate":0,"offers":14,"permit":2,"consume":1,"readings":775238451463023},"expect":{"ready":0,"receipts":0,"visible":0,"frame":0},"before":{"ready":2,"receipts":2,"visible":0,"frame":0}}
+{"inputs":{"rst":0,"isolate":0,"offers":12,"permit":15,"consume":1,"readings":775238453863572},"expect":{"ready":15,"receipts":12,"visible":1,"frame":580636767765713},"before":{"ready":12,"receipts":12,"visible":0,"frame":0}}
+{"inputs":{"rst":0,"isolate":0,"offers":0,"permit":15,"consume":0,"readings":1097434688996793},"expect":{"ready":0,"receipts":0,"visible":1,"frame":580636767765713},"before":{"ready":0,"receipts":0,"visible":1,"frame":580636767765713}}
+{"inputs":{"rst":0,"isolate":0,"offers":0,"permit":15,"consume":1,"readings":1258532807763678},"expect":{"ready":15,"receipts":0,"visible":0,"frame":0},"before":{"ready":15,"receipts":0,"visible":1,"frame":580636767765713}}
+{"inputs":{"rst":0,"isolate":0,"offers":0,"permit":15,"consume":0,"readings":1419630926530563},"expect":{"ready":15,"receipts":0,"visible":0,"frame":0},"before":{"ready":15,"receipts":0,"visible":0,"frame":0}}

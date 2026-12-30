@@ -1,0 +1,34 @@
+module spectrum(
+    in clk: clock, in rst: bit, in isolate: bit,
+    in offers: uint[3], in permit: uint[3], in readings: uint[33],
+    in consume: bit,
+    out ready: uint[3], out receipts: uint[3],
+    out visible: bit, out frame: uint[33]
+) {
+    sync rising(clk) reset high(rst) {
+        reg used: uint[3] = 0
+        reg samples: uint[33] = 0
+
+        let complete = isolate ? 0 : (used == 7)
+        let pop = complete & consume
+        let free = pop ? 7 : (used ^ 7)
+        let enabled = isolate ? 0 : (permit & free)
+        let accepted = offers & enabled
+        for i in 3 {
+            let old[i] = slice(samples, 11 * (i + 1) - 1, 11 * i)
+            let now[i] = slice(readings, 11 * (i + 1) - 1, 11 * i)
+            let lane[i] = bit_at(accepted, i) ? now[i] : old[i]
+            if i == 0 {
+                let packed[i] = lane[i]
+            } else {
+                let packed[i] = cat(lane[i], packed[i - 1])
+            }
+        }
+        next used = (pop ? 0 : used) | accepted
+        next samples = packed[2]
+        drive ready = enabled
+        drive receipts = accepted
+        drive visible = complete
+        drive frame = complete ? samples : 0
+    }
+}
