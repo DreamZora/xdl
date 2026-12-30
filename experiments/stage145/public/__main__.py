@@ -180,6 +180,35 @@ def replay(exe, variant, case, jit, synth):
         return report
 
 
+def switch(exe, engine):
+    """Alternate signed and unsigned modules at the same unsaved source path."""
+    with TemporaryDirectory() as directory:
+        work = Path(directory)
+        cmd = [*sandbox(exe, work), "--session-v1"]
+        sources = {name: (HERE / "generic" / (name + ".xdl")).read_text()
+                   for name in ("energy", "reserve")}
+        (work / "active.xdl").write_text(sources["energy"])
+        requests, wanted = [], []
+        schedule = list(cases())
+        for top, width, _, _, rows in schedule + schedule[:1]:
+            filename = f"{top}{width}.jsonl"
+            (work / filename).write_text(encode(rows))
+            req = dict(version=1, top="active.xdl", emit=EMIT, engine=engine, sim=filename,
+                       overlays={"/case/active.xdl": sources[top]}, params={"W": width})
+            requests.extend([req, req])
+            wanted.append(trace(rows, "sim", engine))
+
+        replies = run(work, cmd, encode(requests))
+        for req, expected, warm, repeat in zip(requests[::2], wanted, replies[::2],
+                                               replies[1::2], strict=True):
+            cold, = run(work, cmd, encode([req]))
+            for result in (cold, warm, repeat):
+                require(result["ok"], result.get("diagnostic"))
+                compare(result["trace"], expected)
+                require(result["artifacts"] == cold["artifacts"], "cross-project contamination")
+            require(not cold["plan_reused"] and repeat["plan_reused"], "wrong project reuse")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
@@ -188,6 +217,10 @@ def main():
     parser.add_argument("--simulation-only", action="store_true", help="omit external synthesis and HDL replay")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    if not args.baseline:
+        switch(compiler, "interpreter")
+        if args.jit:
+            switch(compiler, "orc")
     for case in cases():
         top, width, *_ = case
         pair = dict(top=top, width=width)
