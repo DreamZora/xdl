@@ -146,7 +146,9 @@ impl Emitter {
             let value = self.fit(value, &element, at)?;
             self.conditional(before, &format!("{count} > 0"));
             let var = ident(&axis);
-            self.body.push((at,format!("  for (genvar {var} = 0; {var} < {count}; {var} = {var} + 1) begin : xdl${base}")));
+            let control = format!("genvar {var} = 0; {var} < {count}; {var} = {var} + 1");
+            self.body
+                .push((at, format!("  for ({control}) begin : xdl$family${base}")));
             self.body.push((
                 at,
                 format!("    assign {out}[({var} + {n}) * {w} +: {w}] = {value};"),
@@ -242,7 +244,11 @@ impl Emitter {
                     }
                     let n = self.natural(expr)?;
                     self.require(expr.at, "ITERATIONS", format!("{n} <= 65536"));
-                    let count = self.local(expr.at, format!("({n} <= 65536 ? 32'({n}) : 0)"));
+                    let count = self.named_local(
+                        expr.at,
+                        "repeat",
+                        format!("({n} <= 65536 ? 32'({n}) : 0)"),
+                    );
                     self.axis = Some((axis.text.clone(), count.clone()));
                     let start = self.checks.len();
                     self.binding(one)?;

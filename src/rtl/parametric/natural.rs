@@ -24,6 +24,9 @@ impl Emitter {
             self.constants.insert(name.text.clone(), *kind);
             let range = match kind {
                 ConstType::Nat => format!("{key} >= 0"),
+                ConstType::Pos if matches!(default.kind, ExprKind::Number(_)) => {
+                    format!("{key} > 0")
+                }
                 ConstType::Pos => format!("{key} > 0 && {value} > 0"),
                 ConstType::Bool => format!("({key} == 0 || {key} == 1)"),
             };
@@ -50,7 +53,23 @@ impl Emitter {
             for group in &m.verified {
                 let mut terms = Vec::new();
                 for rule in group {
-                    terms.push(self.condition(rule)?);
+                    // @verified always compares a parameter against a
+                    // literal, even if another parameter is named true.
+                    let ExprKind::Binary(op, left, right) = &rule.kind else {
+                        return Err(unsupported(rule.at, "expected verified comparison"));
+                    };
+                    let term = if self.boolean(left) {
+                        let lhs = self.condition(left)?;
+                        let rhs = match &right.kind {
+                            ExprKind::Ref(key) if key == "true" => "1'b1",
+                            ExprKind::Ref(key) if key == "false" => "1'b0",
+                            _ => return Err(unsupported(right.at, "expected boolean literal")),
+                        };
+                        format!("({lhs} {op} {rhs})")
+                    } else {
+                        self.condition(rule)?
+                    };
+                    terms.push(term);
                 }
                 groups.push(format!("({})", terms.join(" && ")));
             }
@@ -69,15 +88,27 @@ impl Emitter {
     }
 
     fn boolean(&self, e: &Expr) -> bool {
-        matches!(&e.kind,ExprKind::Ref(name) if matches!(name.as_str(),"true"|"false") || self.constants.get(name)==Some(&ConstType::Bool))
+        match &e.kind {
+            ExprKind::Ref(name) => match self.constants.get(name) {
+                Some(kind) => *kind == ConstType::Bool,
+                None => matches!(name.as_str(), "true" | "false"),
+            },
+            ExprKind::Not(_) => true,
+            ExprKind::Binary(op, _, _) => {
+                matches!(op.as_str(), "==" | "!=" | "<" | ">" | "<=" | ">=")
+            }
+            _ => false,
+        }
     }
 
     pub(super) fn condition(&mut self, e: &Expr) -> Result<String> {
         match &e.kind {
-            ExprKind::Ref(name) if self.boolean(e) => Ok(match name.as_str() {
-                "true" => "1'b1".into(),
-                "false" => "1'b0".into(),
-                _ => ident(name).into_owned(),
+            ExprKind::Ref(name) if self.boolean(e) => Ok(if self.constants.contains_key(name) {
+                ident(name).into_owned()
+            } else if name == "true" {
+                "1'b1".into()
+            } else {
+                "1'b0".into()
             }),
             ExprKind::Not(expr) => Ok(format!("!({})", self.condition(expr)?)),
             ExprKind::Binary(op, a, b)
@@ -157,9 +188,9 @@ impl Emitter {
         }
     }
 
-    pub(super) fn dimension(&mut self, at: Span, size: String) -> String {
-        let valid = format!("({size} > 0 && {size} <= 1048576)");
+    pub(super) fn dimension(&mut self, at: Span, size: String, limit: u32) -> String {
+        let valid = format!("({size} > 0 && {size} <= {limit})");
         self.require(at, "WIDTH", valid.clone());
-        self.local(at, format!("({valid} ? 32'({size}) : 1)"))
+        self.named_local(at, "size", format!("({valid} ? 32'({size}) : 1)"))
     }
 }

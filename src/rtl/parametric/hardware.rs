@@ -47,7 +47,7 @@ impl Emitter {
             Type::Bit => Ok(Kind::Bit),
             Type::Uint(e) => {
                 let n = self.natural(e)?;
-                Ok(Kind::Uint(self.dimension(e.at, n)))
+                Ok(Kind::Uint(self.dimension(e.at, n, i32::MAX as u32)))
             }
             Type::Named(name) => self
                 .arrays
@@ -77,10 +77,10 @@ impl Emitter {
             ));
         }
         let count = self.natural(count)?;
-        let count = self.dimension(name.at, count);
+        let count = self.dimension(name.at, count, 1 << 20);
         // Both dimensions have been checked before forming the full product.
         let bits = self.local(name.at, format!("(64'({count}) * {})", element.width()));
-        let width = self.dimension(name.at, bits);
+        let width = self.dimension(name.at, bits, 1 << 20);
         self.arrays.insert(
             name.text.clone(),
             Array {
@@ -100,7 +100,12 @@ impl Emitter {
             (Kind::Natural, Kind::Bit | Kind::Uint(_)) => {
                 let w = target.width();
                 let n = value.sv;
-                self.require(at, "CONSTANT_FIT", format!("({n} >> {w}) == 0"));
+                if n == "1'd0" {
+                    return Ok("'0".into());
+                }
+                if n != "1'd1" {
+                    self.require(at, "CONSTANT_FIT", format!("({n} >> {w}) == 0"));
+                }
                 Ok(format!("{w}'({n})"))
             }
             (Kind::Uint(a), Kind::Uint(b)) => {
@@ -165,7 +170,7 @@ impl Emitter {
                 }
                 let mut widths = [a.kind.width(), b.kind.width()];
                 widths.sort();
-                let w = self.local(at, format!("({} + {})", widths[0], widths[1]));
+                let w = self.local(at, format!("(64'({}) + {})", widths[0], widths[1]));
                 (format!("{{{}, {}}}", a.sv, b.sv), Kind::Uint(w))
             }
             ExprKind::Call(name, args) if name == syntax::INDEXED && args.len() == 2 => {
@@ -189,7 +194,7 @@ impl Emitter {
                         });
                     }
                     "+&" if matches!(k, Kind::Uint(_)) => {
-                        let w = self.local(at, format!("({} + 1)", k.width()));
+                        let w = self.local(at, format!("({} + 64'd1)", k.width()));
                         return Ok(Wire {
                             sv: format!("({{1'b0, {a}}} + {{1'b0, {b}}})"),
                             kind: Kind::Uint(w),
@@ -222,7 +227,7 @@ impl Emitter {
         } else {
             let i = self.natural(index)?;
             self.require(index.at, "INDEX", format!("{i} < {count}"));
-            self.local(index.at, format!("({i} < {count} ? 32'({i}) : 0)"))
+            self.named_local(index.at, "index", format!("({i} < {count} ? 32'({i}) : 0)"))
         };
         let w = element.width();
         Ok(Wire {

@@ -13,7 +13,7 @@ use crate::{Error, Result, Span};
 use family::Family;
 use hardware::{Array, Kind};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 
 fn unsupported(at: Span, detail: impl std::fmt::Display) -> Error {
@@ -59,10 +59,14 @@ impl Emitter {
     // Share expressions instead of replicating a growing arithmetic tree in
     // port dimensions, range checks, and downstream constant expressions.
     fn local(&mut self, at: Span, expr: String) -> String {
+        self.named_local(at, "value", expr)
+    }
+
+    fn named_local(&mut self, at: Span, role: &str, expr: String) -> String {
         if let Some(name) = self.locals.get(&expr) {
             return name.clone();
         }
-        let name = format!("xdl$c{}", self.locals.len());
+        let name = format!("xdl${role}{}", self.locals.len());
         self.header
             .push((at, format!("localparam {name} = {expr}")));
         self.locals.insert(expr, name.clone());
@@ -137,6 +141,7 @@ impl Emitter {
             };
             self.array(&data.name, array)?;
         }
+        let mut outputs = BTreeMap::new();
         for port in &m.ports {
             let at = port.name.at;
             let dir = if port.input { "input" } else { "output" };
@@ -148,6 +153,8 @@ impl Emitter {
                     let range = kind.range();
                     if port.input {
                         self.signals.insert(port.name.text.clone(), kind);
+                    } else {
+                        outputs.insert(port.name.text.as_str(), kind);
                     }
                     range
                 }
@@ -221,13 +228,10 @@ impl Emitter {
             }
         }
         for (name, expr) in &block.drives {
-            let port = m
-                .ports
-                .iter()
-                .find(|p| p.name.text == name.text)
+            let kind = outputs
+                .get(name.text.as_str())
                 .ok_or_else(|| unsupported(name.at, "expected a direct output port"))?;
-            let kind = self.ty(&port.ty)?;
-            let rhs = self.operand(expr, &kind)?;
+            let rhs = self.operand(expr, kind)?;
             self.body
                 .push((name.at, format!("  assign {} = {rhs};", ident(&name.text))));
         }
@@ -239,7 +243,12 @@ impl Emitter {
         let mut text = String::new();
         let mut lines = Vec::new();
         let mut push = |at: Span, line: &str| {
-            writeln!(text, "{line} // {source}:{}:{}", at.line, at.column).unwrap();
+            let path = if lines.is_empty() {
+                format!("{source}:")
+            } else {
+                String::new()
+            };
+            writeln!(text, "{line}  // xdl:{path}{}:{}", at.line, at.column).unwrap();
             lines.push(json!({"sv_line":lines.len()+1,"at":at}));
         };
         let mut list = |at, start: String, entries: &Lines| {
@@ -257,6 +266,7 @@ impl Emitter {
         list(m.name.at, ") (".into(), &self.ports);
         push(m.name.at, ");");
         let mut requirements = Vec::new();
+        let mut guards = BTreeSet::new();
         for (i, check) in self.checks.iter().enumerate() {
             let Check {
                 at,
@@ -265,13 +275,14 @@ impl Emitter {
             } = check;
             // A failed generate branch must block synthesis too, not merely
             // raise a time-zero simulation warning that a synthesizer drops.
+            if !guards.insert((reason, condition)) {
+                continue;
+            }
             let error = format!("XDL_INVALID_{reason}_L{}_C{}", at.line, at.column);
             push(
                 *at,
-                &format!("  if (({condition}) !== 1'b1) begin : xdl$guard{i}"),
+                &format!("  if (({condition}) !== 1'b1) {error} xdl$guard{i}();"),
             );
-            push(*at, &format!("    {error} xdl$error();"));
-            push(*at, "  end");
             requirements.push(json!({"check":condition,"diagnostic":error,"at":at}));
         }
         for (at, line) in self.body {
@@ -304,6 +315,7 @@ impl Emitter {
         let metadata = json!({
             "format":"xdl-parameters-v1","top":build.top,"source":source,
             "parameters":parameters,"derived":derived,"requirements":requirements,
+            "limits":{"port_or_register_bits":i32::MAX,"packed_array_bits":1 << 20,"collected_lanes":65536},
             "where":m.constraints.iter().map(|e| json!({"expression":e.to_string(),"at":e.at})).collect::<Vec<_>>(),
             "verified": verified,
             "overrides":"Supply integral SV constant expressions; avoid narrowing or overflowing the expression before passing it.",
