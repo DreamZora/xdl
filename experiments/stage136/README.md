@@ -53,3 +53,21 @@ timeout 150 taskset -c 10,12 python3 -m experiments.stage136.warm \
 [计时程序](warm.py)在输出目录参数化四份作答的副本。首个 6 位请求后，交错做 11 对 5→6 位请求，每轮轮换语言起点。5 位版的输入与预期都只保留标签低 5 位。每次从新生成的 SV 核对 3,120 步，比较 XDL 会话与 CLI 的实际 SV。`samples.csv` 的第 0 轮为首请求，`generate_us` 到 SV 写出，`checked_us` 到 Icarus 编译并完整回放结束。常驻 Scala 不重编类，Chisel 每次仍调用 firtool；XDL 的 CLI 和 Veryl 每次重启，`xdl-v1` 用同一个常驻进程。
 
 [实测与解释](../../docs/stage-136-compare.md) · [合并版硬件与冷启动](results/merged-hardware.csv) · [逐次改参](results/merged-warm.csv) · [首次硬件对照](results/hardware.csv) · [首次改参](results/warm.csv)
+
+## 第 137 阶段：直接跨域传递记录
+
+[类型化记录器](xdl/typed/Trial.xdl)只在标量引脚构造或拆开记录。需要支持具名异步 FIFO 和整体复位的开发版。在仓库根复跑两笔同值、不同标志的传输，另查 FIFO 内部是否仍是约定的 16 位布局：
+
+```sh
+d=experiments/stage136/xdl
+target/release/xdl "$d/typed/Trial.xdl" --events "$d/pair.jsonl"
+target/release/xdl memory "$d/typed/Trial.xdl" --check "$d/typed/link.json"
+```
+
+完整复验用上面的 Icarus、Yosys 与 HX8K 工具，不需要其他三种语言或 JDK：
+
+```sh
+python3 -m experiments.stage136.typed target/stage137/recorder --compiler target/release/xdl
+```
+
+输出目录须不存在。[复验器](typed.py)重建 `after` 和 `typed`，各自在原布局做完整器件回放，再交换两个标志位的声明顺序。新版本引脚行为应保持一致，旧的内部布局合同则必须报 `mismatch`。详见[结果与检查边界](../../docs/stage-137-recorder.md)。
