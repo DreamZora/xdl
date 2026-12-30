@@ -1,0 +1,30 @@
+import std.stream
+
+// Compact selected bytes, then buffer the frame boundary with its payload.
+module packetizer[A: pos = 3, B: pos = 2, D: pos = 2](
+    in clk: clock, in rst: bit, sink src: Bytes, source dst: Beat,
+    out used: uint[$uint_bits(D)]
+) {
+    array Input[A]: uint[8]
+    array Output[B]: uint[8]
+    struct Packet { last: bit, keep: uint[B], data: Output }
+    interface Bytes { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
+    interface Beat { out data: Output, out keep: uint[B], out last: bit, out valid: bit, in ready: bit }
+
+    sync rising(clk) reset high(rst) {
+        inst packer = stream.repack[T = uint[8], A = A, B = B](
+            clk = clk, rst = rst, dst.ready = link.src.ready)
+        let packet = Packet(last = packer.dst.last, keep = packer.dst.keep, data = packer.dst.data)
+        inst link = stream.cut[T = Packet, MODE = 3](
+            clk = clk, rst = rst, src.data = packet, src.valid = packer.dst.valid)
+        inst queue = stream.ram_fifo[T = Packet, D = D](clk = clk, rst = rst, dst.ready = dst.ready)
+        connect src -> packer.src
+        connect link.dst -> queue.src
+        let head = queue.dst.data
+        drive dst.valid = queue.dst.valid
+        drive dst.data = head.data
+        drive dst.keep = head.keep
+        drive dst.last = head.last
+        drive used = queue.used
+    }
+}

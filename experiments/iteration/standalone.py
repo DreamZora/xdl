@@ -19,7 +19,8 @@ PUBLIC = {
     "std.flow": [*LEGACY["std.flow"], "broadcast", "join", "merge"],
     "std.memory": ["multi_read"],
     "std.numeric": [*LEGACY["std.numeric"], "magnitude", "sat_add", "sum_tree"],
-    "std.stream": ["broadcast", "crossing", "fifo", "gather", "merge", "pipeline", "scatter", "slot"],
+    "std.stream": ["arbitrate", "broadcast", "crossing", "cut", "fifo", "gather", "join_many",
+                   "merge", "pipeline", "ram_fifo", "reorder", "repack", "route", "scatter", "slot"],
 }
 MEMBERS = {f"{key}.{name}" for key, exports in PUBLIC.items() for name in exports}
 CASES = {
@@ -50,6 +51,24 @@ CASES = {
         "transport", 58, {"stream"}, {"make": "gather", "path": "crossing", "split": "scatter"},
         dict(clk_src=1, clk_dst=1, rst=1, src_valid=1, src_data=5, dst_ready=1),
         dict(src_ready=1, dst_valid=1, dst_data=5),
+    ),
+    "inspection": (
+        "inspection", 11, {"stream"},
+        {"select": "arbitrate", "place": "route", "batch": "join_many"},
+        dict(clk=1, rst=1, reports=15, present=3, take=1),
+        dict(accepted=3, miss=1, complete=1, frame=15),
+    ),
+    "retirement": (
+        "retirement", 13, {"stream"}, {"window": "reorder"},
+        dict(clk=1, rst=1, issue=1, reply=1, tag=2, response=5, take=1),
+        dict(available=2, waiting=2, can_issue=1, ticket=2, rejected=1, complete=1, retired=2, result=5),
+    ),
+    "packetizer": (
+        "packetizer", 18, {"stream"},
+        {"packer": "repack", "link": "cut", "link.spill": "cut_stage",
+         "link.front": "cut_stage", "queue": "ram_fifo"},
+        dict(clk=1, rst=1, src_data=24, src_keep=3, src_last=1, src_valid=1, dst_ready=1),
+        dict(src_ready=1, dst_valid=1, dst_data=16, dst_keep=2, dst_last=1, used=2),
     ),
     "dispatch": (
         "dispatch", 9, {"stream"},

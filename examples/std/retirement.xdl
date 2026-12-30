@@ -1,0 +1,24 @@
+import std.stream
+
+// Reservations and replies use independent ports. A read may complete
+// out of order but must retire in the same order as it was issued.
+module retirement(in clk: clock, in rst: bit, in issue: bit, in reply: bit,
+                  in tag: uint[2], in response: Result, in take: bit,
+                  out available: uint[2], out waiting: uint[2],
+                  out can_issue: bit, out ticket: uint[2], out rejected: bit,
+                  out complete: bit, out retired: uint[2], out result: Result) {
+    struct Result { failed: bit, value: uint[4] }
+    sync rising(clk) reset high(rst) {
+        inst window = stream.reorder[T = Result, D = 3](
+            clk = clk, rst = rst, issue_valid = issue,
+            rsp_valid = reply, rsp_tag = tag, rsp_data = response, dst.ready = take)
+        drive available = window.credits
+        drive waiting = window.inflight
+        drive can_issue = window.issue_ready
+        drive ticket = window.issue_tag
+        drive rejected = window.reject
+        drive complete = window.dst.valid
+        drive retired = window.dst_tag
+        drive result = window.dst.data
+    }
+}

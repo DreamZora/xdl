@@ -14,6 +14,18 @@
 
 `quota` 先合计获准的请求，再累加到饱和计数器。第 3、4 拍的计数都是 63，只有第 4 拍超限。`transport` 把成对的记录送入异步 FIFO，从另一时钟域逐条取回。事件 36 复位取消半组，重启后交付 18、28。使用静态 ORC 包时，可在仿真命令后加 `--engine orc`，检查末行 `engine`。
 
+## 测试停顿和乱序
+
+```sh
+./xdl examples/std/retirement.xdl --library-root stdlib --sim examples/std/retirement.jsonl
+./xdl examples/std/packetizer.xdl --library-root stdlib --sim examples/std/packetizer.jsonl
+./xdl examples/std/inspection.xdl --library-root stdlib --sim examples/std/inspection.jsonl
+```
+
+- `retirement` 先收到标签 1 的响应，但要等标签 0 交付后才能交付它。观察第 8 拍沿前的 `available=0` 和 `can_issue=1`：交付一个旧结果的同一沿可以复用标签 0。
+- `packetizer` 从三个字节选取有效项，每两个字节成组。第 16 拍沿前 `dst_keep=0`、`dst_valid=dst_last=1`，这个空尾也要交付。
+- `inspection` 接受三路报告，按检查点重排。第 5 拍被阻塞，第 6 拍交付 17827 并开始收集下一组。
+
 ## 用 512 位命令定位一次高位错误
 
 把 `delta` 加宽到 507 位，加上 2 位操作码和 3 位标签，每条命令就是 512 位。以下两次重放的输入完全相同：

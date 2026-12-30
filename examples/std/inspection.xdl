@@ -1,0 +1,22 @@
+import std.stream
+
+// Each of three sources sends one result per inspection. Slots are ordered
+// by checkpoint number, not by the source that won the arbitration.
+module inspection(in clk: clock, in rst: bit, in reports: Lanes,
+                  in present: uint[3], in take: bit, out accepted: uint[3],
+                  out miss: bit, out complete: bit, out frame: Lanes) {
+    struct Result { checkpoint: uint[2], grade: uint[3] }
+    array Lanes[3]: Result
+    sync rising(clk) reset high(rst) {
+        inst select = stream.arbitrate[T = Result](
+            clk = clk, rst = rst, src.data = reports, src.valid = present)
+        inst place = stream.route[T = Result](index = select.dst.data.checkpoint)
+        inst batch = stream.join_many[T = Result](clk = clk, rst = rst, dst.ready = take)
+        connect select.dst -> place.src
+        connect place.dst -> batch.src
+        drive accepted = select.src.ready
+        drive miss = place.miss
+        drive complete = batch.dst.valid
+        drive frame = batch.dst.data
+    }
+}

@@ -1,6 +1,6 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 32 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 39 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
@@ -33,7 +33,7 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | [stream.merge](std/stream/merge.xdl) | 两路直通轮询，复位后同时竞争先选 a，受阻锁定，交付后另一路优先 | 1 |
 | [stream.broadcast](std/stream/broadcast.xdl) | 无直通，a、b 分别确认，最后一份交付时可同沿换入 | B+2 |
 
-`stream.fifo` 用寄存器而非 RAM。深队列可考虑下方的 [`queues.fifo` 和 `queues.sync_fifo`](#选择流控组件)，只在存储边界打包。保留原来的位串接口时注意 `flow.stored` 空槽保留旧数据，`flow.broadcast` 则可配置接收端数量。见[迁移、逐拍验证与成本](../docs/stage-126.md)及[独立修改结果](../docs/stage-126-hold.md)。
+`stream.fifo` 用寄存器而非 RAM。深队列若要保留具名载荷，选 [`stream.ram_fifo`](#选择时序切断和队列)；位串接口可选下方的 [`queues.fifo` 和 `queues.sync_fifo`](#选择流控组件)，只在存储边界打包。保留原来的位串接口时注意 `flow.stored` 空槽保留旧数据，`flow.broadcast` 则可配置接收端数量。见[迁移、逐拍验证与成本](../docs/stage-126.md)及[独立修改结果](../docs/stage-126-hold.md)。
 
 ### 按组传输与换钟
 
@@ -48,6 +48,36 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | [stream.crossing](std/stream/crossing.xdl) | 在两个不同的时钟间传递 T。深度 D 默认 4，必须是至少 2 的二次幂。两端还须同步看到对端启动；腾出的空间和写入的数据要等指针同步后才可见 | D×B 位存储、8×`$uint_bits(D)` 位指针及同步级、4 位启动同步级 |
 
 `crossing` 的 B 按实际传入的 T 计算，传整组时是整组的位数。它使用[异步 FIFO](../docs/storage.md#两个时钟如何交付)，不跨域组合反传就绪。仿真用 `--events` 同时给出两个时钟电平。器件实现还要检查同步链及布线偏斜。
+
+### 选择时序切断和队列
+
+[分组器](../examples/std/packetizer.xdl)把有效掩码、尾标和一组输出字节保存在同一条 `Packet` 中。它在队列前用 [`stream.cut`](std/stream/cut.xdl) 切断两个方向的组合路径。下面各模式均为上升沿、同步高复位；复位沿取消在途项。B 为每项位数，最短延迟按未停顿的传输拍数计。
+
+| `cut` 的 MODE | 切断的组合路径 | 容量 / 最短延迟 | 声明的状态位 |
+| --- | --- | --- | --- |
+| 1 | 数据和有效位；就绪组合反传，满槽可同沿换入 | 1 / 1 | B+1 |
+| 2 | 就绪；空槽直通，受阻时暂存 | 1 / 0 | B+1 |
+| 3（默认） | 双向；满时弹出后下一拍才恢复接收 | 2 / 1 | 2×(B+1) |
+| 4 | 不切断；无效数据仍归零 | 0 / 0 | 0 |
+
+[`stream.ram_fifo`](std/stream/ram_fifo.xdl) 使用深度 D（默认 16，正整数）的同步读 RAM。空时 `EMPTY=1`（默认）不直通，`2` 可直接交付。满时 `FULL=1`（默认）可同沿换入，`2` 必须等到下一拍；这两个选择独立。声明存储 D×B 位，读寄存器 B 位，两只指针各 `$uint_bits(D - 1)` 位，计数器 `used` 为 `$uint_bits(D)` 位。预取字已计入容量。复位清队列状态，不擦除 RAM。实际块数须查目标映射。
+
+### 选取、分发与汇合
+
+[检查点收集器](../examples/std/inspection.xdl)演示同样的三条通道先按来源仲裁，再按目的地重排。调用者声明 `array Lanes[N]: T`，位 0 对应第 0 路。N 默认为 3，取任意正数。除纯组合的 `route` 外，按上升沿同步高复位。
+
+| 组件 | 交付规则 | 声明的状态位 |
+| --- | --- | ---: |
+| [stream.arbitrate](std/stream/arbitrate.xdl) | N 路轮转，从低位起，受阻锁定，源须保持请求和数据。`grant` 给出独热选择，只有同时就绪的选中路才交付。直通，无缓存 | N |
+| [stream.route](std/stream/route.xdl) | `index` 为 `$uint_bits(N - 1)` 位，只向一路交付。有效输入越界时 `miss=1` 并阻塞。受阻时连同编号一起保持 | 0 |
+| [stream.join_many](std/stream/join_many.xdl) | 各路独立接收一项，全部收齐后的下一沿起可整组交付。交付同沿各路可重新填入，不要求新组当拍齐备 | N×(B+1) |
+
+### 帧内换宽与乱序返回
+
+- [stream.repack](std/stream/repack.xdl) 每拍接收 A 项、输出 B 项（默认 2→3，均为正数）。声明 `array Input[A]: T` 和 `array Output[B]: T`，`keep` 每项一位；低位优先紧排选中项。无直通，组满或收到 `last` 后才能交付。无效尾项补零；未选中任何项的非尾拍被跳过，空帧尾仍产生 `valid=last=1, keep=0`。上一组交付后若剩余不足 B 项且已无待发尾标，可同时接收下一拍。用 `A+B-1` 个 T 寄存器、`$uint_bits(A+B-1)` 位计数和一位尾标。
+- [stream.reorder](std/stream/reorder.xdl) 在 `issue_valid & issue_ready` 时预留一个结果槽，标签从 0 循环分配。响应可乱序，只有尚未返回的有效标签才被接收，重复或非法响应置 `reject` 并丢弃。响应写入后最早下一拍按请求顺序交付，交付时才归还槽位，满时可同沿复用。`credits` 是可用槽数，`inflight` 只计未返回的请求。深度 D 默认 4，任意正数。每个槽存一项和两位标志，另有两个 `$uint_bits(D - 1)` 位指针和两个 `$uint_bits(D)` 位计数器。参见[三槽窗口](../examples/std/retirement.xdl)。
+
+两者均为上升沿、同步高复位。复位取消未交付的项；使用 `reorder` 时外部必须先丢弃已取消的旧响应，不能在标签复用后再返回。
 
 ## 按位宽选择组件
 
