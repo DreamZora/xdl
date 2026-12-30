@@ -1,0 +1,15 @@
+module separate(
+    in wc: clock, in wrst: reset, in we: bit @w, in d: uint[2] @w, in mask: uint[2] @w,
+    in rc: clock, in rrst: reset, in re: bit @r, out q: uint[2] @r
+) {
+    domain w = rising(wc) reset sync high(wrst)
+    domain r = rising(rc) reset sync high(rrst)
+    sync w {
+        ram data: uint[2] depth 1
+        write data(0, d, we, mask)
+    }
+    sync r {
+        port sample = read_disjoint(data, 0, re)
+        drive q = sample
+    }
+}
