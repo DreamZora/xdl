@@ -1,0 +1,25 @@
+module energy[W: pos = 3](
+    in clk: clock, in rst: bit, in sample: bit,
+    in errors: Residuals, in gain: sint[3],
+    out peak: sint[2 * W], out balance: sint[W + 4]
+) {
+    array Residuals[3]: sint[W]
+    array Powers[3]: sint[2 * W]
+    fn square(x: sint[W]) -> sint[2 * W] { return smul(x, x) }
+    fn larger(a: sint[2 * W], b: sint[2 * W]) -> sint[2 * W] { return a > b ? a : b }
+    fn plus(a: sint[W], b: sint[W]) -> sint[W + 1] { return a +& b }
+    fn product(a: sint[W + 1], b: sint[3]) -> sint[W + 4] { return smul(a, b) }
+
+    sync rising(clk) reset high(rst) {
+        reg largest: sint[2 * W] = 0
+        reg weighted: sint[W + 4] = 0
+        let powers = array_of(Powers, square(errors[0]), square(errors[1]), square(errors[2]))
+        let high_power = larger(larger(powers[0], powers[1]), powers[2])
+        let pair = plus(errors[0], errors[2])
+        let adjusted = product(pair, gain)
+        next largest = sample ? high_power : largest
+        next weighted = sample ? adjusted : weighted
+        drive peak = largest
+        drive balance = weighted
+    }
+}

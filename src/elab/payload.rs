@@ -19,7 +19,9 @@ pub(super) fn kind(layout: &Layout) -> &'static str {
 }
 
 pub(super) fn accepts(required: &str, kind: &str) -> bool {
-    required == kind || required == "word" && matches!(kind, "bit" | "uint" | "sint")
+    required == kind
+        || required == "word" && matches!(kind, "bit" | "uint" | "sint" | "int")
+        || required == "int" && matches!(kind, "uint" | "sint")
 }
 
 impl Layout {

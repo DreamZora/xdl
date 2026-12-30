@@ -23,11 +23,11 @@ impl<'a> Parser<'a> {
         }
         if !matches!(
             self.here().text,
-            "word" | "bit" | "uint" | "sint" | "enum" | "struct" | "array"
+            "word" | "int" | "bit" | "uint" | "sint" | "enum" | "struct" | "array"
         ) {
             return Err(self.expected(
                 "E_CONSTRAINT",
-                "word, bit, uint, sint, enum, struct or array",
+                "word, int, bit, uint, sint, enum, struct or array",
             ));
         }
         let kind = self.take().name();
@@ -254,6 +254,24 @@ impl<'a> Parser<'a> {
                 self.need("]")?;
             }
             let inputs = self.function_inputs(|p| p.ty(false))?;
+            // Keep a declared type named auto unambiguous. In a numeric
+            // function only, an otherwise unbound auto asks the checker to
+            // derive the return width and sign from the expression itself.
+            #[cfg(feature = "named-data")]
+            let output = if self.here().text == "auto"
+                && !self.type_params.contains("auto")
+                && !self.data.iter().any(|d| d.name.text == "auto")
+                && parameters.iter().any(|(_, kind)| {
+                    kind.as_ref()
+                        .is_some_and(|k| matches!(k.text.as_str(), "int" | "uint" | "sint"))
+                }) {
+                let mut name = self.take().name();
+                name.text = crate::syntax::INFERRED_RESULT.into();
+                Type::Named(name)
+            } else {
+                self.ty(false)?
+            };
+            #[cfg(not(feature = "named-data"))]
             let output = self.ty(false)?;
             self.need("{")?;
             let mut locals = vec![];

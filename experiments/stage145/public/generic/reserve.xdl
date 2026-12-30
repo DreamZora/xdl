@@ -1,0 +1,29 @@
+module reserve[W: pos = 3](
+    in clk: clock, in rst: bit, in issue: bit,
+    in pairs: Credits, in payload: uint[W], in header: uint[W], in stride: uint[3],
+    out granted: bit, out transfer: uint[W + 4], out room: uint[W + 1]
+) {
+    array Credits[3]: uint[W]
+    array Slots[3]: uint[W + 1]
+    fn twice[T: type(int)](x: T) -> auto { return x +& x }
+    fn smaller[T: type(int)](a: T, b: T) -> T { return a < b ? a : b }
+    fn plus[T: type(int)](a: T, b: T) -> auto { return a +& b }
+    fn product[A: type(int), B: type(int)](a: A, b: B) -> auto { return mul(a, b) }
+
+    sync rising(clk) reset high(rst) {
+        reg accepted: bit = 0
+        reg bytes: uint[W + 4] = 0
+        reg limit: uint[W + 1] = 0
+        let slots = array_map(Slots, pairs, twice)
+        let available = array_reduce(slots, smaller)
+        let needed = plus(payload, header)
+        let size = product(needed, stride)
+        let fit = issue & (needed <= available)
+        next accepted = fit
+        next bytes = fit ? size : 0
+        next limit = available
+        drive granted = accepted
+        drive transfer = bytes
+        drive room = limit
+    }
+}

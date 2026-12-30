@@ -34,7 +34,7 @@ impl Builder {
         id
     }
 
-    fn constant_call(&self, name: &str) -> bool {
+    pub(super) fn constant_call(&self, name: &str) -> bool {
         self.const_id(name).is_some()
             || syntax::constant_builtin(name)
             || (matches!(name, "bits" | "exact_div") && !self.callables.contains(name))
@@ -193,7 +193,14 @@ impl Builder {
     }
 
     pub(super) fn expr(&mut self, e: &Expr, hint: Option<Type>) -> Result<Value> {
-        let value = self.expression(e, hint)?;
+        // Calls can recursively elaborate their arguments. Keep that path
+        // out of the larger operator and builtin dispatch stack frames.
+        let value = match &e.kind {
+            ExprKind::Call(name, args) if !self.constant_call(name) => {
+                self.call(name, args, e.at)?
+            }
+            _ => self.expression(e, hint)?,
+        };
         #[cfg(all(feature = "pure-functions", feature = "named-data"))]
         if let Value::Packed(id, layout) = &value {
             self.functions.record_type(*id, layout);
@@ -253,10 +260,7 @@ impl Builder {
             ExprKind::GenericCall(call) => {
                 return self.invoke(&call.name, &call.types, &call.args, at)
             }
-            ExprKind::Call(f, _) if self.constant_call(f) => {
-                return Ok(Value::Natural(self.natural(e)?, at));
-            }
-            ExprKind::Call(f, args) => return self.call(f, args, at),
+            ExprKind::Call(..) => return Ok(Value::Natural(self.natural(e)?, at)),
             ExprKind::Binary(op, _, _) if natural_operator(op) => {
                 return Ok(Value::Natural(self.natural(e)?, at));
             }
@@ -269,12 +273,15 @@ impl Builder {
         Ok(Value::Hardware(id))
     }
 
-    fn binary(&mut self, at: Span, op: &str, lhs: Value, rhs: Value) -> Result<Value> {
+    pub(super) fn binary(&mut self, at: Span, op: &str, lhs: Value, rhs: Value) -> Result<Value> {
         #[cfg(feature = "named-data")]
         if let Some((a, b, layout)) = super::data::common(&lhs, &rhs, at)? {
             let operation = match op {
                 "==" => Bin::Eq,
                 "!=" => Bin::Ne,
+                #[cfg(feature = "pure-functions")]
+                _ => return self.numeric_binary(at, op, a, b, layout),
+                #[cfg(not(feature = "pure-functions"))]
                 _ => return Err(super::data::need_pack(at, &layout)),
             };
             return Ok(Value::Hardware(self.node(
@@ -400,6 +407,34 @@ impl Builder {
         if let Some(layout) = self.types.get(name).cloned() {
             return self.construct(&layout, args, at);
         }
+        match (name, args) {
+            #[cfg(feature = "pure-functions")]
+            _ if self.functions.contains(name) => self.invoke(name, &[], args, at),
+            #[cfg(all(
+                feature = "full-product",
+                feature = "named-data",
+                feature = "pure-functions"
+            ))]
+            ("mul", [a, b]) => self.numeric_product(a, b, at),
+            #[cfg(all(
+                feature = "static-generate",
+                feature = "named-data",
+                feature = "pure-functions"
+            ))]
+            ("array_map", [target, source, function]) => {
+                self.array_apply(Some(target), source, function, at)
+            }
+            #[cfg(all(
+                feature = "static-generate",
+                feature = "named-data",
+                feature = "pure-functions"
+            ))]
+            ("array_reduce", [source, function]) => self.array_apply(None, source, function, at),
+            _ => self.builtin(name, args, at),
+        }
+    }
+
+    fn builtin(&mut self, name: &str, args: &[Expr], at: Span) -> Result<Value> {
         let id = match (name, args) {
             #[cfg(feature = "named-data")]
             ("pack" | "enum_valid", [x]) => self.pack_data(x, at, name == "enum_valid")?,
@@ -473,8 +508,6 @@ impl Builder {
                 )?;
                 self.node(at, out, Op::Binary(Bin::Cat, a, b))
             }
-            #[cfg(feature = "pure-functions")]
-            _ if self.functions.contains(name) => return self.invoke(name, &[], args, at),
             #[cfg(feature = "named-data")]
             ("unpack", [target, raw]) => return self.unpack_record(target, raw),
             #[cfg(all(feature = "named-data", feature = "static-generate"))]

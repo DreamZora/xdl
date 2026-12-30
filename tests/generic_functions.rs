@@ -29,7 +29,6 @@ fn reject(text: &str, code: &str, token: &str) {
 #[test]
 fn explicit_types_are_checked_at_every_call() {
     for (before, after, code, token) in [
-        ("[T=Item]", "", "E_PARAM", "pick"),
         ("[T=Item]", "[Q=Item]", "E_PARAM", "Q"),
         ("[T=Item]", "[T=Item,T=Other]", "E_DUP", "T"),
         ("[T=Item]", "[T=clock]", "E_TYPE", "clock"),

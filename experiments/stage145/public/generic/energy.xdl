@@ -1,0 +1,25 @@
+module energy[W: pos = 3](
+    in clk: clock, in rst: bit, in sample: bit,
+    in errors: Residuals, in gain: sint[3],
+    out peak: sint[2 * W], out balance: sint[W + 4]
+) {
+    array Residuals[3]: sint[W]
+    array Powers[3]: sint[2 * W]
+    fn square[T: type(int)](x: T) -> auto { return mul(x, x) }
+    fn larger[T: type(int)](a: T, b: T) -> T { return a > b ? a : b }
+    fn plus[T: type(int)](a: T, b: T) -> auto { return a +& b }
+    fn product[A: type(int), B: type(int)](a: A, b: B) -> auto { return mul(a, b) }
+
+    sync rising(clk) reset high(rst) {
+        reg largest: sint[2 * W] = 0
+        reg weighted: sint[W + 4] = 0
+        let powers = array_map(Powers, errors, square)
+        let high_power = array_reduce(powers, larger)
+        let pair = plus(errors[0], errors[2])
+        let adjusted = product(pair, gain)
+        next largest = sample ? high_power : largest
+        next weighted = sample ? adjusted : weighted
+        drive peak = largest
+        drive balance = weighted
+    }
+}
