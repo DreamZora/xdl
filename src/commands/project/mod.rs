@@ -234,8 +234,12 @@ fn execute(opts: Options) -> Result<Value> {
     if opts.matrix {
         return matrix::run(&manifest, &opts);
     }
-    let ws = Workspace::configured(&manifest, &opts.extensions, opts.config.as_deref())?;
-    let (inputs, lock) = check_lock(&ws, &opts)?;
+    execute_one(&manifest, &opts)
+}
+
+fn execute_one(manifest: &manifest::Root, opts: &Options) -> Result<Value> {
+    let ws = Workspace::configured(manifest, &opts.extensions, opts.config.as_deref())?;
+    let (inputs, lock) = check_lock(&ws, opts)?;
     let root = ws.root();
     let lockfile = root.manifest.with_extension("lock");
     let all = ws.closure(root);
@@ -253,9 +257,9 @@ fn execute(opts: Options) -> Result<Value> {
         None => root,
     };
     let mut batch = build::Session::new()?;
-    let mut report = batch.build(&ws.closure(selected), &opts)?;
+    let mut report = batch.build(&ws.closure(selected), opts)?;
     batch.finish(
-        &opts,
+        opts,
         opts.write_lock
             .then_some((lockfile.as_path(), &lock, "E_LOCK")),
     )?;
@@ -318,6 +322,29 @@ pub(crate) fn build(manifest: &Path, events: bool) -> std::result::Result<Value,
         ..Options::default()
     })
     .map_err(|e| e.0.to_string())
+}
+
+/// A relocatable migration must include every reachable configuration,
+/// including roots or local implementations not selected by default.
+pub(crate) fn locked_configurations(
+    manifest: &Path,
+    events: bool,
+) -> std::result::Result<BTreeMap<String, Value>, String> {
+    let root = manifest::Root::read(manifest).map_err(|e| e.0.to_string())?;
+    root.names()
+        .map(|name| {
+            let opts = Options {
+                manifest: manifest.to_owned(),
+                config: Some(name.to_owned()),
+                locked: true,
+                events,
+                ..Options::default()
+            };
+            execute_one(&root, &opts)
+                .map(|report| (name.to_owned(), report))
+                .map_err(|e| e.with("config", name).0.to_string())
+        })
+        .collect()
 }
 
 /// Resolve explicitly selected timing packages using the project lock schema.
