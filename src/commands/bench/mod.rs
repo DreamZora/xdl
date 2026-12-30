@@ -56,8 +56,10 @@ impl Outcome {
             error["step"] = json!(self.steps);
             error
         });
-        json!({"status":self.status,"steps":self.steps,"trace":self.trace,
-               "scores":scores,"crosses":crosses,"first":first})
+        let mut report = json!({"status":self.status,"steps":self.steps,
+            "scores":scores,"crosses":crosses,"first":first});
+        report["trace"] = Value::Array(self.trace);
+        report
     }
 }
 
@@ -244,7 +246,7 @@ fn execute(top: String, mut args: impl Iterator<Item = String>) -> Result<Value,
         orc,
     };
     if let Some(saved) = replay {
-        let expected: Value = serde_json::from_str(&read_source(&saved)?)
+        let expected = super::contracts::decode_report(&read_source(&saved)?)
             .map_err(|e| format!("{saved}: E_BENCH: {e}"))?;
         if expected["status"] != "failed" {
             return Err("E_BENCH: expected an original failure report".into());

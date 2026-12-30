@@ -298,16 +298,32 @@ impl Plan {
             rows.extend(std::iter::repeat_n(i, phase.cycles));
             phases.push(Phase(drives));
         }
+        // A tiny phase description can request the expansion of very wide
+        // buses across many repeated steps. Charge declared port widths for
+        // the input and both observations before materializing the trace.
+        let mut row_bytes = ports.inputs.values().map(|w| w.div_ceil(8)).sum::<usize>()
+            + 2 * ports.outputs.values().map(|w| w.div_ceil(8)).sum::<usize>();
         let mut names = BTreeSet::new();
         let mut scores = Vec::new();
         for raw in file.score {
             if raw.name.is_empty() || !names.insert(raw.name.clone()) {
                 return Err(format!("empty or duplicate scoreboard {:?}", raw.name));
             }
-            scores.push(
-                raw.bind(&ports)
-                    .map_err(|m| format!("score {}: {m}", raw.name))?,
-            );
+            let score = raw
+                .bind(&ports)
+                .map_err(|m| format!("score {}: {m}", raw.name))?;
+            row_bytes += score
+                .expected
+                .iter()
+                .map(|pin| pin.width.div_ceil(8))
+                .sum::<usize>();
+            scores.push(score);
+        }
+        if row_bytes.saturating_mul(rows.len()) > 64 << 20 {
+            return Err(format!(
+                "bench pin and scoreboard budget exceeds 64 MiB: {} steps of {row_bytes} bytes",
+                rows.len()
+            ));
         }
         names.clear();
         let mut crosses = Vec::new();
