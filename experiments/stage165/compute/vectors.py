@@ -60,7 +60,7 @@ def stimulus(n, d, public):
     yield pins()
 
 
-def frames(n, d, rotate, *, public=False):
+def frames(n, d, rotate, *, public=False, faulty_forward=False):
     coeff = {}
     writes = [[] for _ in range(n)]
     outputs = dict(valid=0, i_sum=0, q_sum=0)
@@ -88,6 +88,10 @@ def frames(n, d, rotate, *, public=False):
                 real = imag = 0
                 for j in range(n):
                     weight = coeff[j, pins["row"]] if pins["row"] < d else 0
+                    # Used only to check hardware generated from the known bad starting point.
+                    if (faulty_forward and pins["load"] and pins["antenna"] == j
+                            and pins["slot"] == pins["row"] < d):
+                        weight = (weight & ~pins["mask"]) | (pins["pair"] & pins["mask"])
                     x = signed(pins["adc"] >> (5*j))
                     a, b = signed(weight), signed(weight >> 5)
                     if rotate and pins["rotate"] & (1 << j):
