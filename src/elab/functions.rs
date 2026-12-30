@@ -92,7 +92,7 @@ fn calls(e: &Expr, indices: &BTreeMap<&str, usize>, out: &mut Vec<Id>) {
         ExprKind::WordArgument(_) => (),
         ExprKind::Number(_) | ExprKind::Ref(_) | ExprKind::PackedWidth(_) => (),
         #[cfg(feature = "named-data")]
-        ExprKind::GenericCall(name, _, args) => call(name, args),
+        ExprKind::GenericCall(f) => call(&f.name, &f.args),
         ExprKind::Call(name, args) => call(name, args),
         ExprKind::Binary(_, l, r) => {
             calls(l, indices, out);
@@ -185,6 +185,7 @@ impl Builder {
                     }),
                 );
             }
+            // Template and caller both iterate the parameter map in lexical order.
             #[cfg(feature = "named-data")]
             for (slot, (index, _)) in self.functions.scope.values_mut().enumerate() {
                 *index = slot;
@@ -322,7 +323,7 @@ impl Builder {
                 ));
             }
         }
-        let mut actuals = vec![];
+        let mut actuals = Vec::with_capacity(body.parameters.len());
         for (param, (_, kind)) in &body.parameters {
             let Some(&(key, ty)) = supplied.get(param.as_str()) else {
                 return Err(Error::new(
@@ -406,6 +407,32 @@ impl Builder {
             }
             actuals.push(self.operand(expr, formal.ty)?);
         }
+        let id = self.expand_call(
+            name,
+            &body,
+            at,
+            &actuals,
+            #[cfg(feature = "named-data")]
+            &types,
+        )?;
+        #[cfg(feature = "named-data")]
+        if let Some(layout) = &body.output {
+            let actual = resolve(layout);
+            if !matches!(actual.body, LayoutBody::Word(_)) {
+                return Ok(expr::Value::Packed(id, actual));
+            }
+        }
+        Ok(expr::Value::Hardware(id))
+    }
+
+    fn expand_call(
+        &mut self,
+        name: &str,
+        body: &Template,
+        at: Span,
+        actuals: &[Id],
+        #[cfg(feature = "named-data")] types: &[SharedLayout],
+    ) -> Result<Id> {
         let prefix = format!("xdl$fn${name}${}$", self.design.signals.len());
         let count = body.signals.len() + body.nodes.len() + 2;
         let cost = body
@@ -462,14 +489,6 @@ impl Builder {
                 bind: base + body.result,
             },
         )?;
-        let id = self.node(at, ty, Op::Ref(result.text));
-        #[cfg(feature = "named-data")]
-        if let Some(layout) = &body.output {
-            let actual = resolve(layout);
-            if !matches!(actual.body, LayoutBody::Word(_)) {
-                return Ok(expr::Value::Packed(id, actual));
-            }
-        }
-        Ok(expr::Value::Hardware(id))
+        Ok(self.node(at, ty, Op::Ref(result.text)))
     }
 }

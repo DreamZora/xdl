@@ -68,14 +68,24 @@ pub enum ExprKind {
     Ref(String),
     Call(String, Vec<Expr>),
     #[cfg(all(feature = "pure-functions", feature = "named-data"))]
-    GenericCall(String, Vec<(Name, Type)>, Vec<Expr>),
+    GenericCall(Box<FunctionCall>),
     PackedWidth(Box<Type>),
-    /// Only a module instance's explicit parameter list admits a data type.
+    /// Scalar type supplied in a module instance's explicit parameter list.
     #[cfg(feature = "named-data")]
     WordArgument(Box<Type>),
     Not(Box<Expr>),
     Binary(String, Box<Expr>, Box<Expr>),
     Mux(Box<Expr>, Box<Expr>, Box<Expr>),
+}
+
+// Keep the existing compact representation for ordinary calls and all other
+// expressions. Only an explicit type argument list needs the extra storage.
+#[cfg(all(feature = "pure-functions", feature = "named-data"))]
+#[derive(Debug, Clone)]
+pub struct FunctionCall {
+    pub name: String,
+    pub types: Vec<(Name, Type)>,
+    pub args: Vec<Expr>,
 }
 
 #[derive(Debug, Clone)]

@@ -6,6 +6,16 @@ use crate::ir::{Bin, Field, Layout, LayoutBody, SharedLayout};
 use crate::syntax::ExprKind;
 
 pub(super) fn need_pack(at: Span, layout: &Layout) -> Error {
+    if matches!(layout.body, LayoutBody::Parameter(_)) {
+        return Error::new(
+            at,
+            "E_TYPE",
+            format!(
+                "{} is opaque; inspect its representation in the caller",
+                layout.name
+            ),
+        );
+    }
     Error::new(
         at,
         "E_TYPE",

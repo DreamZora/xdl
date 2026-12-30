@@ -27,9 +27,9 @@ impl fmt::Display for Expr {
             ExprKind::Not(e) => write!(f, "!({e})"),
             ExprKind::Mux(c, y, n) => write!(f, "({c} ? {y} : {n})"),
             #[cfg(all(feature = "pure-functions", feature = "named-data"))]
-            ExprKind::GenericCall(name, types, args) => {
-                write!(f, "{name}[")?;
-                for (i, (key, ty)) in types.iter().enumerate() {
+            ExprKind::GenericCall(call) => {
+                write!(f, "{}[", call.name)?;
+                for (i, (key, ty)) in call.types.iter().enumerate() {
                     if i > 0 {
                         f.write_str(", ")?;
                     }
@@ -43,7 +43,7 @@ impl fmt::Display for Expr {
                     }
                 }
                 f.write_str("](")?;
-                for (i, arg) in args.iter().enumerate() {
+                for (i, arg) in call.args.iter().enumerate() {
                     if i > 0 {
                         f.write_str(", ")?;
                     }

@@ -826,7 +826,22 @@ impl<'a> Parser<'a> {
     // subsequent AST visitors and Drop traverse every link in the tree.
     fn expression(&mut self, minimum: u8, depth: usize) -> Result<(Expr, usize)> {
         check_depth(self.here().at, depth)?;
-        let (mut lhs, mut height) = self.atom(depth + 1)?;
+        // A type argument can contain a nested expression. Dispatch it before
+        // entering atom so a width query and a call don't stack both frames.
+        #[cfg(all(feature = "pure-functions", feature = "named-data"))]
+        let atom = if self.here().identifier()
+            && !self.here().reserved()
+            && self.tokens[1].text == "["
+            && self.tokens.get(3).is_some_and(|t| t.text == "=")
+        {
+            let token = self.take();
+            self.generic_call(token, depth + 1)?
+        } else {
+            self.atom(depth + 1)?
+        };
+        #[cfg(not(all(feature = "pure-functions", feature = "named-data")))]
+        let atom = self.atom(depth + 1)?;
+        let (mut lhs, mut height) = atom;
         loop {
             let precedence = match self.here().text {
                 "|" => 2,
@@ -936,10 +951,6 @@ impl<'a> Parser<'a> {
                 && self.tokens.get(2).is_some_and(|t| t.text == "=")
             {
                 return self.constructor(token, depth);
-            }
-            #[cfg(all(feature = "pure-functions", feature = "named-data"))]
-            if self.here().text == "[" && self.tokens.get(2).is_some_and(|t| t.text == "=") {
-                return self.generic_call(token, depth);
             }
             #[cfg(feature = "static-generate")]
             if self.here().text == "[" {

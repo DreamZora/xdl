@@ -250,7 +250,9 @@ impl Builder {
                 self.node(at, ty, Op::Mux(cond, yes, no))
             }
             #[cfg(all(feature = "pure-functions", feature = "named-data"))]
-            ExprKind::GenericCall(f, types, args) => return self.invoke(f, types, args, at),
+            ExprKind::GenericCall(call) => {
+                return self.invoke(&call.name, &call.types, &call.args, at)
+            }
             ExprKind::Call(f, _) if self.constant_call(f) => {
                 return Ok(Value::Natural(self.natural(e)?, at));
             }
@@ -261,79 +263,87 @@ impl Builder {
             ExprKind::Binary(op, a, b) => {
                 let lhs = self.expr(a, None)?;
                 let rhs = self.expr(b, None)?;
-                #[cfg(feature = "named-data")]
-                if let Some((a, b, layout)) = super::data::common(&lhs, &rhs, at)? {
-                    let operation = match op.as_str() {
-                        "==" => Bin::Eq,
-                        "!=" => Bin::Ne,
-                        _ => return Err(super::data::need_pack(at, &layout)),
-                    };
-                    return Ok(Value::Hardware(self.node(
-                        at,
-                        Type::Bit,
-                        Op::Binary(operation, a, b),
-                    )));
-                }
-                let (a, b, ty) = self.pair(lhs, rhs, None, op, at)?;
-                let (kind, result) = match op.as_str() {
-                    "+%" | "+&" | "-%" if ty == Type::Bit => {
-                        return Err(Error::new(
-                            at,
-                            "E_TYPE",
-                            "arithmetic requires uint or sint operands",
-                        ))
-                    }
-                    "+%" => (Bin::AddWrap, ty),
-                    "-%" => (Bin::SubWrap, ty),
-                    "+&" if matches!(ty, Type::Sint(_)) => {
-                        let width = ty.width();
-                        let wide = signed_width(width, 1, at)?;
-                        // Both extensions use a shared wire for sign and data,
-                        // preventing exponential RTL in chains of wide additions.
-                        let mut extend = |id: Id| -> Result<Id> {
-                            let value =
-                                self.word_wire("signed_add", id, self.design.nodes[id].at)?;
-                            let sign = self.node(
-                                at,
-                                Type::Bit,
-                                Op::Slice {
-                                    value,
-                                    low: width - 1,
-                                },
-                            );
-                            Ok(self.node(at, wide, Op::Binary(Bin::Cat, sign, value)))
-                        };
-                        let a = extend(a)?;
-                        let b = extend(b)?;
-                        return Ok(Value::Hardware(self.node(
-                            at,
-                            wide,
-                            Op::Binary(Bin::AddWrap, a, b),
-                        )));
-                    }
-                    "+&" => (Bin::AddWide, widen(ty.width(), 1, at)?),
-                    "&" => (Bin::And, ty),
-                    "|" => (Bin::Or, ty),
-                    "^" => (Bin::Xor, ty),
-                    "==" => (Bin::Eq, Type::Bit),
-                    "!=" => (Bin::Ne, Type::Bit),
-                    "<" => (Bin::Lt, Type::Bit),
-                    "<=" => (Bin::Le, Type::Bit),
-                    ">" => (Bin::Gt, Type::Bit),
-                    ">=" => (Bin::Ge, Type::Bit),
-                    _ => return Err(Error::new(at, "E_TYPE", format!("invalid operator {op}"))),
-                };
-                if let Type::Sint(width) = ty {
-                    if matches!(kind, Bin::Lt | Bin::Le | Bin::Gt | Bin::Ge) {
-                        return self
-                            .signed_order(at, kind, a, b, width)
-                            .map(Value::Hardware);
-                    }
-                }
-                self.node(at, result, Op::Binary(kind, a, b))
+                return self.binary(at, op, lhs, rhs);
             }
         };
         Ok(Value::Hardware(id))
+    }
+
+    fn binary(&mut self, at: Span, op: &str, lhs: Value, rhs: Value) -> Result<Value> {
+        #[cfg(feature = "named-data")]
+        if let Some((a, b, layout)) = super::data::common(&lhs, &rhs, at)? {
+            let operation = match op {
+                "==" => Bin::Eq,
+                "!=" => Bin::Ne,
+                _ => return Err(super::data::need_pack(at, &layout)),
+            };
+            return Ok(Value::Hardware(self.node(
+                at,
+                Type::Bit,
+                Op::Binary(operation, a, b),
+            )));
+        }
+        let (a, b, ty) = self.pair(lhs, rhs, None, op, at)?;
+        let (kind, result) = match op {
+            "+%" | "+&" | "-%" if ty == Type::Bit => {
+                return Err(Error::new(
+                    at,
+                    "E_TYPE",
+                    "arithmetic requires uint or sint operands",
+                ))
+            }
+            "+%" => (Bin::AddWrap, ty),
+            "-%" => (Bin::SubWrap, ty),
+            "+&" if matches!(ty, Type::Sint(_)) => {
+                let width = ty.width();
+                let wide = signed_width(width, 1, at)?;
+                // Both extensions use a shared wire for sign and data,
+                // preventing exponential RTL in chains of wide additions.
+                let mut extend = |id: Id| -> Result<Id> {
+                    let value = self.word_wire("signed_add", id, self.design.nodes[id].at)?;
+                    let sign = self.node(
+                        at,
+                        Type::Bit,
+                        Op::Slice {
+                            value,
+                            low: width - 1,
+                        },
+                    );
+                    Ok(self.node(at, wide, Op::Binary(Bin::Cat, sign, value)))
+                };
+                let a = extend(a)?;
+                let b = extend(b)?;
+                return Ok(Value::Hardware(self.node(
+                    at,
+                    wide,
+                    Op::Binary(Bin::AddWrap, a, b),
+                )));
+            }
+            "+&" => (Bin::AddWide, widen(ty.width(), 1, at)?),
+            "&" => (Bin::And, ty),
+            "|" => (Bin::Or, ty),
+            "^" => (Bin::Xor, ty),
+            "==" => (Bin::Eq, Type::Bit),
+            "!=" => (Bin::Ne, Type::Bit),
+            "<" => (Bin::Lt, Type::Bit),
+            "<=" => (Bin::Le, Type::Bit),
+            ">" => (Bin::Gt, Type::Bit),
+            ">=" => (Bin::Ge, Type::Bit),
+            _ => return Err(Error::new(at, "E_TYPE", format!("invalid operator {op}"))),
+        };
+        if let Type::Sint(width) = ty {
+            if matches!(kind, Bin::Lt | Bin::Le | Bin::Gt | Bin::Ge) {
+                return self
+                    .signed_order(at, kind, a, b, width)
+                    .map(Value::Hardware);
+            }
+        }
+
+        Ok(Value::Hardware(self.node(
+            at,
+            result,
+            Op::Binary(kind, a, b),
+        )))
     }
 
     fn signed_order(&mut self, at: Span, op: Bin, a: Id, b: Id, width: usize) -> Result<Id> {
