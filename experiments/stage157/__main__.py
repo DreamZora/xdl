@@ -14,7 +14,8 @@ def check(exe, static, minimal):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         run = isolated_run(work, exe, runtime=() if static else RUNTIME)
-        topics = {"syntax", "parameters", "sync", "cat", "bit_at", "ram", "E_SYNTAX", "E_TYPE", "E_DIV"}
+        topics = {"syntax", "parameters", "sync", "cat", "bit_at", "ram",
+                  "E_SYNTAX", "E_TYPE", "E_NAME", "E_DIV"}
         optional = {"array_collect", "if", "unpack"}
         if minimal:
             for name in optional:
@@ -52,7 +53,8 @@ def check(exe, static, minimal):
             run("bad.xdl", error=code)
         searches = {
             "cat": ["concat"], "bit_at": ["bit", "bits", "slice"],
-            "parameters": ["where"], "syntax": ["arithmetic"], "E_TYPE": ["signed"],
+            "parameters": ["where"], "syntax": ["arithmetic"], "E_TYPE": ["signed", "sint"],
+            "E_NAME": ["reserved", "keyword", "keywords", "low", "high"],
             "ram": ["storage", "read_old", "memory"], "array_collect": ["array", "arrays"],
             "if": ["generate"], "unpack": ["pack"],
         }
@@ -104,6 +106,16 @@ def check(exe, static, minimal):
             for a in range(-8, 8) for b in range(-8, 8)
         ])
 
+        names = HERE / "missed" / "reserved.xdl"
+        (work / "reserved.xdl").write_bytes(names.read_bytes())
+        run("reserved.xdl", error="reserved.xdl:2:9: E_NAME: expected an identifier, got low "
+            "(reserved word). See 'xdl explain E_NAME'. Try 'low_data'")
+        repaired = run("explain", "E_NAME")
+        (work / "reserved.xdl").write_bytes(repaired)
+        independent += cases("reserved", [
+            ({"word": n}, {"q": (n % 16) * 16 + n // 16}) for n in range(256)
+        ])
+
         # Integer 0 is not a boolean, even on a build without static if.
         run("parameters.xdl", "-P", "HIGH=0", error="5:44: E_PARAM")
         run("parameters.xdl", "-P", "INDEX=false", error="E_PARAM")
@@ -135,7 +147,7 @@ def check(exe, static, minimal):
         (work/"sign.xdl").write_text(sign.replace("a < b", "a < as_sint(b)"))
         independent += replay("sign.xdl", (HERE/"sign.jsonl").read_bytes())
         print(json.dumps(dict(topics=len(topics), published=published, independent=independent,
-                              corrections=3, rejected_sources=3 if minimal else 4)))
+                              corrections=4, rejected_sources=4 if minimal else 5)))
 
 
 if __name__ == "__main__":
