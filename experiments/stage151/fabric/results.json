@@ -1,0 +1,148 @@
+[
+  {
+    "moved": false,
+    "samples": 830,
+    "contended": 23,
+    "interpreter": {
+      "aw_first": 11,
+      "w_first": 10,
+      "together": 111,
+      "b_replies": 126,
+      "slverr": 76,
+      "decerr": 35,
+      "r_replies": 132,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "dual_commit": 8,
+      "read": 103,
+      "wait": 118,
+      "while_peer_stalled": 69,
+      "write": 49,
+      "read_clear": 24,
+      "set_on_read_clear": 7
+    },
+    "orc": {
+      "aw_first": 11,
+      "w_first": 10,
+      "together": 111,
+      "b_replies": 126,
+      "slverr": 76,
+      "decerr": 35,
+      "r_replies": 132,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "dual_commit": 8,
+      "read": 103,
+      "wait": 118,
+      "while_peer_stalled": 69,
+      "write": 49,
+      "read_clear": 24,
+      "set_on_read_clear": 7
+    },
+    "hardware": {
+      "v": {
+        "flops": 472,
+        "combinational": 1138,
+        "depth": 19
+      },
+      "sv": {
+        "flops": 472,
+        "combinational": 1138,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 470,
+        "combinational": 1104,
+        "depth": 21
+      },
+      "gates": {
+        "flops": 470,
+        "combinational": 1102,
+        "depth": 21
+      }
+    },
+    "gate_paths": {
+      "axi_input_bits": 222,
+      "axi_output_bits": 82,
+      "registers": 470,
+      "paths": 0
+    }
+  },
+  {
+    "moved": true,
+    "samples": 830,
+    "contended": 23,
+    "interpreter": {
+      "aw_first": 11,
+      "w_first": 10,
+      "together": 111,
+      "b_replies": 126,
+      "slverr": 105,
+      "decerr": 35,
+      "r_replies": 132,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "dual_commit": 8,
+      "read": 82,
+      "wait": 118,
+      "while_peer_stalled": 54,
+      "write": 41,
+      "read_clear": 24,
+      "set_on_read_clear": 7
+    },
+    "orc": {
+      "aw_first": 11,
+      "w_first": 10,
+      "together": 111,
+      "b_replies": 126,
+      "slverr": 105,
+      "decerr": 35,
+      "r_replies": 132,
+      "read_cancelled": 5,
+      "write_cancelled": 6,
+      "dual_commit": 8,
+      "read": 82,
+      "wait": 118,
+      "while_peer_stalled": 54,
+      "write": 41,
+      "read_clear": 24,
+      "set_on_read_clear": 7
+    },
+    "injected": {
+      "alias": "E_MISMATCH: sample 48 phase=after signal=s0_err expected=0 actual=1",
+      "route": "E_MISMATCH: sample 4 phase=after signal=m0_rdata expected=49 actual=50",
+      "repeat_write": "E_MISMATCH: sample 19 phase=after signal=m1_bvalid expected=1 actual=0",
+      "ledger": 22,
+      "early": "E_MISMATCH: sample 7 phase=after signal=s0_ack expected=0 actual=1",
+      "duplicate": "E_MISMATCH: sample 24 phase=after signal=m0_bvalid expected=0 actual=1"
+    },
+    "hardware": {
+      "v": {
+        "flops": 472,
+        "combinational": 1140,
+        "depth": 19
+      },
+      "sv": {
+        "flops": 472,
+        "combinational": 1140,
+        "depth": 19
+      },
+      "rtlil": {
+        "flops": 470,
+        "combinational": 1106,
+        "depth": 21
+      },
+      "gates": {
+        "flops": 470,
+        "combinational": 1104,
+        "depth": 21
+      }
+    },
+    "gate_paths": {
+      "axi_input_bits": 222,
+      "axi_output_bits": 82,
+      "registers": 470,
+      "paths": 0
+    }
+  }
+]

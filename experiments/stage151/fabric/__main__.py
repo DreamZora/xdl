@@ -69,14 +69,18 @@ def faults(work, cmd, case):
     results = {}
     files = {'client': 'lib/io/client.xdl', 'top': 'two_windows.xdl'}
     changes = [
-        ('alias', 'top', 'addr = mux0.addr & 31', 'addr = mux0.addr & 15'),
-        ('route', 'top', 'data_a = bank0.rdata', 'data_a = bank1.rdata'),
-        ('repeat_write', 'client', 'complete ? RESPONSE',
-         '(complete & !writing) ? RESPONSE'),
-        ('early', 'top', 'ready = s0_ready', 'ready = 1'),
-        ('duplicate', 'client', '(writing ? bready : rready)', '(writing ? 0 : rready)'),
+        ('alias', 'top', 'addr = mux0.addr & 31', 'addr = mux0.addr & 15',
+         '48 phase=after signal=s0_err expected=0 actual=1'),
+        ('route', 'top', 'data_a = bank0.rdata', 'data_a = bank1.rdata',
+         '4 phase=after signal=m0_rdata expected=49 actual=50'),
+        ('repeat_write', 'client', 'complete ? RESPONSE', '(complete & !writing) ? RESPONSE',
+         '19 phase=after signal=m1_bvalid expected=1 actual=0'),
+        ('early', 'top', 'ready = s0_ready', 'ready = 1',
+         '7 phase=after signal=s0_ack expected=0 actual=1'),
+        ('duplicate', 'client', '(writing ? bready : rready)', '(writing ? 0 : rready)',
+         '24 phase=after signal=m0_bvalid expected=0 actual=1'),
     ]
-    for name, file, old, new in changes:
+    for name, file, old, new, expected in changes:
         source = work / files[file]
         original = source.read_text()
         require(old in original, old)
@@ -84,7 +88,8 @@ def faults(work, cmd, case):
         run = subprocess.run([*cmd, '--sim', 'all.jsonl'], cwd=work, capture_output=True,
                              text=True, timeout=30)
         hit = re.search(r'E_MISMATCH: sample (\d+) phase=\w+ signal=\w+ expected=\d+ actual=\d+', run.stderr)
-        require(run.returncode == 1 and hit, (name, run.stderr))
+        require(run.returncode == 1 and hit and hit.group() == 'E_MISMATCH: sample ' + expected,
+                (name, run.stderr))
         require(len(run.stdout.splitlines()) == int(hit[1])-1, name)
         results[name] = hit.group()
         if name == 'repeat_write':
@@ -93,7 +98,7 @@ def faults(work, cmd, case):
             repeated = trace((work/'inputs.jsonl').read_text().splitlines(), plain.splitlines())
             failures = [n for n, (_, a, _) in enumerate(repeated, 1)
                         if a['m0_violation'] or a['m1_violation']]
-            require(failures, 'ledger missed repeated write')
+            require(failures and failures[0] == 22, ('ledger', failures[:2]))
             results['ledger'] = failures[0]
         source.write_text(original)
         verify_trace(case, call(work, *cmd, '--sim', 'all.jsonl'))

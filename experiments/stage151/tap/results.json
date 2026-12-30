@@ -1,0 +1,77 @@
+{
+  "left": {
+    "capacity_at_least": 1,
+    "delivered": 4,
+    "latency": 1,
+    "packing": "low_first",
+    "schedule": "paired_rising",
+    "sent": 4
+  },
+  "right": {
+    "capacity_at_least": 1,
+    "delivered": 4,
+    "latency": 1,
+    "packing": "low_first",
+    "schedule": "paired_rising",
+    "sent": 4
+  },
+  "normal": {
+    "cancelled": 0,
+    "paired": 1,
+    "observed": 103,
+    "sent": 103,
+    "stalled": 15
+  },
+  "hardware_normal": {
+    "v": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "sv": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "rtlil": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "gates": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    }
+  },
+  "blocked": {
+    "cancelled": 6,
+    "paired": 1,
+    "observed": 103,
+    "stalled": 797,
+    "first_loss": 8,
+    "lost": 95
+  },
+  "hardware_blocked": {
+    "v": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "sv": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "rtlil": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    },
+    "gates": {
+      "flops": 133,
+      "combinational": 290,
+      "depth": 11
+    }
+  }
+}
