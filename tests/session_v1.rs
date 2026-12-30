@@ -290,3 +290,84 @@ fn repeated_explicit_events_preserve_initial_unknowns_and_restart_clock_history(
     assert_eq!(replies[1]["trace"], expected);
     assert_eq!(replies[1]["plan_reused"], true);
 }
+
+#[cfg(feature = "named-data")]
+#[test]
+fn edit_history_replays_an_exact_undo_without_restoring_registers_or_artifacts() {
+    let root = "experiments/stage147edit";
+    let base = json!({
+        "version":1, "top":format!("{root}/sample.xdl"),
+        "libs":[format!("{root}/register.xdl"),format!("{root}/lookup.xdl")],
+        "images":{"CODE":format!("{root}/code.hex")},
+        "sim":format!("{root}/rows.jsonl"), "edit_history":true, "emit":["ir","sv"]
+    });
+    let mut engines = vec!["interpreter"];
+    if cfg!(feature = "llvm-orc") {
+        engines.push("orc");
+    }
+    for engine in engines {
+        let mut a = base.clone();
+        a["engine"] = json!(engine);
+        let mut b = a.clone();
+        b["images"]["CODE"] = json!(format!("{root}/alternate.hex"));
+        b["sim"] = json!(format!("{root}/alternate.jsonl"));
+        let mut bad = a.clone();
+        bad["params"] = json!({"W":9});
+        bad["capture"] = json!(true);
+        let mut stream = a.clone();
+        stream["stream_trace"] = json!(true);
+        let mut legacy = a.clone();
+        legacy.as_object_mut().unwrap().remove("edit_history");
+        let sequence = [&a, &b, &bad, &stream, &b, &legacy, &b];
+        let lines: Vec<_> = sequence.iter().map(ToString::to_string).collect();
+        let replies = exchange(&lines.iter().map(String::as_str).collect::<Vec<_>>(), 1);
+        let first = &replies[0];
+        assert!(first["edit"]["changes"].is_null());
+        assert_eq!(first["edit"]["plan"], "compiled");
+        assert_eq!(first["trace"][1]["after"]["result"], 2321);
+        assert_eq!(replies[1]["trace"][1]["after"]["result"], 3089);
+        assert_eq!(replies[1]["edit"]["changes"]["images"], json!(["CODE"]));
+        assert_eq!(replies[1]["rebuilt"], json!(["lookup", "sample"]));
+        assert_eq!(replies[2]["diagnostic"]["code"], "E_MISMATCH");
+        assert_eq!(replies[2]["trace"].as_array().unwrap().len(), 1);
+        assert!(replies[2].get("bundle").is_some());
+        for (i, expected) in [(3, 0), (4, 1)] {
+            let reply = &replies[i];
+            assert_eq!(reply["edit"]["plan"], "undo");
+            assert_eq!(reply["plan_reused"], true);
+            assert_eq!(
+                reply["edit"]["inputs"],
+                if engine == "orc" { "packed" } else { "fresh" }
+            );
+            assert_eq!(reply["trace"], replies[expected]["trace"]);
+            assert_eq!(reply["artifacts"], replies[expected]["artifacts"]);
+        }
+        assert!(replies[5].get("edit").is_none());
+        assert!(replies[6]["edit"]["changes"].is_null());
+        assert!(!replies[6]["plan_reused"].as_bool().unwrap());
+    }
+}
+
+#[test]
+fn history_only_accepts_simulations_and_keeps_clocking_modes_separate() {
+    let initial = json!({"version":1,"top":PAIR,"edit_history":true});
+    let sim = json!({"version":1,"top":BLINK,"params":{"CLK_HZ":18,"BLINK_HZ":3},
+                   "sim":SHORT,"edit_history":true});
+    let other = json!({"version":1,"top":"examples/clocks/level.xdl",
+                     "events":"examples/clocks/level.jsonl","edit_history":true});
+    let result = exchange(
+        &[
+            &initial.to_string(),
+            &sim.to_string(),
+            &other.to_string(),
+            &sim.to_string(),
+        ],
+        1,
+    );
+    assert_eq!(result[0]["diagnostic"]["code"], "E_REQUEST");
+    assert_eq!(result[2]["edit"]["changes"]["mode"], true);
+    assert_eq!(result[2]["edit"]["changes"]["top"], true);
+    assert_eq!(result[2]["edit"]["mode"], "events");
+    assert_eq!(result[3]["edit"]["plan"], "undo");
+    assert_eq!(result[1]["trace"], result[3]["trace"]);
+}
