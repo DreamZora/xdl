@@ -1,0 +1,8 @@
+// Configure a positive width and derive a constant that can be zero.
+// Module integer parameters take pos, not nat. Set W with -P W=8.
+// const fn can take nat (including 0), pos or bool. LAST is not overridable.
+// The selected index is fixed at compile time; this is just a wire.
+module top_bit[W: pos = 4, const LAST = last(W)](in d: uint[W], out q: bit) {
+    const fn last(width: pos) -> nat { return width - 1 }
+    drive q = bit_at(d, LAST)
+}

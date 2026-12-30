@@ -1,0 +1,10 @@
+// A combinational adder with a carry bit.
+// One module per design file: parameters in [], ports in (), body in {}.
+// let names a value; drive connects an output. No semicolons.
+// State needs an explicit edge and reset policy: xdl explain sync.
+// W is fixed before hardware is built. Use +& to keep the carry,
+// or +% and a W-bit output for a wrapping sum.
+module add[W: pos = 4](in a: uint[W], in b: uint[W], out sum: uint[W + 1]) {
+    let wide = a +& b
+    drive sum = wide
+}
