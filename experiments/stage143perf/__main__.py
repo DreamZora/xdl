@@ -69,17 +69,20 @@ def fixtures(root, width, mode):
     return jobs
 
 
-def probe(root, exe, width, engine, jobs):
+def probe(root, exe, width, engine, jobs, build):
     run = subprocess.run([exe, f"{width}.json", f"sim-{width}.jsonl", engine, "2"],
                          cwd=root, timeout=60, capture_output=True, check=True)
     d = json.loads(run.stderr)
     require(run.stdout == jobs[engine, "cli"][1] * 2, (width, engine))
     first, hot = d["runs"]
     require(d["engine"] == engine and not d["instrumented"] and
-            not first["reused"] and hot["reused"] and
-            (d["object_bytes"] > 0) == (engine == "orc"), d)
+            not first["reused"] and hot["reused"], d)
+    if build == "new":
+        require((d["object_bytes"] > 0) == (engine == "orc"), d)
     return dict(llvm=d["llvm"], prepare=d["prepare_ns"], init=first["init_ns"],
-                kernel=hot["kernel_ns"], convert=hot["convert_ns"], object_bytes=d["object_bytes"])
+                lower=d["lower_ns"], parse=d["parse_ns"], optimize=d["optimize_ns"],
+                compile=d["compile_ns"], kernel=hot["kernel_ns"], convert=hot["convert_ns"],
+                object_bytes=d.get("object_bytes"))
 
 
 def preflight(root, old, cases):
@@ -95,7 +98,7 @@ def preflight(root, old, cases):
         print(width, mode, "old: checked" if width == 64 else "old ORC: E_TARGET")
 
 
-def collect(root, cases, old, new, binary, cpus):
+def collect(root, cases, old, old_probe, new, binary, cpus):
     for window, cpu in enumerate(cpus):
         os.sched_setaffinity(0, {cpu})
         for i in range(ROUNDS):
@@ -117,10 +120,11 @@ def collect(root, cases, old, new, binary, cpus):
                                    hot=data["hot"]["wall"], cli_cpu=data["cli"]["cpu"],
                                    first_cpu=data["first"]["cpu"], hot_cpu=data["hot"]["cpu"],
                                    hot_wait=data["hot"]["wait"], peak_kib=data["peak_kib"])
-                    if mode == "sim":
-                        measured = probe(root, binary, width, engine, jobs)
-                        yield dict(cpu=cpu, width=width, mode="probe", engine=engine,
-                                   build="new", round=i + 1, **measured)
+                        if mode == "sim":
+                            exe = binary if build == "new" else old_probe
+                            measured = probe(root, exe, width, engine, jobs, build)
+                            yield dict(cpu=cpu, width=width, mode="probe", engine=engine,
+                                       build=build, round=i + 1, **measured)
 
 
 def report(records):
@@ -138,8 +142,9 @@ def report(records):
                       median(r["object_bytes" if mode == "probe" else "peak_kib"] for r in new))
                 if series["baseline"]:
                     ratios = []
-                    for key in fields + ("peak_kib",):
-                        triplets = list(zip(new, series["baseline"], series["repeat"], strict=True))
+                    triplets = list(zip(new, series["baseline"], series["repeat"], strict=True))
+                    metrics = ("init", "kernel") if mode == "probe" else fields + ("peak_kib",)
+                    for key in metrics:
                         dr = median(n[key] / (x[key] * y[key])**0.5 for n, x, y in triplets)
                         noise = median(y[key] / x[key] for _, x, y in triplets)
                         ratios.append(f"{key}={100*(dr-1):+.2f}/{100*(noise-1):+.2f}%")
@@ -149,7 +154,8 @@ def report(records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
-    parser.add_argument("--run", nargs=3, type=Path, metavar=("XDL", "PROBE", "CSV"))
+    parser.add_argument("--run", nargs=4, type=Path,
+                        metavar=("OLD_PROBE", "XDL", "PROBE", "CSV"))
     args = parser.parse_args()
     old = args.baseline.resolve(strict=True)
     with TemporaryDirectory() as tmp:
@@ -159,12 +165,13 @@ def main():
         preflight(root, old, cases)
         if not args.run:
             return
-        new, binary, out = args.run
+        prior, new, binary, out = args.run
         cpus = sorted(os.sched_getaffinity(0))
         require(len(cpus) == 2, "select two separate cores via taskset -c")
         print(platform.release(), platform.python_version(), "binary sizes:", old.stat().st_size,
               new.stat().st_size)
-        data = list(collect(root, cases, old, new.resolve(strict=True), binary.resolve(strict=True), cpus))
+        data = list(collect(root, cases, old, prior.resolve(strict=True), new.resolve(strict=True),
+                            binary.resolve(strict=True), cpus))
     with out.open("x") as fp:
         fields = list(dict.fromkeys(k for row in data for k in row))
         writer = csv.DictWriter(fp, fields, lineterminator="\n")

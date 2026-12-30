@@ -10,10 +10,11 @@
 
 ## 重放
 
-宿主为 Linux x86-64，需 Python 3.10+、`taskset`、`/proc`，以及[静态 ORC 构建环境](../../docs/stage-7d3.md#静态单文件构建)。在旧版源码 `ce9ca516` 上单独构建或取当时静态验收包的 `kit/xdl` 作为 `old`。从当前仓库根运行下列命令，输出位置应尚不存在：
+宿主为 Linux x86-64，需 Python 3.10+、`taskset`、`/proc`，以及[静态 ORC 构建环境](../../docs/stage-7d3.md#静态单文件构建)。在旧版源码 `ce9ca516` 上单独构建或取当时静态验收包的 `kit/xdl` 作为 `old`；旧探针须在该旧版源码目录用下列相同构建参数编译。从当前仓库根运行下列命令，输出位置应尚不存在：
 
 ```sh
 old=/path/to/stage142/orc/kit/xdl
+prior=/path/to/stage142/target/static-orc/x86_64-unknown-linux-gnu/release/examples/engine_reuse
 python3 -m experiments.stage143perf "$old"
 LLVM_CONFIG=llvm-config-21 RUSTFLAGS="-C target-feature=+crt-static" \
   CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --release --locked \
@@ -21,10 +22,10 @@ LLVM_CONFIG=llvm-config-21 RUSTFLAGS="-C target-feature=+crt-static" \
   --bin xdl --example engine_reuse
 release=target/static-orc/x86_64-unknown-linux-gnu/release
 taskset -c 10,12 python3 -m experiments.stage143perf "$old" \
-  --run "$release/xdl" "$release/examples/engine_reuse" target/replay.csv
+  --run "$prior" "$release/xdl" "$release/examples/engine_reuse" target/replay.csv
 ```
 
-只传旧程序时先复现宽值拒绝并核对全部旧解释器结果和窄路径。传入 `--run` 后再用两个逻辑核各做一个串行窗口。上例的核编号可按本机调整。每轮的两个旧版请求由同一份旧程序分别启动新进程，三个程序位置循环轮换。窄路径同时比较前后版本的解释器。
+只传旧程序时先复现宽值拒绝并核对全部旧解释器结果和窄路径。传入 `--run` 后再用两个逻辑核各做一个串行窗口。上例的核编号可按本机调整。每轮的两个旧版请求由同一份旧程序分别启动新进程，三个程序位置循环轮换。窄路径同时比较前后版本的解释器和探针，两个引擎都检查核对过的输出。旧版探针没有目标体积字段，该列留空。
 
 CSV 中时间均为 ns。新进程 `cli` 含启动到退出，`first` 和 `hot` 从发送常驻请求开始到收齐完整响应，首次含剩余启动开销。热请求使用同一编译计划，从初态重放同一向量文件。对应的 `*_cpu` 为子进程 CPU 时间，`hot_wait` 为调度等待。常驻峰值 `peak_kib` 在两次请求后读进程的 VmHWM。
 
