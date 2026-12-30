@@ -1,0 +1,416 @@
+{
+  "lookup": {
+    "plain": {
+      "2": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 456,
+          "full": 682,
+          "accepted": 236,
+          "replied": 232,
+          "delivered": 227,
+          "cancelled": 9,
+          "reset_busy": 4
+        },
+        "memory_bits": 40,
+        "costs": {
+          "sv": {
+            "cells": 167,
+            "flops": 76
+          },
+          "v": {
+            "cells": 167,
+            "flops": 76
+          },
+          "rtlil": {
+            "cells": 167,
+            "flops": 76
+          },
+          "gates": {
+            "cells": 167,
+            "flops": 76
+          }
+        }
+      },
+      "4": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 465,
+          "full": 328,
+          "accepted": 456,
+          "replied": 446,
+          "delivered": 439,
+          "cancelled": 17,
+          "reset_busy": 4
+        },
+        "memory_bits": 80,
+        "costs": {
+          "sv": {
+            "cells": 295,
+            "flops": 132
+          },
+          "v": {
+            "cells": 295,
+            "flops": 132
+          },
+          "rtlil": {
+            "cells": 295,
+            "flops": 132
+          },
+          "gates": {
+            "cells": 297,
+            "flops": 132
+          }
+        }
+      },
+      "8": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 645,
+          "full": 247,
+          "accepted": 564,
+          "replied": 544,
+          "delivered": 524,
+          "cancelled": 40,
+          "reset_busy": 4
+        },
+        "memory_bits": 160,
+        "costs": {
+          "sv": {
+            "cells": 519,
+            "flops": 228
+          },
+          "v": {
+            "cells": 519,
+            "flops": 228
+          },
+          "rtlil": {
+            "cells": 519,
+            "flops": 228
+          },
+          "gates": {
+            "cells": 519,
+            "flops": 228
+          }
+        }
+      }
+    },
+    "typed": {
+      "2": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 456,
+          "full": 682,
+          "accepted": 236,
+          "replied": 232,
+          "delivered": 227,
+          "cancelled": 9,
+          "reset_busy": 4
+        },
+        "memory_bits": 40,
+        "costs": {
+          "sv": {
+            "cells": 167,
+            "flops": 76
+          },
+          "v": {
+            "cells": 167,
+            "flops": 76
+          },
+          "rtlil": {
+            "cells": 167,
+            "flops": 76
+          },
+          "gates": {
+            "cells": 167,
+            "flops": 76
+          }
+        }
+      },
+      "4": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 465,
+          "full": 328,
+          "accepted": 456,
+          "replied": 446,
+          "delivered": 439,
+          "cancelled": 17,
+          "reset_busy": 4
+        },
+        "memory_bits": 80,
+        "costs": {
+          "sv": {
+            "cells": 295,
+            "flops": 132
+          },
+          "v": {
+            "cells": 295,
+            "flops": 132
+          },
+          "rtlil": {
+            "cells": 295,
+            "flops": 132
+          },
+          "gates": {
+            "cells": 297,
+            "flops": 132
+          }
+        }
+      },
+      "8": {
+        "events": 3200,
+        "stats": {
+          "both": 944,
+          "home_stopped": 387,
+          "remote_stopped": 358,
+          "blocked": 645,
+          "full": 247,
+          "accepted": 564,
+          "replied": 544,
+          "delivered": 524,
+          "cancelled": 40,
+          "reset_busy": 4
+        },
+        "memory_bits": 160,
+        "costs": {
+          "sv": {
+            "cells": 519,
+            "flops": 228
+          },
+          "v": {
+            "cells": 519,
+            "flops": 228
+          },
+          "rtlil": {
+            "cells": 519,
+            "flops": 228
+          },
+          "gates": {
+            "cells": 519,
+            "flops": 228
+          }
+        }
+      }
+    }
+  },
+  "notify": {
+    "plain": {
+      "2": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 421,
+          "full": 584,
+          "accepted": 175,
+          "delivered": 168,
+          "cancelled": 7,
+          "reset_busy": 4
+        },
+        "memory_bits": 22,
+        "costs": {
+          "sv": {
+            "cells": 92,
+            "flops": 44
+          },
+          "v": {
+            "cells": 92,
+            "flops": 44
+          },
+          "rtlil": {
+            "cells": 92,
+            "flops": 44
+          },
+          "gates": {
+            "cells": 92,
+            "flops": 44
+          }
+        }
+      },
+      "4": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 427,
+          "full": 335,
+          "accepted": 342,
+          "delivered": 329,
+          "cancelled": 13,
+          "reset_busy": 4
+        },
+        "memory_bits": 44,
+        "costs": {
+          "sv": {
+            "cells": 160,
+            "flops": 74
+          },
+          "v": {
+            "cells": 160,
+            "flops": 74
+          },
+          "rtlil": {
+            "cells": 160,
+            "flops": 74
+          },
+          "gates": {
+            "cells": 161,
+            "flops": 74
+          }
+        }
+      },
+      "8": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 521,
+          "full": 223,
+          "accepted": 426,
+          "delivered": 398,
+          "cancelled": 28,
+          "reset_busy": 4
+        },
+        "memory_bits": 88,
+        "costs": {
+          "sv": {
+            "cells": 280,
+            "flops": 126
+          },
+          "v": {
+            "cells": 280,
+            "flops": 126
+          },
+          "rtlil": {
+            "cells": 280,
+            "flops": 126
+          },
+          "gates": {
+            "cells": 280,
+            "flops": 126
+          }
+        }
+      }
+    },
+    "typed": {
+      "2": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 421,
+          "full": 584,
+          "accepted": 175,
+          "delivered": 168,
+          "cancelled": 7,
+          "reset_busy": 4
+        },
+        "memory_bits": 22,
+        "costs": {
+          "sv": {
+            "cells": 92,
+            "flops": 44
+          },
+          "v": {
+            "cells": 92,
+            "flops": 44
+          },
+          "rtlil": {
+            "cells": 92,
+            "flops": 44
+          },
+          "gates": {
+            "cells": 92,
+            "flops": 44
+          }
+        }
+      },
+      "4": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 427,
+          "full": 335,
+          "accepted": 342,
+          "delivered": 329,
+          "cancelled": 13,
+          "reset_busy": 4
+        },
+        "memory_bits": 44,
+        "costs": {
+          "sv": {
+            "cells": 160,
+            "flops": 74
+          },
+          "v": {
+            "cells": 160,
+            "flops": 74
+          },
+          "rtlil": {
+            "cells": 160,
+            "flops": 74
+          },
+          "gates": {
+            "cells": 161,
+            "flops": 74
+          }
+        }
+      },
+      "8": {
+        "events": 2498,
+        "stats": {
+          "both": 733,
+          "home_stopped": 300,
+          "remote_stopped": 289,
+          "blocked": 521,
+          "full": 223,
+          "accepted": 426,
+          "delivered": 398,
+          "cancelled": 28,
+          "reset_busy": 4
+        },
+        "memory_bits": 88,
+        "costs": {
+          "sv": {
+            "cells": 280,
+            "flops": 126
+          },
+          "v": {
+            "cells": 280,
+            "flops": 126
+          },
+          "rtlil": {
+            "cells": 280,
+            "flops": 126
+          },
+          "gates": {
+            "cells": 280,
+            "flops": 126
+          }
+        }
+      }
+    }
+  }
+}
