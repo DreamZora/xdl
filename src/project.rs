@@ -52,6 +52,9 @@ fn locate(mut e: Error, file: &str) -> Error {
 
 #[derive(Debug, Default)]
 pub struct Project {
+    // Fixed for the lifetime of a project: optimized and source wiring
+    // snapshots must never share the incremental cache.
+    source_bindings: bool,
     previous: Option<Build>,
     // Only the project owns the bounded cross-edit cache. No old Build
     // snapshot can keep it alive after a successful replacement.
@@ -444,6 +447,15 @@ struct SourceSnapshot<'a> {
 }
 
 impl Project {
+    /// Inspect exact, typed source driver expressions before coalescing
+    /// independent updates. Wiring contracts may name any hop in the chain.
+    pub fn for_wiring() -> Self {
+        Self {
+            source_bindings: true,
+            ..Self::default()
+        }
+    }
+
     /// Each call provides a complete set of files, indexed by source path.
     pub fn build(
         &mut self,
@@ -651,6 +663,7 @@ impl Project {
         }
         let clean = old.map(|b| next.unchanged(b)).unwrap_or_default();
         let mut walk = Walk {
+            source_bindings: self.source_bindings,
             #[cfg(feature = "named-data")]
             words: sources.words,
             programs: Default::default(),
@@ -756,6 +769,7 @@ struct Frame {
 }
 
 struct Walk<'a> {
+    source_bindings: bool,
     #[cfg(feature = "named-data")]
     words: Option<&'a BTreeMap<String, crate::ir::Type>>,
     programs: constant::Programs,
@@ -1089,7 +1103,7 @@ impl Walk<'_> {
             constants,
             eval_cost,
             verification,
-        } = builder.finish(m, &frame.path, &children)?;
+        } = builder.finish(m, &frame.path, &children, self.source_bindings)?;
         #[cfg(feature = "named-data")]
         let (design, port_templates) = {
             let mut design = design;

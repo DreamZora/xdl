@@ -55,7 +55,7 @@ pub fn build(
     let unverified = b.unverified;
     let Checked {
         design, constants, ..
-    } = b.finish(module, &module.name.text, &BTreeMap::new())?;
+    } = b.finish(module, &module.name.text, &BTreeMap::new(), false)?;
     Ok((design, constants, unverified))
 }
 
@@ -452,6 +452,7 @@ impl Builder {
         m: &Module,
         path: &str,
         children: &BTreeMap<String, (&str, &Design)>,
+        _source_bindings: bool,
     ) -> Result<Checked> {
         // Pure function templates have their own local node indices.
         #[cfg(all(feature = "named-data", feature = "static-generate"))]
@@ -462,7 +463,11 @@ impl Builder {
             .map_err(|e| self.context(e).in_instance(path, &self.design.parameters))?;
         Ok(Checked {
             #[cfg(all(feature = "named-data", feature = "static-generate"))]
-            views: self.combine_updates(),
+            views: if _source_bindings {
+                Views::default()
+            } else {
+                self.combine_updates()
+            },
             design: self.design,
             constants: self.constants,
             eval_cost: self.meter.cost(),

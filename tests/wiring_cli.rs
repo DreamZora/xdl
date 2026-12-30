@@ -166,3 +166,27 @@ fn typed_links_reject_swapped_payload_and_reverse_status_then_recover() {
     files.write("route.xdl", source);
     assert_eq!(report(&args), good);
 }
+
+#[cfg(all(feature = "named-data", feature = "static-generate"))]
+#[test]
+fn source_contracts_see_the_last_update_and_its_original_predecessor() {
+    let files = Inputs::new("array");
+    let spec = r#"{"top":"Trial","checks":{
+        "Trial.row[1]":["bind",32,["cat",["slice",31,8,"row[0]"],"lane[0]"]],
+        "Trial.row[4]":["bind",32,["cat","lane[3]",["slice",23,0,"row[3]"]]]
+    }}"#;
+    let contract = files.write("updates.json", spec);
+    let args = [
+        "wiring",
+        "check",
+        &contract,
+        "experiments/stage144/Trial.xdl",
+        "-P",
+        "N=4",
+    ];
+    let good = report(&args);
+    assert_eq!(good["checked"].as_object().unwrap().len(), 2);
+    files.write("updates.json", &spec.replace("row[3]", "row[2]"));
+    let err = run(&args, 1);
+    assert!(err.contains("row[2]") && err.contains("row[3]"), "{err}");
+}
