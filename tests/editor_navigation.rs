@@ -297,3 +297,23 @@ fn preview_rejects_capture_and_unchecked_arguments() {
     );
     client.shutdown();
 }
+
+#[cfg(feature = "named-data")]
+#[test]
+fn unpack_and_zero_are_references_to_the_declared_record() {
+    let text = "module top(in raw:uint[4],in blank:bit,out q:Item){
+struct Item { zero:bit,value:uint[3] }
+drive q=blank ? Item.zero : unpack(Item,raw)
+}";
+    let sources = Sources::new("record-value", &[]);
+    let mut client = Client::start(&[]);
+    let uri = sources.open(&mut client, "top.xdl", text, 1);
+    let at = |marker| site(&uri, text, marker, "Item");
+    expect(&mut client, at("unpack(Item"), at("struct Item"), 4);
+    let edit = rename(&mut client, at("Item.zero"), "Item", "Packet");
+    let updates = edit["result"]["documentChanges"][0]["edits"]
+        .as_array()
+        .unwrap();
+    assert_eq!(updates.len(), 4);
+    client.shutdown();
+}
