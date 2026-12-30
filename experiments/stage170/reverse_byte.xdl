@@ -1,0 +1,11 @@
+module reverse_byte(in clk: clock, in rst: bit, in word: uint[8], out result: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[8] = 0
+        let p0 = cat(bit_at(word, 0), bit_at(word, 1))
+        let p1 = cat(bit_at(word, 2), bit_at(word, 3))
+        let p2 = cat(bit_at(word, 4), bit_at(word, 5))
+        let p3 = cat(bit_at(word, 6), bit_at(word, 7))
+        next saved = cat(cat(p0, p1), cat(p2, p3))
+        drive result = saved
+    }
+}

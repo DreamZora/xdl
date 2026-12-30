@@ -1,0 +1,10 @@
+module relay(in clk: clock, in rst: bit, in code: uint[8], out echo: uint[8]) {
+    sync rising(clk) reset high(rst) {
+        inst first = reverse_byte(clk = clk, rst = rst, word = code)
+        inst second = reverse_byte(clk = clk, rst = rst, word = first.result)
+        drive echo = second.result
+    }
+    verify rising(clk) before reset high(rst) {
+        assert round_trip: echo == past(code, 2)
+    }
+}

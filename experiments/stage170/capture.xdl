@@ -1,0 +1,22 @@
+// The pin contract is specific to a 3-sample history with its flag in bit 0.
+module capture(
+    in clk: clock, in rst: bit, in flush: bit, in en: bit,
+    in valid: bit, in data: uint[13], out frame: uint[14]
+) {
+    sync rising(clk) reset high(rst) {
+        inst trail = Trial[W = 13, EXTRA = 2, TAG_MSB = false](
+            clk = clk, rst = rst, flush = flush, en = en, valid = valid, data = data
+        )
+        drive frame = trail.frame
+    }
+    verify rising(clk) before reset high(rst) {
+        assert low_tag: frame == 1 when past(valid, 3) & (past(data, 3) == 0) &
+            past(en, 3) & past(en, 2) & past(en, 1) &
+            !past(flush, 3) & !past(flush, 2) & !past(flush, 1)
+        assert cleared: frame == 0 when past(flush, 1)
+        assert held: stable(frame) when !past(en, 1) & !past(flush, 1)
+    }
+    verify rising(clk) after reset high(rst) {
+        assert direct: frame == trail.frame
+    }
+}
