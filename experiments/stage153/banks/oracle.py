@@ -26,7 +26,11 @@ def stream(n, d, span):
         yield dict(rst=0, take=0, load=0, lane=i % n, addr=0, weight=0, sample=0)
 
 
-def rows(n, d, span):
+def output(k, name):
+    return f"correlator.tap$gen${k}.compute.{name}"
+
+
+def rows(n, d, span, *, instrumented=False):
     coeff = [[None] * d for _ in range(n)]
     history = []
     sums = [0] * n
@@ -34,7 +38,12 @@ def rows(n, d, span):
     valid = set()
 
     def visible(lane):
-        return dict(total=sums[lane] if lane < n else 0, valid=int(lane in valid))
+        outputs = dict(total=sums[lane] if lane < n else 0, valid=int(lane in valid))
+        if instrumented:
+            for k in range(n):
+                outputs[output(k, "total")] = sums[k]
+                outputs[output(k, "valid")] = int(k in valid)
+        return outputs
 
     for i, pins in enumerate(stream(n, d, span)):
         lane = pins["lane"]
