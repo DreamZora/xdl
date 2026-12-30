@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {"name": "right", "sim": "public.jsonl", "outputs": ["yr"]},
+    {"name": "peers", "sim": "public.jsonl", "outputs": ["yl", "yd"]}
+  ],
+  "limits": {"register_bits": 17},
+  "wiring": "wiring.json"
+}

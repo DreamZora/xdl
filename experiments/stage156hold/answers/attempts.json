@@ -1,0 +1,138 @@
+{
+  "hub": {
+    "plain": {
+      "common_bytes": 4693,
+      "attempts": [
+        {
+          "draft": "1",
+          "saved_ns": 8197071085,
+          "measured_wait_ns": 22457054,
+          "elapsed_ns": 8219528139,
+          "exit": 0
+        }
+      ],
+      "checks_ns": 22457054
+    },
+    "review": {
+      "common_bytes": 4693,
+      "attempts": [
+        {
+          "draft": "1",
+          "saved_ns": 14322682672,
+          "measured_wait_ns": 1442489048,
+          "elapsed_ns": 15765171720,
+          "exit": 0
+        }
+      ],
+      "checks_ns": 1442489048,
+      "context_bytes": 656,
+      "context_lines": 14,
+      "report_bytes": 5042,
+      "context_compact_bytes": 4728
+    }
+  },
+  "press": {
+    "plain": {
+      "common_bytes": 3471,
+      "attempts": [
+        {
+          "draft": "1",
+          "saved_ns": 10924334351,
+          "measured_wait_ns": 23882089,
+          "elapsed_ns": 10948216440,
+          "exit": 1,
+          "diagnostic": "1/press_lane.xdl:1:38: E_SYNTAX: expected pos, got nat at press.left (1/press.xdl:8:14) (end column 41)"
+        },
+        {
+          "draft": "2",
+          "saved_ns": 18907758461,
+          "measured_wait_ns": 6098826,
+          "elapsed_ns": 18913857287,
+          "exit": 1,
+          "diagnostic": "2/press_lane.xdl:7:9: E_SYNTAX: expected }, got if. Move if before next at 6:9 at press.left (2/press.xdl:8:14) (end column 11)"
+        },
+        {
+          "draft": "3",
+          "saved_ns": 26219965358,
+          "measured_wait_ns": 10907049,
+          "elapsed_ns": 26230872407,
+          "exit": 0
+        }
+      ],
+      "checks_ns": 40887964
+    },
+    "review": {
+      "common_bytes": 3471,
+      "attempts": [
+        {
+          "draft": "1",
+          "saved_ns": 16097196320,
+          "measured_wait_ns": 1366546098,
+          "elapsed_ns": 17463742418,
+          "exit": 2,
+          "diagnostic": {
+            "code": "E_SYNTAX",
+            "event": null,
+            "instance": "press.left",
+            "message": "expected pos, got nat at press.left (press.xdl:8:14)",
+            "params": {
+              "W": 4
+            },
+            "primary": {
+              "column": 38,
+              "end_column": 41,
+              "file": "press_lane.xdl",
+              "line": 1
+            },
+            "secondary": {
+              "column": 14,
+              "end_column": 18,
+              "file": "press.xdl",
+              "line": 8
+            }
+          }
+        },
+        {
+          "draft": "2",
+          "saved_ns": 32319848100,
+          "measured_wait_ns": 1322632897,
+          "elapsed_ns": 33642480997,
+          "exit": 2,
+          "diagnostic": {
+            "code": "E_SYNTAX",
+            "event": null,
+            "instance": "press.left",
+            "message": "expected }, got if. Move if before next at 6:9 at press.left (press.xdl:8:14)",
+            "params": {
+              "W": 4
+            },
+            "primary": {
+              "column": 9,
+              "end_column": 11,
+              "file": "press_lane.xdl",
+              "line": 7
+            },
+            "secondary": {
+              "column": 14,
+              "end_column": 18,
+              "file": "press.xdl",
+              "line": 8
+            }
+          }
+        },
+        {
+          "draft": "3",
+          "saved_ns": 44473799578,
+          "measured_wait_ns": 1805564921,
+          "elapsed_ns": 46279364499,
+          "exit": 0
+        }
+      ],
+      "checks_ns": 4494743916,
+      "context_bytes": 509,
+      "context_lines": 10,
+      "report_bytes": 4228,
+      "context_compact_bytes": 3923
+    }
+  }
+}

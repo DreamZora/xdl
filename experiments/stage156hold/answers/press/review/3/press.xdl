@@ -1,0 +1,15 @@
+module press[W: pos = 4](
+    in clk: clock, in rst: bit, in clear: bit,
+    in el: bit, in er: bit, in ed: bit,
+    in dl: uint[W], in dr: uint[W], in dd: uint[W + 1],
+    out yl: uint[W], out yr: uint[W], out yd: uint[W + 1]
+) {
+    sync rising(clk) reset high(rst) {
+        inst left = press_lane[W = W](clk = clk, rst = rst, flush = 0, en = el, d = dl)
+        inst right = press_lane[W = W, STAGES = 2](clk = clk, rst = rst, flush = clear, en = er, d = dr)
+        inst detector = press_lane[W = W + 1](clk = clk, rst = rst, flush = 0, en = ed, d = dd)
+        drive yl = left.q
+        drive yr = right.q
+        drive yd = detector.q
+    }
+}

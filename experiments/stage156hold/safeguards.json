@@ -1,0 +1,351 @@
+{
+  "hub": {
+    "stale": "E_STALE",
+    "swapped": {
+      "selection": {
+        "deferred": [
+          "bypass"
+        ],
+        "scope": "focused",
+        "selected": [
+          "bus",
+          "decoded"
+        ]
+      },
+      "first": {},
+      "wiring": "failed",
+      "violations": []
+    },
+    "swapped_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {},
+      "wiring": "failed",
+      "violations": []
+    },
+    "reserved_swap": [
+      2,
+      "wire_a",
+      2,
+      0
+    ],
+    "unlisted_flag": {
+      "selection": {
+        "deferred": [
+          "bypass"
+        ],
+        "scope": "focused",
+        "selected": [
+          "bus",
+          "decoded"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    },
+    "unlisted_flag_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    },
+    "reserved_flag": [
+      10,
+      "wire_b",
+      82,
+      83
+    ],
+    "extended_contract": "E_WIRING",
+    "one_sided": {
+      "selection": {
+        "deferred": [
+          "bypass"
+        ],
+        "scope": "focused",
+        "selected": [
+          "bus",
+          "decoded"
+        ]
+      },
+      "first": {
+        "bus": [
+          2,
+          "left",
+          2,
+          1
+        ],
+        "decoded": [
+          2,
+          "left",
+          2,
+          1
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "one_sided_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {
+        "bus": [
+          2,
+          "left",
+          2,
+          1
+        ],
+        "bypass": [
+          2,
+          "left",
+          2,
+          1
+        ],
+        "decoded": [
+          2,
+          "left",
+          2,
+          1
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "wrong_live": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {
+        "bus": [
+          1,
+          "live",
+          0,
+          1
+        ],
+        "bypass": [
+          1,
+          "live",
+          0,
+          1
+        ],
+        "decoded": [
+          1,
+          "live",
+          0,
+          1
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "wrong_live_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {
+        "bus": [
+          1,
+          "live",
+          0,
+          1
+        ],
+        "bypass": [
+          1,
+          "live",
+          0,
+          1
+        ],
+        "decoded": [
+          1,
+          "live",
+          0,
+          1
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "restored": {
+      "selection": {
+        "deferred": [
+          "bypass"
+        ],
+        "scope": "focused",
+        "selected": [
+          "bus",
+          "decoded"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    },
+    "restored_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "bus",
+          "decoded",
+          "bypass"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    }
+  },
+  "press": {
+    "stale": "E_STALE",
+    "oversize": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": [
+        {
+          "actual": 21,
+          "max": 17,
+          "metric": "register_bits"
+        }
+      ]
+    },
+    "oversize_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": [
+        {
+          "actual": 21,
+          "max": 17,
+          "metric": "register_bits"
+        }
+      ]
+    },
+    "wrong_enable": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {
+        "peers": [
+          3,
+          "yd",
+          4,
+          2
+        ],
+        "right": [
+          3,
+          "yd",
+          4,
+          2
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "wrong_enable_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {
+        "peers": [
+          3,
+          "yd",
+          4,
+          2
+        ],
+        "right": [
+          3,
+          "yd",
+          4,
+          2
+        ]
+      },
+      "wiring": "matched",
+      "violations": []
+    },
+    "restored": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    },
+    "restored_all": {
+      "selection": {
+        "deferred": [],
+        "scope": "full",
+        "selected": [
+          "right",
+          "peers"
+        ]
+      },
+      "first": {},
+      "wiring": "matched",
+      "violations": []
+    }
+  }
+}

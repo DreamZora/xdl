@@ -1,0 +1,6 @@
+{"inputs":{"rst":1,"clear":0,"el":0,"er":0,"ed":0,"dl":0,"dr":1,"dd":0},"expect":{"yl":0,"yr":0,"yd":0}}
+{"inputs":{"rst":0,"clear":0,"el":1,"er":1,"ed":1,"dl":1,"dr":2,"dd":2},"before":{"yl":0,"yr":0,"yd":0},"expect":{"yl":1,"yr":0,"yd":2}}
+{"inputs":{"rst":0,"clear":0,"el":1,"er":0,"ed":1,"dl":2,"dr":3,"dd":4},"before":{"yl":1,"yr":0,"yd":2},"expect":{"yl":2,"yr":0,"yd":4}}
+{"inputs":{"rst":0,"clear":0,"el":0,"er":1,"ed":1,"dl":3,"dr":4,"dd":6},"before":{"yl":2,"yr":0,"yd":4},"expect":{"yl":2,"yr":2,"yd":6}}
+{"inputs":{"rst":0,"clear":0,"el":0,"er":0,"ed":1,"dl":4,"dr":5,"dd":8},"before":{"yl":2,"yr":2,"yd":6},"expect":{"yl":2,"yr":2,"yd":8}}
+{"inputs":{"rst":0,"clear":0,"el":1,"er":1,"ed":0,"dl":5,"dr":6,"dd":10},"before":{"yl":2,"yr":2,"yd":8},"expect":{"yl":5,"yr":4,"yd":8}}

@@ -1,0 +1,3 @@
+module bypass[W: pos = 5](in a: uint[W], in b: uint[W], out now_data: uint[W]) {
+    drive now_data = a ^ b
+}

@@ -1,0 +1,8 @@
+{
+  "top": "press",
+  "checks": {
+    "press.left.d": ["input", 4, "dl"],
+    "press.right.d": ["input", 4, "dr"],
+    "press.detector.d": ["input", 5, "dd"]
+  }
+}

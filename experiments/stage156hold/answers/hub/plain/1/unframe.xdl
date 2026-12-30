@@ -1,0 +1,7 @@
+module unframe[W: pos = 5](
+    in raw: uint[W + 2], out data: uint[W], out mark: bit, out tail: bit
+) {
+    drive data = slice(raw, W, 1)
+    drive mark = bit_at(raw, W + 1)
+    drive tail = bit_at(raw, 0)
+}

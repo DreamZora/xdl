@@ -1,0 +1,9 @@
+{
+  "top": "hub",
+  "checks": {
+    "hub.tx_a.data": ["input", 5, "data_a"],
+    "hub.tx_b.data": ["input", 5, "data_b"],
+    "hub.rx_a.raw": ["input", 7, "tx_a.payload"],
+    "hub.rx_b.raw": ["input", 7, "tx_b.payload"]
+  }
+}

@@ -1,0 +1,9 @@
+module press_lane[W: pos = 4](
+    in clk: clock, in rst: bit, in flush: bit, in en: bit, in d: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg sample: uint[W] = 0
+        next sample = flush ? 0 : (en ? d : sample)
+        drive q = sample
+    }
+}

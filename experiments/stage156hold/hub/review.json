@@ -1,0 +1,9 @@
+{
+  "tests": [
+    {"name": "bus", "sim": "public.jsonl", "outputs": ["wire_a", "wire_b"]},
+    {"name": "decoded", "sim": "public.jsonl", "outputs": ["left", "right", "marks", "tails"]},
+    {"name": "bypass", "sim": "public.jsonl", "outputs": ["live"]}
+  ],
+  "limits": {"register_bits": 14},
+  "wiring": "wiring.json"
+}
