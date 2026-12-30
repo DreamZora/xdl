@@ -1,5 +1,6 @@
 //! Audit one mapped inventory and the selected synchronous pins of a routed design.
 mod contract;
+mod delivery;
 mod models;
 mod paths;
 
@@ -14,7 +15,10 @@ type Fields<T> = BTreeMap<String, T>;
 const USAGE: &str =
     "Usage: xdl coverage CONTRACT --netlist MAPPED.json --routed ROUTED.json --report REPORT.json
        [--model-root DIR] [--receipt RECEIPT.json] [--elaborate --iverilog PATH --yosys PATH]
-Check the xdl-coverage-v1 model inventory, routed pins and timing evidence.
+       xdl coverage CONTRACT_V2 --receipt TASK.json [--model-root DIR]
+       [--elaborate --iverilog PATH --yosys PATH]
+Check models, routed pins and timing evidence. V2 reads outputs next to the
+trusted extension task receipt; the package declares all artifact names.
 Only --elaborate runs Icarus and Yosys on trusted files; it does not simulate.
 Success requires a matching receipt, executable models and all selected timings met.";
 
@@ -65,10 +69,8 @@ fn assess(mut args: impl Iterator<Item = String>) -> Result<Value, String> {
             return Err(format!("duplicate {key}"));
         }
     }
-    for key in ["contract", "netlist", "routed", "report"] {
-        if !files.contains_key(key) {
-            return Err(format!("missing {key}\n{USAGE}"));
-        }
+    if !files.contains_key("contract") {
+        return Err(format!("missing contract\n{USAGE}"));
     }
     if elaborate && (!files.contains_key("iverilog") || !files.contains_key("yosys")) {
         return Err("--elaborate requires explicit --iverilog PATH and --yosys PATH".into());
@@ -101,29 +103,52 @@ fn decode<T: serde::de::DeserializeOwned>(label: &str, bytes: &[u8]) -> Result<T
 }
 
 fn inspect(files: &Fields<PathBuf>, elaborate: bool) -> Result<Value, String> {
-    let mut inputs = Fields::new();
-    let mut raw = BTreeMap::new();
-    for key in ["contract", "netlist", "routed", "report"] {
-        let data = read(&files[key])?;
-        inputs.insert(key.to_string(), digest(&data));
-        raw.insert(key, data);
-    }
+    let contract = read(&files["contract"])?;
+    let plan = contract::Contract::parse(&contract)?;
+    let mut inputs = Fields::from([("contract".to_string(), digest(&contract))]);
     let receipt = files.get("receipt");
-    if let Some(path) = receipt {
-        let recorded: Fields<String> = decode("receipt", &read(path)?)?;
-        if recorded != inputs {
-            return Err("receipt does not match artifacts".into());
+    let mut raw = BTreeMap::new();
+    if let Some(spec) = &plan.joint {
+        let path = receipt.ok_or("v2 requires --receipt TASK.json")?;
+        if ["netlist", "routed", "report"]
+            .iter()
+            .any(|k| files.contains_key(*k))
+        {
+            return Err("v2 requires the complete task; do not override its outputs".into());
+        }
+        raw = delivery::artifacts(path, spec, &mut inputs)?;
+    } else {
+        for key in ["netlist", "routed", "report"] {
+            let path = files
+                .get(key)
+                .ok_or_else(|| format!("missing {key}\n{USAGE}"))?;
+            let data = read(path)?;
+            inputs.insert(key.to_string(), digest(&data));
+            raw.insert(key, data);
+        }
+        if let Some(path) = receipt {
+            let recorded: Fields<String> = decode("receipt", &read(path)?)?;
+            if recorded != inputs {
+                return Err("receipt does not match artifacts".into());
+            }
         }
     }
-    let plan = contract::Contract::parse(&raw["contract"])?;
     let mapped: models::Netlist = decode("netlist", &raw["netlist"])?;
     let ports = mapped.check(&plan, false)?;
-    let timing = paths::timing(
-        &plan.timing,
-        ports,
-        decode("routed", &raw["routed"])?,
-        decode("report", &raw["report"])?,
-    )?;
+    let routed = decode("routed", &raw["routed"])?;
+    let report = decode("report", &raw["report"])?;
+    let mut timing = paths::timing(&plan.timing, ports, &routed, &report)?;
+    if let Some(spec) = &plan.joint {
+        let result = paths::assess(&plan, spec, ports, &routed, &report, &raw)?;
+        if timing["status"] == "met" {
+            timing["status"] = if result["missing"] == json!([]) {
+                result["secondary"]["status"].clone()
+            } else {
+                json!("incomplete")
+            };
+        }
+        timing["joint"] = result;
+    }
     let root = files.get("model-root").map_or_else(
         || files["contract"].parent().unwrap_or(Path::new(".")),
         PathBuf::as_path,

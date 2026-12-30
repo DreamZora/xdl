@@ -98,3 +98,7 @@ width = 16
 first = { A_0=0, A_1=1, A_2=2, A_3=3, A_4=4, A_5=5, A_6=6, A_7=7, B_0=0, B_1=0, B_2=2, B_3=2, B_4=4, B_5=4, B_6=6, B_7=6 }
 clocks = []
 parameters = {}
+inputs = [
+    { bus = "A", prefix = "A_", net = "pair", low = 8, count = 8 },
+    { bus = "B", prefix = "B_", net = "pair", low = 0, count = 8 },
+]

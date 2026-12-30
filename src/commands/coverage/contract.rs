@@ -10,6 +10,7 @@ pub(super) struct Contract {
     pub cells: Fields<usize>,
     pub model: Model,
     pub timing: Timing,
+    pub joint: Option<Joint>,
 }
 
 #[derive(Deserialize)]
@@ -20,7 +21,7 @@ pub(super) struct Model {
     pub files: Fields<String>,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Timing {
     pub settings: Fields<String>,
@@ -33,7 +34,7 @@ pub(super) struct Timing {
     pub capture: Capture,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Step {
     pub r#type: String,
@@ -41,7 +42,7 @@ pub(super) struct Step {
     pub input: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Capture {
     pub r#type: String,
@@ -67,7 +68,10 @@ impl Contract {
     pub fn parse(input: &[u8]) -> Result<Self, String> {
         let text = std::str::from_utf8(input).map_err(|e| e.to_string())?;
         let plan: Self = toml::from_str(text).map_err(|e| e.to_string())?;
-        if plan.format != "xdl-coverage-v1" {
+        if !matches!(
+            (plan.format.as_str(), &plan.joint),
+            ("xdl-coverage-v1", None) | ("xdl-coverage-v2", Some(_))
+        ) {
             return Err(format!("unsupported contract version {}", plan.format));
         }
         if !ident(&plan.top) {
@@ -139,6 +143,130 @@ impl Contract {
         {
             return Err("invalid settings or capture parameters".into());
         }
+        if let Some(joint) = &plan.joint {
+            joint.validate(t)?;
+        }
         Ok(plan)
     }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Joint {
+    pub task: String,
+    pub contract: String,
+    pub netlist: String,
+    pub mapping: String,
+    pub source: String,
+    pub routed: String,
+    pub report: String,
+    pub sdf: String,
+    pub origin: crate::commands::physical::source::Layout,
+    pub secondary: Secondary,
+    pub crossings: Vec<Crossing>,
+    pub blocks: Vec<Block>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Secondary {
+    pub clock: String,
+    pub port: String,
+    pub width: usize,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Crossing {
+    pub signal: String,
+    pub input: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Block {
+    pub operation: String,
+    pub r#type: String,
+    pub suffix: String,
+    pub output: String,
+    pub width: usize,
+    pub clocks: Vec<String>,
+    pub first: Fields<usize>,
+    pub parameters: Fields<String>,
+    #[serde(default)]
+    pub pins: Vec<PinGroup>,
+    #[serde(default)]
+    pub inputs: Vec<InputBus>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct PinGroup {
+    pub clock: String,
+    pub ports: Vec<String>,
+    #[serde(default)]
+    pub external: bool,
+}
+
+impl Joint {
+    pub fn validate(&self, primary: &Timing) -> Result<(), String> {
+        let s = &self.secondary;
+        if s.clock.is_empty()
+            || s.clock == primary.clock
+            || s.port.is_empty()
+            || s.port == primary.port
+            || s.width == 0
+        {
+            return Err("expected another clock and registered output".into());
+        }
+        let mut signals = BTreeSet::new();
+        if self.crossings.is_empty()
+            || self.crossings.iter().any(|c| {
+                !signals.insert(&c.signal)
+                    || !ident(&c.signal)
+                    || !primary.capture.data.contains(&c.input)
+            })
+        {
+            return Err("expected distinct synchronizers with capture inputs".into());
+        }
+        let mut ops = BTreeSet::new();
+        if self.blocks.is_empty() {
+            return Err("no hard blocks selected".into());
+        }
+        for b in &self.blocks {
+            let mut pins = BTreeSet::new();
+            if b.operation.is_empty()
+                || !ops.insert(&b.operation)
+                || b.r#type.is_empty()
+                || !names(&b.clocks)
+                || b.output.is_empty()
+                || b.width == 0
+                || b.first.is_empty()
+                || b.first
+                    .iter()
+                    .any(|(name, first)| name.is_empty() || *first >= b.width)
+                || b.pins.iter().any(|g| {
+                    !b.clocks.contains(&g.clock)
+                        || g.ports.is_empty()
+                        || g.ports.iter().any(|s| s.is_empty() || !pins.insert(s))
+                })
+            {
+                return Err(format!(
+                    "invalid or repeated hard block contract: {}",
+                    b.operation
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct InputBus {
+    pub bus: String,
+    pub prefix: String,
+    pub net: String,
+    pub low: usize,
+    pub count: usize,
 }
