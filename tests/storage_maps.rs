@@ -283,31 +283,42 @@ fn whole_word_read_new_is_a_clocked_transparent_port_after_memory_dff() {
     let yosys = PathBuf::from(env::var_os("XDL_YOSYS").unwrap())
         .canonicalize()
         .unwrap();
-    let dir = env::temp_dir().join(format!("xdl-whole-word-{}", std::process::id()));
-    fs::create_dir(&dir).unwrap();
-    let text = RAM
-        .replace("read_old", "read_new")
-        .replace("we, mask)", "we)")
-        .replace("D: pos = 5", "D: pos = 256");
-    fs::write(
-        dir.join("ram.il"),
-        unit(&text).rtl("rtlil", true, false).unwrap(),
-    )
-    .unwrap();
-    let result = Command::new(yosys)
-        .current_dir(&dir)
-        .args(["-qp", "read_rtlil ram.il; opt; memory_dff; opt_clean; memory_collect; check -assert; write_json"])
-        .output();
-    fs::remove_dir_all(&dir).unwrap();
-    let out = result.unwrap();
-    assert!(out.status.success(), "{out:?}");
-    let net: Value = serde_json::from_slice(&out.stdout).unwrap();
-    let ram = net["modules"]["Ram"]["cells"]
-        .as_object()
-        .unwrap()
-        .values()
-        .find(|v| v["type"] == "$mem_v2")
-        .unwrap();
-    assert_eq!(ram["parameters"]["RD_CLK_ENABLE"], "1");
-    assert_eq!(ram["parameters"]["RD_TRANSPARENCY_MASK"], "1");
+    for depth in [255, 256] {
+        let text = RAM
+            .replace("read_old", "read_new")
+            .replace("we, mask)", "we)")
+            .replace("D: pos = 5", &format!("D: pos = {depth}"))
+            .replace("W: pos = 8", "W: pos = 16");
+        let build = unit(&text);
+        for (target, reader) in [
+            ("v", "read_verilog"),
+            ("sv", "read_verilog -sv"),
+            ("rtlil", "read_rtlil"),
+        ] {
+            let dir = env::temp_dir().join(format!("xdl-whole-word-{}", std::process::id()));
+            fs::create_dir(&dir).unwrap();
+            fs::write(dir.join("ram"), build.rtl(target, true, false).unwrap()).unwrap();
+            let script = format!("{reader} ram; proc; opt; memory_dff; opt_clean; memory_collect; check -assert; write_json");
+            let result = Command::new(&yosys)
+                .current_dir(&dir)
+                .args(["-qp", &script])
+                .output();
+            fs::remove_dir_all(&dir).unwrap();
+            let out = result.unwrap();
+            assert!(out.status.success(), "{out:?}");
+            let net: Value = serde_json::from_slice(&out.stdout).unwrap();
+            let ram = net["modules"]["Ram"]["cells"]
+                .as_object()
+                .unwrap()
+                .values()
+                .find(|v| v["type"] == "$mem_v2")
+                .unwrap();
+            for flag in ["RD_CLK_ENABLE", "RD_TRANSPARENCY_MASK"] {
+                assert_eq!(
+                    ram["parameters"][flag], "1",
+                    "{target}, depth={depth}, {flag}"
+                );
+            }
+        }
+    }
 }
