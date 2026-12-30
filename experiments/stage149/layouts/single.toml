@@ -1,0 +1,8 @@
+module = "single_3"
+policy = "single"
+depth = 3
+read_width = 4
+write_width = 12
+mask_grain = 2
+readers = 1
+writers = 1
