@@ -11,3 +11,19 @@
 | 3 | 49 旧→新 | 45 新→旧 | 48 旧→新 |
 
 从首次读题前开始计时，15 分钟、首稿后最多两次公开修正。公开通过即收卷，原[独立计分器](../judge.py)通过单向通知验收每稿。记录首稿通过、预算内完成、修复轮数、首份独立正确稿的验收时刻与 `explain` 非零退出次数。失败和超时留在分母；时间差只列双方成功配对。重复作答不增加题目数。
+
+## 派题与复验
+
+在仓库根设置旧、新两个 `xdl` 解包程序路径 `old`、`new`。宿主用 Python 3.10+ 运行[相同的派题和计时协议](../README.md#盲测计时)，包括原程序的 `--compact --limit 64`、`--full` 和按需补读。两个计分进程各自独立，不向会话提供结果。
+
+```sh
+w=$(mktemp -d)
+python3 -B -m experiments.stage165.feedback create "$old" "$new" "$w/p"
+python3 -B -m experiments.stage165.judge "$old" "$w/p/a" & a=$!
+python3 -B -m experiments.stage165.judge "$new" "$w/p/b" & b=$!
+# 等两个计分器都输出 ready 后派发上表中的目录：a 为旧版，b 为新版。
+# 收齐 18 份后执行：
+for lane in a b; do printf 'finish\n' > "$w/p/$lane/notify"; done
+wait "$a" && wait "$b"
+python3 -B -m experiments.stage165.feedback collect "$w/p" "$w/answers"
+```
