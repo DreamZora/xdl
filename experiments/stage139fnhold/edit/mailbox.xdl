@@ -1,0 +1,45 @@
+module mailbox(
+    in clk: clock, in rst: bit, in stall: bit, in cancel: bit,
+    in prefer_b: bit, in a_ok: bit, in b_ok: bit,
+    in a: Packet, in b: Packet,
+    in a_delta: sint[5], in b_delta: sint[5],
+    in a_port: uint[5], in b_port: uint[5],
+    out head: Packet, out amount: sint[5], out port_id: uint[5], out valid: bit
+) {
+    struct Packet { id: uint[3], urgent: bit, tail: bit }
+
+    fn route_packet(pb: bit, va: bit, vb: bit, left: Packet, right: Packet) -> Packet {
+        return pb ? right : left
+    }
+    fn route_delta(pb: bit, va: bit, vb: bit, left: sint[5], right: sint[5]) -> sint[5] {
+        return pb ? right : left
+    }
+    fn route_port(pb: bit, va: bit, vb: bit, left: uint[5], right: uint[5]) -> uint[5] {
+        return pb ? right : left
+    }
+    fn capture_delta(hold: bit, take: bit, old_data: sint[5], new_data: sint[5]) -> sint[5] {
+        return take ? new_data : old_data
+    }
+    fn capture_port(hold: bit, take: bit, old_data: uint[5], new_data: uint[5]) -> uint[5] {
+        return take ? new_data : old_data
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg msg: Packet = Packet(id = 0, urgent = 0, tail = 0)
+        reg signed_q: sint[5] = 0
+        reg index_q: uint[5] = 0
+        reg full: bit = 0
+        let accept_any = !cancel & (a_ok | b_ok)
+        let word = route_packet(prefer_b, a_ok, b_ok, a, b)
+        let delta = route_delta(prefer_b, a_ok, b_ok, a_delta, b_delta)
+        let index = route_port(prefer_b, a_ok, b_ok, a_port, b_port)
+        next msg = (accept_any & !stall) ? word : msg
+        next signed_q = capture_delta(stall, accept_any, signed_q, delta)
+        next index_q = capture_port(stall, accept_any, index_q, index)
+        next full = cancel ? 0 : (stall ? full : accept_any)
+        drive head = msg
+        drive amount = signed_q
+        drive port_id = index_q
+        drive valid = full
+    }
+}
