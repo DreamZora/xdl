@@ -38,3 +38,9 @@ taskset -c 24 python3 -B -m experiments.stage139fnhold.measure "$xdl" >target/ed
 ```
 
 每轮先把补码从 4 位改为 65 位，再误接同宽记录、只撤销错接、最后恢复 4 位。用 `--session-v1`，从写文件前到宿主确认四拍独立预期或 `E_TYPE` 指向正确参数。新进程每次计入启动；常驻进程首请求另列，第 1～101 轮复用同一会话。取 `checked_ns` 升序第 51、96 项为 P50、P95；`peak_kib` 是读取响应后 Linux 的进程峰值 RSS，常驻进程会继承先前请求的高水位。
+
+若改宽的 P95 在两次采样中都升高，可单独检查常驻会话，加入第二个显式版作为波动对照。每个会话仍依次经历改宽、注错、撤销错接、恢复原宽，三个会话轮换六种先后次序各 17 次。仅记录 102 次改宽，P50 取第 51、52 项平均，P95 取第 97 项。用 Linux `/proc/PID/schedstat` 在每次测量外读取进程 CPU 时间和调度等待差量，两者与 `checked_ns` 的采样边界不同。
+
+```sh
+taskset -c 24 python3 -B -m experiments.stage139fnhold.tail "$xdl" >target/tail139fn.csv
+```
