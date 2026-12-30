@@ -1,0 +1,12 @@
+{
+  "top": "pair",
+  "links": {"pair":[["a","path.src"],["path.dst","x"],["b","y"]]},
+  "stream": {
+    "from": {"port":"a","clock":"clk","width":8},
+    "to": {"port":"x","clock":"clk","width":8},
+    "reset": "rst",
+    "mode": "sync",
+    "capacity": 3,
+    "latency": [3,3]
+  }
+}

@@ -3,6 +3,7 @@
 mod cells;
 mod compare;
 mod inventory;
+pub(crate) use inventory::inventory;
 mod synthesis;
 
 use crate::{commands::project, diff, read_source, DesignArgs};

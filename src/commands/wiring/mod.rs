@@ -1,6 +1,7 @@
 //! Check independent endpoint intent against one elaboration, not saved RTL.
 mod check;
 mod layout;
+mod stream;
 use crate::{DesignArgs, Files};
 pub(crate) use check::verify;
 pub(crate) use layout::{generate, identifier, layout, Field};
@@ -8,11 +9,15 @@ use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::process::ExitCode;
-use xdl::project::Project;
+use xdl::project::{Build, Project};
 
 const HELP: &str = "Usage: xdl wiring check CONTRACT.json TOP.xdl [OPTIONS]
        xdl wiring layout CONTRACT.json NAME
-check reports declared drivers, interface links and their source locations as JSON.
+       xdl wiring plan CONTRACT.json [--library-root DIR]
+       xdl wiring emit CONTRACT.json CHOICE [--library-root DIR]
+check reports drivers and links; stream adds clock, capacity and latency probes.
+plan compares stream adapters without changing the design.
+emit checks an explicit choice and writes its ordinary XDL source to stdout.
 layout writes an ordinary combinational XDL module to stdout.
 OPTIONS: [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
          [-P NAME=VALUE]... [--image NAME=FILE]...";
@@ -77,8 +82,20 @@ fn layouts(spec: &Value, path: &str) -> Result<Layouts, String> {
 pub(crate) fn exports(
     top: &str,
     overlay: Option<&str>,
-    mut design: DesignArgs,
+    design: DesignArgs,
 ) -> Result<(Value, Value, Vec<String>), String> {
+    let snapshot = snapshot(top, overlay, design)?;
+    Ok((snapshot.ir, snapshot.mapping, snapshot.notices))
+}
+
+struct Snapshot {
+    build: Build,
+    ir: Value,
+    mapping: Value,
+    notices: Vec<String>,
+}
+
+fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<Snapshot, String> {
     design.libs.sort();
     let files = Files {
         top: top.into(),
@@ -113,11 +130,12 @@ pub(crate) fn exports(
             return Err(format!("sources: {path} changed while compiling"));
         }
     }
-    Ok((
+    Ok(Snapshot {
+        notices: build.notices().iter().map(ToString::to_string).collect(),
         ir,
         mapping,
-        build.notices().iter().map(ToString::to_string).collect(),
-    ))
+        build,
+    })
 }
 
 pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
@@ -130,7 +148,11 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 println!("{HELP}");
                 return Ok(ExitCode::SUCCESS);
             }
-            "--lib" | "--library" | "--library-root" | "--image" | "-P" if action == "check" => {
+            "--lib" | "--library" | "--library-root" | "--image" | "-P"
+                if action == "check"
+                    || (matches!(action.as_str(), "emit" | "plan")
+                        && matches!(arg.as_str(), "--library" | "--library-root")) =>
+            {
                 design.option(&arg, || {
                     args.next()
                         .ok_or_else(|| format!("missing argument after {arg}"))
@@ -144,27 +166,37 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
-    let [contract, name] = positional.as_slice() else {
-        return Err(HELP.into());
+    let (contract, name) = match (action.as_str(), positional.as_slice()) {
+        ("plan", [contract]) => (contract, None),
+        ("emit" | "layout" | "check", [contract, name]) => (contract, Some(name.as_str())),
+        _ => return Err(HELP.into()),
     };
     let produce = || -> Result<ExitCode, String> {
         let text = std::fs::read_to_string(contract).map_err(|e| e.to_string())?;
-        let spec = xdl::strict_json(&text).map_err(|e| e.to_string())?;
+        let mut spec = xdl::strict_json(&text).map_err(|e| e.to_string())?;
         let mut notices = Vec::new();
-        let result = match action.as_str() {
-            "layout" => {
+        let result = match (action.as_str(), name) {
+            ("layout", Some(name)) => {
                 let groups = layouts(&spec, contract)?;
                 let fields = groups
                     .get(name)
                     .ok_or_else(|| format!("layouts: unknown layout {name}"))?;
                 Value::String(generate(name, fields, None)?)
             }
-            "check" => {
-                let (ir, mapping, advisories) = exports(name, None, design)?;
-                notices = advisories;
-                let mut report = verify(&spec, contract, &ir, &mapping)?;
+            ("check", Some(name)) => {
+                let snapshot = snapshot(name, None, design)?;
+                let mut report = match spec.as_object_mut().and_then(|s| s.remove("stream")) {
+                    Some(value) => stream::check(&spec, value, contract, &snapshot)?,
+                    None => verify(&spec, contract, &snapshot.ir, &snapshot.mapping)?,
+                };
+                notices = snapshot.notices;
                 report["contract"] = Value::from(contract.clone());
                 report
+            }
+            ("plan" | "emit", choice) => {
+                let (out, advisories) = stream::plan(spec, choice, design)?;
+                notices = advisories;
+                out
             }
             _ => return Err(HELP.into()),
         };

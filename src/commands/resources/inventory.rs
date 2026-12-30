@@ -240,7 +240,7 @@ fn inspect(
     Ok((counts, definition))
 }
 
-pub(super) fn inventory(build: &Build, map: &Value, ir: &Value) -> Result<Value, String> {
+pub(crate) fn inventory(build: &Build, map: &Value, ir: &Value) -> Result<Value, String> {
     if map["top"] != build.top
         || ir["top"] != build.top
         || map["definitions"].as_object().map(Map::len) != Some(build.definitions.len())

@@ -1,0 +1,11 @@
+{
+  "top": "relay",
+  "stream": {
+    "from": {"port":"src","clock":"clk_src","width":8},
+    "to": {"port":"dst","clock":"clk_dst","width":8},
+    "reset": "rst",
+    "mode": "async_sync",
+    "capacity": 4,
+    "latency": [1,4]
+  }
+}
