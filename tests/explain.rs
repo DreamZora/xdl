@@ -30,6 +30,7 @@ fn index_and_circuits_follow_the_build() {
         ("cat", true),
         ("bit_at", true),
         ("ram", true),
+        ("sar", cfg!(feature = "word-ops")),
         ("parameters", true),
         ("if", cfg!(feature = "static-generate")),
         (
@@ -81,11 +82,12 @@ fn reversing_the_suggested_repairs_reproduces_each_diagnostic() {
 fn search_terms_route_to_enabled_examples_not_new_builtins() {
     let index = query(&[], true);
     for (name, terms) in [
-        ("syntax", &["arithmetic"][..]),
+        ("syntax", &["arithmetic", "+&"][..]),
         ("parameters", &["where"]),
         ("if", &["generate"]),
         ("array_collect", &["array", "arrays"]),
-        ("unpack", &["pack"]),
+        ("unpack", &["pack", "struct"]),
+        ("sar", &["invert", "repeat"]),
         ("cat", &["concat"]),
         ("bit_at", &["bit", "bits", "slice"]),
         ("ram", &["memory", "storage", "read_old"]),
@@ -162,4 +164,46 @@ fn reserved_name_diagnostics_point_to_a_working_repair() {
     xdl::compile("fixed.xdl", &draft, &Default::default()).unwrap();
     let example = query(&["E_NAME"], true);
     assert!(example.contains(&draft));
+}
+
+#[test]
+fn explain_bit_not_and_word_inversion_without_typing_an_unavailable_call() {
+    let source = "module turn(in x:uint[4], out y:uint[4]) { drive y = x ^ 15 }";
+    xdl::compile("turn.xdl", source, &Default::default()).unwrap();
+    for (op, code) in [("~", "E_SYNTAX"), ("!", "E_TYPE")] {
+        let draft = source.replace("x ^ 15", &format!("{op}x"));
+        let e = xdl::compile("turn.xdl", &draft, &Default::default()).unwrap_err();
+        assert_eq!(e.code, code);
+        assert_eq!(&draft[e.at.column - 1..e.at.end_column - 1], op);
+        assert!(e.message.contains("word ^ mask"), "{e:?}");
+        assert_eq!(
+            e.message.contains("xdl explain invert"),
+            cfg!(feature = "word-ops")
+        );
+    }
+    let flag = "module turn(in x:bit, out y:bit) { drive y = !x }";
+    xdl::compile("bit.xdl", flag, &Default::default()).unwrap();
+}
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn combinational_bindings_cannot_sit_beside_a_clocked_body() {
+    let decl = "module turn[ON:bool=true](in clk:clock,in rst:bit,in d:bit,out q:bit) {";
+    let choose = "if ON { let v=d } else { let v=!d }";
+    let block = "sync rising(clk) reset high(rst) { drive q=v }";
+    for (body, token) in [
+        (format!("{choose} {block}"), "sync"),
+        (format!("{block} {choose}"), "if"),
+    ] {
+        let draft = format!("{decl} {body} }}");
+        let e = xdl::compile("turn.xdl", &draft, &Default::default()).unwrap_err();
+        assert_eq!(e.code, "E_SYNTAX");
+        assert_eq!(&draft[e.at.column - 1..e.at.end_column - 1], token);
+        assert!(e.message.contains("inside sync"), "{e:?}");
+    }
+    let fixed = format!(
+        "{decl} {} }}",
+        block.replace("drive q=v", &format!("{choose} drive q=v"))
+    );
+    xdl::compile("turn.xdl", &fixed, &Default::default()).unwrap();
 }
