@@ -1,5 +1,6 @@
 """Independent point-by-point checks of the admission board and display edits."""
 import argparse
+from difflib import SequenceMatcher
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -36,7 +37,12 @@ def mismatch(name, answer, trace):
 def require_faults(work, exe, req, source, valid):
     filename = req["top"]
     report = {}
-    for name, (before, after, code) in FAULTS.items():
+    faults = dict(FAULTS)
+    # Additional diagnostic after opening the candidate: reject equal-width
+    # aliases directly at the collection site rather than the final erase.
+    if "array_collect(" in source:
+        faults["collect"] = ("bit_at(load, i) ? incoming[i] : prior[i]", "Shadow.zero", "E_TYPE")
+    for name, (before, after, code) in faults.items():
         text = edit(source, before, after)
         bad = dict(req, overlays={str(work / filename): text})
         start, fault, recovered = session(work, exe, [req, bad, req])
@@ -51,7 +57,10 @@ def require_faults(work, exe, req, source, valid):
             require("Ticket" in diag["message"] and "Shadow" in diag["message"], diag)
             at = diag["primary"]
             line = text.splitlines()[at["line"]-1]
-            equal(line[at["column"]-1:at["end_column"]-1], "zero", name)
+            token = "selected" if name == "collect" else "zero"
+            equal(line[at["column"]-1:at["end_column"]-1], token, name)
+            if name == "collect":
+                require("selected[0]" in diag["message"], name)
             require("artifacts" not in fault and not fault.get("trace"), name)
             report[name] = dict(code=code, at=at)
         else:
@@ -143,6 +152,40 @@ def check_program(args, source, top, counts, arm):
     return result
 
 
+def review(args, arm):
+    start = (HERE / "edit/panel.xdl").read_text()
+    folder = HERE / "answers" / arm
+    end = (folder / "first.xdl").read_text()
+    elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
+    require(0 < elapsed <= 900_000_000_000, (arm, elapsed))
+    required = "array_set(" if arm == "original" else "array_collect("
+    require(end.count(required) == 1, arm)
+    prefix = start.partition("        let image[0]")[0]
+    suffix = "        next shown" + start.partition("        next shown")[2]
+    require(end.startswith(prefix) and end.endswith(suffix), (arm, "edit outside scope"))
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        path = work / "panel.xdl"
+        path.write_text(start)
+        rows = panel(5, public=True)[2]
+        write_rows(work, rows, "public.jsonl")
+        req = dict(version=1, top=path.name, sim="public.jsonl", libs=[], emit=EMIT)
+        finished = dict(req, overlays={str(path): end})
+        base, good = session(work, args.compiler, [req, finished])
+        mismatch("starting", base, expected(rows))
+        require(good["ok"] and good["trace"] == expected(rows), good.get("diagnostic"))
+        path.write_text(end)
+        cold, = session(work, args.compiler, [req])
+        require(cold["artifacts"] == good["artifacts"] and cold["trace"] == good["trace"], arm)
+    added = removed = 0
+    for op, i, j, k, m in SequenceMatcher(None, start.splitlines(), end.splitlines()).get_opcodes():
+        if op != "equal":
+            added += m-k
+            removed += j-i
+    return dict(changes=dict(added=added, removed=removed), elapsed_ns=elapsed,
+                hidden=check_program(args, end, "panel", [1, 3, 8], arm))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
@@ -160,6 +203,15 @@ def main():
     for arm in (["original"] if args.baseline else ["original", "parallel"]):
         text = (HERE / arm / "board.xdl").read_text()
         reports[arm] = check_program(args, text, "board", [1, 5, 9, 17], arm)
+    if not args.baseline:
+        reports["edits"] = {arm: review(args, arm) for arm in ("original", "parallel")}
+        if not args.simulation_only:
+            for n in reports["original"]:
+                equal(reports["original"][n]["costs"], reports["parallel"][n]["costs"], n)
+            edits = reports["edits"]
+            for n in edits["original"]["hidden"]:
+                equal(edits["original"]["hidden"][n]["costs"],
+                      edits["parallel"]["hidden"][n]["costs"], n)
     print(json.dumps(reports, indent=2, sort_keys=True))
 
 

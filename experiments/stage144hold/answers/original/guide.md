@@ -1,0 +1,1 @@
+使用原来的显式 `array_set` 循环更新链。例：给定 `array Row[N]: uint[4]` 的数组 `prior`，`let cells[0] = prior`，在 `for j in N` 内用 `let cells[j + 1] = array_set(cells[j], j, prior[N - 1 - j])`，循环后 `let result = cells[N]`。每个展开绑定都要写下标，位置 0 在最低位。不得拆寄存器、手列元素或改接口。
