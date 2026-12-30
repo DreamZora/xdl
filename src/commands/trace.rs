@@ -79,7 +79,8 @@ struct Mismatch {
     inputs: Option<Value>,
 }
 
-fn mismatch(input: &str, events: bool) -> Result<Mismatch, String> {
+fn mismatch(input: &str, mode: Option<bool>) -> Result<Mismatch, String> {
+    let events = mode == Some(true);
     const ERR: &str = "expected a matching E_MISMATCH diagnostic or compact review difference";
     if let Ok(data) = serde_json::from_str::<Value>(input) {
         let diag = data.get("diagnostic").unwrap_or(&data);
@@ -95,10 +96,12 @@ fn mismatch(input: &str, events: bool) -> Result<Mismatch, String> {
         }
         return serde_json::from_value(first.clone()).map_err(|_| ERR.into());
     }
-    if events {
-        return Err(ERR.into());
-    }
-    let (_, tail) = input.split_once("E_MISMATCH: sample ").ok_or(ERR)?;
+    let prefix = if events {
+        "E_MISMATCH: event "
+    } else {
+        "E_MISMATCH: sample "
+    };
+    let (_, tail) = input.split_once(prefix).ok_or(ERR)?;
     let mut fields = tail.split_whitespace();
     let sample = fields.next().and_then(|n| n.parse().ok()).ok_or(ERR)?;
     let mut field = |prefix| {
@@ -107,12 +110,17 @@ fn mismatch(input: &str, events: bool) -> Result<Mismatch, String> {
             .and_then(|n| n.strip_prefix(prefix))
             .ok_or(ERR)
     };
-    let phase = field("phase=")?.to_owned();
+    let phase = if events {
+        "after".to_owned()
+    } else {
+        field("phase=")?.to_owned()
+    };
     let signal = field("signal=")?.to_owned();
     let expected = word(field("expected=")?)?;
     let actual = word(field("actual=")?)?;
-    field("inputs=")?;
-    if !expected.is_number() || !actual.is_number() {
+    let inputs = field("inputs=")?;
+    let valid = |v: &Value| v.is_number() || (events && v.is_null());
+    if !valid(&expected) || !valid(&actual) || expected == actual {
         return Err(ERR.into());
     }
     Ok(Mismatch {
@@ -121,7 +129,10 @@ fn mismatch(input: &str, events: bool) -> Result<Mismatch, String> {
         signal,
         expected,
         actual,
-        inputs: None,
+        inputs: mode
+            .map(|_| serde_json::from_str(inputs))
+            .transpose()
+            .map_err(|_| ERR)?,
     })
 }
 
@@ -247,7 +258,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         {
             return Err("--mismatch supplies the path, sample, phase, expected and actual".into());
         }
-        let m = mismatch(&read_source(&name)?, stimulus.as_ref().is_some_and(|s| s.0))?;
+        let m = mismatch(&read_source(&name)?, stimulus.as_ref().map(|s| s.0))?;
         inputs = m.inputs;
         path = Some(m.signal);
         sample = Some(m.sample);
