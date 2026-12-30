@@ -44,9 +44,19 @@ def vectors():
         yield pins, [op + index + operand, index, operand, *flags[op], history]
 
 
-def run(work, compiler, variant):
+def variants():
+    # Change just one rule between neighboring runs, keeping the datapath intact.
+    design = (HERE / "manual.xdl").read_text()
+    yield "manual", design
+    design = design.replace("Item(head = Header(op = Operation.idle, index = 0), value = 0)", "Item.zero")
+    yield "record_zero", design
+    design = design.replace("History(0)", "History.zero")
+    yield "array_zero", design
+    yield "decoder", (HERE / "decoder.xdl").read_text()
+
+
+def run(work, compiler, design):
     source = "decoder.xdl"
-    design = (HERE / f"{variant}.xdl").read_text()
     (work / source).write_text(design)
     rows = list(vectors())
     (work / "events.jsonl").write_text("".join(json.dumps(dict(inputs=p)) + "\n" for p, _ in rows))
@@ -83,7 +93,8 @@ if __name__ == "__main__":
     parser.add_argument("compiler", type=Path)
     compiler = parser.parse_args().compiler.resolve(strict=True)
     results = {}
-    for variant in ("manual", "decoder"):
+    for variant, design in variants():
         with TemporaryDirectory() as tmp:
-            results[variant] = run(Path(tmp), compiler, variant)
+            results[variant] = run(Path(tmp), compiler, design)
+        require(results[variant] == results["manual"], results)
     print(json.dumps(results))

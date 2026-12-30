@@ -93,7 +93,7 @@ def migrate(work, run, req, design, width, variant):
                              "fault: bit, value: sint[W], sensor: uint[2]")
     request = dict(req, sim="reordered.jsonl")
     name = "/project/telemetry.xdl"
-    if variant == "manual":
+    if variant != TOP:
         stale = dict(request, overlays={name: updated})
         rejected = json.loads(run("--session-v1", data=(json.dumps(stale) + "\n").encode(), status=1))
         diag = rejected["diagnostic"]
@@ -111,15 +111,25 @@ def migrate(work, run, req, design, width, variant):
     return hardware(work, width, rows, modified["artifacts"])
 
 
-def replay(work, compiler, width, variant):
-    design = (HERE / f"{variant}.xdl").read_text()
+def variants():
+    # Change just one rule between neighboring runs, keeping the datapath intact.
+    design = (HERE / "manual.xdl").read_text()
+    yield "manual", design
+    design = design.replace("Sample(sensor = 0, value = 0, fault = 0)", "Sample.zero")
+    yield "record_zero", design
+    design = design.replace("Pair(0)", "Pair.zero")
+    yield "array_zero", design
+    yield "telemetry", (HERE / "telemetry.xdl").read_text()
+
+
+def replay(work, compiler, width, variant, design):
     (work / "telemetry.xdl").write_text(design)
     rows = list(samples(width))
     write_rows(work, rows, "samples.jsonl")
     req = dict(version=1, top="telemetry.xdl", params=dict(W=width),
                emit=[*FORMATS, "signature", "ir"], sim="samples.jsonl")
     path = "/project/telemetry.xdl"
-    edits = [(design.replace("clear ? Pair.zero" if variant == TOP else "clear ? Pair(0)",
+    edits = [(design.replace("clear ? Pair.zero" if "Pair.zero" in design else "clear ? Pair(0)",
                              "clear ? history"), "E_MISMATCH")]
     if variant == TOP:
         edits.extend([(design.replace("Sample, raw", "Sample, as_sint(raw)"), "E_TYPE"),
@@ -158,12 +168,12 @@ def main():
     results = {}
     for width in (1, 5, 65):
         pair = {}
-        for variant in ("manual", TOP):
+        for variant, design in variants():
             with TemporaryDirectory() as folder:
-                pair[variant] = replay(Path(folder), exe, width, variant)
-        require(pair["manual"]["costs"] == pair[TOP]["costs"], (width, pair))
-        if width == 5:
-            require(pair["manual"]["migration"] == pair[TOP]["migration"], "migration costs")
+                pair[variant] = replay(Path(folder), exe, width, variant, design)
+            require(pair["manual"]["costs"] == pair[variant]["costs"], (width, pair))
+            if width == 5:
+                require(pair["manual"]["migration"] == pair[variant]["migration"], "migration costs")
         results[width] = pair
     print(json.dumps(results, sort_keys=True, indent=2))
 

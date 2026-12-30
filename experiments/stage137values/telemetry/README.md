@@ -16,6 +16,8 @@ target/release/xdl "$d/manual.xdl" --sim "$d/short.jsonl"
 
 ## 联合验证
 
+从原写法开始，先只换记录清零，再换数组清零，最后改为直接解包。四个版本按相同输入、相同判据复跑，逐项检查硬件成本。
+
 宿主机需 Python 3.11+、Linux x86-64、bubblewrap、Yosys、Icarus Verilog 和 vvp。验证器只向临时根挂载程序、基础动态库和当前例子的输入，清空环境并断网。解释、四路硬件生成及失败后撤销都在其中运行。宿主将实际导出的 Verilog、SystemVerilog、字级和门级 RTLIL 分别综合，以 Icarus 对照综合前后；RTLIL 先经 Yosys 转为 Verilog。两个 RTL 按各自语言标准独立解析后才接入测试台。
 
 ```sh

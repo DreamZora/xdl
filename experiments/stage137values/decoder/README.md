@@ -15,6 +15,8 @@ target/release/xdl "$d/decoder.xdl" --events "$d/startup.jsonl" --known-bits
 
 ## 联合复测
 
+从原写法开始，先只换记录清零，再换数组清零，最后改为直接解包。四个版本按相同输入、相同判据复跑，逐项检查硬件成本。
+
 宿主需要 Python 3.11+、Linux x86-64、bubblewrap、Yosys、Icarus Verilog 和 vvp。
 
 ```sh
