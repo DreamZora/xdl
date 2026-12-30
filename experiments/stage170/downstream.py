@@ -1,11 +1,16 @@
 """Linux consumer. Only mount the delivery, native tools and their exact runtime dependencies."""
 
 from functools import cache
+import json
+import re
 from pathlib import Path
 from shutil import which
 import subprocess
 
 from experiments.stage133bind.sandbox import libs
+from experiments.stage7a.runner import check_ports
+from experiments.stage13.hardware import logic
+from experiments.stage92.mask.replay import FORMATS
 
 
 @cache
@@ -38,3 +43,16 @@ def run(work, tool, *args, fail=False):
     if (result.returncode != 0) != fail or result.returncode < 0:
         raise ValueError((tool, args, result.returncode, result.stderr[:800], result.stdout[:800]))
     return result.stdout + result.stderr if fail else result.stdout
+
+
+def synthesize(work, source, fmt, top, inputs, outputs):
+    """Translate to plain Verilog, then flatten without ABC and inspect the real ports."""
+    if not re.fullmatch(r"[A-Za-z0-9_. ]+", source) or not re.fullmatch(r"[A-Za-z0-9_]+", top):
+        raise ValueError((source, top))
+    run(work, "yosys", "-q", "-p",
+        f"{FORMATS[fmt]} {source}; hierarchy -check -top {top}; proc; check -assert; "
+        "write_verilog -noattr before.v; synth -flatten -noabc; scc -expect 0; check -assert; "
+        "write_verilog -noattr mapped.v; write_json mapped.json")
+    net = json.loads((work / "mapped.json").read_text())["modules"][top]
+    check_ports(net, inputs, outputs)
+    return logic(net)
