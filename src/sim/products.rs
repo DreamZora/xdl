@@ -62,6 +62,7 @@ fn asymmetric_products_against_unbounded_signed_integers() {
         (128, 1),
         (67, 65),
         (129, 257),
+        (512, 512),
     ]) {
         let width = a + b;
         let plan = plan(&format!(
@@ -73,12 +74,9 @@ fn asymmetric_products_against_unbounded_signed_integers() {
         let mut sim = plan.interpreter().unwrap();
         let mut events = plan.event_interpreter().unwrap();
         #[cfg(feature = "llvm-orc")]
-        let mut jit = if width > 128 {
-            assert_eq!(plan.orc().unwrap_err().code, "E_TARGET");
-            None
-        } else {
-            Some(plan.orc().unwrap())
-        };
+        let mut jit = plan.orc().unwrap();
+        #[cfg(feature = "llvm-orc")]
+        let mut jit_events = plan.orc_events().unwrap();
         let rhs = integers(b);
         let modulus = BigInt::one() << width;
         for x in integers(a) {
@@ -93,8 +91,9 @@ fn asymmetric_products_against_unbounded_signed_integers() {
                     assert_eq!(event[name].as_ref(), Some(value));
                 }
                 #[cfg(feature = "llvm-orc")]
-                if let Some(jit) = jit.as_mut() {
+                {
                     assert_eq!(jit.step(&row).unwrap().after, expected);
+                    assert_eq!(jit_events.event(&row).unwrap(), event);
                 }
             }
         }
@@ -117,7 +116,6 @@ fn one_unknown_bit_taints_the_full_product_even_times_zero() {
             }}
         }}"
         ));
-        let mut events = plan.event_interpreter().unwrap();
         let row = |clk: bool, rst: bool, y: bool| {
             Values::from([
                 ("clk".into(), clk.into()),
@@ -126,22 +124,28 @@ fn one_unknown_bit_taints_the_full_product_even_times_zero() {
                 ("y".into(), y.into()),
             ])
         };
-        for y in [false, true] {
-            let before = events.event_bits(&row(false, false, y)).unwrap();
-            for name in ["u", "s"] {
-                assert_eq!(before[name].known, BigUint::ZERO);
+        for mut events in [
+            plan.event_interpreter().unwrap(),
+            #[cfg(feature = "llvm-orc")]
+            plan.orc_events().unwrap(),
+        ] {
+            for y in [false, true] {
+                let before = events.event_bits(&row(false, false, y)).unwrap();
+                for name in ["u", "s"] {
+                    assert_eq!(before[name].known, BigUint::ZERO);
+                }
             }
+            let reset = events.event_bits(&row(true, true, true)).unwrap();
+            let full = (BigUint::one() << width) - 1u32;
+            for name in ["u", "s"] {
+                assert_eq!(reset[name].known, full);
+            }
+            assert_eq!(reset["u"].value, BigUint::from(6u32));
+            assert_eq!(reset["s"].value, &full - 5u32);
+            events.event(&row(false, false, true)).unwrap();
+            let next = events.event_bits(&row(true, false, true)).unwrap();
+            assert_eq!(next["u"].value, BigUint::from(7u32));
+            assert_eq!(next["s"].value, &full - 6u32);
         }
-        let reset = events.event_bits(&row(true, true, true)).unwrap();
-        let full = (BigUint::one() << width) - 1u32;
-        for name in ["u", "s"] {
-            assert_eq!(reset[name].known, full);
-        }
-        assert_eq!(reset["u"].value, BigUint::from(6u32));
-        assert_eq!(reset["s"].value, &full - 5u32);
-        events.event(&row(false, false, true)).unwrap();
-        let next = events.event_bits(&row(true, false, true)).unwrap();
-        assert_eq!(next["u"].value, BigUint::from(7u32));
-        assert_eq!(next["s"].value, &full - 6u32);
     }
 }

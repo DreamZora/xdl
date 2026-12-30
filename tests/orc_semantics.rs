@@ -1,5 +1,6 @@
 #![cfg(feature = "llvm-orc")]
 //! Independent arithmetic and edge oracles for the public ORC replay API.
+use num_bigint::BigUint;
 use std::collections::BTreeMap;
 use xdl::{
     project::{Build, Project},
@@ -303,29 +304,34 @@ fn carry_and_concatenation_require_a_wider_internal_word() {
         drive carry = bit_at(total,W)
         drive shifted = slice(extended,W,1)
     }";
-    let design = build(extend, pins([("W", 127)]));
-    let mut sim = design.simulation_plan().unwrap().orc().unwrap();
-    let max = u128::MAX >> 1;
-    for (a, b) in [(max, max), (max, 1), (2, 3), (0, max)] {
-        let got = sim.step(&pins([("a", a), ("b", b)])).unwrap();
-        assert_eq!(got.before, None);
-        assert_eq!(
-            got.after,
-            pins([
-                ("lower_bits", (a + b) & max),
-                ("carry", (a + b) >> 127),
-                ("shifted", (a >> 1) | (b & (1 << 126))),
-            ])
-        );
-    }
-
-    // At W=128 only the intermediate nodes are too wide.
-    for w in [128, 129] {
-        let wide = build(extend, pins([("W", w)]));
-        let plan = wide.simulation_plan().unwrap();
-        assert!(matches!(plan.orc(), Err(e) if e.code == "E_TARGET"));
-        assert!(!plan.has_orc());
-        assert_eq!(plan.interpreter().unwrap().arithmetic(), "biguint");
+    // At W=128 only the intermediates span more than one u128.
+    for w in [127usize, 128, 129, 512] {
+        let design = build(extend, pins([("W", w as u128)]));
+        let plan = design.simulation_plan().unwrap();
+        let mut sim = plan.orc().unwrap();
+        assert!(plan.has_orc());
+        let mut reference = plan.interpreter().unwrap();
+        if w >= 128 {
+            assert_eq!(reference.arithmetic(), "biguint");
+        }
+        let high = BigUint::from(1u32) << (w - 1);
+        let max = (&high << 1usize) - 1u32;
+        for (a, b) in [
+            (max.clone(), max.clone()),
+            (max.clone(), 1u32.into()),
+            (2u32.into(), 3u32.into()),
+            (BigUint::ZERO, max.clone()),
+        ] {
+            let sum = &a + &b;
+            let shifted = (&a >> 1usize) | (&b & &high);
+            let row = Values::from([("a".into(), a), ("b".into(), b)]);
+            let got = sim.step(&row).unwrap();
+            assert_eq!(got.before, None);
+            assert_eq!(got.after["lower_bits"], &sum & &max);
+            assert_eq!(got.after["carry"], &sum >> w);
+            assert_eq!(got.after["shifted"], shifted);
+            assert_eq!(got, reference.step(&row).unwrap());
+        }
     }
 }
 

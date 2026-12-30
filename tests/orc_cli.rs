@@ -89,8 +89,8 @@ fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
         assert_eq!(reply["diagnostic"]["code"], "E_TARGET", "{reply}");
     };
     reject(
-        &["examples/adder/next.xdl", "-P", "W=128", "--events", events],
-        json!({"version":1,"top":"examples/adder/next.xdl","params":{"W":128},"events":events,"engine":"orc"}),
+        &[top, "--sim", events],
+        json!({"version":1,"top":top,"sim":events,"engine":"orc"}),
     );
     let request = json!({"version":1,"top":top,"events":events,"engine":"orc"});
     #[cfg(not(feature = "llvm-orc"))]
@@ -126,6 +126,40 @@ fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
 mod native {
     use super::*;
     use std::{fs, io::BufReader, sync::mpsc, thread, time::Duration};
+
+    #[test]
+    fn a_129_bit_carry_survives_cli_and_session_recovery() {
+        let top = "examples/adder/next.xdl";
+        let path = std::env::temp_dir().join(format!("xdl-carry-{}.jsonl", std::process::id()));
+        let row = json!({"inputs":{"a":u128::MAX,"b":0,"cin":1},"expect":{"sum_out":0,"carry":1}});
+        fs::write(&path, row.to_string()).unwrap();
+        let out = xdl(&[top, "-P", "W=128", "--engine", "orc", "--events"])
+            .arg(&path)
+            .output()
+            .unwrap();
+        let req = json!({"version":1,"top":top,"params":{"W":128},"events":path,"engine":"orc"});
+        let mut narrow = req.clone();
+        narrow["params"]["W"] = json!(127);
+        let replies = session(&[&req, &narrow, &req]);
+        fs::remove_file(path).unwrap();
+        assert!(out.status.success(), "{out:?}");
+        let trace: Vec<Value> = out
+            .stdout
+            .lines()
+            .map(|line| serde_json::from_str(&line.unwrap()).unwrap())
+            .collect();
+        assert_eq!(
+            json!(trace),
+            json!([
+                {"event":1,"after":{"sum_out":0,"carry":1}},
+                {"engine":"orc","events":1,"checked":1,"status":"ok"}
+            ])
+        );
+        assert_eq!(replies[0]["trace"], json!(trace));
+        assert_eq!(replies[1]["diagnostic"]["code"], "E_VECTOR");
+        assert_eq!(replies[1]["diagnostic"]["event"]["index"], 1);
+        assert_eq!(replies[2]["trace"], json!(trace));
+    }
 
     #[test]
     fn stdin_answers_one_sample_at_a_time_with_the_pipe_open() {
