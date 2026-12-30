@@ -1,0 +1,22 @@
+module digest[PARITY: bool = false](
+    in clk: clock, in rst: bit, in active: bit, in take: bit,
+    in tail: bit, in payload: uint[8], out pulse: bit, out code: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        reg partial: uint[8] = 0
+        reg published: uint[8] = 0
+        reg done: bit = 0
+        let transfer = active & take
+        let finish = transfer & tail
+        if PARITY {
+            let folded = partial ^ payload
+        } else {
+            let folded = partial +% payload
+        }
+        next partial = finish ? 0 : (transfer ? folded : partial)
+        next published = finish ? folded : published
+        next done = finish
+        drive pulse = done
+        drive code = published
+    }
+}
