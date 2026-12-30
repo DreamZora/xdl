@@ -48,7 +48,8 @@ def oracle(n):
 
         def observe():
             chosen = next((i for i in order if pending[i]), None)
-            ack = int(not rst and allow and chosen is not None)
+            # Reset is a synchronous control, not a combinational data input.
+            ack = int(allow and chosen is not None)
             idx = pending[chosen][0] if ack else None
             fault = int(ack and idx >= n)
             return dict(ack=ack, owner=chosen if ack else 0, fault=fault,

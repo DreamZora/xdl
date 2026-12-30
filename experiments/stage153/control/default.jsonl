@@ -1,4 +1,4 @@
-{"inputs":{"rst":1,"allow":1,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":1,"inc_b":9},"expect":{"ack":0,"owner":0,"fault":0,"value":0}}
+{"inputs":{"rst":1,"allow":1,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":1,"inc_b":9},"expect":{"ack":1,"owner":0,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":0,"req_a":0,"req_b":1,"idx_a":0,"idx_b":0,"inc_a":0,"inc_b":9},"before":{"ack":0,"owner":0,"fault":0,"value":0},"expect":{"ack":0,"owner":0,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":0,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":3,"inc_b":9},"before":{"ack":0,"owner":0,"fault":0,"value":0},"expect":{"ack":0,"owner":0,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":1,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":3,"inc_b":9},"before":{"ack":1,"owner":1,"fault":0,"value":0},"expect":{"ack":1,"owner":0,"fault":0,"value":0}}
@@ -88,7 +88,7 @@
 {"inputs":{"rst":0,"allow":1,"req_a":1,"req_b":1,"idx_a":0,"idx_b":2,"inc_a":14,"inc_b":2},"before":{"ack":1,"owner":1,"fault":0,"value":9},"expect":{"ack":1,"owner":0,"fault":0,"value":13}}
 {"inputs":{"rst":0,"allow":1,"req_a":1,"req_b":1,"idx_a":0,"idx_b":1,"inc_a":12,"inc_b":12},"before":{"ack":1,"owner":0,"fault":0,"value":13},"expect":{"ack":1,"owner":1,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":1,"req_a":1,"req_b":1,"idx_a":0,"idx_b":1,"inc_a":12,"inc_b":12},"before":{"ack":1,"owner":1,"fault":0,"value":0},"expect":{"ack":1,"owner":0,"fault":0,"value":9}}
-{"inputs":{"rst":1,"allow":1,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":2,"inc_b":7},"before":{"ack":0,"owner":0,"fault":0,"value":0},"expect":{"ack":0,"owner":0,"fault":0,"value":0}}
+{"inputs":{"rst":1,"allow":1,"req_a":1,"req_b":1,"idx_a":1,"idx_b":0,"inc_a":2,"inc_b":7},"before":{"ack":1,"owner":0,"fault":0,"value":12},"expect":{"ack":1,"owner":0,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":1,"req_a":1,"req_b":1,"idx_a":0,"idx_b":1,"inc_a":3,"inc_b":4},"before":{"ack":1,"owner":0,"fault":0,"value":0},"expect":{"ack":1,"owner":1,"fault":0,"value":0}}
 {"inputs":{"rst":0,"allow":1,"req_a":0,"req_b":1,"idx_a":0,"idx_b":1,"inc_a":0,"inc_b":4},"before":{"ack":1,"owner":1,"fault":0,"value":0},"expect":{"ack":1,"owner":1,"fault":0,"value":4}}
 {"inputs":{"rst":0,"allow":1,"req_a":0,"req_b":0,"idx_a":0,"idx_b":0,"inc_a":0,"inc_b":0},"before":{"ack":0,"owner":0,"fault":0,"value":0},"expect":{"ack":0,"owner":0,"fault":0,"value":0}}

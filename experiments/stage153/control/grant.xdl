@@ -1,0 +1,11 @@
+module grant(in clk: clock, in rst: bit, in allow: bit, in a: bit, in b: bit,
+             out pick_b: bit, out fire: bit) {
+    sync rising(clk) reset high(rst) {
+        reg prefer_b: bit = 0
+        let pick = b & (!a | prefer_b)
+        let transfer = allow & (a | b)
+        next prefer_b = (a | b) ? (transfer ? !pick : pick) : prefer_b
+        drive pick_b = pick
+        drive fire = transfer
+    }
+}

@@ -1,0 +1,27 @@
+module control[N: pos = 3, const A = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit, in allow: bit,
+    in req_a: bit, in req_b: bit,
+    in idx_a: uint[A], in idx_b: uint[A],
+    in inc_a: uint[4], in inc_b: uint[4],
+    out ack: bit, out owner: bit, out fault: bit, out value: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        inst arb = grant(clk = clk, rst = rst, allow = allow, a = req_a, b = req_b)
+        let address = arb.pick_b ? idx_b : idx_a
+        let delta = arb.pick_b ? inc_b : inc_a
+        let hit[0] = address == 0
+        inst first = head_counter(clk = clk, rst = rst, take = arb.fire & hit[0], step_in = delta)
+        let result[0] = hit[0] ? first.q : 0
+        let found[0] = hit[0]
+        for j in N - 1 {
+            let hit[j + 1] = address == j + 1
+            inst rest[j] = bucket(clk = clk, rst = rst, take = arb.fire & hit[j + 1], step_in = delta)
+            let result[j + 1] = hit[j + 1] ? rest[j].q : result[j]
+            let found[j + 1] = hit[j + 1] | found[j]
+        }
+        drive ack = arb.fire
+        drive owner = arb.fire & arb.pick_b
+        drive fault = arb.fire & !found[N - 1]
+        drive value = arb.fire ? result[N - 1] : 0
+    }
+}

@@ -1,0 +1,7 @@
+module bucket(in clk: clock, in rst: bit, in take: bit, in step_in: uint[4], out q: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[4] = 0
+        next count = take ? count +% step_in : count
+        drive q = count
+    }
+}
