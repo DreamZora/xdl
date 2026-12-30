@@ -1,0 +1,19 @@
+module Trial #(
+    param W: u32 = $prop::W,
+    param T: u32 = $prop::T,
+    param FIRST_HIGH: bbool = $prop::FIRST_HIGH,
+) (
+    first: input logic<W>,
+    second: input logic<W>,
+    tag: output logic<T>,
+    addr: output logic<W>,
+    count: output logic<W - T>,
+) {
+    let descriptor: logic<2 * W> = if FIRST_HIGH ? {first, second} : {second, first};
+
+    // BEGIN fields
+    assign tag = descriptor[2 * W - 1:2 * W - T];
+    assign addr = descriptor[2 * W - T - 1:W - T];
+    assign count = descriptor[W - T - 1:0];
+    // END fields
+}

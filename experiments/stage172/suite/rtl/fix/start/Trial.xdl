@@ -1,0 +1,16 @@
+module Trial[W: pos = 16, T: pos = 8, FIRST_HIGH: bool = false](
+    in first: uint[W], in second: uint[W],
+    out tag: uint[T], out addr: uint[W], out count: uint[W - T]
+) where T < W {
+    if FIRST_HIGH {
+        let descriptor = cat(first, second)
+    } else {
+        let descriptor = cat(second, first)
+    }
+
+    // BEGIN fields
+    drive tag = slice(descriptor, T - 1, 0)
+    drive addr = slice(descriptor, W + T - 1, T)
+    drive count = slice(descriptor, 2 * W - 1, W + T)
+    // END fields
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "fix",
+  "cases": [
+    {"tb":"public.sv", "params":{"W":16,"T":8,"FIRST_HIGH":false}, "state":[0,0], "comb_max":0, "depth_max":0},
+    {"tb":"hidden_wide.sv", "params":{"W":72,"T":8,"FIRST_HIGH":true}, "state":[0,0], "comb_max":0, "depth_max":0},
+    {"tb":"hidden_short_count.sv", "params":{"W":5,"T":4,"FIRST_HIGH":false}, "state":[0,0], "comb_max":0, "depth_max":0},
+    {"tb":"hidden_short_tag.sv", "params":{"W":4,"T":1,"FIRST_HIGH":true}, "state":[0,0], "comb_max":0, "depth_max":0}
+  ]
+}
