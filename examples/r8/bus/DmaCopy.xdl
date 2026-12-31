@@ -1,0 +1,106 @@
+// One read burst precedes each write burst. The watchdog cancels all work.
+module DmaCopy(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in start: bit @core, in ack: bit @core,
+    in src: uint[32] @core, in dst: uint[32] @core, in length: uint[32] @core,
+    out busy: bit @core, out done: bit @core, out error: bit @core, out irq: bit @core,
+
+    out awvalid: bit @core, out awid: bit @core, out awaddr: uint[32] @core,
+    out awlen: uint[8] @core, out awsize: uint[3] @core, out awburst: uint[2] @core,
+    in awready: bit @core,
+    out wvalid: bit @core, out wdata: uint[32] @core, out wstrb: uint[4] @core,
+    out wlast: bit @core, in wready: bit @core,
+    in bvalid: bit @core, in bid: bit @core, in bresp: uint[2] @core, out bready: bit @core,
+    out arvalid: bit @core, out arid: bit @core, out araddr: uint[32] @core,
+    out arlen: uint[8] @core, out arsize: uint[3] @core, out arburst: uint[2] @core,
+    in arready: bit @core,
+    in rvalid: bit @core, in rid: bit @core, in rdata: uint[32] @core,
+    in rresp: uint[2] @core, in rlast: bit @core, out rready: bit @core
+) {
+    enum Phase { Idle, Request, Read, Write, Response, Done, Failed }
+    struct Chunk {
+        source: uint[32], target: uint[32], remaining: uint[32],
+        amount: uint[32], last: uint[2], tail: uint[4]
+    }
+    array Burst[4]: uint[32]
+
+    domain core = rising(clk) reset async_sync low(rst_n)
+    sync core {
+        reg phase: Phase = Phase.Idle
+        reg chunk: Chunk = Chunk.zero
+        reg beat: uint[2] = 0
+        reg words: Burst = Burst.zero
+        reg poisoned: bit = 0
+        reg send_addr: bit = 0
+        reg send_data: bit = 0
+
+        // Replan on the response edge so the next AR has no extra idle cycle.
+        let launch = (phase == Phase.Idle) & start
+        let waiting = phase == Phase.Response
+        let response = waiting & bvalid
+        let bad_write = bid | (bresp != 0)
+        let more = response & !bad_write & (chunk.remaining != chunk.amount)
+        let from_addr = waiting ? chunk.source +% chunk.amount : src
+        let to_addr = waiting ? chunk.target +% chunk.amount : dst
+        let left = waiting ? chunk.remaining -% chunk.amount : length
+        inst plan = DmaPlan(src = from_addr, dst = to_addr, length = left)
+        let begin_chunk = (launch & plan.legal) | more
+        let request = Chunk(source = from_addr, target = to_addr, remaining = left,
+                            amount = plan.count, last = plan.beats_m1, tail = plan.mask)
+        next chunk = warm_reset ? Chunk.zero : begin_chunk ? request : chunk
+
+        // Drain all expected read beats even after a malformed response.
+        let at_end = beat == chunk.last
+        let take_r = (phase == Phase.Read) & rvalid
+        let bad_read = rid | (rresp != 0) | (rlast != at_end)
+        let finish_r = take_r & at_end
+        let discard = finish_r & (poisoned | bad_read)
+        let publish = finish_r & !discard
+        next poisoned = (warm_reset | begin_chunk) ? 0 : poisoned | (take_r & bad_read)
+        next words = warm_reset ? Burst.zero : take_r ? array_set(words, beat, rdata) : words
+
+        // AW and W can complete in either order.
+        let take_w = send_data & wready
+        let data_left = send_data & !(take_w & at_end)
+        let addr_left = send_addr & !awready
+        let sent = (phase == Phase.Write) & !addr_left & !data_left
+        next beat = warm_reset ? 0 : (take_r | take_w) ? (at_end ? 0 : beat +% 1) : beat
+        next send_addr = warm_reset ? 0 : publish | addr_left
+        next send_data = warm_reset ? 0 : publish | data_left
+
+        let offer = phase == Phase.Request
+        let success = phase == Phase.Done
+        let failed = phase == Phase.Failed
+        let fault = (launch & !plan.legal) | discard | (response & bad_write)
+        next phase = warm_reset ? Phase.Idle :
+                     fault ? Phase.Failed : begin_chunk ? Phase.Request :
+                     (offer & arready) ? Phase.Read : publish ? Phase.Write :
+                     sent ? Phase.Response : response ? Phase.Done :
+                     ((success | failed) & ack) ? Phase.Idle : phase
+
+        let upper: uint[6] = 0
+        let encoded = cat(upper, chunk.last)
+        drive busy = (phase != Phase.Idle) & !success & !failed
+        drive done = success
+        drive error = failed
+        drive irq = success | failed
+        drive arvalid = offer
+        drive arid = 0
+        drive araddr = offer ? chunk.source : 0
+        drive arlen = offer ? encoded : 0
+        drive arsize = offer ? 2 : 0
+        drive arburst = offer ? 1 : 0
+        drive rready = phase == Phase.Read
+        drive awvalid = send_addr
+        drive awid = 0
+        drive awaddr = send_addr ? chunk.target : 0
+        drive awlen = send_addr ? encoded : 0
+        drive awsize = send_addr ? 2 : 0
+        drive awburst = send_addr ? 1 : 0
+        drive wvalid = send_data
+        drive wdata = send_data ? words[beat] : 0
+        drive wstrb = send_data ? (at_end ? chunk.tail : 15) : 0
+        drive wlast = send_data & at_end
+        drive bready = waiting
+    }
+}

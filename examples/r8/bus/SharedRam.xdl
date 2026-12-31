@@ -1,0 +1,203 @@
+// A 1 KiB window at 0x80004000. Watchdog restart drops the pending requests,
+// including the current write, but does not erase RAM. Scan steals the read port.
+module SharedRam(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in scan: bit @core, in scan_addr: uint[8] @core, in inject: bit @core, out probe: uint[32] @core,
+
+    in c_awvalid: bit @core, in c_awaddr: uint[32] @core, in c_awprot: uint[3] @core,
+    in c_wvalid: bit @core, in c_wdata: uint[32] @core, in c_wstrb: uint[4] @core, in c_bready: bit @core,
+    in c_arvalid: bit @core, in c_araddr: uint[32] @core, in c_arprot: uint[3] @core, in c_rready: bit @core,
+    out c_awready: bit @core, out c_wready: bit @core, out c_bvalid: bit @core, out c_bresp: uint[2] @core,
+    out c_arready: bit @core, out c_rvalid: bit @core, out c_rdata: uint[32] @core, out c_rresp: uint[2] @core,
+
+    in d_awvalid: bit @core, in d_awid: bit @core, in d_awaddr: uint[32] @core, in d_awlen: uint[8] @core,
+    in d_awsize: uint[3] @core, in d_awburst: uint[2] @core,
+    in d_wvalid: bit @core, in d_wdata: uint[32] @core, in d_wstrb: uint[4] @core, in d_wlast: bit @core,
+    in d_bready: bit @core,
+    in d_arvalid: bit @core, in d_arid: bit @core, in d_araddr: uint[32] @core, in d_arlen: uint[8] @core,
+    in d_arsize: uint[3] @core, in d_arburst: uint[2] @core, in d_rready: bit @core,
+    out d_awready: bit @core, out d_wready: bit @core, out d_bvalid: bit @core,
+    out d_bid: bit @core, out d_bresp: uint[2] @core,
+    out d_arready: bit @core, out d_rvalid: bit @core, out d_rid: bit @core, out d_rdata: uint[32] @core,
+    out d_rresp: uint[2] @core, out d_rlast: bit @core,
+
+    out c_req: bit @core, out d_req: bit @core,
+    out grant: bit @core, out grant_dma: bit @core, out grant_write: bit @core, out grant_addr: uint[32] @core,
+    out grant_last: bit @core, out grant_error: bit @core,
+    out wr_fire: bit @core, out wr_data: uint[32] @core, out wr_strb: uint[4] @core,
+    out rd_fire: bit @core, out rd_data: uint[32] @core
+) {
+    const WORDS = 256
+    const PAGE = 2_147_500_032 / (WORDS * 4)
+    struct Cursor { addr: uint[32], id: bit, left: uint[8], bad: bit }
+    struct Beat { data: uint[32], mask: uint[4], last: bit }
+    struct Reply { data: uint[32], bad: bit, last: bit }
+    array ByteMasks[4]: uint[8]
+
+    fn aligned(addr: uint[32]) -> bit {
+        return (slice(addr, 31, 10) == PAGE) & (slice(addr, 1, 0) == 0)
+    }
+
+    // Validate the whole burst before its first write. Widen the last index
+    // so a second beat at word 255 cannot wrap back to word zero.
+    fn burst(addr: uint[32], id: bit, len: uint[8], size: uint[3], kind: uint[2]) -> Cursor {
+        let end_index = slice(addr, 9, 2) +& len
+        let legal = aligned(addr) & (size == 2) & (kind == 1) & (len < 4) & (end_index < WORDS)
+        return Cursor(addr = addr, id = id, left = len, bad = !legal)
+    }
+
+    fn advance(current: Cursor, bad: bit) -> Cursor {
+        return Cursor(addr = current.addr +% 4, id = current.id, left = current.left -% 1, bad = bad)
+    }
+
+    domain core = rising(clk) reset async_sync low(rst_n)
+    sync core {
+        reg cpu_aw: bit = 0
+        reg cpu_w: bit = 0
+        reg cpu_ar: bit = 0
+        reg cpu_dst: uint[32] = 0
+        reg cpu_src: uint[32] = 0
+        reg cpu_data: Beat = Beat.zero
+        reg cpu_b: bit = 0
+        reg cpu_bad_b: bit = 0
+        reg cpu_r: bit = 0
+        reg cpu_reply: Reply = Reply.zero
+
+        reg dma_aw: bit = 0
+        reg dma_w: bit = 0
+        reg dma_ar: bit = 0
+        reg dma_dst: Cursor = Cursor.zero
+        reg dma_src: Cursor = Cursor.zero
+        reg dma_data: Beat = Beat.zero
+        reg dma_b: bit = 0
+        reg dma_bad_b: bit = 0
+        reg dma_r: bit = 0
+        reg dma_reply: Reply = Reply.zero
+
+        reg prefer_dma: bit = 0
+        reg cpu_prefer_w: bit = 0
+        reg dma_prefer_w: bit = 0
+        reg injected: bit = 0
+        ram cells: uint[32] depth WORDS init DATA
+
+        // AW and W can arrive in either order. Neither can overwrite a pending B.
+        let caw = !cpu_aw & !cpu_b
+        let cw = !cpu_w & !cpu_b
+        let car = !cpu_ar & !cpu_r
+        let daw = !dma_aw & !dma_b
+        let dw = !dma_w & !dma_b
+        let dar = !dma_ar & !dma_r
+        let take_caw = caw & c_awvalid
+        let take_cw = cw & c_wvalid
+        let take_car = car & c_arvalid
+        let take_daw = daw & d_awvalid
+        let take_dw = dw & d_wvalid
+        let take_dar = dar & d_arvalid
+
+        // Alternate clients after each grant, then directions within each client.
+        let c_write = cpu_aw & cpu_w
+        let d_write = dma_aw & dma_w
+        let d_read = dma_ar & !dma_r
+        let cpu = c_write | cpu_ar
+        let dma = d_write | d_read
+        let issue = (cpu | dma) & !scan & !warm_reset
+        let owner = dma & (!cpu | prefer_dma)
+        let writing = owner ? (d_write & (!d_read | dma_prefer_w))
+                            : (c_write & (!cpu_ar | cpu_prefer_w))
+        let serve_c = issue & !owner
+        let serve_d = issue & owner
+        let put_c = serve_c & writing
+        let get_c = serve_c & !writing
+        let put_d = serve_d & writing
+        let get_d = serve_d & !writing
+        let wend = dma_dst.left == 0
+        let rend = dma_src.left == 0
+        let finish = put_d & wend
+
+        let addr = owner ? (writing ? dma_dst.addr : dma_src.addr) : (writing ? cpu_dst : cpu_src)
+        let beat = owner ? dma_data : cpu_data
+        let bad_write = dma_dst.bad | (dma_data.last != wend)
+        let bad = owner ? (writing ? bad_write : dma_src.bad) : !aligned(addr)
+        let store = issue & writing & !bad & (beat.mask != 0)
+        let load = issue & !writing & !bad
+        let offset = slice(addr, 9, 2)
+        let index = scan ? scan_addr : offset
+        port word = read_now(cells, index)
+        for lane in 4 {
+            let bytes[lane] = repeat(bit_at(beat.mask, lane), 8)
+        }
+        let reply = Reply(data = bad ? 0 : word, bad = bad, last = !owner | rend)
+
+        let cpu_beat = Beat(data = c_wdata, mask = c_wstrb, last = 1)
+        let aw = burst(d_awaddr, d_awid, d_awlen, d_awsize, d_awburst)
+        let ar = burst(d_araddr, d_arid, d_arlen, d_arsize, d_arburst)
+        let dma_beat = Beat(data = d_wdata, mask = d_wstrb, last = d_wlast)
+        // Only the first injected response fails. The actual write still occurred.
+        let fail_b = finish & inject & !injected
+
+        write cells(offset, beat.data, store, pack(array_collect(ByteMasks, bytes)))
+        next prefer_dma = warm_reset ? 0 : issue ? !owner : prefer_dma
+        next cpu_prefer_w = warm_reset ? 0 : serve_c ? !writing : cpu_prefer_w
+        next dma_prefer_w = warm_reset ? 0 : serve_d ? !writing : dma_prefer_w
+
+        next cpu_aw = warm_reset ? 0 : take_caw | (cpu_aw & !put_c)
+        next cpu_w = warm_reset ? 0 : take_cw | (cpu_w & !put_c)
+        next cpu_ar = warm_reset ? 0 : take_car | (cpu_ar & !get_c)
+        next cpu_dst = warm_reset ? 0 : take_caw ? c_awaddr : cpu_dst
+        next cpu_src = warm_reset ? 0 : take_car ? c_araddr : cpu_src
+        next cpu_data = warm_reset ? Beat.zero : take_cw ? cpu_beat : cpu_data
+        next cpu_b = warm_reset ? 0 : put_c | (cpu_b & !c_bready)
+        next cpu_bad_b = warm_reset ? 0 : put_c ? bad : cpu_bad_b
+        next cpu_r = warm_reset ? 0 : get_c | (cpu_r & !c_rready)
+        next cpu_reply = warm_reset ? Reply.zero : get_c ? reply : cpu_reply
+
+        next injected = warm_reset ? 0 : injected | fail_b
+        next dma_aw = warm_reset ? 0 : take_daw | (dma_aw & !finish)
+        next dma_w = warm_reset ? 0 : take_dw | (dma_w & !put_d)
+        next dma_ar = warm_reset ? 0 : take_dar | (dma_ar & !(get_d & rend))
+        next dma_dst = warm_reset ? Cursor.zero : take_daw ? aw :
+                       put_d ? advance(dma_dst, bad_write) : dma_dst
+        next dma_src = warm_reset ? Cursor.zero : take_dar ? ar :
+                       get_d ? advance(dma_src, dma_src.bad) : dma_src
+        next dma_data = warm_reset ? Beat.zero : take_dw ? dma_beat : dma_data
+        next dma_b = warm_reset ? 0 : finish | (dma_b & !d_bready)
+        next dma_bad_b = warm_reset ? 0 : finish ? (bad_write | fail_b) : dma_bad_b
+        next dma_r = warm_reset ? 0 : get_d | (dma_r & !d_rready)
+        next dma_reply = warm_reset ? Reply.zero : get_d ? reply : dma_reply
+
+        drive c_awready = caw
+        drive c_wready = cw
+        drive c_arready = car
+        drive c_bvalid = cpu_b
+        drive c_bresp = (cpu_b & cpu_bad_b) ? 2 : 0
+        drive c_rvalid = cpu_r
+        drive c_rresp = (cpu_r & cpu_reply.bad) ? 2 : 0
+        drive c_rdata = cpu_r ? cpu_reply.data : 0
+        drive d_awready = daw
+        drive d_wready = dw
+        drive d_arready = dar
+        drive d_bvalid = dma_b
+        drive d_bid = dma_b & dma_dst.id
+        drive d_bresp = (dma_b & dma_bad_b) ? 2 : 0
+        drive d_rvalid = dma_r
+        drive d_rid = dma_r & dma_src.id
+        drive d_rlast = dma_r & dma_reply.last
+        drive d_rresp = (dma_r & dma_reply.bad) ? 2 : 0
+        drive d_rdata = dma_r ? dma_reply.data : 0
+
+        drive probe = scan ? word : 0
+        drive c_req = cpu
+        drive d_req = dma
+        drive grant = issue
+        drive grant_dma = serve_d
+        drive grant_write = issue & writing
+        drive grant_addr = issue ? addr : 0
+        drive grant_last = issue & (!owner | (writing ? wend : rend))
+        drive grant_error = issue & bad
+        drive wr_fire = store
+        drive wr_data = store ? beat.data : 0
+        drive wr_strb = store ? beat.mask : 0
+        drive rd_fire = load
+        drive rd_data = load ? word : 0
+    }
+}
