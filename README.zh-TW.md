@@ -27,6 +27,7 @@
   <a href="docs/syntax.md">語法</a> ·
   <a href="stdlib/README.md">標準函式庫</a> ·
   <a href="examples/">範例</a> ·
+  <a href="integrations/xmake/README.md">Xmake</a> ·
   <a href="docs/roadmap.md">藍圖</a>
 </p>
 

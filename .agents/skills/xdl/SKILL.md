@@ -25,4 +25,4 @@ module tag_word[W: pos = 4, MARK: bool = true](in d: uint[W], out q: uint[W + 1]
 
 避开保留字 `low`、`high`、`step`、`send`、`accept`。`!` 只反转 `bit`，多位字与全 1 掩码异或。同沿读旧值，每个寄存器一条 `next`。握手看沿前的 `valid & ready`。
 
-按需查 `xdl explain E_NAME`、[算术和生成](references/language.md)、[工程与库](references/compiler.md)、[流接线](references/chains.md)、[RTL 交付](references/export.md)、[调试](references/debug.md)、[时钟与存储](references/clocking.md)或[分频灯](assets/blink/blink.xdl)。
+按需查 `xdl explain E_NAME`、[算术和生成](references/language.md)、[工程、库和 Xmake](references/compiler.md)、[流接线](references/chains.md)、[RTL 交付](references/export.md)、[调试](references/debug.md)、[时钟与存储](references/clocking.md)或[分频灯](assets/blink/blink.xdl)。

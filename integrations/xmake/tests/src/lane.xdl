@@ -1,0 +1,3 @@
+module lane[N: pos = 8](in a: uint[N], out y: uint[N]) {
+    drive y = a +% 1
+}

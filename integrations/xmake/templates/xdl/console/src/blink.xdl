@@ -1,0 +1,16 @@
+module blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
+    in clk: clock, in rst: bit, out led: bit
+) {
+    // A full blink takes two countdowns, each 250 ms at the default rates.
+    const RELOAD = CLK_HZ / (2 * BLINK_HZ) - 1
+
+    sync rising(clk) reset high(rst) {
+        reg remaining: uint[$uint_bits(RELOAD)] = RELOAD
+        reg light: bit = 0
+        let toggle = remaining == 0
+
+        next remaining = toggle ? RELOAD : remaining -% 1
+        next light = light ^ toggle
+        drive led = light
+    }
+}

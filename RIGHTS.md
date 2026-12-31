@@ -41,6 +41,7 @@ The same scope applies to the corresponding XDL portions of builds from these so
 
 Third-party materials, upstream license texts and translations retain their own notices and terms irrespective of location. These include:
 
+- [Xmake 集成](integrations/xmake/README.md)沿用原插件的 [Apache-2.0](integrations/xmake/LICENSE) 及[随附声明](integrations/xmake/NOTICE) / The Xmake integration retains the original addon license and notices.
 - `docs/badges/*.svg` 中的 GitHub Octicons 及 `examples/tiny_tpu/LICENSE.tiny-tpu` 所涉材料 / GitHub Octicons and the materials covered by the tiny-tpu notice (MIT).
 - `experiments/stage53db/up5k.patch`、`extensions/ice40/product/nextpnr/up5k.patch`、`experiments/n5/overlay.py` 等文件中的上游片段，以及外部 IP、设备数据、模型与测试材料 / Upstream excerpts in patches and overlays, external IP, device data, models and test materials.
 - Cargo 依赖、Rust 及系统运行库、LLVM、外部 EDA 工具与另行取得的上游工程 / Dependencies, runtimes, LLVM, external EDA tools and separately obtained upstream projects.

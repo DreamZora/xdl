@@ -23,6 +23,20 @@
 
 `--matrix` 跑声明的各项配置，根配置不会自动加入。多时钟测试加 `--events`。有锁时用 `--locked` 验锁；锁不匹配先查依赖变更，不要为消除报错直接 `--write-lock`。
 
+## Xmake 工程
+
+仅当工程使用 Xmake 时才需要插件。在 XDL 源码根运行 `xmake addon --install ./integrations/xmake`（Xmake 3.1.1+），将 `XDL` 设为编译器绝对路径。工程使用默认目标类型，显式添加规则：
+
+```lua
+target("pair")
+    add_rules("@addon/xdl/build", {format = "verilog"})
+    add_files("assets/pair/counter_pair.xdl", {top = true})
+    add_files("assets/pair/counter.xdl")
+    set_runargs("--sim", "assets/pair/test.jsonl")
+```
+
+以上路径相对技能根。运行 `xmake` 生成 `pair.v`，`xmake run pair` 应核对全部样本。多文件只标一个顶层；`format` 省略时为 `sv`，字级和门级网表分别用 `rtlil`、`gates`。清单工程改用 `add_rules("@addon/xdl/project")` 与 `add_files("xdl.toml")`，无需重复声明源码。插件调用同一个 `xdl`。
+
 ## 普通库和标准库
 
 ```sh

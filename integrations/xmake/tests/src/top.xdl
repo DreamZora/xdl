@@ -1,0 +1,4 @@
+module top[N: pos = 8](in a: uint[N], out y: uint[N]) {
+    inst u = lane[N = N](a = a)
+    drive y = u.y
+}

@@ -1,0 +1,9 @@
+A cross-platform build utility based on Lua
+Copyright 2015-present, The Xmake Open Source Community
+
+This product includes software developed by The Xmake Open Source Community (https://xmake.io/).
+
+The XDL addon was moved from tests/projects/addons/xdl in the Xmake
+development checkout (revision d0fbd062efb926560f1cecd48813096b4b0e2420).
+Documentation, test entry points and the local example layout were adapted
+for standalone distribution. Incremental checks now handle coarse file timestamps. The addon does not contain Xmake or XDL binaries.

@@ -27,6 +27,7 @@
   <a href="docs/syntax.md">Syntax</a> ·
   <a href="stdlib/README.md">Standard library</a> ·
   <a href="examples/">Examples</a> ·
+  <a href="integrations/xmake/README.md">Xmake</a> ·
   <a href="docs/roadmap.md">Roadmap</a>
 </p>
 
