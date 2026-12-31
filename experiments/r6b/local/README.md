@@ -44,7 +44,7 @@
 | 允许 ROM 外预取 | 310 | req_valid | 0 → 1 | 131 / 164 |
 | 屏蔽 JAL 目标等于顺序地址的取指 | 318 | addr | B+20 → B+16 | 141 / 166 |
 
-仓库根执行。离线测试使用 Python 3.10+ 标准库，重建手排轨迹、模型及两份归档的公共摘要。短测重放真实解释器、原核与全部故障。完整回放另需 Icarus、vvp、Yosys，显式 ORC 需 LLVM 21。省略 `--orc` 不运行 JIT，`--jobs` 控制相互隔离的并发故障数，默认串行。不同构建时需单独检查二进制摘要与工具版本。
+仓库根执行。离线测试通过 Git 读取[归档示例](../../example_history.py)，核对上表的历史行号与原始输入。短测和完整回放使用工作树里的两个核，核对同一首差拍与引脚；枚举和数组改写后行号与硬件统计可能变化。完整回放另需 Icarus、vvp、Yosys，显式 ORC 需 LLVM 21。`--jobs` 控制并发故障数，默认串行。
 
 ```sh
 python3 -m unittest discover -s experiments/r6b/local -t .
@@ -52,7 +52,6 @@ cargo build --locked --release --bin xdl
 python3 -m experiments.r6b.local --quick
 cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
 python3 -m experiments.r6b.local --orc target/8b-orc/release/xdl --jobs 3 --json target/r6b-local.json
-diff -u experiments/r6b/local/results.json target/r6b-local.json
 ```
 
 ## 综合对照

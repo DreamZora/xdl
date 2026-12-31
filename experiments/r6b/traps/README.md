@@ -52,7 +52,7 @@
 
 ### 额外四个触发器的来源
 
-[逐位脚本](phase.py)核对源文件、四路输出以及 700 拍输入摘要，按原顺序执行综合。以 IR 中 48 个寄存器的层次名逐位追踪到实际 Q 引脚，拒绝重名归属或遗漏。四路在 [phase](../../../examples/rv32/PipeCore32.xdl#L27) 之外均有相同的 1319 个寄存器位。原来 1383 位中的 61 位被常量化或裁掉，包括 pending_cause 的高 28 位、csr.enables 中未实现的 29 位以及 csr.epc、csr.vector 各自的低两位。
+[逐位脚本](phase.py)核对源文件、四路输出以及 700 拍输入摘要，按原顺序执行综合。以 IR 中 48 个寄存器的层次名逐位追踪到实际 Q 引脚，拒绝重名归属或遗漏。四路在 `PipeCore32.phase` 之外均有相同的 1319 个寄存器位。原来 1383 位中的 61 位被常量化或裁掉，包括 pending_cause 的高 28 位、csr.enables 中未实现的 29 位以及 csr.epc、csr.vector 各自的低两位。
 
 **差额来自同一个状态机由 3 位二进制改为 7 位独热编码。** Yosys 0.52 在两种 RTL 上识别 phase 并记录自动独热重编码，网表也有 onehot 属性。FRESH、OFFER、FETCH_WAIT、EXECUTE、DATA_WAIT、WRITEBACK、ENTER 依次对应 phase 的第 0、4、2、6、1、5、3 位。低三位的含义也随之变化。两种直接输出保留原有 3 位。详细编码、Q 引脚编号和其他寄存器位集合摘要见[归档](phase.json)。
 
@@ -63,11 +63,19 @@
 
 ## 复测
 
-仓库根目录运行。离线单测只需 Python 3.10+ 标准库，校验手排预期、独立模型、首差及存档。短测使用默认 release 解释器，完整命令另需 ORC 构建、Icarus 和 Yosys。
+仓库根目录运行。离线单测校验手排预期、独立模型、首差及存档。短测与完整回放读取工作树中的核；完整回放另需 ORC 构建、Icarus 和 Yosys。
 
 ```sh
 python3 -m unittest discover -s experiments/r6b/traps -t .
 python3 -m experiments.r6b.traps --quick
 python3 -m experiments.r6b.traps --orc target/8b-orc/release/xdl --json /tmp/xdl-r6b-traps.json
-python3 -m experiments.r6b.traps.phase --json /tmp/xdl-r6b-phase.json
+```
+
+逐位复现上表时，`phase` 固定读取[归档示例](../../example_history.py)，并要求生成的四种硬件输出与原始字节一致。使用记录结果的修订 `70aa2c32` 构建 XDL 0.6.0，配合 Yosys 0.52、Icarus 12.0：
+
+```sh
+archive=$(mktemp -d)
+git archive 70aa2c32 -- Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$archive"
+cargo build --locked --manifest-path "$archive/Cargo.toml" --bin xdl --target-dir "$archive/target"
+python3 -m experiments.r6b.traps.phase --compiler "$archive/target/debug/xdl" --json /tmp/xdl-r6b-phase.json
 ```

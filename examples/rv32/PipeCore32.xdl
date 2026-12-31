@@ -15,16 +15,11 @@ module PipeCore32(
     out mepc: uint[32], out mcause: uint[32], out mtval: uint[32],
     out mie: uint[32], out mip: uint[32], out interrupt: bit
 ) {
-    const FRESH = 0
-    const OFFER = 1
-    const FETCH_WAIT = 2
-    const EXECUTE = 3
-    const DATA_WAIT = 4
-    const WRITEBACK = 5
-    const ENTER = 6
+    enum Phase { Fresh, Offer, FetchWait, Execute, DataWait, Writeback, Enter }
+    array Bytes[4]: uint[8]
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[3] = FRESH
+        reg phase: Phase = Phase.Fresh
         reg ip: uint[32] = 2147483648
         reg instruction: uint[32] = 0
         reg result: uint[32] = 0
@@ -37,12 +32,12 @@ module PipeCore32(
         reg arbitrate: bit = 0
         reg killed: bit = 0
 
-        let fresh = phase == FRESH
-        let held = phase == OFFER
-        let fetch_wait = phase == FETCH_WAIT
-        let executing = phase == EXECUTE
-        let data_wait = phase == DATA_WAIT
-        let exception = phase == ENTER
+        let fresh = phase == Phase.Fresh
+        let held = phase == Phase.Offer
+        let fetch_wait = phase == Phase.FetchWait
+        let executing = phase == Phase.Execute
+        let data_wait = phase == Phase.DataWait
+        let exception = phase == Phase.Enter
 
         // The previous instruction has already written the register file.
         // A stalled data operation cannot change either operand.
@@ -80,7 +75,7 @@ module PipeCore32(
                          op = arithmetic ? function_code : 0)
 
         let equal = lhs == rhs
-        let signed_lt = (lhs ^ 2147483648) < (rhs ^ 2147483648)
+        let signed_lt = as_sint(lhs) < as_sint(rhs)
         let unsigned_lt = lhs < rhs
         let condition = (kind == 5) ? equal : (kind == 6) ? !equal :
                         (kind == 7) ? signed_lt : (kind == 8) ? !signed_lt :
@@ -99,18 +94,18 @@ module PipeCore32(
         inst lane = Lane32(offset = slice(alu.y, 1, 0), size = size,
                            unsigned_load = bit_at(instruction, 14),
                            word = result, store_data = rhs)
-        let byte0 = bit_at(lane.byte_en, 0) ? slice(result, 7, 0) : 0
-        let byte1 = bit_at(lane.byte_en, 1) ? slice(result, 15, 8) : 0
-        let byte2 = bit_at(lane.byte_en, 2) ? slice(result, 23, 16) : 0
-        let byte3 = bit_at(lane.byte_en, 3) ? slice(result, 31, 24) : 0
-        let read_data = cat(cat(byte3, byte2), cat(byte1, byte0))
+        let bytes = Bytes(result)
+        for i in 4 {
+            let observed[i] = bit_at(lane.byte_en, i) ? bytes[i] : 0
+        }
+        let read_data = pack(array_collect(Bytes, observed))
         // A live mip read and a register write both sample the retirement edge.
         let computed = lui ? imm.imm : auipc ? relative : jump ? fallthrough : alu.y
         let value = csr.legal ? csr.old_value : load ? lane.load : computed
         let bad_addr = memory & !lane.aligned
         let reject = !normal | bad_target | bad_addr
         let immediate = executing & !reject & !memory
-        let wb = immediate | (phase == WRITEBACK)
+        let wb = immediate | (phase == Phase.Writeback)
         let accessing = executing & !reject & memory
         inst csr = IrqCsr(clk = clk, rst = rst, insn = instruction, src = lhs,
                           commit = wb, exception = exception, boundary = fresh | arbitrate,
@@ -142,12 +137,13 @@ module PipeCore32(
         next offered_pc = predict ? fallthrough : fresh ? ip :
                           drain ? (csr.interrupt ? csr.mtvec : ip) : offered_pc
         next phase =
-            fetching ? (req_ready ? FETCH_WAIT : OFFER) :
-            fetch_wait ? (!rsp_valid ? FETCH_WAIT : discard ? OFFER : rsp_error ? ENTER : EXECUTE) :
-            (executing & reject) ? ENTER :
-            accessing ? (req_ready ? DATA_WAIT : EXECUTE) :
-            data_wait ? (!rsp_valid ? DATA_WAIT : rsp_error ? ENTER : WRITEBACK) :
-            FRESH
+            fetching ? (req_ready ? Phase.FetchWait : Phase.Offer) :
+            fetch_wait ? (!rsp_valid ? Phase.FetchWait :
+                          discard ? Phase.Offer : rsp_error ? Phase.Enter : Phase.Execute) :
+            (executing & reject) ? Phase.Enter :
+            accessing ? (req_ready ? Phase.DataWait : Phase.Execute) :
+            data_wait ? (!rsp_valid ? Phase.DataWait : rsp_error ? Phase.Enter : Phase.Writeback) :
+            Phase.Fresh
 
         next pending_cause = bus_error ? (fetch_wait ? 1 : store ? 7 : 5) :
                              (executing & reject) ? (ecall ? 11 : ebreak ? 3 :

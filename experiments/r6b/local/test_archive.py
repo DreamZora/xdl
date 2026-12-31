@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 from ...baselines.runner import FORMATS
+from ...example_history import ROOT as ARCHIVE
 from ...stage6a.oracle import vectors_text
 from ...syntax.verify_rtl import ROOT
 from .. import baseline
@@ -36,7 +37,7 @@ class Archive(unittest.TestCase):
             self.assertEqual(record["vectors_sha256"], sha256(text.encode()).hexdigest())
             self.assertEqual(record["samples"], len(rows))
             top = "PipeCore32" if key == "pipe" else "IrqCore32"
-            paths = [ROOT / f"examples/rv32/{top}.xdl", *(ROOT / p for p in SOURCES[1:])]
+            paths = [ARCHIVE / f"examples/rv32/{top}.xdl", *(ARCHIVE / p for p in SOURCES[1:])]
             sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in paths}
             self.assertEqual(record["mapping"]["sources"], sources)
             self.assertEqual(record["mapping"]["children"], 6)
@@ -50,10 +51,14 @@ class Archive(unittest.TestCase):
     def test_first_differences(self):
         records = self.result["faults"]
         self.assertEqual(set(records), set(FAULTS))
-        text = (ROOT / SOURCES[0]).read_text()
+        text = (ARCHIVE / SOURCES[0]).read_text()
+        current = (ROOT / SOURCES[0]).read_text()
         for name, (file, old, _, expected) in FAULTS.items():
             record = records[name]
             self.assertEqual(record["source"], file)
+            self.assertEqual(current.count(old), 1, name)
+            if name == "take_old_error":
+                old = "discard ? OFFER : rsp_error ? ENTER"  # Before the Phase enum.
             self.assertEqual(text.count(old), 1)
             self.assertEqual(record["line"], text[:text.index(old)].count("\n")+1)
             self.assertEqual(tuple(record["first_difference"]), expected)

@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ...baselines import runner
+from ...example_history import ROOT as ARCHIVE
 from ...stage7a.runner import invoke, success
 from ...stage7d.measure import digest, version
 from ...syntax.verify_rtl import run, write_dut, yosys_read
@@ -123,7 +124,7 @@ def replay(work, code, target, variant, labels, case):
 def compare(target, binary, archive, case):
     with TemporaryDirectory(prefix="xdl-r6b-phase-") as tmp:
         work = Path(tmp)
-        command = runner.project(work, binary, SPEC)
+        command = runner.project(work, binary, SPEC, source_root=ARCHIVE)
         for name, checksum in archive["mapping"]["sources"].items():
             if digest(work/name) != checksum:
                 raise ValueError(f"changed source: {name}")
