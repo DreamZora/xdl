@@ -23,7 +23,7 @@
 
 ## 复测
 
-在[更名前的检出](https://github.com/DreamZora/xdl/tree/v0.1.0a1)中，从仓库根指定已解压的 1.0.0 工程包目录 `kit` 和同修订的 LLVM 21 构建 `orc`。完整复测需要 Python 3.14、Icarus、Yosys。旧库和新库应使用独立目录，每一次构建只传入相应的根。
+在[更名前的检出](https://github.com/DreamZora/xumi/tree/v0.1.0a1)中，从仓库根指定已解压的 1.0.0 工程包目录 `kit` 和同修订的 LLVM 21 构建 `orc`。完整复测需要 Python 3.14、Icarus、Yosys。旧库和新库应使用独立目录，每一次构建只传入相应的根。
 
 ```sh
 set -eu

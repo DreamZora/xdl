@@ -14,7 +14,7 @@ iCE40HX1K、TQ144，种子 41，heap 与 router1。按 [nextpnr 0.9 源码](http
 本例新增 900 ps 全来自互连。两档约束下 ASC 和二进制摘要相同，时序判定分别为通过和失败。L3 布线报告给出 155.69 MHz，负例进程退出码为 1。L2 的 `--no-route` 未生成关键路径 JSON，日志给出 185.60 MHz，折算约 5,388 ps，与文件重算相差 135 ps。两者都保留，差异原因未定。即使 500 MHz 在日志中失败，L2 退出码仍为 0。驱动必须核对频率、状态和文件内容。
 
 - Yosys 映射出 43 个 SB_LUT4、5 个 SB_CARRY、36 个触发器。L2 与 L3 都占用 57/1280 个 LC、13/112 个 I/O、2/8 条全局网、0/16 块 RAM、0/1 个 PLL。物理资源按打包后数量计。L3 的路由属性含 483 处开关连接，L2 为 0。
-- 从 [UartTx.phase](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12) 位 1 起，经第 19 行 queue 实例，到 [Fifo2.front](../examples/fifo2/next.xum#L8) 的 CEN。两处 next 分别在第 26、19 行。SV 第 47、13 行的源位置经 Yosys src、物理单元输出位和 Xumi 映射交叉核对。L2 并列 16 个端点，示例选 front[7]。L3 并列两个，按工具报告选 front[3]。
+- 从 [UartTx.phase](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12) 位 1 起，经第 19 行 queue 实例，到 [Fifo2.front](../examples/fifo2/next.xum#L8) 的 CEN。两处 next 分别在第 26、19 行。SV 第 47、13 行的源位置经 Yosys src、物理单元输出位和 Xumi 映射交叉核对。L2 并列 16 个端点，示例选 front[7]。L3 并列两个，按工具报告选 front[3]。
 - [独立复算](../experiments/stage11/delay.py)限定为当前 1 ps 标量 SDF 子集。逐项检查 36 个启动寄存器、149 个已连接建立检查引脚的双边数据变化。102 个可由寄存器到达，另 47 个没有寄存器来源。L3 逐段核对关键路径及整个端点集合。未验证保持、时钟偏斜、多角和板级时序。无例外声明。rst、valid_in、data_in、ready_in、tx 缺外部预算。输入输出路径没有签核裕量。
 
 ## 行为验证和重跑

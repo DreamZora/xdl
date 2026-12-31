@@ -61,7 +61,7 @@ python3 -m experiments.stage94.measure.summary docs/measurements/hdl-review/warm
 
 ## 生成的硬件有什么差别
 
-本次对 XDL [重放了 12 档、4,462 步](measurements/hdl-review/replay.json)，涵盖六类电路。每档的 Verilog、SystemVerilog、字级和门级 RTLIL 共 48 份输出，与 `728c782b` 基线及 `7348fd8b` 候选各自逐字节相同。可用[原生回放和四格式导出](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage94/xdl/README.md)指定 `XDL94=target/release/xdl` 复查。
+本次对 XDL [重放了 12 档、4,462 步](measurements/hdl-review/replay.json)，涵盖六类电路。每档的 Verilog、SystemVerilog、字级和门级 RTLIL 共 48 份输出，与 `728c782b` 基线及 `7348fd8b` 候选各自逐字节相同。可用[原生回放和四格式导出](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage94/xdl/README.md)指定 `XDL94=target/release/xdl` 复查。
 
 下表沿用[第 94 阶段实测及第 103 阶段复核](stage-94.md)，未重新综合或布线。四种语言的六题均通过共同的 SV、通用综合和 iCE40 模型检查。表中为 HX8K 上的 **LUT4 数**，每类取一档；总线题只比较接在同一 RV32I 核上的外设。
 

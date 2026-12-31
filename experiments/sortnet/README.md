@@ -39,4 +39,4 @@ python3 -m experiments.sortnet --compiler target/release/xumi --quick
 python3 -m experiments.sortnet --compiler target/release/xumi --jobs 3 --compare
 ```
 
-`--compare` 在编译器摘要变化时提示，并核对工具版本、源码、向量、输出摘要、单元计数和首差。要另存完整结果，用 `--record target/sortnet.json` 替换 `--compare`；目标文件必须不存在。[原展开版及其反馈](https://github.com/DreamZora/xdl/tree/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/sortnet)用于追溯早期实验。
+`--compare` 在编译器摘要变化时提示，并核对工具版本、源码、向量、输出摘要、单元计数和首差。要另存完整结果，用 `--record target/sortnet.json` 替换 `--compare`；目标文件必须不存在。[原展开版及其反馈](https://github.com/DreamZora/xumi/tree/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/sortnet)用于追溯早期实验。

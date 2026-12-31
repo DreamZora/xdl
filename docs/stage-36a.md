@@ -47,7 +47,7 @@ python3 -m unittest discover -s experiments/stage36a -t .
 python3 -m experiments.stage36a --replay "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/replay36a
 ```
 
-[完整驱动](../experiments/stage36a/__main__.py)还需要 Yosys、ABC、nextpnr 和对应 chipdb。固定旧编译器以保留原生读新失败对照。以下使用历史文件名与工程锁，请在[更名前的检出](https://github.com/DreamZora/xdl/tree/v0.1.0a1)中执行。
+[完整驱动](../experiments/stage36a/__main__.py)还需要 Yosys、ABC、nextpnr 和对应 chipdb。固定旧编译器以保留原生读新失败对照。以下使用历史文件名与工程锁，请在[更名前的检出](https://github.com/DreamZora/xumi/tree/v0.1.0a1)中执行。
 
 ```sh
 mkdir -p target/source36a

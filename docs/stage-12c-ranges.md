@@ -42,9 +42,9 @@ python3 -m xumi_tools.ranges target/strip.json advance --assume addr=15:15 --int
 | Strip 相位 9，字节 127 | 第 26 行第 39 列加法将 127 进至 128。9 位正确，8 位译为 −128，相对 510/4 的误差为 1022/4。相位 9 的 256 种输入仅此一项越界 |
 | [Strip 更新](../experiments/round3/scaling/Strip.xum#L28-L32) | 任意四位相位会找到 15 加 1 得 16。只允许 0～9 时，暂停和前进共 20 组均保持合法。地址 15 加 5 在四位回到 4，五位可表示 20。五位完整地址域仍存在回绕 |
 | [Counter](../examples/counter/next.xum#L7)，清零、使能与 16 个旧值交叉 | 共 64 组，仅旧值 15、未清零且使能时发生回绕。清零时 32 组均为零。故意将使能放在清零之前，旧值 0 且同时置位时得到 1 |
-| [FixedPipe](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/dsp/FixedPipe.xdl#L29-L34)，任意 17 位旧值 | 131,072 组中的 64 个值溢出十位。65,471 得 511，65,472 得 512 并编码成 −512。取偶的最大误差为 64/128，写入后的最大误差达 131071/128 |
+| [FixedPipe](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/dsp/FixedPipe.xdl#L29-L34)，任意 17 位旧值 | 131,072 组中的 64 个值溢出十位。65,471 得 511，65,472 得 512 并编码成 −512。取偶的最大误差为 64/128，写入后的最大误差达 131071/128 |
 | FixedPipe 限定为有符号字节乘积加 16 位数 | 旧值 −49,024～49,151 的 98,176 组得到 −383～384。这个输入界由独立算术给出，跨实例的 `total` 仍为未知 |
-| [Quant](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/conv/Quant.xdl#L8-L18) | 完整域共 34,359,738,368 组，超限未执行。零偏置通道 4、输入 −128 时精确值 −1.5，输出 −2。大域区间推理另见[第二轮试验](../experiments/round2/ranges/README.md) |
+| [Quant](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/conv/Quant.xdl#L8-L18) | 完整域共 34,359,738,368 组，超限未执行。零偏置通道 4、输入 −128 时精确值 −1.5，输出 −2。大域区间推理另见[第二轮试验](../experiments/round2/ranges/README.md) |
 
 7 份轨迹在解释器、双 RTL、字级和门级 RTLIL 的综合前后共九条路径分别核对。Strip 两种宽度各 2,807 拍，Counter 305 拍。四份故障轨迹只执行到首次差异，九条路径的首差一致。
 

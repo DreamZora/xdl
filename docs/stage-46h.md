@@ -49,7 +49,7 @@ module Scale(in x: uint[17], in y: uint[8], out value: uint[25]) {
 | --- | --- | ---: | ---: | ---: | ---: |
 | 库无符号 | 开 | 0 | 0 | 144 | 48 |
 | 库补码 | 开 | 0 | 0 | 183 | 48 |
-| 手写 [Mul8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/mac/Mul8.xdl) 补码 | 开 | 0 | 0 | 164 | 13 |
+| 手写 [Mul8](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/mac/Mul8.xdl) 补码 | 开 | 0 | 0 | 164 | 13 |
 | Verilog 无符号 | 开 | 1 | 1 | 0 | 0 |
 | Verilog 补码 | 开 | 1 | 1 | 0 | 0 |
 | Verilog 无符号 | 关 | 1 | 0 | 143 | 10 |
@@ -75,8 +75,8 @@ module Scale(in x: uint[17], in y: uint[8], out value: uint[25]) {
 [逐项归档](../experiments/stage46h/results.json)记录源、输出、映射、激励摘要、工具和每份网表的资源。以 [43 阶段程序](../experiments/stage43/SHA256SUMS)分别运行默认解释器与显式 ORC，逐项检查采样、检查数和实际引擎。四种硬件输出先核对层次、端口和状态，再以 Icarus 重放综合前后两份电路。两路 RTLIL 通过 Yosys 转为仿真用 Verilog。签名外还核对分组可见性、特化名、实例路径、定义源位置与四份产物摘要。
 
 - 34 组双路全积、两项工程各原版与导入版，共 38 组正常轨迹、14,105 份输入。解释器全部符合。ORC 通过 36 组、14,018 份输入。65×1 与 65×65 合计 87 份因值宽拒绝，没有回退。正常电路 304 次硬件回放符合预期。
-- [Mac2](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/mac/Mac2.xdl) 保留两级顶层，仅在 [Mac1](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage46h/Mac1.xdl) 换用库。4,096 拍覆盖同时加载、旧权重、相邻级传递、负乘积、32 位累加回绕和重复复位。首轮硬件台架拒绝首拍两项、后续三项的混合格式。[修正](../experiments/stage46h/__init__.py)只补齐首拍占位字段，硬件和软件仍从第二拍才核对沿前输出。复跑保持所有沿后检查。
-- [Fir5](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage46h/Fir5.xdl) 仅替换五个常系数乘法，保留抽头时序、历史状态和输出量化。795 拍逐项核对停顿、清空、舍入、饱和与全宽累加结果。两工程使用的都是 8×8 补码乘法。无符号和异宽乘积在本轮限于组件探针，不扩大工程覆盖结论。
+- [Mac2](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/mac/Mac2.xdl) 保留两级顶层，仅在 [Mac1](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage46h/Mac1.xdl) 换用库。4,096 拍覆盖同时加载、旧权重、相邻级传递、负乘积、32 位累加回绕和重复复位。首轮硬件台架拒绝首拍两项、后续三项的混合格式。[修正](../experiments/stage46h/__init__.py)只补齐首拍占位字段，硬件和软件仍从第二拍才核对沿前输出。复跑保持所有沿后检查。
+- [Fir5](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage46h/Fir5.xdl) 仅替换五个常系数乘法，保留抽头时序、历史状态和输出量化。795 拍逐项核对停顿、清空、舍入、饱和与全宽累加结果。两工程使用的都是 8×8 补码乘法。无符号和异宽乘积在本轮限于组件探针，不扩大工程覆盖结论。
 - 缺少逻辑绑定、A 或 B 为零、两个模块分别 B=66、两个私有成员越界访问、直接乘号以及改动补码修正后的旧映射九项均拒绝。撤销修改后原映射重新验证成功，并按字节复现。
 - 四个可编译错算在两引擎和全部 32 次硬件反例回放均检出相同的首次错误。以下编号从 1 开始，错误之后的输入不计通过。
 

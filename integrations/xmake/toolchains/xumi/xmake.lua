@@ -22,7 +22,7 @@
 toolchain("xumi")
     set_kind("standalone")
     set_description("Xumi hardware description language compiler")
-    set_homepage("https://github.com/DreamZora/xdl")
+    set_homepage("https://github.com/DreamZora/xumi")
     on_load(function (toolchain)
         -- Xumi consumes the whole design in the final build step.
         toolchain:set("toolset", "ld", "xumi@" .. (os.getenv("XUMI") or "xumi"))

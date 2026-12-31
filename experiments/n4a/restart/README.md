@@ -1,6 +1,6 @@
 # N4a.2　可重启卷积的验收约定
 
-把 [N3 的 Conv](../../../examples/conv/Conv.xum) 接入[连续任务](../../../docs/npu-plan.md#n4a-容量与轮询验收)前，先独立核对任务清空。沿用 [N4a.2 归档时记录的十二份 N3 输入](https://github.com/DreamZora/xdl/blob/da64e38bb54af7a634754419df658f192b3a48df7ba3441a87511cccc2672221/experiments/conv/results.json)、同步阵列和量化参数。新顶层 `ReConv` 仅在 `rst` 之后增加 `in clear: bit`。
+把 [N3 的 Conv](../../../examples/conv/Conv.xum) 接入[连续任务](../../../docs/npu-plan.md#n4a-容量与轮询验收)前，先独立核对任务清空。沿用 [N4a.2 归档时记录的十二份 N3 输入](https://github.com/DreamZora/xumi/blob/da64e38bb54af7a634754419df658f192b3a48df7ba3441a87511cccc2672221/experiments/conv/results.json)、同步阵列和量化参数。新顶层 `ReConv` 仅在 `rst` 之后增加 `in clear: bit`。
 
 1. `clk` 与 `rst` 逐层直连。高电平的 `clear` 在上升沿把每个寄存器恢复为原初值，优先于普通更新。八个存储写口禁止写入，已写数据保留，队列计数和游标清空。沿前仍可看到旧任务及有效载荷，清空沿不计交付。沿后可以接收下一任务。仅变更工程源码，无编译器扩展。
 2. 从受检的原始文件生成，必须核对逐文件摘要、所有寄存器与更新的一一对应、所有时序子实例的清空引脚和八个写使能。保留纯组合乘法、量化和上游许可。不允许覆盖不同内容的已有工程。可重启版本与原版同名子模块应分目录物化。

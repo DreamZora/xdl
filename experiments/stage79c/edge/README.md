@@ -1,6 +1,6 @@
 # 79c　映射文件校验的边界输入
 
-[基线](../README.md#重建与复核)和试验程序都读取 Git 修订 `164811ae` 的 [Blink](https://github.com/DreamZora/xdl/blob/164811ae6cbbae742a95b306e83bb3e6a7b2fc3e6dee9e52eed8567b61d7bba7/examples/blink/next.xdl)。映射含源码位置，复测与离线检查均需本地保留该提交。
+[基线](../README.md#重建与复核)和试验程序都读取 Git 修订 `164811ae` 的 [Blink](https://github.com/DreamZora/xumi/blob/164811ae6cbbae742a95b306e83bb3e6a7b2fc3e6dee9e52eed8567b61d7bba7/examples/blink/next.xdl)。映射含源码位置，复测与离线检查均需本地保留该提交。
 
 将输入写入临时目录的 `B.xdl`，分别以 8 和 2 的 130 次方作为 CLK_HZ。两个程序各自编译并比较实际 map、netmap 和支持的目标文件字节。随后逐案在同一目录写入相同输入，比较两份程序的退出值、原始标准输出和原始诊断，另验独立的成功对象、失败原因、首个被拒绝的字段或选项。
 

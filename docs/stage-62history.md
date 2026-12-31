@@ -1,6 +1,6 @@
 # 62c 输入滤波中的参数化历史
 
-**这个工程优先用[移位寄存器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62history/packed/Filter.xdl)。** 每次采样都要读取整段历史来判断新值能否被接受。用一个定宽字直接比较，位宽随深度变化。保留独立的输出寄存器。无需新的状态语法。[工程判据](../experiments/stage62history/README.md)与源码由 `41bc4378` 固定，[实测程序](../experiments/stage62history/__main__.py)与[结果](../experiments/stage62history/results.json)见 `6735dd58`。
+**这个工程优先用[移位寄存器](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62history/packed/Filter.xdl)。** 每次采样都要读取整段历史来判断新值能否被接受。用一个定宽字直接比较，位宽随深度变化。保留独立的输出寄存器。无需新的状态语法。[工程判据](../experiments/stage62history/README.md)与源码由 `41bc4378` 固定，[实测程序](../experiments/stage62history/__main__.py)与[结果](../experiments/stage62history/results.json)见 `6735dd58`。
 
 ## 输入何时改变输出
 
@@ -10,9 +10,9 @@
 
 | 写法 | 展开后的逻辑状态 | 源码与观察位置 |
 | --- | --- | --- |
-| [显式寄存器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62history/explicit/Filter.xdl) | 总是 5 位 | 20 行，`a` 至 `d` 逐级命名。支持更大 N 要同时补声明、更新、拼接与范围限制 |
-| [定宽移位](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62history/packed/Filter.xdl) | 2 个寄存器共 N 位 | 14 行，`history[0]` 保存最近样本。查看历史需按位定位，排查时须确认移位方向 |
-| [生成实例](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62history/generated/Filter.xdl) | N 位，含 N−1 个独立 [Tap](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62history/generated/Tap.xdl) | 顶层 21 行，子模块 7 行，共 2 份定义。每级可按实例观察，且要重新拼接各级输出供比较 |
+| [显式寄存器](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62history/explicit/Filter.xdl) | 总是 5 位 | 20 行，`a` 至 `d` 逐级命名。支持更大 N 要同时补声明、更新、拼接与范围限制 |
+| [定宽移位](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62history/packed/Filter.xdl) | 2 个寄存器共 N 位 | 14 行，`history[0]` 保存最近样本。查看历史需按位定位，排查时须确认移位方向 |
+| [生成实例](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62history/generated/Filter.xdl) | N 位，含 N−1 个独立 [Tap](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62history/generated/Tap.xdl) | 顶层 21 行，子模块 7 行，共 2 份定义。每级可按实例观察，且要重新拼接各级输出供比较 |
 
 状态量按实际实例累加。行数包含注释，仅供定位。这三种写法都要在当前下降沿使用 N−1 个旧样本和本次输入共同判定。生成版中首个 `prefix` 要用 `repeat(tap[i].q, 1)`，使单个 `bit` 在 N=2 时与右侧的 `uint[1]` 同型。直接使用 `tap[i].q` 在该边界报 `E_TYPE`。最初将 `let` 放在 `next` 之后也触发了 `E_SYNTAX`。这些是编写期间的诊断，不计入下表的电路故障。
 

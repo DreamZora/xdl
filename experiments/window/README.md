@@ -78,4 +78,4 @@ python3 -m experiments.window.measure --json target/window-cost.json
 | 门级 | 268,716 | 3.082 / 3.961 | 5,432 |
 | 仿真 | 151,726 | 5.148 / 5.871 | 5,092 |
 
-**F20。** `ready_out` 经单个槽位的空闲判断回到 `ready_in`。第 128 拍帧尾受阻时，修改[坐标更新](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/window/Window.xdl#L46)使 `left` 从 6 变为 7，诊断指到[输出驱动](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/window/Window.xdl#L53)和向量第 128 行。仍需沿驱动回查更新方程。后续试用弹性级时要保持此容量与延迟，并核对数据、帧尾和两维坐标使用同一个使能。这份测量只描述显式写法，未比较候选库实现。
+**F20。** `ready_out` 经单个槽位的空闲判断回到 `ready_in`。第 128 拍帧尾受阻时，修改[坐标更新](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/window/Window.xdl#L46)使 `left` 从 6 变为 7，诊断指到[输出驱动](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/window/Window.xdl#L53)和向量第 128 行。仍需沿驱动回查更新方程。后续试用弹性级时要保持此容量与延迟，并核对数据、帧尾和两维坐标使用同一个使能。这份测量只描述显式写法，未比较候选库实现。

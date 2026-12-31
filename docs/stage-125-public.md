@@ -4,7 +4,7 @@
 
 ## 为什么第 6 拍才出错
 
-[原选择器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/sampling/compact/pick.xdl#L16)将 24 位输入恢复为 2 行、3 列、每项 4 位的数组。若改成 3 行 2 列，前两个列号都存在，[第 6 拍](../examples/sampling/short.jsonl#L6)首次读取 (0,2)。错误版本把该地址当成越界，沿后 `reply_value` 从 6 变为 0。
+[原选择器](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/sampling/compact/pick.xdl#L16)将 24 位输入恢复为 2 行、3 列、每项 4 位的数组。若改成 3 行 2 列，前两个列号都存在，[第 6 拍](../examples/sampling/short.jsonl#L6)首次读取 (0,2)。错误版本把该地址当成越界，沿后 `reply_value` 从 6 变为 0。
 
 [新顶层](../examples/sampling/typed/readout.xum#L6)和[新叶模块](../examples/sampling/typed/pick.xum#L5)在各自模块中完整声明 `Grid` 和 `Cursor`。坐标按记录字段读取，取消 `$at`、`$offset` 和手动切片；行列及符号解释在例化时比较。原本已有的泛型保持槽不变。
 

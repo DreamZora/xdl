@@ -13,7 +13,7 @@
 ## 核对升级与回退
 
 - 原程序 `c9aae0c8` 加原库、补丁程序 `a6eafa8a` 加新库、切回原程序加原库，各跑 20 组参数与 178 个已知输入样本。签名只移除源码路径、位置和声明约束，比较实际参数、输入输出名称、类型、位宽、时钟域、沿和复位。每一步比较解释器完整回复及独立预期。单槽覆盖复位、受阻、同时进出、排空后的旧值及复位取消。数值组件覆盖符号、截限边界与端点。本项是定向回放，不代表穷举或物理验证。
-- [LimitStage](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/patchkit/examples/std/LimitStage.xdl) 同时使用三个组件。替换同一路径下的库后，锁中导入文件从 7 个变为 5 个。原锁在新库和新锁在原库上各有四次 `E_LOCK`，覆盖常规校验、显式验锁及各自冷、热构建。失败未修改工程或缓存。核对导入与摘要后，在副本用 `python3 -m xdl_tools project xdl.toml --compiler "$new/xdl" --write-lock` 重建锁，再用 `--locked` 验证。两版顶层签名和 10 个样本相同。恢复原库、原程序和原锁后，原缓存与干净构建结果一致。
+- [LimitStage](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/patchkit/examples/std/LimitStage.xdl) 同时使用三个组件。替换同一路径下的库后，锁中导入文件从 7 个变为 5 个。原锁在新库和新锁在原库上各有四次 `E_LOCK`，覆盖常规校验、显式验锁及各自冷、热构建。失败未修改工程或缓存。核对导入与摘要后，在副本用 `python3 -m xdl_tools project xdl.toml --compiler "$new/xdl" --write-lock` 重建锁，再用 `--locked` 验证。两版顶层签名和 10 个样本相同。恢复原库、原程序和原锁后，原缓存与干净构建结果一致。
 - 当前工具的 `catalog check --std` 只验证 2 个索引和 3 个公开组件。原有 42 个试用调用在原安装中全部展开，换成新正式库时 40 个报 `E_IMPORT`，仍有同名库的 `std.flow.XCutReady`、`std.numeric.XRoundEven` 报 `E_VISIBILITY`。在独立工程副本改用显式根 `--library-root experiments/stdlib`，42 个调用再次展开，逐个核对实际来源和调用者 IR。实验目录仍有 45 个导出，包括与正式库重名的三个组件。不能叠加两个库根，或从调用者接线相同推断实验实现行为兼容。
 
 ## 复测

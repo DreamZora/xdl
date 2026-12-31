@@ -65,7 +65,7 @@ def inputs(release, tree):
     # The first release contains literal text, not a template. Only expand the
     # explicit slot so its published documents are still verified byte-for-byte.
     identity = (f"`{release.tag}` · `{release.compiler} {release.version}` · "
-                f"[`{release.commit[:12]}`](https://github.com/DreamZora/xdl/commit/{release.commit})").encode()
+                f"[`{release.commit[:12]}`](https://github.com/DreamZora/xumi/commit/{release.commit})").encode()
     slot = f"<!-- {release.compiler.upper()}_RELEASE -->".encode()
     for group, path in ((kit, "START.md"), (materials, "README.md")):
         group[path] = group[path].replace(slot, identity)

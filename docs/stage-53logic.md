@@ -8,8 +8,8 @@
 
 参考[基 4 Booth 乘法器的编码与部分积组织](https://www.sciencedirect.com/science/article/pii/S0045790624001459)，在普通 Xumi 中显式构造四个基 4 数位。第 i 位取 `y[2i-1] + y[2i] − 2·y[2i+1]`，最低组缺位补零。每行选择 0、x、2x，负行通过取反和独立加一实现。无符号输入还需补回 `y[7]·x·256`。两份顶层均支持 `MODE=1` 无符号、`MODE=2` 补码，默认无符号。
 
-- [folded](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage53logic/folded/Product.xdl) 把每行的加一折入最低位。最低位为原幅值的最低位，进位为该位等于零且需要取反，分别置于后续行的 1、3、5、7 位。先压缩 0、1、3 行，再将和与 2、4 行压缩，最后把三行压为两行相加。
-- [explicit](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage53logic/explicit/Product.xdl) 保留取反后的最低位，修正量放在 0、2、4、6 位。先压缩 0、3、4 行，再将移位后的进位与 1、2 行压缩，最后相加三项。
+- [folded](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage53logic/folded/Product.xdl) 把每行的加一折入最低位。最低位为原幅值的最低位，进位为该位等于零且需要取反，分别置于后续行的 1、3、5、7 位。先压缩 0、1、3 行，再将和与 2、4 行压缩，最后把三行压为两行相加。
+- [explicit](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage53logic/explicit/Product.xdl) 保留取反后的最低位，修正量放在 0、2、4、6 位。先压缩 0、3、4 行，再将移位后的进位与 1、2 行压缩，最后相加三项。
 
 两种写法都以一个取反的符号位替换符号扩展的长尾。四个符号位分别位于 11、11、13、15 位，增加的固定值合计 0xb000，所以加 0x5000 在 16 位内抵消。补码的第 15 位可由输入异号且均非零直接确定，正积中仅 `(−128)×(−128)` 达到 2¹⁴，负积均大于 −2¹⁴。因此第 14 位为负号或该边界，末级进位只需给出低 14 位。
 

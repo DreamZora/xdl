@@ -12,7 +12,7 @@
 | 16 种标识符 × 20 个位置 | 320 例十种产物一致。覆盖 `fn`、`return`、`struct`、`enum`、`pack`、`enum_valid`、`interface`、`sink`、`source`、`for`、四个移位或重复函数名、两个乘法函数名 |
 | `if` 和 `else` × 20 个位置 | 作为逻辑库键的两例仍通过，其余 38 例仍以 `E_NAME` 拒绝 |
 
-首次筛查把旧树 518 份 Xumi 文件逐一用作顶层。404 份通过，另 114 份含库索引、缺依赖或镜像的输入、负例和历史语法草案。两版对这 114 份均拒绝，只有六份 `clocked.xum` 的诊断变化。比如 [Blink 第 11 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/blink/clocked.xdl#L11) 的 `if tick` 原报 `E_SYNTAX`，静态展开识别 `if` 后报 `E_CONST`，信号不能作展开条件。固定复测保留这六项，未收录其余 108 项。各组有重叠，不能相加视作独立工程数。
+首次筛查把旧树 518 份 Xumi 文件逐一用作顶层。404 份通过，另 114 份含库索引、缺依赖或镜像的输入、负例和历史语法草案。两版对这 114 份均拒绝，只有六份 `clocked.xum` 的诊断变化。比如 [Blink 第 11 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/blink/clocked.xdl#L11) 的 `if tick` 原报 `E_SYNTAX`，静态展开识别 `if` 后报 `E_CONST`，信号不能作展开条件。固定复测保留这六项，未收录其余 108 项。各组有重叠，不能相加视作独立工程数。
 
 ## 从仓库根复测
 

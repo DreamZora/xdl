@@ -1,6 +1,6 @@
 # 编译产物与修改版的边界
 
-Xumi 采用 [NCRL 1.0 Draft 12](../../LICENSE) 的默认规则，**没有选用产物附约**。此页是使用说明，不增加许可条件。[旧的产物附加条款提案](https://github.com/DreamZora/xdl/blob/bf9b3450df5c8ca2991f060968d9e4ad00a17df5d533ef52c98c067edfb511d2/docs/licensing/output-terms.md)从未生效。
+Xumi 采用 [NCRL 1.0 Draft 12](../../LICENSE) 的默认规则，**没有选用产物附约**。此页是使用说明，不增加许可条件。[旧的产物附加条款提案](https://github.com/DreamZora/xumi/blob/bf9b3450df5c8ca2991f060968d9e4ad00a17df5d533ef52c98c067edfb511d2/docs/licensing/output-terms.md)从未生效。
 
 例如，团队修改了 Xumi 的优化器，用它为自研芯片生成 Verilog：
 

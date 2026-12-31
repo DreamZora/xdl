@@ -26,7 +26,7 @@
 
 ## 从仓库根复测
 
-Python 3.11+ 与 Icarus 12.0。离线单测只读仓库文件，用[逐位模型](../experiments/stage78lang/__init__.py)重建历史失败与修正结果，不依赖编译产物。完整复跑指定 RC1 解包程序、显式库根和新输出目录。令 `kit` 指向 RC1 解包目录。以下旧版命令在[更名前的检出](https://github.com/DreamZora/xdl/tree/v0.1.0a1)运行。
+Python 3.11+ 与 Icarus 12.0。离线单测只读仓库文件，用[逐位模型](../experiments/stage78lang/__init__.py)重建历史失败与修正结果，不依赖编译产物。完整复跑指定 RC1 解包程序、显式库根和新输出目录。令 `kit` 指向 RC1 解包目录。以下旧版命令在[更名前的检出](https://github.com/DreamZora/xumi/tree/v0.1.0a1)运行。
 
 ```sh
 python3 -m unittest discover -s experiments/stage78lang -t .

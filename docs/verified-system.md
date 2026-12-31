@@ -1,6 +1,6 @@
 # 用 HX8K 验证带启动 RAM 的 RV32I 系统
 
-**主验证器件为 iCE40 HX8K-CT256。** [本工程](../experiments/verified_system/Board.xum)把原有的 [RV32I 多周期核](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/rv32/Core32.xdl)、寄存器组、译码、立即数、运算单元和字节通路接到[单笔总线](../experiments/verified_system/Fabric.xum)、共享启动与数据 RAM 和 [APB GPIO](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/mcu/ApbGpio.xdl)。这套单钟系统可以完整放入器件，装载真实固件，使用原始器件模型和位流解码双重验证。没有援引 R8 上的 ECP5 适配结果。R8 的双钟、缓存、DMA 与加速器另做逻辑验证，不计入这里的数字器件覆盖。
+**主验证器件为 iCE40 HX8K-CT256。** [本工程](../experiments/verified_system/Board.xum)把原有的 [RV32I 多周期核](https://github.com/DreamZora/xumi/blob/legacy_v1.0.1/examples/rv32/Core32.xdl)、寄存器组、译码、立即数、运算单元和字节通路接到[单笔总线](../experiments/verified_system/Fabric.xum)、共享启动与数据 RAM 和 [APB GPIO](https://github.com/DreamZora/xumi/blob/legacy_v1.0.1/examples/mcu/ApbGpio.xdl)。这套单钟系统可以完整放入器件，装载真实固件，使用原始器件模型和位流解码双重验证。没有援引 R8 上的 ECP5 适配结果。R8 的双钟、缓存、DMA 与加速器另做逻辑验证，不计入这里的数字器件覆盖。
 
 [正式包复验](../experiments/verified_system/results.json)使用冻结修订 `1957cad3` 的 `xdl 1.0.1` 工程包 `708fcb5f` 重新执行，结果除程序身份外与 `23a663c5` 和 `d01722c3` 一致。静态程序 SHA-256 为 `a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34`。重新汇编和链接固件，从 Xumi 解释、导出、映射和布线一直运行到位流故障注入与恢复。与[1.0.0 对照](../experiments/verified_system/rehearsal.json)逐项比对，除程序身份外的归档字段完全一致。1.0.1 的 25 MHz 约束、两块 RAM 的 8,192 位内容、全部正常与故障轨迹都通过。
 

@@ -13,8 +13,8 @@ python3 -m experiments.stage83edge --base "$base" --trial "$trial" --out "$work/
 
 | 工程 | 输入 | 应通过 | 应拒绝 |
 | --- | --- | ---: | ---: |
-| [Blink](https://github.com/DreamZora/xdl/blob/164811ae6cbbae742a95b306e83bb3e6a7b2fc3e6dee9e52eed8567b61d7bba7/examples/blink/next.xdl) | 复用 [79c 边界检查](../stage79c/edge/README.md)，包括超宽参数、深度边界和选项冲突 | 8 | 78 |
-| [Adder](https://github.com/DreamZora/xdl/blob/4fdcee75599d9a490d314efa6630b1bf31dd89eb44b84ae62788509a8b4250d5/examples/adder/next.xdl) | W=4 的 map 与 netmap，含 Unicode 路径、生成名和已有实体文件 | 7 | 44 |
+| [Blink](https://github.com/DreamZora/xumi/blob/164811ae6cbbae742a95b306e83bb3e6a7b2fc3e6dee9e52eed8567b61d7bba7/examples/blink/next.xdl) | 复用 [79c 边界检查](../stage79c/edge/README.md)，包括超宽参数、深度边界和选项冲突 | 8 | 78 |
+| [Adder](https://github.com/DreamZora/xumi/blob/4fdcee75599d9a490d314efa6630b1bf31dd89eb44b84ae62788509a8b4250d5/examples/adder/next.xdl) | W=4 的 map 与 netmap，含 Unicode 路径、生成名和已有实体文件 | 7 | 44 |
 | Adder | 单独检查语法、深度、NUL、重复键与冒号间空白及错误顺序 | 0 | 39 |
 
 合法输入涵盖每一层对象逆序、空白变化、非 ASCII 字符及标点转义、真实生成键 `$xdl$c0` 的等价写法，以及关闭源码注释。另测同名转义的重复键、末尾重复键、私有数字伪装对象、`-0`、指数和大整数，核对过期引用优先于参数和其他字段。旧实现对整份 JSON 的结构检查会在早到的重复键之前报告尾部坏转义、坏数字或首键为私有 RawValue 的对象。嵌套重复键位置相对当前子树。保留这些可观察行为的差分证据不代表扩大格式支持范围。

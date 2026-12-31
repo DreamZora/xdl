@@ -1,6 +1,10 @@
 # 从 XDL 迁移到 Xumi（须弥）
 
-先复制工程，在副本中一次性更新源码、引用和构建配置。不要直接替换整个仓库中的 `xdl`：GitHub 仓库地址仍为 `DreamZora/xdl`，历史归档也使用原名。
+先复制工程，在副本中一次性更新源码、引用和构建配置。GitHub 仓库已改名为 [DreamZora/xumi](https://github.com/DreamZora/xumi)。已有克隆可执行以下命令更新 HTTPS 远端，历史归档仍使用原名。
+
+```sh
+git remote set-url origin https://github.com/DreamZora/xumi.git
+```
 
 | 项目 | 原名 | 现名 |
 | --- | --- | --- |

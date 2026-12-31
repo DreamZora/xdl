@@ -9,7 +9,7 @@
 ### 先演练，再推送一个版本标签
 
 1. 更新 `Cargo.toml` 中的包版本及 `Cargo.lock` 里对应的 `xumi` 条目，提交并推送待发修订。用 `python3 -B -m experiments.alpha identity HEAD` 确认[标签、通道和附件名](../experiments/alpha/README.md#先核对发布身份)。
-2. 在 [Actions → Release](https://github.com/DreamZora/xdl/actions/workflows/release.yml) 选择 **Run workflow** 和待发分支，或执行 `gh workflow run release.yml --ref main`。手动运行只演练，不建立标签、草稿或发行版。检查该次运行的提交、测试、附件与校验表。
+2. 在 [Actions → Release](https://github.com/DreamZora/xumi/actions/workflows/release.yml) 选择 **Run workflow** 和待发分支，或执行 `gh workflow run release.yml --ref main`。手动运行只演练，不建立标签、草稿或发行版。检查该次运行的提交、测试、附件与校验表。
 3. 在同一提交上推送新标签。以下以 Cargo 版本 `0.1.0-alpha.2` 为例；已发布的标签不能复用。
 
 ```sh
@@ -34,7 +34,7 @@ git push origin "refs/tags/$tag"
 
 1. 记录候选源码与 [166～172 验收范围](../experiments/through172/README.md)。先按下面的许可清单核对材料。从同一提交构建普通和静态 ORC 两版，并按[打包入口](../experiments/alpha/README.md)两次独立构建 Linux x86-64 静态解释器。发行附件不含试用库或 LLVM。
 2. 核对打包与离线源码重建、程序和第三方重链接输入。使用解包程序执行新命令、独立工程与两版联验，检查失败、恢复和无 Python 环境。记录器件模型、实际覆盖和未证明项。按配对协议复测四语，结果提交与候选源码提交分别列出。
-3. 在公开仓库 DreamZora/xdl 以预发行方式发布 `v0.1.0a1`，版本输出应为 `xdl 0.1.0-alpha.1`。核对标签指向、预发行标记与四件附件；重新下载后用本地独立校验表验包，再实际执行 Blink 和分组仲裁示例。
+3. 在公开仓库 DreamZora/xumi 以预发行方式发布 `v0.1.0a1`，版本输出应为 `xdl 0.1.0-alpha.1`。核对标签指向、预发行标记与四件附件；重新下载后用本地独立校验表验包，再实际执行 Blink 和分组仲裁示例。
 
 ## 当前许可核对
 

@@ -12,13 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DreamZora/xdl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/mark-github-dark.svg"><img
+  <a href="https://github.com/DreamZora/xumi"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/mark-github-dark.svg"><img
     src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/mark-github-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;GitHub</a>&nbsp;
-  <a href="https://github.com/DreamZora/xdl/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/tag-dark.svg"><img
+  <a href="https://github.com/DreamZora/xumi/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/tag-dark.svg"><img
     src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/tag-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;發行版</a>&nbsp;
-  <a href="https://github.com/DreamZora/xdl/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/issue-opened-dark.svg"><img
+  <a href="https://github.com/DreamZora/xumi/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/issue-opened-dark.svg"><img
     src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/issue-opened-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;議題</a>&nbsp;
-  <a href="https://github.com/DreamZora/xdl/actions/workflows/ci.yml"><img src="https://github.com/DreamZora/xdl/actions/workflows/ci.yml/badge.svg?branch=main" align="middle" alt="CI"></a>
+  <a href="https://github.com/DreamZora/xumi/actions/workflows/ci.yml"><img src="https://github.com/DreamZora/xumi/actions/workflows/ci.yml/badge.svg?branch=main" align="middle" alt="CI"></a>
 </p>
 
 <p align="center">

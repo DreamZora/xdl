@@ -36,7 +36,7 @@ xmake addon --install "$out/xumi-xmake-addon"
 
 插件来自指定提交的 [integrations/xmake](../../integrations/xmake/README.md)，独立于宿主平台。解包目录直接包含 `addon.lua`、规则、工具链、模块、模板、说明和许可文件。使用时另备 Xmake 3.1.1+ 和 `xumi`。
 
-为已有插件附件的标签更新 Xmake 分发索引时，`add_urls` 使用 `https://github.com/DreamZora/xdl/releases/download/$(version)/xumi-xmake-addon.tar.gz`。在 `add_versions` 中录入完整标签（含 `v`）和该次发布 `SHA256SUMS` 中插件这一行的摘要。整仓源码包的根目录不是插件目录，不能替代该附件。
+为已有插件附件的标签更新 Xmake 分发索引时，`add_urls` 使用 `https://github.com/DreamZora/xumi/releases/download/$(version)/xumi-xmake-addon.tar.gz`。在 `add_versions` 中录入完整标签（含 `v`）和该次发布 `SHA256SUMS` 中插件这一行的摘要。整仓源码包的根目录不是插件目录，不能替代该附件。
 
 ## 重建冻结版
 

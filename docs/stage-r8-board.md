@@ -1,6 +1,6 @@
 # R8 两种器件的实证与 MCU 布线
 
-本轮用 ECP5 实现[归档 R8Top](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/r8/R8Top.xdl) 的完整 handoff 配置。当前[独立工程](../examples/r8/README.md)已更改缓存、片上互连和串口实现，下列布线数据只适用于原修订。**外部行为验收已改用[器件数字仿真](roadmap.md#第-29-至-34-阶段执行顺序)。** 本文保留早期带理想分频器的结果。当前以 [ECP5 整机](stage-33a.md)核对全部已用映射原语和适配后的布线连接，以 [HX1K 外设](stage-33b.md)独立核验解码位流。两项都直接观测串口、GPIO、复位和重启。供电、信号完整性和板上接线不计入数字模型。以下证据只覆盖工具处理的设计和数字模型。
+本轮用 ECP5 实现[归档 R8Top](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/r8/R8Top.xdl) 的完整 handoff 配置。当前[独立工程](../examples/r8/README.md)已更改缓存、片上互连和串口实现，下列布线数据只适用于原修订。**外部行为验收已改用[器件数字仿真](roadmap.md#第-29-至-34-阶段执行顺序)。** 本文保留早期带理想分频器的结果。当前以 [ECP5 整机](stage-33a.md)核对全部已用映射原语和适配后的布线连接，以 [HX1K 外设](stage-33b.md)独立核验解码位流。两项都直接观测串口、GPIO、复位和重启。供电、信号完整性和板上接线不计入数字模型。以下证据只覆盖工具处理的设计和数字模型。
 
 ## 修复版布线结果
 
@@ -18,7 +18,7 @@
 
 ## 板级边界
 
-[预登记](../experiments/r8/board/protocol.md)采用 [ULX3S v2.x 和 v3.0.x 管脚表](https://github.com/emard/ulx3s/blob/master/doc/constraints/ulx3s_v20.lpf)，目标模型为 LFE5U-85F-6CABGA381。9a [目标选择](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/r8/board/target.toml)锁住器件数据库、[原语包](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/r8/board/cells.toml)和工具。20 个 Xumi 定义、23 个实例含顶层。CODE 和 DATA 各 1 KiB，无调试扫描。生成器、固件和板级测试的输入摘要一起核对。
+[预登记](../experiments/r8/board/protocol.md)采用 [ULX3S v2.x 和 v3.0.x 管脚表](https://github.com/emard/ulx3s/blob/master/doc/constraints/ulx3s_v20.lpf)，目标模型为 LFE5U-85F-6CABGA381。9a [目标选择](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/r8/board/target.toml)锁住器件数据库、[原语包](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/r8/board/cells.toml)和工具。20 个 Xumi 定义、23 个实例含顶层。CODE 和 DATA 各 1 KiB，无调试扫描。生成器、固件和板级测试的输入摘要一起核对。
 
 - [封装层](../examples/r8/board/board.sv)把 G2 的 25 MHz 接到 sys_clk。CLKDIVF 二分频得到 io_clk，两个域同源。nextpnr 从[引脚约束](../examples/r8/board/board.lpf)推导 12.5 MHz。逐位检查 DCCA 与 CLKDIVF 连接，核对两个域均符合 [Xumi 周期](../examples/r8/board/board.xumt)，按每个触发器的时钟连接统计覆盖。
 - 复位 D6 低有效，向 L4 发送 500 kbit/s 8N1。B11 双向引脚由 TRELLIS_IO 接收、驱动和三态控制，本工程选择弱下拉。B2、C2、C1 分别输出完成、故障和看门狗状态。引脚仿真用 tri0 表示无外部驱动时的数据。另在无下拉的独立模型验证高阻、外部输入、内部驱动、争用及恢复，共 7 项。
@@ -27,14 +27,14 @@
 
 ## 换器件对照
 
-将[阶段 11](stage-11.md)的名义 UART 切换到 ECP5。保持 Xumi 与 40 ns 约束相同，包含源码注释的 SV 也逐字节相同。ECP5 使用独立[13 脚封装约束](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/r8/board/uart.lpf)，结果与整机的 7 脚配置分开。见[原始对照](../experiments/r8/board/uart.json)。
+将[阶段 11](stage-11.md)的名义 UART 切换到 ECP5。保持 Xumi 与 40 ns 约束相同，包含源码注释的 SV 也逐字节相同。ECP5 使用独立[13 脚封装约束](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/r8/board/uart.lpf)，结果与整机的 7 脚配置分开。见[原始对照](../experiments/r8/board/uart.json)。
 
 | 目标 | 时序单元 | 物理资源 | 寄存器最长时间 | 裕量 | 来源 |
 | --- | ---: | --- | ---: | ---: | --- |
 | iCE40 HX1K | 36 FF | 57 LC | 6,423 ps | +33,577 ps | phase[1] 到 queue.front[3] |
 | ECP5 85F | 36 FF | 67 COMB | 4,682 ps | +35,318 ps | phase[4] 到 queue.front[2] |
 
-两组起点均在 [UartTx 第 12 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xum#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
+两组起点均在 [UartTx 第 12 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xum#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
 
 复位修复和映射元数据更新后，用同一版 86616c44 编译器另行重跑两种器件上的 UART。iCE40 的两档时序和位流读回、ECP5 的布线和回源均保持一致。两份 JSON 摘要与各自初次归档逐字段对照时，只有编译器身份和证据摘要变化。
 

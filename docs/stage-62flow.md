@@ -4,15 +4,15 @@
 
 ## 工程接口
 
-[FrameTags](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl) 使用 4 位帧号，给每个输入项加上当前帧号和最高位的结束标志，支持 N=1 到 4。每个上升沿先检查高有效同步复位，复位取消所有在途标记并将帧号清零。非复位沿上，若末端为空或接收端置位 consume，则 ready_in 为 1，允许整条链一起推进。消费发生在沿前 valid_out 和 consume 同时成立时。
+[FrameTags](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl) 使用 4 位帧号，给每个输入项加上当前帧号和最高位的结束标志，支持 N=1 到 4。每个上升沿先检查高有效同步复位，复位取消所有在途标记并将帧号清零。非复位沿上，若末端为空或接收端置位 consume，则 ready_in 为 1，允许整条链一起推进。消费发生在沿前 valid_out 和 consume 同时成立时。
 
 当 valid_in 且 ready_in 时移入一项。若这一项有 last 标志，帧号在沿后加一，满 16 帧后回绕。若只有 ready_in，则移入空泡。无效输出的 tag 为零。阻塞时已提出的有效输入必须保持，帧号不能递增，输出也不能重发。第 k 个推进沿接收的项在第 k+N−1 个推进沿后可见，最早在第 k+N 个推进沿消费。这里没有逐级独立的反压。
 
 | 源码 | 顶层有效行 | 展开状态 | 定位方式 |
 | --- | ---: | ---: | --- |
-| [逐级声明](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62flow/explicit/FrameTags.xdl) | 28 | 28 位 | first 至 fourth，静态选择最后一级，其余寄存器仍参与更新 |
-| [单个移位组件](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl) | 19 | 4 + 6N 位 | delay.stages 的最低 6 位是最近移入的字，最高 6 位为输出项 |
-| [生成单级实例](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62flow/generated/FrameTags.xdl) | 28 | 4 + 6N 位 | 每级 delay[i] 独立保存 6 位，共用一份 N=1 特化定义 |
+| [逐级声明](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/explicit/FrameTags.xdl) | 28 | 28 位 | first 至 fourth，静态选择最后一级，其余寄存器仍参与更新 |
+| [单个移位组件](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl) | 19 | 4 + 6N 位 | delay.stages 的最低 6 位是最近移入的字，最高 6 位为输出项 |
+| [生成单级实例](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/generated/FrameTags.xdl) | 28 | 4 + 6N 位 | 每级 delay[i] 独立保存 6 位，共用一份 N=1 特化定义 |
 
 有效行剔除空行和整行注释。后两种都显式绑定现有的 std.queues，表中未计重复使用的库代码。初次把 advance 定义在对应的 present 局部值之前，得到 E_NAME。层次版直接读取实例的 valid_out，实例声明可以稍后出现。手写版的寄存器声明必须放在局部组合值之前。
 
