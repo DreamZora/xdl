@@ -21,6 +21,15 @@ done
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+
+# This verifier's original stage 52 reference, independent of the candidate checkout.
+revision=fb5c58907d8a514e14e3c75c999bb85de44896bfa8d0cb5a5bf4947d38098ecd
+reference="$revision:experiments/stage52coverage/results.json"
+if ! git -C "$(dirname "$0")" cat-file blob "$reference" >"$tmp/reference.json"; then
+    echo "cannot read archived input $reference; check Git history" >&2
+    exit 1
+fi
+
 audit() {
     local name=$1 expected=$2
     shift 2
@@ -73,6 +82,6 @@ for name in dsp soft blackbox ram; do
     # Source attributes may contain installation paths. Compare the inputs with
     # this build's receipt and the complete result with the independent archive.
     jq -e --arg name "$name" --slurpfile got "$tmp/audit.json" --slurpfile receipt "$base/$name/receipt.json" \
-        '(.cases[$name].coverage | .inputs = $receipt[0]) == $got[0]' experiments/stage52coverage/results.json >/dev/null
+        '(.cases[$name].coverage | .inputs = $receipt[0]) == $got[0]' "$tmp/reference.json" >/dev/null
     jq -r --arg name "$name" '[$name,.model.status,.timing.status,.timing.measured_pins,.timing.required_pins,.timing.slack_ps] | @tsv' "$tmp/audit.json"
 done
