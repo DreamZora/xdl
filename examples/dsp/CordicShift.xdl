@@ -1,11 +1,4 @@
-// Arithmetic right shift of a Q2.20 value by the micro-rotation index.
+// Arithmetic shift replicates the sign of the incoming Q2.20 bit pattern.
 module CordicShift(in value: uint[22], in amount: uint[4], out shifted: uint[22]) {
-    let sign = bit_at(value, 21)
-    let fill2 = cat(sign, sign)
-    let fill4 = cat(fill2, fill2)
-    let fill8 = cat(fill4, fill4)
-    let s1 = bit_at(amount, 0) ? cat(sign, slice(value, 21, 1)) : value
-    let s2 = bit_at(amount, 1) ? cat(fill2, slice(s1, 21, 2)) : s1
-    let s4 = bit_at(amount, 2) ? cat(fill4, slice(s2, 21, 4)) : s2
-    drive shifted = bit_at(amount, 3) ? cat(fill8, slice(s4, 21, 8)) : s4
+    drive shifted = sar(value, amount)
 }

@@ -1,45 +1,42 @@
-// 65536 phase ticks per turn. Accept on valid_in & ready_in outside reset.
-// 16 rotation edges, then valid_out pulses once. Outputs are signed Q2.14.
+// One turn is 65536 phase ticks. Accept valid_in & ready_in outside reset.
+// Pulse valid_out after 16 rotations; cosine and sine carry Q2.14 bits.
 module Cordic(
     in clk: clock, in rst: bit, in valid_in: bit, in phase: uint[16],
     out ready_in: bit, out valid_out: bit, out cosine: uint[16], out sine: uint[16],
     out dbg_step: uint[5], out dbg_x: uint[22], out dbg_y: uint[22], out dbg_z: uint[24]
 ) {
+    array Angles[16]: sint[24]
     sync rising(clk) reset high(rst) {
         reg index: uint[5] = 16
-        reg x: uint[22] = 0
-        reg y: uint[22] = 0
-        reg z: uint[24] = 0
+        reg x: sint[22] = 0
+        reg y: sint[22] = 0
+        reg z: sint[24] = 0
         reg done: bit = 0
 
-        // The quadrant selects an axis. Compensate for the gain of 16 rotations.
         let idle = index == 16
         let launch = idle & valid_in
+        // Pre-rotate to the quadrant axis. The Q2.20 radius cancels CORDIC gain.
         let quadrant = slice(phase, 15, 14)
-        let zero = x & 0
-        let radius = zero | 636751
-        let opposite = zero -% radius
+        let radius: sint[22] = 636751
+        let opposite = 0 -% radius
         let init_x = quadrant == 0 ? radius : quadrant == 2 ? opposite : 0
         let init_y = quadrant == 1 ? radius : quadrant == 3 ? opposite : 0
-        let init_z = cat(slice(zero, 1, 0), cat(slice(phase, 13, 0), slice(zero, 7, 0)))
+        let pad: uint[10] = 0
+        let init_z = as_sint(shl(cat(pad, slice(phase, 13, 0)), 8))
 
-        // Round atan(2^-i) to a 24-bit binary angle. Four groups of four.
-        let col = slice(index, 1, 0)
-        let row = slice(index, 3, 2)
-        let base = z & 0
-        let a0 = col == 0 ? 2097152 : col == 1 ? 1238021 : col == 2 ? 654136 : base | 332050
-        let a1 = col == 0 ? 166669 : col == 1 ? 83416 : col == 2 ? 41718 : base | 20860
-        let a2 = col == 0 ? 10430 : col == 1 ? 5215 : col == 2 ? 2608 : base | 1304
-        let a3 = col == 0 ? 652 : col == 1 ? 326 : col == 2 ? 163 : base | 81
-        let angle = row == 0 ? a0 : row == 1 ? a1 : row == 2 ? a2 : a3
-
-        // Take both shifts from the same pre-edge vector.
+        // Round atan(2^-i) in units of 1/2^24 turn. No ROM read latency.
+        let angles = array_of(Angles,
+            2097152, 1238021, 654136, 332050, 166669, 83416, 41718, 20860,
+            10430, 5215, 2608, 1304, 652, 326, 163, 81)
         let amount = slice(index, 3, 0)
-        inst sx = CordicShift(value = x, amount = amount)
-        inst sy = CordicShift(value = y, amount = amount)
-        let negative = bit_at(z, 23)
-        let rotate_x = negative ? x +% sy.shifted : x -% sy.shifted
-        let rotate_y = negative ? y -% sx.shifted : y +% sx.shifted
+        let angle = angles[amount]
+        inst sx = CordicShift(value = as_uint(x), amount = amount)
+        inst sy = CordicShift(value = as_uint(y), amount = amount)
+        let dx = as_sint(sy.shifted)
+        let dy = as_sint(sx.shifted)
+        let negative = z < 0
+        let rotate_x = negative ? x +% dx : x -% dx
+        let rotate_y = negative ? y -% dy : y +% dy
         let residual = negative ? z +% angle : z -% angle
 
         next index = launch ? 0 : idle ? index : index +% 1
@@ -47,13 +44,14 @@ module Cordic(
         next y = launch ? init_y : idle ? y : rotate_y
         next z = launch ? init_z : idle ? z : residual
         next done = index == 15
+
         drive ready_in = idle
         drive valid_out = done
         drive cosine = done ? slice(x, 21, 6) : 0
         drive sine = done ? slice(y, 21, 6) : 0
         drive dbg_step = index
-        drive dbg_x = x
-        drive dbg_y = y
-        drive dbg_z = z
+        drive dbg_x = as_uint(x)
+        drive dbg_y = as_uint(y)
+        drive dbg_z = as_uint(z)
     }
 }
