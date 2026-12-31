@@ -1,5 +1,6 @@
 """Package a target build and test its extracted bytes outside the checkout."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -11,7 +12,7 @@ binary = "xumi.exe" if platform.startswith("windows-") else "xumi"
 program = Path("target", target, "release", binary)
 runner = ["qemu-arm", "-L", "/usr/arm-linux-gnueabihf"] if platform == "linux-armv7" else []
 version = subprocess.check_output([*runner, str(program), "--version"], text=True).split()[1]
-revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+revision = os.environ["REVISION"]
 archive = Path("dist", f"xumi-{version.replace('-alpha.', 'a').replace('-beta.', 'b')}-{platform}.tar.gz")
 archive.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as temp:
