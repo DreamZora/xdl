@@ -1,0 +1,6 @@
+version = 1
+top = "Window"
+source = "Window.xdl"
+# A 4x3 frame produces two adjacent 3x3 windows.
+params = { W = 4, H = 3 }
+tests = { raster = "raster.jsonl" }

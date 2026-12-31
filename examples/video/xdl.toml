@@ -1,0 +1,5 @@
+version = 1
+top = "VideoEdge"
+source = "VideoEdge.xdl"
+libs = ["../window/Window.xdl", "../elastic/next.xdl"]
+tests = { sobel = "sobel.jsonl" }

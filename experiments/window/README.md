@@ -13,7 +13,7 @@
 | 丢帧尾窗口 | 第 64 拍沿后 `valid_out` 应为 1 |
 | 输出受阻时继续推进左坐标 | 第 128 拍沿后 `left` 应保持 6 |
 
-从仓库根用 Python 3.10+ 复核输入与协议。
+[现行示例](../../examples/window/README.md)用行数组代替手工拼接。以下复测在仓库根用 Python 3.10+ 和 [Git 历史](../example_history.py) 提取 `612db20c` 的原文件，保留原始上下行互换注错点及归档摘要。
 
 ```sh
 python3 -m unittest discover -s experiments/window -t .
@@ -21,16 +21,17 @@ python3 -m unittest discover -s experiments/window -t .
 
 ## 复测实现与四种输出
 
-[Window.xdl](../../examples/window/Window.xdl) 使用两个深度 W 的独立 1R1W RAM。接收一个像素时，从当前列组合读出前一行和前两行的旧像素，同时把前一行移入较老的缓存，把新像素写入较新的缓存。每行另保留最近两个像素。新帧的前两行屏蔽未写位置，前两列覆盖行尾历史，输出不依赖上电值。暂停时行存储、列号、行号和窗口保持。无停顿下每拍可接收一个像素，默认 63 个输入产生 35 个窗口。
+归档的 `Window.xdl` 使用两个深度 W 的独立 1R1W RAM。接收一个像素时，从当前列组合读出前一行和前两行的旧像素，同时把前一行移入较老的缓存，把新像素写入较新的缓存。每行另保留最近两个像素。新帧的前两行屏蔽未写位置，前两列覆盖行尾历史，输出不依赖上电值。暂停时行存储、列号、行号和窗口保持。无停顿下每拍可接收一个像素，默认 63 个输入产生 35 个窗口。
 
-从仓库根执行。硬件回放需要 Icarus、vvp 和 Yosys。短测只跑默认与最小帧，完整回放还加三个配置及四个源码故障。`--orc` 需要带 LLVM 21 的第二份程序，只验证含 RAM 时明确拒绝。省略时报告中的 `orc` 为 `null`。
+从仓库根执行。硬件回放需要 Icarus、vvp 和 Yosys。短测只跑默认与最小帧，完整回放还加三个配置及四个源码故障。旧版 `--orc` 判据是拒绝含 RAM 的工程，仅重建原归档时使用。当前 ORC 支持 RAM，直接用下方的 `--engine orc` 命令检查新窗口。
 
 ```sh
 cargo build --release --locked
 python3 -m experiments.window --quick
+python3 -m experiments.window --json target/window.json
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.window --orc target/8b-orc/release/xdl --json target/window.json
-diff -u experiments/window/results.json target/window.json
+target/8b-orc/release/xdl examples/window/Window.xdl -P W=4 -P H=3 \
+  --engine orc --sim examples/window/raster.jsonl
 ```
 
 [运行器](__main__.py)用空 PATH 调用 Rust 编译器，校验 `W=2` 和 `H=2` 均报 `E_CONSTRAINT`。正常输入用 `--sim` 和 `--events --known-bits` 两种方式重放。后者逐位检查首拍复位后所有可见数据均已知。五次显式 ORC 请求在首拍前报 `E_TARGET`，未计入通过路径。四个故障通过事件解释器和[四种输出](hardware.py)综合前后分别核对首差。先单独按 Verilog-2001、SystemVerilog 解析双 RTL，再加载测试台。两种直出用 Yosys 读回，检查实际单元白名单、端口和时钟，核对两条 RAM 从源文件到两种 RTL、存储单元和所有门级字的映射。另从原始产物执行 `synth -top Window -flatten -noabc` 并逐拍重放。

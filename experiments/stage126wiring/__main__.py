@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from experiments.example_history import ROOT as HISTORY
 from experiments.iteration.standalone import isolated_run
 from experiments.stage12d.layouts import WORDS, synthesize, vectors
 from experiments.stage106.ports.__main__ import vectors as routes
@@ -56,7 +57,7 @@ def replay(root, compiler, hardware):
         return len(rows)
 
     stage("experiments/stage12d", "video.json", "mcu.json")
-    stage("examples", "video/VideoEdge.xdl", "window/Window.xdl", "elastic/next.xdl")
+    stage(HISTORY / "examples", "video/VideoEdge.xdl", "window/Window.xdl", "elastic/next.xdl")
     check(32, "video.json", "VideoEdge.xdl", "--lib", "Window.xdl", "--lib", "next.xdl")
     layouts = {}
     for name, (group, fields) in WORDS.items():

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..example_history import ROOT
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest, version
@@ -14,7 +15,8 @@ from ..stage8b.simulation.trace import implicit, samples
 from .hardware import hardware, state
 from .oracle import CASES, coverage, model, stimuli
 
-SOURCE = Path(__file__).resolve().parents[2] / "examples/window/Window.xdl"
+# The archive compares the original source and mutates its concatenation order.
+SOURCE = ROOT / "examples/window/Window.xdl"
 
 
 def packed(order):

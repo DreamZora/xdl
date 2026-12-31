@@ -1,22 +1,26 @@
 // Raster input. The low P bits of pixels hold the top-left pixel.
-module Window[W: pos = 9, H: pos = 7, P: pos = 8](
+module Window[W: pos = 9, H: pos = 7, P: pos = 8,
+    const X_BITS = $uint_bits(W - 1), const Y_BITS = $uint_bits(H - 1)
+](
     in clk: clock, in rst: bit,
     in valid_in: bit, in pixel: uint[P], in ready_out: bit,
     out ready_in: bit, out valid_out: bit,
-    out left: uint[bits(W - 1)], out top_y: uint[bits(H - 1)],
-    out last_out: bit, out pixels: uint[9 * P]
+    out left: uint[X_BITS], out top_y: uint[Y_BITS],
+    out last_out: bit, out pixels: uint[$packed_width(Rows)]
 ) where W >= 3 where H >= 3 {
+    array Rows[3]: uint[3 * P]
+
     sync rising(clk) reset high(rst) {
-        reg x: uint[bits(W - 1)] = 0
-        reg y: uint[bits(H - 1)] = 0
+        reg x: uint[X_BITS] = 0
+        reg y: uint[Y_BITS] = 0
         reg upper_tail: uint[2 * P] = 0
         reg middle_tail: uint[2 * P] = 0
         reg lower_tail: uint[2 * P] = 0
         reg pending: bit = 0
-        reg out_x: uint[bits(W - 1)] = 0
-        reg out_y: uint[bits(H - 1)] = 0
+        reg out_x: uint[X_BITS] = 0
+        reg out_y: uint[Y_BITS] = 0
         reg last: bit = 0
-        reg patch: uint[9 * P] = 0
+        reg patch: Rows = Rows.zero
         ram recent: uint[P] depth W
         ram older: uint[P] depth W
 
@@ -46,13 +50,13 @@ module Window[W: pos = 9, H: pos = 7, P: pos = 8](
         next out_x = put ? x -% 2 : out_x
         next out_y = put ? y -% 2 : out_y
         next last = put ? end_frame : last
-        next patch = put ? cat(lower, cat(middle, upper)) : patch
+        next patch = put ? array_of(Rows, upper, middle, lower) : patch
 
         drive ready_in = space
         drive valid_out = pending
         drive left = pending ? out_x : 0
         drive top_y = pending ? out_y : 0
         drive last_out = pending & last
-        drive pixels = pending ? patch : 0
+        drive pixels = pending ? pack(patch) : 0
     }
 }
