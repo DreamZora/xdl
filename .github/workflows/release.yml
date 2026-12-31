@@ -1,0 +1,172 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  identity:
+    name: Match tag, manifest and lock
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.plan.outputs.commit }}
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        run: |
+          test "$(git rev-parse "$GITHUB_SHA^{commit}")" = "$(git rev-parse HEAD)"
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            args=(--tag "$GITHUB_REF_NAME")
+            test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"
+          fi
+          python3 -B -m experiments.alpha identity HEAD "${args[@]}" > "$RUNNER_TEMP/plan.json"
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/plan.json"
+
+  tests:
+    needs: identity
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: identity
+    name: Rebuild and verify both Linux archives
+    runs-on: ubuntu-26.04
+    timeout-minutes: 55
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      checksum: ${{ steps.assemble.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.identity.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Rust with its runtime notices
+        run: rustup toolchain install 1.99.0 --profile minimal --component rust-docs
+      - name: Build twice, compare, relink and run the isolated kit
+        id: assemble
+        env:
+          REV: ${{ needs.identity.outputs.commit }}
+          RUSTUP_TOOLCHAIN: '1.99.0'
+        run: |
+          .github/release-env/build.sh "$REV" "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release/assets"
+          sha256sum --check --strict SHA256SUMS
+          echo "checksum=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          {
+            echo '### Verified Linux x86-64 artifacts'
+            echo '```'
+            cat SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xdl-${{ needs.identity.outputs.tag }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Fetch the exact artifact just built
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.upload.outputs.artifact-id }}
+          path: ${{ runner.temp }}/download
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Check the download against the source revision and the build record
+        env:
+          REV: ${{ needs.identity.outputs.commit }}
+        run: |
+          python3 -B -m experiments.alpha verify "$REV" \
+            "$RUNNER_TEMP/release/assets/SHA256SUMS" "$RUNNER_TEMP/download"
+
+  publish:
+    name: Verify uploaded files and publish
+    needs: [identity, tests, package]
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact }}
+          path: assets
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Create a new draft, verify every attachment, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REV: ${{ needs.identity.outputs.commit }}
+          TAG: ${{ needs.identity.outputs.tag }}
+          VERSION: ${{ needs.identity.outputs.version }}
+          PRE: ${{ needs.identity.outputs.prerelease }}
+          CHECKSUM: ${{ needs.package.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/tags/$TAG"
+          check_tag() {
+            test "$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$TAG" --jq .sha)" = "$REV"
+          }
+          check_tag
+          releases() {
+            gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
+              jq -s --arg tag "$TAG" '[.[][] | select(.tag_name == $tag)]'
+          }
+          releases | jq -e 'length == 0' >/dev/null || {
+            echo "::error::A release or draft already exists for $TAG. Review it before retrying."
+            exit 1
+          }
+
+          cd assets
+          echo "$CHECKSUM  SHA256SUMS" | sha256sum --check --strict
+          kit="xdl-${TAG#v}-linux-x86_64"
+          files=("$kit.tar.gz" "$kit-materials.tar.gz" verification.json SHA256SUMS)
+          jq -e --arg tag "$TAG" --arg version "$VERSION" --arg rev "$REV" \
+            '.tag == $tag and .version == $version and .commit == $rev and .builds == 2' verification.json
+          sha256sum --check --strict SHA256SUMS
+          notes="Linux x86-64 · [Source]($GITHUB_SERVER_URL/$GH_REPO/tree/$REV) · [License]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/RIGHTS.md)
+
+          Extract the program archive and follow START.md. The matching materials archive contains the offline sources, third-party notices and relinking inputs. Verify the downloads with SHA256SUMS."
+          gh release create "$TAG" --verify-tag --draft --prerelease="$PRE" \
+            --title "XDL $VERSION" --notes "$notes" "${files[@]}"
+
+          draft=$(releases | jq -er 'select(length == 1) | .[0] | select(.draft) | .id')
+          api="repos/$GH_REPO/releases/$draft"
+          assets=$(gh api "$api/assets")
+          jq -e 'length == 4' <<< "$assets"
+          for file in "${files[@]}"; do
+            id=$(jq -er --arg f "$file" '.[] | select(.name == $f and .state == "uploaded") | .id' <<< "$assets")
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$RUNNER_TEMP/$file"
+            cmp "$file" "$RUNNER_TEMP/$file"
+          done
+          check_tag
+          latest=legacy
+          if [[ "$PRE" == true ]]; then latest=false; fi
+          gh api --method PATCH "$api" -F draft=false -F prerelease="$PRE" -f make_latest="$latest" |
+            jq -er --arg tag "$TAG" --argjson pre "$PRE" \
+              'select(.tag_name == $tag and .draft == false and .prerelease == $pre) | .html_url'
