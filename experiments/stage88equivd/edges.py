@@ -5,8 +5,10 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ..evidence import read_bytes
 from ..stage74.report import require
-from ..stage88stream.ram import TOP
+from ..stage88release import REV
+from ..stage88stream.ram import TOP, ram_source
 from . import HERE
 
 
@@ -20,12 +22,11 @@ def canonical(raw):
 
 
 def fixture():
-    examples = HERE.parents[1] / "examples"
-    ram = (examples / "storage/ram.xdl").read_text().replace("depth D", "depth D init DATA")
+    ram = ram_source().decode().replace("depth D", "depth D init DATA")
     child = '层"\\路\t存.xdl'
     image = "data.hex"
     files = {"Top.xdl": TOP, child: ram, image: "01\n02\n03\n04\n05\n",
-             "Edge.xdl": (examples / "clocks/both.xdl").read_text(),
+             "Edge.xdl": read_bytes(REV, "examples/clocks/both.xdl").decode(),
              "Big.xdl": ("module Big(in a:uint[1024], in b:uint[1024], out q:uint[2048])"
                          " { drive q=umul(a,b) }\n")}
     return child, image, files

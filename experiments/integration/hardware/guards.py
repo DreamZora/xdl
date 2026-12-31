@@ -11,14 +11,15 @@ from ...stage88guard import HERE as GUARD
 from ...stage88guard.extra import validate
 from ...stage88release.prepare import run
 from ...stage88verify import HERE as VERIFY
-from ...stage88verify.rows import ARGS, SOURCE, cases
+from ...stage88stream.ram import ram_source
+from ...stage88verify.rows import ARGS, cases
 
 
 def probe(programs, work):
     variants = {}
     with TemporaryDirectory(dir=work) as tmp:
         folder = Path(tmp)
-        (folder / ARGS[0]).write_bytes(SOURCE.read_bytes())
+        (folder / ARGS[0]).write_bytes(ram_source())
         for label, raw, error in cases(read(VERIFY / "results/seed.json.gz")):
             (folder / "test").write_text(raw)
             a, b = [run(folder, [exe, *ARGS, "--verify-map", "test"]) for exe in programs.values()]

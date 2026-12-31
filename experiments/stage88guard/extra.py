@@ -12,7 +12,8 @@ from ..stage88equive.review import RESULT, verify_matrix
 from ..stage88release.prepare import run, save
 from ..stage88verify import HERE as BASE
 from ..stage88verify.review import rows
-from ..stage88verify.rows import ARGS, SOURCE, cases
+from ..stage88stream.ram import ram_source
+from ..stage88verify.rows import ARGS, cases
 from . import PROGRAMS
 from .build import binary, identity
 
@@ -32,7 +33,7 @@ def replay(root):
     result = dict(programs=PROGRAMS, rows={}, matrix=collect(programs, root))
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        (folder / ARGS[0]).write_bytes(SOURCE.read_bytes())
+        (folder / ARGS[0]).write_bytes(ram_source())
         for label, raw, expected in cases(read(BASE / "results/seed.json.gz")):
             (folder / "test").write_text(raw)
             answers = [run(folder, [exe, *ARGS, "--verify-map", "test"]) for exe in programs.values()]

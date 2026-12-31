@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from ..stage74.report import require
 from ..stage88release.prepare import save, stamp
-from . import HERE
+from ..stage88stream.ram import ram_source
 from .build import binary, identity
 
 
@@ -64,8 +64,8 @@ def collect(root):
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         name = '片"\\组.xdl'
-        source = HERE.parents[1] / "examples/storage/ram.xdl"
-        (folder / name).write_bytes(source.read_bytes())
+        source = folder / name
+        source.write_bytes(ram_source())
         results = dict(programs=receipt["programs"], source=stamp(source),
                        sessions=sessions(programs, folder, name), single=large(programs, folder, name))
     require(identity(root) == receipt, "wrong program")

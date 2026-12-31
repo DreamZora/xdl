@@ -6,10 +6,11 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ..evidence import read_bytes
 from ..stage74.report import require
 from ..stage79c.edge import DUP, STALE
 from ..stage88map import FORMATS, OPTIONS
-from . import HERE
+from ..stage88release import REV
 
 TOP = """module Top(in clk:clock, in rst:bit, in addr:uint[3], out q:uint[8]) {
     sync rising(clk) reset high(rst) {
@@ -20,6 +21,11 @@ TOP = """module Top(in clk:clock, in rst:bit, in addr:uint[3], out q:uint[8]) {
 }
 """
 TABLES = [(k, t) for k in ("rtlil", "gates") for t in ("cells", "wires")]
+
+
+def ram_source():
+    """Use the RC2 bytes that determine source positions in all 88-series maps."""
+    return read_bytes(REV, "examples/storage/ram.xdl")
 
 
 def cases(tree, owner):
@@ -67,7 +73,7 @@ def cases(tree, owner):
 def check_ram(programs):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        ram = (HERE.parents[1] / "examples/storage/ram.xdl").read_text()
+        ram = ram_source().decode()
         (root / "Ram.xdl").write_text(ram.replace("depth D", "depth D init DATA"))
         (root / "Top.xdl").write_text(TOP)
         (root / "image").write_text("01\n02\n03\n04\n05\n")

@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 from resource import getrusage, RUSAGE_CHILDREN
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -18,7 +17,8 @@ from ..stage79a.__main__ import watch
 from ..stage82cores import private_group
 from ..stage82cpu import CORES, CPUS
 from ..stage83perf import reference
-from . import BASE, FORMATS, HERE, OPTIONS, TRIAL
+from ..stage88stream.ram import ram_source
+from . import BASE, FORMATS, OPTIONS, TRIAL
 
 MODES = ("active", "older", "tables")
 PROGRAMS = {"A": BASE, "B": TRIAL}
@@ -56,7 +56,7 @@ def fixture(name, root, binaries):
     if name == "r6c":
         args, _ = _materialize(name, root)
     else:
-        shutil.copyfile(HERE.parents[1] / "examples/storage/ram.xdl", root / "Ram.xdl")
+        (root / "Ram.xdl").write_bytes(ram_source())
         args = ["Ram.xdl", "-P", "W=32", "-P", "D=1024"]
     sources = {p: p.read_bytes() for p in root.glob("*.xdl")}
     inputs = {p.name: digest(p) for p in (*sources, *root.glob("*.hex"))}

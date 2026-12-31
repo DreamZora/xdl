@@ -36,6 +36,13 @@ class Archive(unittest.TestCase):
             with self.subTest(label=label), self.assertRaises(ValueError):
                 validate(report)
 
+    def test_wrong_ram_source(self):
+        tree = read(self.root / "seed.json.gz")
+        report = read(self.root / "rows.json.gz")
+        report["source"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "wrong RAM source"):
+            rows(report, tree)
+
     def test_external_array_not_a_compact_row(self):
         tree = read(self.root / "seed.json.gz")
         report = read(self.root / "rows.json.gz")

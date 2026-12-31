@@ -11,11 +11,10 @@ from ..stage74 import digest
 from ..stage82delivery import read
 from ..stage74.report import require
 from ..stage88release.prepare import run, save
-from ..stage88stream.ram import TABLES
-from . import HERE, PROGRAMS
+from ..stage88stream.ram import TABLES, ram_source
+from . import PROGRAMS
 from .build import binary, identity
 
-SOURCE = HERE.parents[1] / "examples/storage/ram.xdl"
 ARGS = ["Ram.xdl", "-P", "W=2", "-P", "D=2"]
 MISMATCH = "E_STALE_MAP: RTL map mismatch in definitions"
 DUPLICATE = 'duplicate key "line"'
@@ -92,7 +91,7 @@ def collect(root):
     programs = [binary(root, k) for k in "AB"]
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        (folder / ARGS[0]).write_bytes(SOURCE.read_bytes())
+        (folder / ARGS[0]).write_bytes(ram_source())
         maps = [subprocess.check_output([exe, *ARGS, "--emit", "netmap"], cwd=folder, timeout=15)
                 for exe in programs]
         require(maps[0] == maps[1], "base map changed")
@@ -111,7 +110,8 @@ def collect(root):
                 require(code == 1 and not out and expected in err, (key, a, expected))
             records[key] = dict(input=digest(path), expected=expected, reply=a)
         print("row shapes", len(records), flush=True)
-        return dict(programs=PROGRAMS, source=digest(SOURCE), map=sha256(maps[0]).hexdigest(), rows=records)
+        return dict(programs=PROGRAMS, source=digest(folder / ARGS[0]),
+                    map=sha256(maps[0]).hexdigest(), rows=records)
 
 
 def seed(root):
@@ -119,7 +119,7 @@ def seed(root):
     # all mutations with exactly the path spelling and key order used.
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        (folder / ARGS[0]).write_bytes(SOURCE.read_bytes())
+        (folder / ARGS[0]).write_bytes(ram_source())
         raw = subprocess.check_output([binary(root, "A"), *ARGS, "--emit", "netmap"],
                                       cwd=folder, timeout=15)
         require(sha256(raw).hexdigest() == read(root / "rows.json.gz")["map"], "changed fixture")

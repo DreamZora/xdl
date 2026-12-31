@@ -10,9 +10,10 @@ from ..stage74.report import require
 from ..stage82delivery import read
 from ..stage88generate import HERE as ORIGINAL
 from ..stage88generate.review import peaks as grouped, validate as freeze
+from ..stage88stream.ram import ram_source
 from . import HERE, PROGRAMS, SOURCES, PATCH
 from .probe import MODES
-from .rows import SOURCE, cases
+from .rows import cases
 
 
 def validate(data):
@@ -51,7 +52,8 @@ ROW_DIGEST = "ed5e6eb11724df8c9cf64030aaab4ce89848392a37b13b3bcf44ad7b7a79bf3b"
 
 
 def rows(report, tree):
-    require(report["programs"] == PROGRAMS and report["source"] == digest(SOURCE), "wrong row input")
+    require(report["programs"] == PROGRAMS, "wrong row programs")
+    require(report["source"] == sha256(ram_source()).hexdigest(), "wrong RAM source")
     canonical = json.dumps(tree, ensure_ascii=False, indent=2) + "\n"
     require(sha256(canonical.encode()).hexdigest() == report["map"], "changed RAM map")
     records = report["rows"]
