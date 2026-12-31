@@ -3,6 +3,8 @@ from itertools import product
 from pathlib import Path
 from random import Random
 
+from ...example_history import ROOT as HISTORY
+
 HERE = Path(__file__).resolve().parent
 ORDER = ("mask-plain", "bus-trace", "sign-plain", "last-trace",
          "mask-trace", "bus-plain", "sign-trace", "last-plain")
@@ -25,7 +27,7 @@ def material(task):
     for name in MODULES[task]:
         path = HERE/"sources"/(name+".xdl")
         if name == "Mul8":
-            path = HERE.parents[2]/"examples/mac/Mul8.xdl"
+            path = HISTORY/"examples/mac/Mul8.xdl"
         files[path.name] = path.read_text()
     return files
 

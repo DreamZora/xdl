@@ -5,6 +5,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from experiments import fft
 from experiments.round4.repair import HERE
 from xdl_tools.trace import Graph, mismatch, word
 
@@ -84,8 +85,7 @@ class ActualIR(unittest.TestCase):
         self.assertEqual(bits(r, "Adder.carry", 1, "after"), 1)
 
     def test_cat_and_slice(self):
-        g = Graph(emit(["examples/fft/Fft4.xdl", "examples/fft/Butterfly8.xdl",
-                        "examples/fft/Narrow8.xdl"]))
+        g = Graph(emit(fft.SOURCES))
         r = g.trace("spectrum", 3, bit=18, history=0, limit=1024)
         self.assertEqual(bits(r, "Fft4.y1", 3, "before"), 4)
         self.assertEqual(bits(r, "Fft4.rr.plus", 3, "before"), 4)

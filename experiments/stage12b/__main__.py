@@ -58,7 +58,7 @@ def projects():
     yield ("noc", [noc.DESIGN/f"{name}.xdl" for name in noc.GRAPH], noc.Fabric.ports[1],
            {k: (f"{file}.xdl", *rest) for k, (file, *rest) in noc.FAULTS.items()}, network_rows())
     yield "video", video.SOURCES, video.PORTS[1], VIDEO_FAULTS, pixels.suite()[0]
-    yield ("mac_frames", ["examples/mac_frames/MacFrames.xdl", "examples/mac_frames/CrcByte.xdl"],
+    yield ("mac_frames", [HISTORY / "examples/mac_frames" / f"{name}.xdl" for name in ("MacFrames", "CrcByte")],
            frames.OUTPUTS, {k: ("MacFrames.xdl", *v) for k, v in frames.FAULTS.items()}, list(frames.rows()))
 
 
