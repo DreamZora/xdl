@@ -2,7 +2,7 @@ kind = "asynchronous"
 source = "tx_clk"
 target = "rx_clk"
 reason = "Both independent toggle controls are held until acknowledgement."
-waive = ["BufferedMeter.link.ack -> BufferedMeter.link.xum$confirmed$meta", "BufferedMeter.link.req -> BufferedMeter.link.xum$arrived$meta"]
+waive = ["BufferedMeter.link.ack -> BufferedMeter.link.xumi$confirmed$meta", "BufferedMeter.link.req -> BufferedMeter.link.xumi$arrived$meta"]
 
 [resets.tx_rst]
 clock = "tx_clk"

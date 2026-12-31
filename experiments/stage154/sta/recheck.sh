@@ -18,7 +18,7 @@ sed -e 's/offer = offer_a/offer = temp/' -e 's/offer = offer_b/offer = offer_a/'
 sed 's/(waiting \& take) ? arrived : ack/(waiting \& !take) ? arrived : ack/' \
     "$work/Toggle.xum" >"$work/reversed.xum"
 sed '/right.ack ->/d' "$work/independent.toml" >"$work/missing.toml"
-sed 's/left.req -> two_lane.left.xum$arrived$meta/left.xum$arrived$meta -> two_lane.left.arrived/' \
+sed 's/left.req -> two_lane.left.xumi$arrived$meta/left.xumi$arrived$meta -> two_lane.left.arrived/' \
     "$work/independent.toml" >"$work/second.toml"
 sed '/reset emit_rst/d' "$work/pins.xumt" >"$work/omit.xumt"
 sed 's/-0.01ns/-1.0ns/' "$work/pins.xumt" >"$work/hold.xumt"
@@ -79,7 +79,7 @@ jq -e '.code=="E_BUDGET" and (.error|contains("emit_rst"))' "$work/error" >/dev/
 timing 2 two_lane pins second --out rejected
 jq -e '.code=="E_WAIVER" and (.error|contains("left.arrived"))' "$work/error" >/dev/null
 timing 3 two_lane pins missing --out missing
-jq -e '.unresolved==["two_lane.right.ack -> two_lane.right.xum$confirmed$meta"]
+jq -e '.unresolved==["two_lane.right.ack -> two_lane.right.xumi$confirmed$meta"]
        and all(.views[]; .observed==158 and .waived==6)' "$work/output" >/dev/null
 timing 1 two_lane hold common --out hold
 jq -e 'all(.views[]; .min.violations==4 and .max.violations==0)

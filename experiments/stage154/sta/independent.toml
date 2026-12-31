@@ -3,8 +3,8 @@ source = "emit_clk"
 target = "read_clk"
 reason = "Each single-bit request and acknowledgement is held until the opposite response."
 waive = [
-    "two_lane.left.req -> two_lane.left.xum$arrived$meta",
-    "two_lane.right.req -> two_lane.right.xum$arrived$meta",
-    "two_lane.left.ack -> two_lane.left.xum$confirmed$meta",
-    "two_lane.right.ack -> two_lane.right.xum$confirmed$meta",
+    "two_lane.left.req -> two_lane.left.xumi$arrived$meta",
+    "two_lane.right.req -> two_lane.right.xumi$arrived$meta",
+    "two_lane.left.ack -> two_lane.left.xumi$confirmed$meta",
+    "two_lane.right.ack -> two_lane.right.xumi$confirmed$meta",
 ]

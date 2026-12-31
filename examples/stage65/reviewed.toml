@@ -3,10 +3,10 @@ source = "tx_clk"
 target = "rx_clk"
 reason = "The event phase is held through delivery. Each restart request and response is held until the peer observes it."
 waive = [
-  "RestartMeter.link.ack -> RestartMeter.link.xum$confirmed$meta",
-  "RestartMeter.link.req -> RestartMeter.link.xum$arrived$meta",
-  "RestartMeter.fence.tx_request -> RestartMeter.fence.xum$rx_peer$meta",
-  "RestartMeter.fence.rx_request -> RestartMeter.fence.xum$tx_peer$meta",
-  "RestartMeter.fence.tx_response -> RestartMeter.fence.xum$rx_confirmed$meta",
-  "RestartMeter.fence.rx_response -> RestartMeter.fence.xum$tx_confirmed$meta"
+  "RestartMeter.link.ack -> RestartMeter.link.xumi$confirmed$meta",
+  "RestartMeter.link.req -> RestartMeter.link.xumi$arrived$meta",
+  "RestartMeter.fence.tx_request -> RestartMeter.fence.xumi$rx_peer$meta",
+  "RestartMeter.fence.rx_request -> RestartMeter.fence.xumi$tx_peer$meta",
+  "RestartMeter.fence.tx_response -> RestartMeter.fence.xumi$rx_confirmed$meta",
+  "RestartMeter.fence.rx_response -> RestartMeter.fence.xumi$tx_confirmed$meta"
 ]
