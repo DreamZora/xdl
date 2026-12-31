@@ -54,4 +54,4 @@ target/release/xdl catalog check --std --library-root stdlib
 target/release/xdl catalog show std.queues.fifo --library-root stdlib -P W=17
 ```
 
-第 125 阶段的[隔离验收](../experiments/stage125/standalone.sh)在没有系统库和 Python 的环境中检查六个库、22 个公开签名、33 个来源文件，拒绝私有成员和缺根请求；再从同宽异形错误恢复并用静态程序完成四种硬件输出、九拍解释与 ORC 仿真。当前脚本按[标准库目录](native-catalog.md)检查 7 个库、39 个公开签名和 54 个来源文件。其他入口见[无 Python 清单](python-independence.md)。
+第 125 阶段的[隔离验收](../experiments/stage125/standalone.sh)在没有系统库和 Python 的环境中检查六个库、22 个公开签名、33 个来源文件，拒绝私有成员和缺根请求；再从同宽异形错误恢复并用静态程序完成四种硬件输出、九拍解释与 ORC 仿真。当前脚本按[标准库目录](native-catalog.md)检查 7 个库、40 个公开签名和 55 个来源文件。其他入口见[无 Python 清单](python-independence.md)。

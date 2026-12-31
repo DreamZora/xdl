@@ -104,6 +104,18 @@ cmp "$tmp/export" "$tmp/recheck"
 test -s "$tmp/ip/params.json"
 test -s "$tmp/ip/design.sv"
 
+# Keep source 1 across an empty cycle and a stalled tail. Observe the
+# combinational grant on each side of the edge that transfers ownership.
+sed -n '/^import std.stream$/,/^}/p' ../references/chains.md > "$tmp/grouped.xdl"
+cat > "$tmp/grouped.jsonl" <<'JSONL'
+{"inputs":{"rst":1,"valid":0,"last":0,"take":0,"words":0},"expect":{"accepted":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"valid":2,"last":0,"take":1,"words":512},"expect":{"accepted":2,"data":2,"active":1,"tail":0}}
+{"inputs":{"rst":0,"valid":1,"last":3,"take":1,"words":7},"expect":{"accepted":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"valid":3,"last":3,"take":0,"words":775},"expect":{"accepted":0,"data":3,"active":1,"tail":1}}
+{"inputs":{"rst":0,"valid":3,"last":3,"take":1,"words":775},"before":{"accepted":2,"data":3,"active":1,"tail":1},"expect":{"accepted":1,"data":7,"active":1,"tail":1}}
+JSONL
+check "$tmp/grouped.xdl" --sim "$tmp/grouped.jsonl" --library-root "$std"
+
 # The basic check alone misses a dropped clear. Confirm that the stronger
 # vector catches the intended failure before accepting the replacement.
 cd pair

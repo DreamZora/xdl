@@ -25,7 +25,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **硬件语义不得受宿主机字长或后端存储布局限制。** 合法位宽在各后端保持相同语义，包括中间值、打包载荷、存储字和未知位。由工具链负责分块、运算与优化，不要求使用者拆总线、改接口或缩窄电路。资源保护按实际计算量、内存和展开规模实施，不能用固定机器字宽代替。验证跨字边界、最高有效位和进位；显式选择的引擎不得静默回退。
 
-**分别判定实质进展、阶段完成和正式收录。** 实质进展要有可运行的新能力或实际修复，附调用入口、独立预期、反例和复跑结果。评估、设计稿和重复旧回归不能单独算作进展。只有逐项满足原定验收条件才可标记阶段完成；实现已合并、已有后续阶段或总回归通过都不能代替。未满足项回到原问题解决，不改写原合同、不拆补丁阶段。试用实现和正式收录分列。
+**分别判定实质进展、阶段完成和正式收录。** 实质进展要有可运行的新能力或实际修复，附调用入口、独立预期、反例和复跑结果。评估、设计稿和重复旧回归不能单独算作进展。只有逐项满足原定验收条件才可标记阶段完成；实现已合并、已有后续阶段或总回归通过都不能代替。未满足项回到原问题解决，不改写原合同、不拆补丁阶段。试用实现和正式收录分列。成本超出原定目标时，在原问题下修复并用相同条件对比基线，保留能拒绝旧结果的回归检查。
 
 **按能力核对四轮证据。** 冻结前逐项登记保留题与判据，标明该项必须实际使用的语义、组件及失败条件。验收时对照实际源码和调用，不能用同一阶段另一项能力的通过结果补齐，也不能将冻结后才追加的题倒算为原轮次。漏项要为新候选预登记全新独立题，记录原失败。正式收录必须有可追溯的四轮证据；没有外部条件就注明影响和恢复条件。
 
@@ -75,6 +75,7 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 - **审阅草稿。** 用 [`editor edit`](docs/stage-162.md) 生成有版本的覆盖层，[常驻审阅](docs/stage-159.md)每次提交全部修改。[`assist --review --compact`](docs/stage-160.md) 查首差，[带输入的 `trace`](docs/stage-161.md) 查实际选择。核对[修改意图](docs/stage-164.md)、未覆盖接线与 [`mutants`](docs/stage-163.md) 漏检；合入前用 `--full` 和独立预期。`diff.changed` 只指结构。故障包重放不能自动启动外部工具。
 - **编辑回归。** 按影响运行 `cargo test --locked --test editor_edit --test editor_navigation --test editor_session --test review_session --test assist_cli --test assist_compact --test trace_cli --test trace_observed --test mutants --test diff_cli --test diff_behavior`。改诊断和检索词另按[历史错稿](experiments/through165/README.md#按盲测留下的诊断复查)核对原反例与提示。
 - **工程与交付。** [`project --matrix`](docs/stage-153.md) 批量验收，`--config` 单选；旧入口仍用原根。[`compat`](docs/stage-155.md) 协商格式、验锁和回退，显式获取依赖用 [`vendor`](docs/stage-126-vendor.md)。运行 `cargo test --locked --test native_project --test project_matrix --test project_targets --test compat --test vendor_cli`。版本号不能代替程序修订。
+- **成组仲裁。** 用 [`std.stream.group_arbiter`](docs/stage-168.md) 锁定来源至末项握手。修改选源和载荷逻辑要核对[归纳证明](experiments/stage168/proof/README.md)与[同引脚物理成本](experiments/stage168/README.md#复查面积和关键路径)，不能用逐项轮选作等价基线。
 - **接线与下游。** [多段路径](.agents/skills/xdl/references/chains.md)用 `wiring emit … chain`，审核每段端点、时钟、状态和实际交付。用 [`xdl export`](.agents/skills/xdl/references/export.md) 区分固定配置检查器和显式可改参 SV；要求导出的规则用 `--require`。运行 `cargo test --locked --test wiring_chain --test rtl_export --test parametric_sv --test native_properties --test verification`，再按[联验入口](experiments/through172/README.md)在无原工程的下游检查拒绝与恢复。
 - **外部工程。** 用 [`rtl_ip`](docs/stage-133.md) 核对合同、实例替换与实际行为。改[寄存器表](docs/stage-131-regmap.md)和[可选互连](docs/stage-151.md)时同时检查软件访问与硬件副作用。目标任务用 [`schema = 2`](docs/stage-133-packages.md) 明列输入与步骤，审阅后才可 `--trust`。`--check` 用当前声明重建。
 - **仿真与物理结果。** V1 可选 [`edit_history`](docs/stage-147-edit.md)。[激励缓存](docs/stage-147-jit.md)须用当前内容核验，不缓存输出。改[映射](docs/stage-135-mapping.md)或[联合覆盖](docs/stage-154.md)须核对引脚、写沿、位流和多种子；用[实际 STA](docs/stage-135-timing.md)分清同域建立估计、保持和外部路径，黑盒或缺弧不能通过。

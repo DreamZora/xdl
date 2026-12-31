@@ -6,9 +6,9 @@
 
 ## 当前收录范围
 
-开发版[标准库](../stdlib/README.md)现有 **7 个库键、39 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。第 140 阶段增加[按组收发与跨域](stage-140-stream.md)的 `gather`、`scatter`、`crossing` 和[无符号运算](stage-140-math.md)的 `sum_tree`、`sat_add`。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
+开发版[标准库](../stdlib/README.md)现有 **7 个库键、40 个公开组件**。第 92 阶段的 6 个组件保留。第 93 阶段加入 `skid`、`cut_ready`、`fifo`、`sync_fifo`，第 95 阶段加入 `select_range`，第 97 阶段加入 `mux`、`one_hot_decode`。第 108 阶段加入 [`broadcast`](stage-108.md)，第 110 阶段加入 [`binary_to_gray`、`gray_to_binary`](stage-110.md)。第 124 阶段在这 16 项基础上新增[双路配对与轮选](stage-117.md)、[多读存储](stage-119.md)及[计数、编码与幅度](stage-122.md)。第 126 阶段加入 [`std.stream`](stage-126.md) 的 `slot`、`fifo`、`pipeline`、`merge` 和 `broadcast`，原位串接口仍可用。第 140 阶段增加[按组收发与跨域](stage-140-stream.md)的 `gather`、`scatter`、`crossing` 和[无符号运算](stage-140-math.md)的 `sum_tree`、`sat_add`。第 148 阶段扩至 39 项，第 168 阶段加入[分组仲裁](stage-168.md)。私有实现只从各自目录内例化。[私有版 1.0.1](1.0.1.md)仍是原来的三个旧名组件，换根时应[同时迁移调用方和锁](stage-103-delivery-upgrade.md)。
 
-用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[十三个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 39 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
+用 `where` 写结构关系，用 [`@verified`](stage-91-parameters.md) 写验证覆盖。合法但未测的参数只提示。目录名和组件用小写 `snake_case`，见[改名表](../stdlib/README.md#组件改名与迁移)。[第 103 阶段的隔离交付](stage-103-delivery.md)覆盖当时的 13 个组件。新版用[十四个独立调用工程](../experiments/stage136delivery/README.md)覆盖全部 40 个，按完整库键核对同名模块。目录中的类型样例只供查询，不是实例默认实参。
 
 [混合位宽和多写口实现](stage-132.md)保留显式策略，按需生成并由工程持有。队列用寄存器、环形 RAM 还是副本和仲裁，应依据深度、实际写沿和资源预算选择，不能只按字段类型替换。
 
@@ -16,11 +16,11 @@
 
 ## 第 168 至 169 阶段的复用候选
 
-[横评的标准库替换](hdl-comparison-2026-12-30.md#把-xdl-的旧手写逻辑换成今天的正式库)显示，五路轮选的触发器从 10 位减到 5 位，LUT4 却从 23 个增加到 28 个。本轮按[实际用途](roadmap.md#方向二让可复用组件能安全组合)分别比较行为和硬件，不设新增组件数量目标。以下均未纳入正式清单。
+[横评的标准库替换](hdl-comparison-2026-12-30.md#把-xdl-的旧手写逻辑换成今天的正式库)显示，五路轮选的触发器从 10 位减到 5 位，LUT4 却从 23 个增加到 28 个。本轮按[实际用途](roadmap.md#方向二让可复用组件能安全组合)分别比较行为和硬件，不设新增组件数量目标。以下按能力分别决定收录。
 
 | 需求 | 对照和采用边界 |
 | --- | --- |
-| [跨多次交付保持同一来源](stage-168.md) | [`trial.packet.group_arbiter`](../experiments/stage168/README.md) 仅显式试用。五路采样与分段写回均比手写少 3 个触发器，但分别多 21、20 个 LUT4。先比较所有者编码的代价，再决定是否正式收录。每项都是尾项时已验证与 `arbitrate` 同序同握手，直接用后者 |
+| [跨多次交付保持同一来源](stage-168.md) | [`std.stream.group_arbiter`](../stdlib/std/stream/group_arbiter.xdl) 已于 `761a26fb` 收录。环形前缀和独热数据归并保留五路的三位触发器收益，采样和写回比手写少 2、9 个 LUT4。见[独立续段与反例](stage-168-independent.md)。每项都是尾项时与 `arbitrate` 同序同握手，直接用后者 |
 | 多段缓冲、换钟及检查复用 | 先组合已有 `cut`、`fifo`、`pipeline`、`crossing`。生成工具负责连线和核对，工程选择结构与延迟。只为消除重复例化而生成的拓扑不增加标准库组件 |
 | 窗口权限与总线事务 | 留在显式接入的可选库。通用的请求、响应或分组策略只有在另一类独立用途也需要相同行为时，才按普通候选验证 |
 
