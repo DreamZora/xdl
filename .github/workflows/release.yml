@@ -25,6 +25,7 @@ jobs:
     outputs:
       commit: ${{ steps.plan.outputs.commit }}
       tag: ${{ steps.plan.outputs.tag }}
+      addon: ${{ steps.plan.outputs.addon }}
       version: ${{ steps.plan.outputs.version }}
       prerelease: ${{ steps.plan.outputs.prerelease }}
     steps:
@@ -50,7 +51,7 @@ jobs:
 
   package:
     needs: identity
-    name: Rebuild and verify both Linux archives
+    name: Rebuild and verify Linux archives and Xmake addon
     runs-on: ubuntu-26.04
     timeout-minutes: 55
     outputs:
@@ -75,7 +76,7 @@ jobs:
           sha256sum --check --strict SHA256SUMS
           echo "checksum=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           {
-            echo '### Verified Linux x86-64 artifacts'
+            echo '### Verified Linux x86-64 and Xmake artifacts'
             echo '```'
             cat SHA256SUMS
             echo '```'
@@ -101,6 +102,13 @@ jobs:
         run: |
           python3 -B -m experiments.alpha verify "$REV" \
             "$RUNNER_TEMP/release/assets/SHA256SUMS" "$RUNNER_TEMP/download"
+      - name: Test the downloaded addon with the accepted static compiler
+        env:
+          ADDON: ${{ needs.identity.outputs.addon }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap libncurses6
+          .github/tests/xmake.sh "$RUNNER_TEMP/release/kit/xdl" "$RUNNER_TEMP/download/$ADDON"
 
   publish:
     name: Verify uploaded files and publish
@@ -123,6 +131,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REV: ${{ needs.identity.outputs.commit }}
           TAG: ${{ needs.identity.outputs.tag }}
+          ADDON: ${{ needs.identity.outputs.addon }}
           VERSION: ${{ needs.identity.outputs.version }}
           PRE: ${{ needs.identity.outputs.prerelease }}
           CHECKSUM: ${{ needs.package.outputs.checksum }}
@@ -145,20 +154,22 @@ jobs:
           cd assets
           echo "$CHECKSUM  SHA256SUMS" | sha256sum --check --strict
           kit="xdl-${TAG#v}-linux-x86_64"
-          files=("$kit.tar.gz" "$kit-materials.tar.gz" verification.json SHA256SUMS)
+          files=("$kit.tar.gz" "$kit-materials.tar.gz" "$ADDON" verification.json SHA256SUMS)
           jq -e --arg tag "$TAG" --arg version "$VERSION" --arg rev "$REV" \
             '.tag == $tag and .version == $version and .commit == $rev and .builds == 2' verification.json
           sha256sum --check --strict SHA256SUMS
           notes="Linux x86-64 · [Source]($GITHUB_SERVER_URL/$GH_REPO/tree/$REV) · [License]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/RIGHTS.md)
 
-          Extract the program archive and follow START.md. The matching materials archive contains the offline sources, third-party notices and relinking inputs. Verify the downloads with SHA256SUMS."
+          Extract the program archive and follow START.md. The matching materials archive contains the offline sources, third-party notices and relinking inputs. Verify the downloads with SHA256SUMS.
+
+          Optional: extract $ADDON and follow [the Xmake guide]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/integrations/xmake/README.md)."
           gh release create "$TAG" --verify-tag --draft --prerelease="$PRE" \
             --title "XDL $VERSION" --notes "$notes" "${files[@]}"
 
           draft=$(releases | jq -er 'select(length == 1) | .[0] | select(.draft) | .id')
           api="repos/$GH_REPO/releases/$draft"
           assets=$(gh api "$api/assets")
-          jq -e 'length == 4' <<< "$assets"
+          jq -e --argjson count "${#files[@]}" 'length == $count' <<< "$assets"
           for file in "${files[@]}"; do
             id=$(jq -er --arg f "$file" '.[] | select(.name == $f and .state == "uploaded") | .id' <<< "$assets")
             gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$RUNNER_TEMP/$file"

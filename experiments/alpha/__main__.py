@@ -1,4 +1,4 @@
-"""Derive release identities and produce or verify four Linux x86-64 assets."""
+"""Build and verify the Linux x86-64 release and the standalone Xmake addon."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from experiments.release_bom.replay import replay_verified
 from experiments.stage72 import encode, install, read_members, require
 from experiments.stage84bom import check_tree, output
-from . import BLINK, RIGHTS, SHORT, build_once, hashes
+from . import BLINK, RIGHTS, SHORT, addon, build_once, hashes
 from .identity import resolve
 
 
@@ -37,9 +37,11 @@ def accept(release, first, second, out):
     from experiments.release.__main__ import INDEX, SUMMARY, sums
     from .verify import review
 
-    archives = {k: (first / k).read_bytes() for k in (release.kit, release.materials)}
+    archives = {k: (first / k).read_bytes() for k in release.archives}
     for name, data in archives.items():
         require((second / name).read_bytes() == data, "build drift: " + name)
+    if release.addon:
+        addon.check(release, archives[release.addon])
     kit, materials = (read_members(archives[name]) for name in (release.kit, release.materials))
     inventory = review(release, kit, materials)
     relink = replay_verified(kit, materials, release.version, Path("/usr/lib/x86_64-linux-gnu"))
@@ -75,6 +77,9 @@ def main():
     identity = actions.add_parser("identity", help="read canonical release names from a committed version")
     identity.add_argument("revision", help="trusted Git revision")
     identity.add_argument("--tag", help="require this exact tag name")
+    pack = actions.add_parser("addon", help="package the Xmake addon without building the compiler")
+    pack.add_argument("revision", help="trusted Git revision")
+    pack.add_argument("out", type=Path, help="new .tar.gz output file")
     make = actions.add_parser("build")
     make.add_argument("revision", help="trusted Git revision")
     make.add_argument("out", type=Path, help="new output directory")
@@ -82,13 +87,19 @@ def main():
     check = actions.add_parser("verify")
     check.add_argument("revision", help="trusted Git revision")
     check.add_argument("reference", type=Path, help="independently obtained SHA256SUMS")
-    check.add_argument("dist", type=Path, help="directory with all four downloaded assets")
+    check.add_argument("dist", type=Path, help="directory with all downloaded assets")
     args = parser.parse_args()
     try:
         release = resolve(args.revision, getattr(args, "tag", None))
     except ValueError as exc:
         parser.error(str(exc))
     if args.action == "identity":
+        report = release.describe()
+    elif args.action == "addon":
+        try:
+            addon.write(release, args.out)
+        except (ValueError, FileExistsError) as exc:
+            parser.error(str(exc))
         report = release.describe()
     elif args.action == "build":
         report = build(release, args.out.resolve(), args.glibc.resolve(strict=True))

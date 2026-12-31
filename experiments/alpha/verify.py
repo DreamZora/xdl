@@ -1,4 +1,4 @@
-"""Match both archives to a trusted revision before executing any relink or test."""
+"""Match the release archives to a trusted revision before executing any relink or test."""
 
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from experiments.iteration.standalone import CASES, MEMBERS, PUBLIC
 from experiments.release.__main__ import INDEX, SUMMARY, sums
 from experiments.release_bom import LIBC, SOURCES
 from experiments.stage72 import TARGET, digest, encode, read_members, require
-from . import RIGHTS, hashes, inputs, manifest
+from . import RIGHTS, addon, hashes, inputs, manifest
 
 
 def vendor(files, locked):
@@ -86,14 +86,16 @@ def verify(release, reference, dist):
     require((dist / INDEX).read_bytes() == trusted, "different SHA256SUMS")
     raw = (dist / SUMMARY).read_bytes()
     report = json.loads(raw)
-    require(raw == encode(report) and report["archives"].keys() == {release.kit, release.materials}
+    require(raw == encode(report) and report["archives"].keys() == set(release.archives)
             and sums(report) == trusted and report["commit"] == release.commit and report["builds"] == 2
             and report["version"] == release.version and report["tag"] == release.tag
             and report["rights"] == RIGHTS and report["relink"]["version"] == release.version
             and report["isolation"]["version"] == "xdl " + release.version,
             "wrong verification record")
-    archives = {k: (dist / k).read_bytes() for k in (release.kit, release.materials)}
+    archives = {k: (dist / k).read_bytes() for k in release.archives}
     require(hashes(archives) == report["archives"], "unrecognized download")
+    if release.addon:
+        addon.check(release, archives[release.addon])
     inventory = review(release, read_members(archives[release.kit]), read_members(archives[release.materials]))
     require(inventory == report["inventory"] and report["relink"]["compiler"] == inventory["compiler"]
             and set(report["isolation"]["modules"]) == MEMBERS

@@ -10,7 +10,7 @@ work=$(mktemp -d)
 ls "$work/release/assets"
 ```
 
-脚本只接受当前提交的完整 ID 和新目录。[打包器](../../experiments/alpha/README.md)从干净检出并行构建两份静态程序与配套材料，比对归档字节，复查链接材料，隔离运行示例并回放硬件。成功后 `assets/` 中有两个归档、`verification.json` 和 `SHA256SUMS`。此命令不打标签、不发布。
+脚本只接受当前提交的完整 ID 和新目录。[打包器](../../experiments/alpha/README.md)从干净检出并行构建两套静态程序、配套材料和 Xmake 插件，比对归档字节，复查链接材料，隔离运行示例并回放硬件。成功后 `assets/` 中有三个归档、`verification.json` 和 `SHA256SUMS`。此命令不打标签、不发布。用 `.github/tests/xmake.sh "$work/release/kit/xdl" "$work/release/assets/xdl-xmake-addon.tar.gz"` 在[独立沙箱](../tests/README.md#验证-xmake-插件归档)中联验插件与静态程序。
 
 - **联网准备**：按 `Cargo.lock` 将依赖下载到一次性缓存。[Dockerfile](Dockerfile) 固定 Ubuntu 26.04 根镜像，APT 用 Ubuntu 签名密钥核对 [2026-12-27 的软件仓库快照](https://snapshot.ubuntu.com/)。同一快照提供 glibc 开发包和四份对应源码；版本与源码摘要以[物料清单](../../experiments/release_bom/__init__.py)为准。
 - **断网构建**：容器只读挂载源码、Rust 工具链和 glibc 源码，只有临时目录和一次性 Cargo 缓存可写。运行器不向容器传入令牌、宿主用户目录或 Docker 套接字。

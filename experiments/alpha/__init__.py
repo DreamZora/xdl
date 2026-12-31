@@ -99,8 +99,11 @@ def hashes(files):
 
 def build_once(release, out, cache):
     from experiments.iteration.standalone import PUBLIC
+    from . import addon
 
     out.mkdir()
+    if release.addon:
+        addon.write(release, out / release.addon)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         tree = work / "tree"

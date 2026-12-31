@@ -66,13 +66,18 @@ jobs:
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends bubblewrap iverilog yosys yosys-abc
+          sudo apt-get install -y --no-install-recommends bubblewrap libncurses6 iverilog yosys yosys-abc
       - run: cargo build --release --locked --bin xdl
       - name: Check the library and run examples without Python in the sandbox
         run: |
           target/release/xdl catalog check --std --library-root stdlib
           python3 -B .github/tests/examples.py target/release/xdl
           sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib
+      - name: Package the Xmake addon and run it outside the checkout
+        run: |
+          addon="$RUNNER_TEMP/xdl-xmake-addon.tar.gz"
+          python3 -B -m experiments.alpha addon HEAD "$addon"
+          .github/tests/xmake.sh target/release/xdl "$addon"
       - name: Check both RTL dialects and both direct netlists
         run: |
           python3 -B -m experiments.stage5.check_extra --compiler target/release/xdl

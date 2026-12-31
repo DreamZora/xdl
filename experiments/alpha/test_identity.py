@@ -5,8 +5,15 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from . import manifest
+from experiments.stage72 import archive, read_members
+from . import addon, manifest
 from .identity import from_cargo, resolve
+
+
+def git(*args):
+    return subprocess.check_output(
+        ["git", "-c", "user.name=Release", "-c", "user.email=test@example.org",
+         "-c", "commit.gpgSign=false", *args], text=True).strip()
 
 
 class VersionTests(unittest.TestCase):
@@ -40,11 +47,6 @@ class VersionTests(unittest.TestCase):
 
     def test_annotated_tag_reads_only_its_commit(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
-            def git(*args):
-                return subprocess.check_output(
-                    ["git", "-c", "user.name=Release", "-c", "user.email=test@example.org",
-                     "-c", "commit.gpgSign=false", *args], text=True).strip()
-
             git("init", "-q", "--object-format=sha256", "-b", "main")
             pkg = 'name = "xdl"\nversion = "0.2.1-alpha.2"\n'
             Path("Cargo.toml").write_text("[package]\n" + pkg)
@@ -58,7 +60,42 @@ class VersionTests(unittest.TestCase):
             release = resolve("refs/tags/v0.2.1a2", "v0.2.1a2")
             self.assertEqual(release.commit, commit)
             self.assertEqual(release.version, "0.2.1-alpha.2")
+            self.assertEqual(release.archives, (release.kit, release.materials))
             with self.assertRaisesRegex(ValueError, "expected tag v0.2.1a2"):
                 resolve(commit, "v0.2.1-alpha.2")
             with self.assertRaisesRegex(ValueError, "Cargo.lock"):
                 resolve("HEAD")
+
+    def test_addon_uses_committed_payload_and_refuses_replacement(self):
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            git("init", "-q", "--object-format=sha256", "-b", "main")
+            pkg = 'name = "xdl"\nversion = "0.2.1-alpha.2"\n'
+            Path("Cargo.toml").write_text("[package]\n" + pkg)
+            Path("Cargo.lock").write_text("[[package]]\n" + pkg)
+            root = Path("integrations/xmake")
+            names = ("addon.lua", "README.md", "LICENSE", "NOTICE", "rules/xdl/xmake.lua",
+                     "modules/design.lua", "toolchains/xdl/xmake.lua", "templates/xdl/console/tests/blink.jsonl")
+            for name in (*names, "tests/test.lua", "xdl"):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            git("add", ".")
+            git("commit", "-qm", "addon")
+            release = resolve("HEAD")
+            filename = "xdl-xmake-addon.tar.gz"
+            self.assertEqual(release.archives, (release.kit, release.materials, filename))
+            self.assertEqual(release.describe()["addon"], filename)
+            first, second = Path("first", filename), Path("second", filename)
+            addon.write(release, first)
+            (root / "addon.lua").write_text("changed outside Git")
+            addon.write(release, second)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            with self.assertRaises(FileExistsError):
+                addon.write(release, first)
+            blob = first.read_bytes()
+            members = read_members(blob)
+            self.assertEqual(members, {"xdl-xmake-addon/" + name: name.encode() for name in names})
+            addon.check(release, blob)
+            del members["xdl-xmake-addon/NOTICE"]
+            with self.assertRaisesRegex(ValueError, "addon differs"):
+                addon.check(release, archive(members))
