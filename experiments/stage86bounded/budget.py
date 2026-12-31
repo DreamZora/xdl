@@ -24,7 +24,7 @@ REQUEST = wire(dict(version=1, top="Top.xdl", libs=["Leaf.xdl", "Bridge.xdl"]))
 
 def sources(folder, width):
     design(folder, width)
-    leaf = (folder / "Leaf.xdl").read_text().replace("module Leaf(", "module Leaf[P: pos=1](")
+    leaf = (folder / "Leaf.xum").read_text().replace("module Leaf(", "module Leaf[P: pos=1](")
     args = ", ".join(f"d{i}=x" if i == 0 else f"d{i}=0" for i in range(width))
     bridge = f"module Bridge[P: pos=1](in x:bit,out y:bit){{inst u=Leaf[P=P]({args}) drive y=u.q{width-1}}}"
     (folder / "Leaf.xdl").write_text(leaf)

@@ -31,7 +31,7 @@ python3 -m xumi_tools extensions --extension extensions/lab/pll \
 [归档](../experiments/stage54pll/results.json)保留 23 个反例。第 2 个上升沿迟 1 ps、停钟中额外边沿和未失锁，分别报告 RISE 2、RISE 17、LOCK 2。另有四次 OpenSTA 正常退出却应拒绝的实测，分别为误指锁定引脚、接收端错接参考网络、倍率错误和额外派生钟。恢复模型后用原锁重跑与首次结果相同。
 
 ```bash
-python3 -m unittest experiments.stage9b.test_clocks experiments.stage54pll.test_archive
+python3 -m unittest experiments.stage9b.test_clocks && python3 -B -m experiments.evidence_audit experiments.stage54pll.test_archive
 python3 -m experiments.stage54pll --compiler target/release/xumi --compare
 ```
 

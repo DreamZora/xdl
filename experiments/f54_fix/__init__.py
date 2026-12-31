@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from ..holdout import original
 from ..stage78lang.replay import digest, require
 from ..stage80direct.run import read
 from ..stage80select.parameterized import ALL
@@ -80,7 +81,7 @@ def audit_patch(compiler_sha, orc_sha):
     require(prior["compiler"] == prior_locks["compiler"] == old["static"] and
             prior["orc"] == old["orc"] and
             not {compiler_sha, orc_sha}.intersection(old.values()), "wrong patch baseline")
-    summary = audit(data, HERE.parent / "stdlib", compiler_sha, orc_sha)
+    summary = audit(data, original(HERE.parent / "stdlib"), compiler_sha, orc_sha)
     require(data == dict(prior, compiler=compiler_sha, orc=orc_sha), "changed replay")
     require(locks == dict(prior_locks, compiler=compiler_sha) and locks["source"] == data["source"],
             "changed dependencies or recovery")

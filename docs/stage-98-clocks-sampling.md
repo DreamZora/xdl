@@ -2,10 +2,13 @@
 
 **短脉冲需要握手。** 在[双域电平同步](../examples/clocks/level.xum)中，第 24 个事件把源寄存器写成 1，第 27 个事件恢复为 0。目的时钟在这段时间没有下降沿。即使恢复后再过两次下降沿，第 31 个事件的 `seen_out` 仍是 0。把要求改成必须交付这个脉冲，就会收到 `E_MISMATCH`，定位到第 17 行的 `sampled`。相同输入下，第 34 个事件起保持的电平在第 38 个事件到达。需要逐次交付时，可按[事件桥](../examples/storage/event.xum)的就绪信号保持请求直至接受。
 
-用单个编译器重放[脉冲丢失反例](measurements/stage-98/clocks/sampling/pulse.json)，返回 `reproduced: true` 表示复现了预期的失败。
+[原始错误包](measurements/stage-98/clocks/sampling/pulse.json)绑定 XDL 1.0.1。用当前编译器和下文的外部工具生成同一反例，再单独用 `xumi` 重放。返回 `reproduced: true` 表示复现了预期的失败。
 
 ```sh
-target/release/xumi --replay-bundle docs/measurements/stage-98/clocks/sampling/pulse.json
+t=$(mktemp -d)
+x=target/release/xumi
+python3 -m experiments.stage98.clocks.sampling --compiler "$x" --bundles "$t/sampling" > "$t/sampling.json"
+"$x" --replay-bundle "$t/sampling/level-pulse_required.json"
 ```
 
 ## 哪些变化会被检出
@@ -26,11 +29,10 @@ target/release/xumi --replay-bundle docs/measurements/stage-98/clocks/sampling/p
 
 ## 完整复测
 
-[采集程序](../experiments/stage98/clocks/sampling/__main__.py)提交于 `fb0d38ac`。本次使用开发版 Rust 程序、Icarus 12.0、Yosys 0.52。先构建默认 release 并将外部工具加入 PATH，再从仓库根运行。程序默认把错误包写到 `target/stage98/sampling/`。
+[采集程序](../experiments/stage98/clocks/sampling/__main__.py)提交于 `fb0d38ac`。本次使用开发版 Rust 程序、Icarus 12.0、Yosys 0.52。先构建默认 release 并将外部工具加入 PATH，再从仓库根执行上方命令。对照归档时只在比较流中调整 `case.xdl` 后缀。
 
 ```sh
-python3 -m experiments.stage98.clocks.sampling --compiler target/release/xumi > target/sampling.json
-diff -u docs/measurements/stage-98/clocks/sampling/results.json target/sampling.json
+sed 's/"case\.xdl"/"case.xum"/g' docs/measurements/stage-98/clocks/sampling/results.json | diff -u - "$t/sampling.json"
 ```
 
 首轮脚本把单次错误请求的退出码 1 当成进程异常，并用 `low` 匹配到了 `follow`。现已按退出码和结构化诊断同时判断，并限定替换到门控声明。外部回放使用[原始电路测试台](../experiments/stage91/state/replay.py)，RTLIL 仅转写 Verilog。没有对综合优化后的时序、亚稳态、建立与保持或恢复与移除作结论。

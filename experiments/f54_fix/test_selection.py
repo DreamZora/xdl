@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from ..holdout import original
 from . import HERE, audit, audit_patch, read
 
 
@@ -11,7 +12,7 @@ class Coding(unittest.TestCase):
         self.programs = json.loads((HERE.parent / "release/build.json").read_bytes())["programs"]
 
     def check(self):
-        return audit(self.report, HERE.parent / "stdlib", self.programs["static"], self.programs["orc"])
+        return audit(self.report, original(HERE.parent / "stdlib"), self.programs["static"], self.programs["orc"])
 
     def test_both_catalogs(self):
         summaries = self.check()

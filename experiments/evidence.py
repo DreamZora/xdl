@@ -46,7 +46,7 @@ def read_json(revision, path):
 @contextmanager
 def snapshot(revision, *paths):
     """Materialize related inputs at their original paths for one isolated replay."""
-    with TemporaryDirectory(prefix="xdl-evidence-") as tmp:
+    with TemporaryDirectory(prefix="xumi-evidence-") as tmp:
         root = Path(tmp).resolve()
         with TemporaryFile() as stream:
             _git(revision, *map(Path, paths), archive=stream)

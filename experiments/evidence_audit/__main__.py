@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from tempfile import TemporaryDirectory
+
+from experiments.holdout import RECORDED
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = (".json", ".jsonl", ".csv", ".tsv", ".gz", ".log", ".toml", ".lock")
@@ -45,6 +48,16 @@ def drift(test, reads):
     return external, findings
 
 
+def audit_archive(modules):
+    # The original auditor needs Git history for both snapshots and read tracing.
+    with TemporaryDirectory(prefix="xumi-audit-") as folder:
+        subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", ROOT, folder], check=True)
+        subprocess.run(["git", "checkout", "-q", "--detach", RECORDED], cwd=folder, check=True)
+        print(f"Historical inputs and tests at {RECORDED}", flush=True)
+        return subprocess.run([sys.executable, "-B", "-m", "experiments.evidence_audit", *modules],
+                              cwd=folder, env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"}).returncode
+
+
 def run(modules):
     if git("rev-parse", "--is-shallow-repository") != ["false"]:
         raise SystemExit("evidence audit requires complete Git history")
@@ -57,6 +70,13 @@ def run(modules):
     unknown = set(modules) - tests.keys()
     if unknown or not modules:
         raise SystemExit(f"expected tracked experiment test modules, got {sorted(unknown)}")
+
+    pinned = set(Path(__file__).with_name("pre_xumi.txt").read_text().splitlines())
+    archive = [name for name in modules if name in pinned]
+    modules = [name for name in modules if name not in pinned]
+    historical = audit_archive(archive) if archive else 0
+    if not modules:
+        return historical
 
     reads = set()
 
@@ -96,7 +116,7 @@ def run(modules):
 
     print(f"{len(modules)} modules, {cases} tests, {skipped} skipped, {failures} failed modules; "
           f"cross-directory reads: {edges}, files: {len(targets)}, drift candidates: {stale}")
-    return int(bool(failures or skipped or stale))
+    return int(bool(historical or failures or skipped or stale))
 
 
 if __name__ == "__main__":

@@ -3,11 +3,12 @@ import json
 import subprocess
 from pathlib import Path
 
+from ..holdout import original
 from ..stage78lang.replay import call, require
 from . import HERE, unpack
 from .checked import roots, source
 
-SOURCES = {"Select": HERE.parent/"stage46b/Select.xdl", "Decode": HERE/"Decode.xdl"}
+SOURCES = {"Select": original(Path(__file__).resolve().parents[1] / "stage46b") / "Select.xdl", "Decode": HERE/"Decode.xdl"}
 
 
 def negatives(work: Path, compiler, checked=None, coding="std.coding"):

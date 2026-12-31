@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from ...holdout import original
 from ...stage7d.measure import digest
 from ...stage10 import CHECKS, FORMATS, ROOT
 from ...sta_probe.ihp.check import CASES
@@ -28,8 +29,8 @@ class Results(unittest.TestCase):
             item = self.report["modes"][mode]
             self.assertEqual(item["sdc"], digest(ARCHIVE / f"{mode}.sdc"))
             for src in item["timing_files"]:
-                path = HERE if src["file"] == "peripheral.xumt" else ROOT / "examples/stage10"
-                self.assertEqual(src["sha256"], digest(path / src["file"]))
+                path = HERE if src["file"] == "peripheral.xdlt" else ROOT / "examples/stage10"
+                self.assertEqual(src["sha256"], digest(original(path) / src["file"]))
         for fmt in FORMATS:
             path = ARCHIVE / fmt
             data = json.loads((path / "mapping.json").read_text())

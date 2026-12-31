@@ -110,7 +110,7 @@ class BenchNames(unittest.TestCase):
         faults = {key: (*edit, (n, phase, changes.get(pin, pin), want, got))
                   for key, (*edit, (n, phase, pin, want, got)) in fft.FAULTS.items()}
         with TemporaryDirectory() as tmp:
-            path = Path(tmp).resolve() / "Fft4.xum"
+            path = Path(tmp).resolve() / fft.SOURCES[0].name
             text = (ROOT / fft.SOURCES[0]).read_text()
             for old, original in changes.items():
                 self.assertIn(old, text)

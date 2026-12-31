@@ -35,7 +35,7 @@
 
 ## 本地试用包
 
-用 `python3 -m experiments.stage18 --out target/xumi-imports-x86_64-linux.tar.gz` 从已提交的 HEAD 构建。输出文件必须尚不存在。试用包只需解压，见[包内命令](../experiments/stage18/QUICKSTART.md)。本次从同一修订两次独立编译、打包结果逐字节一致。清单含修订，换一个文档提交重新打包也会改变压缩包摘要。
+在修订 `5a31007` 的检出目录用 `python3 -m experiments.stage18 --out target/xdl-imports-x86_64-linux.tar.gz` 重建原包。输出文件必须尚不存在。试用包只需解压，见[包内命令](../experiments/stage18/QUICKSTART.md)。本次从同一修订两次独立编译、打包结果逐字节一致。清单含修订，换一个文档提交重新打包也会改变压缩包摘要。
 
 | 文件 | SHA-256 |
 | --- | --- |

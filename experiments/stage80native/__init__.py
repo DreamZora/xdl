@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..stage78lang.replay import digest, fingerprint, require
-from ..stage80direct import ORIGINAL, prepare
+from ..stage80direct import HERE as DIRECT, ORIGINAL, prepare
 from ..stage80direct.run import audit as audit_direct, read
 from ..stage80select import HERE as SELECT
 from ..stage80select.faults import SOURCES
@@ -14,7 +14,7 @@ from experiments.holdout import original
 
 HERE = original(Path(__file__).resolve().parents[0])
 CODING = "native.coding"
-REFERENCE = HERE.parent / "stage80direct/results.json.gz"
+REFERENCE = DIRECT / "results.json.gz"
 
 
 def wrapper(path):

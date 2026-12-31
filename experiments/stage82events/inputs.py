@@ -1,8 +1,8 @@
 """Independent expectations for the three designs, with paired first-error controls."""
 import json
 from pathlib import Path
-import shutil
 
+from ..holdout import recorded
 from ..stage74 import digest
 from ..stage74.report import require
 from ..stage74systems import _materialize, _project
@@ -46,7 +46,7 @@ def rows(directory, name):
         root, top, libs = PIPE, "Pipeline.xdl", ["Stage.xdl"]
         data = list(pipeline())
     for file in [top, *libs]:
-        shutil.copyfile(root/file, directory/file)
+        (directory/file).write_bytes(recorded(root/file))
     return dict(top=top, libs=libs, images={}), data
 
 

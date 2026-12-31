@@ -52,11 +52,13 @@
 
 ## 从仓库根复测
 
-需要 Python 3.10+、完整 Git 历史、正式构建的当前 xumi 与候选根、Icarus 12.0 和 Yosys 0.52。首条单测仅检查归档、证据和向量。第二条实跑需要准备上述工具。
+下列命令按[第 92 阶段的独立检出步骤](stage-92.md#复测)在 `b661e4ba` 中运行，使用当时的 XDL 程序和 `.xdl` 库索引。
+
+需要 Python 3.10+、完整 Git 历史、当时的 xdl 与候选根、Icarus 12.0 和 Yosys 0.52。首条单测仅检查归档、证据和向量。第二条实跑需要准备上述工具。
 
 ```sh
 python3 -m unittest experiments.stage92.hold.test_hold
-python3 -m experiments.stage92.hold --compiler target/release/xumi
+python3 -m experiments.stage92.hold --compiler target/release/xdl
 ```
 
 [执行脚本与归档](../experiments/stage92/hold/__main__.py)见提交 `a98f1a5b`。默认使用冻结的 `experiments/stage92/candidate`。可另用 `--library-root` 指定有相同公开模块与验证条件的目录。工具身份改变会另行输出。候选内容、任务、判据、行为、观测数与结构成本均须符合归档。

@@ -12,7 +12,7 @@
 从有完整 Git 历史的仓库根运行：
 
 ```sh
-python3 -m unittest experiments.stage54ram.test_replay experiments.stage60ram.test_archive
+python3 -m unittest experiments.stage54ram.test_replay && python3 -B -m experiments.evidence_audit experiments.stage60ram.test_archive
 ```
 
 [54d](../stage54ram/test_replay.py) 分别从 [1.0.0、1.1.0、1.1.1 对应的修订](../ram_evidence.py) 恢复扩展与输入，按当时的相对路径重建锁。[60ram](test_archive.py) 用同一修订的锁核对包文件，另核对三次记录中的正常结果和错接首差。当前目录的包单独对照批准锁：拿 1.1.0 代替 1.1.1 时，历史检查仍应通过，当前包检查应失败。

@@ -138,7 +138,7 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(latch["generic"]["sv"]["mapped"]["latches"], 1)
 
     def test_bank_array(self):
-        report = self.cli("examples/conv/TileQueue.xum", *ALL)
+        report = self.cli("examples/conv/TileQueue.xum", "--lib", "examples/conv/tile_bank.xum", *ALL)
         self.assertEqual(report["estimate"]["state_bits"], 526)
         for t, s in report["generic"].items():
             self.assertFalse(s["raw"]["bank_mismatches"])

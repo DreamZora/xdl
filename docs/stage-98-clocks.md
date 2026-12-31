@@ -8,10 +8,13 @@
 
 ## 先复现重复交付
 
-下列[错误包](measurements/stage-98/clocks/duplicate.json)包含一个可编译的源级反例和全部首差前缀。它把接收使能固定为 0，却仍让外部依据 `valid_out` 与 `ready_out` 接收。单个程序可以在空目录重放。`reproduced: true` 表示重现错误。
+[原始错误包](measurements/stage-98/clocks/duplicate.json)绑定 XDL 1.0.1，包含一个可编译的源级反例和全部首差前缀。它把接收使能固定为 0，却仍让外部依据 `valid_out` 与 `ready_out` 接收。用下文的外部工具和当前编译器生成同一反例后，单个程序可以在空目录重放。`reproduced: true` 表示重现错误。
 
 ```sh
-target/release/xumi --replay-bundle docs/measurements/stage-98/clocks/duplicate.json
+x=target/release/xumi
+t=$(mktemp -d)
+python3 -m experiments.stage98.clocks --compiler "$x" --out "$t/channels" > "$t/results.json"
+"$x" --replay-bundle "$t/channels/EventBridge/duplicate.json"
 ```
 
 第 34 个事件发送端接受，第 62 个事件两个域同时采样。外部已经接收，内部却没确认。沿后 `valid_out` 应为 0，实际为 1，报 `E_MISMATCH`，定位到 `event.xum:16:32` 和向量第 62 行。[检查程序](../experiments/stage98/clocks/__main__.py)另跑到第 82 个事件，确认只在第 34 个事件发生过一次源握手，第 62 和第 82 个事件各交付了一次。
@@ -65,11 +68,8 @@ python3 -m experiments.stage98.clocks.synchronizers "$d/fifo.ir" "$d/fifo.json"
 本机使用 Python 3.14、Yosys 0.52、Icarus 12.0。主试验 `362ee8ef` 使用包含 `1dc6f837` 的默认 release，历史配置表和写沿回归在修补绑定诊断前运行。采样与双沿器件复测命令见各自报告。
 
 ```sh
-source target/p38/env.sh
-x=target/release/xumi
-t=$(mktemp -d)
-python3 -m experiments.stage98.clocks --compiler "$x" --out "$t/channels" > "$t/results.json"
-diff -u docs/measurements/stage-98/clocks/results.json "$t/results.json"
+# 接上方生成的结果。仅在比较流中转换旧版源码后缀和生成信号前缀。
+sed 's/\.xdl/.xum/g; s/xdl\$/xumi$/g' docs/measurements/stage-98/clocks/results.json | diff -u - "$t/results.json"
 python3 -m experiments.stage78state --compiler "$x" --out "$t/write"
 python3 -m experiments.stage82patch.check --compiler "$x" --out "$t/table" --faults
 ```

@@ -79,14 +79,16 @@ W 为 32 时模块映射信号从 7 到 68，归一化两份路径后的 SV 从 
 
 ## 从仓库根复测
 
-需要完整 Git 历史、Python 3.11+、Icarus 12、Yosys 0.52 含 ABC、LLVM 21 及带 ORC 的 release 程序。若普通版与 ORC 程序分开构建，主命令另加 `--orc` 指定后者。用 `--optimized-root` 复核相同树版从其他显式根导入。初始归档使用 `target/release/xumi`，修复 SV 宽度后使用普通版和 ORC 版又跑了一次，观察值和代价均一致。
+下列命令按[第 92 阶段的独立检出步骤](stage-92.md#复测)在 `b661e4ba` 中运行，使用当时的 XDL 程序和 `.xdl` 库索引。
+
+需要完整 Git 历史、Python 3.11+、Icarus 12、Yosys 0.52 含 ABC、LLVM 21 及带 ORC 的 release 程序。若普通版与 ORC 程序分开构建，主命令另加 `--orc` 指定后者。用 `--optimized-root` 复核相同树版从其他显式根导入。初始归档使用 `target/release/xdl`，修复 SV 宽度后使用普通版和 ORC 版又跑了一次，观察值和代价均一致。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/mask -t .
-cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/mask-orc
-python3 -m experiments.stage92.mask --compiler target/mask-orc/release/xumi --jobs 4
+cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/mask-orc
+python3 -m experiments.stage92.mask --compiler target/mask-orc/release/xdl --jobs 4
 python3 -m experiments.stage92.mask.latency
-taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xumi --run target/mask-latency.json
+taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xdl --run target/mask-latency.json
 ```
 
 计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测默认核对归档；使用两份固定候选时，可加 `--write target/mask.json` 另存到新文件。两版均为普通 Xumi，未添加核心特例。

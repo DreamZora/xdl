@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from ...holdout import original
 from ...stage7d.measure import digest
 from ...stage10 import PROJECT
 from .analyze import check, effective, observations, skew
@@ -36,7 +37,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(REPORT["board"], digest(BOARD))
         self.assertEqual(REPORT["probe"], digest(HERE/"probe.tcl"))
         for filename, checksum in REPORT["inputs"]["sha256"].items():
-            self.assertEqual(digest(PROJECT.parent/filename), checksum)
+            self.assertEqual(digest(original(PROJECT.parent)/filename), checksum)
         self.assertIn("E_TIMING_CONFLICT", REPORT["timing_ir"])
         for fmt in ("v", "rtlil"):
             view = REPORT[fmt]

@@ -53,9 +53,11 @@ always @(posedge clk)
 
 ## 复测
 
+下列命令按[第 92 阶段的独立检出步骤](stage-92.md#复测)在 `b661e4ba` 中运行，使用当时的 XDL 程序和 `.xdl` 库索引。
+
 [归档和检查程序](../experiments/stage92/maskedit/results.json)提交 `92d9daa0`。从仓库根运行，需要含以上提交的完整 Git 历史、Python 3.11+、Yosys 0.52 及 ABC、Icarus 12.0 和记录中的程序。可传 `--compiler` 指定另一份可执行文件，仍须匹配首次 IR 摘要及其余全部结果。复测保留并核对两个有偏差的网表阶段。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/maskedit -t .
-python3 -m experiments.stage92.maskedit --compiler target/stage92/post/release/xumi
+python3 -m experiments.stage92.maskedit --compiler target/stage92/post/release/xdl
 ```

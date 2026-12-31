@@ -8,7 +8,7 @@
 
 ```sh
 python3 -m experiments.stage54bind --check
-python3 -m unittest experiments.stage54bind.test_controls experiments.stage54bind.test_results
+python3 -m unittest experiments.stage54bind.test_controls && python3 -B -m experiments.evidence_audit experiments.stage54bind.test_results
 
 cargo build --locked --release --bin xumi
 python3 -m experiments.stage54bind --compiler target/release/xumi \

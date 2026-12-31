@@ -2,11 +2,12 @@
 from itertools import product
 from pathlib import Path
 
+from ..holdout import original
 from ..legacy_release import ROOT as V1
 
 HERE = Path(__file__).resolve().parent
 CURRENT = V1 / "stdlib/trial/XMaskMerge.xdl"
-BEFORE = HERE / "before/XMaskMerge.xdl"
+BEFORE = original(HERE) / "before/XMaskMerge.xdl"
 CASES = tuple("".join(t) for t in product("01x", repeat=3))
 
 

@@ -1,4 +1,4 @@
-# Synthetic board stimulus. The gate is not declared as a clock in XUMI.
+# Synthetic board stimulus. The gate is not declared as a clock in Xumi.
 read_liberty $::env(LIBFILE)
 read_verilog mapped.v
 link_design Transparent

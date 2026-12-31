@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 import unittest
 
+from ...holdout import original
 from ...stage7d.measure import digest
 from . import CHECKS, HERE, SCENARIOS, bind, sdc
 from .analyze import FAULTS, mutate
@@ -13,12 +14,25 @@ class RelationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((HERE/"results.json").read_bytes())
+        # Physical names in the saved SDC and checks remain the ones from that run.
+        # Only translate timing filenames passed back to the current L0 binder.
+        cls.timing = deepcopy(cls.report["timing"])
+        for board in cls.timing.values():
+            for clock in board["clocks"]:
+                for source in clock["sources"]:
+                    source["file"] = source["file"].replace(".xdlt", ".xumt")
 
     def test_inputs(self):
-        self.assertEqual(self.report["scenarios"], SCENARIOS)
+        migrated = deepcopy(self.report["scenarios"])
+        for spec in migrated.values():
+            spec["timing"] = spec["timing"].replace(".xdlt", ".xumt")
+            for key, path in spec.get("waive", {}).items():
+                spec["waive"][key] = path.replace(".xdl$", ".xumi$")
+        self.assertEqual(migrated, SCENARIOS)
         self.assertEqual(self.report["liberty_sha256"], LIB_DIGEST)
         for name, value in self.report["inputs"].items():
-            file = (HERE.parents[2]/"examples/storage"/name if name == "event.xum" else HERE/name)
+            folder = HERE.parents[2]/"examples/storage" if name == "event.xdl" else HERE
+            file = original(folder) / name
             self.assertEqual(digest(file), value)
 
     def test_explicit_scope(self):
@@ -31,18 +45,18 @@ class RelationTests(unittest.TestCase):
             ("asynchronous", dict(waive={"request": "*"}), "SCOPE"),
         ):
             spec = SCENARIOS[name]
-            timing = self.report["timing"][spec["board"]]
+            timing = self.timing[spec["board"]]
             with self.subTest(scenario=name, changes=changes), self.assertRaisesRegex(ValueError, reason):
                 bind(name, spec | changes, timing)
         missing = SCENARIOS["generated"].copy()
         del missing["source_pin"]
         with self.assertRaisesRegex(ValueError, "SCHEMA"):
-            bind("generated", missing, self.report["timing"]["divided"])
+            bind("generated", missing, self.timing["divided"])
 
     def test_l0_is_required(self):
         spec = SCENARIOS["generated"]
-        timing = deepcopy(self.report["timing"]["divided"])
-        for value, reason in ((self.report["timing"]["inputs"], "WAVEFORM|ORIGIN"),
+        timing = deepcopy(self.timing["divided"])
+        for value, reason in ((self.timing["inputs"], "WAVEFORM|ORIGIN"),
                               (timing | dict(unconstrained_clocks=["clk_dst"]), "SNAPSHOT"),
                               (timing | dict(clocks=timing["clocks"][:1]), "CLOCKS"),
                               (timing | dict(clocks=timing["clocks"]*2), "CLOCKS")):
@@ -74,7 +88,7 @@ class RelationTests(unittest.TestCase):
             for name, item in result["runs"].items():
                 source = FAULTS[name][0] if name in FAULTS else name
                 spec = SCENARIOS[source]
-                clocks = bind(source, spec, self.report["timing"][spec["board"]])
+                clocks = bind(source, spec, self.timing[spec["board"]])
                 text = sdc(spec, clocks, result["paths"])
                 self.assertEqual(item["sdc"], mutate(name, text, result["paths"]))
                 if name in FAULTS:

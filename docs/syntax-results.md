@@ -87,4 +87,4 @@ python3 -m experiments.syntax.probes
 python3 -m experiments.syntax.measure
 ```
 
-单独复查一个方案可把前三个方案名换成一个。历史修订可用 `git show a36331d88cfe:examples/blink/next.xum` 等方式查阅。
+单独复查一个方案可把前三个方案名换成一个。历史修订可用 `git show a36331d88cfe:examples/blink/next.xdl` 等方式查阅。

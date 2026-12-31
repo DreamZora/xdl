@@ -57,7 +57,9 @@ inst limit = Q.XNarrow[W = W - F + 1, N = N](data_in = shift.rounded)
 
 ## 复测
 
-[工程对照](../experiments/stage92/round/projects.py) `1712b816`、[验证与归档](../experiments/stage92/round/results.json) `687163eb`、[强制 ORC](../experiments/stage92/round/orc.py) `97d1ca5c`。实跑使用 Python 3.14.4、Yosys 0.52、Icarus 12.0 和启用 ORC 的 `target/release/xumi`，程序 SHA-256 为 `0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d`。ORC 在 9 组组合电路的 2,536 个全知样本及两个 MeterTx 各 4,100 拍通过。129 位超出 ORC 限额，两个带存储的 Conv 版本均在 TileQueue 的 act0 处拒绝。这三次 `E_TARGET` 单列，不计入仿真通过。
+下列命令按[第 92 阶段的独立检出步骤](stage-92.md#复测)在 `b661e4ba` 中运行，使用当时的 XDL 程序和 `.xdl` 库索引。
+
+[工程对照](../experiments/stage92/round/projects.py) `1712b816`、[验证与归档](../experiments/stage92/round/results.json) `687163eb`、[强制 ORC](../experiments/stage92/round/orc.py) `97d1ca5c`。实跑使用 Python 3.14.4、Yosys 0.52、Icarus 12.0 和启用 ORC 的 `target/release/xdl`，程序 SHA-256 为 `0a10a11dcc1747cd50a4d8fd266ad89bf8aac060561a6239cf27c6e853b8fa6d`。ORC 在 9 组组合电路的 2,536 个全知样本及两个 MeterTx 各 4,100 拍通过。129 位超出 ORC 限额，两个带存储的 Conv 版本均在 TileQueue 的 act0 处拒绝。这三次 `E_TARGET` 单列，不计入仿真通过。
 
 从仓库根运行，外部工具需在 PATH 中。默认使用冻结候选根，若按[第 92 阶段复测步骤](stage-92.md#复测)提取当时的正式库，可传 `--root "$old/stdlib"`。两条实跑命令均支持 `--compiler 路径`，最后一条需要启用 LLVM ORC 的构建。完整回放耗时较长，加 `--quick` 可省略六次整机回放，保留组合电路、证明、拒绝和故障定位。
 
@@ -69,6 +71,6 @@ python3 -m experiments.stage92.round.orc
 
 ### 修复实例端口宽度后的对照
 
-[实参位宽修复](stage-92-port-widths.md) `8896eae0` 后，使用 `target/stage92/post/release/xumi`（摘要前缀 `00b635c73774`）重跑上述十组组合电路、六个完整工程、SAT、静态拒绝与故障注入。复测结果和原归档逐字节一致，SHA-256 均为 `727d907c6b6f386e7f058d6fd0ef815898c13bb984fbb61a94d6243c7e13a3bd`。另用 `target/stage92/postorc/release/xumi`（`cbbf94199f31`）复核 ORC，10,736 个样本和三次受控拒绝均复现。
+[实参位宽修复](stage-92-port-widths.md) `8896eae0` 后，使用 `target/stage92/post/release/xdl`（摘要前缀 `00b635c73774`）重跑上述十组组合电路、六个完整工程、SAT、静态拒绝与故障注入。复测结果和原归档逐字节一致，SHA-256 均为 `727d907c6b6f386e7f058d6fd0ef815898c13bb984fbb61a94d6243c7e13a3bd`。另用 `target/stage92/postorc/release/xdl`（`cbbf94199f31`）复核 ORC，10,736 个样本和三次受控拒绝均复现。
 
 十组 Pair 和六个工程写法分别导出四种格式，64 份新旧输出只有 MeterTx 库写法的 SystemVerilog 文本变化。舍入器实参从 `.data_in({z, span})` 变成 `.data_in(10'({z, span}))`，用显式位宽保护拼接结果。该例修改前已经能正确综合，本次回放未观察到功能或通用单元成本变化。

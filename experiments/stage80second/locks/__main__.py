@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 from xumi_tools.coverage import require
 from xumi_tools.project import ProjectError, build, digest, encoded
+from ...evidence import read_json
+from ...holdout import RECORDED
 from ...stage76 import fingerprint, inventory, lines
 from ...stage76.__main__ import identify
 from ...stage76.recovery import edit
@@ -164,7 +166,7 @@ def exercise(case, old, new, folder):
 
 
 def run(old, new, out):
-    kits = json.loads((HERE.parents[1]/"stage83mig/results.json").read_bytes())["identity"]["kits"]
+    kits = read_json(RECORDED, "experiments/stage83mig/results.json")["identity"]["kits"]
 
     def check_kits():
         for label, exe in (("rc1", old), ("rc2", new)):

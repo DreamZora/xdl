@@ -7,6 +7,7 @@ import json
 import tomllib
 import unittest
 
+from ...holdout import recorded
 from ...stage10 import ROOT
 from . import HERE, MODES, REVIEW, TARGET, approve, bind, inputs
 from .audit import decode, readback
@@ -73,7 +74,7 @@ class Archive(unittest.TestCase):
     def test_integrity_and_scope(self):
         for file, key in ((REVIEW, "review"), (MODES, "modes"),
                           (HERE/"paths.tsv", "paths"), (HERE/"examples.txt", "examples")):
-            self.assertEqual(sha256(file.read_bytes()).hexdigest(), self.report[key])
+            self.assertEqual(sha256(recorded(file)).hexdigest(), self.report[key])
         keys = {(r["format"], r["corner"], r["scene"]) for r in self.rows}
         self.assertEqual(len(keys), 102)
         self.assertEqual(len(keys), len(self.rows))

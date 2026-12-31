@@ -12,8 +12,8 @@ target = "clk_dst"
 reason = "Independent oscillators. Waive only the reviewed event handshake inputs."
 
 [asynchronous.waive]
-request = "EventBridge.link$req -> EventBridge.xum$link$req_sync$meta"
-acknowledge = "EventBridge.link$ack -> EventBridge.xum$link$ack_sync$meta"
+request = "EventBridge.link$req -> EventBridge.xumi$link$req_sync$meta"
+acknowledge = "EventBridge.link$ack -> EventBridge.xumi$link$ack_sync$meta"
 
 [generated]
 board = "divided"

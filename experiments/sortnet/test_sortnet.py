@@ -7,6 +7,7 @@ from pathlib import Path
 import unittest
 
 from ..baselines.runner import interface
+from ..holdout import recorded
 from ..stage6a.oracle import vectors_text
 from . import oracle
 
@@ -38,7 +39,7 @@ class SortNet(unittest.TestCase):
         self.assertEqual(len(rows), saved["edges"])
         self.assertEqual(sha256(vectors.encode()).hexdigest(), saved["design"]["vectors_sha256"])
         for name, sha in saved["design"]["mapping"]["sources"].items():
-            self.assertEqual(sha256(TOP.with_name(name).read_bytes()).hexdigest(), sha)
+            self.assertEqual(sha256(recorded(TOP.with_name(name))).hexdigest(), sha)
 
     def test_all_binary_patterns(self):
         observed = {tuple(lanes(p["keys_in"])[:p["size_in"]])

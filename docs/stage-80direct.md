@@ -9,20 +9,22 @@
 [原始十档](stage-80select.md)发现部分未知下标让合法性丢失。越界判别取反只看逐位判断的结果。对每个地址位，若常数上限的对应位为 0，地址在本位为 1 或低位越界时即越界。上限位为 1 时，必须本位为 1 且低位越界。遍历低位到高位，初始未越界。每一步只引入一个新位，所有二态补全一致的结果在这组位运算下都能保留。没有改变全字比较、未知值或其它语言语义。
 
 - 先用外置 `checked.select` 包住原库。完成[两个跨用途工程](stage-80second.md)、[独立用例](stage-80third.md)及[四个 AI 首稿](stage-80fourth.md)。三值输出恢复，首次四份修改均可用。五路十一位与五路五位选择在相应工程中比显式实现多 19、10 个组合单元。不能承诺任意用法都会缩小。具体保留任务晚于包装版实现，不能作为事先登记的第三轮。
-- 为下一版先封存独立任务 `80c08d99`，再[登记判据](../experiments/stage80direct/README.md) `5f772ce6`。最初生成的副本把实例写在第一条 drive 之后，Lane32 的 halves 实例报 `XMux.xum:34:5 E_SYNTAX`。改为先实例化再驱动，冻结 `c8ac4ade` 后才开放题目。[普通 Xumi 私有模块](../experiments/stage80direct/XIndexValid.xum)由两个原有入口直接调用，每处比包装版少一层实例。接口零拍、无状态，不引入使能、仲裁或时钟。
+- 为下一版先封存独立任务 `80c08d99`，再[登记判据](../experiments/stage80direct/README.md) `5f772ce6`。最初生成的副本把实例写在第一条 drive 之后，Lane32 的 halves 实例报 `XMux.xdl:34:5 E_SYNTAX`。改为先实例化再驱动，冻结 `c8ac4ade` 后才开放题目。[普通 Xumi 私有模块](../experiments/stage80direct/XIndexValid.xum)由两个原有入口直接调用，每处比包装版少一层实例。接口零拍、无状态，不引入使能、仲裁或时钟。
 
 ## 从仓库根使用
 
+现行 Xumi 标准库提供 [`std.coding.one_hot_decode`](../stdlib/std/one_hot_decode.xum)。用临时副本更新旧实验的调用名，复查三个输入的 `valid`：
+
 ```sh
-python3 -m experiments.stage80direct.prepare --out target/stdlib-direct
-target/release/xumi experiments/stage80select/ColdDecode.xum \
-  --library-root target/stdlib-direct -P N=3 \
+d=$(mktemp -d)
+sed 's/C\.XOneHotDecode/C.one_hot_decode/' experiments/stage80select/ColdDecode.xum > "$d/ColdDecode.xum"
+target/release/xumi "$d/ColdDecode.xum" --library-root stdlib -P N=3 \
   --events experiments/stage80direct/invalid.jsonl --known-bits
 ```
 
 输入是三路译码。低位未知、高位为零时只能选择 0 或 1，两者均合法，`valid` 从未知恢复为 1。高位为一且低位未知时可能选到 2 或非法的 3，仍为未知。已知的 3 返回 0。详见[输入与复测](../experiments/stage80direct/README.md#使用和复测)。
 
-生成器只为避免修改受版本控制的默认库。准备好目录后，直接把它交给 CLI 或构建工具。原根和新根不要同时声明。先在工程副本中替换原库路径，审核依赖变化再显式更新锁与输出映射。切回要同时恢复原库、锁和对应产物。
+原试验根仍使用 `.xdl` 索引，复现该版请在修订 `21490f8a` 使用配套的 XDL 程序与生成器。准备好目录后，直接把它交给 CLI 或构建工具。原根和新根不要同时声明。先在工程副本中替换原库路径，审核依赖变化再显式更新锁与输出映射。切回要同时恢复原库、锁和对应产物。
 
 ## 直接版的证据
 

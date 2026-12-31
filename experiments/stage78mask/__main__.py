@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..stage78lang.replay import bench, call, digest, interpreter, require
+from ..holdout import original
 from . import BEFORE, CASES, CURRENT, HERE, expected, vectors
 
 
@@ -20,7 +21,7 @@ def run(work, exe, source):
     inputs = dict(prior=1, replacement=1, mask=1)
     outputs = dict(merged=1, changed=1)
     (work/"bench.v").write_text(bench(inputs, outputs, "XMaskMerge", len(CASES)))
-    rows = interpreter(work, [exe, HERE/"Unknown.xdl", "--lib", source], outputs, list(vectors()))
+    rows = interpreter(work, [exe, original(HERE) / "Unknown.xdl", "--lib", source], outputs, list(vectors()))
     traces = {"interpreter": [row["merged"] + row["changed"] for row in rows]}
     for fmt in ("v", "sv", "rtlil", "gates"):
         file = "dut." + fmt
@@ -57,7 +58,7 @@ def main():
     implementation = (args.library_root/"trial/XMaskMerge.xdl").resolve(strict=True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        result = dict(cases=list(CASES), compiler=digest(exe), probe=digest(HERE/"Unknown.xdl"),
+        result = dict(cases=list(CASES), compiler=digest(exe), probe=digest(original(HERE) / "Unknown.xdl"),
                       before=run(work, exe, BEFORE), after=run(work, exe, implementation))
     verify(result)
     print(json.dumps(result, indent=2, sort_keys=True))

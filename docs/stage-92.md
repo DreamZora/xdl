@@ -16,9 +16,9 @@
 cargo build --release --locked --bin xumi
 x=target/release/xumi
 d=experiments/stage91/composition/fixture
-python3 -m xumi_tools wiring check experiments/stage92/wiring/pipeline.json \
-  "$d/Top.xum" --library-root "$d/blocks" --library-root "$d/storage" -P W=3 -P N=3 --compiler "$x"
-python3 -m xumi_tools catalog check --std --compiler "$x"
+"$x" wiring check experiments/stage92/wiring/pipeline.json \
+  "$d/Top.xum" --library-root "$d/blocks" --library-root "$d/storage" -P W=3 -P N=3
+"$x" catalog check --std --library-root stdlib
 "$x" examples/std/Blend.xum --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
@@ -48,6 +48,8 @@ python3 -m xumi_tools catalog check --std --compiler "$x"
 
 ## 复测
 
+以下命令复核 **XDL 历史结果**，请先用 `git worktree add --detach ../stage92 b661e4ba` 创建独立检出，在该目录运行。该版的 `.xdl` 库索引、生成名称与诊断是原判据的一部分，不能改用当前程序。现行 Xumi 用本页开头的工程和接线示例。
+
 使用完整 Git 历史。重放已冻结的接口时，从收录修订 `e7146ae8` 提取当时的库，避免与当前入口混用。工程回放需 Icarus、Yosys 与 ABC，ORC 需 LLVM 21。各专项报告给出固定输入、程序摘要和完整复现方法。可从根目录运行下列检查。
 
 ```sh
@@ -56,15 +58,14 @@ cargo test --locked --all-targets
 cargo test --locked --all-targets --features llvm-orc
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --test port_widths -- --ignored
-cargo build --locked --release --bin xumi
-cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/stage92/finalorc
-x=target/release/xumi
-jit=target/stage92/finalorc/release/xumi
+cargo build --locked --release --bin xdl
+cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/stage92/finalorc
+x=target/release/xdl
+jit=target/stage92/finalorc/release/xdl
 old=$(mktemp -d)
 git archive e7146ae8 stdlib | tar -x -C "$old"
 python3 -m experiments.stage92.integration --compiler "$x" --jit "$jit" --library-root "$old/stdlib"
 python3 -m experiments.stage92.sharing --compiler "$x"
-python3 -m experiments.stage92.sharing.ownership --compiler "$x"
 python3 -m experiments.stage92.wiring --compiler "$x"
 python3 -m experiments.stage92.hold.replay --library-root "$old/stdlib"
 python3 -m experiments.stage92.edit.upgrade --library-root "$old/stdlib"

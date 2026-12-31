@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from experiments.legacy_release import ROOT as V1
 from xumi_tools.coverage import require
 from ..baselines import fir
+from ..holdout import recorded
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke, success, check_hierarchy
@@ -78,7 +79,7 @@ def filter5(work, arm):
                 + text[text.index("next d1"):])
             text = edit(text, fault[1], "clip.saturated")
         else:
-            text = (HERE.parent/"stage26dsp/fir/Fir5.xdl").read_text()
+            text = recorded(Path(__file__).resolve().parents[1] / "stage26dsp/fir/Fir5.xdl").decode()
             text = text[text.index("// Signed"):].replace("M.Mul8(", "Mul8(").replace("Num.X", "X")
             graph["Fir5"].update({f"ext{i}": "XExtend$W$16$E$3" for i in range(5)})
             graph["Fir5"]["rounded"] = "XRoundEven$W$19$F$7"

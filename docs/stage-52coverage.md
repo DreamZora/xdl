@@ -26,7 +26,7 @@
 
 ## 从仓库根复测
 
-离线运行 `python3 -m unittest xumi_tools.coverage.test_coverage experiments.stage52coverage.test_archive`。重建需 Python 3.11+ 和 [42 的器件环境](stage-42paths.md)。如果使用本仓库的本地工具布局，可在已加载 iCE40 和 ECP5 工具环境后运行以下命令。输出目录必须尚不存在。
+离线运行 `python3 -m unittest xumi_tools.coverage.test_coverage && python3 -B -m experiments.evidence_audit experiments.stage52coverage.test_archive`。重建需 Python 3.11+ 和 [42 的器件环境](stage-42paths.md)。如果使用本仓库的本地工具布局，可在已加载 iCE40 和 ECP5 工具环境后运行以下命令。输出目录必须尚不存在。
 
 ```bash
 python3 -m experiments.stage52coverage --compiler target/release/xumi \

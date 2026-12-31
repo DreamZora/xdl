@@ -3,7 +3,7 @@
 先按[第 110 阶段](../stage110/coding/)准备 `trial.coding`。从仓库根用 Python 3.11+、Yosys 0.52、Icarus 12.0 和基线 `b9e43c1a` 的 release 运行，写入新的结果文件：
 
 ```sh
-python3 -m experiments.stage110hold "$Xumi" > target/gray-replay.json
+python3 -m experiments.stage110hold "$XUMI" > target/gray-replay.json
 ```
 
 [登记](../iteration/README.md)为 `77f902d1`，候选 `9e9b068c`。保留工程、独立预期和配对题与设计者隔离。候选提交于 14:11:21 UTC，私有目录的题包及判据自检于 14:11:29 UTC 完成，之后才收到候选接口并查看代码。先登记的内容是场景与判据摘要，不是所有输入文件。
@@ -18,4 +18,4 @@ python3 -m experiments.stage110hold "$Xumi" > target/gray-replay.json
 
 宽度 129 时，逐字移位与逐位串行两种写法的直接门图在单次 `vvp` 到 120 秒时都未结束。重新运行时对转换出的宽网表按已存在的同步复位划分独立区间，每次最多并行四段。相邻两段重叠一个复位沿：前段检查复位前及复位后，后段从复位后重新开始。原来的 753 个沿前后观察点全部保留，重复的复位后观察不另计。仅适用于该题所有寄存器都由该复位清零的结构。
 
-[串行对照](ring/serial.xum)读入每个 Gray 位后只追加一个二进制位。用 `python3 -m experiments.stage110hold.depth "$Xumi" > target/gray-depth.json` 单独对照三份环形报警器 SV 的通用综合结果和 `ltp -noff` 组合深度。
+[串行对照](ring/serial.xum)读入每个 Gray 位后只追加一个二进制位。用 `python3 -m experiments.stage110hold.depth "$XUMI" > target/gray-depth.json` 单独对照三份环形报警器 SV 的通用综合结果和 `ltp -noff` 组合深度。

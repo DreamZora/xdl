@@ -1,6 +1,7 @@
 import json
 from unittest import TestCase
 
+from ..holdout import original
 from . import BEFORE, CASES, CURRENT, HERE, expected
 from .__main__ import digest, verify
 
@@ -13,7 +14,7 @@ class MaskMerge(TestCase):
         self.assertEqual(expected("11x"), "10")
         self.assertEqual(expected("01x"), "xx")
         data = json.loads((HERE / "results.json").read_bytes())
-        self.assertEqual(data["probe"], digest(HERE / "Unknown.xdl"))
+        self.assertEqual(data["probe"], digest(original(HERE) / "Unknown.xdl"))
         verify(data)
         data["after"]["traces"]["sv"][CASES.index("11x")] = "x0"
         with self.assertRaisesRegex(ValueError, "11x"):

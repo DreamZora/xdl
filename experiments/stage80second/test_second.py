@@ -3,12 +3,15 @@ from hashlib import sha256
 import json
 import unittest
 
+from ..evidence import read_json
+from ..holdout import RECORDED
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage46b.runner import MEMBERS
 from ..stage78lang.replay import digest, fingerprint
+from ..stage80select import HERE as SELECT
 from ..stage80select.checked import LIBRARY
-from . import ARMS, CORDIC_SHIFT, GROUP, HERE, ROOT, cases, faults, hierarchy, source
+from . import ARMS, CORDIC_SHIFT, GROUP, HERE, cases, faults, hierarchy, source
 
 FORMATS = {"sv", "v", "rtlil", "gates"}
 
@@ -22,7 +25,7 @@ def expected_files(top, arm, text):
     if top == "Cordic":
         files[CORDIC_SHIFT.name] = digest(CORDIC_SHIFT)
     if arm != "explicit":
-        frozen = json.loads((HERE.parent/"stage83build/rc2/release.json").read_bytes())["sha256"]
+        frozen = read_json(RECORDED, "experiments/stage83build/rc2/release.json")["sha256"]
         for name in ("coding", *MEMBERS):
             path = f"stdlib/std/{name}.xdl"
             files[path] = frozen[path]
@@ -41,11 +44,11 @@ class RoundTwo(unittest.TestCase):
         cls.examples = {case.name: (case, info) for case, info in cases()}
 
     def test_suite(self):
-        prior = json.loads((HERE.parent/"stage80select/results.json").read_bytes())
+        prior = json.loads((SELECT/"results.json").read_bytes())
         for key in ("tools", "identity"):
             self.assertEqual(self.report[key], prior[key])
         self.assertEqual(self.records.keys(), self.examples.keys())
-        old = json.loads((ROOT/GROUP/"results.json").read_bytes())["cases"]
+        old = json.loads((GROUP/"results.json").read_bytes())["cases"]
         for top, (case, info) in self.examples.items():
             entry = self.records[top]
             self.assertEqual(entry["samples"], len(case.vectors))
@@ -73,7 +76,7 @@ class RoundTwo(unittest.TestCase):
             "Cordic": [(24, 2), (120, 7), (66, 4), (120, 9), (120, 17), (66, 6), (120, 21)],
         }
         for top, shapes in expected.items():
-            self.assertEqual(source(top, "std-both"), (ROOT/GROUP/(top+".xdl")).read_text())
+            self.assertEqual(source(top, "std-both"), (GROUP/(top+".xdl")).read_text())
             for arm, shape in zip(ARMS, shapes, strict=True):
                 text = source(top, arm)
                 if arm.startswith("dual-"):

@@ -5,6 +5,7 @@ import unittest
 
 from ..stage78lang.replay import digest, fingerprint
 from ..stage80select import compare, unpack
+from ..stage80select import HERE as SELECT
 from ..stage80select.checked import LIBRARY
 from . import ALARMS, FROZEN, HERE, PADS, TASKS, WORDS, binary, consensus
 from .__main__ import SEALED, VERSIONS, source
@@ -57,7 +58,7 @@ class Third(unittest.TestCase):
             for path, sha in files.items():
                 self.assertEqual(digest(folder/path), sha)
         self.assertEqual(self.report["identity"],
-                         json.loads((HERE.parent/"stage80select/results.json").read_bytes())["identity"])
+                         json.loads((SELECT/"results.json").read_bytes())["identity"])
         self.assertEqual(set(self.report["tasks"]), {t.name for t in TASKS})
         self.assertEqual(set(self.report["tools"]), {"yosys", "iverilog", "vvp"})
 

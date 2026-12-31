@@ -11,13 +11,15 @@
 及[第四轮公开输入](edit.jsonl)（`9df5b3ab`），再冻结[组件版](component/spectrum.xum)
 与[改线题](EDIT.md)（`c98484ad`）。本次使用第 143 阶段解包的普通、静态 ORC 程序
 （`3f2e46a8`）、Python 3.10+ 标准库、Icarus Verilog 12.0 和 Yosys 0.52（含 ABC）。
-从仓库根分别指定普通程序与静态 ORC 程序：
+复现原始结果使用该轮修订的脚本和程序。用当前 `xumi` 和 ORC 构建复测时，从仓库根提取冻结组件，仅在临时目录调整后缀和库索引：
 
 ```sh
 d=experiments/stage148arbhold/buffered
 tmp=$(mktemp -d)
-git archive 33ec2e65 experiments/stage148arb/lib | tar -x -C "$tmp"
-python3 "$d/check.py" "$xumi" "$jit" --library-root "$tmp/experiments/stage148arb/lib"
+git archive 33ec2e653b7300f300fc65d0ce372202859c22e2773da27ec5ecf90079ec6dcd:experiments/stage148arb/lib | tar -x -C "$tmp"
+for file in "$tmp"/trial/*.xdl; do mv "$file" "${file%.xdl}.xum"; done
+sed -i 's/\.xdl"/.xum"/g' "$tmp/trial/arb.xum"
+python3 "$d/check.py" "$xumi" "$jit" --library-root "$tmp"
 ```
 
 默认跑四份源码，可在命令末限定 `plain`、`component`、`edit_plain` 或 `edit_component`。

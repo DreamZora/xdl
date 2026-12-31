@@ -1,12 +1,12 @@
 # 第 18 阶段　本地试用与交付验收
 
-当前命令生成[第 51 阶段的静态试用包](stage-51.md#重建与试用)，含三项默认语言特性和 14 组标准库。本文保留当时的实现与实测。后续进展见[源码库与试用包](stage-19.md)及[vvp 故障定位](vvp-fault.md)。旧结果按[历史选项](../experiments/stage18/README.md)复测。
+现行 Xumi 请用[本机验收包](../experiments/stage136delivery/README.md)。[第 51 阶段的静态试用包](stage-51.md#重建与试用)含三项默认语言特性和 14 组标准库。本文保留当时的实现与实测。后续进展见[源码库与试用包](stage-19.md)及[vvp 故障定位](vvp-fault.md)。旧结果按[历史选项](../experiments/stage18/README.md)复测。
 
 **默认编译器可独立运行。** 本轮保留 Cargo 版本 0.6.0，未打稳定标签或发布外部分发包。Rust 源码截至 `37abe69`。默认语法保持不变，[局部类型](stage-12c.md)为编译时选项，[七个试用模块](../experiments/stdlib/README.md)仍通过 `--lib` 传入。配套工程工具从源码运行。所有反馈的结论与复核条件见[逐项结果](feedback-results.md)。
 
 ## 本地试用包
 
-在仓库根运行。需已提交的 Git 源码、x86-64 Linux、Python 3.12+、Rust 与 Cargo、readelf 和可用的 Cargo 锁定依赖。输出必须是新文件。工作区未提交的修改不会进入试用包。
+在历史修订 `a6ddfcf` 的仓库根运行。需已提交的 Git 源码、x86-64 Linux、Python 3.12+、Rust 与 Cargo、readelf 和可用的 Cargo 锁定依赖。输出必须是新文件。工作区未提交的修改不会进入试用包。
 
 ```sh
 python3 -m experiments.stage18 --out target/xdl-trial.tar.gz

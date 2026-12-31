@@ -5,6 +5,8 @@ import json
 import unittest
 
 from xumi_tools.project import digest
+from ...evidence import read_json
+from ...holdout import RECORDED
 from ...stage76 import fingerprint, lines
 from ...stage80select.checked import source
 from . import (BROKEN, CASES, DUAL, HERE, LIBRARY, PRIVATE, ROOT, SELECT, component,
@@ -21,7 +23,7 @@ class Migration(unittest.TestCase):
 
     def test_identities_and_locks(self):
         self.assertEqual(digest(HERE/"results.json"), "08e6d02be5e380b558bb54662a5c22f17701ce50ce30c64a82850b36bec3148a")
-        saved = json.loads((HERE.parents[1]/"stage83mig/results.json").read_bytes())["identity"]["kits"]
+        saved = read_json(RECORDED, "experiments/stage83mig/results.json")["identity"]["kits"]
         self.assertEqual(self.data["kits"], {k: saved[k] for k in ("rc1", "rc2")})
         self.assertEqual(self.std, lock_value(ROOT, False))
         self.assertEqual(self.dual["library_roots"], ["extra", "stdlib"])

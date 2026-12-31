@@ -13,4 +13,4 @@
 
 本历史实验仍按 1.0.0 的 14 组、45 项检查。请保留包含 `3739ef93` 的 Git 历史。验收器从[冻结输入](../legacy_release.py)读取旧的目录和库，并通过 `--catalog` 显式传入。当前 `--std` 只读取[正式目录](../../stdlib/README.md)中的三项。分别检查原调用者和新目录，旧版验证不扩展当前兼容承诺。
 
-运行命令和组件索引见[第 46f 阶段](../../docs/stage-46f.md)。可以仅用 `python3 -m unittest experiments.stage46f.test_evidence` 离线复查。在线单测可用 `XUMI_COMPILER` 指定其他 Rust 构建。重新收集到新文件用 `python3 -m experiments.stage46f --compiler target/release/xumi > target/catalog.json`。检查编译器变更时先加 `--compare` 重放原结果。
+运行命令和组件索引见[第 46f 阶段](../../docs/stage-46f.md)。可以仅用 `python3 -m experiments.evidence_audit experiments.stage46f.test_evidence` 离线复查。在线单测可用 `XUMI_COMPILER` 指定其他 Rust 构建。重新收集到新文件用 `python3 -m experiments.stage46f --compiler target/release/xumi > target/catalog.json`。检查编译器变更时先加 `--compare` 重放原结果。

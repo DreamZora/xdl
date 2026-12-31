@@ -8,7 +8,7 @@ import unittest
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
-from ..stage13 import MASK_BEFORE
+from ..stage78mask import BEFORE as MASK_BEFORE
 from ..legacy_release import ROOT as V1
 from .cases import EXAMPLES, FAULTS, TRIAL, meter, panel, plans, widen
 from .replay import FORMATS, install, paths

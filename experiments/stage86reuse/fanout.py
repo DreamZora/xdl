@@ -22,7 +22,7 @@ BASE = dict(version=1, top="Top.xdl", libs=["Leaf.xdl"])
 
 def prepare(folder, width):
     original = design(folder, width)
-    leaf = (folder/"Leaf.xdl").read_text()
+    leaf = (folder/"Leaf.xum").read_text()
     parent = original.replace("d0=x", "d0=!x")
     loop = original.replace("d0=x", f"d0=u.q{width-1}")
     single = "module Top(in x:bit,out y:bit){drive y=x}"

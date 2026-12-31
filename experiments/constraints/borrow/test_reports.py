@@ -5,9 +5,10 @@ from hashlib import sha256
 import json
 import unittest
 
+from ...holdout import recorded
 from ...sta_probe.ihp.check import CASES
 from .analyze import SCENES, analyze, crosscheck
-from .build import CELLS, FORMATS, HERE, ROOT, digest
+from .build import CELLS, FORMATS, HERE, ROOT
 
 
 class Reports(unittest.TestCase):
@@ -21,11 +22,11 @@ class Reports(unittest.TestCase):
         self.assertEqual(sha256(self.corpus).hexdigest(), self.report["logs_sha256"])
         libraries = {name: expected for name, expected, *_ in CASES}
         self.assertEqual(self.report["libraries"], libraries)
-        self.assertEqual({f: digest(HERE/f) for f in ("check.tcl", "latch_map.v")}, self.report["scripts"])
+        self.assertEqual({f: sha256(recorded(HERE/f)).hexdigest() for f in ("check.tcl", "latch_map.v")}, self.report["scripts"])
         required = set()
         for level in CELLS:
             design = self.report["designs"][level]
-            self.assertEqual(design["sha256"], digest(ROOT/"examples/clocks"/(level+".xum")))
+            self.assertEqual(design["sha256"], sha256(recorded(ROOT/"examples/clocks"/(level+".xdl"))).hexdigest())
             self.assertEqual((design["events"], design["driver"]["line"]), (9, 3))
             self.assertEqual(set(design["exports"]), set(FORMATS))
             self.assertEqual(len({r["netlist_sha256"] for r in design["exports"].values()}), 1)
