@@ -3,12 +3,14 @@ import gzip
 import json
 from pathlib import Path
 
+from ..evidence import read_json
 from ..stage74.report import require
 from ..stage79a import summarize as totals
 from ..stage79a.report import observe
 from ..stage79events.report import report
 
 HERE = Path(__file__).resolve().parent
+REVISION = "343c50a0352cfeb1de62cb68a3f2f7c0cd08dccb060bbf13f48e1cf1ba3dfded"
 
 
 def read(path):
@@ -17,7 +19,7 @@ def read(path):
 
 def collect(folder=HERE):
     events = report(folder/"events")
-    previous = read(HERE.parent/"stage79a/1.json.gz")
+    previous = read_json(REVISION, "experiments/stage79a/1.json.gz")
     output = []
     for i in (1, 2):
         row = read(folder/f"output/{i}.json.gz")

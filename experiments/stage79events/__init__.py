@@ -3,13 +3,15 @@ import gzip
 import json
 from pathlib import Path
 
+from ..evidence import read_json
 from ..stage74.report import require
 
 HERE = Path(__file__).resolve().parent
+REVISION = "d41774d3f917bd5546418f46b1e75ad4699a548ee8f03fa1ab35f869685da744"
 
 
 def archived():
-    return json.loads(gzip.decompress((HERE.parent/"stage74/rc/runs.json.gz").read_bytes()))
+    return read_json(REVISION, "experiments/stage74/rc/runs.json.gz")
 
 
 def read(path):
