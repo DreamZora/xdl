@@ -7,18 +7,11 @@ module ApbI2c(
     in scl_in: bit, in sda_in: bit,
     out scl_low: bit, out sda_low: bit, out i2c_irq: bit
 ) {
-    const IDLE = 0
-    const WAIT_FREE = 1
-    const START = 2
-    const DROP = 3
-    const SETUP = 4
-    const RISE = 5
-    const FALL = 6
-    const STOP_LOW = 7
-    const STOP_HIGH = 8
+    const ADDRESS_BYTE = 160
+    enum Phase { Idle, WaitFree, Start, Drop, Setup, Rise, Fall, StopLow, StopHigh }
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[4] = IDLE
+        reg phase: Phase = Phase.Idle
         reg payload: uint[8] = 0
         reg shift: uint[8] = 0
         reg index: uint[4] = 0
@@ -26,33 +19,33 @@ module ApbI2c(
         reg nack: bit = 0
         reg done: bit = 0
 
-        let busy = phase != IDLE
+        let busy = phase != Phase.Idle
         let access = psel & penable
         let writing = access & pwrite & (pstrb == 15)
         let launch = writing & (paddr == 0) & !busy
         let status = access & !pwrite & (pstrb == 0) & (paddr == 4)
         let clear = writing & (paddr == 12)
-        let zeros = paddr & 0
+        let padding: uint[29] = 0
         let flags = cat(busy, cat(nack, done))
 
         // Hold each bit until SCL falls. In the ninth slot only the peer drives SDA.
         let ack = index == 8
-        let fall = phase == FALL
-        let sample = (phase == RISE) & scl_in
+        let fall = phase == Phase.Fall
+        let sample = (phase == Phase.Rise) & scl_in
         let advance = fall & !ack
         let send_data = fall & ack & !second & !nack
         let stop = fall & ack & (second | nack)
-        let finish = (phase == STOP_HIGH) & scl_in
+        let finish = (phase == Phase.StopHigh) & scl_in
         let free = scl_in & sda_in
-        next phase = (launch | (phase == WAIT_FREE)) ? (free ? START : WAIT_FREE) :
-                     (phase == START) ? DROP :
-                     ((phase == DROP) | fall) ? (stop ? STOP_LOW : SETUP) :
-                     (phase == SETUP) ? RISE :
-                     sample ? FALL :
-                     (phase == STOP_LOW) ? STOP_HIGH :
-                     finish ? IDLE : phase
+        next phase = (launch | (phase == Phase.WaitFree)) ? (free ? Phase.Start : Phase.WaitFree) :
+                     (phase == Phase.Start) ? Phase.Drop :
+                     ((phase == Phase.Drop) | fall) ? (stop ? Phase.StopLow : Phase.Setup) :
+                     (phase == Phase.Setup) ? Phase.Rise :
+                     sample ? Phase.Fall :
+                     (phase == Phase.StopLow) ? Phase.StopHigh :
+                     finish ? Phase.Idle : phase
         next payload = launch ? slice(pwdata, 7, 0) : payload
-        next shift = launch ? 160 : send_data ? payload :
+        next shift = launch ? ADDRESS_BYTE : send_data ? payload :
                      advance ? cat(slice(shift, 6, 0), bit_at(shift, 7)) : shift
         next index = (launch | send_data) ? 0 : advance ? index +% 1 : index
         next second = !launch & (second | send_data)
@@ -61,12 +54,12 @@ module ApbI2c(
 
         drive pready = 1
         drive pslverr = access & !(launch | status | clear)
-        drive prdata = status ? cat(slice(zeros, 28, 0), flags) : 0
+        drive prdata = status ? cat(padding, flags) : 0
         // Open drain. Neither pin has a drive-high mode.
-        drive scl_low = (phase == DROP) | (phase == SETUP) | fall | (phase == STOP_LOW)
-        drive sda_low = (phase == START) | (phase == DROP) |
-                        (phase == STOP_LOW) | (phase == STOP_HIGH) |
-                        (((phase == SETUP) | (phase == RISE) | fall) & !ack & !bit_at(shift, 7))
+        drive scl_low = (phase == Phase.Drop) | (phase == Phase.Setup) | fall | (phase == Phase.StopLow)
+        drive sda_low = (phase == Phase.Start) | (phase == Phase.Drop) |
+                        (phase == Phase.StopLow) | (phase == Phase.StopHigh) |
+                        (((phase == Phase.Setup) | (phase == Phase.Rise) | fall) & !ack & !bit_at(shift, 7))
         drive i2c_irq = done
     }
 }

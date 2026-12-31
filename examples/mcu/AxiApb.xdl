@@ -11,25 +11,22 @@ module AxiApb(
     out pwdata: uint[32], out pstrb: uint[4], out pprot: uint[3],
     in pready: bit, in pslverr: bit, in prdata: uint[32]
 ) {
-    const IDLE = 0
-    const SETUP = 1
-    const ACCESS = 2
-    const REPLY = 3
+    enum Phase { Idle, Setup, Access, Reply }
+    struct Request {
+        writing: bit, address: uint[32], protection: uint[3],
+        word: uint[32], strobe: uint[4]
+    }
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[2] = IDLE
-        reg writing: bit = 0
-        reg address: uint[32] = 0
-        reg protection: uint[3] = 0
-        reg word: uint[32] = 0
-        reg strobe: uint[4] = 0
+        reg phase: Phase = Phase.Idle
+        reg held: Request = Request.zero
         reg code: uint[2] = 0
         reg value: uint[32] = 0
 
-        let idle = phase == IDLE
-        let setup = phase == SETUP
-        let access = phase == ACCESS
-        let reply = phase == REPLY
+        let idle = phase == Phase.Idle
+        let setup = phase == Phase.Setup
+        let access = phase == Phase.Access
+        let reply = phase == Phase.Reply
         let selected = setup | access
         let issue = idle & box.pending
         inst box = AxiInbox(
@@ -37,20 +34,18 @@ module AxiApb(
             awvalid = awvalid, awaddr = awaddr, awprot = awprot,
             wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
             arvalid = arvalid, araddr = araddr, arprot = arprot, rready = rready,
-            return_read = reply & !writing, return_write = reply & writing,
+            return_read = reply & !held.writing, return_write = reply & held.writing,
             code = code, value = value
         )
 
+        let request = Request(writing = box.writing, address = box.addr, protection = box.prot,
+                              word = box.data, strobe = box.mask)
         // Hold the selected request across setup and every wait state.
         let complete = access & pready
-        let delivered = reply & (writing ? bready : rready)
-        next phase = issue ? SETUP : setup ? ACCESS :
-                     complete ? REPLY : delivered ? IDLE : phase
-        next writing = issue ? box.writing : writing
-        next address = issue ? box.addr : address
-        next protection = issue ? box.prot : protection
-        next word = issue ? box.data : word
-        next strobe = issue ? box.mask : strobe
+        let delivered = reply & (held.writing ? bready : rready)
+        next phase = issue ? Phase.Setup : setup ? Phase.Access :
+                     complete ? Phase.Reply : delivered ? Phase.Idle : phase
+        next held = issue ? request : held
         next code = complete ? (pslverr ? 2 : 0) : code
         next value = complete ? (pslverr ? 0 : prdata) : value
 
@@ -65,10 +60,10 @@ module AxiApb(
 
         drive psel = selected
         drive penable = access
-        drive pwrite = selected & writing
-        drive paddr = selected ? address : 0
-        drive pwdata = (selected & writing) ? word : 0
-        drive pstrb = (selected & writing) ? strobe : 0
-        drive pprot = selected ? protection : 0
+        drive pwrite = selected & held.writing
+        drive paddr = selected ? held.address : 0
+        drive pwdata = (selected & held.writing) ? held.word : 0
+        drive pstrb = (selected & held.writing) ? held.strobe : 0
+        drive pprot = selected ? held.protection : 0
     }
 }

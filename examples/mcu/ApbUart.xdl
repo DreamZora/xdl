@@ -6,6 +6,8 @@ module ApbUart(
     out pready: bit, out pslverr: bit, out prdata: uint[32],
     in rx: bit, out tx: bit, out uart_irq: bit
 ) {
+    struct Status { framing: bit, overflow: bit, valid: bit, ready: bit }
+
     sync rising(clk) reset high(rst) {
         reg sync1: bit = 1
         reg sync2: bit = 1
@@ -39,8 +41,10 @@ module ApbUart(
 
         // A simultaneous consume makes room. A new error wins over W1C.
         let full = valid & !consume
-        let flags = cat(cat(framing, overflow), cat(valid, sender.ready_in))
-        let zeros = paddr & 0
+        let flags = Status(framing = framing, overflow = overflow, valid = valid,
+                           ready = sender.ready_in)
+        let status_pad: uint[28] = 0
+        let byte_pad: uint[24] = 0
 
         next sync1 = rx
         next sync2 = sync1
@@ -57,8 +61,8 @@ module ApbUart(
 
         drive pready = 1
         drive pslverr = access & !(consume | status | clear | (transmit & sender.ready_in))
-        drive prdata = status ? cat(slice(zeros, 27, 0), flags) :
-                       (consume & valid) ? cat(slice(zeros, 23, 0), received) : 0
+        drive prdata = status ? cat(status_pad, pack(flags)) :
+                       (consume & valid) ? cat(byte_pad, received) : 0
         drive tx = sender.tx
         drive uart_irq = valid | overflow | framing
     }

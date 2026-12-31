@@ -25,9 +25,9 @@ module ApbTimer(
         let clear = update & status & bit_at(pwdata, 0)
         let advance = count +% 1
         let expire = enabled & (advance == period)
-        let zeros = paddr & 0
-        let ticks = cat(slice(zeros, 15, 0), interval ? period : count)
-        let readback = control ? (enabled ? 1 : zeros) : status ? (done ? 1 : zeros) : ticks
+        let padding: uint[16] = 0
+        let ticks = cat(padding, interval ? period : count)
+        let readback: uint[32] = control ? (enabled ? 1 : 0) : status ? (done ? 1 : 0) : ticks
 
         next enabled = run
         next period = reload ? slice(pwdata, 15, 0) : period

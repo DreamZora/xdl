@@ -28,7 +28,9 @@ module ApbSpi(
         let toggle = tick & (left != 0)
         let sample = toggle & !level
         let advance = toggle & level
-        let zeros = paddr & 0
+        let pad: uint[24] = 0
+        let status_pad: uint[30] = 0
+        let flags = cat(status_pad, cat(busy, done))
 
         // The last falling edge starts the CS hold interval. Completion
         // publishes a whole byte and wins a simultaneous W1C.
@@ -37,14 +39,13 @@ module ApbSpi(
         next phase = busy & !phase
         next level = toggle ? !level : level
         next left = start ? 8 : advance ? left -% 1 : left
-        next tx = start ? slice(pwdata, 7, 0) : advance ? cat(slice(tx, 6, 0), bit_at(zeros, 0)) : tx
+        next tx = start ? slice(pwdata, 7, 0) : advance ? shl(tx, 1) : tx
         next rx = sample ? cat(slice(rx, 6, 0), miso) : rx
         next received = finish ? rx : received
 
         drive pready = 1
         drive pslverr = access & !(start | status | data | ack)
-        drive prdata = status ? cat(slice(zeros, 29, 0), cat(busy, done)) :
-                       data ? cat(slice(zeros, 23, 0), received) : 0
+        drive prdata = status ? flags : data ? cat(pad, received) : 0
         drive sclk = level
         drive mosi = bit_at(tx, 7)
         drive cs_n = !busy

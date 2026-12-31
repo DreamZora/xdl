@@ -6,6 +6,8 @@ module ApbWatchdog(
     out pready: bit, out pslverr: bit, out prdata: uint[32],
     out wd_reset: bit, out wd_cause: bit
 ) {
+    const FEED_KEY = 90
+
     sync rising(clk) reset high(rst) {
         reg period: uint[16] = 0
         reg count: uint[16] = 0
@@ -19,14 +21,14 @@ module ApbWatchdog(
         let armed = period != 0
         let readable = (pstrb == 0) & (interval | (paddr == 8) | status)
         let writable = (pstrb == 15) & ((interval & (pwdata < 65536)) |
-                       (feed & armed & (pwdata == 90)) | (status & (pwdata < 2)))
+                       (feed & armed & (pwdata == FEED_KEY)) | (status & (pwdata < 2)))
         let update = access & pwrite & writable
         let program_period = update & interval
         let reload = update & feed
         let clear = update & status & bit_at(pwdata, 0)
         let expire = (count == 1) & !program_period & !reload
-        let zeros = paddr & 0
-        let ticks = cat(slice(zeros, 15, 0), interval ? period : count)
+        let padding: uint[16] = 0
+        let ticks = cat(padding, interval ? period : count)
 
         // A feed on the final tick wins. A simultaneous W1C cannot hide expiry.
         next period = program_period ? slice(pwdata, 15, 0) : expire ? 0 : period

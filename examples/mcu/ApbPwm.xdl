@@ -17,10 +17,11 @@ module ApbPwm(
         let writable = (pstrb == 15) & ((control & (pwdata < 2)) | (threshold & (pwdata < 9)))
         let update = access & pwrite & writable
         let run = (update & control) ? bit_at(pwdata, 0) : enabled
-        let zeros = paddr & 0
-        let position = cat(bit_at(zeros, 0), phase)
+        let zero: bit = 0
+        let padding: uint[28] = 0
+        let position = cat(zero, phase)
         let setting = threshold ? duty : position
-        let readback = control ? (enabled ? 1 : zeros) : cat(slice(zeros, 27, 0), setting)
+        let readback: uint[32] = control ? (enabled ? 1 : 0) : cat(padding, setting)
 
         next enabled = run
         next duty = (update & threshold) ? slice(pwdata, 3, 0) : duty

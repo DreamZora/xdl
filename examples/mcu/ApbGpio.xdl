@@ -6,6 +6,8 @@ module ApbGpio(
     out pready: bit, out pslverr: bit, out prdata: uint[32],
     in gpio_in: uint[32], out gpio_out: uint[32]
 ) {
+    array Bytes[4]: uint[8]
+
     sync rising(clk) reset high(rst) {
         reg pins: uint[32] = 0
         let access = psel & penable
@@ -13,11 +15,13 @@ module ApbGpio(
         let readable = (latch_addr | (paddr == 4)) & (pstrb == 0)
         let update = access & pwrite & latch_addr
 
-        let d0 = bit_at(pstrb, 0) ? slice(pwdata, 7, 0) : slice(pins, 7, 0)
-        let d1 = bit_at(pstrb, 1) ? slice(pwdata, 15, 8) : slice(pins, 15, 8)
-        let d2 = bit_at(pstrb, 2) ? slice(pwdata, 23, 16) : slice(pins, 23, 16)
-        let d3 = bit_at(pstrb, 3) ? slice(pwdata, 31, 24) : slice(pins, 31, 24)
-        next pins = update ? cat(cat(d3, d2), cat(d1, d0)) : pins
+        // Byte 0 is the least significant lane. A clear strobe preserves its byte.
+        let prior = Bytes(pins)
+        let incoming = Bytes(pwdata)
+        for i in 4 {
+            let lane[i] = bit_at(pstrb, i) ? incoming[i] : prior[i]
+        }
+        next pins = update ? pack(array_collect(Bytes, lane)) : pins
 
         drive pready = 1
         drive pslverr = access & !(pwrite ? latch_addr : readable)
