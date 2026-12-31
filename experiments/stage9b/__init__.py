@@ -3,7 +3,9 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples/stage9b"
+from ..example_history import ROOT
+
+EXAMPLES = ROOT / "examples/stage9b"
 HERE = Path(__file__).resolve().parent
 
 

@@ -1,7 +1,0 @@
-schema = 1
-kind = "device"
-name = "lab.ice40"
-version = "1.0.0"
-
-[config]
-register = "ice40-reg"

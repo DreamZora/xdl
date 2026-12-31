@@ -1,0 +1,4 @@
+{"inputs":{"clear":1},"expect":{"ready":0}}
+{"inputs":{"clear":0},"before":{"ready":0},"expect":{"ready":1}}
+{"inputs":{"clear":0},"before":{"ready":1},"expect":{"ready":1}}
+{"inputs":{"clear":1},"before":{"ready":1},"expect":{"ready":0}}

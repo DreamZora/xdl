@@ -2,11 +2,15 @@ version = 1
 top = "SampleTop"
 source = "SampleTop.xdl"
 libs = ["SampleReg.xdl"]
+tests = { controls = "controls.jsonl" }
 
-[tests]
-controls = "controls.jsonl"
+# The PLL task in ../stage54pll/project.toml couples these two clocks.
+[[config]]
+name = "source"
 
-[target]
-device = "packages/lab.toml"
-primitive = "packages/cells.toml"
-toolchain = "packages/tools.toml"
+[[config]]
+name = "sink"
+top = "FastToggle"
+source = "FastToggle.xdl"
+libs = []
+tests = { toggle = "toggle.jsonl" }

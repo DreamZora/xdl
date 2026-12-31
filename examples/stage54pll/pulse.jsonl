@@ -1,0 +1,6 @@
+{"inputs":{"clear":1,"d":1},"expect":{"valid":0}}
+{"inputs":{"clear":0,"d":1},"before":{"valid":0},"expect":{"valid":0}}
+{"inputs":{"clear":0,"d":0},"before":{"valid":0},"expect":{"valid":1}}
+{"inputs":{"clear":0,"d":1},"before":{"valid":1},"expect":{"valid":0}}
+{"inputs":{"clear":1,"d":1},"before":{"valid":0},"expect":{"valid":0}}
+{"inputs":{"clear":0,"d":0},"before":{"valid":0},"expect":{"valid":0}}

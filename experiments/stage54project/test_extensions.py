@@ -159,7 +159,9 @@ module Top(in d: bit, out a: bit, out b: bit) {
             resolve(workspace / "xdl.toml", compiler=EXE)
 
     def test_legacy_target_and_extension_have_separate_locks(self):
-        target = shutil.copytree(ROOT / "examples/stage9b", self.work / "old") / "xdl.toml"
+        from ..stage9b import EXAMPLES
+
+        target = shutil.copytree(EXAMPLES, self.work / "old") / "xdl.toml"
         old = build(target, EXE, write_lock=True)
         old_lock = json.loads(target.with_suffix(".lock").read_text())
         mixed = build(target, EXE, extensions=[self.other], write_lock=True)
