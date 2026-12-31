@@ -1,4 +1,0 @@
-[target]
-device = "device.toml"
-primitive = "cells.toml"
-toolchain = "uart-tools.toml"
