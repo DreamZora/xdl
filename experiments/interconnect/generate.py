@@ -6,7 +6,10 @@ from pathlib import Path
 import re
 from string import Template
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
+from ..example_history import ROOT
+
+# The archived generators share a string.Template schema, not xdl expand.
+EXAMPLES = ROOT / "examples"
 HERE = EXAMPLES / "interconnect"
 FORWARD = dict(awvalid=1, awaddr=32, awprot=3, wvalid=1, wdata=32, wstrb=4,
                bready=1, arvalid=1, araddr=32, arprot=3, rready=1)
