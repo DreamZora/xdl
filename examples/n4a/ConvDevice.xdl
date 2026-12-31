@@ -9,24 +9,27 @@ module ConvDevice(
     out beat_valid: bit, out beat_ready: bit, out a_word: uint[32], out b_word: uint[32],
     out store: bit, out store_index: uint[8], out store_sum: uint[32], out store_value: uint[8]
 ) {
-    const COMMAND = 1073741824
-    const STATUS = 1073741828
-    const COUNT = 1073741832
-    const TASK = 1073741836
-    const COMPLETED = 1073741840
+    const BASE = 1_073_741_824
+    const STATUS = BASE + 4
+    const COUNT = BASE + 8
+    const TASK = BASE + 12
+    const COMPLETED = BASE + 16
     const PIXELS = 256
-    const LAST_PIXEL = 444
+    const LAST_PIXEL = PIXELS + ($ceil_div(7 * 9 * 3, 4) - 1) * 4
     const WEIGHTS = 512
-    const LAST_WEIGHT = 644
-    const LOADED = 648
+    const LAST_WEIGHT = WEIGHTS + ($ceil_div(5 * 3 * 3 * 3, 4) - 1) * 4
+    const LOADED = LAST_WEIGHT + 4
+    const RESULTS = 5 * 7 * 5
     const SLVERR = 2
+
+    enum Phase { Idle, Busy, Done }
+    struct Write { data: uint[32], mask: uint[4] }
 
     sync rising(clk) reset high(rst) {
         reg have_aw: bit = 0
         reg have_w: bit = 0
         reg held_addr: uint[32] = 0
-        reg held_data: uint[32] = 0
-        reg held_mask: uint[4] = 0
+        reg held: Write = Write.zero
         reg pending_b: bit = 0
         reg failed_b: bit = 0
         reg pending_r: bit = 0
@@ -37,7 +40,7 @@ module ConvDevice(
         reg configured: uint[32] = 0
         reg completed: uint[32] = 0
         reg total: uint[32] = 0
-        reg phase: uint[2] = 0
+        reg phase: Phase = Phase.Idle
 
         // Neither AW nor W waits for its peer. Keep the first until both arrive.
         let open_aw = !have_aw & !pending_b
@@ -46,41 +49,44 @@ module ConvDevice(
         let take_w = open_w & wvalid
         let pair = (have_aw | take_aw) & (have_w | take_w)
         let addr = have_aw ? held_addr : awaddr
-        let word = have_w ? held_data : wdata
-        let mask = have_w ? held_mask : wstrb
+        let incoming = Write(data = wdata, mask = wstrb)
+        let request = have_w ? held : incoming
+        let word = request.data
+        let mask = request.mask
         let full = mask == 15
-        let idle = phase == 0
-        let busy = phase == 1
-        let done = phase == 2
+        let idle = phase == Phase.Idle
+        let busy = phase == Phase.Busy
+        let done = phase == Phase.Done
         let loaded = cursor == LOADED
         let offset = slice(addr, 11, 0)
         let pixel_tail = offset == LAST_PIXEL
         let weight_tail = offset == LAST_WEIGHT
         let mask_ok = pixel_tail ? (mask == 1) : weight_tail ? (full | (mask == 7)) : full
-        let payload = pixel_tail ? (word & 255) : weight_tail ? (word & 16777215) : word
 
         let configure = pair & idle & full & (addr == TASK)
-        let control = pair & full & (addr == COMMAND)
+        let control = pair & full & (addr == BASE)
         let launch = control & idle & loaded & (word == 1)
         let acknowledge = control & done & (word == 2)
         let upload = pair & idle & !loaded & mask_ok & (offset == cursor)
-                   & (slice(addr, 31, 12) == 262144)
+                   & (slice(addr, 31, 12) == BASE / 4096)
         let valid_write = configure | launch | acknowledge | upload
 
         // The external status advances one edge after the last result is stored.
         inst engine = ConvEngine(clk = clk, rst = rst, clear = launch, load = upload,
-                                 offset = offset, data_in = payload, index = slice(araddr, 9, 2))
+                                 offset = offset, data_in = word, index = slice(araddr, 9, 2))
         let finish = busy & engine.finished
 
         // A simultaneous AR captures the old phase. Mask all prior results on ACK.
         let take_ar = arvalid & !pending_r
-        let index_ok = done & (slice(araddr, 1, 0) == 0) & (slice(araddr, 9, 2) < 175)
-        let read_sum = index_ok & (slice(araddr, 31, 10) == 1048577)
-        let read_value = index_ok & (slice(araddr, 31, 10) == 1048578)
+        let index_ok = done & (slice(araddr, 1, 0) == 0) & (slice(araddr, 9, 2) < RESULTS)
+        let read_sum = index_ok & (slice(araddr, 31, 10) == BASE / 1024 + 1)
+        let read_value = index_ok & (slice(araddr, 31, 10) == BASE / 1024 + 2)
         let valid_read = (araddr == STATUS) | (araddr == COUNT) | (araddr == TASK)
                        | (araddr == COMPLETED) | read_sum | read_value
-        let status_word = cat(slice(total, 29, 0) & 0, phase)
-        let byte_word = cat(slice(total, 23, 0) & 0, engine.value)
+        let high30: uint[30] = 0
+        let high24: uint[24] = 0
+        let status_word = cat(high30, pack(phase))
+        let byte_word = cat(high24, engine.value)
         let result = (araddr == STATUS) ? status_word : (araddr == COUNT) ? total :
                      (araddr == TASK) ? configured : (araddr == COMPLETED) ? completed :
                      read_sum ? engine.sum : read_value ? byte_word : 0
@@ -90,13 +96,12 @@ module ConvDevice(
         next configured = configure ? word : configured
         next completed = finish ? configured : completed
         next total = finish ? total +% 1 : total
-        next phase = launch ? 1 : finish ? 2 : acknowledge ? 0 : phase
+        next phase = launch ? Phase.Busy : finish ? Phase.Done : acknowledge ? Phase.Idle : phase
 
         next have_aw = (have_aw | take_aw) & !pair
         next have_w = (have_w | take_w) & !pair
         next held_addr = take_aw ? awaddr : held_addr
-        next held_data = take_w ? wdata : held_data
-        next held_mask = take_w ? wstrb : held_mask
+        next held = take_w ? incoming : held
         next pending_b = pair | (pending_b & !bready)
         next failed_b = pair ? !valid_write : failed_b
         next pending_r = take_ar | (pending_r & !rready)

@@ -1,0 +1,9 @@
+version = 1
+top = "ConvDevice"
+source = "ConvDevice.xdl"
+libs = [
+    "ConvEngine.xdl", "restart/ReConv.xdl", "../conv/TileQueue.xdl",
+    "../conv/tile_engine.xdl", "../conv/Accumulate.xdl",
+    "../conv/Writeback.xdl", "../conv/Quant.xdl"
+]
+tests = { registers = "registers.jsonl" }
