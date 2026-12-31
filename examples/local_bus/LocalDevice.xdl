@@ -5,15 +5,18 @@ module LocalDevice(
     out error: bit, out value: uint[32],
     out image: uint[32], out effects: uint[16]
 ) {
+    array Bytes[4]: uint[8]
+
     sync rising(clk) reset high(rst) {
-        reg data: uint[32] = 0
+        reg data: Bytes = Bytes.zero
         reg count: uint[16] = 0
 
         // A little-endian byte address selects the active lanes for reads and writes.
         let lane = slice(addr, 1, 0)
-        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
-                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
-        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let byte_mask: uint[4] = 1
+        let half_mask: uint[4] = 3
+        let byte_ok = strb == shl(byte_mask, lane)
+        let half_ok = !bit_at(lane, 0) & (strb == shl(half_mask, lane))
         let word_ok = (lane == 0) & (strb == 15)
         let legal = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok)
                   | ((size_code == 2) & word_ok)
@@ -23,20 +26,18 @@ module LocalDevice(
         let update = commit_en & mapped & write_en
         let clear = commit_en & clear_read
 
-        let d0 = bit_at(strb, 0) ? slice(wdata, 7, 0) : slice(data, 7, 0)
-        let d1 = bit_at(strb, 1) ? slice(wdata, 15, 8) : slice(data, 15, 8)
-        let d2 = bit_at(strb, 2) ? slice(wdata, 23, 16) : slice(data, 23, 16)
-        let d3 = bit_at(strb, 3) ? slice(wdata, 31, 24) : slice(data, 31, 24)
-        let r0 = bit_at(strb, 0) ? slice(data, 7, 0) : 0
-        let r1 = bit_at(strb, 1) ? slice(data, 15, 8) : 0
-        let r2 = bit_at(strb, 2) ? slice(data, 23, 16) : 0
-        let r3 = bit_at(strb, 3) ? slice(data, 31, 24) : 0
+        let incoming = Bytes(wdata)
+        for i in 4 {
+            let enabled[i] = bit_at(strb, i)
+            let changed[i] = enabled[i] ? incoming[i] : data[i]
+            let selected[i] = enabled[i] ? data[i] : 0
+        }
 
-        next data = clear ? 0 : (update ? cat(cat(d3, d2), cat(d1, d0)) : data)
+        next data = clear ? Bytes.zero : (update ? array_collect(Bytes, changed) : data)
         next count = (update | clear) ? count +% 1 : count
         drive error = !ok
-        drive value = (ok & !write_en) ? cat(cat(r3, r2), cat(r1, r0)) : 0
-        drive image = data
+        drive value = (ok & !write_en) ? pack(array_collect(Bytes, selected)) : 0
+        drive image = pack(data)
         drive effects = count
     }
 }

@@ -7,10 +7,11 @@ module LocalBus(
     out rsp_error: bit, out rdata: uint[32],
     out image: uint[32], out effects: uint[16]
 ) {
+    struct Reply { error: bit, value: uint[32] }
+
     sync rising(clk) reset high(rst) {
         reg pending: bit = 0
-        reg failed: bit = 0
-        reg reply: uint[32] = 0
+        reg reply: Reply = Reply.zero
         let ready = !pending
         let take = req_valid & ready
 
@@ -21,13 +22,13 @@ module LocalBus(
 
         // Snapshot read data before any register side effect.
         next pending = take | (pending & !rsp_ready)
-        next failed = take ? device.error : failed
-        next reply = take ? device.value : reply
+        let snapshot = Reply(error = device.error, value = device.value)
+        next reply = take ? snapshot : reply
 
         drive req_ready = ready
         drive rsp_valid = pending
-        drive rsp_error = pending & failed
-        drive rdata = pending ? reply : 0
+        drive rsp_error = pending & reply.error
+        drive rdata = pending ? reply.value : 0
         drive image = device.image
         drive effects = device.effects
     }

@@ -24,8 +24,8 @@ PORTS = SimpleNamespace(name="LocalBus", inputs=dict(clk=1, **INPUTS), outputs=O
 MUTATIONS = {
     "wrong_payload": (TOP, "wdata = wdata", "wdata = addr", "image"),
     "repeated_accept": (TOP, "commit_en = take", "commit_en = req_valid", "image"),
-    "missed_clear": (LEAF, "clear ? 0 :", "clear ? data :", "image"),
-    "hidden_error": (TOP, "pending & failed", "0", "rsp_error"),
+    "missed_clear": (LEAF, "clear ? Bytes.zero :", "clear ? data :", "image"),
+    "hidden_error": (TOP, "pending & reply.error", "0", "rsp_error"),
 }
 INVALID = {
     "direction": ("write_en = write_en", "error = write_en", "E_PORT", "no input error"),
