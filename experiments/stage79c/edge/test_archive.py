@@ -3,7 +3,7 @@ import gzip
 import json
 import unittest
 
-from . import HERE, SOURCE, WIDE
+from . import HERE, WIDE, blink_source
 from .__main__ import digest, validate
 
 
@@ -18,7 +18,7 @@ class Edge(unittest.TestCase):
         base = "f80900b27a85405414ee22946a18decbda7a644a520cfee40e2d9e0486516096"
         trial = "9edb3117a24d28a4525138660ae4ba1882ba4117456ee02d3b5694076dd0288b"
         self.assertEqual(self.data["programs"], [base, trial])
-        self.assertEqual(self.data["source"], digest(SOURCE.read_bytes()))
+        self.assertEqual(self.data["source"], digest(blink_source()))
         self.assertEqual(self.data["failed"], [])
         self.assertEqual(len(self.data["outputs"]), 8)
         self.assertEqual(digest(self.raw.replace(trial.encode(), base.encode())),

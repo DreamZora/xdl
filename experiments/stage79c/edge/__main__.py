@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from xdl_tools.coverage import require
-from . import SOURCE, WIDE, cases
+from . import WIDE, blink_source, cases
 
 
 def digest(data):
@@ -24,9 +24,10 @@ def validate(record, expected):
 def collect(base, trial, work):
     programs = (base, trial)
     identities = [digest(p.read_bytes()) for p in programs]
-    (work / "B.xdl").write_bytes(SOURCE.read_bytes())
+    source = blink_source()
+    (work / "B.xdl").write_bytes(source)
     mismatches = []
-    report = dict(programs=identities, source=digest(SOURCE.read_bytes()), outputs={}, cases={}, failed=mismatches)
+    report = dict(programs=identities, source=digest(source), outputs={}, cases={}, failed=mismatches)
 
     def pair(name, *args):
         items = []

@@ -2,12 +2,18 @@
 import json
 from pathlib import Path
 
+from experiments.evidence import read_bytes
+
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[2] / "examples/blink/next.xdl"
+BASELINE = "164811ae6cbbae742a95b306e83bb3e6a7b2fc3e6dee9e52eed8567b61d7bba7"
 WIDE = 1 << 130
 INVALID = "E_STALE_MAP: invalid JSON: "
 STALE = "E_STALE_MAP: RTL map mismatch in "
 DUP = INVALID + "duplicate key "
+
+
+def blink_source():
+    return read_bytes(BASELINE, "examples/blink/next.xdl")
 
 
 def cases(mode, original, wide):

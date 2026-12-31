@@ -2,15 +2,20 @@
 import json
 from pathlib import Path
 
+from experiments.evidence import read_bytes
 from experiments.stage79c.edge import DUP, INVALID, STALE
 from xdl_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
-ADDER = HERE.parents[1] / "examples/adder/next.xdl"
+BASELINE = "4fdcee75599d9a490d314efa6630b1bf31dd89eb44b84ae62788509a8b4250d5"
 NAME = "café😀${},[].xdl"
 RAW = INVALID + "unsupported nesting of RawValue"
 LIMIT = INVALID + "recursion limit exceeded"
 PARAM = "E_STALE_MAP: Adder parameter W: saved "
+
+
+def adder_source():
+    return read_bytes(BASELINE, "examples/adder/next.xdl")
 
 
 def syntax_cases():

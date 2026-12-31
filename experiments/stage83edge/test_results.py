@@ -3,8 +3,8 @@ import gzip
 import json
 import unittest
 
-from experiments.stage79c.edge import SOURCE
-from . import ADDER, HERE, syntax_cases
+from experiments.stage79c.edge import blink_source
+from . import HERE, adder_source, syntax_cases
 from .__main__ import digest, review
 
 BASE = "45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c"
@@ -19,10 +19,10 @@ class Evidence(unittest.TestCase):
         review(self.pair)
         self.assertEqual(self.pair["programs"], [BASE, TRIAL])
         self.assertNotEqual(BASE, TRIAL)
-        for group, path, total, accepted in [
-            (self.pair["blink"], SOURCE, 86, 8), (self.pair, ADDER, 90, 7)
+        for group, source, total, accepted in [
+            (self.pair["blink"], blink_source(), 86, 8), (self.pair, adder_source(), 90, 7)
         ]:
-            self.assertEqual(group["source"], digest(path.read_bytes()))
+            self.assertEqual(group["source"], digest(source))
             self.assertEqual(len(group["outputs"]), 8)
             self.assertEqual(len(group["cases"]), total)
             self.assertEqual(sum(v["result"][0] == 0 for v in group["cases"].values()), accepted)

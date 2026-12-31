@@ -7,17 +7,18 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage79c.edge.__main__ import collect as blink, digest
 from xdl_tools.coverage import require
-from . import ADDER, NAME, map_cases, syntax_cases
+from . import NAME, adder_source, map_cases, syntax_cases
 
 
 def collect(base, trial, work):
     programs = (base, trial)
     previous = blink(base, trial, work)
+    source = adder_source()
     report = dict(
         programs=previous.pop("programs"), failed=previous.pop("failed"), blink=previous,
-        source=digest(ADDER.read_bytes()), outputs={}, cases={},
+        source=digest(source), outputs={}, cases={},
     )
-    (work / NAME).write_bytes(ADDER.read_bytes())
+    (work / NAME).write_bytes(source)
 
     def run(program, *options):
         result = subprocess.run(
