@@ -65,7 +65,7 @@ def resolved_archives(work):
     return {Path(m[1]) for m in re.finditer(r"^ +rlib: (/[^\n]+\.rlib)$", resolved, re.MULTILINE)}
 
 
-def link(work, tree, dependencies, entries, notices, version):
+def link(work, tree, dependencies, entries, notices, *, combined):
     keys, project = inventory(tree, dependencies, notices)
     with (work / "cargo.jsonl").open() as log:
         roles, archives = artifacts(map(json.loads, log), tree / "target", keys, project)
@@ -92,7 +92,6 @@ def link(work, tree, dependencies, entries, notices, version):
     closure = {p.stem.removeprefix("lib"): key for p, key in archives.items()}
     rust_inputs = {}
     components = {}
-    combined = version == "1.0.1"
     if combined:
         require("-Wl,-z,pack-relative-relocs" in args, "missing packed relocation flag")
         for path in resolved_archives(work):
@@ -142,7 +141,7 @@ def instructions(version):
 def companion(work, rev, compiler, cache, tree, entries, version):
     dependencies = json.loads((compiler.parent / "dependencies.json").read_bytes())
     notices = {}
-    links = link(work, tree, dependencies, entries, notices, version)
+    links = link(work, tree, dependencies, entries, notices, combined=version == "1.0.1")
     entries.update({"notices/" + name: data for name, data in notices.items()})
     entries.update(glibc_files(cache))
     entries["relink.py"] = (HERE / "relink.py").read_bytes()

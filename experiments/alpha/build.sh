@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build inside the source/ directory of the Linux alpha materials archive.
+# Build inside the source/ directory of the Linux release materials archive.
 set -eu
 cd "$(dirname "$0")"
 unset CARGO_ENCODED_RUSTFLAGS RUSTC_WORKSPACE_WRAPPER RUSTC_WRAPPER

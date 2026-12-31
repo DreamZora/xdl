@@ -1,6 +1,25 @@
-# 0.1.0 Alpha 1 静态程序和配套源码
+# Linux x86-64 静态程序和配套源码
 
-`v0.1.0a1` 对应 Cargo 版本 `0.1.0-alpha.1`。用户在新的空目录解开程序包，按 [START.md](START.md) 用包内程序生成 RTL 或仿真。另一个目录解开配套材料，按 [MATERIALS.md](MATERIALS.md) 离线编译或替换 GNU C Library。程序包和材料包须在同一下载位置成对提供。
+用户在新的空目录解开程序包，按 [START.md](START.md) 用包内程序生成 RTL 或仿真。另一个目录解开配套材料，按 [MATERIALS.md](MATERIALS.md) 离线编译或替换 GNU C Library。程序包和材料包须在同一下载位置成对提供。
+
+## 先核对发布身份
+
+在仓库根运行。命令只读指定 Git 修订，要求 `Cargo.toml` 与 `Cargo.lock` 中的 `xdl` 版本一致。版本更改应和锁一同提交。
+
+```sh
+python3 -B -m experiments.alpha identity HEAD
+python3 -B -m experiments.alpha identity refs/tags/v0.1.0a1 --tag v0.1.0a1
+python3 -B -m unittest experiments.alpha.test_identity
+```
+
+| Cargo 版本 | 唯一对应标签 | 发布通道 |
+| --- | --- | --- |
+| `0.1.0-alpha.1` | `v0.1.0a1` | alpha，预发行 |
+| `0.1.0-beta.2` | `v0.1.0b2` | beta，预发行 |
+| `0.1.0-rc.3` | `v0.1.0-rc.3` | rc，预发行 |
+| `0.1.0` | `v0.1.0` | stable，正式发行 |
+
+数字为无前导零的非负十进制整数。传入 `--tag` 时，标签必须与推导结果完全一致。输出的 `commit` 是标签解引用后的源码提交；`kit` 和 `materials` 是两份归档名。仅 `stable` 的 `prerelease` 为 `false`。两个包内的说明、清单、执行检查与下载复核共用该身份。
 
 ## 重建冻结版
 
@@ -22,7 +41,7 @@ cd "$work/alpha1"
 
 ## 从仓库根准备四件附件
 
-构建端需要 Linux x86-64、Python 3.11+、Rust 1.99.0、离线 Cargo 缓存、Rust 运行库文档、GCC、LLD、glibc 开发包、bubblewrap、strace、Icarus 12 与 Yosys 0.52。按[已冻结的清单](../release_bom/__init__.py)准备 Ubuntu `glibc 2.43-2ubuntu2.9` 的四份源码材料。设置 `sources` 为这四份文件所在目录。
+构建端需要包含历史提交的完整 Git 检出、Linux x86-64、Python 3.11+、Rust 1.99.0、离线 Cargo 缓存、Rust 运行库文档、GCC、LLD、glibc 开发包、bubblewrap、strace、Icarus 12 与 Yosys 0.52。按[已冻结的清单](../release_bom/__init__.py)准备 Ubuntu `glibc 2.43-2ubuntu2.9` 的四份源码材料。设置 `sources` 为这四份文件所在目录。
 
 ```sh
 rev=$(git rev-parse HEAD)
@@ -32,7 +51,7 @@ ls "$out/release/assets"
 ```
 
 - `kit/` 是实际解包的单文件程序和工程。空环境、断网、无 Python、无仓库挂载，核对版本、Blink 除不尽和恢复、目录签名、库根错误、所有 40 项正式调用、129/512 位载荷及错误恢复。`exec.log` 记录隔离命令；Icarus 和 Yosys 在宿主对照实际输出的双 RTL、两级 RTLIL 和综合后行为。
-- 配套源码归档与程序包共同核验。使用[重链接检验](../release_bom/replay.py)分别从系统原库、指定目录中的同版库副本重链接，核对实际贡献的输入段、程序字节、旧版 Blink 的 5 次采样和对象替换拒绝。
+- 配套源码归档与程序包共同核验。使用[重链接检验](../release_bom/replay.py)分别从系统原库、指定目录中的同版库副本重链接，核对实际贡献的输入段、程序字节、1 Hz Blink 的 5 次采样和对象替换拒绝。
 - 仅当以上检查通过后才产生 `assets/`，内含程序包、配套材料包、`verification.json` 及 `SHA256SUMS`。构建工具不发布、不打标签。配套源码的重建命令见 [MATERIALS.md](MATERIALS.md)。
 
 ## 核对下载物

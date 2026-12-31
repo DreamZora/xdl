@@ -19,7 +19,7 @@ def build(rev, kit, cache):
                  for p in tree.rglob("*") if p.is_file()}
         rebuild(work, tree, kit["xdl"], VERSION)
         notices = {}
-        info = link(work, tree, json.loads(kit["dependencies.json"]), files, notices, VERSION)
+        info = link(work, tree, json.loads(kit["dependencies.json"]), files, notices, combined=VERSION == "1.0.1")
         files.update({"notices/" + path: data for path, data in notices.items()})
         files.update(glibc_files(cache))
         files["relink.py"] = (HERE / "relink.py").read_bytes()

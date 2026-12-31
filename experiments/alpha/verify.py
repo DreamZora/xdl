@@ -9,7 +9,7 @@ from experiments.iteration.standalone import CASES, MEMBERS, PUBLIC
 from experiments.release.__main__ import INDEX, SUMMARY, sums
 from experiments.release_bom import LIBC, SOURCES
 from experiments.stage72 import TARGET, digest, encode, read_members, require
-from . import KIT, MATERIALS, RIGHTS, TAG, VERSION, hashes, inputs
+from . import RIGHTS, hashes, inputs, manifest
 
 
 def vendor(files, locked):
@@ -27,9 +27,9 @@ def vendor(files, locked):
     return expected
 
 
-def review(rev, kit, materials):
+def review(release, kit, materials):
     with TemporaryDirectory() as temp:
-        fixed, code, config = inputs(rev, Path(temp))
+        fixed, code, config = inputs(release, Path(temp))
     require(kit.keys() == fixed.keys() | {"dependencies.json", "release.json", "xdl"}, "kit membership")
     for group, given in ((fixed, kit), (code, materials)):
         for name, data in group.items():
@@ -37,10 +37,9 @@ def review(rev, kit, materials):
 
     meta = json.loads(kit["release.json"])
     report = json.loads(materials["inventory.json"])
-    identity = dict(schema=1, tag=TAG, version=VERSION, channel="alpha", target=TARGET, rights=RIGHTS)
-    for key, value in identity.items():
+    for key, value in manifest(release).items():
         require(meta[key] == report[key] == value, key)
-    require(meta["commit"] == report["revision"] == rev, "mixed source revisions")
+    require(meta["commit"] == report["revision"] == release.commit, "mixed source revisions")
     require(meta["sha256"] == hashes({k: v for k, v in kit.items() if k != "release.json"}), "kit inventory")
     require(meta["libraries"] == PUBLIC and meta["features"] == config["features"]["default"]
             and meta["lock_sha256"] == digest(code["source/Cargo.lock"]), "release scope")
@@ -80,20 +79,22 @@ def review(rev, kit, materials):
                 notices=sum(name.startswith("notices/") for name in items))
 
 
-def verify(rev, reference, dist):
+def verify(release, reference, dist):
     """Verify downloaded data without executing it; reference must be independently obtained."""
     require(not reference.samefile(dist / INDEX), "supply a separate trusted SHA256SUMS")
     trusted = reference.read_bytes()
     require((dist / INDEX).read_bytes() == trusted, "different SHA256SUMS")
     raw = (dist / SUMMARY).read_bytes()
     report = json.loads(raw)
-    require(raw == encode(report) and report["archives"].keys() == {KIT, MATERIALS}
-            and sums(report) == trusted and report["commit"] == rev and report["builds"] == 2
-            and report["version"] == VERSION and report["tag"] == TAG and report["rights"] == RIGHTS,
+    require(raw == encode(report) and report["archives"].keys() == {release.kit, release.materials}
+            and sums(report) == trusted and report["commit"] == release.commit and report["builds"] == 2
+            and report["version"] == release.version and report["tag"] == release.tag
+            and report["rights"] == RIGHTS and report["relink"]["version"] == release.version
+            and report["isolation"]["version"] == "xdl " + release.version,
             "wrong verification record")
-    archives = {k: (dist / k).read_bytes() for k in (KIT, MATERIALS)}
+    archives = {k: (dist / k).read_bytes() for k in (release.kit, release.materials)}
     require(hashes(archives) == report["archives"], "unrecognized download")
-    inventory = review(rev, *(read_members(archives[k]) for k in (KIT, MATERIALS)))
+    inventory = review(release, read_members(archives[release.kit]), read_members(archives[release.materials]))
     require(inventory == report["inventory"] and report["relink"]["compiler"] == inventory["compiler"]
             and set(report["isolation"]["modules"]) == MEMBERS
             and report["isolation"]["designs"].keys() == CASES.keys(), "wrong acceptance record")

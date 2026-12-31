@@ -1,4 +1,4 @@
-"""Produce or verify the four Linux x86-64 alpha assets."""
+"""Derive release identities and produce or verify four Linux x86-64 assets."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -6,22 +6,21 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiments.iteration.standalone import exercise, isolated_run
-from experiments.release.__main__ import INDEX, SUMMARY, sums
 from experiments.release_bom.replay import replay_verified
-from experiments.stage18.source import revision
 from experiments.stage72 import encode, install, read_members, require
 from experiments.stage84bom import check_tree, output
-from experiments.stage136delivery.__main__ import catalog, launches
-from . import BLINK, KIT, MATERIALS, RIGHTS, SHORT, TAG, VERSION, build_once, hashes
-from .verify import review, verify
+from . import BLINK, RIGHTS, SHORT, build_once, hashes
+from .identity import resolve
 
 
-def exercise_kit(root, trace):
+def exercise_kit(root, trace, release):
+    from experiments.iteration.standalone import exercise, isolated_run
+    from experiments.stage136delivery.__main__ import catalog, launches
+
     exe = root / "xdl"
     run = isolated_run(root, exe, runtime=(), trace=trace)
     version = run("--version").decode().strip()
-    require(version == "xdl " + VERSION, "wrong compiler version")
+    require(version == "xdl " + release.version, "wrong compiler version")
     run(BLINK, "-P", "CLK_HZ=13", "--sim", SHORT, error="E_DIV")
     rows = list(map(json.loads, run(BLINK, "-P", "CLK_HZ=12", "--sim", SHORT).splitlines()))
     require([row["after"]["led"] for row in rows[:-1]] == [0, 0, 0, 1, 0]
@@ -34,19 +33,23 @@ def exercise_kit(root, trace):
     return report
 
 
-def accept(rev, first, second, out):
-    archives = {k: (first / k).read_bytes() for k in (KIT, MATERIALS)}
+def accept(release, first, second, out):
+    from experiments.release.__main__ import INDEX, SUMMARY, sums
+    from .verify import review
+
+    archives = {k: (first / k).read_bytes() for k in (release.kit, release.materials)}
     for name, data in archives.items():
         require((second / name).read_bytes() == data, "build drift: " + name)
-    kit, materials = (read_members(archives[name]) for name in (KIT, MATERIALS))
-    inventory = review(rev, kit, materials)
-    relink = replay_verified(kit, materials, VERSION, Path("/usr/lib/x86_64-linux-gnu"))
+    kit, materials = (read_members(archives[name]) for name in (release.kit, release.materials))
+    inventory = review(release, kit, materials)
+    relink = replay_verified(kit, materials, release.version, Path("/usr/lib/x86_64-linux-gnu"))
     root = out / "kit"
     install(kit, root)
     check_tree(root, kit)
-    isolation = exercise_kit(root, out / "exec.log")
+    isolation = exercise_kit(root, out / "exec.log", release)
     check_tree(root, kit)
-    report = dict(version=VERSION, tag=TAG, commit=rev, rights=RIGHTS, builds=2, archives=hashes(archives),
+    report = dict(version=release.version, tag=release.tag, commit=release.commit, rights=RIGHTS,
+                  builds=2, archives=hashes(archives),
                   inventory=inventory, relink=relink, isolation=isolation,
                   tools={"yosys": output("yosys", "-V"), "iverilog": output("iverilog", "-V").splitlines()[0]})
     (first / SUMMARY).write_bytes(encode(report))
@@ -55,20 +58,23 @@ def accept(rev, first, second, out):
     return inventory
 
 
-def build(rev, out, cache):
+def build(release, out, cache):
     out.mkdir(parents=True)
     with TemporaryDirectory(dir=out) as temp:
         dirs = [Path(temp) / slot for slot in ("one", "two")]
         with ProcessPoolExecutor(max_workers=2) as pool:
-            jobs = [pool.submit(build_once, rev, dest, cache) for dest in dirs]
+            jobs = [pool.submit(build_once, release, dest, cache) for dest in dirs]
             for job in jobs:
                 job.result()
-        return accept(rev, *dirs, out)
+        return accept(release, *dirs, out)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    identity = actions.add_parser("identity", help="read canonical release names from a committed version")
+    identity.add_argument("revision", help="trusted Git revision")
+    identity.add_argument("--tag", help="require this exact tag name")
     make = actions.add_parser("build")
     make.add_argument("revision", help="trusted Git revision")
     make.add_argument("out", type=Path, help="new output directory")
@@ -78,11 +84,17 @@ def main():
     check.add_argument("reference", type=Path, help="independently obtained SHA256SUMS")
     check.add_argument("dist", type=Path, help="directory with all four downloaded assets")
     args = parser.parse_args()
-    rev = revision(args.revision)
-    if args.action == "build":
-        report = build(rev, args.out.resolve(), args.glibc.resolve(strict=True))
+    try:
+        release = resolve(args.revision, getattr(args, "tag", None))
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.action == "identity":
+        report = release.describe()
+    elif args.action == "build":
+        report = build(release, args.out.resolve(), args.glibc.resolve(strict=True))
     else:
-        report = verify(rev, args.reference, args.dist)
+        from .verify import verify
+        report = verify(release, args.reference, args.dist)
     print(encode(report).decode(), end="")
 
 
