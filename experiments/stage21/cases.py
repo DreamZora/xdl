@@ -1,20 +1,22 @@
 """Port identities and behavior come from the existing projects, not the generator."""
-from pathlib import Path
 from types import SimpleNamespace
 
 from ..axi_lite import loop
 from ..axi_lite.replay import TOPS
 from ..baselines.runner import interface
+from ..example_history import ROOT as HISTORY
 from ..mac import oracle as mac
 from ..noc import DESIGN, Fabric, GRAPH
 from ..noc import oracle as noc
 from ..round_robin import oracle as tx
 from ..round_robin.__main__ import hierarchy
 
+EXAMPLES = HISTORY / "examples"
+
 
 def case(top):
     if top == "AxiLoop":
-        files = [Path("examples/axi_lite/" + n + ".xdl") for n in ("AxiLoop", "AxiBridge", "AxiDevice")]
+        files = [EXAMPLES / "axi_lite" / f"{name}.xdl" for name in ("AxiLoop", "AxiBridge", "AxiDevice")]
         graph, inputs, outputs = TOPS[top][1], loop.INPUTS, loop.OUTPUTS
         bits, rows = 231, list(loop.vectors())
     elif top == "Fabric":
@@ -23,11 +25,13 @@ def case(top):
         bits = 80
         rows = [(r["inputs"], r["after"], r["before"] or dict.fromkeys(outputs, 0)) for r in noc.rows()]
     elif top == "RoundRobinTx":
-        files, graph = tx.SOURCES, hierarchy(3)
+        files = [EXAMPLES / path.relative_to(tx.HERE) for path in tx.SOURCES]
+        graph = hierarchy(3)
         inputs, outputs, bits = tx.INPUTS, tx.OUTPUTS, 70
         rows = [(pins, after, before or after) for pins, before, after in tx.vectors(3)]
     elif top == "Mac2":
-        files, bits = mac.SOURCES, 96
+        files = [EXAMPLES / "mac" / path.name for path in mac.SOURCES]
+        bits = 96
         graph = {"Mac2": dict(first="Mac1", second="Mac1"), "Mac1": dict(mul="Mul8"), "Mul8": {}}
         inputs, outputs = mac.INPUTS, mac.OUTPUTS
         rows = [(pins, after, before or after) for pins, before, after in mac.chain()]
