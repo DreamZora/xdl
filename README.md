@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub 仓库"></a>
-  <a href="https://github.com/DreamZora/xdl/releases/tag/v0.1.0a"><img src="docs/badges/release.svg" height="24" alt="预发行版 0.1.0 Alpha"></a>
+  <a href="https://github.com/DreamZora/xdl/releases/tag/v0.1.0a1"><img src="docs/badges/release.svg" height="24" alt="预发行版 0.1.0 Alpha 1"></a>
   <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="问题反馈"></a>
 </p>
 
@@ -218,6 +218,6 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ---
 
-[0.1.0 Alpha · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 包](docs/stage-170.md) · [可改参 SV](docs/stage-171.md) · [旧版迁移](docs/stage-103-delivery-upgrade.md)
+[0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 包](docs/stage-170.md) · [可改参 SV](docs/stage-171.md) · [旧版迁移](docs/stage-103-delivery-upgrade.md)
 
 XDL 自有材料采用 [NCRL 1.0 Draft 12](LICENSE)（源码可用） · [中文译本](LICENSE.zh-CN.md) · [许可范围](RIGHTS.md) · [修改版与编译产物](docs/licensing/README.md)

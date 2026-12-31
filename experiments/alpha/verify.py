@@ -9,7 +9,7 @@ from experiments.iteration.standalone import CASES, MEMBERS, PUBLIC
 from experiments.release.__main__ import INDEX, SUMMARY, sums
 from experiments.release_bom import LIBC, SOURCES
 from experiments.stage72 import TARGET, digest, encode, read_members, require
-from . import KIT, MATERIALS, TAG, VERSION, hashes, inputs
+from . import KIT, MATERIALS, RIGHTS, TAG, VERSION, hashes, inputs
 
 
 def vendor(files, locked):
@@ -37,7 +37,7 @@ def review(rev, kit, materials):
 
     meta = json.loads(kit["release.json"])
     report = json.loads(materials["inventory.json"])
-    identity = dict(schema=1, tag=TAG, version=VERSION, channel="alpha", target=TARGET)
+    identity = dict(schema=1, tag=TAG, version=VERSION, channel="alpha", target=TARGET, rights=RIGHTS)
     for key, value in identity.items():
         require(meta[key] == report[key] == value, key)
     require(meta["commit"] == report["revision"] == rev, "mixed source revisions")
@@ -88,7 +88,8 @@ def verify(rev, reference, dist):
     raw = (dist / SUMMARY).read_bytes()
     report = json.loads(raw)
     require(raw == encode(report) and report["archives"].keys() == {KIT, MATERIALS}
-            and sums(report) == trusted and report["commit"] == rev and report["builds"] == 2,
+            and sums(report) == trusted and report["commit"] == rev and report["builds"] == 2
+            and report["version"] == VERSION and report["tag"] == TAG and report["rights"] == RIGHTS,
             "wrong verification record")
     archives = {k: (dist / k).read_bytes() for k in (KIT, MATERIALS)}
     require(hashes(archives) == report["archives"], "unrecognized download")

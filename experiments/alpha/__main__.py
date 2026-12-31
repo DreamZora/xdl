@@ -13,7 +13,7 @@ from experiments.stage18.source import revision
 from experiments.stage72 import encode, install, read_members, require
 from experiments.stage84bom import check_tree, output
 from experiments.stage136delivery.__main__ import catalog, launches
-from . import BLINK, KIT, MATERIALS, SHORT, TAG, VERSION, build_once, hashes
+from . import BLINK, KIT, MATERIALS, RIGHTS, SHORT, TAG, VERSION, build_once, hashes
 from .verify import review, verify
 
 
@@ -46,7 +46,7 @@ def accept(rev, first, second, out):
     check_tree(root, kit)
     isolation = exercise_kit(root, out / "exec.log")
     check_tree(root, kit)
-    report = dict(version=VERSION, tag=TAG, commit=rev, builds=2, archives=hashes(archives),
+    report = dict(version=VERSION, tag=TAG, commit=rev, rights=RIGHTS, builds=2, archives=hashes(archives),
                   inventory=inventory, relink=relink, isolation=isolation,
                   tools={"yosys": output("yosys", "-V"), "iverilog": output("iverilog", "-V").splitlines()[0]})
     (first / SUMMARY).write_bytes(encode(report))

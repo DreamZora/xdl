@@ -12,7 +12,7 @@
 ## 用哪个程序复核
 
 1. `4ead3aeb` 冻结编译器。对照[事先约定](../experiments/through172/README.md)打开新工程与配对题。整机和位流结果分别为 `b8520f63`、`7c75032c`；[组仲裁优化](stage-168.md)后的物理复测按修改范围更新。题库与收卷为 `47c7b306`、`83854318`。
-2. `bb43ba19` 针对同题失败改进诊断，未改变语法和电路语义。[定向验证](../experiments/stage172/README.md#收卷后复查诊断与修复)保留所有失败。发布配置另按[联合复验](../experiments/through172/README.md#用解包程序复验-166172)执行。
+2. `bb43ba19` 针对同题失败改进诊断，未改变语法和电路语义。[定向验证](../experiments/stage172/README.md#收卷后复查诊断与修复)保留所有失败。Alpha 1 使用 `761a26fb` 收录的 40 组件标准库，发布配置另按[联合复验](../experiments/through172/README.md#用解包程序复验-166172)执行。
 3. 诊断修订的 `cargo fmt --check`、`cargo clippy --locked --all-targets -- -D warnings` 通过。隔离构建目录内，默认全目标 914 项通过；14 项默认忽略的规模、存储及外部工具用例单独通过。最小特性另通过 9 项查询和导出检查。一次共享调试目录中的扩展任务复验因程序在任务间被重建而拒绝旧回执；换用独立的 `CARGO_TARGET_DIR` 后原用例通过，未放宽工具身份检查。
 
-[0.1.0 Alpha 使用与交付](0.1.0-alpha.md) · [工程复测](../experiments/stage172/README.md) · [反馈处置](feedback-results.md#第-166-至-172-阶段)
+[0.1.0 Alpha 1 使用与交付](0.1.0-alpha.md) · [工程复测](../experiments/stage172/README.md) · [反馈处置](feedback-results.md#第-166-至-172-阶段)

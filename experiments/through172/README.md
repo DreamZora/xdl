@@ -19,7 +19,7 @@
 
 ## 用解包程序复验 166～172
 
-按[本机验收](../stage136delivery/README.md)从同一修订构建两版，主线使用含 40 项的标准根。复核 [39 项冻结版](../alpha/README.md)时须切回 `de0d78c8`，用当时的程序、库根和验收脚本。运行前保留完整 Git 历史和同版标准库。诊断复查复用[四语检查台](../paired_hdl/README.md)的离线工具目录。需 Linux x86-64、bubblewrap、GNU coreutils、C11 编译器、Python 3.11+、Icarus 12、vvp 和 Yosys 0.52。每组用全新的工作目录，原生程序不执行测试脚本。
+按[本机验收](../stage136delivery/README.md)从同一修订构建两版，也可将第一份替换为 [Alpha 1 静态发行程序](../alpha/README.md)，两套程序均使用同版 40 项标准根。未发布的 39 项候选只在 `de0d78c8` 原树重放。运行前保留完整 Git 历史和同版标准库。诊断复查复用[四语检查台](../paired_hdl/README.md)的离线工具目录。需 Linux x86-64、bubblewrap、GNU coreutils、C11 编译器、Python 3.11+、Icarus 12、vvp 和 Yosys 0.52。每组用全新的工作目录，原生程序不执行测试脚本。
 
 ```sh
 x="$out/default/kit/xdl"

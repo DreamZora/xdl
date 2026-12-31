@@ -17,8 +17,9 @@ from experiments.stage84bom import output
 from experiments.stage103.delivery import extract
 from experiments.stage136delivery.__main__ import NOTICES, sources
 
-VERSION = "0.1.0-alpha"
-TAG = "v0.1.0a"
+VERSION = "0.1.0-alpha.1"
+TAG = "v0.1.0a1"
+RIGHTS = {"license": "LicenseRef-NCRL-1.0-draft.12", "scope": "XDL-owned materials", "tdm-reservation": 1}
 KIT = f"xdl-{TAG[1:]}-linux-x86_64.tar.gz"
 MATERIALS = KIT.replace(".tar.gz", "-materials.tar.gz")
 BLINK = "examples/blink/Blink.xdl"
@@ -43,7 +44,7 @@ def inputs(rev, tree):
     require(pkg["version"] == VERSION and not pkg["publish"] and pkg["license-file"] == "LICENSE"
             and config["profile"]["release"] == PROFILE, "wrong Cargo profile or license")
     notices = {name: code[name] for name in NOTICES}
-    require(all(b"LicenseRef-NCRL-1.0-draft.12" in data for data in notices.values()), "missing notice")
+    require(all(RIGHTS["license"].encode() in data for data in notices.values()), "missing notice")
     example_paths = [f"examples/std/{name}" for top, (stem, *_) in CASES.items()
                      for name in (top + ".xdl", stem + ".jsonl")]
     extract(rev, tree, "stdlib", *FILES.values(), *(SHIPPED.get(p, p) for p in example_paths),
@@ -99,7 +100,7 @@ def build_once(rev, out, cache):
         kit["dependencies.json"] = encode(deps)
         kit["xdl"] = compile_static(work, tree)
         safe(kit)
-        identity = dict(schema=1, channel="alpha", tag=TAG, version=VERSION, target=TARGET)
+        identity = dict(schema=1, channel="alpha", tag=TAG, version=VERSION, target=TARGET, rights=RIGHTS)
         release = dict(**identity, commit=rev, rustc=output("rustc", "-V"), libraries=PUBLIC,
                        features=config["features"]["default"], lock_sha256=digest(materials["source/Cargo.lock"]),
                        sha256=hashes(kit))
