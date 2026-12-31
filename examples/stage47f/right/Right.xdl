@@ -1,18 +1,17 @@
-import acme.codec as B
-module Right(
-    in clk: clock, in rst: bit, in advance: bit, in valid: bit, in x: uint[8],
-    out code: uint[8], out copy: uint[8], out prefix: uint[5],
-    out done: bit, out saved: uint[8]
-) {
+import acme.codec as gray
+
+module Right[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit, in advance: bit, in valid: bit, in x: uint[W],
+    out code: uint[W], out copy: uint[W], out prefix: uint[P],
+    out done: bit, out saved: uint[W]
+) where P <= W {
     sync rising(clk) reset high(rst) {
-        inst first = B.Encode[W = 8](x = x)
-        inst again = B.Encode[W = 8](x = x)
-        inst small = B.Encode[W = 5](x = slice(x, 4, 0))
-        inst hold = B.Delay[W = 8](clk = clk, rst = rst, advance = advance, valid = valid, x = first.code)
-        drive code = first.code
-        drive copy = again.code
-        drive prefix = small.code
-        drive done = hold.done
-        drive saved = hold.saved
+        inst stream = gray.lane[W = W, P = P](
+            clk = clk, rst = rst, advance = advance, valid = valid, x = x)
+        drive code = stream.code
+        drive copy = stream.code
+        drive prefix = stream.prefix
+        drive done = stream.done
+        drive saved = stream.saved
     }
 }

@@ -1,0 +1,19 @@
+import std.coding
+import std.queues
+
+module lane[W: pos = 8, P: pos = 5](
+    in clk: clock, in rst: bit, in advance: bit, in valid: bit, in x: uint[W],
+    out code: uint[W], out prefix: uint[P], out done: bit, out saved: uint[W]
+) where P <= W {
+    sync rising(clk) reset high(rst) {
+        inst full = coding.binary_to_gray[W = W](binary = x)
+        // Encode the low P input bits, not a slice of the W-bit Gray code.
+        inst preview = coding.binary_to_gray[W = P](binary = slice(x, P - 1, 0))
+        inst history = queues.delay[W = W, N = 2](
+            clk = clk, rst = rst, advance = advance, valid_in = valid, data_in = full.gray)
+        drive code = full.gray
+        drive prefix = preview.gray
+        drive done = history.valid_out
+        drive saved = history.data_out
+    }
+}

@@ -1,0 +1,9 @@
+{"inputs":{"rst":1,"advance":3,"valid":3,"words":65535},"expect":{"codes":32896,"mirror":32896,"preview":528,"ready":0,"saved":0}}
+{"inputs":{"rst":0,"advance":3,"valid":3,"words":21930},"before":{"codes":32767,"mirror":32767,"preview":1007,"ready":0,"saved":0},"expect":{"codes":32767,"mirror":32767,"preview":1007,"ready":0,"saved":0}}
+{"inputs":{"rst":0,"advance":1,"valid":3,"words":258},"before":{"codes":259,"mirror":259,"preview":35,"ready":0,"saved":0},"expect":{"codes":259,"mirror":259,"preview":35,"ready":1,"saved":255}}
+{"inputs":{"rst":0,"advance":0,"valid":3,"words":772},"before":{"codes":518,"mirror":518,"preview":70,"ready":1,"saved":255},"expect":{"codes":518,"mirror":518,"preview":70,"ready":1,"saved":255}}
+{"inputs":{"rst":0,"advance":2,"valid":2,"words":43981},"before":{"codes":65195,"mirror":65195,"preview":459,"ready":1,"saved":255},"expect":{"codes":65195,"mirror":65195,"preview":459,"ready":3,"saved":32767}}
+{"inputs":{"rst":0,"advance":3,"valid":0,"words":4660},"before":{"codes":6958,"mirror":6958,"preview":894,"ready":3,"saved":32767},"expect":{"codes":6958,"mirror":6958,"preview":894,"ready":3,"saved":65027}}
+{"inputs":{"rst":0,"advance":3,"valid":3,"words":65280},"before":{"codes":32768,"mirror":32768,"preview":512,"ready":3,"saved":65027},"expect":{"codes":32768,"mirror":32768,"preview":512,"ready":0,"saved":0}}
+{"inputs":{"rst":0,"advance":3,"valid":3,"words":3328},"before":{"codes":2816,"mirror":2816,"preview":352,"ready":0,"saved":0},"expect":{"codes":2816,"mirror":2816,"preview":352,"ready":3,"saved":32768}}
+{"inputs":{"rst":0,"advance":3,"valid":3,"words":12801},"before":{"codes":11009,"mirror":11009,"preview":865,"ready":3,"saved":32768},"expect":{"codes":11009,"mirror":11009,"preview":865,"ready":3,"saved":2816}}

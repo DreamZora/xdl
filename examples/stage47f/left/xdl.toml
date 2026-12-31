@@ -1,12 +1,8 @@
 version = 1
 top = "Left"
 source = "Left.xdl"
+library_roots = ["../libs", "../../../stdlib"]
 
 [package]
 name = "left"
 version = "1.0.0"
-
-[libraries]
-"acme.codec" = "../codec/library.xdl"
-"std.coding" = "../../../experiments/stdlib/std/coding.xdl"
-"std.queues" = "../../../experiments/stdlib/std/queues.xdl"

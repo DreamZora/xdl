@@ -9,232 +9,188 @@
       "bindings": [
         {
           "column": 8,
-          "key": "std.queues",
-          "library": "Queues",
+          "key": "std.coding",
+          "library": "coding",
           "line": 1,
-          "local": "Storage",
-          "path": "../../experiments/stdlib/std/queues.xdl",
-          "source": "codec/Delay.xdl"
+          "local": "coding",
+          "path": "../../stdlib/std/coding.xdl",
+          "source": "libs/acme/codec/lane.xdl"
         },
         {
           "column": 8,
-          "key": "std.coding",
-          "library": "Coding",
-          "line": 1,
-          "local": "Gray",
-          "path": "../../experiments/stdlib/std/coding.xdl",
-          "source": "codec/Encoder.xdl"
+          "key": "std.queues",
+          "library": "queues",
+          "line": 2,
+          "local": "queues",
+          "path": "../../stdlib/std/queues.xdl",
+          "source": "libs/acme/codec/lane.xdl"
         },
         {
           "column": 8,
           "key": "acme.codec",
-          "library": "Samples",
+          "library": "codec",
           "line": 1,
-          "local": "A",
-          "path": "codec/library.xdl",
+          "local": "codec",
+          "path": "libs/acme/codec.xdl",
           "source": "left/Left.xdl"
         }
       ],
       "dependencies": [],
       "imports": {
-        "../../experiments/stdlib/std/XBinaryToGray.xdl": {
+        "../../stdlib/std/binary_to_gray.xdl": {
           "key": "std.coding",
           "kind": "module",
-          "library": "Coding",
-          "name": "XBinaryToGray",
+          "library": "coding",
+          "name": "binary_to_gray",
           "public": true
         },
-        "../../experiments/stdlib/std/XCount8.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XCount8",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XDelay.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XDelay",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XFork2.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XFork2",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XGrayToBinary.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XGrayToBinary",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XIndexValid.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XIndexValid",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XJoin2.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XJoin2",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XMux.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XMux",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XOneHotDecode.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XOneHotDecode",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XOneHotEncode.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XOneHotEncode",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XPad64.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XPad64",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XPopCount.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XPopCount",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XReduce.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XReduce",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XSkid.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XSkid",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XSyncFifo.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XSyncFifo",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XZeroCount.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XZeroCount",
-          "public": true
-        },
-        "../../experiments/stdlib/std/coding.xdl": {
+        "../../stdlib/std/coding.xdl": {
           "key": "std.coding",
           "kind": "library",
-          "library": "Coding",
-          "name": "Coding",
+          "library": "coding",
+          "name": "coding",
           "public": true
         },
-        "../../experiments/stdlib/std/queues.xdl": {
+        "../../stdlib/std/delay.xdl": {
           "key": "std.queues",
-          "kind": "library",
-          "library": "Queues",
-          "name": "Queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "delay",
           "public": true
         },
-        "codec/Delay.xdl": {
-          "key": "acme.codec",
+        "../../stdlib/std/fifo.xdl": {
+          "key": "std.queues",
           "kind": "module",
-          "library": "Samples",
-          "name": "Delay",
+          "library": "queues",
+          "name": "fifo",
           "public": true
         },
-        "codec/Encode.xdl": {
-          "key": "acme.codec",
+        "../../stdlib/std/fifo_pair.xdl": {
+          "key": "std.queues",
           "kind": "module",
-          "library": "Samples",
-          "name": "Encode",
-          "public": true
-        },
-        "codec/Encoder.xdl": {
-          "key": "acme.codec",
-          "kind": "module",
-          "library": "Samples",
-          "name": "Encoder",
+          "library": "queues",
+          "name": "fifo_pair",
           "public": false
         },
-        "codec/library.xdl": {
+        "../../stdlib/std/fifo_ring.xdl": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_ring",
+          "public": false
+        },
+        "../../stdlib/std/gray_to_binary.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "gray_to_binary",
+          "public": true
+        },
+        "../../stdlib/std/index_valid.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "index_valid",
+          "public": false
+        },
+        "../../stdlib/std/mux.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "mux",
+          "public": true
+        },
+        "../../stdlib/std/one_hot_decode.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "one_hot_decode",
+          "public": true
+        },
+        "../../stdlib/std/pop_count.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "pop_count",
+          "public": true
+        },
+        "../../stdlib/std/priority_encoder.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "priority_encoder",
+          "public": true
+        },
+        "../../stdlib/std/queues.xdl": {
+          "key": "std.queues",
+          "kind": "library",
+          "library": "queues",
+          "name": "queues",
+          "public": true
+        },
+        "../../stdlib/std/sync_fifo.xdl": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "sync_fifo",
+          "public": true
+        },
+        "libs/acme/codec.xdl": {
           "key": "acme.codec",
           "kind": "library",
-          "library": "Samples",
-          "name": "Samples",
+          "library": "codec",
+          "name": "codec",
+          "public": true
+        },
+        "libs/acme/codec/lane.xdl": {
+          "key": "acme.codec",
+          "kind": "module",
+          "library": "codec",
+          "name": "lane",
           "public": true
         }
       },
       "libraries": {
         "acme.codec": {
-          "path": "codec/library.xdl",
-          "sha256": "5892682865fd39d3ff67ac9b9cdcd34b3469a2b3e320dcb346aa5513b80de021",
+          "path": "libs/acme/codec.xdl",
+          "sha256": "398a3c41201686f5ceec989679ad7fb41a999d6d24bb288c82af56de717ddb33",
           "used": true
         },
         "std.coding": {
-          "path": "../../experiments/stdlib/std/coding.xdl",
-          "sha256": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38",
+          "path": "../../stdlib/std/coding.xdl",
+          "sha256": "a1e2cbb6c17f1127fc1db9c045d9b6794d1314336504236aab2fcaefc7d0200d",
           "used": true
         },
         "std.queues": {
-          "path": "../../experiments/stdlib/std/queues.xdl",
-          "sha256": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
+          "path": "../../stdlib/std/queues.xdl",
+          "sha256": "57da8c1528e512997d3bc802eda8e84d3b2be40fec1790314ca33b146eadb917",
           "used": true
         }
       },
+      "library_roots": [
+        "../../stdlib",
+        "libs"
+      ],
       "path": "left/xdl.toml",
       "sha256": {
-        "../../experiments/stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
-        "../../experiments/stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
-        "../../experiments/stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
-        "../../experiments/stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
-        "../../experiments/stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
-        "../../experiments/stdlib/std/XIndexValid.xdl": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2",
-        "../../experiments/stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
-        "../../experiments/stdlib/std/XMux.xdl": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
-        "../../experiments/stdlib/std/XOneHotDecode.xdl": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
-        "../../experiments/stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
-        "../../experiments/stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
-        "../../experiments/stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
-        "../../experiments/stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
-        "../../experiments/stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
-        "../../experiments/stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
-        "../../experiments/stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
-        "../../experiments/stdlib/std/coding.xdl": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38",
-        "../../experiments/stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
-        "codec/Delay.xdl": "ae50a4383b1a29ef640f5fb25146a0bd7ff2935714de558c5d5029e64bf25dd6",
-        "codec/Encode.xdl": "c7dfa4e74f2d76e84aea9f77562d8eb1c6fcf8f607fd284e76bd31cca4056e35",
-        "codec/Encoder.xdl": "bcb2d3114da61f548034fc8bee070cc3ee5b2f998f4fa96d6971dab3c395723e",
-        "codec/library.xdl": "5892682865fd39d3ff67ac9b9cdcd34b3469a2b3e320dcb346aa5513b80de021",
-        "left/Left.xdl": "461195173c83774ac512b3d670c36e62b64e8cc392610d9a31b2c3af200408b4",
-        "left/xdl.toml": "2ccbb6755eeb01591d998a1874948055bcb29a1bdf4c82dcdd62f35299703fdb"
+        "../../stdlib/std/binary_to_gray.xdl": "b24d865639d546554ce925940c56faeb500ec6d58637cae75cdeac6d4c256c0a",
+        "../../stdlib/std/coding.xdl": "a1e2cbb6c17f1127fc1db9c045d9b6794d1314336504236aab2fcaefc7d0200d",
+        "../../stdlib/std/delay.xdl": "aa1658d5871e0b61e8597d76c73edd4a5f31aabc67eff97c0665569f04e01a77",
+        "../../stdlib/std/fifo.xdl": "97b9763bd6df7c14d722421f01f3772e2de18249afe12d2cad242bd40e1fd111",
+        "../../stdlib/std/fifo_pair.xdl": "3b4a02711d1cc17fc1294f5d56fd0a7c41a64cb03a32ffb3b83df4513bd8e030",
+        "../../stdlib/std/fifo_ring.xdl": "2c004e06088444b8b7809313a3ca63f480c58421e0d0337b3600ef18e793d37c",
+        "../../stdlib/std/gray_to_binary.xdl": "6ec00a12a4861befaec105cf3b1214b62022f8ec96db1f90d0a5adf68a202ca2",
+        "../../stdlib/std/index_valid.xdl": "1f7e76d15160d818fa52cbbbaf8d5b3acea30f16e2a1fd002923cded9dd4d98b",
+        "../../stdlib/std/mux.xdl": "190b3fcfa9fcbf12c0b38bffe2fcad88a536877ec1a04e6ef333b39fd07bfa2f",
+        "../../stdlib/std/one_hot_decode.xdl": "1218f7d335cee926d64cdcce3f003851034e9989e2ac8fc6cb3d6c1d7b60c52d",
+        "../../stdlib/std/pop_count.xdl": "cec2f9d1088eb1c07291aa03e1e8312a5695deafb436794e10a0296c7e234b1d",
+        "../../stdlib/std/priority_encoder.xdl": "5d3548a8eedb95c4805af45657df5e86fbeb963f3c7076426dfa4d84c1cb8b50",
+        "../../stdlib/std/queues.xdl": "57da8c1528e512997d3bc802eda8e84d3b2be40fec1790314ca33b146eadb917",
+        "../../stdlib/std/sync_fifo.xdl": "37013353cf0b9df90c48b51baf4a5dc728987f8c23e49c01d23374e96f267308",
+        "left/Left.xdl": "e41a029b53eaa119ce8f8c246d994929a933c28627bdde0c2aede2c1451d2bd7",
+        "left/xdl.toml": "8a5ecc29951835330ad06a9b24b2d31f70599740337c0d2ff7ea979dea9eeb74",
+        "libs/acme/codec.xdl": "398a3c41201686f5ceec989679ad7fb41a999d6d24bb288c82af56de717ddb33",
+        "libs/acme/codec/lane.xdl": "99ff7517674e9e44ceedcd1d42124c602cd8cceff1531e108fab04602aa6bb6f"
       },
       "top": "Left",
       "version": "1.0.0"
@@ -243,232 +199,188 @@
       "bindings": [
         {
           "column": 8,
-          "key": "std.queues",
-          "library": "Queues",
+          "key": "std.coding",
+          "library": "coding",
           "line": 1,
-          "local": "Storage",
-          "path": "../../experiments/stdlib/std/queues.xdl",
-          "source": "codec/Delay.xdl"
+          "local": "coding",
+          "path": "../../stdlib/std/coding.xdl",
+          "source": "libs/acme/codec/lane.xdl"
         },
         {
           "column": 8,
-          "key": "std.coding",
-          "library": "Coding",
-          "line": 1,
-          "local": "Gray",
-          "path": "../../experiments/stdlib/std/coding.xdl",
-          "source": "codec/Encoder.xdl"
+          "key": "std.queues",
+          "library": "queues",
+          "line": 2,
+          "local": "queues",
+          "path": "../../stdlib/std/queues.xdl",
+          "source": "libs/acme/codec/lane.xdl"
         },
         {
           "column": 8,
           "key": "acme.codec",
-          "library": "Samples",
+          "library": "codec",
           "line": 1,
-          "local": "B",
-          "path": "codec/library.xdl",
+          "local": "gray",
+          "path": "libs/acme/codec.xdl",
           "source": "right/Right.xdl"
         }
       ],
       "dependencies": [],
       "imports": {
-        "../../experiments/stdlib/std/XBinaryToGray.xdl": {
+        "../../stdlib/std/binary_to_gray.xdl": {
           "key": "std.coding",
           "kind": "module",
-          "library": "Coding",
-          "name": "XBinaryToGray",
+          "library": "coding",
+          "name": "binary_to_gray",
           "public": true
         },
-        "../../experiments/stdlib/std/XCount8.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XCount8",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XDelay.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XDelay",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XFork2.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XFork2",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XGrayToBinary.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XGrayToBinary",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XIndexValid.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XIndexValid",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XJoin2.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XJoin2",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XMux.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XMux",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XOneHotDecode.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XOneHotDecode",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XOneHotEncode.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XOneHotEncode",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XPad64.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XPad64",
-          "public": false
-        },
-        "../../experiments/stdlib/std/XPopCount.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XPopCount",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XReduce.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XReduce",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XSkid.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XSkid",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XSyncFifo.xdl": {
-          "key": "std.queues",
-          "kind": "module",
-          "library": "Queues",
-          "name": "XSyncFifo",
-          "public": true
-        },
-        "../../experiments/stdlib/std/XZeroCount.xdl": {
-          "key": "std.coding",
-          "kind": "module",
-          "library": "Coding",
-          "name": "XZeroCount",
-          "public": true
-        },
-        "../../experiments/stdlib/std/coding.xdl": {
+        "../../stdlib/std/coding.xdl": {
           "key": "std.coding",
           "kind": "library",
-          "library": "Coding",
-          "name": "Coding",
+          "library": "coding",
+          "name": "coding",
           "public": true
         },
-        "../../experiments/stdlib/std/queues.xdl": {
+        "../../stdlib/std/delay.xdl": {
           "key": "std.queues",
-          "kind": "library",
-          "library": "Queues",
-          "name": "Queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "delay",
           "public": true
         },
-        "codec/Delay.xdl": {
-          "key": "acme.codec",
+        "../../stdlib/std/fifo.xdl": {
+          "key": "std.queues",
           "kind": "module",
-          "library": "Samples",
-          "name": "Delay",
+          "library": "queues",
+          "name": "fifo",
           "public": true
         },
-        "codec/Encode.xdl": {
-          "key": "acme.codec",
+        "../../stdlib/std/fifo_pair.xdl": {
+          "key": "std.queues",
           "kind": "module",
-          "library": "Samples",
-          "name": "Encode",
-          "public": true
-        },
-        "codec/Encoder.xdl": {
-          "key": "acme.codec",
-          "kind": "module",
-          "library": "Samples",
-          "name": "Encoder",
+          "library": "queues",
+          "name": "fifo_pair",
           "public": false
         },
-        "codec/library.xdl": {
+        "../../stdlib/std/fifo_ring.xdl": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_ring",
+          "public": false
+        },
+        "../../stdlib/std/gray_to_binary.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "gray_to_binary",
+          "public": true
+        },
+        "../../stdlib/std/index_valid.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "index_valid",
+          "public": false
+        },
+        "../../stdlib/std/mux.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "mux",
+          "public": true
+        },
+        "../../stdlib/std/one_hot_decode.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "one_hot_decode",
+          "public": true
+        },
+        "../../stdlib/std/pop_count.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "pop_count",
+          "public": true
+        },
+        "../../stdlib/std/priority_encoder.xdl": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "priority_encoder",
+          "public": true
+        },
+        "../../stdlib/std/queues.xdl": {
+          "key": "std.queues",
+          "kind": "library",
+          "library": "queues",
+          "name": "queues",
+          "public": true
+        },
+        "../../stdlib/std/sync_fifo.xdl": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "sync_fifo",
+          "public": true
+        },
+        "libs/acme/codec.xdl": {
           "key": "acme.codec",
           "kind": "library",
-          "library": "Samples",
-          "name": "Samples",
+          "library": "codec",
+          "name": "codec",
+          "public": true
+        },
+        "libs/acme/codec/lane.xdl": {
+          "key": "acme.codec",
+          "kind": "module",
+          "library": "codec",
+          "name": "lane",
           "public": true
         }
       },
       "libraries": {
         "acme.codec": {
-          "path": "codec/library.xdl",
-          "sha256": "5892682865fd39d3ff67ac9b9cdcd34b3469a2b3e320dcb346aa5513b80de021",
+          "path": "libs/acme/codec.xdl",
+          "sha256": "398a3c41201686f5ceec989679ad7fb41a999d6d24bb288c82af56de717ddb33",
           "used": true
         },
         "std.coding": {
-          "path": "../../experiments/stdlib/std/coding.xdl",
-          "sha256": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38",
+          "path": "../../stdlib/std/coding.xdl",
+          "sha256": "a1e2cbb6c17f1127fc1db9c045d9b6794d1314336504236aab2fcaefc7d0200d",
           "used": true
         },
         "std.queues": {
-          "path": "../../experiments/stdlib/std/queues.xdl",
-          "sha256": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
+          "path": "../../stdlib/std/queues.xdl",
+          "sha256": "57da8c1528e512997d3bc802eda8e84d3b2be40fec1790314ca33b146eadb917",
           "used": true
         }
       },
+      "library_roots": [
+        "../../stdlib",
+        "libs"
+      ],
       "path": "right/xdl.toml",
       "sha256": {
-        "../../experiments/stdlib/std/XBinaryToGray.xdl": "6973c8a09638f53b69e04e0d6b208bc17d92d7cc47d65f4eea08fc5b7934a8e4",
-        "../../experiments/stdlib/std/XCount8.xdl": "22837ad7680423b0a88d03e1d1495194badd1adf4e1b40670169b49bef6649d7",
-        "../../experiments/stdlib/std/XDelay.xdl": "6d2645e415b06813c93b2c550981dbca6eeba4d1b059f8327ca62a5c8206e5c6",
-        "../../experiments/stdlib/std/XFork2.xdl": "577d50cd4fffef0af2cb052962a7cf2b159adcd4ec7082ef599f29266bc61b39",
-        "../../experiments/stdlib/std/XGrayToBinary.xdl": "c63dafb2ebf55392e8709bbc7a47b73b62437b678ee7aaa45ec9c07ef64d92d5",
-        "../../experiments/stdlib/std/XIndexValid.xdl": "8a419e0b35930bd4c8b7a15a5154f3714d8d9d2a00c50493cc2d8889df1c64c2",
-        "../../experiments/stdlib/std/XJoin2.xdl": "1f522d74bdecc986d7ba10b2fba8f9f99cc352e894e22e558145ee67759afb7d",
-        "../../experiments/stdlib/std/XMux.xdl": "b4f194fc6b7a828d0070bceb7b0a494458650a2920c9e48e3fb4449c3225b06e",
-        "../../experiments/stdlib/std/XOneHotDecode.xdl": "2124494656e19d310002f8848c225afae48c44cc5a3cb31f34ab81203d8528d3",
-        "../../experiments/stdlib/std/XOneHotEncode.xdl": "d00295429092b994c5ab5263e835870b8d1590e0656af75a4c99aac3bd2e1f2e",
-        "../../experiments/stdlib/std/XPad64.xdl": "6f02a1bd496338e821775c69f27766ef02e91c91ecdd5a558393147e01f9bfb1",
-        "../../experiments/stdlib/std/XPopCount.xdl": "136e2d8073cf2ec74e0f541714724726880043acb76546e9253274f16ea0b8eb",
-        "../../experiments/stdlib/std/XReduce.xdl": "927706c25f3175d4c4b1d8d1459b90e4bedf9725e2c1e11dbe3d6c67913eb430",
-        "../../experiments/stdlib/std/XSkid.xdl": "bb6c1b29644b3f19b30be8e826666831e927b70d4ed6a1d3c6efc7c67566330d",
-        "../../experiments/stdlib/std/XSyncFifo.xdl": "e192d29984b0f8e277a191adfc6b5e26a71172bca7ec53ecb5cd9839059c48b9",
-        "../../experiments/stdlib/std/XZeroCount.xdl": "74b2f44a7de89ed8c0fdcb5583b256abce4254b9904c8179b541131cb73a682a",
-        "../../experiments/stdlib/std/coding.xdl": "a573c7759f37e6a5d04b98456330a03b6dc6698570a3643e2f3e0c2a85532a38",
-        "../../experiments/stdlib/std/queues.xdl": "5f31a02d68c857a638b450dc878e4f15c519c7416c0ca52f215b1f2386cd6716",
-        "codec/Delay.xdl": "ae50a4383b1a29ef640f5fb25146a0bd7ff2935714de558c5d5029e64bf25dd6",
-        "codec/Encode.xdl": "c7dfa4e74f2d76e84aea9f77562d8eb1c6fcf8f607fd284e76bd31cca4056e35",
-        "codec/Encoder.xdl": "bcb2d3114da61f548034fc8bee070cc3ee5b2f998f4fa96d6971dab3c395723e",
-        "codec/library.xdl": "5892682865fd39d3ff67ac9b9cdcd34b3469a2b3e320dcb346aa5513b80de021",
-        "right/Right.xdl": "85961b66b97328addac2f0f43e5331d0002f556cc0fa0937cb716774835a5e15",
-        "right/xdl.toml": "ccb36a235cec1ba1fa21f0c9ed9fb0db049dc0813d4d4d87cbc1b31d70135268"
+        "../../stdlib/std/binary_to_gray.xdl": "b24d865639d546554ce925940c56faeb500ec6d58637cae75cdeac6d4c256c0a",
+        "../../stdlib/std/coding.xdl": "a1e2cbb6c17f1127fc1db9c045d9b6794d1314336504236aab2fcaefc7d0200d",
+        "../../stdlib/std/delay.xdl": "aa1658d5871e0b61e8597d76c73edd4a5f31aabc67eff97c0665569f04e01a77",
+        "../../stdlib/std/fifo.xdl": "97b9763bd6df7c14d722421f01f3772e2de18249afe12d2cad242bd40e1fd111",
+        "../../stdlib/std/fifo_pair.xdl": "3b4a02711d1cc17fc1294f5d56fd0a7c41a64cb03a32ffb3b83df4513bd8e030",
+        "../../stdlib/std/fifo_ring.xdl": "2c004e06088444b8b7809313a3ca63f480c58421e0d0337b3600ef18e793d37c",
+        "../../stdlib/std/gray_to_binary.xdl": "6ec00a12a4861befaec105cf3b1214b62022f8ec96db1f90d0a5adf68a202ca2",
+        "../../stdlib/std/index_valid.xdl": "1f7e76d15160d818fa52cbbbaf8d5b3acea30f16e2a1fd002923cded9dd4d98b",
+        "../../stdlib/std/mux.xdl": "190b3fcfa9fcbf12c0b38bffe2fcad88a536877ec1a04e6ef333b39fd07bfa2f",
+        "../../stdlib/std/one_hot_decode.xdl": "1218f7d335cee926d64cdcce3f003851034e9989e2ac8fc6cb3d6c1d7b60c52d",
+        "../../stdlib/std/pop_count.xdl": "cec2f9d1088eb1c07291aa03e1e8312a5695deafb436794e10a0296c7e234b1d",
+        "../../stdlib/std/priority_encoder.xdl": "5d3548a8eedb95c4805af45657df5e86fbeb963f3c7076426dfa4d84c1cb8b50",
+        "../../stdlib/std/queues.xdl": "57da8c1528e512997d3bc802eda8e84d3b2be40fec1790314ca33b146eadb917",
+        "../../stdlib/std/sync_fifo.xdl": "37013353cf0b9df90c48b51baf4a5dc728987f8c23e49c01d23374e96f267308",
+        "libs/acme/codec.xdl": "398a3c41201686f5ceec989679ad7fb41a999d6d24bb288c82af56de717ddb33",
+        "libs/acme/codec/lane.xdl": "99ff7517674e9e44ceedcd1d42124c602cd8cceff1531e108fab04602aa6bb6f",
+        "right/Right.xdl": "1ddf31e58f7c8d33aeb53aeecf3b4e993916949f9ddc2125047979f6cb0e3cd3",
+        "right/xdl.toml": "cec2c1cf9b241920a522a776423a5b18ad6db49aca6cb82b5a222020510789ee"
       },
       "top": "Right",
       "version": "1.0.0"

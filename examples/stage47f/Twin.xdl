@@ -1,17 +1,19 @@
 // Lane A uses the low bits. Each advance signal controls exactly one sample history.
-module Twin(
-    in clk: clock, in rst: bit, in advance: uint[2], in valid: uint[2], in words: uint[16],
-    out codes: uint[16], out mirror: uint[16], out preview: uint[10],
-    out ready: uint[2], out saved: uint[16]
-) {
+module Twin[W: pos = 8, P: pos = 5, const PAIR = 2 * W](
+    in clk: clock, in rst: bit, in advance: uint[2], in valid: uint[2], in words: uint[PAIR],
+    out codes: uint[PAIR], out mirror: uint[PAIR], out preview: uint[2 * P],
+    out ready: uint[2], out saved: uint[PAIR]
+) where P <= W {
     sync rising(clk) reset high(rst) {
-        inst a = Left(clk = clk, rst = rst, advance = bit_at(advance, 0),
-                      valid = bit_at(valid, 0), x = slice(words, 7, 0))
-        inst b = Right(clk = clk, rst = rst, advance = bit_at(advance, 1),
-                       valid = bit_at(valid, 1), x = slice(words, 15, 8))
+        inst a = Left[W = W, P = P](clk = clk, rst = rst, advance = bit_at(advance, 0),
+            valid = bit_at(valid, 0), x = slice(words, W - 1, 0))
+        inst b = Right[W = W, P = P](clk = clk, rst = rst, advance = bit_at(advance, 1),
+            valid = bit_at(valid, 1), x = slice(words, PAIR - 1, W))
+
         drive codes = cat(b.code, a.code)
         drive mirror = cat(b.copy, a.copy)
         drive preview = cat(b.prefix, a.prefix)
+        // ready reports valid output; it does not enable or stall either lane.
         drive ready = cat(b.done, a.done)
         drive saved = cat(b.saved, a.saved)
     }
