@@ -1,0 +1,18 @@
+version = 1
+top = "Recovery"
+source = "Recovery.xdl"
+timing = ["budgets.xdlt"]
+tests = { loss = "retain.jsonl" }
+
+[[config]]
+name = "retain"
+
+[[config]]
+name = "drain"
+params = { MODE = 2 }
+tests = { loss = "drain.jsonl" }
+
+[[config]]
+name = "abandon"
+params = { MODE = 3 }
+tests = { loss = "abandon.jsonl" }

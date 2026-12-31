@@ -1,0 +1,6 @@
+version = 1
+top = "BufferedMeter"
+source = "BufferedMeter.xdl"
+libs = ["EventQueue.xdl", "../stage61/Toggle.xdl"]
+timing = ["../stage63/buffered.xdlt"]
+tests = { saturation = "short.jsonl" }

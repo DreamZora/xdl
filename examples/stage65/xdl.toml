@@ -1,0 +1,6 @@
+version = 1
+top = "RestartMeter"
+source = "RestartMeter.xdl"
+libs = ["RestartFence.xdl", "../stage64/EventQueue.xdl", "../stage61/Toggle.xdl"]
+timing = ["budgets.xdlt"]
+tests = { restart = "short.jsonl" }

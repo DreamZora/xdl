@@ -1,0 +1,11 @@
+{
+  "top": "RestartMeter",
+  "checks": {
+    "RestartMeter.fence.tx_restart": ["input", 1, ["origin", "tx_restart"]],
+    "RestartMeter.fence.rx_restart": ["input", 1, ["origin", "rx_restart"]],
+    "RestartMeter.queue.offer": ["input", 1, ["origin", ["&", "offer", ["!", "fence.tx_busy"]]]],
+    "RestartMeter.queue.consume": ["input", 1, ["origin", ["&", "link.ready", ["!", "fence.tx_busy"]]]],
+    "RestartMeter.link.offer": ["input", 1, ["origin", ["&", "queue.valid", ["!", "fence.tx_busy"]]]],
+    "RestartMeter.link.take": ["input", 1, ["origin", ["&", "take", ["!", "fence.rx_busy"]]]]
+  }
+}
