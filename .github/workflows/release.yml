@@ -51,6 +51,10 @@ jobs:
     needs: identity
     uses: ./.github/workflows/ci.yml
 
+  platforms:
+    needs: identity
+    uses: ./.github/workflows/platforms.yml
+
   package:
     needs: identity
     name: Rebuild and verify Linux archives and Xmake addon
@@ -112,18 +116,58 @@ jobs:
           sudo apt-get install -y --no-install-recommends bubblewrap libncurses6
           .github/tests/xmake.sh "$RUNNER_TEMP/release/kit/xumi" "$RUNNER_TEMP/download/$ADDON"
 
+  assemble:
+    needs: [identity, package, platforms]
+    runs-on: ubuntu-26.04
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact }}
+          path: assets
+          merge-multiple: true
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: native-*
+          path: native
+          digest-mismatch: error
+      - name: Check target set and source revision
+        env:
+          TAG: ${{ needs.identity.outputs.tag }}
+          REV: ${{ needs.identity.outputs.commit }}
+        run: |
+          cd assets
+          targets=(linux-i686 linux-armv7 linux-aarch64 windows-x86_64 windows-aarch64 macos-x86_64 macos-aarch64)
+          for target in "${targets[@]}"; do
+            file="xumi-${TAG#v}-$target.tar.gz"
+            cp "../native/native-$target/$file" .
+            tar -xOf "$file" START.md | grep -F "/tree/$REV" >/dev/null
+            sha256sum "$file" >> SHA256SUMS-native
+          done
+          sha256sum --check --strict SHA256SUMS-native
+          cat SHA256SUMS-native >> "$GITHUB_STEP_SUMMARY"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: xumi-all-${{ needs.identity.outputs.tag }}-${{ github.run_attempt }}
+          path: assets/
+          compression-level: 0
+          if-no-files-found: error
+
   publish:
     name: Verify uploaded files and publish
-    needs: [identity, tests, package]
+    needs: [identity, tests, package, assemble]
     if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: ${{ needs.package.outputs.artifact }}
+          artifact-ids: ${{ needs.assemble.outputs.artifact }}
           path: assets
           merge-multiple: true
           digest-mismatch: error
@@ -157,13 +201,14 @@ jobs:
 
           cd assets
           echo "$CHECKSUM  SHA256SUMS" | sha256sum --check --strict
-          files=("$KIT" "$MATERIALS" "$ADDON" verification.json SHA256SUMS)
           jq -e --arg tag "$TAG" --arg version "$VERSION" --arg rev "$REV" \
             '.tag == $tag and .version == $version and .commit == $rev and .builds == 2' verification.json
           sha256sum --check --strict SHA256SUMS
-          notes="Linux x86-64 · [Source]($GITHUB_SERVER_URL/$GH_REPO/tree/$REV) · [License]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/RIGHTS.md)
+          sha256sum --check --strict SHA256SUMS-native
+          files=(verification.json SHA256SUMS SHA256SUMS-native xumi-*.tar.gz)
+          notes="Linux, Windows and macOS · [Source]($GITHUB_SERVER_URL/$GH_REPO/tree/$REV) · [License]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/RIGHTS.md)
 
-          Extract the program archive and follow START.md. The matching materials archive contains the offline sources, third-party notices and relinking inputs. Verify the downloads with SHA256SUMS.
+          Extract the program archive and follow START.md. The matching materials archive contains the offline sources, third-party notices and relinking inputs. Use SHA256SUMS for Linux x86-64, materials and addon; SHA256SUMS-native for the other targets. Relinking inputs apply only to Linux x86-64.
 
           Optional: extract $ADDON and follow [the Xmake guide]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/integrations/xmake/README.md)."
           gh release create "$TAG" --verify-tag --draft --prerelease="$PRE" \

@@ -71,7 +71,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **[Xumi 命名与迁移](docs/xumi-migration.md)。** 源码用 `.xum`，外置时序用 `.xumt`，默认清单和锁为 `xumi.toml`、`xumi.lock`。命令、Rust 包及技能名统一为 `xumi`，脚本环境变量使用 `XUMI_` 前缀。旧名只用于原始出处、实际仓库链接和冻结修订的重放，不得为改名重写历史证据。
 
-[自动化测试与发布](docs/release-checklist.md#github-actions从提交到发布)：改发布版本时同步 `Cargo.toml` 与 `Cargo.lock`，用 `python3 -B -m experiments.alpha identity HEAD` 读取提交对应的唯一标签。手动运行 Release 只演练；推送新版本标签会在 CI、双构建与回下载核验通过后自动公开，须先获得发布授权。不得用真实标签测试流程。
+[自动化测试与发布](docs/release-checklist.md#github-actions从提交到发布)：改发布版本时同步 `Cargo.toml` 与 `Cargo.lock`，用 `python3 -B -m experiments.alpha identity HEAD` 读取提交对应的唯一标签。手动运行 Release 只演练；推送新版本标签会在 CI、双构建与回下载核验通过后自动公开，须先获得发布授权。不得用真实标签测试流程。跨平台编译和验证使用 GitHub Actions；运行 [Release](.github/workflows/release.yml) 核对八个目标的实际归档与解包执行，不用交叉编译成功代替运行结果。
 
 [Xmake 插件](integrations/xmake/README.md)随 Xumi 维护，使用 Xmake 3.1.1+ 的 addon 接口，不改 Xmake 本体。修改插件或其依赖的 CLI 时，运行 `XUMI="$PWD/target/release/xumi" xmake lua integrations/xmake/tests/test.lua`，复核多文件输出、增量失效、清单和仿真。插件沿用[独立许可](integrations/xmake/LICENSE)。[单独打包](experiments/alpha/README.md#单独打包-xmake-插件)后按[隔离检查](.github/tests/README.md#验证-xmake-插件归档)测试实际归档。
 

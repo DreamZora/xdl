@@ -6,6 +6,10 @@
 
 [Release](../.github/workflows/release.yml) 复用这三组测试，并用[固定 Ubuntu 环境](../.github/release-env/README.md)构建 Linux x86-64 静态解释器。先确认本次交付范围、许可和第三方材料符合下文要求。需要保留完整 SHA-256 Git 历史；自动化只使用 GitHub 提供的 `GITHUB_TOKEN`。
 
+[跨平台构建](../.github/workflows/platforms.yml)另产出 Linux i686、ARMv7 hard-float、ARM64，Windows x64、ARM64 和 macOS Intel、Apple Silicon 七个压缩包。Linux i686 在 x86-64 主机安装 multilib，ARMv7 通过 QEMU 加载 armhf 运行库；其余使用相应架构的运行器。每个任务解包后执行标准库检查、Blink RTL 生成和五拍仿真。独立运行 `gh workflow run platforms.yml --ref main` 只构建这七项；完整八项运行 Release。
+
+解开 `xumi-all-*` 后，用 `sha256sum -c SHA256SUMS-native` 核对新增七包，原 `SHA256SUMS` 用于静态版和配套材料。新增包使用系统运行库，不包含 LLVM。Linux x86-64 的双构建、重链接证明不适用于其他目标。Windows 和 macOS 不能运行要求 Linux 子进程监管或原子目录交换的操作。
+
 ### 先演练，再推送一个版本标签
 
 1. 更新 `Cargo.toml` 中的包版本及 `Cargo.lock` 里对应的 `xumi` 条目，提交并推送待发修订。用 `python3 -B -m experiments.alpha identity HEAD` 确认[标签、通道和附件名](../experiments/alpha/README.md#先核对发布身份)。
@@ -27,7 +31,7 @@ git push origin "refs/tags/$tag"
 程序包和材料包按标签去掉开头的 `v` 命名。例如 `v0.1.0a2` 对应 `xumi-0.1.0a2-linux-x86_64.tar.gz` 和 `xumi-0.1.0a2-linux-x86_64-materials.tar.gz`。更名不改变已有标签或发行附件。
 
 - 两次独立构建的程序包、配套材料包和 [Xmake 插件](../integrations/xmake/README.md)各自必须逐字节相同。通过重链接、隔离执行和硬件回放后，连同 `verification.json` 和 `SHA256SUMS` 上传，下载到新目录对照原始构建记录和 Git 修订验包。用已验静态程序在[隔离环境](../.github/tests/README.md#验证-xmake-插件归档)安装并运行下载的插件。Actions 产物保留 7 天。
-- 只有新标签的发布任务有仓库写权限。全部检查通过后才创建草稿，回下载五件附件逐字节核对，再次确认远端标签指向后公开。核对已下载的附件时，使用该次运行摘要中的校验记录，参见[独立验包](../experiments/alpha/README.md#核对下载物)。
+- 只有新标签的发布任务有仓库写权限。全部检查通过后才创建草稿，回下载十三件附件逐字节核对，再次确认远端标签指向后公开。核对已下载的附件时，使用该次运行摘要中的校验记录，参见[独立验包](../experiments/alpha/README.md#核对下载物)。
 - 网络或运行器故障可重跑失败任务。若已留下草稿，先核对其来源和附件，确认未发布后由维护者处理草稿再重跑。已有发行版或同标签草稿均阻止自动覆盖。源码或版本有误时应提交修正并使用新版本标签。
 
 ## 0.1.0 Alpha 1 预发行（更名前）
