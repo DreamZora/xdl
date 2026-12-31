@@ -97,7 +97,7 @@
 
 ## 第 19 阶段的入口
 
-[用户源码库](source-libraries.md)和试用标准库共用声明与导入规则。库名、路径、模块名不得触发专用处理。保留显式 `--lib` 和不带库声明的工程。排查依赖先用 `target/release/xdl examples/imports/AudioMeter.xdl --emit sources`，再编译顶层检查实例化的模块体。
+[用户源码库](source-libraries.md)和试用标准库共用声明与导入规则。库名、路径、模块名不得触发专用处理。保留显式 `--lib` 和不带库声明的工程。排查依赖先用 `target/release/xdl examples/imports/AudioMeter.xdl --library-root examples/imports --library-root stdlib --emit sources`，再编译顶层检查实例化的模块体。
 
 | 修改范围 | 从仓库根验证 |
 | --- | --- |

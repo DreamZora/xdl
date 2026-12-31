@@ -8,7 +8,7 @@
 ./xdl examples/blink/Blink.xdl -P CLK_HZ=12 --sim examples/blink/short.jsonl
 ```
 
-`Blink` 默认用 50 MHz 时钟驱动 2 Hz 闪烁。仿真把时钟频率参数改成 12 Hz，每 3 拍翻转一次，5 次采样读出 `0 0 0 1 0`。只改成 13 Hz 会因半周期不是整数而在编译期报错。历史例 `next.xdl` 采用旧写法，默认闪烁频率 1 Hz。
+`Blink` 默认用 50 MHz 时钟驱动 2 Hz 闪烁。仿真把时钟频率参数改成 12 Hz，每 3 拍翻转一次，5 次采样读出 `0 0 0 1 0`。只改成 13 Hz 会因半周期不是整数而在编译期报错。另一个示例 `next.xdl` 默认闪烁频率为 1 Hz。
 
 ## 运行标准库工程
 

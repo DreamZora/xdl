@@ -1,6 +1,6 @@
 # XDL 语法与硬件行为
 
-**开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。类型化 RAM、独立读写时钟与跨域通道见[存储端口与冲突](storage.md#ram-端口与冲突)。设计内检查用 [`verify`](#沿前和沿后验证)。另两套候选语法留作对照，工作量、验证条件和保留意见见[选型记录](syntax-results.md)。
+**开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。类型化 RAM、独立读写时钟与跨域通道见[存储端口与冲突](storage.md#ram-端口与冲突)。设计内检查用 [`verify`](#沿前和沿后验证)。[现行示例](../examples/README.md)只使用 `next`；另外两种候选语法见[历史选型记录](syntax-results.md)。
 
 **[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xdl"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
 
@@ -324,7 +324,7 @@ module Gain(in sample: uint[12], out product: uint[20]) {
 
 ## 从分频 Blink 看差别
 
-以下是[50 MHz 到 2 Hz 的 Blink](../examples/blink/compare/Blink.xdl)。[早期 next 版本](../examples/blink/next.xdl)仍用旧式函数，默认 1 Hz。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
+以下是[50 MHz 到 2 Hz 的 Blink](../examples/blink/compare/Blink.xdl)。[复位示例](../examples/blink/next.xdl)默认 1 Hz，两者都用编译期精确除法。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
 
 ```xdl
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
@@ -353,28 +353,9 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 | count | 0 | 1 | 2 | 0 | 1 | 2 | 0 | 1 |
 | led | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
 
-[clocked](../examples/blink/clocked.xdl)沿用相同的寄存器声明与 `tick`，把更新写成控制流。一个分支中没有对 `lit` 赋值，就保持旧值。
+从仓库根运行 `xdl project examples/xdl.toml --config blink` 检查前七个采样点。改用 `--config blink_reset` 检查亮灯后的复位。
 
-```text
-if tick {
-    count <- 0
-    lit <- !lit
-} else {
-    count <- count +% 1
-}
-comb { led = lit }
-```
-
-[step](../examples/blink/step.xdl)按状态声明顺序同时给出所有新值，输出也按端口声明顺序绑定。
-
-```text
-state (count: uint[bits(HALF - 1)], lit: bit) = (0, 0)
-let tick = count == HALF - 1
-step = tick ? (0, !lit) : (count +% 1, lit)
-emit (lit)
-```
-
-三者都读取边沿前的寄存器，统一提交新值。输出是组合连接，放在时钟域内也不额外增加一拍。复位优先于普通更新，声明中的常量是同步复位值。上电到首次有效复位前的寄存器值没有保证。
+`next` 读取边沿前的寄存器，统一提交新值。输出是组合连接，放在时钟域内也不额外增加一拍。复位优先于普通更新，声明中的常量是同步复位值。上电到首次有效复位前的寄存器值没有保证。
 
 ## 首轮三种方案的公共语法
 

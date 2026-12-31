@@ -112,7 +112,7 @@ Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同�
 | 推进多文件工程或优化调度 | 查[实施顺序](docs/roadmap.md#实施顺序与依赖)、[跨实例接线规则](docs/syntax.md#rust-跨实例接线)和[工程验收](docs/roadmap-review.md#工程验收条件)。区分端口双向依赖和实际组合环，保持原有握手延迟与逐实例状态 |
 | 复刻开源硬件或做系统联调 | 按[系统验收条件](docs/roadmap.md#首个可用版本的系统验收)查 [RISC-V SoC](docs/rv32-plan.md)和 [TPU 与卷积](docs/npu-plan.md)。先固定上游修订、许可、配置、输入和独立判据。按指令提交、协议事件或逐拍结果分别核对，区分上游行为与 XDL 扩展 |
 | 扩展工程规模或测试容量 | 按[五档规模计划](docs/scale-plan.md)分别记录展开实例、共享定义和状态。每条路径单列最大通过规模、首个失败与未执行项，受控拒绝只计入保护测试 |
-| 编写新例或复查三种语法 | 默认使用 [next 草案](docs/syntax.md)，参考[逐电路结果](docs/syntax-results.md)和[验收标准](docs/syntax-plan.md) |
+| 编写或修改[电路示例](examples/README.md) | 只用[现行语法](docs/syntax.md)，提供可用单个 `xdl` 运行的入口和独立预期。基础电路跑 `xdl project examples/xdl.toml --matrix`。复查[三种历史语法](docs/syntax-results.md)使用[原修订输入](experiments/example_history.py)，不能替代当前示例验收 |
 | 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
 | 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
