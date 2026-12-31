@@ -5,14 +5,14 @@ from pathlib import Path
 from subprocess import PIPE, Popen, run
 from tempfile import TemporaryDirectory
 
-from ..legacy_release import ROOT as V1
+from ..evidence import read_bytes
 from ..stage52compat.__main__ import FULL
-from . import HERE, FORMATS, fingerprint, require, save
+from . import FORMATS, archive, fingerprint, require, save
 
-WORD = (HERE / "Arithmetic.xdl").read_text()
-NATIVE = (V1 / "examples/native/BlockFold.xdl").read_text()
-COUNTER = (V1 / "examples/counter/next.xdl").read_text()
-EVENT = (V1 / "examples/storage/event.xdl").read_text()
+WORD = read_bytes(archive.REVISION, "experiments/stage71/Arithmetic.xdl").decode()
+NATIVE = read_bytes(archive.REVISION, "examples/native/BlockFold.xdl").decode()
+COUNTER = read_bytes(archive.REVISION, "examples/counter/next.xdl").decode()
+EVENT = read_bytes(archive.REVISION, "examples/storage/event.xdl").decode()
 TIMING = """timing for Counter {
     clock clk = 10ns
     reset rst relative rising(clk) min -1ps max 200ps
@@ -51,7 +51,7 @@ def setup(work):
     (work/"extension/package.toml").write_text(PACKAGE)
     (work/"pair.jsonl").write_text('{"inputs":{"a":1,"b":0}}\n')
     (work/"flip.jsonl").write_text('{"inputs":{"d":1},"expect":{"y":0}}\n')
-    (work/"short.jsonl").write_bytes((V1/"examples/native/short.jsonl").read_bytes())
+    (work/"short.jsonl").write_bytes(read_bytes(archive.REVISION, "examples/native/short.jsonl"))
 
 
 def requests(work):

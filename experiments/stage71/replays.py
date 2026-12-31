@@ -11,11 +11,7 @@ from tempfile import TemporaryDirectory
 from ..stage7d.measure import digest
 from ..stage8c.simulation import FAULTS, RELAY, TWINS, project
 from ..stage8c.hardware import FILES, sources
-from . import FORMATS, HERE, ROOT, fingerprint, require
-
-
-def reference(stage):
-    return json.loads((HERE.parent/stage/"results.json").read_bytes())
+from . import FORMATS, ROOT, current, fingerprint, require
 
 
 def replay(module, exe, out, *args, log_only=False):
@@ -44,14 +40,14 @@ def names(exe, out):
 
 def language(exe, out):
     legacy = json.loads(replay("stage52compat", exe, out, "--compare", log_only=True))
-    require(legacy["compiler"] == digest(exe) and legacy["result"] == reference("stage52compat")["result"],
+    require(legacy["compiler"] == digest(exe) and legacy["result"] == current("stage52compat")["result"],
             "historical compatibility")
     mapping = replay("rtl_map", exe, out)
     require(mapping.pop("compiler_sha256") == digest(exe) and
             [item["comments"] for item in mapping["core"]] == [True, False], "source map")
     ranges = replay("range_checks", exe, out)
     require(ranges["compiler_sha256"] == digest(exe) and
-            ranges["designs"] == reference("range_checks")["designs"], "range checks")
+            ranges["designs"] == current("range_checks")["designs"], "range checks")
     counts = Counter(case["status"] for item in ranges["designs"].values() for case in item["reports"].values())
     widths = replay("stage7d.widths", exe, out, log_only=True)
     require("22 configurations, 1002 samples" in widths and
@@ -84,7 +80,7 @@ def memory(exe, orc, out, jobs):
     require(sim.pop("binaries") == dict(compiler=digest(exe), orc=digest(orc)) and
             hardware.pop("compiler") == digest(exe) and sim.pop("version") == hardware["tools"].pop(0),
             "8b program drift")
-    old = reference("stage8b/simulation")
+    old = current("stage8b/simulation")
     require(sim == {k: v for k, v in old.items() if k not in ("binaries", "version")},
             "8b interpreter or explicit ORC rejection changed")
     require(hardware["quick"] is False and hardware["targets"] == list(FORMATS), "8b quick")
@@ -126,7 +122,7 @@ def check_reset_map(work, exe, name, current, expected):
 
 def multiclock(exe, out, jobs):
     data = replay("stage8c", exe, out, "--jobs", str(jobs))
-    prior = reference("stage8c")
+    prior = current("stage8c")
     require(data["tools"].pop("compiler_sha256") == digest(exe), "multiclock program")
     prior["tools"].pop("compiler_sha256")
     old = prior["invalid"]["reserved"]

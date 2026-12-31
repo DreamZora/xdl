@@ -10,48 +10,20 @@ import sys
 
 from ..stage33b.__main__ import digest
 from ..stage36c import require
-from ..stage42four import CASES, vectors
-from ..stage42four.__main__ import fingerprint, replay
+from ..stage42four.__main__ import fingerprint
+from . import archive, current, four
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGES = ("59packed", "60", "60pipe", "60ram")
 
 
-def reference(stage):
-    path = ROOT / "experiments" / ("stage" + stage) / "results.json"
-    return json.loads(path.read_bytes())
-
-
 def four_state(compiler, out):
     """Only the default emitter is part of the candidate. Exercise all eight configurations."""
-    out.mkdir()
-    ref = reference("42four")
-    old = reference("39four")["cases"]
-    tools = {k: Path(which(k)) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
-    for k in ("techmap.v", "simlib.v"):
-        tools[k] = tools["yosys"].parent.parent / "share/yosys" / k
-    require({k: digest(p) for k, p in tools.items()} == ref["tools"], "42four: tool mismatch")
-    cases = {}
-    for args in CASES:
-        mode, writes, depth = args
-        name = f"{mode}-{writes}-4x{depth}"
-        rows, raw, _ = vectors(*args)
-        patterns = [{}]
-        actual = replay(out / name, compiler, "default", args, tools["simlib.v"],
-                        old[name]["sha256"], patterns)
-        # The original archive interns identical deltas across *two* builds. Compare
-        # the complete per-probe differences before using the archive's indices.
-        for transition in actual["transitions"]:
-            delta = patterns[transition["state"]]
-            transition["state"] = ref["patterns"].index(delta)
-        cases[name] = dict(source=digest(out / name / "Ram.xdl"), vectors=fingerprint(rows),
-                           oracle=fingerprint(raw), cycles=sum(len(v.splitlines()) for v in rows.values()),
-                           default=actual)
-        require(cases[name] == {k: v for k, v in ref["cases"][name].items() if k != "word"},
-                f"42four: changed input or replay for {name}")
-    result = dict(compiler=digest(compiler), tools=ref["tools"], cases=cases)
-    (out / "results.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    return cases
+    result = four.capture(compiler, out)
+    ref = current("stage42four")
+    for key in ("tools", "cases", "patterns"):
+        require(result[key] == ref[key], f"42four: changed {key} since {ref['revision']}")
+    return result["cases"]
 
 
 def rebuild(stage, compiler, out, updated, model):
@@ -69,12 +41,17 @@ def rebuild(stage, compiler, out, updated, model):
     return data
 
 
-def summarize(cases, reports):
-    ref = reference("42four")
+def summarize(cases, reports, ref):
     probes = {}
     for name, case in cases.items():
-        first = case["default"]["transitions"][0]
-        delta = ref["patterns"][first["state"]]
+        # A change to data-Z can precede the read-enable divergence.
+        for first in case["default"]["transitions"]:
+            delta = ref["patterns"][first["state"]]
+            if "re-x" in delta or "re-z" in delta:
+                require("re-x" in delta and "re-z" in delta, f"{name}: incomplete read-enable probe")
+                break
+        else:
+            raise ValueError(f"{name}: missing read-enable divergence")
         probes[name] = dict(step=first["step"], entry=first["entry"], cycles=case["cycles"],
                             snapshots=case["default"]["snapshots"],
                             first={k: delta[k][0] for k in ("re-x", "re-z")})
@@ -109,14 +86,19 @@ def summarize(cases, reports):
              for name, row in ram.items()})
 
 
-def expected():
+def expected(reference=archive.reference):
+    ref = reference("stage42four")
     cases = {name: {k: v for k, v in row.items() if k != "word"}
-             for name, row in reference("42four")["cases"].items()}
-    return summarize(cases, {stage: reference(stage) for stage in STAGES})
+             for name, row in ref["cases"].items()}
+    return summarize(cases, {stage: reference("stage" + stage) for stage in STAGES}, ref)
 
 
-def validate(report):
-    require(fingerprint(report) == fingerprint(expected()),
+def validate(report, reference=archive.reference):
+    wanted = expected(reference)
+    require(isinstance(report.get("reports"), dict), "71b: missing upstream reports")
+    for stage, value in wanted["reports"].items():
+        require(report["reports"].get(stage) == value, f"71b: stage{stage} evidence changed")
+    require(fingerprint(report) == fingerprint(wanted),
             "71b: changed fault, missing observation, or tool mismatch")
 
 
@@ -136,8 +118,8 @@ def run(compiler: Path, orc: Path | None, out: Path) -> dict:
         cases = four_state(compiler, out / "42four")
         reports = {s: job.result() for s, job in tasks.items()}
     require(digest(compiler) == before, "71b: compiler changed during replay")
-    result = summarize(cases, reports)
-    validate(result)
+    result = summarize(cases, reports, current("stage42four"))
+    validate(result, current)
     return result
 
 

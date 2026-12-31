@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from . import FEEDBACK, HERE, edits, fingerprint, save
+from . import FEEDBACK, HERE, archive, edits, fingerprint, save
 from .__main__ import validate
 from .arithmetic import vectors
 
@@ -19,6 +19,7 @@ class Candidate(unittest.TestCase):
 
     def test_scope(self):
         validate(self.data)
+        self.assertEqual(self.record, archive.reference("stage71"))
         self.assertEqual(self.record["feedback"], FEEDBACK)
         self.assertEqual({item for items in FEEDBACK.values() for item in items},
                          set("F01 F03 F08 F09 F12 F15 F16 F21 F31 F33 F34 F35 F36 F39".split()))
@@ -26,6 +27,48 @@ class Candidate(unittest.TestCase):
         self.assertNotEqual(identity["programs"]["static"], identity["programs"]["orc"])
         self.assertEqual(len(identity["commit"]), 64)
         self.assertEqual(len(identity["receipt"]), 64)
+
+    def test_cannot_substitute_a_newer_package_with_the_same_ram_behavior(self):
+        from ..evidence import read_json
+        from ..ram_evidence import RAM_1_1_1
+
+        def newer(stage):
+            if stage == "stage60ram":
+                return read_json(RAM_1_1_1, "experiments/stage60ram/results.json")
+            return archive.reference(stage)
+
+        prior = archive.reference("stage60ram")
+        updated = newer("stage60ram")
+        self.assertEqual(prior["cases"], updated["cases"])
+        self.assertNotEqual(prior["files"], updated["files"])
+        with self.assertRaisesRegex(ValueError, "stage60ram evidence changed"):
+            validate(self.data, newer)
+
+    def test_refuse_a_reused_output_before_starting_the_candidate(self):
+        with TemporaryDirectory() as tmp:
+            report = Path(tmp) / "results.json"
+            report.write_text("previous run")
+            with self.assertRaisesRegex(ValueError, "new output directory"):
+                archive.compare(None, None, Path(tmp), 1, None)
+            self.assertEqual(report.read_text(), "previous run")
+
+    def test_replay_lock_must_match_the_frozen_version_and_files(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lock = archive.reference("stage54ram")["extensions"]
+            path = root / "errors/60ram/lock.json"
+            path.parent.mkdir(parents=True)
+            for key, value in (("version", "1.1.1"), ("files", {})):
+                changed = deepcopy(lock)
+                changed["packages"]["ice40.ram"][key] = value
+                save(path, changed)
+                with self.assertRaisesRegex(ValueError, "ice40.ram"):
+                    archive.record_inputs(root)
+                self.assertFalse((root / "inputs.json").exists())
+            save(path, lock)
+            archive.record_inputs(root)
+            self.assertEqual(json.loads((root / "inputs.json").read_bytes()),
+                             {"revision": archive.REVISION, "ice40.ram": "1.1.0"})
 
     def test_planned_edits(self):
         with TemporaryDirectory() as tmp:

@@ -27,6 +27,13 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def current(stage):
+    """Reference for a development run; never used to verify an older publication."""
+    if stage == "stage42four":
+        return json.loads((HERE / "evidence/v0.1.0a1/four.json").read_bytes())
+    return json.loads((HERE.parent/stage/"results.json").read_bytes())
+
+
 def fingerprint(record):
     return sha256(json.dumps(record, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 

@@ -42,6 +42,10 @@
 
 ## 从仓库根复测
 
+**复核历史记录用 `--compare`。** [回放入口](../experiments/stage71/archive.py)从完整 Git 历史中提取 `5d1e34eb` 的验收程序、工程、扩展和对照报告，使用命令行指定的两份待测程序。程序身份写在 `identity.json`，输入修订和实际核对的 RAM 包版本写在 `inputs.json`。离线核验也读原修订，缺文件或缺提交直接报错。
+
+**核验当前器件实现**使用工作树的扩展和当前编译器，另选新目录运行[当前故障回放](../experiments/stage71/errors.md#开发版四态基准)或[单独的 RAM 回放](stage-60ram.md)。不把历史程序的结果当成当前程序的结果。
+
 Linux x86-64、Python 3.12+、GNU readelf、LLVM 21、Icarus、两版 Yosys 与固定 iCE40 模型。按[危险路径环境](../experiments/stage71/errors.md#独立复测)指定 `XDL_ICE_ROOT` 和 `XDL_UPDATED_YOSYS`。本次运行器修订为 `1890593e`，归档为 `5d1e34eb`。以下 `p` 指向同一候选的交付目录，`f45.json` 为同次 [71a 验收](stage-71kit.md)生成的报告。输出目录必须是新目录。
 
 ```sh
@@ -49,7 +53,7 @@ python3 -m unittest discover -s experiments/stage71 -t .
 p=target/deliver/preview
 python3 -m experiments.stage71 --compiler "$p/dist/kit/xdl" \
   --orc "$p/jit/release/xdl" --receipt "$p/f45.json" \
-  --out "$p/language-repeat" --compare
+  --out "$(mktemp -d)/language" --compare
 ```
 
 `--receipt` 绑定两份程序的 SHA-256 和源修订。省略时只能做开发检查。静态交付另验 ELF 解释器与动态依赖。换候选时使用新目录及该候选自己的凭据。`--compare` 允许程序身份和版本变化，逐组比对工具与观察结果。故障、跳过、工具缺失或不完整观察阻止生成成功报告。按输出目录内的各组日志、JSON 和 `errors/` 中的原始轨迹排查。离线单测不会启动编译器。

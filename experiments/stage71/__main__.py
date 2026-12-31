@@ -6,11 +6,12 @@ from pathlib import Path
 from shutil import which
 import subprocess
 
-from ..stage7d.measure import digest, version
-from . import FEEDBACK, FORMATS, HERE, ROOT, arithmetic, edits, errors, replays, require, save
+from . import FEEDBACK, FORMATS, ROOT, archive, current, require, save
 
 
 def identity(compiler, orc, receipt):
+    from ..stage7d.measure import digest, version
+
     programs = dict(static=digest(compiler), orc=digest(orc))
     require(programs["static"] != programs["orc"], "use two different builds")
     require(version(compiler, "--version") == version(orc, "--version"), "different xdl versions")
@@ -28,15 +29,19 @@ def identity(compiler, orc, receipt):
 
 
 def core(compiler, orc, out):
+    from . import arithmetic, edits
+
     rows = edits.check(compiler, out)
     require(rows == edits.check(orc, out), "edits changed between static and LLVM builds")
     return dict(edits=rows, arithmetic=arithmetic.check(compiler, orc, out/"arithmetic"))
 
 
-def validate(suites):
+def validate(suites, reference=archive.reference):
+    from . import edits, errors
+
     require(set(suites) == set(FEEDBACK), "missing mandatory suite")
-    errors.validate(suites["errors"])
-    require(suites["compat"] == replays.reference("stage52compat")["result"], "compat")
+    errors.validate(suites["errors"], reference)
+    require(suites["compat"] == reference("stage52compat")["result"], "compat")
     rows = suites["edits"]
     require(len(rows) == 34 and {k for k, r in rows.items() if "code" in r} == set(edits.BAD), "edits")
     for name in edits.BAD:
@@ -63,13 +68,17 @@ def validate(suites):
     require((mem["configurations"], mem["faults"], mem["falling"], mem["samples"]) ==
             (66, 8, 4, 12621), "memory")
     mult = suites["multiclock"]
-    ref = replays.reference("stage8c")
+    ref = reference("stage8c")
     require(mult["cases"] == 12 and mult["totals"] == ref["totals"] and mult["rejected"] == 17
             and mult["first"] == {k: v["expected_first"] for k, v in ref["faults"].items()}
             and set(mult["netmap"]) == {"Relay", "Twins", "frozen_parent", "delayed_sum"}, "multiclock")
 
 
 def execute(compiler, orc, out, jobs, receipt, compare):
+    if compare:
+        return archive.compare(compiler, orc, out, jobs, receipt)
+    from . import errors, replays
+
     original = identity(compiler, orc, receipt)
     out.mkdir(parents=True)
     save(out/"identity.json", original)
@@ -91,15 +100,8 @@ def execute(compiler, orc, out, jobs, receipt, compare):
             suites.update(data)
             print(name, "checked", flush=True)
     require(identity(compiler, orc, receipt) == original, "program, receipt or tool changed")
-    validate(suites)
+    validate(suites, current)
     report = dict(identity=original, feedback=FEEDBACK, suites=suites)
-    if compare:
-        prior = json.loads((HERE/"results.json").read_bytes())
-        require(prior["feedback"] == FEEDBACK and prior["identity"]["tools"] == original["tools"],
-                "scope or tool drift")
-        require(set(prior["suites"]) == set(suites), "reference coverage")
-        for key, value in suites.items():
-            require(value == prior["suites"][key], f"changed suite: {key}")
     save(out/"results.json", report)
 
 
@@ -110,7 +112,8 @@ def main():
     parser.add_argument("--receipt", type=Path, help="71a stage51 JSON report for these two programs")
     parser.add_argument("--out", type=Path, required=True, help="new output directory")
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=3, help="workers per circuit suite")
-    parser.add_argument("--compare", action="store_true", help="compare observations to 71b, excluding build identity")
+    parser.add_argument("--compare", action="store_true",
+                        help="compare the supplied programs with 71b using its archived harness and inputs")
     args = parser.parse_args()
     require(Path.cwd().resolve() == ROOT, "run from the repository root")
     execute(args.compiler.resolve(strict=True), args.orc.resolve(strict=True), args.out.resolve(),
