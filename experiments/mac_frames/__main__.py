@@ -13,12 +13,19 @@ from ..stage8b.hardware.runner import TARGETS, replay
 from ..stage8b.simulation.runner import edit, events
 from ..stage8b.simulation.trace import implicit, samples
 from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
-from .oracle import FAULTS, INPUTS, OUTPUTS, rows, transactions
+from .oracle import FAULTS as ARCHIVED_FAULTS, INPUTS, OUTPUTS, rows, transactions
 
 SOURCE = Path(__file__).resolve().parents[2]/"examples/mac_frames"
 CASE = SimpleNamespace(name="frames", top="MacFrames", ports=(INPUTS, OUTPUTS))
 HIERARCHY = dict(CrcByte={}, MacFrames=dict(tx_step="CrcByte", rx_step="CrcByte"))
 STATE = 2*7 + 2*32 + 2*8 + 5
+
+# Inject at the named boundaries; the wire-level first differences stay fixed.
+FAULTS = {
+    "delimiter": ("slot == DELIMITER ? 213", "slot == DELIMITER ? 212", ARCHIVED_FAULTS["delimiter"][2]),
+    "gap": ("const GAP_BYTES = 12", "const GAP_BYTES = 11", ARCHIVED_FAULTS["gap"][2]),
+    "unchecked_fcs": ARCHIVED_FAULTS["unchecked_fcs"],
+}
 
 
 def hardware(work, cmd, target, mapping, vectors, fault):

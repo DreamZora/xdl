@@ -1,15 +1,12 @@
-// Ethernet reflected CRC-32. One octet, least-significant bit first.
+// One reflected CRC-32 update, least-significant input bit first.
+// The caller supplies the raw remainder and owns the initial and final XORs.
 module CrcByte(in crc_in: uint[32], in octet: uint[8], out result: uint[32]) {
     const POLY = 3988292384  // 0xedb88320
-    let zeros = crc_in & 0
-    let zero = bit_at(zeros, 0)
-    let a = crc_in ^ cat(slice(zeros, 23, 0), octet)
-    let b = cat(zero, slice(a, 31, 1)) ^ (bit_at(a, 0) ? POLY : zeros)
-    let c = cat(zero, slice(b, 31, 1)) ^ (bit_at(b, 0) ? POLY : zeros)
-    let d = cat(zero, slice(c, 31, 1)) ^ (bit_at(c, 0) ? POLY : zeros)
-    let e = cat(zero, slice(d, 31, 1)) ^ (bit_at(d, 0) ? POLY : zeros)
-    let f = cat(zero, slice(e, 31, 1)) ^ (bit_at(e, 0) ? POLY : zeros)
-    let g = cat(zero, slice(f, 31, 1)) ^ (bit_at(f, 0) ? POLY : zeros)
-    let h = cat(zero, slice(g, 31, 1)) ^ (bit_at(g, 0) ? POLY : zeros)
-    drive result = cat(zero, slice(h, 31, 1)) ^ (bit_at(h, 0) ? POLY : zeros)
+    let crc[0] = crc_in
+    for i in 8 {
+        let feedback[i] = bit_at(crc[i], 0) ^ bit_at(octet, i)
+        let tap[i]: uint[32] = feedback[i] ? POLY : 0
+        let crc[i + 1] = shr(crc[i], 1) ^ tap[i]
+    }
+    drive result = crc[8]
 }

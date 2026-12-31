@@ -1,0 +1,9 @@
+{"inputs":{"crc_in":4294967295,"octet":49},"expect":{"result":2082672712}}
+{"inputs":{"crc_in":2082672712,"octet":50},"expect":{"result":2964110130}}
+{"inputs":{"crc_in":2964110130,"octet":51},"expect":{"result":2008521773}}
+{"inputs":{"crc_in":2008521773,"octet":52},"expect":{"result":1679564636}}
+{"inputs":{"crc_in":1679564636,"octet":53},"expect":{"result":873121251}}
+{"inputs":{"crc_in":873121251,"octet":54},"expect":{"result":4136447134}}
+{"inputs":{"crc_in":4136447134,"octet":55},"expect":{"result":2952566368}}
+{"inputs":{"crc_in":2952566368,"octet":56},"expect":{"result":1696539984}}
+{"inputs":{"crc_in":1696539984,"octet":57},"expect":{"result":873187033}}

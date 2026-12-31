@@ -1,5 +1,6 @@
 """Independent packet facts and the checked-in multi-output evidence."""
 from hashlib import sha256
+from itertools import islice
 import json
 from pathlib import Path
 import unittest
@@ -31,6 +32,8 @@ class Frames(unittest.TestCase):
             transactions(stream)
 
     def test_archive(self):
+        from experiments.example_history import ROOT as HISTORY
+
         here = Path(__file__).parent
         report = json.loads((here/"results.json").read_text())
         self.assertEqual(report["cycles"], 1496)
@@ -40,7 +43,7 @@ class Frames(unittest.TestCase):
             wanted = None if mode == "reference" else list(FAULTS[mode][-1])
             self.assertEqual(data["first_difference"], wanted)
             for name, digest in data["inputs"].items():
-                text = (here.parents[1]/"examples/mac_frames"/name).read_text()
+                text = (HISTORY/"examples/mac_frames"/name).read_text()
                 if mode in FAULTS and name == "MacFrames.xdl":
                     old, new, _ = FAULTS[mode]
                     self.assertEqual(text.count(old), 1)
@@ -52,3 +55,28 @@ class Frames(unittest.TestCase):
                 self.assertEqual(hw["raw_bits"], dict(CrcByte=0, MacFrames=99))
                 for k in ("original_first", "mapped_first"):
                     self.assertEqual(hw[k], wanted)
+
+    def test_example_vectors(self):
+        example = Path(__file__).resolve().parents[2]/"examples/mac_frames"
+        residue = 0
+        digits = map(json.loads, (example/"digits.jsonl").read_text().splitlines())
+        for vector, digit in zip(digits, b"123456789", strict=True):
+            self.assertEqual(vector["inputs"], dict(crc_in=residue ^ 0xffffffff, octet=digit))
+            residue = crc32(bytes([digit]), residue)
+            self.assertEqual(vector["expect"], dict(result=residue ^ 0xffffffff))
+
+        odd = list(map(json.loads, (example/"body61.jsonl").read_text().splitlines()))
+        body = bytes(row["inputs"]["body"] for row in odd[9:70])
+        self.assertEqual(bytes(row["expect"]["tx_data"] for row in odd[1:74]), packet(body))
+        self.assertEqual(bytes(row["inputs"]["rx_data"] for row in odd[1:74]), packet(body))
+        self.assertEqual(odd[74]["expect"]["rx_good"], 1)
+
+        vectors = list(map(json.loads, (example/"short.jsonl").read_text().splitlines()))
+        self.assertEqual(len(vectors), 158)
+        previous = None
+        for vector, (pins, expected) in zip(vectors, islice(schedule(), 158), strict=True):
+            self.assertEqual(vector["inputs"], pins)
+            self.assertEqual(vector["expect"], expected)
+            if "before" in vector:
+                self.assertEqual(vector["before"], previous)
+            previous = expected

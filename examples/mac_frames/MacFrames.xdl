@@ -1,20 +1,27 @@
-// Fixed 60-octet body, single byte clock. RX data stays tentative until good.
-module MacFrames(
+// Ethernet MAC with a fixed body size per instance, one byte per clock.
+module MacFrames[BODY_BYTES: pos = 60](
     in clk: clock, in rst: bit,
     in start: bit, in body: uint[8],
     out tx_ready: bit, out pull: bit, out tx_en: bit, out tx_data: uint[8],
     in dv: bit, in rx_data: uint[8], in rx_error: bit,
     out push: bit, out received: uint[8], out rx_good: bit, out rx_bad: bit
-) {
+) where BODY_BYTES >= 60 {
     const INITIAL = 4294967295
     const RESIDUE = 3736805603  // 0xdebb20e3 after checking body plus FCS
+    const DELIMITER = 7
+    const BODY_START = DELIMITER + 1
+    const FCS_START = BODY_START + BODY_BYTES
+    const WIRE_BYTES = FCS_START + 4
+    const GAP_BYTES = 12
+    const LAST_SLOT = WIRE_BYTES + GAP_BYTES - 1
+    array Trailer[4]: uint[8]
 
     sync rising(clk) reset high(rst) {
-        reg slot: uint[7] = 0
+        reg slot: uint[$uint_bits(LAST_SLOT)] = 0
         reg outbound: uint[32] = INITIAL
         reg sending: bit = 0
         reg line_byte: uint[8] = 0
-        reg count: uint[7] = 0
+        reg count: uint[$uint_bits(WIRE_BYTES + 1)] = 0
         reg inbound: uint[32] = INITIAL
         reg malformed: bit = 0
         reg delivering: bit = 0
@@ -22,39 +29,37 @@ module MacFrames(
         reg good: bit = 0
         reg bad: bit = 0
 
-        // slot 0 waits for a request, 72..83 enforce the interpacket gap.
+        // Slot zero accepts a request. The four FCS bytes leave low byte first.
         let idle = slot == 0
-        let active = (start | !idle) & (slot < 72)
-        let take = (slot >= 8) & (slot < 68)
+        let active = (start | !idle) & (slot < WIRE_BYTES)
+        let take = (slot >= BODY_START) & (slot < FCS_START)
         inst tx_step = CrcByte(crc_in = outbound, octet = body)
-        let fcs = outbound ^ INITIAL
-        let trailer = slot == 68 ? slice(fcs, 7, 0) : slot == 69 ? slice(fcs, 15, 8) :
-                      slot == 70 ? slice(fcs, 23, 16) : slice(fcs, 31, 24)
-        let octet = slot < 7 ? 85 : slot == 7 ? 213 : take ? body : trailer
-
-        // Saturate at one byte too long. DV falling is the sole commit point.
-        inst rx_step = CrcByte(crc_in = inbound, octet = rx_data)
-        let header_fault = ((count < 7) & (rx_data != 85)) | ((count == 7) & (rx_data != 213))
-        let transfer = dv & (count >= 8) & (count < 68)
-        let complete = !dv & (count != 0)
-        let valid = (count == 72) & !malformed & (inbound == RESIDUE)
-
-        next slot = (slot == 83) | (idle & !start) ? 0 : slot +% 1
+        let fcs = Trailer(outbound ^ INITIAL)
+        let trailer = fcs[slice(slot -% FCS_START, 1, 0)]
+        let octet = slot < DELIMITER ? 85 : slot == DELIMITER ? 213 : take ? body : trailer
+        next slot = (slot == LAST_SLOT) | (idle & !start) ? 0 : slot +% 1
         next outbound = idle ? INITIAL : take ? tx_step.result : outbound
         next sending = active
         next line_byte = active ? octet : 0
-        next count = !dv ? 0 : count == 73 ? count : count +% 1
-        next inbound = !dv ? INITIAL : count < 8 ? inbound : rx_step.result
+        drive tx_ready = idle
+        drive pull = take
+        drive tx_en = sending
+        drive tx_data = line_byte
+
+        // Count saturates one byte past the end. Only rx_good commits tentative data.
+        inst rx_step = CrcByte(crc_in = inbound, octet = rx_data)
+        let header_fault = ((count < DELIMITER) & (rx_data != 85)) |
+                           ((count == DELIMITER) & (rx_data != 213))
+        let transfer = dv & (count >= BODY_START) & (count < FCS_START)
+        let complete = !dv & (count != 0)
+        let valid = (count == WIRE_BYTES) & !malformed & (inbound == RESIDUE)
+        next count = !dv ? 0 : count == WIRE_BYTES + 1 ? count : count +% 1
+        next inbound = !dv ? INITIAL : count < BODY_START ? inbound : rx_step.result
         next malformed = dv & (malformed | rx_error | header_fault)
         next delivering = transfer
         next delivered = transfer ? rx_data : 0
         next good = complete & valid
         next bad = complete & !valid
-
-        drive tx_ready = idle
-        drive pull = take
-        drive tx_en = sending
-        drive tx_data = line_byte
         drive push = delivering
         drive received = delivered
         drive rx_good = good

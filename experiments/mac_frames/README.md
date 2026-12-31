@@ -50,7 +50,7 @@
 
 ## 从仓库根复测
 
-离线三项测试只用 Python 3.11+ 标准库，核对固定向量、帧间隔、恢复、输入和变异源码摘要、归档首差。实际回放另需 Rust 编译器、Icarus 和 Yosys。归档为 xdl 0.6.0、Icarus 12.0、Yosys 0.52。可执行文件与生成产物的摘要随工具构建变化，功能判据不依赖摘要相同。
+[当前示例](../../examples/mac_frames/README.md)可以直接用 `xdl` 验证。下列开发测试用 Python 3.11+ 标准库核对示例向量与独立预期，用 Git 读取翻新前的源码核对归档。实际回放用当前参数化示例默认的 60 字节帧体，另需 Rust 编译器、Icarus 和 Yosys。表中的行号与面积对应 xdl 0.6.0、Icarus 12.0、Yosys 0.52 的原归档；新版在具名边界处注错，仍要求命中相同首差。
 
 ```sh
 python3 -m unittest discover -s experiments/mac_frames -t .
