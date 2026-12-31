@@ -13,11 +13,11 @@ from ...stage7d.measure import digest, version
 from .. import targets
 from . import FIRST, GRAPH, INPUTS, OUTPUTS, SOURCES, VECTORS, rows, schedule
 
-TOP = Path(SOURCES[0]).name
+TOP = SOURCES[0].name
 
 
 def faults():
-    source = (runner.ROOT / SOURCES[0]).read_text()
+    source = SOURCES[0].read_text()
     region = source[source.index("reg last_error:"):source.index("next active =")]
     early = edit(region, "reg last_error:", "reg captured: uint[32] = 0\n        reg last_error:")
     early = edit(early, "let payload = hwdata", "let payload = captured")

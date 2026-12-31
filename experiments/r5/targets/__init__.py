@@ -1,10 +1,12 @@
 """Independent AHB-Lite master timeline and byte-addressed target scoreboard."""
 from dataclasses import dataclass
 
+from ...example_history import ROOT
+
 INPUTS = dict(rst=1, htrans=2, hsize=3, haddr=32, hwrite=1, hwdata=32, hprot=4,
               hburst=3, hmastlock=1)
 OUTPUTS = dict(hready=1, hresp=1, hrdata=32, image0=32, image1=32, writes0=8, writes1=8)
-SOURCES = ("examples/ahb/AhbPair.xdl", "examples/ahb/AhbWord.xdl")
+SOURCES = (ROOT / "examples/ahb/AhbPair.xdl", ROOT / "examples/ahb/AhbWord.xdl")
 GRAPH = {"AhbPair": {"left": "AhbWord", "right": "AhbWord"}, "AhbWord": {}}
 A, B = 0x1000, 0x1400
 # Window -> (target, number of ordinary wait cycles, permission).

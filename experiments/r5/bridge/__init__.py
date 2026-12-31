@@ -3,7 +3,9 @@ from collections import Counter
 from dataclasses import dataclass
 from itertools import product
 
-SOURCES = ["examples/ahb/AhbBridge.xdl"]
+from ...example_history import ROOT
+
+SOURCES = [ROOT / "examples/ahb/AhbBridge.xdl"]
 GRAPH = {"AhbBridge": {}}
 INPUTS = dict(rst=1, req_valid=1, fetch=1, addr=32, write_en=1, size_code=2,
               strb=4, req_data=32, rsp_ready=1, hready=1, hresp=1, hrdata=32)

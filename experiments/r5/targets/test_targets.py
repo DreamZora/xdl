@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from ...baselines.runner import FORMATS, ROOT, interface, vectors_text
+from ...baselines.runner import FORMATS, interface, vectors_text
 from .. import targets
 from . import A, B, Access, FIRST, MAP, SOURCES, VECTORS, rows, schedule
 from .__main__ import coverage, faults
@@ -83,12 +83,12 @@ class Timeline(unittest.TestCase):
         self.assertEqual(report["vectors_sha256"], VECTORS)
         self.assertEqual(report["engines"], ["interpreter", "orc"])
         self.assertEqual(report["mapping"]["sources"],
-                         {Path(p).name: sha256((ROOT / p).read_bytes()).hexdigest() for p in SOURCES})
+                         {p.name: sha256(p.read_bytes()).hexdigest() for p in SOURCES})
         self.assertEqual(report["mapping"]["state_bits"], 91)
         self.assertEqual(set(report["faults"]), set(FIRST))
         for name, (file, src, _, first) in faults().items():
             archived = report["faults"][name]
-            text = (ROOT / "examples" / "ahb" / file).read_text()
+            text = SOURCES[0].with_name(file).read_text()
             self.assertEqual(text.count(src), 1)
             self.assertEqual(archived["line"], text[:text.index(src)].count("\n")+1)
             self.assertEqual(archived["first_difference"], list(first))

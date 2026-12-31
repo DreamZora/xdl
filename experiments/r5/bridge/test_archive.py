@@ -6,7 +6,6 @@ import unittest
 
 from ...baselines.runner import FORMATS, interface
 from ...stage6a.oracle import vectors_text
-from ...syntax.verify_rtl import ROOT
 from . import SOURCES, coverage, suite
 from .__main__ import FAULTS
 from .. import bridge
@@ -15,7 +14,7 @@ from .. import bridge
 class Manifest(unittest.TestCase):
     def test_archive(self):
         archive = json.loads(Path(__file__).with_name("results.json").read_text())
-        source, = [ROOT / p for p in SOURCES]
+        source, = SOURCES
         rows = suite()
         stimulus = vectors_text(interface(bridge, rows)).encode()
         self.assertEqual(archive["samples"], len(rows))
