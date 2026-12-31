@@ -1,8 +1,9 @@
 // Two registered ingress queues contend for one physical access per cycle.
 // DATA is little endian. Scan borrows the read port while reset is asserted.
-module SharedRam(
+// The first D words of the 4 KiB page at 0x80004000 are backed by RAM.
+module SharedRam[D: pos = 256, const A = $uint_bits(D - 1)](
     in clk: clock, in rst: bit,
-    in scan: bit, in scan_addr: uint[8], in inject: bit, out probe: uint[32],
+    in scan: bit, in scan_addr: uint[A], in inject: bit, out probe: uint[32],
 
     in c_awvalid: bit, in c_awaddr: uint[32], in c_awprot: uint[3],
     in c_wvalid: bit, in c_wdata: uint[32], in c_wstrb: uint[4], in c_bready: bit,
@@ -25,8 +26,18 @@ module SharedRam(
     out grant_last: bit, out grant_error: bit,
     out wr_fire: bit, out wr_data: uint[32], out wr_strb: uint[4],
     out rd_fire: bit, out rd_data: uint[32]
-) {
-    const PAGE = 2097168
+) where D <= 1024 {
+    const PAGE = 524_292
+    array ByteMasks[4]: uint[8]
+
+    fn legal_burst(addr: uint[32], len: uint[8], size: uint[3], burst: uint[2]) -> bit {
+        // Keep the carry: a burst starting on the final word must not wrap.
+        let padding: uint[2] = 0
+        let last = slice(addr, 11, 2) +& cat(padding, len)
+        return (slice(addr, 31, 12) == PAGE) & (slice(addr, 1, 0) == 0)
+             & (size == 2) & (burst == 1) & (len < 4) & (last < D)
+    }
+
     sync rising(clk) reset high(rst) {
         reg cpu_aw: bit = 0
         reg cpu_w: bit = 0
@@ -65,7 +76,7 @@ module SharedRam(
         reg cpu_prefer_w: bit = 0
         reg dma_prefer_w: bit = 0
         reg injected: bit = 0
-        ram cells: uint[32] depth 256 init DATA
+        ram cells: uint[32] depth D init DATA
 
         // AW, W and AR have independent one-element input slots.
         let caw = !cpu_aw & !cpu_b
@@ -102,14 +113,11 @@ module SharedRam(
         let finish = put_d & wend
 
         // Reject an out-of-window burst before writing even its first beat.
-        let legal_aw = (slice(d_awaddr, 31, 10) == PAGE) & (slice(d_awaddr, 1, 0) == 0)
-                     & (d_awsize == 2) & (d_awburst == 1) & (d_awlen < 4)
-                     & ((slice(d_awaddr, 9, 2) +& d_awlen) < 256)
-        let legal_ar = (slice(d_araddr, 31, 10) == PAGE) & (slice(d_araddr, 1, 0) == 0)
-                     & (d_arsize == 2) & (d_arburst == 1) & (d_arlen < 4)
-                     & ((slice(d_araddr, 9, 2) +& d_arlen) < 256)
+        let legal_aw = legal_burst(d_awaddr, d_awlen, d_awsize, d_awburst)
+        let legal_ar = legal_burst(d_araddr, d_arlen, d_arsize, d_arburst)
         let addr = owner ? (writing ? dma_dst : dma_src) : (writing ? cpu_dst : cpu_src)
-        let bad_cpu = (slice(addr, 31, 10) != PAGE) | (slice(addr, 1, 0) != 0)
+        let bad_cpu = (slice(addr, 31, 12) != PAGE) | (slice(addr, 1, 0) != 0)
+                    | (slice(addr, 11, 2) > D - 1)
         let bad_write = dma_bad_w | (dma_last != wend)
         let bad = owner ? (writing ? bad_write : dma_bad_r) : bad_cpu
         let fail_b = finish & inject & !injected
@@ -117,14 +125,13 @@ module SharedRam(
         let mask = owner ? dma_mask : cpu_mask
         let store = issue & writing & !bad & (mask != 0)
         let load = issue & !writing & !bad
-        let index = scan ? scan_addr : slice(addr, 9, 2)
+        let offset = slice(addr, A + 1, 2)
+        let index = scan ? scan_addr : offset
         port word = read_now(cells, index)
-        let zero = slice(data, 7, 0) & 0
-        let b0 = bit_at(mask, 0) ? 255 : zero
-        let b1 = bit_at(mask, 1) ? 255 : zero
-        let b2 = bit_at(mask, 2) ? 255 : zero
-        let b3 = bit_at(mask, 3) ? 255 : zero
-        write cells(slice(addr, 9, 2), data, store, cat(cat(b3, b2), cat(b1, b0)))
+        for lane in 4 {
+            let bytes[lane] = repeat(bit_at(mask, lane), 8)
+        }
+        write cells(offset, data, store, pack(array_collect(ByteMasks, bytes)))
 
         next prefer_dma = issue ? !owner : prefer_dma
         next cpu_prefer_w = serve_c ? !writing : cpu_prefer_w

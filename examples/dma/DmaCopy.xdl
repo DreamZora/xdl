@@ -12,6 +12,8 @@ module DmaCopy(
     out arsize: uint[3], out arburst: uint[2], in arready: bit,
     in rvalid: bit, in rid: bit, in rdata: uint[32], in rresp: uint[2], in rlast: bit, out rready: bit
 ) {
+    array Burst[4]: uint[32]
+
     sync rising(clk) reset high(rst) {
         reg offer: bit = 0
         reg reading: bit = 0
@@ -28,10 +30,7 @@ module DmaCopy(
         reg last: uint[2] = 0
         reg tail: uint[4] = 0
         reg beat: uint[2] = 0
-        reg word0: uint[32] = 0
-        reg word1: uint[32] = 0
-        reg word2: uint[32] = 0
-        reg word3: uint[32] = 0
+        reg words: Burst = Burst.zero
 
         // Plan the next block on the preceding B edge. Pins are driven
         // exclusively from registered state, including LEN and the tail mask.
@@ -56,8 +55,8 @@ module DmaCopy(
         let data_left = send_data & !(take_w & at_end)
         let addr_left = send_addr & !awready
         let sent = (send_addr | send_data) & !addr_left & !data_left
-        let payload = beat == 0 ? word0 : beat == 1 ? word1 : beat == 2 ? word2 : word3
-        let encoded = cat(slice(source, 5, 0) & 0, last)
+        let upper: uint[6] = 0
+        let encoded = cat(upper, last)
 
         next source = begin_chunk ? next_src : source
         next target = begin_chunk ? next_dst : target
@@ -68,10 +67,7 @@ module DmaCopy(
         next offer = begin_chunk | (offer & !arready)
         next reading = (offer & arready) | (reading & !finish_r)
         next poisoned = !begin_chunk & (poisoned | (take_r & bad_read))
-        next word0 = (take_r & (beat == 0)) ? rdata : word0
-        next word1 = (take_r & (beat == 1)) ? rdata : word1
-        next word2 = (take_r & (beat == 2)) ? rdata : word2
-        next word3 = (take_r & (beat == 3)) ? rdata : word3
+        next words = take_r ? array_set(words, beat, rdata) : words
         next beat = (take_r | take_w) ? (at_end ? 0 : beat +% 1) : beat
         next send_addr = publish | addr_left
         next send_data = publish | data_left
@@ -97,7 +93,7 @@ module DmaCopy(
         drive awsize = send_addr ? 2 : 0
         drive awburst = send_addr ? 1 : 0
         drive wvalid = send_data
-        drive wdata = send_data ? payload : 0
+        drive wdata = send_data ? words[beat] : 0
         drive wstrb = send_data ? (at_end ? tail : 15) : 0
         drive wlast = send_data & at_end
         drive bready = waiting

@@ -3,23 +3,32 @@ module DmaPlan(
     in src: uint[32], in dst: uint[32], in length: uint[32],
     out legal: bit, out count: uint[32], out beats_m1: uint[2], out mask: uint[4]
 ) {
+    const BASE = 2_147_500_032  // 0x80004000
+    const PAGE_BYTES = 4096
+    const WINDOW_BYTES = 4 * PAGE_BYTES
+    const WINDOW = BASE / WINDOW_BYTES
+    const LIMIT = BASE + WINDOW_BYTES
+    const BURST_BYTES = 4 * 4
+
+    fn page_room(addr: uint[32]) -> uint[32] {
+        return PAGE_BYTES -% (addr & (PAGE_BYTES - 1))
+    }
+
     // Establish the address prefixes and length bound before using either end.
     // The accepted operands cannot overflow 32 bits.
-    const WINDOW = 131073
-    const LIMIT = 2147516416
     let words = (slice(src, 1, 0) == 0) & (slice(dst, 1, 0) == 0)
     let in_window = (slice(src, 31, 14) == WINDOW) & (slice(dst, 31, 14) == WINDOW)
     let source_end = src +% length
     let dest_end = dst +% length
     let separate = (source_end <= dst) | (dest_end <= src)
-    let source_room = 4096 -% (src & 4095)
-    let dest_room = 4096 -% (dst & 4095)
+    let source_room = page_room(src)
+    let dest_room = page_room(dst)
     let room = source_room < dest_room ? source_room : dest_room
     let chunk = length < room ? length : room
-    let amount = chunk > 16 ? 16 : chunk
+    let amount = chunk > BURST_BYTES ? BURST_BYTES : chunk
     let last = amount -% 1
     let tail = slice(last, 1, 0)
-    drive legal = words & in_window & (length != 0) & (length <= 4096)
+    drive legal = words & in_window & (length != 0) & (length <= PAGE_BYTES)
                 & (source_end <= LIMIT) & (dest_end <= LIMIT) & separate
 
     drive count = amount

@@ -10,10 +10,14 @@ module DmaControl(
     in busy: bit, in done: bit, in error: bit
 ) {
     const SOURCE = 8192
-    const DEST = 8196
-    const LENGTH = 8200
-    const COMMAND = 8204
+    const DEST = SOURCE + 4
+    const LENGTH = SOURCE + 8
+    const COMMAND = SOURCE + 12
     const SLVERR = 2
+
+    fn is_config(address: uint[32]) -> bit {
+        return (address == SOURCE) | (address == DEST) | (address == LENGTH)
+    }
 
     sync rising(clk) reset high(rst) {
         reg have_aw: bit = 0
@@ -42,7 +46,7 @@ module DmaControl(
         let addr = have_aw ? saved_addr : awaddr
         let word = have_w ? saved_word : wdata
         let full = have_w ? saved_full : (wstrb == 15)
-        let configure = (addr == SOURCE) | (addr == DEST) | (addr == LENGTH)
+        let configure = is_config(addr)
         let begin_copy = (addr == COMMAND) & (word == 1) & !done & !error
         let clear = (addr == COMMAND) & (word == 2)
         let allowed = full & !busy & (configure | begin_copy | clear)
@@ -50,8 +54,9 @@ module DmaControl(
 
         // A concurrent read sees the old configuration and the current status.
         let take_ar = !pending_r & arvalid
-        let readable = (araddr == SOURCE) | (araddr == DEST) | (araddr == LENGTH) | (araddr == COMMAND)
-        let status = cat(slice(source, 28, 0) & 0, cat(error, cat(done, busy)))
+        let readable = is_config(araddr) | (araddr == COMMAND)
+        let reserved: uint[29] = 0
+        let status = cat(reserved, cat(error, cat(done, busy)))
         let value = (araddr == SOURCE) ? source : (araddr == DEST) ? destination :
                     (araddr == LENGTH) ? count : (araddr == COMMAND) ? status : 0
 
