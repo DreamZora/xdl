@@ -1,0 +1,7 @@
+{"inputs":{"insn":2147483831},"expect":{"kind":1,"rd":1,"rs1":0,"rs2":0}}
+{"inputs":{"insn":4291821843},"expect":{"kind":19,"rd":2,"rs1":0,"rs2":29}}
+{"inputs":{"insn":1074876819},"expect":{"kind":27,"rd":3,"rs1":2,"rs2":1}}
+{"inputs":{"insn":70287779},"expect":{"kind":16,"rd":3,"rs1":1,"rs2":3}}
+{"inputs":{"insn":70287875},"expect":{"kind":11,"rd":4,"rs1":1,"rs2":3}}
+{"inputs":{"insn":33554483},"expect":{"kind":0,"rd":0,"rs1":0,"rs2":0}}
+{"inputs":{"insn":1048691},"expect":{"kind":40,"rd":0,"rs1":0,"rs2":1}}

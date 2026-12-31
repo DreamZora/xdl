@@ -1,0 +1,7 @@
+{"inputs":{"insn":2147483831},"expect":{"imm":2147483648}}
+{"inputs":{"insn":4291821843},"expect":{"imm":4294967293}}
+{"inputs":{"insn":1074876819},"expect":{"imm":1025}}
+{"inputs":{"insn":70287779},"expect":{"imm":67}}
+{"inputs":{"insn":70287875},"expect":{"imm":67}}
+{"inputs":{"insn":4261616867},"expect":{"imm":4294967288}}
+{"inputs":{"insn":8389615},"expect":{"imm":8}}

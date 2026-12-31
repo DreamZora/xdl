@@ -1,0 +1,6 @@
+{"inputs":{"offset":0,"size":2,"unsigned_load":0,"word":2155971203,"store_data":2461390075},"expect":{"aligned":1,"load":2155971203,"byte_en":15,"wdata":2461390075}}
+{"inputs":{"offset":1,"size":1,"unsigned_load":0,"word":2155971203,"store_data":2461390075},"expect":{"aligned":0,"load":0,"byte_en":0,"wdata":0}}
+{"inputs":{"offset":2,"size":1,"unsigned_load":0,"word":2155971203,"store_data":2461390075},"expect":{"aligned":1,"load":4294934657,"byte_en":12,"wdata":3573219328}}
+{"inputs":{"offset":2,"size":3,"unsigned_load":1,"word":2155971203,"store_data":2461390075},"expect":{"aligned":0,"load":0,"byte_en":0,"wdata":0}}
+{"inputs":{"offset":3,"size":0,"unsigned_load":0,"word":2155971203,"store_data":2461390075},"expect":{"aligned":1,"load":4294967168,"byte_en":8,"wdata":4211081216}}
+{"inputs":{"offset":3,"size":0,"unsigned_load":1,"word":2155971203,"store_data":2461390075},"expect":{"aligned":1,"load":128,"byte_en":8,"wdata":4211081216}}
