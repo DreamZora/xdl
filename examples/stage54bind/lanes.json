@@ -1,0 +1,12 @@
+{
+  "top": "Bank",
+  "checks": {
+    "Bank.left.enable": ["input", 1, ["origin", "en_l"]],
+    "Bank.left.data": ["input", 1, ["origin", "d_l"]],
+    "Bank.right.enable": ["input", 1, ["origin", "en_r"]],
+    "Bank.right.data": ["input", 1, ["origin", "d_r"]],
+    "Bank.q_l": ["drive", 1, ["origin", "left.q"]],
+    "Bank.q_r": ["drive", 1, ["origin", "right.q"]],
+    "Bank.choose.flags": ["input", 2, ["origin", ["cat", "left.q", "right.q"]]]
+  }
+}

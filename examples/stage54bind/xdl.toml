@@ -1,0 +1,5 @@
+version = 1
+top = "Bank"
+source = "Bank.xdl"
+extensions = ["local"]
+tests = { enables = "short.jsonl" }

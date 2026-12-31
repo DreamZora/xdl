@@ -1,0 +1,8 @@
+{"inputs":{"flags":1,"index":0},"expect":{"active":1}}
+{"inputs":{"flags":2,"index":1},"expect":{"active":1}}
+{"inputs":{"flags":4,"index":2},"expect":{"active":1}}
+{"inputs":{"flags":8,"index":3},"expect":{"active":1}}
+{"inputs":{"flags":14,"index":0},"expect":{"active":0}}
+{"inputs":{"flags":13,"index":1},"expect":{"active":0}}
+{"inputs":{"flags":11,"index":2},"expect":{"active":0}}
+{"inputs":{"flags":7,"index":3},"expect":{"active":0}}
