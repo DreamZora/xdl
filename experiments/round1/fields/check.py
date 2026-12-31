@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ...baselines import fixed, runner
+from ...example_history import ROOT
 from ...interrupts import controller
 from ...mcu import replay
 from ...stage5.runner import edit
@@ -13,7 +14,7 @@ from .cases import CSR
 def prepare(work, trial):
     unit = trial.unit
     if unit is fixed:
-        sources = tuple(runner.ROOT / p for p in fixed.SOURCES)
+        sources = tuple(ROOT / p for p in fixed.SOURCES)
         for path in sources:
             (work / path.name).write_bytes(path.read_bytes())
     else:

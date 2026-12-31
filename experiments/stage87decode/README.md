@@ -11,7 +11,7 @@
 
 ## 从仓库根复核
 
-离线需要 Python 3.14、仓库中的两个公开电路与本目录数据。复算重建激励及正确回复，检查样本、输入摘要和首差，不重跑程序。
+离线需要 Python 3.14、含 `612db20c` 的本地 Git 历史与本目录数据。[历史输入](../example_history.py)提供当时的两份电路。复算重建激励及正确回复，检查样本、输入摘要和首差，不重跑程序。
 
 ```sh
 python3 -m experiments.stage87decode.report experiments/stage87decode/samples.json.gz \

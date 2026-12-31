@@ -1,8 +1,7 @@
 """F07 experiment. Emit ordinary XDL from explicit, equal-width signed views."""
 from dataclasses import dataclass
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from ...example_history import ROOT
 
 
 def dimension(value, lo, hi, label):

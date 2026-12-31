@@ -1,11 +1,10 @@
 """Independent goldens are the unmodified handwritten files and old generator."""
-from pathlib import Path
-
+from ...example_history import ROOT
 from ...irq_scale import generate
 from .expand import mesh, taps, groups, cells
 
 
-EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
+EXAMPLES = ROOT / "examples"
 COEFF = (111, -101, 89, -77, 65)
 
 

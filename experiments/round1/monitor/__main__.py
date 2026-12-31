@@ -9,6 +9,7 @@ from time import perf_counter_ns
 from types import SimpleNamespace
 
 from ...baselines.runner import project
+from ...example_history import ROOT
 from ...stage5.runner import edit
 from ...stage6a.oracle import _check, _unique_object, vectors_text
 from ...stage7a.runner import invoke, success
@@ -59,7 +60,7 @@ def run(name, spec, binary, engine, rounds):
     rows, _ = spec.suite()
     with TemporaryDirectory() as folder:
         work = Path(folder)
-        command = project(work, binary, spec)
+        command = project(work, binary, spec, source_root=ROOT)
         observed = replay(work, command, rows, engine)
         counts = monitor(name, observed, rows)
         # Keep the independent full-pin check. Inactive payloads may be unobserved.

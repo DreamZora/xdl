@@ -6,12 +6,14 @@
 
 [Signed](./__init__.py) 为已有位串指定补码解释，输入位型保持原样。比较要求同宽且同属补码视图。扩展必须给出更大的目标宽度。右移明确使用移量的低几位，所有可用移量必须严格小于数据宽度。是否用符号位填充可以由单独的使能选择。以下 35 条语句按行、缩进与换行符逐字节检查，其他源码不动，沿用原工程的功能证据。
 
+下表标出[历史输入](../../example_history.py)的起始行，可用 `git show 612db20c:examples/rv32/Alu32.xdl` 查阅原文。
+
 | 原工程 | 重建的声明 | 不负责的决定 |
 | --- | ---: | --- |
-| [Alu32](../../../examples/rv32/Alu32.xdl#L4) | 11 | 操作码选算术还是逻辑右移，仅用移量低 5 位由调用方指定 |
-| [CordicShift](../../../examples/dsp/CordicShift.xdl#L3) | 8 | 22 位右移使用 4 位移量，迭代次数留在父模块 |
-| [Mul8](../../../examples/mac/Mul8.xdl#L3)、[Pe](../../../examples/tiny_tpu/Pe.xdl#L17) | 2 + 2 | 8 扩到 16、16 扩到 32。乘法结构与部分和回绕留在工程 |
-| [Fir5](../../../examples/dsp/Fir5.xdl#L22)、[FixedPipe](../../../examples/dsp/FixedPipe.xdl#L24) | 10 + 2 | 每项各增 3 位或 1 位。调用方保证求和不会越界 |
+| `rv32/Alu32.xdl:4` | 11 | 操作码选算术还是逻辑右移，仅用移量低 5 位由调用方指定 |
+| `dsp/CordicShift.xdl:3` | 8 | 22 位右移使用 4 位移量，迭代次数留在父模块 |
+| `mac/Mul8.xdl:3`、`tiny_tpu/Pe.xdl:17` | 2 + 2 | 8 扩到 16、16 扩到 32。乘法结构与部分和回绕留在工程 |
+| `dsp/Fir5.xdl:22`、`dsp/FixedPipe.xdl:24` | 10 + 2 | 每项各增 3 位或 1 位。调用方保证求和不会越界 |
 
 例如 `Signed("mul.product", 16).extend(17, "product_ext")` 生成一个拼接。混用裸位串比较、隐式截断和过大的移量位数会拒绝。负值改用零扩展和逻辑右移仍是合法硬件，需由独立预期检查。[PE 反例](../../../docs/stage-n1b2.md#六个硬件反例)在事件 6 将 −1 变为 65,535，[CORDIC](../../../docs/measurements/cordic.json) 第 7 拍的横坐标从 1,047,779 变为 785,635。
 
@@ -34,7 +36,7 @@
 
 ## 复测和判断
 
-在仓库根运行。单测与生成成本只用 Python 3.10+ 标准库，十路径另需两种构建、Yosys 和 Icarus。硬件命令要求基线报告与冻结版本相符，复现实测用 Yosys 0.52、Icarus 12.0。省略 `--orc` 只检查九条路径。
+在仓库根运行。单测与生成成本需要 Python 3.10+ 和含 `612db20c` 的本地 Git 历史，十路径另需两种构建、Yosys 和 Icarus。硬件命令要求基线报告与冻结版本相符，复现实测用 Yosys 0.52、Icarus 12.0。省略 `--orc` 只检查九条路径。
 
 ```sh
 python3 -m unittest discover -s experiments/round1/signed -t .

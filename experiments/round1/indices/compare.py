@@ -1,12 +1,11 @@
 """Recreate selected existing XDL blocks without parsing the baseline to derive coordinates."""
-from pathlib import Path
-
+from ...example_history import ROOT
 from ...interrupts import controller
 from ...irq_scale import generate
 from ...rv32.parts import registers
 from .layout import Index, View, pack
 
-EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
+EXAMPLES = ROOT / "examples"
 
 
 def locate(name, source, fragment):

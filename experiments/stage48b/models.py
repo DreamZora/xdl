@@ -5,6 +5,7 @@ from shutil import copyfile
 from types import SimpleNamespace
 
 from ..baselines import cordic, runner
+from ..example_history import ROOT
 from ..rv32.core import oracle as core
 from ..rv32.isa.__main__ import programs
 from ..rv32.isa.cases import stops
@@ -64,7 +65,7 @@ def replacement(key, variant, name):
 
 def prepare(work, compiler, key, variant, faulty=False):
     work.mkdir()
-    command = runner.project(work, compiler, SPEC[key])
+    command = runner.project(work, compiler, SPEC[key], source_root=ROOT)
     if variant != "explicit":
         for name in LEAVES[key]:
             copyfile(replacement(key, variant, name), work / (name + ".xdl"))

@@ -4,7 +4,7 @@
 
 ## 复测
 
-从仓库根运行。单测仅需 Python 3.10+。加 `--quick` 可以跳过硬件输出，省略 `--orc` 可只用默认 XDL 引擎。完整弹性链验证需要 [ORC 构建](../../../docs/stage-7d3.md)、Icarus 和 Yosys。
+从仓库根运行。单测需要 Python 3.10+ 和含 `612db20c` 的本地 Git 历史。加 `--quick` 可以跳过硬件输出，省略 `--orc` 可只用默认 XDL 引擎。完整弹性链验证需要 [ORC 构建](../../../docs/stage-7d3.md)、Icarus 和 Yosys。
 
 ```sh
 python3 -m unittest discover -s experiments/round1/generate -t .
@@ -15,7 +15,7 @@ python3 -m experiments.round1.generate --compiler target/release/xdl --orc "$orc
 
 ## 等价范围与成本
 
-[展开器](expand.py)只接受有界整数维度，输出按下标命名的常规 XDL。每个展开键唯一，允许一次生成多行。已有[手写阵列](../../../examples/tiny_tpu/Array4.xdl)、[手写滤波器](../../../examples/dsp/Fir5.xdl)和[集中器生成器](../../irq_scale/generate.py)分别提供对照。[拼接检查](cases.py)保留未替换的端口、状态、控制和输出逻辑，将替换后的整个文件与原文件逐字节对照。块中的空行、注释也纳入比较。
+[展开器](expand.py)只接受有界整数维度，输出按下标命名的常规 XDL。每个展开键唯一，允许一次生成多行。对照来自[历史输入](../../example_history.py)中的手写阵列 `tiny_tpu/Array4.xdl`、滤波器 `dsp/Fir5.xdl` 和[集中器生成器](../../irq_scale/generate.py)。[拼接检查](cases.py)保留未替换的端口、状态、控制和输出逻辑，将替换后的整个文件与原文件逐字节对照。块中的空行、注释也纳入比较。
 
 | 片段 | 对照行 | 新写生成规则行数 | 展开行数 | P50 / P95 微秒 |
 | --- | --- | ---: | ---: | ---: |

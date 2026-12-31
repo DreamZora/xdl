@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 import json
 
 from xdl_tools.editor.syntax import TOKEN
+from ..example_history import ROOT
 from ..stage8a.tracking import FORMATS
-from ..syntax.verify_rtl import ROOT
 from .baseline import EXPRESSIONS
 from .models import FAULTS, HERE, LEAVES, SPEC, digest, prepare, replacement
 

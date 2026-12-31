@@ -2,11 +2,11 @@
 from hashlib import sha256
 from pathlib import Path
 
+from ..example_history import ROOT
 from ..stage72 import require
 from ..stage74 import encoded
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 STATIC = "d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168"
 LLVM = "7524e2f6fa36f87538aa34ccce0aa5fa418dfff8ecd93f3c1d802d05d2bf9e7b"
 SOURCES = {

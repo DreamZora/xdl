@@ -16,14 +16,15 @@ from ...stage5.runner import edit
 
 def experiment(binaries):
     rows, _ = fixed.suite()
-    baseline = json.loads((ROOT / "docs/measurements/fixed.json").read_text())
+    repo = Path(__file__).resolve().parents[3]
+    baseline = json.loads((repo / "docs/measurements/fixed.json").read_text())
     report = dict(signed=check(fragments()), quantize=check(fir_fragments()),
                   samples=len(rows), paths=len(binaries)+8,
                   tools=[version("iverilog", "-V"), version("yosys", "-V")],
                   engines={k: digest(p) for k, p in binaries.items()})
     with TemporaryDirectory() as tmp:
         top = Path(tmp) / "FixedPipe.xdl"
-        spec = SimpleNamespace(SOURCES=(top, fixed.SOURCES[1]), INPUTS=fixed.INPUTS,
+        spec = SimpleNamespace(SOURCES=(top, ROOT / fixed.SOURCES[1]), INPUTS=fixed.INPUTS,
                                OUTPUTS=fixed.OUTPUTS, GRAPH=fixed.GRAPH)
         case = interface(spec, rows)
         failures = {
