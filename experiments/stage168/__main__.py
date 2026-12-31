@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage78lang.replay import require
+from experiments.stage92.mask.clients import edit
 from experiments.stage96.runner import EMIT, session
 from experiments.stage107.__main__ import expected, write_rows
 from experiments.stage140math.__main__ import hardware
@@ -28,7 +29,7 @@ FAULTS = {
 
 
 def faults(work, compiler, top, req, good, pins, synthesize):
-    path = work / "lib/trial/group_arbiter.xdl"
+    path = work / "lib/std/stream/group_arbiter.xdl"
     source = path.read_text()
     result = {}
     for label, (old, new, count, witness) in FAULTS.items():
@@ -49,9 +50,9 @@ def faults(work, compiler, top, req, good, pins, synthesize):
     return result
 
 
-def isolated(run, top, root, n, w, rows, engine):
+def isolated(run, top, n, w, rows, engine):
     name = top + ".xdl"
-    cmd = [name, "--library-root", root, "-P", f"N={n}", "-P", f"W={w}"]
+    cmd = [name, "--library-root", "lib", "-P", f"N={n}", "-P", f"W={w}"]
     answer = run(*cmd, "--engine", engine, "--sim", "vectors.jsonl")
     want = expected(rows)
     want[-1]["engine"] = engine
@@ -67,7 +68,7 @@ def check_state(art, top, variant, n, w):
     require(registers == arb_bits[variant] + (w if top == "frame" else 4*w), (variant, registers))
     if variant == "group":
         leaf, = (name for name in defs if name != top)
-        require(leaf.startswith("trial$packet$$group_arbiter$"), leaf)
+        require(leaf.startswith("std$stream$$group_arbiter$"), leaf)
         payload = defs[leaf]["type_parameters"]["T"]
         if top == "frame":
             require(payload["type"] == f"uint[{w}]", payload)
@@ -91,10 +92,13 @@ def check_ports(work, run, top):
 
 
 def exercise(work, compiler, jit, synthesize, top, variant):
-    root = "std" if variant == "item" else "lib"
     origin = HERE if variant == "group" else HERE / variant
     name = f"{top}.xdl"
-    copyfile(origin / name, work / name)
+    if variant == "group":
+        text = edit((origin / name).read_text(), "import trial.packet", "import std.stream as packet")
+        (work / name).write_text(text)
+    else:
+        copyfile(origin / name, work / name)
     run = isolated_run(work, compiler, runtime=RUNTIME)
     orc = isolated_run(work, jit, runtime=()) if jit else None
     if variant == "group":
@@ -113,13 +117,13 @@ def exercise(work, compiler, jit, synthesize, top, variant):
                 short = list(map(json.loads, (HERE / "short.jsonl").read_text().splitlines()))
                 require(short == rows[:10], "stale sample")
             write_rows(work, rows, "vectors.jsonl")
-            isolated(run, top, root, n, w, rows, "interpreter")
+            isolated(run, top, n, w, rows, "interpreter")
             if orc:
-                isolated(orc, top, root, n, w, rows, "orc")
+                isolated(orc, top, n, w, rows, "orc")
             vector = f"{n}-{w}-{kind}.jsonl"
             write_rows(work, rows, vector)
             req = dict(version=1, params=dict(N=n, W=w), emit=EMIT, top=name,
-                       library_roots=[root], sim=vector)
+                       library_roots=["lib"], sim=vector)
             good, = session(work, compiler, [req])
             require(good["ok"] and good["trace"] == expected(rows), (top, req, good.get("diagnostic")))
             art = good["artifacts"]
@@ -158,8 +162,7 @@ def main():
                   hardware=not args.simulation_only)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        copytree(HERE / "lib", work / "lib")
-        copytree(args.stdlib, work / "std")
+        copytree(args.stdlib, work / "lib")
         for top in TOPS:
             report[top] = {kind: exercise(work, compiler, jit, report["hardware"], top, kind)
                            for kind in ("plain", "item", "group")}

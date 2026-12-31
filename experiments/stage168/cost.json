@@ -1,0 +1,661 @@
+{
+  "frame_2": {
+    "hand": {
+      "bare": {
+        "SB_CARRY": 3,
+        "SB_DFFESR": 7,
+        "SB_LUT4": 27
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 51,
+        "depth": 14,
+        "flops": 7
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 32,
+          "ns": 6.836
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 32,
+          "ns": 6.521
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 32,
+          "ns": 6.836
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "new": {
+      "bare": {
+        "SB_CARRY": 3,
+        "SB_DFFESR": 6,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 27
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 49,
+        "depth": 13,
+        "flops": 7
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.716
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.691
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.698
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "old": {
+      "bare": {
+        "SB_CARRY": 3,
+        "SB_DFFESR": 7,
+        "SB_LUT4": 30
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 57,
+        "depth": 15,
+        "flops": 7
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 33,
+          "ns": 5.88
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 33,
+          "ns": 5.996
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 33,
+          "ns": 5.996
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "standard": {
+      "bare": {
+        "SB_CARRY": 3,
+        "SB_DFFESR": 6,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 27
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 49,
+        "depth": 13,
+        "flops": 7
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.716
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.691
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 1,
+          "lc": 30,
+          "ns": 5.698
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    }
+  },
+  "frame_5": {
+    "hand": {
+      "bare": {
+        "SB_CARRY": 12,
+        "SB_DFFESR": 17,
+        "SB_LUT4": 95
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 169,
+        "depth": 23,
+        "flops": 17
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 106,
+          "ns": 12.859
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 106,
+          "ns": 13.237
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 106,
+          "ns": 13.769
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "new": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 13,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 93
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 214,
+        "depth": 23,
+        "flops": 14
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 10.465
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 10.301
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 9.562
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "old": {
+      "bare": {
+        "SB_CARRY": 13,
+        "SB_DFFESR": 14,
+        "SB_LUT4": 116
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 179,
+        "depth": 24,
+        "flops": 14
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 123,
+          "ns": 14.56
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 123,
+          "ns": 12.705
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 123,
+          "ns": 13.608
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "prefix_only": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 13,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 109
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 182,
+        "depth": 24,
+        "flops": 14
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 112,
+          "ns": 11.179
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 112,
+          "ns": 10.78
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 112,
+          "ns": 11.011
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "standard": {
+      "bare": {
+        "SB_CARRY": 7,
+        "SB_DFFESR": 13,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 93
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 214,
+        "depth": 23,
+        "flops": 14
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 10.465
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 10.301
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 1,
+          "lc": 96,
+          "ns": 9.562
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    }
+  },
+  "writeback_2": {
+    "hand": {
+      "bare": {
+        "SB_DFFESR": 19,
+        "SB_LUT4": 26
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 47,
+        "depth": 11,
+        "flops": 19
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 47,
+          "ns": 7.151
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 47,
+          "ns": 6.899
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 47,
+          "ns": 6.682
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "new": {
+      "bare": {
+        "SB_DFFESR": 18,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 21
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 45,
+        "depth": 10,
+        "flops": 19
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 7.081
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 6.71
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 6.859
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "old": {
+      "bare": {
+        "SB_DFFESR": 19,
+        "SB_LUT4": 25
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 53,
+        "depth": 12,
+        "flops": 19
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 43,
+          "ns": 7.529
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 43,
+          "ns": 7.704
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 43,
+          "ns": 7.844
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    },
+    "standard": {
+      "bare": {
+        "SB_DFFESR": 18,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 21
+      },
+      "cycles": 201,
+      "generic": {
+        "combinational": 45,
+        "depth": 10,
+        "flops": 19
+      },
+      "loader_bits": 0,
+      "routes": {
+        "1": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 7.081
+        },
+        "7": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 6.71
+        },
+        "41": {
+          "decoded": 401,
+          "gb": 2,
+          "lc": 39,
+          "ns": 6.859
+        }
+      },
+      "samples": 401,
+      "saturated": 32
+    }
+  },
+  "writeback_5": {
+    "hand": {
+      "bare": {
+        "SB_CARRY": 5,
+        "SB_DFFESR": 41,
+        "SB_LUT4": 88
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 137,
+        "depth": 16,
+        "flops": 41
+      },
+      "loader_bits": 61,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 225,
+          "ns": 10.931
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 225,
+          "ns": 11.12
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 225,
+          "ns": 10.721
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "new": {
+      "bare": {
+        "SB_DFFESR": 37,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 79
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 190,
+        "depth": 16,
+        "flops": 38
+      },
+      "loader_bits": 61,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 8.67
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 8.957
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 9.174
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "old": {
+      "bare": {
+        "SB_CARRY": 6,
+        "SB_DFFESR": 38,
+        "SB_LUT4": 108
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 147,
+        "depth": 17,
+        "flops": 38
+      },
+      "loader_bits": 61,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 267,
+          "ns": 11.018
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 267,
+          "ns": 11.435
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 267,
+          "ns": 11.281
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "prefix_only": {
+      "bare": {
+        "SB_DFFESR": 37,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 100
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 150,
+        "depth": 17,
+        "flops": 38
+      },
+      "loader_bits": 61,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 238,
+          "ns": 9.728
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 238,
+          "ns": 8.824
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 238,
+          "ns": 8.663
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    },
+    "standard": {
+      "bare": {
+        "SB_DFFESR": 37,
+        "SB_DFFESS": 1,
+        "SB_LUT4": 79
+      },
+      "cycles": 211,
+      "generic": {
+        "combinational": 190,
+        "depth": 16,
+        "flops": 38
+      },
+      "loader_bits": 61,
+      "routes": {
+        "1": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 8.67
+        },
+        "7": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 8.957
+        },
+        "41": {
+          "decoded": 421,
+          "gb": 5,
+          "lc": 210,
+          "ns": 9.174
+        }
+      },
+      "samples": 421,
+      "saturated": 32
+    }
+  }
+}

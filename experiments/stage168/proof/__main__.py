@@ -96,11 +96,15 @@ def witness(output):
 def prove(work, compiler, root, top, n, w, fmt, *, mutant=False):
     copyfile(HERE / "check.sv", work / "check.sv")
     candidate = STAGE / f"{top}.xdl"
+    source = candidate.read_text()
+    if (root / "std/stream.xdl").is_file():
+        require(source.count("import trial.packet") == 1, "changed import")
+        source = source.replace("import trial.packet", "import std.stream as packet")
     if mutant:
-        text = candidate.read_text()
-        require(text.count("last = last") == 1, "changed mutation site")
-        candidate = work / f"{top}.xdl"
-        candidate.write_text(text.replace("last = last", "last = valid"))
+        require(source.count("last = last") == 1, "changed mutation site")
+        source = source.replace("last = last", "last = valid")
+    candidate = work / f"{top}.xdl"
+    candidate.write_text(source)
     options = ("-P", f"N={n}", "-P", f"W={w}", "--emit", fmt)
     run(work, compiler, candidate, "--library-root", root, *options, "-o", f"candidate.{fmt}")
     run(work, compiler, STAGE / "plain" / f"{top}.xdl", *options, "-o", f"plain.{fmt}")

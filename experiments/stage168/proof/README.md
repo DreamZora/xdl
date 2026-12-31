@@ -1,11 +1,11 @@
 # 分组轮询的复位与归纳检查
 
-比较[采样帧](../frame.xdl)和[分段写回](../writeback.xdl)各自的组件版、[手写版](../plain/)与[独立协议模型](check.sv)。在仓库根运行，需 Python 3.10+、Yosys 0.52 和原生 `xdl`。显式传入包含 `trial.packet` 的源码根：
+比较[采样帧](../frame.xdl)和[分段写回](../writeback.xdl)各自的组件版、[手写版](../plain/)与[独立协议模型](check.sv)。在仓库根运行，需 Python 3.10+、Yosys 0.52 和原生 `xdl`。指定正式标准根，执行器只将两个工程临时副本的 `import trial.packet` 换为 `import std.stream as packet`。重放冻结试验时改传 `experiments/stage168/lib`：
 
 ```sh
 out=$(mktemp -d)
 python3 -B -m experiments.stage168.proof target/release/xdl \
-    --library-root experiments/stage168/lib > "$out/result.json"
+    --library-root stdlib > "$out/result.json"
 cmp "$out/result.json" experiments/stage168/proof/results.json
 ```
 
