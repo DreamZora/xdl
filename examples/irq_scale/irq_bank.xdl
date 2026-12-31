@@ -1,0 +1,30 @@
+import std.coding
+
+// Pulses are synchronous. Masking changes eligibility, never event capture.
+module irq_bank[N: pos = 8, const INDEX = $uint_bits(N - 1)](
+    in clk: clock, in rst: bit, in events: uint[N],
+    in configure: bit, in mask: uint[N], in claim: bit,
+    out pending: uint[N], out enabled: uint[N],
+    out irq: bit, out winner: uint[INDEX], out accepted: bit
+) {
+    array Flags[N]: bit
+    sync rising(clk) reset high(rst) {
+        reg enables: uint[N] = 0
+        for i in N {
+            inst line[i] = IrqCell(
+                clk = clk, rst = rst, pulse = bit_at(events, i),
+                take = claim & first.valid & (first.index == i))
+            let flag[i] = line[i].pending
+        }
+
+        let marked = pack(array_collect(Flags, flag))
+        inst first = coding.priority_encoder[W = N](data_in = marked & enables)
+        next enables = configure ? mask : enables
+
+        drive pending = marked
+        drive enabled = enables
+        drive irq = first.valid
+        drive winner = first.index
+        drive accepted = claim & first.valid
+    }
+}

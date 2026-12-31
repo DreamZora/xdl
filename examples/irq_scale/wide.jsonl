@@ -1,0 +1,7 @@
+{"inputs":{"rst":1,"events":0,"configure":0,"mask":0,"claim":0},"expect":{"pending":0,"enabled":0,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":18446744073709551617,"configure":0,"mask":0,"claim":1},"before":{"pending":0,"enabled":0,"irq":0,"winner":0,"accepted":0},"expect":{"pending":18446744073709551617,"enabled":0,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":0,"configure":1,"mask":18446744073709551616,"claim":1},"before":{"pending":18446744073709551617,"enabled":0,"irq":0,"winner":0,"accepted":0},"expect":{"pending":18446744073709551617,"enabled":18446744073709551616,"irq":1,"winner":64,"accepted":1}}
+{"inputs":{"rst":0,"events":0,"configure":1,"mask":1,"claim":1},"before":{"pending":18446744073709551617,"enabled":18446744073709551616,"irq":1,"winner":64,"accepted":1},"expect":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1}}
+{"inputs":{"rst":0,"events":1,"configure":0,"mask":0,"claim":1},"before":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1},"expect":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1}}
+{"inputs":{"rst":0,"events":0,"configure":0,"mask":0,"claim":1},"before":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1},"expect":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":0,"configure":0,"mask":0,"claim":1},"before":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0},"expect":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0}}

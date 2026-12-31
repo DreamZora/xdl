@@ -1,0 +1,10 @@
+{"inputs":{"rst":1,"events":0,"configure":0,"mask":0,"claim":0},"expect":{"pending":0,"enabled":0,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":129,"configure":0,"mask":0,"claim":1},"before":{"pending":0,"enabled":0,"irq":0,"winner":0,"accepted":0},"expect":{"pending":129,"enabled":0,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":0,"configure":1,"mask":128,"claim":1},"before":{"pending":129,"enabled":0,"irq":0,"winner":0,"accepted":0},"expect":{"pending":129,"enabled":128,"irq":1,"winner":7,"accepted":1}}
+{"inputs":{"rst":0,"events":0,"configure":1,"mask":1,"claim":1},"before":{"pending":129,"enabled":128,"irq":1,"winner":7,"accepted":1},"expect":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1}}
+{"inputs":{"rst":0,"events":1,"configure":0,"mask":0,"claim":1},"before":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1},"expect":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1}}
+{"inputs":{"rst":0,"events":0,"configure":0,"mask":0,"claim":1},"before":{"pending":1,"enabled":1,"irq":1,"winner":0,"accepted":1},"expect":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":0,"configure":0,"mask":0,"claim":1},"before":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0},"expect":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0}}
+{"inputs":{"rst":0,"events":12,"configure":1,"mask":12,"claim":0},"before":{"pending":0,"enabled":1,"irq":0,"winner":0,"accepted":0},"expect":{"pending":12,"enabled":12,"irq":1,"winner":2,"accepted":0}}
+{"inputs":{"rst":0,"events":0,"configure":0,"mask":0,"claim":1},"before":{"pending":12,"enabled":12,"irq":1,"winner":2,"accepted":1},"expect":{"pending":8,"enabled":12,"irq":1,"winner":3,"accepted":1}}
+{"inputs":{"rst":1,"events":8,"configure":0,"mask":0,"claim":1},"before":{"pending":8,"enabled":12,"irq":1,"winner":3,"accepted":1},"expect":{"pending":0,"enabled":0,"irq":0,"winner":0,"accepted":0}}
