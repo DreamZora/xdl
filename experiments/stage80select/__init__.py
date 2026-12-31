@@ -3,9 +3,15 @@ from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 
+from ..evidence import read_json
 from ..stage78lang import require, word
 
 HERE = Path(__file__).resolve().parent
+RC2_BUILD = "cf3c7c2da9278502ad82f626c0b89a875c6338e2d95531cfa50233cf3aecf7b2"
+
+
+def rc2_build():
+    return read_json(RC2_BUILD, "experiments/stage83build/rc2/results.json")["builds"][0]
 
 
 def ternary(width):

@@ -3,7 +3,7 @@ import json
 import unittest
 
 from ..stage78lang.replay import digest, fingerprint
-from . import CASES, HERE, Case, compare
+from . import CASES, HERE, Case, compare, rc2_build
 from .faults import SOURCES
 
 
@@ -31,7 +31,7 @@ class Selection(unittest.TestCase):
 
     def test_evidence(self):
         report = json.loads((HERE/"results.json").read_bytes())
-        build = json.loads((HERE.parent/"stage83build/rc2/results.json").read_bytes())["builds"][0]
+        build = rc2_build()
         for key, expected in (("compiler", build["programs"]["static"]), ("orc", build["programs"]["orc"]),
                               ("revision", build["package"]["commit"])):
             self.assertEqual(report["identity"][key], expected)

@@ -1,6 +1,6 @@
 # 80 后续　选择与独热译码的四轮判据
 
-沿用[第 78 阶段的预选范围](../../docs/stage-78lib.md)。对象是 RC2 `4332b874` 解包目录下 `stdlib/std/coding.xdl` 公开的两个普通 XDL 模块。用同一交付目录的静态程序和另行构建的同修订 ORC，按[双构建记录](../stage83build/rc2/results.json)核实身份。试验不变更默认参数或已承诺范围。
+沿用[第 78 阶段的预选范围](../../docs/stage-78lib.md)。对象是 RC2 `4332b874` 解包目录下 `stdlib/std/coding.xdl` 公开的两个普通 XDL 模块。用同一交付目录的静态程序和另行构建的同修订 ORC，按提交 `cf3c7c2d` 的[双构建记录](../stage83build/rc2/results.json)核实身份。试验不变更默认参数或已承诺范围。
 
 ## 第一轮先锁定行为
 
@@ -20,7 +20,7 @@
 
 ## 从仓库根复核
 
-离线重算独立预期并核对归档完整性用 `python3 -m unittest discover -s experiments/stage80select -t .`。重跑需要 Python 3.14、Icarus 12.0、Yosys 0.52、LLVM 21 与 [RC2 的静态包及同版 ORC](../stage83build/README.md)。把三个 EDA 命令 `iverilog`、`vvp`、`yosys` 放在 PATH 中。所有编译、注错和复原在临时目录进行。仅在工具版本相同时作逐字节对照。
+在含原提交的 Git 仓库中，离线重算独立预期并核对归档完整性用 `python3 -m unittest discover -s experiments/stage80select -t .`。重跑需要 Python 3.14、Icarus 12.0、Yosys 0.52、LLVM 21 与 [RC2 的静态包及同版 ORC](../stage83build/README.md)。把三个 EDA 命令 `iverilog`、`vvp`、`yosys` 放在 PATH 中。所有编译、注错和复原在临时目录进行。仅在工具版本相同时作逐字节对照。
 
 ```sh
 set -eu

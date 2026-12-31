@@ -10,6 +10,7 @@ import unittest
 
 from ...stage78lang.replay import fingerprint
 from ...stage80extend import FORMATS
+from ...stage80select import rc2_build
 from .. import BASE, ORIGINAL, prepare_snapshot
 from . import EDGES, HERE, MANIFEST, ORACLE, ROWS, compare, drafts, judge, measure
 from .__main__ import bench, follow_up, validate
@@ -35,8 +36,7 @@ class TestExposure(unittest.TestCase):
         self.assertEqual(set(self.data["runs"]), set(self.sources))
         self.assertEqual(set(self.control["runs"]), {
             "select.rc2", "select.direct", "decode.rc2", "decode.direct"})
-        receipt = HERE.parents[1]/"stage83build/rc2/results.json"
-        builds = json.loads(receipt.read_bytes())["builds"][0]["programs"]
+        builds = rc2_build()["programs"]
         for archive in (self.data, self.control):
             self.assertEqual(archive["tools"]["compiler"], builds["static"])
             self.assertEqual(archive["tools"]["orc"], builds["orc"])

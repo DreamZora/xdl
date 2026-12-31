@@ -8,14 +8,14 @@ from tempfile import TemporaryDirectory
 from ..stage13.hardware import logic
 from ..stage78lang.replay import bench, call, digest, fingerprint, interpreter, require
 from ..stage80extend import FORMATS
-from . import CASES, HERE, Case, compare, unpack
+from . import CASES, HERE, Case, compare, rc2_build, unpack
 from .faults import SOURCES, mutate, negatives
 from .guard import replace_valid
 from .checked import roots, source as read_source, verify_units
 
 
 def identify(compiler, orc):
-    receipt = json.loads((HERE.parent/"stage83build/rc2/results.json").read_bytes())["builds"][0]
+    receipt = rc2_build()
     kit = compiler.parent
     require(digest(compiler) == receipt["programs"]["static"] and digest(orc) == receipt["programs"]["orc"]
             and digest(kit/"release.json") == receipt["release"], "wrong RC2 binaries or kit")
