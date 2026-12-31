@@ -1,4 +1,7 @@
 //! Native declaration counts are independent of any external synthesis.
+#[path = "fixtures/mac.rs"]
+mod mac;
+
 use serde_json::{json, Value};
 use std::process::Command;
 
@@ -22,15 +25,20 @@ fn charge_each_mac_instance_but_share_the_definition() {
     let report = resources(&[
         "examples/mac/Mac2.xdl",
         "--lib",
-        "examples/mac/Mac1.xdl",
+        mac::STAGE,
         "--lib",
-        "examples/mac/Mul8.xdl",
+        mac::PRODUCT,
     ]);
+    let product = if cfg!(feature = "full-product") {
+        "Mul8"
+    } else {
+        "Mul8$W$8"
+    };
     assert_eq!(
         report["paths"],
         json!({
             "Mac2":"Mac2", "Mac2.first":"Mac1", "Mac2.second":"Mac1",
-            "Mac2.first.mul":"Mul8", "Mac2.second.mul":"Mul8"
+            "Mac2.first.mul":product, "Mac2.second.mul":product
         })
     );
     let defs = &report["definitions"];

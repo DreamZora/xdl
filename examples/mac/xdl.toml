@@ -1,0 +1,5 @@
+version = 1
+top = "Mac2"
+source = "Mac2.xdl"
+libs = ["Mac1.xdl", "Mul8.xdl"]
+tests = { pipeline = "short.jsonl" }

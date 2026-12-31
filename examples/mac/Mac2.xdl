@@ -1,4 +1,4 @@
-// Two stages in one synchronous domain. Observe both sides of the handoff.
+// Each stage samples the previous activation and partial sum on the same edge.
 module Mac2(
     in clk: clock, in rst: bit, in load0: bit, in load1: bit,
     in w0: uint[8], in w1: uint[8], in act: uint[8], in psum: uint[32],

@@ -1,4 +1,7 @@
 //! In-memory edits of the 7d workloads must invalidate exactly the affected plans.
+#[path = "fixtures/mac.rs"]
+mod mac;
+
 use std::{collections::BTreeMap, fs, ptr};
 use xdl::{
     project::{Build, Project},
@@ -131,8 +134,13 @@ fn round_robin_grant_reset_changes_first_winner() {
 
 #[test]
 fn alu_operator_edit_changes_combinational_result() {
+    let alu = if cfg!(feature = "word-ops") {
+        "examples/rv32/Alu32.xdl"
+    } else {
+        "tests/fixtures/Alu32.xdl"
+    };
     let (old, new) = replay_edit(
-        &["examples/rv32/Alu32.xdl"],
+        &[alu],
         ("a +% b", "a -% b"),
         &["Alu32"],
         ["a", "b", "op"],
@@ -145,22 +153,26 @@ fn alu_operator_edit_changes_combinational_result() {
 #[test]
 fn mac_product_edit_reaches_both_pipeline_stages() {
     let (old, new) = replay_edit(
-        &[
-            "examples/mac/Mac2.xdl",
-            "examples/mac/Mac1.xdl",
-            "examples/mac/Mul8.xdl",
-        ],
-        ("? x0 : 0", "? x1 : 0"),
+        &["examples/mac/Mac2.xdl", mac::STAGE, mac::PRODUCT],
+        if cfg!(feature = "full-product") {
+            ("smul(a, b)", "smul(a, b +% (b & 1))")
+        } else {
+            ("? x0 : 0", "? x1 : 0")
+        },
         &["Mac2", "Mac1", "Mul8"],
         ["rst", "load0", "load1", "w0", "w1", "act", "psum"],
         &[
             [1, 0, 0, 0, 0, 0, 0],
             [0, 1, 1, 1, 3, 0, 0],
             [0, 0, 0, 0, 0, 5, 7],
+            [0, 0, 0, 0, 0, 255, 0],
             [0; 7],
         ],
     );
     // The edit doubles the partial product for bit zero of each weight.
     assert_eq!(old[3].after["sum1"], (7u32 + 5 + 15).into());
     assert_eq!(new[3].after["sum1"], (7u32 + 10 + 20).into());
+    // Activation 0xff is -1, sign extended before both accumulations.
+    assert_eq!(old[4].after["sum1"], (-4i32 as u32).into());
+    assert_eq!(new[4].after["sum1"], (-6i32 as u32).into());
 }

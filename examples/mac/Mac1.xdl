@@ -9,7 +9,7 @@ module Mac1(
         reg activation: uint[8] = 0
         reg result: uint[32] = 0
         inst mul = Mul8(a = act, b = held)
-        let sign_fill = bit_at(mul.product, 15) ? (mul.product | 65535) : (mul.product & 0)
+        let sign_fill = repeat(bit_at(mul.product, 15), 16)
         let extended = cat(sign_fill, mul.product)
 
         next held = load ? w : held
