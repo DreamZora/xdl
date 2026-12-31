@@ -69,7 +69,9 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-当前 Alpha 线使用 Cargo 版本 `0.1.0-alpha.1`，发布标签为 `v0.1.0a1`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
+[自动化测试与发布](docs/release-checklist.md#github-actions从提交到发布)：改发布版本时同步 `Cargo.toml` 与 `Cargo.lock`，用 `python3 -B -m experiments.alpha identity HEAD` 读取提交对应的唯一标签。手动运行 Release 只演练；推送新版本标签会在 CI、双构建与回下载核验通过后自动公开，须先获得发布授权。不得用真实标签测试流程。
+
+[0.1.0 Alpha 1](docs/0.1.0-alpha.md) 的标签为 `v0.1.0a1`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
 
 [第 166～172 阶段](docs/roadmap.md#第-166-至-172-阶段)的入口见[联合验收](experiments/through172/README.md)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建本机验收包](experiments/stage136delivery/README.md)，用解包后的两套 `kit/xdl` 和库根[联验硬件](experiments/through172/README.md#用解包程序复验-166172)。[Alpha 发行包](experiments/alpha/README.md)另核对静态程序和配套源码。改编辑或审阅功能另按[第 165 阶段分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 

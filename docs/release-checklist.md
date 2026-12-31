@@ -1,5 +1,33 @@
 # XDL 交付验收
 
+## GitHub Actions：从提交到发布
+
+[CI](../.github/workflows/ci.yml) 在推送到 `main`、创建或更新拉取请求时运行，也可手动启动。三个任务分别检查 Rust 与验收规则、[电路与硬件输出](../.github/tests/README.md)、LLVM 21 ORC。测试使用只读仓库权限。
+
+[Release](../.github/workflows/release.yml) 复用这三组测试，并用[固定 Ubuntu 环境](../.github/release-env/README.md)构建 Linux x86-64 静态解释器。先确认本次交付范围、许可和第三方材料符合下文要求。需要保留完整 SHA-256 Git 历史；自动化只使用 GitHub 提供的 `GITHUB_TOKEN`。
+
+### 先演练，再推送一个版本标签
+
+1. 更新 `Cargo.toml` 中的包版本及 `Cargo.lock` 里对应的 `xdl` 条目，提交并推送待发修订。用 `python3 -B -m experiments.alpha identity HEAD` 确认[标签、通道和附件名](../experiments/alpha/README.md#先核对发布身份)。
+2. 在 [Actions → Release](https://github.com/DreamZora/xdl/actions/workflows/release.yml) 选择 **Run workflow** 和待发分支，或执行 `gh workflow run release.yml --ref main`。手动运行只演练，不建立标签、草稿或发行版。检查该次运行的提交、测试、附件与校验表。
+3. 在同一提交上推送新标签。以下以 Cargo 版本 `0.1.0-alpha.2` 为例；已发布的标签不能复用。
+
+```sh
+set -eu
+tag=v0.1.0a2
+python3 -B -m experiments.alpha identity HEAD --tag "$tag"
+git tag -a "$tag" -m "XDL $tag" HEAD
+git push origin "refs/tags/$tag"
+```
+
+新推送的 `v*` 标签必须与该提交的版本一致。Alpha、Beta 和 RC 标为预发行，稳定版标为正式发行。删除、移动标签和 `legacy_*` 不触发发布。注解标签和轻量标签均按实际提交核对。推送标签本身即授权发布，仓库维护者应限制能创建发布标签的人员。
+
+### 检查下载物与处理失败
+
+- 两次独立构建的程序包与配套材料包必须逐字节相同。通过重链接、隔离执行和硬件回放后，连同 `verification.json` 和 `SHA256SUMS` 上传，下载到新目录对照原始构建记录和 Git 修订验包。Actions 产物保留 7 天。
+- 只有新标签的发布任务有仓库写权限。全部检查通过后才创建草稿，回下载四件附件逐字节核对，再次确认远端标签指向后公开。核对已下载的附件时，使用该次运行摘要中的校验记录，参见[独立验包](../experiments/alpha/README.md#核对下载物)。
+- 网络或运行器故障可重跑失败任务。若已留下草稿，先核对其来源和附件，确认未发布后由维护者处理草稿再重跑。已有发行版或同标签草稿均阻止自动覆盖。源码或版本有误时应提交修正并使用新版本标签。
+
 ## 0.1.0 Alpha 1 预发行
 
 1. 记录候选源码与 [166～172 验收范围](../experiments/through172/README.md)。先按下面的许可清单核对材料。从同一提交构建普通和静态 ORC 两版，并按[打包入口](../experiments/alpha/README.md)两次独立构建 Linux x86-64 静态解释器。发行附件不含试用库或 LLVM。

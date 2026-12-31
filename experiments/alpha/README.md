@@ -2,6 +2,8 @@
 
 用户在新的空目录解开程序包，按 [START.md](START.md) 用包内程序生成 RTL 或仿真。另一个目录解开配套材料，按 [MATERIALS.md](MATERIALS.md) 离线编译或替换 GNU C Library。程序包和材料包须在同一下载位置成对提供。
 
+[自动运行测试、演练与标签发布](../../docs/release-checklist.md#github-actions从提交到发布) · [本地复现 Actions 的构建环境](../../.github/release-env/README.md)
+
 ## 先核对发布身份
 
 在仓库根运行。命令只读指定 Git 修订，要求 `Cargo.toml` 与 `Cargo.lock` 中的 `xdl` 版本一致。版本更改应和锁一同提交。
