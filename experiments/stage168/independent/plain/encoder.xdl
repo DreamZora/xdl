@@ -1,0 +1,46 @@
+module encoder[N: pos = 2](
+    in clk: clock, in rst: bit, in online: bit,
+    in offered: uint[N], in words: uint[N * 4], in tails: uint[N], in more: uint[N],
+    in ready: bit, in permit: bit,
+    out grant: uint[N], out accepted: uint[N], out levels: uint[4],
+    out flagged: bit, out ending: bit, out phase: bit
+) {
+    array Nibbles[N]: uint[4]
+    sync rising(clk) reset high(rst) {
+        reg line: bit = 0
+        reg owner: uint[N] = 0
+        reg priority_mask: uint[N] = 0
+        let active = online ? offered : 0
+        let preferred = active & priority_mask
+        let pending = (preferred != 0) ? preferred : active
+        let zero: uint[N] = 0
+        let first = pending & (zero -% pending)
+        let chosen = (owner != 0) ? (active & owner) : first
+        let lanes = Nibbles(words)
+        let data[0]: uint[4] = 0
+        for i in N {
+            let data[i + 1] = bit_at(chosen, i) ? lanes[i] : data[i]
+        }
+        let nibble = data[N]
+        let valid = chosen != 0
+        let tail = (chosen & tails) != 0
+        let space = ready & (!tail | permit)
+        let took = valid & space
+        let done = tail & took
+        next owner = done ? zero : (valid ? chosen : owner)
+        next priority_mask = done ? shl(zero -% chosen, 1) : priority_mask
+        drive grant = chosen
+        drive accepted = space ? chosen : zero
+        drive flagged = (chosen & more) != 0
+
+        // NRZI: a zero flips the line. Bit 0 goes first.
+        let a = line ^ !bit_at(nibble, 0)
+        let b = a ^ !bit_at(nibble, 1)
+        let c = b ^ !bit_at(nibble, 2)
+        let d = c ^ !bit_at(nibble, 3)
+        next line = took ? (tail ? 0 : d) : line
+        drive levels = valid ? cat(cat(d, c), cat(b, a)) : 0
+        drive ending = tail
+        drive phase = line
+    }
+}
