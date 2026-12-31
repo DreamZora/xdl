@@ -1,0 +1,5 @@
+{"inputs":{"mode":0,"src_valid":1,"src_data":65535,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":0}}
+{"inputs":{"mode":1,"src_valid":1,"src_data":65536,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":1}}
+{"inputs":{"mode":2,"src_valid":1,"src_data":131071,"dst_ready":0},"expect":{"src_ready":0,"dst_valid":1,"dst_data":1}}
+{"inputs":{"mode":2,"src_valid":1,"src_data":131071,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":1}}
+{"inputs":{"mode":3,"src_valid":1,"src_data":0,"dst_ready":1},"expect":{"src_ready":1,"dst_valid":1,"dst_data":2}}

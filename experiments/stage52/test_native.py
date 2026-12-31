@@ -15,5 +15,5 @@ class Library(TestCase):
             source = Path("experiments/stage52public/library") / module
             self.assertEqual((trial / module).read_bytes(), source.read_bytes())
         self.assertEqual((trial / "coding.xdl").read_text(), expected)
-        self.assertEqual(Path("examples/native/CountTop.xdl").read_bytes(),
+        self.assertEqual((V1 / "examples/native/CountTop.xdl").read_bytes(),
                          Path("experiments/stage52public/library/CountTop.xdl").read_bytes())

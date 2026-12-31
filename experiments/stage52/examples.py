@@ -46,7 +46,7 @@ def main():
                 source.write_text(listing(name))
                 check(root, exe, engine, source, rows)
             for binding in ("std", "native"):
-                check(root, exe, engine, Path("examples/native/CountTop.xdl"), counts,
+                check(root, exe, engine, V1 / "examples/native/CountTop.xdl", counts,
                       "--library", f"std.coding={V1}/stdlib/{binding}/coding.xdl")
 
 

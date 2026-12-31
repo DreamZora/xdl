@@ -1,0 +1,26 @@
+version = 1
+top = "BlockFold"
+source = "BlockFold.xdl"
+library_roots = ["../../stdlib"]
+tests = { modes = "short.jsonl" }
+
+[[config]]
+name = "fold"
+
+[[config]]
+name = "fold_17"
+params = { N = 17, W = 1 }
+tests = { last_lane = "wide_fold.jsonl" }
+
+[[config]]
+name = "count"
+top = "CountTop"
+source = "CountTop.xdl"
+tests = { bits = "count.jsonl" }
+
+[[config]]
+name = "count_65"
+top = "CountTop"
+source = "CountTop.xdl"
+params = { W = 65 }
+tests = { high_bit = "wide_count.jsonl" }

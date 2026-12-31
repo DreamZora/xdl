@@ -7,8 +7,10 @@ from operator import xor
 from pathlib import Path
 from random import Random
 
+from experiments.legacy_release import ROOT as V1
+
 HERE = Path(__file__).resolve().parent
-ORIGINAL = HERE.parents[3] / "examples/native"
+ORIGINAL = V1 / "examples/native"
 SHAPES = [(1, 1), (3, 2), (3, 4), (5, 13), (16, 8)]
 
 

@@ -1,32 +1,29 @@
-// Mode codes 0, 1, 2 select minimum, maximum, xor. Code 3 reports a fault.
-// The low W bits contain lane 0. The high result bit carries the fault.
+// Lane 0 occupies the low W bits. Mode 3 sets the high fault bit.
 module BlockFold[N: pos = 3, W: pos = 4](
     sink src: Block, in mode: Mode, source dst: Reply
-) where N <= 16 {
+) {
     enum Mode { Minimum, Maximum, Xor }
     struct Result { fault: bit, value: uint[W] }
+    struct Term { op: Mode, value: uint[W] }
+    array Terms[N]: Term
+    array Lanes[N]: uint[W]
     interface Block { out valid: bit, out data: uint[W * N], in ready: bit }
-    interface Reply { out valid: bit, out data: uint[W + 1], in ready: bit }
+    interface Reply { out valid: bit, out data: uint[$packed_width(Result)], in ready: bit }
 
-    fn combine(a: uint[W], b: uint[W], op: Mode) -> uint[W] {
-        let lo = a < b ? a : b
-        let hi = a > b ? a : b
-        return op == Mode.Minimum ? lo : (op == Mode.Maximum ? hi : a ^ b)
-    }
-    fn checked(v: uint[W], op: Mode) -> Result {
-        let ok = enum_valid(op)
-        return Result(fault = !ok, value = ok ? v : 0)
+    fn combine(a: Term, b: Term) -> Term {
+        let lo = a.value < b.value ? a.value : b.value
+        let hi = a.value > b.value ? a.value : b.value
+        let value = a.op == Mode.Minimum ? lo : (a.op == Mode.Maximum ? hi : a.value ^ b.value)
+        return Term(op = a.op, value = value)
     }
 
+    let lanes = Lanes(src.data)
     for i in N {
-        let lane[i] = slice(src.data, W * (i + 1) - 1, W * i)
-        if i == 0 {
-            let acc[i] = lane[i]
-        } else {
-            let acc[i] = combine(acc[i - 1], lane[i], mode)
-        }
+        let lane[i] = Term(op = mode, value = lanes[i])
     }
-    let result: Result = checked(acc[N - 1], mode)
+    let folded = array_reduce(array_collect(Terms, lane), combine)
+    let ok = enum_valid(mode)
+    let result = Result(fault = !ok, value = ok ? folded.value : 0)
     drive src.ready = dst.ready
     drive dst.valid = src.valid
     drive dst.data = src.valid ? pack(result) : 0
