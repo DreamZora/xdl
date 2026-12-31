@@ -1,0 +1,7 @@
+{"inputs":{"count":0},"expect":{"lanes":0}}
+{"inputs":{"count":1},"expect":{"lanes":1}}
+{"inputs":{"count":6},"expect":{"lanes":63}}
+{"inputs":{"count":7},"expect":{"lanes":127}}
+{"inputs":{"count":8},"expect":{"lanes":255}}
+{"inputs":{"count":9},"expect":{"lanes":255}}
+{"inputs":{"count":127},"expect":{"lanes":255}}

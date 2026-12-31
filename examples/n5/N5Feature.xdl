@@ -1,15 +1,15 @@
-// A CBUF word is 8 bytes. A bank contains 512 words.
+// One bank holds 512 eight-byte words. The 15-bit address generator
+// subtracts the span at most once, then returns the low 14 bits.
 module N5Feature(
     in start: bit, in dummy: bit, in valid: bit, in force_read: bit,
     in banks: uint[5], in previous: uint[14], in base: uint[14],
     in channels: uint[14], in rows: uint[14], in columns: uint[14],
     out fetch: bit, out address: uint[14]
 ) {
-    let z = bit_at(base & 0, 0)
-    let span = cat(cat(z, banks), slice(base & 0, 8, 0))
-    let a = cat(z, base) +% cat(z, channels)
-    let b = cat(z, rows) +% cat(z, columns)
-    let sum = a +% b
+    let extra: bit = 0
+    let offset: uint[9] = 0
+    let span = cat(cat(extra, banks), offset)
+    let sum = (base +& channels) +% (rows +& columns)
     let relative = sum < span ? sum : (sum -% span)
     let target = (start | dummy) ? 16383 : slice(relative, 13, 0)
     drive address = target

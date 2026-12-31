@@ -1,6 +1,8 @@
-// CDMA issues an initial unaligned run, then groups of eight 64-bit words.
+// The first transfer starts at base. Active transfers advance to the
+// next eight-word boundary, even when previous was already aligned.
 module N5ReadWeight(in active: bit, in base: uint[61], in previous: uint[61],
-                     out address: uint[61]) {
+                    out address: uint[61]) {
+    let offset: uint[3] = 0
     let line = slice(previous, 60, 3) +% 1
-    drive address = active ? cat(line, slice(previous & 0, 2, 0)) : base
+    drive address = active ? cat(line, offset) : base
 }

@@ -1,0 +1,6 @@
+{"inputs":{"enable":1,"addr":0,"bank":0},"expect":{"even":1,"odd":0}}
+{"inputs":{"enable":1,"addr":511,"bank":0},"expect":{"even":0,"odd":1}}
+{"inputs":{"enable":1,"addr":512,"bank":1},"expect":{"even":1,"odd":0}}
+{"inputs":{"enable":1,"addr":512,"bank":0},"expect":{"even":0,"odd":0}}
+{"inputs":{"enable":1,"addr":16383,"bank":31},"expect":{"even":0,"odd":1}}
+{"inputs":{"enable":0,"addr":16383,"bank":31},"expect":{"even":0,"odd":0}}

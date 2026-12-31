@@ -1,0 +1,7 @@
+{"inputs":{"active":0,"base":9,"previous":1},"expect":{"address":9}}
+{"inputs":{"active":1,"base":9,"previous":0},"expect":{"address":8}}
+{"inputs":{"active":1,"base":9,"previous":1},"expect":{"address":8}}
+{"inputs":{"active":1,"base":9,"previous":7},"expect":{"address":8}}
+{"inputs":{"active":1,"base":9,"previous":8},"expect":{"address":16}}
+{"inputs":{"active":1,"base":9,"previous":17},"expect":{"address":24}}
+{"inputs":{"active":1,"base":9,"previous":2305843009213693951},"expect":{"address":0}}

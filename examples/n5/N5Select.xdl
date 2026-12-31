@@ -1,9 +1,11 @@
-// A 14-bit word address selects one of 32 banks and its even or odd half.
+// Bits 13:9 select the bank, bits 8:1 the row, bit 0 the half.
 module N5Select(
     in enable: bit, in addr: uint[14], in bank: uint[5],
     out even: bit, out odd: bit
 ) {
-    let hit = enable & (slice(addr, 13, 9) == bank)
-    drive even = hit & !bit_at(addr, 0)
-    drive odd = hit & bit_at(addr, 0)
+    struct Address { bank: uint[5], row: uint[8], parity: bit }
+    let word = unpack(Address, addr)
+    let hit = enable & (word.bank == bank)
+    drive even = hit & !word.parity
+    drive odd = hit & word.parity
 }

@@ -11,6 +11,8 @@
 
 ## 原系统复测
 
+跨库迁移和重定位使用 [`612db20c` 的冻结输入](../example_history.py)，其中 `N5Dot` 有八个独立命名的乘积实例。当前[原生工程](../../examples/n5/README.md)用静态循环展开同一组通道。
+
 使用与 N5 相同的 Linux 工具和已准备的 `target/n5` 环境，含生成树、观测版二进制、离线输入和本地 Verilator 5.048。观测版在本机留存于 `outdir/nv_small/observed/VNV_nvdla`，如按原脚本重新构建为 `obs`，用 `--program` 指定。每次用空的新目录。完整运行的二进制、合流日志、分离探针及摘要留在各目录。
 
 ```sh

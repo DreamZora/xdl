@@ -1,0 +1,71 @@
+version = 1
+top = "N5Dot"
+source = "N5Dot.xdl"
+libs = ["N5Product.xdl", "../mac/Mul8.xdl"]
+tests = { signed_pairs = "dot.jsonl" }
+
+[[config]]
+name = "dot"
+
+[[config]]
+name = "mask"
+top = "N5Mask"
+source = "N5Mask.xdl"
+libs = []
+tests = { saturation = "mask.jsonl" }
+
+[[config]]
+name = "sum"
+top = "N5Sum"
+source = "N5Sum.xdl"
+libs = []
+tests = { partial_sum = "sum.jsonl" }
+
+[[config]]
+name = "select"
+top = "N5Select"
+source = "N5Select.xdl"
+libs = []
+tests = { bank_parity = "select.jsonl" }
+
+[[config]]
+name = "feature"
+top = "N5Feature"
+source = "N5Feature.xdl"
+libs = []
+tests = { wrap = "feature.jsonl" }
+
+[[config]]
+name = "read_data"
+top = "N5ReadData"
+source = "N5ReadData.xdl"
+libs = []
+tests = { stride = "read_data.jsonl" }
+
+[[config]]
+name = "read_weight"
+top = "N5ReadWeight"
+source = "N5ReadWeight.xdl"
+libs = []
+tests = { alignment = "read_weight.jsonl" }
+
+[[config]]
+name = "cursor"
+top = "N5Cursor"
+source = "N5Cursor.xdl"
+libs = []
+tests = { rewind = "cursor.jsonl" }
+
+[[config]]
+name = "bank"
+top = "N5Bank"
+source = "N5Bank.xdl"
+libs = []
+tests = { old_word = "bank.jsonl" }
+
+[[config]]
+name = "partial"
+top = "N5Partial"
+source = "N5Partial.xdl"
+libs = []
+tests = { old_row = "partial.jsonl" }

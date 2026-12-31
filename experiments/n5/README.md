@@ -9,6 +9,8 @@
 
 ## 复测
 
+本轮重放使用 [`612db20c` 的冻结输入](../example_history.py)，保留原始层次、行号与注错位置；需本地 Git 历史含该提交。使用当前编译器直接运行新版电路，见 [N5 示例](../../examples/n5/README.md)。
+
 [阶段记录](../../docs/stage-n5.md)给出分段结果、首差和边界。[独立模型](reference/README.md)说明布局与舍入，[存储及游标](storage/README.md)单列事件和未知位。只核对归档用 Python 3.10 以上标准库，无需下载。
 
 ```sh

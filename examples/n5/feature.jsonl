@@ -1,0 +1,9 @@
+{"inputs":{"start":0,"dummy":0,"valid":0,"force_read":1,"banks":1,"previous":5,"base":4,"channels":2,"rows":0,"columns":1},"expect":{"fetch":0,"address":7}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":0,"banks":1,"previous":0,"base":0,"channels":0,"rows":0,"columns":0},"expect":{"fetch":0,"address":0}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":0,"banks":1,"previous":3,"base":508,"channels":2,"rows":4,"columns":1},"expect":{"fetch":0,"address":3}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":0,"banks":1,"previous":5,"base":4,"channels":2,"rows":0,"columns":1},"expect":{"fetch":1,"address":7}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":1,"banks":1,"previous":7,"base":4,"channels":2,"rows":0,"columns":1},"expect":{"fetch":1,"address":7}}
+{"inputs":{"start":0,"dummy":1,"valid":1,"force_read":0,"banks":1,"previous":5,"base":4,"channels":2,"rows":0,"columns":1},"expect":{"fetch":1,"address":16383}}
+{"inputs":{"start":1,"dummy":0,"valid":1,"force_read":0,"banks":1,"previous":3,"base":508,"channels":2,"rows":4,"columns":1},"expect":{"fetch":1,"address":16383}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":0,"banks":3,"previous":0,"base":4096,"channels":8,"rows":4,"columns":1},"expect":{"fetch":1,"address":2573}}
+{"inputs":{"start":0,"dummy":0,"valid":1,"force_read":0,"banks":31,"previous":0,"base":16383,"channels":16383,"rows":1,"columns":1},"expect":{"fetch":0,"address":0}}

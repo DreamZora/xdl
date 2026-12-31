@@ -1,23 +1,24 @@
-// Eight INT8 pairs, lowest numbered pair in the least significant bytes.
+// Lane 0 occupies the least significant byte. Validity is a lane-0 strobe,
+// not an OR of all product enables: zero-valued pairs still propagate valid.
 module N5Dot(
     in data_in: uint[64], in weights: uint[64],
     in data_nonzero: uint[8], in weight_nonzero: uint[8],
     in data_valid: uint[8], in weight_valid: uint[8],
     out total: uint[19], out valid: bit
 ) {
+    array Bytes[8]: uint[8]
+    array Terms[8]: sint[19]
+    fn add(a: sint[19], b: sint[19]) -> sint[19] { return a +% b }
+
+    let data = Bytes(data_in)
+    let coeff = Bytes(weights)
     let pair = data_valid & weight_valid
     let active = data_nonzero & weight_nonzero & pair
-    inst p0 = N5Product(a = slice(data_in, 7, 0), b = slice(weights, 7, 0), enabled = bit_at(active, 0))
-    inst p1 = N5Product(a = slice(data_in, 15, 8), b = slice(weights, 15, 8), enabled = bit_at(active, 1))
-    inst p2 = N5Product(a = slice(data_in, 23, 16), b = slice(weights, 23, 16), enabled = bit_at(active, 2))
-    inst p3 = N5Product(a = slice(data_in, 31, 24), b = slice(weights, 31, 24), enabled = bit_at(active, 3))
-    inst p4 = N5Product(a = slice(data_in, 39, 32), b = slice(weights, 39, 32), enabled = bit_at(active, 4))
-    inst p5 = N5Product(a = slice(data_in, 47, 40), b = slice(weights, 47, 40), enabled = bit_at(active, 5))
-    inst p6 = N5Product(a = slice(data_in, 55, 48), b = slice(weights, 55, 48), enabled = bit_at(active, 6))
-    inst p7 = N5Product(a = slice(data_in, 63, 56), b = slice(weights, 63, 56), enabled = bit_at(active, 7))
-
-    let lower = (p0.value +% p1.value) +% (p2.value +% p3.value)
-    let upper = (p4.value +% p5.value) +% (p6.value +% p7.value)
-    drive total = lower +% upper
+    for i in 8 {
+        inst product[i] = N5Product(a = data[i], b = coeff[i], enabled = bit_at(active, i))
+        let term[i] = as_sint(product[i].value)
+    }
+    let terms = array_collect(Terms, term)
+    drive total = as_uint(array_reduce(terms, add))
     drive valid = bit_at(pair, 0)
 }

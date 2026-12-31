@@ -1,0 +1,7 @@
+{"inputs":{"contribution":0,"partial":0,"include_partial":0},"expect":{"total":0}}
+{"inputs":{"contribution":4194303,"partial":5,"include_partial":0},"expect":{"total":34359738367}}
+{"inputs":{"contribution":4194303,"partial":5,"include_partial":1},"expect":{"total":4}}
+{"inputs":{"contribution":12,"partial":17179869165,"include_partial":1},"expect":{"total":34359738361}}
+{"inputs":{"contribution":2097152,"partial":8589934592,"include_partial":1},"expect":{"total":25767706624}}
+{"inputs":{"contribution":2097151,"partial":8589934591,"include_partial":1},"expect":{"total":8592031742}}
+{"inputs":{"contribution":2097151,"partial":8589934592,"include_partial":0},"expect":{"total":2097151}}
