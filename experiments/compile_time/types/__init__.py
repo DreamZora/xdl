@@ -1,10 +1,10 @@
 """Bounded layout specialization, outside the language and compiler."""
 
 from pathlib import Path
+from experiments.example_history import ROOT as HISTORY
 from experiments.sortnet import oracle
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 PLAIN = HERE / "plain"
 
 
@@ -17,5 +17,5 @@ def sorting():
 
 
 def sorter_files(inline):
-    top, records, compare = (ROOT / s for s in oracle.SOURCES)
+    top, records, compare = (HISTORY / s for s in oracle.SOURCES)
     return [top, records, compare if inline else HERE / "Exchange.xdl"]

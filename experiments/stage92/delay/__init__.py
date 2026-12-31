@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 
+from experiments.example_history import ROOT as HISTORY
 from experiments.sortnet import oracle as sort
 from experiments.stage62flow import events as frame_events
 from experiments.stage78lang import require, word
@@ -135,7 +136,7 @@ def sorter(form):
         for clk, state in enumerate((before, after)):
             bits = {name: word(state[name], w) if i or clk else "x" * w for name, w in sort.OUTPUTS.items()}
             rows.append((dict(clk=clk, **pins), bits))
-    source, *deps = (ROOT / name for name in sort.SOURCES)
+    source, *deps = (HISTORY / name for name in sort.SOURCES)
     text = source.read_text()
     packed = form in ("direct", "packed")
     if packed:

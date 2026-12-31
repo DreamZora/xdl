@@ -7,6 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments import fft, noc, video
+from experiments.example_history import ROOT as HISTORY
 from experiments.mac_frames import oracle as frames
 from experiments.noc.oracle import rows as network_rows
 from experiments.round4 import repair
@@ -41,9 +42,18 @@ def build(compiler, work, files):
 
 
 def projects():
-    for name, spec in [("fft", fft), ("sortnet", sortnet)]:
+    # The archived traces depend on the explicit lane5 instance and its source line.
+    faults = {
+        "reverse_ties": ("Record.xdl", "cat(rank, tag)", "cat(rank ^ 7, tag)",
+                         sortnet.FAULTS["reverse_ties"][-1]),
+        "pad_leak": ("Sort8.xdl", "pad = size_in <= 5", "pad = size_in < 5",
+                     sortnet.FAULTS["pad_leak"][-1]),
+    }
+    for name, spec, paths, edits in (
+            ("fft", fft, fft.SOURCES, fft.FAULTS),
+            ("sortnet", sortnet, [HISTORY / f for f in sortnet.SOURCES], faults)):
         rows, _ = spec.suite()
-        yield name, spec.SOURCES, spec.OUTPUTS, spec.FAULTS, [
+        yield name, paths, spec.OUTPUTS, edits, [
             dict(inputs=p, after=a, before=b if i else None) for i, (p, a, b) in enumerate(rows)]
     yield ("noc", [noc.DESIGN/f"{name}.xdl" for name in noc.GRAPH], noc.Fabric.ports[1],
            {k: (f"{file}.xdl", *rest) for k, (file, *rest) in noc.FAULTS.items()}, network_rows())
