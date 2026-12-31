@@ -192,6 +192,24 @@ fn contextual_rom_and_init_do_not_change_existing_identifiers() {
 fn channel_keywords_still_reject_names_in_existing_designs() {
     // F17. Replay each original naming conflict and check the diagnostic span.
     for (file, text, name, keyword, line) in [
+        // Keep the launch binding testable even without arrays and word shifts.
+        (
+            "Launch.xdl",
+            "module Launch(in clk: clock, in rst: bit, in idle: bit, in valid_in: bit, out q: bit) {
+    sync rising(clk) reset high(rst) {
+        let launch = idle & valid_in
+        drive q = launch
+    }
+}",
+            "launch",
+            "accept",
+            3,
+        ),
+        #[cfg(all(
+            feature = "named-data",
+            feature = "static-generate",
+            feature = "word-ops"
+        ))]
         (
             "Cordic.xdl",
             include_str!("../examples/dsp/Cordic.xdl"),
