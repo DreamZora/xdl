@@ -79,7 +79,7 @@ class Delivery(unittest.TestCase):
                     name: digest(tree/"experiments"/name/"results.json") for name in inputs
                 })
 
-    def test_current_package_and_shim(self):
+    def test_real_inputs_and_shim(self):
         self.assertEqual(json.loads((HERE/"results.json").read_bytes()), self.data)
         self.assertIs(iceio.replay, adapter.replay)
         self.assertEqual(iceio.PIN, PACKAGES/"io"/"pin.v")
