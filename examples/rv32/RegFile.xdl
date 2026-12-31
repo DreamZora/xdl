@@ -10,9 +10,9 @@ module RegFile(
     sync rising(clk) reset high(rst) {
         reg words: Stored = Stored.zero
         for i in 31 {
-            let updated[i] = we & (rd == i + 1) ? wd : words[i]
+            let updated[i] = (rd == i + 1) ? wd : words[i]
         }
-        next words = array_collect(Stored, updated)
+        next words = we ? array_collect(Stored, updated) : words
 
         let x0: uint[32] = 0
         let bank = Bank(cat(pack(words), x0))

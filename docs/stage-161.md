@@ -36,10 +36,10 @@ w=$(mktemp -d)
 
 ## 怎样提供独立写入要求
 
-[独立写入表](../experiments/stage161/writes.json)用 JSON 数组。同一路径同一拍只能出现一次。寄存器例：
+[独立写入表](../experiments/stage161/writes.json)用 JSON 数组。同一路径同一拍只能出现一次。例如预取地址正确时，第 317 拍必须向 `killed` 写 0。检查 x5 写回时，参考[打包寄存器堆示例](../experiments/stage161/rv/README.md)。
 
 ```json
-[{"sample":6,"path":"PipeCore32.regs.x5","value":5,"transaction":"commit@0x80000004"}]
+[{"sample":317,"path":"PipeCore32.killed","value":0,"transaction":"fetch@0x80000010"}]
 ```
 
 - 默认为 `action: "write"`，`value` 为无符号位型。RAM 还要指定 `address`，可写 `mask` 指定有效位，默认整字。掩码须相同，数据只比较有效位。改为 `hold` 或 `reset` 时不填值、地址及掩码。

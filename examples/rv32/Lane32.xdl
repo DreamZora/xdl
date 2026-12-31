@@ -21,7 +21,7 @@ module Lane32(
 
     let lanes: uint[4] = one ? 1 : two ? 3 : four ? 15 : 0
     let payload = one ? store_data & 255 : two ? store_data & 65535 : four ? store_data : 0
-    let byte_shift: uint[3] = 0
+    let shifted = bit_at(offset, 0) ? shl(payload, 8) : payload
     drive byte_en = shl(lanes, offset)
-    drive wdata = shl(payload, cat(offset, byte_shift))
+    drive wdata = bit_at(offset, 1) ? shl(shifted, 16) : shifted
 }

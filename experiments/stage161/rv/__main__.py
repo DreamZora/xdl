@@ -19,16 +19,22 @@ for child in SOURCES[1:]:
 
 def watches(rows):
     # Read the independently scheduled retirement and split-bus transactions.
+    lui = rows[3][2]
+    require((lui["retire"], lui["rd_we"], lui["rd"], lui["rd_data"]) == (1, 1, 10, 4096), lui)
     addi = rows[5][2]
     require((addi["retire"], addi["rd_we"], addi["rd"], addi["rd_data"]) == (1, 1, 5, 5), addi)
-    yield "miss_x5", [
-        dict(sample=6, path=TOP + "regs.x5", value=addi["rd_data"], transaction="commit@0x80000004"),
-    ], [
+    # The packed state starts with x1 at bit zero. No other registers have been written.
+    before = lui["rd_data"] << (32 * (lui["rd"] - 1))
+    after = before | (addi["rd_data"] << (32 * (addi["rd"] - 1)))
+    writes = json.loads(Path(__file__).with_name("addi-writes.json").read_text())
+    require(writes == [dict(sample=6, path=TOP + "regs.words", value=after,
+                            transaction="commit@0x80000004")], writes)
+    yield "miss_x5", writes, [
         (6, "before", "writeback_en", 1, 1),
         (6, "before", "regs.rd", 5, 5),
         (6, "before", "regs.wd", 5, 5),
         (6, "before", "regs.we", 1, 0),
-        (6, "after", "regs.x5", 5, 0),
+        (6, "after", "regs.words", after, before),
         (7, "after", "regs.q1", 5, 0),
         (7, "after", "regs.q2", 5, 0),
     ]
@@ -71,7 +77,7 @@ def trace_updates(run, fault, broken, reference):
         if broken:
             status = "wrong_value" if path == TOP + "killed" else "missing_write"
         require(update["status"] == status, update)
-        before = 0x004002EF if path == TOP + "instruction" else 0
+        before = {TOP + "regs.words": 4096 << (32 * 9), TOP + "instruction": 0x004002EF}.get(path, 0)
         after = {"matched": check["value"], "wrong_value": 1, "missing_write": before}[status]
         require((update["before"], update["after"]) == (before, after), update)
         clock = update["clock"]
@@ -93,9 +99,9 @@ def trace_updates(run, fault, broken, reference):
 
     observe(signal, sample, phase, actual if broken else expected)
     if fault == "miss_x5":
-        observe("regs.we", 6, "before", int(not broken), 122)
+        observe("regs.we", 6, "before", int(not broken), 117)
     else:
-        observe("killed", 317, "after", int(broken), 141)
+        observe("killed", 317, "after", int(broken), 136)
         observe("discard", 318, "before", int(broken))
         observe("delivered", 318, "before", int(not broken))
 
